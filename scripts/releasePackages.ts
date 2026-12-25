@@ -117,8 +117,7 @@ export async function problemsOf(
   if (pkg.license === undefined) problems.push('license が無い');
   // Trusted Publishing は、ここが公開するリポジトリと同じでないと落ちる
   if (pkg.repository !== REPOSITORY) problems.push(`repository.url が ${REPOSITORY} でない`);
-  if (pkg.files.length === 0) problems.push('files が無い');
-  // npm は files に書いたパスが無くても黙って飛ばす
+  // npm は files に書いたパスが無くても黙って飛ばす（files 自体が無ければ、フォルダの中身を全部出す）
   const wanted = ['README.md', 'LICENSE', ...pkg.files.filter((path) => !path.startsWith('!'))];
   const found = await Promise.all(wanted.map((path) => present(output, path)));
   new Set(wanted.filter((_path, i) => found[i] === false)).forEach((path) => {

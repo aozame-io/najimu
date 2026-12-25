@@ -37,6 +37,7 @@ describe('problemsOf', () => {
 
   test('そのまま出せる形なら何も言わない', async () => {
     expect(await problems({})).toBe('');
+    expect(await problems({ files: undefined })).toBe('');
   });
   test.each([
     [{ name: '@najimu/uo' }, 'name が @najimu/uo'],
@@ -44,7 +45,6 @@ describe('problemsOf', () => {
     [{ private: true }, 'private'],
     [{ license: undefined }, 'license'],
     [{ repository: { url: 'https://github.com/someone/else' } }, 'repository.url'],
-    [{ files: undefined }, 'files が無い'],
     [{ files: ['react', 'preact'] }, 'preact が無い'],
     [{ files: ['*.d.ts'] }, '*.d.ts が無い'],
     [{ dependencies: { '@najimu/core': 'workspace:*' } }, 'workspace:*'],
