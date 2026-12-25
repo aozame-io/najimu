@@ -4,7 +4,7 @@ Pictures, video and sound in the look of [Najimu](https://github.com/aozame-io/n
 for React, Preact and hono/jsx: a gallery, a carousel, players with a
 list of tracks, a recorder, a camera for photos, and tools to cut a picture or set an avatar.
 
-This is an early version: names and props can still change. It is not on npm yet.
+This is an early version: names and props can still change.
 
 ```sh
 bun add @najimu/media   # or npm i, pnpm add, yarn add

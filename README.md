@@ -40,12 +40,12 @@ Najimu - UI components for React, Preact, and Hono
 mise install
 mise run check   # CI と同じ検査
 mise run fmt     # 整形と、自動で直せる指摘の修正
-
-bun packages/ui/pack.ts dist/ui   # npm に出す形を書き出す。どのパッケージも同じ
+mise run pack    # 19 個を npm に出す形で dist/ に書き出して確かめる。1 つだけなら bun packages/ui/pack.ts dist/ui
 ```
 
 - パッケージの間の依存に輪は作りません。ほかのパッケージの中身は `internal.ts` から読みます。
 - npm の形を作る仕組みは [`scripts/library`](scripts/library)、それを入れて試す仕組みは [`tests/packed.ts`](tests/packed.ts) です。
+- npm への公開の手順は [docs/RELEASE.md](docs/RELEASE.md) にあります。
 
 lint や整形の決まりは [`@aozame/dev-tools`](https://github.com/aozame-io/dev-tools) のものです。このリポジトリだけの設定は、
 ルートの各設定ファイルに書きます。

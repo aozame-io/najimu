@@ -4,7 +4,7 @@ A map of the world in the look of [Najimu](https://github.com/aozame-io/najimu/t
 Preact and hono/jsx. Countries are colored by a number, by a kind or one by one; the map shows the whole world, a
 part of it or one country, with any meridian in its middle.
 
-This is an early version: names and props can still change. It is not on npm yet.
+This is an early version: names and props can still change.
 
 ```sh
 bun add @najimu/maps   # or npm i, pnpm add, yarn add

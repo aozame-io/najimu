@@ -4,7 +4,7 @@ Chat parts in the look of [Najimu](https://github.com/aozame-io/najimu/tree/main
 for React, Preact and hono/jsx: the messages and the field to write one, a list of
 conversations, the answers of an assistant, a conversation by voice, reactions and an emoji picker.
 
-This is an early version: names and props can still change. It is not on npm yet.
+This is an early version: names and props can still change.
 
 ```sh
 bun add @najimu/chat   # or npm i, pnpm add, yarn add

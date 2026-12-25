@@ -4,7 +4,7 @@ The components that most screens need, such as buttons, fields, menus, tables an
 hono/jsx, with the same props and CSS in all three. It needs nothing but the other packages of
 [Najimu](https://github.com/aozame-io/najimu), which come with it.
 
-This is an early version: names and props can still change. It is not on npm yet.
+This is an early version: names and props can still change.
 
 ```sh
 bun add @najimu/ui   # or npm i, pnpm add, yarn add

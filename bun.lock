@@ -28,7 +28,7 @@
     },
     "packages/barcode": {
       "name": "@najimu/barcode",
-      "version": "0.1.0-alpha.1",
+      "version": "0.1.0",
       "dependencies": {
         "@najimu/core": "workspace:*",
         "@najimu/theme": "workspace:*",
@@ -43,7 +43,7 @@
     },
     "packages/cards": {
       "name": "@najimu/cards",
-      "version": "0.1.0-alpha.1",
+      "version": "0.1.0",
       "dependencies": {
         "@najimu/core": "workspace:*",
         "@najimu/theme": "workspace:*",
@@ -58,7 +58,7 @@
     },
     "packages/charts": {
       "name": "@najimu/charts",
-      "version": "0.1.0-alpha.1",
+      "version": "0.1.0",
       "dependencies": {
         "@najimu/core": "workspace:*",
         "@najimu/theme": "workspace:*",
@@ -71,7 +71,7 @@
     },
     "packages/chat": {
       "name": "@najimu/chat",
-      "version": "0.1.0-alpha.1",
+      "version": "0.1.0",
       "dependencies": {
         "@najimu/core": "workspace:*",
         "@najimu/theme": "workspace:*",
@@ -86,7 +86,7 @@
     },
     "packages/code": {
       "name": "@najimu/code",
-      "version": "0.1.0-alpha.1",
+      "version": "0.1.0",
       "dependencies": {
         "@najimu/core": "workspace:*",
         "@najimu/files": "workspace:*",
@@ -103,7 +103,7 @@
     },
     "packages/core": {
       "name": "@najimu/core",
-      "version": "0.1.0-alpha.1",
+      "version": "0.1.0",
       "dependencies": {
         "@najimu/theme": "workspace:*",
       },
@@ -115,7 +115,7 @@
     },
     "packages/dashboard": {
       "name": "@najimu/dashboard",
-      "version": "0.1.0-alpha.1",
+      "version": "0.1.0",
       "dependencies": {
         "@najimu/core": "workspace:*",
         "@najimu/theme": "workspace:*",
@@ -130,7 +130,7 @@
     },
     "packages/devtools": {
       "name": "@najimu/devtools",
-      "version": "0.1.0-alpha.1",
+      "version": "0.1.0",
       "dependencies": {
         "@najimu/core": "workspace:*",
         "@najimu/theme": "workspace:*",
@@ -146,7 +146,7 @@
     },
     "packages/files": {
       "name": "@najimu/files",
-      "version": "0.1.0-alpha.1",
+      "version": "0.1.0",
       "dependencies": {
         "@najimu/core": "workspace:*",
         "@najimu/theme": "workspace:*",
@@ -161,7 +161,7 @@
     },
     "packages/icons": {
       "name": "@najimu/icons",
-      "version": "0.1.0-alpha.1",
+      "version": "0.1.0",
       "devDependencies": {
         "dts-bundle-generator": "10.0.0",
         "hono": "5.0.3",
@@ -171,7 +171,7 @@
     },
     "packages/maps": {
       "name": "@najimu/maps",
-      "version": "0.1.0-alpha.1",
+      "version": "0.1.0",
       "dependencies": {
         "@najimu/core": "workspace:*",
         "@najimu/theme": "workspace:*",
@@ -184,7 +184,7 @@
     },
     "packages/markdown": {
       "name": "@najimu/markdown",
-      "version": "0.1.0-alpha.1",
+      "version": "0.1.0",
       "dependencies": {
         "@najimu/core": "workspace:*",
         "@najimu/theme": "workspace:*",
@@ -207,7 +207,7 @@
     },
     "packages/media": {
       "name": "@najimu/media",
-      "version": "0.1.0-alpha.1",
+      "version": "0.1.0",
       "dependencies": {
         "@najimu/core": "workspace:*",
         "@najimu/theme": "workspace:*",
@@ -222,7 +222,7 @@
     },
     "packages/model": {
       "name": "@najimu/model",
-      "version": "0.1.0-alpha.1",
+      "version": "0.1.0",
       "dependencies": {
         "@najimu/core": "workspace:*",
         "@najimu/files": "workspace:*",
@@ -241,7 +241,7 @@
     },
     "packages/office": {
       "name": "@najimu/office",
-      "version": "0.1.0-alpha.1",
+      "version": "0.1.0",
       "dependencies": {
         "@najimu/core": "workspace:*",
         "@najimu/files": "workspace:*",
@@ -257,7 +257,7 @@
     },
     "packages/pdf": {
       "name": "@najimu/pdf",
-      "version": "0.1.0-alpha.1",
+      "version": "0.1.0",
       "dependencies": {
         "@najimu/core": "workspace:*",
         "@najimu/files": "workspace:*",
@@ -275,7 +275,7 @@
     },
     "packages/street-map": {
       "name": "@najimu/street-map",
-      "version": "0.1.0-alpha.1",
+      "version": "0.1.0",
       "dependencies": {
         "@najimu/core": "workspace:*",
         "@najimu/theme": "workspace:*",
@@ -291,11 +291,11 @@
     },
     "packages/theme": {
       "name": "@najimu/theme",
-      "version": "0.1.0-alpha.1",
+      "version": "0.1.0",
     },
     "packages/ui": {
       "name": "@najimu/ui",
-      "version": "0.1.0-alpha.1",
+      "version": "0.1.0",
       "dependencies": {
         "@najimu/core": "workspace:*",
         "@najimu/theme": "workspace:*",

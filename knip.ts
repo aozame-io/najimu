@@ -1,10 +1,11 @@
 import shared from '@aozame/dev-tools/knip';
 import type { KnipConfig } from 'knip';
 
-/** 部品のパッケージ（charts と ui のほか）。knip から見えない入口が、どれも同じ形をしている */
+/** 部品のパッケージ（ui のほか）。knip から見えない入口が、どれも同じ形をしている */
 const PARTS = [
   'barcode',
   'cards',
+  'charts',
   'chat',
   'code',
   'core',
@@ -29,7 +30,7 @@ export default {
   ignoreDependencies: ['@najimu/theme', 'preact'],
   // `#jsx/*` は、JSX の変換が jsx-runtime を引くときに使う。knip はそこまで追えない
   ignoreIssues: Object.fromEntries(
-    [...PARTS, 'charts', 'ui'].map((name) => [`packages/${name}/package.json`, ['subpaths']]),
+    [...PARTS, 'ui'].map((name) => [`packages/${name}/package.json`, ['subpaths']]),
   ),
   workspaces: {
     '.': {
@@ -41,8 +42,6 @@ export default {
     },
     'packages/theme': { entry: ['pack.ts'] },
     'packages/icons': { entry: ['src/all.ts', 'cut.ts'], project: ['**/*.{ts,tsx}'] },
-    // pack.ts は build.ts と types.ts を通して knip が見つける
-    'packages/charts': { entry: ['types*.ts'], project: part.project },
     'packages/ui': {
       // tests/fixtures は、試験が利用者のアプリとしてパスで束ねる
       entry: [...part.entry, 'tests/fixtures/*.ts', 'tests/fixtures/reactApp/main.tsx'],

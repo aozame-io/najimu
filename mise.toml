@@ -14,10 +14,15 @@ bun = "1.5.0"
 node = "26.15.1"
 # コミットに鍵が混ざるのを止める（secrets* タスク）
 gitleaks = "8.30.1"
+# GitHub Actions のワークフローの検査（lint:actions タスク）。arbitre は run: のシェルを shellcheck で見る
+arbitre = "3.1.0"
+shellcheck = "0.12.0"
+"github:zizmorcore/zizmor" = "1.33.1"
 
 [hooks]
-# CI では --frozen-lockfile を足す（素の bun install は、食い違った bun.lock を黙って書き換える）
-postinstall = "bun install{% if env.CI is defined %} --frozen-lockfile{% endif %} && bunx --bun lefthook install"
+# CI では --frozen-lockfile を足す（素の bun install は、食い違った bun.lock を黙って書き換える）。
+# 依存の要らない CI のジョブ（release.yml など）は、SKIP_DEPS で全部飛ばす
+postinstall = "{% if env.SKIP_DEPS is defined %}true{% else %}bun install{% if env.CI is defined %} --frozen-lockfile{% endif %} && bunx --bun lefthook install{% endif %}"
 
 [tasks.setup]
 description = "ツールと依存関係をインストールする（各タスクから自動で呼ばれる）"
@@ -60,9 +65,19 @@ depends = ["setup"]
 run = "bunx --bun markdownlint-cli2"
 
 [tasks."lint:deps"]
-description = "依存の版がすべて直指定か、bun.lock に同じパッケージの版が重なっていないか"
+description = "依存の版がすべて直指定か、bun.lock に同じパッケージの版が重なっていないか、packages/* の版がそろっているか"
 depends = ["setup"]
-run = ["bunx syncpack lint", "bun dedupe --check"]
+run = [
+  "bunx syncpack lint",
+  "bun dedupe --check",
+  "bun scripts/release.ts check",
+  "bun scripts/release.ts step-main",
+]
+
+[tasks."lint:actions"]
+description = "GitHub Actions のワークフローの書き間違い（arbitre）と、危ない書き方（zizmor。ネットワークを使わない検査だけ）"
+depends = ["setup"]
+run = ["arbitre", "zizmor --offline --min-severity=low .github/workflows"]
 
 [tasks."lint:unused"]
 description = "未使用のファイル・export・依存が無いか"
@@ -95,9 +110,21 @@ depends = ["setup"]
 run = "bun scripts/mapData.ts"
 
 [tasks.pack]
-description = "npm に出す形を dist/charts に書き出す"
+description = "npm に出す形を dist/<フォルダ名> に書き出して、出せる形か確かめる（pack.ts のあるパッケージ全部）"
 depends = ["setup"]
-run = ["rm -rf dist/charts", "bun packages/charts/pack.ts dist/charts"]
+run = "bun scripts/release.ts pack"
+
+[tasks."release:version"]
+description = "全パッケージの版を一緒に上げる（引数は alpha・beta・rc・patch・x.y.z など。docs/RELEASE.md）"
+depends = ["setup"]
+run = "bun scripts/release.ts version"
+
+[tasks."release:register"]
+description = "npm にまだ無い名前を中身の無い版で作り、GitHub Actions からの公開を信頼させる（人が手元で 1 回だけ。docs/RELEASE.md）"
+depends = ["setup"]
+# npm がブラウザーでの承認を求めるので、画面をそのまま渡す
+raw = true
+run = "bun scripts/release.ts register"
 
 [tasks."secrets:staged"]
 description = "コミットしようとしている差分に鍵が無いか（pre-commit）"
@@ -116,6 +143,7 @@ depends = [
   "lint",
   "lint:css",
   "lint:md",
+  "lint:actions",
   "lint:deps",
   "lint:unused",
   "typecheck",

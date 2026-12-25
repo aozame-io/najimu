@@ -4,7 +4,7 @@ Cards in the look of [Najimu](https://github.com/aozame-io/najimu/tree/main/pack
 for React, Preact and hono/jsx: a membership card, a payment card and a ticket, which turn and
 catch the light.
 
-This is an early version: names and props can still change. It is not on npm yet.
+This is an early version: names and props can still change.
 
 ```sh
 bun add @najimu/cards   # or npm i, pnpm add, yarn add
