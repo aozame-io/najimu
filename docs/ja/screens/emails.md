@@ -56,7 +56,7 @@ await send({ to: user.email, subject: mail.subject, html: mail.html, text: mail.
 コピーしたあとに直す所は次のとおりです。
 
 - **文面**は `wordsEn.ts`、`wordsJa.ts`、`wordsZh.ts` にあります。メールの部分ごとに 1 つの文があり、`{name}` が値の入る場所です
-- **色と大きさ**は `theme.ts` にあります。Najimu UI のトークンを値に直したもので、リポジトリの試験が 2 つを比べます
+- **色と大きさ**は `theme.ts` にあります。Najimu のトークンを値に直したもので、リポジトリの試験が 2 つを比べます
 - **メールの一覧**は `mails.ts` にあります。1 通のメールはブロックの並びです。ブロックには `text`、`button`、`code`、
   `facts`（ラベルと値）、`note`（枠で囲んだ文。読み飛ばされては困る文には `tone: 'warning'`）、`link` があります。
   HTML 形式もテキスト形式もこの並びから書き出すので、2 つの内容はいつも同じです
@@ -70,7 +70,7 @@ await send({ to: user.email, subject: mail.subject, html: mail.html, text: mail.
 
 - **CSS 変数が使えず、`<style>` ごと捨てられることもあります。** Gmail が読む `<style>` は `<head>` の中のものだけです。
   スマホのアプリでは Google 以外のアカウントのメールから `<style>` を外します。そのため、色と大きさはすべて値にして要素に書きます。
-  Najimu UI の部品は変数と CSS Modules で色と大きさを決めるので、そのままでは使えません
+  Najimu の部品は変数と CSS Modules で色と大きさを決めるので、そのままでは使えません
 - **表で組みます。** Word でメールを描く Windows の Outlook では、`max-width` も `border-radius` も効きません。
   カードは幅が画面いっぱいで最大 560px の表です。その Outlook では、幅を決めた表がもう 1 つ外側を囲みます
 - **角は描けるメールソフトでは丸くなります。** カード、ボタン、枠に `border-radius` を付けています。
@@ -138,4 +138,4 @@ CSS を書いてツールで `style` 属性に移す方法は、パッケージ�
 上に書いたメールソフトの動きはそれぞれのドキュメントと、対応の状況をまとめた公開の表によるものです。
 人に送る前に自分に送り、利用者がメールを読む場所で見てください。中国語は、母語の人が読んでいません。
 
-<!-- translated from: 57724669f7d6 -->
+<!-- translated from: ac2fb78f01f0 -->

@@ -149,7 +149,7 @@ export default function LabelColor() {
 可以原样粘贴。传入 `formats` 后会出现切换写法的列表；改变的只是写法，颜色不变。在输入框之外，`formatColor` 和
 `parseColor` 做同样的事。
 
-Najimu UI 以 sRGB 保存颜色，也就是 `#rrggbb` 能表示的范围。超出这个范围的 `oklch()` 颜色会通过降低色度（chroma）
+Najimu 以 sRGB 保存颜色，也就是 `#rrggbb` 能表示的范围。超出这个范围的 `oklch()` 颜色会通过降低色度（chroma）
 收进来，亮度和色相保持不变。
 
 `ColorEyeDropper` 是从屏幕上任意位置取色的按钮。在做不到这一点的浏览器里它什么也不绘制
@@ -299,4 +299,4 @@ export default function ThemeColor() {
 - 如果要在颜色上放文字，请确认文字清晰可读：`ColorContrast` 会告诉你。`ColorSwatches` 对自己的对勾是这样做的
 - 如果只是在几个带颜色、有名称的选项中选择，`Choices` 或 `ListBox` 表达得更清楚
 
-<!-- translated from: fc80053b7490 -->
+<!-- translated from: 62387d440fbb -->

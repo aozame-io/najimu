@@ -2,7 +2,7 @@
 layout: home
 title: Components for React, Preact and hono/jsx
 hero:
-  name: Najimu UI
+  name: Najimu
   text: Components for React, Preact and hono/jsx
   tagline: More than 80 accessible components for everyday web apps. No CSS to import, nothing to set up in your bundler.
   actions:
@@ -75,12 +75,12 @@ the keyboard, and in the dark theme.
 - **The browser first.** Dialogs, popovers and disclosures are the browser's own. Some of them work before
   the JavaScript of the page has loaded
 
-Najimu UI grew out of the components made for the screens of [Soroe](https://aozame-io.github.io/soroe/), a component catalog. You can use
+Najimu grew out of the components made for the screens of [Soroe](https://aozame-io.github.io/soroe/), a component catalog. You can use
 either without the other.
 
 ## When something else is a better fit
 
-- You want components without any style, to draw everything yourself. Najimu UI has a look of its own
+- You want components without any style, to draw everything yourself. Najimu has a look of its own
 - You support browsers from before 2025; see [Browsers](./install.md#browsers)
 - You need a stable API today. Until 1.0, names and props can still change between versions
 
@@ -90,4 +90,4 @@ either without the other.
 2. Look through the [components](./components/index.md)
 3. Build a [form](./forms.md)
 
-The [Najimu UI catalog](https://aozame-io.github.io/najimu/catalog/) shows every component in every state.
+The [Najimu catalog](https://aozame-io.github.io/najimu/catalog/) shows every component in every state.

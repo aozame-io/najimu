@@ -1,9 +1,9 @@
-# Najimu UI documentation
+# Najimu documentation
 
 These pages are also a website: <https://aozame-io.github.io/najimu/>. They are also in
 [Japanese](./ja/README.md) and [Simplified Chinese](./zh/README.md).
 
-Najimu UI is a set of components for React, Preact and hono/jsx, with `@najimu/icons` for the icons; see the
+Najimu is a set of components for React, Preact and hono/jsx, with `@najimu/icons` for the icons; see the
 [overview](./index.md).
 
 ## Get started

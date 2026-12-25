@@ -52,7 +52,7 @@ Only the small picture that `onSave` gets. The file that was chosen is read and 
 - A photo that a phone stored on its side is turned upright first
 - A large photo is made smaller before it is shown (to 4,096 pixels on its longer side), so a phone does not run out of memory.
   `maxFileSize` is rarely needed for that reason
-- A format the browser does not open, such as HEIC outside Safari, is said by name in the dialog. Najimu UI does not convert it.
+- A format the browser does not open, such as HEIC outside Safari, is said by name in the dialog. Najimu does not convert it.
   With `decode` your app does, in the browser too: see [Pictures the browser does not know](#pictures-the-browser-does-not-know).
   Without it, the person chooses another file
 - An SVG is drawn as a picture and comes out as pixels. Scripts in it do not run

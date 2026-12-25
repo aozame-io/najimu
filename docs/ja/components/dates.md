@@ -161,7 +161,7 @@ export default function Appointment() {
 
 ## 祝日 {#holidays}
 
-Najimu UI は祝日の一覧を持っていません。国ごとに違い、変わることもあるからです。分かっている祝日を `noteOf` で渡すと、その日に点が
+Najimu は祝日の一覧を持っていません。国ごとに違い、変わることもあるからです。分かっている祝日を `noteOf` で渡すと、その日に点が
 付きます。祝日の名前はカレンダーの下に出て、読み上げソフトでも読まれます。
 
 ```tsx file=src/Holidays.tsx live
@@ -280,4 +280,4 @@ export default function MovableSchedule() {
 
 <!-- props: Schedule ScheduleEvent -->
 
-<!-- translated from: aec57b1b0bde -->
+<!-- translated from: 180385c6caa9 -->

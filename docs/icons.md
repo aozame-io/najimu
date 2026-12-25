@@ -1,7 +1,7 @@
 # Icons
 
 `@najimu/icons` has the everyday icons for an app, one component each. Your app gets only the icons it imports,
-each around 0.1 KB, and there are no dependencies, styles or settings. It works without Najimu UI, too.
+each around 0.1 KB, and there are no dependencies, styles or settings. It works without Najimu, too.
 
 ```sh
 bun add @najimu/icons
@@ -110,7 +110,7 @@ two-tone and sharp:
 }
 ```
 
-With Najimu UI, the [theme](./theming.md#your-own-colors) has the same under `iconStyle` (`'line'`, `'solid'` or `'duotone'`),
+With Najimu, the [theme](./theming.md#your-own-colors) has the same under `iconStyle` (`'line'`, `'solid'` or `'duotone'`),
 `iconCorners` and `iconStroke`, and the icons inside its components follow too:
 `<UiProvider tokens={{ iconStyle: 'solid' }}>`.
 
@@ -136,7 +136,7 @@ With Najimu UI, the [theme](./theming.md#your-own-colors) has the same under `ic
 - **Thin lines** are hard to see. At 16px, a `strokeWidth` below 1 is thinner than a pixel. Use it only for large icons
 - **High contrast**: when the system replaces the colors, the icons take those of the text, whatever their `color` prop says
 
-## In Najimu UI
+## In Najimu
 
 The props with the name `icon` take the element. The component gives it its size, so leave `size` out.
 

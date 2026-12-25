@@ -1,6 +1,6 @@
 # Markdown
 
-`@najimu/markdown` 以 Najimu UI 的外观显示用 Markdown 写的文本。它是独立的包，所以不用 Markdown 的应用不会带上它。
+`@najimu/markdown` 以 Najimu 的外观显示用 Markdown 写的文本。它是独立的包，所以不用 Markdown 的应用不会带上它。
 
 > `@najimu/markdown` 还没有发布到 npm。包名注册后的第一个版本会包含它；在那之前，它在仓库的
 > `packages/markdown` 里。[Markdown 编辑器](./markdown-editor.md)和[富文本编辑器](./rich-text-editor.md)在同一个包里。
@@ -29,7 +29,7 @@ export default function Recipe() {
 }
 ```
 
-Preact 从 `@najimu/markdown/preact` 导入，hono/jsx 从 `@najimu/markdown/hono` 导入。颜色和尺寸是 Najimu UI 的令牌，
+Preact 从 `@najimu/markdown/preact` 导入，hono/jsx 从 `@najimu/markdown/hono` 导入。颜色和尺寸是 Najimu 的令牌，
 所以页面需要应用的 [`UiProvider`](./install.md)。
 
 - **任何人写的文本都安全。** 文本会变成元素，绝不会成为浏览器读取的 HTML；见
@@ -122,4 +122,4 @@ export default function Comment() {
 读取 Markdown 的是 [marked](https://github.com/markedjs/marked)；只使用它读取的部分，不使用写 HTML 的部分。
 它在包的内部，所以不需要另外安装任何东西。显示 Markdown 的应用，压缩后的脚本大约增加 22 KB。
 
-<!-- translated from: 6ed7dea23bd3 -->
+<!-- translated from: a4b9a9cda906 -->

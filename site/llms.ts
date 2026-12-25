@@ -22,7 +22,7 @@ export function llmsText(
     ].join('\n'),
   );
   return [
-    '# Najimu UI',
+    '# Najimu',
     '',
     `> ${summary}`,
     '',

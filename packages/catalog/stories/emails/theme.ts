@@ -1,6 +1,6 @@
 /**
  * The colors, sizes and fonts of the mails. A mail program reads no CSS variables, so these are the
- * tokens of Najimu UI as plain values, written into each `style`. The test beside the catalog
+ * tokens of Najimu as plain values, written into each `style`. The test beside the catalog
  * (tests/emails.test.ts) compares them with the tokens.
  */
 export type EmailColors = {

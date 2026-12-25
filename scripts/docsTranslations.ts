@@ -79,7 +79,7 @@ async function inspect(code: string, english: readonly string[]): Promise<Report
   return report;
 }
 
-/** Najimu UI の props の説明のうち、ガイドの表に出ていて、訳がまだ無いもの（英語のまま出る）。部品のソースのコメントなので、直すと訳も変わる */
+/** Najimu の props の説明のうち、ガイドの表に出ていて、訳がまだ無いもの（英語のまま出る）。部品のソースのコメントなので、直すと訳も変わる */
 async function untranslatedProps(pages: readonly string[]): Promise<string[]> {
   const known = describeUi();
   const texts = await Promise.all(pages.map((page) => Bun.file(join(DOCS, page)).text()));

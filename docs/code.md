@@ -2,7 +2,7 @@
 
 Beside `@najimu/ui`, the code on this page needs `@najimu/files` and `@najimu/markdown`; see [Packages](./install.md#packages).
 
-`@najimu/code` shows code in the look of Najimu UI, in the colors of its language and with line numbers. It also shows
+`@najimu/code` shows code in the look of Najimu, in the colors of its language and with line numbers. It also shows
 what changed between two texts. It is a package of its own, so an app without code carries none of it.
 
 ```sh
@@ -28,7 +28,7 @@ export default function Source() {
 ```
 
 For Preact import from `@najimu/code/preact`, for hono/jsx from `@najimu/code/hono`. The colors and sizes are the
-tokens of Najimu UI, so the page needs the [`UiProvider`](./install.md) of your app.
+tokens of Najimu, so the page needs the [`UiProvider`](./install.md) of your app.
 
 - **You load the languages you show.** The language comes from the end of `name`, or from `language`. It is fetched
   when a text in it first appears. Until then, and without a connection, the text shows in one color

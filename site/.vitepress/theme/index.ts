@@ -1,4 +1,4 @@
-/** VitePress の既定のテーマに、Najimu UI と同じ色と、訳が古いとき・正式版でないときの知らせを足す。 */
+/** VitePress の既定のテーマに、Najimu と同じ色と、訳が古いとき・正式版でないときの知らせを足す。 */
 import { useData, withBase, type Theme } from 'vitepress';
 import DefaultTheme from 'vitepress/theme-without-fonts';
 import { defineAsyncComponent, defineComponent, h, onMounted, watch } from 'vue';

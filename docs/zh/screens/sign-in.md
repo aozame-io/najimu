@@ -1,6 +1,6 @@
 # 登录（Sign in） {#sign-in}
 
-登录前后需要的页面，共 44 个，包含各种状态，可以复制到应用中再修改。它们只用 Najimu UI 的组件组成，没有写任何 CSS，
+登录前后需要的页面，共 44 个，包含各种状态，可以复制到应用中再修改。它们只用 Najimu 的组件组成，没有写任何 CSS，
 也不会真的登录：与服务器或登录服务通信的是你的应用，再把得到的回答传给页面。
 
 可以在[目录](https://aozame-io.github.io/najimu/catalog/?path=/docs/examples-sign-in-sign-in--docs)的“示例 / 登录”中查看。
@@ -228,10 +228,10 @@ export default function NewPassword() {
 
 ## 其他服务 {#other-services}
 
-其他服务的按钮是普通的 `Button`，图标和文字由应用传入。Najimu UI 不附带任何标志：
+其他服务的按钮是普通的 `Button`，图标和文字由应用传入。Najimu 不附带任何标志：
 这些服务的标志在颜色、大小和旁边的文字上各有规定。请从该服务获取图标，并遵守它的规定。
 
 通过公司自己的页面登录时，先询问公司邮箱。公司不允许其他方式时，不显示密码框；公司的页面没有让用户登录就把用户送回来时，
 说明该问谁，并为那个人保留该页面的回答。
 
-<!-- translated from: ac03eb3e8ca5 -->
+<!-- translated from: e312708102fd -->

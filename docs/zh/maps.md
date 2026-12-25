@@ -1,6 +1,6 @@
 # 地图
 
-`@najimu/maps` 以 Najimu UI 的外观绘制世界地图。国家可以按数值、按类别着色，也可以逐个指定颜色。地图可以显示整个世界、世界的一部分或单个国家，
+`@najimu/maps` 以 Najimu 的外观绘制世界地图。国家可以按数值、按类别着色，也可以逐个指定颜色。地图可以显示整个世界、世界的一部分或单个国家，
 任何一条经线都可以放在正中。它是一个独立的包，不用地图的应用不会带上它。
 
 > `@najimu/maps` 还没有发布到 npm。名称注册之后的第一个版本会包含它；在那之前，它在仓库的 `packages/maps` 中。
@@ -426,7 +426,7 @@ export function Regions({ rows }) {
 
 ## 样式 {#styles}
 
-打包工具构建应用时，样式随地图一起加入，和 Najimu UI 的组件一样。有两种情况需要加一行：
+打包工具构建应用时，样式随地图一起加入，和 Najimu 的组件一样。有两种情况需要加一行：
 
 - hono/jsx 在服务器上绘制、又没有 CSS 打包工具的页面，在 `UiProvider` 内放一次 `<MapStyles />`。它接受严格的 Content-Security-Policy 的 `nonce`。
 - 完全没有构建的页面，在 `@najimu/core/styles.css` 之后链接 `@najimu/maps/styles.css`。
@@ -438,4 +438,4 @@ export function Regions({ rows }) {
 城市、道路、河流以及街道地图上的其他内容；在地图上放自己的点和线；上面没有列出的国家的州和省的数据（请传入自己的数据）。
 要找路的地图，请使用地图服务。
 
-<!-- translated from: 683f65f26b63 -->
+<!-- translated from: 928c567e97c8 -->

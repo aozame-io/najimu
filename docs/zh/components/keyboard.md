@@ -64,7 +64,7 @@ export default function Furigana() {
 
 浊点等符号是单独的键，在假名之后按：先按 か，再按 ゛，得到 が。゜ 得到 ぱ，小 得到小写假名（っ、ゃ）。再按一次则去掉符号。
 
-`Keyboard` 按原样输入平假名，不转换成汉字：转换需要词典，而词典比 Najimu UI 的其余部分重得多。需要汉字的输入框，请让设备
+`Keyboard` 按原样输入平假名，不转换成汉字：转换需要词典，而词典比 Najimu 的其余部分重得多。需要汉字的输入框，请让设备
 自己的键盘弹出。
 
 ## PIN 码 {#a-pin}
@@ -181,4 +181,4 @@ export default function Moves() {
 - 带增减按钮的数字：[`NumberField`](./text-fields.md)
 - 在文字中显示的快捷键：[`Kbd`](./data.md)
 
-<!-- translated from: f4fe2914762e -->
+<!-- translated from: 600d3cc66e72 -->

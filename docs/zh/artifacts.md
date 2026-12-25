@@ -1,6 +1,6 @@
 # Claude 的 Artifact 与无需构建的页面
 
-Najimu UI 也可以在单个 HTML 文件中运行，不需要打包工具，也不需要安装任何东西。页面从 CDN 加载组件和 Preact。
+Najimu 也可以在单个 HTML 文件中运行，不需要打包工具，也不需要安装任何东西。页面从 CDN 加载组件和 Preact。
 Claude 作为 Artifact 编写的正是这种页面：一份报告、一个仪表盘或一个小工具，外观与你应用的其他部分一致。
 
 如果是你自己的应用，请[安装这个包](./install.md)。打包工具只会取用你用到的组件。
@@ -104,7 +104,7 @@ Claude 作为 Artifact 编写的正是这种页面：一份报告、一个仪表
 
 ### 字体 {#the-typeface}
 
-不做其他设置时，文字使用设备的字体。Najimu UI 的字体是 `@najimu/theme` 里的样式表，字体文件来自同一个 CDN。
+不做其他设置时，文字使用设备的字体。Najimu 的字体是 `@najimu/theme` 里的样式表，字体文件来自同一个 CDN。
 显示日文时，请从 Google Fonts 加入 Noto Sans JP：`--najimu-font` 中已经写有这个名称。
 
 ```html
@@ -132,8 +132,8 @@ Artifact 有三点特别之处：
 
 ### 在 Claude Docs 文档中 {#in-a-claude-doc}
 
-Claude Docs 文档有自己固定的外观：正文和图表不能使用 Najimu UI 的组件或颜色。文字写在文档里，会动的部分（可排序的表格、表单、
-仪表盘）用 Najimu UI 做成 Artifact，再显示在文档中。把 Artifact 的链接单独放在一个段落里，并加上 `live=1`：
+Claude Docs 文档有自己固定的外观：正文和图表不能使用 Najimu 的组件或颜色。文字写在文档里，会动的部分（可排序的表格、表单、
+仪表盘）用 Najimu 做成 Artifact，再显示在文档中。把 Artifact 的链接单独放在一个段落里，并加上 `live=1`：
 
 ```md
 [Orders this week](https://claude.ai/artifact/…?live=1)
@@ -143,10 +143,10 @@ Artifact 会在文档中链接的下方运行。Safari、iPhone、iPad 和导出
 
 ### 让 Claude 使用它 {#tell-claude-to-use-it}
 
-Claude 本身并不了解 Najimu UI。请把下面这段文字放进你的请求、项目指令或技能中：
+Claude 本身并不了解 Najimu。请把下面这段文字放进你的请求、项目指令或技能中：
 
 ```md
-Build this page with Najimu UI (@najimu/ui), in one HTML file without a build step.
+Build this page with Najimu (@najimu/ui), in one HTML file without a build step.
 
 - Start from the page in https://github.com/aozame-io/najimu/blob/main/docs/artifacts.md: the same
   stylesheet links (styles and typeface) and import map, with exact versions, and Preact's `h()`
@@ -167,4 +167,4 @@ Build this page with Najimu UI (@najimu/ui), in one HTML file without a build st
 - **离线。** 页面每次打开都需要 CDN
 - **类型。** 没有任何东西检查你写的 props。写错的 prop 会被忽略，不会报错
 
-<!-- translated from: 782c3c2ebac5 -->
+<!-- translated from: e5b93690cde4 -->

@@ -252,7 +252,7 @@ in `onRetry`.
 
 ### Formats the browser does not know
 
-Najimu UI brings no decoder: they are large, and some have licence or patent terms to read first. It has two places where an app
+Najimu brings no decoder: they are large, and some have licence or patent terms to read first. It has two places where an app
 puts its own, and both are asked only after the browser failed. So a browser that knows the format never loads the library.
 
 `decode` on `Image` gets the address of the file and gives back one the browser can show: an address, or a `Blob` with a PNG, a

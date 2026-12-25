@@ -2,7 +2,7 @@
 
 Beside `@najimu/ui`, the code on this page needs `@najimu/files`; see [Packages](./install.md#packages).
 
-`@najimu/office` shows Excel and Word files in the look of Najimu UI, to read what is in them. It is a package of its
+`@najimu/office` shows Excel and Word files in the look of Najimu, to read what is in them. It is a package of its
 own, so an app without such files carries none of it.
 
 ```sh

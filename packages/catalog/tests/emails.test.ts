@@ -60,7 +60,7 @@ describe.each([
     warningSoft: '--najimu-warning-soft',
   };
 
-  test('are the tokens of Najimu UI, as plain values', () => {
+  test('are the tokens of Najimu, as plain values', () => {
     const now = tokensOf(css, theme);
     const fromTokens = Object.fromEntries(
       Object.entries(NAMES).map(([key, name]) => [key, six(resolveToken(now, name))]),
@@ -87,7 +87,7 @@ describe.each([
   });
 });
 
-test('the sizes are the tokens of Najimu UI', () => {
+test('the sizes are the tokens of Najimu', () => {
   const now = tokensOf(css, 'light');
   const px = (name: string): number => Number.parseInt(resolveToken(now, name), 10);
   expect(SIZES).toMatchObject({

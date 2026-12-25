@@ -1,6 +1,6 @@
 # 道まで見られる地図
 
-`@najimu/street-map` は、道が見えるまで拡大できる地図を Najimu UI の見た目で表示します。ピンと吹き出し、近くにあるピンのまとめ、使っている人の現在地、場所を尋ねる欄があります。別のパッケージなので、地図を使わないアプリには入りません。国ごとに色を塗る世界地図には [`@najimu/maps`](./maps.md) を使います。
+`@najimu/street-map` は、道が見えるまで拡大できる地図を Najimu の見た目で表示します。ピンと吹き出し、近くにあるピンのまとめ、使っている人の現在地、場所を尋ねる欄があります。別のパッケージなので、地図を使わないアプリには入りません。国ごとに色を塗る世界地図には [`@najimu/maps`](./maps.md) を使います。
 
 ```sh
 bun add @najimu/street-map @najimu/ui maplibre-gl
@@ -123,7 +123,7 @@ addProtocol('pmtiles', new Protocol().tile);
 
 ### 国境と地名 {#borders-and-names-of-places}
 
-国境をどこに引くか、線を描くか、地名をどう書くかは、読み込む地図の作り手が決めています。複数の国が領有を主張している地域も含めて、提供元によって違います。Najimu UI は渡された地図をそのまま描き、どの立場も取りません。提供元を選ぶ前に、読む人にとって大事な地域を確かめてください。
+国境をどこに引くか、線を描くか、地名をどう書くかは、読み込む地図の作り手が決めています。複数の国が領有を主張している地域も含めて、提供元によって違います。Najimu は渡された地図をそのまま描き、どの立場も取りません。提供元を選ぶ前に、読む人にとって大事な地域を確かめてください。
 
 ## 提供元の表示 {#whom-the-map-is-from}
 
@@ -149,7 +149,7 @@ cp node_modules/maplibre-gl/dist/maplibre-gl-worker.mjs public/maplibre/
 
 ## ダークテーマ {#the-dark-theme}
 
-`darkMap` には、ダークテーマのときに使う地図を `map` と同じ形で渡します。Najimu UI のほかの部品と同じく、ページのテーマに従って切り替わります。渡さないと地図はそのままで、ピンとボタンだけが暗くなります。スタイルの提供元の多くには暗いスタイルがあります。画像のタイルにはほとんどありません。
+`darkMap` には、ダークテーマのときに使う地図を `map` と同じ形で渡します。Najimu のほかの部品と同じく、ページのテーマに従って切り替わります。渡さないと地図はそのままで、ピンとボタンだけが暗くなります。スタイルの提供元の多くには暗いスタイルがあります。画像のタイルにはほとんどありません。
 
 ## 最初に見える範囲 {#where-the-map-opens}
 
@@ -208,7 +208,7 @@ export default function Tables() {
 
 `location` を渡すと、使っている人の現在地に印が付きます。`accuracy`（メートル）を付けると誤差の幅が円で出て、場所の一覧にはそれぞれの場所までの距離が出ます。`location` が変わると、地図がそこへ移動します。
 
-地図がブラウザーに現在地を尋ねることはありません。ブラウザーは使っている人に許可を求めるので、その人がボタンを押したときに尋ねてください。ボタンは `actions` で地図の上に置けます。Najimu UI の [`LocationButton`](./components/location.md) は、現在地を尋ね、分からなかったときは理由を表示します。
+地図がブラウザーに現在地を尋ねることはありません。ブラウザーは使っている人に許可を求めるので、その人がボタンを押したときに尋ねてください。ボタンは `actions` で地図の上に置けます。Najimu の [`LocationButton`](./components/location.md) は、現在地を尋ね、分からなかったときは理由を表示します。
 
 ```tsx file=src/Near.tsx
 import { StreetMap, type MapLocation } from '@najimu/street-map/react';
@@ -342,4 +342,4 @@ export default function Find() {
 
 <!-- props: PlaceFieldProps -->
 
-<!-- translated from: ab9ea4b12874 -->
+<!-- translated from: 93e980149fde -->

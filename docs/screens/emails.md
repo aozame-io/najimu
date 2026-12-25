@@ -59,7 +59,7 @@ What to change in the copy:
 
 - **The words** are in `wordsEn.ts`, `wordsJa.ts` and `wordsZh.ts`, one text for each part of each mail. `{name}`
   marks where a value goes
-- **The colors and sizes** are in `theme.ts`. They are the tokens of Najimu UI as plain values; a test in the repository
+- **The colors and sizes** are in `theme.ts`. They are the tokens of Najimu as plain values; a test in the repository
   compares the two
 - **The list of mails** is in `mails.ts`. A mail is a list of blocks: `text`, `button`, `code`, `facts` (label and
   value), `note` (in a box; `tone: 'warning'` for what must not be skipped) and `link`. The HTML and the text are both
@@ -74,7 +74,7 @@ A mail program is not a browser. What the sample is built around:
 
 - **No CSS variables, and sometimes no `<style>` at all.** Gmail reads `<style>` only in `<head>`, and drops it for
   accounts of other providers in its phone app. So every color and size is written on its element, as a value. The
-  components of Najimu UI get theirs from variables and CSS Modules, and cannot be used as they are
+  components of Najimu get theirs from variables and CSS Modules, and cannot be used as they are
 - **Tables for the layout.** The Outlook for Windows that draws mails with Word knows no `max-width` and no
   `border-radius`. The card is a table as wide as the window, at most 560px; in that Outlook a second table of a fixed
   width stands around it

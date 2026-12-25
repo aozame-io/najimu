@@ -1,7 +1,7 @@
 # PDF ビューアー {#pdf-viewer}
 
-`@najimu/pdf` は PDF を Najimu UI の見た目で表示します。ページをスクロールし、めくり、拡大でき、文字を選んでコピーし、検索できます。ページの小さな絵の一覧と、ファイルを保存するボタンもあります。
-Najimu UI とは別のパッケージなので、PDF を使わないアプリには何も入りません。
+`@najimu/pdf` は PDF を Najimu の見た目で表示します。ページをスクロールし、めくり、拡大でき、文字を選んでコピーし、検索できます。ページの小さな絵の一覧と、ファイルを保存するボタンもあります。
+Najimu とは別のパッケージなので、PDF を使わないアプリには何も入りません。
 
 ```sh
 bun add @najimu/pdf @najimu/ui pdfjs-dist
@@ -210,4 +210,4 @@ Web のアドレスとメールのアドレス（`http`、`https`、`mailto`）�
 
 <!-- props: PdfViewerProps -->
 
-<!-- translated from: 8512e41295ba -->
+<!-- translated from: c9559ca8df6a -->

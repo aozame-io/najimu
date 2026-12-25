@@ -2,7 +2,7 @@
 layout: home
 title: 用于 React、Preact 和 hono/jsx 的组件
 hero:
-  name: Najimu UI
+  name: Najimu
   text: 用于 React、Preact 和 hono/jsx 的组件
   tagline: 80 多个面向日常 Web 应用的无障碍组件。不用导入 CSS，也不必配置打包工具。
   actions:
@@ -70,11 +70,11 @@ export default function Invite() {
 - **外观由你决定。** 可以给 `UiProvider` 传入自己的颜色、圆角和字体，有浅色和深色两套；单个组件也可以设置 `size` 和 `accent`。请看[主题](./theming.md)。你的 CSS 始终优先于组件的 CSS
 - **优先使用浏览器自身的功能。** 对话框、弹出框和折叠区都是浏览器自带的，其中一些在页面的 JavaScript 加载之前就能使用
 
-Najimu UI 源自为组件目录 [Soroe](https://aozame-io.github.io/soroe/) 的界面制作的组件。两者可以各自单独使用。
+Najimu 源自为组件目录 [Soroe](https://aozame-io.github.io/soroe/) 的界面制作的组件。两者可以各自单独使用。
 
 ## 什么时候更适合用别的 {#when-something-else-is-a-better-fit}
 
-- 你想要完全没有样式的组件，自己绘制一切。Najimu UI 有自己的外观
+- 你想要完全没有样式的组件，自己绘制一切。Najimu 有自己的外观
 - 你要支持 2025 年以前的浏览器。请看[浏览器](./install.md#browsers)
 - 你现在就需要稳定的 API。在 1.0 之前，名称和属性仍可能随版本变化
 
@@ -84,6 +84,6 @@ Najimu UI 源自为组件目录 [Soroe](https://aozame-io.github.io/soroe/) 的�
 2. 浏览[组件](./components/index.md)
 3. 制作一个[表单](./forms.md)
 
-在 [Najimu UI 目录](https://aozame-io.github.io/najimu/catalog/)中可以看到每个组件的每种状态。
+在 [Najimu 目录](https://aozame-io.github.io/najimu/catalog/)中可以看到每个组件的每种状态。
 
-<!-- translated from: a9cad9082b4a -->
+<!-- translated from: f0f968e7900f -->

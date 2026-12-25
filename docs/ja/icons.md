@@ -1,7 +1,7 @@
 # アイコン
 
 `@najimu/icons` には、アプリでよく使うアイコンが、1 つずつ部品として入っています。アプリに入るのは読み込んだものだけで、1 つ
-約 0.1 KB です。依存パッケージも、スタイルも、設定もありません。Najimu UI を使わないアプリでも使えます。
+約 0.1 KB です。依存パッケージも、スタイルも、設定もありません。Najimu を使わないアプリでも使えます。
 
 ```sh
 bun add @najimu/icons
@@ -109,7 +109,7 @@ export default function Styles() {
 }
 ```
 
-Najimu UI では、[テーマ](./theming.md#your-own-colors)の `iconStyle`（`'line'`・`'solid'`・`'duotone'`）と `iconCorners` と `iconStroke` で同じことができ、
+Najimu では、[テーマ](./theming.md#your-own-colors)の `iconStyle`（`'line'`・`'solid'`・`'duotone'`）と `iconCorners` と `iconStroke` で同じことができ、
 部品の中のアイコンも従います。`<UiProvider tokens={{ iconStyle: 'solid' }}>` と書きます。
 
 - **ソリッド**は選んでいるタブやお気に入りのような状態を見せるのにも使えます。`<StarIcon solid={isFavorite} />` と書くか、選ばれたタブに
@@ -133,7 +133,7 @@ Najimu UI では、[テーマ](./theming.md#your-own-colors)の `iconStyle`（`'
   アイコンにだけ使ってください
 - **ハイコントラスト**: システムが色を置き換えるときは、`color` に何を書いても文字の色になります
 
-## Najimu UI の部品で使う {#in-najimu-ui}
+## Najimu の部品で使う {#in-najimu}
 
 `icon` という名前の props に、要素を渡します。大きさは部品が決めるので、`size` は書かないでください。
 
@@ -190,4 +190,4 @@ export default function Links() {
 }
 ```
 
-<!-- translated from: 1c731da77d1a -->
+<!-- translated from: 3d36aa3ade81 -->

@@ -1,6 +1,6 @@
 # Maps
 
-`@najimu/maps` draws a map of the world in the look of Najimu UI. Countries are colored by a number, by a kind, or one
+`@najimu/maps` draws a map of the world in the look of Najimu. Countries are colored by a number, by a kind, or one
 by one. The map can show the whole world, a part of it or a single country, with any meridian in its middle. It is a
 package of its own, so an app without a map carries none of it.
 
@@ -461,7 +461,7 @@ Simplify a detailed file before you give it: the map draws every corner it gets.
 
 ## Styles
 
-The styles come with the map when a bundler builds your app, as for the components of Najimu UI. Two cases need one
+The styles come with the map when a bundler builds your app, as for the components of Najimu. Two cases need one
 line:
 
 - A page that hono/jsx draws on a server without a bundler for CSS puts `<MapStyles />` on the page once, inside

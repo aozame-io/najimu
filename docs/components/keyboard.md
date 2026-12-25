@@ -66,7 +66,7 @@ The marks are keys of their own, pressed after the letter: か, then ゛, gives 
 A second press takes the mark away again.
 
 `Keyboard` types hiragana as they are. It does not turn them into kanji: that needs a dictionary, which would be far heavier than
-the rest of Najimu UI. Where kanji are needed, let the device's own keyboard come up.
+the rest of Najimu. Where kanji are needed, let the device's own keyboard come up.
 
 ## A PIN
 

@@ -1,6 +1,6 @@
 # 图标
 
-`@najimu/icons` 提供应用中常用的图标，每个图标是一个组件。应用只包含所导入的图标，每个约 0.1 KB，没有依赖、样式或设置。不使用 Najimu UI 的应用也可以使用。
+`@najimu/icons` 提供应用中常用的图标，每个图标是一个组件。应用只包含所导入的图标，每个约 0.1 KB，没有依赖、样式或设置。不使用 Najimu 的应用也可以使用。
 
 ```sh
 bun add @najimu/icons
@@ -103,7 +103,7 @@ export default function Styles() {
 }
 ```
 
-使用 Najimu UI 时，[主题](./theming.md#your-own-colors)的 `iconStyle`（`'line'`、`'solid'` 或 `'duotone'`）、`iconCorners` 和 `iconStroke` 做的是同一件事，组件内部的图标也会跟随：`<UiProvider tokens={{ iconStyle: 'solid' }}>`。
+使用 Najimu 时，[主题](./theming.md#your-own-colors)的 `iconStyle`（`'line'`、`'solid'` 或 `'duotone'`）、`iconCorners` 和 `iconStroke` 做的是同一件事，组件内部的图标也会跟随：`<UiProvider tokens={{ iconStyle: 'solid' }}>`。
 
 - **实心**也可以用来表示状态，比如当前所在的标签页或收藏：写 `<StarIcon solid={isFavorite} />`，或者在选中的标签页上写 `--najimu-icon-solid: 1`。图标内部的细节会变成镂空，线条会加粗 0.3，这样像箭头这种只有线条的图标，和旁边填充的图标看起来一样重。在实心主题里想让某一个图标保持线条，写 `solid={false}`
 - **双色调**会给图标的闭合形状淡淡地填色，浓度从 0（不填）到 1（填满）。只有线条的图标保持不变
@@ -118,7 +118,7 @@ export default function Styles() {
 - **细线**不容易看清。在 16px 时，`strokeWidth` 小于 1 的线条比一个像素还细，请只用于大图标
 - **高对比度**：当系统替换颜色时，无论 `color` 是什么，图标都会使用文字的颜色
 
-## 在 Najimu UI 中使用 {#in-najimu-ui}
+## 在 Najimu 中使用 {#in-najimu}
 
 名为 `icon` 的属性接受元素。大小由组件决定，所以不要写 `size`。
 
@@ -175,4 +175,4 @@ export default function Links() {
 }
 ```
 
-<!-- translated from: 1c731da77d1a -->
+<!-- translated from: 3d36aa3ade81 -->

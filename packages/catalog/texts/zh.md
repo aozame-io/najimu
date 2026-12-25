@@ -2325,7 +2325,7 @@
 
 ## markdown-markdown
 
-以 Najimu UI 的外观显示用 Markdown 写的文本：CommonMark，加上 GitHub 的表格、任务列表、删除线和不加标记的链接。
+以 Najimu 的外观显示用 Markdown 写的文本：CommonMark，加上 GitHub 的表格、任务列表、删除线和不加标记的链接。
 
 - 任何人写的文本都安全。文本中的 HTML 按原样显示，绝不运行；链接和图片只通向网络、邮件地址、电话号码或网站自身
 - 服务器写出的 HTML 本身就是完整的。在 React 中它是服务器组件
@@ -2341,13 +2341,13 @@
 
 ## examples-sign-in-sign-in
 
-可以复制使用的页面示例。只用 Najimu UI 的组件组成，没有写任何 CSS，也不会真的登录。
+可以复制使用的页面示例。只用 Najimu 的组件组成，没有写任何 CSS，也不会真的登录。
 源代码在 `packages/catalog/stories/auth/`。
 
 - `autoComplete` 是 `username` 和 `current-password`，密码管理器可以填写这两项。也不阻止粘贴（WCAG 3.3.8）
 - 邮箱地址错误和密码错误显示同一句话。从这句话看不出谁有账号
 - 发送期间，输入框可以读但不能改，按钮会转动
-- 其他服务的图标由应用传入。Najimu UI 中一个也没有
+- 其他服务的图标由应用传入。Najimu 中一个也没有
 
 ## examples-sign-in-sign-in--other-ways
 

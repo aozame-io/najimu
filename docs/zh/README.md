@@ -1,8 +1,8 @@
-# Najimu UI 文档
+# Najimu 文档
 
 这些页面也可以在网站上阅读：<https://aozame-io.github.io/najimu/zh/>。另有[英文](../README.md)和[日文](../ja/README.md)版本。
 
-Najimu UI 是一套用于 React、Preact 和 hono/jsx 的组件，图标在 `@najimu/icons` 中。请先看[概览](./index.md)。
+Najimu 是一套用于 React、Preact 和 hono/jsx 的组件，图标在 `@najimu/icons` 中。请先看[概览](./index.md)。
 
 ## 快速开始
 
@@ -84,4 +84,4 @@ Najimu UI 是一套用于 React、Preact 和 hono/jsx 的组件，图标在 `@na
 - [计算器](./components/calculator.md)
 - [骰子](./components/dice.md)
 
-<!-- translated from: fd84385ef063 -->
+<!-- translated from: 6f13fc2fa7af -->

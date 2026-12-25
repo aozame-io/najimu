@@ -45,7 +45,7 @@ export default function ProfilePicture() {
 - 新文件是逐个像素画出来的，所以旧文件的其他内容都不在其中：没有照片携带的拍摄地点和时间，也没有相机的名称
 - 手机横着保存的照片会先转正
 - 大照片在显示之前会缩小（长边缩到 4,096 像素），这样手机不会耗尽内存。因此很少需要 `maxFileSize`
-- 浏览器打不开的格式（例如 Safari 以外的 HEIC），会在对话框中说出格式的名称。Najimu UI 不做转换。传入 `decode` 后，应用可以在浏览器中转换，参见[浏览器不认识的图片](#pictures-the-browser-does-not-know)。不传时，请用户选择另一个文件
+- 浏览器打不开的格式（例如 Safari 以外的 HEIC），会在对话框中说出格式的名称。Najimu 不做转换。传入 `decode` 后，应用可以在浏览器中转换，参见[浏览器不认识的图片](#pictures-the-browser-does-not-know)。不传时，请用户选择另一个文件
 - SVG 作为图片绘制，输出的是像素。其中的脚本不会运行
 
 在服务器上也要检查。到达服务器的可能是客户端发送的任何内容：测量大小，从字节读取格式，如果要给其他人看，就把文件重新写一遍。
@@ -141,4 +141,4 @@ export default function Photo({ save }: { save: (picture: Blob) => Promise<void>
 
 <!-- props: ImageCrop -->
 
-<!-- translated from: 6ff3f42db7e7 -->
+<!-- translated from: e432bff29e37 -->

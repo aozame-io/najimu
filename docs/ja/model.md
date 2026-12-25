@@ -2,8 +2,8 @@
 
 このページのコードには、`@najimu/ui` のほかに `@najimu/files` も要ります。[パッケージ](./install.md#packages)を見てください。
 
-`@najimu/model` は 3D モデルを Najimu UI の見た目で表示します。手でも、キーボードでも、ボタンでも、モデルを回し、動かし、近くから見られます。
-Najimu UI とは別のパッケージなので、3D を使わないアプリには何も入りません。
+`@najimu/model` は 3D モデルを Najimu の見た目で表示します。手でも、キーボードでも、ボタンでも、モデルを回し、動かし、近くから見られます。
+Najimu とは別のパッケージなので、3D を使わないアプリには何も入りません。
 
 ```sh
 bun add @najimu/model @najimu/ui three
@@ -235,4 +235,4 @@ export default function Files({ files, open, onOpen }: Props) {
 
 <!-- props: ModelViewerProps -->
 
-<!-- translated from: a65698c4beb0 -->
+<!-- translated from: 1aa1a0bc82b5 -->

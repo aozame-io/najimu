@@ -27,7 +27,7 @@ export default function Reaction() {
 
 ## 由设备绘制 {#what-the-device-draws}
 
-表情符号是文字，由设备绘制：Najimu UI 不附带图片，也不附带字体。2021 年的手机没有 2025 年表情符号的图形，会显示成空方框。因此选择器在打开时会在设备上逐年试一个表情符号，把设备画不出来的年份和旗帜去掉。无法判断时，则全部显示。
+表情符号是文字，由设备绘制：Najimu 不附带图片，也不附带字体。2021 年的手机没有 2025 年表情符号的图形，会显示成空方框。因此选择器在打开时会在设备上逐年试一个表情符号，把设备画不出来的年份和旗帜去掉。无法判断时，则全部显示。
 
 ## 加载的内容 {#what-is-loaded}
 
@@ -129,4 +129,4 @@ export function AddReaction({ onReact }: { onReact: (emoji: string) => void }) {
 
 尚未提供的有：这三种语言以外的名称、繁体中文名称（`zh-Hant` 的区域设置会得到简体名称），以及应用自己的表情符号。
 
-<!-- translated from: befd89c1f874 -->
+<!-- translated from: 8581dbc2525b -->

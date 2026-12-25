@@ -1,9 +1,9 @@
-# Najimu UI ドキュメント
+# Najimu ドキュメント
 
 このドキュメントは Web サイトでも読めます: <https://aozame-io.github.io/najimu/ja/>。
 [英語](../README.md)と[簡体字中国語](../zh/README.md)でも読めます。
 
-Najimu UI は React、Preact、hono/jsx で使う部品のセットです。アイコンは `@najimu/icons` にあります。
+Najimu は React、Preact、hono/jsx で使う部品のセットです。アイコンは `@najimu/icons` にあります。
 まずは[概要](./index.md)をどうぞ。
 
 ## はじめに
@@ -86,4 +86,4 @@ Najimu UI は React、Preact、hono/jsx で使う部品のセットです。ア�
 - [電卓](./components/calculator.md)
 - [ダイス](./components/dice.md)
 
-<!-- translated from: fd84385ef063 -->
+<!-- translated from: 6f13fc2fa7af -->

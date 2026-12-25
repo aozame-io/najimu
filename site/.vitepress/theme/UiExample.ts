@@ -1,4 +1,4 @@
-/** Najimu UI のガイドの、動く見本（`live` と書いたコードの上に site/ui/markdown.ts が置く）。高さと明暗をページに合わせる */
+/** Najimu のガイドの、動く見本（`live` と書いたコードの上に site/ui/markdown.ts が置く）。高さと明暗をページに合わせる */
 import { useData, withBase } from 'vitepress';
 import { defineComponent, h, onBeforeUnmount, onMounted, ref, watch } from 'vue';
 

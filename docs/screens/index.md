@@ -1,6 +1,6 @@
 # Screens to copy
 
-Whole screens built from the components of Najimu UI, to copy into an app and change. They are in the catalog under "Examples", and their code is in `packages/catalog/stories/`.
+Whole screens built from the components of Najimu, to copy into an app and change. They are in the catalog under "Examples", and their code is in `packages/catalog/stories/`.
 
 - [Sign in](./sign-in.md): signing in and up, two-step verification, company sign-in, password reset, choosing an account
 - [Settings](./settings.md): the settings of an account and its team, in nine pages

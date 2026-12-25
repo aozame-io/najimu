@@ -1,6 +1,6 @@
 /**
  * docs/icons.md の `<IconList />`。言葉で探せて、押すと import の 1 行をコピーする。
- * 絵と探し方は、Najimu UI のカタログの一覧（packages/catalog/stories/iconList.tsx）と同じものを使う。
+ * 絵と探し方は、Najimu のカタログの一覧（packages/catalog/stories/iconList.tsx）と同じものを使う。
  */
 import { useData } from 'vitepress';
 import { computed, defineComponent, h, ref } from 'vue';

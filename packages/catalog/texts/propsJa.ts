@@ -1,5 +1,5 @@
 // oxlint-disable max-lines -- 訳の表。分けても読みやすくならない
-/** Najimu UI の props の説明の日本語訳。キーは部品のソース（packages/）のコメントで、1 行に直したもの。無いものは英語のまま出る */
+/** Najimu の props の説明の日本語訳。キーは部品のソース（packages/）のコメントで、1 行に直したもの。無いものは英語のまま出る */
 export const PROPS_JA: Readonly<Record<string, string>> = {
   'What the color says. `neutral` says nothing: a count, a tag.':
     '色が伝えること。`neutral` は何も伝えません（件数やタグなど）。',
@@ -2487,4 +2487,6 @@ export const PROPS_JA: Readonly<Record<string, string>> = {
     'スタイルのアドレスか、スタイルそのもの。地図が同じあいだは、同じオブジェクトを渡し続けてください。',
   'Whom to name beside those the style names itself. If nobody is named, `© OpenStreetMap` is.':
     'スタイルが自分で挙げる提供元のほかに出す名前。どこにも名前が無ければ `© OpenStreetMap` が出ます。',
+  'Where a conversation by voice is. `listening`: the person may speak. `thinking`: the answer is being made. `speaking`: the answer is heard.':
+    '声での会話の今の状態。`listening` は話してよいとき、`thinking` は答えを作っているとき、`speaking` は答えを読み上げているとき。',
 };

@@ -6,7 +6,7 @@
  */
 export type Planned = {
   title: string;
-  /** The name in Najimu UI. None while it is not there yet. */
+  /** The name in Najimu. None while it is not there yet. */
   have?: string;
   aria?: string;
   mantine?: string;

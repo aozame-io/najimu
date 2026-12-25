@@ -1,6 +1,6 @@
 # Markdown
 
-`@najimu/markdown` は Markdown で書いた文章を Najimu UI の見た目で表示します。Najimu UI とは別のパッケージなので、Markdown を使わないアプリには何も入りません。
+`@najimu/markdown` は Markdown で書いた文章を Najimu の見た目で表示します。Najimu とは別のパッケージなので、Markdown を使わないアプリには何も入りません。
 
 ```sh
 bun add @najimu/markdown @najimu/ui
@@ -26,7 +26,7 @@ export default function Recipe() {
 }
 ```
 
-Preact では `@najimu/markdown/preact` から、hono/jsx では `@najimu/markdown/hono` から読み込みます。色と大きさは Najimu UI のトークンなので、
+Preact では `@najimu/markdown/preact` から、hono/jsx では `@najimu/markdown/hono` から読み込みます。色と大きさは Najimu のトークンなので、
 ページにはアプリの [`UiProvider`](./install.md) が要ります。
 
 - **誰が書いた文章でも安全。** 文章は要素になります。ブラウザーが HTML として読むことはありません。詳しくは
@@ -121,4 +121,4 @@ hono/jsx がサーバーで描き、CSS のバンドラーが無いページで�
 Markdown を読むのは [marked](https://github.com/markedjs/marked) です。使うのは読む部分だけで、HTML を書く部分は使いません。
 パッケージの中に入っているので、ほかに入れるものはありません。Markdown を表示するアプリのスクリプトは、圧縮した大きさで約 22 KB 増えます。
 
-<!-- translated from: 6ed7dea23bd3 -->
+<!-- translated from: a4b9a9cda906 -->

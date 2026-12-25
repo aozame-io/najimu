@@ -1,6 +1,6 @@
 # 主题
 
-Najimu UI 的每种颜色、尺寸和字体都是以 `--najimu-` 开头的 CSS 变量。修改变量，所有组件都会随之改变。
+Najimu 的每种颜色、尺寸和字体都是以 `--najimu-` 开头的 CSS 变量。修改变量，所有组件都会随之改变。
 
 ## 浅色和深色 {#light-and-dark}
 
@@ -162,7 +162,7 @@ export default function OwnLook() {
 - `--najimu-motion-fast`、`--najimu-motion-slow`、`--najimu-motion-loop`：动画时长。对于在系统中选择减少动态效果的用户，全部为 0
 - `--najimu-motion-wait`：显示“加载中”之前等待的时长，0.3 秒。对于选择减少动态效果的用户也保持不变
 
-在 [Najimu UI 目录](https://aozame-io.github.io/najimu/catalog/)的令牌页面可以看到所有变量和它们的值。`--najimu-base-*` 是这些名称背后的原始颜色，会在没有通知的情况下改变，请不要使用。
+在 [Najimu 目录](https://aozame-io.github.io/najimu/catalog/)的令牌页面可以看到所有变量和它们的值。`--najimu-base-*` 是这些名称背后的原始颜色，会在没有通知的情况下改变，请不要使用。
 
 在自己的 CSS 中使用同样的变量，你的部分在两套主题中都会与组件协调一致。
 
@@ -170,9 +170,9 @@ export default function OwnLook() {
 
 默认使用系统字体。
 
-### Najimu UI 的字体 {#the-typeface-of-najimu-ui}
+### Najimu 的字体 {#the-typeface-of-najimu}
 
-Najimu UI 带有自己的字体：Geist 和 Geist Mono，只含拉丁字母，两者合计 43 KB。
+Najimu 带有自己的字体：Geist 和 Geist Mono，只含拉丁字母，两者合计 43 KB。
 在应用的任意位置导入一次：
 
 ```ts nocheck
@@ -247,4 +247,4 @@ export default function OwnButtons() {
 
 不要针对组件自己的类名（`najimu-button-btn` 等）编写 CSS。它们属于内部细节，任何版本都可能改变。
 
-<!-- translated from: 2d636f28eafd -->
+<!-- translated from: 75896c4cfcdd -->

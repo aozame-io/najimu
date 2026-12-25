@@ -1,6 +1,6 @@
 # PDF viewer
 
-`@najimu/pdf` shows a PDF in the look of Najimu UI: pages to scroll, turn and zoom, text to select, copy and
+`@najimu/pdf` shows a PDF in the look of Najimu: pages to scroll, turn and zoom, text to select, copy and
 search, small pictures of the pages, and a button that saves the file. It is a package of its own, so an app without PDFs carries none of it.
 
 ```sh

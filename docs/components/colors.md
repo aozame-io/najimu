@@ -155,7 +155,7 @@ shows, so a color copied from a stylesheet can be pasted as it is. With `formats
 the format; that changes how the color is written, never the color. `formatColor` and `parseColor` do
 the same outside of a field.
 
-Najimu UI keeps colors as sRGB, which is what `#rrggbb` can say. An `oklch()` color outside of it is
+Najimu keeps colors as sRGB, which is what `#rrggbb` can say. An `oklch()` color outside of it is
 brought in by lowering its chroma; its lightness and hue stay.
 
 `ColorEyeDropper` is a button that takes a color from anywhere on the screen. It draws nothing in a

@@ -134,7 +134,7 @@ export function restore(all: ReadonlyMap<string, DashboardItem>, first: Dashboar
 
 ## 可以复制的完整页面 {#a-whole-page-to-copy}
 
-Najimu UI 的目录中，“Examples / Shop overview”是一个完成的页面：顶部是时间段，下面是八个小组件，还可以添加、撤销和恢复最初的排列。
+Najimu 的目录中，“Examples / Shop overview”是一个完成的页面：顶部是时间段，下面是八个小组件，还可以添加、撤销和恢复最初的排列。
 它的源代码在 `packages/catalog/stories/shop` 中。
 
-<!-- translated from: 666bb1b08c51 -->
+<!-- translated from: 9f13c7685f86 -->

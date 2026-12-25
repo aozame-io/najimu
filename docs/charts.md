@@ -1,6 +1,6 @@
 # Charts
 
-`@najimu/charts` draws numbers in the look of Najimu UI: a bar chart, side by side or stacked, a line chart, a
+`@najimu/charts` draws numbers in the look of Najimu: a bar chart, side by side or stacked, a line chart, a
 donut chart, a ranking, a scatter chart, a heatmap and a sparkline. It is a package of its own, so an app without charts carries none of
 it. To put charts on one page and let people arrange them, see [Dashboards](./components/dashboards.md).
 
@@ -425,7 +425,7 @@ Red and green do not mean bad and good here. They are two series like the others
 
 ## Styles
 
-The styles come with the charts when a bundler builds your app, as for the components of Najimu UI. Two cases need
+The styles come with the charts when a bundler builds your app, as for the components of Najimu. Two cases need
 one line:
 
 - A page that hono/jsx draws on a server without a bundler for CSS puts `<ChartStyles />` on the page once, inside

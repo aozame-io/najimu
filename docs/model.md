@@ -2,7 +2,7 @@
 
 Beside `@najimu/ui`, the code on this page needs `@najimu/files`; see [Packages](./install.md#packages).
 
-`@najimu/model` shows a 3D model in the look of Najimu UI: to turn, to move and to look at from near, with a hand, with the
+`@najimu/model` shows a 3D model in the look of Najimu: to turn, to move and to look at from near, with a hand, with the
 keyboard or with buttons. It is a package of its own, so an app without 3D carries none of it.
 
 ```sh

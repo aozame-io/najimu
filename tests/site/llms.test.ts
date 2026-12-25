@@ -11,7 +11,7 @@ const sections = sidebarFromReadme(
 test('目次の見出しごとに、Markdown のページへの絶対 URL を並べる', () => {
   expect(llmsText('https://example.com/najimu/alpha/', 'Components.', sections)).toBe(
     [
-      '# Najimu UI',
+      '# Najimu',
       '',
       '> Components.',
       '',

@@ -2,7 +2,7 @@
 layout: home
 title: React、Preact、hono/jsx の UI 部品
 hero:
-  name: Najimu UI
+  name: Najimu
   text: React、Preact、<wbr>hono/jsx の UI 部品
   tagline: web アプリでよく使う 80 個を超える部品が、はじめからアクセシブルです。CSS の読み込みも、バンドラーの設定も要りません。
   actions:
@@ -74,11 +74,11 @@ export default function Invite() {
   アプリの CSS は、いつも部品の CSS より優先されます
 - **ブラウザーの機能を使う。** ダイアログ、ポップオーバー、開閉にはブラウザーの機能を使っています。ページの JavaScript が読み込まれる前から動くものもあります
 
-Najimu UI は、コンポーネントカタログ [Soroe](https://aozame-io.github.io/soroe/) の画面のために作った部品から生まれました。どちらも、もう一方が無くても使えます。
+Najimu は、コンポーネントカタログ [Soroe](https://aozame-io.github.io/soroe/) の画面のために作った部品から生まれました。どちらも、もう一方が無くても使えます。
 
 ## ほかの選択肢のほうがよいとき {#when-something-else-is-a-better-fit}
 
-- 見た目を全部自分で作るために、スタイルの無い部品がほしい。Najimu UI には決まった見た目があります
+- 見た目を全部自分で作るために、スタイルの無い部品がほしい。Najimu には決まった見た目があります
 - 2025 年より前のブラウザーに対応する。[ブラウザー](./install.md#browsers)を見てください
 - 変わらない API が今すぐ要る。1.0 までは、名前や props がバージョンの間で変わることがあります
 
@@ -88,6 +88,6 @@ Najimu UI は、コンポーネントカタログ [Soroe](https://aozame-io.gith
 2. [部品の一覧](./components/index.md)を眺める
 3. [フォーム](./forms.md)を作る
 
-[Najimu UI のカタログ](https://aozame-io.github.io/najimu/catalog/)では、すべての部品をすべての状態で見られます。
+[Najimu のカタログ](https://aozame-io.github.io/najimu/catalog/)では、すべての部品をすべての状態で見られます。
 
-<!-- translated from: a9cad9082b4a -->
+<!-- translated from: f0f968e7900f -->

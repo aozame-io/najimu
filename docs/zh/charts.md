@@ -1,6 +1,6 @@
 # 图表
 
-`@najimu/charts` 用 Najimu UI 的外观绘制数字：柱状图（并排或堆叠）、折线图、环形图、排行、散点图、热力图和迷你图。它是一个独立的包，
+`@najimu/charts` 用 Najimu 的外观绘制数字：柱状图（并排或堆叠）、折线图、环形图、排行、散点图、热力图和迷你图。它是一个独立的包，
 不用图表的应用不会带上它的任何内容。要把图表放在一个页面上并让用户排列，请看[仪表盘](./components/dashboards.md)。
 
 ```sh
@@ -403,7 +403,7 @@ export default function Profit() {
 
 ## 样式 {#styles}
 
-用打包工具构建应用时，样式随图表一起带上，和 Najimu UI 的组件一样。有两种情况需要加一行：
+用打包工具构建应用时，样式随图表一起带上，和 Najimu 的组件一样。有两种情况需要加一行：
 
 - hono/jsx 在服务器上绘制、且没有处理 CSS 的打包工具的页面，在 `UiProvider` 内放一次 `<ChartStyles />`。它接受严格的
   Content-Security-Policy 所需的 `nonce`。
@@ -416,4 +416,4 @@ export default function Profit() {
 缩放，以及任何有两条数值轴的图表。这些请使用图表库，并把上面的图表颜色交给它。
 世界地图在 [`@najimu/maps`](./maps.md) 中。
 
-<!-- translated from: af4092ac770b -->
+<!-- translated from: 44feba1ae55a -->

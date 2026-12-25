@@ -138,7 +138,7 @@ export function restore(all: ReadonlyMap<string, DashboardItem>, first: Dashboar
 
 ## 写して使えるページ {#a-whole-page-to-copy}
 
-Najimu UI のカタログの「Examples / Shop overview」に、出来上がったページがあります。上に期間、その下に 8 つのウィジェットがあり、足す、元に戻す、最初に戻す操作もできます。
+Najimu のカタログの「Examples / Shop overview」に、出来上がったページがあります。上に期間、その下に 8 つのウィジェットがあり、足す、元に戻す、最初に戻す操作もできます。
 ソースは `packages/catalog/stories/shop` にあります。
 
-<!-- translated from: 666bb1b08c51 -->
+<!-- translated from: 9f13c7685f86 -->

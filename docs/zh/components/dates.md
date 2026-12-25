@@ -160,7 +160,7 @@ export default function Appointment() {
 
 ## 节假日 {#holidays}
 
-Najimu UI 不带节假日列表，因为各国不同，而且会变化。请用 `noteOf` 传入你知道的节假日。那一天会有一个圆点，名称显示在日历下方，
+Najimu 不带节假日列表，因为各国不同，而且会变化。请用 `noteOf` 传入你知道的节假日。那一天会有一个圆点，名称显示在日历下方，
 屏幕阅读器也会朗读：
 
 ```tsx file=src/Holidays.tsx live
@@ -279,4 +279,4 @@ export default function MovableSchedule() {
 
 <!-- props: Schedule ScheduleEvent -->
 
-<!-- translated from: aec57b1b0bde -->
+<!-- translated from: 180385c6caa9 -->

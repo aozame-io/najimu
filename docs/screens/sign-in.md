@@ -1,7 +1,7 @@
 # Sign in
 
 Screens for everything around signing in, to copy into an app and change: 44 of them, in every state. They are made
-of the components of Najimu UI only, without any CSS, and they do not sign anyone in: your app talks to its server or
+of the components of Najimu only, without any CSS, and they do not sign anyone in: your app talks to its server or
 to its sign-in service, and passes in what that answered.
 
 See them in the [catalog](https://aozame-io.github.io/najimu/catalog/?path=/docs/examples-sign-in-sign-in--docs), under
@@ -239,7 +239,7 @@ which can also refuse a password that is known from a leak.
 ## Other services
 
 The buttons of other services are plain `Button`s with a drawing and a text that the app passes in. No logo comes
-with Najimu UI: the marks of such services have rules of their own for their colors, their sizes and the words beside
+with Najimu: the marks of such services have rules of their own for their colors, their sizes and the words beside
 them. Take the drawing from the service, and follow its rules.
 
 For signing in through a company's own page, ask for the work address first. Where the company allows nothing else,

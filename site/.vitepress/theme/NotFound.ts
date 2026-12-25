@@ -1,4 +1,4 @@
-/** 無いページを開いたときの画面。絵は Najimu UI のエラー画面と同じもの（packages/ui/src/errorArt.ts）で、文は VitePress の notFound（site/locales.ts） */
+/** 無いページを開いたときの画面。絵は Najimu のエラー画面と同じもの（packages/ui/src/errorArt.ts）で、文は VitePress の notFound（site/locales.ts） */
 import { useData, withBase } from 'vitepress';
 import { defineComponent, h } from 'vue';
 

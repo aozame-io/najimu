@@ -1,4 +1,4 @@
-# Najimu UI のインストール
+# Najimu のインストール
 
 ```sh
 bun add @najimu/ui
@@ -241,4 +241,4 @@ React や Preact をサーバーだけで描き、ブラウザー向けのバン
 `Button` を 1 つ描いてみてください。ブラウザーの素のボタンに見えるなら、スタイルが入っていません。Hono なら `UiProvider` があるか、
 ほかのフレームワークなら、パッケージが読み込む CSS をバンドラーが扱えるかを見てください。ダークテーマでページが白いままなら、`body` の指定がありません。
 
-<!-- translated from: de5ac8e464d3 -->
+<!-- translated from: d477c7628e9a -->

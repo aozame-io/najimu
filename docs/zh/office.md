@@ -2,7 +2,7 @@
 
 除 `@najimu/ui` 外，本页的代码还需要 `@najimu/files`。请看[软件包](./install.md#packages)。
 
-`@najimu/office` 用 Najimu UI 的外观显示 Excel 和 Word 文件，让人阅读其中的内容。它是一个独立的包，不用这类文件的应用不会带上它的任何内容。
+`@najimu/office` 用 Najimu 的外观显示 Excel 和 Word 文件，让人阅读其中的内容。它是一个独立的包，不用这类文件的应用不会带上它的任何内容。
 
 ```sh
 bun add @najimu/office @najimu/ui
@@ -179,4 +179,4 @@ export default function Preview({ files, open, onOpen }: Props) {
 
 <!-- props: DocxViewerProps -->
 
-<!-- translated from: d0ea270e5183 -->
+<!-- translated from: 9b9c5968a187 -->

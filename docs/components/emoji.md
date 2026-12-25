@@ -31,7 +31,7 @@ The picker is as wide as its place, up to nine emoji in a row. Give it another h
 
 ## What the device draws
 
-The emoji are text, and the device draws them: Najimu UI ships no pictures and no font. A phone from
+The emoji are text, and the device draws them: Najimu ships no pictures and no font. A phone from
 2021 has no picture for an emoji of 2025 and would show an empty box. So the picker tries one emoji of
 each year on the device when it opens, and leaves out the years, and the flags, that the device does
 not draw. Where it cannot find that out, it shows everything.

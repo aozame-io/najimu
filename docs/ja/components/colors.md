@@ -153,7 +153,7 @@ export default function LabelColor() {
 受け付けるので、スタイルシートからコピーした色をそのまま貼れます。`formats` を渡すと、書き方を切り替える一覧が
 出ます。変わるのは書き方だけで、色は変わりません。欄の外で同じことをするのが `formatColor` と `parseColor` です。
 
-Najimu UI は色を sRGB で持ちます。`#rrggbb` で書ける範囲です。その外にある `oklch()` の色はクロマ（chroma）を下げて
+Najimu は色を sRGB で持ちます。`#rrggbb` で書ける範囲です。その外にある `oklch()` の色はクロマ（chroma）を下げて
 範囲に収めます。明るさと色相は変わりません。
 
 `ColorEyeDropper` は、画面のどこからでも色を取れるボタンです。それができないブラウザーでは何も描きません
@@ -307,4 +307,4 @@ export default function ThemeColor() {
 - 色の上に文字を置くなら、読めるかどうかを確かめてください。`ColorContrast` が示します。`ColorSwatches` は自分のチェックの印についてはそうしています
 - 色の付いた、名前のある数個から選ぶだけなら、`Choices` か `ListBox` のほうがよく伝わります
 
-<!-- translated from: fc80053b7490 -->
+<!-- translated from: 62387d440fbb -->

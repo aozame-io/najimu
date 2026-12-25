@@ -16,7 +16,7 @@ import { describeUi, type Described } from '../ui/props';
 
 const docs = resolve(import.meta.dirname, '../../docs');
 const channel = currentChannel(process.env);
-/** Najimu UI の props。型を読むのに 1 秒ほどかかるので、表のあるページを出すときまで待つ */
+/** Najimu の props。型を読むのに 1 秒ほどかかるので、表のあるページを出すときまで待つ */
 let described: ReadonlyMap<string, Described> | undefined;
 /** このビルドを置く URL */
 const home = SITE + channel.path;
@@ -81,7 +81,7 @@ function tokenize(text: string): string[] {
 }
 
 export default defineConfig<ThemeConfig>({
-  title: 'Najimu UI',
+  title: 'Najimu',
   description: ENGLISH.description,
   lang: ENGLISH.lang,
   locales: { root: { label: ENGLISH.label }, ...(await translated()) },
@@ -126,7 +126,7 @@ export default defineConfig<ThemeConfig>({
         'link',
         { rel: 'preload', href, as: 'font', type: 'font/woff2', crossorigin: '' },
       ]),
-      ['meta', { property: 'og:site_name', content: 'Najimu UI' }],
+      ['meta', { property: 'og:site_name', content: 'Najimu' }],
       ['meta', { name: 'twitter:card', content: 'summary' }],
       ['link', { rel: 'canonical', href: home + path }],
       ['meta', { property: 'og:title', content: pageData.title }],

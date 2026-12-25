@@ -1,6 +1,6 @@
 # アクセシビリティ
 
-Najimu UI の目標は、**WCAG 2.2 の AA** と、AAA のうちの 4 つです。文字のコントラスト 7:1（1.4.6。アクセントの色だけは 4.5:1）、
+Najimu の目標は、**WCAG 2.2 の AA** と、AAA のうちの 4 つです。文字のコントラスト 7:1（1.4.6。アクセントの色だけは 4.5:1）、
 例外なくキーボードで操作できること（2.1.3）、見やすいフォーカスの線（2.4.13）、動きを減らす設定にしている人には動きを見せないこと（2.3.3）です。
 
 部品だけで満たせるのは一部です。アクセシブルな部品で作ったページでも、使いにくいことはあります。
@@ -40,4 +40,4 @@ Najimu UI の目標は、**WCAG 2.2 の AA** と、AAA のうちの 4 つです�
 画面ごとにストーリーを書いて、Soroe で axe を実行します。[アクセシビリティテスト](https://aozame-io.github.io/soroe/writing-tests/accessibility-testing)を見てください。
 キー操作とフォーカスは、[play 関数](https://aozame-io.github.io/soroe/writing-stories/play-function)で確かめます。
 
-<!-- translated from: 53af8e650efd -->
+<!-- translated from: f66954a44ffc -->

@@ -1,4 +1,4 @@
-# Install Najimu UI
+# Install Najimu
 
 ```sh
 bun add @najimu/ui

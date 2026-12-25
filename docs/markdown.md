@@ -1,6 +1,6 @@
 # Markdown
 
-`@najimu/markdown` shows a text written in Markdown in the look of Najimu UI. It is a package of its own, so an app
+`@najimu/markdown` shows a text written in Markdown in the look of Najimu. It is a package of its own, so an app
 without Markdown carries none of it.
 
 ```sh
@@ -28,7 +28,7 @@ export default function Recipe() {
 ```
 
 For Preact import from `@najimu/markdown/preact`, for hono/jsx from `@najimu/markdown/hono`. The colors and sizes are
-the tokens of Najimu UI, so the page needs the [`UiProvider`](./install.md) of your app.
+the tokens of Najimu, so the page needs the [`UiProvider`](./install.md) of your app.
 
 - **Safe for a text from anybody.** The text becomes elements, never HTML that the browser reads; see
   [A text from anybody](#a-text-from-anybody)

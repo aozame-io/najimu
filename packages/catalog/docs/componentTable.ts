@@ -32,7 +32,7 @@ export function componentTable(group: string, language: Language = 'en'): Node {
   return h(
     'table',
     { class: s['table'] },
-    h('thead', null, cells('th', [COMPONENT[language], 'Najimu UI', 'React Aria', 'Mantine'])),
+    h('thead', null, cells('th', [COMPONENT[language], 'Najimu', 'React Aria', 'Mantine'])),
     h('tbody', null, rows),
   );
 }

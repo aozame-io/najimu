@@ -5,7 +5,7 @@ import { defineConfig } from '@soroe/soroe';
  * publishes this catalog as `catalog/`.
  */
 export default defineConfig({
-  title: 'Najimu UI',
+  title: 'Najimu',
   renderer: 'preact',
   stories: ['stories/**/*.stories.tsx'],
   // Not docs/ja/ and docs/zh/: the English pages show those

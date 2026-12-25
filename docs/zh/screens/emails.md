@@ -56,7 +56,7 @@ await send({ to: user.email, subject: mail.subject, html: mail.html, text: mail.
 复制之后需要修改的地方：
 
 - **文案**在 `wordsEn.ts`、`wordsJa.ts` 和 `wordsZh.ts` 中，每封邮件的每个部分对应一段文字。`{name}` 表示填入值的位置
-- **颜色和尺寸**在 `theme.ts` 中。它们是 Najimu UI 的设计令牌换算成的具体值；仓库中有测试比较两者
+- **颜色和尺寸**在 `theme.ts` 中。它们是 Najimu 的设计令牌换算成的具体值；仓库中有测试比较两者
 - **邮件列表**在 `mails.ts` 中。一封邮件是一组区块：`text`、`button`、`code`、`facts`（标签和值）、
   `note`（带边框的文字；不能被略过的内容用 `tone: 'warning'`）和 `link`。HTML 和纯文本都由这组区块生成，所以两者的内容始终相同
 
@@ -68,7 +68,7 @@ await send({ to: user.email, subject: mail.subject, html: mail.html, text: mail.
 邮件客户端不是浏览器。示例围绕以下几点搭建：
 
 - **没有 CSS 变量，有时连 `<style>` 都没有。** Gmail 只读取 `<head>` 中的 `<style>`，在手机应用中还会去掉其他服务商账号的邮件里的
-  `<style>`。因此每个颜色和尺寸都以具体值写在元素上。Najimu UI 的组件靠变量和 CSS Modules 取得颜色和尺寸，不能直接使用
+  `<style>`。因此每个颜色和尺寸都以具体值写在元素上。Najimu 的组件靠变量和 CSS Modules 取得颜色和尺寸，不能直接使用
 - **用表格布局。** 用 Word 渲染邮件的 Windows 版 Outlook 不支持 `max-width` 和 `border-radius`。卡片是一个与窗口等宽、
   最宽 560px 的表格；在那种 Outlook 中，外面还有一个固定宽度的表格
 - **能画圆角的地方才有圆角。** 卡片、按钮和各个框都有 `border-radius`。不支持的地方，它们是同样的框，只是角是方的，其他都不变
@@ -128,4 +128,4 @@ await send({ to: user.email, subject: mail.subject, html: mail.html, text: mail.
 也没有查看客户端为深色模式自行改变颜色时的效果。上文关于它们的说明来自它们的文档，以及公开的支持情况表。
 在发给别人之前，请先发给自己，并在你的用户阅读邮件的地方查看。中文尚未经过母语者审阅。
 
-<!-- translated from: 57724669f7d6 -->
+<!-- translated from: ac2fb78f01f0 -->

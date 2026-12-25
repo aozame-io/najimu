@@ -1,6 +1,6 @@
 # テーマ
 
-Najimu UI の色、大きさ、書体は、どれも `--najimu-` で始まる CSS 変数です。変数を変えると、すべての部品が変わります。
+Najimu の色、大きさ、書体は、どれも `--najimu-` で始まる CSS 変数です。変数を変えると、すべての部品が変わります。
 
 ## ライトとダーク {#light-and-dark}
 
@@ -173,7 +173,7 @@ export default function OwnLook() {
   すべて 0 になります
 - `--najimu-motion-wait`: 読み込み中の表示を出すまでに待つ長さ。0.3 秒。動きを減らす設定にしていても 0 になりません
 
-[Najimu UI のカタログ](https://aozame-io.github.io/najimu/catalog/)のトークンのページで、すべての変数と値を見られます。`--najimu-base-*` は、これらの
+[Najimu のカタログ](https://aozame-io.github.io/najimu/catalog/)のトークンのページで、すべての変数と値を見られます。`--najimu-base-*` は、これらの
 名前の元になっている色です。予告なく変わるので、使わないでください。
 
 自分の CSS でも同じ変数を使うと、どちらのテーマでも見た目が部品とそろいます。
@@ -182,9 +182,9 @@ export default function OwnLook() {
 
 何も指定しなければ、システムの書体を使います。
 
-### Najimu UI の書体 {#the-typeface-of-najimu-ui}
+### Najimu の書体 {#the-typeface-of-najimu}
 
-Najimu UI には専用の書体が付いています。Geist と Geist Mono からラテン文字だけを取り出したもので、2 つ合わせて 43 KB です。
+Najimu には専用の書体が付いています。Geist と Geist Mono からラテン文字だけを取り出したもので、2 つ合わせて 43 KB です。
 アプリのどこかで 1 回読み込みます。
 
 ```ts nocheck
@@ -263,4 +263,4 @@ export default function OwnButtons() {
 
 部品自身のクラス名（`najimu-button-btn` など）に CSS を書かないでください。内部の都合で付けた名前なので、どのバージョンでも変わることがあります。
 
-<!-- translated from: 2d636f28eafd -->
+<!-- translated from: 75896c4cfcdd -->

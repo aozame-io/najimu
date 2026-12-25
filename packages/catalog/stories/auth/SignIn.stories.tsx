@@ -9,7 +9,7 @@ import { TooManyTries as Paused } from './sessions';
 import { SignIn, type SignInProps } from './signIn';
 
 /**
- * Screens to copy: they are made of Najimu UI's components only, without any CSS, and do not sign
+ * Screens to copy: they are made of Najimu's components only, without any CSS, and do not sign
  * anyone in. The source is in `packages/catalog/stories/auth/`.
  *
  * - `autoComplete` is `username` and `current-password`, so a password manager fills them in, and
@@ -17,7 +17,7 @@ import { SignIn, type SignInProps } from './signIn';
  * - A wrong address and a wrong password get the same sentence. Nobody learns from it who has an
  *   account
  * - While it is sent the fields can be read but not changed, and the button turns
- * - The drawings of other services are the app's to pass in. None comes with Najimu UI
+ * - The drawings of other services are the app's to pass in. None comes with Najimu
  */
 const meta: Meta<SignInProps> = {
   title: 'Examples/Sign in/Sign in',

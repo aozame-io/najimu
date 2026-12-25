@@ -1,6 +1,6 @@
 # Theming
 
-Every color, size and font of Najimu UI is a CSS variable that begins with `--najimu-`. Change the variable, and
+Every color, size and font of Najimu is a CSS variable that begins with `--najimu-`. Change the variable, and
 all components follow.
 
 ## Light and dark
@@ -173,7 +173,7 @@ Sizes and type, the same in both themes:
   people who ask their system for less motion
 - `--najimu-motion-wait`: how long loading may take before anything says so, 0.3s. It stays for people who ask for less motion
 
-The [Najimu UI catalog](https://aozame-io.github.io/najimu/catalog/) shows all of them with their values, on
+The [Najimu catalog](https://aozame-io.github.io/najimu/catalog/) shows all of them with their values, on
 its page about tokens. `--najimu-base-*` are the raw colors behind these names. Do not use them: they change without notice.
 
 Use the same variables in your own CSS, and your parts fit in with the components in both themes.
@@ -182,9 +182,9 @@ Use the same variables in your own CSS, and your parts fit in with the component
 
 By default the font is the one of the system.
 
-### The typeface of Najimu UI
+### The typeface of Najimu
 
-Najimu UI has a typeface of its own: Geist and Geist Mono, with the Latin letters only, 43 KB for
+Najimu has a typeface of its own: Geist and Geist Mono, with the Latin letters only, 43 KB for
 both. Import it once, anywhere in your app:
 
 ```ts nocheck

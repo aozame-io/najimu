@@ -2,7 +2,7 @@
 
 除 `@najimu/ui` 外，本页的代码还需要 `@najimu/files`。请看[软件包](./install.md#packages)。
 
-`@najimu/model` 以 Najimu UI 的外观显示 3D 模型：可以用手、键盘或按钮旋转、移动模型，并从近处观看。它是独立的包，不使用 3D 的应用不会带上它。
+`@najimu/model` 以 Najimu 的外观显示 3D 模型：可以用手、键盘或按钮旋转、移动模型，并从近处观看。它是独立的包，不使用 3D 的应用不会带上它。
 
 > `@najimu/model` 还没有发布到 npm。登记名称后的第一个版本会包含它；在那之前，它位于仓库的 `packages/model`。
 
@@ -230,4 +230,4 @@ export default function Files({ files, open, onOpen }: Props) {
 
 <!-- props: ModelViewerProps -->
 
-<!-- translated from: a65698c4beb0 -->
+<!-- translated from: 1aa1a0bc82b5 -->

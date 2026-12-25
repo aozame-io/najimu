@@ -1,6 +1,6 @@
 # 无障碍
 
-Najimu UI 的目标是 **WCAG 2.2 AA 级**，以及 AAA 级中的四项：文字对比度 7:1（1.4.6，主色保持 4.5:1）、无例外的键盘操作（2.1.3）、清晰可见的焦点线（2.4.13），以及对选择减少动态效果的用户不显示动画（2.3.3）。
+Najimu 的目标是 **WCAG 2.2 AA 级**，以及 AAA 级中的四项：文字对比度 7:1（1.4.6，主色保持 4.5:1）、无例外的键盘操作（2.1.3）、清晰可见的焦点线（2.4.13），以及对选择减少动态效果的用户不显示动画（2.3.3）。
 
 组件只能完成其中一部分。由无障碍组件组成的页面仍然可能难以使用。
 
@@ -35,4 +35,4 @@ Najimu UI 的目标是 **WCAG 2.2 AA 级**，以及 AAA 级中的四项：文字
 
 为每个界面编写故事，让 Soroe 对它运行 axe。请看[无障碍测试](https://aozame-io.github.io/soroe/writing-tests/accessibility-testing)。按键和焦点请用 [play 函数](https://aozame-io.github.io/soroe/writing-stories/play-function)检查。
 
-<!-- translated from: 53af8e650efd -->
+<!-- translated from: f66954a44ffc -->

@@ -1,6 +1,6 @@
 # PDF 查看器 {#pdf-viewer}
 
-`@najimu/pdf` 用 Najimu UI 的外观显示 PDF：可以滚动、翻页和缩放页面，可以选择、复制和查找文字，有页面的小图，还可以加上保存文件的按钮。它是一个独立的包，不用 PDF 的应用不会带上它的任何内容。
+`@najimu/pdf` 用 Najimu 的外观显示 PDF：可以滚动、翻页和缩放页面，可以选择、复制和查找文字，有页面的小图，还可以加上保存文件的按钮。它是一个独立的包，不用 PDF 的应用不会带上它的任何内容。
 
 ```sh
 bun add @najimu/pdf @najimu/ui pdfjs-dist
@@ -201,4 +201,4 @@ Tab 依次经过工具栏中的按钮和输入框，工具栏是一个有名称�
 
 <!-- props: PdfViewerProps -->
 
-<!-- translated from: 8512e41295ba -->
+<!-- translated from: c9559ca8df6a -->

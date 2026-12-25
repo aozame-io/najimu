@@ -1,5 +1,5 @@
 /**
- * Najimu UI のガイド（docs/）の、ページの中で動く見本。`live` と書いたコードを、そのまま React で動かす
+ * Najimu のガイド（docs/）の、ページの中で動く見本。`live` と書いたコードを、そのまま React で動かす
  * （読む人が見るコードと、動いているものを同じにするため）。見本は `export default` した部品 1 つ。
  *
  * サイトの CSS と混ざらないように iframe で出す。1 枚の HTML（`?show=<ページ>-<名前>`）を全部の見本で使う。
@@ -18,7 +18,7 @@ const PAGE = `<!doctype html>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="robots" content="noindex" />
-    <title>Najimu UI example</title>
+    <title>Najimu example</title>
     <link rel="stylesheet" href="styles.css" />
     <style>
       body {

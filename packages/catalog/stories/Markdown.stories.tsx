@@ -7,7 +7,7 @@ import { inEnglish } from './language';
 import { COMMENT, GUIDE, TABLE } from './markdownTexts';
 
 /**
- * A text written in Markdown, in the look of Najimu UI: CommonMark, with the tables, task lists,
+ * A text written in Markdown, in the look of Najimu: CommonMark, with the tables, task lists,
  * strikethrough and bare links of GitHub.
  *
  * - It is safe for a text from anybody. HTML in the text is shown as it was written and never run,

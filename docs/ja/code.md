@@ -2,7 +2,7 @@
 
 このページのコードには、`@najimu/ui` のほかに `@najimu/files` と `@najimu/markdown` も要ります。[パッケージ](./install.md#packages)を見てください。
 
-`@najimu/code` は、コードを Najimu UI の見た目で表示します。言語ごとに色を分け、行番号を付けます。2 つの文章のどこが変わったかも表示できます。独立したパッケージなので、コードを出さないアプリには何も増えません。
+`@najimu/code` は、コードを Najimu の見た目で表示します。言語ごとに色を分け、行番号を付けます。2 つの文章のどこが変わったかも表示できます。独立したパッケージなので、コードを出さないアプリには何も増えません。
 
 ```sh
 bun add @najimu/code @najimu/ui
@@ -26,7 +26,7 @@ export default function Source() {
 }
 ```
 
-Preact では `@najimu/code/preact`、hono/jsx では `@najimu/code/hono` から読み込みます。色と大きさは Najimu UI のトークンなので、ページにはアプリの [`UiProvider`](./install.md) が要ります。
+Preact では `@najimu/code/preact`、hono/jsx では `@najimu/code/hono` から読み込みます。色と大きさは Najimu のトークンなので、ページにはアプリの [`UiProvider`](./install.md) が要ります。
 
 - **読み込むのは表示する言語だけです。** 言語は `name` の拡張子か `language` で決まり、その言語のコードが初めて出たときに取ってきます。届くまでと、つながらないときは 1 色で表示します
 - **長いファイルでも軽く動きます。** 1 行ずつ描くのは、表示している範囲に近づいた行だけです。ほかの行もブラウザーの検索で見つかります。20 万文字を超えるコードには色を付けません。読むあいだページが止まるためです
@@ -210,4 +210,4 @@ CSS をまとめるバンドラーを使わずに、hono/jsx がサーバーで�
 
 言語を読むのは [highlight.js](https://highlightjs.org)（BSD-3-Clause）、文章を比べるのは [jsdiff](https://github.com/kpdecker/jsdiff)（BSD-3-Clause）です。どちらもパッケージの中に入っているので、ほかに入れるものはありません。
 
-<!-- translated from: 995a3800629a -->
+<!-- translated from: b46b98af7be5 -->

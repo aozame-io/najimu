@@ -1,6 +1,6 @@
 # Claude artifacts and pages without a build step
 
-Najimu UI also runs in a single HTML file, with no bundler and nothing to install. The page loads the components and Preact
+Najimu also runs in a single HTML file, with no bundler and nothing to install. The page loads the components and Preact
 from a CDN. That is the kind of page Claude writes as an artifact: a report, a dashboard or a small tool that looks like the
 rest of your app.
 
@@ -107,7 +107,7 @@ to the import map, and link the stylesheet of the package below that of `@najimu
 
 ### The typeface
 
-Without more, the text is in the font of the device. The typeface of Najimu UI is a stylesheet of `@najimu/theme`, and the
+Without more, the text is in the font of the device. The typeface of Najimu is a stylesheet of `@najimu/theme`, and the
 fonts come from the same CDN. For Japanese text, add Noto Sans JP from Google Fonts: `--najimu-font` already names it.
 
 ```html
@@ -135,8 +135,8 @@ Claude can publish a page like the one above as an artifact. An artifact may loa
 
 ### In a Claude Doc
 
-A Claude Doc keeps its own look: its text and charts cannot take the components or the colors of Najimu UI. Write the text in the
-Doc, build the part that moves (a table to sort, a form, a dashboard) as an artifact with Najimu UI, and show it in the Doc. The
+A Claude Doc keeps its own look: its text and charts cannot take the components or the colors of Najimu. Write the text in the
+Doc, build the part that moves (a table to sort, a form, a dashboard) as an artifact with Najimu, and show it in the Doc. The
 link of the artifact goes alone in a paragraph, with `live=1`:
 
 ```md
@@ -148,10 +148,10 @@ reads the Doc needs access to the artifact, too.
 
 ### Tell Claude to use it
 
-Claude does not know Najimu UI by itself. Put this into your request, your project instructions or a skill:
+Claude does not know Najimu by itself. Put this into your request, your project instructions or a skill:
 
 ```md
-Build this page with Najimu UI (@najimu/ui), in one HTML file without a build step.
+Build this page with Najimu (@najimu/ui), in one HTML file without a build step.
 
 - Start from the page in https://github.com/aozame-io/najimu/blob/main/docs/artifacts.md: the same
   stylesheet links (styles and typeface) and import map, with exact versions, and Preact's `h()`

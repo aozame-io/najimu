@@ -1,5 +1,5 @@
 /**
- * Najimu UI のガイド（docs/）の Markdown に足す読み替え。GitHub ではどちらも見えないか、ただのコードになる。
+ * Najimu のガイド（docs/）の Markdown に足す読み替え。GitHub ではどちらも見えないか、ただのコードになる。
  * - ```` ```tsx file=src/Save.tsx live ```` … コードの上に、動く見本を出す。`live=320` は高さの下限（開く一覧が隠れないように）
  * - `<!-- props: Button IconButton -->` … props の表を出す
  */
@@ -90,7 +90,7 @@ export function withUi<T extends Token>(
     if (token.type !== 'html_block' || names === undefined) return [token];
     return names.split(' ').map((name) => {
       const found = described().get(name);
-      if (found === undefined) throw new Error(`docs/${page}: ${name} は Najimu UI に無い`);
+      if (found === undefined) throw new Error(`docs/${page}: ${name} は Najimu に無い`);
       return makeHtml(propsTable(found, locale));
     });
   });

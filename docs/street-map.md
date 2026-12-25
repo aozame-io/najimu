@@ -1,6 +1,6 @@
 # Street map
 
-`@najimu/street-map` shows a map to move and to zoom into, down to the streets, in the look of Najimu UI: pins with
+`@najimu/street-map` shows a map to move and to zoom into, down to the streets, in the look of Najimu: pins with
 bubbles, pins that become one where they lie close together, where the person is, and a field that asks for a
 place. It is a package of its own, so an app without such a map carries none of it. For a map of the world whose
 countries have colors, take [`@najimu/maps`](./maps.md).
@@ -142,7 +142,7 @@ In the style, the address of the source is then `pmtiles://https://example.com/j
 ### Borders and names of places
 
 Where a border runs, whether it is drawn, and what a place is called there are decided by whoever makes the map
-you load. They differ from source to source, also for areas that several countries claim. Najimu UI draws what it is
+you load. They differ from source to source, also for areas that several countries claim. Najimu draws what it is
 given and takes no side. Look at the areas that matter to your readers before you choose a source.
 
 ## Whom the map is from
@@ -175,7 +175,7 @@ A map that a style tilts or draws as a globe is laid flat, so that the pins stan
 
 ## The dark theme
 
-`darkMap` is another `map` for the dark theme. It follows the theme of the page, as all of Najimu UI does. Without
+`darkMap` is another `map` for the dark theme. It follows the theme of the page, as all of Najimu does. Without
 it, the map stays as it is and only the pins and buttons turn dark. Many sources of styles have a dark one;
 tiles that are pictures rarely do.
 
@@ -246,7 +246,7 @@ and the list of places says how far each one is. When `location` changes, the ma
 
 The map never asks the browser where the person is. Ask when the person presses a button, since the browser then
 asks them for leave. `actions` puts such a button on the map. [`LocationButton`](./components/location.md) of
-Najimu UI asks, and says why when there is no answer:
+Najimu asks, and says why when there is no answer:
 
 ```tsx file=src/Near.tsx
 import { StreetMap, type MapLocation } from '@najimu/street-map/react';

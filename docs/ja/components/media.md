@@ -251,7 +251,7 @@ export default function Lesson() {
 
 ### ブラウザーが対応していない形式 {#formats-the-browser-does-not-know}
 
-Najimu UI に変換のライブラリーは入っていません。大きいうえに、先に読んでおくライセンスや特許の条件があるものもあるからです。代わりに、
+Najimu に変換のライブラリーは入っていません。大きいうえに、先に読んでおくライセンスや特許の条件があるものもあるからです。代わりに、
 アプリが自分のライブラリーを差し込める所が 2 つあります。どちらも、ブラウザーが失敗したあとにだけ呼ばれます。その形式に対応している
 ブラウザーは、ライブラリーを読み込みません。
 
@@ -393,4 +393,4 @@ export default function App() {
 - 使う人が切り抜いたり回したりする画像、プロフィール画像: [切り抜きとプロフィール画像](./cropping.md)
 - 形を保ちたい動画、地図、フレーム: [`AspectRatio`](./layout.md#a-box-that-keeps-its-shape)
 
-<!-- translated from: 108d72a1e383 -->
+<!-- translated from: c1ca4528bf6c -->

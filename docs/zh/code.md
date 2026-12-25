@@ -2,7 +2,7 @@
 
 除 `@najimu/ui` 外，本页的代码还需要 `@najimu/files`、`@najimu/markdown`。请看[软件包](./install.md#packages)。
 
-`@najimu/code` 以 Najimu UI 的外观显示代码，按语言上色并带有行号。它还能显示两段文本之间的更改。它是独立的包，不显示代码的应用不会因此变大。
+`@najimu/code` 以 Najimu 的外观显示代码，按语言上色并带有行号。它还能显示两段文本之间的更改。它是独立的包，不显示代码的应用不会因此变大。
 
 > `@najimu/code` 还没有发布到 npm。注册名称之后的第一个版本会包含它；在那之前，它在仓库的 `packages/code` 中。
 
@@ -28,7 +28,7 @@ export default function Source() {
 }
 ```
 
-Preact 从 `@najimu/code/preact` 导入，hono/jsx 从 `@najimu/code/hono` 导入。颜色和尺寸都是 Najimu UI 的令牌，因此页面需要应用的 [`UiProvider`](./install.md)。
+Preact 从 `@najimu/code/preact` 导入，hono/jsx 从 `@najimu/code/hono` 导入。颜色和尺寸都是 Najimu 的令牌，因此页面需要应用的 [`UiProvider`](./install.md)。
 
 - **只加载要显示的语言。** 语言由 `name` 的扩展名或 `language` 决定，在该语言的文本第一次出现时获取。获取完成之前以及没有网络时，文本以单色显示
 - **长文件依然轻快。** 只有接近可见区域的行才会逐行绘制，其余的行仍能用浏览器的查找功能找到。超过 200,000 个字符的文本不上色，因为读取它会让页面停顿
@@ -212,4 +212,4 @@ Shell、C、C++、C#、CSS、Dart、Dockerfile、Elixir、Go、GraphQL、Haskell
 
 [highlight.js](https://highlightjs.org)（BSD-3-Clause）读取各种语言，[jsdiff](https://github.com/kpdecker/jsdiff)（BSD-3-Clause）比较文本。两者都在包内，无需再安装其他东西。
 
-<!-- translated from: 995a3800629a -->
+<!-- translated from: b46b98af7be5 -->

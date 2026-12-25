@@ -1,6 +1,6 @@
 # Claude のアーティファクトとビルドしないページ
 
-Najimu UI は 1 枚の HTML ファイルでも動きます。バンドラーも、インストールも要りません。ページは部品と Preact を CDN から
+Najimu は 1 枚の HTML ファイルでも動きます。バンドラーも、インストールも要りません。ページは部品と Preact を CDN から
 読み込みます。Claude がアーティファクトとして書くのは、こういうページです。レポートやダッシュボード、小さなツールを、
 アプリのほかの画面と同じ見た目にできます。
 
@@ -107,7 +107,7 @@ Najimu UI は 1 枚の HTML ファイルでも動きます。バンドラーも�
 
 ### 書体 {#the-typeface}
 
-何も足さなければ、文字は端末の書体で出ます。Najimu UI の書体は `@najimu/theme` のスタイルシートで読み込めます。
+何も足さなければ、文字は端末の書体で出ます。Najimu の書体は `@najimu/theme` のスタイルシートで読み込めます。
 フォントのファイルも同じ CDN から届きます。日本語の文字には Google Fonts の Noto Sans JP を足してください。`--najimu-font` には
 この名前が初めから入っています。
 
@@ -136,8 +136,8 @@ Google Fonts からフォントを読み込めるので、ページはそのま�
 
 ### Claude Docs の文書の中で {#in-a-claude-doc}
 
-Claude Docs の文書の見た目は決まっていて、本文とグラフに Najimu UI の部品や色は使えません。文章は文書に書き、動く部分（並べ替える表、フォーム、
-ダッシュボード）は Najimu UI でアーティファクトにして、文書の中に出します。アーティファクトのリンクだけを 1 つの段落に置き、`live=1` を付けます。
+Claude Docs の文書の見た目は決まっていて、本文とグラフに Najimu の部品や色は使えません。文章は文書に書き、動く部分（並べ替える表、フォーム、
+ダッシュボード）は Najimu でアーティファクトにして、文書の中に出します。アーティファクトのリンクだけを 1 つの段落に置き、`live=1` を付けます。
 
 ```md
 [Orders this week](https://claude.ai/artifact/…?live=1)
@@ -148,10 +148,10 @@ Claude Docs の文書の見た目は決まっていて、本文とグラフに N
 
 ### Claude に使わせる {#tell-claude-to-use-it}
 
-Claude は何も言われなければ Najimu UI を知りません。次の文を依頼か、プロジェクトの指示か、スキルに入れてください。
+Claude は何も言われなければ Najimu を知りません。次の文を依頼か、プロジェクトの指示か、スキルに入れてください。
 
 ```md
-Build this page with Najimu UI (@najimu/ui), in one HTML file without a build step.
+Build this page with Najimu (@najimu/ui), in one HTML file without a build step.
 
 - Start from the page in https://github.com/aozame-io/najimu/blob/main/docs/artifacts.md: the same
   stylesheet links (styles and typeface) and import map, with exact versions, and Preact's `h()`
@@ -172,4 +172,4 @@ Build this page with Najimu UI (@najimu/ui), in one HTML file without a build st
 - **オフライン。** ページは開くたびに CDN を必要とします
 - **型。** 書いた props は何にも検査されません。間違った prop はエラーにならずに無視されます
 
-<!-- translated from: 782c3c2ebac5 -->
+<!-- translated from: e5b93690cde4 -->

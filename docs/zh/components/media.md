@@ -248,7 +248,7 @@ export default function Lesson() {
 
 ### 浏览器不认识的格式 {#formats-the-browser-does-not-know}
 
-Najimu UI 不带解码器：它们体积大，有些还有需要先阅读的许可或专利条款。它有两处可以让应用放入自己的解码器，而且都只在浏览器失败之后
+Najimu 不带解码器：它们体积大，有些还有需要先阅读的许可或专利条款。它有两处可以让应用放入自己的解码器，而且都只在浏览器失败之后
 才会调用。所以认识该格式的浏览器不会加载这个库。
 
 `Image` 的 `decode` 拿到文件的地址，返回浏览器能显示的东西：一个地址，或者 PNG、JPEG、WebP 的 `Blob`。在此期间，盒子保持加载中的
@@ -381,4 +381,4 @@ export default function App() {
 - 由用户裁剪或旋转的图片、头像：[裁剪和头像](./cropping.md)
 - 需要保持形状的视频、地图或框架：[`AspectRatio`](./layout.md#a-box-that-keeps-its-shape)
 
-<!-- translated from: 108d72a1e383 -->
+<!-- translated from: c1ca4528bf6c -->

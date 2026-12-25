@@ -1,6 +1,6 @@
 # 街道地图
 
-`@najimu/street-map` 用 Najimu UI 的外观显示可以一直放大到街道的地图：带气泡的图钉、靠得很近时合并的图钉、使用者的当前位置，以及询问地点的字段。它是一个独立的包，不用这种地图的应用不会包含它。要给各国着色的世界地图，请用 [`@najimu/maps`](./maps.md)。
+`@najimu/street-map` 用 Najimu 的外观显示可以一直放大到街道的地图：带气泡的图钉、靠得很近时合并的图钉、使用者的当前位置，以及询问地点的字段。它是一个独立的包，不用这种地图的应用不会包含它。要给各国着色的世界地图，请用 [`@najimu/maps`](./maps.md)。
 
 ```sh
 bun add @najimu/street-map @najimu/ui maplibre-gl
@@ -123,7 +123,7 @@ addProtocol('pmtiles', new Protocol().tile);
 
 ### 边界和地名 {#borders-and-names-of-places}
 
-边界画在哪里、是否画出、地名怎么写，都由你加载的地图的制作者决定。不同来源的做法不同，几个国家都主张的地区也是如此。Najimu UI 原样绘制得到的内容，不持任何立场。选择来源之前，请先查看对你的读者重要的地区。
+边界画在哪里、是否画出、地名怎么写，都由你加载的地图的制作者决定。不同来源的做法不同，几个国家都主张的地区也是如此。Najimu 原样绘制得到的内容，不持任何立场。选择来源之前，请先查看对你的读者重要的地区。
 
 ## 地图来源的显示 {#whom-the-map-is-from}
 
@@ -149,7 +149,7 @@ cp node_modules/maplibre-gl/dist/maplibre-gl-worker.mjs public/maplibre/
 
 ## 深色主题 {#the-dark-theme}
 
-`darkMap` 是深色主题使用的另一个 `map`。它和 Najimu UI 的其他部分一样，跟随页面的主题。省略时地图保持不变，只有图钉和按钮变暗。许多样式来源都有深色样式，图片瓦片则很少有。
+`darkMap` 是深色主题使用的另一个 `map`。它和 Najimu 的其他部分一样，跟随页面的主题。省略时地图保持不变，只有图钉和按钮变暗。许多样式来源都有深色样式，图片瓦片则很少有。
 
 ## 地图打开时的位置 {#where-the-map-opens}
 
@@ -208,7 +208,7 @@ export default function Tables() {
 
 `location` 标出使用者所在的地点。带有 `accuracy`（米）时，圆圈表示误差范围，地点列表会写出到每个地点的距离。`location` 改变时，地图会移动过去。
 
-地图不会向浏览器询问使用者的位置。浏览器会请求使用者许可，所以请在使用者按下按钮时再询问。`actions` 可以把这样的按钮放在地图上。Najimu UI 的 [`LocationButton`](./components/location.md) 会询问位置，得不到时会说明原因：
+地图不会向浏览器询问使用者的位置。浏览器会请求使用者许可，所以请在使用者按下按钮时再询问。`actions` 可以把这样的按钮放在地图上。Najimu 的 [`LocationButton`](./components/location.md) 会询问位置，得不到时会说明原因：
 
 ```tsx file=src/Near.tsx
 import { StreetMap, type MapLocation } from '@najimu/street-map/react';
@@ -342,4 +342,4 @@ export default function Find() {
 
 <!-- props: PlaceFieldProps -->
 
-<!-- translated from: ab9ea4b12874 -->
+<!-- translated from: 93e980149fde -->

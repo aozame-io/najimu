@@ -161,7 +161,7 @@ A calendar is as wide as its days. On a phone, `fill` makes it as wide as the pl
 
 ## Holidays
 
-There is no list of holidays in Najimu UI, because they differ by country and change. Give the ones you know with `noteOf`.
+There is no list of holidays in Najimu, because they differ by country and change. Give the ones you know with `noteOf`.
 The day gets a dot, and its note is shown below the calendar and read by screen readers:
 
 ```tsx file=src/Holidays.tsx live

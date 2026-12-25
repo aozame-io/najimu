@@ -1,5 +1,5 @@
 // oxlint-disable max-lines -- 訳の表。分けても読みやすくならない
-/** Najimu UI の props の説明の簡体字中国語訳。キーは部品のソース（packages/）のコメントで、1 行に直したもの。無いものは英語のまま出る */
+/** Najimu の props の説明の簡体字中国語訳。キーは部品のソース（packages/）のコメントで、1 行に直したもの。無いものは英語のまま出る */
 export const PROPS_ZH: Readonly<Record<string, string>> = {
   'What the color says. `neutral` says nothing: a count, a tag.':
     '颜色表达的意思。`neutral` 不表达任何意思，例如数量、标签。',
@@ -2394,4 +2394,6 @@ export const PROPS_ZH: Readonly<Record<string, string>> = {
     '样式的地址，或样式本身。地图不变时，请一直传入同一个对象。',
   'Whom to name beside those the style names itself. If nobody is named, `© OpenStreetMap` is.':
     '除样式自己标注的提供方之外，还要标注的名称。如果没有标注任何提供方，则显示 `© OpenStreetMap`。',
+  'Where a conversation by voice is. `listening`: the person may speak. `thinking`: the answer is being made. `speaking`: the answer is heard.':
+    '语音对话当前的状态。`listening`：可以说话；`thinking`：正在生成回答；`speaking`：正在播放回答。',
 };

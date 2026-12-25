@@ -21,7 +21,7 @@ export type Mistakes = Readonly<Record<string, string | undefined>>;
 
 /**
  * Another service that signs the user in. The drawing is the app's own to give: the logos of such
- * services have rules of their own, and none comes with Najimu UI.
+ * services have rules of their own, and none comes with Najimu.
  */
 export type Provider = {
   id: string;

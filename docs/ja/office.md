@@ -2,7 +2,7 @@
 
 このページのコードには、`@najimu/ui` のほかに `@najimu/files` も要ります。[パッケージ](./install.md#packages)を見てください。
 
-`@najimu/office` は Excel と Word のファイルの中身を、Najimu UI の見た目で読めるように表示します。Najimu UI とは別のパッケージなので、こうしたファイルを使わないアプリには何も入りません。
+`@najimu/office` は Excel と Word のファイルの中身を、Najimu の見た目で読めるように表示します。Najimu とは別のパッケージなので、こうしたファイルを使わないアプリには何も入りません。
 
 ```sh
 bun add @najimu/office @najimu/ui
@@ -182,4 +182,4 @@ export default function Preview({ files, open, onOpen }: Props) {
 
 <!-- props: DocxViewerProps -->
 
-<!-- translated from: d0ea270e5183 -->
+<!-- translated from: 9b9c5968a187 -->

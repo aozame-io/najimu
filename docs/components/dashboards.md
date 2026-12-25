@@ -140,5 +140,5 @@ That way one slow number does not hold back the others. See [Feedback](./feedbac
 
 ## A whole page to copy
 
-The catalog of Najimu UI has a finished page under "Examples / Shop overview": the period on top, eight widgets, adding, undoing and
+The catalog of Najimu has a finished page under "Examples / Shop overview": the period on top, eight widgets, adding, undoing and
 starting over. Its source is in `packages/catalog/stories/shop`.

@@ -15,7 +15,7 @@ export type Locale = {
   nav: { guide: string; components: string; icons: string; catalog: string };
   /** npm の正式版でないものを見ているときの断り書き（site/channels.ts） */
   channel: { prerelease: string; unreleased: string; released: string; planned: string };
-  /** Najimu UI のガイド（docs/）の props の表と、動く見本の名前 */
+  /** Najimu のガイド（docs/）の props の表と、動く見本の名前 */
   ui: {
     prop: string;
     type: string;
@@ -26,7 +26,7 @@ export type Locale = {
     element: string;
     example: string;
   };
-  /** Najimu UI のガイドのアイコンの一覧（docs/icons.md） */
+  /** Najimu のガイドのアイコンの一覧（docs/icons.md） */
   icons: {
     search: string;
     framework: string;
@@ -56,7 +56,7 @@ export const ENGLISH = {
       'These pages describe the main branch, which may have features that are not on npm yet.',
     released: 'See the released version',
     planned:
-      'Najimu UI is not on npm yet. These pages describe the first version, which is being prepared.',
+      'Najimu is not on npm yet. These pages describe the first version, which is being prepared.',
   },
   ui: {
     prop: 'Prop',
@@ -90,7 +90,7 @@ export const LOCALES: Record<string, Locale> = {
       unreleased:
         '開発中の main ブランチのドキュメントです。まだ npm にない機能が載っていることがあります。',
       released: '公開済みの版を見る',
-      planned: 'Najimu UI はまだ npm にありません。準備中の最初の版のドキュメントです。',
+      planned: 'Najimu はまだ npm にありません。準備中の最初の版のドキュメントです。',
     },
     ui: {
       prop: 'プロップ',
@@ -166,7 +166,7 @@ export const LOCALES: Record<string, Locale> = {
       prerelease: '本文档对应预发布版本 {version}。安装命令：',
       unreleased: '本文档对应开发中的 main 分支，可能包含尚未发布到 npm 的功能。',
       released: '查看已发布的版本',
-      planned: 'Najimu UI 还没有发布到 npm。本文档对应正在准备的第一个版本。',
+      planned: 'Najimu 还没有发布到 npm。本文档对应正在准备的第一个版本。',
     },
     ui: {
       prop: '属性',

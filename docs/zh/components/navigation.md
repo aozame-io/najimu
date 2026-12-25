@@ -20,7 +20,7 @@ export default function Links() {
         Read the <Link href="#terms">terms</Link> before you order.
       </p>
       <Link href="https://aozame-io.github.io/najimu/" target="_blank">
-        Najimu UI (new tab)
+        Najimu (new tab)
       </Link>
     </Stack>
   );
@@ -191,4 +191,4 @@ export default function Questions() {
 
 <!-- props: Disclosure -->
 
-<!-- translated from: 2cf08b766ead -->
+<!-- translated from: d425fec0c6c5 -->
