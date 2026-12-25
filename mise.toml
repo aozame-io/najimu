@@ -1,0 +1,116 @@
+# 開発の入口はすべて `mise run <タスク>`（一覧は `mise tasks`）。クローン直後は `mise install` の 1 回で、
+# ツールと依存関係と git フックまで揃う。形も版も aozame-io/dev-tools に合わせてある。
+
+min_version = "2026.12.13"
+
+[settings]
+# [hooks] が experimental 扱いなので、このリポジトリ限定で有効にする
+experimental = true
+
+[tools]
+# 版は必ず明示で書く（`latest` を置かない）。bun は package.json の `packageManager` と同じ版にする
+bun = "1.5.0"
+# 設定ファイルを Node で読む道具（syncpack・markdownlint）のため
+node = "26.15.1"
+# コミットに鍵が混ざるのを止める（secrets* タスク）
+gitleaks = "8.30.1"
+
+[hooks]
+# CI では --frozen-lockfile を足す（素の bun install は、食い違った bun.lock を黙って書き換える）
+postinstall = "bun install{% if env.CI is defined %} --frozen-lockfile{% endif %} && bunx --bun lefthook install"
+
+[tasks.setup]
+description = "ツールと依存関係をインストールする（各タスクから自動で呼ばれる）"
+run = "mise install"
+sources = ["package.json", "packages/*/package.json", "bun.lock", "mise.toml"]
+outputs = ["node_modules/.bin/knip"]
+
+[tasks.fmt]
+description = "整形し、lint で直せるものを直す"
+depends = ["setup"]
+run = [
+  "bun fmt --no-script .",
+  "bun lint --no-script --type-aware --fix",
+  "bunx --bun stylelint --fix '**/*.css'",
+]
+
+[tasks."fmt:check"]
+description = "整形が当たっているか確かめる"
+depends = ["setup"]
+run = "bun fmt --no-script --check ."
+
+[tasks.lint]
+description = "bun lint（型情報つき）。警告も 1 件で落とす"
+depends = ["setup"]
+run = "bun lint --no-script --type-aware --max-warnings=0"
+
+[tasks."lint:staged"]
+description = "コミットしようとしているファイルだけ lint する（pre-commit）"
+depends = ["setup"]
+run = "bun lint --no-script --type-aware --max-warnings=0 --staged"
+
+[tasks."lint:css"]
+description = "CSS の検査"
+depends = ["setup"]
+run = "bunx --bun stylelint --max-warnings=0 '**/*.css'"
+
+[tasks."lint:md"]
+description = "Markdown の検査"
+depends = ["setup"]
+run = "bunx --bun markdownlint-cli2"
+
+[tasks."lint:deps"]
+description = "依存の版がすべて直指定か、bun.lock に同じパッケージの版が重なっていないか"
+depends = ["setup"]
+run = ["bunx syncpack lint", "bun dedupe --check"]
+
+[tasks."lint:unused"]
+description = "未使用のファイル・export・依存が無いか"
+depends = ["setup"]
+run = "bunx --bun knip --treat-config-hints-as-errors"
+
+[tasks.typecheck]
+description = "型チェック（Preact・React・hono のそれぞれとして見る）"
+depends = ["setup"]
+run = [
+  "bun check --no-script -p .",
+  "bun check --no-script -p packages/charts/tsconfig.react.json",
+  "bun check --no-script -p packages/charts/tsconfig.hono.json",
+]
+
+[tasks.test]
+description = "試験"
+depends = ["setup"]
+run = "bun test"
+
+[tasks.pack]
+description = "npm に出す形を dist/charts に書き出す"
+depends = ["setup"]
+run = ["rm -rf dist/charts", "bun packages/charts/pack.ts dist/charts"]
+
+[tasks."secrets:staged"]
+description = "コミットしようとしている差分に鍵が無いか（pre-commit）"
+depends = ["setup"]
+run = "gitleaks git --staged -v --redact --no-banner --config .gitleaks.toml"
+
+[tasks.secrets]
+description = "履歴の全部に鍵が無いか"
+depends = ["setup"]
+run = "gitleaks git -v --redact --no-banner --config .gitleaks.toml"
+
+[tasks.check]
+description = "CI と同じ検査"
+depends = [
+  "fmt:check",
+  "lint",
+  "lint:css",
+  "lint:md",
+  "lint:deps",
+  "lint:unused",
+  "typecheck",
+  "test",
+]
+
+[tasks."check:push"]
+description = "push 前の関門（pre-push）"
+depends = ["check"]

@@ -11,11 +11,14 @@ Najimu UI - React component library
 
 ## 開発
 
-Bun 1.5.0 を使います。
+[mise](https://mise.jdx.dev/) を使います。ツール、依存関係、git フックは `mise install` でそろいます。
 
 ```sh
-bun install
-bun run check   # 整形・lint・型・テスト
-bun run fmt     # 整形
-bun run pack    # npm に出す形を dist/charts に書き出す
+mise install
+mise run check   # CI と同じ検査
+mise run fmt     # 整形と、自動で直せる指摘の修正
+mise run pack    # npm に出す形を dist/charts に書き出す
 ```
+
+lint や整形の決まりは [`@aozame/dev-tools`](https://github.com/aozame-io/dev-tools) のものです。このリポジトリだけの設定は、
+ルートの各設定ファイルに書きます。

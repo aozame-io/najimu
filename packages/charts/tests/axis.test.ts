@@ -90,7 +90,7 @@ oracle({
       else expect((part?.to ?? Number.NaN) - (part?.from ?? Number.NaN)).toBe(value);
     });
     // On each side of zero the parts are a chain: the first starts at zero, the next where it ended
-    for (const side of [1, -1]) {
+    [1, -1].forEach((side) => {
       const chain = parts.filter((part, index) => {
         const value = values[index] ?? null;
         return part !== null && value !== null && (side === 1 ? value >= 0 : value < 0);
@@ -98,7 +98,7 @@ oracle({
       chain.forEach((part, index) => {
         expect(part?.from).toBe(index === 0 ? 0 : (chain[index - 1]?.to ?? Number.NaN));
       });
-    }
+    });
   },
 });
 
@@ -131,7 +131,7 @@ oracle({
     expect(ticks.at(-1)).toBe(max);
     expect(ticks.length).toBeGreaterThanOrEqual(2);
     expect(ticks.length).toBeLessThanOrEqual(9);
-    for (const tick of ticks) expect(isRound(tick)).toBe(true);
+    expect(ticks.filter((tick) => !isRound(tick))).toEqual([]);
     ticks.slice(1).forEach((tick, index) => expect(tick).toBeGreaterThan(ticks[index] ?? 0));
     // The middle between the ends is their geometric mean, and doubling moves by the same everywhere
     expect(placeOf(scale, Math.sqrt(min) * Math.sqrt(max))).toBeCloseTo(50, 1);
@@ -171,11 +171,13 @@ oracle({
       left: x,
       bottom: y,
     }));
-    for (const [there, back, axis] of [
+    const ways = [
       ['ArrowRight', 'ArrowLeft', 'x'],
       ['ArrowUp', 'ArrowDown', 'y'],
-    ] as const) {
+    ] as const;
+    ways.forEach(([there, back, axis]) => {
       const met: Plotted[] = [];
+      // oxlint-disable-next-line no-restricted-syntax -- 次の点は、いまの点から矢印キーで進まないと分からない
       for (let at = nextOf(points, undefined, there); at !== undefined;) {
         met.push(at);
         const next = nextOf(points, at.id, there);
@@ -190,6 +192,6 @@ oracle({
       met.slice(1).forEach((point, index) => {
         expect(point[axis]).toBeGreaterThanOrEqual(met[index]?.[axis] ?? 0);
       });
-    }
+    });
   },
 });

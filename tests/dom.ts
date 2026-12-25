@@ -12,7 +12,7 @@ type BrowserSettings = NonNullable<
   NonNullable<Parameters<typeof GlobalRegistrator.register>[0]>['settings']
 >;
 
-export const ORIGIN = 'http://localhost';
+const ORIGIN = 'http://localhost';
 
 export function setupDom(body = '', settings: BrowserSettings = {}): void {
   beforeAll(() => {
@@ -50,6 +50,7 @@ export async function flush(ms = 20): Promise<void> {
 /** Polls until `ready()` holds (for work whose duration depends on lazy imports), at most `ms`. */
 export async function waitFor(ready: () => boolean, ms = 5000): Promise<void> {
   const end = performance.now() + ms;
+  // oxlint-disable-next-line no-restricted-syntax -- いつ終わるか分からないものを待つ
   while (!ready()) {
     if (performance.now() > end) throw new Error('waitFor: timed out');
     // oxlint-disable-next-line no-await-in-loop -- ポーリングなので順番に待つ

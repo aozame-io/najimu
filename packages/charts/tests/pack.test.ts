@@ -114,12 +114,12 @@ const pageOf = (framework: Framework, at: number): string => pages[framework][at
 test('all three frameworks write the same charts on a server, complete without a script', async () => {
   const [react = [], preact = [], hono = []] = await Promise.all(FRAMEWORKS.map(drawn));
   pages = { react, preact, hono };
-  for (const at of [0, 1, 2, 5]) {
+  [0, 1, 2, 5].forEach((at) => {
     const html = chartOf(pageOf('react', at));
     expect(html).not.toBe('');
     expect(chartOf(pageOf('preact', at))).toBe(html);
     expect(chartOf(pageOf('hono', at))).toBe(html);
-  }
+  });
   expect(plain(pageOf('preact', 3))).toBe(plain(pageOf('react', 3)));
   expect(plain(pageOf('hono', 3))).toBe(plain(pageOf('react', 3)));
 
@@ -163,12 +163,14 @@ test('every class in the HTML has its rule in the stylesheet, in the layer of So
   );
   const own = [...used].filter((name) => /^najimu-(?:chart|scatterChart|sparkline)/u.test(name));
   expect(own.length).toBeGreaterThan(25);
-  for (const name of own) expect(css, name).toContain(`.${name}`);
+  expect(own.filter((name) => !css.includes(`.${name}`))).toEqual([]);
   // Each file of a chart imports the styles of its own kind
   const files = await Promise.all(
     FRAMEWORKS.map((framework) => Bun.file(join(packed(), framework, 'index.js')).text()),
   );
-  for (const index of files) expect(index).toContain("export { Sparkline } from './sparkline.js';");
+  files.forEach((index) => {
+    expect(index).toContain("export { Sparkline } from './sparkline.js';");
+  });
 });
 
 test('only hono on a server draws the styles itself, with the nonce of the page', async () => {
@@ -246,6 +248,7 @@ export const all = [
       .quiet();
     return exitCode === 0 ? '' : stdout.toString() + stderr.toString();
   };
+  // oxlint-disable-next-line no-restricted-syntax -- 同じフォルダに書いて、1 つずつ見る
   for (const framework of FRAMEWORKS) {
     // oxlint-disable no-await-in-loop -- 同じフォルダに書いて、1 つずつ見る
     expect(await check(framework, '<Sparkline label="b" values={[]} area />'), framework).toBe('');

@@ -19,7 +19,7 @@
     "url": "git+https://github.com/aozame-io/najimu.git",
     "directory": "packages/charts"
   },
-  "//": "npm に出す形は pack.ts が作る（bun run pack → dist/charts）。ここは元のファイルで、private のまま置く。色と文字は @soroe/ui のトークン、言葉と国は UiProvider から取る。@soroe/ui は npm の版を使う",
+  "//": "npm に出す形は pack.ts が作る（mise run pack → dist/charts）。ここは元のファイルで、private のまま置く。色と文字は @soroe/ui のトークン、言葉と国は UiProvider から取る。@soroe/ui は npm の版を使う",
   "type": "module",
   "exports": {
     "./hono": "./src/index.ts",
