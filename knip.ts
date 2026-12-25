@@ -29,7 +29,10 @@ export default {
   ignoreDependencies: ['@najimu/theme', 'preact'],
   // `#jsx/*` は、JSX の変換が jsx-runtime を引くときに使う。knip はそこまで追えない
   ignoreIssues: Object.fromEntries(
-    [...PARTS, 'charts', 'ui'].map((name) => [`packages/${name}/package.json`, ['subpaths']]),
+    [...PARTS, 'catalog', 'charts', 'ui'].map((name) => [
+      `packages/${name}/package.json`,
+      ['subpaths'],
+    ]),
   ),
   workspaces: {
     '.': {
@@ -46,6 +49,22 @@ export default {
     'packages/ui': {
       // tests/fixtures は、試験が利用者のアプリとしてパスで束ねる
       entry: [...part.entry, 'tests/fixtures/*.ts', 'tests/fixtures/reactApp/main.tsx'],
+      project: part.project,
+    },
+    // サイト。設定とテーマは knip の VitePress の対応が見つけ、残りは scripts/site.ts から読む
+    // *.data.ts の default export は、VitePress が data loader として読む
+    site: { entry: ['.vitepress/theme/*.data.ts'] },
+    // カタログ。設定・preview・ストーリーは CLI が実行時にパスで読む
+    'packages/catalog': {
+      entry: [
+        'soroe.config.ts',
+        '.soroe/{manager,preview}.ts',
+        'stories/**/*.stories.{ts,tsx}',
+        // MDX のページ（docs/*.mdx）から読まれる。knip は MDX の中を読まない
+        'docs/{h,componentTable,tokenTable,tokenUses}.ts',
+      ],
+      // soroe.config.ts の addons に、名前で書く
+      ignoreDependencies: ['@soroe/addon-a11y', '@soroe/addon-mdx'],
       project: part.project,
     },
     ...Object.fromEntries(PARTS.map((name) => [`packages/${name}`, part])),

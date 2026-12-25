@@ -1,0 +1,264 @@
+/* 書体はカタログの画面と同じ。:lang() は VitePress が言語ごとに決めている並びを上書きするため */
+@import url("../../../packages/theme/src/tokens/fonts.css");
+@import url("../../../packages/theme/src/tokens/purpose.css");
+
+:root,
+:lang(ja),
+:lang(zh) {
+  --vp-font-family-base: var(--najimu-font);
+  --vp-font-family-mono: var(--najimu-font-mono);
+}
+
+/* 色はカタログの画面の --najimu-accent に合わせる */
+:root {
+  --vp-c-brand-1: #4a4ac4;
+  --vp-c-brand-2: #5b5bd6;
+  --vp-c-brand-3: #5b5bd6;
+  --vp-c-brand-soft: rgb(91 91 214 / 14%);
+}
+
+.dark {
+  --vp-c-brand-1: #a9a9f5;
+  --vp-c-brand-2: #8f8ff0;
+  --vp-c-brand-3: #5b5bd6;
+  --vp-c-brand-soft: rgb(143 143 240 / 18%);
+}
+
+.najimu-outdated {
+  padding: 12px 16px;
+  margin-bottom: 24px;
+  font-size: 14px;
+  line-height: 1.6;
+  background: var(--vp-c-warning-soft);
+  border-radius: 8px;
+}
+
+.najimu-outdated a {
+  font-weight: 600;
+  color: var(--vp-c-brand-1);
+  text-decoration: underline;
+}
+
+/*
+ * 読み込み中のヘッダー。入りきらないメニューを「…」に畳むのは VitePress のスクリプトなので、それが動くまで
+ * メニューが検索の上に重なっていた。動くまでは、入りきらない項目を次の行に送って隠す（テーマが
+ * najimu-ready を付けたら、あとは VitePress に任せる。開くメニューを切らないように）
+ */
+@media (width >= 48rem) {
+  /* stylelint-disable-next-line selector-class-pattern -- VitePress の部品のクラス名 */
+  html:not(.najimu-ready) .VPNavBarMenu .list {
+    flex-wrap: wrap;
+    max-height: var(--vp-nav-height);
+    overflow: hidden;
+  }
+}
+
+/* 日本語の題名を語の途中で折らない（auto-phrase の無いブラウザでは今までどおり） */
+h1:lang(ja),
+.tagline:lang(ja) {
+  word-break: auto-phrase;
+}
+
+.najimu-notice {
+  /* the home page has no padding of its own around it in a narrow window */
+  max-width: min(1152px, 100vw - 48px);
+  padding: 10px 16px;
+  margin: 0 auto 24px;
+  font-size: 14px;
+  line-height: 1.6;
+  color: var(--vp-c-text-1);
+  background: var(--vp-c-brand-soft);
+  border-radius: 8px;
+}
+
+.najimu-notice a {
+  font-weight: 600;
+  color: var(--vp-c-brand-1);
+}
+
+/* GitHub で Markdown のまま読む人への一言 */
+.najimu-github-only {
+  display: none;
+}
+
+.najimu-icons-search {
+  width: 100%;
+  max-width: 320px;
+  padding: 8px 12px;
+  font-size: 14px;
+  background: var(--vp-c-bg-alt);
+  border: 1px solid var(--vp-c-divider);
+  border-radius: 8px;
+}
+
+.najimu-icons-search:focus-visible {
+  outline: 2px solid var(--vp-c-brand-2);
+}
+
+/* Screenshots and short videos in the guide: most have a white ground, so a line shows where they end */
+.vp-doc p > img,
+.vp-doc video {
+  display: block;
+  max-width: 100%;
+  height: auto;
+  border: 1px solid var(--vp-c-divider);
+  border-radius: 8px;
+}
+
+.vp-doc video {
+  width: 100%;
+  margin: 16px 0;
+}
+
+/* Najimu UI のガイドの見本と props の表 */
+.najimu-example {
+  display: block;
+  width: 100%;
+  margin: 16px 0;
+  border: 1px solid var(--vp-c-divider);
+  border-radius: 8px;
+}
+
+.najimu-props caption {
+  padding: 8px 0;
+  text-align: start;
+}
+
+.najimu-props td:nth-child(2) code {
+  white-space: normal;
+}
+
+.najimu-props td:nth-child(1) {
+  white-space: nowrap;
+}
+
+/* 狭い画面では表を横に送って読む。説明が 1 行に数文字ずつにならない幅を残す */
+.najimu-props td:nth-child(4) {
+  min-width: 240px;
+}
+
+.najimu-props em {
+  font-size: 12px;
+  color: var(--vp-c-text-2);
+}
+
+/* アイコンの一覧（docs/icons.md） */
+.najimu-icons-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.najimu-icons-framework {
+  padding: 8px 12px;
+  font-size: 14px;
+  background: var(--vp-c-bg-alt);
+  border: 1px solid var(--vp-c-divider);
+  border-radius: 8px;
+}
+
+.vp-doc .najimu-icons ul {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(120px, 1fr));
+  gap: 4px;
+  padding: 0;
+  list-style: none;
+}
+
+.vp-doc .najimu-icons li {
+  margin: 0;
+}
+
+.najimu-icons button {
+  display: grid;
+  gap: 8px;
+  justify-items: center;
+  width: 100%;
+  padding: 14px 4px;
+  font-size: 12px;
+  overflow-wrap: anywhere;
+  border-radius: 8px;
+}
+
+.najimu-icons button:hover {
+  background: var(--vp-c-default-soft);
+}
+
+.najimu-icons button:focus-visible,
+.najimu-icons-framework:focus-visible {
+  outline: 2px solid var(--vp-c-brand-2);
+}
+
+.vp-doc .najimu-icons-said {
+  position: sticky;
+  bottom: 16px;
+  padding: 10px 16px;
+  margin: 0;
+  font-size: 14px;
+  background: var(--vp-c-bg-elv);
+  border: 1px solid var(--vp-c-brand-2);
+  border-radius: 8px;
+}
+
+.vp-doc .najimu-icons-said:empty {
+  visibility: hidden;
+}
+
+/* 無いページ（NotFound.ts）。絵の色は、このサイトの明暗に合わせて言い直す */
+.najimu-not-found {
+  --najimu-accent: var(--vp-c-brand-2);
+  --najimu-surface-hover: var(--vp-c-bg-soft);
+
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  align-items: center;
+  padding: 64px 24px 96px;
+  text-align: center;
+}
+
+.najimu-not-found-art {
+  width: 200px;
+  max-width: 100%;
+  margin-bottom: 12px;
+  color: var(--vp-c-text-2);
+}
+
+.najimu-not-found-art svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.najimu-not-found-code {
+  font-family: var(--vp-font-family-mono);
+  font-size: 13px;
+  color: var(--vp-c-text-2);
+  letter-spacing: 0.08em;
+}
+
+.najimu-not-found-title {
+  font-size: 24px;
+  font-weight: 700;
+  line-height: 1.3;
+}
+
+.najimu-not-found-text {
+  max-width: 34em;
+  margin: 0;
+  color: var(--vp-c-text-2);
+}
+
+.najimu-not-found-link {
+  padding: 6px 18px;
+  margin-top: 16px;
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--vp-c-white);
+  background: var(--vp-c-brand-3);
+  border-radius: 20px;
+}
+
+.najimu-not-found-link:hover {
+  background: var(--vp-c-brand-2);
+}

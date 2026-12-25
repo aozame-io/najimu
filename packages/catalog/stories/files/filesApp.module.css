@@ -1,0 +1,43 @@
+/* The name takes the room, so that the roles stand under each other */
+.person {
+  flex: 1;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.role {
+  flex: none;
+  width: auto;
+}
+
+.email {
+  flex: 1;
+  width: auto;
+  min-width: 0;
+}
+
+.pdf {
+  width: min(900px, calc(100vw - 2 * var(--najimu-space-xl)));
+  height: calc(100dvh - 180px);
+}
+
+.text {
+  width: min(720px, calc(100vw - 2 * var(--najimu-space-xl)));
+}
+
+.downloads {
+  position: sticky;
+  inset-block-end: var(--najimu-space-l);
+  z-index: var(--najimu-layer-raised);
+  max-width: 420px;
+  box-shadow: var(--najimu-shadow-m);
+}
+
+.one {
+  max-width: 260px;
+}
+
+.storage {
+  padding: var(--najimu-space-l);
+  white-space: nowrap;
+}

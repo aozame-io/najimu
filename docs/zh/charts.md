@@ -1,15 +1,13 @@
 # 图表
 
-`@najimu/charts` 用 Soroe UI 的外观绘制数字：柱状图（并排或堆叠）、折线图、环形图、排行、散点图、热力图和迷你图。它是一个独立的包，
-不用图表的应用不会带上它的任何内容。要把图表放在一个页面上并让用户排列，请看[仪表盘](https://github.com/aozame-io/soroe/blob/main/docs/zh/ui/components/dashboards.md)。
-
-> `@najimu/charts` 还不在 npm 上。在第一个版本发布之前，它在本仓库的 `packages/charts` 中。
->
-> 这里还没有 props 的表格，请看包里的类型。
+`@najimu/charts` 用 Najimu UI 的外观绘制数字：柱状图（并排或堆叠）、折线图、环形图、排行、散点图、热力图和迷你图。它是一个独立的包，
+不用图表的应用不会带上它的任何内容。要把图表放在一个页面上并让用户排列，请看[仪表盘](./components/dashboards.md)。
 
 ```sh
-bun add @najimu/charts @soroe/ui@alpha
+bun add @najimu/charts @najimu/core
 ```
+
+不安装 `@najimu/ui` 也能使用：用 `@najimu/core/react` 的 `UiProvider` 包住应用即可。使用 `@najimu/ui` 的应用已经有它了。
 
 ```tsx file=src/Orders.tsx live=330
 import { BarChart } from '@najimu/charts/react';
@@ -39,7 +37,7 @@ export default function Orders() {
 }
 ```
 
-Preact 从 `@najimu/charts/preact` 导入，hono/jsx 从 `@najimu/charts/hono` 导入。图表从应用的 [`UiProvider`](https://github.com/aozame-io/soroe/blob/main/docs/zh/ui/install.md)
+Preact 从 `@najimu/charts/preact` 导入，hono/jsx 从 `@najimu/charts/hono` 导入。图表从应用的 [`UiProvider`](./install.md)
 读取语言和主题。
 
 - **小。** 底层没有图表库，也不用 canvas。绘图区是 HTML 和 CSS，只有线、圆环和点使用 SVG。
@@ -206,7 +204,7 @@ export default function Share() {
 
 ```tsx file=src/Pages.tsx live=260
 import { BarList } from '@najimu/charts/react';
-import { Link } from '@soroe/ui/react';
+import { Link } from '@najimu/ui/react';
 
 export default function Pages() {
   return (
@@ -310,13 +308,13 @@ export default function Busy() {
 
 ## 迷你图 {#sparkline}
 
-`Sparkline` 是一行数字的形状，和一个词一样小。把它放在当前数字旁边，放在 [`Stat`](https://github.com/aozame-io/soroe/blob/main/docs/zh/ui/components/data.md) 或表格单元格中。
+`Sparkline` 是一行数字的形状，和一个词一样小。把它放在当前数字旁边，放在 [`Stat`](./components/data.md) 或表格单元格中。
 它没有轴，也没有悬停显示，并且从最小值画到最大值，所以它显示的是方向而不是大小。在 `label` 中说明它显示什么：
 屏幕阅读器只能得到这个。
 
 ```tsx file=src/Week.tsx live
 import { Sparkline } from '@najimu/charts/react';
-import { Card, Stat } from '@soroe/ui/react';
+import { Card, Stat } from '@najimu/ui/react';
 
 const weeks = [120, 132, 128, 141, 150, 147, 139, 158, 163, 160, 171, 176];
 
@@ -387,7 +385,7 @@ export default function Profit() {
 | `--najimu-chart-8` | `#e03a3c` | `#eb6263` |
 
 指定之后，系列的颜色保持不变：`color: 3` 是第三种图表颜色，任何 CSS 颜色也可以，也可以写成 `{ light, dark }`。
-当筛选可能去掉系列时请指定颜色，这样留下的系列不会被重新上色。要在所有地方更改某种颜色，请像[其他令牌](https://github.com/aozame-io/soroe/blob/main/docs/zh/ui/theming.md)一样，
+当筛选可能去掉系列时请指定颜色，这样留下的系列不会被重新上色。要在所有地方更改某种颜色，请像[其他令牌](./theming.md)一样，
 在自己的 CSS 中设置它的令牌。
 
 在这里红色和绿色不表示坏和好。它们和其他系列一样，只是两个系列。
@@ -405,15 +403,17 @@ export default function Profit() {
 
 ## 样式 {#styles}
 
-用打包工具构建应用时，样式随图表一起带上，和 Soroe UI 的组件一样。有两种情况需要加一行：
+用打包工具构建应用时，样式随图表一起带上，和 Najimu UI 的组件一样。有两种情况需要加一行：
 
 - hono/jsx 在服务器上绘制、且没有处理 CSS 的打包工具的页面，在 `UiProvider` 内放一次 `<ChartStyles />`。它接受严格的
   Content-Security-Policy 所需的 `nonce`。
-- 完全不构建的页面，在 `@soroe/ui/styles.css` 之后链接 `@najimu/charts/styles.css`。
+- 完全不构建的页面，在 `@najimu/core/styles.css` 之后链接 `@najimu/charts/styles.css`。
 
 <!-- props: ChartStylesProps -->
 
 ## 这里没有的 {#what-is-not-here}
 
 缩放，以及任何有两条数值轴的图表。这些请使用图表库，并把上面的图表颜色交给它。
-世界地图在 [`@soroe/maps`](https://github.com/aozame-io/soroe/blob/main/docs/zh/ui/maps.md) 中。
+世界地图在 [`@najimu/maps`](./maps.md) 中。
+
+<!-- translated from: af4092ac770b -->

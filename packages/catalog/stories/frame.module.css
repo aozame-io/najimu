@@ -1,0 +1,14 @@
+.narrow {
+  max-width: 420px;
+}
+
+.inside {
+  display: grid;
+  gap: var(--najimu-space-m);
+  padding: var(--najimu-space-l);
+}
+
+.poster {
+  display: block;
+  background: linear-gradient(135deg, var(--najimu-accent-mark), var(--najimu-surface-hover));
+}

@@ -1,16 +1,14 @@
 # チャート
 
-`@najimu/charts` は数を Soroe UI の見た目で描きます。あるのは、棒グラフ（並べる形と積み上げる形）、折れ線グラフ、ドーナツグラフ、
-ランキング、散布図、ヒートマップ、スパークラインです。Soroe UI とは別のパッケージなので、チャートを使わないアプリには何も入りません。
-チャートを 1 つのページに並べ、使う人が配置を変えられるようにするには、[ダッシュボード](https://github.com/aozame-io/soroe/blob/main/docs/ja/ui/components/dashboards.md)を見てください。
-
-> `@najimu/charts` はまだ npm にありません。最初の版が出るまでは、このリポジトリの `packages/charts` にあります。
->
-> props の表はまだここに出ません。パッケージの型を見てください。
+`@najimu/charts` は数を Najimu UI の見た目で描きます。あるのは、棒グラフ（並べる形と積み上げる形）、折れ線グラフ、ドーナツグラフ、
+ランキング、散布図、ヒートマップ、スパークラインです。Najimu UI とは別のパッケージなので、チャートを使わないアプリには何も入りません。
+チャートを 1 つのページに並べ、使う人が配置を変えられるようにするには、[ダッシュボード](./components/dashboards.md)を見てください。
 
 ```sh
-bun add @najimu/charts @soroe/ui@alpha
+bun add @najimu/charts @najimu/core
 ```
+
+`@najimu/ui` は無くても使えます。その場合は、`@najimu/core/react` の `UiProvider` でアプリを包みます。`@najimu/ui` を使うアプリには、もうあります。
 
 ```tsx file=src/Orders.tsx live=330
 import { BarChart } from '@najimu/charts/react';
@@ -41,7 +39,7 @@ export default function Orders() {
 ```
 
 Preact では `@najimu/charts/preact` から、hono/jsx では `@najimu/charts/hono` から読み込みます。チャートは言語とテーマを、アプリの
-[`UiProvider`](https://github.com/aozame-io/soroe/blob/main/docs/ja/ui/install.md) から読みます。
+[`UiProvider`](./install.md) から読みます。
 
 - **小さい。** 下にチャートのライブラリは無く、canvas も使いません。描く領域は HTML と CSS で、SVG は線と輪と点にだけ使います。
 - **HTML だけで出来上がる。** ブラウザーで何も測りません。サーバーがチャートを丸ごと書き、チャートは置かれた場所の幅に合わせて伸び縮みします。
@@ -211,7 +209,7 @@ export default function Share() {
 
 ```tsx file=src/Pages.tsx live=260
 import { BarList } from '@najimu/charts/react';
-import { Link } from '@soroe/ui/react';
+import { Link } from '@najimu/ui/react';
 
 export default function Pages() {
   return (
@@ -317,13 +315,13 @@ export default function Busy() {
 
 ## スパークライン {#sparkline}
 
-`Sparkline` は数の並びの形を、単語 1 つほどの大きさで見せます。[`Stat`](https://github.com/aozame-io/soroe/blob/main/docs/ja/ui/components/data.md) や表のセルで、今の数の横に置きます。
+`Sparkline` は数の並びの形を、単語 1 つほどの大きさで見せます。[`Stat`](./components/data.md) や表のセルで、今の数の横に置きます。
 軸も、ポインターを重ねたときの表示もありません。いちばん小さい値からいちばん大きい値までを使って描くので、分かるのは向きで、大きさは分かりません。
 何を表すかは `label` に書きます。スクリーンリーダーに届くのはこれだけです。
 
 ```tsx file=src/Week.tsx live
 import { Sparkline } from '@najimu/charts/react';
-import { Card, Stat } from '@soroe/ui/react';
+import { Card, Stat } from '@najimu/ui/react';
 
 const weeks = [120, 132, 128, 141, 150, 147, 139, 158, 163, 160, 171, 176];
 
@@ -397,7 +395,7 @@ export default function Profit() {
 
 系列の色は指定すれば変わりません。`color: 3` は 3 つ目のチャートの色です。CSS の色も使え、`{ light, dark }` の形でも渡せます。
 フィルターで系列が減ることがあるなら色を指定して、残った系列の色が変わらないようにします。色をどこでも同じように変えるには、
-[ほかのトークン](https://github.com/aozame-io/soroe/blob/main/docs/ja/ui/theming.md)と同じく、自分の CSS でトークンを設定します。
+[ほかのトークン](./theming.md)と同じく、自分の CSS でトークンを設定します。
 
 ここでの赤と緑は、悪いと良いを表しません。ほかと同じ、ただの 2 つの系列です。
 
@@ -414,15 +412,17 @@ export default function Profit() {
 
 ## スタイル {#styles}
 
-バンドラーがアプリをビルドするなら、Soroe UI の部品と同じく、スタイルはチャートと一緒に入ります。次の 2 つの場合は 1 行が要ります。
+バンドラーがアプリをビルドするなら、Najimu UI の部品と同じく、スタイルはチャートと一緒に入ります。次の 2 つの場合は 1 行が要ります。
 
 - CSS を扱うバンドラーを通さずに hono/jsx がサーバーで描くページでは、`UiProvider` の中に `<ChartStyles />` を 1 回置きます。
   厳しい Content-Security-Policy のための `nonce` を受け取ります。
-- ビルドをまったくしないページでは `@soroe/ui/styles.css` のあとに `@najimu/charts/styles.css` をリンクします。
+- ビルドをまったくしないページでは `@najimu/core/styles.css` のあとに `@najimu/charts/styles.css` をリンクします。
 
 <!-- props: ChartStylesProps -->
 
 ## ここに無いもの {#what-is-not-here}
 
 ズームと、値の軸が 2 本あるチャートはありません。そういうものにはチャートのライブラリを使い、上のチャートの色を渡してください。
-世界地図は [`@soroe/maps`](https://github.com/aozame-io/soroe/blob/main/docs/ja/ui/maps.md) にあります。
+世界地図は [`@najimu/maps`](./maps.md) にあります。
+
+<!-- translated from: af4092ac770b -->

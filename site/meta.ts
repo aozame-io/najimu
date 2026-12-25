@@ -1,0 +1,19 @@
+/** サイトの置き場所。VitePress の設定と scripts/site.ts の両方が読む。 */
+export const REPO = 'https://github.com/aozame-io/najimu';
+
+/**
+ * 公開先。独自ドメインに移すときはここと、docs/ と README.md の URL を書き換える
+ * （ドメインの直下に置くなら BASE は自動で `/` になる）。
+ */
+export const SITE = 'https://aozame-io.github.io/najimu/';
+
+/** サイトを置くパス（`/najimu/`）。VitePress の base */
+export const BASE = new URL(SITE).pathname;
+
+/** 日本語の書体の CSS の場所（site/japaneseFont.ts が作る） */
+export const FONT_CSS = 'fonts/ja.css';
+/** 上に入っていない字の CSS。好きな字を打てるカタログだけが読む */
+export const REST_CSS = 'fonts/ja-rest.css';
+
+/** カタログ（packages/catalog）を置くフォルダ。`<SITE>catalog/` で開く */
+export const CATALOG_DIR = 'catalog';

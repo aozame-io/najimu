@@ -26,7 +26,7 @@ Najimu UI - React・Preact・hono/jsx の部品集
 | [`@najimu/core`](packages/core)             | 言語・明暗・見た目を伝える `UiProvider`。ほかのパッケージが連れてくる |
 | [`@najimu/theme`](packages/theme)           | 色・余白・文字の値（CSS だけ）。ほかのパッケージが連れてくる          |
 
-グラフの[ガイド](docs/ja/charts.md)があります。npm にはまだ出していません。
+使い方は[ガイド](docs/ja/README.md)にあります（[英語](docs/README.md)・[中国語](docs/zh/README.md)）。npm にはまだ出していません。
 
 - `core` と `theme` は、ほかのパッケージの依存として入ります。地図やグラフだけを使うアプリに `ui` は入りません。
 - 版は全部そろえます。それぞれが、ほかの `@najimu/*` を同じ版で名指しするので、アプリの `core` は 1 つになります。
@@ -41,11 +41,17 @@ mise install
 mise run check   # CI と同じ検査
 mise run fmt     # 整形と、自動で直せる指摘の修正
 
+mise run dev:catalog   # カタログ（packages/catalog）を開く
+mise run site:dev      # ガイドのサイト（docs/ と site/）を開く
+mise run site:build    # ガイドとカタログを、公開する形にビルドする
+
 bun packages/ui/pack.ts dist/ui   # npm に出す形を書き出す。どのパッケージも同じ
 ```
 
 - パッケージの間の依存に輪は作りません。ほかのパッケージの中身は `internal.ts` から読みます。
 - npm の形を作る仕組みは [`scripts/library`](scripts/library)、それを入れて試す仕組みは [`tests/packed.ts`](tests/packed.ts) です。
+- ガイドとカタログは、main に入ると GitHub Pages に出ます（[`site.yml`](.github/workflows/site.yml)）。ガイドの訳の決まりは
+  [`docs/_translations.md`](docs/_translations.md) にあります。
 
 lint や整形の決まりは [`@aozame/dev-tools`](https://github.com/aozame-io/dev-tools) のものです。このリポジトリだけの設定は、
 ルートの各設定ファイルに書きます。

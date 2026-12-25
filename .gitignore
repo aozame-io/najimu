@@ -3,3 +3,8 @@ node_modules
 coverage
 *.log
 .DS_Store
+site/.vitepress/cache
+site/.vitepress/dist
+site/.vitepress/channels
+docs/.snippets
+catalog-static

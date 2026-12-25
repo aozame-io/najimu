@@ -5,7 +5,8 @@
   "type": "module",
   "packageManager": "bun@1.5.0",
   "workspaces": [
-    "packages/*"
+    "packages/*",
+    "site"
   ],
   "devDependencies": {
     "@aozame/dev-tools": "0.1.2",

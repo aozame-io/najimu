@@ -1,0 +1,20 @@
+/* The window of a mail program: as wide as the card of the mail and its margin, or as a phone */
+.frame {
+  display: block;
+  width: 100%;
+  max-width: 640px;
+  border: 1px solid var(--najimu-border);
+  border-radius: var(--najimu-radius-m);
+}
+
+.narrow {
+  max-width: 360px;
+}
+
+.muted {
+  color: var(--najimu-text-muted);
+}
+
+.subject {
+  font-weight: var(--najimu-weight-bold);
+}
