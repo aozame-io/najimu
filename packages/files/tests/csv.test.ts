@@ -1,6 +1,7 @@
 /** Reading CSV, and what the viewer of it does. */
 import { afterEach, describe, expect, test } from 'bun:test';
 
+import { cpuTime } from '../../../tests/cpuTime';
 import { flush, setupDom } from '../../../tests/dom';
 import { all, clear, draw, one } from '../../../tests/stage';
 import type { CsvViewerProps } from '../src/index';
@@ -66,10 +67,10 @@ describe('the text', () => {
   });
   test('one long row among many short ones is no problem', () => {
     const { rows } = ui.parseCsv(`${','.repeat(60_000)}\n${'1\n'.repeat(30_000)}`);
-    const from = performance.now();
+    const taken = cpuTime();
     const { columns } = csvSheet(rows, true);
     // Every row for every column would take many seconds
-    expect(performance.now() - from).toBeLessThan(1500);
+    expect(taken()).toBeLessThan(1500);
     expect([columns.length, columns[0]?.end, columns[1]?.end]).toEqual([60_001, true, false]);
   });
 });

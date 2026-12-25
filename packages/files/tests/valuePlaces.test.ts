@@ -1,6 +1,7 @@
 /** The cells and JSON values that comments are on, in the same file and in a newer one. */
 import { describe, expect, test } from 'bun:test';
 
+import { cpuTime } from '../../../tests/cpuTime';
 import { parseCsv } from '../src/csv';
 import { locateCells, placeOfCell, type CsvPlace } from '../src/csvPlaces';
 import { csvSheet, type CsvSheet } from '../src/csvSheet';
@@ -73,9 +74,9 @@ describe('a cell', () => {
   test('is found quickly where the same text stands in every cell', () => {
     const rows = `${Array.from({ length: 20 }, () => '0').join(',')}\n`.repeat(20_000);
     const place = { row: 1, column: 1, quote: { text: '0', before: 'gone away\t' } };
-    const from = performance.now();
+    const taken = cpuTime();
     expect(now(rows, place)).toBe('lost');
-    expect(performance.now() - from).toBeLessThan(3000);
+    expect(taken()).toBeLessThan(3000);
   });
 });
 

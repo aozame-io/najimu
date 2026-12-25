@@ -1,6 +1,7 @@
 /** Where a comment is in the text of a Word file, and where the same words are in a newer one. */
 import { afterEach, describe, expect, test } from 'bun:test';
 
+import { cpuTime } from '../../../tests/cpuTime';
 import { setupDom } from '../../../tests/dom';
 import { findQuote, quoteAt } from '../../files/src/quotes';
 import {
@@ -142,9 +143,9 @@ describe('in a newer file', () => {
       id: String(at),
       place: { block: 1, quote: quoteAt(file.text, 400_000 + at, 400_010 + at) } as DocxPlace,
     }));
-    const start = performance.now();
+    const taken = cpuTime();
     const located = await locateAll(threads, file, signal);
     expect(located.size).toBe(100);
-    expect(performance.now() - start).toBeLessThan(5000);
+    expect(taken()).toBeLessThan(5000);
   });
 });

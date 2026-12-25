@@ -1,6 +1,7 @@
 /** Reading JSON for showing it, and the tree that shows it. */
 import { afterEach, describe, expect, test } from 'bun:test';
 
+import { cpuTime } from '../../../tests/cpuTime';
 import { flush, setupDom } from '../../../tests/dom';
 import { all, clear, draw, named, one } from '../../../tests/stage';
 import type { JsonViewerProps } from '../src/index';
@@ -80,11 +81,11 @@ describe('the items', () => {
     const text = `${'['.repeat(deep)}${Array.from({ length: many }, () => '1').join(',')}${']'.repeat(deep)}`;
     const { root } = readJson(text);
     if (root === undefined) throw new Error('not read');
-    const from = performance.now();
+    const taken = cpuTime();
     const hits = jsonHits(text, root, ['1'], many);
     const around = aroundOf(root, hits.at(-1) ?? '');
     // All that is around each of them would take seconds
-    expect(performance.now() - from).toBeLessThan(700);
+    expect(taken()).toBeLessThan(700);
     // And the group of 100 that it is in
     expect([hits.length, around.length]).toEqual([many, deep]);
   });

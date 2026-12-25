@@ -1,6 +1,7 @@
 /** What changed, as rows: worked out from two texts, and read from a patch. */
 import { describe, expect, test } from 'bun:test';
 
+import { cpuTime } from '../../../tests/cpuTime';
 import { pairsOf } from '../src/diffPairs';
 import { diffOf, patchOf, piecesOf, type FileDiff, type Row } from '../src/diffRows';
 
@@ -69,10 +70,10 @@ describe('two texts', () => {
   test('two long texts with nothing in common are one in place of the other, soon', () => {
     const many = (word: string): string =>
       Array.from({ length: 8000 }, (_, at) => `${word} ${(at * 7919) % 50}`).join('\n');
-    const start = performance.now();
+    const taken = cpuTime();
     const diff = diffOf(many('a'), many('b'), 3);
     expect([diff.added, diff.removed]).toEqual([8000, 8000]);
-    expect(performance.now() - start).toBeLessThan(5000);
+    expect(taken()).toBeLessThan(5000);
   });
 });
 
