@@ -1,0 +1,8 @@
+[install]
+# 依存の版は直指定で書く
+exact = true
+linker = "hoisted"
+
+[test]
+# CSS Modules のクラス名は、試験では `najimu-<名前>` に決める
+preload = ["./tests/cssModules.ts"]

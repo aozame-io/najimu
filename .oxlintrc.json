@@ -1,0 +1,6 @@
+{
+  "$schema": "https://raw.githubusercontent.com/oxc-project/oxc/main/npm/oxlint/configuration_schema.json",
+  // lint の決まりは config/oxlint.json（aozame-io/soroe の packages/dev-config と同じもの。npm に出たらそちらを使う）
+  "extends": ["./config/oxlint.json"],
+  "ignorePatterns": ["**/node_modules", "dist"]
+}

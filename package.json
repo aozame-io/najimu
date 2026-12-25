@@ -1,0 +1,28 @@
+{
+  "name": "najimu",
+  "private": true,
+  "description": "Najimu UI - React component library",
+  "type": "module",
+  "packageManager": "bun@1.5.0",
+  "workspaces": [
+    "packages/*"
+  ],
+  "scripts": {
+    "check": "bun run fmt:check && bun run lint && bun run typecheck && bun test",
+    "fmt": "bun fmt --no-script .",
+    "fmt:check": "bun fmt --no-script --check .",
+    "lint": "bun lint --no-script --type-aware --max-warnings=0",
+    "typecheck": "bun check --no-script -p . && bun check --no-script -p packages/charts/tsconfig.react.json && bun check --no-script -p packages/charts/tsconfig.hono.json",
+    "pack": "rm -rf dist/charts && bun packages/charts/pack.ts dist/charts"
+  },
+  "devDependencies": {
+    "@happy-dom/global-registrator": "21.0.4",
+    "@types/bun": "1.5.0",
+    "@types/react": "19.3.4",
+    "@types/react-dom": "19.3.0",
+    "fast-check": "5.0.1",
+    "preact": "11.3.0",
+    "react-dom": "19.3.1",
+    "typescript": "npm:@typescript/typescript6@6.0.2"
+  }
+}
