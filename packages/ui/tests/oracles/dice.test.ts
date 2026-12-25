@@ -1,5 +1,5 @@
 /**
- * Dice of Najimu UI (packages/ui/jsx/lib/dice*.ts): what is written is what is rolled, and what is
+ * Dice of Najimu (packages/ui/jsx/lib/dice*.ts): what is written is what is rolled, and what is
  * rolled is what lies on the tray.
  *
  *   parseDice('2D6+ 3')               → two dice of 6 sides, and 3

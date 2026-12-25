@@ -1,4 +1,4 @@
-/** `useMedia` of Najimu UI: it follows the element it is given, and draws again only for a change. */
+/** `useMedia` of Najimu: it follows the element it is given, and draws again only for a change. */
 import { afterEach, describe, expect, test } from 'bun:test';
 
 import { flush, setupDom } from '../../../tests/dom';

@@ -1,7 +1,7 @@
 /**
  * Tools for looking at a page, for any framework or none: `@najimu/devtools/page`. They work over the whole
  * page they run in. They know nothing of the components of
- * Najimu UI.
+ * Najimu.
  */
 export { FORMATS, formatColor } from './color';
 export type { Conditions } from './mediaQuery';

@@ -1,6 +1,6 @@
 # @najimu/chat
 
-Chat parts in the look of [Najimu UI](https://github.com/aozame-io/najimu/tree/main/packages/ui),
+Chat parts in the look of [Najimu](https://github.com/aozame-io/najimu/tree/main/packages/ui),
 for React, Preact and hono/jsx: the messages and the field to write one, a list of
 conversations, the answers of an assistant, a conversation by voice, reactions and an emoji picker.
 

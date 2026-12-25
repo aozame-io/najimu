@@ -1,5 +1,5 @@
 /**
- * Code and changes to read in the look of Najimu UI, for Preact, React and hono/jsx. One source; `build.ts` compiles
+ * Code and changes to read in the look of Najimu, for Preact, React and hono/jsx. One source; `build.ts` compiles
  * it for each. highlight.js reads the languages: its parts are in this package, each fetched when needed.
  */
 export { codeFiles } from './codeFiles';

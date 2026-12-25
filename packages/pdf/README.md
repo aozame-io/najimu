@@ -1,6 +1,6 @@
 # @najimu/pdf
 
-A PDF viewer in the look of [Najimu UI](https://github.com/aozame-io/najimu/tree/main/packages/ui), for
+A PDF viewer in the look of [Najimu](https://github.com/aozame-io/najimu/tree/main/packages/ui), for
 React, Preact and hono/jsx: pages to scroll, turn and zoom, text to select and copy, and a button that
 saves the file.
 
@@ -34,7 +34,7 @@ export function Report() {
 - **Comments.** With `comments`, people comment on words, places and pages. The app keeps them, and in
   a newer file they are found again.
 - **Nothing in a PDF runs.** Scripts inside a file are never executed, and forms cannot be filled in.
-- **In the colors of Najimu UI.** The bar and the messages come from the tokens of `@najimu/theme`, in the
+- **In the colors of Najimu.** The bar and the messages come from the tokens of `@najimu/theme`, in the
   light and the dark theme, in English, Japanese or Chinese as `UiProvider` says. The pages stay as
   the PDF paints them.
 

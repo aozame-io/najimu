@@ -1,6 +1,6 @@
 # @najimu/code
 
-Code to read in the look of [Najimu UI](https://github.com/aozame-io/najimu/tree/main/packages/ui), for
+Code to read in the look of [Najimu](https://github.com/aozame-io/najimu/tree/main/packages/ui), for
 React, Preact and hono/jsx: the colors of its language, line numbers, and buttons that copy it and
 break long lines.
 
@@ -30,7 +30,7 @@ export function Source({ text }: { text: string }) {
 - **Long files stay light.** Only the lines that came near the window are drawn one by one. The search
   of the browser still finds all of them.
 - **Safe for a text from anybody.** The code never becomes HTML.
-- **In the colors of Najimu UI**, in the light and the dark theme.
+- **In the colors of Najimu**, in the light and the dark theme.
 
 The styles come with the viewer when a bundler builds the app. A page that hono/jsx draws on a
 server without a bundler for CSS puts `<CodeStyles />` on the page once; a page without a build at all

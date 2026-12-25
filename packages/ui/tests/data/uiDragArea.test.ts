@@ -1,4 +1,4 @@
-/** `DragArea` and `DragHandle`: the drag of `@najimu/ui/drag` with the words and the menu of Najimu UI. */
+/** `DragArea` and `DragHandle`: the drag of `@najimu/ui/drag` with the words and the menu of Najimu. */
 import { afterEach, beforeEach, describe, expect, test } from 'bun:test';
 
 import { standInForPopovers } from '../../../../tests/chooseLists';

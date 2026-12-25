@@ -127,7 +127,7 @@ test('an app that shows Markdown pays nothing for the editor, and one that edits
   const times = (js: string): number => js.split('reflinkSearch').length - 1;
   expect(times(viewer)).toBeGreaterThan(0);
   expect(times(rich)).toBe(times(viewer));
-  // All of it, with the engine and the buttons of Najimu UI: what an app pays for the rich text editor
+  // All of it, with the engine and the buttons of Najimu: what an app pays for the rich text editor
   expect(rich.length).toBeLessThan(380_000);
 }, 60_000);
 

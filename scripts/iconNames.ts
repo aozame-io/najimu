@@ -1,5 +1,5 @@
 /**
- * Writes the English names of the icon picker of Najimu UI (packages/ui/jsx/lib/iconData/en.ts) from the
+ * Writes the English names of the icon picker of Najimu (packages/ui/jsx/lib/iconData/en.ts) from the
  * comments of packages/icons/src/icons.ts: `mise run ui:icons`. Run it after an icon was added or its
  * words were changed; a test says when it was forgotten. The Japanese and Chinese names are written by
  * hand, beside it.

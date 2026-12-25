@@ -2,7 +2,7 @@
 
 The components that most screens need, such as buttons, fields, menus, tables and layouts, for React, Preact and
 hono/jsx, with the same props and CSS in all three. It needs nothing but the other packages of
-[Najimu UI](https://github.com/aozame-io/najimu), which come with it.
+[Najimu](https://github.com/aozame-io/najimu), which come with it.
 
 This is an early version: names and props can still change. It is not on npm yet.
 

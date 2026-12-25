@@ -1,6 +1,6 @@
 # @najimu/files
 
-Files in the look of [Najimu UI](https://github.com/aozame-io/najimu/tree/main/packages/ui),
+Files in the look of [Najimu](https://github.com/aozame-io/najimu/tree/main/packages/ui),
 for React, Preact and hono/jsx: a browser for them, a place to drop them, uploads and
 downloads, previews of tables, JSON, text and fonts, and comments on them.
 

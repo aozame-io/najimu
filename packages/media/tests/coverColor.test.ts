@@ -1,4 +1,4 @@
-/** The color of a cover in Najimu UI: which color a picture is mostly of, and reading it in a browser. */
+/** The color of a cover in Najimu: which color a picture is mostly of, and reading it in a browser. */
 import { afterEach, describe, expect, test } from 'bun:test';
 
 import { flush, setupDom } from '../../../tests/dom';

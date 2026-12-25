@@ -1,6 +1,6 @@
 # @najimu/dashboard
 
-Boards and schedules in the look of [Najimu UI](https://github.com/aozame-io/najimu/tree/main/packages/ui),
+Boards and schedules in the look of [Najimu](https://github.com/aozame-io/najimu/tree/main/packages/ui),
 for React, Preact and hono/jsx: a dashboard whose parts people arrange, a
 board of cards, a calendar with events, timelines, and a grid to edit data in.
 

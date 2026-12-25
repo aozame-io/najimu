@@ -1,5 +1,5 @@
 /**
- * A map of the world in the look of Najimu UI, for Preact, React and hono/jsx. One source; `build.ts`
+ * A map of the world in the look of Najimu, for Preact, React and hono/jsx. One source; `build.ts`
  * compiles it for each.
  */
 export { decodeRings, encodeRings, type Point } from './geo/codec';

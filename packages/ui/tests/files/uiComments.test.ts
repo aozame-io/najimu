@@ -1,4 +1,4 @@
-/** The comments on a file, as every viewer of Najimu UI shows them: the list, and a new comment. */
+/** The comments on a file, as every viewer of Najimu shows them: the list, and a new comment. */
 import { afterEach, describe, expect, mock, test } from 'bun:test';
 
 import { flush, waitFor } from '../../../../tests/dom';

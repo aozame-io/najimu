@@ -1,5 +1,5 @@
 /**
- * Writes the data of the emoji picker of Najimu UI (packages/chat/src/emojiData/): `mise run ui:emoji`.
+ * Writes the data of the emoji picker of Najimu (packages/chat/src/emojiData/): `mise run ui:emoji`.
  * Run it again when Unicode adds emoji: change the two versions below, and read the diff.
  *
  * Where the data comes from, both from the Unicode Consortium under the Unicode License v3

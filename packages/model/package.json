@@ -2,7 +2,7 @@
   "name": "@najimu/model",
   "version": "0.1.0-alpha.1",
   "private": true,
-  "description": "A viewer for 3D models (glTF, GLB, STL, OBJ, PLY, 3MF) for Preact, React and hono/jsx, in the look of Najimu UI, on top of three.js",
+  "description": "A viewer for 3D models (glTF, GLB, STL, OBJ, PLY, 3MF) for Preact, React and hono/jsx, in the look of Najimu, on top of three.js",
   "keywords": [
     "3d",
     "model",

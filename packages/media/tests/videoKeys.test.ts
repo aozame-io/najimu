@@ -1,4 +1,4 @@
-/** What the keys of the video player of Najimu UI do, and how its formats and speeds are named. */
+/** What the keys of the video player of Najimu do, and how its formats and speeds are named. */
 import { describe, expect, test } from 'bun:test';
 
 import { setupDom } from '../../../tests/dom';

@@ -1,4 +1,4 @@
-/** The line and the volume of a player in Najimu UI, and how its times are written and said. */
+/** The line and the volume of a player in Najimu, and how its times are written and said. */
 import { afterEach, describe, expect, mock, test } from 'bun:test';
 
 import { flush, setupDom } from '../../../tests/dom';

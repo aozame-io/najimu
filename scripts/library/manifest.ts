@@ -33,7 +33,7 @@ export const since = (tested: string): string => `>=${tested.split('.')[0] ?? ''
 type Versions = Readonly<Record<string, string>>;
 
 /**
- * What an app gets with the package, and what it has to have. The packages of Najimu UI are released
+ * What an app gets with the package, and what it has to have. The packages of Najimu are released
  * together, and each names the others in exactly its own version: with two versions of core in an app, a
  * provider would reach only some of the components. `others` are what the app installs beside the framework.
  */

@@ -1,4 +1,4 @@
-/** A thread of comments in Najimu UI: replies, and texts that are resolved, changed and deleted. */
+/** A thread of comments in Najimu: replies, and texts that are resolved, changed and deleted. */
 import { afterEach, describe, expect, mock, test } from 'bun:test';
 
 import { flush, waitFor } from '../../../../tests/dom';

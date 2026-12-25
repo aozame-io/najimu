@@ -1,5 +1,5 @@
 /**
- * What counts as a new code when Najimu UI reads codes from a camera without end (`codeWatch` in
+ * What counts as a new code when Najimu reads codes from a camera without end (`codeWatch` in
  * packages/ui/jsx/lib/scan.ts).
  *
  *   A in sight at 0, 100 and 200 ms               → A counts once

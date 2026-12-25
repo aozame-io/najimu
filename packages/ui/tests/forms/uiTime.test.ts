@@ -1,4 +1,4 @@
-/** How Najimu UI keeps and writes the time of a stopwatch, a timer and a clock, without a page. */
+/** How Najimu keeps and writes the time of a stopwatch, a timer and a clock, without a page. */
 import { describe, expect, test } from 'bun:test';
 
 import {

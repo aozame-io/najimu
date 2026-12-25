@@ -1,5 +1,5 @@
 /**
- * An icon that was chosen in the picker of Najimu UI is kept as text and drawn later, on the screens of
+ * An icon that was chosen in the picker of Najimu is kept as text and drawn later, on the screens of
  * others too. Whatever that text is, it draws one of the icons or nothing.
  *
  *   StarIcon, solid          → the drawings of the star, all variables of the style

@@ -28,7 +28,7 @@ export function fixNames(file: string, css: string): { css: string; names: Map<s
   return { css: fixed, names };
 }
 
-/** Everything of Najimu UI is in one layer, so the app's own CSS wins over it. */
+/** Everything of Najimu is in one layer, so the app's own CSS wins over it. */
 export const layer = (css: string): string => `@layer najimu {\n${css}\n}\n`;
 
 /** The tokens. Each component that brings its CSS brings these too, so that it needs no provider. */

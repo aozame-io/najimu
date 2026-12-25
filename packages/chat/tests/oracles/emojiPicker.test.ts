@@ -1,5 +1,5 @@
 /**
- * The emoji picker of Najimu UI keeps its promises for every emoji, every size of the picker and
+ * The emoji picker of Najimu keeps its promises for every emoji, every size of the picker and
  * every list of the ones used lately.
  *
  *   ArrowDown in a picker 7 wide       → the emoji 7 further, or the last row's nearest

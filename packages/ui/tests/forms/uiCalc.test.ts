@@ -1,4 +1,4 @@
-/** The calculator of Najimu UI without its screen: decimal numbers, the keys, and what is shown. */
+/** The calculator of Najimu without its screen: decimal numbers, the keys, and what is shown. */
 import { describe, expect, test } from 'bun:test';
 
 import { CLEARED, press, pressAll, shownText, startingAt, type CalcKey } from '../../jsx/lib/calc';

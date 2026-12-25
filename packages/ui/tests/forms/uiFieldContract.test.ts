@@ -1,5 +1,5 @@
 /**
- * What every control of Najimu UI promises, whichever it is: it goes with a `FormField`, it is sent under its
+ * What every control of Najimu promises, whichever it is: it goes with a `FormField`, it is sent under its
  * `name`, and it is not when it is off. A new control belongs in `CONTROLS`.
  */
 import { afterEach, beforeEach, describe, expect, mock, test } from 'bun:test';

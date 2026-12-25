@@ -1,4 +1,4 @@
-/** The words of a song in Najimu UI: reading an `.lrc` file, and the view that follows the song. */
+/** The words of a song in Najimu: reading an `.lrc` file, and the view that follows the song. */
 import { afterEach, describe, expect, mock, test } from 'bun:test';
 
 import { flush, setupDom } from '../../../tests/dom';

@@ -1,6 +1,6 @@
 /*
  * The chart colors, in a fixed order: neighbors stay apart for people who see colors differently, and
- * each is clear enough on the surface of its theme (3:1). The first is the accent of Najimu UI.
+ * each is clear enough on the surface of its theme (3:1). The first is the accent of Najimu.
  * They are tokens of this package: the design system has no charts, so it has no colors for them.
  */
 /* stylelint-disable najimu/token-values -- チャートの 8 色と同じ値（packages/charts/src/colors.module.css。試験が同じであることを見る） */

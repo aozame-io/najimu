@@ -1,4 +1,4 @@
-/** `usePlayer` of Najimu UI: the tracks of a list go through one `<audio>`, one after the other. */
+/** `usePlayer` of Najimu: the tracks of a list go through one `<audio>`, one after the other. */
 import { afterEach, describe, expect, mock, test } from 'bun:test';
 
 import { flush, setupDom } from '../../../tests/dom';

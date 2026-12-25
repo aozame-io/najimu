@@ -1,6 +1,6 @@
 # @najimu/model
 
-A viewer for 3D models in the look of [Najimu UI](https://github.com/aozame-io/najimu/tree/main/packages/ui),
+A viewer for 3D models in the look of [Najimu](https://github.com/aozame-io/najimu/tree/main/packages/ui),
 for React, Preact and hono/jsx: a model to turn, to move and to look at from near, with a hand, with the
 keyboard or with buttons.
 

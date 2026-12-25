@@ -1,4 +1,4 @@
-/** The large view of a music player in Najimu UI, the card of an album, and what the device is told. */
+/** The large view of a music player in Najimu, the card of an album, and what the device is told. */
 import { afterEach, describe, expect, mock, test } from 'bun:test';
 
 import { flush, setupDom, waitFor } from '../../../tests/dom';
