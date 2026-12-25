@@ -1,4 +1,4 @@
-/** The search of the two lists of icons: in the Najimu UI catalog, and in the guide on the site. */
+/** The search of the two lists of icons: in the Najimu catalog, and in the guide on the site. */
 import type { ListedIcon } from './list';
 
 /** What people may type for an icon: its name, whole and in words, its comment and its group. */

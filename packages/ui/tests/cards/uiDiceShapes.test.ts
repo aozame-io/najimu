@@ -1,4 +1,4 @@
-/** Dice of Najimu UI without a page: reading and rolling them, their shapes, and their places on the tray. */
+/** Dice of Najimu without a page: reading and rolling them, their shapes, and their places on the tray. */
 import { afterEach, describe, expect, mock, spyOn, test } from 'bun:test';
 
 import { range } from '../../../../tests/range';

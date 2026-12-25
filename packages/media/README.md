@@ -1,6 +1,6 @@
 # @najimu/media
 
-Pictures, video and sound in the look of [Najimu UI](https://github.com/aozame-io/najimu/tree/main/packages/ui),
+Pictures, video and sound in the look of [Najimu](https://github.com/aozame-io/najimu/tree/main/packages/ui),
 for React, Preact and hono/jsx: a gallery, a carousel, players with a
 list of tracks, a recorder, a camera for photos, and tools to cut a picture or set an avatar.
 

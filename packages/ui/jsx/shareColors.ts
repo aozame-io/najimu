@@ -1,5 +1,5 @@
 /**
- * The colors of Najimu UI as they are: what draws the picture may know no CSS variables. The test keeps them
+ * The colors of Najimu as they are: what draws the picture may know no CSS variables. The test keeps them
  * the same as the tokens.
  */
 export const SHARE_COLORS = {

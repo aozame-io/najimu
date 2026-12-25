@@ -1,6 +1,6 @@
 # @najimu/cards
 
-Cards in the look of [Najimu UI](https://github.com/aozame-io/najimu/tree/main/packages/ui),
+Cards in the look of [Najimu](https://github.com/aozame-io/najimu/tree/main/packages/ui),
 for React, Preact and hono/jsx: a membership card, a payment card and a ticket, which turn and
 catch the light.
 

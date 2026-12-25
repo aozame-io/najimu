@@ -1,6 +1,6 @@
 # @najimu/devtools
 
-Parts for tools that developers use, in the look of [Najimu UI](https://github.com/aozame-io/najimu/tree/main/packages/ui),
+Parts for tools that developers use, in the look of [Najimu](https://github.com/aozame-io/najimu/tree/main/packages/ui),
 for React, Preact and hono/jsx: code that runs in
 a sandbox, a page in a frame and the link to it, tools to measure and draw on a page, pictures of it, and
 frames that look like a device.

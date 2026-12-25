@@ -1,5 +1,5 @@
 /**
- * A street map in the look of Najimu UI, for Preact, React and hono/jsx. One source; `build.ts` compiles it
+ * A street map in the look of Najimu, for Preact, React and hono/jsx. One source; `build.ts` compiles it
  * for each. MapLibre paints it: the app installs `maplibre-gl` beside this package.
  */
 export {

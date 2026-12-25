@@ -1,5 +1,5 @@
 /**
- * A PDF viewer in the look of Najimu UI, for Preact, React and hono/jsx. One source; `build.ts` compiles
+ * A PDF viewer in the look of Najimu, for Preact, React and hono/jsx. One source; `build.ts` compiles
  * it for each. pdf.js reads the files: the app installs `pdfjs-dist` beside this package.
  */
 export type { PdfPlace } from './commentPlaces';

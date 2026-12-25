@@ -13,7 +13,7 @@
  * - `styles.css`: all the CSS in one file, to link by hand
  * - A folder for data that a component loads when it shows, and a script for what needs no framework
  *
- * The framework and the other packages of Najimu UI stay imports. pack.ts says what of it an app gets.
+ * The framework and the other packages of Najimu stay imports. pack.ts says what of it an app gets.
  */
 import { basename, dirname, join } from 'node:path';
 

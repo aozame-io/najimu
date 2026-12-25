@@ -1,5 +1,5 @@
 /**
- * `Countdown` of Najimu UI splits what is left until a moment into days, hours, minutes and seconds
+ * `Countdown` of Najimu splits what is left until a moment into days, hours, minutes and seconds
  * (`untilParts` in packages/ui/jsx/lib/clockParts.ts).
  *
  *   90 061 000 ms before the moment  → 1 day, 1 hour, 1 minute, 1 second

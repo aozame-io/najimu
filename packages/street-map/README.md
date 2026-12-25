@@ -1,6 +1,6 @@
 # @najimu/street-map
 
-A street map in the look of [Najimu UI](https://github.com/aozame-io/najimu/tree/main/packages/ui), for React,
+A street map in the look of [Najimu](https://github.com/aozame-io/najimu/tree/main/packages/ui), for React,
 Preact and hono/jsx: pins with bubbles, pins that become one where they lie close together, where the person is,
 and a field to choose a place.
 

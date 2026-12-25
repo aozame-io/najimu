@@ -1,6 +1,6 @@
 # @najimu/charts
 
-Charts in the look of [Najimu UI](https://github.com/aozame-io/najimu/tree/main/packages/ui), for
+Charts in the look of [Najimu](https://github.com/aozame-io/najimu/tree/main/packages/ui), for
 React, Preact and hono/jsx: a bar chart (side by side or stacked), a line chart, a donut
 chart, a ranking, a scatter chart, a heatmap and a sparkline.
 
@@ -48,7 +48,7 @@ export function Orders() {
   the numbers of a point.
 - **Read without seeing it.** The numbers of each chart are there as text: a table under "Data table",
   or a list. Color is never the only sign: series are named in a legend.
-- **In the colors of Najimu UI.** Text, lines and surfaces come from the tokens of `@najimu/theme`, in the
+- **In the colors of Najimu.** Text, lines and surfaces come from the tokens of `@najimu/theme`, in the
   light and the dark theme. The eight chart colors are `--najimu-chart-1` to `--najimu-chart-8`; they
   stay apart for people who see colors differently. Numbers are written for the locale of
   `UiProvider`.

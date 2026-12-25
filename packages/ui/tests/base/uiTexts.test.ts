@@ -1,4 +1,4 @@
-/** The texts Najimu UI writes itself: words that were searched for, and how long ago something was. */
+/** The texts Najimu writes itself: words that were searched for, and how long ago something was. */
 import { afterEach, describe, expect, spyOn, test } from 'bun:test';
 
 import { flush, setupDom, waitFor } from '../../../../tests/dom';

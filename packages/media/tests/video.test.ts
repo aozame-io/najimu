@@ -1,4 +1,4 @@
-/** The video player of Najimu UI: its buttons, its keys, and what it says when it cannot play. */
+/** The video player of Najimu: its buttons, its keys, and what it says when it cannot play. */
 import { afterEach, beforeEach, describe, expect, mock, test } from 'bun:test';
 
 import { flush, setupDom } from '../../../tests/dom';

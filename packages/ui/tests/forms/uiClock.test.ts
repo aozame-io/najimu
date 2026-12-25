@@ -1,4 +1,4 @@
-/** Clock and Countdown of Najimu UI: what they show before and after the browser's clock is read. */
+/** Clock and Countdown of Najimu: what they show before and after the browser's clock is read. */
 import { afterEach, describe, expect, mock, test } from 'bun:test';
 
 import { flush, setupDom } from '../../../../tests/dom';

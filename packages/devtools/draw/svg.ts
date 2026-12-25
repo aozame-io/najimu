@@ -7,8 +7,12 @@ import { pathOf, type Point, type Shape, textSize } from './shapes';
 const LINE_HEIGHT = 1.3;
 const HALO_OF_TEXT = 0.15;
 
-const NAMED: Record<string, string> = { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' };
-const safe = (text: unknown): string => String(text).replaceAll(/[&<>"]/gu, (c) => NAMED[c] ?? c);
+const safe = (text: unknown): string =>
+  String(text)
+    .replaceAll('&', '&amp;')
+    .replaceAll('<', '&lt;')
+    .replaceAll('>', '&gt;')
+    .replaceAll('"', '&quot;');
 
 /** A drawing may come from what others saved: only its types say that a number is one. */
 const number = (value: unknown): number => {
@@ -23,7 +27,7 @@ const colorOf = (value: unknown): string => {
 
 function cleaned(shape: Shape): Shape {
   const place = ({ x, y }: Point): Point => ({ x: number(x), y: number(y) });
-  const style = { color: colorOf(shape.color), width: number(shape.width) };
+  const style = { color: safe(colorOf(shape.color)), width: number(shape.width) };
   if (shape.kind !== 'text') return { ...shape, ...style, points: shape.points.map(place) };
   const [from, to] = shape.points;
   return { ...shape, ...style, points: [place(from), place(to)] };

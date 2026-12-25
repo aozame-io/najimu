@@ -1,6 +1,6 @@
 # @najimu/maps
 
-A map of the world in the look of [Najimu UI](https://github.com/aozame-io/najimu/tree/main/packages/ui), for React,
+A map of the world in the look of [Najimu](https://github.com/aozame-io/najimu/tree/main/packages/ui), for React,
 Preact and hono/jsx. Countries are colored by a number, by a kind or one by one; the map shows the whole world, a
 part of it or one country, with any meridian in its middle.
 
@@ -41,7 +41,7 @@ export function Users() {
   `unitedStates` of `@najimu/maps/united-states`, and so on. An app carries only those it imports.
 - **Read without seeing it.** Countries are reached with the keyboard and say their name and number to screen
   readers; the rows are in a table under the map. Color is never the only sign.
-- **In the colors of Najimu UI.** The colors are those of `@najimu/charts` (`--najimu-chart-1` to `--najimu-chart-8`), in
+- **In the colors of Najimu.** The colors are those of `@najimu/charts` (`--najimu-chart-1` to `--najimu-chart-8`), in
   the light and the dark theme. Names of countries come from the browser (`Intl.DisplayNames`), in the language of
   `UiProvider`.
 

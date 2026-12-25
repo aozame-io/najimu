@@ -1,4 +1,4 @@
-/** What `useMedia` of Najimu UI reads off an element, and what its controls do to it. */
+/** What `useMedia` of Najimu reads off an element, and what its controls do to it. */
 import { describe, expect, test } from 'bun:test';
 
 import { flush, setupDom } from '../../../tests/dom';

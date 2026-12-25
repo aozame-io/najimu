@@ -1,4 +1,4 @@
-/** Calculator of Najimu UI: its keys, the keyboard, and what it hands to the app. */
+/** Calculator of Najimu: its keys, the keyboard, and what it hands to the app. */
 import { afterEach, describe, expect, mock, test } from 'bun:test';
 
 import { flush, setupDom } from '../../../../tests/dom';

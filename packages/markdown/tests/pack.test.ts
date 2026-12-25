@@ -137,7 +137,7 @@ test('all three frameworks write the same page on a server, complete without a s
   expect(other).not.toContain('<img');
 }, 60_000);
 
-test('every class in the HTML has its rule in the stylesheet, in the layer of Najimu UI', async () => {
+test('every class in the HTML has its rule in the stylesheet, in the layer of Najimu', async () => {
   const css = await Bun.file(join(packed(), 'styles.css')).text();
   expect(css.startsWith('@layer najimu {')).toBe(true);
   const used = new Set(

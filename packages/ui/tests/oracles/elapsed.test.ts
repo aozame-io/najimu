@@ -1,5 +1,5 @@
 /**
- * The time of a stopwatch in Najimu UI (packages/ui/jsx/lib/elapsed.ts) is never counted in ticks: it
+ * The time of a stopwatch in Najimu (packages/ui/jsx/lib/elapsed.ts) is never counted in ticks: it
  * is worked out from the moments it was started and paused.
  *
  *   start at 1000, pause at 4000, start at 9000, read at 9500  → 3500 ms

@@ -1,6 +1,6 @@
 # najimu
 
-Najimu - React・Preact・hono/jsx の部品集
+Najimu - UI components for React, Preact, and Hono
 
 使うものだけを入れます。部品は 1 つのソースから 3 つのフレームワーク用に作るので、props も見た目も同じです。
 

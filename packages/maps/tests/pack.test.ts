@@ -94,8 +94,9 @@ console.log(JSON.stringify(pages.map(html)));`,
  * ids that tie a pattern to its shapes are made by each framework in its own way.
  */
 const plain = (html: string): string =>
-  html
-    .replaceAll(/<style[^>]*>[\s\S]*?<\/style>/gu, '')
+  new HTMLRewriter()
+    .on('style', { element: (style) => void style.remove() })
+    .transform(html)
     .replaceAll(/;(?=")/gu, '')
     .replaceAll(/:\s+/gu, ':')
     .replaceAll(/;\s+/gu, ';')
@@ -136,7 +137,7 @@ test('all three frameworks write the same map on a server, complete without a sc
   expect(japan).not.toContain('<details');
 }, 60_000);
 
-test('every class in the HTML has its rule in the stylesheet, in the layer of Najimu UI', async () => {
+test('every class in the HTML has its rule in the stylesheet, in the layer of Najimu', async () => {
   const css = await Bun.file(join(packed(), 'styles.css')).text();
   expect(css.startsWith('@layer najimu {')).toBe(true);
   expect(css).toContain('--najimu-chart-8:');

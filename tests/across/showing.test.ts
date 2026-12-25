@@ -1,4 +1,4 @@
-/** What Najimu UI shows of things and people: the parts that are there only when asked for, and what a screen reader gets. */
+/** What Najimu shows of things and people: the parts that are there only when asked for, and what a screen reader gets. */
 import { afterEach, describe, expect, mock, test } from 'bun:test';
 
 import { flush, setupDom } from '../dom';

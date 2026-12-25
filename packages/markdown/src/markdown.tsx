@@ -150,7 +150,7 @@ function blocks(tokens: readonly Token[], options: Options): ReactNode[] {
 }
 
 /**
- * A text written in Markdown, drawn in the look of Najimu UI. It is safe for a text from anybody:
+ * A text written in Markdown, drawn in the look of Najimu. It is safe for a text from anybody:
  * HTML in it is shown as it was written and never run, and a link or a picture goes only to the web,
  * to a mail address, a phone number or a path of this site.
  */

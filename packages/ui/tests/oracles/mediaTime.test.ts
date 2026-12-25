@@ -1,5 +1,5 @@
 /**
- * `formatTime` of Najimu UI writes a time in seconds as a player shows it.
+ * `formatTime` of Najimu writes a time in seconds as a player shows it.
  *
  *   formatTime(65)        → '1:05'
  *   formatTime(3725)      → '1:02:05'

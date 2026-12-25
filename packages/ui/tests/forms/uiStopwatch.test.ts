@@ -1,4 +1,4 @@
-/** Stopwatch and Timer of Najimu UI: the buttons, what is shown, and what screen readers are told. */
+/** Stopwatch and Timer of Najimu: the buttons, what is shown, and what screen readers are told. */
 import { afterEach, describe, expect, mock, test } from 'bun:test';
 
 import { flush, setupDom } from '../../../../tests/dom';

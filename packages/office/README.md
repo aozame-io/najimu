@@ -1,7 +1,7 @@
 # @najimu/office
 
 Viewers for Excel and Word files in the look of
-[Najimu UI](https://github.com/aozame-io/najimu/tree/main/packages/ui), for React, Preact and hono/jsx: to
+[Najimu](https://github.com/aozame-io/najimu/tree/main/packages/ui), for React, Preact and hono/jsx: to
 read what is in a file, inside the page.
 
 This is an early version: names and props can still change.

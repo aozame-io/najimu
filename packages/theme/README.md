@@ -1,6 +1,6 @@
 # @najimu/theme
 
-The colors, sizes, spacing and typeface of [Najimu UI](https://github.com/aozame-io/najimu/tree/main/packages/ui), as CSS variables. It is
+The colors, sizes, spacing and typeface of [Najimu](https://github.com/aozame-io/najimu/tree/main/packages/ui), as CSS variables. It is
 only CSS: no script and no framework. The components bring it with them, so an app names it only to use the values without them.
 
 This is an early version: names can still change. It is not on npm yet.

@@ -1,7 +1,7 @@
 /**
  * Drawing for any framework or none: `@najimu/devtools/draw`. `drawOnArea` is for an element of an app and a
  * drawing to keep, `drawOnPage` for the whole page while someone shows it. It knows nothing of the
- * components of Najimu UI.
+ * components of Najimu.
  */
 export { drawOnArea, type AreaBoard, type AreaTold } from './area';
 export type { Board, Told } from './board';

@@ -1,4 +1,4 @@
-/** Dice of Najimu UI: the tray with its button, and the dice on their way. ./uiDiceShapes.test.ts has the rest. */
+/** Dice of Najimu: the tray with its button, and the dice on their way. ./uiDiceShapes.test.ts has the rest. */
 import { afterEach, beforeEach, describe, expect, mock, spyOn, test } from 'bun:test';
 
 import { flush, setupDom } from '../../../../tests/dom';

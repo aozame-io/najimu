@@ -19,7 +19,7 @@ const SHARPEST = 2;
 /** Two presses within this time are one double press, in ms. */
 const TWICE = 600;
 
-/** How long a glide takes: a token of Najimu UI, which is 0 for those who asked for less motion. */
+/** How long a glide takes: a token of Najimu, which is 0 for those who asked for less motion. */
 function glideMs(box: Element): number {
   const value = getComputedStyle(box).getPropertyValue('--najimu-motion-slow').trim();
   const amount = Number.parseFloat(value);

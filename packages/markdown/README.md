@@ -1,6 +1,6 @@
 # @najimu/markdown
 
-Markdown shown and written in the look of [Najimu UI](https://github.com/aozame-io/najimu/tree/main/packages/ui),
+Markdown shown and written in the look of [Najimu](https://github.com/aozame-io/najimu/tree/main/packages/ui),
 for React, Preact and hono/jsx: `Markdown` shows a text, `MarkdownEditor` is the field to write one, and
 `RichTextEditor` is the field to write one as it will look.
 
@@ -19,7 +19,7 @@ export function Comment({ text }: { text: string }) {
 ```
 
 For Preact import from `@najimu/markdown/preact`, for hono/jsx from `@najimu/markdown/hono`. The colors
-and sizes are the tokens of Najimu UI, so the page needs its `UiProvider`.
+and sizes are the tokens of Najimu, so the page needs its `UiProvider`.
 
 - **Safe for a text from anybody.** The text becomes elements, never HTML that the browser reads.
   HTML in it is shown as it was written. A link or a picture goes only to `https:`, `http:`, a mail

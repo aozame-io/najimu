@@ -1,5 +1,5 @@
 /**
- * The calculator of Najimu UI (packages/ui/jsx/lib/calc.ts) works in decimal digits and does each sum
+ * The calculator of Najimu (packages/ui/jsx/lib/calc.ts) works in decimal digits and does each sum
  * as the next key is pressed, from left to right.
  *
  *   0.1 + 0.2 =      → 0.3   (not 0.30000000000000004)

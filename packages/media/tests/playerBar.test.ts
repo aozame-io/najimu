@@ -1,4 +1,4 @@
-/** The music parts of Najimu UI: the bar of a player, the list of tracks and the cover. */
+/** The music parts of Najimu: the bar of a player, the list of tracks and the cover. */
 import { afterEach, describe, expect, mock, test } from 'bun:test';
 
 import { flush, setupDom } from '../../../tests/dom';

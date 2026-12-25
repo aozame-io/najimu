@@ -47,7 +47,9 @@ describe('which click on a link an app may take', () => {
     expect(page('<a href="https://other.example/a">A</a>')).toBeUndefined();
     expect(page('<a href="mailto:a@example.com">A</a>')).toBeUndefined();
     expect(page('<a href="/a" rel="external">A</a>')).toBeUndefined();
-    expect(page(`<a href="${location.pathname}${location.search}#there">A</a>`)).toBeUndefined();
+    const { el: here } = link('<a>A</a>');
+    here.href = `${location.pathname}${location.search}#there`;
+    expect(pageOf(here)).toBeUndefined();
   });
 });
 

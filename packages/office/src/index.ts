@@ -1,5 +1,5 @@
 /**
- * Viewers for Excel and Word files in the look of Najimu UI, for Preact, React and hono/jsx. One source;
+ * Viewers for Excel and Word files in the look of Najimu, for Preact, React and hono/jsx. One source;
  * `build.ts` compiles it for each. The files are read here, without another library.
  */
 export type { DocxPlace } from './docxPlaces';

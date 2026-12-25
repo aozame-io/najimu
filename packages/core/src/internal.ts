@@ -1,4 +1,4 @@
-/** For the other packages of Najimu UI, which are of the same version. It may change in any release. */
+/** For the other packages of Najimu, which are of the same version. It may change in any release. */
 export { inTheme } from './color';
 export { localeTag, useGivenLocale } from './context';
 export { directionOf } from './direction';

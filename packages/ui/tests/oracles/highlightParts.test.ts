@@ -1,5 +1,5 @@
 /**
- * `Highlight` of Najimu UI marks in a text the words that were searched for.
+ * `Highlight` of Najimu marks in a text the words that were searched for.
  *
  *   partsOf('A Button', 'button') → 'A ' and the mark 'Button'
  *   partsOf('aaa', ['a', 'aa'])   → the mark 'aa' and the mark 'a': the longer word first

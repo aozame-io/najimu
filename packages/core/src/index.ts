@@ -1,4 +1,4 @@
-/** What all packages of Najimu UI share: the language, the theme and the look of an app. */
+/** What all packages of Najimu share: the language, the theme and the look of an app. */
 export type { TokenColor } from './color';
 export { useLocale, useUi, type Theme, type Ui } from './context';
 export { UiProvider, type UiProviderProps } from './provider';

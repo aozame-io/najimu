@@ -15,7 +15,7 @@ import {
 /** `a [b] c` → the text `a b c` with `b` selected. `|` is a caret. */
 function typed(sample: string): Typed {
   const caret = sample.indexOf('|');
-  if (caret !== -1) return { text: sample.replace('|', ''), start: caret, end: caret };
+  if (caret !== -1) return { text: sample.replaceAll('|', ''), start: caret, end: caret };
   const start = sample.indexOf('[[');
   const end = sample.indexOf(']]') - 2;
   return { text: sample.replace('[[', '').replace(']]', ''), start, end };

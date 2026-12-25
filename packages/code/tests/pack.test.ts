@@ -77,12 +77,18 @@ console.log(JSON.stringify(pages.map(html)));`,
 
 /** Without what the frameworks write differently for the same page: a style, and an empty attribute. */
 const plain = (html: string): string =>
-  html
+  new HTMLRewriter()
+    .onDocument({ comments: (comment) => void comment.remove() })
+    .transform(html)
     .replaceAll('tabIndex', 'tabindex')
     .replaceAll('=""', '')
-    .replaceAll(/ style="[^"]*"/gu, '')
-    .replaceAll(/<!--.*?-->/gu, '');
-const textOf = (html: string): string => html.replaceAll(/<[^>]*>/gu, '');
+    .replaceAll(/ style="[^"]*"/gu, '');
+/** What is between the tags, as it is written there. */
+const textOf = (html: string): string => {
+  const texts: string[] = [];
+  new HTMLRewriter().onDocument({ text: ({ text }) => void texts.push(text) }).transform(html);
+  return texts.join('');
+};
 
 test('a server writes the whole code and the changes, the same with each framework', async () => {
   const [react = [], preact = [], hono = []] = await Promise.all(FRAMEWORKS.map(drawn));

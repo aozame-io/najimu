@@ -1,6 +1,6 @@
 /**
  * Drag and drop for any framework or none: `@najimu/ui/drag`. Mark the elements, call `dragArea` on what
- * is around them, and change your data in `onMove`. It knows nothing of the components of Najimu UI, and
+ * is around them, and change your data in `onMove`. It knows nothing of the components of Najimu, and
  * imports nothing from outside of this folder.
  */
 export { dragArea } from './area';

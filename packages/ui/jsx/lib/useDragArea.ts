@@ -18,7 +18,7 @@ const NOTHING: DragActions = {
 export const DragContext = /* @__PURE__ */ createContext<DragActions>(NOTHING);
 
 /**
- * Makes the element a drag area (../../drag) with the words and the motion of Najimu UI. `said` is for
+ * Makes the element a drag area (../../drag) with the words and the motion of Najimu. `said` is for
  * an element with `role="status"`, and `say` for what else a component has to say there.
  */
 export function useDragArea(

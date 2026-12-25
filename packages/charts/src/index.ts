@@ -1,5 +1,5 @@
 /**
- * Charts in the look of Najimu UI, for Preact, React and hono/jsx. One source; `build.ts` compiles it
+ * Charts in the look of Najimu, for Preact, React and hono/jsx. One source; `build.ts` compiles it
  * for each.
  */
 export { BarChart, type BarChartProps } from './barChart';

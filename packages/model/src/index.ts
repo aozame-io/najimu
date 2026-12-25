@@ -1,5 +1,5 @@
 /**
- * A viewer for 3D models in the look of Najimu UI, for Preact, React and hono/jsx. One source;
+ * A viewer for 3D models in the look of Najimu, for Preact, React and hono/jsx. One source;
  * `build.ts` compiles it for each. three.js reads and draws the models: the app installs `three` beside
  * this package.
  */

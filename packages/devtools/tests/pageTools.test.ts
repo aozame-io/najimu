@@ -155,7 +155,7 @@ describe('picking a color', () => {
     ]);
     expect(all('[aria-label^="CSS variables"] button').map((el) => el.textContent)).toEqual([
       '--brand',
-      // An app made with Najimu UI wants its tokens; those Tailwind sets for itself are nobody's
+      // An app made with Najimu wants its tokens; those Tailwind sets for itself are nobody's
       '--najimu-accent',
     ]);
   });
