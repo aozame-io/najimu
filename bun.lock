@@ -25,7 +25,7 @@
     },
     "packages/charts": {
       "name": "@najimu/charts",
-      "version": "0.1.0-alpha.1",
+      "version": "0.1.0",
       "devDependencies": {
         "@soroe/ui": "0.1.0-alpha.9",
         "dts-bundle-generator": "10.0.0",
