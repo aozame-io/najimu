@@ -1,7 +1,6 @@
 import { describe, expect, test } from 'bun:test';
 
 import {
-  allowedBeforePublic,
   allowedNext,
   distTag,
   newest,
@@ -34,93 +33,67 @@ test('parse は段を alpha=0・beta=1・rc=2・正式版=3 にする', () => {
   expect(parse('1.2.3-next.1').stage).toBe(3);
 });
 
-test('distTag は、正式版が出るまでは latest、出たあとのプレリリースは段の名前', () => {
-  expect(distTag([], '0.1.0-alpha.1')).toBe('latest');
-  expect(distTag(['0.0.0-placeholder.0', '0.1.0-alpha.1'], '0.1.0-beta.1')).toBe('latest');
-  expect(distTag(['0.1.0-rc.1'], '0.1.0')).toBe('latest');
-  expect(distTag(['0.1.0'], '0.1.1-alpha.1')).toBe('alpha');
-  expect(distTag(['0.1.0'], '0.2.0-rc.2')).toBe('rc');
-  expect(distTag(['0.1.0', '0.2.0-rc.2'], '0.1.1')).toBe('latest');
+test('distTag はプレリリースの段の名前、正式版は latest', () => {
+  expect(distTag('0.1.0')).toBe('latest');
+  expect(distTag('0.1.1-alpha.1')).toBe('alpha');
+  expect(distTag('0.2.0-beta.3')).toBe('beta');
+  expect(distTag('0.2.0-rc.2')).toBe('rc');
 });
 
-test('allowedBeforePublic は 0.1.0 のプレリリースだけ', () => {
-  ['0.1.0-alpha.1', '0.1.0-rc.2'].forEach((v) => {
-    expect(allowedBeforePublic(v)).toBe(true);
-  });
-  ['0.0.1', '0.1.0', '0.1.1-alpha.1', '1.0.0'].forEach((v) => {
-    expect(allowedBeforePublic(v)).toBe(false);
-  });
-});
-
-describe('allowedNext（一般公開の前）', () => {
-  test.each([
-    [[], '0.1.0-alpha.1'],
-    [['0.0.0-placeholder.0'], '0.1.0-alpha.1'],
-    [['0.1.0-alpha.1'], '0.1.0-alpha.2'],
-    [['0.1.0-alpha.1', '0.1.0-alpha.2'], '0.1.0-beta.1'],
-    [['0.1.0-alpha.3'], '0.1.0-rc.1'],
-  ])('%j → %s は通す', (published, next) => {
-    expect(allowedNext(published, next, false)).toBe(true);
-  });
-  test.each([
-    [[], '0.0.1'],
-    [[], '0.1.0'],
-    [[], '0.1.0-alpha.2'],
-    [['0.1.0-alpha.1'], '0.1.0-alpha.1'],
-    [['0.1.0-alpha.1'], '0.1.0-alpha.3'],
-    [['0.1.0-beta.1'], '0.1.0-alpha.2'],
-    [['0.1.0-alpha.2'], '0.1.0-beta.2'],
-    [['0.1.0-rc.1'], '0.1.0'],
-    [['0.1.0-rc.1'], '0.1.1-alpha.1'],
-  ])('%j → %s は落とす', (published, next) => {
-    expect(allowedNext(published, next, false)).toBe(false);
-  });
-});
-
-describe('allowedNext（一般公開のあと）', () => {
+describe('allowedNext', () => {
   // 正式版とプレリリースは別々に進む
   const both = ['0.1.0', '0.2.0-alpha.1', '0.2.0-alpha.2'];
   test.each([
-    [['0.1.0-rc.1'], '0.1.0'],
+    [[], '0.1.0'],
+    [['0.0.0-placeholder.0'], '0.1.0'],
     [['0.1.4'], '0.1.5'],
+    [['0.1.4'], '0.1.5-alpha.1'],
     [['0.1.4'], '0.2.0'],
     [['0.1.4'], '1.0.0-rc.1'],
+    [['0.1.0', '0.2.0-rc.1'], '0.2.0'],
     [both, '0.1.1'],
     [both, '0.2.0-alpha.3'],
+    [both, '0.2.0-beta.1'],
     [both, '0.2.0'],
   ])('%j → %s は通す', (published, next) => {
-    expect(allowedNext(published, next, true)).toBe(true);
+    expect(allowedNext(published, next)).toBe(true);
   });
   test.each([
+    [[], '0.0.1'],
+    [[], '0.1.0-alpha.1'],
+    [[], '1.0.0'],
+    [['0.1.0'], '0.1.0'],
+    [['0.1.4'], '0.1.3'],
     [['0.1.4'], '0.1.6'],
     [['0.1.4'], '0.2.1'],
     [['0.1.4'], '1.0.0-rc.2'],
     [['0.1.4'], '2.0.0'],
     [both, '0.1.2'],
+    [both, '0.2.0-alpha.4'],
     // alpha の dist-tag が 0.2.0-alpha.2 から戻ってしまう
     [both, '0.1.1-alpha.1'],
+    [[...both, '0.2.0-beta.1'], '0.2.0-alpha.3'],
   ])('%j → %s は落とす', (published, next) => {
-    expect(allowedNext(published, next, true)).toBe(false);
+    expect(allowedNext(published, next)).toBe(false);
   });
 });
 
 describe('nextVersion', () => {
   test.each([
-    [[], 'alpha', false, '0.1.0-alpha.1'],
-    [['0.1.0-alpha.1'], 'alpha', false, '0.1.0-alpha.2'],
-    [['0.1.0-alpha.3'], 'beta', false, '0.1.0-beta.1'],
-    [['0.1.0-alpha.3'], '0.1.0-alpha.4', false, '0.1.0-alpha.4'],
-    [['0.1.0-alpha.3'], '0.1.0-alpha.5', false, undefined],
-    [['0.1.0-beta.1'], 'alpha', false, undefined],
-    [['0.1.0-rc.1'], 'patch', false, undefined],
-    [['0.1.0-rc.1'], '', false, undefined],
-    [['0.1.0-rc.1'], 'patch', true, '0.1.0'],
-    [['0.1.0', '0.2.0-alpha.1'], '0.1.1', true, '0.1.1'],
-    [['0.1.4'], 'alpha', true, '0.1.5-alpha.1'],
-    [['0.1.4'], 'minor', true, '0.2.0'],
-    [['0.1.4'], 'major', true, '1.0.0'],
-  ])('%j を「%s」で上げる（一般公開 %p）と %s', (published, how, publicRelease, next) => {
-    expect(nextVersion(published, how, publicRelease)).toBe(next);
+    [[], 'patch', '0.1.0'],
+    [['0.1.4'], 'patch', '0.1.5'],
+    [['0.1.4'], 'alpha', '0.1.5-alpha.1'],
+    [['0.1.4'], 'minor', '0.2.0'],
+    [['0.1.4'], 'major', '1.0.0'],
+    [['0.1.0', '0.2.0-alpha.1'], 'alpha', '0.2.0-alpha.2'],
+    [['0.1.0', '0.2.0-alpha.1'], 'beta', '0.2.0-beta.1'],
+    [['0.1.0', '0.2.0-beta.1'], 'alpha', undefined],
+    [['0.1.0', '0.2.0-rc.1'], 'patch', '0.2.0'],
+    [['0.1.0', '0.2.0-alpha.1'], '0.1.1', '0.1.1'],
+    [['0.1.0'], '0.1.2', undefined],
+    [['0.1.0'], '', undefined],
+  ])('%j を「%s」で上げると %s', (published, how, next) => {
+    expect(nextVersion(published, how)).toBe(next);
   });
 });
 

@@ -158,8 +158,8 @@ const REGISTRY = 'https://registry.npmjs.org';
 
 /** npm に出ている版の全部。名前がまだ無ければ undefined。読めないときは止める（空として扱うと、別の答えになる） */
 export async function versionsOf(name: string): Promise<string[] | undefined> {
-  // スコープの / は %2f にする。公開直後の 404 を CDN に覚えさせない
-  const res = await fetch(`${REGISTRY}/${name.replace('/', '%2f')}`, {
+  // 公開直後の 404 を CDN に覚えさせない
+  const res = await fetch(`${REGISTRY}/${encodeURIComponent(name)}`, {
     headers: { 'Cache-Control': 'no-cache' },
   });
   if (res.status === 404) return undefined;

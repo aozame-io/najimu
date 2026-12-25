@@ -1,6 +1,6 @@
 {
   "name": "@najimu/charts",
-  "version": "0.1.0-alpha.1",
+  "version": "0.1.0",
   "private": true,
   "description": "Bar, line, stacked and scatter charts and a sparkline for Preact, React and hono/jsx, in the look of Soroe UI. They draw on a server, with no script for the hover",
   "keywords": [

@@ -31,20 +31,7 @@ import {
   versionsOf,
 } from './releasePackages';
 import { register } from './releaseRegister';
-import {
-  allowedBeforePublic,
-  allowedNext,
-  distTag,
-  nextVersion,
-  previousOf,
-  VERSION_RE,
-} from './releaseVersion';
-
-/**
- * 一般公開（正式版の 0.1.0）をしたか。それまでは 0.1.0 のプレリリースしか出させない。
- * 正式版を出すと決めたときに、ここを true にする変更を版上げと同じ PR に入れる
- */
-const PUBLIC_RELEASE = false as boolean;
+import { allowedNext, distTag, nextVersion, previousOf, VERSION_RE } from './releaseVersion';
 
 process.chdir(resolve(import.meta.dir, '..'));
 
@@ -78,13 +65,6 @@ async function check(): Promise<boolean> {
     );
     return false;
   }
-  if (!PUBLIC_RELEASE && !allowedBeforePublic(version)) {
-    annotate(
-      `一般公開までは 0.1.0 のプレリリースだけを出す（いま: ${version}）。正式版を出すと決めたら scripts/release.ts の PUBLIC_RELEASE を true にする`,
-      'package.json',
-    );
-    return false;
-  }
   const dirs = await versioned();
   const found = await Promise.all(dirs.map(manifest));
   const wrong = dirs.filter((_dir, i) => found[i]?.version !== version);
@@ -103,7 +83,7 @@ async function follows(
   unregistered: readonly string[],
 ): Promise<boolean> {
   const { version } = await manifest('.');
-  if (!allowedNext(known, version, PUBLIC_RELEASE)) {
+  if (!allowedNext(known, version)) {
     annotate(
       `${version} は出せない（数字が飛んでいるか、戻っているか、もう出ている）。mise run release:version -- <alpha|beta|rc|patch> で上げる`,
       'package.json',
@@ -152,7 +132,7 @@ async function bump(how: string | undefined): Promise<boolean> {
   // main の版は、マージされただけでまだ npm に無いことがあるので足す
   const { versions } = await published();
   const known = [...versions, (await mainVersion()) ?? current];
-  const next = nextVersion(known, how ?? '', PUBLIC_RELEASE);
+  const next = nextVersion(known, how ?? '');
   if (next === undefined) {
     console.error(
       `「${how ?? ''}」で上げられる版が無い。alpha / beta / rc / patch / minor / major / x.y.z のどれかを渡す（決まりは docs/RELEASE.md）`,
@@ -214,7 +194,7 @@ async function publish(): Promise<boolean> {
       console.log(`${pkg.name}@${pkg.version} は公開済み`);
       continue;
     }
-    const tag = distTag(state.versions, pkg.version);
+    const tag = distTag(pkg.version);
     await Bun.$`npm publish --access public --ignore-scripts --tag ${tag} ${provenance}`.cwd(
       output,
     );

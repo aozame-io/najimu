@@ -35,21 +35,15 @@ export function parse(version: string): Parsed {
 }
 
 /** 最初に出す版 */
-const FIRST_VERSION = '0.1.0-alpha.1';
-
-/** 一般公開の前に出してよい版か。0.1.0 のプレリリースだけ（正式版の 0.1.0 は一般公開のとき） */
-export function allowedBeforePublic(version: string): boolean {
-  return version.startsWith('0.1.0-');
-}
+const FIRST_VERSION = '0.1.0';
 
 /**
  * 1 つの並びの中で、前の版から次に出してよい版か（並びの選び方は allowedNext）。版を飛ばさず、戻らず、1 段だけ進むものだけを通す。
  *   正式版 x.y.z の次: x.y.(z+1)、またはそのプレリリースの .1（x.y.(z+1)-alpha.1 / -beta.1 / -rc.1）。
- *     x.(y+1).0・(x+1).0.0 とそのプレリリースの .1 も（一般公開（publicRelease）の前は allowedBeforePublic のものだけ）
+ *     x.(y+1).0・(x+1).0.0 とそのプレリリースの .1 も
  *   プレリリース x.y.z-段.N の次: 同じ段の N+1、後ろの段の .1（alpha → beta / rc、beta → rc）、正式版 x.y.z
  */
-function validStep(prev: string, next: string, publicRelease: boolean): boolean {
-  if (!publicRelease && !allowedBeforePublic(next)) return false;
+function validStep(prev: string, next: string): boolean {
   const p = parse(prev);
   const n = parse(next);
   if (p.stage < FINAL) {
@@ -103,17 +97,13 @@ function newestStable(published: readonly string[]): string | undefined {
  *   プレリリース: 出ている版のどれよりも新しい（alpha・beta・rc の dist-tag が戻らない）
  * どちらも、すぐ下の版から 1 段だけ進んでいること。まだ何も出ていなければ FIRST_VERSION だけ
  */
-export function allowedNext(
-  published: readonly string[],
-  next: string,
-  publicRelease: boolean,
-): boolean {
+export function allowedNext(published: readonly string[], next: string): boolean {
   if (!VERSION_RE.test(next)) return false;
   if (newest(published) === undefined) return next === FIRST_VERSION;
   const floor = next.includes('-') ? newest(published) : newestStable(published);
   if (floor !== undefined && !newer(parse(next), parse(floor))) return false;
   const prev = previousOf(published, next);
-  return prev !== undefined && validStep(prev, next, publicRelease);
+  return prev !== undefined && validStep(prev, next);
 }
 
 /** 上げ方（patch・minor・major・alpha・beta・rc）から考えられる版。先のものから順に試す */
@@ -141,21 +131,12 @@ function candidates(published: readonly string[], how: string): string[] {
 const HOWS = new Set<string>(['patch', 'minor', 'major', ...STAGES]);
 
 /** 上げ方か版の指定から、次に出す版を決める。出してよい版が無ければ undefined */
-export function nextVersion(
-  published: readonly string[],
-  how: string,
-  publicRelease: boolean,
-): string | undefined {
+export function nextVersion(published: readonly string[], how: string): string | undefined {
   const tried = HOWS.has(how) ? candidates(published, how) : [how];
-  return tried.find((v) => allowedNext(published, v, publicRelease));
+  return tried.find((v) => allowedNext(published, v));
 }
 
-/**
- * npm の dist-tag。正式版が出るまでは、プレリリースも latest に出す。npm は最初に出した版（名前を取るためだけの
- * 中身の無い版）に latest を付けるので、動かさないと `npm i @najimu/ui` が中身の無い版を入れてしまう。
- * 正式版が出たあとのプレリリースは、その段の名前（alpha・beta・rc）に出し、latest は動かさない。
- */
-export function distTag(published: readonly string[], version: string): string {
-  if (newestStable(published) === undefined) return 'latest';
+/** npm の dist-tag。プレリリースはその段の名前（alpha・beta・rc）に出し、`npm i @najimu/ui` の latest は動かさない */
+export function distTag(version: string): string {
   return /-(?<stage>alpha|beta|rc)\./u.exec(version)?.groups?.['stage'] ?? 'latest';
 }

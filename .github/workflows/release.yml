@@ -50,27 +50,23 @@ jobs:
       actions: read
     outputs:
       publish: ${{ steps.plan.outputs.publish }}
-      sha: ${{ steps.sha.outputs.sha }}
+      sha: ${{ github.event.workflow_run.head_sha || github.sha }}
     steps:
-      - name: 対象の commit（CI が通ったもの）
-        id: sha
+      - name: 手で起動したときは、その commit で CI が通ったかを確かめる
+        if: github.event_name == 'workflow_dispatch'
         env:
           GH_TOKEN: ${{ github.token }}
           GH_REPO: ${{ github.repository }}
-          RUN_SHA: ${{ github.event.workflow_run.head_sha }}
         run: |
-          sha=${RUN_SHA:-$GITHUB_SHA}
-          if [[ $GITHUB_EVENT_NAME == workflow_dispatch ]]; then
-            passed=$(gh api "repos/$GH_REPO/actions/workflows/ci.yml/runs?head_sha=$sha&event=push&status=success&per_page=1" --jq .total_count)
-            if [[ $passed == 0 ]]; then
-              echo "::error::$sha では main への push の CI が通っていないので出さない（CI が通るのを待つか、CI を通してから起動し直す）"
-              exit 1
-            fi
+          passed=$(gh api "repos/$GH_REPO/actions/workflows/ci.yml/runs?head_sha=$GITHUB_SHA&event=push&status=success&per_page=1" --jq .total_count)
+          if [[ $passed == 0 ]]; then
+            echo "::error::$GITHUB_SHA では main への push の CI が通っていないので出さない（CI が通ってから起動し直す）"
+            exit 1
           fi
-          echo "sha=$sha" >>"$GITHUB_OUTPUT"
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
-          ref: ${{ steps.sha.outputs.sha }}
+          # CI が通った commit（手で起動したときは main の先頭）
+          ref: ${{ github.event.workflow_run.head_sha || github.sha }}
           persist-credentials: false
       - &bun
         name: bun（scripts/release.ts を動かすだけ。依存は入れない）
