@@ -1,7 +1,7 @@
 {
   "name": "najimu",
   "private": true,
-  "description": "Najimu - React component library",
+  "description": "Najimu - UI components for React, Preact, and Hono",
   "type": "module",
   "packageManager": "bun@1.5.0",
   "workspaces": [
