@@ -1,4 +1,5 @@
 # すべての PR と main への push で検査を回す。`uses:` はコミットの SHA で固定する（後ろのコメントが版）
+# main への push で通ったら、Release（release.yml）がそれを受けて動く
 name: CI
 
 on:
@@ -21,7 +22,7 @@ jobs:
   check:
     name: 検査とテスト
     runs-on: ubuntu-24.04
-    timeout-minutes: 10
+    timeout-minutes: 20
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -36,3 +37,5 @@ jobs:
           cache: true
       - run: mise run secrets
       - run: mise run check
+      # npm に出す形を全部作ってみる（公開のときに初めて落ちないように）
+      - run: mise run pack

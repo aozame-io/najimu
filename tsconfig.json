@@ -2,6 +2,6 @@
   "$schema": "https://json.schemastore.org/tsconfig",
   // 型チェックは `bun check`（`mise run typecheck`）。TypeScript 本体は、公開物に入れる型の宣言を作るとき（packages/charts/pack.ts）だけ使う。
   "extends": "@aozame/dev-tools/tsconfig.json",
-  "include": ["packages", "tests", "types", "*.ts", ".syncpackrc.ts"],
+  "include": ["packages", "scripts", "tests", "types", "*.ts", ".syncpackrc.ts"],
   "exclude": ["dist"]
 }
