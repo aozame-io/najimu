@@ -1,0 +1,133 @@
+.month {
+  width: fit-content;
+}
+
+.head {
+  display: flex;
+  gap: var(--najimu-space-s);
+  align-items: center;
+  justify-content: space-between;
+}
+
+.previous:dir(rtl) > *,
+.next:dir(rtl) > * {
+  scale: -1 1;
+}
+
+.title {
+  font-weight: var(--najimu-weight-bold);
+}
+
+.grid {
+  margin-top: var(--najimu-space-s);
+  border-spacing: 0 var(--najimu-space-2xs);
+}
+
+.grid th {
+  padding: 0;
+  font-size: var(--najimu-text-s);
+  font-weight: var(--najimu-weight-normal);
+  color: var(--najimu-text-muted);
+}
+
+.grid td {
+  box-sizing: border-box;
+  width: var(--najimu-control-l);
+  height: var(--najimu-control-l);
+  padding: 0;
+  text-align: center;
+}
+
+/* The days share the width, all the same */
+.month.is-fill {
+  width: auto;
+}
+
+.is-fill > .grid {
+  width: 100%;
+  table-layout: fixed;
+}
+
+.is-fill > .grid td {
+  width: auto;
+}
+
+.day {
+  font-variant-numeric: tabular-nums;
+  cursor: pointer;
+  border-radius: var(--najimu-radius-s);
+}
+
+.day:hover {
+  background: var(--najimu-surface-hover);
+}
+
+.day.is-today {
+  font-weight: var(--najimu-weight-bold);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+/* The days off of the country. They can be chosen as any other */
+.day.is-weekend {
+  color: var(--najimu-text-muted);
+}
+
+.day.is-noted::after {
+  display: block;
+  width: 4px;
+  height: 4px;
+  margin: 0 auto;
+  margin-bottom: calc(-1 * var(--najimu-space-xs));
+  content: "";
+  background: currentcolor;
+  border-radius: var(--najimu-radius-full);
+}
+
+.day.is-selected {
+  background: var(--najimu-accent-soft);
+}
+
+.day.is-end {
+  color: var(--najimu-on-accent-mark);
+  background: var(--najimu-accent-mark);
+}
+
+.day[aria-disabled] {
+  color: var(--najimu-text-muted);
+  text-decoration: line-through;
+  cursor: default;
+}
+
+.day[aria-disabled]:hover {
+  background: none;
+}
+
+.day:focus-visible {
+  outline: 2px solid var(--najimu-accent-text);
+  outline-offset: 1px;
+}
+
+@media (forced-colors: active) {
+  .day.is-selected {
+    border: 1px solid Highlight;
+  }
+
+  .day.is-end {
+    color: HighlightText;
+    forced-color-adjust: none;
+    background: Highlight;
+  }
+}
+
+.note {
+  min-height: var(--najimu-control-s);
+  margin-top: var(--najimu-space-xs);
+  font-size: var(--najimu-text-s);
+}
+
+.hint {
+  margin-top: var(--najimu-space-s);
+  font-size: var(--najimu-text-s);
+  color: var(--najimu-text-muted);
+}

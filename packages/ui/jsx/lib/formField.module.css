@@ -1,0 +1,31 @@
+.form-field {
+  display: grid;
+  gap: var(--najimu-space-xs);
+  justify-items: start;
+}
+
+.label {
+  font-weight: var(--najimu-weight-medium);
+}
+
+.required {
+  margin-inline-start: var(--najimu-space-s);
+  font-size: var(--najimu-text-s);
+  font-weight: var(--najimu-weight-normal);
+  color: var(--najimu-text-muted);
+}
+
+.hint,
+.error {
+  margin: 0;
+  font-size: var(--najimu-text-s);
+  color: var(--najimu-text-muted);
+}
+
+.error {
+  color: var(--najimu-danger);
+}
+
+.error:empty {
+  margin-top: calc(-1 * var(--najimu-space-xs)); /* takes the gap back while there is none */
+}

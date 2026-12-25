@@ -1,0 +1,121 @@
+/* A surface of its own: the text can be read on the accent color of the person's own message too */
+.quote {
+  box-sizing: border-box;
+  display: flex;
+  flex: none;
+  gap: var(--najimu-space-xs);
+  align-items: center;
+  min-width: 0;
+  max-width: 100%;
+  padding: var(--najimu-space-xs);
+  color: var(--najimu-text);
+  white-space: normal;
+  background: var(--najimu-surface);
+  border: 1px solid var(--najimu-border);
+  border-radius: var(--najimu-radius-m);
+}
+
+/* In a message. Its text can be a bare text node, which `:last-child` does not see */
+article .quote {
+  margin-block-end: var(--najimu-space-s);
+}
+
+.main {
+  display: flex;
+  flex: 1;
+  gap: var(--najimu-space-m);
+  align-items: center;
+  min-width: 0;
+  min-height: var(--najimu-control-s);
+  padding: 0 var(--najimu-space-xs);
+  font: inherit;
+  font-size: var(--najimu-text-s);
+  color: inherit;
+  text-align: start;
+  background: none;
+  border: 0;
+  border-radius: var(--najimu-radius-s);
+}
+
+button.main {
+  cursor: pointer;
+}
+
+button.main:hover {
+  background: var(--najimu-surface-hover);
+}
+
+button.main:focus-visible {
+  outline: 2px solid var(--najimu-accent-text);
+  outline-offset: 1px;
+}
+
+.bar {
+  flex: none;
+  align-self: stretch;
+  width: 3px;
+  background: var(--najimu-accent-mark);
+  border-radius: var(--najimu-radius-full);
+}
+
+.picture {
+  flex: none;
+  width: var(--najimu-control-l);
+  height: var(--najimu-control-l);
+  object-fit: cover;
+  border-radius: var(--najimu-radius-s);
+}
+
+.words {
+  display: grid;
+  flex: 1;
+  min-width: 0;
+}
+
+.name {
+  font-weight: var(--najimu-weight-medium);
+}
+
+.name,
+.text {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.text {
+  color: var(--najimu-text-muted);
+}
+
+.replies {
+  display: inline-flex;
+  gap: var(--najimu-space-s);
+  align-items: center;
+  min-height: var(--najimu-control-m);
+  padding: 0 var(--najimu-space-s);
+  font: inherit;
+  font-size: var(--najimu-text-s);
+  color: var(--najimu-text-muted);
+  cursor: pointer;
+  background: none;
+  border: 0;
+  border-radius: var(--najimu-radius-m);
+}
+
+.replies:hover {
+  background: var(--najimu-surface-hover);
+}
+
+.replies:focus-visible {
+  outline: 2px solid var(--najimu-accent-text);
+  outline-offset: 1px;
+}
+
+.people {
+  display: inline-flex;
+}
+
+.count {
+  font-weight: var(--najimu-weight-medium);
+  color: var(--najimu-accent-text);
+}

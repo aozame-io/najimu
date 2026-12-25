@@ -1,0 +1,114 @@
+.picker {
+  display: grid;
+  gap: var(--najimu-space-m);
+  max-width: 280px;
+}
+
+.rail {
+  position: relative;
+  display: block;
+  height: var(--najimu-control-s);
+}
+
+.track {
+  position: absolute;
+  inset-block: var(--najimu-space-2xs);
+  width: 100%;
+  height: calc(100% - 2 * var(--najimu-space-2xs));
+  forced-color-adjust: none;
+  border: 1px solid var(--najimu-input-border);
+  border-radius: var(--najimu-radius-full);
+}
+
+.track:dir(rtl) {
+  scale: -1 1;
+}
+
+.slider {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  appearance: none;
+  cursor: pointer;
+  background: none;
+  border-radius: var(--najimu-radius-full);
+}
+
+.slider:focus-visible {
+  outline: 2px solid var(--najimu-accent-text);
+  outline-offset: 1px;
+}
+
+/* A ring in the two colors of the page, so that one of them shows on any color */
+.slider::-webkit-slider-thumb {
+  box-sizing: border-box;
+  width: var(--najimu-control-s);
+  height: var(--najimu-control-s);
+  appearance: none;
+  outline: 2px solid var(--najimu-text);
+  outline-offset: -1px;
+  background: none;
+  border: 3px solid var(--najimu-surface);
+  border-radius: var(--najimu-radius-full);
+}
+
+.slider::-moz-range-thumb {
+  box-sizing: border-box;
+  width: var(--najimu-control-s);
+  height: var(--najimu-control-s);
+  outline: 2px solid var(--najimu-text);
+  outline-offset: -1px;
+  background: none;
+  border: 3px solid var(--najimu-surface);
+  border-radius: var(--najimu-radius-full);
+}
+
+.code,
+.swatches {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--najimu-space-s);
+  align-items: center;
+}
+
+.code .hex {
+  flex: 1;
+  width: auto;
+  min-width: 8em;
+  font-family: var(--najimu-font-mono);
+}
+
+.sample {
+  display: block;
+  width: var(--najimu-control-s);
+  height: var(--najimu-control-s);
+  forced-color-adjust: none;
+  border: 1px solid var(--najimu-input-border);
+  border-radius: var(--najimu-radius-s);
+}
+
+.swatch {
+  padding: var(--najimu-space-2xs);
+  cursor: pointer;
+  outline-offset: 0;
+  background: none;
+  border: 0;
+  border-radius: var(--najimu-radius-s);
+}
+
+.swatch[aria-pressed="true"] {
+  box-shadow: 0 0 0 2px var(--najimu-text);
+}
+
+.swatch:focus-visible {
+  outline: 2px solid var(--najimu-accent-text);
+  outline-offset: 2px;
+}
+
+@media (forced-colors: active) {
+  .swatch[aria-pressed="true"] {
+    border: 2px solid Highlight;
+  }
+}

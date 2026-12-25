@@ -1,0 +1,10 @@
+.link {
+  color: var(--najimu-accent-text);
+  text-underline-offset: 2px;
+}
+
+.link:focus-visible {
+  outline: 2px solid var(--najimu-accent-text);
+  outline-offset: 2px;
+  border-radius: var(--najimu-radius-s);
+}

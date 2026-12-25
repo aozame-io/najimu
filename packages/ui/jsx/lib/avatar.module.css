@@ -1,0 +1,61 @@
+.avatar {
+  box-sizing: border-box;
+  display: inline-grid;
+  flex: none;
+  place-items: center;
+  width: var(--najimu-control-l);
+  height: var(--najimu-control-l);
+  overflow: hidden;
+  font-size: var(--najimu-text-s);
+  font-weight: var(--najimu-weight-medium);
+  color: var(--najimu-text);
+
+  /* Two kanji may break between them, and the second would be cut off */
+  white-space: nowrap;
+  object-fit: cover;
+  background: var(--najimu-surface-hover);
+  border: 1px solid var(--najimu-border);
+  border-radius: var(--najimu-radius-full);
+}
+
+.avatar.is-l {
+  width: calc(2 * var(--najimu-control-m));
+  height: calc(2 * var(--najimu-control-m));
+  font-size: var(--najimu-text-xl);
+}
+
+.avatar.is-xl {
+  width: calc(3 * var(--najimu-control-l));
+  height: calc(3 * var(--najimu-control-l));
+  font-size: var(--najimu-text-2xl);
+}
+
+.avatar.is-s {
+  width: var(--najimu-control-s);
+  height: var(--najimu-control-s);
+  letter-spacing: -0.02em;
+}
+
+.avatar.is-square {
+  border-radius: var(--najimu-radius-m);
+}
+
+/* Each a little over the one before, with a line of the surface between them */
+.group {
+  display: inline-flex;
+  align-items: center;
+  vertical-align: middle;
+}
+
+.group > .avatar {
+  box-shadow: 0 0 0 2px var(--najimu-surface);
+}
+
+.group > .avatar:not(:first-child) {
+  margin-inline-start: calc(-1 * var(--najimu-space-s));
+}
+
+.avatar.more {
+  font-size: var(--najimu-text-s);
+  color: var(--najimu-text-muted);
+}

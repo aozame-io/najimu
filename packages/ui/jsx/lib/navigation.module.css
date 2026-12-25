@@ -1,0 +1,188 @@
+.skip {
+  position: absolute;
+  inset-inline-start: var(--najimu-space-m);
+  top: var(--najimu-space-m);
+  z-index: var(--najimu-layer-popup);
+  padding: var(--najimu-space-m) var(--najimu-space-l);
+  color: var(--najimu-accent-text);
+  background: var(--najimu-surface-raised);
+  border-radius: var(--najimu-radius-s);
+}
+
+.skip:not(:focus) {
+  clip-path: inset(50%);
+}
+
+.crumbs,
+.nav,
+.steps {
+  padding: 0;
+  margin: 0;
+  list-style: none;
+}
+
+.crumbs {
+  display: flex;
+  flex-wrap: wrap;
+}
+
+.crumbs > li + li::before {
+  margin: 0 var(--najimu-space-m);
+  color: var(--najimu-text-muted);
+  content: "/" / "";
+}
+
+.crumbs .folded {
+  display: inline-flex;
+  align-items: center;
+}
+
+/* The levels that are folded away, below their button */
+.levels {
+  position: fixed;
+  inset: auto;
+  box-sizing: border-box;
+  max-width: calc(100vw - 2 * var(--najimu-space-m));
+  padding: var(--najimu-space-xs);
+  margin: 0;
+  color: var(--najimu-text);
+  list-style: none;
+  background: var(--najimu-surface-raised);
+  border: 1px solid var(--najimu-border);
+  border-radius: var(--najimu-radius-m);
+  box-shadow: var(--najimu-shadow-m);
+}
+
+.crumbs a {
+  display: inline-block;
+  min-height: var(--najimu-control-s);
+  color: var(--najimu-accent-text);
+  text-underline-offset: 2px;
+}
+
+.crumbs a[aria-current] {
+  color: inherit;
+  text-decoration: none;
+}
+
+.nav {
+  display: grid;
+  gap: var(--najimu-space-2xs);
+}
+
+.nav .nav {
+  margin-inline-start: var(--najimu-space-xl);
+}
+
+.nav a {
+  display: flex;
+  gap: var(--najimu-space-m);
+  align-items: center;
+  min-height: var(--najimu-control-m);
+  padding: 0 var(--najimu-space-m);
+  color: inherit;
+  text-decoration: none;
+  border-radius: var(--najimu-radius-s);
+}
+
+.nav a:hover {
+  background: var(--najimu-surface-hover);
+}
+
+.nav a[aria-current] {
+  font-weight: var(--najimu-weight-medium);
+  color: var(--najimu-accent-text);
+  background: var(--najimu-accent-soft);
+}
+
+/* Only the icons: as wide as they are high, with the title for screen readers and as a tooltip */
+.nav.is-compact a {
+  justify-content: center;
+  width: var(--najimu-control-m);
+  padding: 0;
+}
+
+.nav-letter {
+  font-weight: var(--najimu-weight-medium);
+}
+
+.nav-title {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  white-space: nowrap;
+  clip-path: inset(50%);
+}
+
+.steps {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--najimu-space-m) var(--najimu-space-2xl);
+}
+
+.steps li {
+  display: flex;
+  gap: var(--najimu-space-m);
+  align-items: center;
+  color: var(--najimu-text-muted);
+}
+
+.steps li[aria-current] {
+  font-weight: var(--najimu-weight-medium);
+  color: var(--najimu-text);
+}
+
+.step-number {
+  box-sizing: border-box;
+  display: grid;
+  flex: none;
+  place-items: center;
+  min-width: var(--najimu-control-s);
+  height: var(--najimu-control-s);
+  border: 1px solid var(--najimu-input-border);
+  border-radius: var(--najimu-radius-full);
+}
+
+.step-number.is-done {
+  color: var(--najimu-accent-text);
+  border-color: var(--najimu-accent-text);
+}
+
+.steps li[aria-current] .step-number {
+  color: var(--najimu-on-accent-mark);
+  background: var(--najimu-accent-mark);
+  border-color: transparent;
+}
+
+.step-done {
+  font-size: var(--najimu-text-s);
+}
+
+.skip:focus,
+.crumbs a:focus-visible,
+.nav a:focus-visible {
+  outline: 2px solid var(--najimu-accent-text);
+  border-radius: var(--najimu-radius-s);
+}
+
+.crumbs .levels a {
+  display: block;
+  padding: var(--najimu-space-xs) var(--najimu-space-m);
+  color: var(--najimu-text);
+  text-decoration: none;
+  border-radius: var(--najimu-radius-s);
+}
+
+.crumbs .levels a:hover {
+  background: var(--najimu-surface-hover);
+}
+
+@media (forced-colors: active) {
+  .nav a[aria-current],
+  .steps li[aria-current] .step-number {
+    color: HighlightText;
+    forced-color-adjust: none;
+    background: Highlight;
+  }
+}

@@ -1,0 +1,66 @@
+{
+  "name": "@najimu/code",
+  "version": "0.1.0-alpha.1",
+  "private": true,
+  "description": "A code viewer and a diff viewer for Preact, React and hono/jsx, in the look of Najimu UI: colors for 36 languages, line numbers, and long files that stay light",
+  "keywords": [
+    "code",
+    "syntax-highlighting",
+    "diff",
+    "viewer",
+    "highlight",
+    "react",
+    "preact",
+    "hono"
+  ],
+  "license": "MIT",
+  "homepage": "https://github.com/aozame-io/najimu/tree/main/packages/code#readme",
+  "bugs": "https://github.com/aozame-io/najimu/issues",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/aozame-io/najimu.git",
+    "directory": "packages/code"
+  },
+  "//": "npm に出す形は pack.ts が作る。ここは元のファイルで、exports はこのリポジトリのカタログと試験が読む。色と文字は @najimu/theme のトークン。色分けする highlight.js は、ビルドがパッケージの中に言語ごとに束ね、使う言語だけを読む",
+  "type": "module",
+  "exports": {
+    "./hono": "./src/index.ts",
+    "./preact": "./src/index.ts",
+    "./react": "./src/index.ts"
+  },
+  "imports": {
+    "#files": {
+      "react": "@najimu/files/react",
+      "hono": "@najimu/files/hono",
+      "default": "@najimu/files/preact"
+    },
+    "#jsx": {
+      "react": "@najimu/core/jsx/react",
+      "hono": "@najimu/core/jsx/hono",
+      "default": "@najimu/core/jsx/preact"
+    },
+    "#jsx/*": {
+      "react": "react/*",
+      "hono": "hono/jsx/*",
+      "default": "@najimu/core/jsx/preact"
+    },
+    "#ui": {
+      "react": "@najimu/ui/react",
+      "hono": "@najimu/ui/hono",
+      "default": "@najimu/ui/preact"
+    }
+  },
+  "dependencies": {
+    "@najimu/core": "workspace:*",
+    "@najimu/files": "workspace:*",
+    "@najimu/theme": "workspace:*",
+    "@najimu/ui": "workspace:*"
+  },
+  "devDependencies": {
+    "diff": "10.0.1",
+    "highlight.js": "11.13.0",
+    "hono": "5.0.3",
+    "preact": "11.3.0",
+    "react": "19.3.1"
+  }
+}

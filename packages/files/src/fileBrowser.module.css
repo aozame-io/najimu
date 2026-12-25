@@ -1,0 +1,281 @@
+.browser {
+  position: relative;
+  min-width: 0;
+  min-height: 160px; /* an empty folder too has room to drop files on */
+  container-type: inline-size;
+}
+
+.browser.is-moving {
+  cursor: grabbing;
+}
+
+.cell {
+  padding-inline: var(--najimu-space-l);
+  color: var(--najimu-text-muted);
+  white-space: nowrap;
+}
+
+.cell.is-end {
+  font-variant-numeric: tabular-nums;
+  text-align: end;
+}
+
+.file {
+  cursor: default;
+  user-select: none;
+  border-radius: var(--najimu-radius-m);
+}
+
+.file:hover {
+  background: var(--najimu-surface-hover);
+}
+
+.file.is-selected {
+  background: var(--najimu-accent-soft);
+}
+
+.file:focus {
+  outline: none;
+}
+
+.file:focus-visible {
+  outline: 2px solid var(--najimu-accent-text);
+  outline-offset: -2px;
+}
+
+.file.is-dragged {
+  opacity: 0.5;
+}
+
+.file.is-over {
+  outline: 2px solid var(--najimu-accent-mark);
+  outline-offset: -2px;
+  background: var(--najimu-accent-soft);
+}
+
+.box > input {
+  display: block;
+  width: var(--najimu-icon-l);
+  height: var(--najimu-icon-l);
+  margin: var(--najimu-space-2xs);
+  accent-color: var(--najimu-accent-mark);
+}
+
+/* The browser draws an empty one in its own gray, which is another gray than ours in the dark */
+.box > input:not(:checked) {
+  box-sizing: border-box;
+  appearance: none;
+  background: var(--najimu-input-bg);
+  border: 1px solid var(--najimu-input-border);
+  border-radius: var(--najimu-radius-s);
+}
+
+.main {
+  display: flex;
+  gap: var(--najimu-space-m);
+  align-items: center;
+  min-width: 0;
+}
+
+.picture {
+  position: relative;
+  display: grid;
+  flex: none;
+}
+
+.busy {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  background: var(--najimu-surface-hover);
+  border-radius: var(--najimu-radius-s);
+}
+
+.text {
+  display: grid;
+  flex: 1;
+  min-width: 0;
+}
+
+.line {
+  display: flex;
+  gap: var(--najimu-space-s);
+  align-items: center;
+  min-width: 0;
+}
+
+.name {
+  min-width: 0;
+  padding: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  font: inherit;
+  color: inherit;
+  text-align: start;
+  white-space: nowrap;
+  background: none;
+  border: 0;
+}
+
+button.name {
+  cursor: pointer;
+}
+
+button.name:hover {
+  text-decoration: underline;
+}
+
+.marks {
+  display: inline-flex;
+  flex: none;
+  gap: var(--najimu-space-xs);
+  align-items: center;
+  color: var(--najimu-text-muted);
+}
+
+.detail {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  font-size: var(--najimu-text-s);
+  color: var(--najimu-text-muted);
+  white-space: nowrap;
+}
+
+.list {
+  display: grid;
+}
+
+.list .rows {
+  display: grid;
+  grid-template-columns: subgrid;
+  grid-column: 1 / -1;
+}
+
+.list .file,
+.list .head {
+  display: grid;
+  grid-template-columns: subgrid;
+  grid-column: 1 / -1;
+  align-items: center;
+  min-height: var(--najimu-control-xl);
+}
+
+.list .head {
+  min-height: var(--najimu-control-l);
+  font-size: var(--najimu-text-s);
+  color: var(--najimu-text-muted);
+  border-block-end: 1px solid var(--najimu-border);
+}
+
+.list .box {
+  grid-column: box;
+  padding-inline: var(--najimu-space-m) var(--najimu-space-xs);
+}
+
+.list .main {
+  grid-column: main;
+  padding-inline: var(--najimu-space-s);
+}
+
+.list .more {
+  grid-column: more;
+  padding-inline-end: var(--najimu-space-xs);
+}
+
+/* The columns say it already */
+.list .detail {
+  display: none;
+}
+
+@container (width < 560px) {
+  .list .cell {
+    display: none;
+  }
+
+  .list .detail {
+    display: block;
+  }
+
+  /* Two lines, and a row that a finger finds */
+  .list .file {
+    padding-block: var(--najimu-space-s);
+  }
+}
+
+.tiles .rows {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(140px, 100%), 1fr));
+  gap: var(--najimu-space-l);
+}
+
+.tiles .file {
+  position: relative;
+  min-width: 0;
+  padding: var(--najimu-space-s);
+  border: 1px solid var(--najimu-border);
+}
+
+.tiles .file.is-selected {
+  border-color: var(--najimu-accent-mark);
+}
+
+.tiles .main {
+  flex-direction: column;
+  align-items: stretch;
+}
+
+.tiles .box {
+  position: absolute;
+  inset-block-start: var(--najimu-space-m);
+  inset-inline-start: var(--najimu-space-m);
+  z-index: var(--najimu-layer-raised);
+}
+
+/* On the picture, so that the name and the size have the whole width */
+.tiles .more {
+  position: absolute;
+  inset-block-start: var(--najimu-space-s);
+  inset-inline-end: var(--najimu-space-s);
+  z-index: var(--najimu-layer-raised);
+  background: var(--najimu-surface);
+  border-radius: var(--najimu-radius-m);
+}
+
+/* Folders and files whose menus nobody can point at keep them in sight: on a phone, always */
+@media (hover: hover) {
+  .tiles .file:not(:hover, :focus, :focus-within, .is-selected) .box {
+    opacity: 0;
+  }
+}
+
+.drop {
+  position: absolute;
+  inset: 0;
+  z-index: var(--najimu-layer-raised);
+  display: grid;
+  place-items: end center;
+  padding: var(--najimu-space-xl);
+  pointer-events: none;
+  background: var(--najimu-accent-soft);
+  border: 2px dashed var(--najimu-accent-mark);
+  border-radius: var(--najimu-radius-m);
+}
+
+.sign {
+  max-width: 280px;
+  padding: var(--najimu-space-s) var(--najimu-space-l);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  color: var(--najimu-on-accent-mark);
+  white-space: nowrap;
+  background: var(--najimu-accent-mark);
+  border-radius: var(--najimu-radius-full);
+  box-shadow: var(--najimu-shadow-m);
+}
+
+.sign.is-moved {
+  position: fixed;
+  z-index: var(--najimu-layer-popup);
+  pointer-events: none;
+}

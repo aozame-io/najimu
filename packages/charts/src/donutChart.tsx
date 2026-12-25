@@ -1,6 +1,6 @@
 /** @jsxRuntime automatic */
 /** @jsxImportSource #jsx */
-import { useLocale } from '#soroe-ui';
+import { useLocale } from '#core';
 
 import { cx, styleOf } from './cx';
 import { colorOf, partOf, writerOf, type ChartFormat, type ChartItem } from './data';

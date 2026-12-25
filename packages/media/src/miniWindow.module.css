@@ -1,0 +1,132 @@
+.window {
+  position: fixed;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  color: var(--najimu-text);
+  background: var(--najimu-surface-raised);
+}
+
+.window:focus-visible {
+  outline: 2px solid var(--najimu-accent-text);
+  outline-offset: 2px;
+}
+
+.is-over {
+  z-index: var(--najimu-layer-raised);
+}
+
+.is-anchored {
+  inset-block-start: anchor(start);
+  inset-inline-start: anchor(start);
+  width: anchor-size(width);
+  height: anchor-size(height);
+  /* stylelint-disable-next-line najimu/known-tokens -- the name of an anchor, not a token */
+  position-anchor: --najimu-mini-window;
+}
+
+.is-docked {
+  z-index: var(--najimu-layer-sticky);
+  width: 20rem;
+  max-width: calc(100vw - var(--najimu-space-l) * 2);
+  max-height: calc(100vh - var(--najimu-space-l) * 2);
+  border: 1px solid var(--najimu-border);
+  border-radius: var(--najimu-radius-m);
+  box-shadow: var(--najimu-shadow-m);
+}
+
+.is-large {
+  width: 32rem;
+}
+
+.is-top-start {
+  inset-block-start: var(--najimu-space-l);
+  inset-inline-start: var(--najimu-space-l);
+}
+
+.is-top-end {
+  inset-block-start: var(--najimu-space-l);
+  inset-inline-end: var(--najimu-space-l);
+}
+
+.is-bottom-start {
+  inset-block-end: var(--najimu-space-l);
+  inset-inline-start: var(--najimu-space-l);
+}
+
+.is-bottom-end {
+  inset-block-end: var(--najimu-space-l);
+  inset-inline-end: var(--najimu-space-l);
+}
+
+.bar {
+  display: flex;
+  flex: none;
+  gap: var(--najimu-space-xs);
+  align-items: center;
+  padding: var(--najimu-space-xs);
+  padding-inline-start: var(--najimu-space-m);
+  touch-action: none;
+  cursor: grab;
+  user-select: none;
+}
+
+.bar[hidden] {
+  display: none;
+}
+
+.title {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  font-size: var(--najimu-text-s);
+  font-weight: var(--najimu-weight-medium);
+  white-space: nowrap;
+}
+
+.content {
+  display: grid;
+  flex: 1;
+  min-height: 0;
+}
+
+.slot {
+  position: relative;
+  display: grid;
+  width: 100%;
+  background: var(--najimu-surface-hover);
+  border-radius: var(--najimu-radius-m);
+}
+
+.is-anchor {
+  /* stylelint-disable-next-line najimu/known-tokens -- the name of an anchor, not a token */
+  anchor-name: --najimu-mini-window;
+}
+
+.jump {
+  place-self: center;
+  padding: var(--najimu-space-s) var(--najimu-space-m);
+  font: inherit;
+  font-size: var(--najimu-text-s);
+  color: var(--najimu-text-muted);
+  background: none;
+  border: 0;
+  border-radius: var(--najimu-radius-s);
+}
+
+.jump:not(.is-shown, :focus-visible) {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  white-space: nowrap;
+  clip-path: inset(50%);
+}
+
+.jump:focus-visible {
+  z-index: var(--najimu-layer-sticky);
+  color: var(--najimu-text);
+  outline: 2px solid var(--najimu-accent-text);
+  background: var(--najimu-surface-raised);
+}

@@ -1,0 +1,109 @@
+.timeline {
+  --dot: 10px;
+  --column: var(--najimu-control-s);
+
+  display: grid;
+  padding: 0;
+  margin: 0;
+  list-style: none;
+}
+
+.item {
+  --tone: var(--najimu-input-border);
+
+  position: relative;
+  display: grid;
+  grid-template-columns: var(--column) minmax(0, 1fr);
+  gap: var(--najimu-space-m);
+  padding-bottom: var(--najimu-space-xl);
+}
+
+.item:last-child {
+  padding-bottom: 0;
+}
+
+/* The line to the next one, behind the dots */
+.item:not(:last-child)::before {
+  position: absolute;
+  inset-block: var(--column) 0;
+  inset-inline-start: calc(var(--column) / 2 - 1px);
+  width: 2px;
+  content: "";
+  background: var(--najimu-border);
+}
+
+.dot {
+  box-sizing: border-box;
+  display: grid;
+  place-items: center;
+
+  /* Beside the first line of the title, where the line starts, also when the title takes several */
+  place-self: start center;
+  width: var(--dot);
+  height: var(--dot);
+  margin-block: calc((var(--column) - var(--dot)) / 2);
+  background: var(--najimu-surface);
+  border: 2px solid var(--tone);
+  border-radius: var(--najimu-radius-full);
+}
+
+.dot.has-icon {
+  width: var(--column);
+  height: var(--column);
+  margin-block: 0;
+  color: var(--tone);
+  border-width: 1px;
+}
+
+.is-accent {
+  --tone: var(--najimu-accent-mark);
+}
+
+.is-success {
+  --tone: var(--najimu-success);
+}
+
+.is-warning {
+  --tone: var(--najimu-warning);
+}
+
+.is-danger {
+  --tone: var(--najimu-danger);
+}
+
+.body {
+  min-width: 0;
+  padding-block: calc((var(--column) - 1lh) / 2);
+}
+
+.head {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--najimu-space-2xs) var(--najimu-space-m);
+  align-items: baseline;
+}
+
+.title {
+  font-weight: var(--najimu-weight-medium);
+  overflow-wrap: anywhere;
+}
+
+.time {
+  font-size: var(--najimu-text-s);
+  color: var(--najimu-text-muted);
+}
+
+.text {
+  margin-top: var(--najimu-space-xs);
+  color: var(--najimu-text-muted);
+}
+
+@media (forced-colors: active) {
+  .dot {
+    border-color: CanvasText;
+  }
+
+  .item:not(:last-child)::before {
+    background: CanvasText;
+  }
+}

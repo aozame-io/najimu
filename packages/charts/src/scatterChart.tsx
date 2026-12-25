@@ -1,7 +1,7 @@
 /** @jsxRuntime automatic */
 /** @jsxImportSource #jsx */
+import { useLocale } from '#core';
 import type { ReactElement } from '#jsx';
-import { useLocale } from '#soroe-ui';
 
 import { cx, styleOf } from './cx';
 import { axisWriterOf, colorOf, groupWordOf, knownMarks, writerOf } from './data';

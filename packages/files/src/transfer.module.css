@@ -1,0 +1,84 @@
+.transfers {
+  padding: 0;
+  margin: 0;
+  list-style: none;
+}
+
+.transfers:focus {
+  outline: none;
+}
+
+.transfer {
+  display: flex;
+  gap: var(--najimu-space-m);
+  align-items: center;
+  min-height: var(--najimu-control-xl);
+  padding: var(--najimu-space-s) 0;
+}
+
+.transfer:not(:last-child) {
+  border-block-end: 1px solid var(--najimu-border);
+}
+
+.alone {
+  display: flex;
+  gap: var(--najimu-space-s);
+  align-items: center;
+  min-width: 0;
+}
+
+.alone:focus {
+  outline: none;
+}
+
+.sign {
+  display: inline-grid;
+  flex: none;
+  place-items: center;
+  width: var(--najimu-control-m);
+  height: var(--najimu-control-m);
+  color: var(--najimu-text-muted);
+  object-fit: cover;
+  background: var(--najimu-surface-hover);
+  border-radius: var(--najimu-radius-s);
+}
+
+.sign.is-failed {
+  color: var(--najimu-danger);
+}
+
+.text {
+  display: grid;
+  flex: 1;
+  gap: var(--najimu-space-2xs);
+  min-width: 0;
+}
+
+.name {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.detail {
+  display: flex;
+  gap: var(--najimu-space-m);
+  justify-content: space-between;
+  font-size: var(--najimu-text-s);
+  font-variant-numeric: tabular-nums;
+  color: var(--najimu-text-muted);
+}
+
+.done {
+  display: inline-flex;
+  flex: none;
+  gap: var(--najimu-space-2xs);
+  align-items: center;
+  color: var(--najimu-success);
+}
+
+.error {
+  font-size: var(--najimu-text-s);
+  color: var(--najimu-danger);
+  overflow-wrap: anywhere;
+}

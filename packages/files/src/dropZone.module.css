@@ -1,0 +1,34 @@
+.zone {
+  display: grid;
+  gap: var(--najimu-space-m);
+  justify-items: center;
+  padding: var(--najimu-space-2xl);
+  text-align: center;
+  background: var(--najimu-surface);
+  border: 2px dashed var(--najimu-input-border);
+  border-radius: var(--najimu-radius-m);
+}
+
+.zone.is-over {
+  background: var(--najimu-accent-soft);
+  border-color: var(--najimu-accent-text);
+  border-style: solid;
+}
+
+.zone.is-busy {
+  cursor: progress;
+}
+
+.zone.is-busy input {
+  pointer-events: none;
+  opacity: 0.5;
+}
+
+.title {
+  font-weight: var(--najimu-weight-bold);
+}
+
+.hint {
+  font-size: var(--najimu-text-s);
+  color: var(--najimu-text-muted);
+}

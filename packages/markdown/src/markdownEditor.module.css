@@ -1,0 +1,96 @@
+/* The frame of a field of Najimu UI, around the buttons and the text */
+.editor {
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  color: var(--najimu-input-text);
+  background: var(--najimu-input-bg);
+  border: 1px solid var(--najimu-input-border);
+  border-radius: var(--najimu-radius-input);
+}
+
+.editor.is-invalid {
+  border-color: var(--najimu-danger);
+}
+
+.editor.is-off {
+  opacity: 0.5;
+}
+
+/* Wraps on a narrow screen: every button stays reachable without scrolling sideways */
+.tools {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--najimu-space-2xs);
+  align-items: center;
+  padding: var(--najimu-space-2xs);
+  border-bottom: 1px solid var(--najimu-border);
+}
+
+.sep {
+  flex: none;
+  width: 1px;
+  height: var(--najimu-icon-l);
+  margin: 0 var(--najimu-space-xs);
+  background: var(--najimu-border);
+}
+
+/* The view is not formatting: at the far end of the row */
+.last {
+  margin-inline-start: auto;
+}
+
+.icon {
+  flex: none;
+  width: var(--najimu-icon-l);
+  height: var(--najimu-icon-l);
+  fill: none;
+  stroke: currentcolor;
+  stroke-width: var(--najimu-icon-stroke);
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.text {
+  box-sizing: border-box;
+  display: block;
+  width: 100%;
+  min-height: calc(3lh + var(--najimu-space-s) * 2);
+  padding: var(--najimu-space-s) var(--najimu-space-m);
+  font: inherit;
+  line-height: 1.6;
+  color: inherit;
+  resize: vertical;
+  background: none;
+  border: 0;
+  border-end-start-radius: inherit;
+  border-end-end-radius: inherit;
+}
+
+/* The field draws no ring of its own: inside the frame its corners would be square under the buttons */
+.text:focus,
+.editor [role="textbox"]:focus {
+  outline: none;
+}
+
+/* While the text has the focus the ring is on the whole frame, so it has the frame's round corners */
+.editor:has(.text:focus, [role="textbox"]:focus) {
+  outline: 2px solid var(--najimu-accent-text);
+  outline-offset: -1px;
+}
+
+.text::placeholder {
+  color: var(--najimu-text-muted);
+  opacity: 1;
+}
+
+.text[hidden] {
+  display: none;
+}
+
+.preview {
+  min-height: calc(3lh + var(--najimu-space-s) * 2);
+  padding: var(--najimu-space-s) var(--najimu-space-m);
+  overflow-wrap: anywhere;
+}

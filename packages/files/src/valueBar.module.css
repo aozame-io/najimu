@@ -1,0 +1,41 @@
+.bar {
+  box-sizing: border-box;
+  display: grid;
+  grid-template: "name actions" auto "text text" 1fr / minmax(0, 1fr) auto;
+  gap: var(--najimu-space-xs) var(--najimu-space-m);
+  align-items: center;
+  min-height: 0;
+  padding: var(--najimu-space-s) var(--najimu-space-l);
+  background: var(--najimu-surface);
+  border-block-start: 1px solid var(--najimu-border);
+}
+
+.name {
+  grid-area: name;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  font-size: var(--najimu-text-s);
+  color: var(--najimu-text-muted);
+  white-space: nowrap;
+}
+
+.actions {
+  display: flex;
+  grid-area: actions;
+  gap: var(--najimu-space-xs);
+  align-items: center;
+  min-height: var(--najimu-control-m);
+}
+
+.text {
+  grid-area: text;
+  align-self: stretch;
+  overflow: auto;
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+}
+
+.text:focus-visible {
+  outline: 2px solid var(--najimu-accent-text);
+  border-radius: var(--najimu-radius-m);
+}

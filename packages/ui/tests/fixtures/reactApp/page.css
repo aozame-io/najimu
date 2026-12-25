@@ -1,0 +1,8 @@
+/* stylelint-disable najimu/modules-only -- 利用者のアプリの CSS。Najimu の画面には入らない */
+body {
+  padding: var(--najimu-space-2xl);
+  margin: 0;
+  font: var(--najimu-text-m) / 1.45 var(--najimu-font);
+  color: var(--najimu-text);
+  background: var(--najimu-bg);
+}

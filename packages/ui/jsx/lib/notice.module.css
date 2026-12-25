@@ -1,0 +1,95 @@
+/*
+ * A light wash of the tone over the surface, so that it stands out from the cards around it. The
+ * wash is see-through, and a notice may lie over the page: the surface goes under it.
+ */
+.notice {
+  --tone: var(--najimu-accent-mark);
+  --wash: var(--najimu-accent-soft);
+
+  display: flex;
+  gap: var(--najimu-space-m);
+  align-items: start;
+  padding: var(--najimu-space-m) var(--najimu-space-l);
+  background: linear-gradient(var(--wash), var(--wash)), var(--najimu-surface-raised);
+  border: 1px solid color-mix(in srgb, var(--tone) 45%, var(--najimu-surface-raised));
+  border-inline-start: 3px solid var(--tone);
+  border-radius: var(--najimu-radius-m);
+}
+
+/* On the first line of the text, however many lines there are */
+.notice > svg {
+  flex: none;
+  margin-block: calc((1lh - var(--najimu-icon-m)) / 2);
+  color: var(--tone);
+}
+
+.notice.is-success {
+  --tone: var(--najimu-success);
+  --wash: color-mix(in srgb, var(--najimu-success-soft) 45%, transparent);
+}
+
+.notice.is-warning {
+  --tone: var(--najimu-warning);
+  --wash: color-mix(in srgb, var(--najimu-warning-soft) 45%, transparent);
+}
+
+.notice.is-danger {
+  --tone: var(--najimu-danger);
+  --wash: color-mix(in srgb, var(--najimu-danger-soft) 45%, transparent);
+}
+
+.text {
+  flex: 1;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.title {
+  display: block;
+  font-weight: var(--najimu-weight-medium);
+}
+
+/* Buttons are higher than a line of text: the text stays on their middle while it is one line */
+.notice > .actions {
+  display: flex;
+  flex: none;
+  gap: var(--najimu-space-xs);
+  align-items: center;
+  margin-block: calc((1lh - var(--najimu-control-s)) / 2);
+}
+
+@media (forced-colors: active) {
+  .notice {
+    border-color: CanvasText;
+  }
+}
+
+/* Clicks go through where there is no notice */
+.notices {
+  position: fixed;
+  inset-inline-end: calc(var(--najimu-space-xl) + var(--najimu-safe-end));
+
+  /* `AppLayout` sets the height of its bar at the bottom of a narrow window */
+  bottom: calc(var(--najimu-space-xl) + var(--najimu-safe-bottom) + var(--tabs-height, 0px));
+  z-index: var(--najimu-layer-popup);
+  display: grid;
+  gap: var(--najimu-space-m);
+  width: min(360px, calc(100vw - 2 * var(--najimu-space-xl)));
+  pointer-events: none;
+}
+
+.notices > * {
+  pointer-events: auto;
+  box-shadow: var(--najimu-shadow-m);
+  transition:
+    opacity var(--najimu-motion-slow) ease-out,
+    translate var(--najimu-motion-slow) ease-out;
+}
+
+/* From the edge of the window that it is at */
+@starting-style {
+  .notices > * {
+    opacity: 0.01;
+    translate: 0 var(--najimu-space-xl);
+  }
+}

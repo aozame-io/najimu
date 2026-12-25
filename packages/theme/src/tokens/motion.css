@@ -1,0 +1,8 @@
+/* Nothing moves, in all of Najimu's UI, for those who asked their system for that */
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --najimu-motion-fast: 0s;
+    --najimu-motion-slow: 0s;
+    --najimu-motion-loop: 0s;
+  }
+}

@@ -1,0 +1,179 @@
+.scroll {
+  padding-block: 0;
+}
+
+.rows {
+  padding-block: var(--najimu-space-xs);
+}
+
+.counts {
+  display: inline-flex;
+  gap: var(--najimu-space-xs);
+  font-variant-numeric: tabular-nums;
+}
+
+.added {
+  color: var(--najimu-success);
+}
+
+.removed {
+  color: var(--najimu-danger);
+}
+
+/* The name of a file of several. It stays while its changes scroll by */
+.head {
+  position: sticky;
+  inset-block-start: 0;
+  z-index: var(--najimu-layer-sticky);
+  display: flex;
+  gap: var(--najimu-space-m);
+  padding: var(--najimu-space-s) var(--najimu-space-l);
+  font-family: var(--najimu-font);
+  background: var(--najimu-surface-hover);
+}
+
+.file + .file {
+  border-block-start: 1px solid var(--najimu-border);
+}
+
+.note {
+  padding: var(--najimu-space-m) var(--najimu-space-l);
+  margin: 0;
+  font-family: var(--najimu-font);
+  color: var(--najimu-text-muted);
+}
+
+.cell {
+  --row: transparent;
+
+  display: flex;
+  min-width: 0;
+  background: var(--row);
+}
+
+.cell.is-removed {
+  --row: var(--najimu-danger-soft);
+  --word: color-mix(in srgb, var(--najimu-danger) 16%, transparent);
+  --sign: "−";
+}
+
+.cell.is-added {
+  --row: var(--najimu-success-soft);
+  --word: color-mix(in srgb, var(--najimu-success) 16%, transparent);
+  --sign: "+";
+}
+
+/* Stays while a long line is scrolled to the side */
+.gutter {
+  position: sticky;
+  inset-inline-start: 0;
+  z-index: var(--najimu-layer-raised);
+  display: flex;
+  flex: none;
+  gap: var(--najimu-space-s);
+  align-items: start;
+  padding-inline-start: var(--najimu-space-m);
+  color: var(--najimu-text-muted);
+  user-select: none;
+  background: linear-gradient(var(--row)) var(--najimu-surface);
+}
+
+/* The lines of the comment that is read or written */
+.cell.is-chosen:not(.is-added, .is-removed) {
+  --row: var(--najimu-accent-soft);
+}
+
+.is-chosen > .gutter {
+  box-shadow: inset 3px 0 var(--najimu-accent-mark);
+}
+
+/* Drawn by CSS, so that a copy has the code alone. Screen readers hear the words before the lines */
+.sign {
+  width: 1ch;
+}
+
+.sign::before {
+  content: var(--sign, "") / "";
+}
+
+.said {
+  user-select: none;
+}
+
+.end {
+  font-family: var(--najimu-font);
+  color: var(--najimu-text-muted);
+  user-select: none;
+}
+
+.pair {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.pair > :last-child {
+  border-inline-start: 1px solid var(--najimu-border);
+}
+
+/* Nothing stands on this side of the change */
+.none {
+  background: var(--najimu-surface-hover);
+}
+
+.is-split[data-selecting="before"] [data-side="after"],
+.is-split[data-selecting="after"] [data-side="before"] {
+  user-select: none;
+}
+
+.is-far {
+  padding-inline-start: calc(2 * var(--numbers) + var(--najimu-space-l));
+}
+
+.is-split .is-far {
+  padding-inline: 0;
+}
+
+.far-side {
+  padding-inline: calc(var(--numbers) + 2 * var(--najimu-space-l)) var(--najimu-space-l);
+}
+
+.gap,
+.fold {
+  display: block;
+  width: 100%;
+  padding: var(--najimu-space-xs) var(--najimu-space-l);
+  font: inherit;
+  font-family: var(--najimu-font);
+  color: var(--najimu-text-muted);
+  text-align: start;
+  user-select: none;
+  background: var(--najimu-surface-hover);
+  border: 0;
+}
+
+.fold {
+  color: var(--najimu-accent-text);
+  cursor: pointer;
+}
+
+.fold:hover {
+  text-decoration: underline;
+}
+
+.fold:focus-visible {
+  outline: 2px solid var(--najimu-accent-text);
+  outline-offset: -2px;
+  border-radius: var(--najimu-radius-s);
+}
+
+/* In sight also where a long line made the diff wider than its box */
+.fold-text {
+  position: sticky;
+  inset-inline-start: var(--najimu-space-l);
+}
+
+@media (forced-colors: active) {
+  .cell:is(.is-removed, .is-added) > .gutter {
+    border-inline-start: 3px solid Highlight;
+  }
+}

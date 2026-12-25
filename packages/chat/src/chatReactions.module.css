@@ -1,0 +1,92 @@
+.reactions {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: var(--najimu-space-xs);
+  align-items: center;
+}
+
+.reaction {
+  box-sizing: border-box;
+  display: inline-flex;
+  gap: var(--najimu-space-xs);
+  align-items: center;
+  min-height: var(--najimu-control-s);
+  padding: 0 var(--najimu-space-m);
+  font: inherit;
+  font-size: var(--najimu-text-s);
+  font-variant-numeric: tabular-nums;
+  color: var(--najimu-text);
+  background: var(--najimu-surface);
+  border: 1px solid var(--najimu-border);
+  border-radius: var(--najimu-radius-full);
+}
+
+button.reaction {
+  cursor: pointer;
+}
+
+button.reaction:hover {
+  border-color: var(--najimu-accent-text);
+}
+
+.reaction.is-mine {
+  color: var(--najimu-accent-text);
+  background: var(--najimu-accent-soft);
+  border-color: var(--najimu-accent-text);
+}
+
+.emoji {
+  font-size: var(--najimu-text-m);
+}
+
+.anchor {
+  display: inline-flex;
+}
+
+/* Where it would be in the text; from there the script puts it beside the button */
+.panel {
+  position: fixed;
+  inset: auto;
+  box-sizing: border-box;
+  max-width: calc(100vw - 2 * var(--najimu-space-m));
+  max-height: calc(100dvh - 2 * var(--najimu-space-xl));
+  padding: var(--najimu-space-s);
+  margin: 0;
+  overflow-y: auto;
+  color: var(--najimu-text);
+  background: var(--najimu-surface-raised);
+  border: 1px solid var(--najimu-border);
+  border-radius: var(--najimu-radius-m);
+  box-shadow: var(--najimu-shadow-m);
+}
+
+.row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--najimu-space-2xs);
+}
+
+.choice {
+  display: inline-grid;
+  place-items: center;
+  width: var(--najimu-control-l);
+  height: var(--najimu-control-l);
+  padding: 0;
+  font: inherit;
+  font-size: var(--najimu-text-xl);
+  line-height: 1;
+  cursor: pointer;
+  background: none;
+  border: 0;
+  border-radius: var(--najimu-radius-m);
+}
+
+.choice:hover {
+  background: var(--najimu-surface-hover);
+}
+
+.reaction:focus-visible,
+.choice:focus-visible {
+  outline: 2px solid var(--najimu-accent-text);
+  outline-offset: 1px;
+}

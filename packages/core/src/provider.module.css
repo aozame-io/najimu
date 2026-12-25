@@ -1,0 +1,47 @@
+/* Only hands down the language and the theme: what is in it lies as if there was no box */
+.provider {
+  display: contents;
+
+  /* For the text that is in no component. The app paints the background */
+  font: var(--najimu-text-m) / 1.45 var(--najimu-font);
+  color: var(--najimu-text);
+}
+
+/*
+ * `system`: the dark theme where the device is dark. The same lines as in packages/theme/src/tokens/purpose.css,
+ * which tests/ui/base/uiProvider.test.ts checks. Here, as only an app with a provider needs them.
+ */
+[data-najimu-theme="system"] {
+  color-scheme: light dark;
+}
+
+@media (prefers-color-scheme: dark) {
+  [data-najimu-theme="system"] {
+    --najimu-bg: var(--najimu-base-gray-950);
+    --najimu-surface: var(--najimu-base-gray-850);
+    --najimu-surface-raised: color-mix(in srgb, var(--najimu-surface) 96%, var(--najimu-text));
+    --najimu-surface-hover: var(--najimu-base-gray-800);
+    --najimu-border: var(--najimu-base-gray-750);
+    --najimu-text: var(--najimu-base-gray-150);
+    --najimu-text-muted: var(--najimu-base-gray-400);
+    --najimu-accent: var(--najimu-base-indigo-400);
+    --najimu-accent-soft: color-mix(in srgb, var(--najimu-accent) 14%, transparent);
+    --najimu-on-accent: var(--najimu-base-gray-1000);
+    --najimu-accent-lightness: max(l, 0.72);
+    --najimu-accent-mark-lightness: max(l, 0.66);
+    --najimu-danger: var(--najimu-base-red-300);
+    --najimu-danger-soft: var(--najimu-base-red-900);
+    --najimu-on-danger: var(--najimu-base-gray-1000);
+    --najimu-success: var(--najimu-base-green-300);
+    --najimu-success-soft: var(--najimu-base-green-900);
+    --najimu-warning: var(--najimu-base-amber-300);
+    --najimu-warning-soft: var(--najimu-base-amber-900);
+    --najimu-code-comment: var(--najimu-base-gray-400);
+    --najimu-code-string: var(--najimu-base-green-300);
+    --najimu-code-keyword: var(--najimu-base-purple-300);
+    --najimu-code-number: var(--najimu-base-amber-300);
+    --najimu-code-tag: var(--najimu-base-red-300);
+    --najimu-code-attr: var(--najimu-base-blue-300);
+    --najimu-shadow-m: 0 6px 24px rgb(0 0 0 / 40%);
+  }
+}

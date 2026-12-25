@@ -1,0 +1,168 @@
+/* One frame around the files, the text and the buttons */
+.chat-input {
+  position: relative;
+  box-sizing: border-box;
+  display: flex;
+  flex: none;
+  flex-direction: column;
+  gap: var(--najimu-space-xs);
+  padding: var(--najimu-space-s);
+  color: var(--najimu-input-text);
+  background: var(--najimu-input-bg);
+  border: 1px solid var(--najimu-input-border);
+  border-radius: var(--najimu-radius-m);
+}
+
+/* The focus line of the text, around all of it */
+.ring {
+  position: absolute;
+  inset: -1px;
+  pointer-events: none;
+  border-radius: var(--najimu-radius-m);
+}
+
+.field:focus + .ring {
+  outline: 2px solid var(--najimu-accent-text);
+  outline-offset: -1px;
+}
+
+/* A file is over it */
+.chat-input.is-over {
+  background: var(--najimu-accent-soft);
+  border-color: var(--najimu-accent-text);
+  border-style: dashed;
+}
+
+.chat-input.is-off {
+  opacity: 0.5;
+}
+
+.attached {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--najimu-space-s);
+  padding: var(--najimu-space-2xs);
+}
+
+/* Not below 16px: an iPhone zooms into a field with smaller text */
+.field {
+  box-sizing: border-box;
+  flex: 1;
+  min-width: 0;
+  min-height: var(--najimu-control-m);
+  max-height: 12lh;
+  padding: var(--najimu-space-xs) var(--najimu-space-s);
+  font: inherit;
+  /* stylelint-disable-next-line najimu/token-values -- an iPhone zooms into a field whose letters are smaller than 16px, so the size is not that of a token */
+  font-size: max(1em, 16px);
+  line-height: 1.5;
+  color: inherit;
+  resize: none;
+  outline: none;
+  background: none;
+  border: 0;
+}
+
+.field::placeholder {
+  color: var(--najimu-text-muted);
+  opacity: 1;
+}
+
+/* The buttons stay beside the last line while the text grows */
+.row {
+  display: flex;
+  gap: var(--najimu-space-2xs);
+  align-items: flex-end;
+}
+
+.row > :where(button) {
+  flex: none;
+  margin-block-end: calc((var(--najimu-control-m) - var(--najimu-control-s)) / 2);
+}
+
+.send {
+  display: inline-grid;
+  flex: none;
+  place-items: center;
+  width: var(--najimu-control-m);
+  height: var(--najimu-control-m);
+  padding: 0;
+  margin: 0;
+  color: var(--najimu-on-accent);
+  cursor: pointer;
+  background: var(--najimu-accent);
+  border: 0;
+  border-radius: var(--najimu-radius-full);
+}
+
+.send:focus-visible {
+  outline: 2px solid var(--najimu-accent-text);
+  outline-offset: 2px;
+}
+
+.send[aria-disabled="true"] {
+  cursor: default;
+  opacity: 0.4;
+}
+
+.send.is-stop {
+  color: var(--najimu-bg);
+  background: var(--najimu-text);
+}
+
+.file {
+  display: inline-flex;
+  gap: var(--najimu-space-s);
+  align-items: center;
+  max-width: 100%;
+  min-height: var(--najimu-control-l);
+  padding: var(--najimu-space-2xs) var(--najimu-space-s);
+  color: var(--najimu-text);
+  background: var(--najimu-surface-raised);
+  border: 1px solid var(--najimu-border);
+  border-radius: var(--najimu-radius-s);
+}
+
+.file-icon {
+  display: inline-grid;
+  flex: none;
+  place-items: center;
+  width: var(--najimu-control-s);
+  height: var(--najimu-control-s);
+  color: var(--najimu-text-muted);
+  object-fit: cover;
+  background: var(--najimu-surface-hover);
+  border-radius: var(--najimu-radius-s);
+}
+
+.file-text {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  font-size: var(--najimu-text-s);
+}
+
+.file-name {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  color: inherit;
+  white-space: nowrap;
+}
+
+.file-name:focus-visible {
+  outline: 2px solid var(--najimu-accent-text);
+  outline-offset: 1px;
+  border-radius: var(--najimu-radius-s);
+}
+
+.file-detail {
+  color: var(--najimu-text-muted);
+}
+
+.file.is-failed {
+  border-color: var(--najimu-danger);
+}
+
+.is-failed .file-detail {
+  color: var(--najimu-danger);
+}

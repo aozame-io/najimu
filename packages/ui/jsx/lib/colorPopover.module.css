@@ -1,0 +1,66 @@
+.anchor {
+  display: inline-block;
+}
+
+.opener {
+  display: inline-flex;
+  gap: var(--najimu-space-s);
+  align-items: center;
+  min-height: var(--najimu-control-l);
+  padding-block: var(--najimu-space-2xs);
+  padding-inline: var(--najimu-space-xs) var(--najimu-space-m);
+  font: inherit;
+  font-size: var(--najimu-text-m);
+  color: var(--najimu-text);
+  cursor: pointer;
+  background: var(--najimu-button-bg);
+  border: 1px solid var(--najimu-button-border);
+  border-radius: var(--najimu-radius-input);
+}
+
+.opener:hover {
+  background: var(--najimu-surface-hover);
+}
+
+.opener:focus-visible {
+  outline: 2px solid var(--najimu-accent-text);
+  outline-offset: 2px;
+}
+
+.chip {
+  display: block;
+  width: var(--najimu-control-s);
+  height: var(--najimu-control-s);
+  overflow: hidden;
+  forced-color-adjust: none;
+  background: repeating-conic-gradient(var(--najimu-border) 0 25%, var(--najimu-surface) 0 50%) 0
+    0 / var(--najimu-space-m) var(--najimu-space-m);
+  border: 1px solid var(--najimu-input-border);
+  border-radius: var(--najimu-radius-s);
+}
+
+.fill {
+  display: block;
+  height: 100%;
+}
+
+.code {
+  font-family: var(--najimu-font-mono);
+}
+
+/* Where it would be in the text; from there the script puts it beside the button */
+.panel {
+  position: fixed;
+  inset: auto;
+  box-sizing: border-box;
+  max-width: calc(100vw - 2 * var(--najimu-space-m));
+  max-height: calc(100dvh - 2 * var(--najimu-space-xl));
+  padding: var(--najimu-space-l);
+  margin: 0;
+  overflow-y: auto;
+  color: var(--najimu-text);
+  background: var(--najimu-surface-raised);
+  border: 1px solid var(--najimu-border);
+  border-radius: var(--najimu-radius-m);
+  box-shadow: var(--najimu-shadow-m);
+}

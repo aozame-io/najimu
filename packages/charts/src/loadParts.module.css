@@ -1,0 +1,99 @@
+/* What stands where the chart will be or would be. The same look as `Loading` and `LoadError` of @najimu/ui */
+.load {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--najimu-space-m);
+  align-items: center;
+  min-height: var(--najimu-control-xl);
+  padding: var(--najimu-space-s) var(--najimu-space-l);
+  font-size: var(--najimu-text-m);
+  color: var(--najimu-text-muted);
+}
+
+/* The focus comes here from "Try again" while it loads */
+.load:focus-visible {
+  outline: 2px solid var(--najimu-accent-text);
+  outline-offset: -2px;
+  border-radius: var(--najimu-radius-s);
+}
+
+.load.is-block {
+  flex-direction: column;
+  justify-content: center;
+  min-height: calc(var(--najimu-control-xl) * 3);
+  padding: var(--najimu-space-2xl);
+  text-align: center;
+}
+
+/* A quick answer shows nothing at all: the wait is an animation in one step */
+.load.is-late {
+  animation: najimu-chart-load-late var(--najimu-motion-wait) step-end;
+}
+
+.load.is-error {
+  color: var(--najimu-text);
+}
+
+.load.is-error > svg {
+  flex: none;
+  width: var(--najimu-icon-m);
+  height: var(--najimu-icon-m);
+  color: var(--najimu-danger);
+  fill: none;
+  stroke: currentcolor;
+  stroke-width: 1.5;
+  stroke-linecap: round;
+}
+
+@keyframes najimu-chart-load-late {
+  from {
+    opacity: 0;
+  }
+}
+
+.spinner {
+  display: inline-block;
+  flex: none;
+  width: var(--najimu-icon-m);
+  height: var(--najimu-icon-m);
+  border: 2px solid var(--najimu-border);
+  border-top-color: var(--najimu-accent-mark);
+  border-radius: var(--najimu-radius-full);
+  animation: najimu-chart-turn var(--najimu-motion-loop) linear infinite;
+}
+
+@keyframes najimu-chart-turn {
+  to {
+    transform: rotate(1turn);
+  }
+}
+
+.retry {
+  min-height: var(--najimu-control-s);
+  padding: var(--najimu-space-2xs) var(--najimu-space-m);
+  font: inherit;
+  font-size: var(--najimu-text-s);
+  color: inherit;
+  cursor: pointer;
+  background: var(--najimu-button-bg);
+  border: 1px solid var(--najimu-button-border);
+  border-radius: var(--najimu-radius-s);
+}
+
+.retry:focus-visible {
+  outline: 2px solid var(--najimu-accent-text);
+  outline-offset: 1px;
+}
+
+.retry:hover {
+  color: var(--najimu-accent-text);
+  border-color: var(--najimu-accent-text);
+}
+
+@media (forced-colors: active) {
+  .spinner {
+    forced-color-adjust: none;
+    border-color: GrayText;
+    border-top-color: Highlight;
+  }
+}

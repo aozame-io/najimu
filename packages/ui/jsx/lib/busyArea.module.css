@@ -1,0 +1,58 @@
+.area {
+  position: relative;
+}
+
+/* As readable as before: dimmed text would fall under the contrast that reading needs */
+.area.is-busy > .content {
+  cursor: progress;
+}
+
+/*
+ * What is under way, over the middle of the area. It waits like every sign of loading: what is over
+ * at once shows nothing, and the area was held from the first moment all the same
+ */
+.sign {
+  position: absolute;
+  inset-block-start: 50%;
+  inset-inline-start: 50%;
+  z-index: var(--najimu-layer-raised);
+  display: flex;
+  gap: var(--najimu-space-m);
+  align-items: center;
+  padding: var(--najimu-space-m) var(--najimu-space-l);
+  color: var(--najimu-text);
+  background: var(--najimu-surface-raised);
+  border: 1px solid var(--najimu-border);
+  border-radius: var(--najimu-radius-m);
+  box-shadow: var(--najimu-shadow-m);
+  translate: -50% -50%;
+  animation: najimu-busy-late var(--najimu-motion-wait) step-end;
+}
+
+[dir="rtl"] .sign {
+  translate: 50% -50%;
+}
+
+/* The whole page: the browser holds everything else, and the sign is all there is of the dialog */
+.page {
+  padding: 0;
+  overflow: visible;
+  background: none;
+  border: 0;
+}
+
+.page::backdrop {
+  background: var(--najimu-backdrop);
+  animation: najimu-busy-late var(--najimu-motion-wait) step-end;
+}
+
+.page > .sign {
+  position: static;
+  translate: none;
+}
+
+@keyframes najimu-busy-late {
+  from {
+    opacity: 0;
+  }
+}

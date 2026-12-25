@@ -1,0 +1,5 @@
+.kbd {
+  font-family: var(--najimu-font-mono);
+  font-size: var(--najimu-text-s);
+  color: var(--najimu-text-muted);
+}

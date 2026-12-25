@@ -1,0 +1,40 @@
+/*
+ * Layer 1: the raw values. Only ./purpose.css may read these names (Stylelint: najimu/tokens);
+ * components use the purpose names, so that a theme can change what a purpose looks like.
+ * The higher the number, the darker the color.
+ */
+:root {
+  --najimu-base-gray-0: #fff;
+  --najimu-base-gray-50: #f6f7f9;
+  --najimu-base-gray-100: #f0f2f5;
+  --najimu-base-gray-150: #e6e8eb;
+  --najimu-base-gray-200: #e3e6ea;
+  --najimu-base-gray-400: #bbc0c8;
+  --najimu-base-gray-500: #7f8691;
+  --najimu-base-gray-600: #4c525b;
+  --najimu-base-gray-750: #3a3f48;
+  --najimu-base-gray-800: #2c2f35;
+  --najimu-base-gray-850: #1c1f24;
+  --najimu-base-gray-900: #1d2330;
+  --najimu-base-gray-950: #15171b;
+  --najimu-base-gray-1000: #0f1012;
+  --najimu-base-indigo-400: #8f8ff0;
+  --najimu-base-indigo-600: #5b5bd6;
+  --najimu-base-red-100: #fdecee;
+  --najimu-base-red-300: #ff93a9;
+  --najimu-base-red-600: #991e3b;
+  --najimu-base-red-900: #3d1f26;
+  --najimu-base-green-100: #e6f6ec;
+  --najimu-base-green-300: #7fd4a0;
+  --najimu-base-green-600: #075d36;
+  --najimu-base-green-900: #17382a;
+  --najimu-base-amber-100: #fff3d6;
+  --najimu-base-amber-300: #f2b26b;
+  --najimu-base-amber-700: #724a00;
+  --najimu-base-amber-900: #3a2e14;
+  --najimu-base-purple-300: #c3a6ff;
+  --najimu-base-purple-600: #6a1fd0;
+  --najimu-base-blue-300: #8cc4ff;
+  --najimu-base-blue-600: #1c56ad;
+  --najimu-base-orange-700: #8b4600;
+}

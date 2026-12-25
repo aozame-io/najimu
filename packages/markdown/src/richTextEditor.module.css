@@ -1,0 +1,78 @@
+/* Where the address of a link is typed, between the buttons and the text */
+.link-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--najimu-space-xs);
+  align-items: center;
+  padding: var(--najimu-space-xs);
+  border-bottom: 1px solid var(--najimu-border);
+}
+
+.address {
+  flex: 1 1 12em;
+  min-width: 0;
+}
+
+/* The text itself. ProseMirror needs line ends and spaces kept as they are typed */
+.content {
+  box-sizing: border-box;
+  min-height: calc(3lh + var(--najimu-space-s) * 2);
+  padding: var(--najimu-space-s) var(--najimu-space-m);
+  white-space: break-spaces;
+  border-end-start-radius: inherit;
+  border-end-end-radius: inherit;
+}
+
+/* The text before the editing surface is there (a page from a server): the same place, read only */
+.before {
+  box-sizing: border-box;
+  padding: var(--najimu-space-s) var(--najimu-space-m);
+}
+
+/* Shown while nothing is written; it takes no room, so the caret stands at the start */
+.hint::before {
+  float: inline-start;
+  height: 0;
+  color: var(--najimu-text-muted);
+  pointer-events: none;
+  content: attr(data-hint);
+}
+
+.task {
+  display: flex;
+  align-items: baseline;
+  list-style: none;
+}
+
+/* The box stands where the bullet would, as in the viewer */
+.box {
+  flex: none;
+  margin-block: 0;
+  margin-inline: calc(-1 * var(--najimu-space-2xl) + var(--najimu-space-xs)) var(--najimu-space-s);
+  accent-color: var(--najimu-accent);
+}
+
+.task > .words {
+  flex: 1;
+  min-width: 0;
+  margin-block-start: 0;
+}
+
+.words > * {
+  margin-block: 0;
+}
+
+.words > * + * {
+  margin-block-start: var(--najimu-space-s);
+}
+
+/* Markdown the editor keeps as it was written: a table, HTML, a picture */
+.content [data-source] {
+  border: 1px dashed var(--najimu-border);
+}
+
+/* A line or a piece of source that is selected as a whole */
+.content [class~="ProseMirror-selectednode"] {
+  outline: 2px solid var(--najimu-accent-text);
+  outline-offset: 2px;
+}

@@ -1,0 +1,59 @@
+/*
+ * The look of one component: `size` and `accent`. They set the variables that everything in it is drawn
+ * with, so no component has a rule of its own for them, and a theme that changes the sizes changes these
+ * too. Twice the class, to win over the `font: inherit` of a control.
+ */
+.look.is-s {
+  --najimu-control-m: var(--najimu-control-s);
+  --najimu-icon-m: var(--najimu-icon-s);
+  --najimu-space-m: var(--najimu-space-s);
+
+  font-size: var(--najimu-text-s);
+}
+
+/* Not the text of a small field on touch: Safari on phones zooms into a field with text under 16px */
+@media (pointer: coarse) {
+  .look.is-s:is(input, select, textarea) {
+    font-size: var(--najimu-text-l);
+  }
+}
+
+.look.is-l {
+  --najimu-control-m: var(--najimu-control-xl);
+  --najimu-control-s: var(--najimu-control-l);
+  --najimu-icon-m: var(--najimu-icon-l);
+  --najimu-space-m: var(--najimu-space-l);
+
+  font-size: var(--najimu-text-l);
+}
+
+/*
+ * `--najimu-accent` is on the element itself. What goes with it, as in ../jsx/lib/tokens.ts for a whole app: a
+ * variable takes the values from where it is written.
+ */
+.has-accent {
+  --najimu-accent-soft: color-mix(in srgb, var(--najimu-accent) 12%, transparent);
+
+  /* 4.5:1 on every surface, whatever the color is */
+  --najimu-accent-text: oklch(from var(--najimu-accent) var(--najimu-accent-lightness) c h);
+  --najimu-bar-selected: var(--najimu-accent-text);
+
+  /* 3:1 on every surface, for what has only its color */
+  --najimu-accent-mark: oklch(from var(--najimu-accent) var(--najimu-accent-mark-lightness) c h);
+  --najimu-switch-on: var(--najimu-accent-mark);
+  --najimu-switch-knob: var(--najimu-surface);
+
+  /* 1 or 0, for white or black: whichever has more contrast, which changes at a luminance of 0.179 */
+  --najimu-on-accent: color(
+    from var(--najimu-accent) srgb-linear
+      clamp(0, (0.179 - (0.2126 * r + 0.7152 * g + 0.0722 * b)) * 1e6, 1)
+      clamp(0, (0.179 - (0.2126 * r + 0.7152 * g + 0.0722 * b)) * 1e6, 1)
+      clamp(0, (0.179 - (0.2126 * r + 0.7152 * g + 0.0722 * b)) * 1e6, 1)
+  );
+  --najimu-on-accent-mark: color(
+    from var(--najimu-accent-mark) srgb-linear
+      clamp(0, (0.179 - (0.2126 * r + 0.7152 * g + 0.0722 * b)) * 1e6, 1)
+      clamp(0, (0.179 - (0.2126 * r + 0.7152 * g + 0.0722 * b)) * 1e6, 1)
+      clamp(0, (0.179 - (0.2126 * r + 0.7152 * g + 0.0722 * b)) * 1e6, 1)
+  );
+}

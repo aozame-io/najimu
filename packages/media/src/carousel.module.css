@@ -1,0 +1,95 @@
+.carousel {
+  display: grid;
+  gap: var(--najimu-space-m);
+  min-width: 0;
+}
+
+.bar {
+  display: flex;
+  gap: var(--najimu-space-s);
+  align-items: center;
+  justify-content: flex-end;
+}
+
+.count {
+  margin-inline-end: auto;
+  font-size: var(--najimu-text-s);
+  font-variant-numeric: tabular-nums;
+  color: var(--najimu-text-muted);
+}
+
+/* At an end there is nowhere to go, and the button keeps the focus */
+.arrow[aria-disabled="true"] {
+  cursor: default;
+  opacity: 0.4;
+}
+
+/* The arrows point the way the row runs */
+.arrow:dir(rtl) > svg {
+  transform: scaleX(-1);
+}
+
+.track {
+  display: flex;
+  gap: var(--najimu-space-m);
+  overflow-x: auto;
+  scroll-behavior: smooth;
+  overscroll-behavior-x: contain;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+  border-radius: var(--najimu-radius-m);
+}
+
+.track:focus-visible {
+  outline: 2px solid var(--najimu-accent-text);
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .track {
+    scroll-behavior: auto;
+  }
+}
+
+.slide {
+  flex: none;
+  min-width: 0;
+  scroll-snap-align: start;
+}
+
+.dots {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+/* 24px to press, a small circle to see */
+.dot {
+  display: grid;
+  place-items: center;
+  width: var(--najimu-control-s);
+  height: var(--najimu-control-s);
+  padding: 0;
+  cursor: pointer;
+  background: none;
+  border: 0;
+  border-radius: var(--najimu-radius-full);
+}
+
+.dot::before {
+  width: var(--najimu-space-m);
+  height: var(--najimu-space-m);
+  content: "";
+  border: 1px solid var(--najimu-text-muted);
+  border-radius: var(--najimu-radius-full);
+}
+
+.dot[aria-current="true"]::before {
+  background: var(--najimu-text);
+  border-color: var(--najimu-text);
+}
+
+.dot:focus-visible {
+  outline: 2px solid var(--najimu-accent-text);
+  outline-offset: -2px;
+}

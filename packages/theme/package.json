@@ -1,0 +1,28 @@
+{
+  "name": "@najimu/theme",
+  "version": "0.1.0-alpha.1",
+  "private": true,
+  "description": "The colors, sizes, spacing and typeface of Najimu UI, as CSS variables for a light and a dark theme",
+  "keywords": [
+    "design-tokens",
+    "css-variables",
+    "theme",
+    "dark-mode",
+    "ui"
+  ],
+  "license": "MIT",
+  "homepage": "https://github.com/aozame-io/najimu/tree/main/packages/theme#readme",
+  "bugs": "https://github.com/aozame-io/najimu/issues",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/aozame-io/najimu.git",
+    "directory": "packages/theme"
+  },
+  "type": "module",
+  "exports": {
+    "./tokens.css": "./src/tokens.css",
+    "./tokens/*.css": "./src/tokens/*.css",
+    "./fonts.css": "./src/tokens/fonts.css",
+    "./fonts/*.woff2": "./src/fonts/*.woff2"
+  }
+}

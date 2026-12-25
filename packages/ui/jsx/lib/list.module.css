@@ -1,0 +1,28 @@
+.list {
+  padding: 0;
+  margin: 0;
+  list-style: none;
+}
+
+.item {
+  box-sizing: border-box;
+  display: flex;
+  gap: var(--najimu-space-m);
+  align-items: center;
+  min-height: var(--najimu-control-l);
+  padding: var(--najimu-space-m) var(--najimu-space-l);
+  border-bottom: 1px solid var(--najimu-border);
+}
+
+.content {
+  flex: 1;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.actions {
+  display: flex;
+  flex: none;
+  gap: var(--najimu-space-s);
+  align-items: center;
+}

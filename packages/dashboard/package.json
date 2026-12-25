@@ -1,0 +1,74 @@
+{
+  "name": "@najimu/dashboard",
+  "version": "0.1.0-alpha.1",
+  "private": true,
+  "description": "Dashboards, boards, schedules, timelines and grids of cells for React, Preact and hono/jsx",
+  "keywords": [
+    "dashboard",
+    "kanban",
+    "calendar",
+    "data-grid",
+    "react",
+    "preact",
+    "hono",
+    "ui"
+  ],
+  "license": "MIT",
+  "homepage": "https://github.com/aozame-io/najimu/tree/main/packages/dashboard#readme",
+  "bugs": "https://github.com/aozame-io/najimu/issues",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/aozame-io/najimu.git",
+    "directory": "packages/dashboard"
+  },
+  "type": "module",
+  "exports": {
+    "./hono": "./src/index.ts",
+    "./preact": "./src/index.ts",
+    "./react": "./src/index.ts"
+  },
+  "imports": {
+    "#core": {
+      "react": "@najimu/core/react",
+      "hono": "@najimu/core/hono",
+      "default": "@najimu/core/preact"
+    },
+    "#core/internal": {
+      "react": "@najimu/core/react/internal",
+      "hono": "@najimu/core/hono/internal",
+      "default": "@najimu/core/preact/internal"
+    },
+    "#icons": "@najimu/icons",
+    "#jsx": {
+      "react": "@najimu/core/jsx/react",
+      "hono": "@najimu/core/jsx/hono",
+      "default": "@najimu/core/jsx/preact"
+    },
+    "#jsx/*": {
+      "react": "react/*",
+      "hono": "hono/jsx/*",
+      "default": "@najimu/core/jsx/preact"
+    },
+    "#ui": {
+      "react": "@najimu/ui/react",
+      "hono": "@najimu/ui/hono",
+      "default": "@najimu/ui/preact"
+    },
+    "#ui/internal": {
+      "react": "@najimu/ui/react/internal",
+      "hono": "@najimu/ui/hono/internal",
+      "default": "@najimu/ui/preact/internal"
+    }
+  },
+  "dependencies": {
+    "@najimu/core": "workspace:*",
+    "@najimu/theme": "workspace:*",
+    "@najimu/ui": "workspace:*"
+  },
+  "devDependencies": {
+    "@najimu/icons": "workspace:*",
+    "hono": "5.0.3",
+    "preact": "11.3.0",
+    "react": "19.3.1"
+  }
+}

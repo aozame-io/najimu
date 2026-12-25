@@ -8,7 +8,7 @@ import { all, clear, draw, one } from '../../../tests/stage';
 
 setupDom();
 const charts = await import('../src/index');
-const ui = await import('@soroe/ui/preact');
+const ui = await import('@najimu/ui/preact');
 const { StyleTag } = await import('../src/styleTag');
 
 afterEach(clear);

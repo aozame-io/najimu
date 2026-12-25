@@ -2,55 +2,15 @@
  * Writes the charts as the package for npm: `bun packages/charts/pack.ts <folder>`. The scripts and
  * the stylesheet are those of build.ts, with type declarations for each framework.
  */
-import { mkdir, mkdtemp, rm } from 'node:fs/promises';
 import { join } from 'node:path';
 
-import { generateDtsBundle } from 'dts-bundle-generator';
-
+import { FRAMEWORKS, type Framework } from '../../scripts/library/compile';
+import { needs, where } from '../../scripts/library/manifest';
+import { writeTypes } from '../../scripts/library/types';
 import { buildCharts } from './build';
-import { FRAMEWORKS, SOURCES, type Framework } from './compile';
 import own from './package.json' with { type: 'json' };
 
 const HERE = import.meta.dir;
-
-/** The declarations of all charts in one file, with the types of the framework. */
-async function declarations(framework: Framework, temp: string): Promise<string> {
-  const config = join(temp, `${framework}.json`);
-  await Bun.write(
-    config,
-    JSON.stringify({
-      compilerOptions: {
-        target: 'ESNext',
-        lib: ['ESNext', 'DOM', 'DOM.Iterable'],
-        module: 'ESNext',
-        moduleResolution: 'bundler',
-        jsx: 'react-jsx',
-        strict: true,
-        exactOptionalPropertyTypes: true,
-        skipLibCheck: true,
-        customConditions: [framework],
-        types: [],
-      },
-      files: [join(HERE, 'types.ts')],
-    }),
-  );
-  const [dts] = generateDtsBundle(
-    [
-      {
-        filePath: join(HERE, 'types.ts'),
-        libraries: { importedLibraries: [...FRAMEWORKS], allowedTypesLibraries: [] },
-        output: { noBanner: true },
-      },
-    ],
-    { preferredConfigPath: config },
-  );
-  if (dts === undefined) throw new Error(`no declarations for ${framework}`);
-  return dts.replaceAll('#jsx/', `${SOURCES[framework]}/`);
-}
-
-/** The framework an app needs: from the major version the charts are tested with. */
-const since = (framework: Framework): string =>
-  `>=${own.devDependencies[framework].split('.')[0] ?? ''}`;
 
 /**
  * Which script runs where: a bundler gets the scripts that import their CSS, and what runs them without
@@ -61,17 +21,9 @@ const since = (framework: Framework): string =>
 const entry = (framework: Framework): Record<string, string> => {
   const styled = `./${framework}/index.js`;
   const server = `./${framework}.server.js`;
-  const bundled = { module: styled };
   return {
     types: `./${framework}.d.ts`,
-    ...(framework === 'react' ? { 'react-server': styled } : {}),
-    ...(framework === 'hono' ? {} : bundled),
-    ...Object.fromEntries(
-      ['workerd', 'worker', 'edge-light', 'deno', 'bun', 'node'].map((name) => [name, server]),
-    ),
-    browser: styled,
-    ...bundled,
-    default: server,
+    ...where(framework, styled, server),
   };
 };
 
@@ -79,18 +31,7 @@ const TEXTS = ['README.md', 'LICENSE'];
 
 export async function packCharts(outdir: string): Promise<void> {
   await buildCharts(outdir);
-  // Not there until something is installed for this package alone
-  await mkdir(join(HERE, 'node_modules'), { recursive: true });
-  const temp = await mkdtemp(join(HERE, 'node_modules/.types-'));
-  try {
-    await Promise.all(
-      FRAMEWORKS.map(async (framework) =>
-        Bun.write(join(outdir, `${framework}.d.ts`), await declarations(framework, temp)),
-      ),
-    );
-  } finally {
-    await rm(temp, { recursive: true, force: true });
-  }
+  await writeTypes(HERE, outdir, { '': 'types.ts' });
   const { name, version, description, keywords, license, homepage, bugs, repository } = own;
   const manifest = {
     name,
@@ -114,12 +55,8 @@ export async function packCharts(outdir: string): Promise<void> {
       './styles.css': './styles.css',
       './package.json': './package.json',
     },
-    // The tokens and the provider are those of Soroe UI: from the version the charts are tested with
-    peerDependencies: {
-      '@soroe/ui': `>=${own.devDependencies['@soroe/ui']}`,
-      ...Object.fromEntries(FRAMEWORKS.map((f) => [f, since(f)])),
-    },
-    peerDependenciesMeta: Object.fromEntries(FRAMEWORKS.map((f) => [f, { optional: true }])),
+    publishConfig: { access: 'public' },
+    ...needs(own),
   };
   await Promise.all(TEXTS.map((file) => Bun.write(join(outdir, file), Bun.file(join(HERE, file)))));
   const write = (file: string, value: object): Promise<number> =>

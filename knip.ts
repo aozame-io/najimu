@@ -1,20 +1,53 @@
 import shared from '@aozame/dev-tools/knip';
 import type { KnipConfig } from 'knip';
 
+/** 部品のパッケージ（charts と ui のほか）。knip から見えない入口が、どれも同じ形をしている */
+const PARTS = [
+  'barcode',
+  'cards',
+  'chat',
+  'code',
+  'core',
+  'dashboard',
+  'devtools',
+  'files',
+  'maps',
+  'markdown',
+  'media',
+  'model',
+  'office',
+  'pdf',
+  'street-map',
+];
+
+/** mise のタスクと試験（tests/packed.ts）がコマンドとして起こす pack.ts と、型の宣言を作る元としてパスで渡す types*.ts */
+const part = { entry: ['pack.ts', 'types*.ts'], project: ['**/*.{ts,tsx}'] };
+
 export default {
   ...shared,
+  // theme は、組み立てた部品が CSS（`@najimu/theme/styles.css`）として読む。preact は、部品の `#jsx` が core を通して読む
+  ignoreDependencies: ['@najimu/theme', 'preact'],
   // `#jsx/*` は、JSX の変換が jsx-runtime を引くときに使う。knip はそこまで追えない
-  ignoreIssues: { 'packages/charts/package.json': ['subpaths'] },
+  ignoreIssues: Object.fromEntries(
+    [...PARTS, 'charts', 'ui'].map((name) => [`packages/${name}/package.json`, ['subpaths']]),
+  ),
   workspaces: {
     '.': {
-      // oxfmt.config.ts は bun fmt が読む
-      entry: ['oxfmt.config.ts'],
-      // packages/charts/tests/pack.test.ts が、試しに作るアプリの node_modules へ名前で置く
-      ignoreDependencies: ['react-dom', '@types/react-dom'],
+      // oxfmt.config.ts は bun fmt が読む。scripts はコマンドとして起こす
+      // tests/samples は、カタログ（packages/catalog）の見本も読む
+      entry: ['oxfmt.config.ts', 'scripts/*.ts', 'scripts/maps/*.ts', 'tests/samples/**/*.ts'],
+      // 試しに作るアプリの node_modules へ、試験（packages/*/tests/pack.test.ts）が名前で置く
+      ignoreDependencies: ['react-dom', 'hono'],
     },
-    'packages/charts': {
-      // types.ts は pack.ts が型の宣言を作る元としてパスで渡す
-      entry: ['types.ts'],
+    'packages/theme': { entry: ['pack.ts'] },
+    'packages/icons': { entry: ['src/all.ts', 'cut.ts'], project: ['**/*.{ts,tsx}'] },
+    // pack.ts は build.ts と types.ts を通して knip が見つける
+    'packages/charts': { entry: ['types*.ts'], project: part.project },
+    'packages/ui': {
+      // tests/fixtures は、試験が利用者のアプリとしてパスで束ねる
+      entry: [...part.entry, 'tests/fixtures/*.ts', 'tests/fixtures/reactApp/main.tsx'],
+      project: part.project,
     },
+    ...Object.fromEntries(PARTS.map((name) => [`packages/${name}`, part])),
   },
 } satisfies KnipConfig;

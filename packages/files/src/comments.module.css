@@ -1,0 +1,428 @@
+/* The file, and the list of comments at its side */
+.area {
+  display: flex;
+  flex: 1;
+  min-width: 0;
+  min-height: 0;
+  container-type: inline-size;
+}
+
+.split {
+  display: flex;
+  flex: 1;
+  min-width: 0;
+  min-height: 0;
+}
+
+.content {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-width: 0;
+  min-height: 0;
+}
+
+/* A viewer that does not scroll its file by itself gets that here */
+.file {
+  position: relative;
+  display: flex;
+  flex: 1;
+  min-width: 0;
+  min-height: 0;
+  overflow: auto;
+}
+
+/* What to do while the person points at a place */
+.hint {
+  display: flex;
+  flex: none;
+  flex-wrap: wrap;
+  gap: var(--najimu-space-m);
+  align-items: center;
+  padding: var(--najimu-space-s) var(--najimu-space-l);
+  font-size: var(--najimu-text-s);
+  color: var(--najimu-text);
+  background: var(--najimu-accent-soft);
+  border-block-end: 1px solid var(--najimu-border);
+}
+
+.hint > span {
+  flex: 1 1 12em;
+}
+
+.is-picking .file {
+  cursor: crosshair;
+}
+
+.panel {
+  position: relative;
+  box-sizing: border-box;
+  display: flex;
+  flex: none;
+  flex-direction: column;
+  width: 300px;
+  min-height: 0;
+  font-size: var(--najimu-text-s);
+  color: var(--najimu-text);
+  background: var(--najimu-surface);
+  border-inline-start: 1px solid var(--najimu-border);
+}
+
+/* The line of the focus lies over the cards, which would cover a part of it */
+.panel:focus-visible::after {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  content: "";
+  border: 2px solid var(--najimu-accent-text);
+  border-radius: var(--najimu-radius-m);
+}
+
+.panel[hidden] {
+  display: none;
+}
+
+.panel:focus {
+  outline: none;
+}
+
+/*
+ * No room beside the file: below it. It does not lie over the file, or the place of the chosen comment could be
+ * under it. While a place is pointed at, the file has all the room
+ */
+@container (width < 600px) {
+  .split {
+    flex-direction: column;
+  }
+
+  .panel {
+    width: auto;
+    height: 60%;
+    border-block-start: 1px solid var(--najimu-border);
+    border-inline-start: 0;
+  }
+
+  .is-picking .panel {
+    display: none;
+  }
+}
+
+.bar {
+  display: flex;
+  flex: none;
+  gap: var(--najimu-space-xs);
+  align-items: center;
+  padding-block: var(--najimu-space-s);
+  padding-inline: var(--najimu-space-l) var(--najimu-space-m);
+}
+
+.title {
+  flex: 1;
+  font-size: var(--najimu-text-m);
+  font-weight: var(--najimu-weight-medium);
+}
+
+.filter {
+  flex: none;
+  align-self: flex-start;
+  margin: 0 var(--najimu-space-l) var(--najimu-space-m);
+}
+
+.scroll {
+  flex: 1;
+  min-height: 0;
+  overflow: auto;
+  overscroll-behavior: contain;
+}
+
+.cards,
+.entries {
+  display: flex;
+  flex-direction: column;
+  padding: 0;
+  margin: 0;
+  list-style: none;
+}
+
+.cards {
+  gap: var(--najimu-space-m);
+  padding: var(--najimu-space-xs) var(--najimu-space-m) var(--najimu-space-m);
+}
+
+.card {
+  display: flex;
+  flex-direction: column;
+  gap: var(--najimu-space-m);
+  padding: var(--najimu-space-m);
+  cursor: pointer;
+  background: var(--najimu-surface-raised);
+  border: 1px solid var(--najimu-border);
+  border-radius: var(--najimu-radius-m);
+}
+
+.card:hover {
+  background: var(--najimu-surface-hover);
+}
+
+.card.is-selected {
+  cursor: auto;
+  background: var(--najimu-surface-raised);
+  border-color: var(--najimu-accent-mark);
+  box-shadow: inset 0 0 0 1px var(--najimu-accent-mark);
+}
+
+.head {
+  display: flex;
+  gap: var(--najimu-space-xs);
+  align-items: flex-start;
+}
+
+.place {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: var(--najimu-space-2xs);
+  min-width: 0;
+  padding: var(--najimu-space-2xs) 0;
+  font: inherit;
+  color: var(--najimu-text-muted);
+  text-align: start;
+  background: none;
+  border: 0;
+  border-radius: var(--najimu-radius-s);
+}
+
+button.place {
+  cursor: pointer;
+}
+
+button.place:focus-visible {
+  outline: 2px solid var(--najimu-accent-text);
+  outline-offset: 2px;
+}
+
+/* Two lines of what was commented on, with the line of a quotation */
+.quote {
+  display: -webkit-box;
+  padding-inline-start: var(--najimu-space-m);
+  overflow: hidden;
+  -webkit-line-clamp: 2;
+  line-clamp: 2;
+  overflow-wrap: anywhere;
+  border-inline-start: 3px solid var(--najimu-warning);
+  -webkit-box-orient: vertical;
+}
+
+.quote::before,
+.quote::after {
+  content: none;
+}
+
+.lost {
+  padding: var(--najimu-space-xs) var(--najimu-space-m);
+  margin: 0;
+  color: var(--najimu-warning);
+  background: var(--najimu-warning-soft);
+  border-radius: var(--najimu-radius-s);
+}
+
+.entries {
+  gap: var(--najimu-space-l);
+}
+
+.entry {
+  display: flex;
+  gap: var(--najimu-space-m);
+}
+
+.said {
+  flex: 1;
+  min-width: 0;
+}
+
+.who {
+  display: flex;
+  gap: var(--najimu-space-s);
+  align-items: center;
+  min-height: var(--najimu-control-s);
+}
+
+.name {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  font-weight: var(--najimu-weight-medium);
+  white-space: nowrap;
+}
+
+.when {
+  display: inline-flex;
+  flex: none;
+  gap: var(--najimu-space-s);
+  color: var(--najimu-text-muted);
+}
+
+.more {
+  flex: none;
+  margin-inline-start: auto;
+}
+
+.text {
+  margin: 0;
+  font-size: var(--najimu-text-m);
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+}
+
+.rest {
+  align-self: flex-start;
+  min-height: var(--najimu-control-s);
+  padding: 0;
+  font: inherit;
+  color: var(--najimu-accent-text);
+  cursor: pointer;
+  background: none;
+  border: 0;
+  border-radius: var(--najimu-radius-s);
+}
+
+.rest:focus-visible {
+  outline: 2px solid var(--najimu-accent-text);
+  outline-offset: 2px;
+}
+
+.rest:hover {
+  text-decoration: underline;
+}
+
+.failed {
+  color: var(--najimu-danger);
+}
+
+.failed:empty {
+  display: none;
+}
+
+.write {
+  display: flex;
+  flex-direction: column;
+  gap: var(--najimu-space-s);
+}
+
+/* As high as its text, up to where it scrolls */
+.field {
+  box-sizing: border-box;
+  display: block;
+  width: 100%;
+  min-height: var(--najimu-control-xl);
+  max-height: 160px;
+  padding: var(--najimu-space-s) var(--najimu-space-m);
+  font: inherit;
+  font-size: var(--najimu-text-m);
+  color: var(--najimu-input-text);
+  field-sizing: content;
+  resize: vertical;
+  background: var(--najimu-input-bg);
+  border: 1px solid var(--najimu-input-border);
+  border-radius: var(--najimu-radius-input);
+}
+
+.field:focus-visible {
+  outline: 2px solid var(--najimu-accent-text);
+  outline-offset: -1px;
+}
+
+.buttons {
+  display: flex;
+  gap: var(--najimu-space-s);
+  justify-content: flex-end;
+}
+
+.draft {
+  display: flex;
+  flex: none;
+  flex-direction: column;
+  gap: var(--najimu-space-s);
+  padding: var(--najimu-space-m) var(--najimu-space-l);
+  border-block-start: 1px solid var(--najimu-border);
+}
+
+/* The mark in the file. The color of the accent, with an edge that shows on any picture */
+.pin {
+  display: inline-grid;
+  place-items: center;
+  width: var(--najimu-control-s);
+  height: var(--najimu-control-s);
+  padding: 0;
+  color: var(--najimu-on-accent);
+  cursor: pointer;
+  background: var(--najimu-accent);
+  border: 2px solid var(--najimu-on-accent);
+  border-radius: var(--najimu-radius-full);
+  box-shadow: var(--najimu-shadow-s);
+}
+
+/* A drop whose tip is at the place */
+.pin.is-placed {
+  position: absolute;
+  z-index: var(--najimu-layer-raised);
+  border-end-start-radius: 0;
+
+  /* The tip stays at the place in an app that is written from right to left */
+  direction: ltr;
+  translate: 0 -100%;
+}
+
+.pin.is-selected {
+  outline: 3px solid var(--najimu-accent);
+}
+
+.pin:focus-visible {
+  outline: 3px solid var(--najimu-accent-text);
+  outline-offset: 2px;
+}
+
+.toggle {
+  position: relative;
+}
+
+.count {
+  position: absolute;
+  inset-block-start: 0;
+  inset-inline-end: 0;
+  min-width: 14px;
+  padding: 0 var(--najimu-space-2xs);
+  /* stylelint-disable-next-line najimu/token-values -- a number in the corner of an icon: with the smallest token it would cover the icon */
+  font-size: 10px;
+  font-weight: var(--najimu-weight-bold);
+  font-variant-numeric: tabular-nums;
+  line-height: 14px;
+  color: var(--najimu-on-accent);
+  text-align: center;
+  background: var(--najimu-accent);
+  border-radius: var(--najimu-radius-full);
+}
+
+.offer {
+  position: absolute;
+  z-index: var(--najimu-layer-sticky);
+  display: inline-flex;
+  gap: var(--najimu-space-s);
+  align-items: center;
+  min-height: var(--najimu-control-l);
+  padding: 0 var(--najimu-space-l);
+  font: inherit;
+  font-size: var(--najimu-text-s);
+  font-weight: var(--najimu-weight-medium);
+  color: var(--najimu-on-accent);
+  white-space: nowrap;
+  cursor: pointer;
+  background: var(--najimu-accent);
+  border: 0;
+  border-radius: var(--najimu-radius-m);
+  box-shadow: var(--najimu-shadow-m);
+}
+
+.offer:focus-visible {
+  outline: 2px solid var(--najimu-accent-text);
+  outline-offset: 2px;
+}

@@ -1,9 +1,9 @@
 /** @jsxRuntime automatic */
 /** @jsxImportSource #jsx */
 import type { ReactNode } from '#jsx';
-import { LoadError, Loading } from '#soroe-ui';
 
 import type { ChartProps } from './frame';
+import { LoadError, Loading } from './loadParts';
 
 /** What the charts without axes take while their numbers are fetched. */
 export type StateProps = {

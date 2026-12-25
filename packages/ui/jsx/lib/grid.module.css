@@ -1,0 +1,46 @@
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(240px, 100%), 1fr));
+  gap: var(--najimu-space-l);
+}
+
+.grid.is-s {
+  grid-template-columns: repeat(auto-fill, minmax(min(140px, 100%), 1fr));
+}
+
+.grid.is-l {
+  grid-template-columns: repeat(auto-fill, minmax(min(360px, 100%), 1fr));
+}
+
+.line {
+  width: 100%;
+  margin: 0;
+  border: 0;
+  border-top: 1px solid var(--najimu-border);
+}
+
+/* The word, with the line going on at both sides of it */
+.worded {
+  display: flex;
+  gap: var(--najimu-space-l);
+  align-items: center;
+  width: 100%;
+  font-size: var(--najimu-text-s);
+  color: var(--najimu-text-muted);
+}
+
+.worded::before,
+.worded::after {
+  flex: 1;
+  content: "";
+  border-top: 1px solid var(--najimu-border);
+}
+
+.hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  white-space: nowrap;
+  clip-path: inset(50%);
+}

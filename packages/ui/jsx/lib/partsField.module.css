@@ -1,0 +1,67 @@
+.parts {
+  box-sizing: border-box;
+  display: inline-flex;
+  gap: var(--najimu-space-xs);
+  align-items: center;
+  width: fit-content;
+  max-width: 100%;
+  min-height: var(--najimu-control-m);
+  padding: 0 var(--najimu-space-s);
+  font-variant-numeric: tabular-nums;
+  color: var(--najimu-input-text);
+  background: var(--najimu-input-bg);
+  border: 1px solid var(--najimu-input-border);
+  border-radius: var(--najimu-radius-input);
+}
+
+.parts.is-invalid {
+  border-color: var(--najimu-danger);
+}
+
+.parts.is-disabled {
+  opacity: 0.5;
+}
+
+.numbers {
+  display: inline-flex;
+  align-items: center;
+}
+
+.sign {
+  white-space: pre;
+}
+
+/* 24px high and wide, to be pressed: the smallest is two digits */
+.part {
+  box-sizing: content-box;
+  min-width: 2ch;
+  height: var(--najimu-control-s);
+  padding: 0 var(--najimu-space-xs);
+  font: inherit;
+  font-variant-numeric: inherit;
+  color: inherit;
+  text-align: center;
+  background: none;
+  border: 0;
+  border-radius: var(--najimu-radius-s);
+}
+
+select.part {
+  cursor: pointer;
+}
+
+/* Safari on phones and tablets zooms the page into a field with smaller text, and stays there */
+@media (pointer: coarse) {
+  .part {
+    font-size: var(--najimu-text-l);
+  }
+}
+
+.part::placeholder {
+  color: var(--najimu-text-muted);
+  opacity: 1;
+}
+
+.part:focus {
+  outline: 2px solid var(--najimu-accent-text);
+}

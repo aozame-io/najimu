@@ -1,0 +1,117 @@
+.menu {
+  position: relative;
+  flex: none;
+}
+
+.menu > summary {
+  list-style: none;
+}
+
+.menu > summary::-webkit-details-marker {
+  display: none;
+}
+
+/*
+ * A browser only skips what is in a closed `<details>`: without this the list would come in unseen when the
+ * page is drawn, and not when the menu opens (./motion.module.css).
+ */
+.menu:not([open])::details-content {
+  display: none;
+}
+
+.menu-body {
+  position: absolute;
+  inset-inline-start: 0;
+  top: calc(100% + var(--najimu-space-xs));
+  z-index: var(--najimu-layer-menu);
+  display: grid;
+  gap: var(--najimu-space-2xs);
+  min-width: 180px;
+  max-height: calc(100dvh - 100px); /* a menu longer than a low window scrolls */
+  padding: var(--najimu-space-s);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  color: var(--najimu-text);
+  background: var(--najimu-surface-raised);
+  border: 1px solid var(--najimu-border);
+  border-radius: var(--najimu-radius-m);
+  box-shadow: var(--najimu-shadow-m);
+}
+
+.menu-body[hidden] {
+  display: none;
+}
+
+.menu-item {
+  box-sizing: border-box;
+  display: flex;
+  gap: var(--najimu-space-m);
+  align-items: center;
+  width: 100%;
+  min-height: var(--najimu-control-m);
+  padding: var(--najimu-space-2xs) var(--najimu-space-s);
+  font: inherit;
+  color: inherit;
+  text-align: start;
+  white-space: nowrap;
+  cursor: pointer;
+  background: none;
+  border: 0;
+  border-radius: var(--najimu-radius-s);
+}
+
+.menu-item:hover {
+  background: var(--najimu-surface-hover);
+}
+
+.menu-item:focus-visible {
+  outline: 2px solid var(--najimu-accent-text);
+  outline-offset: -2px;
+}
+
+.menu-item input {
+  margin: 0;
+  accent-color: var(--najimu-accent-mark);
+}
+
+.menu-item input[type="checkbox"] {
+  flex: none;
+}
+
+/* The browser draws an empty one in its own gray, which is another gray than ours in the dark */
+.menu-item input:not(:checked, :indeterminate) {
+  box-sizing: border-box;
+  width: 13px;
+  height: 13px;
+  appearance: none;
+  background: var(--najimu-input-bg);
+  border: 1px solid var(--najimu-input-border);
+  border-radius: var(--najimu-radius-s);
+}
+
+.menu-item input:focus-visible {
+  outline: 2px solid var(--najimu-accent-text);
+  outline-offset: 1px;
+}
+
+/* Fields under one another start at the same place, whatever their values are */
+.menu-item > select {
+  min-width: 7.5rem;
+}
+
+.menu-check {
+  display: inline-flex;
+  width: var(--najimu-icon-m);
+  color: var(--najimu-accent-text);
+}
+
+.menu-title {
+  flex: 1;
+}
+
+.menu-sep {
+  width: 100%;
+  margin: var(--najimu-space-xs) 0;
+  border: 0;
+  border-top: 1px solid var(--najimu-border);
+}

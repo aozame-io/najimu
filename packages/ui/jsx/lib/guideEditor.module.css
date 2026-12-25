@@ -1,0 +1,164 @@
+/* It takes no room where the app put it */
+.home {
+  display: contents;
+}
+
+/* Around what the step is about. Out of the way of every press */
+.ring {
+  position: fixed;
+  inset: auto;
+  box-sizing: border-box;
+  padding: 0;
+  margin: 0;
+  pointer-events: none;
+  background: none;
+  border: 0;
+  border-radius: var(--najimu-radius-m);
+}
+
+.ring[data-around] {
+  outline: 2px solid var(--najimu-accent-mark);
+}
+
+.panel {
+  position: fixed;
+  inset-block: var(--najimu-space-m) auto;
+  inset-inline: auto var(--najimu-space-m);
+  box-sizing: border-box;
+  width: min(320px, calc(100vw - 2 * var(--najimu-space-m)));
+  max-height: calc(100dvh - 2 * var(--najimu-space-m));
+  padding: var(--najimu-space-l);
+  margin: 0;
+  overflow-y: auto;
+  font-family: var(--najimu-font);
+  font-size: var(--najimu-text-m);
+  color: var(--najimu-text);
+  background: var(--najimu-surface-raised);
+  border: 1px solid var(--najimu-border);
+  border-radius: var(--najimu-radius-m);
+  box-shadow: var(--najimu-shadow-m);
+}
+
+.is-at-start {
+  inset-inline: var(--najimu-space-m) auto;
+}
+
+/* While something is chosen, the page is what matters */
+.is-picking {
+  inset-block: auto var(--najimu-space-m);
+}
+
+/* A phone has no side to spare: the page is above it */
+@media (width <= 480px) {
+  .panel {
+    inset-block: auto var(--najimu-space-m);
+    max-height: 50dvh;
+  }
+}
+
+.panel:focus-visible {
+  outline: 2px solid var(--najimu-accent-mark);
+  outline-offset: 2px;
+}
+
+.head {
+  display: flex;
+  gap: var(--najimu-space-xs);
+  align-items: center;
+}
+
+.title {
+  margin-inline-end: auto;
+  font-size: var(--najimu-text-l);
+}
+
+.steps {
+  max-height: 30dvh;
+  padding: 0;
+  margin: var(--najimu-space-m) 0 0;
+  overflow-y: auto;
+  list-style: none;
+}
+
+.step {
+  display: flex;
+  gap: var(--najimu-space-m);
+  align-items: baseline;
+  width: 100%;
+  min-height: var(--najimu-control-m);
+  padding: var(--najimu-space-xs) var(--najimu-space-m);
+  font: inherit;
+  color: inherit;
+  text-align: start;
+  overflow-wrap: anywhere;
+  cursor: pointer;
+  background: none;
+  border: 0;
+  border-radius: var(--najimu-radius-s);
+}
+
+.step:hover {
+  background: var(--najimu-surface-hover);
+}
+
+.step[aria-current] {
+  font-weight: var(--najimu-weight-bold);
+  background: var(--najimu-accent-soft);
+}
+
+.step:focus-visible {
+  outline: 2px solid var(--najimu-accent-mark);
+  outline-offset: -2px;
+}
+
+.number {
+  font-weight: var(--najimu-weight-normal);
+  color: var(--najimu-text-muted);
+}
+
+.row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--najimu-space-m);
+  align-items: center;
+  margin-top: var(--najimu-space-m);
+}
+
+.form {
+  display: grid;
+  gap: var(--najimu-space-l);
+  padding-top: var(--najimu-space-l);
+  margin-top: var(--najimu-space-l);
+  border-top: 1px solid var(--najimu-border);
+}
+
+.two {
+  display: grid;
+  gap: var(--najimu-space-l);
+}
+
+.label {
+  margin-bottom: var(--najimu-space-xs);
+  font-weight: var(--najimu-weight-medium);
+}
+
+.place {
+  overflow-wrap: anywhere;
+}
+
+.selector {
+  display: block;
+  font-family: var(--najimu-font-mono);
+  font-size: var(--najimu-text-s);
+  color: var(--najimu-text-muted);
+}
+
+.weak {
+  margin: var(--najimu-space-xs) 0 0;
+  color: var(--najimu-warning);
+}
+
+.help {
+  margin: var(--najimu-space-xs) 0 0;
+  color: var(--najimu-text-muted);
+}

@@ -1,0 +1,65 @@
+/* Stays at the bottom of what it is in, and its color goes under the bar to swipe home */
+.bottom-nav {
+  position: sticky;
+  bottom: 0;
+  z-index: var(--najimu-layer-sticky);
+  padding-block-end: var(--najimu-safe-bottom);
+  padding-inline: var(--najimu-safe-start) var(--najimu-safe-end);
+  font: var(--najimu-text-s) / 1.3 var(--najimu-font);
+  color: var(--najimu-text-muted);
+  background: var(--najimu-surface);
+  border-top: 1px solid var(--najimu-border);
+}
+
+.bottom-nav > ul {
+  display: flex;
+  padding: 0;
+  margin: 0;
+  list-style: none;
+}
+
+/* The same width each, however long the words are */
+.bottom-nav li {
+  flex: 1 1 0;
+  min-width: 0;
+}
+
+.bottom-nav a {
+  box-sizing: border-box;
+  display: grid;
+  gap: var(--najimu-space-2xs);
+  place-content: center;
+  place-items: center;
+  min-height: calc(var(--najimu-control-xl) + var(--najimu-space-m));
+  padding: var(--najimu-space-xs);
+  color: inherit;
+  text-align: center;
+  overflow-wrap: anywhere;
+  text-decoration: none;
+}
+
+.bottom-nav a:hover {
+  color: var(--najimu-text);
+}
+
+.bottom-nav a:focus-visible {
+  outline: 2px solid var(--najimu-accent-text);
+  outline-offset: -2px;
+}
+
+.bottom-nav a[aria-current] {
+  font-weight: var(--najimu-weight-medium);
+  color: var(--najimu-accent-text);
+}
+
+.bottom-nav svg {
+  width: var(--najimu-icon-l);
+  height: var(--najimu-icon-l);
+}
+
+/* Colors alone do not show in high contrast: a line over the page that is shown */
+@media (forced-colors: active) {
+  .bottom-nav a[aria-current] {
+    box-shadow: inset 0 2px 0 Highlight;
+  }
+}

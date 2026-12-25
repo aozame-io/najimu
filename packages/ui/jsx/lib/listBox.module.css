@@ -1,0 +1,26 @@
+/* The frame holds the list and, after it, what is said about its content */
+.list-box {
+  display: flex;
+  flex-direction: column;
+  max-width: 420px;
+  max-height: 260px;
+  background: var(--najimu-input-bg);
+  border: 1px solid var(--najimu-input-border);
+  border-radius: var(--najimu-radius-input);
+}
+
+.list {
+  flex: 0 1 auto;
+  min-height: 0;
+  border-radius: inherit;
+}
+
+.list:focus-visible {
+  outline: 2px solid var(--najimu-accent-text);
+  outline-offset: 1px;
+}
+
+.empty {
+  padding: var(--najimu-space-l);
+  color: var(--najimu-text-muted);
+}

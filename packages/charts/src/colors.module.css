@@ -1,11 +1,11 @@
 /*
  * The chart colors, in a fixed order: neighbors stay apart for people who see colors differently, and
- * each is clear enough on the surface of its theme (3:1). The first is the accent of Soroe UI.
+ * each is clear enough on the surface of its theme (3:1). The first is the accent of Najimu UI.
  * They are tokens of this package: the design system has no charts, so it has no colors for them. All
- * other tokens (`--soroe-…`) come from `@soroe/ui`.
+ * other tokens (`--najimu-…`) come from `@najimu/ui`.
  */
 :root,
-[data-soroe-theme] {
+[data-najimu-theme] {
   --najimu-chart-1: light-dark(#5b5bd6, #8f8ff0);
   --najimu-chart-2: light-dark(#d9541e, #e76624);
   --najimu-chart-3: light-dark(#00907a, #00a888);

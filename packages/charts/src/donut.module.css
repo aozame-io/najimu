@@ -2,13 +2,13 @@
 .donut {
   display: flex;
   flex-wrap: wrap;
-  gap: var(--soroe-space-l) var(--soroe-space-2xl);
+  gap: var(--najimu-space-l) var(--najimu-space-2xl);
   align-items: center;
   justify-content: center;
   min-width: 0;
   margin: 0;
-  font-size: var(--soroe-text-s);
-  color: var(--soroe-text-muted);
+  font-size: var(--najimu-text-s);
+  color: var(--najimu-text-muted);
 }
 
 .ring {
@@ -46,7 +46,7 @@
 }
 
 .track {
-  stroke: var(--soroe-surface-hover);
+  stroke: var(--najimu-surface-hover);
 }
 
 .part {
@@ -64,11 +64,11 @@
 }
 
 .total {
-  font-size: var(--soroe-text-xl);
-  font-weight: var(--soroe-weight-bold);
+  font-size: var(--najimu-text-xl);
+  font-weight: var(--najimu-weight-bold);
   font-variant-numeric: tabular-nums;
   line-height: 1.2;
-  color: var(--soroe-text);
+  color: var(--najimu-text);
 }
 
 .parts {
@@ -82,9 +82,9 @@
 
 .entry {
   display: flex;
-  gap: var(--soroe-space-s);
+  gap: var(--najimu-space-s);
   align-items: baseline;
-  padding-block: var(--soroe-space-xs);
+  padding-block: var(--najimu-space-xs);
 }
 
 .key {
@@ -92,7 +92,7 @@
   width: 10px;
   height: 10px;
   background: var(--mark);
-  border-radius: calc(var(--soroe-radius-s) / 2);
+  border-radius: calc(var(--najimu-radius-s) / 2);
 }
 
 .name {
@@ -102,9 +102,9 @@
 }
 
 .value {
-  font-weight: var(--soroe-weight-bold);
+  font-weight: var(--najimu-weight-bold);
   font-variant-numeric: tabular-nums;
-  color: var(--soroe-text);
+  color: var(--najimu-text);
 }
 
 .share {
