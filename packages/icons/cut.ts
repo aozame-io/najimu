@@ -59,9 +59,7 @@ export function outline(d: string, width = 2.6, beyond = width / 2): string {
       return [point[0] - my * scale, point[1] + mx * scale];
     });
   const around = [...side(1), ...side(-1).toReversed()];
-  return `M${around.map(([x, y]) => `${short(x)} ${short(y)}`).join('L')}Z`
-    .replaceAll(' -', '-')
-    .replaceAll('L-', 'L-');
+  return `M${around.map(([x, y]) => `${short(x)} ${short(y)}`).join('L')}Z`.replaceAll(' -', '-');
 }
 
 /** What the command prints for its arguments: the line, and the width and the reach if they are given. */

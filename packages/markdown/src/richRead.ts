@@ -41,7 +41,9 @@ function inline(tokens: readonly Token[] | undefined, set: readonly Mark[]): Nod
 }
 
 function source(raw: string): Node[] {
-  const kept = raw.replace(/\n+$/u, '');
+  const lines = raw.split('\n');
+  // Without the empty lines at the end. Not with `/\n+$/`, which is slow in a text full of them
+  const kept = lines.slice(0, lines.findLastIndex((line) => line !== '') + 1).join('\n');
   return kept === '' ? [] : [nodes.source.create(null, schema.text(kept))];
 }
 

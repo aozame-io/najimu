@@ -94,8 +94,9 @@ console.log(JSON.stringify(pages.map(html)));`,
  * ids that tie a pattern to its shapes are made by each framework in its own way.
  */
 const plain = (html: string): string =>
-  html
-    .replaceAll(/<style[^>]*>[\s\S]*?<\/style>/gu, '')
+  new HTMLRewriter()
+    .on('style', { element: (style) => void style.remove() })
+    .transform(html)
     .replaceAll(/;(?=")/gu, '')
     .replaceAll(/:\s+/gu, ':')
     .replaceAll(/;\s+/gu, ';')
