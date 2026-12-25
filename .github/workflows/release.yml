@@ -1,0 +1,142 @@
+# 版を上げて main に入れ、その commit の CI が通ったら、npm に公開して GitHub のリリースを作る。
+# packages/* のうち pack.ts のあるもの全部を、同じ版でそろえて毎回一緒に出す（変わっていないものも）。
+# 版の元はルートの package.json の version。中身は scripts/release.ts、手順は docs/RELEASE.md。
+#
+# **リポジトリの変数 NPM_RELEASE が true のときだけ動く。** 今の版はまだ npm に無いので、動く状態で main に
+# 入れると、次のマージで公開される。npm の準備ができて、出すと決めたときに人が true にする。
+#
+# **CI を 2 回回さない。** main への push で動く CI（ci.yml）が通り終わったら、その commit を対象に動く（workflow_run）。
+# 公開するのは CI が通った commit そのもの（workflow_run.head_sha）で、その後に main へ入った commit ではない。
+#
+# 流れ（どれかが落ちたら後ろは走らない）:
+#   1. version: 版がそろっているか、数字を飛ばさずに 1 段だけ進んでいるか、npm にまだ無いかを見る。あれば何もせずに終わる
+#   2. publish: 環境 npm で、全パッケージを npm に公開する（Trusted Publishing。トークンを置かない）
+#   3. release: タグ v<版> と GitHub のリリースを作る
+#
+# 落ちたときは、その実行の画面の **Re-run failed jobs** で続きから行う。公開済みのパッケージは飛ばし、足りないものと
+# タグ・リリースだけを作る。同じ commit で動くので、1 つの版に違う commit のものが混ざらない。
+# 好きな commit から出せてしまわないように、手で起動する入口（workflow_dispatch）は置かない。
+name: Release
+
+on:
+  # CI が終わったら（通ったかは version ジョブの if で見る）。branches は CI を起こした側のブランチ
+  workflow_run: # zizmor: ignore[dangerous-triggers] main への push の CI だけを対象にし、PR（フォーク含む）の CI では動かない（version の if）
+    workflows: [CI]
+    types: [completed]
+    branches: [main]
+
+permissions: {}
+
+concurrency:
+  # 公開は 1 本ずつ。途中で捨てると「npm には出たがタグが無い」が起きるので、キャンセルしない
+  group: release
+  cancel-in-progress: false
+
+jobs:
+  version:
+    name: 版を確かめる（npm にまだ無いか）
+    # main への push で走った CI が通ったときだけ（PR の CI や、フォークの main という名前のブランチでは動かない）
+    if: >-
+      vars.NPM_RELEASE == 'true'
+      && github.event.workflow_run.conclusion == 'success'
+      && github.event.workflow_run.event == 'push'
+      && github.event.workflow_run.head_repository.full_name == github.repository
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    permissions:
+      contents: read
+    outputs:
+      publish: ${{ steps.plan.outputs.publish }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          # CI が通った commit
+          ref: ${{ github.event.workflow_run.head_sha }}
+          persist-credentials: false
+      - &bun
+        name: bun（scripts/release.ts を動かすだけ。依存は入れない）
+        uses: jdx/mise-action@409a78585f16b1cb5a75497118d8054c35839b01 # v5.6.2
+        env:
+          # mise.toml の postinstall（bun install など）を飛ばす。scripts/release.ts は依存を使わない
+          SKIP_DEPS: '1'
+        with:
+          version: 2026.12.13
+          install_args: bun
+          # 公開の流れではキャッシュを読まない（ほかのジョブが書いたキャッシュを信じない）
+          cache: false
+      - id: plan
+        run: bun scripts/release.ts plan
+
+  publish:
+    name: npm に公開
+    needs: version
+    if: needs.version.outputs.publish == 'true'
+    # npm の Trusted Publishing は GitHub ホストのランナーだけが対象
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    # 公開は必ず環境 npm で行う（npmjs.com の信頼の設定もこの環境名を指定する。承認者などの保護もここに掛けられる）。
+    environment:
+      name: npm
+      url: https://www.npmjs.com/org/najimu
+    permissions:
+      contents: read
+      # npm の Trusted Publishing と provenance（来歴の証明）の署名に使う OIDC トークン
+      id-token: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ github.event.workflow_run.head_sha }}
+          persist-credentials: false
+      - name: mise（node と bun、依存関係）
+        uses: jdx/mise-action@409a78585f16b1cb5a75497118d8054c35839b01 # v5.6.2
+        with:
+          version: 2026.12.13
+          # node は npm のため（Trusted Publishing は 11.5.1 以上）。依存は mise の postinstall が入れる
+          install_args: node bun
+          # 公開するジョブではキャッシュを読まない（ほかのジョブが書いたキャッシュを信じない）
+          cache: false
+      - name: npm に出す形を作る
+        run: bun scripts/release.ts pack
+      - name: npm に公開
+        env:
+          # 非公開リポジトリでは来歴の証明を付けない（npm が受け付けない）
+          REPO_PRIVATE: ${{ github.event.repository.private }}
+        run: bun scripts/release.ts publish
+
+  release:
+    name: タグと GitHub のリリース
+    needs: publish
+    runs-on: ubuntu-24.04
+    # 公開直後は npm が数分 404 を返すので、release.ts が最大 10 分待つ
+    timeout-minutes: 15
+    permissions:
+      # タグとリリースを作る
+      contents: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ github.event.workflow_run.head_sha }}
+          persist-credentials: false
+      - *bun
+      - name: タグと GitHub のリリース
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          # タグを打つ commit（CI が通って公開したもの。workflow_run の GITHUB_SHA は main の先頭で、別の commit のことがある）
+          RELEASE_SHA: ${{ github.event.workflow_run.head_sha }}
+        # 全パッケージが npm に出ていて、タグ・リリースがまだ無いときだけ作る
+        run: bun scripts/release.ts release
+
+  site:
+    name: サイトを出した版にそろえる
+    needs: release
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    permissions:
+      # site.yml を起動する。GITHUB_TOKEN で作ったタグやリリースはほかのワークフローを起こさないが、workflow_dispatch は起こせる
+      actions: write
+    steps:
+      - env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: gh workflow run site.yml --ref main

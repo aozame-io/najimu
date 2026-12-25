@@ -1,6 +1,6 @@
 {
   "name": "@najimu/icons",
-  "version": "0.1.0-alpha.1",
+  "version": "0.1.0",
   "private": true,
   "description": "Icons for Preact, React and hono/jsx, one component each: an app gets only those it imports",
   "keywords": [

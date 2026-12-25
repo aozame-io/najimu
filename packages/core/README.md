@@ -3,7 +3,7 @@
 What the packages of [Najimu](https://github.com/aozame-io/najimu/tree/main/packages/ui) share: the provider for the language, the
 theme and the look of an app, for React, Preact and hono/jsx. It comes with each of them, so an app rarely names it itself.
 
-This is an early version: names and props can still change. It is not on npm yet.
+This is an early version: names and props can still change.
 
 Take it from here when an app has only parts that need no `@najimu/ui`, such as a map:
 

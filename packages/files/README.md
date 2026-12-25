@@ -4,7 +4,7 @@ Files in the look of [Najimu](https://github.com/aozame-io/najimu/tree/main/pack
 for React, Preact and hono/jsx: a browser for them, a place to drop them, uploads and
 downloads, previews of tables, JSON, text and fonts, and comments on them.
 
-This is an early version: names and props can still change. It is not on npm yet.
+This is an early version: names and props can still change.
 
 ```sh
 bun add @najimu/files   # or npm i, pnpm add, yarn add

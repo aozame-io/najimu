@@ -3,7 +3,7 @@
 QR codes and barcodes in the look of [Najimu](https://github.com/aozame-io/najimu/tree/main/packages/ui),
 for React, Preact and hono/jsx: drawn as SVG, and read with the camera.
 
-This is an early version: names and props can still change. It is not on npm yet.
+This is an early version: names and props can still change.
 
 ```sh
 bun add @najimu/barcode   # or npm i, pnpm add, yarn add

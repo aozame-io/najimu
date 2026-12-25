@@ -4,7 +4,7 @@ Boards and schedules in the look of [Najimu](https://github.com/aozame-io/najimu
 for React, Preact and hono/jsx: a dashboard whose parts people arrange, a
 board of cards, a calendar with events, timelines, and a grid to edit data in.
 
-This is an early version: names and props can still change. It is not on npm yet.
+This is an early version: names and props can still change.
 
 ```sh
 bun add @najimu/dashboard   # or npm i, pnpm add, yarn add

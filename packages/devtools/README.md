@@ -5,7 +5,7 @@ for React, Preact and hono/jsx: code that runs in
 a sandbox, a page in a frame and the link to it, tools to measure and draw on a page, pictures of it, and
 frames that look like a device.
 
-This is an early version: names and props can still change. It is not on npm yet.
+This is an early version: names and props can still change.
 
 ```sh
 bun add @najimu/devtools   # or npm i, pnpm add, yarn add
