@@ -1,6 +1,6 @@
 # najimu
 
-Najimu - React component library
+Najimu - UI components for React, Preact, and Hono
 
 | パッケージ                          | 中身                                                           |
 | ----------------------------------- | -------------------------------------------------------------- |
