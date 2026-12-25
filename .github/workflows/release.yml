@@ -13,8 +13,9 @@
 #   2. publish: 環境 npm で、全パッケージを npm に公開する（Trusted Publishing。トークンを置かない）
 #   3. release: タグ v<版> と GitHub のリリースを作る
 #
-# 落ちたときは、Actions の画面から手で起動し直せる（workflow_dispatch）。公開済みのパッケージは飛ばし、
-# 足りないものとタグ・リリースだけを作る。手で起動したときも、main の先頭の commit で CI が通っていなければ出さない。
+# 落ちたときは、その実行の画面の **Re-run failed jobs** で続きから行う。公開済みのパッケージは飛ばし、足りないものと
+# タグ・リリースだけを作る。同じ commit で動くので、1 つの版に違う commit のものが混ざらない。
+# 好きな commit から出せてしまわないように、手で起動する入口（workflow_dispatch）は置かない。
 name: Release
 
 on:
@@ -23,7 +24,6 @@ on:
     workflows: [CI]
     types: [completed]
     branches: [main]
-  workflow_dispatch:
 
 permissions: {}
 
@@ -35,38 +35,23 @@ concurrency:
 jobs:
   version:
     name: 版を確かめる（npm にまだ無いか）
-    # main への push で走った CI が通ったときだけ（PR の CI や、フォークの main という名前のブランチでは動かない）。手で起動したときは下で確かめる
+    # main への push で走った CI が通ったときだけ（PR の CI や、フォークの main という名前のブランチでは動かない）
     if: >-
-      vars.NPM_RELEASE == 'true' && github.ref == 'refs/heads/main'
-      && (github.event_name == 'workflow_dispatch'
-        || (github.event.workflow_run.conclusion == 'success'
-          && github.event.workflow_run.event == 'push'
-          && github.event.workflow_run.head_repository.full_name == github.repository))
+      vars.NPM_RELEASE == 'true'
+      && github.event.workflow_run.conclusion == 'success'
+      && github.event.workflow_run.event == 'push'
+      && github.event.workflow_run.head_repository.full_name == github.repository
     runs-on: ubuntu-24.04
     timeout-minutes: 5
     permissions:
       contents: read
-      # 手で起動したとき、その commit で CI が通ったかを見る
-      actions: read
     outputs:
       publish: ${{ steps.plan.outputs.publish }}
-      sha: ${{ github.event.workflow_run.head_sha || github.sha }}
     steps:
-      - name: 手で起動したときは、その commit で CI が通ったかを確かめる
-        if: github.event_name == 'workflow_dispatch'
-        env:
-          GH_TOKEN: ${{ github.token }}
-          GH_REPO: ${{ github.repository }}
-        run: |
-          passed=$(gh api "repos/$GH_REPO/actions/workflows/ci.yml/runs?head_sha=$GITHUB_SHA&event=push&status=success&per_page=1" --jq .total_count)
-          if [[ $passed == 0 ]]; then
-            echo "::error::$GITHUB_SHA では main への push の CI が通っていないので出さない（CI が通ってから起動し直す）"
-            exit 1
-          fi
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
-          # CI が通った commit（手で起動したときは main の先頭）
-          ref: ${{ github.event.workflow_run.head_sha || github.sha }}
+          # CI が通った commit
+          ref: ${{ github.event.workflow_run.head_sha }}
           persist-credentials: false
       - &bun
         name: bun（scripts/release.ts を動かすだけ。依存は入れない）
@@ -85,8 +70,7 @@ jobs:
   publish:
     name: npm に公開
     needs: version
-    # 手で起動し直したときは必ず走らせる（落ちて出ていないパッケージを出す。公開済みは飛ばす）
-    if: needs.version.outputs.publish == 'true' || github.event_name == 'workflow_dispatch'
+    if: needs.version.outputs.publish == 'true'
     # npm の Trusted Publishing は GitHub ホストのランナーだけが対象
     runs-on: ubuntu-24.04
     timeout-minutes: 30
@@ -101,7 +85,7 @@ jobs:
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
-          ref: ${{ needs.version.outputs.sha }}
+          ref: ${{ github.event.workflow_run.head_sha }}
           persist-credentials: false
       - name: mise（node と bun、依存関係）
         uses: jdx/mise-action@409a78585f16b1cb5a75497118d8054c35839b01 # v5.6.2
@@ -121,7 +105,7 @@ jobs:
 
   release:
     name: タグと GitHub のリリース
-    needs: [version, publish]
+    needs: publish
     runs-on: ubuntu-24.04
     # 公開直後は npm が数分 404 を返すので、release.ts が最大 10 分待つ
     timeout-minutes: 15
@@ -131,7 +115,7 @@ jobs:
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
-          ref: ${{ needs.version.outputs.sha }}
+          ref: ${{ github.event.workflow_run.head_sha }}
           persist-credentials: false
       - *bun
       - name: タグと GitHub のリリース
@@ -139,6 +123,6 @@ jobs:
           GH_TOKEN: ${{ github.token }}
           GH_REPO: ${{ github.repository }}
           # タグを打つ commit（CI が通って公開したもの。workflow_run の GITHUB_SHA は main の先頭で、別の commit のことがある）
-          RELEASE_SHA: ${{ needs.version.outputs.sha }}
+          RELEASE_SHA: ${{ github.event.workflow_run.head_sha }}
         # 全パッケージが npm に出ていて、タグ・リリースがまだ無いときだけ作る
         run: bun scripts/release.ts release

@@ -31,7 +31,7 @@
    ブラウザーの承認で「5 分間は聞かない」にチェックを入れると、パッケージごとには聞かれない。途中で止まったら、`mise run release:register` を打ち直すと続きから進む
 
 3. [変数の画面](https://github.com/aozame-io/najimu/settings/variables/actions)で `NPM_RELEASE` を `true` にする
-4. [Release](https://github.com/aozame-io/najimu/actions/workflows/release.yml) を **Run workflow** で起動する（ブランチは main）。最初の版 `0.1.0` が出る
+4. [main の CI](https://github.com/aozame-io/najimu/actions/workflows/ci.yml?query=branch%3Amain+event%3Apush) の一番新しい実行を開き、**Re-run all jobs** を押す。通ると [Release](https://github.com/aozame-io/najimu/actions/workflows/release.yml) が動き、最初の版 `0.1.0` が出る
 
 出たあと、各パッケージの `https://www.npmjs.com/package/<名前>/access` で Publishing access を **Require two-factor authentication and disallow tokens** にすると、トークンでは公開できなくなる（任意）。
 
@@ -69,7 +69,7 @@ mise run release:version -- alpha   # 0.1.1 → 0.1.2-alpha.1（beta・rc も同
 
 ## うまくいかないとき
 
-- **一部だけ出て止まった、タグやリリースが無い**: Release を手で起動し直す。公開済みは飛ばし、足りない分だけを行う
+- **一部だけ出て止まった、タグやリリースが無い**: 落ちた Release の実行を開き、**Re-run failed jobs** を押す。公開済みは飛ばし、足りない分だけを同じ commit から行う。コードを直さないと進めないときは、版を上げて出し直す
 - **認証できない（`ENEEDAUTH` など）**: `npm trust list <パッケージ名>` で、リポジトリ・ファイル名・環境名が合っているか見る。失効していたら `npm trust revoke --id <id> <パッケージ名>` で消し、`node_modules/.cache/najimu-register.json` も消して、`mise run release:register` を回し直す
 - **`release:register` で信頼だけ設定できない**: もう設定があると、npm は 2 つ目を断る。`npm trust list <パッケージ名>` で見て、合っていればそのままでよい
 - **版を上げてマージしたのに動かない**: `NPM_RELEASE` が `true` か、main の CI が通っているかを見る

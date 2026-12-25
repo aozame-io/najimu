@@ -172,7 +172,7 @@ async function plan(): Promise<boolean> {
   let line = `${version} は npm に全部出ている`;
   if (fresh) line = `${version} を npm に出す`;
   else if (state.missing.length > 0) {
-    line = `${version} が ${state.missing.join(' ')} だけ npm に無い。出すなら Release を手で起動する`;
+    line = `${version} が ${state.missing.join(' ')} だけ npm に無い。落ちた Release の実行で Re-run failed jobs を押す`;
     console.log(`::warning::${line}`);
   }
   console.log(line);
@@ -219,7 +219,7 @@ async function createRelease(): Promise<boolean> {
   const missing = await waitForRegistry();
   if (missing.length > 0) {
     annotate(
-      `${missing.join(' ')} が npm に見えないので、${tag} のリリースは作らない（見えたら Release を手で起動する）`,
+      `${missing.join(' ')} が npm に見えないので、${tag} のリリースは作らない（見えたら Re-run failed jobs を押す）`,
     );
     return false;
   }
