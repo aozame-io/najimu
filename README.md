@@ -1,6 +1,6 @@
 # najimu
 
-Najimu UI - React component library
+Najimu - React component library
 
 | パッケージ                          | 中身                                                           |
 | ----------------------------------- | -------------------------------------------------------------- |
