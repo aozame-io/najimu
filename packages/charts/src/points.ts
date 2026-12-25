@@ -60,12 +60,12 @@ export function pointAxisOf(
   values: readonly (number | null)[],
   { log = false, min, max }: Ends,
 ): Scale {
-  let [low, high] = [Infinity, -Infinity];
-  for (const value of values) {
-    if (value === null || !Number.isFinite(value) || (log && value <= 0)) continue;
-    low = Math.min(low, value);
-    high = Math.max(high, value);
-  }
+  const used = values
+    .filter((value) => value !== null)
+    .filter((value) => Number.isFinite(value) && !(log && value <= 0));
+  // Not `Math.min(...used)`: a call with very many arguments throws
+  const low = used.reduce((least, value) => Math.min(least, value), Infinity);
+  const high = used.reduce((most, value) => Math.max(most, value), -Infinity);
   if (log) return logScaleOf(min !== undefined && min > 0 ? min : low, max ?? high);
   const from = min ?? low;
   return scaleOf(from, Math.max(from, max ?? high));
@@ -92,6 +92,7 @@ export function nearestOf(
 ): Plotted | undefined {
   let found: Plotted | undefined;
   let least = reach;
+  // oxlint-disable-next-line no-restricted-syntax -- ポインターが動くたびに全部の点を見るので、配列を作らずに回す
   for (const point of points) {
     const away = Math.hypot((point.left / 100) * width - x, (1 - point.bottom / 100) * height - y);
     // The last one of those in the same place is the one on top

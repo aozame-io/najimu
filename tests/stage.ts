@@ -25,5 +25,3 @@ export const one = (selector: string): HTMLElement => {
   if (el === undefined) throw new Error(`no ${selector}`);
   return el;
 };
-
-export const named = (name: string): HTMLElement => one(`[aria-label="${name}"]`);

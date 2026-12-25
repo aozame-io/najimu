@@ -5,16 +5,10 @@ const at = ({ x, y }: Point): string => `${Number(x.toFixed(2))} ${Number(y.toFi
 
 /** The points between the gaps, each run on its own. */
 export function runsOf(points: readonly (Point | null)[]): Point[][] {
-  const runs: Point[][] = [];
-  let run: Point[] = [];
-  for (const point of [...points, null]) {
-    if (point !== null) run.push(point);
-    else if (run.length > 0) {
-      runs.push(run);
-      run = [];
-    }
-  }
-  return runs;
+  const gaps = points.flatMap((point, index) => (point === null ? [index] : []));
+  return [-1, ...gaps]
+    .map((gap, index) => points.slice(gap + 1, gaps[index]).filter((point) => point !== null))
+    .filter((run) => run.length > 0);
 }
 
 /** The lines: `M0 1L2 3` for each run. A run of one point draws nothing; it gets a dot instead. */
