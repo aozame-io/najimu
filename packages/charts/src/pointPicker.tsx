@@ -20,6 +20,7 @@ type PointPickerProps = {
   points: readonly Plotted[];
   selected: string | null | undefined;
   onSelect: ((id: string | null, row: ChartRow | undefined) => void) | undefined;
+  onOpen: ((id: string, row: ChartRow) => void) | undefined;
   /** All there is to say of a point: its name first, then its lines. */
   linesOf: (point: Plotted) => string[];
   /** The mark of its series. */
@@ -69,6 +70,7 @@ export function PointPicker({
   points,
   selected,
   onSelect,
+  onOpen,
   linesOf,
   markOf,
 }: PointPickerProps) {
@@ -149,6 +151,10 @@ export function PointPicker({
           onPointerLeave={() => setHovered(null)}
           onClick={(event) => {
             const point = pointAt(event, touchRef.current);
+            if (onOpen !== undefined) {
+              if (point !== undefined) onOpen(point.id, point.row);
+              return;
+            }
             choose(point?.id === last() ? undefined : point);
           }}
           onKeyDown={(event) => {
@@ -159,6 +165,12 @@ export function PointPicker({
               event.stopPropagation();
               setHovered(null);
               choose(undefined);
+              return;
+            }
+            if (onOpen !== undefined && (event.key === 'Enter' || event.key === ' ')) {
+              event.preventDefault();
+              const point = points.find((one) => one.id === (last() ?? current.id));
+              if (point !== undefined && !event.repeat) onOpen(point.id, point.row);
               return;
             }
             const next = nextOf(points, last() ?? undefined, event.key);

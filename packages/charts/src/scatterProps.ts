@@ -80,6 +80,12 @@ export type ScatterChartProps = StateProps & {
   selected?: string | null;
   /** Called with the id and the row of a point that is clicked, tapped or reached with the arrow keys, and with `null` when none is chosen any more. */
   onSelect?: (id: string | null, row: ChartRow | undefined) => void;
+  /**
+   * Called with the id and the row of a point that is pressed: by a click, a tap, or Enter while the
+   * arrow keys are on it. For opening something: a press then does not choose the point, and the arrow
+   * keys, which go from point to point, do not call it.
+   */
+  onOpen?: (id: string, row: ChartRow) => void;
   /** The height of the plot in pixels, without the legend and the names of the axes. Left out, 240. */
   height?: number;
   /** The names of the series and of the highlight above the plot. Left out, they are there when there are two series or a highlight. */

@@ -86,6 +86,34 @@ export default function Answered() {
 }
 ```
 
+### 单独一根柱子的颜色 {#a-bar-of-another-color}
+
+系列的 `rowColor` 指出单根柱子的颜色所在的键：已经结束的时期用灰色，或让要强调的一根使用别的颜色。颜色本身不说明含义，所以也请用文字写出来，
+如下面名称中的年份，或写在 `note` 里。
+
+```tsx file=src/LastYear.tsx live=330
+import { BarChart } from '@najimu/charts/react';
+
+const OLD = 'var(--najimu-text-muted)';
+const quarters = [
+  { quarter: 'Q3 2025', orders: 620, color: OLD },
+  { quarter: 'Q4 2025', orders: 710, color: OLD },
+  { quarter: 'Q1 2026', orders: 690 },
+  { quarter: 'Q2 2026', orders: 840 },
+];
+
+export default function LastYear() {
+  return (
+    <BarChart
+      label="Orders by quarter"
+      data={quarters}
+      x="quarter"
+      series={[{ key: 'orders', label: 'Orders', rowColor: 'color' }]}
+    />
+  );
+}
+```
+
 ### 数据到达之前 {#numbers-that-are-on-their-way}
 
 获取数据期间，给图表传入 `loading`。还没有任何行时，文字会显示在图表的位置上，高度相同，所以数据到达时周围不会移动。已有的行会保留，文字显示在下方。
@@ -249,6 +277,8 @@ export default function Pages() {
 }
 ```
 
+`note` 在名称后面放几个字，例如“共 40 个电话”，或放一个 `Badge`。没有数字的项目把 `value` 设为 `null`，会显示为“–”。
+
 <!-- props: BarListProps BarListItem -->
 
 ## 点 {#points}
@@ -300,7 +330,8 @@ export default function Merged() {
 
 指针靠近一个点时，会显示它的名称和数字。点击会选中这个点，用手指轻触会选中最近的点，所以不必正好碰到它。使用键盘时，只用左右方向键（沿 `x`）
 或只用上下方向键（沿 `y`）都能到达每一个点。<kbd>Esc</kbd> 取消选择。`onSelect` 用行中 `id` 的值告诉你选中了哪一个，
-`selected` 让你自己决定选中哪一个。这些需要页面的脚本。没有脚本时，点和表格仍然都在。
+`selected` 让你自己决定选中哪一个。要按一下就打开什么，例如拉取请求的页面，请传入 `onOpen`：单击、点按或按
+<kbd>Enter</kbd> 会打开这个点而不是选择它，方向键经过时不会打开。这些需要页面的脚本。没有脚本时，点和表格仍然都在。
 
 ### 日期和时间 {#days-and-times}
 
@@ -492,4 +523,4 @@ export default function Profit() {
 缩放，以及任何有两条数值轴的图表。这些请使用图表库，并把上面的图表颜色交给它。
 世界地图在 [`@najimu/maps`](./maps.md) 中。
 
-<!-- translated from: e6dca48d2427 -->
+<!-- translated from: 7095f90c63c8 -->

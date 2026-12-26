@@ -90,6 +90,34 @@ export default function Answered() {
 }
 ```
 
+### 1 本だけ色を変える {#a-bar-of-another-color}
+
+系列の `rowColor` には、棒ごとの色が入っているキーを渡します。終わった期間を灰色にしたり、目立たせたい 1 本だけ色を変えたりできます。色だけでは
+意味が伝わらないので、言葉でも書いてください。下の例では名前に年を入れています。`note` に書いてもかまいません。
+
+```tsx file=src/LastYear.tsx live=330
+import { BarChart } from '@najimu/charts/react';
+
+const OLD = 'var(--najimu-text-muted)';
+const quarters = [
+  { quarter: 'Q3 2025', orders: 620, color: OLD },
+  { quarter: 'Q4 2025', orders: 710, color: OLD },
+  { quarter: 'Q1 2026', orders: 690 },
+  { quarter: 'Q2 2026', orders: 840 },
+];
+
+export default function LastYear() {
+  return (
+    <BarChart
+      label="Orders by quarter"
+      data={quarters}
+      x="quarter"
+      series={[{ key: 'orders', label: 'Orders', rowColor: 'color' }]}
+    />
+  );
+}
+```
+
 ### 数が届くまで {#numbers-that-are-on-their-way}
 
 数を取ってきている間は、チャートに `loading` を渡します。まだ行が無いときは、チャートが入る場所に同じ高さで言葉が出ます。数が届いても周りは
@@ -255,6 +283,8 @@ export default function Pages() {
 }
 ```
 
+`note` には、名前の後ろに添える短い言葉（「40 件のうち」など）や `Badge` を渡せます。数が無いものは `value` を `null` にすると、「–」と出ます。
+
 <!-- props: BarListProps BarListItem -->
 
 ## 点 {#points}
@@ -307,7 +337,8 @@ export default function Merged() {
 
 ポインターを点に近づけると、名前と数が出ます。クリックするとその点が選ばれ、指でタップするといちばん近い点が選ばれるので、点にぴったり触れる必要はありません。
 キーボードでは、左右の矢印だけでも（`x` の順）、上下の矢印だけでも（`y` の順）、すべての点に行けます。<kbd>Esc</kbd> で選択を外します。
-どれが選ばれたかは `onSelect` が、行の `id` の値で知らせます。`selected` を渡すと、選ぶ点をアプリが決められます。
+どれが選ばれたかは `onSelect` が、行の `id` の値で知らせます。`selected` を渡すと、選ぶ点をアプリが決められます。プルリクエストのページのように、
+押して何かを開くときは `onOpen` を渡します。クリック、タップ、<kbd>Enter</kbd> で、点を選ぶ代わりに開きます。矢印キーで通っただけでは開きません。
 これらにはページのスクリプトが要ります。スクリプトが無くても、点と表は出ます。
 
 ### 日付と時刻 {#days-and-times}
@@ -503,4 +534,4 @@ export default function Profit() {
 ズームと、値の軸が 2 本あるチャートはありません。そういうものにはチャートのライブラリを使い、上のチャートの色を渡してください。
 世界地図は [`@najimu/maps`](./maps.md) にあります。
 
-<!-- translated from: e6dca48d2427 -->
+<!-- translated from: 7095f90c63c8 -->
