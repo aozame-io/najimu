@@ -55,13 +55,14 @@ const CASES: Case[] = [
     name: 'an invitation is taken back',
     story: 'examples-manage-an-organization--people',
     press: button('Take back: emi@example.com'),
-    lands: button('Take back: farid@example.com'),
+    // The first button of the row that is in its place now
+    lands: button('Send again: farid@example.com'),
   },
   {
     name: 'an address is removed',
     story: 'components-emailsfield--default',
     press: button('Remove aoi@example.com'),
-    lands: (page) => page.getByRole('textbox', { name: 'Email addresses' }),
+    lands: button('Remove chloe@example.com'),
   },
   {
     name: 'an action takes its row away',

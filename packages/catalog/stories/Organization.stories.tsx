@@ -33,5 +33,7 @@ export const Teams: Story = {
     await userEvent.click(await canvas.findByRole('treeitem', { name: /^Sales/u }));
     await userEvent.click(canvas.getByRole('button', { name: 'Move' }));
     await expect(await canvas.findByRole('button', { name: 'Teams in Sales: 3' })).toBeVisible();
+    // On a small screen the clicks scrolled the tabs half below the bar, where axe finds them too small
+    globalThis.scrollTo(0, 0);
   }),
 };
