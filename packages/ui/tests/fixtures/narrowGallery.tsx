@@ -135,8 +135,11 @@ export function createNarrowGallery(useState: UseState) {
             />
           </div>
         ))}
-        {/* What is opened before the script listens */}
-        <div id="narrow-early" style={{ position: 'fixed', top: '0', left: '400px' }}>
+        {/* What is opened before the script listens. It lies over other parts, and lets presses through */}
+        <div
+          id="narrow-early"
+          style={{ position: 'fixed', top: '0', left: '400px', pointerEvents: 'none' }}
+        >
           <div data-early="Fill">
             <ColorPopover label="Fill early" value="#5b5bd6" onChange={() => undefined}>
               <ColorInput />
