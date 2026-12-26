@@ -1,0 +1,298 @@
+/* The lines between the boxes, half of the way from one level to the next each */
+.place {
+  --chart-way: var(--najimu-space-l);
+  --chart-line: 1px solid var(--najimu-input-border);
+
+  container-type: inline-size;
+}
+
+.chart {
+  /* `relative`: text hidden for the eye alone would else reach out of it and make the page larger */
+  position: relative;
+  padding: var(--najimu-space-s);
+  overflow-x: auto;
+}
+
+.chart:focus-visible {
+  outline: 2px solid var(--najimu-accent-text);
+  border-radius: var(--najimu-radius-m);
+}
+
+.level {
+  position: relative;
+  display: flex;
+  justify-content: center;
+  padding: var(--chart-way) 0 0;
+  margin: 0;
+  list-style: none;
+}
+
+.level.is-top {
+  width: max-content;
+  min-width: 100%;
+  padding: 0;
+}
+
+.unit {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: var(--chart-way) var(--najimu-space-s) 0;
+}
+
+.is-top > .unit {
+  padding-top: 0;
+}
+
+/* Down from the box above */
+.level:not(.is-top)::before {
+  position: absolute;
+  inset-block-start: 0;
+  inset-inline-start: 50%;
+  height: var(--chart-way);
+  content: "";
+  border-inline-start: var(--chart-line);
+}
+
+/* Across to the middle of the box from both sides, and down to it */
+.level:not(.is-top) > .unit::before,
+.level:not(.is-top) > .unit::after {
+  position: absolute;
+  inset-block-start: 0;
+  width: 50%;
+  height: var(--chart-way);
+  content: "";
+  border-top: var(--chart-line);
+}
+
+.level:not(.is-top) > .unit::before {
+  inset-inline-start: 0;
+}
+
+.level:not(.is-top) > .unit::after {
+  inset-inline-start: 50%;
+  border-inline-start: var(--chart-line);
+}
+
+.level:not(.is-top) > .unit:first-child::before,
+.level:not(.is-top) > .unit:last-child::after {
+  border-top-color: transparent;
+}
+
+.box {
+  position: relative;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  gap: var(--najimu-space-s);
+  align-items: flex-start;
+  width: 13rem;
+  padding: var(--najimu-space-m);
+  background: var(--najimu-surface-raised);
+  border: 1px solid var(--najimu-border);
+  border-radius: var(--najimu-radius-m);
+  box-shadow: var(--najimu-shadow-s);
+}
+
+.box.is-selected {
+  border-color: var(--najimu-accent-mark);
+  box-shadow: 0 0 0 1px var(--najimu-accent-mark);
+}
+
+.title {
+  max-width: 100%;
+  padding: 0;
+  font: inherit;
+  font-weight: var(--najimu-weight-medium);
+  color: inherit;
+  text-align: start;
+  overflow-wrap: anywhere;
+  background: none;
+  border: 0;
+}
+
+button.title {
+  cursor: pointer;
+}
+
+/* The whole box is the button. What else is in it lies above */
+button.title::after {
+  position: absolute;
+  inset: 0;
+  content: "";
+  border-radius: var(--najimu-radius-m);
+}
+
+button.title:hover {
+  text-decoration: underline;
+}
+
+button.title:focus-visible {
+  outline: none;
+}
+
+button.title:focus-visible::after {
+  outline: 2px solid var(--najimu-accent-text);
+  outline-offset: 2px;
+}
+
+.lead {
+  display: flex;
+  gap: var(--najimu-space-s);
+  align-items: center;
+  max-width: 100%;
+}
+
+.words {
+  display: grid;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.muted {
+  font-size: var(--najimu-text-s);
+  color: var(--najimu-text-muted);
+}
+
+.toggle {
+  position: relative;
+  z-index: var(--najimu-layer-raised);
+  display: inline-flex;
+  gap: var(--najimu-space-xs);
+  align-items: center;
+  align-self: center;
+  min-height: var(--najimu-control-s);
+  padding: 0 var(--najimu-space-s);
+  font: inherit;
+  font-size: var(--najimu-text-s);
+  font-variant-numeric: tabular-nums;
+  color: var(--najimu-text-muted);
+  cursor: pointer;
+  background: var(--najimu-surface);
+  border: 1px solid var(--najimu-border);
+  border-radius: var(--najimu-radius-full);
+}
+
+.toggle:hover {
+  background: var(--najimu-surface-hover);
+}
+
+.toggle:focus-visible {
+  outline: 2px solid var(--najimu-accent-text);
+  outline-offset: 1px;
+}
+
+.toggle[aria-expanded="true"] > svg {
+  rotate: 180deg;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .toggle > svg {
+    transition: rotate var(--najimu-motion-fast);
+  }
+}
+
+/* Below each other, each level further in */
+.is-outline .level {
+  display: block;
+  padding-block: 0;
+  padding-inline-start: var(--najimu-space-xl);
+}
+
+.is-outline .level.is-top {
+  width: auto;
+  padding: 0;
+}
+
+.is-outline .unit {
+  display: block;
+  padding: var(--najimu-space-s) 0 0;
+}
+
+.is-outline .box {
+  width: auto;
+}
+
+.is-outline .toggle {
+  align-self: flex-start;
+}
+
+.is-outline .level:not(.is-top)::before {
+  display: none;
+}
+
+/* Down along the level, and a short way across to the box */
+.is-outline .level:not(.is-top) > .unit::before,
+.is-outline .level:not(.is-top) > .unit::after {
+  inset-inline-start: calc(-1 * var(--chart-way));
+  width: var(--chart-way);
+  border: 0;
+}
+
+.is-outline .level:not(.is-top) > .unit::before {
+  height: 100%;
+  border-inline-start: var(--chart-line);
+}
+
+.is-outline .level:not(.is-top) > .unit:last-child::before,
+.is-outline .level:not(.is-top) > .unit::after {
+  height: calc(var(--najimu-space-s) + var(--chart-way));
+}
+
+.is-outline .level:not(.is-top) > .unit::after {
+  border-bottom: var(--chart-line);
+}
+
+/* The same, where there is no room beside each other */
+@container (width < 40rem) {
+  .chart .level {
+    display: block;
+    padding-block: 0;
+    padding-inline-start: var(--najimu-space-xl);
+  }
+
+  .chart .level.is-top {
+    width: auto;
+    padding: 0;
+  }
+
+  .chart .unit {
+    display: block;
+    padding: var(--najimu-space-s) 0 0;
+  }
+
+  .chart .box {
+    width: auto;
+  }
+
+  .chart .toggle {
+    align-self: flex-start;
+  }
+
+  .chart .level:not(.is-top)::before {
+    display: none;
+  }
+
+  /* Down along the level, and a short way across to the box */
+  .chart .level:not(.is-top) > .unit::before,
+  .chart .level:not(.is-top) > .unit::after {
+    inset-inline-start: calc(-1 * var(--chart-way));
+    width: var(--chart-way);
+    border: 0;
+  }
+
+  .chart .level:not(.is-top) > .unit::before {
+    height: 100%;
+    border-inline-start: var(--chart-line);
+  }
+
+  .chart .level:not(.is-top) > .unit:last-child::before,
+  .chart .level:not(.is-top) > .unit::after {
+    height: calc(var(--najimu-space-s) + var(--chart-way));
+  }
+
+  .chart .level:not(.is-top) > .unit::after {
+    border-bottom: var(--chart-line);
+  }
+}

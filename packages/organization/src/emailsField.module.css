@@ -1,0 +1,17 @@
+.emails {
+  display: grid;
+  gap: var(--najimu-space-s);
+  width: 100%;
+  max-width: 420px;
+}
+
+/* A line for each reason */
+.problem {
+  color: var(--najimu-danger);
+  overflow-wrap: anywhere;
+  white-space: pre-line;
+}
+
+.problem:empty {
+  display: none;
+}

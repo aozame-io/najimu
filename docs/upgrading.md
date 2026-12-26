@@ -68,6 +68,7 @@ There is **no error** for these.
 - A `MonthSelect` is empty when the app takes its value away
 - `@najimu/chat` has the screens of a video call: `VideoCall`, `CallLobby`, `IncomingCall`, and `useCallMedia` for the camera and the
   microphone. See [Video calls](./components/calls.md)
+- A new package, `@najimu/organization`, has the parts to manage an organization: members, invitations, permissions, teams. See [Organizations](./components/organizations.md)
 
 ## New in 0.1.4
 
