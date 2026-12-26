@@ -5,6 +5,7 @@ The settings of an account and its team: nine pages, made of the components alon
 files from
 [`packages/catalog/stories/settings/`](https://github.com/aozame-io/najimu/tree/main/packages/catalog/stories/settings).
 Nothing is sent anywhere: `later` in `shared.ts` stands where the requests of your app go.
+For a whole organization with permissions and teams, see [Organizations](../components/organizations.md).
 
 ## The pages
 

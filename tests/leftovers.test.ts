@@ -12,7 +12,7 @@ import { markPure } from '../scripts/library/pure';
 import { install, PACK_TIME } from './packed';
 
 const PACKAGES =
-  'barcode cards charts chat code core dashboard devtools files icons maps markdown media model office pdf street-map ui'.split(
+  'barcode cards charts chat code core dashboard devtools files icons maps markdown media model office organization pdf street-map ui'.split(
     ' ',
   );
 /** They hold a library of others, or load a part of themselves later, which a single file cannot. */

@@ -1381,6 +1381,121 @@ export const PROPS_JA: Readonly<Record<string, string>> = {
     'PDF を読むもの。省くと pdf.js（アプリがインストールする `pdfjs-dist`）。',
   'A locale for the words and the numbers, such as `ja`. Left out, that of `UiProvider`, then of the page.':
     '言葉と数字のロケール（`ja` など）。省くと `UiProvider` のロケール、それも無ければページのロケール。',
+  'The form is not sent without an address.': 'アドレスが 1 つも無い間は、フォームが送られません。',
+  'The addresses, each once. Only what is an address gets here. Left out, the control keeps them itself.':
+    'アドレス。同じものは 1 つだけです。アドレスとして正しいものだけが入ります。省くと部品が自分で持ちます。',
+  'The addresses at first, where the app does not keep them.':
+    'アプリが値を持たないときの、最初のアドレス。',
+  'Why an address cannot be taken, in words for the user: `Already a member`. `undefined`: it can. One that cannot stays in the field with the reason.':
+    'そのアドレスを受け取れない理由。「もうメンバーです」のように、使う人に向けて書きます。`undefined` なら受け取ります。受け取れないものは、理由と一緒に欄に残ります。',
+  'Its name in a form that is sent, with a value for each address.':
+    'フォームで送るときの名前。アドレスごとに値を 1 つ送ります。',
+  'The rows.': '行。',
+  'The columns.': '列。',
+  'The ids of the permissions of each role, by the id of the role. Left out, the control keeps them itself.':
+    '役割の id ごとの、許可した権限の id。省くと部品が自分で持ちます。',
+  'What each role may do at first, where the app does not keep it.':
+    'アプリが値を持たないときの、最初の権限。',
+  'Called with all roles, and with what was changed.':
+    '全部の役割の値と、変わったところが渡されます。',
+  'Signs in place of the checkboxes: for people who may look, but not change it.':
+    'チェックボックスの代わりに印を出します。見るだけで変えられない人のためのものです。',
+  'Its name in a form that is sent, with a value such as `admin:invite` for each permission that a role has.':
+    'フォームで送るときの名前。役割が持つ権限ごとに、`admin:invite` のような値を送ります。',
+  'The roles that can be given, each with a line on what it can do.':
+    '付けられる役割。それぞれに、できることを 1 行で書きます。',
+  'The id of the role that is chosen at first. Take the one that can do least. Left out, the user has to choose.':
+    '最初に選んである役割の id。できることが一番少ない役割にします。省くと、使う人が必ず選びます。',
+  'Called with addresses that can be right and a role.': '形の正しいアドレスと役割が渡されます。',
+  'The invitations are on their way: nothing can be changed. Once it is over, the form is empty again, or stays as it is when there is an `error`. Say it in `onInvite`, before anything is waited for.':
+    '招待を送っている間です。何も変えられません。終わるとフォームは空に戻り、`error` があれば書いたものが残ります。`onInvite` の中で、何かを待つ前に true にします。',
+  'Why they could not be sent, for the user. It is read at once, and what was typed stays.':
+    '送れなかった理由。使う人に向けて書きます。すぐに読み上げられ、書いたものは残ります。',
+  'More fields, between the role and the button: a `MultiSelect` of the teams.':
+    '役割とボタンの間に足す欄。チームを選ぶ `MultiSelect` など。',
+  'Buttons before the one that sends: `Cancel`, in a dialog.':
+    '送るボタンの前に置くボタン。ダイアログの中の「キャンセル」など。',
+  'The name of the button that sends: `Send invitations`.':
+    '送るボタンの名前。省くと「招待を送る」です。',
+  'The teams at the top: most often one, the organization itself.':
+    '一番上のチーム。たいていは組織そのものの 1 つです。',
+  'The ids of the teams whose own teams show. Left out, the chart keeps it itself.':
+    '中のチームを見せているチームの id。省くと図が自分で持ちます。',
+  'What shows at first, while the chart keeps it. Left out, the first two levels do.':
+    '図が自分で持つときの、最初に開いているチーム。省くと上の 2 段が見えます。',
+  'Gets what shows then, and the team that was opened or closed.':
+    '開いているチームの全部と、いま開けたか閉じたチームが渡されます。',
+  'The id of the chosen team.': '選んだチームの id。',
+  'A team was pressed. Left out, the teams are no buttons.':
+    'チームが押されたとき。省くと、チームはボタンになりません。',
+  'Below each other at any width, each level further in. Without it, teams stand beside each other below the one they are in, and the chart does this by itself only in a narrow place.':
+    'どの幅でも、段ごとに字下げして縦に並べます。省くと、チームは上のチームの下に横に並び、狭い所でだけ自動で縦になります。',
+  'More in the box of a team: a `Badge`, an `AvatarGroup`.':
+    'チームの枠の中に足すもの。`Badge` や `AvatarGroup` など。',
+  'Sends it again, with a new time to answer. Left out, there is no button for it.':
+    'もう一度送り、期限を新しくします。省くとボタンが出ません。',
+  'Takes it back: the link in the mail must not work any more. Left out, there is no button for it.':
+    '招待を取り消します。メールの中のリンクを使えなくしてください。省くとボタンが出ません。',
+  'The moment to count from, as in `RelativeTime`. Left out, the clock of the browser.':
+    '`RelativeTime` と同じ、数える基準の時刻。省くとブラウザーの時計を使います。',
+  'The id of the member who looks at it: `You` stands beside the name.':
+    '見ている本人の id。名前の横に「自分」と出ます。',
+  'Another role was chosen. The list shows the role in `members`: change it there. Left out, roles are only shown.':
+    '別の役割が選ばれたとき。一覧は `members` の役割を見せるので、そちらを変えます。省くと役割は見せるだけです。',
+  'The id of a role that someone always has to have, such as the owner: the last one who has it keeps it. It only works with all members in the list. With `onLoadMore` or `onSearch`, say `fixed`.':
+    'オーナーのように、必ず誰かが持つ役割の id。最後の 1 人は、その役割のままになります。全員が一覧にあるときだけ効きます。`onLoadMore` や `onSearch` を使うなら `fixed` で伝えます。',
+  'What else can be done with a member, as `MenuItem`s. `isLast`: by `keepOne`, they cannot leave.':
+    'メンバーにできるほかの操作を `MenuItem` で返します。`isLast` は、`keepOne` によって外せない人のとき true です。',
+  'Shows a field that finds members by name and address, and a list to look at one role.':
+    '名前とアドレスで探す欄と、役割で絞り込む一覧を出します。',
+  'Finds the members elsewhere, such as on a server. Called for each change. It shows the field too.':
+    'サーバーなど、ほかの所でメンバーを探します。変わるたびに呼ばれます。これだけでも探す欄が出ます。',
+  'The id of the one that is open.': '開いている組織の id。',
+  'Another one was chosen: go there.': '別の組織が選ばれたとき。その組織へ移ります。',
+  'Below the organizations: a `MenuItem` that makes a new one.':
+    '組織の下に置くもの。新しい組織を作る `MenuItem` など。',
+  'The id of the role.': '役割の id。',
+  'The picture. Without one the first letters of the name show.':
+    '写真。省くと名前の頭文字が出ます。',
+  'Below the name, after the address: the teams, when they were last here.':
+    '名前とアドレスの下に出すもの。入っているチームや、最後に来た日など。',
+  'Beside the name: a `Badge` that says `Suspended` or `Guest`.':
+    '名前の横に出すもの。「停止中」や「ゲスト」の `Badge` など。',
+  'They cannot get in at the moment. The row is paler, and for `keepOne` they do not count.':
+    'いまは入れない人です。行が薄くなり、`keepOne` では数えません。',
+  'Why the role cannot be changed, for the user. It shows below the role, in place of the list.':
+    '役割を変えられない理由。使う人に向けて書きます。選ぶ一覧の代わりに、役割の下に出ます。',
+  'Something about them is being saved: nothing in the row can be pressed.':
+    'この人について何かを保存している間です。行の中は何も押せません。',
+  'What people with it can do, in one line. It shows where a role is chosen for new members.':
+    'この役割でできることを 1 行で。新しいメンバーの役割を選ぶ所に出ます。',
+  'It cannot be given: only an owner makes another owner. Those who have it keep it.':
+    '付けられない役割です。オーナーを増やせるのはオーナーだけ、というときに使います。もう持っている人はそのままです。',
+  'The id of the role that is looked at. `undefined`: all.':
+    '絞り込む役割の id。`undefined` なら全部です。',
+  'The id of the role that all of them get.': '全員に付ける役割の id。',
+  'The id of the role that they get.': '付ける役割の id。',
+  'When it was sent: a `Date`, a time in milliseconds, or text in ISO 8601.':
+    '送った時刻。`Date`、ミリ秒の数、ISO 8601 の文字のどれかです。',
+  'Until when it works. After that `Expired` stands beside the address.':
+    '使える期限。過ぎるとアドレスの横に「期限切れ」と出ます。',
+  'It is being sent again or taken back: nothing in the row can be pressed.':
+    'もう一度送っているか、取り消している間です。行の中は何も押せません。',
+  'What it lets people do, below the title.': 'できるようになること。題名の下に出ます。',
+  'The heading it stands under. Keep those of one group next to each other.':
+    '上に出る見出し。同じまとまりのものは続けて並べます。',
+  'The ids of the permissions that it cannot do without: who may edit has to be able to look. Turned on, it turns these on too. Turned off, they turn it off.':
+    '一緒に要る権限の id。編集できる人は、見ることもできなければなりません。この権限を許可するとそれらも付き、それらを外すとこの権限も外れます。',
+  'What it may do cannot be changed, as with an owner who may do everything.':
+    'できることを変えられない役割です。何でもできるオーナーなどに使います。',
+  'The others that changed along with it, because of `needs`.':
+    '`needs` によって、一緒に変わったほかの権限。',
+  'Who leads it.': '率いている人。',
+  'How many people are in it.': '入っている人の数。',
+  'The teams in it.': '中に入っているチーム。',
+  'The logo. Without one the first letters of the name show.': 'ロゴ。省くと名前の頭文字が出ます。',
+  'Below the name: the plan, or the role the user has there.':
+    '名前の下に出すもの。プランや、使う人のそこでの役割など。',
   '`false` leaves out the links of the pages: those to an address open in another tab, those to a page go there.':
     '`false` でページのリンクを外します。付けたままなら、アドレスへのリンクは別のタブで開き、ページへのリンクはそのページへ移動します。',
   "`false` takes away the button that shows small pictures of the pages; `'open'` shows them from the start.":

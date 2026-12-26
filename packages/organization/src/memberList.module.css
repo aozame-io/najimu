@@ -1,0 +1,145 @@
+.members {
+  container-type: inline-size;
+}
+
+/* Right in a `Card` the rows begin where its title does, and the last one needs no line, as in `List` */
+[data-card] > .members > div > ul > li {
+  padding-inline: 0;
+}
+
+[data-card] > .members > div > ul > li:last-child {
+  border-bottom: 0;
+}
+
+.search {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--najimu-space-m);
+  padding-bottom: var(--najimu-space-m);
+}
+
+.search > :first-child {
+  flex: 1 1 14rem;
+}
+
+.search > :last-child {
+  flex: 0 1 auto;
+  width: auto;
+}
+
+.row {
+  display: grid;
+  flex: 1;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  gap: var(--najimu-space-s) var(--najimu-space-m);
+  align-items: center;
+  min-width: 0;
+}
+
+/* Without a picture */
+.row.is-bare {
+  grid-template-columns: minmax(0, 1fr) auto;
+}
+
+.picture {
+  display: flex;
+}
+
+.who {
+  min-width: 0;
+}
+
+.line {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--najimu-space-xs) var(--najimu-space-s);
+  align-items: center;
+}
+
+.name {
+  font-weight: var(--najimu-weight-medium);
+  overflow-wrap: anywhere;
+}
+
+.more {
+  font-size: var(--najimu-text-s);
+  color: var(--najimu-text-muted);
+  overflow-wrap: anywhere;
+}
+
+.facts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 var(--najimu-space-l);
+  font-size: var(--najimu-text-s);
+  color: var(--najimu-text-muted);
+}
+
+.is-inactive > .picture {
+  opacity: 0.6;
+  filter: grayscale(1);
+}
+
+.is-inactive .name {
+  color: var(--najimu-text-muted);
+}
+
+.controls {
+  display: flex;
+  gap: var(--najimu-space-s);
+  align-items: center;
+  justify-content: flex-end;
+}
+
+.controls > select {
+  width: auto;
+  max-width: 14rem;
+}
+
+.fixed {
+  max-width: 16rem;
+}
+
+.why {
+  display: block;
+  font-size: var(--najimu-text-s);
+  color: var(--najimu-text-muted);
+}
+
+.none {
+  padding: var(--najimu-space-l);
+  margin: 0;
+  color: var(--najimu-text-muted);
+  text-align: center;
+}
+
+/* No room beside the name: what can be done goes below it */
+@container (width < 32rem) {
+  .row {
+    grid-template-columns: auto minmax(0, 1fr);
+  }
+
+  .row > :last-child {
+    grid-column: 2;
+  }
+
+  .row.is-bare {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .row.is-bare > :last-child {
+    grid-column: 1;
+  }
+
+  .controls {
+    justify-content: space-between;
+  }
+
+  .row.is-bare .controls {
+    justify-content: flex-start;
+  }
+
+  .fixed {
+    max-width: none;
+  }
+}

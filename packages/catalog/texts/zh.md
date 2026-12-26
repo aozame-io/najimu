@@ -3694,3 +3694,80 @@ VRM 是人物的文件。通过 `vrm` 传入 `@pixiv/three-vrm` 后，人物会�
 ## components-shareimage--with-picture
 
 照片，或页面本身的画面。
+
+## components-emailsfield
+
+一次输入多个邮箱地址，可以键入，也可以从邮件或表格中粘贴。
+
+- 用逗号、分号、空格或换行分隔，中文和日文键盘的全角符号也可以。`Ada <ada@example.com>` 只取出地址
+- 不是地址的内容不会被丢掉：它留在输入框中并给出提示，表单也不会发送
+- `check` 可以附上原因拒绝某个地址，例如对方已经是成员
+- 在空的输入框中按 Backspace，最后一个地址会回到框中，可以只改一个字母
+
+## components-inviteform
+
+一次邀请多个人，并授予同一个角色。
+
+- 每个角色都说明能做什么。`disabled` 的角色不能授予
+- 请省略 `defaultRole`，或使用权限最少的角色，以免失误增加管理员
+- 发送期间为 `busy`。有 `error` 时已输入的内容会保留，否则表单会清空
+
+## components-inviteform--failure
+
+已经选中权限最少的角色。
+
+## components-invitationlist
+
+还没有人回复的邀请。过了 `expires` 会显示“已过期”，`onResend` 可以重新发送。让撤回的邀请链接失效，是服务器的工作。
+
+## components-memberlist
+
+组织中的人，附有各自的角色和其他操作的菜单。
+
+- 它由行组成，不是表格：在手机上，角色和菜单会移到名字下方
+- `keepOne` 指定必须始终有人担任的角色。最后一个所有者会保留它，该行会说明原因
+- `search` 在列表中查找成员。有数千人时，用 `onSearch` 和 `onLoadMore` 交给服务器
+
+## components-memberlist--read-only
+
+不传入 `onRole` 和 `actions`，供只能查看的人使用。
+
+## components-permissiontable
+
+每个角色能做什么：每个权限一行，每个角色一列。
+
+- `needs` 把权限联系起来。允许编辑会同时允许查看，取消查看会同时取消编辑
+- `fixed` 的角色不能更改，例如可以做任何操作的所有者
+- 它只负责显示和更改。无论页面显示什么，服务器都必须检查每个请求
+
+## components-permissiontable--read-only
+
+用标记代替复选框，供只能查看、不能更改的人使用。
+
+## components-orgswitcher
+
+显示当前组织的按钮，按下后打开其他组织的列表。请放在 `AppLayout` 顶栏的开头，或页面列表的上方。按键与 `Menu` 相同：方向键、Home、End 和字母。
+
+## components-orgchart
+
+组织的团队：哪个团队属于哪个团队、由谁负责、有多少人。
+
+- 按团队下方的数字，可以展开或收起其中的团队。最初显示两层
+- 横向放不下时，团队会自动改为纵向排列
+- 要移动团队，请在对话框中放一个 `TreeSelect`。这比在大图上拖动更快
+
+## components-orgchart--outline
+
+在任何宽度下都纵向排列，并展开所有团队。
+
+## examples-manage-an-organization
+
+管理组织的页面：成员与邀请、每个角色能做什么，以及团队。请复制 `stories/organization/` 中的文件，并把 `later` 换成自己的请求。谁可以做什么由服务器决定，并且每个请求都必须再次检查。
+
+## examples-manage-an-organization--roles
+
+一起保存。更改内容后会出现保存栏。
+
+## examples-manage-an-organization--teams
+
+先在图中选择团队，再决定移动到哪里。

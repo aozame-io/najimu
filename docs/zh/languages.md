@@ -43,7 +43,7 @@ export default function Languages() {
 
 ## 文字 {#words}
 
-有些组件自己带有少量文字，例如只有图标的按钮的名称。默认是英文。日文（`ja`）和简体中文（`zhHans`）可以像上面那样直接导入，应用只会包含你导入的语言。[软件包](./install.md#packages) `barcode`、`cards`、`charts`、`chat`、`dashboard`、`devtools`、`files`、`media` 各自带有自己的文字，名称如 `chatJa` 和 `chatZhHans`；同时使用几个时，以列表传入：`words={{ ja: [ja, chatJa, chartsJa] }}`。其他语言请自己编写，没有写的部分保持英文：
+有些组件自己带有少量文字，例如只有图标的按钮的名称。默认是英文。日文（`ja`）和简体中文（`zhHans`）可以像上面那样直接导入，应用只会包含你导入的语言。[软件包](./install.md#packages) `barcode`、`cards`、`charts`、`chat`、`dashboard`、`devtools`、`files`、`media`、`organization` 各自带有自己的文字，名称如 `chatJa` 和 `chatZhHans`；同时使用几个时，以列表传入：`words={{ ja: [ja, chatJa, chartsJa] }}`。其他语言请自己编写，没有写的部分保持英文：
 
 ```tsx file=src/French.tsx
 import { UiProvider, type Words } from '@najimu/ui/react';
@@ -138,4 +138,4 @@ export default function RightToLeft() {
 
 在自己的 CSS 中，请写 `margin-inline-start` 而不是 `margin-left`，这样你的部分也会一起反转。
 
-<!-- translated from: 596ea6c90249 -->
+<!-- translated from: 1c70b8274aba -->

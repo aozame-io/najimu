@@ -117,7 +117,7 @@ export const ja = {
   View: '表示',
   Views: '表示',
   Ready: '準備完了',
-  Owner: '担当者',
+  Owner: 'オーナー',
   '2 people': '2 人',
   'How to install': 'インストールのしかた',
   One: '1 つ目',

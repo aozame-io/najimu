@@ -56,6 +56,7 @@ There is **no error** for these.
 - `SearchField` calls the `onKeyDown` of the app, which it left out before
 - `@najimu/chat` has the screens of a video call: `VideoCall`, `CallLobby`, `IncomingCall`, and `useCallMedia` for the camera and the
   microphone. See [Video calls](./components/calls.md)
+- A new package, `@najimu/organization`, has the parts to manage an organization: members, invitations, permissions, teams. See [Organizations](./components/organizations.md)
 
 ## New in 0.1.4
 

@@ -46,7 +46,7 @@ export default function Languages() {
 
 アイコンだけのボタンの名前のように、部品が自分で持っている言葉が少しあります。何も渡さなければ英語です。日本語（`ja`）と簡体字中国語（`zhHans`）は、
 上の例のように読み込んで使えます。アプリに入るのは、読み込んだ言語だけです。
-[パッケージ](./install.md#packages)の `barcode`、`cards`、`charts`、`chat`、`dashboard`、`devtools`、`files`、`media` の言葉は、`chatJa` や `chatZhHans` のような
+[パッケージ](./install.md#packages)の `barcode`、`cards`、`charts`、`chat`、`dashboard`、`devtools`、`files`、`media`、`organization` の言葉は、`chatJa` や `chatZhHans` のような
 名前でそれぞれに入っています。いくつも使うときは `words={{ ja: [ja, chatJa, chartsJa] }}` のように並べて渡します。ほかの言語は自分で書きます。書かなかったものは英語のままです。
 
 ```tsx file=src/French.tsx
@@ -146,4 +146,4 @@ export default function RightToLeft() {
 
 自分の CSS では `margin-left` の代わりに `margin-inline-start` を使うと、一緒に向きが変わります。
 
-<!-- translated from: 596ea6c90249 -->
+<!-- translated from: 1c70b8274aba -->

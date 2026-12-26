@@ -4,6 +4,7 @@
 [组件目录](https://aozame-io.github.io/najimu/catalog/?path=/story/examples-account-settings--profile)中打开，并从
 [`packages/catalog/stories/settings/`](https://github.com/aozame-io/najimu/tree/main/packages/catalog/stories/settings)
 复制文件。示例不会向任何地方发送数据：`shared.ts` 中的 `later` 就是放置应用请求的位置。
+包含权限和团队的完整组织管理，请看[组织](../components/organizations.md)。
 
 ## 页面 {#the-pages}
 
@@ -157,4 +158,4 @@ API 密钥和两步验证的备用验证码，只在创建后显示一次。
 - 两步验证的二维码：传给 [`QrCode`](../components/codes.md) 的地址由你的服务器生成，并在旁边以文字形式显示密钥
 - 付款：卡号在支付服务的页面上输入，绝不在你自己的表单中输入
 
-<!-- translated from: 04cf304cb018 -->
+<!-- translated from: 2b4e181e39ac -->
