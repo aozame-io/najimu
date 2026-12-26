@@ -101,7 +101,7 @@ export const Default: StoryObj<FilterBarProps> = {
 export const Narrow: StoryObj<FilterBarProps> = {
   args: { defaultFilters: { kind: { values: ['tea'] } } },
   render: (args) => (
-    <div style={{ width: '320px' }}>
+    <div style={{ width: '320px', maxWidth: '100%' }}>
       <Shop {...args} />
     </div>
   ),
