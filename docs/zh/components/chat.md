@@ -53,6 +53,9 @@ export default function Assistant() {
 
 消息下方的按钮放在 `actions` 中：请使用 `IconButton` 和 `CopyButton`。随消息一起的文件以 `ChatAttachment` 的形式放在 `attachments` 中。
 
+在直播视频或游戏旁边，很多人会发送短消息。这时给 `ChatMessages` 加上 `compact`：名称和消息在同一行，没有气泡。示例见
+[视频和旁边的聊天](./media.md#a-video-with-a-chat-beside-it)。
+
 <!-- props: ChatMessage -->
 
 ## 一点一点到达的回复 {#a-reply-that-comes-in-piece-by-piece}
@@ -167,4 +170,4 @@ export default function WithFiles() {
 
 <!-- props: ChatSuggestions -->
 
-<!-- translated from: 2e432a474945 -->
+<!-- translated from: fa30f3016534 -->

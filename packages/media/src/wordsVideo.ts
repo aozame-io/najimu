@@ -7,6 +7,8 @@ export type VideoWords = {
   captions: string;
   off: string;
   pictureInPicture: string;
+  /** The corner of the page, in a `MiniWindowHost`. */
+  smallWindow: string;
   theater: string;
   fullScreen: string;
   exitFullScreen: string;
@@ -23,6 +25,7 @@ export const enVideo: VideoWords = {
   captions: 'Captions',
   off: 'Off',
   pictureInPicture: 'Picture in picture',
+  smallWindow: 'Small window',
   theater: 'Theater view',
   fullScreen: 'Full screen',
   exitFullScreen: 'Exit full screen',
@@ -38,6 +41,7 @@ export const jaVideo: VideoWords = {
   captions: '字幕',
   off: 'オフ',
   pictureInPicture: 'ピクチャー イン ピクチャー',
+  smallWindow: '小さいウィンドウ',
   theater: 'シアター表示',
   fullScreen: '全画面',
   exitFullScreen: '全画面を終える',
@@ -53,6 +57,7 @@ export const zhHansVideo: VideoWords = {
   captions: '字幕',
   off: '关闭',
   pictureInPicture: '画中画',
+  smallWindow: '小窗口',
   theater: '影院模式',
   fullScreen: '全屏',
   exitFullScreen: '退出全屏',
