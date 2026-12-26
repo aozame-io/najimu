@@ -9,6 +9,9 @@ const THEMES = ['light', 'dark', 'system'] as const;
 const ICONS = ['line', 'duotone', 'solid'] as const;
 export type Icons = (typeof ICONS)[number];
 
+/** The space between components in px where nothing is set. `space` in the address is a factor of it. */
+export const SPACE = 8;
+
 /** The least and the most of each number that can be changed. */
 export const RANGES = {
   radius: { min: 0, max: 24, step: 1 },
@@ -74,21 +77,20 @@ export function writeSettings({ look, theme, lang, changes }: Settings): string 
 
 /** The look with the changes of the visitor on top. */
 export function changedLook({ look, changes }: Pick<Settings, 'look' | 'changes'>): LookData {
-  const { tokens, space, variables, theme } = LOOKS[look];
-  const { accent, radius, height, size, icons } = changes;
+  const { tokens, theme } = LOOKS[look];
+  const { accent, radius, height, size, space, icons } = changes;
   // A strength of its own would fill the icons in the style `line` too
   const { iconTone: _, ...others } = tokens;
   const kept = icons === undefined ? tokens : others;
   return {
     theme,
-    variables,
-    space: changes.space ?? space,
     tokens: {
       ...kept,
       ...(accent === undefined ? {} : { accent }),
       ...(radius === undefined ? {} : { radius }),
       ...(height === undefined ? {} : { controlHeight: height }),
-      ...(size === undefined ? {} : { fontSize: size }),
+      ...(size === undefined ? {} : { fontSize: size, headingSize: Math.round(size * 1.4) }),
+      ...(space === undefined ? {} : { space: Math.round(space * SPACE * 10) / 10 }),
       ...(icons === undefined ? {} : { iconStyle: icons }),
     },
   };

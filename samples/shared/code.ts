@@ -1,5 +1,5 @@
 /** The look that is shown, as the code an app needs for it. */
-import { variablesOf, type LookData } from './looks';
+import type { LookData } from './looks';
 
 const entriesOf = (of: object): [string, unknown][] => Object.entries(of);
 
@@ -7,8 +7,9 @@ const list = (of: object): string =>
   entriesOf(of)
     .map(([key, value]) => {
       const name = /^\w+$/u.test(key) ? key : `'${key}'`;
-      const text =
-        typeof value === 'object' && value !== null
+      const text = Array.isArray(value)
+        ? `[${value.map((one) => `'${String(one)}'`).join(', ')}]`
+        : typeof value === 'object' && value !== null
           ? `{ ${Object.entries(value)
               .map(([theme, color]) => `${theme}: '${String(color)}'`)
               .join(', ')} }`
@@ -22,10 +23,5 @@ const list = (of: object): string =>
 export const codeFor = (look: LookData): string => `const tokens = {
 ${list(look.tokens)}
 };
-const variables = {
-${list(variablesOf(look))}
-};
 
-<UiProvider tokens={tokens}>
-  <div style={variables}>…</div>
-</UiProvider>`;
+<UiProvider tokens={tokens}>…</UiProvider>`;

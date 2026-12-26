@@ -700,8 +700,8 @@ export const PROPS_JA: Readonly<Record<string, string>> = {
     '線が表すことを言葉で書きます。スクリーンリーダー用です（`Orders, last 12 weeks: up from 120 to 176`）。ほかには何も読まれません。',
   'The numbers in order, the newest last. `null` leaves a gap.':
     '数を順に並べます。いちばん新しいものが最後。`null` の所は線が切れます。',
-  'One of the eight chart colors by its number, or any CSS color. Left out, the first.':
-    '8 色のチャートの色の 1 つを番号で書くか、CSS の色を書きます。省くと 1 番。',
+  'One of the eight chart colors by its number, or any CSS color. Left out, the main color of the app.':
+    '8 色のチャートの色の 1 つを番号で書くか、CSS の色を書きます。省くとアプリの主な色。',
   'A light fill under the line.': '線の下を薄く塗ります。',
   'The Markdown: CommonMark with the tables, task lists, ~~strikethrough~~ and bare links of GitHub.':
     'Markdown の文章。CommonMark に、GitHub の表、タスクリスト、~~打ち消し線~~、記号なしのリンクを足したものを読みます。',
@@ -1332,8 +1332,8 @@ export const PROPS_JA: Readonly<Record<string, string>> = {
     '種類と、その名前と色。凡例に出る順に書きます。省くと、`data` に出てくる順の種類。',
   'How many steps the shading has, or where they begin and end (`[0, 10, 100, 1000]`). Left out, 5.':
     '濃淡の段の数。段の始まりと終わりを書くこともできます（`[0, 10, 100, 1000]`）。省くと 5。',
-  'The color of the shading. Left out, the first chart color.':
-    '濃淡の色。省くと、チャートの 1 番の色。',
+  'The color of the shading. Left out, the main color of the app.':
+    '濃淡の色。省くと、アプリの主な色。',
   'Lines and dots over the colors of the kinds, so that they are told apart without color.':
     '種類の色の上に線や点を重ねます。色が無くても種類を見分けられます。',
   '`false` takes away the legend.': '`false` にすると凡例が出ません。',
@@ -1538,8 +1538,8 @@ export const PROPS_JA: Readonly<Record<string, string>> = {
     '数の書き方。`Intl.NumberFormat` のオプションか関数。',
   'The number that fills the whole line, such as 1 for shares. Left out, the largest.':
     '線の端まで届く数。割合なら 1。省くと、いちばん大きい数です。',
-  'The color of all bars. Left out, the first chart color.':
-    '全部の棒の色。省くと、チャートの色の 1 番目です。',
+  'The color of all bars. Left out, the main color of the app.':
+    '全部の棒の色。省くと、アプリの主な色です。',
   'What the chart shows, in a few words: its name for screen readers.':
     'チャートが何を表すかを短い言葉で。読み上げソフトに伝わる名前です。',
   'The parts, best from the largest to the smallest. Up to about six; put the rest together.':

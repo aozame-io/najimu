@@ -38,7 +38,7 @@
   position: absolute;
   inset: 0;
   content: "";
-  background: var(--najimu-border);
+  background: var(--najimu-track);
   opacity: 0;
 
   /* Not at once: a picture that is at hand does not flicker */

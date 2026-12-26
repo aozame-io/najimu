@@ -1,19 +1,11 @@
-/**
- * The six looks. Each is only data: the `tokens` that `UiProvider` takes, and for the rest (spaces, shadows, how
- * bold) the public CSS variables of Najimu. No class of a component is touched anywhere.
- */
+/** The six looks. Each is only data: the `tokens` that `UiProvider` takes. No class of a component is touched anywhere. */
 import type { Tokens } from '@najimu/core/preact';
 
 export type LookId = 'latte' | 'console' | 'sea' | 'neon' | 'pop' | 'paper';
 export type Theme = 'light' | 'dark' | 'system';
-type Variables = Readonly<Record<`--najimu-${string}`, string>>;
 
 export type LookData = {
   tokens: Tokens;
-  /** The spaces between things, as a factor. */
-  space: number;
-  /** What `tokens` has no name for. */
-  variables: Variables;
   /** The theme it was drawn for. The other one works too. */
   theme: Theme;
 };
@@ -29,7 +21,6 @@ const MONO = `ui-monospace, "SFMono-Regular", Menlo, Consolas, "DejaVu Sans Mono
 export const LOOKS: Readonly<Record<LookId, LookData>> = {
   latte: {
     theme: 'light',
-    space: 1.25,
     tokens: {
       bg: { light: '#f8f0e3', dark: '#1d1511' },
       surface: { light: '#fffcf6', dark: '#2a1f18' },
@@ -44,15 +35,15 @@ export const LOOKS: Readonly<Record<LookId, LookData>> = {
       fontSize: 16,
       font: ROUND,
       iconStroke: 1.5,
-    },
-    variables: {
-      '--najimu-shadow-s': '0 1px 2px rgb(90 50 20 / 15%)',
-      '--najimu-shadow-m': '0 10px 30px rgb(90 50 20 / 18%)',
+      headingSize: 22,
+      space: 10,
+      shadow: '0 10px 30px rgb(90 50 20 / 18%)',
+      shadowSmall: '0 1px 2px rgb(90 50 20 / 15%)',
+      chartColors: ['accent'],
     },
   },
   console: {
     theme: 'dark',
-    space: 0.75,
     tokens: {
       bg: { light: '#eef2ef', dark: '#070b09' },
       surface: { light: '#ffffff', dark: '#0e1512' },
@@ -69,15 +60,15 @@ export const LOOKS: Readonly<Record<LookId, LookData>> = {
       fontMono: MONO,
       iconCorners: 'sharp',
       iconStroke: 1.2,
-    },
-    variables: {
-      '--najimu-shadow-s': 'none',
-      '--najimu-shadow-m': '0 0 0 1px var(--najimu-accent)',
+      headingSize: 18,
+      space: 6,
+      shadow: '0 0 0 1px var(--najimu-accent)',
+      shadowSmall: 'none',
+      chartColors: ['accent'],
     },
   },
   sea: {
     theme: 'light',
-    space: 1.1,
     tokens: {
       bg: { light: '#e9f5f9', dark: '#08202a' },
       surface: { light: '#ffffff', dark: '#0f2c38' },
@@ -92,12 +83,14 @@ export const LOOKS: Readonly<Record<LookId, LookData>> = {
       fontSize: 15,
       iconStyle: 'duotone',
       iconTone: 0.3,
+      headingSize: 21,
+      space: 8.8,
+      shadow: '0 14px 40px rgb(8 60 80 / 20%)',
+      chartColors: ['accent'],
     },
-    variables: { '--najimu-shadow-m': '0 14px 40px rgb(8 60 80 / 20%)' },
   },
   neon: {
     theme: 'dark',
-    space: 1.1,
     tokens: {
       bg: { light: '#f9f1ff', dark: '#130922' },
       surface: { light: '#ffffff', dark: '#1f1236' },
@@ -111,15 +104,15 @@ export const LOOKS: Readonly<Record<LookId, LookData>> = {
       controlHeight: 36,
       fontSize: 15,
       iconStyle: 'solid',
-    },
-    variables: {
-      '--najimu-shadow-s': '0 0 8px color-mix(in srgb, var(--najimu-accent) 40%, transparent)',
-      '--najimu-shadow-m': '0 0 32px color-mix(in srgb, var(--najimu-accent) 35%, transparent)',
+      headingSize: 21,
+      space: 8.8,
+      shadow: '0 0 32px color-mix(in srgb, var(--najimu-accent) 35%, transparent)',
+      shadowSmall: '0 0 8px color-mix(in srgb, var(--najimu-accent) 40%, transparent)',
+      chartColors: ['accent'],
     },
   },
   pop: {
     theme: 'light',
-    space: 1.25,
     tokens: {
       bg: { light: '#fff2bf', dark: '#1b1a2e' },
       surface: { light: '#ffffff', dark: '#27264a' },
@@ -134,17 +127,16 @@ export const LOOKS: Readonly<Record<LookId, LookData>> = {
       fontSize: 18,
       font: ROUND,
       iconStroke: 1.8,
-    },
-    variables: {
-      '--najimu-weight-medium': '800',
-      '--najimu-weight-bold': '800',
-      '--najimu-shadow-s': '3px 3px 0 var(--najimu-text)',
-      '--najimu-shadow-m': '6px 6px 0 var(--najimu-text)',
+      headingSize: 25,
+      fontWeightBold: 800,
+      space: 10,
+      shadow: '6px 6px 0 var(--najimu-text)',
+      shadowSmall: '3px 3px 0 var(--najimu-text)',
+      chartColors: ['accent'],
     },
   },
   paper: {
     theme: 'light',
-    space: 1.1,
     tokens: {
       bg: { light: '#f5f0e4', dark: '#191613' },
       surface: { light: '#fffdf6', dark: '#221e1a' },
@@ -159,31 +151,13 @@ export const LOOKS: Readonly<Record<LookId, LookData>> = {
       fontSize: 17,
       font: SERIF,
       iconStroke: 1,
-    },
-    variables: {
-      '--najimu-shadow-s': 'none',
-      '--najimu-shadow-m': '0 4px 16px rgb(40 30 10 / 20%)',
+      headingSize: 24,
+      space: 8.8,
+      shadow: '0 4px 16px rgb(40 30 10 / 20%)',
+      shadowSmall: 'none',
+      chartColors: ['accent'],
     },
   },
 };
 
 export const LOOK_IDS = Object.keys(LOOKS).filter((id): id is LookId => id in LOOKS);
-
-/** The spaces of the design system in px. */
-const SPACES = { '2xs': 2, xs: 4, s: 6, m: 8, l: 12, xl: 16, '2xl': 24, '3xl': 32 };
-
-/** `tokens` has no spaces and no large text sizes: they are set through the public variables. */
-export function variablesOf({ tokens, space, variables }: LookData): Variables {
-  const { fontSize = 14 } = tokens;
-  return {
-    ...Object.fromEntries(
-      Object.entries(SPACES).map(([name, px]) => [
-        `--najimu-space-${name}`,
-        `${String(Math.round(px * space * 10) / 10)}px`,
-      ]),
-    ),
-    '--najimu-text-xl': `${String(Math.round(fontSize * 1.4))}px`,
-    '--najimu-text-2xl': `${String(Math.round(fontSize * 2.1))}px`,
-    ...variables,
-  };
-}

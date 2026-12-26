@@ -4,7 +4,7 @@ import { useLocale } from '#core';
 import type { ReactElement } from '#jsx';
 
 import { cx, styleOf } from './cx';
-import { axisWriterOf, colorOf, groupWordOf, knownMarks, writerOf } from './data';
+import { axisWriterOf, colorsOf, groupWordOf, knownMarks, writerOf } from './data';
 import { MarkLines, MarkTexts } from './marks';
 import { Numbers } from './numbers';
 import { PointPicker } from './pointPicker';
@@ -128,7 +128,7 @@ export function ScatterChart({
   const writeUp = axisWriterOf(locale, y.format, up);
   const isRing = (at: number): boolean =>
     (series[at]?.shape ?? (at % 2 === 1 ? 'ring' : 'dot')) === 'ring';
-  const colors = series.map(({ color }, at) => colorOf(color, at));
+  const colors = colorsOf(series);
   const key = (at: number): ReactElement => (
     <span
       className={cx(s['key'], isRing(at) && s['is-ring'])}

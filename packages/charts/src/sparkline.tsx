@@ -1,7 +1,7 @@
 /** @jsxRuntime automatic */
 /** @jsxImportSource #jsx */
 import { cx, styleOf } from './cx';
-import { colorOf, type ChartColor } from './data';
+import { singleOf, type ChartColor } from './data';
 import { areasOf, linesOf, type Point } from './path';
 
 // The chart colors, which are no class
@@ -16,7 +16,7 @@ export type SparklineProps = {
   label: string;
   /** The numbers in order, the newest last. `null` leaves a gap. */
   values: readonly (number | null)[];
-  /** One of the eight chart colors by its number, or any CSS color. Left out, the first. */
+  /** One of the eight chart colors by its number, or any CSS color. Left out, the main color of the app. */
   color?: ChartColor;
   /** A light fill under the line. */
   area?: boolean;
@@ -46,7 +46,7 @@ export function Sparkline({ label, values, color, area = false, className }: Spa
       className={cx(s['sparkline'], className)}
       role="img"
       aria-label={label}
-      style={styleOf({ '--mark': colorOf(color, 0) })}
+      style={styleOf({ '--mark': singleOf(color) })}
     >
       <span className={s['sparkline-plot']}>
         <svg

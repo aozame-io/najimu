@@ -29,7 +29,7 @@ import {
 import type { Child } from 'hono/jsx';
 
 import { localeOf, type Lang } from '../../shared/language';
-import { LOOKS, variablesOf } from '../../shared/looks';
+import { LOOKS } from '../../shared/looks';
 import { Bar } from './bar';
 import { THANKS, type PageOptions } from './options';
 import { LIBRARY_TEXTS, type EventId } from './texts';
@@ -197,10 +197,8 @@ export function Page({ options, children }: { options: PageOptions; children: Ch
           tokens={data.tokens}
           styles={false}
         >
-          <div style={variablesOf(data)}>
-            <Bar options={options} />
-            <AppLayout title={t.title}>{children}</AppLayout>
-          </div>
+          <Bar options={options} />
+          <AppLayout title={t.title}>{children}</AppLayout>
         </UiProvider>
       </body>
     </html>

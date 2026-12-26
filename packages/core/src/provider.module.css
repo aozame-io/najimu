@@ -22,6 +22,7 @@
     --najimu-surface-raised: color-mix(in srgb, var(--najimu-surface) 96%, var(--najimu-text));
     --najimu-surface-hover: var(--najimu-base-gray-800);
     --najimu-border: var(--najimu-base-gray-750);
+    --najimu-track: color-mix(in srgb, var(--najimu-text) 15%, transparent);
     --najimu-text: var(--najimu-base-gray-150);
     --najimu-text-muted: var(--najimu-base-gray-400);
     --najimu-accent: var(--najimu-base-indigo-400);

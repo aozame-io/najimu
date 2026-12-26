@@ -54,6 +54,19 @@ export type ChartFormat = Intl.NumberFormatOptions | ((value: number) => string)
 /** The chart colors there are. A ninth series starts again at the first: put the small ones together. */
 const COLORS = 8;
 
+/**
+ * The color of a chart that has only one: the main color of the app. There is nothing beside it to be
+ * told from, which the eight colors are for.
+ */
+const SINGLE = 'var(--najimu-chart-single, var(--najimu-accent-mark))';
+
+export const singleOf = (color: ChartColor | undefined): string =>
+  color === undefined ? SINGLE : colorOf(color, 0);
+
+/** The color of each series, in their order. */
+export const colorsOf = (series: readonly { color?: ChartColor }[]): string[] =>
+  series.map(({ color }, at) => (series.length === 1 ? singleOf(color) : colorOf(color, at)));
+
 export function colorOf(color: ChartColor | undefined, index: number): string {
   if (color === undefined) return `var(--najimu-chart-${(index % COLORS) + 1})`;
   if (typeof color === 'number') return `var(--najimu-chart-${color})`;

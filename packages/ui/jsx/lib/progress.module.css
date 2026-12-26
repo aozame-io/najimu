@@ -4,7 +4,7 @@
   height: 4px;
   overflow: hidden;
   appearance: none;
-  background: var(--najimu-border);
+  background: var(--najimu-track);
   border: 0;
   border-radius: var(--najimu-radius-s);
 }
@@ -45,7 +45,7 @@
   flex: none;
   width: var(--najimu-icon-m);
   height: var(--najimu-icon-m);
-  border: 2px solid var(--najimu-border);
+  border: 2px solid var(--najimu-track);
   border-top-color: var(--najimu-accent-mark);
   border-radius: var(--najimu-radius-full);
   animation: turn var(--najimu-motion-loop) linear infinite;
@@ -77,7 +77,7 @@
 .ring,
 .arc {
   fill: none;
-  stroke: var(--najimu-border);
+  stroke: var(--najimu-track);
   stroke-width: 4px;
 }
 

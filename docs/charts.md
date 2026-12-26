@@ -460,7 +460,8 @@ full. With many rows only some names are written under the axis, and fewer still
 
 ## Colors
 
-The series take the eight chart colors in order: the first series is 1, the second 2. The order is chosen so that
+A chart with one color takes the main color of your app, the `accent` of `UiProvider`: one series, `BarList`,
+`Sparkline`, `Heatmap`, and the shading of a map. Several series take the eight chart colors in order, whatever your `accent` is: the first series is 1, the second 2. The order is chosen so that
 neighbors stay apart for people who see colors differently, and each color is clear enough on the surface of the
 light and of the dark theme (3:1). A ninth series starts again at the first, so put the small ones together as
 "Other" before that.
@@ -478,7 +479,14 @@ light and of the dark theme (3:1). A ninth series starts again at the first, so 
 
 A series keeps its color when you say it: `color: 3` is the third chart color, and any CSS color works too, also as
 `{ light, dark }`. Say it when a filter can take series away, so that the ones that stay are not painted anew. To
-change a color everywhere, set its token in your own CSS, as for the [other tokens](./theming.md).
+change a color everywhere, give `UiProvider` your `chartColors`, in the same order. `'accent'` is the main color of your app:
+
+```tsx nocheck
+<UiProvider tokens={{ accent: '#0f7b4d', chartColors: ['accent', '#d9541e'] }}>…</UiProvider>
+```
+
+Colors you leave out stay as they are. When you choose your own, check that neighbors can be told apart: the accent in place of the first color may be
+close to the second one.
 
 Red and green do not mean bad and good here. They are two series like the others.
 

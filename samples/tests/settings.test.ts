@@ -64,14 +64,13 @@ describe('readSettings', () => {
 
 describe('changedLook', () => {
   test.each(LOOK_IDS)('should be the look itself without a change: %s', (look) => {
-    const { theme, tokens, space, variables } = LOOKS[look];
-    expect(changedLook({ look, changes: {} })).toEqual({ theme, tokens, space, variables });
+    const { theme, tokens } = LOOKS[look];
+    expect(changedLook({ look, changes: {} })).toEqual({ theme, tokens });
   });
 
   test('should change only what was asked', () => {
-    const { tokens, space } = changedLook({ look: 'latte', changes: { radius: 0, space: 1.5 } });
-    expect(tokens).toEqual({ ...LOOKS.latte.tokens, radius: 0 });
-    expect(space).toBe(1.5);
+    const { tokens } = changedLook({ look: 'latte', changes: { radius: 0, space: 1.5 } });
+    expect(tokens).toEqual({ ...LOOKS.latte.tokens, radius: 0, space: 12 });
   });
 
   test('should drop the strength of two-tone icons with their style', () => {

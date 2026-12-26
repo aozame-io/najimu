@@ -21,7 +21,7 @@ export type WorldMapProps = {
   categories?: readonly MapCategory[];
   /** How many steps the shading has, or where they begin and end (`[0, 10, 100, 1000]`). Left out, 5. */
   steps?: number | readonly number[];
-  /** The color of the shading. Left out, the first chart color. */
+  /** The color of the shading. Left out, the main color of the app. */
   tone?: MapColor;
   /** How numbers are written: options of `Intl.NumberFormat` such as `{ style: 'percent' }`, or a function. */
   format?: MapFormat;

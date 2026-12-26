@@ -439,7 +439,8 @@ export default function Profit() {
 
 ## 颜色 {#colors}
 
-系列按顺序使用八种图表颜色：第一个系列是 1，第二个是 2。这个顺序的选择，使相邻的颜色对色觉不同的人也能区分开，
+只有一种颜色的图表使用应用的主色，即 `UiProvider` 的 `accent`：只有一个系列的图表、`BarList`、`Sparkline`、`Heatmap`，以及地图的深浅。
+有多个系列时，无论 `accent` 是什么颜色，都按顺序使用八种图表颜色：第一个系列是 1，第二个是 2。这个顺序的选择，使相邻的颜色对色觉不同的人也能区分开，
 并且每种颜色在浅色和深色主题的表面上都足够清晰（3:1）。第九个系列回到第一种颜色，所以在那之前请把小的系列合并为“其他”。
 
 | Token              | Light     | Dark      |
@@ -454,8 +455,13 @@ export default function Profit() {
 | `--najimu-chart-8` | `#e03a3c` | `#eb6263` |
 
 指定之后，系列的颜色保持不变：`color: 3` 是第三种图表颜色，任何 CSS 颜色也可以，也可以写成 `{ light, dark }`。
-当筛选可能去掉系列时请指定颜色，这样留下的系列不会被重新上色。要在所有地方更改某种颜色，请像[其他令牌](./theming.md)一样，
-在自己的 CSS 中设置它的令牌。
+当筛选可能去掉系列时请指定颜色，这样留下的系列不会被重新上色。要在所有地方更改颜色，请按相同顺序把 `chartColors` 传给 `UiProvider`。`'accent'` 是应用的主色：
+
+```tsx nocheck
+<UiProvider tokens={{ accent: '#0f7b4d', chartColors: ['accent', '#d9541e'] }}>…</UiProvider>
+```
+
+没有写的颜色保持不变。自己选择颜色时，请确认相邻的颜色能够区分：用主色代替第一种颜色后，它可能与第二种颜色接近。
 
 在这里红色和绿色不表示坏和好。它们和其他系列一样，只是两个系列。
 
@@ -486,4 +492,4 @@ export default function Profit() {
 缩放，以及任何有两条数值轴的图表。这些请使用图表库，并把上面的图表颜色交给它。
 世界地图在 [`@najimu/maps`](./maps.md) 中。
 
-<!-- translated from: b21a7e3e52a7 -->
+<!-- translated from: e6dca48d2427 -->
