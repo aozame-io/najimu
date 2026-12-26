@@ -3,6 +3,7 @@
   // 型チェックは `bun check`（`mise run typecheck`）。型の宣言は `bun build` の dts で作る（scripts/library/types.ts）
   "extends": "@aozame/dev-tools/tsconfig.json",
   "include": [
+    "e2e",
     "packages",
     "scripts",
     "site",
