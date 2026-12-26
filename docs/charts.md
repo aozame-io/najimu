@@ -351,7 +351,14 @@ export default function Builds() {
 ```
 
 A time is what a clock on the wall shows, without a time zone, as in [`Schedule`](./components/dates.md). Turn the times into those
-of your readers before you give them to the chart. A time that has a time zone, such as `2026-12-22T09:30:00Z`, has no place on the axis.
+of your readers before you give them to the chart. A time with a time zone, such as the `2026-12-22T09:30:00Z` of most APIs, throws an error,
+so that no point stands at a wrong time. This makes `2026-12-22T18:30:00` of it, the time in Tokyo:
+
+```ts nocheck
+const ended = new Date(at).toLocaleString('sv-SE', { timeZone: 'Asia/Tokyo' }).replace(' ', 'T');
+```
+
+A row without a time, `null` or an empty text, has no point and is only in the table.
 
 <!-- props: ScatterChartProps ScatterAxis ScatterTimeAxis ScatterSeries ScatterHighlight -->
 

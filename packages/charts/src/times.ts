@@ -24,11 +24,19 @@ const MOST = 6;
 
 const TIME = /^\d{4}-\d{2}-\d{2}(?:T\d{2}:\d{2}(?::\d{2}(?:\.\d+)?)?)?$/u;
 
-/** What is no day and no time, also one with a time zone, has no place on the axis. */
+/**
+ * A row without a time is a gap. Anything else that is none is a mistake of the app, most often a
+ * time with a zone: left out, its points would be missing and nobody would know.
+ */
 export function timeOf(value: unknown): number | null {
-  if (typeof value !== 'string' || !TIME.test(value)) return null;
-  const time = Date.parse(value.includes('T') ? `${value}Z` : value);
-  return Number.isNaN(time) ? null : time;
+  if (value === undefined || value === null || value === '') return null;
+  const text = typeof value === 'string' && TIME.test(value) ? value : '';
+  const time = Date.parse(text.includes('T') ? `${text}Z` : text);
+  if (Number.isNaN(time))
+    throw new TypeError(
+      `ScatterChart: an axis with \`time\` takes 2026-12-22 or 2026-12-22T09:30, without a time zone: ${JSON.stringify(value)}`,
+    );
+  return time;
 }
 
 const isDay = (time: number): boolean => time % DAY === 0;

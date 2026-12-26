@@ -23,7 +23,7 @@ export type ScatterAxis = {
 
 /** Days or times from left to right. */
 export type ScatterTimeAxis = {
-  /** The key of its day or time in each row of `data`: `2026-12-22`, or `2026-12-22T09:30` as a clock on the wall shows it. One with a time zone, such as a `Z` at its end, has no place on the axis. */
+  /** The key of its day or time in each row of `data`: `2026-12-22`, or `2026-12-22T09:30` as a clock on the wall shows it. One with a time zone, such as a `Z` at its end, throws an error. */
   key: string;
   /** What it says, written at the axis: `Merged`. */
   label: string;

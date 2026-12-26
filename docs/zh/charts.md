@@ -334,7 +334,14 @@ export default function Builds() {
 ```
 
 时间与 [`Schedule`](./components/dates.md) 中一样，按墙上时钟显示的样子书写，不带时区。请先换算成读者所在地的时间，再交给图表。
-带有时区的时间（例如 `2026-12-22T09:30:00Z`）在轴上没有位置。
+传入带有时区的时间（例如大多数 API 返回的 `2026-12-22T09:30:00Z`）会抛出错误，以免点出现在错误的时间上。
+下面的写法把它变成东京时间 `2026-12-22T18:30:00`：
+
+```ts nocheck
+const ended = new Date(at).toLocaleString('sv-SE', { timeZone: 'Asia/Tokyo' }).replace(' ', 'T');
+```
+
+时间为 `null` 或空文字的行没有点，只出现在表格中。
 
 <!-- props: ScatterChartProps ScatterAxis ScatterTimeAxis ScatterSeries ScatterHighlight -->
 
@@ -479,4 +486,4 @@ export default function Profit() {
 缩放，以及任何有两条数值轴的图表。这些请使用图表库，并把上面的图表颜色交给它。
 世界地图在 [`@najimu/maps`](./maps.md) 中。
 
-<!-- translated from: fe0940b6b8d4 -->
+<!-- translated from: b21a7e3e52a7 -->

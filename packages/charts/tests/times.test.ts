@@ -1,5 +1,6 @@
 /** The axis of days and times of a scatter chart: where its lines are, and what is written at them. */
 import { afterEach, describe, expect, test } from 'bun:test';
+import { join } from 'node:path';
 
 import { constantFrom, integer, tuple } from 'fast-check';
 
@@ -26,12 +27,26 @@ describe('a time', () => {
     expect(timeOf('2026-12-22T09:30:15.5')).toBe(Date.UTC(2026, 11, 22, 9, 30, 15, 500));
   });
 
-  test.each(['2026-12-22T09:30Z', '2026-12-22T09:30+09:00', '2026-13-01', 'Dec 22', 7, null])(
-    '%p is none: with a time zone it would stand at a wrong place',
+  test.each(['2026-12-22T09:30Z', '2026-12-22T09:30+09:00', '2026-13-01', 'Dec 22', 7])(
+    '%p is a mistake, and says so instead of leaving its point out',
     (value) => {
-      expect(timeOf(value)).toBeNull();
+      expect(() => timeOf(value)).toThrow(`without a time zone: ${JSON.stringify(value)}`);
     },
   );
+
+  test('that is not there is a gap', () => {
+    expect([undefined, null, ''].map(timeOf)).toEqual([null, null, null]);
+  });
+
+  test('of a zone becomes one of the wall as the docs say', async () => {
+    const at = '2026-12-21T15:00:00Z';
+    const code =
+      "new Date(at).toLocaleString('sv-SE', { timeZone: 'Asia/Tokyo' }).replace(' ', 'T')";
+    expect(await Bun.file(join(import.meta.dir, '../../../docs/charts.md')).text()).toContain(code);
+    expect(new Date(at).toLocaleString('sv-SE', { timeZone: 'Asia/Tokyo' }).replace(' ', 'T')).toBe(
+      '2026-12-22T00:00:00',
+    );
+  });
 });
 
 describe('the lines are at round times', () => {
@@ -92,7 +107,7 @@ describe('a scatter chart with days or times from left to right', () => {
     data: [
       { id: 'a', name: '#1', at: '2026-12-24T12:00', hours: 1 },
       { id: 'b', name: '#2', at: '2026-12-26', hours: 3 },
-      { id: 'c', name: '#3', at: '2026-12-25T00:00Z', hours: 2 },
+      { id: 'c', name: '#3', at: null, hours: 2 },
     ],
     name: 'name',
     x: { key: 'at', label: 'Merged', time: true },

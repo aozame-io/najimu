@@ -342,7 +342,14 @@ export default function Builds() {
 ```
 
 時刻は、[`Schedule`](./components/dates.md) と同じく、壁の時計が示すとおりに、タイムゾーンなしで書きます。読む人の時刻に直してから渡してください。
-`2026-12-22T09:30:00Z` のようにタイムゾーンの付いた時刻は、軸に置けません。
+多くの API が返す `2026-12-22T09:30:00Z` のように、タイムゾーンの付いた時刻を渡すとエラーになります。点が間違った時刻に出ないようにするためです。
+次のように書くと、東京の時刻の `2026-12-22T18:30:00` になります。
+
+```ts nocheck
+const ended = new Date(at).toLocaleString('sv-SE', { timeZone: 'Asia/Tokyo' }).replace(' ', 'T');
+```
+
+時刻が `null` か空の行は、点が出ず、表にだけ出ます。
 
 <!-- props: ScatterChartProps ScatterAxis ScatterTimeAxis ScatterSeries ScatterHighlight -->
 
@@ -489,4 +496,4 @@ export default function Profit() {
 ズームと、値の軸が 2 本あるチャートはありません。そういうものにはチャートのライブラリを使い、上のチャートの色を渡してください。
 世界地図は [`@najimu/maps`](./maps.md) にあります。
 
-<!-- translated from: fe0940b6b8d4 -->
+<!-- translated from: b21a7e3e52a7 -->
