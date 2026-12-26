@@ -9,8 +9,9 @@ const { cwd, port } = CATALOGS[name];
 const root = resolve(import.meta.dir, '..');
 const out = join(root, 'e2e/.out', name);
 
+// `bunx --bun soroe` だと、Windows では soroe の起こす子プロセスが bunx になり、ファイルをパッケージ名として読む
 const soroe = (...args: string[]): Bun.Subprocess =>
-  Bun.spawn(['bunx', '--bun', 'soroe', ...args], {
+  Bun.spawn([process.execPath, join(root, 'node_modules/@soroe/soroe/bin/cli.js'), ...args], {
     cwd: join(root, cwd),
     stdio: ['ignore', 'inherit', 'inherit'],
   });
