@@ -42,6 +42,10 @@ export default {
         'scripts/*.ts',
         'scripts/maps/*.ts',
         'tests/samples/**/*.ts',
+        // ブラウザーで操作する試験。読み上げの試験も
+        'e2e/*.{spec,config}.ts',
+        'e2e/screenReader/*.sr.ts',
+        'e2e/screenReader/{install,run,playwright.config}.ts',
       ],
       // 試しに作るアプリの node_modules へ、試験（packages/*/tests/pack.test.ts）が名前で置く
       ignoreDependencies: ['react-dom', 'hono'],
@@ -61,6 +65,9 @@ export default {
       entry: [
         'soroe.config.ts',
         '.soroe/{manager,preview}.ts',
+        // React で描くほう（e2e/ の試験が開く）
+        'react/{soroe.config,reactPlugin}.ts',
+        'react/.soroe/preview.ts',
         'stories/**/*.stories.{ts,tsx}',
         // MDX のページ（docs/*.mdx）から読まれる。knip は MDX の中を読まない
         'docs/{h,componentTable,tokenTable,tokenUses}.ts',
