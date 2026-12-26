@@ -147,6 +147,50 @@ export default function OwnLayout({
 
 <!-- props: CallSound -->
 
+## With a chat beside it
+
+`StageLayout` of `@najimu/media` puts a chat, or the list of the people, beside the call. The call takes the height that it is given, so
+give it one.
+
+```tsx file=src/CallWithChat.tsx
+import { Chat, ChatInput, ChatMessage, ChatMessages } from '@najimu/chat/react';
+import { StageLayout } from '@najimu/media/react';
+import type { ReactNode } from 'react';
+
+type Message = { id: string; name: string; text: string };
+type Props = {
+  /** The `VideoCall`. */
+  call: ReactNode;
+  messages: Message[];
+  onSend: (text: string) => void;
+};
+
+export default function CallWithChat({ call, messages, onSend }: Props) {
+  return (
+    <StageLayout
+      stage={<div style={{ height: '80dvh' }}>{call}</div>}
+      asideLabel="Chat"
+      aside={
+        <Chat>
+          <ChatMessages label="Messages" compact>
+            {messages.map(({ id, name, text }) => (
+              <ChatMessage key={id} name={name}>
+                {text}
+              </ChatMessage>
+            ))}
+          </ChatMessages>
+          <ChatInput label="Message" onSend={onSend} />
+        </Chat>
+      }
+    />
+  );
+}
+```
+
+To keep the call in a corner while the person opens other pages, give the `VideoCall` to `useMiniWindow().show()`, with a `ratio` such as
+`4 / 3` and a `title` other than the `label` of the call. See
+[A small window that keeps playing](./media.md#a-small-window-that-keeps-playing).
+
 ## Before the call
 
 `CallLobby` shows how the person looks and whether the microphone hears them, before anybody else does.

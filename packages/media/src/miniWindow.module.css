@@ -24,7 +24,6 @@
 
 .is-docked {
   z-index: var(--najimu-layer-sticky);
-  width: 20rem;
   max-width: calc(100vw - var(--najimu-space-l) * 2);
   max-height: calc(100vh - var(--najimu-space-l) * 2);
   border: 1px solid var(--najimu-border);
@@ -32,8 +31,35 @@
   box-shadow: var(--najimu-shadow-m);
 }
 
-.is-large {
-  width: 32rem;
+.edge {
+  position: absolute;
+  inset-block: 0;
+  inset-inline-start: 0;
+  z-index: var(--najimu-layer-raised);
+  width: var(--najimu-space-m);
+  touch-action: none;
+  cursor: col-resize;
+}
+
+.edge.is-start {
+  inset-inline: auto 0;
+}
+
+.edge:hover,
+.edge:active {
+  border-inline-start: 2px solid var(--najimu-accent-mark);
+}
+
+.edge.is-start:hover,
+.edge.is-start:active {
+  border-inline: 0 solid var(--najimu-accent-mark);
+  border-inline-end-width: 2px;
+}
+
+.edge:focus-visible {
+  outline: 2px solid var(--najimu-accent-text);
+  outline-offset: -2px;
+  border-radius: var(--najimu-radius-s);
 }
 
 .is-top-start {

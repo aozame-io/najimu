@@ -62,6 +62,7 @@ export const TITLES_JA: Readonly<Record<string, string>> = {
   'Pictures in a grid': '格子に並べた画像',
   'Slides to scroll through': 'スクロールして見るスライド',
   'Small window that keeps playing': '再生を続ける小さいウィンドウ',
+  'Large stage with a chat beside it': '大きな画面とその横のチャット',
   'Video player': '動画プレイヤー',
   'Time from a list': '一覧から選ぶ時刻',
   'One out of a tree': 'ツリーから選ぶ',

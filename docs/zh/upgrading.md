@@ -47,6 +47,9 @@
 - `FormField` 的 `required` 不写文字时，会用页面的语言显示“必填”
 - 没有 `value` 的 `Progress` 只表明正在进行。省略 `max` 时为 1，`ProgressCircle` 和 `Meter` 也一样
 - `SegmentedControl` 有了 `disabled`
+- 新增 `StageLayout`：在视频或通话旁边放置聊天等内容，并带有影院模式。见[图片和视频](./components/media.md#a-video-with-a-chat-beside-it)
+- `ChatMessages` 新增 `compact`，用于视频旁边消息很多的聊天
+- `MiniWindowHost` 的小窗口可以拖动边缘来改变宽度，其中的 `Video` 多了一个把它送到角落的按钮。`useMiniWindow().dock()` 的作用相同
 - `SearchField` 也会调用应用的 `onKeyDown`，以前不会
 - `@najimu/chat` 新增了视频通话的界面：`VideoCall`、`CallLobby`、`IncomingCall`，以及用于摄像头和麦克风的 `useCallMedia`。请参阅[视频通话](./components/calls.md)
 
@@ -60,4 +63,4 @@
 - `BarChart` 可以用 `rowColor` 为单根柱子指定颜色，`BarList` 接受 `null` 和 `note`，`ScatterChart` 有了按下时调用的 `onOpen`。请看[图表](./charts.md)
 - `EventTimeline` 把不重叠的 `periods` 放在同一列
 
-<!-- translated from: c9b8a09d00be -->
+<!-- translated from: 114156e729ee -->

@@ -136,6 +136,47 @@ export default function OwnLayout({
 
 <!-- props: CallSound -->
 
+## 在旁边放聊天 {#with-a-chat-beside-it}
+
+用 `@najimu/media` 的 `StageLayout` 可以在通话旁边放置聊天或参加者列表。通话会占满给定的高度，所以请指定高度。
+
+```tsx file=src/CallWithChat.tsx
+import { Chat, ChatInput, ChatMessage, ChatMessages } from '@najimu/chat/react';
+import { StageLayout } from '@najimu/media/react';
+import type { ReactNode } from 'react';
+
+type Message = { id: string; name: string; text: string };
+type Props = {
+  /** The `VideoCall`. */
+  call: ReactNode;
+  messages: Message[];
+  onSend: (text: string) => void;
+};
+
+export default function CallWithChat({ call, messages, onSend }: Props) {
+  return (
+    <StageLayout
+      stage={<div style={{ height: '80dvh' }}>{call}</div>}
+      asideLabel="Chat"
+      aside={
+        <Chat>
+          <ChatMessages label="Messages" compact>
+            {messages.map(({ id, name, text }) => (
+              <ChatMessage key={id} name={name}>
+                {text}
+              </ChatMessage>
+            ))}
+          </ChatMessages>
+          <ChatInput label="Message" onSend={onSend} />
+        </Chat>
+      }
+    />
+  );
+}
+```
+
+要在用户打开其他页面时让通话留在角落，请把 `VideoCall` 交给 `useMiniWindow().show()`，加上 `4 / 3` 这样的 `ratio`，并让 `title` 与通话的 `label` 不同。详见[小窗口的说明](./media.md#a-small-window-that-keeps-playing)。
+
 ## 通话之前 {#before-the-call}
 
 `CallLobby` 让用户在别人看到之前，先看看自己的样子，并确认麦克风能否听到声音。
@@ -219,4 +260,4 @@ export default function Ringing({ onAnswer, onDecline }: Props) {
 
 `useCallDevices` 返回设备列表，用于自己制作的界面。
 
-<!-- translated from: 454fdce2c618 -->
+<!-- translated from: 4bc4f6932536 -->

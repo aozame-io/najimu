@@ -50,6 +50,9 @@
 - `FormField` の `required` は、言葉を書かなくても、ページの言語で「必須」と出ます
 - `value` の無い `Progress` は、進んでいることだけを見せます。`max` は省くと 1 です。`ProgressCircle` と `Meter` も同じです
 - `SegmentedControl` に `disabled` が付きました
+- `StageLayout` が増えました。動画や通話の横にチャットなどを並べ、シアター表示にもできます。[画像と動画](./components/media.md#a-video-with-a-chat-beside-it)を見てください
+- `ChatMessages` に `compact` が付きました。動画の横の、書き込みの多いチャットのためです
+- `MiniWindowHost` の小さいウィンドウは、端をドラッグして幅を変えられます。中の `Video` には、隅へ送るボタンが付きます。`useMiniWindow().dock()` でも送れます
 - `SearchField` は、アプリの `onKeyDown` も呼びます。前は呼んでいませんでした
 - `@najimu/chat` にビデオ通話の画面が入りました。`VideoCall`、`CallLobby`、`IncomingCall` と、カメラとマイクを扱う `useCallMedia` です。[ビデオ通話](./components/calls.md)を見てください
 
@@ -63,4 +66,4 @@
 - `BarChart` は `rowColor` で 1 本ごとに色を変えられます。`BarList` は `null` と `note` を受け取り、`ScatterChart` には押したときの `onOpen` が付きました。[チャート](./charts.md)を見てください
 - `EventTimeline` は、重ならない `periods` を同じ列にまとめます
 
-<!-- translated from: c9b8a09d00be -->
+<!-- translated from: 114156e729ee -->

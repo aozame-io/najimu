@@ -136,6 +136,47 @@ export default function OwnLayout({
 
 <!-- props: CallSound -->
 
+## 横にチャットを並べる {#with-a-chat-beside-it}
+
+`@najimu/media` の `StageLayout` を使うと、通話の横にチャットや参加者の一覧を並べられます。通話は渡された高さいっぱいに広がるので、高さを決めてください。
+
+```tsx file=src/CallWithChat.tsx
+import { Chat, ChatInput, ChatMessage, ChatMessages } from '@najimu/chat/react';
+import { StageLayout } from '@najimu/media/react';
+import type { ReactNode } from 'react';
+
+type Message = { id: string; name: string; text: string };
+type Props = {
+  /** The `VideoCall`. */
+  call: ReactNode;
+  messages: Message[];
+  onSend: (text: string) => void;
+};
+
+export default function CallWithChat({ call, messages, onSend }: Props) {
+  return (
+    <StageLayout
+      stage={<div style={{ height: '80dvh' }}>{call}</div>}
+      asideLabel="Chat"
+      aside={
+        <Chat>
+          <ChatMessages label="Messages" compact>
+            {messages.map(({ id, name, text }) => (
+              <ChatMessage key={id} name={name}>
+                {text}
+              </ChatMessage>
+            ))}
+          </ChatMessages>
+          <ChatInput label="Message" onSend={onSend} />
+        </Chat>
+      }
+    />
+  );
+}
+```
+
+ほかのページを開いている間も通話を隅に出しておくには、`VideoCall` を `useMiniWindow().show()` に渡します。`4 / 3` のような `ratio` を付け、`title` は通話の `label` と別の言葉にしてください。くわしくは[小さいウィンドウの説明](./media.md#a-small-window-that-keeps-playing)にあります。
+
 ## 通話に入る前 {#before-the-call}
 
 `CallLobby` では、ほかの人に見える前に、自分の映り方と、マイクに声が入っているかを確かめられます。
@@ -219,4 +260,4 @@ export default function Ringing({ onAnswer, onDecline }: Props) {
 
 `useCallDevices` は、機器の一覧を返します。自分で画面を作るときに使います。
 
-<!-- translated from: 454fdce2c618 -->
+<!-- translated from: 4bc4f6932536 -->
