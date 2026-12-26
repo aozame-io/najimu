@@ -12,6 +12,8 @@ type Case = {
   press: (page: Page) => Locator;
   /** Has the focus then. */
   lands: (page: Page) => Locator;
+  /** Only with WebGL, which the Firefox of the CI does not have. */
+  needsWebgl?: true;
 };
 
 const button = (name: string | RegExp) => (page: Page) =>
@@ -129,6 +131,7 @@ const CASES: Case[] = [
     story: 'maps-streetmap--list-of-places',
     press: button('Close the list'),
     lands: button('List of places'),
+    needsWebgl: true,
   },
   {
     name: 'a map is loaded again',
@@ -158,8 +161,9 @@ const CASES: Case[] = [
 
 FRAMEWORKS.forEach((framework) => {
   test.describe(framework === 'preact' ? 'the focus in Preact' : 'the focus in React', () => {
-    CASES.forEach(({ name, story, press, lands }) => {
-      test(`should have a place when ${name}`, async ({ page }) => {
+    CASES.forEach(({ name, story, press, lands, needsWebgl = false }) => {
+      test(`should have a place when ${name}`, async ({ page, browserName }) => {
+        test.skip(needsWebgl && browserName === 'firefox', 'CI の Firefox には WebGL が無い');
         await page.goto(storyUrl(framework, story));
         await settled(page);
         await press(page).focus();

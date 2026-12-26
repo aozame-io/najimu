@@ -5,7 +5,9 @@ import { boxOf, button, drag, middleOf, openStory } from './browserParts';
 
 test.describe('a video', () => {
   test('should play, and go to where the line is pressed', async ({ page }) => {
-    await openStory(page, 'components-video--default');
+    // A story without a play: the one of the default goes on and back at once, and the first video that a
+    // Chrome opens then never gets its picture, also without any part of Najimu
+    await openStory(page, 'components-video--captions');
     const video = page.locator('video');
     const time = (): Promise<number> => video.evaluate((el: HTMLVideoElement) => el.currentTime);
     await button(page, 'Play').click();

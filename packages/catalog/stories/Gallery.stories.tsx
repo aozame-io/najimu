@@ -46,7 +46,8 @@ export const Default: StoryObj<GalleryProps> = {
     await userEvent.click(canvas.getByRole('button', { name: 'Next' }));
     await waitFor(() => expect(canvas.getByText('3 of 6')).toBeVisible());
     await userEvent.keyboard('{ArrowLeft}{ArrowLeft}');
-    await waitFor(() => expect(canvas.getByText('1 of 6')).toBeVisible());
+    // Two pictures back are two movements, one after the other: more than a second on a slow device
+    await waitFor(() => expect(canvas.getByText('1 of 6')).toBeVisible(), { timeout: 5000 });
     await userEvent.click(canvas.getByRole('button', { name: 'Close' }));
     await waitFor(() => expect(dialog).not.toBeVisible());
     await waitFor(() => expect(second).toHaveFocus());
