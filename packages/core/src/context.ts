@@ -32,6 +32,8 @@ export const AllWordsContext = /* @__PURE__ */ createContext<WordsByLanguage | u
 );
 /** Only providers read it: a theme inside starts from the design system's own values again. */
 export const TokensContext = /* @__PURE__ */ createContext<TokenStyle | undefined>(undefined);
+/** Only providers read it: nobody in Najimu has said which theme it is, so it is that of the page. */
+export const PageThemeContext = /* @__PURE__ */ createContext(false);
 export const UiContext = /* @__PURE__ */ createContext<Ui>(NO_PROVIDER);
 
 /**

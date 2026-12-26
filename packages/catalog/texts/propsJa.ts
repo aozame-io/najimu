@@ -54,6 +54,8 @@ export const PROPS_JA: Readonly<Record<string, string>> = {
     '`system` は端末の設定に合わせます。省くとライトか、外側のプロバイダーと同じになります。',
   'What the components say themselves, by language: `{ ja }`, or `{ ja: [ja, chatJa] }` with those of more packages. Else it is English.':
     '部品が自分で言う言葉。言語ごとに渡します。例: `{ ja }`。ほかのパッケージの言葉も足すときは `{ ja: [ja, chatJa] }`。無ければ英語です。',
+  '`false` writes nothing outside of it, for a few parts in a page with a theme of its own. Else the outermost provider gives its theme and its tokens to `<html>` too. Without a `theme`, the parts then have the one that is around them.':
+    '`false` なら、プロバイダーの外に何も書きません。独自のテーマがあるページに部品を少しだけ置くときに使います。省くと、いちばん外側のプロバイダーがテーマと `tokens` を `<html>` にも書きます。`false` で `theme` を省くと、周りのテーマに合わせます。',
   'Called when the app changed one with `useUi`, to keep it for the next visit.':
     '`useUi` で変えられたときに呼ばれます。次に開いたときのために保存できます。',
   'For a page with a strict Content-Security-Policy: the nonce of its `style-src`.':
@@ -2221,10 +2223,12 @@ export const PROPS_JA: Readonly<Record<string, string>> = {
   'The tools in the bar, in this order.': 'バーに並べる道具。この順に並びます。',
   'Told the color that was picked, and the element it was read from where the browser has no eyedropper.':
     '取った色を受け取ります。ブラウザーにスポイトがないときは、色を読んだ要素も渡されます。',
-  'Pixels of the picture for one of the page. A very large element gets fewer. Default: 2.':
-    'ページの 1 ピクセルを画像の何ピクセルにするか。とても大きな要素では減らします。省くと 2 です。',
-  'Space around the element, in pixels of the page, so that its shadow is in the picture. Default: 0.':
-    '要素の周りに取る余白。影まで画像に入れるときに使います。単位はページのピクセルで、省くと 0 です。',
+  'Pixels of the picture for one of the page. A very large picture gets fewer: see `maxPixels`. Default: 2.':
+    'ページの 1 ピクセルを画像の何ピクセルにするか。とても大きな画像では減らします（`maxPixels`）。省くと 2 です。',
+  'How many pixels a `png` or a `webp` has at most, all together. The default, 4096 × 4096, is the most that an iPhone draws. Other browsers draw more, so that a long page can stay sharp.':
+    '`png` と `webp` の画素数の上限（縦×横）。省くと、iPhone で描ける上限の 4096 × 4096 です。ほかのブラウザーはもっと描けるので、上げれば長いページも細かいまま保存できます。',
+  'Space around it, in pixels of the page, so that a shadow is in the picture. Default: 0.':
+    '周りに取る余白。影まで画像に入れるときに使います。単位はページのピクセルで、省くと 0 です。',
   'A CSS color behind it. Without one, it is see-through where the element paints nothing.':
     '背景に塗る CSS の色。省くと、要素が何も塗っていない所は透明になります。',
   'The element that the picture is of: a CSS selector, or a function that finds it. This button is never in the picture.':

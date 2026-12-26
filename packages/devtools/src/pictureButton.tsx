@@ -26,7 +26,10 @@ const useWords = /* @__PURE__ */ wordsOf(enActions, enPicture);
 
 export type PictureAction = PictureFormat | 'copy';
 
-export type PictureButtonProps = Pick<PictureOptions, 'background' | 'margin' | 'scale'> & {
+export type PictureButtonProps = Pick<
+  PictureOptions,
+  'background' | 'margin' | 'maxPixels' | 'scale'
+> & {
   /** The element that the picture is of: a CSS selector, or a function that finds it. This button is never in the picture. */
   target: string | (() => Element | null);
   /** The name of the file, without its ending. */

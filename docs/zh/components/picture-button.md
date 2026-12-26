@@ -53,11 +53,32 @@ const { blob, skipped } = await pictureOf(chart, { format: 'svg' });
 
 `skipped` 用英文列出元素中有、但 SVG 没有表现出来的内容。
 
+### 选择页面的区域 {#an-area-of-the-page}
+
+传入 `area` 后，图片显示页面中的这个区域，而不是元素本身的大小。数值是从页面左上角算起的像素，与滚动到哪里无关。元素传入 `document.documentElement`，就包含所有内容，也包括打开的对话框：
+
+```ts nocheck
+const page = document.documentElement;
+
+// All of a long page, with more pixels than usual
+await savePicture(page, 'page', {
+  area: { x: 0, y: 0, width: page.scrollWidth, height: page.scrollHeight },
+  maxPixels: 8192 ** 2,
+});
+
+// What is in the window now
+const area = { x: scrollX, y: scrollY, width: innerWidth, height: innerHeight };
+const { blob } = await pictureOf(page, { area });
+```
+
+固定在窗口上的元素，以及贴在边缘的元素，会出现在当时页面上的位置。传入其他元素时，只显示该元素里面的内容。
+
 ## 须知 {#what-to-know}
 
 - 其他来源的图片，只有在其服务器允许页面读取（CORS）时才会包含在内，否则会缺少
 - SVG 只写入字体的名称，不包含字体本身。只有安装了该字体的环境中，文字看起来才一样
 - `<iframe>` 里面的内容不会进入图片
-- 非常大的元素会减少像素数，因为手机不接受超过 4096 × 4096 的 canvas
+- 非常大的图片会减少像素数，因为 iPhone 无法绘制总数超过 4096 × 4096 像素的图片。电脑的浏览器能绘制更多，可以用 `maxPixels` 提高上限。超出浏览器的能力时，生成图片会失败。SVG 没有这个上限
+- 写在滚动容器里面的对话框，在容器滚动后，PNG 和 WebP 中会按容器的形状裁切
 
-<!-- translated from: 1b8e3923ea66 -->
+<!-- translated from: a5a8edaceea3 -->

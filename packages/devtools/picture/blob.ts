@@ -6,8 +6,9 @@ export async function blobOf(canvas: HTMLCanvasElement, format: keyof typeof TYP
   const blob = await new Promise<Blob | null>((resolve) => {
     canvas.toBlob(resolve, type);
   });
+  if (blob === null) throw new Error('The picture has more pixels than this browser draws');
   // A browser that cannot write a type writes a PNG instead, without a word
-  if (blob?.type !== type)
+  if (blob.type !== type)
     throw new Error(`This browser cannot write ${format.toUpperCase()} pictures`);
   return blob;
 }

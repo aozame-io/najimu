@@ -3,12 +3,15 @@ import { domToCanvas } from 'modern-screenshot';
 
 import { blobOf } from './blob';
 import { download } from './download';
-import { NO_PICTURE } from './leaveOut';
 import { oneLine } from './oneLine';
+import { placed } from './placed';
 import type { Skipped } from './skipped';
 import { toVector } from './vector';
 
 export type PictureFormat = 'png' | 'webp' | 'svg';
+
+/** A part of the page in its own pixels, from its left top corner, however far it is scrolled. */
+export type PictureArea = { x: number; y: number; width: number; height: number };
 
 export type PictureOptions = {
   /**
@@ -16,9 +19,19 @@ export type PictureOptions = {
    * others look like the page. Not every browser writes `webp`. Default: `png`.
    */
   format?: PictureFormat | undefined;
-  /** Pixels of the picture for one of the page. A very large element gets fewer. Default: 2. */
+  /**
+   * The part of the page that the picture shows, of what is in the element. Give it with
+   * `document.documentElement` for a part of the whole page, dialogs included. Default: that of the element.
+   */
+  area?: PictureArea | undefined;
+  /** Pixels of the picture for one of the page. A very large picture gets fewer: see `maxPixels`. Default: 2. */
   scale?: number | undefined;
-  /** Space around the element, in pixels of the page, so that its shadow is in the picture. Default: 0. */
+  /**
+   * How many pixels a `png` or a `webp` has at most, all together. The default, 4096 × 4096, is the most that
+   * an iPhone draws. Other browsers draw more, so that a long page can stay sharp.
+   */
+  maxPixels?: number | undefined;
+  /** Space around it, in pixels of the page, so that a shadow is in the picture. Default: 0. */
   margin?: number | undefined;
   /** A CSS color behind it. Without one, it is see-through where the element paints nothing. */
   background?: string | undefined;
@@ -33,43 +46,73 @@ export type Picture = {
 /** The browsers of an iPhone draw no canvas with more pixels than 4096 on a side. */
 const MOST_PIXELS = 4096 ** 2;
 
-function leaveOut(node: Node): void {
-  if (!(node instanceof HTMLElement || node instanceof SVGElement)) return;
-  // Unseen, but still taking its place, so that nothing beside it moves
-  if (node.hasAttribute(NO_PICTURE)) node.style.setProperty('opacity', '0', 'important');
+/** The color of the whole window: that of `<html>`, or else of `<body>`. Undefined where neither has one. */
+function pageColor(): string | undefined {
+  return [document.documentElement, document.body]
+    .map((element) => getComputedStyle(element).backgroundColor)
+    .find((color) => color !== 'transparent' && color !== 'rgba(0, 0, 0, 0)');
 }
 
 /** Makes a picture of an element as it is on the page now, with everything in it. */
 export async function pictureOf(
   element: Element,
-  { format = 'png', scale = 2, margin = 0, background }: PictureOptions = {},
+  {
+    format = 'png',
+    area,
+    scale = 2,
+    maxPixels = MOST_PIXELS,
+    margin = 0,
+    background,
+  }: PictureOptions = {},
 ): Promise<Picture> {
   const rect = element.getBoundingClientRect();
-  const width = Math.ceil(rect.width + margin * 2);
-  const height = Math.ceil(rect.height + margin * 2);
-  if (rect.width === 0 || rect.height === 0)
+  // From here on in the coordinates of the window, as the boxes of the elements are
+  const left = (area === undefined ? rect.left : area.x - scrollX) - margin;
+  const top = (area === undefined ? rect.top : area.y - scrollY) - margin;
+  const shown = area ?? rect;
+  if (!(shown.width > 0 && shown.height > 0))
     throw new Error(
-      'The element takes no room on the page, so there is nothing to make a picture of',
+      area === undefined
+        ? 'The element takes no room on the page, so there is nothing to make a picture of'
+        : 'The area is empty, so there is nothing to make a picture of',
     );
+  const width = Math.ceil(shown.width + margin * 2);
+  const height = Math.ceil(shown.height + margin * 2);
   if (format === 'svg') {
-    const area = { x: rect.left - margin, y: rect.top - margin, w: width, h: height };
-    const { svg, skipped } = await toVector(area, background, element);
+    const { svg, skipped } = await toVector(
+      { x: left, y: top, w: width, h: height },
+      background,
+      element,
+    );
     return { blob: new Blob([svg], { type: 'image/svg+xml' }), skipped };
   }
+  const { filter, onCloneNode } = oneLine();
+  const places = placed(element, { left, top });
   const canvas = await domToCanvas(element, {
     width,
     height,
-    scale: Math.min(scale, Math.sqrt(MOST_PIXELS / (width * height))),
-    backgroundColor: background ?? null,
+    scale: Math.min(scale, Math.sqrt(maxPixels / (width * height))),
+    backgroundColor:
+      (element === document.documentElement ? pageColor() : undefined) ?? background ?? null,
     style: {
+      // The library paints the color behind it over the element's own
+      backgroundColor: getComputedStyle(element).backgroundColor,
       boxSizing: 'border-box',
       width: `${String(rect.width)}px`,
       height: `${String(rect.height)}px`,
-      margin: `${String(margin)}px`,
+      // Moves the element so that the area is at the corner of the picture
+      margin: `${String(rect.top - top)}px 0 0 ${String(rect.left - left)}px`,
     },
     features: { restoreScrollPosition: true },
-    onCloneEachNode: leaveOut,
-    ...oneLine(),
+    filter: (node) => {
+      places.onNode(node);
+      return filter(node);
+    },
+    onCloneEachNode: places.onCopy,
+    onCloneNode: (copy) => {
+      onCloneNode(copy);
+      places.onWhole(copy);
+    },
   });
   return { blob: await blobOf(canvas, format), skipped: [] };
 }

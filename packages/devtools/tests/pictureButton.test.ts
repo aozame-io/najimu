@@ -100,6 +100,30 @@ test('a very large element gets no more pixels than a phone draws', async () => 
   expect(asked[0]?.scale).toBe(0.5);
 });
 
+test('the limit can be raised, and lowered', async () => {
+  place(chart(), [0, 0, 8192, 8192]);
+  await pictureOf(chart(), { maxPixels: 8192 ** 2 });
+  await pictureOf(chart(), { maxPixels: 1024 ** 2 });
+  expect(asked.map(({ scale }) => scale)).toEqual([1, 0.125]);
+});
+
+test.each([
+  { x: 0, y: 0, width: 0, height: 10 },
+  { x: 0, y: 0, width: 10, height: -1 },
+  { x: 0, y: 0, width: Number.NaN, height: 10 },
+])('an area without a size is an error: %j', async (area) => {
+  await expect(pictureOf(chart(), { area })).rejects.toThrow('area is empty');
+  await expect(pictureOf(chart(), { area, format: 'svg' })).rejects.toThrow('area is empty');
+});
+
+test('the button hands on how many pixels there may be', async () => {
+  place(chart(), [0, 0, 8192, 8192]);
+  await show({ actions: ['png'], maxPixels: 8192 ** 2 });
+  press('Save as PNG');
+  await waitFor(() => status() === 'Picture saved');
+  expect(asked[0]?.scale).toBe(1);
+});
+
 test('an SVG holds the element alone, from its own corner, without what is left out', async () => {
   const { blob } = await pictureOf(chart(), { format: 'svg', margin: 5 });
   const svg = await blob.text();

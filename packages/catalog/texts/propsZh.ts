@@ -52,6 +52,8 @@ export const PROPS_ZH: Readonly<Record<string, string>> = {
     '`system` 跟随设备的设置。省略时为浅色，或与外层的 provider 相同。',
   'What the components say themselves, by language: `{ ja }`, or `{ ja: [ja, chatJa] }` with those of more packages. Else it is English.':
     '组件自带的文字，按语言传入：`{ ja }`；要加上其他包的文字，写成 `{ ja: [ja, chatJa] }`。没有时为英文。',
+  '`false` writes nothing outside of it, for a few parts in a page with a theme of its own. Else the outermost provider gives its theme and its tokens to `<html>` too. Without a `theme`, the parts then have the one that is around them.':
+    '`false` 时不在 provider 外面写入任何内容，用于在有自己主题的页面中放入少量组件。默认情况下，最外层的 provider 会把主题和 `tokens` 也写到 `<html>`。为 `false` 且省略 `theme` 时，使用周围的主题。',
   'Called when the app changed one with `useUi`, to keep it for the next visit.':
     '用 `useUi` 更改时调用，可以保存下来供下次访问使用。',
   'For a page with a strict Content-Security-Policy: the nonce of its `style-src`.':
@@ -2141,10 +2143,12 @@ export const PROPS_ZH: Readonly<Record<string, string>> = {
   'The tools in the bar, in this order.': '工具栏中的工具，按此顺序排列。',
   'Told the color that was picked, and the element it was read from where the browser has no eyedropper.':
     '会收到拾取的颜色；浏览器没有取色器时，还会收到读取颜色的元素。',
-  'Pixels of the picture for one of the page. A very large element gets fewer. Default: 2.':
-    '页面的一个像素对应图片的几个像素。非常大的元素会减少。默认为 2。',
-  'Space around the element, in pixels of the page, so that its shadow is in the picture. Default: 0.':
-    '元素四周的空间，让阴影也进入图片。单位是页面的像素，默认为 0。',
+  'Pixels of the picture for one of the page. A very large picture gets fewer: see `maxPixels`. Default: 2.':
+    '页面的一个像素对应图片的几个像素。非常大的图片会减少（见 `maxPixels`）。默认为 2。',
+  'How many pixels a `png` or a `webp` has at most, all together. The default, 4096 × 4096, is the most that an iPhone draws. Other browsers draw more, so that a long page can stay sharp.':
+    '`png` 和 `webp` 的像素总数上限。默认为 iPhone 能绘制的上限 4096 × 4096。其他浏览器能绘制更多，提高它可以让很长的页面保持清晰。',
+  'Space around it, in pixels of the page, so that a shadow is in the picture. Default: 0.':
+    '四周的空间，让阴影也进入图片。单位是页面的像素，默认为 0。',
   'A CSS color behind it. Without one, it is see-through where the element paints nothing.':
     '背后的 CSS 颜色。省略时，元素没有绘制的地方是透明的。',
   'The element that the picture is of: a CSS selector, or a function that finds it. This button is never in the picture.':

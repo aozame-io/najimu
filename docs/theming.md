@@ -82,6 +82,29 @@ export default function DarkPart() {
 }
 ```
 
+### In a page with a theme of its own
+
+The outermost `UiProvider` gives its theme and its `tokens` to the `<html>` element too, for the page behind your app. If you put only a few
+parts of Najimu in a page that something else takes care of, turn that off with `page={false}`. The language, the words, the theme and the
+tokens then reach what is in the provider, and nothing outside of it changes:
+
+```tsx file=src/Meeting.tsx live
+import { Calendar, ja, UiProvider } from '@najimu/ui/react';
+import { useState } from 'react';
+
+export default function Meeting() {
+  const [day, setDay] = useState('2026-12-26');
+  return (
+    <UiProvider page={false} locale="ja-JP" words={{ ja }}>
+      <Calendar value={day} onChange={setDay} />
+    </UiProvider>
+  );
+}
+```
+
+Without a `theme`, the parts have the one around them: that of the `data-najimu-theme` on your page, or light if there is none. `useUi`
+does not know that one, and says `light` until a theme is chosen with it.
+
 ## Your own colors
 
 Give `UiProvider` your `tokens`: colors, corners, sizes and fonts. A color is one value for both themes, or one for each:

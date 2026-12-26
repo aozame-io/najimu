@@ -7,6 +7,7 @@ import {
   LocaleContext,
   localeTag,
   NO_PROVIDER,
+  PageThemeContext,
   TokensContext,
   UiContext,
   useUi,
@@ -39,6 +40,12 @@ export type UiProviderProps = {
    * more packages. Else it is English.
    */
   words?: WordsByLanguage | undefined;
+  /**
+   * `false` writes nothing outside of it, for a few parts in a page with a theme of its own. Else the
+   * outermost provider gives its theme and its tokens to `<html>` too. Without a `theme`, the parts then
+   * have the one that is around them.
+   */
+  page?: boolean;
   /** Called when the app changed one with `useUi`, to keep it for the next visit. */
   onChange?: (chosen: { locale: string | undefined; theme: Theme }) => void;
   /**
@@ -63,6 +70,7 @@ export function UiProvider({
   dir,
   tokens,
   words,
+  page = true,
   onChange,
   navigate,
   nonce,
@@ -73,66 +81,73 @@ export function UiProvider({
   const outer = useUi();
   const outerAll = useContext(AllWordsContext);
   const outerStyle = useContext(TokensContext);
+  const outerPageTheme = useContext(PageThemeContext);
   const isOutermost = outer === NO_PROVIDER;
+  const writesPage = isOutermost && page;
   const given = {
     locale: localeTag(props.locale) ?? outer.locale,
     theme: props.theme ?? outer.theme,
   };
   /** What was chosen inside, until the app gives something else than it did then. */
-  const [chosen, setChosen] = useState({ given, now: given });
+  const [chosen, setChosen] = useState({ given, now: given, isTheme: false });
   const locale = chosen.given.locale === given.locale ? chosen.now.locale : given.locale;
   const theme = chosen.given.theme === given.theme ? chosen.now.theme : given.theme;
+  const isChosen = chosen.isTheme && chosen.given.theme === given.theme;
+  const isPageTheme =
+    props.theme === undefined && !isChosen && (isOutermost ? !page : outerPageTheme);
   const onChangeRef = useRef(onChange);
   useEffect(() => {
     onChangeRef.current = onChange;
   });
   // The same object while nothing changed, so that nothing is drawn again for it
   const ui = useMemo((): Ui => {
-    const change = (now: Pick<Ui, 'locale' | 'theme'>): void => {
-      setChosen({ given: { locale: given.locale, theme: given.theme }, now });
+    const change = (now: Pick<Ui, 'locale' | 'theme'>, isTheme: boolean): void => {
+      setChosen({ given: { locale: given.locale, theme: given.theme }, now, isTheme });
       onChangeRef.current?.(now);
     };
     return {
       locale,
       theme,
-      setLocale: (next) => change({ locale: localeTag(next) ?? locale, theme }),
-      setTheme: (next) => change({ locale, theme: next }),
+      setLocale: (next) => change({ locale: localeTag(next) ?? locale, theme }, isChosen),
+      setTheme: (next) => change({ locale, theme: next }, true),
     };
-  }, [locale, theme, given.locale, given.theme]);
+  }, [locale, theme, given.locale, given.theme, isChosen]);
   useEffect(() => {
     // The page behind the app, its scrollbars, and what an app puts beside it
-    if (!isOutermost) return undefined;
-    const page = document.documentElement;
-    const before = page.getAttribute(THEME);
-    page.setAttribute(THEME, theme);
+    if (!writesPage) return undefined;
+    const root = document.documentElement;
+    const before = root.getAttribute(THEME);
+    root.setAttribute(THEME, theme);
     return () => {
-      if (before === null) page.removeAttribute(THEME);
-      else page.setAttribute(THEME, before);
+      if (before === null) root.removeAttribute(THEME);
+      else root.setAttribute(THEME, before);
     };
-  }, [isOutermost, theme]);
+  }, [writesPage, theme]);
   const style = useMemo(
     () => (tokens === undefined ? outerStyle : { ...outerStyle, ...tokenStyle(tokens) }),
     [outerStyle, tokens],
   );
   useEffect(() => {
-    if (!isOutermost || style === undefined) return undefined;
-    const page = document.documentElement.style;
+    if (!writesPage || style === undefined) return undefined;
+    const root = document.documentElement.style;
     Object.entries(style).forEach(([name, value]) => {
-      page.setProperty(name, value);
+      root.setProperty(name, value);
     });
     return () => {
       Object.keys(style).forEach((name) => {
-        page.removeProperty(name);
+        root.removeProperty(name);
       });
     };
-  }, [isOutermost, style]);
+  }, [writesPage, style]);
   const follow = (e: LinkClick & Pick<MouseEvent, 'defaultPrevented' | 'preventDefault'>): void => {
     const link = e.defaultPrevented ? undefined : linkOf(e);
-    const page = link === undefined ? undefined : pageOf(link);
-    if (page === undefined) return;
+    const to = link === undefined ? undefined : pageOf(link);
+    if (to === undefined) return;
     e.preventDefault();
-    navigate?.(page);
+    navigate?.(to);
   };
+  // Empty is no theme, so the colors around it stay, but what is made of them is made again with its tokens
+  const around = style === undefined ? undefined : '';
   // A provider inside may have another language than the one the words outside were picked for
   const allWords = useMemo(() => addWords(outerAll, words), [outerAll, words]);
   const ownWords = wordsFor(locale, allWords);
@@ -143,20 +158,22 @@ export function UiProvider({
         <AllWordsContext.Provider value={allWords}>
           <WordsContext.Provider value={ownWords}>
             <TokensContext.Provider value={style}>
-              <div
-                className={s['provider']}
-                lang={locale}
-                dir={dir ?? (locale === undefined ? undefined : directionOf(locale))}
-                data-najimu-theme={theme}
-                style={style}
-                {...(navigate === undefined ? {} : { onClick: follow })}
-              >
-                {css === '' ? null : (
-                  // oxlint-disable-next-line react/no-danger -- the design system's own CSS, put in by the build
-                  <style nonce={nonce} dangerouslySetInnerHTML={{ __html: css }} />
-                )}
-                {children}
-              </div>
+              <PageThemeContext.Provider value={isPageTheme}>
+                <div
+                  className={s['provider']}
+                  lang={locale}
+                  dir={dir ?? (locale === undefined ? undefined : directionOf(locale))}
+                  data-najimu-theme={isPageTheme ? around : theme}
+                  style={style}
+                  {...(navigate === undefined ? {} : { onClick: follow })}
+                >
+                  {css === '' ? null : (
+                    // oxlint-disable-next-line react/no-danger -- the design system's own CSS, put in by the build
+                    <style nonce={nonce} dangerouslySetInnerHTML={{ __html: css }} />
+                  )}
+                  {children}
+                </div>
+              </PageThemeContext.Provider>
             </TokensContext.Provider>
           </WordsContext.Provider>
         </AllWordsContext.Provider>

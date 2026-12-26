@@ -37,6 +37,8 @@ export default function Languages() {
 
 只有用该语言显示内容的组件才会重新绘制。要在下次访问时保留选择，请在 `UiProvider` 的 `onChange` 中保存，再作为 `locale` 传回。
 
+如果只在有自己主题的页面中放入少量组件，请看 [`page={false}`](./theming.md#in-a-page-with-a-theme-of-its-own)。
+
 请同时在 `<html>` 元素上设置 `lang`。浏览器据此选择汉字的字形。
 
 ## 文字 {#words}
@@ -136,4 +138,4 @@ export default function RightToLeft() {
 
 在自己的 CSS 中，请写 `margin-inline-start` 而不是 `margin-left`，这样你的部分也会一起反转。
 
-<!-- translated from: 19fbd75061f8 -->
+<!-- translated from: 72619b680309 -->
