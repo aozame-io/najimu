@@ -156,7 +156,10 @@
     calc(9 * var(--emoji-pop-cell) + 2 * var(--najimu-space-m)),
     calc(100vw - 2 * var(--najimu-space-m))
   );
-  height: min(calc(11 * var(--emoji-pop-cell)), calc(100dvh - 2 * var(--najimu-space-xl)));
+  height: min(
+    var(--emoji-pop-height, calc(11 * var(--emoji-pop-cell))),
+    calc(100dvh - 2 * var(--najimu-space-xl))
+  );
   padding: 0;
   margin: 0;
   overflow: visible;
