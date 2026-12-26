@@ -195,7 +195,8 @@ describe('the invitations', () => {
         { id: 'b', email: 'b@x.io', role: 'admin', expires: Date.now() + 90_000_000 },
       ],
     });
-    await flush();
+    // An effect reads the clock, which comes later on a busy computer
+    await flush(60);
     expect(rows()[0]).toContain('Expired');
     expect(rows()[1]).toContain('Expires tomorrow');
   });

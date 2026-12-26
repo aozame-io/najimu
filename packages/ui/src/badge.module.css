@@ -22,8 +22,9 @@
   height: var(--najimu-icon-s);
 }
 
+/* A step nearer to the text: on a card in the dark theme the accent alone does not reach 4.5:1 */
 .badge.is-accent {
-  color: var(--najimu-accent-text);
+  color: color-mix(in srgb, var(--najimu-accent-text) 85%, var(--najimu-text));
   background: var(--najimu-accent-soft);
 }
 

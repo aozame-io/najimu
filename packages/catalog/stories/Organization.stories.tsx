@@ -1,6 +1,6 @@
 /** @jsxImportSource #jsx */
 import type { Meta, StoryObj } from '@soroe/soroe';
-import { expect } from '@soroe/soroe/test';
+import { expect, waitFor } from '@soroe/soroe/test';
 
 import { inEnglish } from './language';
 import { OrganizationApp } from './organization/organizationApp';
@@ -27,7 +27,8 @@ export const Teams: Story = {
     await userEvent.click(canvas.getByRole('button', { name: 'Finance' }));
     await userEvent.click(canvas.getByRole('button', { name: 'Move to…' }));
     await userEvent.click(await canvas.findByRole('combobox', { name: 'Into which team?' }));
-    // The arrow opens the organization, to see the teams in it
+    // The arrow opens the organization, to see the teams in it. It goes where the focus is
+    await waitFor(() => expect(canvas.getByRole('treeitem', { name: /^Harbor/u })).toHaveFocus());
     await userEvent.keyboard('{ArrowRight}');
     await userEvent.click(await canvas.findByRole('treeitem', { name: /^Sales/u }));
     await userEvent.click(canvas.getByRole('button', { name: 'Move' }));

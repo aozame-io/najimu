@@ -1,14 +1,15 @@
 /** Goes through the page of a story with the Tab key, for a11y.test.ts and a11yContrast.test.ts. */
 
-/** The focused element, and whether a 2px line shows it: on it, on the next (a switch's track), along the shape of a map, or only while focused on a field's frame or on the cell that a table says the focus is in. */
+/** The focused element, and whether a 2px line shows it: on it, on its ::after (a whole box that can be pressed), on the next (a switch's track), along the shape of a map, or only while focused on a field's frame or on the cell that a table says the focus is in. */
 const FOCUSED = `(() => {
   let el = document.activeElement;
   // In a shadow root (a drawing), the page only names what holds it
   while (el?.shadowRoot?.activeElement) el = el.shadowRoot.activeElement;
   if (el === null || el === document.body) return null;
-  const lined = (x) => {
+  const lined = (x, part) => {
     if (x === null || x === undefined) return false;
-    const { outlineStyle, outlineWidth } = getComputedStyle(x);
+    const { outlineStyle, outlineWidth, content } = getComputedStyle(x, part);
+    if (part !== undefined && content === 'none') return false;
     return outlineStyle !== 'none' && parseFloat(outlineWidth) >= 2;
   };
   const up = el.matches('textarea, [role="textbox"]') ? [el.parentElement, el.parentElement?.parentElement] : [];
@@ -21,7 +22,7 @@ const FOCUSED = `(() => {
     const { stroke, strokeWidth, vectorEffect } = getComputedStyle(ring);
     return stroke !== 'none' && vectorEffect === 'non-scaling-stroke' && parseFloat(strokeWidth) >= 2;
   })();
-  let seen = ringed || lined(el) || lined(el.nextElementSibling);
+  let seen = ringed || lined(el) || lined(el, '::after') || lined(el.nextElementSibling);
   if (!seen && frame !== undefined) {
     el.blur();
     seen = !lined(frame);
