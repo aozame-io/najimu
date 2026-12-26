@@ -42,6 +42,11 @@ export type ChatMessagesProps = LoadProps & {
   children?: ReactNode;
   /** The name of the button that goes back to the end: `Go to the latest`. */
   latestLabel?: string;
+  /**
+   * For many short messages of many people, as beside a live video: the name and the message in one
+   * line, without bubbles, all at the same side.
+   */
+  compact?: boolean;
 };
 
 /**
@@ -50,7 +55,7 @@ export type ChatMessagesProps = LoadProps & {
  * With `loading` or `error` the line is at the top, where older messages come in.
  */
 export function ChatMessages(props: ChatMessagesProps) {
-  const { label, children, latestLabel, onRetry } = props;
+  const { label, children, latestLabel, onRetry, compact = false } = props;
   const words = useWords();
   const load = loadState(words, props);
   const scrollerRef = useRef<HTMLDivElement>(null);
@@ -63,7 +68,7 @@ export function ChatMessages(props: ChatMessagesProps) {
     followRef.current = follow;
     return () => follow.stop();
   }, []);
-  const [list, said] = useChatList(followRef, load.isLoading);
+  const [list, said] = useChatList(followRef, load.isLoading, compact);
   return (
     <div className={s['frame']}>
       <div
@@ -75,7 +80,7 @@ export function ChatMessages(props: ChatMessagesProps) {
         // oxlint-disable-next-line jsx-a11y/no-noninteractive-tabindex -- スクロールする場所は、キーでも動かせるようにフォーカスを受ける
         tabIndex={0}
       >
-        <div className={s['list']}>
+        <div className={cx(s['list'], compact && s['is-compact'])}>
           {load.said === null ? null : (
             <div className={s['load']}>
               <LoadLine state={load} onRetry={onRetry} />
@@ -221,7 +226,7 @@ export function ChatMessage({
       {avatar === undefined ? null : <span className={s['avatar']}>{avatar}</span>}
       <div className={s['body']}>
         <div className={s['head']}>
-          {named && !joined ? (
+          {(named && !joined) || list?.isCompact === true ? (
             <span className={s['name']}>{name}</span>
           ) : (
             <VisuallyHidden>{name}</VisuallyHidden>

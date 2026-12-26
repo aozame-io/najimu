@@ -20,8 +20,10 @@ describe.each(PARTS)('every story, part %d', (part) => {
         style.textContent = '* { line-height: 1.5 !important; letter-spacing: .12em !important; word-spacing: .16em !important; animation: none !important }';
         document.head.append(style);
         const root = document.querySelector('#storybook-root');
+        // Hidden from the eye on purpose, until it has the focus
+        const isHidden = (el) => getComputedStyle(el).clipPath === 'inset(50%)';
         const wrong = [...root.querySelectorAll('button, a, label, summary, th, p')]
-          .filter((el) => el.scrollHeight > el.clientHeight + 1 && getComputedStyle(el).display !== 'inline')
+          .filter((el) => el.scrollHeight > el.clientHeight + 1 && getComputedStyle(el).display !== 'inline' && !isHidden(el))
           .map((el) => 'cut off: ' + el.localName + ' ' + el.textContent.trim());
         if (document.documentElement.scrollWidth > 320) wrong.push('wider than the window');
         style.remove();

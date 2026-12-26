@@ -50,6 +50,13 @@ describe('comments', () => {
     named(name).click();
     await flush();
   };
+  const send = async (text: string): Promise<void> => {
+    await put('textarea[aria-label="New comment"]', text, 'input');
+    all('button')
+      .findLast((button) => button.textContent === 'Comment')
+      ?.click();
+    await flush();
+  };
   const places = (): (string | null)[] =>
     all('[data-comment]').map((card) => card.querySelector('.najimu-place')?.textContent ?? null);
 
@@ -86,16 +93,22 @@ describe('comments', () => {
     await flush();
     expect(all(chosen).map((cell) => cell.textContent)).toEqual(['!']);
   });
+  test('one that is begun right after a character is chosen is about that one', async () => {
+    const onAdd = mock((_text: string, _place: object) => undefined);
+    await show({ src: GEIST, comments: { threads: [], onAdd } });
+    await press('Comments');
+    await open('Characters');
+    await press('B U+0042');
+    named('C U+0043').click();
+    // Drawn, and nothing more
+    await Bun.sleep(0);
+    await press('Add a comment');
+    await send('Too thin');
+    expect(onAdd.mock.calls.map(([, place]) => place)).toEqual([{ character: 'C' }]);
+  });
   test('are written on the chosen character, or on the font', async () => {
     const onAdd = mock((_text: string, _place: object) => undefined);
     await show({ src: GEIST, comments: { threads: [], onAdd } });
-    const send = async (text: string): Promise<void> => {
-      await put('textarea[aria-label="New comment"]', text, 'input');
-      all('button')
-        .findLast((button) => button.textContent === 'Comment')
-        ?.click();
-      await flush();
-    };
     await press('Comments');
     await press('Add a comment');
     await send('Nice');
@@ -104,6 +117,10 @@ describe('comments', () => {
     await press('Comment on B U+0042');
     await send('Too wide');
     await press('C U+0043');
+    // The comment goes where the font is now: on a slow machine that is drawn after the wait
+    const chosen = '.najimu-cell[aria-pressed="true"]';
+    await waitFor(() => all(chosen).some((cell) => cell.textContent === 'C'));
+    await flush();
     await press('Add a comment');
     await send('Too thin');
     expect(onAdd.mock.calls.map(([text, place]) => [text, place])).toEqual([

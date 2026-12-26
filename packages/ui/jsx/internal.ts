@@ -79,6 +79,8 @@ export {
 export { afterHold, followDrag } from './lists/reorder';
 export { sliderStyles } from './forms/sliderStyles';
 export { Track } from './forms/slider';
+export { useSide } from './layout/appSides';
+export { holdSideWidth, type SideSize } from './layout/sideWidth';
 export { swallowClick } from './lists/swipe';
 export { tableStyles } from './table/tableStyles';
 export { type ValueColumn } from './table/tableRows';
