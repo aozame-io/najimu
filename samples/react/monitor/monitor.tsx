@@ -103,7 +103,7 @@ export function Monitor() {
       title={t.title}
       width="full"
       actions={
-        <Switch checked={live} onChange={() => setLive((now) => !now)}>
+        <Switch checked={live} onChange={setLive}>
           {t.live}
         </Switch>
       }

@@ -62,7 +62,7 @@ function Day({ value: first, ...props }: DatePickerProps) {
     </FormField>
   );
 }
-function Stay({ value: _one, onChange: _change, ...props }: DatePickerProps) {
+function Stay({ value: _one, defaultValue: _first, onChange: _change, ...props }: DatePickerProps) {
   const [value, setValue] = useState<DateRange>({ start: '2026-12-10', end: undefined });
   return (
     <Fieldset legend="Your stay">

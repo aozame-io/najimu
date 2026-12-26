@@ -74,15 +74,13 @@ export function Privacy() {
           title="Let search engines find your profile"
           description="It can take some weeks until a search engine follows a change."
         >
-          {(control) => (
-            <Switch {...control} checked={search} onChange={() => setSearch(!search)} />
-          )}
+          {(control) => <Switch {...control} checked={search} onChange={setSearch} />}
         </SettingRow>
         <SettingRow
           title="Share usage data"
           description="Which pages are opened and how long they take. Never what you write."
         >
-          {(control) => <Switch {...control} checked={usage} onChange={() => setUsage(!usage)} />}
+          {(control) => <Switch {...control} checked={usage} onChange={setUsage} />}
         </SettingRow>
       </Card>
       <Export />

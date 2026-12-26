@@ -25,6 +25,7 @@ import { optionId } from './optionId';
 import { Options } from './options';
 import { keepFocus, MANUAL, showBeside } from './popup';
 import { useOpened } from './useOpened';
+import { useOwn } from './useOwn';
 import { enCommon } from './wordsCommon';
 
 import f from '../../src/field.module.css';
@@ -43,11 +44,13 @@ export type RichSelectProps = LookProps &
     required?: boolean;
     disabled?: boolean;
     items: readonly ListItem[];
-    /** The id of what is chosen. */
-    value: string | undefined;
-    onChange: (value: string) => void;
-    /** Shown while nothing is chosen: `Choose one`. */
-    placeholder: string;
+    /** The id of what is chosen. Left out, the control keeps it itself. */
+    value?: string | undefined;
+    /** What is chosen at first, where the app does not keep it. */
+    defaultValue?: string | undefined;
+    onChange?: ((value: string) => void) | undefined;
+    /** Shown while nothing is chosen, in place of `Choose`. */
+    placeholder?: string;
     /** Its name in a form that is sent. */
     name?: string;
   };
@@ -57,12 +60,12 @@ export type RichSelectProps = LookProps &
  * is better: phones show their own list for it.
  */
 export function RichSelect(props: RichSelectProps) {
+  const words = useWords();
+  const { value, change, ref } = useOwn<string | undefined, string>(props, undefined);
   const {
     id,
     items,
-    value,
-    onChange,
-    placeholder,
+    placeholder = words.choose,
     name,
     invalid = false,
     required = false,
@@ -72,7 +75,7 @@ export function RichSelect(props: RichSelectProps) {
     style,
   } = props;
   const listId = useId();
-  const state = loadState(useWords(), props);
+  const state = loadState(words, props);
   const { open, setOpen, wasOpen } = useOpened();
   const [active, setActive] = useState<string | undefined>(undefined);
   const typed = useRef(createTyped());
@@ -87,7 +90,7 @@ export function RichSelect(props: RichSelectProps) {
   };
   const choose = (item: string | undefined): void => {
     setOpen(false);
-    if (item !== undefined && item !== value) onChange(item);
+    if (item !== undefined && item !== value) change(item);
   };
   const onKeyDown = (e: ListKeyEvent): void => {
     if (e.ctrlKey || e.metaKey) return;
@@ -114,7 +117,7 @@ export function RichSelect(props: RichSelectProps) {
     takeKey(e);
   };
   return (
-    <span {...lookOf(s['choose'], { size, accent, className, style })}>
+    <span ref={ref} {...lookOf(s['choose'], { size, accent, className, style })}>
       <button
         ref={button}
         className={cx(f['input'], s['button'], invalid && f['is-invalid'])}
@@ -140,7 +143,7 @@ export function RichSelect(props: RichSelectProps) {
           <Icon name={ChevronRightIcon} size="s" />
         </span>
       </button>
-      <FormValue name={name} value={value ?? ''} disabled={props.disabled} />
+      <FormValue name={name} value={value ?? ''} disabled={props.disabled} required={required} />
       <div {...MANUAL} ref={popup} className={cx(s['popup'], m['pops'])}>
         <Options
           id={listId}

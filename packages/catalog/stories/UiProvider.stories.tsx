@@ -68,8 +68,8 @@ function Switches() {
   const { locale = 'en-US', theme, setLocale, setTheme } = useUi();
   return (
     <Stack>
-      <SegmentedControl label="Language" items={LOCALES} selected={locale} onSelect={setLocale} />
-      <SegmentedControl label="Theme" items={THEMES} selected={theme} onSelect={setTheme} />
+      <SegmentedControl label="Language" items={LOCALES} value={locale} onChange={setLocale} />
+      <SegmentedControl label="Theme" items={THEMES} value={theme} onChange={setTheme} />
     </Stack>
   );
 }

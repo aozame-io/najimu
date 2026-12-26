@@ -108,14 +108,14 @@ test('letters go round, and more of them may mean the same item', () => {
 });
 
 describe('a list box', () => {
-  const props = { label: 'Countries', items: ITEMS, selected: [] as string[], onSelect: mock() };
+  const props = { label: 'Countries', items: ITEMS, value: [] as string[], onChange: mock() };
   const list = (): HTMLElement => one('[role="listbox"]');
   test('takes the keys that it knows, and leaves shortcuts and others', () => {
-    const onSelect = mock();
-    draw(ui.ListBox, { ...props, onSelect });
+    const onChange = mock();
+    draw(ui.ListBox, { ...props, onChange });
     expect(list().hasAttribute('aria-multiselectable')).toBe(false);
     expect(key(list(), ' ')).toEqual(TAKEN); // else the page scrolls
-    expect(onSelect).not.toHaveBeenCalled(); // the keys are at no item yet
+    expect(onChange).not.toHaveBeenCalled(); // the keys are at no item yet
     expect(key(list(), 'ArrowDown')).toEqual(TAKEN);
     expect(key(list(), 'Tab')).toEqual(LEFT);
     [{ altKey: true }, { ctrlKey: true }, { metaKey: true }].forEach((more) => {
@@ -128,7 +128,7 @@ describe('a list box', () => {
   });
   test('the keys begin at what is chosen, and stay where they are for the next focus', async () => {
     const focus = (): boolean => list().dispatchEvent(new FocusEvent('focus'));
-    draw(ui.ListBox, { ...props, selected: ['it'] });
+    draw(ui.ListBox, { ...props, value: ['it'] });
     focus();
     await waitFor(() => activeText(list()) === 'ItalyRome');
     all('[role="option"]')[3]?.click();

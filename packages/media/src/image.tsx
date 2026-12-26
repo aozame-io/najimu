@@ -26,7 +26,7 @@ export type ImageProps = {
   /** What the picture shows, in words: `Two cups on a table`. `''` only where it adds nothing to the text beside it. */
   alt: string;
   /** Width by height of the box: `16 / 9`, `1`. The room is kept while the picture loads. */
-  ratio?: number;
+  ratio?: number | string;
   /** In a box with a `ratio`: `cover` fills it and cuts the edges, `contain` shows all of the picture. */
   fit?: 'cover' | 'contain';
   /** The size of the file in pixels. With both, the room is kept without a `ratio`, and nothing is cut. */

@@ -24,7 +24,7 @@ const meta: Meta<SliderProps> = {
 };
 export default meta;
 
-function Volume({ value: first, onChange, ...props }: SliderProps) {
+function Volume({ value: first = 0, onChange, ...props }: SliderProps) {
   const [value, setValue] = useState(first);
   return (
     <FormField label="Volume">
@@ -35,7 +35,7 @@ function Volume({ value: first, onChange, ...props }: SliderProps) {
           value={value}
           onChange={(next) => {
             setValue(next);
-            onChange(next);
+            onChange?.(next);
           }}
         />
       )}

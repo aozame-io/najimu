@@ -14,12 +14,16 @@ export type CommonWords = {
   nextPage: string;
   /** Lists to choose from */
   openList: string;
+  /** What a closed list says while nothing is chosen. */
+  choose: string;
   /** What a search came to, also for 0. */
   found: (count: number) => string;
   chosen: string;
   selectAll: string;
   remove: (title: string) => string;
   /** Fields */
+  /** After the label of a field that has to be filled in. */
+  required: string;
   clear: string;
   showPassword: string;
   decrease: string;
@@ -114,6 +118,7 @@ export const enCommon: CommonWords = {
   previousPage: 'Previous page',
   nextPage: 'Next page',
   openList: 'Show the list',
+  choose: 'Choose',
   found: (count) => {
     if (count === 0) return 'No results';
     return count === 1 ? '1 result' : `${String(count)} results`;
@@ -121,6 +126,7 @@ export const enCommon: CommonWords = {
   chosen: 'Chosen',
   selectAll: 'Choose all',
   remove: (title) => `Remove ${title}`,
+  required: 'Required',
   clear: 'Clear',
   showPassword: 'Show password',
   decrease: 'Decrease',

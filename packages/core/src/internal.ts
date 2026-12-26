@@ -7,3 +7,4 @@ export { giveStyles } from './serverStyles';
 export { wordsOf } from './useWords';
 export { linkOf } from './follow';
 export { useKeptFocus } from './keepFocus';
+export { safeHref, safeProps, type SafeProps } from './safeProps';

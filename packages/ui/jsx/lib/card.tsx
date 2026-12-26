@@ -1,12 +1,13 @@
 /** @jsxRuntime automatic */
 /** @jsxImportSource #jsx */
-import type { ComponentProps, ReactNode } from '#jsx';
+import { safeProps, type SafeProps } from '#core/internal';
+import type { ReactNode } from '#jsx';
 
 import { cx } from '../../src/dom';
 
 import s from './card.module.css';
 
-export type CardProps = Omit<ComponentProps<'div'>, 'title'> & {
+export type CardProps = Omit<SafeProps<'div'>, 'title'> & {
   /** What the box holds, in bold at its top. With `level` it is a heading. */
   title?: ReactNode;
   /** Makes the title a heading, so that screen readers can go from one card to the next. */
@@ -21,7 +22,7 @@ export type CardProps = Omit<ComponentProps<'div'>, 'title'> & {
 export function Card({ title, level, actions, footer, className, children, ...props }: CardProps) {
   const Title = level === undefined ? 'strong' : (`h${level}` as const);
   return (
-    <div {...props} className={cx(s['card'], className)} data-card="">
+    <div {...safeProps(props)} className={cx(s['card'], className)} data-card="">
       {(title !== undefined || actions !== undefined) && (
         <div className={s['head']}>
           {title !== undefined && <Title className={s['title']}>{title}</Title>}

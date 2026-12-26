@@ -1,5 +1,6 @@
 /** @jsxRuntime automatic */
 /** @jsxImportSource #jsx */
+import { safeHref } from '#core/internal';
 import type { ReactNode } from '#jsx';
 
 import { Icon, type IconLike } from '../icon';
@@ -32,7 +33,7 @@ export function BottomNav({ label, items }: BottomNavProps) {
       <ul>
         {items.map(({ title, href, icon, current = false }) => (
           <li key={href}>
-            <a href={href} aria-current={current ? 'page' : undefined}>
+            <a {...safeHref(href)} aria-current={current ? 'page' : undefined}>
               <Icon name={icon} />
               <span>{title}</span>
             </a>

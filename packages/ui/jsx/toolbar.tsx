@@ -1,9 +1,11 @@
 /** @jsxRuntime automatic */
 /** @jsxImportSource #jsx */
-import type { ComponentProps, ReactNode } from '#jsx';
+import { safeProps, type SafeProps } from '#core/internal';
+import type { ReactNode } from '#jsx';
 
 import { cx } from '../src/dom';
 import { ariaBool } from './aria';
+import { command } from './commandFor';
 import { Icon, type IconLike } from './icon';
 import { MenuBody, MenuCheckbox, MenuDetails } from './menu';
 
@@ -11,7 +13,7 @@ import s from '../src/toolbar.module.css';
 
 type MenuItem = { id: string; title: string; checked: boolean };
 
-export type ToolProps = ComponentProps<'button'> & {
+export type ToolProps = SafeProps<'button'> & {
   /** Highlights a tool that has no `aria-pressed`: one that opens a menu, while something in it is on. */
   active?: boolean;
 };
@@ -22,7 +24,7 @@ export function Tool({ active = false, className, ...props }: ToolProps) {
     <button
       type="button"
       data-on={active ? '' : undefined}
-      {...props}
+      {...safeProps(props)}
       className={cx(s['tool'], active && s['is-active'], className)}
     />
   );
@@ -32,7 +34,11 @@ export type ToolButtonProps = {
   icon: IconLike;
   /** The accessible name and the tooltip, with the shortcut: `Zoom in [⌥ +]`. */
   label: string;
-  onClick: () => void;
+  onClick?: (() => void) | undefined;
+  /** The id of a `Dialog` or a `Drawer` to open, as in `Button`. */
+  opens?: string;
+  /** The id of one to close. */
+  closes?: string;
   /** On or off, for a tool that stays pressed. Leave it out for one that only does something. */
   pressed?: boolean | undefined;
   disabled?: boolean;
@@ -44,18 +50,21 @@ export function ToolButton({
   icon,
   label,
   onClick,
+  opens,
+  closes,
   pressed,
   disabled = false,
   className,
 }: ToolButtonProps) {
   return (
     <Tool
+      {...command(opens, closes)}
       title={label}
       aria-label={label}
       aria-pressed={pressed === undefined ? undefined : ariaBool(pressed)}
       disabled={disabled}
       className={className}
-      onClick={onClick}
+      onClick={() => onClick?.()}
     >
       <Icon name={icon} size="l" />
     </Tool>

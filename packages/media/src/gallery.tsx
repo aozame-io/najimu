@@ -33,7 +33,7 @@ export type GalleryProps = {
   /** The least width of a picture in the grid: as many columns as fit. */
   column?: 's' | 'm' | 'l';
   /** Width by height of each picture in the grid. They are cut to it. */
-  ratio?: number;
+  ratio?: number | string;
   /** For its place on the page, such as the width. */
   className?: string | undefined;
 };

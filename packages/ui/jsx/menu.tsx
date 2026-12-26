@@ -1,7 +1,8 @@
 /** @jsxRuntime automatic */
 /** @jsxImportSource #jsx */
+import { safeProps, type SafeProps } from '#core/internal';
 import { CheckIcon } from '#icons';
-import { useEffect, useRef, type ComponentProps, type ReactNode } from '#jsx';
+import { useEffect, useRef, type ReactNode } from '#jsx';
 
 import { checkedOf, cx } from '../src/dom';
 import { holdMenu } from '../src/keys';
@@ -14,16 +15,18 @@ import s from '../src/menu.module.css';
 import m from '../src/motion.module.css';
 
 /** What a menu opens from: the button and the `MenuBody`, which is placed below it. */
-export function MenuAnchor({ className, ...props }: ComponentProps<'div'>) {
-  return <div {...props} className={cx(s['menu'], className)} />;
+export function MenuAnchor({ className, ...props }: SafeProps<'div'>) {
+  return <div {...safeProps(props)} className={cx(s['menu'], className)} />;
 }
 
 /**
  * The box of a popup menu. Whoever opens it places it and sets `hidden`. A box of checkboxes and
  * fields, as in `ToolMenu`, is a labelled `group`: a `menu` may only hold menu items.
  */
-export function MenuBody({ className, ...props }: ComponentProps<'div'>) {
-  return <div role="menu" {...props} className={cx(s['menu-body'], m['pops'], className)} />;
+export function MenuBody({ className, ...props }: SafeProps<'div'>) {
+  return (
+    <div role="menu" {...safeProps(props)} className={cx(s['menu-body'], m['pops'], className)} />
+  );
 }
 
 export type MenuItemProps = {

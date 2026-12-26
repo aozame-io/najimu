@@ -22,6 +22,27 @@
   background: var(--najimu-accent-mark);
 }
 
+/* Nobody knows how much is done: a part of the line goes along */
+.progress:indeterminate {
+  background: linear-gradient(var(--najimu-accent-mark) 0 0) no-repeat var(--najimu-track);
+  background-size: 40% 100%;
+  animation: goes-on calc(2 * var(--najimu-motion-loop)) ease-in-out infinite alternate;
+}
+
+.progress:indeterminate::-moz-progress-bar {
+  background: none;
+}
+
+@keyframes goes-on {
+  from {
+    background-position: 0% 0;
+  }
+
+  to {
+    background-position: 100% 0;
+  }
+}
+
 /* The label and the value in words over the bar */
 .with-text {
   display: grid;

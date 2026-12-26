@@ -379,9 +379,7 @@ export default function App() {
 - 中身は文書の中でページのあとにあります。置き場所には、キーボードのフォーカスが来たときだけ見えるボタンがあり、押すとフォーカスが
   中身へ移ります
 
-ブラウザーが箱を別の箱の上に重ねたままにできる場合（CSS anchor positioning。Chrome 125、Firefox 147、Safari 26）、中身は
-スクリプトなしで置き場所に付いていきます。ページの中のスクロールする部分でも同じです。古いブラウザーではスクリプトが動かすので、
-速くスクロールすると少し遅れることがあります。
+中身を置き場所の上に保つのはブラウザーです（CSS anchor positioning。Chrome 125、Firefox 147、Safari 26）。ページの中のスクロールする部分でも同じです。
 
 <!-- props: MiniWindowHost -->
 
@@ -393,4 +391,4 @@ export default function App() {
 - 使う人が切り抜いたり回したりする画像、プロフィール画像: [切り抜きとプロフィール画像](./cropping.md)
 - 形を保ちたい動画、地図、フレーム: [`AspectRatio`](./layout.md#a-box-that-keeps-its-shape)
 
-<!-- translated from: c1ca4528bf6c -->
+<!-- translated from: a40649c926d9 -->

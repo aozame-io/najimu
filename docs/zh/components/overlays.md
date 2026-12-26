@@ -130,7 +130,8 @@ export default function Rename() {
 
 - 带有 `method="dialog"` 的表单在发送时会关闭对话框
 - `id` 在整个页面中必须唯一，两个对话框不能共用
-- 要从代码中打开，例如在点击菜单项之后，请取得元素并调用浏览器自己的方法。请看下一个示例
+- 要从代码中打开，例如用快捷键或在服务器回应之后，请用自己的状态保存 `open`，并传入 `onClose`。这时不需要 `id`：
+  `<Dialog title="Rename the file" open={open} onClose={() => setOpen(false)}>`。无论怎样关闭，包括 Escape，都会调用 `onClose`
 - 继续操作的按钮放在 `DialogActions` 的最后
 
 <!-- props: Dialog -->
@@ -180,7 +181,9 @@ export default function DeleteFile() {
 </ConfirmDialog>
 ```
 
-需要等待服务器的回应时，请传入 `busy`。不在等待时也要传入 `false`，这样按下按钮后对话框不会关闭。`busy` 为 `true` 期间，里面的内容都不能按，Escape 也不起作用。
+用户放弃时会调用 `onCancel`：按按钮、按 Escape 或用手机的返回都一样。要从代码中打开，请像[对话框](#a-dialog)那样自己保存 `open`。
+
+需要等待服务器的回应时，请传入 `busy`。请在 `onConfirm` 中、开始等待之前把它设为 `true`：没有正在进行的事时，对话框会在按下按钮时关闭。`busy` 为 `true` 期间，里面的内容都不能按，Escape 也不起作用。
 结束后对话框会自行关闭；如果有 `error`，则保持打开并显示这句话。请在同一次更新中把 `busy` 设为 `false` 并传入 `error`。
 
 ```tsx file=src/DeleteReport.tsx live=260
@@ -319,9 +322,8 @@ import { MoonIcon, PlusIcon, SearchIcon } from '@najimu/icons/react';
 import { Button, CommandPalette, Kbd, type Command } from '@najimu/ui/react';
 import { useEffect, useState } from 'react';
 
-const ID = 'commands';
-
 export default function Commands() {
+  const [open, setOpen] = useState(false);
   const [last, setLast] = useState('nothing yet');
   const run = (title: string) => () => setLast(title);
   const commands: Command[] = [
@@ -331,23 +333,28 @@ export default function Commands() {
   ];
 
   useEffect(() => {
-    const open = (event: KeyboardEvent) => {
+    const onKeyDown = (event: KeyboardEvent) => {
       if (event.key !== 'k' || !(event.metaKey || event.ctrlKey)) return;
       event.preventDefault();
-      const dialog = document.querySelector(`#${ID}`);
-      if (dialog instanceof HTMLDialogElement && !dialog.open) dialog.showModal();
+      setOpen(true);
     };
-    addEventListener('keydown', open);
-    return () => removeEventListener('keydown', open);
+    addEventListener('keydown', onKeyDown);
+    return () => removeEventListener('keydown', onKeyDown);
   }, []);
 
   return (
     <>
-      <Button opens={ID}>
+      <Button onClick={() => setOpen(true)}>
         Commands <Kbd>Ctrl K</Kbd>
       </Button>
       <p>Last: {last}</p>
-      <CommandPalette id={ID} title="Commands" searchLabel="Find a command" commands={commands} />
+      <CommandPalette
+        open={open}
+        onClose={() => setOpen(false)}
+        title="Commands"
+        searchLabel="Find a command"
+        commands={commands}
+      />
     </>
   );
 }
@@ -357,4 +364,4 @@ export default function Commands() {
 
 <!-- props: CommandPalette Command -->
 
-<!-- translated from: 4ec5c6b5e066 -->
+<!-- translated from: e3321e7f6601 -->

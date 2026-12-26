@@ -18,19 +18,24 @@ import { LoadLine } from './loadParts';
 import { loadState, type LoadProps } from './loadState';
 import { optionId } from './optionId';
 import { Options } from './options';
+import { useOwn } from './useOwn';
 import { enCommon } from './wordsCommon';
 
 import s from './listBox.module.css';
 
 const useWords = /* @__PURE__ */ wordsOf(enCommon);
 
+const NONE: readonly string[] = [];
+
 export type ListBoxProps = LoadProps & {
   /** What is chosen, for screen readers. */
   label: string;
   items: readonly ListItem[];
-  /** The ids of what is chosen. */
-  selected: readonly string[];
-  onSelect: (selected: string[]) => void;
+  /** The ids of what is chosen. Left out, the list keeps them itself. */
+  value?: readonly string[];
+  /** What is chosen at first, where the app does not keep it. */
+  defaultValue?: readonly string[];
+  onChange?: ((value: string[]) => void) | undefined;
   /** Any number of them. Else choosing one lets the other go. */
   multiple?: boolean;
   /** Its name in a form that is sent. */
@@ -44,22 +49,23 @@ export type ListBoxProps = LoadProps & {
  * or Enter chooses. For a few plain ones use `Choices`, for a closed one `RichSelect`.
  */
 export function ListBox(props: ListBoxProps) {
-  const { label, items, selected, onSelect, multiple = false, name } = props;
+  const { label, items, multiple = false, name } = props;
+  const { value, change, ref } = useOwn<readonly string[], string[]>(props, NONE);
   const id = useId();
   const state = loadState(useWords(), props);
   const isEmpty = items.length === 0 && state.said === null && props.empty !== undefined;
   const [active, setActive] = useState<string | undefined>(undefined);
   const typed = useRef(createTyped());
   const choose = (item: string): void => {
-    if (!multiple) onSelect([item]);
-    else if (selected.includes(item)) onSelect(selected.filter((other) => other !== item));
-    else onSelect([...selected, item]);
+    if (!multiple) change([item]);
+    else if (value.includes(item)) change(value.filter((other) => other !== item));
+    else change([...value, item]);
   };
   const onKeyDown = (e: ListKeyEvent): void => {
     if (multiple && (e.ctrlKey || e.metaKey) && e.key === 'a') {
       takeKey(e);
       const on = items.filter((item) => item.disabled !== true).map((item) => item.id);
-      onSelect(on.every((item) => selected.includes(item)) ? [] : on);
+      change(on.every((item) => value.includes(item)) ? [] : on);
       return;
     }
     if (e.altKey || e.ctrlKey || e.metaKey) return;
@@ -74,8 +80,8 @@ export function ListBox(props: ListBoxProps) {
   };
   return (
     <>
-      <FormValue name={name} value={selected} />
-      <div className={s['list-box']}>
+      <FormValue name={name} value={value} />
+      <div ref={ref} className={s['list-box']}>
         <Options
           id={id}
           className={s['list']}
@@ -86,13 +92,13 @@ export function ListBox(props: ListBoxProps) {
           tabIndex={0}
           items={items}
           active={active}
-          selected={selected}
+          selected={value}
           onChoose={(item) => {
             setActive(item.id);
             choose(item.id);
           }}
           onFocus={() => {
-            if (active === undefined) setActive(selected[0] ?? moved(items, undefined, 'first'));
+            if (active === undefined) setActive(value[0] ?? moved(items, undefined, 'first'));
           }}
           onKeyDown={onKeyDown}
         />

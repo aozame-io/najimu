@@ -86,8 +86,8 @@ export default function Video() {
 Two things a sandbox does not do:
 
 - A page of **your own origin** that may run scripts as itself (`allow-scripts` with `allow-same-origin`) can reach your page and
-  take its sandbox off. So for your own pages `Frame` leaves `allow-same-origin` out, unless you list it. Never put HTML you did
-  not write in a frame with both. A server does not know the address of your app: there an address with a host (`https://…`)
+  take its sandbox off: it would protect nothing. So for your own pages, and for `html`, `Frame` leaves `allow-same-origin` out when
+  scripts are allowed, also when you list both. For a page of your own that you trust, say `sandbox={false}`. A server does not know the address of your app: there an address with a host (`https://…`)
   counts as another origin, also when it is your own. Write the addresses of your own pages without the host (`/help`)
 - `allow-scripts` without `allow-same-origin` gives the page an origin without a name. Many pages do not work then: the browser
   refuses their cookies and storage, and their own scripts unless the server allows any origin

@@ -17,6 +17,7 @@ import { Options } from './options';
 import { keepFocus, MANUAL, showBeside } from './popup';
 import { Tags } from './tags';
 import { useCombo } from './useCombo';
+import { useOwn } from './useOwn';
 import { enCommon } from './wordsCommon';
 
 import m from '../../src/motion.module.css';
@@ -53,13 +54,16 @@ function Field<T extends ListItem>(
     value: string;
     selected: readonly string[];
     multiple?: boolean;
+    outer: { current: HTMLSpanElement | null };
     children?: ReactNode;
   },
 ) {
   const words = useWords();
-  const { combo, value, selected, children } = props;
+  const { combo, value, selected, outer, children } = props;
   const { countText = words.found, openLabel = words.openList } = props;
   const { id, invalid = false, required = false, disabled = false, placeholder = '' } = props;
+  // The words to search for are not what is asked for: with something chosen, none is missing
+  const isMissing = required && selected.length === 0;
   const { size, accent, className, style } = props;
   const field = useRef<HTMLSpanElement>(null);
   const popup = useRef<HTMLDivElement>(null);
@@ -80,7 +84,7 @@ function Field<T extends ListItem>(
   const state = loadState(words, props);
   const status = state.said ?? countText(count);
   return (
-    <span {...lookOf(s['choose'], { size, accent, className, style })}>
+    <span ref={outer} {...lookOf(s['choose'], { size, accent, className, style })}>
       {children}
       <span ref={field} className={s['input-row']}>
         <TextField
@@ -90,7 +94,8 @@ function Field<T extends ListItem>(
           aria-label={ownLabel}
           aria-describedby={props['aria-describedby']}
           invalid={invalid}
-          required={required}
+          required={isMissing}
+          aria-required={required ? 'true' : undefined}
           disabled={disabled}
           placeholder={placeholder}
           value={value}
@@ -146,28 +151,33 @@ function Field<T extends ListItem>(
 }
 
 export type ComboBoxProps<T extends ListItem = ListItem> = FieldProps<T> & {
-  value: T | undefined;
+  /** The item that is chosen. Left out, the control keeps it itself. */
+  value?: T | undefined;
+  /** What is chosen at first, where the app does not keep it. */
+  defaultValue?: T | undefined;
   /** `undefined` when the field is emptied. */
-  onChange: (value: T | undefined) => void;
+  onChange?: ((value: T | undefined) => void) | undefined;
 };
 
 /**
  * Finds one item in a long list by typing. Words that are not in the list are not kept: when the
  * focus leaves, the field shows what was chosen.
  */
-export function ComboBox<T extends ListItem>({ value, onChange, ...props }: ComboBoxProps<T>) {
+export function ComboBox<T extends ListItem>(props: ComboBoxProps<T>) {
+  const { value, change, ref } = useOwn<T | undefined, T | undefined>(props, undefined);
   const combo = useCombo<T>({
     items: props.items,
     onSearch: props.onSearch,
     onNone: retryOf(props),
-    onChoose: onChange,
+    onChoose: change,
     onEmptied: () => {
-      if (value !== undefined) onChange(undefined);
+      if (value !== undefined) change(undefined);
     },
   });
   return (
     <Field
       {...props}
+      outer={ref}
       combo={combo}
       value={combo.text ?? value?.title ?? ''}
       selected={value === undefined ? [] : [value.id]}
@@ -179,14 +189,18 @@ export type MultiSelectProps<T extends ListItem = ListItem> = FieldProps<T> & {
   /** The name of the list of what is chosen: `Chosen`. */
   chosenLabel?: string;
   removeLabel?: (title: string) => string;
-  value: readonly T[];
-  onChange: (value: T[]) => void;
+  /** The items that are chosen. Left out, the control keeps them itself. */
+  value?: readonly T[];
+  /** What is chosen at first, where the app does not keep it. */
+  defaultValue?: readonly T[];
+  onChange?: ((value: T[]) => void) | undefined;
 };
 
 /** Finds several items in a long list. What is chosen shows above the field, to be taken away. */
 export function MultiSelect<T extends ListItem>(props: MultiSelectProps<T>) {
   const words = useWords();
-  const { chosenLabel = words.chosen, removeLabel, value, onChange, ...field } = props;
+  const { value, change, ref } = useOwn<readonly T[], T[]>(props, []);
+  const { chosenLabel = words.chosen, removeLabel, ...field } = props;
   const without = (id: string): T[] => value.filter((item) => item.id !== id);
   const combo = useCombo<T>({
     items: field.items,
@@ -195,21 +209,22 @@ export function MultiSelect<T extends ListItem>(props: MultiSelectProps<T>) {
     keepOpen: true,
     onChoose: (item) => {
       const others = without(item.id);
-      onChange(others.length < value.length ? others : [...value, item]);
+      change(others.length < value.length ? others : [...value, item]);
     },
-    onBack: () => onChange(value.slice(0, -1)),
+    onBack: () => change(value.slice(0, -1)),
   });
   const chosenRef = useRef<HTMLSpanElement>(null);
   const remove = (id: string): void => {
     // The list goes away with its last one: on to the field
     if (value.length === 1 && chosenRef.current?.contains(document.activeElement) === true)
       chosenRef.current.nextElementSibling?.querySelector('input')?.focus();
-    onChange(without(id));
+    change(without(id));
   };
   return (
     <Field
       {...field}
       multiple
+      outer={ref}
       combo={combo}
       value={combo.text ?? ''}
       selected={value.map(({ id }) => id)}

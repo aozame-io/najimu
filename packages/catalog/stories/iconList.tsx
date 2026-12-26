@@ -71,10 +71,10 @@ export function IconList() {
         <SegmentedControl
           label="Framework"
           items={FRAMEWORKS}
-          selected={framework}
-          onSelect={setFramework}
+          value={framework}
+          onChange={setFramework}
         />
-        <SegmentedControl label="Style" items={STYLES} selected={style} onSelect={setStyle} />
+        <SegmentedControl label="Style" items={STYLES} value={style} onChange={setStyle} />
         <span role="status">{`${String(count)} icons`}</span>
       </div>
       {count === 0 ? <Empty>No icon has these words.</Empty> : null}

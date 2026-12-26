@@ -18,6 +18,7 @@ import { loadState, type LoadProps } from './loadState';
 import { AUTO } from './popup';
 import { useTreeLines } from './treeLines';
 import { findInTree } from './treePath';
+import { useOwn } from './useOwn';
 import { usePopover } from './usePopover';
 import { enCommon } from './wordsCommon';
 
@@ -40,15 +41,17 @@ export type TreeSelectProps = LookProps &
     disabled?: boolean;
     /** The tree to choose from. An item with `children` holds others. */
     items: readonly TreeItem[];
-    /** The id of what is chosen. */
-    value: string | undefined;
-    onChange: (value: string) => void;
+    /** The id of what is chosen. Left out, the control keeps it itself. */
+    value?: string | undefined;
+    /** What is chosen at first, where the app does not keep it. */
+    defaultValue?: string | undefined;
+    onChange?: ((value: string) => void) | undefined;
     /** Gets what is open then, and the item that was opened or closed: to fetch what is in it. */
     onExpand?: ((expanded: string[], id: string) => void) | undefined;
     /** Shows `Try again` beside the `error` of an item, and gets its id when it is pressed. */
     onRetryItem?: ((id: string) => void) | undefined;
-    /** Shown while nothing is chosen: `Choose a folder`. */
-    placeholder: string;
+    /** Shown while nothing is chosen, in place of `Choose`: `Choose a folder`. */
+    placeholder?: string;
     /** Only an item that holds no others can be chosen. One that does opens and closes. */
     leavesOnly?: boolean;
     /** Its name in a form that is sent. */
@@ -60,12 +63,12 @@ export type TreeSelectProps = LookProps &
  * opens below the field, with the way to what is chosen open. For a flat list use `RichSelect`.
  */
 export function TreeSelect(props: TreeSelectProps) {
+  const words = useWords();
+  const { value, change, ref } = useOwn<string | undefined, string>(props, undefined);
   const {
     id,
     items,
-    value,
-    onChange,
-    placeholder,
+    placeholder = words.choose,
     onExpand,
     leavesOnly = false,
     name,
@@ -78,7 +81,7 @@ export function TreeSelect(props: TreeSelectProps) {
     style,
   } = props;
   const popupId = useId();
-  const state = loadState(useWords(), props);
+  const state = loadState(words, props);
   const { ref: popupRef, isOpen, wasOpen } = usePopover('start');
   const lines = useTreeLines(props.onRetryItem);
   const chosen = findInTree(items, value);
@@ -113,12 +116,12 @@ export function TreeSelect(props: TreeSelectProps) {
     }
     // The browser gives the focus back to the field
     popupRef.current?.hidePopover();
-    if (next !== value) onChange(next);
+    if (next !== value) change(next);
   };
   // The browser opens it, and tells screen readers that the button does
   const opener: Record<string, string> = { command: 'toggle-popover', commandfor: popupId };
   return (
-    <span {...lookOf(s['choose'], { size, accent, className, style })}>
+    <span ref={ref} {...lookOf(s['choose'], { size, accent, className, style })}>
       <button
         {...opener}
         className={cx(f['input'], s['button'], invalid && f['is-invalid'])}
@@ -157,7 +160,7 @@ export function TreeSelect(props: TreeSelectProps) {
           {isOpen ? <FolderNotes items={items} expanded={expanded} /> : null}
         </VisuallyHidden>
       </div>
-      <FormValue name={name} value={value ?? ''} disabled={disabled} />
+      <FormValue name={name} value={value ?? ''} disabled={disabled} required={required} />
     </span>
   );
 }

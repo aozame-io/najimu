@@ -1,12 +1,13 @@
 /** @jsxRuntime automatic */
 /** @jsxImportSource #jsx */
-import type { ComponentProps, ReactNode } from '#jsx';
+import { safeProps, type SafeProps } from '#core/internal';
+import type { ReactNode } from '#jsx';
 
 import { cx } from '../../src/dom';
 
 import s from './grid.module.css';
 
-export type GridProps = ComponentProps<'div'> & {
+export type GridProps = SafeProps<'div'> & {
   /** The least width of a column. As many as fit stand next to each other. */
   column?: 's' | 'm' | 'l';
 };
@@ -14,7 +15,10 @@ export type GridProps = ComponentProps<'div'> & {
 /** Things of the same kind in columns of the same width, such as `Card`s. */
 export function Grid({ column = 'm', className, ...props }: GridProps) {
   return (
-    <div {...props} className={cx(s['grid'], column !== 'm' && s[`is-${column}`], className)} />
+    <div
+      {...safeProps(props)}
+      className={cx(s['grid'], column !== 'm' && s[`is-${column}`], className)}
+    />
   );
 }
 

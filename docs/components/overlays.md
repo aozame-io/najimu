@@ -131,7 +131,8 @@ export default function Rename() {
 
 - A form with `method="dialog"` closes the dialog when it is sent
 - `id`s are for the whole page, so two dialogs cannot share one
-- To open it from code, such as after a menu item, take the element and call the browser's own method. See the next example
+- To open it from code, such as from a shortcut or after an answer of the server, keep `open` in your state, with `onClose`. It needs no `id` then:
+  `<Dialog title="Rename the file" open={open} onClose={() => setOpen(false)}>`. `onClose` is called however it was closed, by Escape too
 - The button that goes on is the last one in `DialogActions`
 
 <!-- props: Dialog -->
@@ -181,9 +182,12 @@ With `action` the dialog sends a form instead, also before your JavaScript has l
 </ConfirmDialog>
 ```
 
-With `busy` the dialog waits for the answer of the server. Give it always, `false` too: the dialog then does not close at the press. While `busy` is
-`true` nothing in it can be pressed, and Escape does nothing. When it is over the dialog closes by itself, or stays open with the `error`. Set `busy` to
-`false` and the `error` in the same step.
+`onCancel` is called when the user says no: with the button, with Escape, or with the back of a phone. To open the dialog from code, keep `open`, as in
+[a dialog](#a-dialog).
+
+With `busy` the dialog waits for the answer of the server. Set it to `true` in `onConfirm`, before you wait for anything: with nothing under way the
+dialog closes at the press. While `busy` is `true` nothing in it can be pressed, and Escape does nothing. When it is over the dialog closes by itself,
+or stays open with the `error`. Set `busy` to `false` and the `error` in the same step.
 
 ```tsx file=src/DeleteReport.tsx live=260
 import { Button, ConfirmDialog } from '@najimu/ui/react';
@@ -322,9 +326,8 @@ import { MoonIcon, PlusIcon, SearchIcon } from '@najimu/icons/react';
 import { Button, CommandPalette, Kbd, type Command } from '@najimu/ui/react';
 import { useEffect, useState } from 'react';
 
-const ID = 'commands';
-
 export default function Commands() {
+  const [open, setOpen] = useState(false);
   const [last, setLast] = useState('nothing yet');
   const run = (title: string) => () => setLast(title);
   const commands: Command[] = [
@@ -334,23 +337,28 @@ export default function Commands() {
   ];
 
   useEffect(() => {
-    const open = (event: KeyboardEvent) => {
+    const onKeyDown = (event: KeyboardEvent) => {
       if (event.key !== 'k' || !(event.metaKey || event.ctrlKey)) return;
       event.preventDefault();
-      const dialog = document.querySelector(`#${ID}`);
-      if (dialog instanceof HTMLDialogElement && !dialog.open) dialog.showModal();
+      setOpen(true);
     };
-    addEventListener('keydown', open);
-    return () => removeEventListener('keydown', open);
+    addEventListener('keydown', onKeyDown);
+    return () => removeEventListener('keydown', onKeyDown);
   }, []);
 
   return (
     <>
-      <Button opens={ID}>
+      <Button onClick={() => setOpen(true)}>
         Commands <Kbd>Ctrl K</Kbd>
       </Button>
       <p>Last: {last}</p>
-      <CommandPalette id={ID} title="Commands" searchLabel="Find a command" commands={commands} />
+      <CommandPalette
+        open={open}
+        onClose={() => setOpen(false)}
+        title="Commands"
+        searchLabel="Find a command"
+        commands={commands}
+      />
     </>
   );
 }

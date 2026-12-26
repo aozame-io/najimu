@@ -1,6 +1,6 @@
 /** @jsxRuntime automatic */
 /** @jsxImportSource #jsx */
-import { wordsOf } from '#core/internal';
+import { safeHref, wordsOf } from '#core/internal';
 import { PauseIcon, PlayIcon } from '#icons';
 import type { ReactNode } from '#jsx';
 import type { LookProps } from '#ui';
@@ -59,7 +59,7 @@ export function AlbumCard({
         </button>
       )
     ) : (
-      <a className={s['title']} href={href}>
+      <a className={s['title']} {...safeHref(href)}>
         {title}
       </a>
     );

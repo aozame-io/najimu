@@ -9,6 +9,7 @@ import { useLocale } from './context';
 import { FormValue } from './formValue';
 import type { FieldEvent } from './input';
 import { monthWords, partsOfMonth, timesBetween, timeWords, yearsBetween } from './timeSteps';
+import { useOwn } from './useOwn';
 
 import s from './timeSelect.module.css';
 
@@ -17,12 +18,14 @@ const valueOf = (e: FieldEvent): string =>
 
 export type TimeSelectProps = Omit<
   SelectProps,
-  'children' | 'value' | 'defaultValue' | 'min' | 'max' | 'multiple' | 'role'
+  'children' | 'value' | 'defaultValue' | 'onChange' | 'min' | 'max' | 'multiple' | 'role' | 'ref'
 > & {
   /** The chosen time, as `09:30` in every language. Left out, the list keeps it itself. */
-  value?: string;
+  value?: string | undefined;
   /** The time that is chosen at first, where the app does not keep it. */
-  defaultValue?: string;
+  defaultValue?: string | undefined;
+  /** Gets the time as in `value`, and `undefined` for the `placeholder`. */
+  onChange?: ((value: string | undefined) => void) | undefined;
   /** The first and the last time of the list: `09:00`, `18:00`. */
   min?: string;
   max?: string;
@@ -38,31 +41,23 @@ export type TimeSelectProps = Omit<
  * A time of the day out of a list of the browser: an opening hour, a slot to book. For any time to
  * the minute, use `TimeField`. Give it an `id` with a `<label>`, or an `aria-label`.
  */
-export function TimeSelect({
-  value,
-  defaultValue,
-  min = '00:00',
-  max = '23:59',
-  step = 30,
-  placeholder,
-  locale: given,
-  ...props
-}: TimeSelectProps) {
+export function TimeSelect(all: TimeSelectProps) {
+  const { min = '00:00', max = '23:59', step = 30, placeholder, locale: given, ...rest } = all;
+  const { value: _value, defaultValue: _default, onChange: _onChange, ...props } = rest;
   const locale = useLocale(given);
   const words = useMemo(() => timeWords(locale), [locale]);
   const times = useMemo(() => timesBetween(min, max, step), [min, max, step]);
-  // Where the app does not keep it, it is kept here: Preact knows no `defaultValue` of a list
-  const [own, setOwn] = useState(defaultValue ?? '');
-  const now = value ?? own;
-  const { onChange } = props;
+  // Kept here and not by the browser: Preact knows no `defaultValue` of a list
+  const { value, change, ref } = useOwn<string | undefined, string | undefined, HTMLSelectElement>(
+    all,
+    undefined,
+  );
   return (
     <Select
       {...props}
-      value={now}
-      onChange={(e: FieldEvent & Parameters<NonNullable<typeof onChange>>[0]) => {
-        setOwn(valueOf(e));
-        onChange?.(e);
-      }}
+      ref={ref}
+      value={value ?? ''}
+      onChange={(e: FieldEvent) => change(valueOf(e) || undefined)}
     >
       {placeholder === undefined ? null : <option value="">{placeholder}</option>}
       {times.map((time) => (
@@ -84,9 +79,14 @@ export type MonthSelectProps = LookProps & {
   disabled?: boolean;
   /** Its name in a form that is sent, with the value as in `value`. */
   name?: string;
-  /** The chosen month, as `2026-03` in every language. Undefined while one of the two is not chosen. */
-  value: string | undefined;
-  onChange: (value: string | undefined) => void;
+  /**
+   * The chosen month, as `2026-03` in every language. Undefined while one of the two is not chosen.
+   * Left out, the control keeps it itself.
+   */
+  value?: string | undefined;
+  /** The month that is chosen at first, where the app does not keep it. */
+  defaultValue?: string | undefined;
+  onChange?: ((value: string | undefined) => void) | undefined;
   /** The first and the last month to choose: `2020-01`, `2030-12`. Their years are the list of years. */
   min: string;
   max: string;
@@ -98,32 +98,34 @@ export type MonthSelectProps = LookProps & {
  * A month of a year, from two lists of the browser: the month a card ends, a month to report on. For
  * a day, use `DatePicker`.
  */
-export function MonthSelect({
-  id,
-  invalid = false,
-  required = false,
-  disabled = false,
-  name,
-  value,
-  onChange,
-  min,
-  max,
-  locale: own,
-  size,
-  accent,
-  className,
-  style,
-  ...props
-}: MonthSelectProps) {
+export function MonthSelect(all: MonthSelectProps) {
+  const { value, change, ref, resets } = useOwn<string | undefined>(all, undefined);
+  const {
+    id,
+    invalid = false,
+    required = false,
+    disabled = false,
+    name,
+    min,
+    max,
+    locale: own,
+    size,
+    accent,
+    className,
+    style,
+    ...props
+  } = all;
   const locale = useLocale(own);
   const words = useMemo(() => monthWords(locale), [locale]);
   // What is chosen while the other of the two is not
-  const [half, setHalf] = useState(() => partsOfMonth(value));
-  const now = value === undefined ? half : partsOfMonth(value);
+  const [half, setHalf] = useState(() => ({ ...partsOfMonth(value), resets }));
+  const isHalf = value === undefined && half.resets === resets;
+  const now = isHalf ? { year: half.year, month: half.month } : partsOfMonth(value);
   const choose = (part: 'year' | 'month', next: string): void => {
-    const all = { ...now, [part]: next };
-    setHalf(all);
-    onChange(all.year === '' || all.month === '' ? undefined : `${all.year}-${all.month}`);
+    const year = part === 'year' ? next : now.year;
+    const month = part === 'month' ? next : now.month;
+    setHalf({ year, month, resets });
+    change(year === '' || month === '' ? undefined : `${year}-${month}`);
   };
   const label = props['aria-label'];
   const order = words.isYearFirst ? (['year', 'month'] as const) : (['month', 'year'] as const);
@@ -171,7 +173,7 @@ export function MonthSelect({
     ),
   };
   return (
-    <span {...lookOf(s['month-select'], { className, style })}>
+    <span ref={ref} {...lookOf(s['month-select'], { className, style })}>
       {order.map((part) => {
         const list = lists[part];
         // Named by itself and by the label of the field: "Month, Card ends"

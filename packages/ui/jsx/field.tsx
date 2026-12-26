@@ -1,5 +1,6 @@
 /** @jsxRuntime automatic */
 /** @jsxImportSource #jsx */
+import { safeProps, type SafeProps } from '#core/internal';
 import {
   fieldProps,
   NativeSelect,
@@ -7,7 +8,6 @@ import {
   useEffect,
   useId,
   useRef,
-  type ComponentProps,
   type ReactNode,
 } from '#jsx';
 
@@ -16,10 +16,28 @@ import { lookOf, type Look, type LookProps } from './look';
 
 import s from '../src/field.module.css';
 
+/** The kinds of `<input>` that take a line of text. The others have a component of their own, or are buttons. */
+type TextType =
+  | 'text'
+  | 'email'
+  | 'url'
+  | 'tel'
+  | 'password'
+  | 'search'
+  | 'number'
+  | 'date'
+  | 'time'
+  | 'datetime-local'
+  | 'month'
+  | 'week'
+  | 'file';
+
 /** `size` is that of the design system, not the width in letters that HTML has under this name. */
 type Own<Props> = Props extends unknown ? Omit<Props, 'size'> & Look : never;
 
-export type TextFieldProps = Own<ComponentProps<'input'>> & {
+export type TextFieldProps = Own<SafeProps<'input'>> & {
+  /** For the keyboard of a phone, and for what the browser checks and fills in. */
+  type?: TextType;
   /** Marks a value that cannot be used, for the eye and for screen readers. */
   invalid?: boolean;
   /** In the field, before the text: an icon, or a few characters such as `$` or `https://`. */
@@ -53,7 +71,7 @@ export function TextField({
       type="text"
       aria-invalid={invalid ? 'true' : undefined}
       disabled={disabled}
-      {...fieldProps(props)}
+      {...safeProps(fieldProps(props))}
       {...(isBare
         ? lookOf(cx(s['input'], invalid && s['is-invalid']), { size, accent, className, style })
         : { className: s['within'] })}
@@ -83,7 +101,7 @@ export function TextField({
   );
 }
 
-export type TextAreaProps = ComponentProps<'textarea'> &
+export type TextAreaProps = SafeProps<'textarea'> &
   Look & {
     /** Marks a value that cannot be used, for the eye and for screen readers. */
     invalid?: boolean;
@@ -105,7 +123,7 @@ export function TextArea({
     <textarea
       rows={3}
       aria-invalid={invalid ? 'true' : undefined}
-      {...textAreaProps(props)}
+      {...safeProps(textAreaProps(props))}
       {...lookOf(cx(s['input'], code && s['is-code'], invalid && s['is-invalid']), {
         size,
         accent,
@@ -116,7 +134,7 @@ export function TextArea({
   );
 }
 
-export type SelectProps = Own<ComponentProps<'select'>> & {
+export type SelectProps = Own<SafeProps<'select'>> & {
   /** Marks a value that cannot be used, for the eye and for screen readers. */
   invalid?: boolean;
 };
@@ -126,17 +144,20 @@ export function Select({ invalid = false, size, accent, className, style, ...pro
   return (
     <NativeSelect
       aria-invalid={invalid ? 'true' : undefined}
-      {...props}
+      {...safeProps(props)}
       {...lookOf(cx(s['input'], invalid && s['is-invalid']), { size, accent, className, style })}
     />
   );
 }
 
 export type SwitchProps = Omit<
-  ComponentProps<'input'>,
-  'type' | 'role' | 'className' | 'size' | 'style'
+  SafeProps<'input'>,
+  'type' | 'role' | 'checked' | 'onChange' | 'className' | 'size' | 'style'
 > &
   LookProps & {
+    /** Left out, the browser keeps it: read it from the form, and start it with `defaultChecked`. */
+    checked?: boolean | undefined;
+    onChange?: ((checked: boolean) => void) | undefined;
     /** The label. Left out only where something else names it, as the title of a `SettingRow`. */
     children?: ReactNode;
     /**
@@ -149,6 +170,8 @@ export type SwitchProps = Omit<
 /** On or off, at once. In a form that is sent later, use a checkbox. */
 export function Switch({
   children,
+  checked,
+  onChange,
   id,
   size,
   accent,
@@ -180,12 +203,14 @@ export function Switch({
       htmlFor={inputId}
     >
       <input
-        {...fieldProps(props)}
+        {...safeProps(fieldProps(props))}
+        {...(checked === undefined ? {} : { checked })}
         {...(busy ? { 'aria-busy': 'true', 'aria-disabled': 'true' } : {})}
         id={inputId}
         type="checkbox"
         // oxlint-disable-next-line jsx-a11y/role-has-required-aria-props -- チェックボックスは `checked` がそのまま aria-checked になる
         role="switch"
+        onChange={(e: { target: EventTarget | null }) => onChange?.(checkedOf(e))}
       />
       <span className={s['switch-track']} />
       {children}
@@ -194,7 +219,7 @@ export function Switch({
 }
 
 export type ChoiceProps = Omit<
-  ComponentProps<'input'>,
+  SafeProps<'input'>,
   'type' | 'role' | 'checked' | 'onChange' | 'className' | 'size' | 'style'
 > &
   LookProps & {
@@ -223,7 +248,7 @@ export function Choice({
   return (
     <label {...lookOf(s['option'], { size, accent, className, style })} lang={lang} title={title}>
       <input
-        {...fieldProps(props)}
+        {...safeProps(fieldProps(props))}
         {...(checked === undefined ? {} : { checked })}
         type={type}
         onChange={(e: { target: EventTarget | null }) => onChange?.(checkedOf(e))}

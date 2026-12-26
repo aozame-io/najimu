@@ -34,8 +34,12 @@ export type Command = ListItem & {
 };
 
 export type CommandPaletteProps = LoadProps & {
-  /** What the `opens` of a `Button` names. For a shortcut of the app, call `showModal()` on it. */
-  id: string;
+  /** What the `opens` of a `Button` names. An app that keeps `open` needs none. */
+  id?: string;
+  /** Whether it is open, where the app keeps that: for a shortcut, such as Ctrl K. As in `Dialog`. */
+  open?: boolean | undefined;
+  /** It was closed: by Escape, by running a command, or by the app. */
+  onClose?: (() => void) | undefined;
   /** `Commands` */
   title: string;
   /** The name of the field, also shown in it: `Find a command`. */
@@ -49,7 +53,9 @@ const shortcut = ({ keys }: Command) => (keys === undefined ? null : <Kbd>{keys}
 
 /** Everything the app can do, by name: type some letters, press Enter. */
 export function CommandPalette({
-  id,
+  id: given,
+  open,
+  onClose,
   title,
   searchLabel,
   commands,
@@ -59,6 +65,8 @@ export function CommandPalette({
   const words = useWords();
   const countOf = countText ?? words.found;
   const state = loadState(words, load);
+  const ownId = useId();
+  const id = given ?? ownId;
   const listId = useId();
   const [text, setText] = useState('');
   const [active, setActive] = useState<string | undefined>(undefined);
@@ -85,12 +93,14 @@ export function CommandPalette({
   return (
     <Dialog
       id={id}
+      open={open}
       title={title}
       wide
       className={s['palette']}
       onClose={() => {
         setText('');
         setActive(undefined);
+        onClose?.();
       }}
     >
       <TextField

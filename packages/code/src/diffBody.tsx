@@ -171,8 +171,8 @@ export function DiffBody(props: DiffBodyProps) {
             <SegmentedControl
               size="s"
               label={words.view}
-              selected={view}
-              onSelect={setView}
+              value={view}
+              onChange={setView}
               items={[
                 { id: 'unified', title: words.unified },
                 { id: 'split', title: words.split },

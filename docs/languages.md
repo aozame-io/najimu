@@ -19,7 +19,7 @@ const LANGUAGES = [
 function LanguageSwitch() {
   const { locale = 'en-GB', setLocale } = useUi();
   return (
-    <SegmentedControl label="Language" items={LANGUAGES} selected={locale} onSelect={setLocale} />
+    <SegmentedControl label="Language" items={LANGUAGES} value={locale} onChange={setLocale} />
   );
 }
 

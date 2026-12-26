@@ -1,6 +1,7 @@
 /** @jsxRuntime automatic */
 /** @jsxImportSource #jsx */
-import { useLayoutEffect, useRef, type ComponentProps, type ReactNode } from '#jsx';
+import { safeProps, type SafeProps } from '#core/internal';
+import { useLayoutEffect, useRef, type ReactNode } from '#jsx';
 
 import { cx } from '../src/dom';
 import { onTabKey } from '../src/keys';
@@ -10,14 +11,20 @@ import { slideMark } from './motion';
 
 import s from '../src/tabs.module.css';
 
-export type TabListProps = ComponentProps<'div'> & Pick<Look, 'accent'>;
+export type TabListProps = SafeProps<'div'> & Pick<Look, 'accent'>;
 
 /** The row that holds `Tab`s, for what `Tabs` has no prop for. Name it with `aria-label`. */
 export function TabList({ accent, className, style, ...props }: TabListProps) {
-  return <div role="tablist" {...props} {...lookOf(s['tabs'], { accent, className, style })} />;
+  return (
+    <div
+      role="tablist"
+      {...safeProps(props)}
+      {...lookOf(s['tabs'], { accent, className, style })}
+    />
+  );
 }
 
-export type TabProps = ComponentProps<'button'> & { selected: boolean };
+export type TabProps = SafeProps<'button'> & { selected: boolean };
 
 /** One tab. The Tab key goes to the selected one; the arrows, Home and End go to the others. */
 export function Tab({ selected, className, ...props }: TabProps) {
@@ -34,7 +41,7 @@ export function Tab({ selected, className, ...props }: TabProps) {
       aria-selected={ariaBool(selected)}
       tabIndex={selected ? 0 : -1}
       onKeyDown={onTabKey}
-      {...props}
+      {...safeProps(props)}
       className={cx(s['tab'], selected && s['is-active'], className)}
     />
   );

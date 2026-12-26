@@ -6,12 +6,12 @@ import { expect, fn, waitFor } from '@soroe/soroe/test';
 
 import { inEnglish } from './language';
 
-type Args = CommandPaletteProps & { onRun: () => void };
+type Args = CommandPaletteProps & { id: string; onRun: () => void };
 
 /**
  * Find anything the app can do by its name, and run it.
  *
- * - `<Button opens={id}>` opens it. For a shortcut such as ⌘K, the app calls `showModal()`
+ * - `<Button opens={id}>` opens it. For a shortcut such as ⌘K, the app keeps `open`
  * - Do not put actions only here. It is a faster way to what menus and buttons do too
  * - Put other words that people may type in `keywords`
  */

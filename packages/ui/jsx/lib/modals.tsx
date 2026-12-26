@@ -1,8 +1,8 @@
 /** @jsxRuntime automatic */
 /** @jsxImportSource #jsx */
-import { wordsOf, linkOf } from '#core/internal';
+import { safeHref, wordsOf, linkOf } from '#core/internal';
 import { CloseIcon } from '#icons';
-import { useEffect, useRef, useState, type ComponentProps, type ReactNode } from '#jsx';
+import { useEffect, useId, useRef, useState, type ComponentProps, type ReactNode } from '#jsx';
 
 import { cx } from '../../src/dom';
 import { Button, IconButton } from '../button';
@@ -30,8 +30,11 @@ export type DrawerProps = DialogProps & {
  * bottom the choices of a phone app. Following a link in it closes it, as the page may change without
  * being loaded.
  */
-export function Drawer({ side = 'end', closeLabel, className, children, ...props }: DrawerProps) {
+export function Drawer(all: DrawerProps) {
+  const { id: given, side = 'end', closeLabel, className, children, ...props } = all;
   const words = useWords();
+  const ownId = useId();
+  const id = given ?? ownId;
   const closeRef = useRef<HTMLSpanElement>(null);
   const handleRef = useRef<HTMLSpanElement>(null);
   const isSheet = side === 'bottom';
@@ -58,6 +61,7 @@ export function Drawer({ side = 'end', closeLabel, className, children, ...props
   return (
     <Dialog
       {...props}
+      id={id}
       className={cx(
         s['drawer'],
         side === 'start' && s['is-start'],
@@ -68,7 +72,7 @@ export function Drawer({ side = 'end', closeLabel, className, children, ...props
       {/* Only for a finger or the mouse: the button beside it closes the sheet for everyone */}
       {isSheet ? <span ref={handleRef} className={s['handle']} aria-hidden="true" /> : null}
       <span ref={closeRef} className={s['close']}>
-        <IconButton icon={<CloseIcon />} label={closeLabel ?? words.close} closes={props.id} />
+        <IconButton icon={<CloseIcon />} label={closeLabel ?? words.close} closes={id} />
       </span>
       {children}
     </Dialog>
@@ -76,8 +80,15 @@ export function Drawer({ side = 'end', closeLabel, className, children, ...props
 }
 
 export type ConfirmDialogProps = {
-  /** What the `opens` of a `Button` names. */
-  id: string;
+  /** What the `opens` of a `Button` names. An app that keeps `open` needs none. */
+  id?: string;
+  /**
+   * Whether it is open, where the app keeps that: before leaving a page, or from the item of a menu.
+   * As in `Dialog`, with `onClose={() => setOpen(false)}`.
+   */
+  open?: boolean | undefined;
+  /** It was closed, whatever the answer was. */
+  onClose?: (() => void) | undefined;
   /** The question, with what it is about: `Delete “Report”?`. */
   title: string;
   /** What happens, and whether it can be undone. */
@@ -86,6 +97,8 @@ export type ConfirmDialogProps = {
   confirmLabel: string;
   cancelLabel?: string;
   onConfirm?: () => void;
+  /** The user said no: with the button, with Escape, or with the back of a phone. */
+  onCancel?: (() => void) | undefined;
   /**
    * Sends a form instead: the address it is posted to, which works without client JavaScript, or in
    * React a server action.
@@ -95,87 +108,122 @@ export type ConfirmDialogProps = {
   children?: ReactNode;
   tone?: 'primary' | 'danger';
   /**
-   * What was confirmed is under way. Left out, the dialog closes when it is confirmed. Given, `false`
-   * too, it stays: while it is `true` nothing in it can be pressed, and once it is over the dialog
-   * closes by itself, or stays when there is an `error`.
+   * What was confirmed is under way: the dialog stays, and nothing in it can be pressed. Once it is
+   * over the dialog closes by itself, or stays when there is an `error`. Say it in `onConfirm`, before
+   * anything is waited for: a dialog that is confirmed with nothing under way closes at once.
    */
-  busy?: boolean | undefined;
+  busy?: boolean;
   /** Why it did not work, for the user. It shows over the buttons, and is read at once. */
   error?: ReactNode;
 };
 
 /** Keeps the dialog around `ref` open while what was confirmed is under way, and closes it after. */
-function useWaiting(busy: boolean | undefined, hasError: boolean) {
+function useWaiting(busy: boolean, hasError: boolean) {
   const ref = useRef<HTMLDivElement>(null);
+  /** How often it was confirmed. */
+  const [asked, setAsked] = useState(0);
+  const staysRef = useRef(false);
   const wasBusyRef = useRef(false);
   /** An error that the user has closed the dialog on: it is not shown when they come back. */
   const [isSeen, setIsSeen] = useState(false);
   useEffect(() => {
     const dialog = ref.current?.closest('dialog') ?? null;
     if (dialog === null) return undefined;
-    const isOver = wasBusyRef.current && busy !== true;
-    wasBusyRef.current = busy === true;
+    staysRef.current = busy || hasError;
+    const isOver = wasBusyRef.current && !busy;
+    wasBusyRef.current = busy;
     if (isOver && !hasError) dialog.close();
-    if (busy !== true) {
-      const onClose = (): void => setIsSeen(true);
-      dialog.addEventListener('close', onClose);
-      return () => dialog.removeEventListener('close', onClose);
-    }
+    if (!busy) return undefined;
     setIsSeen(false);
     // Escape asks twice: the key, and the `cancel` that phones have for going back. A browser may
     // close the dialog at the second `cancel` whatever the page says, so the key is stopped too
+    // On the document, as the focus is on the page after a press that gave it to nothing
     const stay = (e: Event): void => {
       if (e.type === 'cancel' || (e instanceof KeyboardEvent && e.key === 'Escape'))
         e.preventDefault();
     };
     dialog.addEventListener('cancel', stay);
-    dialog.addEventListener('keydown', stay);
+    document.addEventListener('keydown', stay);
     return () => {
       dialog.removeEventListener('cancel', stay);
-      dialog.removeEventListener('keydown', stay);
+      document.removeEventListener('keydown', stay);
     };
   }, [busy, hasError]);
-  return { ref, isSeen };
+  useEffect(() => {
+    if (asked === 0) return undefined;
+    // What the app said to it is drawn by now, in a draw of its own
+    const timer = setTimeout(() => {
+      if (!staysRef.current) ref.current?.closest('dialog')?.close();
+    });
+    return () => clearTimeout(timer);
+  }, [asked]);
+  return {
+    ref,
+    isSeen,
+    onClosed: () => setIsSeen(true),
+    onAsked: () => setAsked((count) => count + 1),
+  };
 }
 
 /** Asks before something that cannot be undone. The focus starts on the button that does nothing. */
 export function ConfirmDialog(props: ConfirmDialogProps) {
   const words = useWords();
   const {
-    id,
+    id: given,
+    open,
+    onClose,
     title,
     description,
     confirmLabel,
     cancelLabel = words.cancel,
     onConfirm,
+    onCancel,
     action,
     children,
     tone = 'danger',
-    busy,
+    busy = false,
     error,
   } = props;
-  const confirm = onConfirm === undefined ? {} : { onClick: onConfirm };
-  const isBusy = busy === true;
-  const hasError = isShown(error) && !isBusy;
-  const { ref, isSeen } = useWaiting(busy, hasError);
+  const ownId = useId();
+  const id = given ?? ownId;
+  const hasError = isShown(error) && !busy;
+  const { ref, isSeen, onClosed, onAsked } = useWaiting(busy, hasError);
+  const confirm = (): void => {
+    onConfirm?.();
+    onAsked();
+  };
   const actions = (
     <DialogActions>
-      <Button closes={id} disabled={isBusy}>
+      <Button closes={id} disabled={busy} onClick={() => onCancel?.()}>
         {cancelLabel}
       </Button>
       <Button
         tone={tone}
-        busy={isBusy}
-        {...(action === undefined ? {} : { type: 'submit' as const })}
-        {...(action === undefined && busy === undefined ? { closes: id } : {})}
-        {...confirm}
+        busy={busy}
+        // With nothing to tell the app the browser closes it, without client JavaScript too
+        {...(action === undefined
+          ? onConfirm === undefined
+            ? { closes: id }
+            : { onClick: confirm }
+          : { type: 'submit' as const, onClick: () => onConfirm?.() })}
       >
         {confirmLabel}
       </Button>
     </DialogActions>
   );
   return (
-    <Dialog id={id} role="alertdialog" title={title} description={description}>
+    <Dialog
+      {...{ id, open, title, description }}
+      onClose={() => {
+        onClosed();
+        onClose?.();
+      }}
+      role="alertdialog"
+      // Also of a field for files in it, which has a `cancel` of its own that goes up to here
+      onCancel={(e: { target: unknown; currentTarget: unknown }) => {
+        if (e.target === e.currentTarget && !busy) onCancel?.();
+      }}
+    >
       <div ref={ref} className={s['failed']} role="alert">
         {hasError && !isSeen ? error : null}
       </div>
@@ -183,12 +231,9 @@ export function ConfirmDialog(props: ConfirmDialogProps) {
         actions
       ) : (
         <form
-          action={action}
+          action={typeof action === 'string' ? safeHref(action).href : action}
           {...(typeof action === 'string' ? { method: 'post' } : {})}
-          onSubmit={(e: { currentTarget: unknown }) => {
-            if (busy === undefined && e.currentTarget instanceof Element)
-              e.currentTarget.closest('dialog')?.close();
-          }}
+          onSubmit={onAsked}
         >
           {children}
           {actions}

@@ -154,6 +154,7 @@ function One({ inline, view }: { inline: Inline; view: DocxView }) {
       const place = view.document.places.get(inline.to ?? '');
       if (inline.href !== undefined)
         return (
+          // oxlint-disable-next-line no-restricted-syntax -- only http, https and mailto get here
           <a href={inline.href} target="_blank" rel="noopener noreferrer">
             {children}
           </a>

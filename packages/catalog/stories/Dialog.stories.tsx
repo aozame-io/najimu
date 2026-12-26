@@ -5,6 +5,9 @@ import { expect, waitFor } from '@soroe/soroe/test';
 
 import { inEnglish } from './language';
 
+/** Opened by a button, which names it. */
+type Args = DialogProps & { id: string };
+
 /**
  * Only for when an answer is needed before going on.
  *
@@ -13,7 +16,7 @@ import { inEnglish } from './language';
  * - The title is a verb: what is about to happen. Put the buttons in `DialogActions`, the one that
  *   goes on last
  */
-const meta: Meta<DialogProps> = {
+const meta: Meta<Args> = {
   title: 'Components/Dialog',
   component: Dialog,
   subcomponents: { DialogActions },
@@ -37,7 +40,7 @@ const meta: Meta<DialogProps> = {
 };
 export default meta;
 
-export const Default: StoryObj<DialogProps> = {
+export const Default: StoryObj<Args> = {
   play: inEnglish(async ({ canvas, userEvent }) => {
     await userEvent.click(canvas.getByRole('button', { name: 'Delete…' }));
     const shown = await canvas.findByRole('dialog', { name: 'Delete the file?' });
@@ -46,4 +49,4 @@ export const Default: StoryObj<DialogProps> = {
     await waitFor(() => expect(shown).not.toBeVisible());
   }),
 };
-export const Wide: StoryObj<DialogProps> = { args: { id: 'delete-wide', wide: true } };
+export const Wide: StoryObj<Args> = { args: { id: 'delete-wide', wide: true } };

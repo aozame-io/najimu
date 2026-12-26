@@ -191,8 +191,8 @@ export function IconPicker({
                 </span>
               ),
             }))}
-            selected={iconStyle}
-            onSelect={(style) => {
+            value={iconStyle}
+            onChange={(style) => {
               change({ iconStyle: style });
             }}
           />

@@ -250,7 +250,8 @@ React や Preact をサーバーだけで描き、ブラウザー向けのバン
 - Firefox 144（2025 年 10 月）
 - Safari 26.2（2025 年 12 月）
 
-これより古いブラウザーでは、invoker commands のポリフィルをアプリより先に読み込むか、`showModal()` で自分で開いてください。
+Najimu は最新の Chrome、Edge、Firefox、Safari に向けて作っています。これより古いブラウザーでは、invoker commands のポリフィルをアプリより先に
+読み込むか、`Dialog` の `open` を自分の状態で持ってください。
 
 自動テストは Chrome だけで実行しています。
 
@@ -259,4 +260,4 @@ React や Preact をサーバーだけで描き、ブラウザー向けのバン
 `Button` を 1 つ描いてみてください。ブラウザーの素のボタンに見えるなら、スタイルが入っていません。Hono なら `UiProvider` があるか、
 ほかのフレームワークなら、パッケージが読み込む CSS をバンドラーが扱えるかを見てください。ダークテーマでページが白いままなら、`body` の指定がありません。
 
-<!-- translated from: 51e9d2b19036 -->
+<!-- translated from: a2842f66fcee -->
