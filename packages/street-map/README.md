@@ -37,7 +37,7 @@ export function Shops() {
 
 - **You choose where the map comes from.** Nothing is loaded from anywhere the app does not name. The tile
   servers of OpenStreetMap are run by volunteers and may refuse an app without notice: read
-  [the guide](https://github.com/aozame-io/najimu/blob/main/docs/ui/street-map.md) before you go live.
+  [the guide](https://github.com/aozame-io/najimu/blob/main/docs/street-map.md) before you go live.
 - **OpenStreetMap is named on the map** unless you name somebody else. Its licence asks for that.
 - **MapLibre paints the map.** [MapLibre GL JS](https://maplibre.org/) (`maplibre-gl`, BSD-3-Clause) is installed
   beside this package and loaded when the first map appears.

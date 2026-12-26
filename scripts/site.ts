@@ -3,8 +3,10 @@
  * main に入ると .github/workflows/site.yml がこれを GitHub Pages に出す。
  *
  * 切れたリンクは VitePress が、見出しの無い `#…` のリンク、目次（docs/README.md）に無いページ、
- * 訳（docs/ja・docs/zh）と原文の食い違いはこのスクリプトが落とす。
+ * 訳（docs/ja・docs/zh）と原文の食い違い、このリポジトリとサイトへの絶対 URL の切れたリンクはこのスクリプトが落とす。
+ * よそのサイトへのリンクは見ない。向こうの都合で落ちると、直す所の無い PR まで止まる。
  */
+import { exists } from 'node:fs/promises';
 import { join, resolve } from 'node:path';
 
 import { currentChannel } from '../site/channels';
@@ -13,6 +15,7 @@ import { linkJapaneseFont, writeJapaneseFont } from '../site/japaneseFont';
 import { LLMS_FILE, llmsPages, llmsText } from '../site/llms';
 import { ENGLISH } from '../site/locales';
 import { BASE, CATALOG_DIR, SITE } from '../site/meta';
+import { deadOwnLinks } from '../site/ownLinks';
 import { buildExamples } from '../site/ui/examples';
 import { EXAMPLES_DIR } from '../site/ui/markdown';
 import { headingProblems, inspectTranslations } from './docsTranslations';
@@ -76,3 +79,20 @@ await writeLlms(SITE + channel.path);
 const catalog = join(dist, CATALOG_DIR);
 await Bun.$`bunx --bun soroe build -o ${catalog}`.cwd(join(root, 'packages/catalog'));
 await linkJapaneseFont(catalog, base);
+
+// oxlint-disable-next-line typescript/no-unsafe-type-assertion -- 上の soroe build が書いた目次
+const { entries } = (await Bun.file(join(catalog, 'index.json')).json()) as { entries: object };
+const written = await Array.fromAsync(
+  new Bun.Glob('{README.md,packages/*/README.md,docs/**/*.md}').scan({ cwd: root }),
+);
+const texts = await Promise.all(
+  written.map(async (file) => [file, await Bun.file(join(root, file)).text()] as const),
+);
+stopOn(
+  await deadOwnLinks(new Map(texts), {
+    inRepo: (path) => exists(join(root, path)),
+    inSite: async (path) =>
+      (await exists(join(dist, path))) || (await exists(join(dist, `${path}.html`))),
+    entries: new Set(Object.keys(entries)),
+  }),
+);

@@ -27,7 +27,7 @@ export const DESCRIPTIONS: Readonly<Record<string, Readonly<Record<string, strin
   ja: sectionsOf(ja),
   zh: sectionsOf(zh),
 };
-const PROPS: typeof DESCRIPTIONS = { ja: PROPS_JA, zh: PROPS_ZH };
+export const PROPS: typeof DESCRIPTIONS = { ja: PROPS_JA, zh: PROPS_ZH };
 
 type Text = { kind: string; id: string; text: string };
 
