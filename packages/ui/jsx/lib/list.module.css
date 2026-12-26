@@ -14,6 +14,20 @@
   border-bottom: 1px solid var(--najimu-border);
 }
 
+/*
+ * Right in a `Card` the rows begin where its title does, and the last one needs no line: the edge of
+ * the card, or the line of its footer, comes next. The rows that stand in while it loads are in the box itself
+ */
+[data-card] > .box > .item,
+[data-card] > .box > .list > .item {
+  padding-inline: 0;
+}
+
+[data-card] > .box > .item:not(:has(+ .item)),
+[data-card] > .box > .list > .item:last-child {
+  border-bottom: 0;
+}
+
 .content {
   flex: 1;
   min-width: 0;

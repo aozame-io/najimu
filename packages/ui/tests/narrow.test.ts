@@ -56,6 +56,30 @@ describe.each(FRAMEWORKS)('%s', (framework) => {
     },
   );
 
+  test('right in a card the rows begin where its title does, and the last one has no line', async () => {
+    await pages.load(framework);
+    const rowsIn = (selector: string) =>
+      run<{ start: number; end: number; line: string }[][]>(`
+      [...document.querySelectorAll('${selector}')].map((box) => {
+        const around = box.getBoundingClientRect();
+        return [...box.querySelectorAll('li, [class*="item"]:not(li)')].map((row) => {
+          const [first, last] = [row.firstElementChild, row.lastElementChild].map((one) => one.getBoundingClientRect());
+          return { start: first.left - around.left, end: around.right - last.right, line: getComputedStyle(row).borderBottomWidth };
+        });
+      })`);
+    const inner = { start: 0, end: 0 };
+    const lined = { ...inner, line: '1px' };
+    const last = { ...inner, line: '0px' };
+    expect(await rowsIn('#narrow-card [data-card] > :last-child')).toEqual([
+      [lined, last],
+      [lined, lined, last],
+    ]);
+    // Anywhere else they keep their room and their lines
+    const [alone] = await rowsIn('#narrow-list > *');
+    expect(alone?.map(({ line }) => line)).toEqual(['1px', '1px']);
+    expect(alone?.every(({ start, end }) => start > 0 && end > 0)).toBe(true);
+  });
+
   test('a calendar is as wide as its days, or with `fill` as its place', async () => {
     await pages.load(framework);
     const widths = (id: string) =>

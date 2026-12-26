@@ -21,7 +21,7 @@ export type CardProps = Omit<ComponentProps<'div'>, 'title'> & {
 export function Card({ title, level, actions, footer, className, children, ...props }: CardProps) {
   const Title = level === undefined ? 'strong' : (`h${level}` as const);
   return (
-    <div {...props} className={cx(s['card'], className)}>
+    <div {...props} className={cx(s['card'], className)} data-card="">
       {(title !== undefined || actions !== undefined) && (
         <div className={s['head']}>
           {title !== undefined && <Title className={s['title']}>{title}</Title>}

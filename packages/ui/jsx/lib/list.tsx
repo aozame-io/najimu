@@ -32,7 +32,7 @@ export function List<T extends { id: string }>(props: ListProps<T>) {
   const isWaiting = isBusy(more);
   const hasError = isShown(more.error);
   return (
-    <div aria-busy={isWaiting ? 'true' : undefined}>
+    <div className={s['box']} aria-busy={isWaiting ? 'true' : undefined}>
       {/* Named a list: Safari takes one without bullets for plain text */}
       {/* oxlint-disable-next-line jsx-a11y/no-redundant-roles -- Safari のために要る */}
       <ul className={s['list']} role="list" aria-label={label}>

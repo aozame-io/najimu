@@ -65,6 +65,7 @@ export const NAMES_JA: Readonly<Record<string, string>> = {
   'In A Field': '欄の中で',
   'In A Text': '文の中で',
   'In A Theme': 'まとめて変える',
+  'In Card': 'カードの中',
   'In Columns': '列に並べる',
   'In Components': '部品の中で',
   'In Steps': '段階の表示',
