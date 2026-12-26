@@ -2,7 +2,7 @@
 
 使用新版本时，应用需要修改什么，以及新增了什么。没有列出的版本不需要修改。
 
-## 0.1.3 之后 {#after-013}
+## 0.1.4 之后 {#after-014}
 
 这个版本让 props 更安全，并让表单的每个控件都使用与 HTML 相同的名称。需要修改的地方大多会由 TypeScript 指出。它指不出的，标有**不报错**。
 
@@ -37,7 +37,6 @@
 - 没有 `name` 的 `SegmentedControl` 不会被发送。以前会用一个没人起过的名称发送
 - 应用不保存值的控件，在重置表单时会恢复初始值
 - `MiniWindow` 只用浏览器的 CSS 跟随它的位置，Chrome 125、Firefox 147 和 Safari 26 起支持
-- 只有一种颜色的图表和地图使用主题的 `accent`。在系列上写 `color: 1` 可恢复原来的颜色
 
 ### 新增的 {#what-is-new}
 
@@ -48,9 +47,16 @@
 - `FormField` 的 `required` 不写文字时，会用页面的语言显示“必填”
 - 没有 `value` 的 `Progress` 只表明正在进行。省略 `max` 时为 1，`ProgressCircle` 和 `Meter` 也一样
 - `SegmentedControl` 有了 `disabled`
+- `SearchField` 也会调用应用的 `onKeyDown`，以前不会
+
+## 0.1.4 {#new-in-014}
+
+不需要改写。只有一处外观不同：只有一种颜色的图表和地图会使用主题的 `accent`。在系列上写 `color: 1` 就会恢复原来的颜色。
+
+新增内容：
+
 - `UiProvider` 的 `tokens` 增加了 `headingSize`、`fontWeight`、`fontWeightBold`、`space`、`shadow`、`shadowSmall` 和 `chartColors`。请看[主题](./theming.md)
 - `BarChart` 可以用 `rowColor` 为单根柱子指定颜色，`BarList` 接受 `null` 和 `note`，`ScatterChart` 有了按下时调用的 `onOpen`。请看[图表](./charts.md)
-- `SearchField` 也会调用应用的 `onKeyDown`，以前不会
 - `EventTimeline` 把不重叠的 `periods` 放在同一列
 
-<!-- translated from: 2e03981c9aa6 -->
+<!-- translated from: 54c77153c340 -->

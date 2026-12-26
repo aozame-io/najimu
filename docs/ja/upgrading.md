@@ -2,7 +2,7 @@
 
 新しい版にするとき、アプリで直すところと、増えたものをまとめています。ここに無い版では、直すところはありません。
 
-## 0.1.3 の次 {#after-013}
+## 0.1.4 の次 {#after-014}
 
 この版では、props をより安全にし、フォームの部品の props を HTML と同じ名前にそろえました。直すところのほとんどは TypeScript が教えてくれます。
 教えられないものには **エラーなし** と書いています。
@@ -39,7 +39,6 @@
 - `name` の無い `SegmentedControl` は送られません。前は、誰も付けていない名前で送られていました
 - アプリが値を持たない部品は、フォームをリセットすると、はじめの値に戻ります
 - `MiniWindow` は、ブラウザーの CSS だけで置き場所に付いていきます。Chrome 125、Firefox 147、Safari 26 から使えます
-- 1 色のグラフと地図は、テーマの `accent` の色になります。系列に `color: 1` と書くと、前の色に戻ります
 
 ### 増えたもの {#what-is-new}
 
@@ -51,9 +50,16 @@
 - `FormField` の `required` は、言葉を書かなくても、ページの言語で「必須」と出ます
 - `value` の無い `Progress` は、進んでいることだけを見せます。`max` は省くと 1 です。`ProgressCircle` と `Meter` も同じです
 - `SegmentedControl` に `disabled` が付きました
+- `SearchField` は、アプリの `onKeyDown` も呼びます。前は呼んでいませんでした
+
+## 0.1.4 {#new-in-014}
+
+書き直すところはありません。見た目が 1 つ変わります。1 色のグラフと地図は、テーマの `accent` の色になります。系列に `color: 1` と書くと、前の色に戻ります。
+
+次のものが増えました。
+
 - `UiProvider` の `tokens` に `headingSize`、`fontWeight`、`fontWeightBold`、`space`、`shadow`、`shadowSmall`、`chartColors` が増えました。[テーマ](./theming.md)を見てください
 - `BarChart` は `rowColor` で 1 本ごとに色を変えられます。`BarList` は `null` と `note` を受け取り、`ScatterChart` には押したときの `onOpen` が付きました。[チャート](./charts.md)を見てください
-- `SearchField` は、アプリの `onKeyDown` も呼びます。前は呼んでいませんでした
 - `EventTimeline` は、重ならない `periods` を同じ列にまとめます
 
-<!-- translated from: 2e03981c9aa6 -->
+<!-- translated from: 54c77153c340 -->
