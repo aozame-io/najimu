@@ -77,8 +77,8 @@ const drawAll = (draw: (part: Part, props: Record<string, unknown>) => string): 
   });
 };
 
-/** What the viewers miss in happy-dom, which draws nothing and has no server behind it. */
-const NOT_OF_REACT = /^THREE\.|ECONNREFUSED|socket hang up|showPopover|^NotSupportedError/u;
+/** What the viewers miss in happy-dom, which draws nothing. */
+const NOT_OF_REACT = /^THREE\.|showPopover|^NotSupportedError/u;
 
 async function startOnHtml(): Promise<void> {
   // oxlint-disable-next-line import/no-extraneous-dependencies -- the packages have it
@@ -87,6 +87,9 @@ async function startOnHtml(): Promise<void> {
   // The browser is in another time zone than the server
   process.env.TZ = 'Asia/Tokyo';
   GlobalRegistrator.register({ url: 'http://localhost/', width: 1024, height: 768 });
+  // No server is behind it, and how a machine says so differs: the files of the stories stay on their way
+  const fetchNothing = (): Promise<Response> => Promise.withResolvers<Response>().promise;
+  globalThis.fetch = Object.assign(fetchNothing, { preconnect: () => undefined });
   Object.defineProperty(document, 'fonts', { value: new EventTarget(), configurable: true });
   /** Around the story, and so the last to say that it has started. */
   const Started = ({ children, onStart }: { children?: ReactNode; onStart: () => void }) => {
