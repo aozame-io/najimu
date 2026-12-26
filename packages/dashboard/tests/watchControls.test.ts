@@ -201,6 +201,16 @@ describe('the text of a query', () => {
     parseQuery('\\'.repeat(20_000));
     expect(performance.now() - start).toBeLessThan(500);
   });
+  test('many quotes with none at the end do not take long', () => {
+    const start = performance.now();
+    [`"${String.raw`\"`.repeat(50_000)}\\`, `"${String.raw`\"!`.repeat(50_000)}\\`].forEach(
+      (text) => expect(parseQuery(text)).toHaveLength(1),
+    );
+    expect(performance.now() - start).toBeLessThan(1000);
+    expect(parseQuery('"a\\')[0]?.value).toBe('a\\');
+    expect(parseQuery('"a\\\nb"')[0]?.value).toBe('a\nb');
+  });
+
   test('knows what is typed at the caret', () => {
     const text = 'service:we status:>5 -ho';
     expect(askedAt(text, 3)).toMatchObject({ key: undefined, typed: 'service', from: 0, to: 8 });

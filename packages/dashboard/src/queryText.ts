@@ -22,8 +22,11 @@ export type QueryKey = {
 
 type Piece = { text: string; from: number; to: number };
 
-/** What stands between spaces. In quotes a space belongs to it, and `\"` is a quote. */
-const PIECE = /(?:"(?:\\.|[^"\\])*(?:"|$)|[^\s"])+/gu;
+/**
+ * What stands between spaces. In quotes a space belongs to it, and `\"` is a quote. The last quote may be
+ * missing: a pattern that needs it would try each of many quotes to the end of the text.
+ */
+const PIECE = /(?:"(?:\\.|[^"\\])*"?|[^\s"])+/gsu;
 
 const piecesOf = (text: string): Piece[] =>
   Array.from(text.matchAll(PIECE), ({ 0: piece, index }) => ({
@@ -35,8 +38,8 @@ const piecesOf = (text: string): Piece[] =>
 const TERM = /^(?<not>-?)(?:(?<key>[^\s":<>=]+):(?<operator>[<>]=?)?)?(?<value>.*)$/su;
 
 const unquoted = (value: string): string =>
-  value.replaceAll(/"((?:\\.|[^"\\])*)(?:"|$)/gu, (_, inside: string) =>
-    inside.replaceAll(/\\(.)/gu, '$1'),
+  value.replaceAll(/"((?:\\.|[^"\\])*)"?/gsu, (_, inside: string) =>
+    inside.replaceAll(/\\(.)/gsu, '$1'),
   );
 
 /** `web`, or `"two words"` */
