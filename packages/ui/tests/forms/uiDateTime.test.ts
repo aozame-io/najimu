@@ -48,6 +48,16 @@ describe('DateTimePicker', () => {
     expect(part('year').value).toBe('2026');
   });
 
+  test('the press that enters a part leaves its digits selected, and the next one is the browser’s', async () => {
+    await draw(jsx(ui.DateTimePicker, { ...PROPS, value: '2026-12-22T09:30', onChange: mock() }));
+    const isLeftAlone = (): boolean =>
+      part('day').dispatchEvent(new MouseEvent('mouseup', { bubbles: true, cancelable: true }));
+    part('day').focus();
+    // Safari would put the caret between the digits (e2e/browserTyping.spec.ts sees that)
+    expect(isLeftAlone()).toBe(false);
+    expect(isLeftAlone()).toBe(true);
+  });
+
   test('the value of the app shows, and goes when the app takes it away', async () => {
     const onChange = mock();
     await draw(jsx(ui.DateTimePicker, { ...PROPS, value: '2026-12-22T09:30', onChange }));

@@ -34,12 +34,14 @@ const SETTLED = 120;
 function scrollTo(track: HTMLElement, to: number, how?: 'at once'): boolean {
   const left = startsOf(track)[to];
   if (left === undefined || Math.abs(left) < 1) return false;
-  // By the row alone: `scrollIntoView` would also move the page
-  if (how === undefined) track.scrollBy({ left });
+  // By the row alone: `scrollIntoView` would also move the page. To a place and not by a distance: while the
+  // row still moves, Safari adds a distance to where it is going, and it would end a child too far
+  const place = track.scrollLeft + left;
+  if (how === undefined) track.scrollTo({ left: place });
   else {
     // Without the stops for a moment: a jump would halt at each child on the way
     track.style.scrollSnapType = 'none';
-    track.scrollBy({ left, behavior: 'instant' });
+    track.scrollTo({ left: place, behavior: 'instant' });
     track.style.scrollSnapType = '';
   }
   return true;

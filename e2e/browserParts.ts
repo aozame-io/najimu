@@ -1,0 +1,39 @@
+/**
+ * ブラウザーで差が出やすい所を、本物の入力で動かす試験（browser*.spec.ts）が使うもの。
+ *
+ * 見本の play（stories.spec.ts）が送るのは作ったイベントなので、文字の入力・貼り付け・ドラッグ・スクロールを
+ * ブラウザーがどう扱うかまでは分からない。browser*.spec.ts で見るのはそこだけで、Chrome・Safari のエンジン・Firefox の
+ * どれでも回る。差はブラウザーから来るので、React の見本だけを使う。
+ */
+import type { Locator, Page } from '@playwright/test';
+import { gotoStory } from '@soroe/soroe/playwright';
+
+import { urlOf } from './catalogs';
+
+/** Opens a story with React, and waits until its play function is done. */
+export const openStory = (page: Page, story: string): Promise<Locator> =>
+  gotoStory(page, story, { url: urlOf('react') });
+
+export const button = (page: Page, name: string): Locator =>
+  page.getByRole('button', { name, exact: true });
+
+type Point = { x: number; y: number };
+type Box = Point & { width: number; height: number };
+
+export const boxOf = async (el: Locator): Promise<Box> => {
+  const box = await el.boundingBox();
+  if (box === null) throw new Error('not on the page');
+  return box;
+};
+export const middleOf = async (el: Locator): Promise<Point> => {
+  const { x, y, width, height } = await boxOf(el);
+  return { x: x + width / 2, y: y + height / 2 };
+};
+
+/** Holds the pointer down at `from`, moves it by `x` and `y`, and lets go. */
+export const drag = async (page: Page, from: Point, x: number, y: number): Promise<void> => {
+  await page.mouse.move(from.x, from.y);
+  await page.mouse.down();
+  await page.mouse.move(from.x + x, from.y + y, { steps: 8 });
+  await page.mouse.up();
+};

@@ -86,6 +86,11 @@ jobs:
             task: test:e2e
           - name: Safari のエンジン
             task: test:e2e:webkit
+            install: test:e2e:webkit:install
+          # 差が出やすい所だけ（e2e/playwright.config.ts）
+          - name: Firefox
+            task: test:e2e:firefox
+            install: test:e2e:firefox:install
     runs-on: ubuntu-24.04
     timeout-minutes: 15
     steps:
@@ -100,10 +105,10 @@ jobs:
           install_args: bun
           cache: true
       # Chrome はランナーに入っているものを使う
-      - name: Playwright の WebKit（と OS のライブラリ）
-        if: matrix.task == 'test:e2e:webkit'
+      - name: Playwright のブラウザー（と OS のライブラリ）
+        if: matrix.install
         # 外から取ってくるので、止まったら 4 分で切ってやり直す
-        run: bunx --bun --no-install dev-tools retry 240 3 mise run test:e2e:webkit:install -- --with-deps
+        run: bunx --bun --no-install dev-tools retry 240 3 mise run ${{ matrix.install }} -- --with-deps
       - run: mise run ${{ matrix.task }}
       - name: 落ちたときは Playwright のレポートとトレースを残す
         if: failure()

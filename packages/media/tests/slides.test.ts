@@ -3,7 +3,7 @@ import { afterEach, describe, expect, mock, test } from 'bun:test';
 
 import { flush, setupDom, waitFor } from '../../../tests/dom';
 import { all, clear, draw, named, one } from '../../../tests/stage';
-import { laidOut, motion, setupRows } from './rows';
+import { laidOut, motion, scrolled, setupRows, underway } from './rows';
 
 setupDom();
 const ui = await import('../src/index');
@@ -85,6 +85,15 @@ describe('a carousel', () => {
     named('Slide 3').click();
     await waitFor(() => named('Slide 3').getAttribute('aria-current') === 'true');
     expect(count()).toBe('3 of 3');
+  });
+  test('a row that is slow on its way ends at the slide, not beyond it', async () => {
+    draw(ui.Carousel, { label: 'Places', slides: SLIDES });
+    await flush(60);
+    const track = laidOut('.najimu-track');
+    underway.left = 1;
+    named('Next').click();
+    await waitFor(() => count() === '2 of 3' && scrolled.get(track) !== 50);
+    expect(scrolled.get(track)).toBe(100);
   });
   test('scrolling by hand is followed', async () => {
     draw(ui.Carousel, { label: 'Places', slides: SLIDES });

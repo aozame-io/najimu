@@ -8,6 +8,7 @@ import { lookOf, type LookProps } from '../lib/look';
 import { takeKey, type ListKeyEvent } from '../select/listNav';
 import { FormValue } from './formValue';
 import type { FieldEvent } from './input';
+import { hintOf } from './partHint';
 import {
   NUMBER_PARTS,
   digitsOf,
@@ -70,18 +71,6 @@ const isInMethod = (e: object): boolean => {
   return event instanceof InputEvent && event.isComposing;
 };
 
-const letters = /* @__PURE__ */ new Intl.Segmenter();
-/** What an empty part shows: `dd` and `yyyy`, or in scripts without capitals the word itself. */
-function hintOf(name: string, length: number): { hint: string; width: number } {
-  const all = Array.from(letters.segment(name), ({ segment }) => segment);
-  if (name.toUpperCase() !== name.toLowerCase())
-    return { hint: (all[0] ?? '').toLowerCase().repeat(length), width: length };
-  // A Chinese letter is as wide as two digits
-  const wide = /\p{scx=Han}|\p{scx=Hangul}|\p{scx=Hiragana}|\p{scx=Katakana}/u;
-  const width = all.reduce((sum, letter) => sum + (wide.test(letter) ? 2 : 0.8), 0);
-  return { hint: name, width: Math.max(length, Math.ceil(width)) };
-}
-
 /**
  * A date or a time, part by part, in the order of a language and not of the browser. Each part is a
  * field of its own: every screen reader and every phone keyboard knows those.
@@ -122,6 +111,8 @@ export function PartsField(props: OwnProps) {
     texts[part] ?? (part === 'dayPeriod' ? 'am' : typing.start[part]) ?? '';
   /** The part the typing went on to. Its text stays selected until something is typed there. */
   const nextRef = useRef<Control | undefined>(undefined);
+  /** The part that just got the focus, until it is pressed or typed into. */
+  const enteredRef = useRef<Control | undefined>(undefined);
   useEffect(() => {
     // The lists show what the date has
     controlsIn(groupRef.current).forEach((el) => {
@@ -154,6 +145,7 @@ export function PartsField(props: OwnProps) {
     const input = controlOf(e);
     if (input === undefined) return;
     nextRef.current = undefined;
+    enteredRef.current = undefined;
     const limits = typing.limits[partOf(input)];
     if (limits === undefined || !isDone) {
       if (limits === undefined) report();
@@ -270,7 +262,13 @@ export function PartsField(props: OwnProps) {
         onFocus={(e: FieldEvent) => {
           setIsLeft(false);
           const input = controlOf(e);
+          enteredRef.current = input;
           if (input instanceof HTMLInputElement) input.select();
+        }}
+        onMouseUp={(e: FieldEvent & { preventDefault: () => void }) => {
+          // Safari puts the caret where the press was, after the click: digits would go between the old ones
+          if (enteredRef.current === controlOf(e)) e.preventDefault();
+          enteredRef.current = undefined;
         }}
       />
     );
