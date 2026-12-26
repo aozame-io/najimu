@@ -9,6 +9,7 @@
 - 時間に沿った数。目標や前の期間とも比べられます: [`LineChart` と `BarChart`](../charts.md#a-goal-and-the-period-before)
 - 全体の内訳: [`DonutChart`](../charts.md#parts-of-a-whole)
 - 何が多いか: [`BarList`](../charts.md#a-ranking)
+- 応答時間のような監視する数: [`TimeSeriesChart`](../charts.md#numbers-that-are-watched)
 - いつ混むか: [`Heatmap`](../charts.md#two-things-by-color)
 - 全部のウィジェットが表す期間: [`presets` を付けた `DateRangePicker`](./dates.md#periods-with-one-press)
 
@@ -141,4 +142,4 @@ export function restore(all: ReadonlyMap<string, DashboardItem>, first: Dashboar
 Najimu のカタログの「Examples / Shop overview」に、出来上がったページがあります。上に期間、その下に 8 つのウィジェットがあり、足す、元に戻す、最初に戻す操作もできます。
 ソースは `packages/catalog/stories/shop` にあります。
 
-<!-- translated from: 9f13c7685f86 -->
+<!-- translated from: 435cf448aaa3 -->
