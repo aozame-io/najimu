@@ -18,6 +18,9 @@ const FILES = {
   broken: new Uint8Array([137, 80, 78, 71, 13, 10, 26, 10]),
 };
 
+/** The script that reads the file is loaded with the first one: more than a second on a slow machine. */
+const OPENING = { timeout: 10_000 };
+
 /** An engine that never answers: the file stays on its way. */
 const WAITING: PdfEngine = {
   open: () => ({
@@ -182,7 +185,7 @@ function Commented(props: PdfViewerProps) {
 export const WithComments: Story = {
   render: (args) => <Commented {...args} />,
   play: inEnglish(async ({ canvas, userEvent }) => {
-    const pin = await canvas.findByRole('button', { name: /^Comment by Ada Lovelace/u });
+    const pin = await canvas.findByRole('button', { name: /^Comment by Ada Lovelace/u }, OPENING);
     await userEvent.click(pin);
     const list = canvas.getByRole('region', { name: 'Comments' });
     await waitFor(() => expect(list).toHaveTextContent('Without. I will add a note.'));

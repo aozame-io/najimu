@@ -20,10 +20,10 @@ import type { DroppedFile } from './droppedFiles';
 import { choose, placeForKey, type Choosing } from './fileChoices';
 import { columnsOf, type FileColumn } from './fileColumns';
 import { FileHead } from './fileHead';
-import { FileRow, type FileCell } from './fileRow';
-import { formatBytes, formatModified, sortFiles, type FileItem } from './files';
+import { sortFiles, type FileItem } from './files';
 import { useFileDrag, WHOLE } from './useFileDrag';
 import { useFileMenu } from './useFileMenu';
+import { useFileRows } from './useFileRows';
 import { useLostFocus } from './useLostFocus';
 import { enFiles } from './wordsFiles';
 
@@ -188,48 +188,42 @@ export function FileBrowser<T extends FileItem>(props: FileBrowserProps<T>) {
     props.onSort?.(next);
   };
 
-  const row = (item: T): ReactNode => {
-    const { id, size, modified } = item;
-    const cells = shown.map(({ id: column, end = false, cell }): FileCell => ({
-      id: column,
-      end,
-      content: cell(item),
-    }));
-    const detail = [
-      formatModified(modified, locale),
-      size === undefined ? '' : formatBytes(size, locale),
-    ];
-    return (
-      <FileRow
-        key={id}
-        item={item}
-        isTile={isTiles}
-        isHere={id === here}
-        isSelected={onSelect === undefined ? undefined : chosen.has(id)}
-        isChoosing={selected.length > 0}
-        isDragged={drag.dragged.some((one) => one.id === id)}
-        isOver={drag.over === id}
-        isRenaming={renaming === id && onRename !== undefined}
-        cells={isTiles ? [] : cells}
-        detail={detail.filter((text) => text !== '').join(' · ')}
-        onHere={() => setAt(id)}
-        onOpen={onOpen === undefined ? undefined : () => onOpen(item)}
-        onChoose={(how) => {
-          setAt(id);
-          select(id, how);
-        }}
-        onKey={(e) => onKey(e, item)}
-        onPress={(e) => drag.start(e, item)}
-        isDragEnding={drag.isEnding}
-        onRename={(name, isByKey) => {
-          rename(undefined);
-          if (isByKey) go(id);
-          if (name !== undefined) onRename?.(item, name);
-        }}
-        onMenu={menu === undefined ? undefined : (x, y) => ask(id, x, y)}
-      />
-    );
+  /** The file as it is now: a row that was not drawn again may have an older one. */
+  const withItem = (id: string, act: (item: T) => void): void => {
+    const item = items.find((one) => one.id === id);
+    if (item !== undefined) act(item);
   };
+  const row = useFileRows<T>({
+    columns,
+    shown,
+    locale,
+    here,
+    isTile: isTiles,
+    chosen: onSelect === undefined ? undefined : chosen,
+    dragged: new Set(drag.dragged.map(({ id }) => id)),
+    over: drag.over,
+    renaming: onRename === undefined ? undefined : renaming,
+    canOpen: onOpen !== undefined,
+    hasMenu: menu !== undefined,
+    acts: {
+      here: setAt,
+      open: (id) => withItem(id, (item) => onOpen?.(item)),
+      choose: (id, how) => {
+        setAt(id);
+        select(id, how);
+      },
+      key: (id, e) => withItem(id, (item) => onKey(e, item)),
+      press: (id, e) => withItem(id, (item) => drag.start(e, item)),
+      rename: (id, name, isByKey) => {
+        rename(undefined);
+        if (isByKey) go(id);
+        if (name !== undefined) withItem(id, (item) => onRename?.(item, name));
+      },
+      menu: ask,
+      isDragEnding: drag.isEnding,
+      isChoosing: () => selected.length > 0,
+    },
+  });
   const isWaiting = isBusy(parts);
   const isEmpty = items.length === 0;
   const list = (
