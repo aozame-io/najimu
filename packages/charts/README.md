@@ -2,7 +2,8 @@
 
 Charts in the look of [Najimu](https://github.com/aozame-io/najimu/tree/main/packages/ui), for
 React, Preact and hono/jsx: a bar chart (side by side or stacked), a line chart, a donut
-chart, a ranking, a scatter chart, a heatmap and a sparkline.
+chart, a ranking, a scatter chart, a chart of what is
+watched over time, a heatmap and a sparkline.
 
 This is an early version: names and props can still change.
 
