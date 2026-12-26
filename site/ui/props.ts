@@ -164,7 +164,7 @@ export function describeUi(): Map<string, Described> {
   });
 
   const described = new Map<string, Described>();
-  const names = new Set(all.map(({ name }) => name.replace(/<.*/u, '')));
+  const names = new Set(all.map(({ name }) => name.split('<', 1).join('')));
   all.forEach((exported) => {
     const symbol =
       (exported.flags & ts.SymbolFlags.Alias) === 0 ? exported : checker.getAliasedSymbol(exported);

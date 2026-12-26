@@ -161,9 +161,10 @@ describe.each(all)('%s', (_, mail) => {
         '',
       )
       .replaceAll(/<[^>]+>/gu, '\n')
-      .replaceAll('&amp;', '&')
       .replaceAll('&#39;', "'")
-      .replaceAll('&quot;', '"');
+      .replaceAll('&quot;', '"')
+      // Last: `&amp;quot;` is the text `&quot;`
+      .replaceAll('&amp;', '&');
     const lines = (value: string): string[] =>
       value
         .split('\n')
