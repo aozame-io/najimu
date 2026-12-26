@@ -294,7 +294,7 @@
     },
     "packages/organization": {
       "name": "@najimu/organization",
-      "version": "0.1.3",
+      "version": "0.1.4",
       "dependencies": {
         "@najimu/core": "workspace:*",
         "@najimu/theme": "workspace:*",

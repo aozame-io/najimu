@@ -2511,7 +2511,7 @@ export const PROPS_ZH: Readonly<Record<string, string>> = {
   'The moment to count from, as in `RelativeTime`. Left out, the clock of the browser.':
     '计算时间的基准时刻，与 `RelativeTime` 相同。省略时使用浏览器的时钟。',
   'The id of the member who looks at it: `You` stands beside the name.':
-    '正在查看的成员的 id，名字旁会显示“你”。',
+    '正在查看的成员的 id，名字旁会显示“我”。',
   'Another role was chosen. The list shows the role in `members`: change it there. Left out, roles are only shown.':
     '选择了其他角色时调用。列表显示 `members` 中的角色，请在那里更改。省略时只显示角色。',
   'The id of a role that someone always has to have, such as the owner: the last one who has it keeps it. It only works with all members in the list. With `onLoadMore` or `onSearch`, say `fixed`.':

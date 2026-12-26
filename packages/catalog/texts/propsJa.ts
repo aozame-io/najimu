@@ -2610,7 +2610,7 @@ export const PROPS_JA: Readonly<Record<string, string>> = {
   'The moment to count from, as in `RelativeTime`. Left out, the clock of the browser.':
     '`RelativeTime` と同じ、数える基準の時刻。省くとブラウザーの時計を使います。',
   'The id of the member who looks at it: `You` stands beside the name.':
-    '見ている本人の id。名前の横に「あなた」と出ます。',
+    '見ている本人の id。名前の横に「自分」と出ます。',
   'Another role was chosen. The list shows the role in `members`: change it there. Left out, roles are only shown.':
     '別の役割が選ばれたとき。一覧は `members` の役割を見せるので、そちらを変えます。省くと役割は見せるだけです。',
   'The id of a role that someone always has to have, such as the owner: the last one who has it keeps it. It only works with all members in the list. With `onLoadMore` or `onSearch`, say `fixed`.':
