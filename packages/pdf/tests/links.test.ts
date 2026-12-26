@@ -3,7 +3,7 @@ import { describe, expect, mock, test } from 'bun:test';
 
 import { setupDom } from '../../../tests/dom';
 import type { PdfLink } from '../src/engine';
-import { linksLayer, safeAddress, type LinkOptions } from '../src/links';
+import { linksLayer, type LinkOptions } from '../src/links';
 
 setupDom();
 
@@ -26,10 +26,16 @@ const anchors = (links: PdfLink[], more?: Partial<LinkOptions>): HTMLAnchorEleme
 
 describe('an address in a PDF', () => {
   test('is a link when it is a web address or a mail address', () => {
-    expect(safeAddress('https://example.com/a?b=1#c')).toBe('https://example.com/a?b=1#c');
-    expect(safeAddress('http://example.com')).toBe('http://example.com/');
-    expect(safeAddress('mailto:someone@example.com')).toBe('mailto:someone@example.com');
-    expect(safeAddress('HTTPS://EXAMPLE.COM/')).toBe('https://example.com/');
+    expect(anchors([{ ...BOX, url: 'https://example.com/a?b=1#c' }])[0]?.href).toBe(
+      'https://example.com/a?b=1#c',
+    );
+    expect(anchors([{ ...BOX, url: 'http://example.com' }])[0]?.href).toBe('http://example.com/');
+    expect(anchors([{ ...BOX, url: 'mailto:someone@example.com' }])[0]?.href).toBe(
+      'mailto:someone@example.com',
+    );
+    expect(anchors([{ ...BOX, url: 'HTTPS://EXAMPLE.COM/' }])[0]?.href).toBe(
+      'https://example.com/',
+    );
   });
 
   test.each([
@@ -50,7 +56,6 @@ describe('an address in a PDF', () => {
     '#top',
     '',
   ])('is no link when it is %p', (address) => {
-    expect(safeAddress(address)).toBeUndefined();
     expect(anchors([{ ...BOX, url: address }])).toEqual([]);
   });
 });

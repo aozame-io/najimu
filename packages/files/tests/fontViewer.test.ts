@@ -157,7 +157,7 @@ describe('the details', () => {
     await show({ src: new Blob([new Uint8Array(GEIST)]) });
     await open('Details');
     const link = one('a');
-    expect(link.getAttribute('href')).toBe('https://openfontlicense.org');
+    expect(link.getAttribute('href')).toBe('https://openfontlicense.org/');
     expect(link.getAttribute('rel')).toContain('noopener');
     expect(all('dt').map((el) => el.textContent)).toContain('Designer');
     expect(all('dd').map((el) => el.textContent)).toContain('WOFF, 31 kB');

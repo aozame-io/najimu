@@ -93,6 +93,10 @@
             "message": "`{...safeHref(href)}` と書く（core/internal）。`javascript:` で始まる住所を止める。"
           },
           {
+            "selector": "JSXAttribute[name.name='target'][value.value='_blank']",
+            "message": "`{...NEW_TAB}` と書く（core/internal）。`rel` を忘れず、どこでも同じにする。"
+          },
+          {
             // `name` で送れる欄は、HTML の欄と同じ value / defaultValue / onChange にそろえる
             "selector": ":matches(TSPropertySignature[key.name='name'][optional=true][typeAnnotation.typeAnnotation.type='TSStringKeyword'] ~ TSPropertySignature[key.name=/^(onSelect|onSelected|onValueChange|defaultSelected)$/], TSPropertySignature[key.name=/^(onSelect|onSelected|onValueChange|defaultSelected)$/] ~ TSPropertySignature[key.name='name'][optional=true][typeAnnotation.typeAnnotation.type='TSStringKeyword'])",
             "message": "フォームで送れる欄は value / defaultValue / onChange にそろえる。selected / onSelect は、送らない一覧や移動の部品だけ。"

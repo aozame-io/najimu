@@ -207,6 +207,8 @@ export const SendIcon: Icon = (props) => svg(d.send, props);
 export const InboxIcon: Icon = (props) => svg(d.inbox, props, false, s.inbox);
 /** Call, telephone, contact. */
 export const PhoneIcon: Icon = (props) => svg(d.phone, props);
+/** Hang up, end a call, leave. */
+export const PhoneOffIcon: Icon = (props) => svg(d.phoneOff, props);
 /** Like, love, favorite. */
 export const HeartIcon: Icon = (props) => svg(d.heart, props);
 /** Favorite, rating. */
@@ -217,6 +219,8 @@ export const BookmarkIcon: Icon = (props) => svg(d.bookmark, props);
 export const ThumbsUpIcon: Icon = (props) => svg(d.thumbsUp, props, false, s.thumbsUp);
 /** Dislike, bad, reject. */
 export const ThumbsDownIcon: Icon = (props) => svg(d.thumbsDown, props, false, s.thumbsDown);
+/** Raise a hand, stop, wave. */
+export const HandIcon: Icon = (props) => svg(d.hand, props);
 /** Emoji, happy, reaction. */
 export const SmileIcon: Icon = (props) => svg(d.smile, props, false, s.smile);
 /** Mention, email address. */
@@ -245,6 +249,8 @@ export const ImageIcon: Icon = (props) => svg(d.image, props, false, s.image);
 export const CameraIcon: Icon = (props) => svg(d.camera, props);
 /** Movie, film, record. */
 export const VideoIcon: Icon = (props) => svg(d.video, props, false, s.video);
+/** Camera off, no picture. */
+export const VideoOffIcon: Icon = (props) => svg(d.videoOff, props, false, s.videoOff);
 /** Read, guide, documentation. */
 export const BookIcon: Icon = (props) => svg(d.book, props, false, s.book);
 /** Read, guide, documentation. */
@@ -325,6 +331,8 @@ export const ComponentIcon: Icon = (props) => svg(d.component, props, false, s.c
 // Devices and code
 /** Desktop, screen, display. */
 export const MonitorIcon: Icon = (props) => svg(d.monitor, props);
+/** Present, share a screen, cast. */
+export const ScreenShareIcon: Icon = (props) => svg(d.screenShare, props, false, s.screenShare);
 /** Computer, notebook. */
 export const LaptopIcon: Icon = (props) => svg(d.laptop, props);
 /** Mobile, phone, device. */

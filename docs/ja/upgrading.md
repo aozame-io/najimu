@@ -54,6 +54,7 @@
 - `ChatMessages` に `compact` が付きました。動画の横の、書き込みの多いチャットのためです
 - `MiniWindowHost` の小さいウィンドウは、端をドラッグして幅を変えられます。中の `Video` には、隅へ送るボタンが付きます。`useMiniWindow().dock()` でも送れます
 - `SearchField` は、アプリの `onKeyDown` も呼びます。前は呼んでいませんでした
+- `@najimu/chat` にビデオ通話の画面が入りました。`VideoCall`、`CallLobby`、`IncomingCall` と、カメラとマイクを扱う `useCallMedia` です。[ビデオ通話](./components/calls.md)を見てください
 - 組織を管理する部品のパッケージ `@najimu/organization` が増えました。メンバー、招待、権限、チームを扱えます。[組織](./components/organizations.md)を見てください
 
 ## 0.1.4 {#new-in-014}
@@ -66,4 +67,4 @@
 - `BarChart` は `rowColor` で 1 本ごとに色を変えられます。`BarList` は `null` と `note` を受け取り、`ScatterChart` には押したときの `onOpen` が付きました。[チャート](./charts.md)を見てください
 - `EventTimeline` は、重ならない `periods` を同じ列にまとめます
 
-<!-- translated from: 35fa5a4dc0eb -->
+<!-- translated from: 00de9aceac52 -->

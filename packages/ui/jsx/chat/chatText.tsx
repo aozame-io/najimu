@@ -1,5 +1,7 @@
 /** @jsxRuntime automatic */
 /** @jsxImportSource #jsx */
+import { NEW_TAB } from '#core/internal';
+
 import { cx } from '../../src/dom';
 import { textPartsOf } from './chatTextParts';
 
@@ -28,7 +30,7 @@ export function ChatText({ children, mentions = NONE, me = NONE }: ChatTextProps
         if (part.kind === 'link') {
           return (
             // oxlint-disable-next-line react/no-array-index-key, no-restricted-syntax -- the parts have no other name; a link begins with http
-            <a key={i} className={s['link']} href={part.text} target="_blank" rel="noreferrer">
+            <a key={i} className={s['link']} href={part.text} {...NEW_TAB}>
               {part.text}
             </a>
           );

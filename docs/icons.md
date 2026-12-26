@@ -119,7 +119,7 @@ With Najimu, the [theme](./theming.md#your-own-colors) has the same under `iconS
   icon of lines alone, such as an arrow, is as heavy as a filled one next to it. `solid={false}` keeps one icon a line icon in
   a solid theme
 - **Two-tone** fills the closed shapes of an icon lightly, from 0 (empty) to 1 (filled). An icon of lines alone stays as it is
-- **An app gets only the icons it imports.** An icon that is drawn again for solid (82 of the 221) brings both drawings, about
+- **An app gets only the icons it imports.** An icon that is drawn again for solid (84 of the 225) brings both drawings, about
   0.1 kB each. An app that is solid everywhere can leave the line drawings out: `@najimu/icons/react/solid` has the solid icons
   under the plain names, and `StarSolidIcon` is one of them by name. These are always solid, with a line of 1.6
   (`--najimu-icon-solid-stroke`)
@@ -176,7 +176,7 @@ export function drawStar(canvas: CanvasRenderingContext2D): void {
 }
 ```
 
-Draw it with `stroke` and no `fill`, with a line of 1.3 and round ends. `@najimu/icons/drawings/solid` has the 82 icons that are drawn again to be
+Draw it with `stroke` and no `fill`, with a line of 1.3 and round ends. `@najimu/icons/drawings/solid` has the 84 icons that are drawn again to be
 filled, under the same names. A bundler keeps only the drawings you import by name.
 
 ## All icons

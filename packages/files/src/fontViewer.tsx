@@ -1,6 +1,6 @@
 /** @jsxRuntime automatic */
 /** @jsxImportSource #jsx */
-import { wordsOf } from '#core/internal';
+import { wordsOf, NEW_TAB, wholeAddress } from '#core/internal';
 import { useId, useState, type ReactNode } from '#jsx';
 import { Link, TabPanel, Tabs, useLocale, DataList, LoadError, Loading } from '#ui';
 import { cx } from '#ui/internal';
@@ -55,14 +55,16 @@ const FORMATS: Readonly<Record<FontInfo['format'], string>> = {
 };
 
 /** The font says where its license is. Only an address of the web becomes a link. */
-const linkTo = (url: string): ReactNode =>
-  /^https?:\/\//iu.test(url) ? (
-    <Link href={url} target="_blank" rel="noopener noreferrer">
+const linkTo = (url: string): ReactNode => {
+  const href = wholeAddress(url, 'web');
+  return href === undefined ? (
+    url
+  ) : (
+    <Link href={href} {...NEW_TAB}>
       {url}
     </Link>
-  ) : (
-    url
   );
+};
 
 function detailsOf(info: FontInfo, size: number, words: FontWords, locale: string) {
   const { license, licenseUrl } = info;

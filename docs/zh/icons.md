@@ -107,7 +107,7 @@ export default function Styles() {
 
 - **实心**也可以用来表示状态，比如当前所在的标签页或收藏：写 `<StarIcon solid={isFavorite} />`，或者在选中的标签页上写 `--najimu-icon-solid: 1`。图标内部的细节会变成镂空，线条会加粗 0.3，这样像箭头这种只有线条的图标，和旁边填充的图标看起来一样重。在实心主题里想让某一个图标保持线条，写 `solid={false}`
 - **双色调**会给图标的闭合形状淡淡地填色，浓度从 0（不填）到 1（填满）。只有线条的图标保持不变
-- **应用只会包含它导入的图标。**为实心重新绘制过的图标（221 个中的 82 个）会带上两个图形，每个大约多 0.1 kB。全部使用实心图标的应用可以不带线条的图形：从 `@najimu/icons/react/solid` 按原来的名字导入，或者按名字选 `StarSolidIcon`。这两种始终是实心，线条粗细为 1.6（`--najimu-icon-solid-stroke`）
+- **应用只会包含它导入的图标。**为实心重新绘制过的图标（225 个中的 84 个）会带上两个图形，每个大约多 0.1 kB。全部使用实心图标的应用可以不带线条的图形：从 `@najimu/icons/react/solid` 按原来的名字导入，或者按名字选 `StarSolidIcon`。这两种始终是实心，线条粗细为 1.6（`--najimu-icon-solid-stroke`）
 
 ## 无障碍 {#accessibility}
 
@@ -158,7 +158,7 @@ export function drawStar(canvas: CanvasRenderingContext2D): void {
 }
 ```
 
-用 `stroke` 绘制，不用 `fill`，线宽 1.3，两端为圆形。为填充而重新绘制的 82 个图标在 `@najimu/icons/drawings/solid` 中，名称相同。
+用 `stroke` 绘制，不用 `fill`，线宽 1.3，两端为圆形。为填充而重新绘制的 84 个图标在 `@najimu/icons/drawings/solid` 中，名称相同。
 打包工具只保留你按名称导入的图形。
 
 ## 所有图标 {#all-icons}
@@ -193,4 +193,4 @@ export default function Links() {
 }
 ```
 
-<!-- translated from: 56d616afd6ff -->
+<!-- translated from: d56d55c388ef -->

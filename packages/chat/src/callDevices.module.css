@@ -1,0 +1,15 @@
+.devices {
+  display: grid;
+  gap: var(--najimu-space-l);
+  min-width: 0;
+}
+
+.devices:empty {
+  display: none;
+}
+
+/* The names of devices are long: the list is as wide as its place, not as its longest name */
+.devices select {
+  width: 100%;
+  min-width: 0;
+}

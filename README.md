@@ -16,7 +16,7 @@ Najimu - UI components for React, Preact, and Hono
 | [`@najimu/pdf`](packages/pdf)                   | PDF ビューアー                                                        |
 | [`@najimu/office`](packages/office)             | Excel と Word のビューアー                                            |
 | [`@najimu/model`](packages/model)               | 3D モデルと VRM のビューアー                                          |
-| [`@najimu/chat`](packages/chat)                 | チャット・AI との会話・絵文字・音声入力                               |
+| [`@najimu/chat`](packages/chat)                 | チャット・AI との会話・絵文字・音声入力・ビデオ通話                   |
 | [`@najimu/media`](packages/media)               | 動画・音楽・カメラ・録音・画像の切り抜き                              |
 | [`@najimu/files`](packages/files)               | ファイルの一覧・アップロード・プレビュー・コメント                    |
 | [`@najimu/dashboard`](packages/dashboard)       | ダッシュボード・予定表・大きな表                                      |
