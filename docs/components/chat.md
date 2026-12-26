@@ -63,6 +63,9 @@ with the library it likes and puts the result in, such as [`Markdown`](../markdo
 Buttons below a message go in `actions`: use `IconButton`s and a `CopyButton`. Files that came with
 it go in `attachments`, as `ChatAttachment`s.
 
+Beside a live video or a game many people write short messages. Give `ChatMessages` `compact` there: the name and the message are in one
+line, without bubbles. [A video with a chat beside it](./media.md#a-video-with-a-chat-beside-it) shows it.
+
 <!-- props: ChatMessage -->
 
 ## A reply that comes in piece by piece

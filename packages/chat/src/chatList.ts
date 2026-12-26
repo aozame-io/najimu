@@ -13,6 +13,8 @@ type ChatList = {
   /** Whether an element is in a message that is only now taken in, above those that were there. */
   isFromBefore: (inside: Element) => boolean;
   toEnd: () => void;
+  /** Every message in as few lines as it needs, with the name before it. */
+  isCompact: boolean;
 };
 export const ChatListContext = /* @__PURE__ */ createContext<ChatList | undefined>(undefined);
 
@@ -20,6 +22,7 @@ export const ChatListContext = /* @__PURE__ */ createContext<ChatList | undefine
 export function useChatList(
   followRef: { readonly current: Follow | undefined },
   isLoading: boolean,
+  isCompact: boolean,
 ): readonly [ChatList, string] {
   const isDrawnRef = useRef(false);
   /** The newest message there is. */
@@ -65,7 +68,8 @@ export function useChatList(
         return true;
       },
       toEnd: () => followRef.current?.toEnd(),
+      isCompact,
     };
-  }, [followRef]);
+  }, [followRef, isCompact]);
   return [list, said];
 }
