@@ -1,0 +1,100 @@
+.alerts {
+  min-width: 0;
+  color: var(--najimu-text);
+}
+
+.summary {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--najimu-space-xs) var(--najimu-space-l);
+  padding: 0;
+  margin: 0;
+  margin-block-end: var(--najimu-space-m);
+  font-size: var(--najimu-text-s);
+  list-style: none;
+}
+
+.count {
+  display: flex;
+  gap: var(--najimu-space-xs);
+  align-items: center;
+}
+
+.is-firing {
+  --tone: var(--najimu-danger);
+}
+
+.is-pending {
+  --tone: var(--najimu-warning);
+}
+
+.is-silenced {
+  --tone: var(--najimu-text-muted);
+}
+
+.is-resolved {
+  --tone: var(--najimu-success);
+}
+
+.icon {
+  display: flex;
+  flex: none;
+  color: var(--tone);
+}
+
+.list {
+  padding: 0;
+  margin: 0;
+  list-style: none;
+}
+
+.item {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--najimu-space-s) var(--najimu-space-m);
+  align-items: flex-start;
+  padding: var(--najimu-space-m);
+  border-block-end: 1px solid var(--najimu-border);
+  border-inline-start: 3px solid var(--tone);
+}
+
+.item:last-child {
+  border-block-end: 0;
+}
+
+.body {
+  flex: 1 1 12em;
+  min-width: 0;
+}
+
+.title {
+  font-weight: var(--najimu-weight-medium);
+  overflow-wrap: anywhere;
+}
+
+.title a {
+  color: inherit;
+}
+
+.title a:focus-visible {
+  outline: 2px solid var(--najimu-accent-text);
+  outline-offset: 2px;
+}
+
+.about {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 var(--najimu-space-m);
+  font-size: var(--najimu-text-s);
+  color: var(--najimu-text-muted);
+}
+
+.state {
+  color: var(--tone);
+}
+
+.actions {
+  display: flex;
+  flex: none;
+  gap: var(--najimu-space-s);
+}

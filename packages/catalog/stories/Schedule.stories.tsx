@@ -12,7 +12,13 @@ type Args = ScheduleProps<ScheduleEvent>;
 const EVENTS: ScheduleEvent[] = [
   { id: 'trip', title: 'Trip to Kyoto', start: '2026-12-17', end: '2026-12-18', tone: 'success' },
   { id: 'standup', title: 'Standup', start: '2026-12-21T09:30', end: '2026-12-21T10:00' },
-  { id: 'review', title: 'Design review', start: '2026-12-22T10:00', end: '2026-12-22T11:30' },
+  {
+    id: 'review',
+    title: 'Design review',
+    start: '2026-12-22T10:00',
+    end: '2026-12-22T11:30',
+    place: 'Room 2',
+  },
   {
     id: 'call',
     title: 'Call Ada',

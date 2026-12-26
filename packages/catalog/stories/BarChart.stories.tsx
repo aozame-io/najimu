@@ -65,6 +65,51 @@ export const Stacked: StoryObj<BarChartProps> = {
   },
 };
 
+/** With `stacked="share"` every bar is as high, and its parts are shares of the whole. */
+export const Shares: StoryObj<BarChartProps> = {
+  args: {
+    label: 'Shares of the orders by where they came from',
+    stacked: 'share',
+    series: [
+      { key: 'online', label: 'Online' },
+      { key: 'store', label: 'Store' },
+      { key: 'phone', label: 'Phone' },
+    ],
+  },
+};
+
+/** `rowColor` colors single bars, and `rowColors` says what the colors mean: in the legend, on hover and in the table. */
+export const Colors: StoryObj<BarChartProps> = {
+  args: {
+    data: MONTHS.map((row, at) =>
+      at === 2 ? { month: row.month, orders: row.orders, color: 2 } : row,
+    ),
+    series: [
+      {
+        key: 'orders',
+        label: 'Orders',
+        rowColor: 'color',
+        rowColors: [{ color: 2, label: 'With a sale' }],
+      },
+    ],
+  },
+  play: inEnglish(async ({ canvas }) => {
+    await expect(canvas.getByRole('list')).toHaveTextContent('OrdersWith a sale');
+  }),
+};
+
+/** With `onOpen` each place can be pressed. The Tab key stops once, and the arrow keys go on from there. */
+export const Pressed: StoryObj<BarChartProps> = {
+  args: { onOpen: fn() },
+  play: inEnglish(async ({ args, canvas, userEvent }) => {
+    await userEvent.tab();
+    await userEvent.keyboard('{ArrowRight}{Enter}');
+    await expect(args.onOpen).toHaveBeenLastCalledWith(args.data[1]);
+    await userEvent.click(canvas.getByRole('button', { name: /^Mar/u }));
+    await expect(args.onOpen).toHaveBeenLastCalledWith(args.data[2]);
+  }),
+};
+
 /** `marks` draws a line at a number that matters. The axis reaches it, and screen readers get it too. */
 export const Goal: StoryObj<BarChartProps> = {
   args: { marks: [{ value: 550, label: 'Goal' }] },

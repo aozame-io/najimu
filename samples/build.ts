@@ -39,6 +39,7 @@ const page = (title: string, app: string, up: string, script: string, style: str
 const TITLES = {
   cafe: 'Order at a café',
   monitor: 'Watch a plant',
+  watch: 'Watch a web shop',
   trip: 'Plan a trip',
   radio: 'Listen at night',
   quiz: 'A quiz for children',

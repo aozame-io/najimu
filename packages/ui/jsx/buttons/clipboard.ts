@@ -1,5 +1,5 @@
 /** Putting text and pictures on the clipboard, without anything to see: what `useCopy` stands on. */
-import { readPicture } from '../pictures/cropPicture';
+import { readPicture } from '../pictures/readPicture';
 
 /** Why nothing was copied. Each has its own words, with what to do next. */
 export type CopyError = 'denied' | 'unsupported' | 'failed';

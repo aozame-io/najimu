@@ -204,3 +204,19 @@ describe('a card that is dragged', () => {
     expect(seen('To do')).toBe('Milk Plants Ada');
   });
 });
+
+test('a column has room beside its title and below its cards', () => {
+  board({ actions: ({ title }) => `Menu of ${title}`, footer: ({ id }) => `Add to ${id}` });
+  expect(all('.najimu-head').map((el) => el.textContent)).toEqual([
+    'To do3Menu of To do',
+    'Doing1Menu of Doing',
+    'Done0Menu of Done',
+  ]);
+  expect(all('.najimu-foot').map((el) => el.textContent)).toEqual([
+    'Add to todo',
+    'Add to doing',
+    'Add to done',
+  ]);
+  board();
+  expect(all('.najimu-foot, .najimu-actions')).toEqual([]);
+});

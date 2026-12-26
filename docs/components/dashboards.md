@@ -13,9 +13,15 @@ lets people arrange them. What goes on it:
 - When a service was up or down: [`StateTimeline`](../charts.md#which-state-it-was-in)
 - Many hosts at once: [`HostMap`](../charts.md#many-hosts-at-once)
 - How many go on from step to step: [`Funnel`](../charts.md#from-step-to-step)
+- Which service calls which: [`ServiceMap`](../charts.md#which-service-calls-which)
+- Where the time went: [`FlameGraph`](../charts.md#where-the-time-went)
+- From where to where: [`Sankey`](../charts.md#from-where-to-where)
 - The parts of a whole: [`DonutChart`](../charts.md#parts-of-a-whole), or [`Treemap`](../charts.md#parts-by-their-size) for dozens of them
 - What there is most of: [`BarList`](../charts.md#a-ranking)
 - When it is busy: [`Heatmap`](../charts.md#two-things-by-color)
+- What a service writes, and one of its requests: [`LogView`](#logs-and-a-search-for-them) and [`TraceView`](#the-parts-of-one-request)
+- What is wrong: [`AlertList`](#what-is-wrong-and-the-goal), and how much may still go wrong: [`ServiceGoal`](#what-is-wrong-and-the-goal)
+- The last hour, or any other time: [`TimeRangePicker`](#the-time-that-all-of-it-shows)
 - The period all of them show: [`DateRangePicker` with `presets`](./dates.md#periods-with-one-press)
 
 The charts are in a package of their own, `@najimu/charts`. `Dashboard` does not need it.
@@ -112,6 +118,12 @@ a widget to the right with nothing to its left.
 `Dashboard` has no button to start editing or to add a widget. Those belong to your page: a `Button` that turns `editing` on, and a
 `Menu` of the widgets that are not there yet.
 
+## A widget over the whole page
+
+With `enlargeable`, each widget has a button that shows it over the whole page. `children` is then called with `isLarge` as well, so a
+chart can be higher there: `(item, { isLarge }) => <LineChart height={isLarge ? 480 : 200} … />`. `description` of an item is a few words
+below its title, such as what is counted.
+
 ## Saving the arrangement
 
 `onChange` gives you all widgets in their new order. Save only the id, the width and the height. The titles belong to your app: they
@@ -143,6 +155,242 @@ export function restore(all: ReadonlyMap<string, DashboardItem>, first: Dashboar
 
 Each widget loads its own data. Put a `Skeleton` in it while it waits and a `LoadError` when it fails, whose `onRetry` tries again.
 That way one slow number does not hold back the others. See [Feedback](./feedback.md#waiting).
+
+## The time that all of it shows
+
+`TimeRangePicker` chooses the time of a whole dashboard: the last while up to now, or from one time to another. `RefreshButton`
+fetches the numbers again, for a press or by itself.
+
+```tsx file=src/Watched.tsx live=420
+import { TimeSeriesChart } from '@najimu/charts/react';
+import {
+  RefreshButton,
+  TimeRangePicker,
+  timeRangeOf,
+  type TimeRange,
+} from '@najimu/dashboard/react';
+import { Stack } from '@najimu/ui/react';
+import { useState } from 'react';
+
+/** Stands for the server of the app: 60 numbers between both ends. */
+function requestsBetween(from: string, to: string) {
+  const start = Date.parse(`${from}Z`);
+  const step = (Date.parse(`${to}Z`) - start) / 60;
+  return Array.from({ length: 61 }, (_, i) => ({
+    at: new Date(start + step * i).toISOString().slice(0, 19),
+    requests: 120 + Math.round(40 * Math.sin(i / 6) + 9 * Math.cos(i * 2)),
+  }));
+}
+
+export default function Watched() {
+  const [range, setRange] = useState<TimeRange>({ last: 'PT1H' });
+  const [now, setNow] = useState(() => new Date());
+  const { from, to } = timeRangeOf(range, { now });
+  return (
+    <Stack>
+      <Stack row align="center">
+        <TimeRangePicker
+          value={range}
+          onChange={(next) => {
+            setRange(next);
+            setNow(new Date());
+          }}
+        />
+        <RefreshButton onRefresh={() => setNow(new Date())} defaultValue="PT30S" />
+      </Stack>
+      <TimeSeriesChart
+        label="Requests a second"
+        data={requestsBetween(from, to)}
+        x="at"
+        series={[{ key: 'requests', label: 'Requests' }]}
+      />
+    </Stack>
+  );
+}
+```
+
+Keep the `TimeRange` as it was chosen, in the address of the page too: "the last hour" stays the last hour tomorrow. `timeRangeOf`
+gives both ends, for the charts and for the server. The times are those of a clock on the wall, without a zone. Give `timeZone` to
+both when the people who look are in several places.
+
+While `loading`, `RefreshButton` asks for nothing more, so a slow server is not asked twice. It also rests while nobody sees the page.
+For whole days, such as in a report, use [`DateRangePicker`](./dates.md#periods-with-one-press).
+
+<!-- props: TimeRangePicker RefreshButton -->
+
+## Logs and a search for them
+
+`LogView` shows the lines that a service writes, and `QueryField` asks for them.
+
+```tsx file=src/ShopLogs.tsx live=420
+import { LogView, QueryField, parseQuery, type LogLine } from '@najimu/dashboard/react';
+import { Stack } from '@najimu/ui/react';
+import { useState } from 'react';
+
+const KEYS = [
+  { key: 'service', label: 'Name of the service', values: ['web', 'orders', 'payments'] },
+  { key: 'level', label: 'How serious it is', values: ['info', 'warn', 'error'] },
+];
+
+const LINES: LogLine[] = [
+  {
+    id: '1',
+    at: '2026-12-22T09:30:01.120',
+    level: 'info',
+    text: 'GET /products 200',
+    fields: { service: 'web' },
+  },
+  {
+    id: '2',
+    at: '2026-12-22T09:30:02.480',
+    level: 'warn',
+    text: 'Stock is slow to answer',
+    fields: { service: 'orders' },
+  },
+  {
+    id: '3',
+    at: '2026-12-22T09:30:03.015',
+    level: 'error',
+    text: 'The bank did not answer',
+    fields: { service: 'payments' },
+  },
+];
+
+/** Stands for the server of the app. */
+function search(query: string) {
+  return LINES.filter((line) =>
+    parseQuery(query).every(({ key, value, not }) => {
+      const found =
+        key === undefined
+          ? line.text.toLowerCase().includes(value.toLowerCase())
+          : String(key === 'level' ? line.level : line.fields?.[key]) === value;
+      return found !== not;
+    }),
+  );
+}
+
+export default function ShopLogs() {
+  const [query, setQuery] = useState('');
+  const [asked, setAsked] = useState('');
+  return (
+    <Stack>
+      <QueryField
+        aria-label="Search the logs"
+        placeholder="service:web -level:info"
+        keys={KEYS}
+        value={query}
+        onChange={setQuery}
+        onSubmit={setAsked}
+      />
+      <LogView
+        label="Logs of the shop"
+        lines={search(asked)}
+        empty="No line has this in it"
+        onFind={(key, value) => {
+          setQuery(`${key}:${value}`);
+          setAsked(`${key}:${value}`);
+        }}
+      />
+    </Stack>
+  );
+}
+```
+
+The app does the search. `QueryField` only suggests the keys and values you give it, and calls `onSubmit` for Enter. `parseQuery` takes the
+text apart into terms: `key`, `operator`, `value`, and `not` for a `-` before it. Never put the text into a query of a database as it is.
+
+`fields` are what else is known of a line. They show when it is opened, and with `onFind` each has a button to look for the same value.
+With `follow` it stays at the newest line until the reader scrolls away. All lines are on the page, so the search of the browser finds
+them: show some thousand at most, and let people ask for a shorter time.
+
+<!-- props: LogView QueryField -->
+
+## The parts of one request
+
+`TraceView` shows what a request was made of, and how long each part took. The long one that the others waited for stands out.
+
+```tsx file=src/Checkout.tsx live=260
+import { TraceView, type TraceSpan } from '@najimu/dashboard/react';
+import { useState } from 'react';
+
+const SPANS: TraceSpan[] = [
+  { id: 'a', name: 'POST /checkout', service: 'web', start: 0, duration: 820 },
+  { id: 'b', parent: 'a', name: 'createOrder', service: 'orders', start: 20, duration: 210 },
+  { id: 'c', parent: 'b', name: 'INSERT orders', service: 'database', start: 90, duration: 118 },
+  {
+    id: 'd',
+    parent: 'a',
+    name: 'charge',
+    service: 'payments',
+    start: 240,
+    duration: 560,
+    error: 'no answer',
+  },
+];
+
+export default function Checkout() {
+  const [selected, setSelected] = useState<string>();
+  return (
+    <TraceView label="POST /checkout" spans={SPANS} selected={selected} onSelect={setSelected} />
+  );
+}
+```
+
+`start` and `duration` are in milliseconds. `start` can count from anything, such as the epoch: the earliest one is 0 on the axis.
+A span whose `parent` is not there is shown at the top, so a trace that is not complete yet can be read too. To add up many requests, use
+a [`FlameGraph`](../charts.md#where-the-time-went).
+
+<!-- props: TraceView -->
+
+## What is wrong, and the goal
+
+`AlertList` shows what is wrong, with what needs someone first. `ServiceGoal` shows how well a service keeps to its goal (an SLO), and
+how much may still go wrong until it is missed.
+
+```tsx file=src/Health.tsx live=360
+import { AlertList, ServiceGoal } from '@najimu/dashboard/react';
+import { Button, Card, Empty, Stack } from '@najimu/ui/react';
+import { useState } from 'react';
+
+export default function Health() {
+  const [isSilenced, setSilenced] = useState(false);
+  return (
+    <Stack>
+      <Card>
+        <ServiceGoal label="Payments go through" target={0.999} actual={0.9995} period="30 days" />
+      </Card>
+      <AlertList
+        label="Alerts of the shop"
+        empty={<Empty>Nothing is wrong</Empty>}
+        items={[
+          { id: 'disk', title: 'The disk is nearly full', state: 'resolved', time: '40 minutes' },
+          {
+            id: 'pay',
+            title: 'Many payments fail',
+            state: isSilenced ? 'silenced' : 'firing',
+            time: '12 minutes',
+            detail: '6.2% of 5%',
+            href: '/alerts/pay',
+            actions: (
+              <Button size="s" onClick={() => setSilenced((is) => !is)}>
+                {isSilenced ? 'Alert again' : 'Silence'}
+              </Button>
+            ),
+          },
+        ]}
+      />
+    </Stack>
+  );
+}
+```
+
+The states are `firing`, `pending`, `silenced` and `resolved`. The list says nothing by itself when an alert comes: for that, use a
+[`toast`](./feedback.md).
+
+`target` and `actual` are shares, not percentages: `0.999` is 99.9%. The number is never rounded up, so 99.89% does not look like a goal
+of 99.9% that was kept.
+
+<!-- props: AlertList ServiceGoal -->
 
 ## A whole page to copy
 

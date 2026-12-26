@@ -1,6 +1,6 @@
 /**
  * What runs the code inside the sandbox of `runCode`, with a stand-in for the window around it. That the
- * sandbox holds is tested in a real Chrome (packages/ui/tests/codeRunner.test.ts).
+ * sandbox holds is tested in a real Chrome (./codeRunnerPage.test.ts).
  */
 import { describe, expect, test } from 'bun:test';
 

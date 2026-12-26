@@ -9,13 +9,13 @@ import {
   cx,
   command,
   Icon,
-  useDecoded,
   type ImageDecode,
   useLoading,
   motionStyles as m,
 } from '#ui/internal';
 
 import { useChange } from './useChange';
+import { useDecoded } from './useDecoded';
 
 import s from './image.module.css';
 

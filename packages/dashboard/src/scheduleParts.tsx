@@ -20,6 +20,8 @@ export type ScheduleEvent = {
   start: string;
   /** When it is over. For whole days the last of them. */
   end: string;
+  /** Where it is, below its title among the hours: `Room 2`. */
+  place?: string;
   tone?: Tone;
 };
 

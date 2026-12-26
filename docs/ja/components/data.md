@@ -298,6 +298,8 @@ export default function StockGrid() {
 
 見せて、並べ替えて、行を選ぶだけなら `DataTable` を使います。日本語などの入力方式を使うときは、Enter か F2 を押してから入力します。セルの上でそのまま打った言葉では編集が始まりません。
 
+列に `sortable` を付けると、題名がボタンになり、押すと `onSort` が呼ばれます。行の並べ替えはアプリのコードでして、今の並び方を `sort` に渡します。編集中の行が別の場所へ飛ばないように、`DataGrid` は自分では並べ替えません。`onAdd` を渡すと、行を足すボタンが下に出ます。新しい行を `rows` に入れると、そこへフォーカスが移ります。
+
 <!-- props: DataGrid GridColumn -->
 
 ## 1 つのものの項目と値 {#facts-about-one-thing}
@@ -592,6 +594,8 @@ export default function TaskBoard() {
 ```
 
 カードの動かし方は 3 つあります。持ち手をドラッグする、持ち手の上で矢印キーを押す、持ち手を押して出てくるボタンを使う、のどれかです。左右の矢印キーは隣の列へ動かします。`onMove` には、動かしたカードを新しい場所に置いた全部のカードが渡されます。2 つ目の引数は、どのカードがどこへ動いたかです。サーバーに送るときに使います。タイトルのほかにも見せたいときは `children` でカードを描きます。幅の狭い場所では列が縦に並びます。
+
+`footer` では、それぞれの列のカードの下に、カードを足すボタンなどを置けます。`actions` では、列の題名の横に `Menu` などを置けます。
 
 <!-- props: Board BoardColumn -->
 
@@ -988,4 +992,4 @@ export default function Results() {
 
 <!-- props: Highlight -->
 
-<!-- translated from: d3ba045d2952 -->
+<!-- translated from: 54ef090ae4d9 -->

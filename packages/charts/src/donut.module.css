@@ -53,6 +53,11 @@
   stroke: var(--mark);
 }
 
+/* A press on it does the same as one on its name, which is there for the keyboard */
+.part.is-open {
+  cursor: pointer;
+}
+
 .middle {
   position: absolute;
   inset: 18%;
@@ -61,6 +66,7 @@
   align-items: center;
   justify-content: center;
   text-align: center;
+  pointer-events: none;
 }
 
 .total {
@@ -85,6 +91,29 @@
   gap: var(--najimu-space-s);
   align-items: baseline;
   padding-block: var(--najimu-space-xs);
+}
+
+/* The whole line of a part, as a button without a look of its own */
+.press {
+  width: 100%;
+  min-height: var(--najimu-control-s);
+  padding-inline: 0;
+  font: inherit;
+  color: inherit;
+  text-align: start;
+  cursor: pointer;
+  background: none;
+  border: 0;
+  border-radius: var(--najimu-radius-s);
+}
+
+.press:hover {
+  background: var(--najimu-surface-hover);
+}
+
+.press:focus-visible {
+  outline: 2px solid var(--najimu-accent-text);
+  outline-offset: 2px;
 }
 
 .key {

@@ -17,9 +17,10 @@ import {
 } from '#icons';
 import { useEffect, useRef, useState } from '#jsx';
 import { Button, IconButton, SegmentedControl, useLocale, VisuallyHidden, Slider } from '#ui';
-import { enCommon, enActions, enDrag, cx, type KeyEvent, Icon, drawCrop } from '#ui/internal';
+import { enCommon, enActions, enDrag, cx, type KeyEvent, Icon } from '#ui/internal';
 
 import { followFingers } from './cropFingers';
+import { drawCrop } from './cropPicture';
 import type { ImageCropHandle } from './imageCropTypes';
 import { enCrop } from './wordsCrop';
 

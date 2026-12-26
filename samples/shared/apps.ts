@@ -4,6 +4,7 @@ import type { LookId } from './looks';
 export const APPS = [
   { id: 'cafe', framework: 'React', look: 'latte' },
   { id: 'monitor', framework: 'React', look: 'console' },
+  { id: 'watch', framework: 'React', look: 'slate' },
   { id: 'trip', framework: 'Preact', look: 'sea' },
   { id: 'radio', framework: 'Preact', look: 'neon' },
   { id: 'quiz', framework: 'React', look: 'pop' },

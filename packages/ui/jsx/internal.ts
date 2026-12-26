@@ -23,26 +23,13 @@ export { ChatMentions, type ChatMentionsProps, type MentionPerson } from './chat
 export { ChatText, type ChatTextProps } from './chat/chatText';
 export { copyErrorOf, writeClipboard } from './buttons/clipboard';
 export {
-  type Crop,
-  type Point,
-  WHOLE,
-  changed,
-  fit,
-  mirrored,
-  moved,
-  reshaped,
-  tiltOf,
-} from './pictures/cropMath';
-export {
-  type CropOutput,
-  type CropSource,
+  type ImageDecode,
   type PictureError,
   type PictureFile,
   type PictureType,
-  drawCrop,
+  type ReadPicture,
   readPicture,
-  writeCrop,
-} from './pictures/cropPicture';
+} from './pictures/readPicture';
 export { dataTableStyles } from './table/dataTableStyles';
 export {
   MS_A_DAY,
@@ -59,7 +46,6 @@ export { deviceStyles } from './device/deviceStyles';
 export { followPointer } from './lib/drag';
 export { emojiMove } from './emoji/emojiKeys';
 export { emojiPickerStyles } from './emoji/emojiPickerStyles';
-export { type ImageDecode, useDecoded } from './pictures/imageDecode';
 export { useLoading } from './pictures/imageLoading';
 export { type FieldEvent, type FieldKeyEvent, inputOf } from './forms/input';
 export { type ActionWords, enActions } from './words/wordsActions';
@@ -103,7 +89,6 @@ export { useDragArea } from './lists/useDragArea';
 export { useKept, useNow } from './lists/useKept';
 export { useLoaded } from './lib/useLoaded';
 export { useMainFocus } from './lib/useMainFocus';
-export { useOwn } from './lib/useOwn';
 export { cellsIn, usePickerCells } from './lib/usePickerCells';
 export { type ListKeyEvent, isComposing, plain, startingWith, takeKey } from './select/listNav';
 export { lookOf } from './lib/look';
@@ -114,3 +99,10 @@ export { type Tone } from '../src/badge';
 export { checkedOf, cx } from '../src/dom';
 export { type KeyEvent } from '../src/keys';
 export { motionStyles } from './lib/motionStyles';
+export { Options } from './forms/options';
+export { type ListItem, ARROWS, matching, moved as movedIn } from './select/listNav';
+export { optionId } from './select/optionId';
+export { type OwnValue, useOwn } from './lib/useOwn';
+export { showBeside } from './overlays/popup';
+export { useOpened } from './overlays/useOpened';
+export { usePopover } from './overlays/usePopover';

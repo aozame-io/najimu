@@ -1,7 +1,7 @@
 /** @jsxImportSource #jsx */
 import { Dashboard, type DashboardItem, type DashboardProps } from '@najimu/dashboard/preact';
 import { EllipsisIcon } from '@najimu/icons';
-import { Button, Empty, Menu, MenuItem, Stat } from '@najimu/ui/preact';
+import { Button, Empty, Menu, MenuItem, Stack, Stat } from '@najimu/ui/preact';
 import type { Meta, StoryObj } from '@soroe/soroe';
 import { expect, waitFor } from '@soroe/soroe/test';
 
@@ -58,6 +58,26 @@ export const Default: StoryObj<Args> = {
       'Notes',
       'Tasks',
     ]);
+  }),
+};
+
+/** `enlargeable` shows a widget over the whole page. `children` hears of it with `isLarge`. */
+export const Enlarging: StoryObj<Args> = {
+  args: {
+    enlargeable: true,
+    items: [
+      { id: 'notes', title: 'Notes', description: 'Since Monday', width: 2, height: 2 },
+      { id: 'tasks', title: 'Tasks', width: 2 },
+    ],
+    children: (item, { isLarge }) => (isLarge ? <Stack>{content(item)}</Stack> : content(item)),
+  },
+  play: inEnglish(async ({ canvas, userEvent }) => {
+    const button = canvas.getByRole('button', { name: 'Enlarge Notes' });
+    await userEvent.click(button);
+    await expect(await canvas.findByRole('dialog', { name: 'Notes' })).toBeVisible();
+    await userEvent.click(canvas.getByRole('button', { name: 'Close' }));
+    await waitFor(() => expect(canvas.queryByRole('dialog')).toBeNull());
+    await expect(button).toHaveFocus();
   }),
 };
 

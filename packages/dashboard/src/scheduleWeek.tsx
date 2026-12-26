@@ -146,6 +146,9 @@ export function WeekView<E extends ScheduleEvent>(props: WeekViewProps<E>) {
                     >
                       <span className={s['name']}>{event.title} </span>
                       <span className={s['time']}>{`${from} – ${to}`.trim()}</span>
+                      {event.place === undefined ? null : (
+                        <span className={s['place']}> {event.place}</span>
+                      )}
                     </Chip>
                     {moving?.canResize === true && isLast ? (
                       <div

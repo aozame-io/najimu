@@ -59,6 +59,10 @@ export type BoardProps<T extends { id: string; title: string; column: string }> 
   downLabel?: string;
   /** Said after a move: `(title, column, place, count) => title + ", " + column + ", " + place + " of " + count`. */
   movedText?: (title: string, column: string, place: number, count: number) => string;
+  /** At the end of the line of its title: a `Menu`, or a button to add a card. */
+  actions?: (column: BoardColumn) => ReactNode;
+  /** Below the cards of a column: a button that adds one, or how many more there are. */
+  footer?: (column: BoardColumn) => ReactNode;
   /** What shows of a card. Else its title. */
   children?: (item: T) => ReactNode;
 };
@@ -71,7 +75,15 @@ export function Board<T extends { id: string; title: string; column: string }>(
   props: BoardProps<T>,
 ) {
   const words = useWords();
-  const { label, columns, items, onMove, children = ({ title }: T) => title } = props;
+  const {
+    label,
+    columns,
+    items,
+    onMove,
+    actions,
+    footer,
+    children = ({ title }: T) => title,
+  } = props;
   const { moveLabel = words.move, moveToLabel = words.moveTo, movedText = words.movedTo } = props;
   const { upLabel = words.moveUp, downLabel = words.moveDown } = props;
   const state = loadState(words, props);
@@ -154,13 +166,17 @@ export function Board<T extends { id: string; title: string; column: string }>(
         aria-label={label}
         aria-busy={state.busy}
       >
-        {columns.map(({ id, title }) => {
-          const cards = items.filter(({ column }) => column === id);
+        {columns.map((column) => {
+          const { id, title } = column;
+          const cards = items.filter((item) => item.column === id);
           return (
             <div key={id} className={s['column']} role="group" aria-label={title}>
               <div className={s['head']}>
                 <span className={s['title']}>{title}</span>
                 <span className={s['count']}>{cards.length}</span>
+                {actions === undefined ? null : (
+                  <div className={s['actions']}>{actions(column)}</div>
+                )}
               </div>
               <ul className={s['cards']} {...dragList(id, title)}>
                 {cards.map((item, index) => card(item, index, cards.length))}
@@ -170,6 +186,7 @@ export function Board<T extends { id: string; title: string; column: string }>(
                   </li>
                 ) : null}
               </ul>
+              {footer === undefined ? null : <div className={s['foot']}>{footer(column)}</div>}
             </div>
           );
         })}

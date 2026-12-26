@@ -1,0 +1,158 @@
+.trace {
+  min-width: 0;
+  container-type: inline-size;
+  font-size: var(--najimu-text-s);
+  color: var(--najimu-text);
+}
+
+.services {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--najimu-space-xs) var(--najimu-space-l);
+  padding: 0;
+  margin: 0;
+  margin-block-end: var(--najimu-space-m);
+  color: var(--najimu-text-muted);
+  list-style: none;
+}
+
+.service {
+  display: flex;
+  gap: var(--najimu-space-s);
+  align-items: center;
+}
+
+.key {
+  width: 10px;
+  height: 10px;
+  border-radius: calc(var(--najimu-radius-s) / 2);
+}
+
+.head,
+.row {
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) 5em minmax(0, 3fr);
+  gap: var(--najimu-space-l);
+  align-items: center;
+  padding-inline: var(--najimu-space-s);
+}
+
+.head {
+  min-height: 28px;
+  color: var(--najimu-text-muted);
+  border-block-end: 1px solid var(--najimu-border);
+}
+
+/* Time goes to the right in every language */
+.times,
+.track {
+  position: relative;
+  height: 1lh;
+  direction: ltr;
+}
+
+.tick {
+  position: absolute;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+/* The last one would be past the end */
+.tick:last-child:not(:first-child) {
+  translate: -100%;
+}
+
+/* Rows out of sight are not laid out, so that a trace of thousands stays light */
+.row {
+  min-height: 28px;
+  contain-intrinsic-height: auto 28px;
+  content-visibility: auto;
+  cursor: pointer;
+  border-radius: var(--najimu-radius-s);
+}
+
+.row:hover {
+  background: var(--najimu-surface-hover);
+}
+
+.row.is-selected {
+  background: var(--najimu-accent-soft);
+}
+
+.row:focus-visible {
+  outline: 2px solid var(--najimu-accent-text);
+  outline-offset: -2px;
+}
+
+.name {
+  display: flex;
+  gap: var(--najimu-space-xs);
+  align-items: center;
+  min-width: 0;
+}
+
+.text {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* A triangle, in a place as large as a finger needs */
+.toggle {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 24px;
+  height: 24px;
+}
+
+.toggle::before {
+  content: "";
+  border-block-start: 6px solid var(--najimu-text-muted);
+  border-inline: 4px solid transparent;
+}
+
+.toggle.is-closed::before {
+  rotate: -90deg;
+}
+
+.toggle.is-none {
+  visibility: hidden;
+}
+
+.failed {
+  display: flex;
+  flex: none;
+  color: var(--najimu-danger);
+}
+
+.bar {
+  position: absolute;
+  inset-block: 3px;
+  min-width: 2px;
+  border-radius: calc(var(--najimu-radius-s) / 2);
+}
+
+.bar.is-failed {
+  outline: 2px solid var(--najimu-danger);
+}
+
+.took {
+  font-variant-numeric: tabular-nums;
+  color: var(--najimu-text-muted);
+  text-align: end;
+  white-space: nowrap;
+}
+
+@container (max-width: 30em) {
+  .head,
+  .row {
+    grid-template-columns: minmax(0, 3fr) 4em minmax(0, 2fr);
+    gap: var(--najimu-space-s);
+  }
+
+  /* The first and the last are enough */
+  .tick:not(:first-child, :last-child) {
+    display: none;
+  }
+}
