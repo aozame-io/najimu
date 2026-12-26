@@ -99,11 +99,13 @@ Messages|Messages|chat|conversation|comments
 Send|Send|paper plane|submit
 Inbox|Inbox|tray|mail
 Phone|Phone|call|telephone|contact
+PhoneOff|Phone off|hang up|end a call|leave
 Heart|Heart|like|love|favorite
 Star|Star|favorite|rating
 Bookmark|Bookmark|save|read later
 ThumbsUp|Thumbs up|like|good|approve
 ThumbsDown|Thumbs down|dislike|bad|reject
+Hand|Hand|raise a hand|stop|wave
 Smile|Smile|emoji|happy|reaction
 AtSign|At sign|mention|email address
 # files
@@ -118,6 +120,7 @@ Paperclip|Paperclip|attach|attachment|file
 Image|Image|picture|photo
 Camera|Camera|photo|picture
 Video|Video|movie|film|record
+VideoOff|Video off|camera off|no picture
 Book|Book|read|guide|documentation
 BookOpen|Book open|read|guide|documentation
 Tag|Tag|label|price|category
@@ -158,6 +161,7 @@ Compare|Compare|diff|before|after
 Component|Component|cube|package|box|block
 # devices
 Monitor|Monitor|desktop|screen|display
+ScreenShare|Screen share|present|share a screen|cast
 Laptop|Laptop|computer|notebook
 Smartphone|Smartphone|mobile|phone|device
 Devices|Devices|responsive|screens

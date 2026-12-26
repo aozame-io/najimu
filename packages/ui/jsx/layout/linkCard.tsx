@@ -1,5 +1,6 @@
 /** @jsxRuntime automatic */
 /** @jsxImportSource #jsx */
+import { textAddress } from '#core/internal';
 import type { ReactNode } from '#jsx';
 
 import { cx } from '../../src/dom';
@@ -43,10 +44,11 @@ const OWN = 'own.invalid';
 /** The address if a press may follow it (no script, no file), and the host it leads to. */
 function linkOf(address: string): { follow?: { href: string }; host?: string } {
   const base = `https://${OWN}`;
-  const url = URL.canParse(address, base) ? new URL(address, base) : undefined;
-  if (url === undefined || !/^https?:$/u.test(url.protocol)) return {};
+  const href = textAddress(address, 'web');
+  if (href === undefined || !URL.canParse(href, base)) return {};
+  const url = new URL(href, base);
   return {
-    follow: { href: address },
+    follow: { href },
     ...(url.hostname === OWN ? {} : { host: url.host.replace(/^www\./u, '') }),
   };
 }

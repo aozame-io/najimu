@@ -23,6 +23,7 @@
 - `IconPicker`、`IconPickerButton`、`PickedIcon`：[图标选择器](./icon-picker.md)
 - `Recorder`、`Waveform`、`useRecorder`：[录音](./recorder.md)
 - `VoiceCall`、`VoiceOrb`、`useMicrophone`、`useVoiceLevel`：[语音对话](./voice.md)
+- `VideoCall`、`CallGrid`、`CallTile`、`CallControls`、`CallSound`、`CallLobby`、`CallDevices`、`IncomingCall`、`useCallMedia`、`useScreenShare`、`useCallDevices`：[视频通话](./calls.md)
 - `LocationButton`、`useCurrentLocation`：[当前位置](./location.md)
 - `PhotoCamera`、`CodeScanner`、`useCamera`、`readCodes`：[相机](./camera.md)
 
@@ -104,4 +105,4 @@
 
 - `Dice`、`rollDice`、`parseDice`：[骰子](./dice.md)
 
-<!-- translated from: d91060a9c6b1 -->
+<!-- translated from: e742c8f17709 -->

@@ -66,6 +66,7 @@
 - 日付と時刻をまとめて選ぶ `DateTimePicker` が入りました。カレンダーは `jumps` で遠い月へ移れ、`onMonthChange` で出ている月が分かります。[日付](./components/dates.md#a-day-with-a-time)へ
 - `Steps` に `description` と `error` と戻る操作が、`NavList` と `BottomNav` の項目に `count` が付きました。[ナビゲーション](./components/navigation.md#steps)へ
 - `MonthSelect` は、アプリが値を消すと空になります
+- `@najimu/chat` にビデオ通話の画面が入りました。`VideoCall`、`CallLobby`、`IncomingCall` と、カメラとマイクを扱う `useCallMedia` です。[ビデオ通話](./components/calls.md)を見てください
 
 ## 0.1.4 {#new-in-014}
 
@@ -77,4 +78,4 @@
 - `BarChart` は `rowColor` で 1 本ごとに色を変えられます。`BarList` は `null` と `note` を受け取り、`ScatterChart` には押したときの `onOpen` が付きました。[チャート](./charts.md)を見てください
 - `EventTimeline` は、重ならない `periods` を同じ列にまとめます
 
-<!-- translated from: a7db7cee27f0 -->
+<!-- translated from: 7d8a24764b5a -->

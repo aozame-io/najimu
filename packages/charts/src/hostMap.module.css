@@ -1,0 +1,141 @@
+.groups {
+  position: relative;
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--najimu-space-l) var(--najimu-space-2xl);
+}
+
+.group {
+  min-width: 0;
+}
+
+.name {
+  padding-block-end: var(--najimu-space-xs);
+  color: var(--najimu-text);
+}
+
+.count {
+  font-variant-numeric: tabular-nums;
+  color: var(--najimu-text-muted);
+}
+
+.fields {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--najimu-space-2xs);
+  padding: 0;
+  margin: 0;
+  list-style: none;
+}
+
+/* As large as a finger needs, by WCAG 2.5.8 */
+.place {
+  width: 24px;
+  height: 24px;
+  /* stylelint-disable-next-line najimu/known-tokens -- the name of an anchor, not a token */
+  anchor-scope: --najimu-host;
+}
+
+.field {
+  display: block;
+  height: 100%;
+}
+
+.field,
+.sample {
+  background: color-mix(in srgb, var(--mark) var(--strength, 100%), var(--najimu-surface));
+  border-radius: calc(var(--najimu-radius-s) / 2);
+}
+
+.is-1 {
+  --strength: 12%;
+}
+
+.is-2 {
+  --strength: 32%;
+}
+
+.is-3 {
+  --strength: 54%;
+}
+
+.is-4 {
+  --strength: 77%;
+}
+
+.is-5 {
+  --strength: 100%;
+}
+
+/* The worse, the stronger: those stand out, also where red and green look the same */
+.is-neutral,
+.is-success {
+  --strength: 30%;
+}
+
+.is-warning {
+  --strength: 65%;
+}
+
+/* Nothing is heard of it, which is not the same as little */
+.field.is-gap {
+  background: none;
+  border: 1px dashed var(--najimu-text-muted);
+}
+
+.field:is(:hover, :focus-visible) {
+  /* stylelint-disable-next-line najimu/known-tokens -- the name of an anchor, not a token */
+  anchor-name: --najimu-host;
+  outline: 2px solid var(--najimu-text);
+  outline-offset: 1px;
+}
+
+/* There for screen readers all the time, and as small as nothing until the pointer or the focus is here */
+.field .tip {
+  display: block;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  overflow: hidden;
+  white-space: nowrap;
+  border: 0;
+  clip-path: inset(50%);
+}
+
+/* Below the field, and on its other side where the place ends */
+.field:is(:hover, :focus-visible) .tip {
+  inset: auto;
+  width: max-content;
+  height: auto;
+  padding: var(--najimu-space-s) var(--najimu-space-m);
+  margin-block: var(--najimu-space-s);
+  position-area: block-end span-inline-end;
+  /* stylelint-disable-next-line najimu/known-tokens -- the name of an anchor, not a token */
+  position-anchor: --najimu-host;
+  position-try-fallbacks:
+    flip-inline,
+    flip-block,
+    flip-inline flip-block;
+  border: 1px solid var(--najimu-border);
+  clip-path: none;
+}
+
+.scale {
+  display: flex;
+  gap: var(--najimu-space-2xs);
+  align-items: center;
+  font-variant-numeric: tabular-nums;
+}
+
+.sample {
+  width: 16px;
+  height: 10px;
+}
+
+.sample.is-1 {
+  margin-inline-start: var(--najimu-space-xs);
+}
+
+.sample.is-5 {
+  margin-inline-end: var(--najimu-space-xs);
+}

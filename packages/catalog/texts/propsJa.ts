@@ -2660,6 +2660,87 @@ export const PROPS_JA: Readonly<Record<string, string>> = {
     'ボタンになる `<summary>` と `MenuBody`。',
   'Lays the list over the page, lined up with this side of the button. Left out, the CSS places it.':
     '一覧をページの上に重ね、ボタンのこの側にそろえます。省くと CSS で置きます。',
+  'Who takes part, the most important first. The person at the screen has `mine`.':
+    '参加者。大事な人から順に並べます。画面の前の本人には `mine` を付けます。',
+  'What they are, for screen readers: `People in the call`.':
+    '何が並んでいるか。読み上げソフト用です。例: `People in the call`',
+  'The id of the one that is shown large, `null` for nobody. Left out, the grid keeps it itself: a screen that is shared is large until the person chooses something else.':
+    '大きく見せる 1 人の id。だれも大きくしないなら `null`。省くと部品が自分で覚えます。共有された画面は、使う人がほかを選ぶまで大きく出ます。',
+  'The most tiles at once, 9 if left out. The others are behind a button, and are still heard.':
+    '一度に並べる数の上限。省くと 9。残りの人はボタンで見られ、声はそのまま聞こえます。',
+  'The speaker the voices come out of: an id of `useCallDevices`.':
+    '声を出すスピーカー。`useCallDevices` の id です。',
+  'The camera is off. With `onCameraOffChange`, a button changes it.':
+    'カメラがオフ。`onCameraOffChange` を渡すと、切り替えるボタンが出ます。',
+  'The person shares a screen. With `onSharingChange`, a button changes it.':
+    '画面を共有中。`onSharingChange` を渡すと、切り替えるボタンが出ます。',
+  'The person raised a hand. With `onHandRaisedChange`, a button changes it.':
+    '手を挙げている。`onHandRaisedChange` を渡すと、切り替えるボタンが出ます。',
+  'What a button with a gear opens: `CallDevices`.': '歯車のボタンで開くもの。`CallDevices` など。',
+  'Leaves the call.': '通話から抜けます。',
+  'The name of the button that leaves: `Leave the call`.':
+    '抜けるボタンの名前。例: `Leave the call`',
+  'More buttons, before the one that leaves: for the chat, for reactions.':
+    '抜けるボタンの前に足すボタン。チャットやリアクションなど。',
+  'Why the microphone gives nothing, as `useCallMedia` tells it. It is said, with what to do next.':
+    'マイクが使えない理由。`useCallMedia` の値を渡すと、次にすることと一緒に伝えます。',
+  'Why the camera gives nothing, in the same way.':
+    'カメラが使えない理由。使い方はマイクと同じです。',
+  'What else went wrong, and what to do about it.':
+    'ほかにうまくいかなかったことと、どうすればよいか。',
+  'What the call is, for screen readers: `Call with Ada`.':
+    '何の通話か。読み上げソフト用です。例: `Call with Ada`',
+  '`on` if left out. The others are said over the pictures.':
+    '省くと `on`。ほかの状態は、映像の上に言葉で出ます。',
+  'Other words for the state: `Waiting for Ada`.': '状態を表す別の言葉。例: `Waiting for Ada`',
+  "What is being said, as text, for those who cannot hear it. It has a line of its own below the pictures. Between two sentences give `''`: the line keeps its place, and the pictures their size.":
+    "話している内容の文字。聞こえない人が読みます。映像の下に専用の行を取ります。話が途切れている間は `''` を渡すと、行が残り、映像の大きさが変わりません。",
+  'At the start of the bar: the title of the meeting, how long it has been going.':
+    'ボタンの列の先頭に置くもの。会議の名前や経過時間など。',
+  'The picture and the sound, as they come from the connection of the app.':
+    '映像と音。アプリの接続から受け取ったものをそのまま渡します。',
+  'The address of a picture of them, for while the camera is off. Without one, the first letters of the name.':
+    'カメラがオフの間に出す、本人の画像のアドレス。無いときは名前の頭文字が出ます。',
+  'Whether the picture is turned as in a mirror. Left out, that of `mine` is. `false` for the back camera of a phone.':
+    '映像を鏡のように左右逆にするか。省くと `mine` の映像だけ逆にします。スマートフォンの背面のカメラでは `false` にします。',
+  'What is joined, for screen readers: `Weekly meeting`.':
+    '何に参加するか。読み上げソフト用です。例: `Weekly meeting`',
+  'Joins the call: by the button, and by Enter in a field of `children`.':
+    '通話に参加します。ボタンのほか、`children` の欄で Enter を押したときにも呼ばれます。',
+  'The text of the button: `Join`.': 'ボタンの文字。例: `Join`',
+  'It is on its way: the button turns, and another press does nothing.':
+    '参加の途中。ボタンの中で印が回り、もう一度押しても何も起きません。',
+  'Between the picture and the button: `CallDevices`, a field for the name, who is there already.':
+    '映像とボタンの間に置くもの。`CallDevices`、名前の欄、先に来ている人など。',
+  'Who calls.': '電話をかけてきた人。',
+  'The address of a picture of them.': 'その人の画像のアドレス。',
+  'More about it: the team, what the call is for.': '補足。チームの名前や、通話の用件など。',
+  'Answers. Start the microphone and the camera in it: browsers want a press for that.':
+    '電話に出ます。この中でマイクとカメラを始めてください。ブラウザーは、押したときにだけ許すことがあります。',
+  'With it, a button answers without the camera.': '渡すと、カメラなしで出るボタンが付きます。',
+  'The person at the screen: seen as in a mirror, and not heard.':
+    '画面の前の本人。鏡のように映り、声は鳴らしません。',
+  'It is a screen that `name` shares: shown whole, and large.':
+    '`name` が共有している画面。端を切らずに、大きく見せます。',
+  'The camera is off. Left out, it is seen from the `stream`, which the browser of the others may only tell late: until then the last picture stands still.':
+    'カメラがオフ。省くと `stream` から判断しますが、相手のブラウザーが気づくのが遅いことがあり、それまでは最後の映像が止まったまま残ります。',
+  'Whether their voice is heard now: a line goes around them.':
+    '今話しているか。話している間は線で囲みます。',
+  'Said only when it is not `good`.': '`good` でないときだけ伝えます。',
+  'Whether it is shown large. With `onPinnedChange`, a button changes it.':
+    '大きく見せているか。`onPinnedChange` を渡すと、切り替えるボタンが出ます。',
+  'More over the picture, at its top: a `Badge`, a `Menu`.':
+    '映像の上の端に足すもの。`Badge` や `Menu` など。',
+  'The id of the microphone in use. With `onMicrophoneChange` there is a list of them.':
+    '使っているマイクの id。`onMicrophoneChange` を渡すと、マイクの一覧が出ます。',
+  'The id of the camera in use. With `onCameraChange` there is a list of them.':
+    '使っているカメラの id。`onCameraChange` を渡すと、カメラの一覧が出ます。',
+  'The id of the speaker. With `onSpeakerChange` there is a list of them, where the browser can send sound to another one. Give the id to `CallGrid` or `VideoCall` too.':
+    'スピーカーの id。`onSpeakerChange` を渡すと、音の出し先を変えられるブラウザーでは一覧が出ます。同じ id を `CallGrid` か `VideoCall` にも渡します。',
+  'The streams that are heard: those of the others, not of the person at the screen.':
+    '鳴らすストリーム。ほかの人のもので、画面の前の本人のものは入れません。',
+  'The speaker it comes out of: an id of `useCallDevices`. Left out, that of the system.':
+    '音を出すスピーカー。`useCallDevices` の id です。省くと、端末で選ばれているものから出ます。',
   'One row for each time that was measured.': '測った時刻ごとに 1 行。',
   'The key of the time of a row: `2026-12-22T09:30:15` as a clock on the wall shows it. One with a time zone, such as a `Z` at its end, throws an error.':
     '行の時刻のキー。`2026-12-22T09:30:15` のように、壁の時計が示すとおりに書きます。末尾の `Z` のようなタイムゾーンが付いていると、エラーになります。',
@@ -2698,4 +2779,54 @@ export const PROPS_JA: Readonly<Record<string, string>> = {
   'When it was over. Given, the time between is shaded: an incident, a maintenance.':
     '終わった時刻。渡すと、その間に色が付きます。障害やメンテナンスに使います。',
   'What it was, in a few words.': '何が起きたかを短い言葉で。',
+  'The things that are watched, such as hosts or containers, by what they have in common.':
+    'ホストやコンテナのように監視するものを、共通点ごとにまとめて渡します。',
+  'From where on a number is good, high or too high. Left out, the colors go from light to strong in five steps.':
+    'どの数から良い、高い、高すぎるのか。省くと、薄い色から濃い色までの 5 段階になります。',
+  'The number with the lightest color. Left out, the smallest there is. Not with `levels`.':
+    '一番薄い色になる数。省くと、ある中で一番小さい数です。`levels` があると効きません。',
+  'The number with the strongest color. Left out, the largest there is. Not with `levels`.':
+    '一番濃い色になる数。省くと、ある中で一番大きい数です。`levels` があると効きません。',
+  'One of the eight chart colors by its number, or any CSS color. Left out, the main color of the app. Not with `levels`.':
+    '8 つあるチャートの色の番号か、CSS の色。省くとアプリの主な色です。`levels` があると効きません。',
+  'What the chart shows, in a few words: the name of the list for screen readers.':
+    '何のチャートかを短い言葉で。スクリーンリーダーが読む一覧の名前になります。',
+  'In any order: the largest are drawn first.': '順番は自由です。大きいものから描きます。',
+  'The height in pixels. Left out, 260.': '高さ（ピクセル）。省くと 260 です。',
+  'Lines at the number that this share of all is not above: `[0.5, 0.95]` for the median and the 95th percentile.':
+    '全体のうちこの割合がそれ以下に収まる数の所に、線を引きます。`[0.5, 0.95]` なら中央値と 95 パーセンタイルです。',
+  'How the numbers that were measured are written: options of `Intl.NumberFormat`, or a function.':
+    '測った数の書き方。`Intl.NumberFormat` のオプションか、関数を渡します。',
+  'What is counted, for the numbers on hover and the table: `Requests`. Left out: "Count", in the language of the app.':
+    '何を数えたか。ホバーしたときの数と表に出ます。`リクエスト` など。省くと、アプリの言語で「個数」と出ます。',
+  'What is measured, as the heading of the first column of the table: `Response time`.':
+    '何を測ったか。表の最初の列の見出しになります。`応答時間` など。',
+  'The height of the plot in pixels, without the names below it. Left out, 200.':
+    '描く領域の高さ（ピクセル）。下の名前は含みません。省くと 200 です。',
+  'All the numbers. The chart counts them.': '数の全部。チャートが数えます。',
+  'About how many bars there are. Their ends are at round numbers. Left out, 20.':
+    '棒のおおよその本数。棒の端は切りのよい数になります。省くと 20 です。',
+  'From top to bottom.': '上から下への順です。',
+  'The states there are, with their names and colors.': '状態の種類と、その名前と色。',
+  'The time where the chart starts, written as in the spans.':
+    '描く期間の始まり。`spans` と同じ書き方です。',
+  'The time where it ends.': '描く期間の終わり。',
+  'The key of the state whose share of the time is at the end of each row: `up`, for how long a service was there.':
+    '行の端に、この状態だった時間の割合を出します。サービスが動いていた割合なら `up` のように、状態のキーを渡します。',
+  '`false` takes away the link that opens the spans as a table. Screen readers get the table either way.':
+    '`false` にすると、期間を表で開くリンクが消えます。スクリーンリーダーには、どちらでも表が渡ります。',
+  'A locale for the times, such as `de-DE`. Left out, that of `UiProvider`, then of the page.':
+    '時刻のロケール。`de-DE` など。省くと `UiProvider` のもの、それも無ければページのものです。',
+  'What the steps lead to, in a few words: the name of the list for screen readers.':
+    '何に向かう段階なのかを短い言葉で。スクリーンリーダーが読む一覧の名前になります。',
+  'The steps in their order, with how many got there.': '順番どおりの段階と、そこまで進んだ数。',
+  'What is measured, in a few words. It is written below the number.':
+    '何を測ったかを短い言葉で。数の下に出ます。',
+  'The number of now. `null` when nothing was measured: a dash stands in its place.':
+    '今の数。測れていないときは `null` にすると、代わりに横線が出ます。',
+  'Where the arc starts. Left out, 0.': '弧の始まりの数。省くと 0 です。',
+  'Where the arc ends: all there is, or the most that is expected.':
+    '弧の終わりの数。全部の量か、見込まれる一番大きい数です。',
+  'From where on a number is good, high or too high. The arc has the color of its level, and the word is below the number.':
+    'どの数から良い、高い、高すぎるのか。弧はその段階の色になり、段階の名前が数の下に出ます。',
 };

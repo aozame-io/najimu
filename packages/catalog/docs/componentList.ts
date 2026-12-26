@@ -1,3 +1,4 @@
+// oxlint-disable max-lines -- 部品の一覧の表。分けても読みやすくならない
 /**
  * What the page "All components" shows: the components of React Aria Components and Mantine (as seen on
  * 2026-12-22), chosen because both have them or because most web apps need them. Once it is made, its name
@@ -276,6 +277,12 @@ export const GROUPS: Record<string, Planned[]> = {
     { title: 'Barcode', have: 'Barcode' },
     { title: 'Dice', have: 'Dice' },
     { title: 'Voice conversation', have: 'VoiceCall' },
+    { title: 'Video call', have: 'VideoCall' },
+    { title: 'People in a call', have: 'CallGrid' },
+    { title: 'One person in a call', have: 'CallTile' },
+    { title: 'Screen before a call', have: 'CallLobby' },
+    { title: 'Choosing a microphone and a camera', have: 'CallDevices' },
+    { title: 'Incoming call', have: 'IncomingCall' },
     { title: 'Schedule', have: 'Schedule' },
     { title: 'List that loads more', have: 'List' },
     { title: 'Very long list', have: 'VirtualList', aria: 'Virtualizer' },

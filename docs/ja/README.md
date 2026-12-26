@@ -71,6 +71,7 @@ Najimu は React、Preact、hono/jsx で使う部品のセットです。アイ�
 - [アイコンピッカー](./components/icon-picker.md)
 - [録音](./components/recorder.md)
 - [声での会話](./components/voice.md)
+- [ビデオ通話](./components/calls.md)
 - [現在地](./components/location.md)
 - [カメラ](./components/camera.md)
 - [QR コードとバーコード](./components/codes.md)
@@ -90,4 +91,4 @@ Najimu は React、Preact、hono/jsx で使う部品のセットです。アイ�
 - [電卓](./components/calculator.md)
 - [ダイス](./components/dice.md)
 
-<!-- translated from: 8fb9603ee6ea -->
+<!-- translated from: ade6b25257dd -->

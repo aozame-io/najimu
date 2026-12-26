@@ -25,7 +25,7 @@ import { address, text } from '../../../../tests/unsafeTexts';
 
 setupDom();
 const { Markdown } = await import('../../src/index');
-const { safeUrl } = await import('../../src/url');
+const { textAddress } = await import('../../../core/src/address');
 
 /** What Markdown can become: no element that loads, runs or sends anything, except `a` and `img`. */
 const ELEMENTS: Record<string, readonly string[]> = {
@@ -126,7 +126,7 @@ oracle({
   law: 'For every address, the one that is let through goes where the original went, and only to an allowed place',
   authority:
     'docs/ui/markdown.md "A text from anybody", and the URL Standard (how a browser reads an address: https://url.spec.whatwg.org/#concept-basic-url-parser)',
-  inputs: tuple(anyAddress, constantFrom('link' as const, 'picture' as const)),
+  inputs: tuple(anyAddress, constantFrom('link' as const, 'web' as const)),
   edges: [
     ['javascript:alert(1)', 'link'],
     ['JAVASCRIPT:alert(1)', 'link'],
@@ -135,16 +135,16 @@ oracle({
     ['javascript\t:alert(1)', 'link'],
     ['\n javascript:alert(1)', 'link'],
     [' \tjavascript:alert(1)\r ', 'link'],
-    ['mailto:a@b.example', 'picture'],
+    ['mailto:a@b.example', 'web'],
     ['tel:1', 'link'],
-    ['//a.example', 'picture'],
+    ['//a.example', 'web'],
     [String.raw`\\a.example`, 'link'],
     ['a:b', 'link'],
     [':', 'link'],
     ['', 'link'],
-  ] as [string, 'link' | 'picture'][],
-  check: async ([written, kind]: [string, 'link' | 'picture']) => {
-    const passed = safeUrl(written, kind);
+  ] as [string, 'link' | 'web'][],
+  check: async ([written, kind]: [string, 'link' | 'web']) => {
+    const passed = textAddress(written, kind);
     if (passed === undefined) return;
     expect([...(kind === 'link' ? LINKS : PICTURES), undefined]).toContain(schemeOf(passed));
     // What was dropped is what the browser drops itself

@@ -94,11 +94,13 @@ Messages|对话|聊天|评论
 Send|发送|纸飞机|提交
 Inbox|收件箱|托盘|邮件
 Phone|电话|通话|联系
+PhoneOff|挂断|结束通话|离开
 Heart|心形|喜欢|爱|收藏
 Star|星形|收藏|评分
 Bookmark|书签|保存|稍后阅读
 ThumbsUp|竖起拇指|赞|好|批准
 ThumbsDown|拇指向下|踩|不好|拒绝
+Hand|手|举手|停止
 Smile|笑脸|表情|开心|回应
 AtSign|艾特符号|提及|邮箱地址
 File|文件|文档|页面
@@ -112,6 +114,7 @@ Paperclip|回形针|附件|文件
 Image|图片|照片|图像
 Camera|相机|照片|拍照
 Video|视频|电影|录像
+VideoOff|关闭摄像头|没有画面
 Book|书|阅读|指南|文档
 BookOpen|打开的书|阅读|指南|文档
 Tag|标签|价格|分类
@@ -150,6 +153,7 @@ Layers|图层|堆叠|层级
 Compare|对比|差异|前后
 Component|组件|立方体|包|盒子
 Monitor|显示器|桌面|屏幕
+ScreenShare|共享屏幕|投屏|演示
 Laptop|笔记本电脑|电脑
 Smartphone|智能手机|手机|设备
 Devices|多种设备|响应式|屏幕

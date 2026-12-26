@@ -63,6 +63,7 @@
 - 新增同时选择日期和时间的 `DateTimePicker`。日历可用 `jumps` 跳到较远的月份，用 `onMonthChange` 得知显示的月份。参见[日期](./components/dates.md#a-day-with-a-time)
 - `Steps` 新增 `description`、`error` 和返回操作，`NavList` 和 `BottomNav` 的项目新增 `count`。参见[导航](./components/navigation.md#steps)
 - 应用清除值后，`MonthSelect` 会变为空
+- `@najimu/chat` 新增了视频通话的界面：`VideoCall`、`CallLobby`、`IncomingCall`，以及用于摄像头和麦克风的 `useCallMedia`。请参阅[视频通话](./components/calls.md)
 
 ## 0.1.4 {#new-in-014}
 
@@ -74,4 +75,4 @@
 - `BarChart` 可以用 `rowColor` 为单根柱子指定颜色，`BarList` 接受 `null` 和 `note`，`ScatterChart` 有了按下时调用的 `onOpen`。请看[图表](./charts.md)
 - `EventTimeline` 把不重叠的 `periods` 放在同一列
 
-<!-- translated from: a7db7cee27f0 -->
+<!-- translated from: 7d8a24764b5a -->

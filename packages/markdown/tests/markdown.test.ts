@@ -8,7 +8,6 @@ setupDom();
 const { Markdown, MarkdownStyles } = await import('../src/index');
 const { StyleTag } = await import('../src/styleTag');
 const { decoded } = await import('../src/entities');
-const { safeUrl } = await import('../src/url');
 
 afterEach(clear);
 
@@ -181,17 +180,6 @@ describe('a text from anybody', () => {
     expect(one('p').textContent).toContain('a b c d e f g');
     show('![f](javascript:alert(1))', { images: false });
     expect(all('a')).toHaveLength(0);
-  });
-
-  test('an address is the one the browser will read', () => {
-    expect(safeUrl('  https://a.example ', 'link')).toBe('https://a.example');
-    expect(safeUrl('java\tscript:alert(1)', 'link')).toBeUndefined();
-    expect(safeUrl('\u0001javascript:alert(1)', 'link')).toBeUndefined();
-    expect(safeUrl('/a:b', 'link')).toBe('/a:b');
-    expect(safeUrl('#top', 'link')).toBe('#top');
-    expect(safeUrl('tel:+81-3-0000-0000', 'link')).toBe('tel:+81-3-0000-0000');
-    expect(safeUrl('mailto:a@b.example', 'picture')).toBeUndefined();
-    expect(safeUrl('HTTPS://a.example/x.png', 'picture')).toBe('HTTPS://a.example/x.png');
   });
 
   test('a text nested too deep to read is shown as written, and nothing is thrown', () => {

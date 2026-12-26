@@ -106,11 +106,13 @@ export const MessagesSolidIcon: Icon = (props) => svg(d.messages, props, true);
 export const SendSolidIcon: Icon = (props) => svg(d.send, props, true);
 export const InboxSolidIcon: Icon = (props) => svg(s.inbox, props, true);
 export const PhoneSolidIcon: Icon = (props) => svg(d.phone, props, true);
+export const PhoneOffSolidIcon: Icon = (props) => svg(d.phoneOff, props, true);
 export const HeartSolidIcon: Icon = (props) => svg(d.heart, props, true);
 export const StarSolidIcon: Icon = (props) => svg(d.star, props, true);
 export const BookmarkSolidIcon: Icon = (props) => svg(d.bookmark, props, true);
 export const ThumbsUpSolidIcon: Icon = (props) => svg(s.thumbsUp, props, true);
 export const ThumbsDownSolidIcon: Icon = (props) => svg(s.thumbsDown, props, true);
+export const HandSolidIcon: Icon = (props) => svg(d.hand, props, true);
 export const SmileSolidIcon: Icon = (props) => svg(s.smile, props, true);
 export const AtSignSolidIcon: Icon = (props) => svg(d.atSign, props, true);
 
@@ -126,6 +128,7 @@ export const PaperclipSolidIcon: Icon = (props) => svg(d.paperclip, props, true)
 export const ImageSolidIcon: Icon = (props) => svg(s.image, props, true);
 export const CameraSolidIcon: Icon = (props) => svg(d.camera, props, true);
 export const VideoSolidIcon: Icon = (props) => svg(s.video, props, true);
+export const VideoOffSolidIcon: Icon = (props) => svg(s.videoOff, props, true);
 export const BookSolidIcon: Icon = (props) => svg(s.book, props, true);
 export const BookOpenSolidIcon: Icon = (props) => svg(s.bookOpen, props, true);
 export const TagSolidIcon: Icon = (props) => svg(s.tag, props, true);
@@ -168,6 +171,7 @@ export const ComponentSolidIcon: Icon = (props) => svg(s.component, props, true)
 
 // Devices and code
 export const MonitorSolidIcon: Icon = (props) => svg(d.monitor, props, true);
+export const ScreenShareSolidIcon: Icon = (props) => svg(s.screenShare, props, true);
 export const LaptopSolidIcon: Icon = (props) => svg(d.laptop, props, true);
 export const SmartphoneSolidIcon: Icon = (props) => svg(s.smartphone, props, true);
 export const DevicesSolidIcon: Icon = (props) => svg(d.devices, props, true);

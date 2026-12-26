@@ -1,6 +1,8 @@
 /** Reads one sheet of a workbook. The page stays alive meanwhile: a large one is read a piece at a time. */
+import { wholeAddress } from '#core/internal';
+
 import { pixels, type CellLook } from './cellStyles';
-import { safeAddress, type Relation } from './parts';
+import type { Relation } from './parts';
 import { areaOf, MOST_COLUMNS, MOST_ROWS, placeOf, type Merge } from './sheetPlaces';
 import { rowsMeasured } from './sheetSizes';
 import { spillsOf } from './sheetSpills';
@@ -203,7 +205,7 @@ export async function readSheet(xml: string, about: Reading): Promise<SheetData>
     },
     hyperlink(attrs) {
       const area = areaOf(attrs['ref']);
-      const address = safeAddress(relations.get(attrs['id'] ?? '')?.address);
+      const address = wholeAddress(relations.get(attrs['id'] ?? '')?.address, 'mail');
       if (area !== undefined && address !== undefined && links.size < MOST_LINKS)
         links.set(`${area.row} ${area.column}`, address);
     },

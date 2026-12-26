@@ -66,6 +66,8 @@ There is **no error** for these.
 - `DateTimePicker` is a day with a time. Calendars go far with `jumps`, and tell which month shows with `onMonthChange`. See [Dates](./components/dates.md#a-day-with-a-time)
 - `Steps` have a `description`, an `error` and a way back, and the items of `NavList` and `BottomNav` a `count`. See [Navigation](./components/navigation.md#steps)
 - A `MonthSelect` is empty when the app takes its value away
+- `@najimu/chat` has the screens of a video call: `VideoCall`, `CallLobby`, `IncomingCall`, and `useCallMedia` for the camera and the
+  microphone. See [Video calls](./components/calls.md)
 
 ## New in 0.1.4
 

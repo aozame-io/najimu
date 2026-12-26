@@ -42,6 +42,14 @@
 
 小数点、分组和负号随语言而定：这里是德语。
 
+## components-calllobby
+
+通话前的画面：看看自己的样子，确认声音能否听到，然后按按钮加入。
+
+- 传入 `useCallMedia` 的 `stream`。画面下方的线会随麦克风的声音变化
+- 画面和按钮之间放通话需要的内容，如 `CallDevices` 或姓名输入框
+- 它是一个表单，在输入框中按 Enter 也能加入
+
 ## components-conversationlist
 
 消息应用的对话列表。每一行显示最后一条消息、正在输入的提示或未发送的草稿，以及未读数量。
@@ -217,6 +225,14 @@
 
 日语的例子：名称、分组和搜索的语言由提供者的语言决定。
 
+## components-incomingcall
+
+有人来电：显示是谁，以及接听和拒绝的按钮。
+
+- 出现时会被朗读，焦点仍留在用户正在操作的地方
+- 请在 `onAnswer` 中启动麦克风和摄像头，因为浏览器可能只在按下时允许
+- 播放铃声、放在页面上方、以及移除它，都由应用来做
+
 ## components-list
 
 把同一类项目从上到下排列。有 `onLoadMore` 时，项目分批到达。
@@ -292,6 +308,38 @@
 ## components-selectionbar--nothing-chosen
 
 没有选择任何内容时显示 `idle`。
+
+## components-videocall
+
+带画面的通话：在可用的空间里尽量大地显示参加的人，下方是操作按钮。
+
+- 连接（WebRTC 或通话服务）由应用建立，并传入每个人的 `stream`。组件只显示画面、播放声音，不向任何地方发送
+- 只有两个人时，自己的画面在角落里缩小显示。共享的屏幕会自动放大，其他人也可以用图钉放大
+- 按钮只在传入对应的函数时出现：`onMuteChange`、`onCameraOffChange`、`onSharingChange`、`onHandRaisedChange`、`onEnd`
+- 麦克风和摄像头用 `useCallMedia` 打开，屏幕用 `useScreenShare`
+- 它会占满给定的高度
+
+示例中的人都是图画，不会使用你的摄像头和麦克风。
+
+## components-videocall--calling
+
+对方还没有接听。可以用 `stateLabel` 换成别的说法。
+
+## components-videocall--many
+
+超过 `max` 的人在后面的页中，但所有人的声音都能听到。
+
+## components-videocall--meeting
+
+人多时会自动排列，让每个画面尽可能大。正在说话的人有边框，需要知道的信息显示在画面上。
+
+## components-videocall--refused
+
+摄像头和麦克风未获允许时，会说明接下来该做什么。按按钮可以重试。
+
+## components-videocall--shared-screen
+
+共享的屏幕也是 `people` 中的一项，加上 `screen` 即可。它会自动放大，而且不会被裁切。
 
 ## components-virtuallist--infinite-scroll
 
@@ -2935,6 +2983,76 @@ VRM 是人物的文件。通过 `vrm` 传入 `@pixiv/three-vrm` 后，人物会�
 ## charts-timeserieschart--together
 
 同一 `group` 的两个图表：指针所在的时间在两者中都显示。在其中一个上拖动可选中一段，应用再把它作为 `from` 和 `to` 传给两者。用键盘时，Shift 加方向键选中，Enter 放大。
+
+## charts-funnel
+
+从第一个页面到付款完成的订单，每一步有多少人继续。
+
+- 两步之间显示上一步中有多少继续前进。要找出问题所在，先看这里
+- 右侧是到达该步的数量，以及占第一步的比例
+
+## charts-gauge
+
+用弧线显示最小值与最大值之间的一个数字：处理器使用率、连接池。
+
+- 外侧的细弧线是各个级别，可以看出离下一级还有多远
+- 级别名称写在数字下方，不只靠颜色表达
+- 对屏幕阅读器来说，它是带有数字和级别的仪表
+
+## charts-gauge--plain
+
+没有级别时，弧线使用应用的主色。
+
+## charts-gauge--unknown
+
+没有测量时显示短横线，与零不同。
+
+## charts-histogram
+
+显示各种大小的数字出现的次数：响应时间、订单金额。平均值会掩盖大多数很快、少数很慢的情况，而这里可以看到。
+
+- `values` 是全部数字，由图表统计。`bins` 是已经统计好的数字
+- `percentiles` 会画线：全部数字中有 95% 不超过 p95
+
+## charts-histogram--counted
+
+使用服务器已经统计好的数字。各区间的大小可以不同。
+
+## charts-hostmap
+
+一次显示许多同类内容，每个占一个小方格：例如数据中心各主机的繁忙程度。
+
+- 用来找出与众不同的少数几个。指针移上去会显示名称和数字
+- 虚线方格表示没有收到任何消息
+- 有 `href` 时，方格是该主机页面的链接，获得焦点时也会显示数字
+
+## charts-hostmap--steps
+
+没有级别时，颜色从浅到深分为五级。这个示例中的方格是链接。
+
+## charts-statetimeline
+
+显示几项内容各自在什么时间处于什么状态：正常或停止的服务，运行或失败的任务。
+
+- 宽度足够时，状态名称写在色带中；悬停时和表格中始终可以看到
+- 斜线部分是情况不明的时间
+- `share` 会在行末显示已知时间中处于该状态的比例
+
+## charts-statetimeline--checks
+
+一天中每分钟检查一次。连续相同的结果合为一条色带。
+
+## charts-treemap
+
+用面积显示整体的各部分，大小与数字成比例：各文件夹占用的磁盘、各服务的费用。
+
+- 适合几十个大小悬殊的部分。要比较两个几乎相同的，`BarList` 更合适
+- 同一 `group` 的内容相邻，颜色相同
+- 太小而放不下文字的区域，悬停时显示。屏幕阅读器会读出全部
+
+## charts-treemap--links
+
+没有分组时，全部使用同一种颜色。有 `href` 的区域是链接。
 
 ## components-dashboard
 

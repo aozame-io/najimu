@@ -1,6 +1,6 @@
 /** @jsxRuntime automatic */
 /** @jsxImportSource #jsx */
-import { wordsOf, useKeptFocus } from '#core/internal';
+import { wordsOf, useKeptFocus, NEW_TAB } from '#core/internal';
 import type { ReactNode } from '#jsx';
 import { Button, Link, Spinner } from '#ui';
 import { enCommon, cx } from '#ui/internal';
@@ -41,7 +41,7 @@ export function FrameCover({
           {words.retry}
         </Button>
         {isWeb(src) ? (
-          <Link href={src} target="_blank" rel="noopener noreferrer">
+          <Link href={src} {...NEW_TAB}>
             {words.frameOpen}
           </Link>
         ) : null}
