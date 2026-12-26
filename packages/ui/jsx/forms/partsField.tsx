@@ -265,13 +265,10 @@ export function PartsField(props: OwnProps) {
           enteredRef.current = input;
           if (input instanceof HTMLInputElement) input.select();
         }}
-        onClick={(e: FieldEvent) => {
-          // After the focus, Safari puts the caret where the press was: digits would go between the old ones
-          const input = controlOf(e);
-          if (enteredRef.current !== input) return;
+        onMouseUp={(e: FieldEvent & { preventDefault: () => void }) => {
+          // Safari puts the caret where the press was, after the click: digits would go between the old ones
+          if (enteredRef.current === controlOf(e)) e.preventDefault();
           enteredRef.current = undefined;
-          if (input instanceof HTMLInputElement && input.selectionStart === input.selectionEnd)
-            input.select();
         }}
       />
     );

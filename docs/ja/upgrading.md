@@ -67,6 +67,7 @@
 - `Steps` に `description` と `error` と戻る操作が、`NavList` と `BottomNav` の項目に `count` が付きました。[ナビゲーション](./components/navigation.md#steps)へ
 - `MonthSelect` は、アプリが値を消すと空になります
 - Safari でも、`DateField`、`TimeField`、日付を選ぶ部品の欄を押すと、中の数字が選ばれます。前は、続けて打った数字が元の数字の間に入っていました
+- Safari で `Gallery` と `Carousel` が動いている途中に続けて押しても、正しい画像で止まります
 - `@najimu/chat` にビデオ通話の画面が入りました。`VideoCall`、`CallLobby`、`IncomingCall` と、カメラとマイクを扱う `useCallMedia` です。[ビデオ通話](./components/calls.md)を見てください
 - 組織を管理する部品のパッケージ `@najimu/organization` が増えました。メンバー、招待、権限、チームを扱えます。[組織](./components/organizations.md)を見てください
 
@@ -80,4 +81,4 @@
 - `BarChart` は `rowColor` で 1 本ごとに色を変えられます。`BarList` は `null` と `note` を受け取り、`ScatterChart` には押したときの `onOpen` が付きました。[チャート](./charts.md)を見てください
 - `EventTimeline` は、重ならない `periods` を同じ列にまとめます
 
-<!-- translated from: 3271e1115d79 -->
+<!-- translated from: b7005d173c18 -->
