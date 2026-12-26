@@ -34,6 +34,15 @@ describe('an address in a text', () => {
     expect(wholeAddress(written, 'link')).toBeUndefined();
   });
 
+  test('spaces and controls at the ends are dropped, also when there are very many', () => {
+    const many = '\0 '.repeat(200_000);
+    const start = performance.now();
+    expect(textAddress(`${many}/a b${many}`, 'link')).toBe('/a b');
+    expect(textAddress(`/a${many}b`, 'link')).toBe(`/a${many}b`);
+    expect(textAddress(many, 'link')).toBe('');
+    expect(performance.now() - start).toBeLessThan(1000);
+  });
+
   test('a mail and a phone number are links, and nothing to fetch', () => {
     expect(textAddress('mailto:a@b.example', 'web')).toBeUndefined();
     expect(textAddress('tel:1', 'web')).toBeUndefined();
