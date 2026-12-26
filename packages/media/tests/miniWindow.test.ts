@@ -108,6 +108,21 @@ describe('a mini window', () => {
     await flush(120);
     expect([mini().docked, one('.najimu-content').style.aspectRatio]).toEqual([false, '']);
   });
+  test('keeps the focus when what had it goes away as the page scrolls, and takes it from nothing else', async () => {
+    const { start } = setup({ slot: true });
+    start();
+    await flush(120);
+    tell(0.3);
+    await flush(120);
+    named('Resize Harbor talk').focus();
+    tell(0.9);
+    await flush(120);
+    expect(document.activeElement).toBe(box());
+    box().blur();
+    tell(0.3);
+    await flush(120);
+    expect(document.activeElement).toBe(document.body);
+  });
   test('without a slot it is in the corner, and goes back by what the app says', async () => {
     const onReturn = mock((): void => {});
     const onClose = mock((): void => {});
