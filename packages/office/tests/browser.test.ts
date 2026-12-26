@@ -175,7 +175,8 @@ describe.each(FRAMEWORKS)('%s', (framework) => {
       `document.querySelector('button[aria-pressed="false"][title="Comments"]').click()`,
     );
     const inSight = `(() => { const box = ${pin}.getBoundingClientRect(); return box.top > 0 && box.bottom < 641; })()`;
-    expect(await view.evaluate<boolean>(inSight)).toBe(false);
+    // Out of it, once the paragraphs above have their real height
+    await seen(`!${inSight}`, '1');
     const card = `document.querySelector('[data-comment="far"] button')`;
     await seen(card, `${card}.click()`);
     await seen(inSight, '1');
