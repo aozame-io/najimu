@@ -145,7 +145,7 @@ export default function MonthOrders() {
         data={months}
         x="month"
         series={[{ key: 'orders', label: 'Orders' }]}
-        onOpen={(row) => setOpened(String(row.month))}
+        onOpen={(row) => setOpened(String(row['month']))}
       />
       <p>{opened === '' ? 'Press a month' : `The orders of ${opened}`}</p>
     </>
@@ -926,4 +926,4 @@ export default function Profit() {
 任何有两条数值轴的图表。这类图表请使用图表库，并把上面的图表颜色交给它。
 世界地图在 [`@najimu/maps`](./maps.md) 中。
 
-<!-- translated from: e07f62a571d2 -->
+<!-- translated from: 2d35e6ae4aa9 -->

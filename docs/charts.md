@@ -151,7 +151,7 @@ export default function MonthOrders() {
         data={months}
         x="month"
         series={[{ key: 'orders', label: 'Orders' }]}
-        onOpen={(row) => setOpened(String(row.month))}
+        onOpen={(row) => setOpened(String(row['month']))}
       />
       <p>{opened === '' ? 'Press a month' : `The orders of ${opened}`}</p>
     </>

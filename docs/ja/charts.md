@@ -149,7 +149,7 @@ export default function MonthOrders() {
         data={months}
         x="month"
         series={[{ key: 'orders', label: 'Orders' }]}
-        onOpen={(row) => setOpened(String(row.month))}
+        onOpen={(row) => setOpened(String(row['month']))}
       />
       <p>{opened === '' ? 'Press a month' : `The orders of ${opened}`}</p>
     </>
@@ -938,4 +938,4 @@ export default function Profit() {
 値の軸が 2 本あるチャートはありません。それにはチャートのライブラリを使い、上のチャートの色を渡してください。
 世界地図は [`@najimu/maps`](./maps.md) にあります。
 
-<!-- translated from: e07f62a571d2 -->
+<!-- translated from: 2d35e6ae4aa9 -->

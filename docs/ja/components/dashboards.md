@@ -166,7 +166,7 @@ import {
   timeRangeOf,
   type TimeRange,
 } from '@najimu/dashboard/react';
-import { Inline, Stack } from '@najimu/ui/react';
+import { Stack } from '@najimu/ui/react';
 import { useState } from 'react';
 
 /** Stands for the server of the app: 60 numbers between both ends. */
@@ -179,13 +179,13 @@ function requestsBetween(from: string, to: string) {
   }));
 }
 
-export function Watched() {
+export default function Watched() {
   const [range, setRange] = useState<TimeRange>({ last: 'PT1H' });
   const [now, setNow] = useState(() => new Date());
   const { from, to } = timeRangeOf(range, { now });
   return (
     <Stack>
-      <Inline>
+      <Stack row align="center">
         <TimeRangePicker
           value={range}
           onChange={(next) => {
@@ -194,11 +194,11 @@ export function Watched() {
           }}
         />
         <RefreshButton onRefresh={() => setNow(new Date())} defaultValue="PT30S" />
-      </Inline>
+      </Stack>
       <TimeSeriesChart
         label="Requests a second"
-        rows={requestsBetween(from, to)}
-        xKey="at"
+        data={requestsBetween(from, to)}
+        x="at"
         series={[{ key: 'requests', label: 'Requests' }]}
       />
     </Stack>
@@ -266,7 +266,7 @@ function search(query: string) {
   );
 }
 
-export function ShopLogs() {
+export default function ShopLogs() {
   const [query, setQuery] = useState('');
   const [asked, setAsked] = useState('');
   return (
@@ -325,7 +325,7 @@ const SPANS: TraceSpan[] = [
   },
 ];
 
-export function Checkout() {
+export default function Checkout() {
   const [selected, setSelected] = useState<string>();
   return (
     <TraceView label="POST /checkout" spans={SPANS} selected={selected} onSelect={setSelected} />
@@ -347,8 +347,10 @@ export function Checkout() {
 ```tsx file=src/Health.tsx live=360
 import { AlertList, ServiceGoal } from '@najimu/dashboard/react';
 import { Button, Card, Empty, Stack } from '@najimu/ui/react';
+import { useState } from 'react';
 
-export function Health({ onSilence }: { onSilence: (id: string) => void }) {
+export default function Health() {
+  const [isSilenced, setSilenced] = useState(false);
   return (
     <Stack>
       <Card>
@@ -362,13 +364,13 @@ export function Health({ onSilence }: { onSilence: (id: string) => void }) {
           {
             id: 'pay',
             title: 'Many payments fail',
-            state: 'firing',
+            state: isSilenced ? 'silenced' : 'firing',
             time: '12 minutes',
             detail: '6.2% of 5%',
             href: '/alerts/pay',
             actions: (
-              <Button size="s" onClick={() => onSilence('pay')}>
-                Silence
+              <Button size="s" onClick={() => setSilenced((is) => !is)}>
+                {isSilenced ? 'Alert again' : 'Silence'}
               </Button>
             ),
           },
@@ -391,4 +393,4 @@ export function Health({ onSilence }: { onSilence: (id: string) => void }) {
 Najimu のカタログの「Examples / Shop overview」に、出来上がったページがあります。上に期間、その下に 8 つのウィジェットがあり、足す、元に戻す、最初に戻す操作もできます。
 ソースは `packages/catalog/stories/shop` にあります。
 
-<!-- translated from: b19f9fd38bb4 -->
+<!-- translated from: d29dbfe6bc68 -->
