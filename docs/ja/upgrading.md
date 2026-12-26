@@ -54,6 +54,18 @@
 - `ChatMessages` に `compact` が付きました。動画の横の、書き込みの多いチャットのためです
 - `MiniWindowHost` の小さいウィンドウは、端をドラッグして幅を変えられます。中の `Video` には、隅へ送るボタンが付きます。`useMiniWindow().dock()` でも送れます
 - `SearchField` は、アプリの `onKeyDown` も呼びます。前は呼んでいませんでした
+- `MenuItem` に、リンクにする `href`、`tone="danger"`、`disabled` が付きました。[メニュー](./components/overlays.md#a-list-of-actions)を見てください
+- `Popover` の中身を関数で書くと、中から閉じられます
+- `CommandPalette` に、サーバーで探すための `onSearch` が付きました
+- トーストに `id`、`title`、`busy` を渡せます。同じ `id` の次のトーストは、その場で入れ替わります。`Notice` にも `busy` が付きました
+- `DataTable` に、合計の行（列の `total`）、開く行（`details`）、隠せる列（`hideable`）が付きました。[データ](./components/data.md#totals-details-and-hidden-columns)を見てください
+- `FormField` は `limit` で文字数を数え、`TextArea` は `grows` で文に合わせて伸びます。[フォーム](./forms.md#how-long-a-text-may-be)へ
+- `ComboBox` と `MultiSelect` は、`onCreate` で一覧に無いものを足せます。`MultiSelect` には `max` もあります。[選ぶ部品](./components/choosing.md#words-that-are-not-in-the-list-yet)へ
+- `DropZone` に `maxFileSize` と `maxFiles` が付き、`onRefuse` に理由が届きます。[ファイル](./components/text-fields.md#files)へ
+- どんな一覧も絞り込める `FilterBar` と、候補の出る検索欄の `SearchBox` が入りました。[データ](./components/data.md#searching-and-filtering)へ
+- 日付と時刻をまとめて選ぶ `DateTimePicker` が入りました。カレンダーは `jumps` で遠い月へ移れ、`onMonthChange` で出ている月が分かります。[日付](./components/dates.md#a-day-with-a-time)へ
+- `Steps` に `description` と `error` と戻る操作が、`NavList` と `BottomNav` の項目に `count` が付きました。[ナビゲーション](./components/navigation.md#steps)へ
+- `MonthSelect` は、アプリが値を消すと空になります
 - `@najimu/chat` にビデオ通話の画面が入りました。`VideoCall`、`CallLobby`、`IncomingCall` と、カメラとマイクを扱う `useCallMedia` です。[ビデオ通話](./components/calls.md)を見てください
 - 組織を管理する部品のパッケージ `@najimu/organization` が増えました。メンバー、招待、権限、チームを扱えます。[組織](./components/organizations.md)を見てください
 
@@ -67,4 +79,4 @@
 - `BarChart` は `rowColor` で 1 本ごとに色を変えられます。`BarList` は `null` と `note` を受け取り、`ScatterChart` には押したときの `onOpen` が付きました。[チャート](./charts.md)を見てください
 - `EventTimeline` は、重ならない `periods` を同じ列にまとめます
 
-<!-- translated from: 00de9aceac52 -->
+<!-- translated from: 6118bfacf996 -->

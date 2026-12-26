@@ -289,7 +289,7 @@ export default function Countries() {
 ```
 
 Only what is in the list can be chosen. When the focus leaves the field, other words are gone. For free text use a
-`TextField`.
+`TextField`, and for new items [`onCreate`](#words-that-are-not-in-the-list-yet).
 
 When the list is on your server, search there: `onSearch` gives you the words at each change, `items` takes what
 you found, and `loading` says that you are still looking. Wait a moment before you ask the server, and ignore answers that come
@@ -335,6 +335,44 @@ export function PersonField({ find }: { find: (text: string) => Promise<ListItem
 ```
 
 Pass a `find` that stays the same between renders, such as a function outside of the component.
+
+### Words that are not in the list yet
+
+`onCreate` lets people add their own, such as a tag. The list then ends with `Add “travel”`, and Enter does the same. Give back
+the new item, and it is chosen. `max` says how many can be chosen.
+
+```tsx file=src/TagField.tsx live
+import { FormField, MultiSelect, type ListItem } from '@najimu/ui/react';
+import { useState } from 'react';
+
+const TAGS: ListItem[] = [
+  { id: 'design', title: 'Design' },
+  { id: 'research', title: 'Research' },
+  { id: 'writing', title: 'Writing' },
+];
+
+export default function TagField() {
+  const [tags, setTags] = useState<ListItem[]>(TAGS.slice(0, 1));
+  return (
+    <FormField label="Tags" hint="Up to 5">
+      {(control) => (
+        <MultiSelect
+          {...control}
+          items={TAGS}
+          value={tags}
+          onChange={setTags}
+          onCreate={(text) => ({ id: text.toLowerCase(), title: text })}
+          max={5}
+        />
+      )}
+    </FormField>
+  );
+}
+```
+
+- Words that are in the list already, also in other letters (`DESIGN`), are chosen and not made a second time
+- Where the server gives the `id`, give back nothing, save it, and then put the new item into `value` yourself
+- While `loading` or an `error` shows, nothing can be added: what is on its way may be just that
 
 <!-- props: ComboBox MultiSelect -->
 

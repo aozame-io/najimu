@@ -25,6 +25,7 @@ import { MEDIA_JA, MEDIA_ZH } from './labelsMedia';
 import { MESSAGES_JA, MESSAGES_ZH } from './labelsMessages';
 import { MODEL_JA, MODEL_ZH } from './labelsModel';
 import { MONITOR_JA, MONITOR_ZH } from './labelsMonitor';
+import { MORE_JA, MORE_ZH } from './labelsMore';
 import { ORGANIZATION_JA, ORGANIZATION_ZH } from './labelsOrganization';
 import { PHONE_JA, PHONE_ZH } from './labelsPhone';
 import { RUNNER_JA, RUNNER_ZH } from './labelsRunner';
@@ -113,6 +114,7 @@ export const NAMES: Readonly<Record<string, Words>> = {
     ...NAMES_JA,
     ...MAPS_JA,
     ...MEDIA_JA,
+    ...MORE_JA,
     ...MESSAGES_JA,
     ...DASHBOARD_JA,
     ...DEVICE_JA,
@@ -142,6 +144,7 @@ export const NAMES: Readonly<Record<string, Words>> = {
     ...NAMES_ZH,
     ...MAPS_ZH,
     ...MEDIA_ZH,
+    ...MORE_ZH,
     ...MESSAGES_ZH,
     ...DASHBOARD_ZH,
     ...DEVICE_ZH,

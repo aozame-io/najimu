@@ -287,7 +287,7 @@ export default function Countries() {
 }
 ```
 
-選べるのは一覧にあるものだけです。一覧にない言葉は、欄から離れると消えます。自由に書いてもらうなら `TextField` を使ってください。
+選べるのは一覧にあるものだけです。一覧にない言葉は、欄から離れると消えます。自由に書いてもらうなら `TextField`、一覧に足してもらうなら [`onCreate`](#words-that-are-not-in-the-list-yet) を使ってください。
 
 一覧がサーバーにあるなら、サーバーで探します。打った言葉は変わるたびに `onSearch` に来ます。見つかったものを `items` に渡し、探している間は
 `loading` で伝えます。サーバーに聞く前に少し待ち、遅れて届いた答えは捨ててください。検索が失敗したら、使う人に見せる文を `error` に、
@@ -333,6 +333,44 @@ export function PersonField({ find }: { find: (text: string) => Promise<ListItem
 ```
 
 `find` には、コンポーネントの外に書いた関数など、描き直しても変わらないものを渡します。
+
+### まだ一覧に無い言葉 {#words-that-are-not-in-the-list-yet}
+
+`onCreate` を渡すと、タグのように自分の言葉を足せます。一覧の最後に「「travel」を追加」の行が出て、Enter でも足せます。新しい項目を
+返すと、それが選ばれます。選べる数は `max` で決めます。
+
+```tsx file=src/TagField.tsx live
+import { FormField, MultiSelect, type ListItem } from '@najimu/ui/react';
+import { useState } from 'react';
+
+const TAGS: ListItem[] = [
+  { id: 'design', title: 'Design' },
+  { id: 'research', title: 'Research' },
+  { id: 'writing', title: 'Writing' },
+];
+
+export default function TagField() {
+  const [tags, setTags] = useState<ListItem[]>(TAGS.slice(0, 1));
+  return (
+    <FormField label="Tags" hint="Up to 5">
+      {(control) => (
+        <MultiSelect
+          {...control}
+          items={TAGS}
+          value={tags}
+          onChange={setTags}
+          onCreate={(text) => ({ id: text.toLowerCase(), title: text })}
+          max={5}
+        />
+      )}
+    </FormField>
+  );
+}
+```
+
+- もう一覧にある言葉は、`DESIGN` のように字の形が違っても、新しく作らずにそれを選びます
+- `id` をサーバーが決めるときは、何も返さずに保存し、そのあと新しい項目を自分で `value` に入れてください
+- `loading` や `error` が出ている間は足せません。探している途中のものが、まさにそれかもしれないからです
 
 <!-- props: ComboBox MultiSelect -->
 
@@ -393,4 +431,4 @@ export default function Review() {
 
 <!-- props: Rating -->
 
-<!-- translated from: 145bbd4af4da -->
+<!-- translated from: 024545f853d7 -->

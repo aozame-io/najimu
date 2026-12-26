@@ -23,9 +23,10 @@ export default function OrderMenu() {
   return (
     <Menu label="Actions">
       <MenuItem title="Copy the link" icon={<LinkIcon />} onClick={() => {}} />
+      <MenuItem title="Open the customer" href="#customer" />
       <MenuItem title="Starred" checked={starred} onClick={() => setStarred(!starred)} />
       <MenuSeparator />
-      <MenuItem title="Delete…" icon={<TrashIcon />} onClick={() => {}} />
+      <MenuItem title="Delete…" tone="danger" icon={<TrashIcon />} onClick={() => {}} />
     </Menu>
   );
 }
@@ -35,6 +36,9 @@ With `icon`, the button shows the icon and the label is its name: `icon={<Ellips
 `label={'Actions for ' + name}`.
 
 An item with `checked` turns something on and off, and leaves the menu open. To choose a value, use a [`Select`](./choosing.md).
+
+An item with `href` is a link: it goes to a page, and can be opened in a new tab. `tone="danger"` is for what takes something away. An item that
+is `disabled` stays in the list, and the keys pass it by.
 
 <!-- props: Menu MenuItem -->
 
@@ -267,6 +271,41 @@ export default function ViewSettings() {
 }
 ```
 
+To close it from inside, such as after something in it was saved, write its content as a function. It gets what closes the panel, and the focus
+goes back to the button.
+
+```tsx file=src/NoteButton.tsx live=240
+import { Button, FormField, Popover, Stack, TextField } from '@najimu/ui/react';
+import { useState } from 'react';
+
+export default function NoteButton() {
+  const [note, setNote] = useState('');
+  return (
+    <Stack>
+      <Popover label="Add a note" title="Note">
+        {(close) => (
+          <form
+            onSubmit={(event) => {
+              event.preventDefault();
+              setNote(String(new FormData(event.currentTarget).get('note')));
+              close();
+            }}
+          >
+            <Stack>
+              <FormField label="Note">
+                {(control) => <TextField {...control} name="note" defaultValue={note} />}
+              </FormField>
+              <Button type="submit">Save</Button>
+            </Stack>
+          </form>
+        )}
+      </Popover>
+      <span>Note: {note === '' ? 'none' : note}</span>
+    </Stack>
+  );
+}
+```
+
 <!-- props: Popover -->
 
 ## A few words more
@@ -366,5 +405,8 @@ export default function Commands() {
 ```
 
 `keys` only shows a shortcut. Listening to it is up to your app. Everything in here should be reachable another way, too.
+
+To find things on your server too, such as customers, pass `onSearch`. It gets the words after each change, and the palette then shows
+`commands` as you give them: filter your own actions yourself. Say that you are looking with `loading`, as in [`ComboBox`](./choosing.md#find-by-typing).
 
 <!-- props: CommandPalette Command -->

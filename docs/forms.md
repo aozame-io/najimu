@@ -23,6 +23,28 @@ export default function Email() {
 
 <!-- props: FormField -->
 
+## How long a text may be
+
+`limit` shows the count of the characters below the field: `12 / 160`. Nothing is cut off, as `maxLength` would do with a text
+that is pasted. A text that is too long stays, the field says so, and the browser does not send the form.
+
+```tsx file=src/About.tsx live
+import { FormField, TextArea } from '@najimu/ui/react';
+
+export default function About() {
+  return (
+    <FormField label="About you" hint="Everybody can read it." limit={160}>
+      {(control) => <TextArea {...control} name="about" rows={2} grows />}
+    </FormField>
+  );
+}
+```
+
+- It counts as `maxLength` does: a letter is 1, and most emoji are 2. Check the length on the server too, and count there in the same way
+- Screen readers read `Up to 160 characters` with the field, and the error when it is too long. They do not read the count at each key
+- `grows` makes a `TextArea` as high as its text, from `rows` up to half of the window
+- `limit` is for a `TextField` and a `TextArea`. The editors for formatted text have no plain text to count
+
 ## Check and send
 
 Check when the form is sent, not at every key. Say what is wrong at each field, and move the focus to

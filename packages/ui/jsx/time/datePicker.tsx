@@ -10,7 +10,7 @@ import type { PartLabels } from '../forms/partsField';
 import { useLocale } from '../lib/context';
 import { lookOf, type LookProps } from '../lib/look';
 import { useOwn } from '../lib/useOwn';
-import { AUTO } from '../overlays/popup';
+import { AUTO, closePopover } from '../overlays/popup';
 import { usePopover } from '../overlays/usePopover';
 import { enCommon } from '../words/wordsCommon';
 import { Calendar, RangeCalendar, type DateRange } from './calendar';
@@ -64,10 +64,7 @@ function WithCalendar({
     popupRef.current?.querySelector<HTMLElement>('[data-day][tabindex="0"]')?.focus();
     return () => setOpened((count) => count + 1);
   }, [isOpen, popupRef]);
-  const close = (): void => {
-    const panel = document.querySelector(`#${CSS.escape(id)}`);
-    if (panel instanceof HTMLElement) panel.hidePopover();
-  };
+  const close = (): void => closePopover(id);
   const opener: Record<string, string> = { command: 'toggle-popover', commandfor: id };
   return (
     <span ref={outer} {...lookOf(s['picker'], look)}>

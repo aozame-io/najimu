@@ -3,6 +3,7 @@ import {
   DateField,
   DatePicker,
   DateRangePicker,
+  DateTimePicker,
   Fieldset,
   FormField,
   Grid,
@@ -25,6 +26,7 @@ import { inEnglish } from './language';
  * - `DatePicker`: to see the days of the week. Typing works too
  * - `DateRangePicker`: from one day to another. Say with `Fieldset` what the period is
  * - `TimeField`: a time, as `09:30`
+ * - `DateTimePicker`: both in one, as `2026-12-22T09:30`
  *
  * All of them follow `locale`: the order of year, month and day, separators, digits, 12 or 24
  * hours, and the calendar. The value is always `2026-12-22` and `21:05`.
@@ -42,7 +44,7 @@ import { inEnglish } from './language';
 const meta: Meta<DatePickerProps> = {
   title: 'Components/DatePicker',
   component: DatePicker,
-  subcomponents: { DateField, DateRangePicker, TimeField },
+  subcomponents: { DateField, DateRangePicker, DateTimePicker, TimeField },
   args: {
     today: '2026-12-22',
     value: '2026-12-10',
@@ -199,5 +201,36 @@ export const Countries: StoryObj<DatePickerProps> = {
     await userEvent.keyboard('31');
     await waitFor(() => expect(typed(group('배송일'))).toBe('20261231'));
     await expect(typed(group('วันจัดส่ง'))).toBe('31122569');
+  }),
+};
+
+function Meeting() {
+  const [start, setStart] = useState<string | undefined>('2026-12-22T09:30');
+  return (
+    <FormField label="Start" hint={start ?? 'No whole date yet'}>
+      {(control) => (
+        <DateTimePicker
+          {...control}
+          locale="en-US"
+          today="2026-12-22"
+          value={start}
+          onChange={setStart}
+        />
+      )}
+    </FormField>
+  );
+}
+/** `DateTimePicker` is a day with a time. The value has no time zone. */
+export const WithTime: StoryObj<DatePickerProps> = {
+  render: () => <Meeting />,
+  play: inEnglish(async ({ canvas, userEvent }) => {
+    const hour = canvas.getByRole('textbox', { name: /^hour/iu });
+    await userEvent.clear(hour);
+    await userEvent.type(hour, '11');
+    await expect(await canvas.findByText('2026-12-22T11:30')).toBeVisible();
+    await userEvent.clear(hour);
+    await expect(await canvas.findByText('No whole date yet')).toBeVisible();
+    await userEvent.type(hour, '10');
+    await expect(await canvas.findByText('2026-12-22T10:30')).toBeVisible();
   }),
 };

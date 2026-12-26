@@ -1,0 +1,32 @@
+.count {
+  position: relative;
+  box-sizing: border-box;
+  display: inline-grid;
+  flex: none;
+  place-items: center;
+  min-width: calc(var(--najimu-text-s) * 1.6);
+  height: calc(var(--najimu-text-s) * 1.6);
+  padding: 0 var(--najimu-space-xs);
+  margin-inline-start: auto;
+  font-size: var(--najimu-text-s);
+  font-weight: var(--najimu-weight-medium);
+  font-variant-numeric: tabular-nums;
+  line-height: 1;
+  color: var(--najimu-on-accent-mark);
+  background: var(--najimu-accent-mark);
+  border-radius: var(--najimu-radius-full);
+}
+
+/* The item around it is `position: relative`, and has the icon in its middle */
+.count.is-on-icon {
+  position: absolute;
+  inset-block-start: 0;
+  inset-inline-start: calc(50% + var(--najimu-space-xs));
+  margin: 0;
+}
+
+@media (forced-colors: active) {
+  .count {
+    border: 1px solid CanvasText;
+  }
+}

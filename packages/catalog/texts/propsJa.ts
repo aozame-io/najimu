@@ -1,6 +1,104 @@
 // oxlint-disable max-lines -- 訳の表。分けても読みやすくならない
 /** Najimu の props の説明の日本語訳。キーは部品のソース（packages/）のコメントで、1 行に直したもの。無いものは英語のまま出る */
 export const PROPS_JA: Readonly<Record<string, string>> = {
+  'As `2026-12-22T09:30`, the time where the user is or where the thing happens: it has no time zone. `undefined` until both the day and the time are there. Left out, the control keeps it itself.':
+    '`2026-12-22T09:30` の形。使う人のいる場所か、それが行われる場所の時刻で、タイムゾーンは付きません。日付と時刻がそろうまでは `undefined` です。省くと、部品が自分で持ちます。',
+  'The day and the time at first, where the app does not keep them.':
+    'アプリが持たないときの、最初の日付と時刻。',
+  'The first and the last that can be chosen: `2026-12-22T09:00`, or a day for all of it.':
+    '選べる最初と最後。`2026-12-22T09:00` の形か、その日全部なら日付だけ。',
+  'Two lists in place of the name of the month, to go far with a few presses: to the year of a birth. They have the years from `min` to `max`, or 100 back and 10 ahead. Not in calendars with other months.':
+    '月の名前の代わりに一覧を 2 つ置き、生まれた年のような遠い月へ少ない操作で移れます。年は `min` から `max` まで、無ければ 100 年前から 10 年先までです。月の分け方が違う暦では出ません。',
+  'Told which month shows, at first and after each turn, by its first and last day: to fetch which of its days are free.':
+    '出ている月の最初と最後の日を、初めと、月が変わるたびに伝えます。空いている日を取りに行くときに使います。',
+  'How many wait there, such as unread messages. Not shown for 0, and `99+` for more than 99.':
+    'そこで待っているものの数。未読のメッセージなど。0 なら出ず、99 を超えると `99+` です。',
+  'The same in words, for screen readers: `3 unread messages`. Else they read the number.':
+    '読み上げで使う言葉: `3 unread messages`。省くと、数だけを読みます。',
+  'A few words more, below the title.': '題名の下に出す、短い補足。',
+  'What has to be put right in this step, below the title: `The card was declined.`':
+    'この手順で直すこと。題名の下に出ます: `The card was declined.`',
+  'The page of the step. A step that is behind, or has an `error`, then is a link to it.':
+    '手順のページ。済んだ手順と、`error` のある手順が、そこへのリンクになります。',
+  'Goes back: a step that is behind, or has an `error`, then is a button. For pages, use `href`.':
+    '前に戻る操作。済んだ手順と、`error` のある手順がボタンになります。ページに分かれているなら `href` を使ってください。',
+  'What the list can be narrowed by. Each gets a button that opens its fields.':
+    '何で絞り込めるか。それぞれにボタンが付き、押すと欄が開きます。',
+  'What it is narrowed to, by the `id` of the field. Left out, the bar keeps it itself.':
+    '今の絞り込み。`fields` の `id` ごとに持ちます。省くと、バーが自分で持ちます。',
+  'The filters at first, while the bar keeps them.': 'バーが自分で持つときの、最初の絞り込み。',
+  'Told at each change. `filterRows` narrows a list by them, and a `DataTable` takes them too.':
+    '変わるたびに呼ばれます。`filterRows` で一覧を絞り込めます。`DataTable` にもそのまま渡せます。',
+  'How many things are left. It shows, and screen readers hear each change.':
+    '残った数。画面に出て、変わるたびに読み上げられます。',
+  'The name of the bar for screen readers, and of the sheet in a narrow place: `Filters`.':
+    '読み上げで使うバーの名前。狭い場所では、シートの見出しにもなります: `Filters`。',
+  'The locale of days and numbers. Left out, it is that of the provider, or of the page.':
+    '日付と数の書き方の言語。省くと、プロバイダーかページの言語です。',
+  'What stands before the buttons: a `SearchField` or a `SearchBox`.':
+    'ボタンの前に置くもの。`SearchField` か `SearchBox` です。',
+  'As the `id` of a column of a `DataTable`, or of what `filterRows` gets.':
+    '`DataTable` の列や、`filterRows` に渡す列の `id` と同じもの。',
+  'How it is filtered: a text, a range of numbers or of days, or choices to tick.':
+    '絞り込み方。文字、数や日付の範囲、印を付けて選ぶ選択肢のどれかです。',
+  'How many there are of it, where you know.': 'それがいくつあるか。分かるときに渡します。',
+  'The words. Left out, the field keeps them itself.': '打った言葉。省くと、欄が自分で持ちます。',
+  'Its name in a form that is sent, with the words.': '送るフォームでの名前。値は打った言葉です。',
+  'What is suggested: words that were searched before, pages, people. With `onSearch`, what was found.':
+    '候補。前に検索した言葉、ページ、人など。`onSearch` があるときは、見つかったものを渡します。',
+  'Finds the suggestions elsewhere, such as on a server. Called for each change of the words.':
+    'サーバーなど、ほかの場所で候補を探します。言葉が変わるたびに呼ばれます。',
+  'Enter: search for these words.': 'Enter が押されたとき。この言葉で検索してください。',
+  'A suggestion was chosen. Left out, its title is searched for, as if it was typed.':
+    '候補が選ばれたとき。省くと、その題名を打ったのと同じように検索します。',
+  'How many characters fit, counted as `maxLength` of HTML does. The count stands below the field. Nothing is cut off: a longer text stays, is marked as wrong, and stops the form.':
+    '入る文字数。HTML の `maxLength` と同じ数え方です。欄の下に今の文字数が出ます。長すぎる文は切らずに残し、間違いの印を付けて、フォームの送信を止めます。',
+  'As high as the text in it, from `rows` up to half of the window. Then it scrolls.':
+    '中の文に合わせて高くなります。`rows` の高さから始まり、画面の半分まで伸びて、その先はスクロールします。',
+  'Lets people add what is not in the list, such as a new tag: `(text) => ({ id: text, title: text })`. What it gives back is chosen. Give back nothing where the app adds it itself, later.':
+    '新しいタグのように、一覧に無いものを足せるようにします: `(text) => ({ id: text, title: text })`。返したものが選ばれます。アプリがあとで自分で足すときは、何も返しません。',
+  'How many can be chosen. Then the others are off, until one is taken away.':
+    '選べる数。そこまで選ぶと、1 つ外すまでほかは選べません。',
+  'The largest file that is taken, in bytes: `5_000_000` is 5 MB. Check it on the server too.':
+    '受け取る 1 ファイルの大きさの上限(バイト)。`5_000_000` で 5 MB です。サーバーでも確かめてください。',
+  'With `multiple`, how many are taken at a time. Of more, the first ones are.':
+    '`multiple` のときに、1 回で受け取る数。多いときは、先のものから受け取ります。',
+  'Files that were not taken, and why each was not. Say so, with a `Notice`.':
+    '受け取らなかったファイルと、それぞれの理由。`Notice` で伝えてください。',
+  'What stands below the column, in a last row: `(rows) => sum(rows)`. It gets the rows that are shown, after the filters. Of rows that come in pages these are only some: let your server count.':
+    '最後の行で、この列の下に出すもの。例: `(rows) => sum(rows)`。絞り込んだあとの、表示されている行を受け取ります。ページに分けた行では一部だけになるので、合計はサーバーで数えてください。',
+  'The user can hide it, with a button over the table. The first column always shows.':
+    '表の上のボタンで、使う人がこの列を隠せます。最初の列はいつも出ます。',
+  'More about a row, which opens below it with a button at its start. `null` for a row that has none. It is only asked for while the row is open.':
+    '行の詳しい内容。行の先頭のボタンで、行の下に開きます。無い行では `null` を返します。行が開いている間だけ呼ばれます。',
+  'The name of that button: `(row) => "Details of " + row.name`.':
+    'そのボタンの名前。例: `(row) => "Details of " + row.name`',
+  'The ids of the rows that are open. Left out, the table keeps them.':
+    '開いている行の id。書かなければ表が自分で持ちます。',
+  'Those that are open at first, while the table keeps them.':
+    '表が自分で持つとき、最初に開いておく行。',
+  'The ids of the columns that are hidden. Left out, the table keeps them. See `hideable`.':
+    '隠している列の id。書かなければ表が自分で持ちます。`hideable` を見てください。',
+  'Those that are hidden at first, while the table keeps them.':
+    '表が自分で持つとき、最初に隠しておく列。',
+  'What it tells of is still going on: a ring turns in place of the icon. Say what in the text.':
+    '知らせていることがまだ進んでいるとき。アイコンの代わりに輪が回ります。何が進んでいるかは文に書きます。',
+  'A name of your own for it. A toast with the same `id` that is still there gets the new words and options in its place: first `Sending…` with `busy`, then `Sent`.':
+    '自分で付ける名前。同じ `id` のトーストがまだ出ていれば、その場で新しい文とオプションに替わります。例: `busy` を付けた `Sending…` のあとに `Sent`',
+  'What it tells of is still going on: a ring turns, and it stays until the next one with its `id`.':
+    '知らせていることがまだ進んでいるとき。輪が回り、同じ `id` の次のトーストが来るまで消えません。',
+  'Where it leads: it is a link then, which can also be opened in a new tab. Without `checked`.':
+    '移動先。リンクになり、新しいタブでも開けます。`checked` とは一緒に使えません。',
+  '`danger`: it takes something away. Put it last, after a `MenuSeparator`.':
+    '`danger` は、何かを消す操作です。`MenuSeparator` の後の最後に置きます。',
+  'It cannot be chosen now, and the keys pass it by. Say why in another place.':
+    '今は選べません。キーでも飛ばします。理由は別の場所に書いてください。',
+  'What is in it. A function gets what closes it: `(close) => <Button onClick={close}>Done</Button>`.':
+    '中身。関数を書くと、閉じるための関数を受け取れます。例: `(close) => <Button onClick={close}>Done</Button>`',
+  'What there is to run. With `onSearch`, what was found for the words so far.':
+    '動かせるもの。`onSearch` を使うときは、今までに打った言葉で見つかったもの。',
+  'Finds the commands elsewhere, such as on a server. Called for each change of the words, and with none when it closes.':
+    'サーバーなど、ほかの場所で操作を探します。言葉が変わるたびに呼ばれ、閉じたときは空の文字で呼ばれます。',
   'What is looked at: a `Video`, a `MiniWindowSlot`, a call, slides.':
     '見せるもの。`Video`、`MiniWindowSlot`、通話、スライドなど。',
   'Beside the stage, as high as it: a `Chat`, the people of a call, what plays next. In a narrow place it is below. Closed, it stays as it was, with what was typed in it.':
@@ -425,8 +523,6 @@ export const PROPS_JA: Readonly<Record<string, string>> = {
     '何を入れる所か。例: `Drop pictures here, or choose them`',
   'More about it, such as the kinds and the size.': '種類や大きさなど、詳しいこと。',
   'As in HTML: `image/*,.pdf`.': 'HTML と同じ書き方。例: `image/*,.pdf`',
-  'Files that were dropped and that `accept` does not take. Say so, with a `Notice`.':
-    '落とされたうち、`accept` に合わないもの。`Notice` で伝えてください。',
   'Called with all of them, in the new order.': '新しい順番で、全部の項目が渡されます。',
   'The name of the handle: `(title) => "Move " + title`.':
     '持ち手の名前。例: `(title) => "Move " + title`',

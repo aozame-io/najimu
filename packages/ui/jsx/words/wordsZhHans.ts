@@ -12,10 +12,14 @@ import { zhHansTime } from '../time/wordsTime';
 /** The words of the components in Simplified Chinese: `words={{ 'zh-Hans': zhHans }}` on the provider. */
 import type { Words } from './words';
 import { zhHansActions } from './wordsActions';
+import { zhHansField } from './wordsField';
+import { zhHansFilter } from './wordsFilter';
 
 export const zhHans: Words = {
   ...zhHansActions,
   ...zhHansCamera,
+  ...zhHansField,
+  ...zhHansFilter,
   ...zhHansGuide,
   ...zhHansIcons,
   ...zhHansInstall,

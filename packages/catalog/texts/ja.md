@@ -182,6 +182,19 @@
 
 画像、フォルダと、種類ごとの印です。
 
+## components-filterbar
+
+一覧や表、カードのページを絞り込みます。
+
+- `fields` の 1 つずつにボタンが付いて、押すと開く。効いている条件は下に並び、1 つずつ外せる
+- `filters` は `DataTable` と同じ形。`filterRows` でどんな一覧も絞り込める。サーバーに任せてもよい
+- 狭い場所では、ボタンが 1 つにまとまり、全部の条件が入ったシートを開く
+- 中には `SearchField` や `SearchBox` を入れる
+
+## components-filterbar--narrow
+
+狭い場所では、全部が 1 つのボタンに入ります。
+
 ## components-iconpicker
 
 `@najimu/icons` のアイコンを名前で検索して選び、スタイルと色も決められます。利用者がアプリで作るフォルダ、ラベル、プロジェクトなどに使います。
@@ -271,6 +284,18 @@
 ## components-qrcode--with-logo
 
 `logo` で真ん中に画像を置く。コードの一部が隠れるので、いちばん強いコードになる。
+
+## components-searchbox
+
+打っている間に候補を出す、検索の欄です。
+
+- Enter で、一覧にあってもなくても、その言葉で検索する（`onSubmit`）。一覧からだけ選ぶなら `ComboBox`
+- `items` は、前に検索した言葉、ページ、人など。`onSearch` を渡すと、サーバーで探す
+- 候補を選ぶと、その言葉で検索する。`onChoose` を渡すと、ページを開くなど、することを自分で決められる
+
+## components-searchbox--open
+
+開いたままの見本。
 
 ## components-selectionbar
 
@@ -613,6 +638,7 @@ HTML 形式、テキスト形式があり、1 つの中身から書き出しま�
 - `fill` で、置いた場所の幅いっぱいに広げる。スマートフォンの画面などで使う
 - お店の時刻で今日を決めるなら `today={todayIn('Asia/Tokyo')}`
 - 選べない日（`min`・`max`・`isOff`）にも、矢印では乗れる。何日が選べないかを耳でも分かるように
+- `jumps` で、見出しが月と年の一覧になる。`onMonthChange` で、出ている月が分かる
 
 ## components-calendar--wide
 
@@ -633,6 +659,10 @@ HTML 形式、テキスト形式があり、1 つの中身から書き出しま�
 ## components-calendar--some-days-off
 
 年末まで、週末をのぞく。
+
+## components-calendar--far-away
+
+`jumps` を付けると、月と年が一覧になります。誕生日や、ずっと前の日を選ぶときに使います。
 
 ## components-carousel
 
@@ -908,6 +938,10 @@ HTML 形式、テキスト形式があり、1 つの中身から書き出しま�
 
 開いたままの見本。
 
+## components-combobox--new-ones
+
+`onCreate` を渡すと、一覧に無い言葉を、Enter か一覧の最後の行で足せます。選べる数は `max` で決めます。
+
 ## components-commandpalette
 
 アプリでできることを、名前で探して動かします。
@@ -919,6 +953,10 @@ HTML 形式、テキスト形式があり、1 つの中身から書き出しま�
 ## components-commandpalette--open
 
 開いたままの見本。
+
+## components-commandpalette--found-elsewhere
+
+`onSearch` を渡すと、コマンドをサーバーなどアプリの側で探します。
 
 ## components-datagrid
 
@@ -966,6 +1004,7 @@ HTML 形式、テキスト形式があり、1 つの中身から書き出しま�
 - `value` が無ければ、使う側かサーバーでする。`onSort` と `onFilter` で受け取り、`rows` は表示するとおりに渡す
 - 最初の列が行の名前になる。数の列は `end` で右にそろえる
 - ページを分けたとき、ほかのページで選んだものは選んだまま残る
+- 列の `total` で最後に合計の行、`details` で開く行、`hideable` で隠せる列
 
 ## components-datatable--filtered
 
@@ -974,6 +1013,10 @@ HTML 形式、テキスト形式があり、1 つの中身から書き出しま�
 ## components-datatable--sorted-by-you
 
 サーバーがするように、アプリが並べ替える例です。列に `value` はありません。
+
+## components-datatable--totals-and-details
+
+合計の行、開く行、隠せる列。
 
 ## components-datepicker
 
@@ -991,6 +1034,7 @@ HTML 形式、テキスト形式があり、1 つの中身から書き出しま�
 - 中国の旧暦とヘブライ暦は、打つときだけ西暦になる
 - 年月日の読みは、ブラウザーが持つその言葉のもの。変えるなら `partLabels`
 - `DateField` と `TimeField` で `locale` を書かないと、ブラウザーの欄になる。並びは使う人の設定に合い、スマホでは OS の選ぶ画面が出る
+- `DateTimePicker` は日付と時刻を 1 つにしたもの。値は `2026-12-22T09:30`
 
 ## components-datepicker--countries
 
@@ -999,6 +1043,10 @@ HTML 形式、テキスト形式があり、1 つの中身から書き出しま�
 ## components-datepicker--open
 
 開いたままの見本。
+
+## components-datepicker--with-time
+
+`DateTimePicker` は、日付と時刻を 1 つにした欄です。値にタイムゾーンは付きません。
 
 ## components-dialog
 
@@ -1202,6 +1250,10 @@ HTML 形式、テキスト形式があり、1 つの中身から書き出しま�
 
 `busy` の間はファイルを足せません。フォーカスはブラウザーのボタンに残ります。
 
+## components-dropzone--with-limits
+
+大きすぎるファイルと、入りきらないファイルは、理由を付けて `onRefuse` に渡ります。
+
 ## components-emojipicker
 
 選べる絵文字をすべて見せ、名前で検索できます。
@@ -1291,6 +1343,10 @@ HTML 形式、テキスト形式があり、1 つの中身から書き出しま�
 - 必須の項目は `required` にその言葉（「必須」など）を渡す。`*` だけにしない
 - `error` は、出たときに読み上げられる。送って失敗したときは、最初に直す欄へフォーカスも移す
 - 続けて並べるときは `Stack` に入れる
+
+## components-formfield--limited
+
+`limit` を渡すと、欄の下に文字数が出ます。長すぎる文はそのまま残り、間違いの印が付きます。`grows` を付けた `TextArea` は、文に合わせて高くなります。
 
 ## components-frame
 
@@ -1592,10 +1648,15 @@ Web アプリをホーム画面や Dock に追加する手順です。追加の�
 
 - 位置と開け閉め（`hidden`・外側のクリック・Escape）は、開く側が持つ
 - 入・切のある項目には `checked` を渡す。メニューは開いたままなので、いくつも続けて変えられる
+- `href` を渡した項目はリンクになる。消す操作には `tone="danger"`、今はできないことには `disabled`
 
 ## components-menu--own-button
 
 `MenuDetails` は、自分で書いた `<summary>` から一覧を開きます。キー操作は `Menu` と同じです。
+
+## components-menu--kinds-of-items
+
+ページへのリンク、今はできないこと、消す操作。
 
 ## components-menubutton
 
@@ -1653,6 +1714,14 @@ Web アプリをホーム画面や Dock に追加する手順です。追加の�
 ## components-navigation--folded
 
 階層が `max` より多いと、途中の階層はボタンにたたまれる。ボタンを押すとたたまれた階層の一覧が出るので、どの階層にも行ける。
+
+## components-navigation--with-counts
+
+`count` でページの横に数が出ます。読み上げで使う言葉は `countLabel` に渡します。
+
+## components-navigation--going-back
+
+手順には `description` と `error` を付けられます。`onSelect` か、それぞれの `href` があると、済んだ手順やエラーのある手順に戻れます。
 
 ## components-notice
 
@@ -1813,6 +1882,10 @@ Web アプリをホーム画面や Dock に追加する手順です。追加の�
 ## components-popover--open
 
 開いたままの見本。色やはみ出しを、自動の検査でも見る。
+
+## components-popover--closed-from-inside
+
+中身を関数にすると、中のものから閉じられます。
 
 ## components-progress
 
@@ -2193,6 +2266,10 @@ Web アプリをホーム画面や Dock に追加する手順です。追加の�
 ## components-toast--from-anywhere
 
 どこからでも出す。`Toasts` はアプリに 1 つだけ置きます。
+
+## components-toast--in-steps
+
+`id` があると、次の言葉が同じ場所に出ます。`busy` の間は、それまで消えません。
 
 ## components-toolbar
 

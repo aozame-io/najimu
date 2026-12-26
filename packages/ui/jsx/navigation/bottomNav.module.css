@@ -25,6 +25,7 @@
 }
 
 .bottom-nav a {
+  position: relative;
   box-sizing: border-box;
   display: grid;
   gap: var(--najimu-space-2xs);

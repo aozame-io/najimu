@@ -6,6 +6,9 @@ import { cx, accepts, inputOf, type FieldEvent } from '#ui/internal';
 
 import s from './dropZone.module.css';
 
+/** A file that was not taken, and what it does not fit: `accept`, `maxFileSize` or `maxFiles`. */
+export type RefusedFile = { file: File; reason: 'type' | 'size' | 'count' };
+
 export type DropZoneProps = {
   /** What to put in it: `Drop pictures here, or choose them`. */
   title: string;
@@ -14,6 +17,10 @@ export type DropZoneProps = {
   /** As in HTML: `image/*,.pdf`. */
   accept?: string;
   multiple?: boolean;
+  /** The largest file that is taken, in bytes: `5_000_000` is 5 MB. Check it on the server too. */
+  maxFileSize?: number;
+  /** With `multiple`, how many are taken at a time. Of more, the first ones are. */
+  maxFiles?: number;
   disabled?: boolean;
   /**
    * Files are on their way, and no more can be added until that is over. Where more can be, leave it
@@ -21,8 +28,8 @@ export type DropZoneProps = {
    */
   busy?: boolean;
   onFiles: (files: File[]) => void;
-  /** Files that were dropped and that `accept` does not take. Say so, with a `Notice`. */
-  onRefuse?: (files: File[]) => void;
+  /** Files that were not taken, and why each was not. Say so, with a `Notice`. */
+  onRefuse?: (files: File[], refused: RefusedFile[]) => void;
 };
 
 /** What is used of a drag event, which each framework types in its own way. */
@@ -40,13 +47,25 @@ const hasFiles = (e: DragOf): boolean => e.dataTransfer?.types.includes('Files')
  */
 export function DropZone(props: DropZoneProps) {
   const { title, hint, accept = '', multiple = false, onFiles, onRefuse } = props;
-  const { disabled = false, busy = false } = props;
+  const { disabled = false, busy = false, maxFileSize = Infinity } = props;
+  const most = multiple ? (props.maxFiles ?? Infinity) : 1;
   const [over, setOver] = useState(false);
   const take = (files: File[]): void => {
-    const good = files.filter((file) => accepts(file, accept)).slice(0, multiple ? undefined : 1);
-    const refused = files.filter((file) => !good.includes(file));
+    const good: File[] = [];
+    const refused: RefusedFile[] = [];
+    files.forEach((file) => {
+      if (!accepts(file, accept)) refused.push({ file, reason: 'type' });
+      else if (file.size > maxFileSize) refused.push({ file, reason: 'size' });
+      else if (good.length >= most) refused.push({ file, reason: 'count' });
+      else good.push(file);
+    });
     if (good.length > 0) onFiles(good);
-    if (refused.length > 0) onRefuse?.(refused);
+    if (refused.length > 0) {
+      onRefuse?.(
+        refused.map(({ file }) => file),
+        refused,
+      );
+    }
   };
   return (
     // oxlint-disable-next-line jsx-a11y/no-noninteractive-element-interactions -- 落とすのはマウスだけの近道。キーと読み上げは中の欄を使う

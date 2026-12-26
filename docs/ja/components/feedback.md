@@ -89,6 +89,29 @@ export default function Archive() {
 お知らせの一覧を自分で持ちたいときは、`NoticeArea` の中に 1 つずつ `Toast` を出します。`NoticeArea` はアプリに 1 つ置き、空の間も
 消さずにおきます。読み上げソフトが読むのは、前からページにある場所に現れたものだけです。
 
+時間のかかることには、トーストに `id` を付けます。同じ `id` の次のトーストが、その場で入れ替わります。`busy` を付けると輪が回り、それまで消えません。
+
+```tsx file=src/SendReport.tsx live=200
+import { Button, Toasts, useToast } from '@najimu/ui/react';
+
+function SendButton() {
+  const toast = useToast();
+  const send = () => {
+    toast('Sending the report…', { id: 'report', busy: true });
+    setTimeout(() => toast('The report is sent.', { id: 'report', tone: 'success' }), 2000);
+  };
+  return <Button onClick={send}>Send the report</Button>;
+}
+
+export default function SendReport() {
+  return (
+    <Toasts>
+      <SendButton />
+    </Toasts>
+  );
+}
+```
+
 <!-- props: ToastOptions Toast NoticeArea -->
 
 ## 待っているとき {#waiting}
@@ -521,4 +544,4 @@ await Bun.write('public/offline.html', `<!doctype html>${page.toString()}`);
 従います。ファイルは全部の部品のスタイルを含むので、100 KB ほどになります。500 のときはサーバーがこのファイルを送り、オフラインのときのためには
 サービスワーカーに持たせておきます。
 
-<!-- translated from: 17082c5c8f63 -->
+<!-- translated from: ee5027c9cef3 -->

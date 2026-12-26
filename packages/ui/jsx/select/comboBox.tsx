@@ -1,7 +1,7 @@
 /** @jsxRuntime automatic */
 /** @jsxImportSource #jsx */
 import { wordsOf } from '#core/internal';
-import { ChevronDownIcon } from '#icons';
+import { ChevronDownIcon, PlusIcon } from '#icons';
 import { useEffect, useRef, useState, type ReactNode } from '#jsx';
 
 import { cx } from '../../src/dom';
@@ -16,6 +16,7 @@ import { lookOf, type LookProps } from '../lib/look';
 import { useOwn } from '../lib/useOwn';
 import { keepFocus, MANUAL, showBeside } from '../overlays/popup';
 import { enCommon } from '../words/wordsCommon';
+import { enField } from '../words/wordsField';
 import type { ListItem } from './listNav';
 import { Tags } from './tags';
 import { useCombo } from './useCombo';
@@ -23,7 +24,7 @@ import { useCombo } from './useCombo';
 import m from '../../src/motion.module.css';
 import s from '../forms/choose.module.css';
 
-const useWords = /* @__PURE__ */ wordsOf(enCommon);
+const useWords = /* @__PURE__ */ wordsOf(enCommon, enField);
 
 type FieldProps<T extends ListItem> = LookProps &
   LoadProps & {
@@ -41,6 +42,11 @@ type FieldProps<T extends ListItem> = LookProps &
     items: readonly T[];
     /** Finds the items elsewhere, such as on a server. Called for each change of the words. */
     onSearch?: (text: string) => void;
+    /**
+     * Lets people add what is not in the list, such as a new tag: `(text) => ({ id: text, title: text })`.
+     * What it gives back is chosen. Give back nothing where the app adds it itself, later.
+     */
+    onCreate?: ((text: string) => T | undefined) | undefined;
     /** What is said, and shown when there is none: `(count) => count === 0 ? 'No results' : ...`. */
     countText?: (count: number) => string;
     /** The name of the button that opens the list: `Show the list`. */
@@ -54,6 +60,8 @@ function Field<T extends ListItem>(
     value: string;
     selected: readonly string[];
     multiple?: boolean;
+    /** Why no more can be chosen. */
+    full?: string | undefined;
     outer: { current: HTMLSpanElement | null };
     children?: ReactNode;
   },
@@ -82,7 +90,8 @@ function Field<T extends ListItem>(
   }, [ownLabel, id]);
   const count = combo.shown.length;
   const state = loadState(words, props);
-  const status = state.said ?? countText(count);
+  const { createLabel } = combo;
+  const status = state.said ?? props.full ?? countText(count);
   return (
     <span ref={outer} {...lookOf(s['choose'], { size, accent, className, style })}>
       {children}
@@ -132,7 +141,7 @@ function Field<T extends ListItem>(
           onMouseDown={keepFocus}
         />
         {state.said === null ? (
-          count === 0 ? (
+          (count === 0 && createLabel === undefined) || props.full !== undefined ? (
             <div className={s['status']} aria-hidden="true">
               {status}
             </div>
@@ -145,10 +154,24 @@ function Field<T extends ListItem>(
         )}
       </div>
       {/* Always there: a screen reader only reads what changes in an element it already knows */}
-      <VisuallyHidden status>{open ? status : null}</VisuallyHidden>
+      <VisuallyHidden status>
+        {open ? status : null}
+        {open && createLabel !== undefined ? `, ${createLabel}` : null}
+      </VisuallyHidden>
     </span>
   );
 }
+
+/** What both take from their props for the words that are not in the list. */
+const creating = <T extends ListItem>(
+  props: FieldProps<T>,
+  words: ReturnType<typeof useWords>,
+) => ({
+  onCreate: props.onCreate,
+  newLine: (text: string) => ({ title: words.addNew(text), icon: <PlusIcon /> }),
+  // What is on its way may be just that
+  noCreate: loadState(words, props).said !== null,
+});
 
 export type ComboBoxProps<T extends ListItem = ListItem> = FieldProps<T> & {
   /** The item that is chosen. Left out, the control keeps it itself. */
@@ -161,15 +184,17 @@ export type ComboBoxProps<T extends ListItem = ListItem> = FieldProps<T> & {
 
 /**
  * Finds one item in a long list by typing. Words that are not in the list are not kept: when the
- * focus leaves, the field shows what was chosen.
+ * focus leaves, the field shows what was chosen. With `onCreate` they can be added.
  */
 export function ComboBox<T extends ListItem>(props: ComboBoxProps<T>) {
+  const words = useWords();
   const { value, change, ref } = useOwn<T | undefined, T | undefined>(props, undefined);
   const combo = useCombo<T>({
+    ...creating(props, words),
     items: props.items,
     onSearch: props.onSearch,
     onNone: retryOf(props),
-    onChoose: change,
+    onChoose: (item) => change(item),
     onEmptied: () => {
       if (value !== undefined) change(undefined);
     },
@@ -189,6 +214,8 @@ export type MultiSelectProps<T extends ListItem = ListItem> = FieldProps<T> & {
   /** The name of the list of what is chosen: `Chosen`. */
   chosenLabel?: string;
   removeLabel?: (title: string) => string;
+  /** How many can be chosen. Then the others are off, until one is taken away. */
+  max?: number;
   /** The items that are chosen. Left out, the control keeps them itself. */
   value?: readonly T[];
   /** What is chosen at first, where the app does not keep it. */
@@ -200,16 +227,24 @@ export type MultiSelectProps<T extends ListItem = ListItem> = FieldProps<T> & {
 export function MultiSelect<T extends ListItem>(props: MultiSelectProps<T>) {
   const words = useWords();
   const { value, change, ref } = useOwn<readonly T[], T[]>(props, []);
-  const { chosenLabel = words.chosen, removeLabel, ...field } = props;
+  const { chosenLabel = words.chosen, removeLabel, max, ...field } = props;
+  const isFull = max !== undefined && value.length >= max;
+  const off = (item: T): T =>
+    value.some(({ id }) => id === item.id) ? item : { ...item, disabled: true };
+  const own = creating(field, words);
   const without = (id: string): T[] => value.filter((item) => item.id !== id);
   const combo = useCombo<T>({
-    items: field.items,
+    ...own,
+    noCreate: own.noCreate || isFull,
+    chosen: value,
+    items: isFull ? field.items.map(off) : field.items,
     onSearch: field.onSearch,
     onNone: retryOf(field),
     keepOpen: true,
-    onChoose: (item) => {
+    onChoose: (item, adding) => {
       const others = without(item.id);
-      change(others.length < value.length ? others : [...value, item]);
+      if (others.length === value.length) change([...value, item]);
+      else if (!adding) change(others);
     },
     onBack: () => change(value.slice(0, -1)),
   });
@@ -224,6 +259,7 @@ export function MultiSelect<T extends ListItem>(props: MultiSelectProps<T>) {
     <Field
       {...field}
       multiple
+      full={isFull ? words.chooseUpTo(max) : undefined}
       outer={ref}
       combo={combo}
       value={combo.text ?? ''}

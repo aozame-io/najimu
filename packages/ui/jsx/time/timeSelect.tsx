@@ -119,7 +119,9 @@ export function MonthSelect(all: MonthSelectProps) {
   const words = useMemo(() => monthWords(locale), [locale]);
   // What is chosen while the other of the two is not
   const [half, setHalf] = useState(() => ({ ...partsOfMonth(value), resets }));
-  const isHalf = value === undefined && half.resets === resets;
+  // A whole one is not half: the app took it away
+  const isHalf =
+    value === undefined && half.resets === resets && (half.year === '' || half.month === '');
   const now = isHalf ? { year: half.year, month: half.month } : partsOfMonth(value);
   const choose = (part: 'year' | 'month', next: string): void => {
     const year = part === 'year' ? next : now.year;

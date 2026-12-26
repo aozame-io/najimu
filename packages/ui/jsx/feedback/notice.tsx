@@ -17,6 +17,7 @@ import { Icon } from '../icons/icon';
 import { enCommon } from '../words/wordsCommon';
 import { AREA } from './noticeArea';
 import { giveFocusBack, rememberOrigin } from './noticeFocus';
+import { Spinner } from './progress';
 
 import s from './notice.module.css';
 
@@ -45,6 +46,8 @@ export type NoticeProps = {
   onClose?: () => void;
   /** The name of the button that closes it: `Close`. */
   closeLabel?: string;
+  /** What it tells of is still going on: a ring turns in place of the icon. Say what in the text. */
+  busy?: boolean;
   /** Interrupts a screen reader when it appears. Only for what cannot wait. */
   alert?: boolean;
 };
@@ -57,6 +60,7 @@ export function Notice({
   actions,
   onClose,
   closeLabel,
+  busy = false,
   alert = false,
 }: NoticeProps) {
   const words = useWords();
@@ -67,7 +71,7 @@ export function Notice({
       data-notice=""
       onFocusCapture={rememberOrigin}
     >
-      <Icon name={ICONS[tone]} />
+      {busy ? <Spinner /> : <Icon name={ICONS[tone]} />}
       <div className={s['text']}>
         {title !== undefined && <strong className={s['title']}>{title}</strong>}
         {children}

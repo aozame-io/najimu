@@ -182,6 +182,19 @@
 
 图片、文件夹，以及每个种类的图标。
 
+## components-filterbar
+
+用于筛选列表、表格或卡片页面。
+
+- `fields` 的每一项都有一个按钮，按下即可打开。生效的条件列在下方，可逐个移除
+- `filters` 与 `DataTable` 的形式相同，用 `filterRows` 可以筛选任何列表，也可以交给服务器
+- 在窄的地方，按钮合并为一个，打开包含所有条件的面板
+- 内容中可以放 `SearchField` 或 `SearchBox`
+
+## components-filterbar--narrow
+
+在窄的地方，所有条件都在一个按钮里。
+
 ## components-iconpicker
 
 从 `@najimu/icons` 的图标中按名称搜索并选择，还可以选定样式和颜色。用于用户在应用中创建的文件夹、标签或项目。
@@ -271,6 +284,18 @@
 ## components-qrcode--with-logo
 
 `logo` 在正中放一张图片。它会遮住一部分，因此二维码会用最强的纠错级别。
+
+## components-searchbox
+
+输入时给出建议的搜索框。
+
+- 按 Enter 时，无论列表中是否有，都会用这些文字搜索（`onSubmit`）。只能从列表中选择时，请用 `ComboBox`
+- `items` 可以是以前搜索过的词、页面或人。传入 `onSearch` 则由服务器查找
+- 选中建议后会用它搜索。传入 `onChoose` 可以自行决定，例如打开它的页面
+
+## components-searchbox--open
+
+展开状态的示例。
 
 ## components-selectionbar
 
@@ -612,6 +637,7 @@
 - `fill` 让日历占满所在位置的宽度，例如在手机上
 - 如果"今天"由店铺所在地的时间决定，使用 `today={todayIn('Asia/Tokyo')}`
 - 方向键也能到达不可选的日期（`min`、`max`、`isOff`），这样听屏幕阅读器的人也能知道哪些日期不可选
+- `jumps` 把标题变成月和年的列表，`onMonthChange` 告知正在显示的月份
 
 ## components-calendar--wide
 
@@ -632,6 +658,10 @@
 ## components-calendar--some-days-off
 
 到年底为止，周末除外。
+
+## components-calendar--far-away
+
+加上 `jumps` 后，月和年变成列表，用于生日或很久以前的日期。
 
 ## components-carousel
 
@@ -907,6 +937,10 @@
 
 展开状态的示例。
 
+## components-combobox--new-ones
+
+传入 `onCreate` 后，可以用 Enter 或列表的最后一行添加列表中没有的内容。`max` 指定最多可选的数量。
+
 ## components-commandpalette
 
 按名称查找应用能做的事情并执行。
@@ -918,6 +952,10 @@
 ## components-commandpalette--open
 
 展开状态的示例。
+
+## components-commandpalette--found-elsewhere
+
+传入 `onSearch` 后，由应用查找命令，例如在服务器上。
 
 ## components-datagrid
 
@@ -965,6 +1003,7 @@
 - 没有 `value` 时，由你的应用或服务器完成：监听 `onSort` 和 `onFilter`，并按要显示的样子传入 `rows`
 - 第一列是行的名称。数字列用 `end` 对齐到末尾
 - 分页时，在其他页面选中的内容会保持选中
+- 列的 `total` 会在最后加上合计行，`details` 让行可以展开，`hideable` 让列可以隐藏
 
 ## components-datatable--filtered
 
@@ -973,6 +1012,10 @@
 ## components-datatable--sorted-by-you
 
 像服务器那样，由应用来排序：列没有 `value`。
+
+## components-datatable--totals-and-details
+
+合计行、可展开的行和可隐藏的列。
 
 ## components-datepicker
 
@@ -990,6 +1033,7 @@
 - 中国农历和希伯来历只在输入时使用公历
 - 年月日的读法来自浏览器中该语言的说法。要改变时用 `partLabels`
 - `DateField` 和 `TimeField` 不写 `locale` 时会使用浏览器自带的输入框：顺序跟随用户的设置，手机上会显示系统的选择界面
+- `DateTimePicker` 把日期和时间合在一起，值为 `2026-12-22T09:30`
 
 ## components-datepicker--countries
 
@@ -998,6 +1042,10 @@
 ## components-datepicker--open
 
 展开状态的示例。
+
+## components-datepicker--with-time
+
+`DateTimePicker` 把日期和时间合在一个控件里。值不带时区。
 
 ## components-dialog
 
@@ -1201,6 +1249,10 @@
 
 `busy` 期间不能再添加文件。焦点保留在浏览器的按钮上。
 
+## components-dropzone--with-limits
+
+过大的文件和超出数量的文件会连同原因传给 `onRefuse`。
+
 ## components-emojipicker
 
 列出所有可选的表情符号，并可按名称搜索。
@@ -1290,6 +1342,10 @@
 - 必填项要把对应的文字（例如"必填"）传给 `required`，不要只用 `*`
 - `error` 出现时会被读出来。提交失败时，还要把焦点移到第一个需要修正的输入框
 - 连续排列时放进 `Stack`
+
+## components-formfield--limited
+
+传入 `limit` 后，输入框下方会显示字符数。过长的文字会保留并标记为错误。加上 `grows` 的 `TextArea` 会随文字变高。
 
 ## components-frame
 
@@ -1591,10 +1647,15 @@
 
 - 位置以及打开和关闭（`hidden`、点击外部、Escape）由打开它的一方负责
 - 有开关状态的项目要传入 `checked`。菜单保持打开，可以连续改变多项
+- 传入 `href` 的项目是链接。删除类操作用 `tone="danger"`，目前不能做的用 `disabled`
 
 ## components-menu--own-button
 
 `MenuDetails` 从你自己的 `<summary>` 打开列表，键盘操作与 `Menu` 相同。
+
+## components-menu--kinds-of-items
+
+前往页面的链接、目前不能做的事，以及删除操作。
 
 ## components-menubutton
 
@@ -1651,6 +1712,14 @@
 ## components-navigation--folded
 
 层级多于 `max` 时，中间的层级会折叠成一个按钮。点击按钮会列出被折叠的层级，所以每一级都能到达。
+
+## components-navigation--with-counts
+
+`count` 在页面旁显示数量，`countLabel` 是供屏幕阅读器读出的文字。
+
+## components-navigation--going-back
+
+步骤可以带 `description` 和 `error`。有 `onSelect` 或各自的 `href` 时，可以返回已完成或有错误的步骤。
 
 ## components-notice
 
@@ -1811,6 +1880,10 @@
 ## components-popover--open
 
 展开状态的示例。自动检查也会查看颜色和是否溢出。
+
+## components-popover--closed-from-inside
+
+内容为函数时，可以从内部关闭。
 
 ## components-progress
 
@@ -2191,6 +2264,10 @@
 ## components-toast--from-anywhere
 
 从任何地方显示。一个应用只放一个 `Toasts`。
+
+## components-toast--in-steps
+
+有 `id` 时，后续内容会出现在同一位置。`busy` 期间不会消失。
 
 ## components-toolbar
 

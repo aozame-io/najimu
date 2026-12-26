@@ -23,9 +23,10 @@ export default function OrderMenu() {
   return (
     <Menu label="Actions">
       <MenuItem title="Copy the link" icon={<LinkIcon />} onClick={() => {}} />
+      <MenuItem title="Open the customer" href="#customer" />
       <MenuItem title="Starred" checked={starred} onClick={() => setStarred(!starred)} />
       <MenuSeparator />
-      <MenuItem title="Delete…" icon={<TrashIcon />} onClick={() => {}} />
+      <MenuItem title="Delete…" tone="danger" icon={<TrashIcon />} onClick={() => {}} />
     </Menu>
   );
 }
@@ -34,6 +35,8 @@ export default function OrderMenu() {
 传入 `icon` 时，按钮显示图标，标签成为它的名称：`icon={<EllipsisIcon />}`。在列表中，请写明菜单针对的是什么：`label={'Actions for ' + name}`。
 
 带有 `checked` 的项目用于开关，并让菜单保持打开。要选择一个值，请使用 [`Select`](./choosing.md)。
+
+带有 `href` 的项目是链接：前往某个页面，也可以在新标签页中打开。会删除内容的操作请使用 `tone="danger"`。`disabled` 的项目留在列表中，键盘移动时会跳过。
 
 <!-- props: Menu MenuItem -->
 
@@ -263,6 +266,40 @@ export default function ViewSettings() {
 }
 ```
 
+要从内部关闭它（例如保存之后），请把内容写成函数。该函数会得到用于关闭面板的函数，关闭后焦点回到按钮上。
+
+```tsx file=src/NoteButton.tsx live=240
+import { Button, FormField, Popover, Stack, TextField } from '@najimu/ui/react';
+import { useState } from 'react';
+
+export default function NoteButton() {
+  const [note, setNote] = useState('');
+  return (
+    <Stack>
+      <Popover label="Add a note" title="Note">
+        {(close) => (
+          <form
+            onSubmit={(event) => {
+              event.preventDefault();
+              setNote(String(new FormData(event.currentTarget).get('note')));
+              close();
+            }}
+          >
+            <Stack>
+              <FormField label="Note">
+                {(control) => <TextField {...control} name="note" defaultValue={note} />}
+              </FormField>
+              <Button type="submit">Save</Button>
+            </Stack>
+          </form>
+        )}
+      </Popover>
+      <span>Note: {note === '' ? 'none' : note}</span>
+    </Stack>
+  );
+}
+```
+
 <!-- props: Popover -->
 
 ## 补充几个字 {#a-few-words-more}
@@ -363,6 +400,9 @@ export default function Commands() {
 
 `keys` 只是显示快捷键，监听按键由你的应用负责。这里的所有操作也应该能通过其他方式完成。
 
+如果还要在服务器上查找（例如客户），请传入 `onSearch`。文字每次变化时都会调用它，此时面板按原样显示 `commands`，所以应用自己的操作也要由你筛选。查找期间请像
+[`ComboBox`](./choosing.md#find-by-typing) 一样用 `loading` 告知。
+
 <!-- props: CommandPalette Command -->
 
-<!-- translated from: 18f4dce778c3 -->
+<!-- translated from: 73b7c6c7d7ab -->
