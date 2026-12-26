@@ -21,7 +21,7 @@ There is one entry per framework. Import only from yours:
 | -------------------- | ---------------------------------------------------------------- |
 | `@najimu/ui`         | Buttons, fields, dialogs, menus, tables, dates, colors, layout   |
 | `@najimu/icons`      | Icons                                                            |
-| `@najimu/chat`       | Messages, replies of an assistant, reactions, emoji, voice       |
+| `@najimu/chat`       | Messages, replies of an assistant, reactions, emoji, calls       |
 | `@najimu/media`      | Pictures, video, music, recorder, camera, cropping               |
 | `@najimu/files`      | Lists of files, uploads, previews, CSV and JSON, fonts, comments |
 | `@najimu/dashboard`  | Dashboards, boards, schedules, a table to edit                   |

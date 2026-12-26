@@ -44,4 +44,12 @@ export const jaMessages: Readonly<Record<string, string>> = {
   'The plan is at https://example.com/plan.': '計画は https://example.com/plan にあります。',
   '@Aoi Tanaka can you look at it today?': '@Aoi Tanaka 今日見てもらえますか？',
   'I will, @Ada Lovelace.': '見ておきます、@Ada Lovelace',
+  'Weekly meeting': '週の打ち合わせ',
+  'Your name': '名前',
+  'This is where we were last month.': '先月はここまで進んでいました。',
+  'You are in the call': '通話に参加しました',
+  'Design team': 'デザインチーム',
+  Answered: '出ました',
+  'Answered without the camera': 'カメラなしで出ました',
+  Declined: '断りました',
 };

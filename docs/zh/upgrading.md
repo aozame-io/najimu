@@ -51,6 +51,7 @@
 - `ChatMessages` 新增 `compact`，用于视频旁边消息很多的聊天
 - `MiniWindowHost` 的小窗口可以拖动边缘来改变宽度，其中的 `Video` 多了一个把它送到角落的按钮。`useMiniWindow().dock()` 的作用相同
 - `SearchField` 也会调用应用的 `onKeyDown`，以前不会
+- `@najimu/chat` 新增了视频通话的界面：`VideoCall`、`CallLobby`、`IncomingCall`，以及用于摄像头和麦克风的 `useCallMedia`。请参阅[视频通话](./components/calls.md)
 
 ## 0.1.4 {#new-in-014}
 
@@ -62,4 +63,4 @@
 - `BarChart` 可以用 `rowColor` 为单根柱子指定颜色，`BarList` 接受 `null` 和 `note`，`ScatterChart` 有了按下时调用的 `onOpen`。请看[图表](./charts.md)
 - `EventTimeline` 把不重叠的 `periods` 放在同一列
 
-<!-- translated from: ff74c2587124 -->
+<!-- translated from: 114156e729ee -->

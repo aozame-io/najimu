@@ -2,17 +2,19 @@
 import { en as enUi, type Words as UiWords } from '#ui';
 
 import { enAssistant, jaAssistant, zhHansAssistant, type AssistantWords } from './wordsAssistant';
+import { enCall, jaCall, zhHansCall, type CallWords } from './wordsCall';
 import { enChat, jaChat, zhHansChat, type ChatWords } from './wordsChat';
 import { enEmoji, jaEmoji, zhHansEmoji, type EmojiWords } from './wordsEmoji';
 import { enMessages, jaMessages, zhHansMessages, type MessagesWords } from './wordsMessages';
 import { enVoice, jaVoice, zhHansVoice, type VoiceWords } from './wordsVoice';
 
-type OwnWords = AssistantWords & ChatWords & EmojiWords & MessagesWords & VoiceWords;
+type OwnWords = AssistantWords & CallWords & ChatWords & EmojiWords & MessagesWords & VoiceWords;
 export type Words = UiWords & OwnWords;
 
 export const en: Words = {
   ...enUi,
   ...enAssistant,
+  ...enCall,
   ...enChat,
   ...enEmoji,
   ...enMessages,
@@ -22,6 +24,7 @@ export const en: Words = {
 /** The words of this package in Japanese: `words={{ ja: [ja, chatJa] }}` on the provider. */
 export const chatJa: OwnWords = {
   ...jaAssistant,
+  ...jaCall,
   ...jaChat,
   ...jaEmoji,
   ...jaMessages,
@@ -30,6 +33,7 @@ export const chatJa: OwnWords = {
 /** The words of this package in Simplified Chinese. */
 export const chatZhHans: OwnWords = {
   ...zhHansAssistant,
+  ...zhHansCall,
   ...zhHansChat,
   ...zhHansEmoji,
   ...zhHansMessages,
