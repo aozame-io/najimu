@@ -1,4 +1,6 @@
 .tabs {
+  /* `relative`: text hidden for the eye alone would else reach out of it and make the page larger */
+  position: relative;
   display: flex;
   flex: none;
   gap: var(--najimu-space-2xs);
