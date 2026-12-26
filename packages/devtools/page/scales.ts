@@ -1,6 +1,6 @@
 /** The two rulers along the top and the left of the canvas, with the numbers of the page's pixels. */
 import { ticksOf, type Box, type Point } from './geometry';
-import { THICKNESS } from './rulerSize';
+import { RULER_SIZE } from './rulerSize';
 
 const SVG = 'http://www.w3.org/2000/svg';
 
@@ -18,14 +18,14 @@ function el<K extends keyof HTMLElementTagNameMap>(
 }
 export { el as rulerElement };
 
-const TICK = { number: THICKNESS, half: 8, small: 5 } as const;
+const TICK = { number: RULER_SIZE, half: 8, small: 5 } as const;
 
 /** Ticks and numbers as an `<svg>`; the numbers of the left ruler read upwards. */
 function drawScale(axis: Axis, scale: number): SVGSVGElement {
   const k = 1 / scale;
   const [scrolled, length] = axis === 'x' ? [scrollX, innerWidth] : [scrollY, innerHeight];
   const ticks = ticksOf(scrolled, length, scale);
-  const edge = THICKNESS * k;
+  const edge = RULER_SIZE * k;
   const path = document.createElementNS(SVG, 'path');
   path.setAttribute(
     'd',

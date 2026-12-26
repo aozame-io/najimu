@@ -150,7 +150,7 @@ export const devices: readonly Device[] = DEVICE_GROUPS.flatMap((group) =>
     id,
     name,
     group,
-    kind: deviceKind({ w: width, h: height }, { name, group, type: deviceType(group) }),
+    kind: deviceKind({ width, height }, { name, group, type: deviceType(group) }),
     width,
     height,
   })),

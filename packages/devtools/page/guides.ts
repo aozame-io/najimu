@@ -3,7 +3,7 @@
  * keep their place on the page, also while other stories are shown.
  */
 import type { Point } from './geometry';
-import { THICKNESS } from './rulerSize';
+import { RULER_SIZE } from './rulerSize';
 import type { Say } from './say';
 import { rulerElement as el, type Axis, type Scales } from './scales';
 
@@ -107,7 +107,7 @@ export function createGuides({ scales, scale, snap, onAdd, say }: GuideOptions):
     );
     const end = (): void => {
       stop.abort();
-      if (last !== undefined && last < THICKNESS / scale()) remove(guide);
+      if (last !== undefined && last < RULER_SIZE / scale()) remove(guide);
     };
     on.addEventListener('pointerup', end, { signal });
     on.addEventListener('pointercancel', end, { signal });
@@ -127,7 +127,7 @@ export function createGuides({ scales, scale, snap, onAdd, say }: GuideOptions):
         'pointermove',
         (e) => {
           const at = across === 'x' ? e.clientX : e.clientY;
-          if (at < THICKNESS / scale()) return;
+          if (at < RULER_SIZE / scale()) return;
           dragged = true;
           stop.abort();
           drag(add(across, at + scrolled(across)), ruler, e.pointerId);

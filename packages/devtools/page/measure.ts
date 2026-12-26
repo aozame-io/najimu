@@ -1,7 +1,7 @@
 import { createHoverOverlay, describeBoxes } from './overlay';
 import { createRulers } from './rulers';
-import { THICKNESS } from './rulerSize';
-import { sayWith, type PageToolOptions } from './say';
+import { RULER_SIZE } from './rulerSize';
+import type { PageToolOptions } from './say';
 
 /**
  * Measures the page: the margin, border, padding and size of the element under the pointer, rulers
@@ -12,10 +12,10 @@ export function measurePage({ words }: PageToolOptions = {}): () => void {
   const boxes = createHoverOverlay({
     name: 'najimuMeasure',
     label: describeBoxes,
-    inset: THICKNESS + 4,
+    inset: RULER_SIZE + 4,
     onDraw: (target) => rulers.shade(target),
   });
-  const rulers = createRulers(boxes.setPaused, sayWith(words));
+  const rulers = createRulers({ words, onPause: boxes.setPaused });
   boxes.enable();
   rulers.enable();
   return () => {
