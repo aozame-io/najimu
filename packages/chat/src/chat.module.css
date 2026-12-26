@@ -215,6 +215,52 @@
   margin-block-end: 0;
 }
 
+/* The name, the time and the message flow as one text */
+.list.is-compact {
+  gap: var(--najimu-space-s);
+  padding: var(--najimu-space-m);
+}
+
+.is-compact > .message {
+  flex-direction: row;
+  gap: var(--najimu-space-s);
+  margin-block-start: 0;
+}
+
+.is-compact .avatar {
+  visibility: visible;
+}
+
+.is-compact .body {
+  display: block;
+  max-width: 100%;
+  overflow-wrap: anywhere;
+}
+
+.is-compact .head {
+  display: inline;
+  margin-inline-end: var(--najimu-space-s);
+}
+
+.is-compact .head > * + * {
+  margin-inline-start: var(--najimu-space-xs);
+}
+
+.is-compact .name {
+  color: var(--najimu-text-muted);
+}
+
+.is-compact .is-mine .name {
+  color: var(--najimu-accent-text);
+}
+
+.is-compact :is(.row, .bubble, .text) {
+  display: inline;
+  padding: 0;
+  color: inherit;
+  background: none;
+}
+
 .dots {
   display: inline-flex;
   gap: var(--najimu-space-2xs);
