@@ -1,8 +1,9 @@
 /** @jsxRuntime automatic */
 /** @jsxImportSource #jsx */
+import { wordsOf } from '#core/internal';
 import { useMemo, useState } from '#jsx';
 import { useLocale, type LoadProps, sortRows, type Sort, SearchField } from '#ui';
-import { cx, inputOf, type FieldEvent, LoadLine, loadState } from '#ui/internal';
+import { enCommon, cx, inputOf, type FieldEvent, LoadLine, loadState } from '#ui/internal';
 
 import { CommentArea } from './commentArea';
 import { CommentToggle } from './commentMarks';
@@ -14,9 +15,11 @@ import { wordsIn } from './foldText';
 import { NoText } from './noText';
 import { SheetView } from './sheetView';
 import { useCsvComments } from './useCsvComments';
-import { useWords } from './words';
+import { enViewers } from './wordsViewers';
 
 import s from './textViewer.module.css';
+
+const useWords = /* @__PURE__ */ wordsOf(enCommon, enViewers);
 
 export type CsvViewerProps = LoadProps & {
   /** What is in the file: its text, not its address. */

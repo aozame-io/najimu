@@ -1,10 +1,10 @@
 /** @jsxRuntime automatic */
 /** @jsxImportSource #jsx */
-import { useKeptFocus } from '#core/internal';
+import { wordsOf, useKeptFocus } from '#core/internal';
 import { DownloadIcon } from '#icons';
 import { useEffect, useRef, useState, type ReactNode } from '#jsx';
 import { Button, VisuallyHidden } from '#ui';
-import { cx, Icon } from '#ui/internal';
+import { enCommon, cx, Icon } from '#ui/internal';
 
 import { useMedia, type MediaErrorKind } from './media';
 import { useChange } from './useChange';
@@ -12,9 +12,12 @@ import { VideoBar } from './videoBar';
 import { actionOf, formatOf, placeOf, rateFrom, type VideoAction } from './videoKeys';
 import { useNoSource, type VideoAttach, type VideoSource } from './videoSource';
 import { useCaptions, useFullscreen, usePictureInPicture } from './videoState';
-import { useWords } from './words';
+import { enMusic } from './wordsMusic';
+import { enVideo } from './wordsVideo';
 
 import s from './video.module.css';
+
+const useWords = /* @__PURE__ */ wordsOf(enCommon, enMusic, enVideo);
 
 export type { VideoAttach, VideoSource } from './videoSource';
 

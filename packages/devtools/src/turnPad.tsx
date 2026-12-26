@@ -1,12 +1,15 @@
 /** @jsxRuntime automatic */
 /** @jsxImportSource #jsx */
+import { wordsOf } from '#core/internal';
 import { useEffect, useRef } from '#jsx';
 import { cx } from '#ui/internal';
 
 import { type Angle, type AngleId, angleOf, FRONT, MAX_ANGLE, pulled } from './deviceTilt';
-import { useWords } from './words';
+import { enDevice } from './wordsDevice';
 
 import s from './turnPad.module.css';
+
+const useWords = /* @__PURE__ */ wordsOf(enDevice);
 
 /** Degrees that a drag turns the device by. */
 const PER_PIXEL = 0.4;

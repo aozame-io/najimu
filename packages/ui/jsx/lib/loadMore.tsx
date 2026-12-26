@@ -1,16 +1,18 @@
 /** @jsxRuntime automatic */
 /** @jsxImportSource #jsx */
-import { useKeptFocus } from '#core/internal';
+import { wordsOf, useKeptFocus } from '#core/internal';
 import { useEffect, useRef, useState, type ReactNode } from '#jsx';
 
 import { cx } from '../../src/dom';
 import { Button } from '../button';
-import { useWords } from './context';
 import { VisuallyHidden } from './layout';
 import { isBusy, isShown, type MoreProps } from './moreParts';
 import { Spinner } from './progress';
+import { enCommon } from './wordsCommon';
 
 import s from './loadMore.module.css';
+
+const useWords = /* @__PURE__ */ wordsOf(enCommon);
 
 /**
  * The end of a list that loads part by part: it asks for more, and shows that more is coming, that

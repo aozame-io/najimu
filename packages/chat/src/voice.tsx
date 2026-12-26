@@ -1,13 +1,16 @@
 /** @jsxRuntime automatic */
 /** @jsxImportSource #jsx */
+import { wordsOf } from '#core/internal';
 import { MicIcon, MicOffIcon } from '#icons';
 import { useEffect, useState, type ReactNode } from '#jsx';
 import { Button, type LookProps, ToggleButton } from '#ui';
 import { cx, Icon, lookOf } from '#ui/internal';
 
-import { useWords, type Words } from './words';
+import { enVoice, type VoiceWords } from './wordsVoice';
 
 import s from './voice.module.css';
+
+const useWords = /* @__PURE__ */ wordsOf(enVoice);
 
 /**
  * Where a conversation by voice is. `listening`: the person may speak. `thinking`: the answer is
@@ -15,7 +18,7 @@ import s from './voice.module.css';
  */
 export type VoiceState = 'idle' | 'connecting' | 'listening' | 'thinking' | 'speaking';
 
-const stateWords = (words: Words): Record<VoiceState, string> => ({
+const stateWords = (words: VoiceWords): Record<VoiceState, string> => ({
   idle: '',
   connecting: words.voiceConnecting,
   listening: words.voiceListening,

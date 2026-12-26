@@ -1,17 +1,21 @@
 /** @jsxRuntime automatic */
 /** @jsxImportSource #jsx */
+import { wordsOf } from '#core/internal';
 import { CheckIcon, EllipsisIcon } from '#icons';
 import { useContext, useEffect, useId, useRef, type ReactNode } from '#jsx';
 
 import { cx } from '../../src/dom';
 import { IconButton } from '../button';
 import { Icon, type IconLike } from '../icon';
-import { NavCompactContext, useWords } from './context';
+import { NavCompactContext } from './context';
 import { initials } from './initials';
 import { AUTO, holdPopover } from './popup';
+import { enCommon } from './wordsCommon';
 
 import m from '../../src/motion.module.css';
 import s from './navigation.module.css';
+
+const useWords = /* @__PURE__ */ wordsOf(enCommon);
 
 /** The first thing on a page: past what every page has, to its content. Seen only with the focus. */
 export function SkipLink({ to, children }: { to: string; children: ReactNode }) {

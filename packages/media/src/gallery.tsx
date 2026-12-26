@@ -1,15 +1,18 @@
 /** @jsxRuntime automatic */
 /** @jsxImportSource #jsx */
+import { wordsOf } from '#core/internal';
 import { ChevronLeftIcon, ChevronRightIcon, CloseIcon, ImageIcon } from '#icons';
 import { useRef, useState, type ReactNode } from '#jsx';
 import { IconButton } from '#ui';
-import { cx, Icon, motionStyles as m } from '#ui/internal';
+import { enCommon, cx, Icon, motionStyles as m } from '#ui/internal';
 
 import type { ImageSource } from './image';
 import { useSnap } from './snap';
-import { useWords } from './words';
+import { enMedia } from './wordsMedia';
 
 import s from './gallery.module.css';
+
+const useWords = /* @__PURE__ */ wordsOf(enCommon, enMedia);
 
 export type GalleryPicture = {
   src: string;

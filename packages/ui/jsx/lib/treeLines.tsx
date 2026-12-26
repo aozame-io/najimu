@@ -1,14 +1,17 @@
 /** @jsxRuntime automatic */
 /** @jsxImportSource #jsx */
 /** What an open item of a tree says while its own content is on its way, or did not come. */
+import { wordsOf } from '#core/internal';
 import { useEffect, useMemo, useRef } from '#jsx';
 
 import type { TreeItem } from '../treeNav';
 import type { TreeLines } from '../treeRowView';
-import { useWords } from './context';
 import { LoadLine } from './loadParts';
 import { loadState } from './loadState';
 import { isBusy, isShown } from './moreParts';
+import { enCommon } from './wordsCommon';
+
+const useWords = /* @__PURE__ */ wordsOf(enCommon);
 
 const hasFailed = ({ error }: TreeItem): boolean => isShown(error);
 const isLoading = (item: TreeItem): boolean => isBusy(item) && !hasFailed(item);

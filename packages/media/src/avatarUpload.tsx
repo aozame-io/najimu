@@ -1,17 +1,28 @@
 /** @jsxRuntime automatic */
 /** @jsxImportSource #jsx */
+import { wordsOf } from '#core/internal';
 import { CameraIcon, ImageIcon, TrashIcon } from '#icons';
 import { useEffect, useId, useState, type ReactNode } from '#jsx';
 import { Button, Dialog, DialogActions, Avatar, useLocale, VisuallyHidden } from '#ui';
-import { cx, Icon, accepts, type PictureType, type ImageDecode } from '#ui/internal';
+import {
+  accepts,
+  cx,
+  enActions,
+  enCommon,
+  Icon,
+  type ImageDecode,
+  type PictureType,
+} from '#ui/internal';
 
 import { Camera, type Shutter } from './avatarCamera';
 import { ImageCrop } from './imageCrop';
 import { pickFiles, type StopEvent } from './pickFiles';
 import { useImageCrop } from './useImageCrop';
-import { useWords } from './words';
+import { enCrop } from './wordsCrop';
 
 import s from './avatarUpload.module.css';
+
+const useWords = /* @__PURE__ */ wordsOf(enCommon, enActions, enCrop);
 
 export type AvatarUploadProps = {
   /** Whose picture it is. Its first letters show while there is none. */
@@ -76,9 +87,7 @@ export function AvatarUpload(props: AvatarUploadProps) {
   const crop = useImageCrop(file, { ratio: 1, decode: props.decode });
 
   // Only the browser knows, so not in what a server writes
-  useEffect(() => {
-    setHasCamera('mediaDevices' in navigator);
-  }, []);
+  useEffect(() => setHasCamera('mediaDevices' in navigator), []);
   // The picture that was made here is given back when it is no longer shown
   const made = shown?.address;
   useEffect(
@@ -102,9 +111,7 @@ export function AvatarUpload(props: AvatarUploadProps) {
     const el = dialog();
     if (el !== null && !el.open) el.showModal();
   };
-  const close = (): void => {
-    dialog()?.close();
-  };
+  const close = (): void => dialog()?.close();
   /** Where the person looks: in the dialog while it is open, which covers the buttons. */
   const refuse = step === 'closed' ? setProblem : setFault;
   const cut = (picked: Blob): void => {

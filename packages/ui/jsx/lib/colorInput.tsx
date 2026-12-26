@@ -1,5 +1,6 @@
 /** @jsxRuntime automatic */
 /** @jsxImportSource #jsx */
+import { wordsOf } from '#core/internal';
 import { EyedropperIcon } from '#icons';
 import { useEffect, useState } from '#jsx';
 
@@ -7,10 +8,12 @@ import { IconButton } from '../button';
 import { Select, TextField } from '../field';
 import { formatColor, hsvaOf, parseCode, parseColor, type ColorFormat } from './colorSpaces';
 import { useColor, type OwnColor } from './colorState';
-import { useWords } from './context';
 import { inputOf, type FieldEvent } from './input';
+import { enCommon } from './wordsCommon';
 
 import s from './colorInput.module.css';
+
+const useWords = /* @__PURE__ */ wordsOf(enCommon);
 
 export type ColorInputProps = OwnColor & {
   /** Its name for screen readers, in place of `Color code`. */

@@ -1,5 +1,6 @@
 /** @jsxRuntime automatic */
 /** @jsxImportSource #jsx */
+import { wordsOf } from '#core/internal';
 import { CheckIcon, CloseIcon } from '#icons';
 import { useContext, useState } from '#jsx';
 
@@ -8,10 +9,13 @@ import { Icon } from '../icon';
 import { colorHarmony, colorScale, HARMONIES, type ColorHarmonyKind } from './colorPalette';
 import { contrastOf, inkOn, parseCode } from './colorSpaces';
 import { ColorContext, useColor, type OwnColor } from './colorState';
-import { useLocale, useWords } from './context';
+import { useLocale } from './context';
 import type { FieldEvent } from './input';
+import { paletteEn } from './wordsPalette';
 
 import s from './colorPaletteParts.module.css';
+
+const useWords = /* @__PURE__ */ wordsOf({ palette: paletteEn });
 
 type ChipsProps = OwnColor & {
   label: string;

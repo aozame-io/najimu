@@ -1,15 +1,19 @@
 /** @jsxRuntime automatic */
 /** @jsxImportSource #jsx */
+import { wordsOf } from '#core/internal';
 import { useId, useState } from '#jsx';
 
 import { ariaBool } from '../aria';
 import { TextField } from '../field';
 import { hexOf, hsvOf, parseHex, type Hsv } from './color';
-import { useLocale, useWords } from './context';
+import { useLocale } from './context';
 import { FormValue } from './formValue';
 import { inputOf, type FieldEvent } from './input';
+import { enCommon } from './wordsCommon';
 
 import s from './colorPicker.module.css';
+
+const useWords = /* @__PURE__ */ wordsOf(enCommon);
 
 type Swatches = readonly { value: string; title: string }[];
 export type ColorPickerProps = {

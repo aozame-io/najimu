@@ -1,5 +1,6 @@
 /** @jsxRuntime automatic */
 /** @jsxImportSource #jsx */
+import { wordsOf } from '#core/internal';
 import {
   ArrowDownIcon,
   ArrowLeftIcon,
@@ -12,14 +13,16 @@ import {
 } from '#icons';
 import type { ReactNode } from '#jsx';
 import { IconButton, type IconLike } from '#ui';
-import { dragHandle, type DragStep, ariaBool } from '#ui/internal';
+import { enCommon, enActions, enDrag, dragHandle, type DragStep, ariaBool } from '#ui/internal';
 
 import type { DashboardItem } from './dashboard';
 import { sizeAfter, sizeOf, type Size } from './dashboardPlaces';
 import type { Widgets } from './useWidgets';
-import { useWords } from './words';
+import { enDashboard } from './wordsDashboard';
 
 import s from './dashboard.module.css';
+
+const useWords = /* @__PURE__ */ wordsOf(enCommon, enActions, enDashboard, enDrag);
 
 type ToolsProps<T extends DashboardItem> = {
   item: T;

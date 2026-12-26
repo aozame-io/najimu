@@ -1,5 +1,6 @@
 /** @jsxRuntime automatic */
 /** @jsxImportSource #jsx */
+import { wordsOf } from '#core/internal';
 import { CloseIcon, EyeIcon, EyeOffIcon, MinusIcon, PlusIcon, SearchIcon } from '#icons';
 import { useState } from '#jsx';
 
@@ -9,10 +10,12 @@ import { IconButton } from '../button';
 import { TextField, type TextFieldProps } from '../field';
 import { Icon } from '../icon';
 import { lookOf, type LookProps } from '../look';
-import { useWords } from './context';
 import { inputOf, tellChange, typeValue, type FieldEvent, type FieldKeyEvent } from './input';
+import { enCommon } from './wordsCommon';
 
 import s from './textFields.module.css';
+
+const useWords = /* @__PURE__ */ wordsOf(enCommon);
 
 type FieldProps = Omit<
   TextFieldProps,

@@ -1,5 +1,6 @@
 /** @jsxRuntime automatic */
 /** @jsxImportSource #jsx */
+import { wordsOf } from '#core/internal';
 import { SearchIcon } from '#icons';
 import { useEffect, useId, useMemo, useState } from '#jsx';
 
@@ -8,7 +9,7 @@ import { TextField } from '../field';
 import { lookOf, type LookProps } from '../look';
 import { SegmentedControl } from '../toggle';
 import type { ColorSwatch } from './colorSwatches';
-import { useLocale, useWords } from './context';
+import { useLocale } from './context';
 import { IconCells, type IconSection } from './iconCells';
 import { IconColors } from './iconColors';
 import {
@@ -29,9 +30,13 @@ import { PickedIcon } from './pickedIcon';
 import { pickerLanguage } from './pickerLanguage';
 import { useLoaded } from './useLoaded';
 import { usePickerCells } from './usePickerCells';
+import { enCommon } from './wordsCommon';
+import { enIcons } from './wordsIcons';
 
 import e from './emojiPicker.module.css';
 import s from './iconPicker.module.css';
+
+const useWords = /* @__PURE__ */ wordsOf(enCommon, enIcons);
 
 export type IconPickerProps = Omit<LookProps, 'size'> & {
   /** The icon that is chosen, with its style and its color. `null` for none yet. With it, change it in `onChange`. */

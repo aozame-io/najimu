@@ -1,13 +1,16 @@
 /** @jsxRuntime automatic */
 /** @jsxImportSource #jsx */
+import { wordsOf } from '#core/internal';
 import { useId, useMemo, useState } from '#jsx';
 import { Select, TextArea, FormField, Slider } from '#ui';
 
 import type { FontInfo } from './fontFile';
 import { lacking } from './fontText';
-import { useWords } from './words';
+import { enFont } from './wordsFont';
 
 import s from './fontViewer.module.css';
+
+const useWords = /* @__PURE__ */ wordsOf(enFont);
 
 type Values = Readonly<Record<string, number>>;
 

@@ -1,13 +1,16 @@
 /** @jsxRuntime automatic */
 /** @jsxImportSource #jsx */
+import { wordsOf } from '#core/internal';
 import type { ReactNode } from '#jsx';
 
 import { ariaBool } from '../aria';
 import { Button } from '../button';
 import type { DateRange } from './calendar';
-import { useWords } from './context';
+import { enActions } from './wordsActions';
 
 import s from './rangePresets.module.css';
+
+const useWords = /* @__PURE__ */ wordsOf(enActions);
 
 export type RangePreset = {
   /** `Last 7 days` */

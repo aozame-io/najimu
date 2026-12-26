@@ -1,10 +1,11 @@
 /** @jsxRuntime automatic */
 /** @jsxImportSource #jsx */
-import { useKeptFocus } from '#core/internal';
+import { wordsOf, useKeptFocus } from '#core/internal';
 import { CloseIcon, ExpandIcon, ImageIcon } from '#icons';
 import { useId, type ReactElement, type ReactNode } from '#jsx';
 import { Button, IconButton } from '#ui';
 import {
+  enCommon,
   cx,
   command,
   Icon,
@@ -15,9 +16,10 @@ import {
 } from '#ui/internal';
 
 import { useChange } from './useChange';
-import { useWords } from './words';
 
 import s from './image.module.css';
+
+const useWords = /* @__PURE__ */ wordsOf(enCommon);
 
 export type ImageProps = {
   src: string;

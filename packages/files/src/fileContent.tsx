@@ -1,7 +1,9 @@
 /** @jsxRuntime automatic */
 /** @jsxImportSource #jsx */
+import { wordsOf } from '#core/internal';
 import { useEffect, useMemo, useRef, useState, type ReactNode } from '#jsx';
 import { useLocale, LoadError, Loading, Progress, type ReadProgress } from '#ui';
+import { enCommon } from '#ui/internal';
 
 import {
   bytesOf,
@@ -12,9 +14,11 @@ import {
   type FileViewer,
 } from './fileReading';
 import type { FileItem } from './files';
-import { useWords } from './words';
+import { enFiles } from './wordsFiles';
 
 import s from './fileContent.module.css';
+
+const useWords = /* @__PURE__ */ wordsOf(enCommon, enFiles);
 
 export type FileContentProps = {
   /** The file. Another `id` is read anew. */

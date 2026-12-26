@@ -1,9 +1,10 @@
 /** @jsxRuntime automatic */
 /** @jsxImportSource #jsx */
+import { wordsOf } from '#core/internal';
 import { CloseIcon, ExpandIcon, MoveIcon, ShrinkIcon, UndoIcon } from '#icons';
 import { useEffect, useMemo, useState, type ReactNode } from '#jsx';
 import { IconButton } from '#ui';
-import { cx } from '#ui/internal';
+import { enCommon, cx } from '#ui/internal';
 
 import {
   cornerAt,
@@ -15,9 +16,11 @@ import {
   type MiniWindowStore,
 } from './miniWindow';
 import { anchors, dragBox, useOnScreen, useOver } from './miniWindowPlace';
-import { useWords } from './words';
+import { enMedia } from './wordsMedia';
 
 import s from './miniWindow.module.css';
+
+const useWords = /* @__PURE__ */ wordsOf(enCommon, enMedia);
 
 export type MiniWindowHostProps = {
   /** The corner the small window starts in. The person can move it. */

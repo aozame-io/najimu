@@ -1,6 +1,7 @@
 /** @jsxRuntime automatic */
 /** @jsxImportSource #jsx */
 /** The comments of a `JsonViewer`: which values have one, and what the tree and the list need for them. */
+import { wordsOf } from '#core/internal';
 import { MessageIcon } from '#icons';
 import { useMemo, type ReactNode } from '#jsx';
 import { Button } from '#ui';
@@ -13,7 +14,10 @@ import type { JsonNode } from './json';
 import { itemWith, type JsonItem } from './jsonItems';
 import { locateValues, placeOfValue, type JsonPlace } from './jsonPlaces';
 import { useComments } from './useComments';
-import { useWords } from './words';
+import { enComments } from './wordsComments';
+import { enViewers } from './wordsViewers';
+
+const useWords = /* @__PURE__ */ wordsOf(enComments, enViewers);
 
 type File = {
   text: string;

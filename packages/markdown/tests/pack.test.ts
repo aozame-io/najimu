@@ -182,9 +182,9 @@ test('an app gets the reader of Markdown once, and in React the part is a server
   );
   // No hook that needs the browser: Next.js draws it on the server, and sends no script for it
   expect(folder).not.toContain('use client');
-  const shared = /from "\.\/(?<file>chunk-\w+\.js)"/u.exec(folder ?? '')?.groups?.['file'] ?? '';
+  const shared = /from ?"\.\/(?<file>chunk-\w+\.js)"/u.exec(folder ?? '')?.groups?.['file'] ?? '';
   const chunk = await Bun.file(join(packed(), 'react', shared)).text();
-  expect(chunk).toContain('from "../marked.js"');
+  expect(chunk).toMatch(/from ?"\.\.\/marked\.js"/u);
   expect(reader).toContain('Lexer');
   expect(server).not.toContain('marked.js');
   expect(notices).toContain('MIT');
@@ -291,8 +291,8 @@ test('in React the editor is for the browser, and showing Markdown alone does no
     ),
   );
   const withUi = texts
-    .filter(([, js]) => js.includes('from "@najimu/ui/react"'))
+    .filter(([, js]) => /from ?"@najimu\/ui\/react"/u.test(js))
     .map(([file]) => file);
   expect(withUi.filter((file) => reached.has(file))).toEqual([]);
-  expect(withUi.some((file) => (editor ?? '').includes(`from "./${file}"`))).toBe(true);
+  expect(withUi.some((file) => (editor ?? '').includes(`"./${file}"`))).toBe(true);
 });

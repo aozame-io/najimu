@@ -1,8 +1,10 @@
 /** @jsxRuntime automatic */
 /** @jsxImportSource #jsx */
+import { wordsOf } from '#core/internal';
 import { useRef, useState, type ReactNode } from '#jsx';
 import { useLocale, ContextMenu, VisuallyHidden, Skeleton, type Sort } from '#ui';
 import {
+  enCommon,
   cx,
   startingWith,
   takeKey,
@@ -23,9 +25,11 @@ import { formatBytes, formatModified, sortFiles, type FileItem } from './files';
 import { useFileDrag, WHOLE } from './useFileDrag';
 import { useFileMenu } from './useFileMenu';
 import { useLostFocus } from './useLostFocus';
-import { useWords } from './words';
+import { enFiles } from './wordsFiles';
 
 import s from './fileBrowser.module.css';
+
+const useWords = /* @__PURE__ */ wordsOf(enCommon, enFiles);
 
 export type FileBrowserProps<T extends FileItem> = MoreProps & {
   /** What the files are, for screen readers: the name of the folder. */
@@ -103,10 +107,11 @@ export function FileBrowser<T extends FileItem>(props: FileBrowserProps<T>) {
   const here = at !== undefined && order.includes(at) ? at : order[0];
   const renaming = props.renaming ?? ownRenaming;
   const isTiles = view === 'tiles';
+  const chosen = new Set(selected);
 
   /** All chosen files when this is one of them, else this one alone. */
   const withChosen = (id: string): T[] =>
-    items.filter((item) => (selected.includes(id) ? selected.includes(item.id) : item.id === id));
+    items.filter((item) => (chosen.has(id) ? chosen.has(item.id) : item.id === id));
   const select = (id: string, how: Choosing): void => {
     if (onSelect === undefined) return;
     const next = choose(order, { selected, anchor: anchorRef.current }, id, how);
@@ -119,7 +124,7 @@ export function FileBrowser<T extends FileItem>(props: FileBrowserProps<T>) {
       : (id) => {
           // What the menu is for is seen: a file beside the chosen ones is chosen alone
           setAt(id);
-          if (!selected.includes(id)) select(id, 'only');
+          if (!chosen.has(id)) select(id, 'only');
         },
   );
   useLostFocus(listRef, order, here);
@@ -200,7 +205,7 @@ export function FileBrowser<T extends FileItem>(props: FileBrowserProps<T>) {
         item={item}
         isTile={isTiles}
         isHere={id === here}
-        isSelected={onSelect === undefined ? undefined : selected.includes(id)}
+        isSelected={onSelect === undefined ? undefined : chosen.has(id)}
         isChoosing={selected.length > 0}
         isDragged={drag.dragged.some((one) => one.id === id)}
         isOver={drag.over === id}

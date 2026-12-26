@@ -1,5 +1,6 @@
 /** @jsxRuntime automatic */
 /** @jsxImportSource #jsx */
+import { wordsOf } from '#core/internal';
 import {
   ChevronRightIcon,
   CircleAlertIcon,
@@ -10,12 +11,14 @@ import {
 } from '#icons';
 import { useContext, useEffect, useRef, useState, type ReactNode } from '#jsx';
 import { Button, type IconLike, Spinner } from '#ui';
-import { cx, Icon } from '#ui/internal';
+import { enCommon, cx, Icon } from '#ui/internal';
 
 import { ChatListContext } from './chatList';
-import { useWords } from './words';
+import { enAssistant } from './wordsAssistant';
 
 import s from './chatAssistant.module.css';
+
+const useWords = /* @__PURE__ */ wordsOf(enCommon, enAssistant);
 
 /**
  * Whether a fold is open: as the app says, until the person opens or closes it themselves. The

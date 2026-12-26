@@ -1,14 +1,17 @@
 /** @jsxRuntime automatic */
 /** @jsxImportSource #jsx */
+import { wordsOf } from '#core/internal';
 import { MessageIcon, MessagesIcon } from '#icons';
 import { Tool } from '#ui';
 import { cx, ariaBool, Icon, keepFocus } from '#ui/internal';
 
 import type { CommentPlace, Comments, CommentThread } from './commentTypes';
 import type { CommentsState } from './useComments';
-import { useWords } from './words';
+import { enComments } from './wordsComments';
 
 import s from './comments.module.css';
+
+const useWords = /* @__PURE__ */ wordsOf(enComments);
 
 /** From the left and the top of the element around it, which has to be `position: relative`: `40%`, `12px`. */
 export type CommentSpot = { left: string; top: string };

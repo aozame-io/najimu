@@ -1,6 +1,6 @@
 /** @jsxRuntime automatic */
 /** @jsxImportSource #jsx */
-import { directionOf } from '#core/internal';
+import { wordsOf, directionOf } from '#core/internal';
 import { ChevronLeftIcon, ChevronRightIcon } from '#icons';
 import { useId, useRef } from '#jsx';
 import {
@@ -12,6 +12,7 @@ import {
   type LoadProps,
 } from '#ui';
 import {
+  enCommon,
   calendarOf,
   dateOf,
   localToday,
@@ -27,9 +28,10 @@ import { useMoving } from './scheduleMoving';
 import type { ScheduleEvent } from './scheduleParts';
 import { daysShown, isWholeDay, stepped, type ScheduleView, type Times } from './scheduleTimes';
 import { WeekView } from './scheduleWeek';
-import { useWords } from './words';
 
 import s from './schedule.module.css';
+
+const useWords = /* @__PURE__ */ wordsOf(enCommon);
 
 export type { ScheduleEvent } from './scheduleParts';
 export type { ScheduleView } from './scheduleTimes';

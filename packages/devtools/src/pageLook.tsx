@@ -1,13 +1,16 @@
 /** @jsxRuntime automatic */
 /** @jsxImportSource #jsx */
+import { wordsOf } from '#core/internal';
 import { SlidersIcon } from '#icons';
 import { useLayoutEffect, useRef, useState } from '#jsx';
 import { Select, MenuField, ToolMenu } from '#ui';
 
 import { emulatePage, type PageConditions, type PageEmulator, type Vision } from '../page/index';
-import { useWords } from './words';
+import { enPage } from './wordsPage';
 
 import s from './pageTools.module.css';
+
+const useWords = /* @__PURE__ */ wordsOf(enPage);
 
 const TEXT_SIZES = [0.75, 1.25, 1.5, 2];
 const SPEEDS = [0.25, 0.1];

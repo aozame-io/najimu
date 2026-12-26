@@ -1,13 +1,16 @@
 /** @jsxRuntime automatic */
 /** @jsxImportSource #jsx */
+import { wordsOf } from '#core/internal';
 import { AtSignIcon, BellOffIcon, PinIcon, type Icon as Drawing } from '#icons';
 import type { ReactNode } from '#jsx';
 import { Avatar, VisuallyHidden, type LoadProps } from '#ui';
-import { cx, Icon, LoadLine, loadState } from '#ui/internal';
+import { enCommon, cx, Icon, LoadLine, loadState } from '#ui/internal';
 
-import { useWords } from './words';
+import { enMessages } from './wordsMessages';
 
 import s from './conversationList.module.css';
+
+const useWords = /* @__PURE__ */ wordsOf(enCommon, enMessages);
 
 export type Conversation = {
   id: string;

@@ -7,7 +7,7 @@ import { cx, Icon } from '#ui/internal';
 
 import type { JsonKind } from './json';
 import { rowText, type JsonItem } from './jsonItems';
-import type { Words } from './words';
+import type { ViewerWords } from './wordsViewers';
 
 import s from './jsonViewer.module.css';
 
@@ -25,7 +25,12 @@ const markedBy = (looked: readonly string[], part: string): ReactNode =>
 
 /** What draws the rows of a tree of JSON: the key, and the value or how much is in it. */
 export const jsonRow =
-  (text: string, words: Words, looked: readonly string[], pins?: ReadonlyMap<string, ReactNode>) =>
+  (
+    text: string,
+    words: ViewerWords,
+    looked: readonly string[],
+    pins?: ReadonlyMap<string, ReactNode>,
+  ) =>
   ({ item, level, open, selected }: TreeRow<JsonItem>): ReactNode => {
     const { key, node, title } = item;
     const count = node?.entries?.length;

@@ -1,13 +1,17 @@
 /** @jsxRuntime automatic */
 /** @jsxImportSource #jsx */
+import { wordsOf } from '#core/internal';
 import { ChevronLeftIcon, ChevronRightIcon, ThumbsDownIcon, ThumbsUpIcon } from '#icons';
 import { useEffect, useRef, useState, type ReactElement } from '#jsx';
 import { Button, IconButton, VisuallyHidden } from '#ui';
-import { cx, ariaBool, sendKeyOf, sends, type KeyOf } from '#ui/internal';
+import { enCommon, cx, ariaBool, sendKeyOf, sends, type KeyOf } from '#ui/internal';
 
-import { useWords } from './words';
+import { enAssistant } from './wordsAssistant';
+import { enChat } from './wordsChat';
 
 import s from './chatReply.module.css';
+
+const useWords = /* @__PURE__ */ wordsOf(enCommon, enAssistant, enChat);
 
 export type ChatBranchProps = {
   /** Which version shows, from 0. */

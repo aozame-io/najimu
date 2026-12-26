@@ -7,7 +7,7 @@ import { cx } from '../../src/dom';
 import { ariaBool } from '../aria';
 import { Icon } from '../icon';
 import type { ListItem } from '../listNav';
-import { byGroup, optionId } from './optionId';
+import { byGroup, optionId, optionIds } from './optionId';
 
 import s from './options.module.css';
 
@@ -41,13 +41,15 @@ export function Options<T extends ListItem>({
   useEffect(() => {
     list.current?.querySelector('[data-active]')?.scrollIntoView({ block: 'nearest' });
   }, [activeId]);
+  const ids = optionIds(id, items);
+  const chosen = new Set(selected);
   const option = (item: T): ReactNode => {
-    const isSelected = selected.includes(item.id);
+    const isSelected = chosen.has(item.id);
     return (
       // oxlint-disable-next-line jsx-a11y/click-events-have-key-events, jsx-a11y/interactive-supports-focus -- キーとフォーカスは、持ち主の欄かリストが受ける（aria-activedescendant）
       <div
         key={item.id}
-        id={optionId(id, items, item.id)}
+        id={ids.get(item.id)}
         className={cx(s['option'], item.id === active && s['is-active'])}
         data-active={item.id === active ? '' : undefined}
         role="option"

@@ -1,5 +1,6 @@
 /** @jsxRuntime automatic */
 /** @jsxImportSource #jsx */
+import { wordsOf } from '#core/internal';
 import { BackspaceIcon } from '#icons';
 import { useRef, useState, type ReactNode } from '#jsx';
 
@@ -16,12 +17,15 @@ import {
   type CalcState,
 } from './calc';
 import { formatNumber, keyOf, OPERATOR_SIGNS, shownNumber, waiting } from './calcShown';
-import { useLocale, useWords } from './context';
+import { useLocale } from './context';
 import { KeyButton, KeyPad, KeyRow, type KeyTone } from './keyButton';
 import { VisuallyHidden } from './layout';
-import type { Words } from './words';
+import { enCalc, type CalcWords } from './wordsCalc';
+import { enCommon, type CommonWords } from './wordsCommon';
 
 import s from './calculator.module.css';
+
+const useWords = /* @__PURE__ */ wordsOf(enCommon, enCalc);
 
 export type CalculatorProps = LookProps & {
   /** Its name for screen readers. Left out, `Calculator` in the language of the app. */
@@ -52,7 +56,10 @@ type Face = { label: ReactNode; name: string; tone?: KeyTone };
 const sign = (text: string): ReactNode => <span aria-hidden="true">{text}</span>;
 
 /** What stands on each key that is not a digit, and its name. */
-function facesOf(words: Words, locale: string): Partial<Record<CalcKey, Face>> {
+function facesOf(
+  words: CalcWords & Pick<CommonWords, 'clear'>,
+  locale: string,
+): Partial<Record<CalcKey, Face>> {
   return {
     clear: { label: sign('C'), name: words.clear },
     erase: { label: <BackspaceIcon />, name: words.calcErase },

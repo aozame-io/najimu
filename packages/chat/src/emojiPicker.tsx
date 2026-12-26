@@ -1,9 +1,11 @@
 /** @jsxRuntime automatic */
 /** @jsxImportSource #jsx */
+import { wordsOf } from '#core/internal';
 import { SearchIcon } from '#icons';
 import { useId, useMemo, useState } from '#jsx';
 import { TextField, type LookProps, useLocale, VisuallyHidden } from '#ui';
 import {
+  enCommon,
   cx,
   lookOf,
   pickerLanguage,
@@ -29,7 +31,9 @@ import {
   type EmojiTone,
 } from './emojiList';
 import { useEmoji } from './useEmoji';
-import { useWords } from './words';
+import { enEmoji } from './wordsEmoji';
+
+const useWords = /* @__PURE__ */ wordsOf(enCommon, enEmoji);
 
 /** What was chosen: the emoji as it is put in, its name in the language of the picker, and the emoji without a skin tone. */
 export type EmojiChoice = { emoji: string; name: string; plain: string };

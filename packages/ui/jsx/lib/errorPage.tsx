@@ -1,13 +1,17 @@
 /** @jsxRuntime automatic */
 /** @jsxImportSource #jsx */
+import { wordsOf } from '#core/internal';
 import type { ReactNode } from '#jsx';
 
 import { cx } from '../../src/dom';
 import { ART_HEIGHT, ART_PAINT, ART_WIDTH, ERROR_ART, type ErrorKind } from '../../src/errorArt';
-import { useWords } from './context';
 import { Heading } from './heading';
+import { enCommon } from './wordsCommon';
+import { errorsEn } from './wordsErrors';
 
 import s from './errorPage.module.css';
+
+const useWords = /* @__PURE__ */ wordsOf(enCommon, { errors: errorsEn });
 
 export type { ErrorKind } from '../../src/errorArt';
 

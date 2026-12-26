@@ -1,5 +1,6 @@
 /** @jsxRuntime automatic */
 /** @jsxImportSource #jsx */
+import { wordsOf } from '#core/internal';
 import { PaletteIcon } from '#icons';
 import { useEffect, useId, useRef } from '#jsx';
 
@@ -10,13 +11,15 @@ import { ColorGroup, ColorSlider } from './colorParts';
 import { parseCode } from './colorSpaces';
 import { ColorPlane } from './colorSurface';
 import type { ColorSwatch } from './colorSwatches';
-import { useWords } from './context';
 import { ICON_COLORS, TEXT_COLOR } from './iconList';
 import { AUTO, holdPopover } from './popup';
+import { enIcons } from './wordsIcons';
 
 import m from '../../src/motion.module.css';
 import p from './colorPopover.module.css';
 import s from './iconPicker.module.css';
+
+const useWords = /* @__PURE__ */ wordsOf(enIcons);
 
 const isSame = (a: string, b: string): boolean => (parseCode(a) ?? a) === (parseCode(b) ?? b);
 

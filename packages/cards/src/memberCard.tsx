@@ -1,12 +1,15 @@
 /** @jsxRuntime automatic */
 /** @jsxImportSource #jsx */
+import { wordsOf } from '#core/internal';
 import type { ReactNode } from '#jsx';
 
 import { CardDetails, type CardDetail } from './cardDetails';
 import { TurnedCard, type CardLook } from './turnedCard';
-import { useWords } from './words';
+import { enCards } from './wordsCards';
 
 import s from './cardParts.module.css';
+
+const useWords = /* @__PURE__ */ wordsOf(enCards);
 
 export type MemberCardProps = CardLook & {
   /** What the card is, for screen readers. Else `Member card`. */

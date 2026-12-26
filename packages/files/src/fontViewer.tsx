@@ -1,5 +1,6 @@
 /** @jsxRuntime automatic */
 /** @jsxImportSource #jsx */
+import { wordsOf } from '#core/internal';
 import { useId, useState, type ReactNode } from '#jsx';
 import { Link, TabPanel, Tabs, useLocale, DataList, LoadError, Loading } from '#ui';
 import { cx } from '#ui/internal';
@@ -14,9 +15,11 @@ import { FontSample } from './fontSample';
 import { sampleFor } from './fontText';
 import { useFontComments, type FontPlace } from './useFontComments';
 import { useFontFile, type FontErrorKind, type FontSource } from './useFontFile';
-import { useWords, en, type Words } from './words';
+import { enFont, type FontWords } from './wordsFont';
 
 import s from './fontViewer.module.css';
+
+const useWords = /* @__PURE__ */ wordsOf(enFont);
 
 export type FontViewerProps = {
   /** The font: its address, or the bytes of the file. TrueType, OpenType, WOFF or WOFF2. */
@@ -61,7 +64,7 @@ const linkTo = (url: string): ReactNode =>
     url
   );
 
-function detailsOf(info: FontInfo, size: number, words: Words, locale: string) {
+function detailsOf(info: FontInfo, size: number, words: FontWords, locale: string) {
   const { license, licenseUrl } = info;
   const rows: { name: string; value: ReactNode }[] = [
     { name: words.fontFamily, value: info.family },
@@ -124,7 +127,10 @@ export function FontViewer(props: FontViewerProps) {
   };
   const start =
     sample ??
-    sampleFor(info.read ? [words.fontPangram, en.fontPangram] : [en.fontPangram], info.characters);
+    sampleFor(
+      info.read ? [words.fontPangram, enFont.fontPangram] : [enFont.fontPangram],
+      info.characters,
+    );
   return (
     <section
       className={cx(s['viewer'], comments !== undefined && s['has-comments'], className)}

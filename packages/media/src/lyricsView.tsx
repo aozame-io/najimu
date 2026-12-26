@@ -1,13 +1,16 @@
 /** @jsxRuntime automatic */
 /** @jsxImportSource #jsx */
+import { wordsOf } from '#core/internal';
 import { useEffect, useRef } from '#jsx';
 import type { LookProps } from '#ui';
 import { cx, lookOf } from '#ui/internal';
 
 import { lineAt, type LyricLine } from './lyrics';
-import { useWords } from './words';
+import { enMusic } from './wordsMusic';
 
 import s from './lyricsView.module.css';
+
+const useWords = /* @__PURE__ */ wordsOf(enMusic);
 
 export type LyricsProps = LookProps & {
   /** The lines with their times: what `parseLyrics` reads from an `.lrc` file. */

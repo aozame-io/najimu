@@ -1,15 +1,18 @@
 /** @jsxRuntime automatic */
 /** @jsxImportSource #jsx */
+import { wordsOf } from '#core/internal';
 import type { ReactNode } from '#jsx';
 import { VisuallyHidden } from '#ui';
 
 import { CardDetails } from './cardDetails';
 import { cardGroups, HIDDEN } from './cardNumber';
 import { TurnedCard, type CardLook } from './turnedCard';
-import { useWords } from './words';
+import { enCards } from './wordsCards';
 
 import parts from './cardParts.module.css';
 import s from './paymentCard.module.css';
+
+const useWords = /* @__PURE__ */ wordsOf(enCards);
 
 export type PaymentCardProps = CardLook & {
   /** What the card is, for screen readers. Else `Payment card`. */

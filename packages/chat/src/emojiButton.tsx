@@ -1,12 +1,15 @@
 /** @jsxRuntime automatic */
 /** @jsxImportSource #jsx */
+import { wordsOf } from '#core/internal';
 import { SmileIcon } from '#icons';
 import { useEffect, useId, useRef, useState } from '#jsx';
 import { IconButton, type IconLike, type Look } from '#ui';
 import { cx, AUTO, holdPopover, motionStyles as m, emojiPickerStyles as s } from '#ui/internal';
 
 import { EmojiPicker, type EmojiPickerProps } from './emojiPicker';
-import { useWords } from './words';
+import { enEmoji } from './wordsEmoji';
+
+const useWords = /* @__PURE__ */ wordsOf(enEmoji);
 
 export type EmojiButtonProps = Omit<
   EmojiPickerProps,

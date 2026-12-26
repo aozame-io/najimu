@@ -1,5 +1,6 @@
 /** @jsxRuntime automatic */
 /** @jsxImportSource #jsx */
+import { dateFormat, relativeFormat } from '#core/internal';
 import { useEffect, useState } from '#jsx';
 
 import { useLocale } from './context';
@@ -47,15 +48,12 @@ export function RelativeTime({ date, now, locale: own }: RelativeTimeProps) {
       title={
         clock === undefined
           ? undefined
-          : new Intl.DateTimeFormat(locale, { dateStyle: 'long', timeStyle: 'short' }).format(then)
+          : dateFormat(locale, { dateStyle: 'long', timeStyle: 'short' }).format(then)
       }
     >
       {distance === undefined
         ? iso.slice(0, 10)
-        : new Intl.RelativeTimeFormat(locale, { numeric: 'auto' }).format(
-            distance.value,
-            distance.unit,
-          )}
+        : relativeFormat(locale).format(distance.value, distance.unit)}
     </time>
   );
 }

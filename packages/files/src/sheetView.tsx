@@ -1,5 +1,6 @@
 /** @jsxRuntime automatic */
 /** @jsxImportSource #jsx */
+import { wordsOf } from '#core/internal';
 import { useEffect, useId, useMemo, useRef, useState } from '#jsx';
 import { cx, takeKey, type ListKeyEvent } from '#ui/internal';
 
@@ -19,9 +20,11 @@ import { drawnOf, heldOf, spanOf, tracksOf, type SheetMerge } from './sheetTrack
 import { cellId, HEAD, NUMBERS, type SheetCells } from './sheetTypes';
 import { SEEN_STEP, useSheetSeen } from './useSheetSeen';
 import { ValueBar } from './valueBar';
-import { useWords } from './words';
+import { enViewers } from './wordsViewers';
 
 import s from './sheetView.module.css';
+
+const useWords = /* @__PURE__ */ wordsOf(enViewers);
 
 const NONE: readonly SheetMerge[] = [];
 /** How many rows and columns are drawn past each edge, so that a quick scroll does not show a gap. */

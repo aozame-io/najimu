@@ -1,6 +1,6 @@
 /** @jsxRuntime automatic */
 /** @jsxImportSource #jsx */
-import { directionOf } from '#core/internal';
+import { dateFormat, wordsOf, directionOf } from '#core/internal';
 import { ChevronLeftIcon, ChevronRightIcon } from '#icons';
 import { useEffect, useId, useRef, useState } from '#jsx';
 
@@ -10,7 +10,7 @@ import { IconButton } from '../button';
 import { takeKey, type ListKeyEvent } from '../listNav';
 import { lookOf, type LookProps } from '../look';
 import { addMonths, calendarOf, dayAt, monthStart, weeksOf } from './calendars';
-import { useLocale, useWords } from './context';
+import { useLocale } from './context';
 import {
   dateOf,
   localToday,
@@ -20,8 +20,11 @@ import {
   within,
   type Weekday,
 } from './dates';
+import { enCommon } from './wordsCommon';
 
 import s from './calendar.module.css';
+
+const useWords = /* @__PURE__ */ wordsOf(enCommon);
 
 /** What both calendars take. */
 export type MonthProps = Omit<LookProps, 'size'> & {
@@ -89,7 +92,7 @@ export function Month(props: MonthProps & OwnProps) {
   }, [at]);
 
   const intlOf = (options: Intl.DateTimeFormatOptions): Intl.DateTimeFormat =>
-    new Intl.DateTimeFormat(locale, { ...options, timeZone: 'UTC' });
+    dateFormat(locale, { ...options, timeZone: 'UTC' });
   const format = (options: Intl.DateTimeFormatOptions): ((day: string) => string) => {
     const intl = intlOf(options);
     return (day) => intl.format(dateOf(day));

@@ -1,9 +1,12 @@
 /** @jsxRuntime automatic */
 /** @jsxImportSource #jsx */
+import { wordsOf } from '#core/internal';
 import { CloseIcon, MicIcon, PauseIcon, PlayIcon, ResetIcon, StopIcon, TrashIcon } from '#icons';
 import { useEffect, useRef, useState, type ReactNode } from '#jsx';
 import { Button, IconButton, type LookProps, VisuallyHidden } from '#ui';
 import {
+  enCommon,
+  enActions,
   cx,
   Icon,
   lookOf,
@@ -15,9 +18,11 @@ import {
 } from '#ui/internal';
 
 import { useRecorder, type RecorderOptions } from './useRecorder';
-import { useWords, type Words } from './words';
+import { enRecorder, type RecorderWords } from './wordsRecorder';
 
 import s from './recorder.module.css';
+
+const useWords = /* @__PURE__ */ wordsOf(enCommon, enActions, enRecorder);
 
 export type WaveformProps = {
   /** What it shows, for screen readers: `Recording, 0:12`. */
@@ -55,7 +60,7 @@ export function Waveform({ label, levels, bars = 48, progress, live = false }: W
   );
 }
 
-const micWords = (words: Words): Record<MicError, string> => ({
+const micWords = (words: RecorderWords): Record<MicError, string> => ({
   denied: words.micDenied,
   missing: words.micMissing,
   busy: words.micBusy,

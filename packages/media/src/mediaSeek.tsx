@@ -1,8 +1,10 @@
 /** @jsxRuntime automatic */
 /** @jsxImportSource #jsx */
+import { wordsOf } from '#core/internal';
 import { useEffect, useRef, useState } from '#jsx';
 import { type LookProps, useLocale } from '#ui';
 import {
+  enCommon,
   lookOf,
   inputOf,
   type FieldEvent,
@@ -14,9 +16,9 @@ import {
   sliderStyles as r,
 } from '#ui/internal';
 
-import { useWords } from './words';
-
 import s from './mediaSeek.module.css';
+
+const useWords = /* @__PURE__ */ wordsOf(enCommon);
 
 export type MediaSeekProps = LookProps & {
   /** Where it is, in seconds. */

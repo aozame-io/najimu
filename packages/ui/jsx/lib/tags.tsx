@@ -1,14 +1,17 @@
 /** @jsxRuntime automatic */
 /** @jsxImportSource #jsx */
+import { wordsOf } from '#core/internal';
 import { CloseIcon } from '#icons';
 import type { ReactNode } from '#jsx';
 
 import type { Tone } from '../../src/badge';
 import { cx } from '../../src/dom';
 import { IconButton } from '../button';
-import { useWords } from './context';
+import { enCommon } from './wordsCommon';
 
 import s from './tags.module.css';
+
+const useWords = /* @__PURE__ */ wordsOf(enCommon);
 
 export type TagsProps<Id extends string = string> = {
   /** What they are, for screen readers. */

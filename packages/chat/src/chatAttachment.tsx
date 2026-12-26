@@ -1,13 +1,16 @@
 /** @jsxRuntime automatic */
 /** @jsxImportSource #jsx */
+import { wordsOf } from '#core/internal';
 import { CloseIcon, PaperclipIcon } from '#icons';
 import type { ReactNode } from '#jsx';
 import { Button, IconButton, VisuallyHidden, ProgressCircle, Spinner } from '#ui';
-import { cx, Icon, isShown } from '#ui/internal';
+import { enCommon, enActions, cx, Icon, isShown } from '#ui/internal';
 
-import { useWords } from './words';
+import { enChat } from './wordsChat';
 
 import s from './chatInput.module.css';
+
+const useWords = /* @__PURE__ */ wordsOf(enCommon, enActions, enChat);
 
 export type ChatAttachmentProps = {
   /** The name of the file. */

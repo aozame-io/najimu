@@ -1,10 +1,13 @@
 /** Downloads as state: for `DownloadList` and `DownloadStatus`, or for an app that draws its own. */
+import { wordsOf } from '#core/internal';
 import { useEffect, useRef, useState, type ReactNode } from '#jsx';
 import { useLocale, readFile, saveFile, type ReadProgress } from '#ui';
 
 import type { Download } from './downloadList';
 import { formatBytes } from './files';
-import { useWords } from './words';
+import { enDownloads } from './wordsDownloads';
+
+const useWords = /* @__PURE__ */ wordsOf(enDownloads);
 
 /** Where a file comes from: its address, or what fetches it. Pass the `signal` on, or it cannot be stopped. */
 export type DownloadSource = string | URL | ((signal: AbortSignal) => Promise<Response>);

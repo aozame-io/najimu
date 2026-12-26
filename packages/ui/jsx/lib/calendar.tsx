@@ -1,11 +1,14 @@
 /** @jsxRuntime automatic */
 /** @jsxImportSource #jsx */
+import { wordsOf } from '#core/internal';
 import { useState } from '#jsx';
 
-import { useWords } from './context';
 import { Month, type MonthProps } from './month';
+import { enCommon } from './wordsCommon';
 
 import s from './calendar.module.css';
+
+const useWords = /* @__PURE__ */ wordsOf(enCommon);
 
 type WidthProps = {
   /** As wide as the place it is in, such as a phone. Else as wide as its days. */

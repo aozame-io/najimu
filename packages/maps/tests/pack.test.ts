@@ -196,8 +196,8 @@ test('an app gets the light outlines once, and the detailed ones only when it as
   expect(both.length).toBeGreaterThan(usual.length + 200_000);
   // In React the map is for the browser: it reads the provider and listens
   expect(await Bun.file(join(packed(), 'react/worldMap.js')).text()).toStartWith("'use client';");
-  expect(await Bun.file(join(packed(), 'react.server.js')).text()).toContain(
-    'from "@najimu/core/react',
+  expect(await Bun.file(join(packed(), 'react.server.js')).text()).toMatch(
+    /from ?"@najimu\/core\/react/u,
   );
 });
 

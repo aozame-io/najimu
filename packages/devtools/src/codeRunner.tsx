@@ -1,17 +1,20 @@
 /** @jsxRuntime automatic */
 /** @jsxImportSource #jsx */
+import { wordsOf } from '#core/internal';
 import { CircleXIcon, WarningIcon } from '#icons';
 import { useLayoutEffect, useRef } from '#jsx';
 import { Button, type LookProps } from '#ui';
-import { cx, Icon, isAtEnd } from '#ui/internal';
+import { enActions, cx, Icon, isAtEnd } from '#ui/internal';
 
 import { MAX_LINES, type CodeLine, type CodeResult } from './runCode';
 import type { CodeAllow } from './sandboxPolicy';
 import { useCodeRun, type Shown } from './useCodeRun';
 import { useFrameFocus } from './useFrameFocus';
-import { useWords, type Words } from './words';
+import { enCode, type CodeWords } from './wordsCode';
 
 import s from './codeRunner.module.css';
+
+const useWords = /* @__PURE__ */ wordsOf(enActions, enCode);
 
 export type CodeRunnerProps = Pick<LookProps, 'className'> & {
   /** What the code is, for screen readers: `The example with a loop`. */
@@ -60,7 +63,7 @@ const STATUS = {
   blocked: 'codeBlocked',
 } as const;
 
-const statusText = ({ phase, result }: Shown, words: Words): string => {
+const statusText = ({ phase, result }: Shown, words: CodeWords): string => {
   if (phase === 'idle') return '';
   if (phase === 'done') return words.codeDone(Math.round(result?.ms ?? 0));
   return words[STATUS[phase]];

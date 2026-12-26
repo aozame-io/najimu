@@ -1,16 +1,19 @@
 /** @jsxRuntime automatic */
 /** @jsxImportSource #jsx */
+import { wordsOf } from '#core/internal';
 import type { ReactNode } from '#jsx';
 import type { LookProps } from '#ui';
 import { cx } from '#ui/internal';
 
 import type { NoCodeReason } from './barcodeBars';
 import { DARK, LIGHT, type CodeDrawing } from './codeDrawing';
-import { useWords, type Words } from './words';
+import { enCodes, type CodeWords } from './wordsCodes';
 
 import s from './codes.module.css';
 
-const codeWords = (words: Words): Record<NoCodeReason, string> => ({
+const useWords = /* @__PURE__ */ wordsOf(enCodes);
+
+const codeWords = (words: CodeWords): Record<NoCodeReason, string> => ({
   empty: words.codeEmpty,
   characters: words.codeCharacters,
   length: words.codeLength,
