@@ -2,7 +2,7 @@
 
 What an app has to change when it takes a new version, and what it gets. A version that is not listed needs no change.
 
-## After 0.1.3
+## After 0.1.4
 
 This version makes the props safer and gives every control of a form the names that HTML has. TypeScript shows most of the places to
 change. Those that it cannot show are marked with **no error**.
@@ -39,7 +39,6 @@ There is **no error** for these.
 - A `SegmentedControl` without `name` is not sent. Before, it was sent under a name nobody had given
 - The reset of a form brings back what a control began with, where the app does not hold the value
 - `MiniWindow` follows its place with the CSS of the browser only, which Chrome 125, Firefox 147 and Safari 26 have
-- A chart or a map with one color takes the `accent` of your theme. `color: 1` on the series brings the old one back
 
 ### What is new
 
@@ -51,8 +50,15 @@ There is **no error** for these.
 - `FormField` takes `required` without a word: it is said in the language of the page
 - `Progress` without `value` shows that something goes on. `max` is 1 when it is left out, also in `ProgressCircle` and `Meter`
 - `SegmentedControl` has `disabled`
+- `SearchField` calls the `onKeyDown` of the app, which it left out before
+- A new package, `@najimu/organization`, has the parts to manage an organization: members, invitations, permissions, teams. See [Organizations](./components/organizations.md)
+
+## New in 0.1.4
+
+Nothing to rewrite. One thing looks different: a chart or a map with one color takes the `accent` of your theme. `color: 1` on the series brings the old one back.
+
+What is new:
+
 - `UiProvider tokens` takes `headingSize`, `fontWeight`, `fontWeightBold`, `space`, `shadow`, `shadowSmall` and `chartColors`. See [Theming](./theming.md)
 - `BarChart` colors single bars with `rowColor`, `BarList` takes `null` and a `note`, and `ScatterChart` has `onOpen` for a press. See [Charts](./charts.md)
-- `SearchField` calls the `onKeyDown` of the app, which it left out before
 - `EventTimeline` puts `periods` that do not overlap into one column
-- A new package, `@najimu/organization`, has the parts to manage an organization: members, invitations, permissions, teams. See [Organizations](./components/organizations.md)
