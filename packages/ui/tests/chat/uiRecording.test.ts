@@ -12,7 +12,7 @@ import {
   micErrorOf,
   quietly,
   recordingType,
-} from '../../jsx/lib/recording';
+} from '../../jsx/device/recording';
 
 setupDom();
 

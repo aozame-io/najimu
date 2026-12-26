@@ -7,7 +7,7 @@ import { all, clear, draw, named } from '../../../tests/stage';
 setupDom();
 const { jsx } = await import('../../../tests/preact');
 const ui = { ...(await import('../../ui/jsx/index')), ...(await import('../src/index')) };
-const { formatTime, spokenTime, NO_TIME } = await import('../../ui/jsx/lib/mediaTime');
+const { formatTime, spokenTime, NO_TIME } = await import('../../ui/jsx/pictures/mediaTime');
 
 afterEach(clear);
 

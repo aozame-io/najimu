@@ -17,7 +17,7 @@ import { expect } from 'bun:test';
 import { double, integer, oneof, record, type Arbitrary } from 'fast-check';
 
 import { oracle } from '../../../../tests/oracle';
-import { formatTime } from '../../jsx/lib/mediaTime';
+import { formatTime } from '../../jsx/pictures/mediaTime';
 
 type Asked = { seconds: number; of: number };
 
@@ -42,7 +42,7 @@ function read(written: string): number {
 oracle<Asked>({
   law: 'for every time and length, the written time reads back as its whole seconds, in two digits after the first part, with hours exactly when one of the two has an hour',
   authority:
-    'docs/ui/components/playback.md ("Times") and the comment on formatTime in packages/ui/jsx/lib/mediaTime.ts',
+    'docs/ui/components/playback.md ("Times") and the comment on formatTime in packages/ui/jsx/pictures/mediaTime.ts',
   inputs: asked,
   edges: [
     { seconds: 0, of: 0 },

@@ -162,13 +162,11 @@ test('only hono on a server draws the styles itself, with the nonce of the page'
   expect(pageOf('hono', 3)).toBe(`<style nonce="abc">${css}</style>`);
 });
 
-test('the colors by kind are those of the charts', async () => {
-  const colors = async (name: string): Promise<string[]> => {
-    const css = await Bun.file(join(import.meta.dir, `../../${name}/src/colors.module.css`)).text();
-    return css.match(/--najimu-chart-\d: [^;]+;/gu) ?? [];
-  };
-  expect(await colors('maps')).toHaveLength(8);
-  expect(await colors('maps')).toEqual(await colors('charts'));
+test('the map brings the eight colors of the charts itself', async () => {
+  const css = await Bun.file(join(packed(), 'styles/colors.css')).text();
+  expect(css.match(/--najimu-chart-\d: light-dark\([^;]+\);/gu)).toHaveLength(8);
+  expect(css).not.toContain('@import');
+  expect(await Bun.file(join(packed(), 'styles.css')).text()).toContain('--najimu-chart-8:');
 });
 
 test('an app gets the light outlines once, and the detailed ones only when it asks', async () => {

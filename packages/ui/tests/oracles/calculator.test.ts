@@ -1,5 +1,5 @@
 /**
- * The calculator of Najimu (packages/ui/jsx/lib/calc.ts) works in decimal digits and does each sum
+ * The calculator of Najimu (packages/ui/jsx/calculator/calc.ts) works in decimal digits and does each sum
  * as the next key is pressed, from left to right.
  *
  *   0.1 + 0.2 =      → 0.3   (not 0.30000000000000004)
@@ -17,7 +17,7 @@ import { expect } from 'bun:test';
 import { array, constantFrom, integer, record, tuple } from 'fast-check';
 
 import { oracle } from '../../../../tests/oracle';
-import { pressAll, shownText, type CalcKey } from '../../jsx/lib/calc';
+import { pressAll, shownText, type CalcKey } from '../../jsx/calculator/calc';
 
 /** A number as hundredths or thousandths: `units / 10 ** places`. */
 type Typed = { units: number; places: number };
@@ -107,7 +107,7 @@ type Divided = { number: Typed; by: Typed };
 oracle<Divided>({
   law: 'for every number and every divisor that is not zero, dividing and then multiplying by the divisor shows the number again',
   authority:
-    'docs/ui/components/calculator.md ("A division keeps more digits than it shows") and the comment on divide in packages/ui/jsx/lib/decimal.ts',
+    'docs/ui/components/calculator.md ("A division keeps more digits than it shows") and the comment on divide in packages/ui/jsx/calculator/decimal.ts',
   inputs: record({
     number: record({
       units: integer({ min: -999_999_999, max: 999_999_999 }),

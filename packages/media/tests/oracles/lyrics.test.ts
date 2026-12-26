@@ -1,5 +1,5 @@
 /**
- * The words of a song with their times (packages/ui/jsx/lib/lyrics.ts).
+ * The words of a song with their times (packages/media/src/lyrics.ts).
  *
  *   parseLyrics('[00:05.00]First\n[01:02.50]Second')  → [{ time: 5, text: 'First' }, { time: 62.5, text: 'Second' }]
  *   lineAt(lines, 30)                                  → 0: the first line is still the one sung
@@ -45,7 +45,7 @@ const stamp = (at: number): string =>
 oracle<Asked>({
   law: 'for every list of timed lines, an .lrc file of them reads back as the same lines in the order of their times, and the line sung at a time is the last that has begun',
   authority:
-    'docs/ui/components/music.md ("Lyrics") and the comments on parseLyrics and lineAt in packages/ui/jsx/lib/lyrics.ts',
+    'docs/ui/components/music.md ("Lyrics") and the comments on parseLyrics and lineAt in packages/media/src/lyrics.ts',
   inputs: asked,
   edges: [
     { lines: [], ends: '\n', now: 0 },

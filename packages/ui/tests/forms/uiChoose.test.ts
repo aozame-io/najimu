@@ -16,8 +16,8 @@ setupDom();
 const { jsx, render } = await import('../../../../tests/preact');
 const { useState } = await import('#jsx');
 const ui = await import('../../jsx/index');
-const { matching, moved, startingWith } = await import('../../jsx/listNav');
-const { createTyped } = await import('../../jsx/typed');
+const { matching, moved, startingWith } = await import('../../jsx/select/listNav');
+const { createTyped } = await import('../../jsx/select/typed');
 
 beforeEach(standInForPopovers);
 afterEach(() => render(null, document.body));

@@ -11,7 +11,7 @@ import type { Column } from '../../jsx/index';
 setupDom();
 const { useState } = await import('#jsx');
 const ui = await import('../../jsx/index');
-const { createKept } = await import('../../jsx/lib/useKept');
+const { createKept } = await import('../../jsx/lists/useKept');
 
 beforeEach(() => {
   Object.assign(HTMLElement.prototype, { showPopover() {}, hidePopover() {} });

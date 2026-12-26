@@ -7,7 +7,7 @@ import { afterEach, beforeEach, describe, expect, mock, test } from 'bun:test';
 import { get, ITEMS, press, standInForPopovers } from '../../../../tests/chooseLists';
 import { flush, setupDom } from '../../../../tests/dom';
 import type { ComponentType } from '../../../../tests/preact';
-import type { FormControl } from '../../jsx/lib/formField';
+import type { FormControl } from '../../jsx/forms/formField';
 
 setupDom();
 const { jsx, render } = await import('../../../../tests/preact');

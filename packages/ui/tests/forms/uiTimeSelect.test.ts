@@ -6,7 +6,7 @@ import { all, clear, draw, one } from '../../../../tests/stage';
 
 setupDom();
 const { timesBetween, timeWords, monthWords, partsOfMonth, yearsBetween } =
-  await import('../../jsx/lib/timeSteps');
+  await import('../../jsx/time/timeSteps');
 const ui = await import('../../jsx/index');
 
 afterEach(clear);

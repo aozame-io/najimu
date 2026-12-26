@@ -115,7 +115,7 @@
     },
     {
       // 説明のコメントを付けて出し直す。`export … from` にすると、ただの通り道に見える
-      "files": ["packages/ui/jsx/lib/*Styles.ts"],
+      "files": ["packages/ui/jsx/*/*Styles.ts"],
       "rules": { "unicorn/prefer-export-from": "off" }
     }
   ]

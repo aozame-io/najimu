@@ -9,8 +9,8 @@ import { scrolledTo, setupGuides } from './guideStage';
 setupDom();
 setupGuides();
 const ui = await import('../../jsx/index');
-const { isByPlace, namedAround, selectorFor } = await import('../../jsx/lib/guideSelector');
-const { nameOfPicked } = await import('../../jsx/lib/guidePick');
+const { isByPlace, namedAround, selectorFor } = await import('../../jsx/guide/guideSelector');
+const { nameOfPicked } = await import('../../jsx/guide/guidePick');
 
 let page: HTMLElement;
 let steps: readonly GuideDraft[] = [];

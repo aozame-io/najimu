@@ -7,8 +7,8 @@ import { all, clear, draw, one } from '../../../../tests/stage';
 
 setupDom();
 const ui = await import('../../jsx/index');
-const { SHARE_ACCENTS, SHARE_COLORS } = await import('../../jsx/shareColors');
-const { fitText, linesOf } = await import('../../jsx/shareText');
+const { SHARE_ACCENTS, SHARE_COLORS } = await import('../../jsx/share/shareColors');
+const { fitText, linesOf } = await import('../../jsx/share/shareText');
 
 afterEach(clear);
 

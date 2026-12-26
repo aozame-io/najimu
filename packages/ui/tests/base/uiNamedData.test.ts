@@ -1,7 +1,7 @@
 /** What the emoji picker and the icon picker share: loading their data once, and searching it by name. */
 import { describe, expect, mock, test } from 'bun:test';
 
-import { loadIcons } from '../../jsx/lib/iconLoad';
+import { loadIcons } from '../../jsx/icons/iconLoad';
 import { loadOnce } from '../../jsx/lib/loadOnce';
 import { fold, searchNamed } from '../../jsx/lib/namedSearch';
 

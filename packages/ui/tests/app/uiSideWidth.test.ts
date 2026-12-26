@@ -5,7 +5,7 @@ import { setupDom } from '../../../../tests/dom';
 
 setupDom();
 const { widthAt, widthForKey, widthWithin, holdSideWidth } =
-  await import('../../jsx/lib/sideWidth');
+  await import('../../jsx/layout/sideWidth');
 
 const LIMITS = { min: 240, max: 640 };
 

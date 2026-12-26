@@ -23,6 +23,7 @@ import {
   FRAMEWORKS,
   layer,
   outputs,
+  readCss,
   siblings,
   TOKENS,
   type Framework,
@@ -65,7 +66,7 @@ const compiled = (styles: Styles, allCss: string, data: string): BunPlugin => ({
     }));
     build.onLoad({ filter: /\.module\.css$/u }, async ({ path }) => {
       const file = basename(path, '.module.css');
-      const { names } = fixNames(file, await Bun.file(path).text());
+      const { names } = fixNames(file, await readCss(path));
       return {
         contents: [
           ...(styles === 'import'
@@ -92,7 +93,7 @@ async function pieces(): Promise<[name: string, css: string][]> {
   const modules = await Promise.all(
     files.map(async (path): Promise<[string, string]> => {
       const file = basename(path, '.module.css');
-      return [file, fixNames(file, await Bun.file(join(SRC, path)).text()).css];
+      return [file, fixNames(file, await readCss(join(SRC, path))).css];
     }),
   );
   return modules.toSorted(([a], [b]) => (a < b ? -1 : 1));

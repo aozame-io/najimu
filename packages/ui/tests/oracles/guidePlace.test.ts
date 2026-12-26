@@ -12,7 +12,7 @@ import { expect } from 'bun:test';
 import { boolean, constantFrom, integer, record } from 'fast-check';
 
 import { oracle } from '../../../../tests/oracle';
-import { placeGuide, type Box, type GuideSide } from '../../jsx/lib/guidePlace';
+import { placeGuide, type Box, type GuideSide } from '../../jsx/guide/guidePlace';
 
 type Size = { width: number; height: number };
 /** The least space between the card and the target, and between the card and the window. */

@@ -13,7 +13,7 @@ import type {
 
 setupDom();
 const ui = await import('../src/index');
-const { typeValue } = await import('../../ui/jsx/lib/input');
+const { typeValue } = await import('../../ui/jsx/forms/input');
 afterEach(clear);
 
 const threadOn = <Place extends CsvPlace | JsonPlace>(

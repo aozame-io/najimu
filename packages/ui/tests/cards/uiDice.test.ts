@@ -7,7 +7,7 @@ import type { DiceRoll } from '../../jsx/index';
 
 setupDom();
 const ui = await import('../../jsx/index');
-const { ja, zhHans } = await import('../../jsx/lib/words');
+const { ja, zhHans } = await import('../../jsx/words/words');
 
 /** Until Preact has drawn and run the effects. */
 const SETTLED = 60;

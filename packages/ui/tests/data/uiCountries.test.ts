@@ -8,9 +8,9 @@ import type { ComponentChildren } from '../../../../tests/preact';
 setupDom();
 const { jsx, render } = await import('../../../../tests/preact');
 const ui = await import('../../jsx/index');
-const dates = await import('../../jsx/lib/dates');
+const dates = await import('../../jsx/time/dates');
 const { directionOf } = await import('../../../core/src/direction');
-const { typedDate } = await import('../../jsx/lib/dateParts');
+const { typedDate } = await import('../../jsx/time/dateParts');
 
 const zone = process.env.TZ;
 afterAll(() => {
@@ -46,7 +46,7 @@ describe('a calendar', () => {
     expect(title()).toBe('2026年12月');
   });
   test('the years of other calendars are as long as they are', async () => {
-    const { addYears } = await import('../../jsx/lib/calendars');
+    const { addYears } = await import('../../jsx/time/calendars');
     // 5784 has 13 months, 5785 has 12
     expect(addYears('2023-09-16', 1, 'hebrew')).toBe('2024-10-03');
     expect(addYears('2024-10-03', 1, 'hebrew')).toBe('2025-09-23');

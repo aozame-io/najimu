@@ -1,7 +1,7 @@
 /** The data of the emoji picker: what is read from it, the search, the skin tones, and what a device draws. */
 import { describe, expect, test } from 'bun:test';
 
-import { emojiMove, type Spot } from '../../ui/jsx/lib/emojiKeys';
+import { emojiMove, type Spot } from '../../ui/jsx/emoji/emojiKeys';
 import { fold } from '../../ui/jsx/lib/namedSearch';
 import { pickerLanguage } from '../../ui/jsx/lib/pickerLanguage';
 import { GROUPS, PROBES, VERSIONS } from '../src/emojiData/list';
