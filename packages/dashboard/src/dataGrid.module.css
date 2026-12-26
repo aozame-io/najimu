@@ -1,5 +1,7 @@
 /* A wide one scrolls sideways in its place. The cells take the focus, so the keys scroll it too */
 .scroll {
+  /* `relative`: text hidden for the eye alone would else reach out of it and make the page larger */
+  position: relative;
   overflow-x: auto;
 }
 

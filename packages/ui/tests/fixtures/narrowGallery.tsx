@@ -1,4 +1,5 @@
 /** @jsxImportSource #jsx */
+import { DataGrid } from '../../../dashboard/src/index';
 import { Carousel } from '../../../media/src/index';
 /** What has to fit beside a long text, or into the whole width, in places as narrow as on a phone. */
 import {
@@ -14,7 +15,9 @@ import {
   List,
   RangeCalendar,
   SortableList,
+  Splitter,
   Stat,
+  Table,
 } from '../../jsx/index';
 
 type UseState = <T>(first: T) => [T, (next: T) => void];
@@ -31,6 +34,48 @@ const BOXES = (['checkbox', 'radio'] as const).flatMap((type) =>
 );
 
 const MANY = Array.from({ length: 30 }, (_, i) => ({ id: String(i), title: `Item ${String(i)}` }));
+/** Numbers with text for screen readers alone, side by side. */
+const STATS = ['Tests', 'Builds', 'Reviews'].map((label) => ({
+  label,
+  stat: (
+    <div key={label} style={{ width: '200px' }}>
+      <Stat label={label} before="3.6 hours" value="11.5 hours" />
+    </div>
+  ),
+}));
+const ALL = STATS.map(({ stat }) => stat);
+/** What scrolls by itself, with more in it than there is room for. */
+const SCROLLERS = {
+  table: (
+    <Table label="Numbers">
+      <tbody>
+        <tr>
+          {STATS.map(({ label, stat }) => (
+            <td key={label}>{stat}</td>
+          ))}
+        </tr>
+      </tbody>
+    </Table>
+  ),
+  grid: (
+    <DataGrid
+      label="Numbers to edit"
+      columns={STATS.map(({ label, stat }) => ({
+        id: label,
+        title: label,
+        value: () => '',
+        cell: () => stat,
+      }))}
+      rows={[{ id: 'one' }]}
+      onEdit={() => undefined}
+    />
+  ),
+  splitter: (
+    <div style={{ display: 'grid', gridTemplateColumns: 'minmax(0, 1fr)', height: '60px' }}>
+      <Splitter label="List" value={50} onChange={() => undefined} first={ALL} second={ALL} />
+    </div>
+  ),
+};
 
 const remove = ({ title }: { title: string }) => (
   <Button aria-label={`Delete ${title}`}>Delete</Button>
@@ -105,6 +150,15 @@ export function createNarrowGallery(useState: UseState) {
             ))}
           />
         </div>
+        {Object.entries(SCROLLERS).map(([name, scroller]) => (
+          <div
+            key={name}
+            id={`narrow-in-${name}`}
+            style={{ position: 'relative', overflow: 'auto', width: '200px' }}
+          >
+            {scroller}
+          </div>
+        ))}
       </section>
     );
   };

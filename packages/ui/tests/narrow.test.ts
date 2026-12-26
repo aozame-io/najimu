@@ -135,4 +135,24 @@ describe.each(FRAMEWORKS)('%s', (framework) => {
     expect(row).toBeGreaterThan(place * 2);
     expect(reach).toBe(place);
   });
+
+  test.each(['table', 'grid', 'splitter'])(
+    '%s: what is hidden for the eye stays in what scrolls',
+    async (kind) => {
+      await pages.load(framework);
+      const { isScrolled, room, reach } = await run<{
+        isScrolled: boolean;
+        room: number[];
+        reach: number[];
+      }>(`(() => {
+        const place = document.querySelector('#narrow-in-${kind}');
+        const isScrolled = [...place.querySelectorAll('*')].some((el) =>
+          getComputedStyle(el).overflowX === 'auto' &&
+          (el.scrollWidth > el.clientWidth + 100 || el.scrollHeight > el.clientHeight + 100));
+        return { isScrolled, room: [place.clientWidth, place.clientHeight], reach: [place.scrollWidth, place.scrollHeight] };
+      })()`);
+      expect(isScrolled).toBe(true);
+      expect(reach).toEqual(room);
+    },
+  );
 });

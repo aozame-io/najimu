@@ -1,6 +1,6 @@
 /** @jsxRuntime automatic */
 /** @jsxImportSource #jsx */
-import { cx, styleOf } from './cx';
+import { cx, markOf, styleOf } from './cx';
 import { axisOf, colorOf, fromZero, valuesOf } from './data';
 import { Frame, type ChartProps } from './frame';
 import { areasOf, linesOf, type Point } from './path';
@@ -45,7 +45,7 @@ export function LineChart({ area = false, min, max, ...props }: LineChartProps) 
           {series.map(({ key, color, dashed = false }, at) => {
             const points = pointsOf(at);
             return (
-              <g key={key} style={styleOf({ '--mark': colorOf(color, at) })}>
+              <g key={key} style={markOf(colorOf(color, at), at)}>
                 {area ? <path className={s['area']} d={areasOf(points, zero)} /> : null}
                 <path className={cx(s['line'], dashed && s['is-dashed'])} d={linesOf(points)} />
               </g>
@@ -63,7 +63,7 @@ export function LineChart({ area = false, min, max, ...props }: LineChartProps) 
                 className={cx(s['dot'], isAlone(row, at) && s['is-alone'])}
                 style={styleOf({
                   bottom: `${placeOf(scale, value)}%`,
-                  '--mark': colorOf(color, at),
+                  ...markOf(colorOf(color, at), at),
                 })}
               />
             );

@@ -1,6 +1,6 @@
 /** @jsxRuntime automatic */
 /** @jsxImportSource #jsx */
-import { cx, styleOf } from './cx';
+import { cx, markOf, styleOf } from './cx';
 import { axisOf, colorOf, fromZero, stackOf, valuesOf, type Part } from './data';
 import { Frame, type ChartProps } from './frame';
 import { placeOf, type Scale } from './scale';
@@ -65,7 +65,7 @@ export function BarChart({ stacked = false, min, max, ...props }: BarChartProps)
         className={cx(s['bar'], isEnd(parts, at) && (isUp ? s['is-up'] : s['is-down']))}
         style={styleOf({
           ...boxOf(scale, part, stacked && part.from !== 0),
-          '--mark': colorOf(series[at]?.color, at),
+          ...markOf(colorOf(series[at]?.color, at), at),
         })}
       />
     );
@@ -80,13 +80,9 @@ export function BarChart({ stacked = false, min, max, ...props }: BarChartProps)
         return (
           <div className={s['bars']}>
             {stacked ? (
-              <span className={s['slot']}>{parts.map((_, at) => bar(parts, at))}</span>
+              <span>{parts.map((_, at) => bar(parts, at))}</span>
             ) : (
-              parts.map((_, at) => (
-                <span key={series[at]?.key} className={s['slot']}>
-                  {bar(parts, at)}
-                </span>
-              ))
+              parts.map((_, at) => <span key={series[at]?.key}>{bar(parts, at)}</span>)
             )}
           </div>
         );

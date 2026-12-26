@@ -27,6 +27,8 @@
 
 /* Seven days need their room: in a narrow place they scroll sideways, also with the keyboard */
 .scroll {
+  /* `relative`: text hidden for the eye alone would else reach out of it and make the page larger */
+  position: relative;
   overflow-x: auto;
 }
 

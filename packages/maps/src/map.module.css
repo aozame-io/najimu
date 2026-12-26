@@ -248,6 +248,8 @@
 }
 
 .scroll {
+  /* `relative`: text hidden for the eye alone would else reach out of it and make the page larger */
+  position: relative;
   max-height: 320px;
   margin-block-start: var(--najimu-space-s);
   overflow: auto;
