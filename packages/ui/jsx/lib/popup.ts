@@ -92,6 +92,8 @@ export function holdPopover(
     onToggle?.(isOpen);
   };
   panel.addEventListener('toggle', toggled);
+  // The browser opens it without a script, so also before this one listens: a quick press, a slow page
+  if (panel.matches(':popover-open')) toggled();
   return () => {
     panel.removeEventListener('toggle', toggled);
     letGo?.();

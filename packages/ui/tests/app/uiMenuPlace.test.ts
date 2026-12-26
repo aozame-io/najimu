@@ -26,6 +26,7 @@ describe('a menu that floats, so that nothing around it clips it', () => {
       details.dispatchEvent(new Event('toggle'));
     };
     return {
+      details,
       open,
       stop,
       box,
@@ -48,6 +49,15 @@ describe('a menu that floats, so that nothing around it clips it', () => {
     open();
     expect(place()).toEqual([left, '132px']);
     expect(body.style.position).toBe('fixed');
+  });
+
+  test('is placed when it was opened before the script was there', () => {
+    const { details, stop, place } = floating(300, 100, 'start');
+    stop();
+    details.open = true;
+    expect(place()).toEqual(['', '']);
+    holdMenu(details, 'start')();
+    expect(place()).toEqual(['300px', '132px']);
   });
 
   test('goes above where there is no room below, and only when there is room above', () => {

@@ -1,6 +1,6 @@
 {
   "name": "@najimu/code",
-  "version": "0.1.3",
+  "version": "0.1.4",
   "private": true,
   "description": "A code viewer and a diff viewer for Preact, React and hono/jsx, in the look of Najimu: colors for 36 languages, line numbers, and long files that stay light",
   "keywords": [
