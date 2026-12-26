@@ -319,4 +319,6 @@ With `onResize`, an event among the hours has a lower edge to drag, with a mouse
 
 `onResize` gets the event and its new times, as `onMove` does, and your code puts them into the event: the sample above takes both in the same way. The edge is narrow, so let the form that `onOpen` opens change the end too.
 
+`place` of an event says where it is, below its time in the week and in the day.
+
 <!-- props: Schedule ScheduleEvent -->

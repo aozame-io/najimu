@@ -1,0 +1,30 @@
+.candle {
+  position: absolute;
+  inset: 0;
+}
+
+.wick,
+.body {
+  position: absolute;
+  inset-inline-start: 50%;
+  translate: -50%;
+}
+
+.wick {
+  width: 1.5px;
+  background: var(--mark);
+}
+
+/* A span that ended where it started is a line */
+.body {
+  box-sizing: border-box;
+  width: clamp(3px, 64%, 24px);
+  min-height: 2px;
+  background: var(--mark);
+  border: 1.5px solid var(--mark);
+  border-radius: calc(var(--najimu-radius-s) / 4);
+}
+
+.body.is-rising {
+  background: var(--najimu-surface);
+}

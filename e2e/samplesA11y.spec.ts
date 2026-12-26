@@ -82,7 +82,7 @@ test('the list of the samples should pass axe and fit a phone', async ({ page })
   await page.setViewportSize({ width: 320, height: 640 });
   for (const theme of ['light', 'dark'] as const) {
     await page.goto(sampleUrl(`?lang=en&theme=${theme}`));
-    await expect(page.getByRole('link', { name: /^Open: /u })).toHaveCount(6);
+    await expect(page.getByRole('link', { name: /^Open: /u })).toHaveCount(7);
     expect(await problems(page), theme).toEqual([]);
     expect(await wider(page)).toBeLessThanOrEqual(0);
   }

@@ -1,0 +1,5 @@
+.refresh {
+  display: inline-flex;
+  gap: var(--najimu-space-s);
+  align-items: center;
+}

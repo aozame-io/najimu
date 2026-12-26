@@ -14,7 +14,13 @@
 - 服务何时正常或停止：[`StateTimeline`](../charts.md#which-state-it-was-in)
 - 许多主机：[`HostMap`](../charts.md#many-hosts-at-once)
 - 每一步的减少：[`Funnel`](../charts.md#from-step-to-step)
+- 哪个服务调用哪个：[`ServiceMap`](../charts.md#which-service-calls-which)
+- 时间花在哪里：[`FlameGraph`](../charts.md#where-the-time-went)
+- 从哪里到哪里：[`Sankey`](../charts.md#from-where-to-where)
 - 什么时候忙：[`Heatmap`](../charts.md#two-things-by-color)
+- 服务写出的日志，以及其中一个请求：[`LogView`](#logs-and-a-search-for-them) 和 [`TraceView`](#the-parts-of-one-request)
+- 出了什么问题：[`AlertList`](#what-is-wrong-and-the-goal)；还可以出多少错：[`ServiceGoal`](#what-is-wrong-and-the-goal)
+- 最近一小时或其他时间：[`TimeRangePicker`](#the-time-that-all-of-it-shows)
 - 所有小组件显示的时间段：[带 `presets` 的 `DateRangePicker`](./dates.md#periods-with-one-press)
 
 图表在单独的包 `@najimu/charts` 中。`Dashboard` 本身不需要它。
@@ -108,6 +114,11 @@ export default function Overview() {
 
 `Dashboard` 没有开始编辑或添加小组件的按钮。它们属于你的页面：一个切换 `editing` 的 `Button`，和一个列出尚未放上的小组件的 `Menu`。
 
+## 放大小组件 {#a-widget-over-the-whole-page}
+
+使用 `enlargeable` 后，每个小组件都有放大到整个页面的按钮。此时 `children` 还会收到 `isLarge`，因此图表可以更高：
+`(item, { isLarge }) => <LineChart height={isLarge ? 480 : 200} … />`。`description` 是标题下方的简短说明，例如统计的是什么。
+
 ## 保存排列 {#saving-the-arrangement}
 
 `onChange` 会按新的顺序给出全部小组件。请只保存 id、宽度和高度。标题属于你的应用：它们随语言变化，而且更新之后某个小组件可能已不存在。
@@ -138,9 +149,238 @@ export function restore(all: ReadonlyMap<string, DashboardItem>, first: Dashboar
 
 每个小组件加载自己的数据。等待时在其中放 `Skeleton`，失败时放 `LoadError`，它的 `onRetry` 可以重试。这样一个缓慢的数字不会拖住其他小组件。请看[反馈](./feedback.md#waiting)。
 
+## 整个页面显示的时间 {#the-time-that-all-of-it-shows}
+
+`TimeRangePicker` 选择整个仪表盘的时间：截至现在的一段时间，或从某一时间到另一时间。`RefreshButton` 在按下时或自动重新获取数字。
+
+```tsx file=src/Watched.tsx live=420
+import { TimeSeriesChart } from '@najimu/charts/react';
+import {
+  RefreshButton,
+  TimeRangePicker,
+  timeRangeOf,
+  type TimeRange,
+} from '@najimu/dashboard/react';
+import { Stack } from '@najimu/ui/react';
+import { useState } from 'react';
+
+/** Stands for the server of the app: 60 numbers between both ends. */
+function requestsBetween(from: string, to: string) {
+  const start = Date.parse(`${from}Z`);
+  const step = (Date.parse(`${to}Z`) - start) / 60;
+  return Array.from({ length: 61 }, (_, i) => ({
+    at: new Date(start + step * i).toISOString().slice(0, 19),
+    requests: 120 + Math.round(40 * Math.sin(i / 6) + 9 * Math.cos(i * 2)),
+  }));
+}
+
+export default function Watched() {
+  const [range, setRange] = useState<TimeRange>({ last: 'PT1H' });
+  const [now, setNow] = useState(() => new Date());
+  const { from, to } = timeRangeOf(range, { now });
+  return (
+    <Stack>
+      <Stack row align="center">
+        <TimeRangePicker
+          value={range}
+          onChange={(next) => {
+            setRange(next);
+            setNow(new Date());
+          }}
+        />
+        <RefreshButton onRefresh={() => setNow(new Date())} defaultValue="PT30S" />
+      </Stack>
+      <TimeSeriesChart
+        label="Requests a second"
+        data={requestsBetween(from, to)}
+        x="at"
+        series={[{ key: 'requests', label: 'Requests' }]}
+      />
+    </Stack>
+  );
+}
+```
+
+请按选择时的形式保存 `TimeRange`，放进页面地址时也一样：“最近一小时”明天打开仍是最近一小时。`timeRangeOf` 给出两端，交给图表和服务器。
+时间是墙上时钟显示的时间，不带时区。查看的人在不同地方时，请给两者都传入 `timeZone`。
+
+`loading` 期间 `RefreshButton` 不会再次请求，因此不会重复询问缓慢的服务器。没有人看页面时它也会休息。
+按整天选择时（例如报告），请使用 [`DateRangePicker`](./dates.md#periods-with-one-press)。
+
+<!-- props: TimeRangePicker RefreshButton -->
+
+## 日志及其搜索 {#logs-and-a-search-for-them}
+
+`LogView` 显示服务写出的行，`QueryField` 用来查询它们。
+
+```tsx file=src/ShopLogs.tsx live=420
+import { LogView, QueryField, parseQuery, type LogLine } from '@najimu/dashboard/react';
+import { Stack } from '@najimu/ui/react';
+import { useState } from 'react';
+
+const KEYS = [
+  { key: 'service', label: 'Name of the service', values: ['web', 'orders', 'payments'] },
+  { key: 'level', label: 'How serious it is', values: ['info', 'warn', 'error'] },
+];
+
+const LINES: LogLine[] = [
+  {
+    id: '1',
+    at: '2026-12-22T09:30:01.120',
+    level: 'info',
+    text: 'GET /products 200',
+    fields: { service: 'web' },
+  },
+  {
+    id: '2',
+    at: '2026-12-22T09:30:02.480',
+    level: 'warn',
+    text: 'Stock is slow to answer',
+    fields: { service: 'orders' },
+  },
+  {
+    id: '3',
+    at: '2026-12-22T09:30:03.015',
+    level: 'error',
+    text: 'The bank did not answer',
+    fields: { service: 'payments' },
+  },
+];
+
+/** Stands for the server of the app. */
+function search(query: string) {
+  return LINES.filter((line) =>
+    parseQuery(query).every(({ key, value, not }) => {
+      const found =
+        key === undefined
+          ? line.text.toLowerCase().includes(value.toLowerCase())
+          : String(key === 'level' ? line.level : line.fields?.[key]) === value;
+      return found !== not;
+    }),
+  );
+}
+
+export default function ShopLogs() {
+  const [query, setQuery] = useState('');
+  const [asked, setAsked] = useState('');
+  return (
+    <Stack>
+      <QueryField
+        aria-label="Search the logs"
+        placeholder="service:web -level:info"
+        keys={KEYS}
+        value={query}
+        onChange={setQuery}
+        onSubmit={setAsked}
+      />
+      <LogView
+        label="Logs of the shop"
+        lines={search(asked)}
+        empty="No line has this in it"
+        onFind={(key, value) => {
+          setQuery(`${key}:${value}`);
+          setAsked(`${key}:${value}`);
+        }}
+      />
+    </Stack>
+  );
+}
+```
+
+搜索由应用完成。`QueryField` 只提示您给出的键和值，并在按 Enter 时调用 `onSubmit`。`parseQuery` 把文字拆成各项：`key`、`operator`、`value`，
+以及前面有 `-` 时的 `not`。请勿把文字原样放进数据库查询。
+
+`fields` 是该行的其他信息，展开时显示。传入 `onFind` 后，每一项都有按钮，用来查找相同的值。使用 `follow` 时会保持在最新的行，直到读者滚动离开。
+所有行都在页面上，因此浏览器的搜索能找到它们：请最多显示几千行，并让用户缩短时间范围。
+
+<!-- props: LogView QueryField -->
+
+## 一个请求的组成 {#the-parts-of-one-request}
+
+`TraceView` 显示一个请求由哪些处理组成、各花了多长时间。让其他处理等待的那一个会很显眼。
+
+```tsx file=src/Checkout.tsx live=260
+import { TraceView, type TraceSpan } from '@najimu/dashboard/react';
+import { useState } from 'react';
+
+const SPANS: TraceSpan[] = [
+  { id: 'a', name: 'POST /checkout', service: 'web', start: 0, duration: 820 },
+  { id: 'b', parent: 'a', name: 'createOrder', service: 'orders', start: 20, duration: 210 },
+  { id: 'c', parent: 'b', name: 'INSERT orders', service: 'database', start: 90, duration: 118 },
+  {
+    id: 'd',
+    parent: 'a',
+    name: 'charge',
+    service: 'payments',
+    start: 240,
+    duration: 560,
+    error: 'no answer',
+  },
+];
+
+export default function Checkout() {
+  const [selected, setSelected] = useState<string>();
+  return (
+    <TraceView label="POST /checkout" spans={SPANS} selected={selected} onSelect={setSelected} />
+  );
+}
+```
+
+`start` 和 `duration` 以毫秒为单位。`start` 可以从任何时刻算起，例如纪元：最早的一个在轴上为 0。
+`parent` 尚未到达的处理显示在最上层，因此不完整的追踪也能阅读。要汇总许多请求，请使用 [`FlameGraph`](../charts.md#where-the-time-went)。
+
+<!-- props: TraceView -->
+
+## 出了什么问题，以及目标 {#what-is-wrong-and-the-goal}
+
+`AlertList` 显示问题，需要处理的排在前面。`ServiceGoal` 显示服务达成目标（SLO）的情况，以及在未达成之前还可以出多少错。
+
+```tsx file=src/Health.tsx live=360
+import { AlertList, ServiceGoal } from '@najimu/dashboard/react';
+import { Button, Card, Empty, Stack } from '@najimu/ui/react';
+import { useState } from 'react';
+
+export default function Health() {
+  const [isSilenced, setSilenced] = useState(false);
+  return (
+    <Stack>
+      <Card>
+        <ServiceGoal label="Payments go through" target={0.999} actual={0.9995} period="30 days" />
+      </Card>
+      <AlertList
+        label="Alerts of the shop"
+        empty={<Empty>Nothing is wrong</Empty>}
+        items={[
+          { id: 'disk', title: 'The disk is nearly full', state: 'resolved', time: '40 minutes' },
+          {
+            id: 'pay',
+            title: 'Many payments fail',
+            state: isSilenced ? 'silenced' : 'firing',
+            time: '12 minutes',
+            detail: '6.2% of 5%',
+            href: '/alerts/pay',
+            actions: (
+              <Button size="s" onClick={() => setSilenced((is) => !is)}>
+                {isSilenced ? 'Alert again' : 'Silence'}
+              </Button>
+            ),
+          },
+        ]}
+      />
+    </Stack>
+  );
+}
+```
+
+状态有 `firing`（触发中）、`pending`（观察中）、`silenced`（已静默）和 `resolved`（已解决）。有新警报时列表本身不会通知，请使用 [`toast`](./feedback.md)。
+
+`target` 和 `actual` 是比例而不是百分比：99.9% 写成 `0.999`。数字不会向上取整，因此 99.89% 不会看起来像达成了 99.9%。
+
+<!-- props: AlertList ServiceGoal -->
+
 ## 可以复制的完整页面 {#a-whole-page-to-copy}
 
 Najimu 的目录中，“Examples / Shop overview”是一个完成的页面：顶部是时间段，下面是八个小组件，还可以添加、撤销和恢复最初的排列。
 它的源代码在 `packages/catalog/stories/shop` 中。
 
-<!-- translated from: 2d4f5eac2167 -->
+<!-- translated from: d29dbfe6bc68 -->

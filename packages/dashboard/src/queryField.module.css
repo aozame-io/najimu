@@ -1,0 +1,26 @@
+.query {
+  position: relative;
+  display: block;
+  min-width: 0;
+}
+
+.field {
+  width: 100%;
+  font-family: var(--najimu-font-mono);
+}
+
+.popup {
+  position: fixed;
+  inset: auto;
+  box-sizing: border-box;
+  max-width: calc(100vw - 2 * var(--najimu-space-m));
+  max-height: 280px;
+  padding: var(--najimu-space-xs);
+  margin: 0;
+  overflow-y: auto;
+  color: var(--najimu-text);
+  background: var(--najimu-surface-raised);
+  border: 1px solid var(--najimu-border);
+  border-radius: var(--najimu-radius-m);
+  box-shadow: var(--najimu-shadow-m);
+}

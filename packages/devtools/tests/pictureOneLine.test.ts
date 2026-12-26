@@ -23,6 +23,9 @@ const PAGE = `<div id="page"> <span id="value">62 of 100</span>
   <p id="wrapped">A text that <b id="bold">goes on</b></p>
   <i id="marked">One line</i><i id="unseen">none</i></div>`;
 
+/** Which elements were measured, in order. */
+const measured: string[] = [];
+
 beforeAll(() => {
   document.createRange = () => {
     let id = '';
@@ -30,7 +33,10 @@ beforeAll(() => {
       selectNodeContents: (el: Element) => {
         ({ id } = el);
       },
-      getClientRects: () => ROWS[id] ?? [row(4, 12)],
+      getClientRects: () => {
+        measured.push(id);
+        return ROWS[id] ?? [row(4, 12)];
+      },
     } as unknown as Range;
   };
 });
@@ -73,4 +79,28 @@ test('what is on one line breaks nowhere, and what goes over several lines still
 test('text that only the copy has is passed over', () => {
   const change = (copy: Element): void => copy.prepend('Written by the library');
   expect(copied(change)).toEqual(KEPT);
+});
+
+test('an element is measured once, however many texts are in it', () => {
+  measured.length = 0;
+  copied();
+  expect(measured.filter((id) => id === 'mixed')).toEqual(['mixed']);
+});
+
+test('the same words several times each go with their own element', () => {
+  document.body.innerHTML =
+    '<div id="page"><b id="bold">same</b><b id="wrapped">same</b><b id="value">same</b></div>';
+  const from = document.querySelector('#page');
+  if (from === null) throw new Error('no page');
+  const { filter, onCloneNode } = oneLine();
+  from.querySelectorAll('b').forEach((el) => {
+    if (el.firstChild !== null) filter(el.firstChild);
+  });
+  const copy = from.cloneNode(true) as Element;
+  onCloneNode(copy);
+  expect([...copy.querySelectorAll('b')].map((el) => el.style.whiteSpace)).toEqual([
+    'nowrap',
+    '',
+    'nowrap',
+  ]);
 });

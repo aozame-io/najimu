@@ -5,6 +5,7 @@ import { blobOf } from './blob';
 import { download } from './download';
 import { oneLine } from './oneLine';
 import { placed } from './placed';
+import { scaleOf } from './size';
 import type { Skipped } from './skipped';
 import { toVector } from './vector';
 
@@ -91,7 +92,7 @@ export async function pictureOf(
   const canvas = await domToCanvas(element, {
     width,
     height,
-    scale: Math.min(scale, Math.sqrt(maxPixels / (width * height))),
+    scale: scaleOf({ format, width, height, scale, maxPixels }),
     backgroundColor:
       (element === document.documentElement ? pageColor() : undefined) ?? background ?? null,
     style: {

@@ -6,7 +6,7 @@ import { expect, test, type Locator, type Page } from '@playwright/test';
 
 import { sampleUrl } from './samples';
 
-const APPS = ['cafe', 'monitor', 'trip', 'radio', 'quiz'] as const;
+const APPS = ['cafe', 'monitor', 'watch', 'trip', 'radio', 'quiz'] as const;
 
 const errors: string[] = [];
 test.beforeEach(({ page }) => {
@@ -89,6 +89,42 @@ test('the plant should read by itself only while it is live', async ({ page }) =
   await expect(page.getByText('As of 14:05')).toBeVisible();
   await pick(page, 'Live');
   await expect(button(page, 'Next reading')).toBeEnabled();
+});
+
+test('the shop should show one span of time in all of its views', async ({ page }) => {
+  await page.goto(sampleUrl('watch/?lang=en'));
+  await button(page, 'Time range: Last 1 hour').click();
+  await button(page, 'Last 4 hours').click();
+  await expect(button(page, 'Time range: Last 4 hours')).toBeVisible();
+
+  // A bar leads to its part of the time
+  await page
+    .getByRole('group', { name: 'Failed payments over time' })
+    .getByRole('button')
+    .nth(3)
+    .click();
+  await expect(button(page, 'Time range: Last 4 hours')).toBeHidden();
+
+  await button(page, 'Enlarge Requests a minute').click();
+  const large = page.getByRole('dialog', { name: 'Requests a minute' });
+  await expect(large).toBeVisible();
+  await button(large, 'Close').click();
+  await expect(large).toBeHidden();
+
+  await page.getByRole('tab', { name: 'Logs' }).click();
+  const field = page.getByRole('combobox', { name: 'Search the logs' });
+  await field.fill('service:web -level:info');
+  await field.press('Escape');
+  await field.press('Enter');
+  await expect(page.getByText('No line is like this')).toBeVisible();
+  await button(page, 'All lines').click();
+  await expect(page.getByText('240 lines')).toBeVisible();
+
+  await page.getByRole('tab', { name: 'Requests' }).click();
+  // Once among the parts of the trace, and once in the flames below it
+  const part = page.getByRole('treeitem', { name: /^toHtml/u }).first();
+  await part.click();
+  await expect(part).toHaveAttribute('aria-selected', 'true');
 });
 
 test('the trip should keep what is packed, and follow the back button', async ({ page }) => {
@@ -195,7 +231,7 @@ test('the list should lead to each app, in the language and the theme that were 
   await pick(page, '简体中文');
   await pick(page, '深色');
   const links = page.getByRole('link', { name: /^打开：/u });
-  await expect(links).toHaveCount(6);
+  await expect(links).toHaveCount(7);
   const hrefs = await links.evaluateAll((all) => all.map((el) => el.getAttribute('href') ?? ''));
   /* oxlint-disable no-restricted-syntax, no-await-in-loop -- one page, which opens them one after another */
   for (const href of hrefs) {

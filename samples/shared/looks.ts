@@ -1,7 +1,7 @@
-/** The six looks. Each is only data: the `tokens` that `UiProvider` takes. No class of a component is touched anywhere. */
+/** The seven looks. Each is only data: the `tokens` that `UiProvider` takes. No class of a component is touched anywhere. */
 import type { Tokens } from '@najimu/core/preact';
 
-export type LookId = 'latte' | 'console' | 'sea' | 'neon' | 'pop' | 'paper';
+export type LookId = 'latte' | 'console' | 'sea' | 'neon' | 'pop' | 'paper' | 'slate';
 export type Theme = 'light' | 'dark' | 'system';
 
 export type LookData = {
@@ -155,6 +155,27 @@ export const LOOKS: Readonly<Record<LookId, LookData>> = {
       space: 8.8,
       shadow: '0 4px 16px rgb(40 30 10 / 20%)',
       shadowSmall: 'none',
+      chartColors: ['accent'],
+    },
+  },
+  slate: {
+    theme: 'light',
+    tokens: {
+      bg: { light: '#f3f5f8', dark: '#0f141b' },
+      surface: { light: '#ffffff', dark: '#18202a' },
+      surfaceHover: { light: '#e9edf3', dark: '#222c39' },
+      border: { light: '#d5dce6', dark: '#2f3b4a' },
+      inputBorder: { light: '#6b7a8f', dark: '#73849b' },
+      text: { light: '#17202c', dark: '#e4eaf2' },
+      textMuted: { light: '#4d5a6b', dark: '#a3b1c4' },
+      accent: { light: '#2f5fd0', dark: '#86a8ff' },
+      radius: 5,
+      controlHeight: 30,
+      fontSize: 14,
+      iconStroke: 1.4,
+      headingSize: 20,
+      space: 7.5,
+      shadow: '0 8px 28px rgb(20 35 60 / 18%)',
       chartColors: ['accent'],
     },
   },

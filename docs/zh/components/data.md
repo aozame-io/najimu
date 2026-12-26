@@ -296,6 +296,8 @@ export default function StockGrid() {
 
 只需要显示、排序和选择行时，用 `DataTable`。使用中文等输入法时，先按 Enter 或 F2 再输入：直接在单元格上输入的词不会开始编辑。
 
+列加上 `sortable` 后，标题变成按钮，按下会调用 `onSort`。由应用的代码对行排序，并用 `sort` 说明排序方式。`DataGrid` 不会自动排序，否则正在编辑的行会跳走。传入 `onAdd` 后，下方会出现添加一行的按钮：把新行放进 `rows`，它就会获得焦点。
+
 <!-- props: DataGrid GridColumn -->
 
 ## 一件东西的信息 {#facts-about-one-thing}
@@ -588,6 +590,8 @@ export default function TaskBoard() {
 ```
 
 移动卡片有三种方式：拖动手柄；在手柄上按方向键；或按一下手柄，再使用出现的按钮。左右方向键把卡片移到相邻的列。`onMove` 会收到全部卡片，其中被移动的那张已在新位置。第二个参数说明哪张卡片移到了哪里，可用来发送给服务器。除标题外还想显示别的内容时，用 `children` 绘制卡片。在较窄的地方，各列会上下排列。
+
+`footer` 在每一列的卡片下方放置内容，例如添加卡片的按钮；`actions` 在列标题旁放置内容，例如 `Menu`。
 
 <!-- props: Board BoardColumn -->
 
@@ -979,4 +983,4 @@ export default function Results() {
 
 <!-- props: Highlight -->
 
-<!-- translated from: d3ba045d2952 -->
+<!-- translated from: 54ef090ae4d9 -->
