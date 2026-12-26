@@ -132,7 +132,8 @@ export default function Rename() {
 - A form with `method="dialog"` closes the dialog when it is sent
 - `id`s are for the whole page, so two dialogs cannot share one
 - To open it from code, such as from a shortcut or after an answer of the server, keep `open` in your state, with `onClose`. It needs no `id` then:
-  `<Dialog title="Rename the file" open={open} onClose={() => setOpen(false)}>`. `onClose` is called however it was closed, by Escape too
+  `<Dialog title="Rename the file" open={open} onClose={() => setOpen(false)}>`. `onClose` is called when the browser closes it,
+  by Escape or by a button with `closes`
 - The button that goes on is the last one in `DialogActions`
 
 <!-- props: Dialog -->

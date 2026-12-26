@@ -15,15 +15,16 @@ export const PROPS_JA: Readonly<Record<string, string>> = {
     '`Button` の `opens` に書く名前。`open` を自分で持つなら要りません。',
   'Whether it is open, where the app keeps that: for a shortcut, such as Ctrl K. As in `Dialog`.':
     '開いているか。アプリが持つときに書きます。Ctrl K などのショートカット用で、`Dialog` と同じです。',
-  'It was closed: by Escape, by running a command, or by the app.':
-    '閉じたときに呼ばれます。Escape でも、コマンドを動かしても、アプリが閉じても同じです。',
+  'It was closed: by Escape, or by running a command.':
+    'Escape で、またはコマンドを動かして閉じたときに呼ばれます。',
   'What the `opens` and `closes` of a `Button` name. An app that keeps `open` needs none.':
     '`Button` の `opens` と `closes` に書く名前。`open` を自分で持つなら要りません。',
   'Whether it is open, where the app keeps that: to open it from a shortcut or after an answer. The browser closes it too, on Escape: say `onClose={() => setOpen(false)}`. Left out, it is opened by the `opens` of a `Button`.':
     '開いているか。ショートカットや返事のあとに開くなど、アプリが持つときに書きます。Escape ではブラウザーが閉じるので、`onClose={() => setOpen(false)}` も書きます。省くと、`Button` の `opens` で開きます。',
   'Whether it is open, where the app keeps that: before leaving a page, or from the item of a menu. As in `Dialog`, with `onClose={() => setOpen(false)}`.':
     '開いているか。ページを離れる前やメニューの項目から開くなど、アプリが持つときに書きます。`Dialog` と同じく、`onClose={() => setOpen(false)}` も書きます。',
-  'It was closed, whatever the answer was.': '答えが何でも、閉じたときに呼ばれます。',
+  'It was closed, whatever the answer was. Not called when the app closes it with `open`.':
+    '答えが何でも、閉じたときに呼ばれます。アプリが `open` で閉じたときは呼ばれません。',
   'The user said no: with the button, with Escape, or with the back of a phone.':
     '使う人がやめたときに呼ばれます。ボタンでも、Escape でも、スマートフォンの「戻る」でも同じです。',
   'What was confirmed is under way: the dialog stays, and nothing in it can be pressed. Once it is over the dialog closes by itself, or stays when there is an `error`. Say it in `onConfirm`, before anything is waited for: a dialog that is confirmed with nothing under way closes at once.':

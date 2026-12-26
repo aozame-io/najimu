@@ -1,7 +1,7 @@
 /** @jsxRuntime automatic */
 /** @jsxImportSource #jsx */
 import { wordsOf } from '#core/internal';
-import { useId, useState } from '#jsx';
+import { useEffect, useId, useState } from '#jsx';
 
 import { Dialog } from '../dialog';
 import { TextField } from '../field';
@@ -38,7 +38,7 @@ export type CommandPaletteProps = LoadProps & {
   id?: string;
   /** Whether it is open, where the app keeps that: for a shortcut, such as Ctrl K. As in `Dialog`. */
   open?: boolean | undefined;
-  /** It was closed: by Escape, by running a command, or by the app. */
+  /** It was closed: by Escape, or by running a command. */
   onClose?: (() => void) | undefined;
   /** `Commands` */
   title: string;
@@ -73,6 +73,14 @@ export function CommandPalette({
   const shown = matching(commands, text);
   // The best one is ready for Enter
   const at = active ?? moved(shown, undefined, 'first');
+  const empty = (): void => {
+    setText('');
+    setActive(undefined);
+  };
+  // `onClose` is not called when the app closes it
+  useEffect(() => {
+    if (open === false) empty();
+  }, [open]);
   const run = (command: Command): void => {
     const dialog = document.querySelector(`#${CSS.escape(id)}`);
     if (dialog instanceof HTMLDialogElement) dialog.close();
@@ -98,8 +106,7 @@ export function CommandPalette({
       wide
       className={s['palette']}
       onClose={() => {
-        setText('');
-        setActive(undefined);
+        empty();
         onClose?.();
       }}
     >

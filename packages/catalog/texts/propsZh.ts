@@ -15,15 +15,15 @@ export const PROPS_ZH: Readonly<Record<string, string>> = {
     '`Button` 的 `opens` 所写的名称。自己保存 `open` 的应用不需要它。',
   'Whether it is open, where the app keeps that: for a shortcut, such as Ctrl K. As in `Dialog`.':
     '是否打开，用于应用自己保存时：例如 Ctrl K 这样的快捷键。与 `Dialog` 相同。',
-  'It was closed: by Escape, by running a command, or by the app.':
-    '关闭时调用：按 Escape、运行命令或由应用关闭。',
+  'It was closed: by Escape, or by running a command.': '按 Escape 或运行命令而关闭时调用。',
   'What the `opens` and `closes` of a `Button` name. An app that keeps `open` needs none.':
     '`Button` 的 `opens` 和 `closes` 所写的名称。自己保存 `open` 的应用不需要它。',
   'Whether it is open, where the app keeps that: to open it from a shortcut or after an answer. The browser closes it too, on Escape: say `onClose={() => setOpen(false)}`. Left out, it is opened by the `opens` of a `Button`.':
     '是否打开，用于应用自己保存时：用快捷键或在得到回应之后打开。按 Escape 时浏览器也会关闭它，所以请写 `onClose={() => setOpen(false)}`。省略时由 `Button` 的 `opens` 打开。',
   'Whether it is open, where the app keeps that: before leaving a page, or from the item of a menu. As in `Dialog`, with `onClose={() => setOpen(false)}`.':
     '是否打开，用于应用自己保存时：在离开页面之前或从菜单项打开。与 `Dialog` 相同，请同时写 `onClose={() => setOpen(false)}`。',
-  'It was closed, whatever the answer was.': '关闭时调用，无论回答是什么。',
+  'It was closed, whatever the answer was. Not called when the app closes it with `open`.':
+    '关闭时调用，无论回答是什么。应用用 `open` 关闭时不调用。',
   'The user said no: with the button, with Escape, or with the back of a phone.':
     '用户放弃时调用：用按钮、Escape 或手机的返回。',
   'What was confirmed is under way: the dialog stays, and nothing in it can be pressed. Once it is over the dialog closes by itself, or stays when there is an `error`. Say it in `onConfirm`, before anything is waited for: a dialog that is confirmed with nothing under way closes at once.':

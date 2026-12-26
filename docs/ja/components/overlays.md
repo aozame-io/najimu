@@ -132,7 +132,8 @@ export default function Rename() {
 - `method="dialog"` のフォームは、送るとダイアログを閉じます
 - `id` はページ全体で 1 つだけです。2 つのダイアログで同じ `id` は使えません
 - ショートカットやサーバーの返事のあとのように、コードから開くときは、`open` を自分の状態で持ち、`onClose` も渡します。このとき `id` は要りません。
-  `<Dialog title="Rename the file" open={open} onClose={() => setOpen(false)}>` のように書きます。`onClose` は、Escape も含めて、どう閉じても呼ばれます
+  `<Dialog title="Rename the file" open={open} onClose={() => setOpen(false)}>` のように書きます。`onClose` は、
+  Escape や `closes` のボタンで、ブラウザーが閉じたときに呼ばれます
 - 先に進むボタンは、`DialogActions` の最後に置きます
 
 <!-- props: Dialog -->
@@ -367,4 +368,4 @@ export default function Commands() {
 
 <!-- props: CommandPalette Command -->
 
-<!-- translated from: e3321e7f6601 -->
+<!-- translated from: 18f4dce778c3 -->

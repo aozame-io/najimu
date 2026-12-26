@@ -152,6 +152,12 @@ describe.each(FRAMEWORKS)('%s', (framework) => {
     test('opens, closes, and closes on Escape', async () => {
       await show('plain');
       await click('#shut');
+      // Opened again at once: the `close` event of before is still to come
+      await click('#show-plain');
+      await becomes('Plain', '', 'plain');
+      await drawn();
+      expect(await now()).toEqual(['Plain', '', 'plain']);
+      await click('#shut');
       await becomes('', '', '');
       await click('#show-plain');
       await becomes('Plain', '', 'plain');

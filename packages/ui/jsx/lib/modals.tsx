@@ -87,7 +87,7 @@ export type ConfirmDialogProps = {
    * As in `Dialog`, with `onClose={() => setOpen(false)}`.
    */
   open?: boolean | undefined;
-  /** It was closed, whatever the answer was. */
+  /** It was closed, whatever the answer was. Not called when the app closes it with `open`. */
   onClose?: (() => void) | undefined;
   /** The question, with what it is about: `Delete “Report”?`. */
   title: string;
@@ -118,7 +118,7 @@ export type ConfirmDialogProps = {
 };
 
 /** Keeps the dialog around `ref` open while what was confirmed is under way, and closes it after. */
-function useWaiting(busy: boolean, hasError: boolean) {
+function useWaiting(open: boolean | undefined, busy: boolean, hasError: boolean) {
   const ref = useRef<HTMLDivElement>(null);
   /** How often it was confirmed. */
   const [asked, setAsked] = useState(0);
@@ -126,6 +126,10 @@ function useWaiting(busy: boolean, hasError: boolean) {
   const wasBusyRef = useRef(false);
   /** An error that the user has closed the dialog on: it is not shown when they come back. */
   const [isSeen, setIsSeen] = useState(false);
+  // The dialog says nothing when the app closes it
+  useEffect(() => {
+    if (open === false) setIsSeen(true);
+  }, [open]);
   useEffect(() => {
     const dialog = ref.current?.closest('dialog') ?? null;
     if (dialog === null) return undefined;
@@ -187,7 +191,7 @@ export function ConfirmDialog(props: ConfirmDialogProps) {
   const ownId = useId();
   const id = given ?? ownId;
   const hasError = isShown(error) && !busy;
-  const { ref, isSeen, onClosed, onAsked } = useWaiting(busy, hasError);
+  const { ref, isSeen, onClosed, onAsked } = useWaiting(open, busy, hasError);
   const confirm = (): void => {
     onConfirm?.();
     onAsked();
