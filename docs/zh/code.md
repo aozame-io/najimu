@@ -4,8 +4,6 @@
 
 `@najimu/code` 以 Najimu 的外观显示代码，按语言上色并带有行号。它还能显示两段文本之间的更改。它是独立的包，不显示代码的应用不会因此变大。
 
-> `@najimu/code` 还没有发布到 npm。注册名称之后的第一个版本会包含它；在那之前，它在仓库的 `packages/code` 中。
-
 ```sh
 bun add @najimu/code @najimu/ui
 ```

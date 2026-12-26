@@ -12,6 +12,13 @@ import { translationOf } from '../locales';
 import { parseBlocks } from './blocks';
 import { exampleKey, EXAMPLES_DIR } from './markdown';
 
+/** 書き出すコードに置く文字列。`<` などは、コードの中でも HTML の中でも文字列のままに読まれる形にする */
+const literal = (value: string): string =>
+  JSON.stringify(value).replaceAll(
+    /[<>\u2028\u2029]/gu,
+    (char) => `\\u${(char.codePointAt(0) ?? 0).toString(16).padStart(4, '0')}`,
+  );
+
 const PAGE = `<!doctype html>
 <html lang="en">
   <head>
@@ -70,7 +77,7 @@ export async function buildExamples(docs: string, outdir: string, temp: string):
   const bodies = new Map(files.map(({ path, body }) => [path, body]));
   await Promise.all([...bodies].map(([path, body]) => Bun.write(path, body)));
   const imports = [...shown].map(
-    ([key, path]) => `${JSON.stringify(key)}: () => import(${JSON.stringify(path)}),`,
+    ([key, path]) => `${literal(key)}: () => import(${literal(path)}),`,
   );
   const entry = join(temp, 'main.tsx');
   await Bun.write(
