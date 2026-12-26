@@ -58,11 +58,8 @@ function partsOf(html: string): { tags: string[]; text: string; flags: string[] 
         const attributes = [...el.attributes].flatMap(([name, value]) => {
           if (FLAGS.has(name) && value !== '' && value !== 'true')
             flags.push(`${tagName} ${name}="${value}"`);
-          // The value of a list and of a longer text are elsewhere in the HTML of React: docs/install.md
-          // says so of the first, and the second is in `text`
-          if ((tagName === 'select' || tagName === 'textarea') && /^(?:default)?value$/u.test(name))
-            return [];
-          if (tagName === 'option' && name === 'selected') return [];
+          // React has the value of a longer text only between the tags, which is in `text`
+          if (tagName === 'textarea' && /^(?:default)?value$/u.test(name)) return [];
           if (name === 'style')
             return value === ''
               ? []

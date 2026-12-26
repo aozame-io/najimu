@@ -219,11 +219,10 @@ export default app;
 
 这个页面没有客户端 JavaScript，但对话框仍然可以打开和关闭，因为这由浏览器完成。`Disclosure`、`Accordion`、链接和普通的表单控件也一样。`ComboBox`、`Calendar`、`DatePicker` 等有状态的组件则需要在浏览器中使用 `hono/jsx/dom`。
 
-与其他框架有三点不同：
+与其他框架有两点不同：
 
 - hono/jsx 的 `hydrateRoot` 会重新绘制服务器发送的内容，在那之前打开的对话框或输入的文字会丢失。请把可交互的部分拆小，各自使用一个根节点
-- 服务器不会把 `Select` 的 `value` 写进 HTML。请改为在 `<option>` 上写 `selected`
-- `defaultValue` 在 `Select` 上不起作用，请改为在 `<option>` 上写 `selected`。其他字段可以使用 `defaultValue` 和 `defaultChecked`
+- `Select` 在直接写在其中的 `<option>` 里查找与 `value` 或 `defaultValue` 对应的选项。由你自己的组件绘制的 `<option>`，请写上 `selected`
 
 ## 不经过打包工具的页面 {#pages-without-a-bundler}
 

@@ -3,10 +3,10 @@ import { afterEach, describe, expect, test } from 'bun:test';
 
 import { useState } from 'hono/jsx';
 import { createRoot } from 'hono/jsx/dom/client';
-import { jsx, jsxs } from 'hono/jsx/jsx-runtime';
+import { Fragment, jsx, jsxs } from 'hono/jsx/jsx-runtime';
 
 import { flush, setupDom } from '../../../tests/dom';
-import { fieldProps, textAreaProps } from '../src/runtime.hono';
+import { fieldProps, NativeSelect, textAreaProps } from '../src/runtime.hono';
 
 describe('on a server', () => {
   const html = (tag: string, props: Record<string, unknown>): string => String(jsx(tag, props));
@@ -35,6 +35,44 @@ describe('on a server', () => {
   });
 });
 
+const DAYS = ['Mon', 'Tue', 'Wed'];
+const options = () => DAYS.map((day) => jsx('option', { value: day, children: `${day}.` }, day));
+
+describe('a list on a server', () => {
+  const chosenIn = (props: Record<string, unknown>): string[] =>
+    [...String(jsx(NativeSelect, props)).matchAll(/<option([^>]*)>([^<]*)/gu)].flatMap(
+      ([, attributes = '', text = '']) => (/\bselected=""/u.test(attributes) ? [text] : []),
+    );
+
+  test('says which option is chosen, by `value` or `defaultValue`', () => {
+    expect(chosenIn({ value: 'Tue', children: options() })).toEqual(['Tue.']);
+    expect(chosenIn({ defaultValue: 'Wed', children: options() })).toEqual(['Wed.']);
+    expect(chosenIn({ value: 'Tue', defaultValue: 'Wed', children: options() })).toEqual(['Tue.']);
+    expect(chosenIn({ multiple: true, value: ['Mon', 'Wed'], children: options() })).toEqual([
+      'Mon.',
+      'Wed.',
+    ]);
+    expect(String(jsx(NativeSelect, { defaultValue: 'Tue', children: options() }))).toStartWith(
+      '<select><option',
+    );
+  });
+
+  test('finds it in a group and in a fragment, and by its text', () => {
+    const group = jsx('optgroup', { label: 'Days', children: options() });
+    expect(chosenIn({ value: 'Tue', children: [null, group] })).toEqual(['Tue.']);
+    expect(chosenIn({ value: 'Tue', children: jsx(Fragment, { children: options() }) })).toEqual([
+      'Tue.',
+    ]);
+    const plain = jsxs('option', { children: [90, ' days'] });
+    expect(chosenIn({ value: '90 days', children: plain })).toEqual(['90 days']);
+  });
+
+  test('without either, leaves what the option says', () => {
+    const own = jsx('option', { selected: true, children: 'B' });
+    expect(chosenIn({ children: [jsx('option', { children: 'A' }), own] })).toEqual(['B']);
+  });
+});
+
 describe('in the browser', () => {
   setupDom();
   afterEach(() => document.body.replaceChildren());
@@ -51,6 +89,7 @@ describe('in the browser', () => {
           jsx('input', fieldProps({ type: 'text', defaultValue: 'Ren' })),
           jsx('input', fieldProps({ type: 'checkbox', defaultChecked: true })),
           jsx('textarea', textAreaProps({ defaultValue: 'Hi' })),
+          jsx(NativeSelect, { defaultValue: 'Tue', children: options() }),
         ],
       });
     };
@@ -61,15 +100,23 @@ describe('in the browser', () => {
     await flush();
     const [text, check] = box.querySelectorAll('input');
     const area = box.querySelector('textarea');
-    if (text === undefined || check === undefined || area === null) throw new Error('no fields');
-    expect([text.value, check.checked, area.value]).toEqual(['Ren', true, 'Hi']);
+    const list = box.querySelector('select');
+    if (text === undefined || check === undefined || area === null || list === null)
+      throw new Error('no fields');
+    expect([text.value, check.checked, area.value, list.value]).toEqual(['Ren', true, 'Hi', 'Tue']);
     text.value = 'Aoi';
     check.checked = false;
     area.value = 'Bye';
+    list.value = 'Wed';
     again.current(1);
     await flush();
     expect(box.querySelector('form')?.title).toBe('1');
-    expect([text.value, check.checked, area.value]).toEqual(['Aoi', false, 'Bye']);
+    expect([text.value, check.checked, area.value, list.value]).toEqual([
+      'Aoi',
+      false,
+      'Bye',
+      'Wed',
+    ]);
     root.unmount();
   });
 });

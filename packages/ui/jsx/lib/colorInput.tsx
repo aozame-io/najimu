@@ -6,7 +6,6 @@ import { useEffect, useState } from '#jsx';
 
 import { IconButton } from '../button';
 import { Select, TextField } from '../field';
-import { chosen } from './chosen';
 import { formatColor, hsvaOf, parseCode, parseColor, type ColorFormat } from './colorSpaces';
 import { useColor, type OwnColor } from './colorState';
 import { inputOf, type FieldEvent } from './input';
@@ -57,7 +56,7 @@ export function ColorInput({ label, format = 'hex', formats = ONE, ...given }: C
           }}
         >
           {formats.map((one) => (
-            <option key={one} value={one} selected={chosen(one === shown)}>
+            <option key={one} value={one}>
               {one.toUpperCase()}
             </option>
           ))}

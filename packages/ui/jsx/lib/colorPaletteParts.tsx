@@ -6,7 +6,6 @@ import { useContext, useState } from '#jsx';
 
 import { Select } from '../field';
 import { Icon } from '../icon';
-import { chosen } from './chosen';
 import { colorHarmony, colorScale, HARMONIES, type ColorHarmonyKind } from './colorPalette';
 import { contrastOf, inkOn, parseCode } from './colorSpaces';
 import { ColorContext, useColor, type OwnColor } from './colorState';
@@ -124,7 +123,7 @@ export function ColorHarmony({
           }}
         >
           {kinds.map((one) => (
-            <option key={one} value={one} selected={chosen(one === shown)}>
+            <option key={one} value={one}>
               {words[one]}
             </option>
           ))}

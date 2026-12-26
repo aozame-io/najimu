@@ -230,12 +230,11 @@ Content-Security-Policy を厳しくしているなら、`style-src` の nonce �
 このページにはクライアントの JavaScript がありませんが、ダイアログは開閉できます。ブラウザーの機能だからです。`Disclosure`、
 `Accordion`、リンク、ふつうの入力欄も同じです。`ComboBox`、`Calendar`、`DatePicker` のように状態を持つ部品は、ブラウザーで `hono/jsx/dom` が要ります。
 
-ほかのフレームワークと違うことが 3 つあります。
+ほかのフレームワークと違うことが 2 つあります。
 
 - hono/jsx の `hydrateRoot` は、サーバーが送ったものを描き直します。それより前に開いたダイアログや、打った文字は消えます。動きの
   ある所は小さく分けて、それぞれを 1 つのルートにしてください
-- サーバーは `Select` の `value` を HTML に書きません。代わりに `<option>` に `selected` を付けてください
-- `Select` では `defaultValue` が効きません。代わりに `<option>` に `selected` を付けてください。ほかの入力欄では `defaultValue` と `defaultChecked` が使えます
+- `Select` は、`value` や `defaultValue` に合う `<option>` を、中に直接書いたものから探します。自分で作った部品が描く `<option>` には、`selected` を付けてください
 
 ## バンドラーを通らないページ {#pages-without-a-bundler}
 
