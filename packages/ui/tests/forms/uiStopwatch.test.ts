@@ -8,7 +8,7 @@ setupDom();
 const ui = await import('../../jsx/index');
 
 const T0 = Date.UTC(2026, 11, 24, 1, 0, 0);
-const { clock } = await import('../../jsx/lib/ticks');
+const { clock } = await import('../../jsx/time/ticks');
 const realNow = clock.now;
 /** Sets the clock that the parts read. `Date.now` and the timers stay the real ones. */
 const setClock = (moment: number): void => {

@@ -10,8 +10,8 @@ setupDom();
 const { jsx, render } = await import('../../../../tests/preact');
 const { useState } = await import('#jsx');
 const ui = await import('../../jsx/index');
-const dates = await import('../../jsx/lib/dates');
-const calendars = await import('../../jsx/lib/calendars');
+const dates = await import('../../jsx/time/dates');
+const calendars = await import('../../jsx/time/calendars');
 
 afterEach(() => render(null, document.body));
 const draw = async (view: ComponentChildren): Promise<void> => {

@@ -12,7 +12,7 @@ import { expect } from 'bun:test';
 import { double, integer, record } from 'fast-check';
 
 import { oracle } from '../../../../tests/oracle';
-import { closesAt } from '../../jsx/lib/sheet';
+import { closesAt } from '../../jsx/overlays/sheet';
 
 type Pull = { height: number; part: number; speed: number };
 

@@ -3,10 +3,10 @@ import { describe, expect, test } from 'bun:test';
 
 import { englishNames, FILE } from '../../../../scripts/iconNames';
 import { listIcons } from '../../../icons/list';
-import { contrastOf } from '../../jsx/lib/colorSpaces';
-import { NAMES as EN } from '../../jsx/lib/iconData/en';
-import { NAMES as JA } from '../../jsx/lib/iconData/ja';
-import { NAMES as ZH } from '../../jsx/lib/iconData/zh';
+import { contrastOf } from '../../jsx/color/colorSpaces';
+import { NAMES as EN } from '../../jsx/icons/iconData/en';
+import { NAMES as JA } from '../../jsx/icons/iconData/ja';
+import { NAMES as ZH } from '../../jsx/icons/iconData/zh';
 import {
   drawingOf,
   ICON_COLORS,
@@ -14,9 +14,9 @@ import {
   iconStyleVars,
   readIcons,
   searchIcons,
-} from '../../jsx/lib/iconList';
-import { loadIcons } from '../../jsx/lib/iconLoad';
-import { en } from '../../jsx/lib/words';
+} from '../../jsx/icons/iconList';
+import { loadIcons } from '../../jsx/icons/iconLoad';
+import { en } from '../../jsx/words/words';
 
 const listed = await listIcons();
 const names = (text: string): string[] =>
@@ -34,7 +34,7 @@ describe('the data has every icon', () => {
   test.each([
     ['ja', JA],
     ['zh', ZH],
-  ])('%s has a name for each, in packages/ui/jsx/lib/iconData', (_, text) => {
+  ])('%s has a name for each, in packages/ui/jsx/icons/iconData', (_, text) => {
     const own = names(text);
     const all = names(EN);
     expect({

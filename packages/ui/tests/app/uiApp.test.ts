@@ -4,7 +4,7 @@ import { afterEach, describe, expect, mock, spyOn, test } from 'bun:test';
 import { flush, setupDom, waitFor } from '../../../../tests/dom';
 import { all, clear, draw, named, one } from '../../../../tests/stage';
 import { linkOf, pageOf, type LinkClick } from '../../../core/src/follow';
-import type { ShowToast } from '../../jsx/lib/useToast';
+import type { ShowToast } from '../../jsx/feedback/useToast';
 
 setupDom();
 const ui = await import('../../jsx/index');

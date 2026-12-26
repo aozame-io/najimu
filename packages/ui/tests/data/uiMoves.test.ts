@@ -4,12 +4,12 @@ import { afterEach, beforeEach, describe, expect, mock, test } from 'bun:test';
 import { open, standInForPopovers } from '../../../../tests/chooseLists';
 import { setupDom, waitFor } from '../../../../tests/dom';
 import { all, clear, draw, named, one } from '../../../../tests/stage';
-import { followDrag, gapAt } from '../../jsx/lib/reorder';
-import type { TreeItem } from '../../jsx/treeNav';
+import { followDrag, gapAt } from '../../jsx/lists/reorder';
+import type { TreeItem } from '../../jsx/tree/treeNav';
 
 setupDom();
 const ui = await import('../../jsx/index');
-const { holdTooltip } = await import('../../jsx/lib/tooltip');
+const { holdTooltip } = await import('../../jsx/overlays/tooltip');
 
 beforeEach(standInForPopovers);
 afterEach(clear);

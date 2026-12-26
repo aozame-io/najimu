@@ -5,7 +5,7 @@ import { array, constantFrom, integer, record, string } from 'fast-check';
 
 import { setupDom } from '../../../../tests/dom';
 import { oracle } from '../../../../tests/oracle';
-import { fitText, linesOf } from '../../jsx/shareText';
+import { fitText, linesOf } from '../../jsx/share/shareText';
 import { shareMarkdown, shareTagsHtml } from '../../src/shareTags';
 
 setupDom();

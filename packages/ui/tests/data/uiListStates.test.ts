@@ -8,10 +8,10 @@ import type { Command } from '../../jsx/index';
 
 setupDom();
 const ui = await import('../../jsx/index');
-const { Options } = await import('../../jsx/lib/options');
-const { startingWith } = await import('../../jsx/listNav');
-const { byGroup, optionId } = await import('../../jsx/lib/optionId');
-const { showBeside } = await import('../../jsx/lib/popup');
+const { Options } = await import('../../jsx/forms/options');
+const { startingWith } = await import('../../jsx/select/listNav');
+const { byGroup, optionId } = await import('../../jsx/select/optionId');
+const { showBeside } = await import('../../jsx/overlays/popup');
 
 beforeEach(standInForPopovers);
 afterEach(clear);

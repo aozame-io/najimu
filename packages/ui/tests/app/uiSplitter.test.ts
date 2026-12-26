@@ -5,7 +5,7 @@ import { flush, setupDom } from '../../../../tests/dom';
 import { all, clear, draw, one } from '../../../../tests/stage';
 
 setupDom();
-const { shareAt, shareForKey, holdSplitter } = await import('../../jsx/lib/splitAt');
+const { shareAt, shareForKey, holdSplitter } = await import('../../jsx/layout/splitAt');
 const ui = await import('../../jsx/index');
 
 afterEach(clear);

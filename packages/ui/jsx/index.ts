@@ -1,5 +1,5 @@
 /** The design system for Preact, React and hono/jsx. One source; `build.ts` compiles it for each. */
-export { Badge, Dot, type BadgeProps } from './badge';
+export { Badge, Dot, type BadgeProps } from './text/badge';
 export {
   Button,
   ButtonLink,
@@ -8,9 +8,9 @@ export {
   type ButtonProps,
   type ButtonTone,
   type IconButtonProps,
-} from './button';
-export { Dialog, DialogActions, type DialogProps } from './dialog';
-export { Empty, ErrorBox, Muted, type EmptyProps, type ErrorBoxProps } from './feedback';
+} from './buttons/button';
+export { Dialog, DialogActions, type DialogProps } from './overlays/dialog';
+export { Empty, ErrorBox, Muted, type EmptyProps, type ErrorBoxProps } from './feedback/feedback';
 export {
   Choice,
   Choices,
@@ -24,11 +24,11 @@ export {
   type SwitchProps,
   type TextAreaProps,
   type TextFieldProps,
-} from './field';
-export { type IconLike } from './icon';
-export { type Look, type LookProps, type Size } from './look';
-export { Kbd } from './kbd';
-export { Link, type LinkProps } from './link';
+} from './forms/field';
+export { type IconLike } from './icons/icon';
+export { type Look, type LookProps, type Size } from './lib/look';
+export { Kbd } from './text/kbd';
+export { Link, type LinkProps } from './text/link';
 export {
   MenuAnchor,
   MenuBody,
@@ -39,8 +39,8 @@ export {
   type MenuDetailsProps,
   type MenuFieldProps,
   type MenuItemProps,
-} from './menu';
-export { LogList, LogName, LogText, PanelHeader } from './panel';
+} from './overlays/menu';
+export { LogList, LogName, LogText, PanelHeader } from './layout/panel';
 export {
   Tab,
   TabList,
@@ -50,13 +50,13 @@ export {
   type TabPanelProps,
   type TabProps,
   type TabsProps,
-} from './tabs';
+} from './navigation/tabs';
 export {
   SegmentedControl,
   ToggleButton,
   type SegmentedControlProps,
   type ToggleButtonProps,
-} from './toggle';
+} from './buttons/toggle';
 export {
   Tool,
   ToolButton,
@@ -65,28 +65,28 @@ export {
   type ToolButtonProps,
   type ToolMenuProps,
   type ToolProps,
-} from './toolbar';
-export { ToolSelect, type ToolSelectProps } from './toolSelect';
-export { type TreeRow } from './treeRowView';
-export { type TreeItem } from './treeNav';
-export { type ListItem } from './listNav';
-export { ContextMenu, type ContextMenuProps } from './lib/contextMenu';
-export { AppLayout, type AppLayoutProps } from './lib/appLayout';
-export { BottomNav, type BottomNavItem, type BottomNavProps } from './lib/bottomNav';
-export { Toasts } from './lib/toasts';
-export { useToast, type ShowToast, type ToastOptions } from './lib/useToast';
-export { Card, type CardProps } from './lib/card';
-export { FormField, type FormControl, type FormFieldProps } from './lib/formField';
-export { BusyArea, type BusyAreaProps } from './lib/busyArea';
-export { ErrorArt, ErrorPage, type ErrorKind, type ErrorPageProps } from './lib/errorPage';
-export { LoadError, Loading, type LoadErrorProps, type LoadingProps } from './lib/loadParts';
-export { type LoadProps } from './lib/loadState';
-export { Tree, type TreeProps } from './lib/treeLoad';
-export { Notice, NoticeArea, type NoticeProps, type NoticeTone } from './lib/notice';
-export { PageProgress, type PageProgressProps } from './lib/pageProgress';
+} from './buttons/toolbar';
+export { ToolSelect, type ToolSelectProps } from './buttons/toolSelect';
+export { type TreeRow } from './tree/treeRowView';
+export { type TreeItem } from './tree/treeNav';
+export { type ListItem } from './select/listNav';
+export { ContextMenu, type ContextMenuProps } from './overlays/contextMenu';
+export { AppLayout, type AppLayoutProps } from './layout/appLayout';
+export { BottomNav, type BottomNavItem, type BottomNavProps } from './navigation/bottomNav';
+export { Toasts } from './feedback/toasts';
+export { useToast, type ShowToast, type ToastOptions } from './feedback/useToast';
+export { Card, type CardProps } from './layout/card';
+export { FormField, type FormControl, type FormFieldProps } from './forms/formField';
+export { BusyArea, type BusyAreaProps } from './feedback/busyArea';
+export { ErrorArt, ErrorPage, type ErrorKind, type ErrorPageProps } from './feedback/errorPage';
+export { LoadError, Loading, type LoadErrorProps, type LoadingProps } from './feedback/loadParts';
+export { type LoadProps } from './feedback/loadState';
+export { Tree, type TreeProps } from './tree/treeLoad';
+export { Notice, NoticeArea, type NoticeProps, type NoticeTone } from './feedback/notice';
+export { PageProgress, type PageProgressProps } from './feedback/pageProgress';
 export { readFile, saveFile, type ReadProgress } from './lib/readFile';
-export { Heading, type HeadingProps } from './lib/heading';
-export { Menu, type MenuProps } from './lib/menuButton';
+export { Heading, type HeadingProps } from './text/heading';
+export { Menu, type MenuProps } from './overlays/menuButton';
 export {
   Progress,
   ProgressCircle,
@@ -94,13 +94,13 @@ export {
   type ProgressCircleProps,
   type ProgressProps,
   type SpinnerProps,
-} from './lib/progress';
-export { Stack, type StackProps } from './lib/stack';
-export { Table, type TableProps } from './lib/table';
-export { Accordion, Disclosure, type DisclosureProps } from './lib/text';
-export { Fieldset, type FieldsetProps } from './lib/fieldset';
-export { RangeSlider, Slider, type RangeSliderProps, type SliderProps } from './lib/slider';
-export { PasswordStrength, type PasswordStrengthProps } from './lib/passwordStrength';
+} from './feedback/progress';
+export { Stack, type StackProps } from './layout/stack';
+export { Table, type TableProps } from './table/table';
+export { Accordion, Disclosure, type DisclosureProps } from './text/text';
+export { Fieldset, type FieldsetProps } from './forms/fieldset';
+export { RangeSlider, Slider, type RangeSliderProps, type SliderProps } from './forms/slider';
+export { PasswordStrength, type PasswordStrengthProps } from './forms/passwordStrength';
 export {
   CodeField,
   FileField,
@@ -112,8 +112,8 @@ export {
   type NumberFieldProps,
   type PasswordFieldProps,
   type SearchFieldProps,
-} from './lib/textFields';
-export { Meter, type MeterProps } from './lib/meter';
+} from './forms/textFields';
+export { Meter, type MeterProps } from './feedback/meter';
 export {
   Breadcrumbs,
   NavList,
@@ -123,28 +123,33 @@ export {
   type NavItem,
   type NavListProps,
   type StepsProps,
-} from './lib/navigation';
-export { Pagination, type PaginationProps } from './lib/pagination';
-export { ChoiceCard, type ChoiceCardProps } from './lib/choiceCard';
-export { InlineEdit, type InlineEditProps } from './lib/inlineEdit';
-export { Splitter, type SplitterProps } from './lib/splitter';
-export { TreeSelect, type TreeSelectProps } from './lib/treeSelect';
+} from './navigation/navigation';
+export { Pagination, type PaginationProps } from './navigation/pagination';
+export { ChoiceCard, type ChoiceCardProps } from './forms/choiceCard';
+export { InlineEdit, type InlineEditProps } from './forms/inlineEdit';
+export { Splitter, type SplitterProps } from './layout/splitter';
+export { TreeSelect, type TreeSelectProps } from './tree/treeSelect';
 export {
   MonthSelect,
   TimeSelect,
   type MonthSelectProps,
   type TimeSelectProps,
-} from './lib/timeSelect';
-export { Skeleton, type SkeletonProps } from './lib/skeleton';
+} from './time/timeSelect';
+export { Skeleton, type SkeletonProps } from './feedback/skeleton';
 export {
   SettingRow,
   UnsavedBar,
   type SettingControl,
   type SettingRowProps,
   type UnsavedBarProps,
-} from './lib/settingRow';
-export { Toast, type ToastProps } from './lib/toast';
-export { ConfirmDialog, Drawer, type ConfirmDialogProps, type DrawerProps } from './lib/modals';
+} from './layout/settingRow';
+export { Toast, type ToastProps } from './feedback/toast';
+export {
+  ConfirmDialog,
+  Drawer,
+  type ConfirmDialogProps,
+  type DrawerProps,
+} from './overlays/modals';
 export {
   HoverCard,
   Popover,
@@ -152,9 +157,9 @@ export {
   type HoverCardProps,
   type PopoverProps,
   type TooltipProps,
-} from './lib/overlay';
-export { Avatar, AvatarGroup, type AvatarGroupProps, type AvatarProps } from './lib/avatar';
-export { Code, CodeBlock, DataList, type CodeBlockProps, type DataListProps } from './lib/data';
+} from './overlays/overlay';
+export { Avatar, AvatarGroup, type AvatarGroupProps, type AvatarProps } from './text/avatar';
+export { Code, CodeBlock, DataList, type CodeBlockProps, type DataListProps } from './text/data';
 export {
   Grid,
   Separator,
@@ -162,29 +167,34 @@ export {
   type GridProps,
   type SeparatorProps,
   type VisuallyHiddenProps,
-} from './lib/layout';
-export { Tags, type TagsProps } from './lib/tags';
-export { ComboBox, MultiSelect, type ComboBoxProps, type MultiSelectProps } from './lib/comboBox';
-export { CommandPalette, type Command, type CommandPaletteProps } from './lib/command';
-export { ListBox, type ListBoxProps } from './lib/listBox';
-export { RichSelect, type RichSelectProps } from './lib/richSelect';
+} from './layout/layout';
+export { Tags, type TagsProps } from './select/tags';
+export {
+  ComboBox,
+  MultiSelect,
+  type ComboBoxProps,
+  type MultiSelectProps,
+} from './select/comboBox';
+export { CommandPalette, type Command, type CommandPaletteProps } from './navigation/command';
+export { ListBox, type ListBoxProps } from './select/listBox';
+export { RichSelect, type RichSelectProps } from './select/richSelect';
 export {
   Calendar,
   RangeCalendar,
   type CalendarProps,
   type DateRange,
   type RangeCalendarProps,
-} from './lib/calendar';
-export { todayIn } from './lib/dates';
-export { DateField, TimeField, type DateFieldProps, type TimeFieldProps } from './lib/dateField';
+} from './time/calendar';
+export { todayIn } from './time/dates';
+export { DateField, TimeField, type DateFieldProps, type TimeFieldProps } from './time/dateField';
 export {
   DatePicker,
   DateRangePicker,
   type DatePickerProps,
   type DateRangePickerProps,
-} from './lib/datePicker';
-export { DataTable, type Column, type DataTableProps } from './lib/dataTable';
-export { List, type ListProps } from './lib/list';
+} from './time/datePicker';
+export { DataTable, type Column, type DataTableProps } from './table/dataTable';
+export { List, type ListProps } from './lists/list';
 export {
   filterRows,
   sortRows,
@@ -192,10 +202,10 @@ export {
   type Filter,
   type Filters,
   type Sort,
-} from './lib/tableRows';
-export { type FilterOption } from './lib/tableFilter';
-export { VirtualList, type VirtualListProps } from './lib/virtualList';
-export { ColorPicker, type ColorPickerProps } from './lib/colorPicker';
+} from './table/tableRows';
+export { type FilterOption } from './table/tableFilter';
+export { VirtualList, type VirtualListProps } from './lists/virtualList';
+export { ColorPicker, type ColorPickerProps } from './color/colorPicker';
 export {
   ColorGroup,
   ColorSample,
@@ -204,7 +214,7 @@ export {
   type ColorGroupProps,
   type ColorSampleProps,
   type ColorSliderProps,
-} from './lib/colorParts';
+} from './color/colorParts';
 export {
   ColorDisc,
   ColorPlane,
@@ -212,17 +222,17 @@ export {
   ColorWheel,
   type ColorShapeProps,
   type ColorWheelProps,
-} from './lib/colorSurface';
-export { ColorSwatches, type ColorSwatch, type ColorSwatchesProps } from './lib/colorSwatches';
+} from './color/colorSurface';
+export { ColorSwatches, type ColorSwatch, type ColorSwatchesProps } from './color/colorSwatches';
 export {
   ColorEyeDropper,
   ColorInput,
   type ColorEyeDropperProps,
   type ColorInputProps,
-} from './lib/colorInput';
-export { ColorPopover, type ColorPopoverProps } from './lib/colorPopover';
-export { contrastOf, formatColor, parseColor, type ColorFormat } from './lib/colorSpaces';
-export { colorHarmony, colorScale, type ColorHarmonyKind } from './lib/colorPalette';
+} from './color/colorInput';
+export { ColorPopover, type ColorPopoverProps } from './color/colorPopover';
+export { contrastOf, formatColor, parseColor, type ColorFormat } from './color/colorSpaces';
+export { colorHarmony, colorScale, type ColorHarmonyKind } from './color/colorPalette';
 export {
   ColorContrast,
   ColorHarmony,
@@ -230,10 +240,10 @@ export {
   type ColorContrastProps,
   type ColorHarmonyProps,
   type ColorScaleProps,
-} from './lib/colorPaletteParts';
-export { SortableList, type SortableListProps } from './lib/sortableList';
-export { type RangePreset } from './lib/rangePresets';
-export { DragArea, DragHandle, type DragAreaProps, type DragHandleProps } from './lib/dragArea';
+} from './color/colorPaletteParts';
+export { SortableList, type SortableListProps } from './lists/sortableList';
+export { type RangePreset } from './time/rangePresets';
+export { DragArea, DragHandle, type DragAreaProps, type DragHandleProps } from './lists/dragArea';
 export {
   dragItem,
   dragList,
@@ -247,42 +257,47 @@ export {
   type DragMove,
   type DragPlace,
 } from '../drag/index';
-export { AspectRatio, type AspectRatioProps } from './lib/aspectRatio';
-export { ButtonGroup, type ButtonGroupProps } from './lib/buttonGroup';
-export { Highlight, type HighlightProps } from './lib/highlight';
-export { Rating, type RatingProps } from './lib/rating';
-export { Calculator, type CalculatorProps } from './lib/calculator';
-export { Clock, type ClockProps } from './lib/clock';
-export { Countdown, type CountdownProps } from './lib/countdown';
-export { formatElapsed, type Precision } from './lib/elapsed';
-export { RelativeTime, type RelativeTimeProps } from './lib/relativeTime';
-export { Stopwatch, type StopwatchProps } from './lib/stopwatch';
-export { Timer, type TimerProps } from './lib/timer';
-export { useStopwatch, type StopwatchOptions, type StopwatchState } from './lib/useStopwatch';
-export { useTimer, type TimerOptions, type TimerState } from './lib/useTimer';
-export { type CopyContent, type CopyError, type CopyImage, type CopyText } from './lib/clipboard';
-export { CopyButton, type CopyButtonProps } from './lib/copyButton';
-export { useCopy, type CopyOptions, type CopyState } from './lib/useCopy';
-export { type CurrentLocation, type LocateOptions, type LocationError } from './lib/location';
-export { LocationButton, type LocationButtonProps } from './lib/locationButton';
+export { AspectRatio, type AspectRatioProps } from './layout/aspectRatio';
+export { ButtonGroup, type ButtonGroupProps } from './buttons/buttonGroup';
+export { Highlight, type HighlightProps } from './text/highlight';
+export { Rating, type RatingProps } from './forms/rating';
+export { Calculator, type CalculatorProps } from './calculator/calculator';
+export { Clock, type ClockProps } from './time/clock';
+export { Countdown, type CountdownProps } from './time/countdown';
+export { formatElapsed, type Precision } from './time/elapsed';
+export { RelativeTime, type RelativeTimeProps } from './time/relativeTime';
+export { Stopwatch, type StopwatchProps } from './time/stopwatch';
+export { Timer, type TimerProps } from './time/timer';
+export { useStopwatch, type StopwatchOptions, type StopwatchState } from './time/useStopwatch';
+export { useTimer, type TimerOptions, type TimerState } from './time/useTimer';
+export {
+  type CopyContent,
+  type CopyError,
+  type CopyImage,
+  type CopyText,
+} from './buttons/clipboard';
+export { CopyButton, type CopyButtonProps } from './buttons/copyButton';
+export { useCopy, type CopyOptions, type CopyState } from './buttons/useCopy';
+export { type CurrentLocation, type LocateOptions, type LocationError } from './device/location';
+export { LocationButton, type LocationButtonProps } from './device/locationButton';
 export {
   useCurrentLocation,
   type CurrentLocationOptions,
   type CurrentLocationState,
-} from './lib/useCurrentLocation';
-export { Guide, type GuideProps, type GuideStep } from './lib/guide';
-export { type GuideSide } from './lib/guidePlace';
-export { type GuideTarget } from './lib/guideTarget';
-export { GuideTips, type GuideTip, type GuideTipsProps } from './lib/guideTips';
-export { GuideEditor, type GuideEditorProps } from './lib/guideEditor';
-export { type GuideDraft } from './lib/guideDrafts';
-export { Stat, type StatProps, type StatTrend } from './lib/stat';
-export { IconPicker, type IconPickerProps } from './lib/iconPicker';
-export { IconPickerButton, type IconPickerButtonProps } from './lib/iconPickerButton';
-export { PickedIcon, type PickedIconProps } from './lib/pickedIcon';
-export { type IconStyle, type IconValue } from './lib/iconList';
-export { SwipeActions, type SwipeAction, type SwipeActionsProps } from './lib/swipeActions';
-export { Keyboard, type KeyboardProps } from './lib/keyboard';
+} from './device/useCurrentLocation';
+export { Guide, type GuideProps, type GuideStep } from './guide/guide';
+export { type GuideSide } from './guide/guidePlace';
+export { type GuideTarget } from './guide/guideTarget';
+export { GuideTips, type GuideTip, type GuideTipsProps } from './guide/guideTips';
+export { GuideEditor, type GuideEditorProps } from './guide/guideEditor';
+export { type GuideDraft } from './guide/guideDrafts';
+export { Stat, type StatProps, type StatTrend } from './text/stat';
+export { IconPicker, type IconPickerProps } from './icons/iconPicker';
+export { IconPickerButton, type IconPickerButtonProps } from './icons/iconPickerButton';
+export { PickedIcon, type PickedIconProps } from './icons/pickedIcon';
+export { type IconStyle, type IconValue } from './icons/iconList';
+export { SwipeActions, type SwipeAction, type SwipeActionsProps } from './lists/swipeActions';
+export { Keyboard, type KeyboardProps } from './keyboard/keyboard';
 export {
   decimalKeys,
   latinKeys,
@@ -290,14 +305,14 @@ export {
   type KeyboardKey,
   type KeyboardKeyParts,
   type KeyboardLayout,
-} from './lib/keyboardKeys';
-export { kanaKeys } from './lib/keyboardKana';
-export { InstallSteps, type InstallStepsProps } from './lib/installSteps';
-export { Dice, type DiceProps } from './lib/diceRoller';
-export { parseDice, rollDice, type DiceRoll, type DiceSet, type DieSides } from './lib/dice';
-export { LinkCard, type LinkCardProps } from './lib/linkCard';
-export { ShareTags, type ShareTagsProps } from './lib/shareHead';
-export { ShareImage, type ShareImageProps } from './shareImage';
+} from './keyboard/keyboardKeys';
+export { kanaKeys } from './keyboard/keyboardKana';
+export { InstallSteps, type InstallStepsProps } from './device/installSteps';
+export { Dice, type DiceProps } from './dice/diceRoller';
+export { parseDice, rollDice, type DiceRoll, type DiceSet, type DieSides } from './dice/dice';
+export { LinkCard, type LinkCardProps } from './layout/linkCard';
+export { ShareTags, type ShareTagsProps } from './share/shareHead';
+export { ShareImage, type ShareImageProps } from './share/shareImage';
 export {
   shareMarkdown,
   shareTags,
@@ -305,8 +320,8 @@ export {
   type ShareInfo,
   type SharePicture,
   type ShareTag,
-} from './lib/shareTags';
-export { en, ja, zhHans, type Words } from './lib/words';
+} from './share/shareTags';
+export { en, ja, zhHans, type Words } from './words/words';
 // With these, an app that has only this package has all it needs
 export {
   UiProvider,

@@ -4,14 +4,14 @@ import { afterEach, describe, expect, mock, test } from 'bun:test';
 import { get, press } from '../../../../tests/chooseLists';
 import { flush, setupDom } from '../../../../tests/dom';
 import type { ComponentChildren } from '../../../../tests/preact';
-import type { TreeItem } from '../../jsx/treeNav';
+import type { TreeItem } from '../../jsx/tree/treeNav';
 
 setupDom();
 const { jsx, render } = await import('../../../../tests/preact');
 const { useState } = await import('#jsx');
 const ui = await import('../../jsx/index');
 const { FolderIcon } = await import('../../../icons/src/icons');
-const { visibleRange } = await import('../../jsx/lib/visibleRange');
+const { visibleRange } = await import('../../jsx/lists/visibleRange');
 
 afterEach(() => render(null, document.body));
 const draw = async (view: ComponentChildren): Promise<void> => {

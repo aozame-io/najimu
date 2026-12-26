@@ -1,6 +1,6 @@
 /**
  * What counts as a new code when Najimu reads codes from a camera without end (`codeWatch` in
- * packages/ui/jsx/lib/scan.ts).
+ * packages/barcode/src/scan.ts).
  *
  *   A in sight at 0, 100 and 200 ms               → A counts once
  *   A and B in sight, the nearer one changes      → A counts once, B counts once

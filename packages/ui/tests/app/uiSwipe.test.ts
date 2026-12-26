@@ -6,7 +6,7 @@ import { all, clear, draw, named, one } from '../../../../tests/stage';
 
 setupDom();
 const ui = await import('../../jsx/index');
-const { shownAt, staysOpen } = await import('../../jsx/lib/swipe');
+const { shownAt, staysOpen } = await import('../../jsx/lists/swipe');
 
 afterEach(clear);
 

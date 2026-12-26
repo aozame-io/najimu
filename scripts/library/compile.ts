@@ -1,5 +1,5 @@
 /** What the builds of all packages share: the frameworks, the class names, and what stays an import. */
-import { basename } from 'node:path';
+import { basename, dirname } from 'node:path';
 
 import type { BunPlugin } from 'bun';
 
@@ -28,6 +28,18 @@ export function fixNames(file: string, css: string): { css: string; names: Map<s
     }),
   );
   return { css: fixed, names };
+}
+
+/** A CSS file with what it imports in place: each package brings all of its CSS itself. */
+export async function readCss(path: string): Promise<string> {
+  const css = await Bun.file(path).text();
+  const imported = /@import url\("(?<from>[^"]+)"\);/gu;
+  const parts = await Promise.all(
+    Array.from(css.matchAll(imported), async ({ groups }) =>
+      readCss(await Bun.resolve(groups?.['from'] ?? '', dirname(path))),
+    ),
+  );
+  return css.replaceAll(imported, () => parts.shift() ?? '');
 }
 
 /** Everything of Najimu is in one layer, so the app's own CSS wins over it. */

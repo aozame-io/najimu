@@ -11,8 +11,8 @@ import { integer, record, tuple } from 'fast-check';
 
 import { oracle } from '../../../../tests/oracle';
 import { range } from '../../../../tests/range';
-import { addMonths, weeksOf } from '../../jsx/lib/calendars';
-import { addDays, type Weekday } from '../../jsx/lib/dates';
+import { addMonths, weeksOf } from '../../jsx/time/calendars';
+import { addDays, type Weekday } from '../../jsx/time/dates';
 
 const isLeap = (y: number): boolean => (y % 4 === 0 && y % 100 !== 0) || y % 400 === 0;
 const lengthOf = (y: number, m: number): number =>
