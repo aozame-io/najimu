@@ -5,6 +5,7 @@
  *   list, [Try again]     → list, [Loading]     the new line, in the same place
  *   list, [Loading]       → list                 the list: its last stop for Tab, or the list itself
  *   [Loading]             → figure               what came in its place
+ *   [tag], field          → field                nothing before it: what is after
  */
 import { useMemo } from '#jsx';
 
@@ -39,6 +40,18 @@ const isSeen = (el: Element): boolean =>
 const isPlace = (el: Element | null): el is HTMLElement =>
   el instanceof HTMLElement && !el.matches('span[role="status"]') && isSeen(el);
 
+/** Not in a part that is put away, such as the actions behind a row. */
+const isReachable = (el: Element): boolean =>
+  // Not in every DOM, whatever the types say
+  !('checkVisibility' in el) || el.checkVisibility({ visibilityProperty: true });
+
+/** What Tab goes to in it, or it alone. */
+const stopsIn = (el: Element): HTMLElement[] =>
+  (el instanceof HTMLElement && el.matches(STOPS)
+    ? [el]
+    : [...el.querySelectorAll<HTMLElement>(STOPS)]
+  ).filter(isReachable);
+
 /** Puts the focus on it without moving the page. What takes none by itself takes it this once. */
 function focusOn(el: HTMLElement): void {
   if (!el.matches(STOPS) && !el.hasAttribute('tabindex')) {
@@ -68,8 +81,13 @@ function moveFrom(places: readonly Place[]): void {
     }
     if (before?.isConnected === true && isPlace(before)) {
       // It was after all this, so on to the end of it
-      const last = [...before.querySelectorAll<HTMLElement>(STOPS)].at(-1);
+      const last = stopsIn(before).at(-1);
       focusOn(last ?? before);
+      return;
+    }
+    const first = after?.isConnected === true ? stopsIn(after)[0] : undefined;
+    if (first !== undefined) {
+      focusOn(first);
       return;
     }
     if (isPlace(parent)) {

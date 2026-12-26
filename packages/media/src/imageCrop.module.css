@@ -101,6 +101,11 @@
   justify-content: center;
 }
 
+.set > [aria-disabled] {
+  cursor: default;
+  opacity: 0.5;
+}
+
 .set {
   display: inline-flex;
   gap: var(--najimu-space-xs);

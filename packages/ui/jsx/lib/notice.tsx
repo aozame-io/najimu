@@ -15,6 +15,7 @@ import { cx } from '../../src/dom';
 import { IconButton } from '../button';
 import { Icon } from '../icon';
 import { AREA } from './noticeArea';
+import { giveFocusBack, rememberOrigin } from './noticeFocus';
 import { enCommon } from './wordsCommon';
 
 import s from './notice.module.css';
@@ -63,6 +64,8 @@ export function Notice({
     <div
       className={cx(s['notice'], tone !== 'info' && s[`is-${tone}`])}
       role={alert ? 'alert' : undefined}
+      data-notice=""
+      onFocusCapture={rememberOrigin}
     >
       <Icon name={ICONS[tone]} />
       <div className={s['text']}>
@@ -79,7 +82,10 @@ export function Notice({
               icon={<CloseIcon />}
               label={closeLabel ?? words.close}
               title={undefined}
-              onClick={onClose}
+              onClick={(e: { currentTarget: unknown }) => {
+                giveFocusBack(e.currentTarget);
+                onClose();
+              }}
             />
           )}
         </div>

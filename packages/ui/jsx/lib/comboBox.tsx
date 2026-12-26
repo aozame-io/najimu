@@ -199,6 +199,13 @@ export function MultiSelect<T extends ListItem>(props: MultiSelectProps<T>) {
     },
     onBack: () => onChange(value.slice(0, -1)),
   });
+  const chosenRef = useRef<HTMLSpanElement>(null);
+  const remove = (id: string): void => {
+    // The list goes away with its last one: on to the field
+    if (value.length === 1 && chosenRef.current?.contains(document.activeElement) === true)
+      chosenRef.current.nextElementSibling?.querySelector('input')?.focus();
+    onChange(without(id));
+  };
   return (
     <Field
       {...field}
@@ -207,15 +214,13 @@ export function MultiSelect<T extends ListItem>(props: MultiSelectProps<T>) {
       value={combo.text ?? ''}
       selected={value.map(({ id }) => id)}
     >
-      <span className={s['chosen']}>
+      <span ref={chosenRef} className={s['chosen']}>
         {value.length === 0 ? null : (
           <Tags
             label={chosenLabel}
             items={value}
             removeLabel={removeLabel ?? words.remove}
-            {...(field.disabled === true
-              ? {}
-              : { onRemove: (id: string) => onChange(without(id)) })}
+            {...(field.disabled === true ? {} : { onRemove: remove })}
           />
         )}
       </span>

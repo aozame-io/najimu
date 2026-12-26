@@ -10,7 +10,8 @@ Najimu の目標は、**WCAG 2.2 の AA** と、AAA のうちの 4 つです。�
 - **名前**: 読み上げソフトのために名前が要る部品には、必須の props があります。多くは `label` です
 - **キー**: 矢印、Home、End、Enter、Space、Escape は、[ARIA のパターン](https://www.w3.org/WAI/ARIA/apg/patterns/)のとおりに動きます。Tab キーでは
   まとまりごとに 1 回だけ止まり、項目ごとには止まりません
-- **フォーカス**: ダイアログは中にとどめ、閉じると開いたボタンに戻します
+- **フォーカス**: ダイアログは中にとどめ、閉じると開いたボタンに戻します。一覧を閉じるボタンのように、押すと消えるボタンからは
+  近くのものへ移し、ページの先頭には戻しません
 - **知らせ**: エラー、トースト、見つかった数は、フォーカスを動かさずに読み上げられます
 - **大きさ**: 押せるものはどれも縦横 24px 以上あり、[タッチの画面](./phones.md)ではさらに大きくなります
 - **ハイコントラスト**: システムが色を消しても、オンのもの、選んだもの、フォーカスの位置が見えます
@@ -40,4 +41,4 @@ Najimu の目標は、**WCAG 2.2 の AA** と、AAA のうちの 4 つです。�
 画面ごとにストーリーを書いて、Soroe で axe を実行します。[アクセシビリティテスト](https://aozame-io.github.io/soroe/writing-tests/accessibility-testing)を見てください。
 キー操作とフォーカスは、[play 関数](https://aozame-io.github.io/soroe/writing-stories/play-function)で確かめます。
 
-<!-- translated from: f66954a44ffc -->
+<!-- translated from: c8c8e8ef4037 -->

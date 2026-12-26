@@ -1,6 +1,6 @@
 /** What is going on with the comments of a viewer: which one is chosen, and what is being written. */
 import { wordsOf } from '#core/internal';
-import { useMemo, useState } from '#jsx';
+import { useMemo, useRef, useState } from '#jsx';
 
 import type { CommentPlace, CommentThread } from './commentTypes';
 import { enComments } from './wordsComments';
@@ -37,6 +37,8 @@ export type InnerState = {
   /** The thread that takes the keyboard. Another object each time, also for the same thread. */
   focus: { id: string } | undefined;
   choose: (id: string) => void;
+  /** The button in the bar that shows the list: it gets the keyboard back when the list is closed. */
+  toggleRef: { current: HTMLButtonElement | null };
 };
 
 const inner = new WeakMap<object, InnerState>();
@@ -50,6 +52,7 @@ export function useComments<Place extends CommentPlace = CommentPlace>(): Commen
   const [draft, setDraft] = useState<Place | undefined>(undefined);
   const [isPicking, setIsPicking] = useState(false);
   const [focus, setFocus] = useState<{ id: string } | undefined>(undefined);
+  const toggleRef = useRef<HTMLButtonElement | null>(null);
   return useMemo(() => {
     const state: CommentsState<Place> = {
       isOpen,
@@ -81,7 +84,7 @@ export function useComments<Place extends CommentPlace = CommentPlace>(): Commen
         return words.commentBy(first?.name ?? '', first?.text ?? '');
       },
     };
-    inner.set(state, { focus, choose: setSelected });
+    inner.set(state, { focus, choose: setSelected, toggleRef });
     return state;
   }, [isOpen, selected, draft, isPicking, focus, words]);
 }
