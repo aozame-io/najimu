@@ -143,6 +143,24 @@ export default function InUi() {
 
 其他图标集的图标也可以用同样的方式传入（`icon={<Star />}`），大小相同。
 
+## 作为数据使用 {#as-data}
+
+`@najimu/icons/drawings` 包含每个图标的图形，是用于 `<path>` 的 `d` 的文字，画在 16×16 的网格上。可用于 canvas、由服务器生成的图片，
+或[不使用框架](./without-a-framework.md)的页面。名称是图标名去掉 `Icon`：`StarIcon` 对应 `star`。
+
+```ts file=src/drawings.ts
+import { star } from '@najimu/icons/drawings';
+
+const path = new Path2D(star);
+export function drawStar(canvas: CanvasRenderingContext2D): void {
+  canvas.lineWidth = 1.3;
+  canvas.stroke(path);
+}
+```
+
+用 `stroke` 绘制，不用 `fill`，线宽 1.3，两端为圆形。为填充而重新绘制的 82 个图标在 `@najimu/icons/drawings/solid` 中，名称相同。
+打包工具只保留你按名称导入的图形。
+
 ## 所有图标 {#all-icons}
 
 按下图标即可复制导入它的那一行代码。
@@ -175,4 +193,4 @@ export default function Links() {
 }
 ```
 
-<!-- translated from: 3d36aa3ade81 -->
+<!-- translated from: 56d616afd6ff -->

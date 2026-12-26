@@ -38,6 +38,32 @@ An item with `checked` turns something on and off, and leaves the menu open. To 
 
 <!-- props: Menu MenuItem -->
 
+## A menu from something of your own
+
+`Menu` has a button of its own. To open the same list from something else, such as a name with a picture, put your `<summary>` and a
+`MenuBody` in a `MenuDetails`. The keys, Escape and a click elsewhere work as in `Menu`.
+
+```tsx file=src/OwnMenu.tsx live=240
+import { MenuBody, MenuDetails, MenuItem } from '@najimu/ui/react';
+
+export default function OwnMenu() {
+  return (
+    <MenuDetails floats="start">
+      <summary aria-haspopup="menu">Dana, Admin</summary>
+      <MenuBody aria-label="Account">
+        <MenuItem title="Settings" onClick={() => {}} />
+        <MenuItem title="Sign out" onClick={() => {}} />
+      </MenuBody>
+    </MenuDetails>
+  );
+}
+```
+
+With `floats`, the list lies over the page and is not cut off in a box that scrolls. If you open and close the list yourself, put your button and a `MenuBody` in a `MenuAnchor`,
+which places the list below the button. Closing it and the keys are then yours: set `hidden` on the `MenuBody`.
+
+<!-- props: MenuDetails -->
+
 ## The same actions on a right click
 
 `ContextMenu` opens a list of `MenuItem`s where the context menu is asked for: a right click, a long press, Shift+F10 or the menu key.

@@ -14,6 +14,7 @@ export const ui: Library = {
   styles: ['../src/*.module.css', 'lib/*.module.css'],
   data: { 'lib/iconData': 'icons' },
   plain: { drag: '../drag/index.ts' },
+  dom: ['../dom/index.ts', '../dom/*.ts', '../src/{dom,errorArt,icons,keys,toolSelect}.ts'],
   // With this one file a page without a bundler has all that the components need
   linked: [core],
 };

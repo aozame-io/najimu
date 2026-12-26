@@ -10,6 +10,7 @@ Najimu is a set of components for React, Preact and hono/jsx, with `@najimu/icon
 
 - [Install](./install.md)
 - [Claude artifacts and pages without a build step](./artifacts.md)
+- [Without a framework](./without-a-framework.md)
 
 ## Guides
 
@@ -80,6 +81,7 @@ Najimu is a set of components for React, Preact and hono/jsx, with `@najimu/icon
 - [Cropping and profile pictures](./components/cropping.md)
 - [On-screen keyboard](./components/keyboard.md)
 - [Toolbars](./components/toolbars.md)
+- [Panels and logs](./components/panels.md)
 - [Playback](./components/playback.md)
 - [Music](./components/music.md)
 - [Clocks and timers](./components/time.md)

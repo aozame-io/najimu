@@ -6,6 +6,7 @@ import { join } from 'node:path';
 
 import {
   buildLibrary,
+  DOM,
   GIVEN_STYLES,
   NAMED,
   NO_STYLE,
@@ -51,7 +52,7 @@ const imports = (
 };
 
 export async function packLibrary(library: Library, outdir: string): Promise<void> {
-  const { dir, own, source = 'src', hasInternal = false } = library;
+  const { dir, own, source = 'src', hasInternal = false, dom } = library;
   const folders = Object.values(library.data ?? {});
   const plain = { ...library.plain, ...library.alone };
   const texts = ['README.md', 'LICENSE', ...(library.texts ?? [])];
@@ -72,6 +73,7 @@ export async function packLibrary(library: Library, outdir: string): Promise<voi
       ...(hasInternal
         ? [...FRAMEWORKS.map((f) => `${f}.internal.d.ts`), ...SINGLE.map((f) => `${f}.${WHOLE}`)]
         : []),
+      ...(dom === undefined ? [] : [DOM, `${DOM}.d.ts`, `${DOM}.server.js`]),
       ...Object.keys(plain).flatMap((each) => [`${each}.js`, `${each}.d.ts`]),
       'styles',
       'styles.css',
@@ -91,6 +93,14 @@ export async function packLibrary(library: Library, outdir: string): Promise<voi
           { types: `./${each}.d.ts`, default: `./${each}.js` },
         ]),
       ),
+      ...(dom === undefined
+        ? {}
+        : {
+            [`./${DOM}`]: {
+              types: `./${DOM}.d.ts`,
+              ...where('preact', `./${DOM}/index.js`, `./${DOM}.server.js`),
+            },
+          }),
       // For the scripts themselves (`imports` above); an app imports components, which bring theirs
       './styles/*': './styles/*',
       './styles.css': './styles.css',
@@ -107,7 +117,11 @@ export async function packLibrary(library: Library, outdir: string): Promise<voi
       dir,
       outdir,
       { '': 'types.ts', ...(hasInternal ? { '.internal': join(source, 'internal.ts') } : {}) },
-      Object.fromEntries(Object.entries(plain).map(([each, file]) => [each, join(source, file)])),
+      Object.fromEntries(
+        [...Object.entries(plain), ...(dom === undefined ? [] : [[DOM, dom[0]] as const])].map(
+          ([each, file]) => [each, join(source, file)],
+        ),
+      ),
     ),
     ...texts.map((file) => Bun.write(join(outdir, file), Bun.file(join(dir, file)))),
     write('package.json', manifest),
@@ -120,6 +134,9 @@ export async function packLibrary(library: Library, outdir: string): Promise<voi
         ...(NAMED.some((each) => each === f) ? { imports: imports(library, f) } : {}),
       }),
     ),
+    ...(dom === undefined
+      ? []
+      : [write(`${DOM}/package.json`, { type: 'module', sideEffects: false })]),
     write('styles/package.json', { type: 'module', sideEffects: true }),
     ...folders.map((f) => write(`${f}/package.json`, { type: 'module', sideEffects: false })),
   ]);

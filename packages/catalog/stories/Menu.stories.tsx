@@ -1,5 +1,5 @@
 /** @jsxImportSource #jsx */
-import { MenuBody, MenuItem, MenuSeparator } from '@najimu/ui/preact';
+import { MenuAnchor, MenuBody, MenuDetails, MenuItem, MenuSeparator } from '@najimu/ui/preact';
 import type { Meta, StoryObj } from '@soroe/soroe';
 import { expect, fn } from '@soroe/soroe/test';
 
@@ -17,7 +17,7 @@ type Args = { onClick: () => void };
  */
 const meta: Meta<Args> = {
   title: 'Components/Menu',
-  subcomponents: { MenuBody, MenuItem, MenuSeparator },
+  subcomponents: { MenuAnchor, MenuBody, MenuDetails, MenuItem, MenuSeparator },
   args: { onClick: fn() },
   render: ({ onClick }) => (
     <div className={s['menu']}>
@@ -37,5 +37,30 @@ export const Default: StoryObj<Args> = {
     await expect(canvas.getByRole('menuitemcheckbox', { name: /Show sidebar/u })).toBeChecked();
     await userEvent.click(canvas.getByRole('menuitem', { name: /Keyboard/u }));
     await expect(args.onClick).toHaveBeenCalledOnce();
+  }),
+};
+
+/** `MenuDetails` opens the list from a `<summary>` of your own, with the keys of `Menu`. */
+export const OwnButton: StoryObj<Args> = {
+  render: ({ onClick }) => (
+    <div className={s['menu']}>
+      <MenuDetails floats="start">
+        <summary aria-haspopup="menu">Dana, Admin</summary>
+        <MenuBody aria-label="Account">
+          <MenuItem title="Settings" onClick={onClick} />
+          <MenuItem title="Sign out" onClick={onClick} />
+        </MenuBody>
+      </MenuDetails>
+    </div>
+  ),
+  play: inEnglish(async ({ canvas, canvasElement, userEvent, args }) => {
+    const summary = canvasElement.querySelector('summary');
+    if (summary === null) throw new Error('no menu');
+    summary.focus();
+    await userEvent.keyboard('{ArrowDown}');
+    await expect(canvas.getByRole('menuitem', { name: 'Settings' })).toHaveFocus();
+    await userEvent.keyboard('s{Enter}');
+    await expect(args.onClick).toHaveBeenCalledOnce();
+    await expect(summary).toHaveFocus();
   }),
 };

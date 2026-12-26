@@ -11,6 +11,12 @@
   display: none;
 }
 
+/* For a button of the app's own. Those of Najimu say it themselves, and win over this */
+:where(.menu > summary):focus-visible {
+  outline: 2px solid var(--najimu-accent-text);
+  outline-offset: 1px;
+}
+
 /*
  * A browser only skips what is in a closed `<details>`: without this the list would come in unseen when the
  * page is drawn, and not when the menu opens (./motion.module.css).

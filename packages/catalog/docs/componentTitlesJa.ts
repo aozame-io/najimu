@@ -99,6 +99,8 @@ export const TITLES_JA: Readonly<Record<string, string>> = {
   Table: '表',
   'Name of a key': 'キーの名前',
   Toolbar: 'ツールバー',
+  'Bar of a panel': 'パネルの上の帯',
+  'Lines of what happened': '起きたことの一覧',
   Grid: '格子',
   Separator: '区切り線',
   'Picture or initials of a person': '人の絵か頭文字',
