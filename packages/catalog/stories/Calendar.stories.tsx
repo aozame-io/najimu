@@ -29,6 +29,7 @@ import { inEnglish } from './language';
  * - Pass holidays and the like with `noteOf`: the day gets a dot, and its name shows below. No list
  *   of holidays is included
  * - `fill` makes it as wide as the place it is in, as on a phone
+ * - `jumps` puts lists of months and years in the head, and `onMonthChange` tells which month shows
  * - If the time of the shop decides what today is, use `today={todayIn('Asia/Tokyo')}`
  * - Arrow keys also reach the days that cannot be chosen (`min`, `max`, `isOff`), so that everyone
  *   can find out which they are
@@ -187,5 +188,15 @@ export const FromTo: StoryObj<CalendarProps> = {
     await waitFor(() =>
       expect(canvas.getByRole('status')).toHaveTextContent('Choose the first day'),
     );
+  }),
+};
+
+/** With `jumps`, the month and the year are lists: for a birthday, or a day long ago. */
+export const FarAway: StoryObj<CalendarProps> = {
+  args: { jumps: true, min: '1920-01-01', max: '2026-12-22' },
+  play: inEnglish(async ({ canvas, userEvent }) => {
+    await userEvent.selectOptions(canvas.getByRole('combobox', { name: 'Year' }), '1990');
+    await userEvent.selectOptions(canvas.getByRole('combobox', { name: 'Month' }), 'April');
+    await expect(canvas.getByRole('grid', { name: 'April 1990' })).toBeVisible();
   }),
 };

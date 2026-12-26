@@ -1,6 +1,27 @@
 // oxlint-disable max-lines -- 訳の表。分けても読みやすくならない
 /** Najimu の props の説明の日本語訳。キーは部品のソース（packages/）のコメントで、1 行に直したもの。無いものは英語のまま出る */
 export const PROPS_JA: Readonly<Record<string, string>> = {
+  'As `2026-12-22T09:30`, the time where the user is or where the thing happens: it has no time zone. `undefined` until both the day and the time are there. Left out, the control keeps it itself.':
+    '`2026-12-22T09:30` の形。使う人のいる場所か、それが行われる場所の時刻で、タイムゾーンは付きません。日付と時刻がそろうまでは `undefined` です。省くと、部品が自分で持ちます。',
+  'The day and the time at first, where the app does not keep them.':
+    'アプリが持たないときの、最初の日付と時刻。',
+  'The first and the last that can be chosen: `2026-12-22T09:00`, or a day for all of it.':
+    '選べる最初と最後。`2026-12-22T09:00` の形か、その日全部なら日付だけ。',
+  'Two lists in place of the name of the month, to go far with a few presses: to the year of a birth. They have the years from `min` to `max`, or 100 back and 10 ahead. Not in calendars with other months.':
+    '月の名前の代わりに一覧を 2 つ置き、生まれた年のような遠い月へ少ない操作で移れます。年は `min` から `max` まで、無ければ 100 年前から 10 年先までです。月の分け方が違う暦では出ません。',
+  'Told which month shows, at first and after each turn, by its first and last day: to fetch which of its days are free.':
+    '出ている月の最初と最後の日を、初めと、月が変わるたびに伝えます。空いている日を取りに行くときに使います。',
+  'How many wait there, such as unread messages. Not shown for 0, and `99+` for more than 99.':
+    'そこで待っているものの数。未読のメッセージなど。0 なら出ず、99 を超えると `99+` です。',
+  'The same in words, for screen readers: `3 unread messages`. Else they read the number.':
+    '読み上げで使う言葉: `3 unread messages`。省くと、数だけを読みます。',
+  'A few words more, below the title.': '題名の下に出す、短い補足。',
+  'What has to be put right in this step, below the title: `The card was declined.`':
+    'この手順で直すこと。題名の下に出ます: `The card was declined.`',
+  'The page of the step. A step that is behind, or has an `error`, then is a link to it.':
+    '手順のページ。済んだ手順と、`error` のある手順が、そこへのリンクになります。',
+  'Goes back: a step that is behind, or has an `error`, then is a button. For pages, use `href`.':
+    '前に戻る操作。済んだ手順と、`error` のある手順がボタンになります。ページに分かれているなら `href` を使ってください。',
   'What the list can be narrowed by. Each gets a button that opens its fields.':
     '何で絞り込めるか。それぞれにボタンが付き、押すと欄が開きます。',
   'What it is narrowed to, by the `id` of the field. Left out, the bar keeps it itself.':

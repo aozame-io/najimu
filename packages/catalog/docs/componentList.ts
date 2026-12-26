@@ -219,6 +219,7 @@ export const GROUPS: Record<string, Planned[]> = {
       aria: 'DateRangePicker',
       mantine: 'DatePickerInput',
     },
+    { title: 'Date and time picker', have: 'DateTimePicker', mantine: 'DateTimePicker' },
     { title: 'Time field', have: 'TimeField', aria: 'TimeField', mantine: 'TimeInput' },
     { title: 'Table to sort and select', have: 'DataTable', aria: 'Table', mantine: 'Table' },
     { title: 'Bar of filters', have: 'FilterBar' },

@@ -118,6 +118,7 @@ export const TITLES_ZH: Readonly<Record<string, string>> = {
   Calendar: '日历',
   'Date field': '日期输入框',
   'Date picker': '日期选择',
+  'Date and time picker': '日期时间选择器',
   'Period picker': '期间选择',
   'Time field': '时间输入框',
   'Table to sort and select': '可排序、可选择的表格',

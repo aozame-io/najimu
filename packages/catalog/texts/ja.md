@@ -590,6 +590,7 @@ HTML 形式、テキスト形式があり、1 つの中身から書き出しま�
 - `fill` で、置いた場所の幅いっぱいに広げる。スマートフォンの画面などで使う
 - お店の時刻で今日を決めるなら `today={todayIn('Asia/Tokyo')}`
 - 選べない日（`min`・`max`・`isOff`）にも、矢印では乗れる。何日が選べないかを耳でも分かるように
+- `jumps` で、見出しが月と年の一覧になる。`onMonthChange` で、出ている月が分かる
 
 ## components-calendar--wide
 
@@ -610,6 +611,10 @@ HTML 形式、テキスト形式があり、1 つの中身から書き出しま�
 ## components-calendar--some-days-off
 
 年末まで、週末をのぞく。
+
+## components-calendar--far-away
+
+`jumps` を付けると、月と年が一覧になります。誕生日や、ずっと前の日を選ぶときに使います。
 
 ## components-carousel
 
@@ -981,6 +986,7 @@ HTML 形式、テキスト形式があり、1 つの中身から書き出しま�
 - 中国の旧暦とヘブライ暦は、打つときだけ西暦になる
 - 年月日の読みは、ブラウザーが持つその言葉のもの。変えるなら `partLabels`
 - `DateField` と `TimeField` で `locale` を書かないと、ブラウザーの欄になる。並びは使う人の設定に合い、スマホでは OS の選ぶ画面が出る
+- `DateTimePicker` は日付と時刻を 1 つにしたもの。値は `2026-12-22T09:30`
 
 ## components-datepicker--countries
 
@@ -989,6 +995,10 @@ HTML 形式、テキスト形式があり、1 つの中身から書き出しま�
 ## components-datepicker--open
 
 開いたままの見本。
+
+## components-datepicker--with-time
+
+`DateTimePicker` は、日付と時刻を 1 つにした欄です。値にタイムゾーンは付きません。
 
 ## components-dialog
 
@@ -1656,6 +1666,14 @@ Web アプリをホーム画面や Dock に追加する手順です。追加の�
 ## components-navigation--folded
 
 階層が `max` より多いと、途中の階層はボタンにたたまれる。ボタンを押すとたたまれた階層の一覧が出るので、どの階層にも行ける。
+
+## components-navigation--with-counts
+
+`count` でページの横に数が出ます。読み上げで使う言葉は `countLabel` に渡します。
+
+## components-navigation--going-back
+
+手順には `description` と `error` を付けられます。`onSelect` か、それぞれの `href` があると、済んだ手順やエラーのある手順に戻れます。
 
 ## components-notice
 

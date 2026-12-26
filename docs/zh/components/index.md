@@ -14,7 +14,7 @@
 
 - `TextField`、`TextArea`、`NumberField`、`SearchField`、`SearchBox`、`PasswordField`、`CodeField`、`InlineEdit`：[文本和数字](./text-fields.md)
 - `FileField`、`DropZone`、`UploadList`：[文本和数字](./text-fields.md#files)
-- `DateField`、`TimeField`、`TimeSelect`、`MonthSelect`、`DatePicker`、`DateRangePicker`、`Calendar`、`RangeCalendar`：[日期和时间](./dates.md)
+- `DateField`、`TimeField`、`TimeSelect`、`MonthSelect`、`DatePicker`、`DateRangePicker`、`DateTimePicker`、`Calendar`、`RangeCalendar`：[日期和时间](./dates.md)
 - `FormField`、`Fieldset`、标签、提示和错误：[表单](../forms.md)
 - `Chat`、`ChatMessages`、`ChatMessage`、`ChatInput`、`ChatAttachment`、`ChatSuggestions`：[聊天](./chat.md)
 - `ChatReasoning`、`ChatTool`、`ChatSources`、`ChatBranch`、`ChatFeedback`、`ChatEdit`：[与助手对话](./assistant.md)
@@ -104,4 +104,4 @@
 
 - `Dice`、`rollDice`、`parseDice`：[骰子](./dice.md)
 
-<!-- translated from: 09efcd60c54b -->
+<!-- translated from: 2735b2f2b7ed -->

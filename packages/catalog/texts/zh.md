@@ -589,6 +589,7 @@
 - `fill` 让日历占满所在位置的宽度，例如在手机上
 - 如果"今天"由店铺所在地的时间决定，使用 `today={todayIn('Asia/Tokyo')}`
 - 方向键也能到达不可选的日期（`min`、`max`、`isOff`），这样听屏幕阅读器的人也能知道哪些日期不可选
+- `jumps` 把标题变成月和年的列表，`onMonthChange` 告知正在显示的月份
 
 ## components-calendar--wide
 
@@ -609,6 +610,10 @@
 ## components-calendar--some-days-off
 
 到年底为止，周末除外。
+
+## components-calendar--far-away
+
+加上 `jumps` 后，月和年变成列表，用于生日或很久以前的日期。
 
 ## components-carousel
 
@@ -980,6 +985,7 @@
 - 中国农历和希伯来历只在输入时使用公历
 - 年月日的读法来自浏览器中该语言的说法。要改变时用 `partLabels`
 - `DateField` 和 `TimeField` 不写 `locale` 时会使用浏览器自带的输入框：顺序跟随用户的设置，手机上会显示系统的选择界面
+- `DateTimePicker` 把日期和时间合在一起，值为 `2026-12-22T09:30`
 
 ## components-datepicker--countries
 
@@ -988,6 +994,10 @@
 ## components-datepicker--open
 
 展开状态的示例。
+
+## components-datepicker--with-time
+
+`DateTimePicker` 把日期和时间合在一个控件里。值不带时区。
 
 ## components-dialog
 
@@ -1654,6 +1664,14 @@
 ## components-navigation--folded
 
 层级多于 `max` 时，中间的层级会折叠成一个按钮。点击按钮会列出被折叠的层级，所以每一级都能到达。
+
+## components-navigation--with-counts
+
+`count` 在页面旁显示数量，`countLabel` 是供屏幕阅读器读出的文字。
+
+## components-navigation--going-back
+
+步骤可以带 `description` 和 `error`。有 `onSelect` 或各自的 `href` 时，可以返回已完成或有错误的步骤。
 
 ## components-notice
 

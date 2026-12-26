@@ -118,12 +118,11 @@ export {
   Breadcrumbs,
   NavList,
   SkipLink,
-  Steps,
   type BreadcrumbsProps,
   type NavItem,
   type NavListProps,
-  type StepsProps,
 } from './navigation/navigation';
+export { Steps, type Step, type StepsProps } from './navigation/steps';
 export { Pagination, type PaginationProps } from './navigation/pagination';
 export { ChoiceCard, type ChoiceCardProps } from './forms/choiceCard';
 export { InlineEdit, type InlineEditProps } from './forms/inlineEdit';
@@ -193,6 +192,7 @@ export {
   type DatePickerProps,
   type DateRangePickerProps,
 } from './time/datePicker';
+export { DateTimePicker, type DateTimePickerProps } from './time/dateTimePicker';
 export { DataTable, type Column, type DataTableProps } from './table/dataTable';
 export { List, type ListProps } from './lists/list';
 export {

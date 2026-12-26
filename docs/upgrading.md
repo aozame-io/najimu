@@ -60,6 +60,9 @@ There is **no error** for these.
 - `ComboBox` and `MultiSelect` add what is not in the list with `onCreate`, and `MultiSelect` has `max`. See [Choosing](./components/choosing.md#words-that-are-not-in-the-list-yet)
 - `DropZone` has `maxFileSize` and `maxFiles`, and `onRefuse` gets the reasons. See [Files](./components/text-fields.md#files)
 - `FilterBar` narrows any list, and `SearchBox` suggests what to search for. See [Data](./components/data.md#searching-and-filtering)
+- `DateTimePicker` is a day with a time. Calendars go far with `jumps`, and tell which month shows with `onMonthChange`. See [Dates](./components/dates.md#a-day-with-a-time)
+- `Steps` have a `description`, an `error` and a way back, and the items of `NavList` and `BottomNav` a `count`. See [Navigation](./components/navigation.md#steps)
+- A `MonthSelect` is empty when the app takes its value away
 
 ## New in 0.1.4
 

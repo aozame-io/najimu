@@ -1,6 +1,27 @@
 // oxlint-disable max-lines -- 訳の表。分けても読みやすくならない
 /** Najimu の props の説明の簡体字中国語訳。キーは部品のソース（packages/）のコメントで、1 行に直したもの。無いものは英語のまま出る */
 export const PROPS_ZH: Readonly<Record<string, string>> = {
+  'As `2026-12-22T09:30`, the time where the user is or where the thing happens: it has no time zone. `undefined` until both the day and the time are there. Left out, the control keeps it itself.':
+    '形如 `2026-12-22T09:30`，为用户所在地或事情发生地的时间，不带时区。日期和时间齐全之前为 `undefined`。省略时由控件自己保存。',
+  'The day and the time at first, where the app does not keep them.':
+    '应用不保存时的初始日期和时间。',
+  'The first and the last that can be chosen: `2026-12-22T09:00`, or a day for all of it.':
+    '可选的最早和最晚时间：`2026-12-22T09:00`，或只写日期表示整天。',
+  'Two lists in place of the name of the month, to go far with a few presses: to the year of a birth. They have the years from `min` to `max`, or 100 back and 10 ahead. Not in calendars with other months.':
+    '用两个列表代替月份名称，几下就能到达较远的月份，例如出生年份。年份从 `min` 到 `max`，未指定时为前 100 年到后 10 年。在月份划分不同的历法中不显示。',
+  'Told which month shows, at first and after each turn, by its first and last day: to fetch which of its days are free.':
+    '在最初以及每次换月时，告知所显示月份的第一天和最后一天，用于获取哪些日子有空。',
+  'How many wait there, such as unread messages. Not shown for 0, and `99+` for more than 99.':
+    '等待处理的数量，例如未读消息。为 0 时不显示，超过 99 时显示 `99+`。',
+  'The same in words, for screen readers: `3 unread messages`. Else they read the number.':
+    '供屏幕阅读器使用的文字：`3 unread messages`。省略时只读出数字。',
+  'A few words more, below the title.': '标题下方的简短说明。',
+  'What has to be put right in this step, below the title: `The card was declined.`':
+    '该步骤需要改正的内容，显示在标题下方：`The card was declined.`',
+  'The page of the step. A step that is behind, or has an `error`, then is a link to it.':
+    '步骤的页面。已完成或有 `error` 的步骤会成为指向它的链接。',
+  'Goes back: a step that is behind, or has an `error`, then is a button. For pages, use `href`.':
+    '返回操作：已完成或有 `error` 的步骤会成为按钮。分为多个页面时请用 `href`。',
   'What the list can be narrowed by. Each gets a button that opens its fields.':
     '可按什么筛选。每一项都有一个打开其输入框的按钮。',
   'What it is narrowed to, by the `id` of the field. Left out, the bar keeps it itself.':

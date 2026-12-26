@@ -57,6 +57,9 @@
 - `ComboBox` 和 `MultiSelect` 可用 `onCreate` 添加列表中没有的内容，`MultiSelect` 还有 `max`。参见[选择](./components/choosing.md#words-that-are-not-in-the-list-yet)
 - `DropZone` 有 `maxFileSize` 和 `maxFiles`，`onRefuse` 会收到原因。参见[文件](./components/text-fields.md#files)
 - 新增可筛选任何列表的 `FilterBar`，以及给出建议的搜索框 `SearchBox`。参见[数据](./components/data.md#searching-and-filtering)
+- 新增同时选择日期和时间的 `DateTimePicker`。日历可用 `jumps` 跳到较远的月份，用 `onMonthChange` 得知显示的月份。参见[日期](./components/dates.md#a-day-with-a-time)
+- `Steps` 新增 `description`、`error` 和返回操作，`NavList` 和 `BottomNav` 的项目新增 `count`。参见[导航](./components/navigation.md#steps)
+- 应用清除值后，`MonthSelect` 会变为空
 
 ## 0.1.4 {#new-in-014}
 
@@ -68,4 +71,4 @@
 - `BarChart` 可以用 `rowColor` 为单根柱子指定颜色，`BarList` 接受 `null` 和 `note`，`ScatterChart` 有了按下时调用的 `onOpen`。请看[图表](./charts.md)
 - `EventTimeline` 把不重叠的 `periods` 放在同一列
 
-<!-- translated from: 49acaf00956c -->
+<!-- translated from: a03fc7f8371b -->

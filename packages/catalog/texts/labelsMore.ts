@@ -1,6 +1,10 @@
 /** What the sidebar says for the stories of what parts can do besides, in Japanese and Chinese. */
 
 export const MORE_JA: Readonly<Record<string, string>> = {
+  'With Time': '時刻も一緒に',
+  'Far Away': '遠い日へ',
+  'With Counts': '件数付き',
+  'Going Back': '前の手順に戻る',
   'Closed From Inside': '中から閉じる',
   'Found Elsewhere': 'サーバーで探す',
   'Kinds Of Items': '項目の種類',
@@ -10,6 +14,10 @@ export const MORE_JA: Readonly<Record<string, string>> = {
 };
 
 export const MORE_ZH: Readonly<Record<string, string>> = {
+  'With Time': '连同时间',
+  'Far Away': '跳到较远的日期',
+  'With Counts': '带数量',
+  'Going Back': '返回之前的步骤',
   'Closed From Inside': '从内部关闭',
   'Found Elsewhere': '在服务器上查找',
   'Kinds Of Items': '各种菜单项',

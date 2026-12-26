@@ -78,6 +78,11 @@ const CONTROLS = {
   DatePicker: control(ui.DatePicker, { locale: 'en-GB', value: '2026-12-22', onChange: nothing }, [
     '2026-12-22',
   ]),
+  DateTimePicker: control(
+    ui.DateTimePicker,
+    { locale: 'en-GB', value: '2026-12-22T09:30', onChange: nothing },
+    ['2026-12-22T09:30'],
+  ),
   SearchBox: control(ui.SearchBox, { items: ITEMS, defaultValue: 'a' }, ['a']),
 };
 

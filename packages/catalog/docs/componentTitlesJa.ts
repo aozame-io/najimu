@@ -118,6 +118,7 @@ export const TITLES_JA: Readonly<Record<string, string>> = {
   Calendar: 'カレンダー',
   'Date field': '日付の入力欄',
   'Date picker': '日付を選ぶ',
+  'Date and time picker': '日付と時刻を選ぶ欄',
   'Period picker': '期間を選ぶ',
   'Time field': '時刻の入力欄',
   'Table to sort and select': '並べ替え・選択のある表',

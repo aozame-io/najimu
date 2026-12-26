@@ -253,7 +253,7 @@ describe('a data table', () => {
 test('the steps behind are done, and the one that is open is not', () => {
   const items = ['a', 'b', 'c'].map((id) => ({ id, title: id }));
   draw(ui.Steps, { label: 'Order', items, current: 'b', doneLabel: 'Done' });
-  expect(all('[class*="step-number"]').map((el) => el.classList.contains('is-done'))).toEqual([
+  expect(all('li > span:first-child').map((el) => el.classList.contains('is-done'))).toEqual([
     true,
     false,
     false,

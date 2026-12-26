@@ -5,6 +5,7 @@ Beside `@najimu/ui`, the code on this page needs `@najimu/dashboard`; see [Packa
 - `DatePicker`: a day that the user looks up, such as a delivery. It can be typed or chosen from a calendar
 - `DateField`: a day that the user knows, such as a birthday. Only typed
 - `DateRangePicker`: from one day to another
+- `DateTimePicker`: a day with a time, such as the start of a meeting
 - `TimeField`: a time of the day
 - `Calendar` and `RangeCalendar`: a month that is always open
 - `Schedule`: events on their days and hours
@@ -54,6 +55,31 @@ What the user sees depends on the `locale` of your `UiProvider`: see [Languages 
 With `native`, `DateField` and `TimeField` are the browser's own fields. A phone then shows its own picker.
 
 <!-- props: DatePicker DateField TimeField DateRangePicker DateRange -->
+
+## A day with a time
+
+`DateTimePicker` has one value for both: `2026-12-22T09:30`. It is `undefined` until both are there.
+
+```tsx file=src/Publish.tsx live=460
+import { DateTimePicker, FormField } from '@najimu/ui/react';
+import { useState } from 'react';
+
+export default function Publish() {
+  const [at, setAt] = useState<string>();
+  return (
+    <FormField label="Goes out" hint="The time in Tokyo">
+      {(control) => (
+        <DateTimePicker {...control} name="at" min="2026-12-22T09:00" value={at} onChange={setAt} />
+      )}
+    </FormField>
+  );
+}
+```
+
+The value has no time zone, as with `datetime-local` of HTML. Say near the field whose time it is, and send the zone along when people in
+more than one use your app. A value with a zone, such as `2026-12-22T09:30Z`, shows as empty.
+
+<!-- props: DateTimePicker -->
 
 ## A time or a month from a list
 
@@ -158,6 +184,21 @@ user, because the server may be in another time zone: `today={todayIn('Asia/Toky
 A calendar is as wide as its days. On a phone, `fill` makes it as wide as the place it is in.
 
 <!-- props: Calendar RangeCalendar -->
+
+## A month far away
+
+With `jumps`, the month and the year of a calendar are lists. All that open a calendar take it: `<DatePicker jumps />`. `onMonthChange` tells which month
+shows, by its first and last day, to fetch what your server knows of its days.
+
+```tsx file=src/Birthday.tsx live=420
+import { Calendar } from '@najimu/ui/react';
+import { useState } from 'react';
+
+export default function Birthday() {
+  const [day, setDay] = useState('1990-04-01');
+  return <Calendar jumps min="1920-01-01" max="2026-12-22" value={day} onChange={setDay} />;
+}
+```
 
 ## Holidays
 
