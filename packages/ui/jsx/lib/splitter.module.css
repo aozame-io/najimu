@@ -8,6 +8,8 @@
 }
 
 .part {
+  /* `relative`: text hidden for the eye alone would else reach out of it and make the page larger */
+  position: relative;
   flex: none;
   min-width: 0;
   min-height: 0;

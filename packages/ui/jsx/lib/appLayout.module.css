@@ -107,6 +107,8 @@ body:has(.app-layout) {
 
 /* What is in it scrolls; the handle at its edge stays */
 .aside-body {
+  /* `relative`: text hidden for the eye alone would else reach out of it and make the page larger */
+  position: relative;
   box-sizing: border-box;
   height: 100%;
   padding: var(--najimu-space-xl);

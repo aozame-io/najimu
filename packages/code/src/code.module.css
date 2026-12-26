@@ -39,6 +39,8 @@
 }
 
 .scroll {
+  /* `relative`: text hidden for the eye alone would else reach out of it and make the page larger */
+  position: relative;
   grid-row: 2;
   min-width: 0;
   padding-block: var(--najimu-space-m);
