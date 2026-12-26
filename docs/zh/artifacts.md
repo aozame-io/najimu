@@ -14,17 +14,17 @@ Claude 作为 Artifact 编写的正是这种页面：一份报告、一个仪表
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>Orders</title>
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@najimu/ui@0.1.0/styles.css" />
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@najimu/ui@0.1.1/styles.css" />
     <script type="importmap">
       {
         "imports": {
           "preact": "https://cdn.jsdelivr.net/npm/preact@11.3.0/dist/preact.mjs",
           "preact/hooks": "https://cdn.jsdelivr.net/npm/preact@11.3.0/hooks/dist/hooks.mjs",
           "preact/jsx-runtime": "https://cdn.jsdelivr.net/npm/preact@11.3.0/jsx-runtime/dist/jsxRuntime.mjs",
-          "@najimu/core/preact": "https://cdn.jsdelivr.net/npm/@najimu/core@0.1.0/preact.server.js",
-          "@najimu/core/preact/internal": "https://cdn.jsdelivr.net/npm/@najimu/core@0.1.0/preact.whole.js",
-          "@najimu/ui/preact": "https://cdn.jsdelivr.net/npm/@najimu/ui@0.1.0/preact.server.js",
-          "@najimu/icons/preact": "https://cdn.jsdelivr.net/npm/@najimu/icons@0.1.0/preact.js"
+          "@najimu/core/preact": "https://cdn.jsdelivr.net/npm/@najimu/core@0.1.1/preact.server.js",
+          "@najimu/core/preact/internal": "https://cdn.jsdelivr.net/npm/@najimu/core@0.1.1/preact.whole.js",
+          "@najimu/ui/preact": "https://cdn.jsdelivr.net/npm/@najimu/ui@0.1.1/preact.server.js",
+          "@najimu/icons/preact": "https://cdn.jsdelivr.net/npm/@najimu/icons@0.1.1/preact.js"
         }
       }
     </script>
@@ -77,7 +77,7 @@ Claude 作为 Artifact 编写的正是这种页面：一份报告、一个仪表
 与使用打包工具的应用相比，有以下不同：
 
 - **样式表需要你自己链接。** `styles.css` 包含所有组件的样式和 `--najimu-` 变量。不链接它，组件看起来就是普通的 HTML
-- **写出完整的版本号。** 写 `@najimu/ui@0.1.0`，而不是 `@najimu/ui` 或 `@latest`：在 1.0 之前，props 可能随版本变化，而一个不再重新构建的页面
+- **写出完整的版本号。** 写 `@najimu/ui@0.1.1`，而不是 `@najimu/ui` 或 `@latest`：在 1.0 之前，props 可能随版本变化，而一个不再重新构建的页面
   应当一直能用。最新版本可以在 [npm](https://www.npmjs.com/package/@najimu/ui) 上查看。所有 `@najimu` 包的版本号都相同
 - **用 `h()` 代替 JSX。** JSX 需要构建步骤。`<Button tone="primary">Save</Button>` 构建后就是
   `h(Button, { tone: 'primary' }, 'Save')`。以函数作为子元素的组件也用同样的方式传入函数：
@@ -149,7 +149,7 @@ Build this page with Najimu (@najimu/ui), in one HTML file without a build step.
   stylesheet links (styles and typeface) and import map, with exact versions, and Preact's `h()`
   instead of JSX.
 - The components and their props, with a comment on each, are in
-  https://cdn.jsdelivr.net/npm/@najimu/ui@0.1.0/preact.d.ts. Read it before using a component, and use
+  https://cdn.jsdelivr.net/npm/@najimu/ui@0.1.1/preact.d.ts. Read it before using a component, and use
   no prop that is not in it.
 - Use the components for everything they cover (layout with Stack, Grid and Card; Heading; Button;
   FormField with TextField, Select, Switch; DataTable; Tabs; Dialog; Notice; Stat; Badge) and write
@@ -164,4 +164,4 @@ Build this page with Najimu (@najimu/ui), in one HTML file without a build step.
 - **离线。** 页面每次打开都需要 CDN
 - **类型。** 没有任何东西检查你写的 props。写错的 prop 会被忽略，不会报错
 
-<!-- translated from: b93a0d6e413a -->
+<!-- translated from: 1fd5fcecf9e8 -->

@@ -1,6 +1,6 @@
 {
   "name": "@najimu/theme",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "private": true,
   "description": "The colors, sizes, spacing and typeface of Najimu, as CSS variables for a light and a dark theme",
   "keywords": [
