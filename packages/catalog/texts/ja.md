@@ -872,6 +872,10 @@ HTML 形式、テキスト形式があり、1 つの中身から書き出しま�
 
 開いたままの見本。
 
+## components-commandpalette--found-elsewhere
+
+`onSearch` を渡すと、コマンドをサーバーなどアプリの側で探します。
+
 ## components-datagrid
 
 表計算のように使う表です。
@@ -1544,10 +1548,15 @@ Web アプリをホーム画面や Dock に追加する手順です。追加の�
 
 - 位置と開け閉め（`hidden`・外側のクリック・Escape）は、開く側が持つ
 - 入・切のある項目には `checked` を渡す。メニューは開いたままなので、いくつも続けて変えられる
+- `href` を渡した項目はリンクになる。消す操作には `tone="danger"`、今はできないことには `disabled`
 
 ## components-menu--own-button
 
 `MenuDetails` は、自分で書いた `<summary>` から一覧を開きます。キー操作は `Menu` と同じです。
+
+## components-menu--kinds-of-items
+
+ページへのリンク、今はできないこと、消す操作。
 
 ## components-menubutton
 
@@ -1765,6 +1774,10 @@ Web アプリをホーム画面や Dock に追加する手順です。追加の�
 ## components-popover--open
 
 開いたままの見本。色やはみ出しを、自動の検査でも見る。
+
+## components-popover--closed-from-inside
+
+中身を関数にすると、中のものから閉じられます。
 
 ## components-progress
 
@@ -2125,6 +2138,10 @@ Web アプリをホーム画面や Dock に追加する手順です。追加の�
 ## components-toast--from-anywhere
 
 どこからでも出す。`Toasts` はアプリに 1 つだけ置きます。
+
+## components-toast--in-steps
+
+`id` があると、次の言葉が同じ場所に出ます。`busy` の間は、それまで消えません。
 
 ## components-toolbar
 

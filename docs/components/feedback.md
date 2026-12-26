@@ -89,6 +89,30 @@ export default function Archive() {
 To keep the list of messages yourself, show each as a `Toast` in a `NoticeArea`. Have one area in your app, and leave it on the page while it is
 empty: a screen reader only reads what appears in an area it already knows.
 
+For something that takes a while, give the toast an `id`. The next one with the same `id` takes its place. With `busy` a ring turns, and the toast
+stays until then.
+
+```tsx file=src/SendReport.tsx live=200
+import { Button, Toasts, useToast } from '@najimu/ui/react';
+
+function SendButton() {
+  const toast = useToast();
+  const send = () => {
+    toast('Sending the report…', { id: 'report', busy: true });
+    setTimeout(() => toast('The report is sent.', { id: 'report', tone: 'success' }), 2000);
+  };
+  return <Button onClick={send}>Send the report</Button>;
+}
+
+export default function SendReport() {
+  return (
+    <Toasts>
+      <SendButton />
+    </Toasts>
+  );
+}
+```
+
 <!-- props: ToastOptions Toast NoticeArea -->
 
 ## Waiting

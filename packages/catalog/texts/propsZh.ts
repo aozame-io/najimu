@@ -1,6 +1,24 @@
 // oxlint-disable max-lines -- 訳の表。分けても読みやすくならない
 /** Najimu の props の説明の簡体字中国語訳。キーは部品のソース（packages/）のコメントで、1 行に直したもの。無いものは英語のまま出る */
 export const PROPS_ZH: Readonly<Record<string, string>> = {
+  'What it tells of is still going on: a ring turns in place of the icon. Say what in the text.':
+    '所告知的事情仍在进行：图标的位置显示转动的圆环。请在文字中写明是什么。',
+  'A name of your own for it. A toast with the same `id` that is still there gets the new words and options in its place: first `Sending…` with `busy`, then `Sent`.':
+    '自己取的名字。如果相同 `id` 的提示还在显示，就在原处换成新的文字和选项：先是带 `busy` 的 `Sending…`，然后是 `Sent`。',
+  'What it tells of is still going on: a ring turns, and it stays until the next one with its `id`.':
+    '所告知的事情仍在进行：圆环转动，并一直保留到带有相同 `id` 的下一条提示出现。',
+  'Where it leads: it is a link then, which can also be opened in a new tab. Without `checked`.':
+    '指向的地址。此时它是链接，也可以在新标签页中打开。不能与 `checked` 一起使用。',
+  '`danger`: it takes something away. Put it last, after a `MenuSeparator`.':
+    '`danger`：会删除某些内容。请放在最后，前面加 `MenuSeparator`。',
+  'It cannot be chosen now, and the keys pass it by. Say why in another place.':
+    '现在不能选择，键盘移动时也会跳过。请在别处说明原因。',
+  'What is in it. A function gets what closes it: `(close) => <Button onClick={close}>Done</Button>`.':
+    '其中的内容。写成函数时，会得到用于关闭它的函数：`(close) => <Button onClick={close}>Done</Button>`。',
+  'What there is to run. With `onSearch`, what was found for the words so far.':
+    '可以执行的命令。使用 `onSearch` 时，是目前输入的文字所找到的命令。',
+  'Finds the commands elsewhere, such as on a server. Called for each change of the words, and with none when it closes.':
+    '在别处（例如服务器上）查找命令。文字每次变化时都会调用，关闭时以空文字调用。',
   'The key of its day or time in each row of `data`: `2026-12-22`, or `2026-12-22T09:30` as a clock on the wall shows it. One with a time zone, such as a `Z` at its end, throws an error.':
     '`data` 每一行中存放日期或时间的键：`2026-12-22`，或按墙上时钟写的 `2026-12-22T09:30`。带有时区（如末尾的 `Z`）时会抛出错误。',
   'What it says, written at the axis: `Merged`.': '写在坐标轴处的文字，例如 `Merged`。',

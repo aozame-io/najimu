@@ -48,6 +48,10 @@
 - 没有 `value` 的 `Progress` 只表明正在进行。省略 `max` 时为 1，`ProgressCircle` 和 `Meter` 也一样
 - `SegmentedControl` 有了 `disabled`
 - `SearchField` 也会调用应用的 `onKeyDown`，以前不会
+- `MenuItem` 新增用于链接的 `href`、`tone="danger"` 和 `disabled`。参见[菜单](./components/overlays.md#a-list-of-actions)
+- `Popover` 的内容可以写成函数，从内部关闭它
+- `CommandPalette` 新增 `onSearch`，可以在服务器上查找
+- 提示可以带 `id`、`title` 和 `busy`：相同 `id` 的下一条会在原处替换它。`Notice` 也新增了 `busy`
 
 ## 0.1.4 {#new-in-014}
 
@@ -59,4 +63,4 @@
 - `BarChart` 可以用 `rowColor` 为单根柱子指定颜色，`BarList` 接受 `null` 和 `note`，`ScatterChart` 有了按下时调用的 `onOpen`。请看[图表](./charts.md)
 - `EventTimeline` 把不重叠的 `periods` 放在同一列
 
-<!-- translated from: 54c77153c340 -->
+<!-- translated from: 3585ac8de41c -->

@@ -14,6 +14,8 @@ type Args = { onClick: () => void };
  *
  * - Whoever opens it owns the position, and opening and closing (`hidden`, a click outside, Escape)
  * - Items that are on or off get `checked`. The menu stays open, so several can be changed in a row
+ * - `href` makes a link of an item, `tone="danger"` is for what takes something away, and `disabled`
+ *   for what cannot be done now
  */
 const meta: Meta<Args> = {
   title: 'Components/Menu',
@@ -62,5 +64,26 @@ export const OwnButton: StoryObj<Args> = {
     await userEvent.keyboard('s{Enter}');
     await expect(args.onClick).toHaveBeenCalledOnce();
     await expect(summary).toHaveFocus();
+  }),
+};
+
+/** A page to go to, something that cannot be done now, and something that takes away. */
+export const KindsOfItems: StoryObj<Args> = {
+  render: ({ onClick }) => (
+    <div className={s['menu']}>
+      <MenuBody aria-label="Report.pdf">
+        <MenuItem title="Open the folder" href="#folder" />
+        <MenuItem title="Paste" disabled onClick={onClick} />
+        <MenuSeparator />
+        <MenuItem title="Delete…" tone="danger" onClick={onClick} />
+      </MenuBody>
+    </div>
+  ),
+  play: inEnglish(async ({ canvas }) => {
+    await expect(canvas.getByRole('menuitem', { name: 'Open the folder' })).toHaveAttribute(
+      'href',
+      '#folder',
+    );
+    await expect(canvas.getByRole('menuitem', { name: 'Paste' })).toBeDisabled();
   }),
 };

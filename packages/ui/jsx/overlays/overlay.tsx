@@ -5,7 +5,7 @@ import { useEffect, useId, useRef, type ReactNode } from '#jsx';
 import { cx } from '../../src/dom';
 import { Button, IconButton } from '../buttons/button';
 import type { IconLike } from '../icons/icon';
-import { AUTO, holdPopover, MANUAL } from './popup';
+import { AUTO, closePopover, holdPopover, MANUAL } from './popup';
 import { holdTooltip } from './tooltip';
 
 import m from '../../src/motion.module.css';
@@ -76,7 +76,8 @@ export type PopoverProps = {
   /** The name of the panel. */
   title: string;
   align?: 'start' | 'center' | 'end';
-  children: ReactNode;
+  /** What is in it. A function gets what closes it: `(close) => <Button onClick={close}>Done</Button>`. */
+  children: ReactNode | ((close: () => void) => ReactNode);
 };
 
 /**
@@ -87,6 +88,8 @@ export function Popover({ label, icon, title, align = 'start', children }: Popov
   const id = useId();
   const ref = useRef<HTMLDivElement>(null);
   useEffect(() => (ref.current === null ? undefined : holdPopover(ref.current, align)), [align]);
+  // The browser gives the focus back to the button
+  const close = (): void => closePopover(id);
   // The browser opens it, gives the focus back, and tells screen readers that the button opens it
   const opener: Record<string, string> = { command: 'toggle-popover', commandfor: id };
   return (
@@ -104,7 +107,7 @@ export function Popover({ label, icon, title, align = 'start', children }: Popov
         role="dialog"
         aria-label={title}
       >
-        {children}
+        {typeof children === 'function' ? children(close) : children}
       </div>
     </span>
   );

@@ -77,6 +77,12 @@ export function holdBeside(
   };
 }
 
+/** Closes the `popover` with this `id`. The browser gives the focus back to its button. */
+export function closePopover(id: string): void {
+  const panel = document.querySelector(`#${CSS.escape(id)}`);
+  if (panel instanceof HTMLElement) panel.hidePopover();
+}
+
 /** Keeps a `popover` beside the element before it while it is open. Returns what lets it go. */
 export function holdPopover(
   panel: HTMLElement,

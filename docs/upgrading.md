@@ -51,6 +51,10 @@ There is **no error** for these.
 - `Progress` without `value` shows that something goes on. `max` is 1 when it is left out, also in `ProgressCircle` and `Meter`
 - `SegmentedControl` has `disabled`
 - `SearchField` calls the `onKeyDown` of the app, which it left out before
+- `MenuItem` has `href` for a link, `tone="danger"` and `disabled`. See [Menus](./components/overlays.md#a-list-of-actions)
+- The content of a `Popover` can be a function that gets what closes it
+- `CommandPalette` has `onSearch`, to find things on a server
+- A toast can have an `id`, a `title` and `busy`: the next one with the same `id` takes its place. `Notice` has `busy` too
 
 ## New in 0.1.4
 

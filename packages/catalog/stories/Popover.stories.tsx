@@ -1,6 +1,6 @@
 /** @jsxImportSource #jsx */
 import { SettingsIcon } from '@najimu/icons';
-import { FormField, Popover, TextField, type PopoverProps } from '@najimu/ui/preact';
+import { Button, FormField, Popover, TextField, type PopoverProps } from '@najimu/ui/preact';
 import type { Meta, StoryObj } from '@soroe/soroe';
 import { expect, waitFor } from '@soroe/soroe/test';
 
@@ -52,5 +52,17 @@ export const Open: StoryObj<PopoverProps> = {
   play: inEnglish(async ({ canvas, userEvent }) => {
     await userEvent.click(canvas.getByRole('button', { name: 'Size' }));
     await expect(await canvas.findByRole('textbox', { name: 'Width' })).toBeVisible();
+  }),
+};
+/** With a function as its content, something in it can close it. */
+export const ClosedFromInside: StoryObj<PopoverProps> = {
+  args: { children: (close: () => void) => <Button onClick={close}>Done</Button> },
+  play: inEnglish(async ({ canvas, userEvent }) => {
+    const button = canvas.getByRole('button', { name: 'Size…' });
+    await userEvent.click(button);
+    const done = await canvas.findByRole('button', { name: 'Done' });
+    await userEvent.click(done);
+    await expect(done).not.toBeVisible();
+    await waitFor(() => expect(button).toHaveFocus());
   }),
 };

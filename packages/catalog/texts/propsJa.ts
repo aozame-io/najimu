@@ -1,6 +1,24 @@
 // oxlint-disable max-lines -- 訳の表。分けても読みやすくならない
 /** Najimu の props の説明の日本語訳。キーは部品のソース（packages/）のコメントで、1 行に直したもの。無いものは英語のまま出る */
 export const PROPS_JA: Readonly<Record<string, string>> = {
+  'What it tells of is still going on: a ring turns in place of the icon. Say what in the text.':
+    '知らせていることがまだ進んでいるとき。アイコンの代わりに輪が回ります。何が進んでいるかは文に書きます。',
+  'A name of your own for it. A toast with the same `id` that is still there gets the new words and options in its place: first `Sending…` with `busy`, then `Sent`.':
+    '自分で付ける名前。同じ `id` のトーストがまだ出ていれば、その場で新しい文とオプションに替わります。例: `busy` を付けた `Sending…` のあとに `Sent`',
+  'What it tells of is still going on: a ring turns, and it stays until the next one with its `id`.':
+    '知らせていることがまだ進んでいるとき。輪が回り、同じ `id` の次のトーストが来るまで消えません。',
+  'Where it leads: it is a link then, which can also be opened in a new tab. Without `checked`.':
+    '移動先。リンクになり、新しいタブでも開けます。`checked` とは一緒に使えません。',
+  '`danger`: it takes something away. Put it last, after a `MenuSeparator`.':
+    '`danger` は、何かを消す操作です。`MenuSeparator` の後の最後に置きます。',
+  'It cannot be chosen now, and the keys pass it by. Say why in another place.':
+    '今は選べません。キーでも飛ばします。理由は別の場所に書いてください。',
+  'What is in it. A function gets what closes it: `(close) => <Button onClick={close}>Done</Button>`.':
+    '中身。関数を書くと、閉じるための関数を受け取れます。例: `(close) => <Button onClick={close}>Done</Button>`',
+  'What there is to run. With `onSearch`, what was found for the words so far.':
+    '動かせるもの。`onSearch` を使うときは、今までに打った言葉で見つかったもの。',
+  'Finds the commands elsewhere, such as on a server. Called for each change of the words, and with none when it closes.':
+    'サーバーなど、ほかの場所で操作を探します。言葉が変わるたびに呼ばれ、閉じたときは空の文字で呼ばれます。',
   'The key of its day or time in each row of `data`: `2026-12-22`, or `2026-12-22T09:30` as a clock on the wall shows it. One with a time zone, such as a `Z` at its end, throws an error.':
     '`data` の各行で、日付や時刻が入っているキー。値は `2026-12-22` か、壁の時計のとおりの `2026-12-22T09:30` です。末尾の `Z` のようにタイムゾーンが付いているとエラーになります。',
   'What it says, written at the axis: `Merged`.': '軸のところに書く言葉。例: `Merged`',

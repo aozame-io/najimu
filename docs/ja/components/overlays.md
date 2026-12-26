@@ -23,9 +23,10 @@ export default function OrderMenu() {
   return (
     <Menu label="Actions">
       <MenuItem title="Copy the link" icon={<LinkIcon />} onClick={() => {}} />
+      <MenuItem title="Open the customer" href="#customer" />
       <MenuItem title="Starred" checked={starred} onClick={() => setStarred(!starred)} />
       <MenuSeparator />
-      <MenuItem title="Delete…" icon={<TrashIcon />} onClick={() => {}} />
+      <MenuItem title="Delete…" tone="danger" icon={<TrashIcon />} onClick={() => {}} />
     </Menu>
   );
 }
@@ -35,6 +36,9 @@ export default function OrderMenu() {
 ラベルに書いてください（例: `label={'Actions for ' + name}`）。
 
 `checked` のある項目はオンとオフを切り替え、メニューは開いたままです。値を選ぶなら [`Select`](./choosing.md) を使ってください。
+
+`href` のある項目はリンクです。ページへ移動し、新しいタブでも開けます。何かを消す操作には `tone="danger"` を付けます。`disabled` の項目は一覧に残り、
+キーでは飛ばされます。
 
 <!-- props: Menu MenuItem -->
 
@@ -266,6 +270,40 @@ export default function ViewSettings() {
 }
 ```
 
+中で保存したあとなど、中から閉じたいときは、中身を関数で書きます。関数は、面を閉じる関数を受け取ります。閉じると、フォーカスはボタンに戻ります。
+
+```tsx file=src/NoteButton.tsx live=240
+import { Button, FormField, Popover, Stack, TextField } from '@najimu/ui/react';
+import { useState } from 'react';
+
+export default function NoteButton() {
+  const [note, setNote] = useState('');
+  return (
+    <Stack>
+      <Popover label="Add a note" title="Note">
+        {(close) => (
+          <form
+            onSubmit={(event) => {
+              event.preventDefault();
+              setNote(String(new FormData(event.currentTarget).get('note')));
+              close();
+            }}
+          >
+            <Stack>
+              <FormField label="Note">
+                {(control) => <TextField {...control} name="note" defaultValue={note} />}
+              </FormField>
+              <Button type="submit">Save</Button>
+            </Stack>
+          </form>
+        )}
+      </Popover>
+      <span>Note: {note === '' ? 'none' : note}</span>
+    </Stack>
+  );
+}
+```
+
 <!-- props: Popover -->
 
 ## 短い補足 {#a-few-words-more}
@@ -366,6 +404,9 @@ export default function Commands() {
 
 `keys` はショートカットを見せるだけなので、キーはアプリで受け取ってください。ここにある操作は、ほかの方法でもできるようにしてください。
 
+顧客など、サーバーにあるものも探すなら `onSearch` を渡します。言葉が変わるたびに呼ばれます。このとき `commands` は渡したとおりに出るので、アプリの操作の
+絞り込みも自分で行います。探している間は、[`ComboBox`](./choosing.md#find-by-typing) と同じように `loading` で伝えます。
+
 <!-- props: CommandPalette Command -->
 
-<!-- translated from: 18f4dce778c3 -->
+<!-- translated from: 73b7c6c7d7ab -->
