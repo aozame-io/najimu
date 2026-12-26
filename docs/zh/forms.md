@@ -7,7 +7,7 @@ import { FormField, TextField } from '@najimu/ui/react';
 
 export default function Email() {
   return (
-    <FormField label="Email" required="Required" hint="We only write about your order.">
+    <FormField label="Email" required hint="We only write about your order.">
       {(control) => <TextField {...control} type="email" name="email" autoComplete="email" />}
     </FormField>
   );
@@ -15,7 +15,7 @@ export default function Email() {
 ```
 
 - `label` 必须始终存在。占位文字不能代替它，因为用户一输入它就消失了
-- `required` 是显示出来的文字，用应用的语言书写。它也会把控件标记为必填
+- `required` 把控件标记为必填，并在标签后面用页面的语言说明。传入文字，如 `required="Needed"`，则使用你自己的说法
 - `hint` 在出错之前说明该怎么填写
 - `error` 说明哪里不对、该怎么办。显示期间，控件会被标记为无效
 
@@ -109,17 +109,25 @@ export default function SignUp() {
 
 ## 值 {#values}
 
-控件分为两类：
+表单可以发送的控件，用法都与 HTML 的输入框相同：
 
-- **与 HTML 相同**：`TextField`、`TextArea`、`Select`、`Switch`、`NumberField`、`SearchField`、`PasswordField`、`CodeField`、`TimeSelect` 和 `FileField` 接受对应元素的属性。可以不管它们，用 `FormData` 读取，也可以用 `value` 和事件自己保存值
-- **传入值**：其他组件，如 `Choice`、`Slider`、`ComboBox` 和 `DatePicker`，接受 `value`（或 `checked`），并用新的值而不是事件来调用 `onChange`
-- **传入已选项**：`SegmentedControl` 和 `ListBox` 接受 `selected`，并用新的已选项调用 `onSelect`，与 `Tabs`、`Tree` 和 `DataTable` 相同
+- **交给控件**：传入 `name` 和初始值 `defaultValue`，用 `FormData` 读取。重置表单会恢复初始值
+- **自己保存值**：传入 `value`，并在 `onChange` 中更新它。不更新时，控件一直显示你的 `value`
+
+`onChange` 得到的内容：
+
+- **事件**（与 HTML 相同）：本身就是浏览器输入框的 `TextField`、`TextArea`、`Select`、`NumberField`、`SearchField`、`PasswordField`、`CodeField` 和 `FileField`。它们接受对应元素的属性
+- **新的值**：其他所有控件，如 `Switch`、`Choice`、`Slider`、`ComboBox`、`SegmentedControl`、`ListBox`、`DatePicker`、`TimeSelect`
+
+`Tabs`、`Tree`、`DataTable` 这类不是输入框、而是显示数据一部分的组件，接受 `selected` 并调用 `onSelect`。
 
 监听文本框时，React 中可以用 `onChange` 或 `onInput`，Preact 和 hono/jsx 中请用 `onInput`。
 
 要用 `FormData` 读取控件，请给它加上 `name`。列表类组件会发送所选项的 `id`，`MultiSelect` 为每一项发送一个条目，`DateRangePicker` 接受两个 `names`，例如 `['from', 'to']`。
 
-不传 `checked` 的 `Choice` 会像 HTML 中一样自己保存状态。初始值用 `defaultChecked` 设置。
+没有 `name` 就什么都不发送。带有 `required` 的列表在没有选择时，会像空的文本框一样阻止表单发送。
+
+`Choice` 和 `Switch` 用 `checked` 和 `defaultChecked` 代替 `value` 和 `defaultValue`。
 
 ## 一个问题，多个控件 {#several-controls-one-question}
 
@@ -163,4 +171,4 @@ export default function Delivery() {
 
 只要能提供值、错误和通知变化的方法，任何库都可以使用。把错误传给 `FormField`，把值和处理函数传给控件。组件不会保存表单库必须知道的状态。
 
-<!-- translated from: 6953bb0e2e70 -->
+<!-- translated from: f6c01b55525c -->

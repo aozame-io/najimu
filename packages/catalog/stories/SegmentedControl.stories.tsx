@@ -28,15 +28,15 @@ const meta: Meta<SegmentedControlProps> = {
       { id: 'm', title: 'Medium' },
       { id: 'l', title: 'Large' },
     ],
-    selected: 'm',
+    value: 'm',
   },
   argTypes: { items: { control: false } },
 };
 export default meta;
 
-function Sizes({ selected: first, ...props }: SegmentedControlProps) {
+function Sizes({ value: first, ...props }: SegmentedControlProps) {
   const [selected, setSelected] = useState(first);
-  return <SegmentedControl {...props} selected={selected} onSelect={setSelected} />;
+  return <SegmentedControl {...props} value={selected} onChange={setSelected} />;
 }
 function Bold() {
   const [on, setOn] = useState(false);

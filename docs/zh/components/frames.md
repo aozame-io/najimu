@@ -81,7 +81,8 @@ export default function Video() {
 sandbox 不做的两件事：
 
 - **与你的应用同源**的页面如果可以以自己的身份运行脚本（同时有 `allow-scripts` 和 `allow-same-origin`），就能接触你的页面，并去掉
-  自己的 sandbox。所以对你自己的页面，除非你把它列出来，`Frame` 不加 `allow-same-origin`。绝不要把不是你写的 HTML 放进同时允许这两项的内嵌框架。
+  自己的 sandbox，这样就什么都保护不了。所以对于允许脚本的自己的页面和 `html`，即使你把两项都列出来，`Frame` 也不加 `allow-same-origin`。
+  对于你信任的自己的页面，请写 `sandbox={false}`。
   服务器不知道你的应用的地址：在服务器上，带主机名的地址（`https://…`）即使是你自己的，也被当作其他来源。
   你自己的页面的地址请不带主机名来写（`/help`）
 - 只有 `allow-scripts` 而没有 `allow-same-origin` 时，页面的来源没有名字。很多页面这样就无法工作：浏览器会拒绝它们的 Cookie 和存储，
@@ -271,4 +272,4 @@ connectParent({ origin: 'https://app.example', takes: ['css', 'theme'] });
 - 字符串里的 TypeScript 不会在浏览器里被转成 JavaScript。请把函数写在应用里
 - 不能把组件画进里面的页面
 
-<!-- translated from: 504dbe01a1a4 -->
+<!-- translated from: b0777ba59cfc -->

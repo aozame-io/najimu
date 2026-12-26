@@ -8,7 +8,7 @@ setupDom();
 const { jsx, render } = await import('../../../../tests/preact');
 const ui = await import('../../jsx/index');
 const { SettingsIcon } = await import('../../../icons/src/icons');
-const { placeFor } = await import('../../jsx/lib/popup');
+const { placeFor } = await import('../../jsx/overlays/popup');
 
 // happy-dom has no popovers: this is what the components use of them
 const open = new Set<Element>();
@@ -172,7 +172,7 @@ test('a drawer and a question are dialogs, and each button says what it does', (
     }),
   ]);
   const buttons = [...document.querySelectorAll('button')];
-  expect(buttons.map((el) => el.getAttribute('commandfor'))).toEqual(['d', 'c', 'c']);
+  expect(buttons.map((el) => el.getAttribute('commandfor'))).toEqual(['d', 'c', null]);
   expect(document.querySelector('#c')?.getAttribute('role')).toBe('alertdialog');
   buttons.at(-1)?.click();
   expect(done).toBe(1);

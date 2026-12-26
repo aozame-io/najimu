@@ -383,8 +383,8 @@ export function MemberList({ members, failed, reload }: Props) {
     <ListBox
       label="Members"
       items={members ?? []}
-      selected={selected}
-      onSelect={setSelected}
+      value={selected}
+      onChange={setSelected}
       loading={members === undefined && !failed}
       error={failed ? 'The members could not be loaded.' : undefined}
       onRetry={reload}
@@ -500,4 +500,4 @@ await Bun.write('public/offline.html', `<!doctype html>${page.toString()}`);
 加上 `fill` 后，页面和窗口一样高，并且会绘制背景。`theme="system"` 不需要 JavaScript 就能跟随设备的浅色或深色设置。这个文件包含所有组件的样式，
 大约 100 KB。出现 500 时让服务器发送它，并让 Service Worker 保存它，以便设备离线时使用。
 
-<!-- translated from: 0fdd8703ad6e -->
+<!-- translated from: 17082c5c8f63 -->

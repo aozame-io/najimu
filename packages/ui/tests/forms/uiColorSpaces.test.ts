@@ -4,9 +4,9 @@ import { afterEach, describe, expect, mock, test } from 'bun:test';
 import { setupDom } from '../../../../tests/dom';
 
 setupDom();
-const { holdFace, stepFor } = await import('../../jsx/lib/colorDrag');
-const { faceOf, isOnRing } = await import('../../jsx/lib/colorShapes');
-const { inkOn, parseColor, formatColor } = await import('../../jsx/lib/colorSpaces');
+const { holdFace, stepFor } = await import('../../jsx/color/colorDrag');
+const { faceOf, isOnRing } = await import('../../jsx/color/colorShapes');
+const { inkOn, parseColor, formatColor } = await import('../../jsx/color/colorSpaces');
 
 describe('the written forms of a color', () => {
   test('are read whichever way they are written', () => {

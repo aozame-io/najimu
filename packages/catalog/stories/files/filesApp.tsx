@@ -164,7 +164,7 @@ function Browser({ page, onPage, storage, ...first }: BrowserProps) {
         <Stack row align="between">
           <Heading level={1}>{title}</Heading>
           <Stack row>
-            <SegmentedControl label="View" items={VIEWS} selected={view} onSelect={setView} />
+            <SegmentedControl label="View" items={VIEWS} value={view} onChange={setView} />
             {isFolder ? (
               <>
                 <Button

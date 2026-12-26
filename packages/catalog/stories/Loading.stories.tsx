@@ -122,16 +122,16 @@ function InParts() {
   return (
     <Stack gap="l">
       <Stack row gap="l">
-        <SegmentedControl label="State" items={STATES} selected={state} onSelect={setState} />
-        <SegmentedControl label="Content" items={AMOUNTS} selected={amount} onSelect={setAmount} />
+        <SegmentedControl label="State" items={STATES} value={state} onChange={setState} />
+        <SegmentedControl label="Content" items={AMOUNTS} value={amount} onChange={setAmount} />
       </Stack>
       <Grid>
         <ListBox
           {...load}
           label="Members"
           items={hasItems ? PEOPLE : []}
-          selected={selected}
-          onSelect={setSelected}
+          value={selected}
+          onChange={setSelected}
           empty="No members yet"
         />
         <DataGrid
@@ -189,8 +189,8 @@ function Profile() {
       <SegmentedControl
         label="State"
         items={STATES.filter((s) => s.id === 'loading' || s.id === 'ready')}
-        selected={state}
-        onSelect={setState}
+        value={state}
+        onChange={setState}
       />
       <Card title="Profile">
         {state === 'loading' ? (

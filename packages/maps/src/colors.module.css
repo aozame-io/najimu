@@ -1,18 +1,1 @@
-/*
- * The chart colors, in a fixed order: neighbors stay apart for people who see colors differently, and
- * each is clear enough on the surface of its theme (3:1). The first is the accent of Najimu.
- * They are tokens of this package: the design system has no charts, so it has no colors for them.
- */
-/* stylelint-disable najimu/token-values -- チャートの 8 色と同じ値（packages/charts/src/colors.module.css。試験が同じであることを見る） */
-:root,
-[data-najimu-theme] {
-  --najimu-chart-1: light-dark(#5b5bd6, #8f8ff0);
-  --najimu-chart-2: light-dark(#d9541e, #e76624);
-  --najimu-chart-3: light-dark(#00907a, #00a888);
-  --najimu-chart-4: light-dark(#a87400, #d28e05);
-  --najimu-chart-5: light-dark(#d6478a, #e24d8b);
-  --najimu-chart-6: light-dark(#008a17, #0aac23);
-  --najimu-chart-7: light-dark(#257de0, #338ced);
-  --najimu-chart-8: light-dark(#e03a3c, #eb6263);
-}
-/* stylelint-enable najimu/token-values */
+@import url("@najimu/theme/chartColors.css");

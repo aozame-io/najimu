@@ -2,8 +2,8 @@
 import { describe, expect, mock, spyOn, test } from 'bun:test';
 
 import { flush, setupDom } from '../../../../tests/dom';
-import { END_SLACK, followEnd, isAtEnd } from '../../jsx/lib/chatFollow';
-import { sendKeyOf, sends, typesOnScreen, type SendKey } from '../../jsx/lib/chatKeys';
+import { END_SLACK, followEnd, isAtEnd } from '../../jsx/chat/chatFollow';
+import { sendKeyOf, sends, typesOnScreen, type SendKey } from '../../jsx/chat/chatKeys';
 
 setupDom();
 const nothing = (): ReturnType<typeof mock<() => void>> => mock(() => undefined);

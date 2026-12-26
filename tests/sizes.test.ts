@@ -43,9 +43,9 @@ describe('gzipped, in bytes', () => {
    * now, raise it. When it only changed inside, look at what else came along.
    */
   const LIMITS = [
-    { what: 'Button', from: 'ui', limit: 750 },
+    { what: 'Button', from: 'ui', limit: 1000 },
     { what: 'Loading', from: 'ui', limit: 2550 },
-    { what: 'Notice', from: 'ui', limit: 3450 },
+    { what: 'Notice', from: 'ui', limit: 3900 },
     { what: 'ComboBox', from: 'ui', limit: 8100 },
     { what: 'DataTable', from: 'ui', limit: 14_200 },
     { what: 'a usual app', from: 'ui', names: [...FORM, ...PAGE, ...OVER], limit: 26_700 },

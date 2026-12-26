@@ -1,6 +1,6 @@
 /** @jsxRuntime automatic */
 /** @jsxImportSource #jsx */
-import { wordsOf } from '#core/internal';
+import { safeHref, wordsOf } from '#core/internal';
 import { CloseIcon, PaperclipIcon } from '#icons';
 import type { ReactNode } from '#jsx';
 import { Button, IconButton, VisuallyHidden, ProgressCircle, Spinner } from '#ui';
@@ -43,7 +43,7 @@ export function ChatAttachment(props: ChatAttachmentProps) {
     href === undefined ? (
       <span className={s['file-name']}>{name}</span>
     ) : (
-      <a className={s['file-name']} href={href}>
+      <a className={s['file-name']} {...safeHref(href)}>
         {name}
       </a>
     );

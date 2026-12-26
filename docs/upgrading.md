@@ -1,0 +1,63 @@
+# Upgrading
+
+What an app has to change when it takes a new version, and what it gets. A version that is not listed needs no change.
+
+## After 0.1.4
+
+This version makes the props safer and gives every control of a form the names that HTML has. TypeScript shows most of the places to
+change. Those that it cannot show are marked with **no error**.
+
+### Props to rewrite
+
+| Before                                                                                                   | After                                                                   | Why                                                                                  |
+| -------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------- | ------------------------------------------------------------------------------------ |
+| `<SegmentedControl selected={x} onSelect={f}>`                                                           | `<SegmentedControl value={x} onChange={f}>`                             | What a form sends has the names of HTML                                              |
+| `<ListBox selected={x} onSelect={f}>`                                                                    | `<ListBox value={x} onChange={f}>`                                      | The same                                                                             |
+| `<Switch onChange={(e) => f(e.currentTarget.checked)}>`                                                  | `<Switch onChange={f}>`                                                 | It gets `true` or `false`, as from `Choice`                                          |
+| `<TimeSelect onChange={(e) => f(e.currentTarget.value)}>`                                                | `<TimeSelect onChange={f}>`                                             | It gets the time, or `undefined`, as from `TimeField`                                |
+| `<TimeSelect ref={r}>`                                                                                   | Give it an `id`                                                         | It is no plain list of the browser any more: it keeps its value and resets by itself |
+| `<TextField type="checkbox">`, `radio`, `range`, `color`, `submit`, `button`, `reset`, `image`, `hidden` | `Choice`, `Slider`, `ColorPicker`, `Button`; for `hidden`, an `<input>` | They had the look of a text field, and no use                                        |
+
+### Props that can no longer be written
+
+They have no effect either when they come past the types, as `{...settings}` out of data can.
+
+| Before                                                                                                     | After                                                                                    | Why                                                                          |
+| ---------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------- |
+| `dangerouslySetInnerHTML`, `innerHTML`, `outerHTML`, `srcDoc`                                              | Write `children`. For text from a user `Markdown`, for a page of HTML `<Frame html={…}>` | A script in the text would run as your app                                   |
+| `href="javascript:…"`, also in `action` and `formAction`                                                   | `onClick` of a `Button`                                                                  | The same. A link with such an address has none now                           |
+| `onclick="…"`, a handler as a string                                                                       | `onClick={f}`                                                                            | The same                                                                     |
+| `<Frame sandbox={['allow-scripts', 'allow-same-origin']}>` for `html` or a page of your own (**no error**) | `sandbox={false}` for a page that you trust, or leave `allow-same-origin` out            | With both, the page can take the sandbox off. `allow-same-origin` is dropped |
+
+### What behaves in another way
+
+There is **no error** for these.
+
+- `ConfirmDialog` closes at the press when nothing is under way, also when `busy={false}` is written. Set `busy` to `true` in `onConfirm`, before
+  you wait for anything. Before, writing `busy` at all kept it open
+- `RichSelect` and `TreeSelect` with `required` and nothing chosen stop the form, as all others do
+- A `SegmentedControl` without `name` is not sent. Before, it was sent under a name nobody had given
+- The reset of a form brings back what a control began with, where the app does not hold the value
+- `MiniWindow` follows its place with the CSS of the browser only, which Chrome 125, Firefox 147 and Safari 26 have
+
+### What is new
+
+- `value`, `defaultValue` and `onChange` can all be left out of `RichSelect`, `TreeSelect`, `ComboBox`, `MultiSelect`, `ListBox`, `Slider`, `RangeSlider`,
+  `DateField`, `TimeField`, `DatePicker`, `DateRangePicker`, `MonthSelect`, `TimeSelect`, `SegmentedControl`, `ColorPicker`, `ColorGroup` and `ColorPopover`: with a `name` they work
+  in a form without any state. See [Forms](./forms.md#values)
+- `Dialog`, `ConfirmDialog`, `Drawer` and `CommandPalette` take `open` and `onClose`, and need no `id` then. `ConfirmDialog` has `onCancel`
+- `ToolButton` has `opens` and `closes`, as `Button`
+- `FormField` takes `required` without a word: it is said in the language of the page
+- `Progress` without `value` shows that something goes on. `max` is 1 when it is left out, also in `ProgressCircle` and `Meter`
+- `SegmentedControl` has `disabled`
+- `SearchField` calls the `onKeyDown` of the app, which it left out before
+
+## New in 0.1.4
+
+Nothing to rewrite. One thing looks different: a chart or a map with one color takes the `accent` of your theme. `color: 1` on the series brings the old one back.
+
+What is new:
+
+- `UiProvider tokens` takes `headingSize`, `fontWeight`, `fontWeightBold`, `space`, `shadow`, `shadowSmall` and `chartColors`. See [Theming](./theming.md)
+- `BarChart` colors single bars with `rowColor`, `BarList` takes `null` and a `note`, and `ScatterChart` has `onOpen` for a press. See [Charts](./charts.md)
+- `EventTimeline` puts `periods` that do not overlap into one column

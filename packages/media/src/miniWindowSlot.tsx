@@ -15,7 +15,7 @@ export type MiniWindowSlotProps = {
   /** The `name` of the content whose place this is. */
   name: string;
   /** The shape of the place, as `16 / 9`. */
-  ratio?: string | undefined;
+  ratio?: number | string | undefined;
   /** What is here while that content is not shown: a button that starts it. */
   children?: ReactNode;
   className?: string | undefined;
@@ -63,7 +63,7 @@ export function MiniWindowSlot({
         if (e.relatedTarget !== null) wasInRef.current = false;
       }}
       className={cx(s['slot'], here && s['is-anchor'], className)}
-      style={{ aspectRatio: ratio }}
+      style={{ aspectRatio: String(ratio) }}
     >
       {here ? (
         <button

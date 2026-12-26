@@ -1,0 +1,65 @@
+# 版を上げる
+
+新しい版にするとき、アプリで直すところと、増えたものをまとめています。ここに無い版では、直すところはありません。
+
+## 0.1.4 の次 {#after-014}
+
+この版では、props をより安全にし、フォームの部品の props を HTML と同じ名前にそろえました。直すところのほとんどは TypeScript が教えてくれます。
+教えられないものには **エラーなし** と書いています。
+
+### 書き直す props {#props-to-rewrite}
+
+| 前                                                                                                       | 後                                                                 | 理由                                                                                 |
+| -------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------ | ------------------------------------------------------------------------------------ |
+| `<SegmentedControl selected={x} onSelect={f}>`                                                           | `<SegmentedControl value={x} onChange={f}>`                        | フォームで送るものは HTML と同じ名前にする                                           |
+| `<ListBox selected={x} onSelect={f}>`                                                                    | `<ListBox value={x} onChange={f}>`                                 | 同上                                                                                 |
+| `<Switch onChange={(e) => f(e.currentTarget.checked)}>`                                                  | `<Switch onChange={f}>`                                            | `Choice` と同じく `true` か `false` が来る                                           |
+| `<TimeSelect onChange={(e) => f(e.currentTarget.value)}>`                                                | `<TimeSelect onChange={f}>`                                        | `TimeField` と同じく時刻か `undefined` が来る                                        |
+| `<TimeSelect ref={r}>`                                                                                   | `id` を付ける                                                      | 値を自分で持ち、リセットにも応える部品になり、ブラウザーの一覧そのものではなくなった |
+| `<TextField type="checkbox">`、`radio`、`range`、`color`、`submit`、`button`、`reset`、`image`、`hidden` | `Choice`、`Slider`、`ColorPicker`、`Button`。`hidden` は `<input>` | 文字の欄の見た目になるだけで、使い道が無かった                                       |
+
+### 書けなくなった props {#props-that-can-no-longer-be-written}
+
+データを `{...settings}` と広げたときのように、型を通らずに渡っても効きません。
+
+| 前                                                                                                     | 後                                                                                    | 理由                                                                                |
+| ------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------- |
+| `dangerouslySetInnerHTML`、`innerHTML`、`outerHTML`、`srcDoc`                                          | `children` を書く。使う人の文章には `Markdown`、HTML のページには `<Frame html={…}>`  | 文字の中のスクリプトが、アプリとして動いてしまう                                    |
+| `href="javascript:…"`。`action` と `formAction` も同じ                                                 | `Button` の `onClick`                                                                 | 同上。リンクからはアドレスが消える                                                  |
+| `onclick="…"` のような文字のハンドラー                                                                 | `onClick={f}`                                                                         | 同上                                                                                |
+| `html` か自分のページへの `<Frame sandbox={['allow-scripts', 'allow-same-origin']}>`（**エラーなし**） | 信頼できるページなら `sandbox={false}`。そうでなければ `allow-same-origin` を書かない | 両方あると、中のページが sandbox を外せる。`allow-same-origin` を付けないようにした |
+
+### 動きが変わったもの {#what-behaves-in-another-way}
+
+どれも **エラーなし** です。
+
+- `ConfirmDialog` は、何も進んでいなければ、`busy={false}` と書いてあってもボタンを押したときに閉じます。`onConfirm` の中で、何かを待ち始める前に `busy` を
+  `true` にしてください。前は、`busy` を書くだけで開いたままになりました
+- `required` を付けた `RichSelect` と `TreeSelect` は、何も選ばれていないと、ほかの欄と同じようにフォームの送信を止めます
+- `name` の無い `SegmentedControl` は送られません。前は、誰も付けていない名前で送られていました
+- アプリが値を持たない部品は、フォームをリセットすると、はじめの値に戻ります
+- `MiniWindow` は、ブラウザーの CSS だけで置き場所に付いていきます。Chrome 125、Firefox 147、Safari 26 から使えます
+
+### 増えたもの {#what-is-new}
+
+- `RichSelect`、`TreeSelect`、`ComboBox`、`MultiSelect`、`ListBox`、`Slider`、`RangeSlider`、`DateField`、`TimeField`、`DatePicker`、`DateRangePicker`、`MonthSelect`、`TimeSelect`、
+  `SegmentedControl`、`ColorPicker`、`ColorGroup`、`ColorPopover` では、`value`、`defaultValue`、`onChange` のどれも省けます。`name` を付ければ、状態を持たずに
+  フォームで使えます。[フォーム](./forms.md#values)を見てください
+- `Dialog`、`ConfirmDialog`、`Drawer`、`CommandPalette` は `open` と `onClose` を受け取ります。このとき `id` は要りません。`ConfirmDialog` には `onCancel` もあります
+- `ToolButton` にも、`Button` と同じ `opens` と `closes` が付きました
+- `FormField` の `required` は、言葉を書かなくても、ページの言語で「必須」と出ます
+- `value` の無い `Progress` は、進んでいることだけを見せます。`max` は省くと 1 です。`ProgressCircle` と `Meter` も同じです
+- `SegmentedControl` に `disabled` が付きました
+- `SearchField` は、アプリの `onKeyDown` も呼びます。前は呼んでいませんでした
+
+## 0.1.4 {#new-in-014}
+
+書き直すところはありません。見た目が 1 つ変わります。1 色のグラフと地図は、テーマの `accent` の色になります。系列に `color: 1` と書くと、前の色に戻ります。
+
+次のものが増えました。
+
+- `UiProvider` の `tokens` に `headingSize`、`fontWeight`、`fontWeightBold`、`space`、`shadow`、`shadowSmall`、`chartColors` が増えました。[テーマ](./theming.md)を見てください
+- `BarChart` は `rowColor` で 1 本ごとに色を変えられます。`BarList` は `null` と `note` を受け取り、`ScatterChart` には押したときの `onOpen` が付きました。[チャート](./charts.md)を見てください
+- `EventTimeline` は、重ならない `periods` を同じ列にまとめます
+
+<!-- translated from: 54c77153c340 -->

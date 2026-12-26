@@ -7,7 +7,7 @@ import type { CurrentLocation, CurrentLocationState } from '../../jsx/index';
 
 setupDom();
 const ui = await import('../../jsx/index');
-const { locateDevice, locationErrorOf } = await import('../../jsx/lib/location');
+const { locateDevice, locationErrorOf } = await import('../../jsx/device/location');
 
 type Ask = Geolocation['getCurrentPosition'];
 const geolocation = (getCurrentPosition: Ask | undefined, isSecure = true): void => {

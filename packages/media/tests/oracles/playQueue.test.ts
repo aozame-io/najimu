@@ -1,5 +1,5 @@
 /**
- * The order that the tracks of a player play in (packages/ui/jsx/lib/playQueue.ts).
+ * The order that the tracks of a player play in (packages/media/src/playQueue.ts).
  *
  *   tracks a b c d, shuffle on while b plays   → b first, then a c d in some order, each once
  *   shuffle off again                          → a b c d, and b goes on playing
@@ -68,7 +68,7 @@ const track = (id: string, disabled = false) => ({ id, disabled });
 oracle<Asked>({
   law: 'for every list of tracks, shuffle and repeat, the order holds each track that can be played once, shuffle keeps the track that plays, and next with repeat comes around',
   authority:
-    'docs/ui/components/music.md ("Shuffle and repeat") and the comments on the functions of packages/ui/jsx/lib/playQueue.ts',
+    'docs/ui/components/music.md ("Shuffle and repeat") and the comments on the functions of packages/media/src/playQueue.ts',
   inputs: asked,
   edges: [
     { tracks: [], at: 0, shuffle: true, repeat: 'all', numbers: [0], queued: 0 },

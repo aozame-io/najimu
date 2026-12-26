@@ -9,7 +9,7 @@ import { expect, test } from 'bun:test';
 import { array, constantFrom, integer, tuple } from 'fast-check';
 
 import { oracle } from '../../../../tests/oracle';
-import { matching, startingWith } from '../../jsx/listNav';
+import { matching, startingWith } from '../../jsx/select/listNav';
 
 /** Ways to write one letter. */
 const SAME = [
@@ -27,7 +27,7 @@ const letter = integer({ min: 0, max: SAME.length - 1 });
 
 oracle<[number, number, number][]>({
   law: 'for every word, each way to write its letters finds it',
-  authority: 'packages/ui/jsx/listNav.ts: a word is found however it is typed',
+  authority: 'packages/ui/jsx/select/listNav.ts: a word is found however it is typed',
   inputs: array(tuple(letter, integer({ min: 0, max: 5 }), integer({ min: 0, max: 5 })), {
     minLength: 1,
     maxLength: 8,
@@ -52,7 +52,7 @@ oracle<[number, number, number][]>({
 
 oracle<string>({
   law: 'for every letter with a mark that makes it another one, the plain letter does not find it',
-  authority: 'packages/ui/jsx/listNav.ts: が is not か, and vowel signs are letters',
+  authority: 'packages/ui/jsx/select/listNav.ts: が is not か, and vowel signs are letters',
   inputs: constantFrom('がか', 'ぱは', 'ばは', 'ヴウ', 'กิก', 'किक'),
   edges: ['がか'],
   check: async (pair) => {

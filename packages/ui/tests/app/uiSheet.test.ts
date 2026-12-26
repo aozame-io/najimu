@@ -8,7 +8,7 @@ import type { DragEnd, DragMove } from '../../jsx/lib/drag';
 setupDom();
 const ui = await import('../../jsx/index');
 const { followPointer } = await import('../../jsx/lib/drag');
-const { aboveKeyboard, closesAt, keyboardHeight } = await import('../../jsx/lib/sheet');
+const { aboveKeyboard, closesAt, keyboardHeight } = await import('../../jsx/overlays/sheet');
 
 afterEach(clear);
 

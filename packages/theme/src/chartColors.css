@@ -1,0 +1,17 @@
+/*
+ * The colors of charts and maps, in a fixed order: neighbors stay apart for people who see colors
+ * differently, and each is clear enough on the surface of its theme (3:1). The first is the accent of
+ * Najimu. An app without a chart has no use for them, so they are not in tokens.css: @najimu/charts and
+ * @najimu/maps each bring them.
+ */
+:root,
+[data-najimu-theme] {
+  --najimu-chart-1: light-dark(#5b5bd6, #8f8ff0);
+  --najimu-chart-2: light-dark(#d9541e, #e76624);
+  --najimu-chart-3: light-dark(#00907a, #00a888);
+  --najimu-chart-4: light-dark(#a87400, #d28e05);
+  --najimu-chart-5: light-dark(#d6478a, #e24d8b);
+  --najimu-chart-6: light-dark(#008a17, #0aac23);
+  --najimu-chart-7: light-dark(#257de0, #338ced);
+  --najimu-chart-8: light-dark(#e03a3c, #eb6263);
+}

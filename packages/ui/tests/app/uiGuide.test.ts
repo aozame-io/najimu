@@ -9,9 +9,9 @@ import { scrolledTo, setupGuides, shown } from './guideStage';
 setupDom();
 setupGuides();
 const ui = await import('../../jsx/index');
-const { placeGuide } = await import('../../jsx/lib/guidePlace');
-const { holdGuide } = await import('../../jsx/lib/guideHold');
-const { unfilled } = await import('../../jsx/lib/guideTarget');
+const { placeGuide } = await import('../../jsx/guide/guidePlace');
+const { holdGuide } = await import('../../jsx/guide/guideHold');
+const { unfilled } = await import('../../jsx/guide/guideTarget');
 
 let page: HTMLElement;
 beforeEach(() => {

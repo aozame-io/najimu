@@ -42,8 +42,8 @@ function Saved({ onChange, ...args }: SwitchProps) {
     <Switch
       {...args}
       busy={isBusy}
-      onChange={(e) => {
-        onChange?.(e);
+      onChange={(checked) => {
+        onChange?.(checked);
         setIsBusy(true);
         setTimeout(() => setIsBusy(false), 600);
       }}

@@ -119,8 +119,8 @@ function Own() {
       <SegmentedControl
         label={t.icons}
         items={ICON_STYLES.map((id) => ({ id, title: t.iconStyles[id] }))}
-        selected={iconStyle}
-        onSelect={(icons) => change({ icons })}
+        value={iconStyle}
+        onChange={(icons) => change({ icons })}
       />
       <Button
         disabled={Object.keys(settings.changes).length === 0}

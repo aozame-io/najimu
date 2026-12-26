@@ -9,7 +9,7 @@ import type { ListProps } from '../../jsx/index';
 setupDom();
 const { jsx, render } = await import('../../../../tests/preact');
 const ui = await import('../../jsx/index');
-const { en, ja, zhHans } = await import('../../jsx/lib/words');
+const { en, ja, zhHans } = await import('../../jsx/words/words');
 
 type Item = { id: string };
 type Seen = (entries: { isIntersecting: boolean }[]) => void;

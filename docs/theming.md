@@ -22,7 +22,7 @@ const saved = THEMES.find(({ id }) => id === localStorage.getItem('theme'))?.id 
 
 function ThemeSwitch() {
   const { theme, setTheme } = useUi();
-  return <SegmentedControl label="Theme" items={THEMES} selected={theme} onSelect={setTheme} />;
+  return <SegmentedControl label="Theme" items={THEMES} value={theme} onChange={setTheme} />;
 }
 
 export function ThemedApp() {

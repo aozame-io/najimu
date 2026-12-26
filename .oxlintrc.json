@@ -11,6 +11,40 @@
   ],
   "overrides": [
     {
+      // 使わない方がいい書き方は、サイト・見本・サンプルでも止める。同じ決まりが下の部品のほうにもある
+      // （あとに書いた no-restricted-syntax が前のものを置き換えるため）
+      "files": ["**/*.tsx"],
+      "rules": {
+        "react/iframe-missing-sandbox": "error",
+        "no-restricted-syntax": [
+          "error",
+          {
+            // 共通の決まりと同じ。ここに no-restricted-syntax を書くと共通のほうが置き換わるので、もう一度書く
+            "selector": ":is(ForStatement, ForOfStatement, ForInStatement, WhileStatement, DoWhileStatement)",
+            "message": "ループの文は使わず、map・filter・find などで書く。要るときは直前の行に `// oxlint-disable-next-line no-restricted-syntax -- 理由` と書く"
+          },
+          {
+            // `dangerouslySetInnerHTML={…}` は react/no-danger が止める。ここは、ほかの名前と、`{...{ srcDoc }}` の形
+            "selector": ":matches(JSXAttribute[name.name=/^(innerHTML|outerHTML|srcDoc|srcdoc)$/], JSXSpreadAttribute Property[key.name=/^(dangerouslySetInnerHTML|innerHTML|outerHTML|srcDoc|srcdoc)$/])",
+            "message": "HTML を文字で渡さない。中に書かれたスクリプトが動く。要素として書く。よそのページは Frame で見せる。"
+          },
+          {
+            "selector": "JSXAttribute[name.name=/^on[A-Za-z]+$/]:matches([value.type='Literal'], [value.expression.type='Literal'], [value.expression.type='TemplateLiteral'])",
+            "message": "on… には関数を渡す。文字で書いたスクリプトは CSP で止まり、差し込みの入口にもなる。"
+          },
+          {
+            // いまの HTML に無いもの。見た目は CSS で決める
+            "selector": "JSXOpeningElement[name.name=/^[a-z]/] > JSXAttribute[name.name=/^(align|valign|vAlign|bgcolor|bgColor|border|cellpadding|cellPadding|cellspacing|cellSpacing|frameborder|frameBorder|hspace|vspace|marginheight|marginHeight|marginwidth|marginWidth|noshade|noShade|nowrap|noWrap|scrolling|clear|link|vlink|alink)$/]",
+            "message": "いまの HTML に無い属性。見た目は CSS で決める。"
+          },
+          {
+            "selector": "JSXOpeningElement[name.name=/^(acronym|applet|basefont|big|center|dir|font|frame|frameset|marquee|noframes|strike|tt)$/]",
+            "message": "いまの HTML に無い要素。見た目は CSS で決める。"
+          }
+        ]
+      }
+    },
+    {
       // Preact の `onChange` は DOM の change（欄を離れたとき）。打つたびに動かすなら `onInput` と書く。
       // チェックボックスなどは change でよい。`type={…}` は何の欄か分からないので見ない
       "files": ["packages/*/{src,jsx}/**/*.tsx"],
@@ -21,6 +55,51 @@
             // 共通の決まりと同じ。ここに no-restricted-syntax を書くと共通のほうが置き換わるので、もう一度書く
             "selector": ":is(ForStatement, ForOfStatement, ForInStatement, WhileStatement, DoWhileStatement)",
             "message": "ループの文は使わず、map・filter・find などで書く。要るときは直前の行に `// oxlint-disable-next-line no-restricted-syntax -- 理由` と書く"
+          },
+          {
+            // `dangerouslySetInnerHTML={…}` は react/no-danger が止める。ここは、ほかの名前と、`{...{ srcDoc }}` の形
+            "selector": ":matches(JSXAttribute[name.name=/^(innerHTML|outerHTML|srcDoc|srcdoc)$/], JSXSpreadAttribute Property[key.name=/^(dangerouslySetInnerHTML|innerHTML|outerHTML|srcDoc|srcdoc)$/])",
+            "message": "HTML を文字で渡さない。中に書かれたスクリプトが動く。要素として書く。よそのページは Frame で見せる。"
+          },
+          {
+            "selector": "JSXAttribute[name.name=/^on[A-Za-z]+$/]:matches([value.type='Literal'], [value.expression.type='Literal'], [value.expression.type='TemplateLiteral'])",
+            "message": "on… には関数を渡す。文字で書いたスクリプトは CSP で止まり、差し込みの入口にもなる。"
+          },
+          {
+            // いまの HTML に無いもの。見た目は CSS で決める
+            "selector": "JSXOpeningElement[name.name=/^[a-z]/] > JSXAttribute[name.name=/^(align|valign|vAlign|bgcolor|bgColor|border|cellpadding|cellPadding|cellspacing|cellSpacing|frameborder|frameBorder|hspace|vspace|marginheight|marginHeight|marginwidth|marginWidth|noshade|noShade|nowrap|noWrap|scrolling|clear|link|vlink|alink)$/]",
+            "message": "いまの HTML に無い属性。見た目は CSS で決める。"
+          },
+          {
+            "selector": "JSXOpeningElement[name.name=/^(acronym|applet|basefont|big|center|dir|font|frame|frameset|marquee|noframes|strike|tt)$/]",
+            "message": "いまの HTML に無い要素。見た目は CSS で決める。"
+          },
+          {
+            // 部品の props に、危ない口を作らない
+            "selector": "TSPropertySignature[key.name=/^(dangerouslySetInnerHTML|innerHTML|outerHTML|srcDoc|srcdoc|rawHtml|unsafeHtml)$/]",
+            "message": "HTML を文字で受け取る props は作らない。children や ReactNode で受け取る。"
+          },
+          {
+            "selector": ":not(TSIndexedAccessType) > TSTypeReference[typeName.name='ComponentProps'] > TSTypeParameterInstantiation > TSLiteralType",
+            "message": "要素の props は `SafeProps<'button'>` で受け取る（core/internal）。HTML を文字で渡す口が型から消える。"
+          },
+          {
+            // アプリの props をそのまま要素に広げない。型を通らないデータから、スクリプトが入る
+            "selector": "JSXOpeningElement[name.name=/^[a-z]/] > JSXSpreadAttribute[argument.type='Identifier'][argument.name=/^(props|rest|others|given|own|all)$/]",
+            "message": "`{...safeProps(props)}` と書く。`{...settings}` のように使われたとき、HTML の文字やスクリプトが要素に届くのを止める。"
+          },
+          {
+            "selector": "JSXOpeningElement[name.name=/^(a|area)$/] > JSXAttribute[name.name='href'][value.type='JSXExpressionContainer']:not([value.expression.type='Literal']):not([value.expression.type='TemplateLiteral'])",
+            "message": "`{...safeHref(href)}` と書く（core/internal）。`javascript:` で始まる住所を止める。"
+          },
+          {
+            // `name` で送れる欄は、HTML の欄と同じ value / defaultValue / onChange にそろえる
+            "selector": ":matches(TSPropertySignature[key.name='name'][optional=true][typeAnnotation.typeAnnotation.type='TSStringKeyword'] ~ TSPropertySignature[key.name=/^(onSelect|onSelected|onValueChange|defaultSelected)$/], TSPropertySignature[key.name=/^(onSelect|onSelected|onValueChange|defaultSelected)$/] ~ TSPropertySignature[key.name='name'][optional=true][typeAnnotation.typeAnnotation.type='TSStringKeyword'])",
+            "message": "フォームで送れる欄は value / defaultValue / onChange にそろえる。selected / onSelect は、送らない一覧や移動の部品だけ。"
+          },
+          {
+            "selector": "TSPropertySignature[key.name='onChange'] TSFunctionType > :matches(FormalParameter, Identifier) TSTypeReference[typeName.name=/Event$/]",
+            "message": "部品の onChange には、イベントでなく新しい値を渡す。"
           },
           {
             "selector": "JSXOpeningElement[name.name=/^(input|textarea|TextField)$/]:not(:has(> JSXAttribute[name.name='type'][value.value=/^(checkbox|radio|file)$/])):not(:has(> JSXAttribute[name.name='type'][value.type='JSXExpressionContainer'])) > JSXAttribute[name.name='onChange']",
@@ -36,7 +115,7 @@
     },
     {
       // 説明のコメントを付けて出し直す。`export … from` にすると、ただの通り道に見える
-      "files": ["packages/ui/jsx/lib/*Styles.ts"],
+      "files": ["packages/ui/jsx/*/*Styles.ts"],
       "rules": { "unicorn/prefer-export-from": "off" }
     }
   ]

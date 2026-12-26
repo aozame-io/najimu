@@ -395,8 +395,8 @@ export function MemberList({ members, failed, reload }: Props) {
     <ListBox
       label="Members"
       items={members ?? []}
-      selected={selected}
-      onSelect={setSelected}
+      value={selected}
+      onChange={setSelected}
       loading={members === undefined && !failed}
       error={failed ? 'The members could not be loaded.' : undefined}
       onRetry={reload}
@@ -521,4 +521,4 @@ await Bun.write('public/offline.html', `<!doctype html>${page.toString()}`);
 従います。ファイルは全部の部品のスタイルを含むので、100 KB ほどになります。500 のときはサーバーがこのファイルを送り、オフラインのときのためには
 サービスワーカーに持たせておきます。
 
-<!-- translated from: 0fdd8703ad6e -->
+<!-- translated from: 17082c5c8f63 -->

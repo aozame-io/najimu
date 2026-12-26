@@ -1,5 +1,5 @@
 /**
- * Dice of Najimu (packages/ui/jsx/lib/dice*.ts): what is written is what is rolled, and what is
+ * Dice of Najimu (packages/ui/jsx/dice/dice*.ts): what is written is what is rolled, and what is
  * rolled is what lies on the tray.
  *
  *   parseDice('2D6+ 3')               → two dice of 6 sides, and 3
@@ -13,9 +13,9 @@ import { expect } from 'bun:test';
 import { array, constantFrom, double, integer, record, type Arbitrary } from 'fast-check';
 
 import { oracle } from '../../../../tests/oracle';
-import { DIE_SIDES, parseDice, rollDice, writeDice, type DieSides } from '../../jsx/lib/dice';
-import { diceSolid, turn, type SolidSides, type Vec } from '../../jsx/lib/diceSolids';
-import { dieAt, trayFor } from '../../jsx/lib/diceThrow';
+import { DIE_SIDES, parseDice, rollDice, writeDice, type DieSides } from '../../jsx/dice/dice';
+import { diceSolid, turn, type SolidSides, type Vec } from '../../jsx/dice/diceSolids';
+import { dieAt, trayFor } from '../../jsx/dice/diceThrow';
 
 type Written = { terms: { count: number; sides: DieSides }[]; modifier: number; space: string };
 

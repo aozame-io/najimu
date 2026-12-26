@@ -55,7 +55,7 @@ export function createPage(useState: UseState) {
           invalid={name.length > 2}
           onInput={(e: unknown) => setName(field(e).value)}
         />
-        <Switch id="on" checked={on} onChange={(e: unknown) => setOn(field(e).checked)}>
+        <Switch id="on" checked={on} onChange={setOn}>
           On
         </Switch>
         <Button id="count" className="mine" onClick={() => setClicks(clicks + 1)}>

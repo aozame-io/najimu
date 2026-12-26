@@ -8,7 +8,7 @@ import { FormField, TextField } from '@najimu/ui/react';
 
 export default function Email() {
   return (
-    <FormField label="Email" required="Required" hint="We only write about your order.">
+    <FormField label="Email" required hint="We only write about your order.">
       {(control) => <TextField {...control} type="email" name="email" autoComplete="email" />}
     </FormField>
   );
@@ -16,7 +16,8 @@ export default function Email() {
 ```
 
 - `label` は必ず付けます。プレースホルダーは打ち始めると消えるので、ラベルの代わりになりません
-- `required` には、画面に出す言葉をアプリの言語で書きます。入力欄にも必須の印が付きます
+- `required` を付けると、入力欄が必須になり、ラベルの後ろにページの言語で「必須」と出ます。`required="Needed"` のように文字を渡すと、
+  その言葉になります
 - `hint` には、間違える前に読んでほしい書き方を書きます
 - `error` には、何が違うのかと、どうすればよいのかを書きます。エラーが出ている間は、入力欄にも誤りの印が付きます
 
@@ -110,21 +111,27 @@ export default function SignUp() {
 
 ## 値の受け取り方 {#values}
 
-部品は 2 種類に分かれます。
+フォームで送れる部品は、どれも HTML の入力欄と同じように使えます。
 
-- **HTML と同じもの**: `TextField`、`TextArea`、`Select`、`Switch`、`NumberField`、`SearchField`、`PasswordField`、`CodeField`、`TimeSelect`、`FileField` は、元の要素の属性を
-  受け取ります。そのまま置いて `FormData` で読むか、`value` とイベントで自分で値を持ちます
-- **値を渡すもの**: `Choice`、`Slider`、`ComboBox`、`DatePicker` など、ほかの部品は `value`（か `checked`）を受け取ります。`onChange` には、イベントではなく
-  新しい値が来ます
-- **選ばれているものを渡すもの**: `SegmentedControl` と `ListBox` は `selected` を受け取り、`onSelect` に新しいものが来ます。`Tabs`、`Tree`、`DataTable` と
-  同じです
+- **部品に任せる**: `name` と、はじめの値の `defaultValue` を渡して、`FormData` で読みます。フォームをリセットすると、はじめの値に戻ります
+- **自分で値を持つ**: `value` を渡し、`onChange` で書き換えます。書き換えない間は、渡した `value` が出たままです
+
+`onChange` に来るものは次のとおりです。
+
+- **イベント**（HTML と同じ）: ブラウザーの入力欄そのものの `TextField`、`TextArea`、`Select`、`NumberField`、`SearchField`、`PasswordField`、`CodeField`、
+  `FileField`。元の要素の属性を受け取ります
+- **新しい値**: ほかの全部。`Switch`、`Choice`、`Slider`、`ComboBox`、`SegmentedControl`、`ListBox`、`DatePicker`、`TimeSelect` など
+
+`Tabs`、`Tree`、`DataTable` のように、入力欄ではなくデータの一部を見せる部品は、`selected` を受け取って `onSelect` を呼びます。
 
 文字の欄の入力は React なら `onChange` でも `onInput` でも受け取れます。Preact と hono/jsx では `onInput` を使ってください。
 
 `FormData` で読むには、部品に `name` を付けます。一覧から選ぶ部品は選んだものの `id` を送ります。`MultiSelect` は選んだ数だけ送り、
 `DateRangePicker` は `['from', 'to']` のように 2 つの `names` を受け取ります。
 
-`checked` を渡さない `Choice` は、HTML と同じように自分で状態を持ちます。はじめの値は `defaultChecked` で渡します。
+`name` が無ければ何も送りません。`required` を付けた一覧で何も選ばれていないと、空の文字の欄と同じようにフォームの送信が止まります。
+
+`Choice` と `Switch` では、`value` と `defaultValue` の代わりに `checked` と `defaultChecked` を使います。
 
 ## 1 つの質問に、いくつもの欄 {#several-controls-one-question}
 
@@ -170,4 +177,4 @@ export default function Delivery() {
 値、エラー、変更の通知を扱えるライブラリなら、どれとも組み合わせられます。エラーを `FormField` に、値とハンドラーを入力欄に
 渡してください。部品は、ライブラリが知らないと困るような状態を持ちません。
 
-<!-- translated from: 6953bb0e2e70 -->
+<!-- translated from: f6c01b55525c -->

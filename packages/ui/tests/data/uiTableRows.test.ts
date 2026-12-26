@@ -10,8 +10,8 @@ import type { Column } from '../../jsx/index';
 setupDom();
 const { jsx, render } = await import('../../../../tests/preact');
 const ui = await import('../../jsx/index');
-const { isFiltering, passes, valuesOf } = await import('../../jsx/lib/tableRows');
-const { en, ja, zhHans } = await import('../../jsx/lib/words');
+const { isFiltering, passes, valuesOf } = await import('../../jsx/table/tableRows');
+const { en, ja, zhHans } = await import('../../jsx/words/words');
 
 afterEach(() => render(null, document.body));
 const draw = async (view: ComponentChildren): Promise<void> => {

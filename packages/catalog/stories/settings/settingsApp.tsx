@@ -206,7 +206,7 @@ export function Settings({
   const [textSize, setTextSize] = useState(14);
   const [isUnsaved, setIsUnsaved] = useState(false);
   const unsavedRef = useRef(false);
-  const wantedRef = useRef('/settings');
+  const [wanted, setWanted] = useState<string | undefined>(undefined);
   const shell = useMemo(
     (): Shell => ({
       fails: props.fails === true,
@@ -235,8 +235,7 @@ export function Settings({
       setHref(to);
       return;
     }
-    wantedRef.current = to;
-    dialog('leave-unsaved')?.showModal();
+    setWanted(to);
   };
   // A wide window has no list of its own: `/settings` is its first page
   const page = pageOf(href) ?? (isNarrow ? undefined : 'profile');
@@ -275,13 +274,16 @@ export function Settings({
             )}
           </AppLayout>
           <ConfirmDialog
-            id="leave-unsaved"
+            open={wanted !== undefined}
+            onClose={() => setWanted(undefined)}
             title="Leave without saving?"
             description="What you changed on this page is lost."
             confirmLabel="Leave"
             cancelLabel="Stay on the page"
             tone="danger"
-            onConfirm={() => setHref(wantedRef.current)}
+            onConfirm={() => {
+              if (wanted !== undefined) setHref(wanted);
+            }}
           />
         </Toasts>
       </ShellContext.Provider>

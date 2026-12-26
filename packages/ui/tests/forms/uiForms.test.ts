@@ -136,8 +136,8 @@ test('segments are radio buttons of one name, and a toggle says its state', () =
         { id: 's', title: 'S' },
         { id: 'm', title: 'M' },
       ],
-      selected: 's',
-      onSelect: (id) => void chosen.push(id),
+      value: 's',
+      onChange: (id) => void chosen.push(id),
     }),
     jsx(ui.ToggleButton, {
       pressed: true,

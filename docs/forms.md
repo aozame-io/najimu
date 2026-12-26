@@ -8,7 +8,7 @@ import { FormField, TextField } from '@najimu/ui/react';
 
 export default function Email() {
   return (
-    <FormField label="Email" required="Required" hint="We only write about your order.">
+    <FormField label="Email" required hint="We only write about your order.">
       {(control) => <TextField {...control} type="email" name="email" autoComplete="email" />}
     </FormField>
   );
@@ -16,7 +16,8 @@ export default function Email() {
 ```
 
 - `label` is always there. A placeholder does not replace it: it goes away when the user types
-- `required` is the word that is shown, in your language. It also marks the control as required
+- `required` marks the control as required, and says so after the label in the language of the page. A text, `required="Needed"`, says it in
+  your own words
 - `hint` says what to write, before anything goes wrong
 - `error` says what is wrong and what to do. While it is there, the control is marked as invalid
 
@@ -111,22 +112,28 @@ export default function SignUp() {
 
 ## Values
 
-Two kinds of controls:
+Every control that a form can send works as a field of HTML does:
 
-- **Like in HTML**: `TextField`, `TextArea`, `Select`, `Switch`, `NumberField`, `SearchField`, `PasswordField`, `CodeField`,
-  `TimeSelect` and `FileField` take the attributes of the element they are. Leave them alone and read a `FormData`, or
-  hold the value yourself with `value` and an event
-- **With a value**: all others, such as `Choice`, `Slider`, `ComboBox` and `DatePicker`, take a `value` (or `checked`) and
-  call `onChange` with the new value, not with an event
-- **With what is selected**: `SegmentedControl` and `ListBox` take `selected` and call `onSelect` with the new one,
-  as `Tabs`, `Tree` and `DataTable` do
+- **Leave it alone**: give it a `name`, and `defaultValue` for what it begins with, and read a `FormData`. The reset of a form brings the
+  beginning back
+- **Hold the value yourself**: give it `value`, and set it in `onChange`. While you do not, the control keeps showing your `value`
+
+What `onChange` gets:
+
+- **The event**, as in HTML, from what is a field of the browser: `TextField`, `TextArea`, `Select`, `NumberField`, `SearchField`,
+  `PasswordField`, `CodeField` and `FileField`. They take the attributes of the element they are
+- **The new value** from all others: `Switch`, `Choice`, `Slider`, `ComboBox`, `SegmentedControl`, `ListBox`, `DatePicker`, `TimeSelect`
+
+What is no field but shows a part of your data, such as `Tabs`, `Tree` and `DataTable`, takes `selected` and calls `onSelect`.
 
 In React, listen to a text field with `onChange` or `onInput`. In Preact and hono/jsx use `onInput`.
 
 To read a control from a `FormData`, give it a `name`. Lists send the `id` of what is chosen, `MultiSelect` one entry for each, and
 `DateRangePicker` takes two `names`, such as `['from', 'to']`.
 
-A `Choice` without `checked` keeps its state itself, as in HTML. Start it with `defaultChecked`.
+Without a `name` nothing is sent. With `required`, a list with nothing chosen stops the form as an empty text field does.
+
+`Choice` and `Switch` have `checked` and `defaultChecked` in place of `value` and `defaultValue`.
 
 ## Several controls, one question
 

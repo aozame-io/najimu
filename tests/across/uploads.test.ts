@@ -2,7 +2,7 @@
 import { afterEach, describe, expect, mock, test } from 'bun:test';
 
 import type { Upload } from '../../packages/files/src/index';
-import type { LoadProps } from '../../packages/ui/jsx/lib/loadState';
+import type { LoadProps } from '../../packages/ui/jsx/feedback/loadState';
 import { flush, setupDom } from '../dom';
 import { jsx } from '../preact';
 import { all, clear, draw, named, one } from '../stage';

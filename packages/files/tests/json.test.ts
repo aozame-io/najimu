@@ -11,7 +11,7 @@ const ui = await import('../src/index');
 const { readJson } = await import('../src/json');
 const { aroundOf, itemWith, jsonHits, jsonItems, openedTo, rowText } =
   await import('../src/jsonItems');
-const { typeValue } = await import('../../ui/jsx/lib/input');
+const { typeValue } = await import('../../ui/jsx/forms/input');
 
 afterEach(clear);
 

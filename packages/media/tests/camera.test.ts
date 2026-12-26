@@ -8,7 +8,7 @@ import { fakePictures, type FakePictures } from './fakePictures';
 
 setupDom();
 const ui = await import('../src/index');
-const { cameraErrorOf, openCamera, setCameraLight } = await import('../../ui/jsx/lib/camera');
+const { cameraErrorOf, openCamera, setCameraLight } = await import('../../ui/jsx/device/camera');
 const { ja, zhHans } = await import('../../ui/jsx/index');
 
 let fake: FakeCamera;

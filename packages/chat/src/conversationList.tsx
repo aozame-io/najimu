@@ -1,6 +1,6 @@
 /** @jsxRuntime automatic */
 /** @jsxImportSource #jsx */
-import { wordsOf } from '#core/internal';
+import { safeHref, wordsOf } from '#core/internal';
 import { AtSignIcon, BellOffIcon, PinIcon, type Icon as Drawing } from '#icons';
 import type { ReactNode } from '#jsx';
 import { Avatar, VisuallyHidden, type LoadProps } from '#ui';
@@ -143,7 +143,7 @@ function Rows(props: RowsProps & { 'aria-busy': 'true' | undefined }) {
                 <Row item={item} />
               </button>
             ) : (
-              <a href={item.href} {...row}>
+              <a {...safeHref(item.href)} {...row}>
                 <Row item={item} />
               </a>
             )}

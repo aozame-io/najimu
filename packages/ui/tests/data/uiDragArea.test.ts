@@ -9,8 +9,8 @@ import { all, clear, draw, named, one } from '../../../../tests/stage';
 
 setupDom();
 const ui = await import('../../jsx/index');
-const { zhHans } = await import('../../jsx/lib/wordsZhHans');
-const { ja } = await import('../../jsx/lib/wordsJa');
+const { zhHans } = await import('../../jsx/words/wordsZhHans');
+const { ja } = await import('../../jsx/words/wordsJa');
 const { DragArea, DragHandle, dragItem, dragList, dropPlace, moveBetween, UiProvider } = ui;
 
 let undo = (): void => undefined;

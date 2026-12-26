@@ -1,0 +1,121 @@
+/* The rest is that of the emoji picker (../emoji/emojiPicker.module.css): the two look and work the same */
+.picker {
+  height: calc(13 * var(--emoji-cell));
+}
+
+.looks {
+  display: flex;
+  flex-direction: column;
+  gap: var(--najimu-space-m);
+  padding: var(--najimu-space-m);
+  border-block-end: 1px solid var(--najimu-border);
+}
+
+/* The styles share the width of the picker */
+.styles {
+  display: flex;
+}
+
+.styles > * {
+  flex: 1;
+  min-width: 0;
+}
+
+.styles > * > span {
+  box-sizing: border-box;
+  justify-content: center;
+  width: 100%;
+  padding-inline: 0;
+}
+
+.style {
+  display: grid;
+  place-items: center;
+  width: 100%;
+  font-size: var(--najimu-text-xl);
+}
+
+.colors {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--najimu-space-m);
+}
+
+/* In one line with the button for any other color, also where the line breaks */
+.swatches {
+  display: contents;
+}
+
+.swatch {
+  position: relative;
+  display: block;
+  cursor: pointer;
+}
+
+.swatch input {
+  position: absolute;
+  margin: 0;
+  opacity: 0;
+}
+
+/* The color is a disc in the middle of what a finger can press */
+.chip {
+  box-sizing: border-box;
+  display: grid;
+  place-items: center;
+  width: var(--najimu-control-s);
+  height: var(--najimu-control-s);
+  forced-color-adjust: none;
+  background-clip: content-box;
+  border: 2px solid transparent;
+  border-radius: var(--najimu-radius-full);
+}
+
+.other {
+  display: block;
+  padding: 0;
+  color: var(--najimu-text);
+  cursor: pointer;
+  background: none;
+  border: 0;
+  border-radius: var(--najimu-radius-full);
+}
+
+.swatch:hover .chip,
+.other:hover .chip {
+  border-color: var(--najimu-input-border);
+}
+
+.other.is-on .chip,
+.swatch input:checked + .chip {
+  padding: var(--najimu-space-2xs);
+  border-color: var(--najimu-text);
+}
+
+.other:focus-visible,
+.swatch input:focus-visible + .chip {
+  outline: 2px solid var(--najimu-accent-text);
+  outline-offset: 1px;
+}
+
+/* The icons to choose, not their headings, have the color */
+.body button {
+  color: var(--picked-color);
+}
+
+.body button[aria-pressed="true"] {
+  background: var(--najimu-accent-soft);
+  box-shadow: inset 0 0 0 2px var(--najimu-accent-text);
+}
+
+.none {
+  padding: var(--najimu-space-xl);
+  font-size: var(--najimu-text-m);
+  color: var(--najimu-text-muted);
+  text-align: center;
+}
+
+/* Not `height`: which of the two stylesheets comes last is up to the app */
+.pop {
+  --emoji-pop-height: calc(13 * var(--emoji-pop-cell));
+}

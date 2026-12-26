@@ -31,6 +31,7 @@ function link(token: Tokens.Link, options: Options, key: number): ReactNode {
   // A link to something that could run is only its words
   if (href === undefined) return children;
   return (
+    // oxlint-disable-next-line no-restricted-syntax -- safeUrl has read it, which is stricter
     <a key={key} className={s['link']} href={href} title={titleOf(token.title)} {...tab(options)}>
       {children}
     </a>
@@ -44,6 +45,7 @@ function picture(token: Tokens.Image, options: Options, key: number): ReactNode 
     const href = safeUrl(address, 'link');
     if (href === undefined || alt === '') return alt;
     return (
+      // oxlint-disable-next-line no-restricted-syntax -- safeUrl has read it, which is stricter
       <a key={key} className={s['link']} href={href} title={titleOf(token.title)} {...tab(options)}>
         {alt}
       </a>

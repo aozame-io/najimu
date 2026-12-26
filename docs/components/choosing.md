@@ -26,7 +26,7 @@ export default function Settings() {
   const [mail, setMail] = useState(true);
   return (
     <Stack>
-      <Switch checked={mail} onChange={(event) => setMail(event.target.checked)}>
+      <Switch checked={mail} onChange={setMail}>
         Email me about new orders
       </Switch>
       <Switch disabled={!mail}>Also at the weekend</Switch>
@@ -130,7 +130,7 @@ const PERIODS = [
 
 export default function Period() {
   const [period, setPeriod] = useState<(typeof PERIODS)[number]['id']>('week');
-  return <SegmentedControl label="Period" items={PERIODS} selected={period} onSelect={setPeriod} />;
+  return <SegmentedControl label="Period" items={PERIODS} value={period} onChange={setPeriod} />;
 }
 ```
 
@@ -243,7 +243,7 @@ const VIEWS: ListItem[] = [
 
 export default function Views() {
   const [selected, setSelected] = useState(['list']);
-  return <ListBox label="View" items={VIEWS} selected={selected} onSelect={setSelected} />;
+  return <ListBox label="View" items={VIEWS} value={selected} onChange={setSelected} />;
 }
 ```
 

@@ -32,7 +32,7 @@ export type FrameProps = Pick<LookProps, 'className'> & {
   /** The height in pixels, or any CSS length. With `fit`: the height until the page inside has said its own. */
   height?: number | string;
   /** Width by height, instead of a height: `16 / 9`. */
-  ratio?: number;
+  ratio?: number | string;
   /**
    * As tall as the page inside, also when that changes. Works by itself for `html` and for a page of
    * the same origin; a page of another origin has to call `connectParent` (`@najimu/devtools/frame`).
@@ -51,8 +51,8 @@ export type FrameProps = Pick<LookProps, 'className'> & {
    * What the page inside may do. Without it, a page of another origin runs its scripts and forms as
    * itself, and cannot take the page around it elsewhere, open windows or start downloads; a page of
    * the app's own origin runs them, but not as itself; `html` may do nothing. `false` takes the sandbox
-   * away. A page of the app's own origin can take off a sandbox that has both `allow-scripts` and
-   * `allow-same-origin`: say `false` for one that the app trusts.
+   * away: for a page of the app's own that it trusts. With `allow-scripts`, such a page and `html` do not
+   * get `allow-same-origin`, since they could take the sandbox off themselves.
    */
   sandbox?: readonly FrameSandbox[] | false;
   /** The device features the page inside may use, as the `allow` attribute: `fullscreen; clipboard-write`. */
@@ -259,6 +259,7 @@ export function Frame({
           key={round}
           ref={frameRef}
           title={title}
+          // oxlint-disable-next-line no-restricted-syntax -- in the sandbox, without the origin of the app
           {...(written === undefined ? { src } : { srcDoc: written })}
           sandbox={sandboxOf(sandbox, html !== undefined, fit, isOwnPage(src))}
           allow={allow}

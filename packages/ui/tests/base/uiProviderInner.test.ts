@@ -10,7 +10,7 @@ import type { ComponentChildren } from '../../../../tests/preact';
 setupDom();
 const { jsx, render } = await import('../../../../tests/preact');
 const ui = await import('../../jsx/index');
-const { ja } = await import('../../jsx/lib/words');
+const { ja } = await import('../../jsx/words/words');
 
 afterEach(() => {
   render(null, document.body);

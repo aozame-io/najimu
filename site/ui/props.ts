@@ -63,6 +63,9 @@ function typeText({ places, optional }: Member, isExported: (name: string) => bo
   return optional ? text.replace(/ \| undefined$/u, '') : text;
 }
 
+/** 要素の props を受け取る型。`SafeProps` は、渡させないものを除いた `ComponentProps` */
+const ELEMENT_PROPS = new Set(['ComponentProps', 'SafeProps']);
+
 /** 型の書き方をたどって、最初の `ComponentProps<'button'>` の要素を探す */
 function elementOf(place: Place, seen = new Set<Node>()): string | undefined {
   const { node } = place;
@@ -70,7 +73,7 @@ function elementOf(place: Place, seen = new Set<Node>()): string | undefined {
   seen.add(node);
   if (node.type === 'TSTypeReference') {
     const [argument] = node.typeArguments?.params ?? [];
-    if (nameOf(node.typeName) === 'ComponentProps' && argument !== undefined) {
+    if (ELEMENT_PROPS.has(nameOf(node.typeName) ?? '') && argument !== undefined) {
       return textOf({ ...place, node: argument }).replaceAll(/['"]/gu, '');
     }
     const alias = writtenOf(place);
