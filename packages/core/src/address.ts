@@ -15,8 +15,18 @@ type Kind = keyof typeof ALLOWED;
  * What a browser drops before it reads an address, in its order: first spaces and controls at the
  * ends, then tabs and line ends anywhere.
  */
-const ENDS = /^[\0-\u0020]+|[\0-\u0020]+$/gu;
 const BREAKS = /[\t\n\r]/gu;
+
+/** Counted from both ends: a pattern for the end would start again at each space of a long row of them. */
+function withoutEnds(address: string): string {
+  let start = 0;
+  let end = address.length;
+  // oxlint-disable-next-line no-restricted-syntax -- one place moves on
+  while (start < end && address.charAt(start) <= ' ') start += 1;
+  // oxlint-disable-next-line no-restricted-syntax -- one place moves on
+  while (end > start && address.charAt(end - 1) <= ' ') end -= 1;
+  return address.slice(start, end);
+}
 
 /**
  * The address as the browser will read it, when it is one of the web (`https:`, `http:`), one that this
@@ -24,7 +34,7 @@ const BREAKS = /[\t\n\r]/gu;
  * is `undefined`, also in capitals or with tabs inside.
  */
 export function textAddress(address: string, kind: Kind): string | undefined {
-  const read = address.replaceAll(ENDS, '').replaceAll(BREAKS, '');
+  const read = withoutEnds(address).replaceAll(BREAKS, '');
   const scheme = /^(?<name>[A-Za-z][\d+.A-Za-z-]*):/u.exec(read)?.groups?.['name'];
   if (scheme === undefined) return read;
   return ALLOWED[kind].has(scheme.toLowerCase()) ? read : undefined;
