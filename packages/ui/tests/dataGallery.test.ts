@@ -190,11 +190,8 @@ describe.each(FRAMEWORKS)('%s', (framework) => {
       ['true', ['The new one']],
       ['false', []],
     ];
-    // Preact is not drawn on the server here
-    if (framework !== 'preact') {
-      await pages.load(framework, false);
-      expect(await rows()).toEqual(first);
-    }
+    await pages.load(framework, false);
+    expect(await rows()).toEqual(first);
     await pages.load(framework);
     await data();
     expect(await rows()).toEqual(first);
