@@ -1,6 +1,88 @@
 // oxlint-disable max-lines -- 訳の表。分けても読みやすくならない
 /** Najimu の props の説明の日本語訳。キーは部品のソース（packages/）のコメントで、1 行に直したもの。無いものは英語のまま出る */
 export const PROPS_JA: Readonly<Record<string, string>> = {
+  'The key of its day or time in each row of `data`: `2026-12-22`, or `2026-12-22T09:30` as a clock on the wall shows it. One with a time zone, such as a `Z` at its end, throws an error.':
+    '`data` の各行で、日付や時刻が入っているキー。値は `2026-12-22` か、壁の時計のとおりの `2026-12-22T09:30` です。末尾の `Z` のようにタイムゾーンが付いているとエラーになります。',
+  'What it says, written at the axis: `Merged`.': '軸のところに書く言葉。例: `Merged`',
+  'What is under `key` are days or times.': '`key` の値が日付や時刻であることを表します。',
+  'The day or time where the axis starts. Left out, at a round one before the first.':
+    '軸が始まる日付や時刻。省くと、最初の値より前のきりのよいところから始まります。',
+  'The day or time where the axis ends. Left out, at a round one after the last.':
+    '軸が終わる日付や時刻。省くと、最後の値より後のきりのよいところで終わります。',
+  'How they are written beside a point and in the table: options of `Intl.DateTimeFormat`. The axis writes its own as short as it can.':
+    '点の横と表での書き方。`Intl.DateTimeFormat` のオプションです。軸の文字は、軸が自分でできるだけ短く書きます。',
+  'What the `opens` of a `Button` names. An app that keeps `open` needs none.':
+    '`Button` の `opens` に書く名前。`open` を自分で持つなら要りません。',
+  'Whether it is open, where the app keeps that: for a shortcut, such as Ctrl K. As in `Dialog`.':
+    '開いているか。アプリが持つときに書きます。Ctrl K などのショートカット用で、`Dialog` と同じです。',
+  'It was closed: by Escape, or by running a command.':
+    'Escape で、またはコマンドを動かして閉じたときに呼ばれます。',
+  'What the `opens` and `closes` of a `Button` name. An app that keeps `open` needs none.':
+    '`Button` の `opens` と `closes` に書く名前。`open` を自分で持つなら要りません。',
+  'Whether it is open, where the app keeps that: to open it from a shortcut or after an answer. The browser closes it too, on Escape: say `onClose={() => setOpen(false)}`. Left out, it is opened by the `opens` of a `Button`.':
+    '開いているか。ショートカットや返事のあとに開くなど、アプリが持つときに書きます。Escape ではブラウザーが閉じるので、`onClose={() => setOpen(false)}` も書きます。省くと、`Button` の `opens` で開きます。',
+  'Whether it is open, where the app keeps that: before leaving a page, or from the item of a menu. As in `Dialog`, with `onClose={() => setOpen(false)}`.':
+    '開いているか。ページを離れる前やメニューの項目から開くなど、アプリが持つときに書きます。`Dialog` と同じく、`onClose={() => setOpen(false)}` も書きます。',
+  'It was closed, whatever the answer was. Not called when the app closes it with `open`.':
+    '答えが何でも、閉じたときに呼ばれます。アプリが `open` で閉じたときは呼ばれません。',
+  'The user said no: with the button, with Escape, or with the back of a phone.':
+    '使う人がやめたときに呼ばれます。ボタンでも、Escape でも、スマートフォンの「戻る」でも同じです。',
+  'What was confirmed is under way: the dialog stays, and nothing in it can be pressed. Once it is over the dialog closes by itself, or stays when there is an `error`. Say it in `onConfirm`, before anything is waited for: a dialog that is confirmed with nothing under way closes at once.':
+    '確かめたことが進んでいる間 `true` にします。ダイアログは開いたままで、中のものは押せません。終わると自分で閉じ、`error` があれば開いたままです。`onConfirm` の中で、何かを待ち始める前に `true` にします。何も進んでいなければ、すぐに閉じます。',
+  'As `2026-12-22`. `undefined` while there is no whole date. Left out, the control keeps it itself.':
+    '`2026-12-22` の形。日付がそろうまでは `undefined`。書かなければ部品が自分で持ちます。',
+  'The date at first, where the app does not keep it.':
+    '最初の日付。アプリが値を持たないときに書きます。',
+  'The dates at first, where the app does not keep them.':
+    '最初の 2 つの日付。アプリが値を持たないときに書きます。',
+  'The item that is chosen. Left out, the control keeps it itself.':
+    '選ばれている項目。書かなければ部品が自分で持ちます。',
+  'The items that are chosen. Left out, the control keeps them itself.':
+    '選ばれている項目の並び。書かなければ部品が自分で持ちます。',
+  'What is chosen at first, where the app does not keep it.':
+    '最初に選ばれているもの。アプリが値を持たないときに書きます。',
+  'How much is done. Left out, that is not known: the bar only says that it goes on.':
+    'どこまで済んだか。書かなければ「分からない」の意味で、進行中であることだけを見せます。',
+  'What `value` is when all is done.': '全部済んだときの `value`。',
+  'The id of what is chosen. Left out, the control keeps it itself.':
+    '選ばれているものの id。書かなければ部品が自分で持ちます。',
+  'Shown while nothing is chosen, in place of `Choose`: `Choose a folder`.':
+    '何も選ばれていない間に、「選んでください」の代わりに出す言葉。例: `Choose a folder`',
+  'Shown while nothing is chosen, in place of `Choose`.':
+    '何も選ばれていない間に、「選んでください」の代わりに出す言葉。',
+  'Left out, the control keeps it itself.': '書かなければ部品が自分で持ちます。',
+  'The value at first, where the app does not keep it. Left out, the middle, as in HTML.':
+    '最初の値。アプリが値を持たないときに書きます。省くと HTML と同じで真ん中。',
+  'Its two ends. Left out, the control keeps them itself.':
+    '両端の値。書かなければ部品が自分で持ちます。',
+  'The two ends at first, where the app does not keep them. Left out, all of it.':
+    '最初の両端。アプリが値を持たないときに書きます。省くと端から端まで。',
+  'The name in the form that is sent. Without one it is not sent.':
+    '送信するフォームでの名前。無ければ送りません。',
+  'Has to be filled in: `Required` stands after the label. A text says it in other words.':
+    '必ず入れる欄。ラベルの後ろに「必須」と出ます。文字を渡すと、その言葉になります。',
+  "What the page inside may do. Without it, a page of another origin runs its scripts and forms as itself, and cannot take the page around it elsewhere, open windows or start downloads; a page of the app's own origin runs them, but not as itself; `html` may do nothing. `false` takes the sandbox away: for a page of the app's own that it trusts. With `allow-scripts`, such a page and `html` do not get `allow-same-origin`, since they could take the sandbox off themselves.":
+    '中のページにできること。書かないと、別のオリジンのページはそのページ自身としてスクリプトとフォームを使えますが、外側のページを別の場所へ移す、ウィンドウを開く、ダウンロードを始めることはできません。アプリと同じオリジンのページは、スクリプトとフォームを使えますが、自分自身としてではありません。`html` は何もできません。`false` は sandbox を外します。アプリが信頼する自分のページ用です。`allow-scripts` があるとき、自分のページと `html` には `allow-same-origin` が付きません。自分で sandbox を外せてしまうからです。',
+  'As `#5b5bd6`. Left out, the control keeps it itself.':
+    '`#5b5bd6` の形。書かなければ部品が自分で持ちます。',
+  'The color at first, where the app does not keep it. Left out, black, as in HTML.':
+    '最初の色。アプリが値を持たないときに書きます。省くと HTML と同じで黒。',
+  'As `#5b5bd6`. With `alpha` also `#5b5bd680`, where the last two digits say how much shows. Left out, the group keeps it itself.':
+    '`#5b5bd6` の形。`alpha` があれば `#5b5bd680` の形も使え、最後の 2 桁が濃さです。書かなければ部品が自分で持ちます。',
+  'Gets the time as in `value`, and `undefined` for the `placeholder`.':
+    '`value` と同じ形の時刻を受け取ります。`placeholder` が選ばれたときは `undefined`。',
+  'The ids of what is chosen. Left out, the list keeps them itself.':
+    '選ばれているものの id。書かなければリストが自分で持ちます。',
+  'For the keyboard of a phone, and for what the browser checks and fills in.':
+    'スマートフォンのキーボード、ブラウザーの確認と自動入力が、これに合わせて変わります。',
+  '`undefined` while it is not complete. Left out, the control keeps it itself.':
+    'そろうまでは `undefined`。書かなければ部品が自分で持ちます。',
+  'The value at first, where the app does not keep it.':
+    '最初の値。アプリが値を持たないときに書きます。',
+  'The month that is chosen at first, where the app does not keep it.':
+    '最初に選ばれている月。アプリが値を持たないときに書きます。',
+  'The chosen month, as `2026-03` in every language. Undefined while one of the two is not chosen. Left out, the control keeps it itself.':
+    '選ばれている月。どの言語でも `2026-03` の形です。2 つのどちらかが選ばれていない間は undefined。書かなければ部品が自分で持ちます。',
   'In a bar chart, the key of a color for single bars, such as a grey for the months of last year. What it names is written as `color` is. A row without one has the color of the series. Say what the color means in words too, such as in the name of the row or in a `note`.':
     '棒グラフで、1 本ごとの色が入っているキー。去年の月を灰色にするときなどに使います。色の書き方は `color` と同じです。色の無い行は系列の色になります。色の意味は、行の名前や `note` に言葉でも書いてください。',
   '`null` where there is no number: a dash stands in its place, and there is no bar.':
@@ -21,8 +103,6 @@ export const PROPS_JA: Readonly<Record<string, string>> = {
   'An icon of `@najimu/icons` or of any other set: `<SearchIcon />`.':
     '`@najimu/icons` か、ほかのアイコン集のアイコン。例: `<SearchIcon />`。',
   'The accessible name and the tooltip.': 'アクセシブルな名前とツールチップ。',
-  'What the `opens` and `closes` of a `Button` name.':
-    '`Button` の `opens` と `closes` に書く名前。',
   'The whole message, line breaks included.': 'メッセージの全文。改行もそのまま出ます。',
   'For the result of what the user did: a screen reader reads it when it appears.':
     '使う人がしたことの結果のため。現れると読み上げられます。',
@@ -73,8 +153,6 @@ export const PROPS_JA: Readonly<Record<string, string>> = {
   'Draws the control: `(control) => <TextField {...control} name="title" />`.':
     '入力欄を描きます。例: `(control) => <TextField {...control} name="title" />`',
   'The id of the control. Left out, it gets one of its own.': '入力欄の id。省くと自動で付きます。',
-  'The word that says it has to be filled in, after the label: `Required`. Not only a `*`.':
-    '必須であることを示す言葉。ラベルの後ろに出ます。例: `Required`。`*` だけにはしません。',
   'What to write, before the user gets it wrong.': '間違える前に読んでほしい、書き方の説明。',
   'Why the value cannot be used, and what to do. It marks the control as invalid.':
     'その値が使えない理由と、どうすればよいか。入力欄にも誤りの印が付きます。',
@@ -125,7 +203,6 @@ export const PROPS_JA: Readonly<Record<string, string>> = {
   'The name of the button that empties the field: `Clear`.':
     '欄を空にするボタンの名前。例: `Clear`',
   'What is chosen, for screen readers.': '何を選ぶのか。読み上げソフト用です。',
-  'The name in the form that is sent.': '送るフォームの中での名前。',
   'What is measured, for screen readers.': '何の量か。読み上げソフト用です。',
   'The value in words: `3 of 5 GB`. Say there, too, what the color says.':
     '言葉での値。例: `3 of 5 GB`。色が伝えていることも、ここに書きます。',
@@ -154,7 +231,6 @@ export const PROPS_JA: Readonly<Record<string, string>> = {
   'The name of the button that closes it: `Close`.': '閉じるボタンの名前。例: `Close`',
   'How long it stays, in seconds. The time stops while the pointer or the focus is on it.':
     '出ている時間（秒）。ポインターかフォーカスが乗っている間は止まります。',
-  'What the `opens` of a `Button` names.': '`Button` の `opens` に書く名前。',
   'The question, with what it is about: `Delete “Report”?`.':
     '何についてかが分かる質問。例: `Delete “Report”?`',
   'What happens, and whether it can be undone.': '何が起きるか、元に戻せるか。',
@@ -199,8 +275,6 @@ export const PROPS_JA: Readonly<Record<string, string>> = {
   'The name of the button that opens the list: `Show the list`.':
     '一覧を開くボタンの名前。例: `Show the list`',
   'The name of the list of what is chosen: `Chosen`.': '選んだものの一覧の名前。例: `Chosen`',
-  'What the `opens` of a `Button` names. For a shortcut of the app, call `showModal()` on it.':
-    '`Button` の `opens` に書く名前。アプリのショートカットで開くなら、要素の `showModal()` を呼びます。',
   'The name of the field, also shown in it: `Find a command`.':
     '欄の名前。欄の中にも出ます。例: `Find a command`',
   'What is said, and shown when there is none.':
@@ -208,11 +282,8 @@ export const PROPS_JA: Readonly<Record<string, string>> = {
   'A second line, smaller.': '小さい 2 行目。',
   'Other words that find it.': 'これでも見つかる、ほかの言葉。',
   'Its shortcut, written for the platform.': 'ショートカット。使う環境に合わせて書いたもの。',
-  'The ids of what is chosen.': '選んだものの id。',
   'Any number of them. Else choosing one lets the other go.':
     'いくつでも選べます。無ければ、1 つ選ぶと前のものは外れます。',
-  'The id of what is chosen.': '選んだものの id。',
-  'Shown while nothing is chosen: `Choose one`.': '何も選んでいない間に出る言葉。例: `Choose one`',
   'Its name in a form that is sent.': '送るフォームの中での名前。',
   'The day that is chosen: `2026-12-22`.': '選んだ日。例: `2026-12-22`',
   'The language and the country: `ja-JP`. They say the words, the digits, the day a week begins with, the days off and the calendar. Left out, it is that of the provider, or of the page. Another calendar is asked for as `ja-JP-u-ca-japanese`.':
@@ -249,8 +320,6 @@ export const PROPS_JA: Readonly<Record<string, string>> = {
   "The browser's own field, as in `DateField`.": 'ブラウザーの欄にします。`DateField` と同じです。',
   'How far apart the times are, in seconds. Under 60, there are seconds in the field too.':
     '時刻の刻み（秒）。60 より小さいと、欄に秒も出ます。',
-  'As `2026-12-22`. `undefined` while there is no whole date.':
-    '`2026-12-22` の形。日付になっていない間は `undefined` です。',
   'The name of the button that opens the calendar: `Open the calendar`.':
     'カレンダーを開くボタンの名前。例: `Open the calendar`',
   "The names of the parts that are typed. Else the browser's words in that language.":
@@ -335,7 +404,6 @@ export const PROPS_JA: Readonly<Record<string, string>> = {
     '項目の高さ（ピクセル）。どれも同じです。',
   'The height of the part that shows, in pixels.': '見えている部分の高さ（ピクセル）。',
   'What the color is for, for screen readers.': '何の色か。読み上げソフト用です。',
-  'As `#5b5bd6`.': '`#5b5bd6` の形。',
   "The names of the parts: `{ h: 'Hue', s: 'Saturation', v: 'Brightness', hex: 'Hex' }`.":
     "部分ごとの名前。例: `{ h: 'Hue', s: 'Saturation', v: 'Brightness', hex: 'Hex' }`",
   'For the digits that screen readers hear: `ar-EG`.':
@@ -616,16 +684,12 @@ export const PROPS_JA: Readonly<Record<string, string>> = {
     '12 時間制か 24 時間制かを決める言語と国。',
   'Given by a `FormField`, whose label then names both lists.':
     '`FormField` から渡されます。そのラベルが両方の一覧の名前になります。',
-  'The chosen month, as `2026-03` in every language. Undefined while one of the two is not chosen.':
-    '選ばれている月。どの言語でも `2026-03` の形です。月と年のどちらかが選ばれていない間は undefined です。',
   'The first and the last month to choose: `2020-01`, `2030-12`. Their years are the list of years.':
     '選べる最初と最後の月。例: `2020-01`、`2030-12`。年の一覧はこの 2 つの年の間になります。',
   'The language that says the names of the months, and whether the year comes first.':
     '月の名前と、年を先に置くかどうかを決める言語。',
   'Only an item that holds no others can be chosen. One that does opens and closes.':
     '中にほかの項目を持たない項目だけを選べるようにします。持つ項目は開閉するだけになります。',
-  'Shown while nothing is chosen: `Choose a folder`.':
-    '何も選ばれていない間に出す言葉。例: `Choose a folder`',
   'The tree to choose from. An item with `children` holds others.':
     '選ぶもとになるツリー。`children` のある項目は中にほかの項目を持ちます。',
   'What is on it, for screen readers.': '何が載っているか。スクリーンリーダーが読みます。',
@@ -765,8 +829,6 @@ export const PROPS_JA: Readonly<Record<string, string>> = {
     '`fit` があるとき、これより高くなりません。ピクセルで書きます。それより高い中のページはスクロールします。',
   'The width the page inside is laid out at, in pixels: `1280`. Where the frame is narrower, the page is shown smaller instead of being squeezed.':
     '中のページをレイアウトする幅。ピクセルで書きます。例: `1280`。フレームのほうが狭い所では、ページを押し縮めずに小さく見せます。',
-  "What the page inside may do. Without it, a page of another origin runs its scripts and forms as itself, and cannot take the page around it elsewhere, open windows or start downloads; a page of the app's own origin runs them, but not as itself; `html` may do nothing. `false` takes the sandbox away. A page of the app's own origin can take off a sandbox that has both `allow-scripts` and `allow-same-origin`: say `false` for one that the app trusts.":
-    '中のページにできること。書かないと、別のオリジンのページはそのページ自身としてスクリプトとフォームを動かしますが、外側のページを別の場所へ移す、ウィンドウを開く、ダウンロードを始める、はできません。アプリと同じオリジンのページは、スクリプトとフォームを動かしますが、そのページ自身としては動きません。`html` は何もできません。`false` は sandbox を外します。アプリと同じオリジンのページは、`allow-scripts` と `allow-same-origin` の両方がある sandbox を外せます。アプリが信頼するページには `false` と書きます。',
   'The device features the page inside may use, as the `allow` attribute: `fullscreen; clipboard-write`.':
     '中のページが使ってよい端末の機能。`allow` 属性と同じ書き方です。例: `fullscreen; clipboard-write`',
   '`eager` loads it with the page. Otherwise it loads when it comes near the screen.':
@@ -790,8 +852,6 @@ export const PROPS_JA: Readonly<Record<string, string>> = {
     "中のページに、フレームのある場所のテーマを渡します。ライトかダークかと、色と大きさが `--najimu-*` のプロパティとして渡り、中のページの CSS で使えます。渡せるページは `css` と同じです（`takes: ['theme']`）。",
   "Functions to run in the page inside when it has come, each made by `frameScript(fn, ...args)`. In `html` they run only where `sandbox` has `allow-scripts`; a page of another origin has to take them (`takes: ['scripts']`).":
     "中のページが届いたときに、そこで動かす関数。それぞれ `frameScript(fn, ...args)` で作ります。`html` では `sandbox` に `allow-scripts` があるときだけ動きます。別のオリジンのページは受け取ると書いている必要があります（`takes: ['scripts']`）。",
-  'As `#5b5bd6`. With `alpha` also `#5b5bd680`, where the last two digits say how much shows.':
-    '`#5b5bd6` の形。`alpha` を付けると `#5b5bd680` の形も使えます。最後の 2 桁が、どれだけ透けないかを表します。',
   'The parts, in any order and with any layout between them.':
     '中に置くパーツ。順番も、間のレイアウトも自由です。',
   'Lets the color be see-through. Put a `ColorSlider channel="alpha"` in for it.':
@@ -1769,8 +1829,6 @@ export const PROPS_JA: Readonly<Record<string, string>> = {
     '選んだものにできること。`quiet` の `Button` を並べ、入りきらないものは `Menu` に入れます。',
   'What stands in the same place while nothing is chosen, such as the filters.':
     '何も選んでいない間、同じ場所に出すもの。絞り込みなどです。',
-  'What was confirmed is under way. Left out, the dialog closes when it is confirmed. Given, `false` too, it stays: while it is `true` nothing in it can be pressed, and once it is over the dialog closes by itself, or stays when there is an `error`.':
-    '確認した操作の途中です。省くと、確認のボタンを押したときにダイアログが閉じます。`false` でも渡しておくと、押しても閉じません。`true` の間は中のものを何も押せず、終わると自分で閉じます。`error` があれば開いたままです。',
   'Why it did not work, for the user. It shows over the buttons, and is read at once.':
     'うまくいかなかった理由を、使う人に伝える文。ボタンの上に出て、すぐに読み上げられます。',
   'Files are on their way, and no more can be added until that is over. Where more can be, leave it out and show each file in an `UploadList`.':

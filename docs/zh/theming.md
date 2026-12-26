@@ -21,7 +21,7 @@ const saved = THEMES.find(({ id }) => id === localStorage.getItem('theme'))?.id 
 
 function ThemeSwitch() {
   const { theme, setTheme } = useUi();
-  return <SegmentedControl label="Theme" items={THEMES} selected={theme} onSelect={setTheme} />;
+  return <SegmentedControl label="Theme" items={THEMES} value={theme} onChange={setTheme} />;
 }
 
 export function ThemedApp() {
@@ -274,4 +274,4 @@ export default function OwnButtons() {
 
 不要针对组件自己的类名（`najimu-button-btn` 等）编写 CSS。它们属于内部细节，任何版本都可能改变。
 
-<!-- translated from: af38c897ada1 -->
+<!-- translated from: fa53417f3512 -->

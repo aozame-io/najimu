@@ -1,6 +1,6 @@
 /** @jsxRuntime automatic */
 /** @jsxImportSource #jsx */
-import { wordsOf, useKeptFocus } from '#core/internal';
+import { safeHref, wordsOf, useKeptFocus } from '#core/internal';
 import { DownloadIcon } from '#icons';
 import { useEffect, useRef, useState, type ReactNode } from '#jsx';
 import { Button, VisuallyHidden } from '#ui';
@@ -46,7 +46,7 @@ export type VideoProps = {
   /** Captions or subtitles. With them there is a menu that turns them on. */
   tracks?: readonly VideoTrack[] | undefined;
   /** Width by height of the picture, as `16 / 9`. */
-  ratio?: string | undefined;
+  ratio?: number | string | undefined;
   /** Starts by itself. Browsers allow that only without sound: give `muted` too. */
   autoPlay?: boolean | undefined;
   muted?: boolean | undefined;
@@ -179,7 +179,7 @@ export function Video({
       aria-label={title}
       className={cx(s['video'], full.on && s['is-full'], className)}
     >
-      <div className={s['stage']} style={full.on ? undefined : { aspectRatio: ratio }}>
+      <div className={s['stage']} style={full.on ? undefined : { aspectRatio: String(ratio) }}>
         {/* eslint-disable-next-line jsx-a11y/media-has-caption -- the app gives the captions as `tracks` */}
         <video
           ref={setVideo}
@@ -237,7 +237,7 @@ export function Video({
                     {words.retry}
                   </Button>
                   {first === undefined ? null : (
-                    <a className={s['download']} href={first.src} download>
+                    <a className={s['download']} {...safeHref(first.src)} download>
                       <Icon name={DownloadIcon} />
                       {words.download}
                     </a>

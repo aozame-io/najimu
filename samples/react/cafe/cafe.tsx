@@ -52,8 +52,8 @@ export function Cafe() {
             { id: 'drinks', title: t.kinds.drinks },
             { id: 'food', title: t.kinds.food },
           ]}
-          selected={kind}
-          onSelect={setKind}
+          value={kind}
+          onChange={setKind}
         />
         <Grid>
           {MENU.filter((item) => item.kind === kind).map(({ id, price, art }) => (

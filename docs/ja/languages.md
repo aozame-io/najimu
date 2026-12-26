@@ -18,7 +18,7 @@ const LANGUAGES = [
 function LanguageSwitch() {
   const { locale = 'en-GB', setLocale } = useUi();
   return (
-    <SegmentedControl label="Language" items={LANGUAGES} selected={locale} onSelect={setLocale} />
+    <SegmentedControl label="Language" items={LANGUAGES} value={locale} onChange={setLocale} />
   );
 }
 
@@ -146,4 +146,4 @@ export default function RightToLeft() {
 
 自分の CSS では `margin-left` の代わりに `margin-inline-start` を使うと、一緒に向きが変わります。
 
-<!-- translated from: 72619b680309 -->
+<!-- translated from: 596ea6c90249 -->

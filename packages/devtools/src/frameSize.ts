@@ -10,7 +10,7 @@ const LOOP_WINDOW = 500;
 export type FrameSizing = {
   /** The height in pixels, or any CSS length. With `fit`: until the page inside has said its own. */
   height: number | string | undefined;
-  ratio: number | undefined;
+  ratio: number | string | undefined;
   fit: boolean;
   /** What the page inside said, in its own pixels. */
   measured: number | undefined;

@@ -192,7 +192,7 @@ describe('a busy button', () => {
 
 describe('asking before a form is sent', () => {
   const props = { id: 'gone', title: 'Delete?', description: 'For good.', confirmLabel: 'Delete' };
-  test('it posts to the address, with what is hidden in it', () => {
+  test('it posts to the address, with what is hidden in it', async () => {
     draw(ui.ConfirmDialog, { ...props, action: '/delete', children: 'more' });
     const form = one('form');
     expect([form.getAttribute('action'), form.getAttribute('method')]).toEqual(['/delete', 'post']);
@@ -201,7 +201,7 @@ describe('asking before a form is sent', () => {
     const dialog = one('dialog') as HTMLDialogElement;
     dialog.showModal();
     form.dispatchEvent(new Event('submit', { bubbles: true, cancelable: true }));
-    expect(dialog.open).toBe(false);
+    await waitFor(() => !dialog.open);
   });
   test('without one it only closes', () => {
     draw(ui.ConfirmDialog, props);

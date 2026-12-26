@@ -46,14 +46,14 @@ const meta: Meta<ListBoxProps> = {
   title: 'Components/ListBox',
   component: ListBox,
   subcomponents: { RichSelect },
-  args: { label: 'Show', items: PLACES, selected: ['docs'] },
+  args: { label: 'Show', items: PLACES, value: ['docs'] },
   argTypes: { items: { control: false } },
 };
 export default meta;
 
-function List({ selected: first, ...props }: ListBoxProps) {
-  const [selected, setSelected] = useState(first);
-  return <ListBox {...props} selected={selected} onSelect={setSelected} />;
+function List({ value: first, ...props }: ListBoxProps) {
+  const [selected, setSelected] = useState(first ?? []);
+  return <ListBox {...props} value={selected} onChange={setSelected} />;
 }
 function Closed() {
   const [value, setValue] = useState<string | undefined>(undefined);

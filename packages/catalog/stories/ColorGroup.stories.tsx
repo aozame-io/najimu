@@ -61,7 +61,7 @@ const SWATCHES = [
   { value: '#1f2937', title: 'Ink' },
 ];
 
-function Held({ value: first, children, ...props }: ColorGroupProps) {
+function Held({ value: first = '#5b5bd6', children, ...props }: ColorGroupProps) {
   const [value, setValue] = useState(first);
   return (
     <ColorGroup {...props} value={value} onChange={setValue}>
@@ -183,7 +183,7 @@ export const Full: Story = {
   ),
 };
 
-function InPopover({ value: first, ...props }: ColorGroupProps) {
+function InPopover({ value: first = '#5b5bd6', ...props }: ColorGroupProps) {
   const [value, setValue] = useState(first);
   return (
     <ColorPopover {...props} value={value} onChange={setValue} labelled>

@@ -276,8 +276,8 @@ export function ImageCrop({ crop, label, round = false, ratios, className }: Ima
         <SegmentedControl
           label={words.shape}
           items={ratios.map(({ title, ratio }) => ({ id: String(ratio), title }))}
-          selected={String(state.ratio)}
-          onSelect={(id) => controls.setRatio(Number(id))}
+          value={String(state.ratio)}
+          onChange={(id) => controls.setRatio(Number(id))}
         />
       )}
       <VisuallyHidden status>{said === '' ? '' : now}</VisuallyHidden>

@@ -9,6 +9,7 @@ import { inputOf, keepTyped, type FieldEvent } from './input';
 import { PartsField, type PartsProps } from './partsField';
 import { typedTime } from './timeParts';
 import { digitsIn, type Typing } from './typing';
+import { useOwn } from './useOwn';
 
 import s from './dateField.module.css';
 
@@ -24,23 +25,31 @@ function once(key: string, locale: string, make: () => Typing) {
 /** The browser's own field, in the order of the user's own settings. */
 function BrowserField({
   type,
-  value,
   onChange,
   className,
   partLabels: _labels,
+  value,
+  defaultValue,
+  isKept,
   ...props
-}: PartsProps & { type: 'date' | 'time'; step?: number | undefined; autoComplete?: string }) {
+}: PartsProps & {
+  type: 'date' | 'time';
+  step?: number | undefined;
+  autoComplete?: string;
+  isKept: boolean;
+}) {
   return (
     <TextField
       {...props}
       type={type}
       className={cx(s['date'], className)}
-      value={value ?? ''}
+      // Where the app does not keep the value the browser does, and sets it back with its form
+      {...(isKept ? { value: value ?? '' } : { defaultValue: defaultValue ?? '' })}
       onInput={(e: FieldEvent) => {
         const input = inputOf(e);
         if (input === null) return;
         keepTyped(input);
-        onChange(input.value === '' ? undefined : input.value);
+        onChange?.(input.value === '' ? undefined : input.value);
       }}
     />
   );
@@ -69,8 +78,11 @@ export function DateField(all: DateFieldProps) {
   const { locale: own, native = false, autoComplete = 'off', ...props } = all;
   const given = useGivenLocale();
   const locale = localeTag(own) ?? given;
+  const { value, change, ref, resets } = useOwn<string | undefined>(props, undefined);
   if (native || locale === undefined)
-    return <BrowserField {...props} type="date" autoComplete={autoComplete} />;
+    return (
+      <BrowserField {...props} isKept={'value' in props} type="date" autoComplete={autoComplete} />
+    );
   const typed = typedLocale(locale);
   const parts = once(`date ${typed}`, typed, () => typedDate(typed));
   // The browser knows the Gregorian birthday only
@@ -78,9 +90,12 @@ export function DateField(all: DateFieldProps) {
   return (
     <PartsField
       // What is typed so far is in the digits of the language: another one begins anew
-      key={typed}
+      key={`${typed} ${String(resets)}`}
       {...props}
       {...parts}
+      value={value}
+      onChange={change}
+      groupRef={ref}
       locale={typed}
       autoFill={isFilled ? BIRTHDAY : undefined}
     />
@@ -101,10 +116,22 @@ export function TimeField(all: TimeFieldProps) {
   const { locale: own, native = false, step, ...props } = all;
   const given = useGivenLocale();
   const locale = localeTag(own) ?? given;
-  if (native || locale === undefined) return <BrowserField {...props} type="time" step={step} />;
+  const { value, change, ref, resets } = useOwn<string | undefined>(props, undefined);
+  if (native || locale === undefined)
+    return <BrowserField {...props} isKept={'value' in props} type="time" step={step} />;
   const hasSeconds = step !== undefined && step < 60;
   const parts = once(`time ${String(hasSeconds)} ${locale}`, locale, () =>
     typedTime(locale, hasSeconds),
   );
-  return <PartsField key={locale} {...props} {...parts} locale={locale} />;
+  return (
+    <PartsField
+      key={`${locale} ${String(resets)}`}
+      {...props}
+      {...parts}
+      value={value}
+      onChange={change}
+      groupRef={ref}
+      locale={locale}
+    />
+  );
 }

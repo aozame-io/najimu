@@ -368,8 +368,7 @@ export default function App() {
 - 关闭会移除内容并调用 `onClose`。位置上会再次显示它自己的子元素：例如开始播放的按钮
 - 内容在文档中位于页面之后。位置里有一个只在获得键盘焦点时才可见的按钮，按下后焦点移到内容上
 
-在浏览器能自己让一个框保持在另一个框之上的情况下（CSS anchor positioning：Chrome 125、Firefox 147、Safari 26），内容不靠脚本就跟随
-它的位置，在页面中可滚动的部分里也一样。在较旧的浏览器中由脚本移动它，快速滚动时可能稍有滞后。
+由浏览器自己让内容保持在它的位置之上（CSS anchor positioning：Chrome 125、Firefox 147、Safari 26），在页面中可滚动的部分里也一样。
 
 <!-- props: MiniWindowHost -->
 
@@ -381,4 +380,4 @@ export default function App() {
 - 由用户裁剪或旋转的图片、头像：[裁剪和头像](./cropping.md)
 - 需要保持形状的视频、地图或框架：[`AspectRatio`](./layout.md#a-box-that-keeps-its-shape)
 
-<!-- translated from: c1ca4528bf6c -->
+<!-- translated from: a40649c926d9 -->

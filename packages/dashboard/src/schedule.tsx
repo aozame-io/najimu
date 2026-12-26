@@ -189,8 +189,8 @@ export function Schedule<E extends ScheduleEvent>(props: ScheduleProps<E>) {
           <SegmentedControl
             label={viewLabel}
             items={VIEWS.map((id) => ({ id, title: nameOf(id) }))}
-            selected={view}
-            onSelect={onViewChange}
+            value={view}
+            onChange={onViewChange}
           />
         )}
       </div>

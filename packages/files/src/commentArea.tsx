@@ -131,8 +131,8 @@ function CommentPanel<Place extends CommentPlace>(props: PanelProps<Place>) {
             { id: 'open', title: words.commentsOpen },
             { id: 'resolved', title: words.commentsResolved },
           ]}
-          selected={now}
-          onSelect={setFilter}
+          value={now}
+          onChange={setFilter}
         />
       )}
       <div className={s['scroll']} aria-busy={load.busy}>

@@ -9,6 +9,7 @@ import { hexOf, hsvOf, parseHex, type Hsv } from './color';
 import { useLocale } from './context';
 import { FormValue } from './formValue';
 import { inputOf, type FieldEvent } from './input';
+import { useOwn } from './useOwn';
 import { enCommon } from './wordsCommon';
 
 import s from './colorPicker.module.css';
@@ -19,9 +20,11 @@ type Swatches = readonly { value: string; title: string }[];
 export type ColorPickerProps = {
   /** What the color is for, for screen readers. */
   label: string;
-  /** As `#5b5bd6`. */
-  value: string;
-  onChange: (value: string) => void;
+  /** As `#5b5bd6`. Left out, the control keeps it itself. */
+  value?: string;
+  /** The color at first, where the app does not keep it. Left out, black, as in HTML. */
+  defaultValue?: string;
+  onChange?: ((value: string) => void) | undefined;
   /** The names of the parts: `{ h: 'Hue', s: 'Saturation', v: 'Brightness', hex: 'Hex' }`. */
   partLabels?: { h: string; s: string; v: string; hex: string };
   /** For the digits that screen readers hear: `ar-EG`. */
@@ -38,15 +41,9 @@ const MAX = { h: 360, s: 100, v: 100 };
 const STOPS = [0, 1, 2, 3, 4, 5, 6];
 
 /** Any color, by its hue, saturation and brightness, or by its code. */
-export function ColorPicker({
-  label,
-  value,
-  onChange,
-  partLabels,
-  locale: own,
-  swatches = NONE,
-  name,
-}: ColorPickerProps) {
+export function ColorPicker(props: ColorPickerProps) {
+  const { label, partLabels, locale: own, swatches = NONE, name } = props;
+  const { value, change, ref } = useOwn(props, '#000000');
   const locale = useLocale(own);
   const words = useWords();
   const names = partLabels ?? {
@@ -72,7 +69,7 @@ export function ColorPicker({
       return hexOf(part === 'h' ? { h: at, s: 100, v: 100 } : { ...hsv, [part]: at });
     });
   return (
-    <div className={s['picker']} role="group" aria-label={label}>
+    <div ref={ref} className={s['picker']} role="group" aria-label={label}>
       <FormValue name={name} value={color} />
       {PARTS.map((part) => (
         <span key={part} className={s['rail']}>
@@ -98,7 +95,7 @@ export function ColorPicker({
             onInput={(e: FieldEvent) => {
               const next = { ...hsv, [part]: Number(inputOf(e)?.value) };
               setMoved(next);
-              onChange(hexOf(next));
+              change(hexOf(next));
             }}
           />
         </span>
@@ -119,11 +116,11 @@ export function ColorPicker({
             const next = parseHex(text);
             setTyped(text);
             // Three digits may be the first half of six
-            if (next !== undefined && text.replace('#', '').length === 6) onChange(next);
+            if (next !== undefined && text.replace('#', '').length === 6) change(next);
           }}
           onBlur={() => {
             const next = typed === undefined ? undefined : parseHex(typed);
-            if (next !== undefined && next !== color) onChange(next);
+            if (next !== undefined && next !== color) change(next);
             setTyped(undefined);
           }}
         />
@@ -138,7 +135,7 @@ export function ColorPicker({
               title={swatch.title}
               aria-label={swatch.title}
               aria-pressed={ariaBool(parseHex(swatch.value) === color)}
-              onClick={() => onChange(parseHex(swatch.value) ?? color)}
+              onClick={() => change(parseHex(swatch.value) ?? color)}
             >
               <svg className={s['sample']} aria-hidden="true">
                 <rect width="100%" height="100%" fill={swatch.value} />

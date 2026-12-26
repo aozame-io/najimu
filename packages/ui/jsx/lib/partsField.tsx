@@ -34,15 +34,22 @@ export type PartsProps = LookProps & {
   disabled?: boolean;
   /** Its name in a form that is sent, with the value as in `value`. */
   name?: string;
-  value: string | undefined;
-  onChange: (value: string | undefined) => void;
+  /** `undefined` while it is not complete. Left out, the control keeps it itself. */
+  value?: string | undefined;
+  /** The value at first, where the app does not keep it. */
+  defaultValue?: string | undefined;
+  onChange?: ((value: string | undefined) => void) | undefined;
   min?: string | undefined;
   max?: string | undefined;
   /** The names of the parts for screen readers. Else the browser's words in that language. */
   partLabels?: PartLabels;
 };
 
-type OwnProps = PartsProps & {
+type OwnProps = Omit<PartsProps, 'value' | 'defaultValue' | 'onChange'> & {
+  value: string | undefined;
+  onChange: (value: string | undefined) => void;
+  /** The element of the whole field. */
+  groupRef: { current: HTMLSpanElement | null };
   locale: string;
   typing: Typing;
   /** The digits of the locale, for what is typed in others. */
@@ -81,11 +88,16 @@ function hintOf(name: string, length: number): { hint: string; width: number } {
  */
 export function PartsField(props: OwnProps) {
   const { id: given, locale, typing, digits, value, onChange, min, max, partLabels, name } = props;
-  const { invalid = false, required = false, disabled = false, 'aria-label': label } = props;
+  const {
+    groupRef,
+    invalid = false,
+    required = false,
+    disabled = false,
+    'aria-label': label,
+  } = props;
   const { size, accent, className, style } = props;
   const ownId = useId();
   const id = given ?? ownId;
-  const groupRef = useRef<HTMLSpanElement>(null);
   /** What is typed so far, and the value it comes to. Another value from outside takes its place. */
   const [typed, setTyped] = useState<{ value: string | undefined; texts: Texts; isPast?: true }>({
     value: undefined,

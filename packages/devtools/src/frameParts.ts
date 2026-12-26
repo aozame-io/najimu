@@ -61,7 +61,13 @@ export function sandboxOf(
 ): string | undefined {
   if (sandbox === false) return undefined;
   const byDefault = isOwn ? OWN_SANDBOX : DEFAULT_SANDBOX;
-  const allowed = sandbox ?? (isHtml ? [] : byDefault);
+  const asked = sandbox ?? (isHtml ? [] : byDefault);
+  // A page of the app's own origin, as HTML is, that has scripts and that origin reaches the page around
+  // it, and takes the sandbox off: a sandbox in name only
+  const allowed =
+    (isOwn || isHtml) && asked.includes('allow-scripts')
+      ? asked.filter((one) => one !== 'allow-same-origin')
+      : asked;
   // To measure HTML the page around has to reach it. Without scripts, the HTML cannot reach back.
   const measured = isHtml && fit && !allowed.includes('allow-scripts') ? ['allow-same-origin'] : [];
   return [...new Set([...allowed, ...measured])].join(' ');

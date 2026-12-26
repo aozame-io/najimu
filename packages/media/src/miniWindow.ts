@@ -8,7 +8,7 @@ export type MiniWindowContent = {
   /** What plays: a video, a player, a call. It is drawn once and stays while the pages change. */
   content: ReactNode;
   /** The shape of the small window, as `16 / 9`. Left out, it is as tall as the content. */
-  ratio?: string | undefined;
+  ratio?: number | string | undefined;
   /** Called by "Back to its place" when its page is not open: go to that page. */
   onReturn?: (() => void) | undefined;
   /** Called when the person closes the small window. */

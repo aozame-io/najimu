@@ -236,7 +236,7 @@ export default app;
 - Firefox 144（2025 年 10 月）
 - Safari 26.2（2025 年 12 月）
 
-对于更早的浏览器，请在应用之前加载 invoker commands 的 polyfill，或者自己调用 `showModal()` 打开对话框。
+Najimu 面向最新的 Chrome、Edge、Firefox 和 Safari。对于更早的浏览器，请在应用之前加载 invoker commands 的 polyfill，或者用自己的状态保存 `Dialog` 的 `open`。
 
 自动测试只在 Chrome 中运行。
 
@@ -244,4 +244,4 @@ export default app;
 
 渲染一个 `Button`。如果它看起来是浏览器的原生按钮，说明缺少样式：使用 Hono 时请检查 `UiProvider`，其他情况请检查打包工具能否处理包所导入的 CSS。如果深色主题下页面仍是白色，说明缺少 `body` 的规则。
 
-<!-- translated from: 940e99975508 -->
+<!-- translated from: 9d9fcc389a08 -->

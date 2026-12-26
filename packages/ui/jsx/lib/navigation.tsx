@@ -1,6 +1,6 @@
 /** @jsxRuntime automatic */
 /** @jsxImportSource #jsx */
-import { wordsOf } from '#core/internal';
+import { safeHref, wordsOf } from '#core/internal';
 import { CheckIcon, EllipsisIcon } from '#icons';
 import { useContext, useEffect, useId, useRef, type ReactNode } from '#jsx';
 
@@ -43,7 +43,7 @@ function CrumbLink({ title, href, isLast }: Crumb & { isLast: boolean }) {
   return href === undefined ? (
     <span aria-current="page">{title}</span>
   ) : (
-    <a href={href} aria-current={isLast ? 'page' : undefined}>
+    <a {...safeHref(href)} aria-current={isLast ? 'page' : undefined}>
       {title}
     </a>
   );
@@ -116,7 +116,7 @@ function NavItems({ items, compact }: { items: readonly NavItem[]; compact: bool
         return (
           <li key={href}>
             <a
-              href={href}
+              {...safeHref(href)}
               aria-current={current ? 'page' : undefined}
               title={compact ? text : undefined}
             >

@@ -9,6 +9,7 @@ Najimu は React、Preact、hono/jsx で使う部品のセットです。アイ�
 ## はじめに
 
 - [インストール](./install.md)
+- [版を上げる](./upgrading.md)
 - [Claude のアーティファクトとビルドしないページ](./artifacts.md)
 - [フレームワークなしで使う](./without-a-framework.md)
 
@@ -90,4 +91,4 @@ Najimu は React、Preact、hono/jsx で使う部品のセットです。アイ�
 - [電卓](./components/calculator.md)
 - [ダイス](./components/dice.md)
 
-<!-- translated from: 87c75313cb71 -->
+<!-- translated from: ade6b25257dd -->

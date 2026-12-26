@@ -10,7 +10,7 @@ export type MeterProps = Omit<LookProps, 'size'> & {
   label: string;
   value: number;
   min?: number;
-  max: number;
+  max?: number;
   /** The value in words: `3 of 5 GB`. Say there, too, what the color says. */
   text: string;
   /** Whether it is getting too much, or too little. */
@@ -18,7 +18,15 @@ export type MeterProps = Omit<LookProps, 'size'> & {
 };
 
 /** How much there is of something that has an end: storage, a quota. For work that goes on, `Progress`. */
-export function Meter({ label, value, min = 0, max, text, tone = 'neutral', ...look }: MeterProps) {
+export function Meter({
+  label,
+  value,
+  min = 0,
+  max = 1,
+  text,
+  tone = 'neutral',
+  ...look
+}: MeterProps) {
   const now = Math.min(Math.max(value, min), max);
   return (
     <div {...lookOf(cx(s['meter'], tone !== 'neutral' && s[`is-${tone}`]), look)}>

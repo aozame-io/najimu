@@ -43,7 +43,7 @@ function Country(props: ComboBoxProps) {
 }
 function Countries(props: ComboBoxProps) {
   const [value, setValue] = useState<ListItem[]>(COUNTRIES.slice(0, 1));
-  const { onChange: _one, value: _none, ...rest } = props;
+  const { onChange: _one, value: _none, defaultValue: _first, ...rest } = props;
   return (
     <FormField label="Countries">
       {(control) => (

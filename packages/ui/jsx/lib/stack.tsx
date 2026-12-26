@@ -1,12 +1,12 @@
 /** @jsxRuntime automatic */
 /** @jsxImportSource #jsx */
-import type { ComponentProps } from '#jsx';
+import { safeProps, type SafeProps } from '#core/internal';
 
 import { cx } from '../../src/dom';
 
 import s from './stack.module.css';
 
-export type StackProps = ComponentProps<'div'> & {
+export type StackProps = SafeProps<'div'> & {
   /** Side by side, on to the next line when there is no room. */
   row?: boolean;
   /** The space between: tokens. */
@@ -25,7 +25,7 @@ export function Stack({
 }: StackProps) {
   return (
     <div
-      {...props}
+      {...safeProps(props)}
       className={cx(
         s['stack'],
         row && s['is-row'],

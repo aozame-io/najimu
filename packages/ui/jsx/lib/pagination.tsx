@@ -1,6 +1,6 @@
 /** @jsxRuntime automatic */
 /** @jsxImportSource #jsx */
-import { wordsOf } from '#core/internal';
+import { safeHref, wordsOf } from '#core/internal';
 import { ChevronLeftIcon, ChevronRightIcon, type Icon as Drawing } from '#icons';
 
 import { ariaBool } from '../aria';
@@ -43,7 +43,7 @@ export function Pagination(props: PaginationProps) {
   const { size, accent, className, style } = props;
   const digits = digitsIn(useLocale(props.locale));
   const to = (n: number) => ({
-    href: typeof href === 'string' ? href.replaceAll('{page}', String(n)) : href(n),
+    ...safeHref(typeof href === 'string' ? href.replaceAll('{page}', String(n)) : href(n)),
     onClick: (e: ClickEvent) => {
       if (onChange === undefined || e.ctrlKey || e.metaKey || e.shiftKey) return;
       e.preventDefault();

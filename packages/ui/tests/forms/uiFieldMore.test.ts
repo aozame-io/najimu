@@ -74,6 +74,30 @@ describe('a text field with something before or after the text', () => {
   });
 });
 
+test('a search field tells the app of each key, and leaves Escape to it when it wants that', () => {
+  const heard: string[] = [];
+  let isKept = false;
+  draw(ui.SearchField, {
+    'aria-label': 'Search',
+    defaultValue: 'tea',
+    onKeyDown: (e: KeyboardEvent) => {
+      heard.push(e.key);
+      if (isKept) e.preventDefault();
+    },
+  });
+  const field = one('input') as HTMLInputElement;
+  const press = (key: string): boolean =>
+    field.dispatchEvent(new KeyboardEvent('keydown', { key, bubbles: true, cancelable: true }));
+  press('Enter');
+  isKept = true;
+  press('Escape');
+  expect(field.value).toBe('tea');
+  isKept = false;
+  press('Escape');
+  expect(field.value).toBe('');
+  expect(heard).toEqual(['Enter', 'Escape', 'Escape']);
+});
+
 describe('a badge with an icon', () => {
   test('the icon comes before the words', () => {
     draw(ui.Badge, { tone: 'success' as const, icon: jsx('svg', {}), children: 'Pass' });

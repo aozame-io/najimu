@@ -44,7 +44,7 @@ export const WithText: StoryObj<ProgressProps> = {
 };
 /** A small one beside text, and a large one with the value in its middle. */
 export const Circle: StoryObj<ProgressProps> = {
-  render: ({ label, value, max }) => (
+  render: ({ label, value = 0, max = 1 }) => (
     <Stack row gap="xl">
       <ProgressCircle label={label} value={value} max={max} />
       <ProgressCircle label={label} value={value} max={max} size="l">

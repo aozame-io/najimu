@@ -10,6 +10,7 @@ import { ColorContext, useColor, useColorState, type OwnColor } from './colorSta
 import { useLocale } from './context';
 import { FormValue } from './formValue';
 import { inputOf, type FieldEvent } from './input';
+import { useOwn } from './useOwn';
 import { enCommon } from './wordsCommon';
 
 import s from './colorParts.module.css';
@@ -19,9 +20,11 @@ const useWords = /* @__PURE__ */ wordsOf(enCommon);
 export type ColorGroupProps = Omit<LookProps, 'size' | 'accent'> & {
   /** What the color is for, for screen readers. */
   label: string;
-  /** As `#5b5bd6`. With `alpha` also `#5b5bd680`, where the last two digits say how much shows. */
-  value: string;
-  onChange: (value: string) => void;
+  /** As `#5b5bd6`. With `alpha` also `#5b5bd680`, where the last two digits say how much shows. Left out, the group keeps it itself. */
+  value?: string;
+  /** The color at first, where the app does not keep it. Left out, black, as in HTML. */
+  defaultValue?: string;
+  onChange?: ((value: string) => void) | undefined;
   /** Lets the color be see-through. Put a `ColorSlider channel="alpha"` in for it. */
   alpha?: boolean;
   /** Its name in a form that is sent. */
@@ -35,18 +38,12 @@ export type ColorGroupProps = Omit<LookProps, 'size' | 'accent'> & {
  * `ColorTriangle`, `ColorSlider`, `ColorSwatches`, `ColorInput`, `ColorSample`, `ColorEyeDropper`.
  * All of them show the one color of the group, and each of them changes it for the others.
  */
-export function ColorGroup({
-  label,
-  value,
-  onChange,
-  alpha = false,
-  name,
-  children,
-  ...look
-}: ColorGroupProps) {
-  const state = useColorState(value, onChange, alpha);
+export function ColorGroup(props: ColorGroupProps) {
+  const { label, alpha = false, name, children, className, style } = props;
+  const { value, change, ref } = useOwn(props, '#000000');
+  const state = useColorState(value, change, alpha);
   return (
-    <div {...lookOf(s['group'], look)} role="group" aria-label={label}>
+    <div ref={ref} {...lookOf(s['group'], { className, style })} role="group" aria-label={label}>
       <FormValue name={name} value={state.code} />
       <ColorContext.Provider value={state}>{children}</ColorContext.Provider>
     </div>

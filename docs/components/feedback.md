@@ -398,8 +398,8 @@ export function MemberList({ members, failed, reload }: Props) {
     <ListBox
       label="Members"
       items={members ?? []}
-      selected={selected}
-      onSelect={setSelected}
+      value={selected}
+      onChange={setSelected}
       loading={members === undefined && !failed}
       error={failed ? 'The members could not be loaded.' : undefined}
       onRetry={reload}

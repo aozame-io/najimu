@@ -31,7 +31,7 @@ const meta: Meta<ColorPickerProps> = {
 };
 export default meta;
 
-function Accent({ value: first, ...props }: ColorPickerProps) {
+function Accent({ value: first = '#5b5bd6', ...props }: ColorPickerProps) {
   const [value, setValue] = useState(first);
   return <ColorPicker {...props} value={value} onChange={setValue} />;
 }

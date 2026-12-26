@@ -131,7 +131,9 @@ export default function Rename() {
 
 - `method="dialog"` のフォームは、送るとダイアログを閉じます
 - `id` はページ全体で 1 つだけです。2 つのダイアログで同じ `id` は使えません
-- メニューの項目を押したあとのように、コードから開くときは、次の例のように、要素を取ってブラウザーのメソッドを呼びます
+- ショートカットやサーバーの返事のあとのように、コードから開くときは、`open` を自分の状態で持ち、`onClose` も渡します。このとき `id` は要りません。
+  `<Dialog title="Rename the file" open={open} onClose={() => setOpen(false)}>` のように書きます。`onClose` は、
+  Escape や `closes` のボタンで、ブラウザーが閉じたときに呼ばれます
 - 先に進むボタンは、`DialogActions` の最後に置きます
 
 <!-- props: Dialog -->
@@ -181,8 +183,11 @@ export default function DeleteFile() {
 </ConfirmDialog>
 ```
 
-サーバーの返事を待つときは `busy` を渡します。待っていない間も `false` を渡しておくと、ボタンを押してもダイアログは閉じません。`busy` が `true` の間は
-中のものを何も押せず、Escape も働きません。終わるとダイアログは自分で閉じます。`error` があるときは開いたまま、その文を出します。`busy` を `false` に
+`onCancel` は、使う人がやめたときに呼ばれます。ボタンでも、Escape でも、スマートフォンの「戻る」でも同じです。コードから開くときは、
+[ダイアログ](#a-dialog)と同じように `open` を自分で持ちます。
+
+サーバーの返事を待つときは `busy` を渡します。`onConfirm` の中で、何かを待ち始める前に `true` にしてください。何も進んでいなければ、ダイアログは
+ボタンを押したときに閉じます。`busy` が `true` の間は中のものを何も押せず、Escape も働きません。終わるとダイアログは自分で閉じます。`error` があるときは開いたまま、その文を出します。`busy` を `false` に
 するのと `error` を渡すのは、同じ更新で行ってください。
 
 ```tsx file=src/DeleteReport.tsx live=260
@@ -321,9 +326,8 @@ import { MoonIcon, PlusIcon, SearchIcon } from '@najimu/icons/react';
 import { Button, CommandPalette, Kbd, type Command } from '@najimu/ui/react';
 import { useEffect, useState } from 'react';
 
-const ID = 'commands';
-
 export default function Commands() {
+  const [open, setOpen] = useState(false);
   const [last, setLast] = useState('nothing yet');
   const run = (title: string) => () => setLast(title);
   const commands: Command[] = [
@@ -333,23 +337,28 @@ export default function Commands() {
   ];
 
   useEffect(() => {
-    const open = (event: KeyboardEvent) => {
+    const onKeyDown = (event: KeyboardEvent) => {
       if (event.key !== 'k' || !(event.metaKey || event.ctrlKey)) return;
       event.preventDefault();
-      const dialog = document.querySelector(`#${ID}`);
-      if (dialog instanceof HTMLDialogElement && !dialog.open) dialog.showModal();
+      setOpen(true);
     };
-    addEventListener('keydown', open);
-    return () => removeEventListener('keydown', open);
+    addEventListener('keydown', onKeyDown);
+    return () => removeEventListener('keydown', onKeyDown);
   }, []);
 
   return (
     <>
-      <Button opens={ID}>
+      <Button onClick={() => setOpen(true)}>
         Commands <Kbd>Ctrl K</Kbd>
       </Button>
       <p>Last: {last}</p>
-      <CommandPalette id={ID} title="Commands" searchLabel="Find a command" commands={commands} />
+      <CommandPalette
+        open={open}
+        onClose={() => setOpen(false)}
+        title="Commands"
+        searchLabel="Find a command"
+        commands={commands}
+      />
     </>
   );
 }
@@ -359,4 +368,4 @@ export default function Commands() {
 
 <!-- props: CommandPalette Command -->
 
-<!-- translated from: 4ec5c6b5e066 -->
+<!-- translated from: 18f4dce778c3 -->

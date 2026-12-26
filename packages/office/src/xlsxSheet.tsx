@@ -39,6 +39,7 @@ function tableOf({ book, data, locale }: XlsxSheetProps) {
     ) : (
       <a
         className={cx(s['cell-text'], s['cell-link'])}
+        // oxlint-disable-next-line no-restricted-syntax -- only http, https and mailto get here
         href={href}
         target="_blank"
         rel="noopener noreferrer"

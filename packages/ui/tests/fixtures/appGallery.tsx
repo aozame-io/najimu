@@ -154,8 +154,8 @@ export function createAppGallery(useState: UseState) {
                     label="Box"
                     name="box"
                     items={THINGS}
-                    selected={['milk']}
-                    onSelect={nothing}
+                    value={['milk']}
+                    onChange={nothing}
                   />
                   <ColorPicker label="Paint" name="paint" value="#102030" onChange={nothing} />
                   <DateRangePicker

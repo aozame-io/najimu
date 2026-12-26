@@ -130,8 +130,11 @@ describe('the mark of the chosen one', () => {
   });
   test.each(['Tabs', 'SegmentedControl'] as const)('in %s', async (name) => {
     const items = ['a', 'b'].map((id) => ({ id, title: id }));
-    const show = (selected: string): void =>
-      draw(ui[name]<string>, { label: 'Views', items, selected, onSelect: mock() });
+    const show = (chosen: string): void => {
+      const props = { label: 'Views', items };
+      if (name === 'Tabs') draw(ui.Tabs<string>, { ...props, selected: chosen, onSelect: mock() });
+      else draw(ui.SegmentedControl<string>, { ...props, value: chosen });
+    };
     show('a');
     await flush();
     all('*').forEach((el) => {

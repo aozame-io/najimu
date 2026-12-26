@@ -102,7 +102,7 @@ function Picker() {
           </option>
         ))}
       </Select>
-      <Switch checked={isLandscape} onChange={() => setIsLandscape(!isLandscape)}>
+      <Switch checked={isLandscape} onChange={setIsLandscape}>
         Landscape
       </Switch>
       <DeviceFrame device={device} landscape={isLandscape} width={320}>

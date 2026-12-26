@@ -43,12 +43,11 @@ describe('a dialog to confirm', () => {
     if (!dialog().open) dialog().showModal();
   };
 
-  test('without `busy` the button closes it; with it, `false` too, the dialog stays', async () => {
-    await open({});
-    expect(button('Delete').getAttribute('commandfor')).toBe('ask');
-    await open({ busy: false });
-    expect(button('Delete').hasAttribute('commandfor')).toBe(false);
+  test.each([{}, { busy: false }])('with nothing under way it closes: %j', async (props) => {
+    await open(props);
     expect(button('Cancel').getAttribute('commandfor')).toBe('ask');
+    button('Delete').click();
+    await waitFor(() => !dialog().open);
   });
   test('while busy nothing in it works, and neither does Escape', async () => {
     await open({ busy: true });
@@ -85,16 +84,20 @@ describe('a dialog to confirm', () => {
     dialog().close();
     await waitFor(() => one('[role="alert"]').textContent === '');
   });
-  test('a form in it stays open too, when `busy` is given', async () => {
+  test('a form in it closes too, unless it is under way', async () => {
     const submit = (): void => {
       one('form').dispatchEvent(new Event('submit', { bubbles: true, cancelable: true }));
     };
     await open({ action: '/delete', busy: false });
     submit();
+    draw(ui.ConfirmDialog, { ...ask, action: '/delete', busy: true });
+    await flush(60);
     expect(dialog().open).toBe(true);
-    draw(ui.ConfirmDialog, { ...ask, action: '/delete', busy: undefined });
+    draw(ui.ConfirmDialog, { ...ask, action: '/delete', busy: false });
+    await waitFor(() => !dialog().open);
+    await open({ action: '/delete', busy: false });
     submit();
-    expect(dialog().open).toBe(false);
+    await waitFor(() => !dialog().open);
   });
 });
 
