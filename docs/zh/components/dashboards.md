@@ -14,6 +14,9 @@
 - 服务何时正常或停止：[`StateTimeline`](../charts.md#which-state-it-was-in)
 - 许多主机：[`HostMap`](../charts.md#many-hosts-at-once)
 - 每一步的减少：[`Funnel`](../charts.md#from-step-to-step)
+- 哪个服务调用哪个：[`ServiceMap`](../charts.md#which-service-calls-which)
+- 时间花在哪里：[`FlameGraph`](../charts.md#where-the-time-went)
+- 从哪里到哪里：[`Sankey`](../charts.md#from-where-to-where)
 - 什么时候忙：[`Heatmap`](../charts.md#two-things-by-color)
 - 所有小组件显示的时间段：[带 `presets` 的 `DateRangePicker`](./dates.md#periods-with-one-press)
 
@@ -143,4 +146,4 @@ export function restore(all: ReadonlyMap<string, DashboardItem>, first: Dashboar
 Najimu 的目录中，“Examples / Shop overview”是一个完成的页面：顶部是时间段，下面是八个小组件，还可以添加、撤销和恢复最初的排列。
 它的源代码在 `packages/catalog/stories/shop` 中。
 
-<!-- translated from: 2d4f5eac2167 -->
+<!-- translated from: 9647e123d344 -->

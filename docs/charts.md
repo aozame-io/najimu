@@ -395,6 +395,100 @@ export default function Hosts() {
 
 <!-- props: HostMapProps HostMapGroup HostMapItem -->
 
+### Which service calls which
+
+`ServiceMap` puts services from left to right by who calls whom, and finds the places itself. A `tone` gives a node or a line its color. Say in `note` what it means,
+as the color does not say it alone. A line that leads back, as in a circle of calls, goes below.
+
+```tsx file=src/ServiceCalls.tsx live=200
+import { ServiceMap } from '@najimu/charts/react';
+
+export default function ServiceCalls() {
+  return (
+    <ServiceMap
+      label="Services of the shop"
+      nodes={[
+        { key: 'web', label: 'Website', note: '840 a minute', tone: 'success' },
+        { key: 'pay', label: 'Payments', note: '6% failed', tone: 'danger' },
+        { key: 'orders', label: 'Orders', note: '96 a minute', tone: 'success' },
+        { key: 'bank', label: 'Bank', note: '1.8 s', tone: 'danger' },
+      ]}
+      links={[
+        { from: 'web', to: 'pay', note: '6%', tone: 'danger' },
+        { from: 'web', to: 'orders' },
+        { from: 'pay', to: 'bank' },
+      ]}
+    />
+  );
+}
+```
+
+A map that is wider than its place is scrolled. For a few hundred services, show the ones around the service that matters.
+
+<!-- props: ServiceMapProps ServiceNode ServiceLink -->
+
+### Where the time went
+
+`FlameGraph` shows what a program or a request spent its time on: each function is as wide as its `value`, below the one that called it. The `value` holds what it called too. A press
+zooms in, and a press on a frame above goes back. With the keyboard, the arrows go through the tree, <kbd>Enter</kbd> zooms in and <kbd>Esc</kbd> goes back.
+
+```tsx file=src/Profile.tsx live=180
+import { FlameGraph } from '@najimu/charts/react';
+
+const root = {
+  label: 'GET /orders',
+  value: 412,
+  children: [
+    { label: 'authenticate', value: 38 },
+    {
+      label: 'listOrders',
+      value: 296,
+      children: [
+        { label: 'query', value: 214 },
+        { label: 'withPrices', value: 74 },
+      ],
+    },
+    { label: 'render', value: 70 },
+  ],
+};
+
+export default function Profile() {
+  return (
+    <FlameGraph label="One request" root={root} format={{ style: 'unit', unit: 'millisecond' }} />
+  );
+}
+```
+
+Give the text of a search field as `highlight` to find a function that is called from several places. Frames that take less than a thousandth of the width are left out until you zoom in.
+
+<!-- props: FlameGraphProps FlameFrame -->
+
+### Start, end, highest and lowest
+
+`Candlestick` shows for each span of time where a number started and ended, and how far it went. A body is hollow when the number rose. What rises is green in some countries and
+red in others: `rising` and `falling` take a color.
+
+```tsx file=src/Price.tsx live=300
+import { Candlestick } from '@najimu/charts/react';
+
+export default function Price() {
+  return (
+    <Candlestick
+      label="Price of the share"
+      xLabel="Day"
+      data={[
+        { label: 'Mon', open: 1480, high: 1512, low: 1471, close: 1503 },
+        { label: 'Tue', open: 1503, high: 1509, low: 1466, close: 1474 },
+        { label: 'Wed', open: 1474, high: 1498, low: 1470, close: 1495 },
+        { label: 'Thu', open: 1495, high: 1541, low: 1490, close: 1536 },
+      ]}
+    />
+  );
+}
+```
+
+<!-- props: CandlestickProps Candle -->
+
 ## A goal and the period before
 
 A number says little without another one to compare it with. `marks` draws a line across a bar or line chart at a number that
@@ -509,6 +603,31 @@ export default function Checkout() {
 ```
 
 <!-- props: FunnelProps ChartItem -->
+
+### From where to where
+
+`Sankey` shows how much goes from where to where over several steps. The same name is always the same node, and the layers follow from the `flows`. A flow only goes on: one that leads back
+to where it came from throws an error. For what calls what, with circles, take a [`ServiceMap`](#which-service-calls-which).
+
+```tsx file=src/Journeys.tsx live=360
+import { Sankey } from '@najimu/charts/react';
+
+export default function Journeys() {
+  return (
+    <Sankey
+      label="Visits to the shop"
+      flows={[
+        { from: 'Search engine', to: 'Product page', value: 4100 },
+        { from: 'Newsletter', to: 'Product page', value: 1500 },
+        { from: 'Product page', to: 'Cart', value: 1900 },
+        { from: 'Product page', to: 'Went away', value: 3700 },
+      ]}
+    />
+  );
+}
+```
+
+<!-- props: SankeyProps SankeyFlow -->
 
 ## A ranking
 
@@ -772,7 +891,7 @@ Red and green do not mean bad and good here. They are two series like the others
 - Under a bar chart, a line chart and a heatmap, "Data table" opens the numbers as a table. That table is what screen readers read; the plot is
   hidden from them. `table={false}` takes the link away and keeps the table for screen readers.
 - `label` is the name of the chart and the caption of the table. `xLabel` is the heading of its first column.
-- `DonutChart`, `BarList`, `Treemap`, `Funnel` and `HostMap` are lists for screen readers, with every number written out. A `Gauge` is a meter.
+- `DonutChart`, `BarList`, `Treemap`, `Funnel`, `Sankey`, `HostMap` and `ServiceMap` are lists for screen readers, with every number written out. A `Gauge` is a meter, and a `FlameGraph` a tree.
 - The points of a scatter chart are also a list, where the arrow keys go from one to the next. The table has all of them.
 - A `TimeSeriesChart` is a slider along the time that says the numbers there. What happened, its `events`, is read before the table.
 - The names and numbers of `marks` are read before the table.

@@ -1,6 +1,8 @@
 /** What the charts say themselves. The words of `@najimu/ui` have those of `en` too, so an app with that needs no others for them. */
 import { wordsOf } from '#core/internal';
 
+import type { FlowWords } from './flowWords';
+
 type Words = { loading: string; retry: string };
 
 type TimeWords = {
@@ -54,7 +56,7 @@ export const useTimeWords = /* @__PURE__ */ wordsOf(enTime);
 export const useNumberWords = /* @__PURE__ */ wordsOf(enNumbers);
 
 /** The words of this package in Japanese: `words={{ ja: chartsJa }}` on the provider. */
-export const chartsJa: Words & TimeWords & NumberWords = {
+export const chartsJa: Words & TimeWords & NumberWords & FlowWords = {
   loading: '読み込み中',
   retry: 'やり直す',
   chartTime: '時刻',
@@ -69,9 +71,15 @@ export const chartsJa: Words & TimeWords & NumberWords = {
   chartFrom: '開始',
   chartTo: '終了',
   chartOfBefore: (share) => `${share} が次へ`,
+  chartAlone: (value) => `自分だけで ${value}`,
+  chartCalls: (names) => `呼び出し先: ${names}`,
+  chartOpen: '始値',
+  chartHigh: '高値',
+  chartLow: '安値',
+  chartClose: '終値',
 };
 /** The words of this package in Simplified Chinese. */
-export const chartsZhHans: Words & TimeWords & NumberWords = {
+export const chartsZhHans: Words & TimeWords & NumberWords & FlowWords = {
   loading: '正在加载',
   retry: '重试',
   chartTime: '时间',
@@ -86,4 +94,10 @@ export const chartsZhHans: Words & TimeWords & NumberWords = {
   chartFrom: '开始',
   chartTo: '结束',
   chartOfBefore: (share) => `${share} 继续`,
+  chartAlone: (value) => `自身 ${value}`,
+  chartCalls: (names) => `调用：${names}`,
+  chartOpen: '开盘',
+  chartHigh: '最高',
+  chartLow: '最低',
+  chartClose: '收盘',
 };

@@ -2544,4 +2544,24 @@ export const PROPS_ZH: Readonly<Record<string, string>> = {
     '弧线终点的数字：全部数量，或预期的最大值。',
   'From where on a number is good, high or too high. The arc has the color of its level, and the word is below the number.':
     '从哪个数字起算是良好、偏高或过高。弧线使用该级别的颜色，级别名称写在数字下方。',
+  'A color for a node and what goes out of it, by its name. The others have the main color of the app.':
+    '节点及其流出部分的颜色，按名称指定。其余使用应用的主色。',
+  'Frames with this in their names stand out, and the others step back. For a search field above the chart.':
+    '名称中包含该文字的函数会突出显示，其余变淡。可与图表上方的搜索框配合使用。',
+  'One for each span of time, in order.': '每个时间段一个，按顺序排列。',
+  'The color when the last number is above the first. Left out, that of what is good in the app. Those bodies are hollow, so that the color does not say it alone.':
+    '最后的数字高于最初的数字时的颜色。省略时是应用中表示良好的颜色。上涨时方框为空心，不只靠颜色表达。',
+  'The color when the last number is below the first. Left out, that of an error in the app.':
+    '最后的数字低于最初的数字时的颜色。省略时是应用中表示错误的颜色。',
+  'The frame that all others are in. `null` while there is none.':
+    '包含其他所有调用的最上层调用。还没有时为 `null`。',
+  'The height in pixels. Left out, 300.': '高度（像素）。省略时为 300。',
+  'What goes from where to where. A flow that leads back to where it came from throws an error.':
+    '从哪里到哪里，数量多少。如果有流向回到来处，会抛出错误。',
+  'What the map shows, in a few words: its name for screen readers.':
+    '用几个词说明图中显示什么：屏幕阅读器读出的名称。',
+  'What was measured, in a few words: its name for screen readers.':
+    '用几个词说明测量的是什么：屏幕阅读器读出的名称。',
+  'Which calls which. Those between keys that are not in `nodes` are left out.':
+    '谁调用谁。含有 `nodes` 中没有的键的连线不会绘制。',
 };

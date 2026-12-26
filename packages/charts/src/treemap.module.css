@@ -50,7 +50,8 @@
   .name,
   .value {
     position: absolute;
-    inset: 0 auto auto 0;
+    inset-block: 0 auto;
+    inset-inline: 0 auto;
     width: 1px;
     height: 1px;
     clip-path: inset(50%);
@@ -60,7 +61,8 @@
 @container (max-height: 2.8em) {
   .value {
     position: absolute;
-    inset: 0 auto auto 0;
+    inset-block: 0 auto;
+    inset-inline: 0 auto;
     width: 1px;
     height: 1px;
     clip-path: inset(50%);

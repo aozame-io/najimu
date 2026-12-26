@@ -4,11 +4,14 @@
  */
 export { BarChart, type BarChartProps } from './barChart';
 export { BarList, type BarListItem, type BarListProps } from './barList';
+export { Candlestick, type Candle, type CandlestickProps } from './candlestick';
 export { ChartStyles, type ChartStylesProps } from './chartStyles';
 export type { ChartColor, ChartFormat, ChartItem, ChartMark, ChartRow, ChartSeries } from './data';
 export { DonutChart, type DonutChartProps } from './donutChart';
 export type { ChartProps } from './frame';
 export type { HistogramBin } from './bins';
+export { FlameGraph, type FlameGraphProps } from './flameGraph';
+export type { FlameFrame } from './flameLayout';
 export { Funnel, type FunnelProps } from './funnel';
 export { Gauge, type GaugeProps } from './gauge';
 export { Heatmap, type HeatmapProps, type HeatmapRow } from './heatmap';
@@ -24,6 +27,8 @@ export type {
   ScatterSeries,
   ScatterTimeAxis,
 } from './scatterProps';
+export { Sankey, type SankeyFlow, type SankeyProps } from './sankey';
+export { ServiceMap, type ServiceLink, type ServiceMapProps, type ServiceNode } from './serviceMap';
 export { Sparkline, type SparklineProps } from './sparkline';
 export {
   StateTimeline,

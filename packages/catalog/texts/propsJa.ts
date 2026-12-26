@@ -2640,4 +2640,24 @@ export const PROPS_JA: Readonly<Record<string, string>> = {
     '弧の終わりの数。全部の量か、見込まれる一番大きい数です。',
   'From where on a number is good, high or too high. The arc has the color of its level, and the word is below the number.':
     'どの数から良い、高い、高すぎるのか。弧はその段階の色になり、段階の名前が数の下に出ます。',
+  'A color for a node and what goes out of it, by its name. The others have the main color of the app.':
+    '項目と、そこから出る流れの色。項目の名前で指定します。ほかはアプリの主な色になります。',
+  'Frames with this in their names stand out, and the others step back. For a search field above the chart.':
+    '名前にこの文字を含む関数を目立たせ、ほかを薄くします。チャートの上に置く検索欄と組み合わせます。',
+  'One for each span of time, in order.': '期間ごとに 1 つ、順番に並べます。',
+  'The color when the last number is above the first. Left out, that of what is good in the app. Those bodies are hollow, so that the color does not say it alone.':
+    '最後の数が最初の数より大きいときの色。省くと、アプリで良いことを表す色です。色だけに頼らないよう、上がったときの箱は中が空になります。',
+  'The color when the last number is below the first. Left out, that of an error in the app.':
+    '最後の数が最初の数より小さいときの色。省くと、アプリでエラーを表す色です。',
+  'The frame that all others are in. `null` while there is none.':
+    'ほかの全部を含む一番上の呼び出し。まだ無いときは `null` です。',
+  'The height in pixels. Left out, 300.': '高さ（ピクセル）。省くと 300 です。',
+  'What goes from where to where. A flow that leads back to where it came from throws an error.':
+    'どこからどこへ、どれだけ進むか。元の所へ戻る流れがあるとエラーになります。',
+  'What the map shows, in a few words: its name for screen readers.':
+    '何の図かを短い言葉で。スクリーンリーダーが読む名前になります。',
+  'What was measured, in a few words: its name for screen readers.':
+    '何を測ったかを短い言葉で。スクリーンリーダーが読む名前になります。',
+  'Which calls which. Those between keys that are not in `nodes` are left out.':
+    'どれがどれを呼ぶか。`nodes` に無いキーが入っているものは描きません。',
 };

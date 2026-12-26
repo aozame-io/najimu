@@ -8,6 +8,8 @@ export const MONITOR_JA: Readonly<Record<string, string>> = {
   Many: '十万個の数',
   Checks: '毎分の確認',
   Counted: '数え済み',
+  Colors: '色を変える',
+  Highlight: '目立たせる',
 };
 
 export const MONITOR_ZH: Readonly<Record<string, string>> = {
@@ -18,4 +20,6 @@ export const MONITOR_ZH: Readonly<Record<string, string>> = {
   Many: '十万个数字',
   Checks: '每分钟检查',
   Counted: '已统计',
+  Colors: '更改颜色',
+  Highlight: '突出显示',
 };

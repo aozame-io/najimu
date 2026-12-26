@@ -15,6 +15,9 @@
 - サービスがいつ動いていたか: [`StateTimeline`](../charts.md#which-state-it-was-in)
 - たくさんのホスト: [`HostMap`](../charts.md#many-hosts-at-once)
 - 段階ごとの減り方: [`Funnel`](../charts.md#from-step-to-step)
+- どのサービスがどれを呼ぶか: [`ServiceMap`](../charts.md#which-service-calls-which)
+- 時間を使った所: [`FlameGraph`](../charts.md#where-the-time-went)
+- どこからどこへ: [`Sankey`](../charts.md#from-where-to-where)
 - いつ混むか: [`Heatmap`](../charts.md#two-things-by-color)
 - 全部のウィジェットが表す期間: [`presets` を付けた `DateRangePicker`](./dates.md#periods-with-one-press)
 
@@ -147,4 +150,4 @@ export function restore(all: ReadonlyMap<string, DashboardItem>, first: Dashboar
 Najimu のカタログの「Examples / Shop overview」に、出来上がったページがあります。上に期間、その下に 8 つのウィジェットがあり、足す、元に戻す、最初に戻す操作もできます。
 ソースは `packages/catalog/stories/shop` にあります。
 
-<!-- translated from: 2d4f5eac2167 -->
+<!-- translated from: 9647e123d344 -->

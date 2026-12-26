@@ -13,6 +13,9 @@ lets people arrange them. What goes on it:
 - When a service was up or down: [`StateTimeline`](../charts.md#which-state-it-was-in)
 - Many hosts at once: [`HostMap`](../charts.md#many-hosts-at-once)
 - How many go on from step to step: [`Funnel`](../charts.md#from-step-to-step)
+- Which service calls which: [`ServiceMap`](../charts.md#which-service-calls-which)
+- Where the time went: [`FlameGraph`](../charts.md#where-the-time-went)
+- From where to where: [`Sankey`](../charts.md#from-where-to-where)
 - The parts of a whole: [`DonutChart`](../charts.md#parts-of-a-whole), or [`Treemap`](../charts.md#parts-by-their-size) for dozens of them
 - What there is most of: [`BarList`](../charts.md#a-ranking)
 - When it is busy: [`Heatmap`](../charts.md#two-things-by-color)

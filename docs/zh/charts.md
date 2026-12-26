@@ -383,6 +383,100 @@ export default function Hosts() {
 
 <!-- props: HostMapProps HostMapGroup HostMapItem -->
 
+### 哪个服务调用哪个 {#which-service-calls-which}
+
+`ServiceMap` 按调用关系从左到右排列服务，位置自动决定。`tone` 为节点或连线加上颜色。颜色本身不足以表达，
+请在 `note` 中写明它表示什么。调用形成回路时，返回的连线从下方经过。
+
+```tsx file=src/ServiceCalls.tsx live=200
+import { ServiceMap } from '@najimu/charts/react';
+
+export default function ServiceCalls() {
+  return (
+    <ServiceMap
+      label="Services of the shop"
+      nodes={[
+        { key: 'web', label: 'Website', note: '840 a minute', tone: 'success' },
+        { key: 'pay', label: 'Payments', note: '6% failed', tone: 'danger' },
+        { key: 'orders', label: 'Orders', note: '96 a minute', tone: 'success' },
+        { key: 'bank', label: 'Bank', note: '1.8 s', tone: 'danger' },
+      ]}
+      links={[
+        { from: 'web', to: 'pay', note: '6%', tone: 'danger' },
+        { from: 'web', to: 'orders' },
+        { from: 'pay', to: 'bank' },
+      ]}
+    />
+  );
+}
+```
+
+图比所在位置宽时可以滚动。如果有几百个服务，请只传入所关注服务周围的部分。
+
+<!-- props: ServiceMapProps ServiceNode ServiceLink -->
+
+### 时间花在哪里 {#where-the-time-went}
+
+`FlameGraph` 显示程序或请求的时间花在哪里：每个函数的宽度与 `value` 成比例，位于调用它的函数下方。`value` 也包含它所调用部分的时间。按下可以放大，
+按上方的函数可以返回。用键盘时，方向键在树中移动，<kbd>Enter</kbd> 放大，<kbd>Esc</kbd> 返回。
+
+```tsx file=src/Profile.tsx live=180
+import { FlameGraph } from '@najimu/charts/react';
+
+const root = {
+  label: 'GET /orders',
+  value: 412,
+  children: [
+    { label: 'authenticate', value: 38 },
+    {
+      label: 'listOrders',
+      value: 296,
+      children: [
+        { label: 'query', value: 214 },
+        { label: 'withPrices', value: 74 },
+      ],
+    },
+    { label: 'render', value: 70 },
+  ],
+};
+
+export default function Profile() {
+  return (
+    <FlameGraph label="One request" root={root} format={{ style: 'unit', unit: 'millisecond' }} />
+  );
+}
+```
+
+要查找从多处调用的函数，请把搜索框的文字传给 `highlight`。宽度不足千分之一的函数在放大之前不会绘制。
+
+<!-- props: FlameGraphProps FlameFrame -->
+
+### 开始、结束、最高和最低 {#start-end-highest-and-lowest}
+
+`Candlestick` 显示每个时间段内数字从哪里开始、在哪里结束、到过哪里。数字上涨时方框为空心。有些国家用绿色表示上涨，有些用红色：
+可以用 `rising` 和 `falling` 选择颜色。
+
+```tsx file=src/Price.tsx live=300
+import { Candlestick } from '@najimu/charts/react';
+
+export default function Price() {
+  return (
+    <Candlestick
+      label="Price of the share"
+      xLabel="Day"
+      data={[
+        { label: 'Mon', open: 1480, high: 1512, low: 1471, close: 1503 },
+        { label: 'Tue', open: 1503, high: 1509, low: 1466, close: 1474 },
+        { label: 'Wed', open: 1474, high: 1498, low: 1470, close: 1495 },
+        { label: 'Thu', open: 1495, high: 1541, low: 1490, close: 1536 },
+      ]}
+    />
+  );
+}
+```
+
+<!-- props: CandlestickProps Candle -->
+
 ## 目标与上一期 {#a-goal-and-the-period-before}
 
 没有可比较的对象，一个数字说明不了多少。`marks` 在柱状图或折线图中重要的数值处横穿画一条线，线上写着名称。数值轴会延伸到它，
@@ -494,6 +588,31 @@ export default function Checkout() {
 ```
 
 <!-- props: FunnelProps ChartItem -->
+
+### 从哪里到哪里 {#from-where-to-where}
+
+`Sankey` 显示在多个步骤中从哪里到哪里、数量多少。相同的名称总是同一个节点，层次由 `flows` 决定。流只能向前，
+回到来处的流会抛出错误。像调用关系那样可能形成回路时，请使用 [`ServiceMap`](#which-service-calls-which)。
+
+```tsx file=src/Journeys.tsx live=360
+import { Sankey } from '@najimu/charts/react';
+
+export default function Journeys() {
+  return (
+    <Sankey
+      label="Visits to the shop"
+      flows={[
+        { from: 'Search engine', to: 'Product page', value: 4100 },
+        { from: 'Newsletter', to: 'Product page', value: 1500 },
+        { from: 'Product page', to: 'Cart', value: 1900 },
+        { from: 'Product page', to: 'Went away', value: 3700 },
+      ]}
+    />
+  );
+}
+```
+
+<!-- props: SankeyProps SankeyFlow -->
 
 ## 排行 {#a-ranking}
 
@@ -743,7 +862,7 @@ export default function Profit() {
 - 柱状图、折线图和热力图下方的“数据表”可以把数字展开为表格。屏幕阅读器读的是这个表格；绘图区对它们隐藏。`table={false}`
   去掉这个链接，但保留给屏幕阅读器的表格。
 - `label` 是图表的名称，也是表格的标题。`xLabel` 是表格第一列的表头。
-- 对屏幕阅读器来说，`DonutChart`、`BarList`、`Treemap`、`Funnel` 和 `HostMap` 是列表，每个数字都写了出来。
+- 对屏幕阅读器来说，`DonutChart`、`BarList`、`Treemap`、`Funnel`、`Sankey`、`HostMap` 和 `ServiceMap` 是列表，每个数字都写了出来。`Gauge` 是仪表，`FlameGraph` 是树。
 - 散点图的点同时也是一个列表，用方向键从一个点到下一个点。表格中有全部的点。
 - `TimeSeriesChart` 是沿时间移动的滑块，会朗读该处的数字。`events` 的内容在表格之前朗读。
 - `marks` 的名称和数字在表格之前朗读。
@@ -766,4 +885,4 @@ export default function Profit() {
 任何有两条数值轴的图表。这类图表请使用图表库，并把上面的图表颜色交给它。
 世界地图在 [`@najimu/maps`](./maps.md) 中。
 
-<!-- translated from: 3a62ab4c35a6 -->
+<!-- translated from: e8b6cfeeedec -->
