@@ -102,6 +102,8 @@ const NONE: readonly never[] = [];
 
 /** Up to this many names fit under a plot, and half of them under a narrow one. */
 const NAMES = 12;
+/** A name with more letters than this, such as `10:30 AM`, needs a wider plot. */
+const SHORT = 5;
 
 /**
  * Everything around the marks: the legend, the value axis, the names, the numbers on hover and the
@@ -223,7 +225,11 @@ export function Frame({
         </div>
         <div
           aria-hidden="true"
-          className={cx(s['names'], mostNames !== undefined && s['are-long'])}
+          className={cx(
+            s['names'],
+            mostNames !== undefined && s['are-long'],
+            names.some((name) => name.length > SHORT) && s['are-wide'],
+          )}
         >
           {names.map((name, row) => (
             <span

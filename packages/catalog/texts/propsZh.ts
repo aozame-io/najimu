@@ -2658,4 +2658,63 @@ export const PROPS_ZH: Readonly<Record<string, string>> = {
     '柱状图中单根柱子的颜色所在的键，例如把去年的月份设为灰色。写法与 `color` 相同。没有颜色的行使用系列的颜色。请在 `rowColors`、行的名称或 `note` 中说明颜色的含义。',
   "What each color of `rowColor` means, such as `{ color: 2, label: 'Late' }`. The words are in the legend, and after the number on hover and in the table.":
     "`rowColor` 中每种颜色的含义，例如 `{ color: 2, label: '延迟' }`。显示在图例、悬停时的数字旁和表格中。",
+  'The least number of this level. It goes up to the next one.':
+    '该级别的最小数字，一直到下一级别为止。',
+  'What it means, in a word or two: `High`. The color does not say it alone.':
+    '用一两个词说明含义：`偏高`。只靠颜色无法说明。',
+  'Good, on the way to bad, bad, or nothing to say of. The colors are those of the app.':
+    '良好、趋于变差、差，或没有特别含义。颜色使用应用的颜色。',
+  'The numbers when they are counted already, from small to large, as a server of metrics does. Each has a bar as wide as the others.':
+    '已经统计好的数字，按从小到大排列，与指标服务器返回的形式相同。每根柱子一样宽。',
+  'Where it starts. A number that is just that is in it.': '起点。正好等于它的数字也包含在内。',
+  'Where it ends, and the next one starts.': '终点，也是下一个的起点。',
+  'What was in these states: `Payments`.': '处于这些状态的是什么：`支付`。',
+  'From the first to the last. Where there is none, nothing is known.':
+    '从最早到最晚排列。没有内容的地方表示情况未知。',
+  'The address of its page. The name is then a link.': '页面的地址。传入后名称会成为链接。',
+  'When it began: `2026-12-22T09:30` as a clock on the wall shows it, without a time zone.':
+    '开始的时间：`2026-12-22T09:30`，即墙上时钟显示的时间，不带时区。',
+  'The key of its state.': '状态的键。',
+  'When it was over. Left out, it goes on until the next one, or to the end.':
+    '结束的时间。省略时持续到下一段开始或到最后。',
+  'What is under `state` in the spans that are in it.': '处于该状态的时间段在 `state` 中写的键。',
+  'Its name, for the legend, the hover and the table: `Down`.':
+    '名称，用于图例、悬停提示和表格：`停止`。',
+  'Whether it is good or bad. It counts before `color`.': '是好还是坏。优先于 `color`。',
+  'Left out, the states take the chart colors in order.': '省略时，各状态依次使用图表颜色。',
+  'What these have in common: `Tokyo`.': '它们的共同点：`东京`。',
+  'Its name: `web-01`.': '名称：`web-01`。',
+  'The number of now. `null` when nothing is heard of it: its field is dashed.':
+    '当前的数字。没有消息时为 `null`：格子显示为虚线。',
+  'The address of its page. The field is then a link.': '页面的地址。传入后格子会成为链接。',
+  'What the links name it by.': '`links` 中引用它的键。',
+  'Its name: `Payments`.': '名称：`支付`。',
+  'A few words below the name: `120 requests a minute`. With a `tone`, say here what it means: the color does not say it alone.':
+    '名称下方的简短说明：`每分钟 120 个请求`。使用 `tone` 时请在这里说明含义：只靠颜色无法说明。',
+  'Good, on the way to bad, or bad: the color of its edge.': '良好、趋于变差或差：决定边缘的颜色。',
+  'The address of its page. The node is then a link.': '页面的地址。传入后节点会成为链接。',
+  'The key of the one that calls.': '调用方的键。',
+  'The key of the one that is called.': '被调用方的键。',
+  'A few words on the line, such as the share that failed.': '线上的简短说明，例如失败的比例。',
+  'Its name, such as that of the function.': '名称，例如函数名。',
+  'All that was spent in it, with what it called.': '在其中花费的全部，包括它调用的部分。',
+  'What it called.': '它调用的内容。',
+  'The name of its place on the axis, such as the day.': '横轴上的名称，例如日期。',
+  'The first number of the time.': '该时间段的第一个数字。',
+  'The last number of the time.': '该时间段的最后一个数字。',
+  'How large its field is, compared with the others. What is not above zero has none.':
+    '与其他相比格子的大小。不大于零的没有格子。',
+  'Which of the groups it belongs to, by name. Those of a group are beside each other, in one color.':
+    '所属分组的名称。同组的彼此相邻，使用同一种颜色。',
+  'A color of its own: one of the eight chart colors by its number, or any CSS color.':
+    '单独的颜色：八种图表颜色之一的编号，或任何 CSS 颜色。',
+  'The name of what it comes from: `Search`.': '来源的名称：`搜索`。',
+  'The name of what it goes to. The same name is always the same node.':
+    '去向的名称。相同的名称始终是同一个节点。',
+  'How much. The flow is as thick as this.': '数量，即流的粗细。',
+  'A few words below the title: what is counted, or since when.':
+    '标题下方的简短说明：统计的是什么，或从何时开始。',
+  'Its title becomes a button that calls `onSort`.': '标题变成按钮，按下会调用 `onSort`。',
+  'Where it is, below its title among the hours: `Room 2`.':
+    '地点，在按小时显示时位于标题下方：`2 号会议室`。',
 };

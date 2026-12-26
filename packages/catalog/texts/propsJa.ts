@@ -2757,4 +2757,72 @@ export const PROPS_JA: Readonly<Record<string, string>> = {
     '棒グラフで、1 本ごとの色が入っているキー。去年の月を灰色にするときなどに使います。色の書き方は `color` と同じです。色の無い行は系列の色になります。色の意味は `rowColors`、行の名前、`note` のどれかで伝えてください。',
   "What each color of `rowColor` means, such as `{ color: 2, label: 'Late' }`. The words are in the legend, and after the number on hover and in the table.":
     "`rowColor` のそれぞれの色の意味。`{ color: 2, label: '遅れ' }` のように書きます。凡例と、マウスを乗せたときの数の横と、表に出ます。",
+  'The least number of this level. It goes up to the next one.':
+    'この段階の一番小さい数。次の段階の手前までがこの段階です。',
+  'What it means, in a word or two: `High`. The color does not say it alone.':
+    '何を表すかを短い言葉で。`高い` など。色だけでは伝わらないので書きます。',
+  'Good, on the way to bad, bad, or nothing to say of. The colors are those of the app.':
+    '良い、悪くなりかけ、悪い、どれでもない、のどれか。色はアプリのものです。',
+  'The numbers when they are counted already, from small to large, as a server of metrics does. Each has a bar as wide as the others.':
+    '数え終わっている数。メトリクスのサーバーが返す形で、小さい順に並べます。棒の幅はどれも同じです。',
+  'Where it starts. A number that is just that is in it.':
+    '始まりの数。ちょうどこの数もここに入ります。',
+  'Where it ends, and the next one starts.': '終わりの数。次の区切りはここから始まります。',
+  'What was in these states: `Payments`.': '何の状態か。`決済` など。',
+  'From the first to the last. Where there is none, nothing is known.':
+    '始めから終わりまでの順に並べます。何も無い所は、わからない時間として空きます。',
+  'The address of its page. The name is then a link.':
+    'ページのアドレス。渡すと名前がリンクになります。',
+  'When it began: `2026-12-22T09:30` as a clock on the wall shows it, without a time zone.':
+    '始まった時刻。`2026-12-22T09:30` のように、壁の時計が示すとおりに、タイムゾーンを付けずに書きます。',
+  'The key of its state.': '状態のキー。',
+  'When it was over. Left out, it goes on until the next one, or to the end.':
+    '終わった時刻。省くと、次の始まりか、最後まで続きます。',
+  'What is under `state` in the spans that are in it.': 'この状態の期間が `state` に持つキー。',
+  'Its name, for the legend, the hover and the table: `Down`.':
+    '状態の名前。凡例と、マウスを乗せたときと、表に出ます。`停止` など。',
+  'Whether it is good or bad. It counts before `color`.':
+    '良い状態か悪い状態か。`color` より優先されます。',
+  'Left out, the states take the chart colors in order.': '省くと、チャートの色を順に使います。',
+  'What these have in common: `Tokyo`.': 'まとまりの名前。`東京` など。',
+  'Its name: `web-01`.': '名前。`web-01` など。',
+  'The number of now. `null` when nothing is heard of it: its field is dashed.':
+    '今の数。応答が無いときは `null` にします。マスの枠が破線になります。',
+  'The address of its page. The field is then a link.':
+    'ページのアドレス。渡すとマスがリンクになります。',
+  'What the links name it by.': '`links` で指すときのキー。',
+  'Its name: `Payments`.': '名前。`決済` など。',
+  'A few words below the name: `120 requests a minute`. With a `tone`, say here what it means: the color does not say it alone.':
+    '名前の下に出る短い説明。`毎分 120 リクエスト` など。`tone` を付けるときは、その意味をここに書きます。色だけでは伝わりません。',
+  'Good, on the way to bad, or bad: the color of its edge.':
+    '良い、悪くなりかけ、悪い、のどれか。端の色が変わります。',
+  'The address of its page. The node is then a link.':
+    'ページのアドレス。渡すと箱がリンクになります。',
+  'The key of the one that calls.': '呼ぶ側のキー。',
+  'The key of the one that is called.': '呼ばれる側のキー。',
+  'A few words on the line, such as the share that failed.':
+    '線の上に出る短い説明。失敗した割合などです。',
+  'Its name, such as that of the function.': '名前。関数の名前などです。',
+  'All that was spent in it, with what it called.':
+    'ここで使った量の全部。呼び出した先の分も含みます。',
+  'What it called.': 'ここから呼び出したもの。',
+  'The name of its place on the axis, such as the day.': '横軸に出る名前。日付などです。',
+  'The first number of the time.': 'その期間の最初の数。',
+  'The last number of the time.': 'その期間の最後の数。',
+  'How large its field is, compared with the others. What is not above zero has none.':
+    'ほかと比べたマスの大きさ。0 以下のものはマスが出ません。',
+  'Which of the groups it belongs to, by name. Those of a group are beside each other, in one color.':
+    '入るグループの名前。同じグループのものは隣り合い、同じ色になります。',
+  'A color of its own: one of the eight chart colors by its number, or any CSS color.':
+    '個別の色。8 つのチャートの色の番号か、CSS の色を渡します。',
+  'The name of what it comes from: `Search`.': 'どこから来るかの名前。`検索` など。',
+  'The name of what it goes to. The same name is always the same node.':
+    'どこへ行くかの名前。同じ名前は、いつも同じ箱になります。',
+  'How much. The flow is as thick as this.': '量。流れの太さになります。',
+  'A few words below the title: what is counted, or since when.':
+    '題名の下に出る短い説明。何を数えたか、いつからかなどです。',
+  'Its title becomes a button that calls `onSort`.':
+    '題名がボタンになり、押すと `onSort` が呼ばれます。',
+  'Where it is, below its title among the hours: `Room 2`.':
+    '場所。時間の並ぶ表示で、題名と時刻の下に出ます。`会議室 2` など。',
 };

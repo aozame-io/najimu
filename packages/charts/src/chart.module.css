@@ -325,6 +325,12 @@
   }
 }
 
+@container (max-width: 64em) {
+  .are-wide > .is-extra {
+    visibility: hidden;
+  }
+}
+
 /* Long ones at the ends stay within the plot */
 @container (max-width: 40em) {
   .are-long > :first-child {
