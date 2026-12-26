@@ -119,12 +119,16 @@ FRAMEWORKS.forEach((framework) => {
 
     test('should keep a toast while the pointer is on it', async ({ page }) => {
       await menuOf(page, 'Aoi Tanaka').click();
+      // The toast has one second. A slow machine needs longer to reach it, so the clock of the page waits
+      await page.clock.install();
+      await page.clock.pauseAt(Date.now() + 60_000);
       await page.getByRole('menuitem', { name: 'Copy the name' }).click();
       const toast = page.getByText('Copied.');
       await toast.hover();
-      await page.waitForTimeout(1500); // longer than the second that it has
+      await page.clock.runFor(5000);
       await expect(toast).toBeVisible();
       await page.mouse.move(5, 5);
+      await page.clock.resume();
       await expect(toast).toBeHidden();
     });
 
