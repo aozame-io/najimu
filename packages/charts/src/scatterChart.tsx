@@ -57,7 +57,7 @@ const RADIUS = { plain: 4, highlighted: 6.5 };
  * points far from it are what matters.
  *
  * A point says its name and numbers when the pointer is near it. A click, a tap or the arrow keys
- * choose one. All of them are in the table below, which is also what a page without script has.
+ * choose one, and with `onOpen` a press opens it. All of them are in the table below, which is also what a page without script has.
  */
 export function ScatterChart({
   label,
@@ -72,6 +72,7 @@ export function ScatterChart({
   id = 'id',
   selected,
   onSelect,
+  onOpen,
   height = 240,
   legend,
   table = true,
@@ -234,7 +235,7 @@ export function ScatterChart({
             <MarkLines scale={up} marks={marks} />
           </div>
           <PointPicker
-            {...{ label, points, selected, onSelect, linesOf }}
+            {...{ label, points, selected, onSelect, onOpen, linesOf }}
             markOf={(point) => key(point.series)}
           />
         </div>

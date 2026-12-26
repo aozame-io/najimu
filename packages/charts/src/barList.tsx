@@ -1,7 +1,7 @@
 /** @jsxRuntime automatic */
 /** @jsxImportSource #jsx */
 import { useLocale } from '#core';
-import type { ReactElement } from '#jsx';
+import type { ReactElement, ReactNode } from '#jsx';
 
 import { cx, styleOf } from './cx';
 import { singleOf, partOf, writerOf, type ChartColor, type ChartFormat } from './data';
@@ -14,7 +14,13 @@ import s from './barList.module.css';
 export type BarListItem = {
   /** Its name. A `Link` makes the way to its page. */
   label: string | ReactElement;
-  value: number;
+  /** `null` where there is no number: a dash stands in its place, and there is no bar. */
+  value: number | null;
+  /**
+   * A few words after the name, quieter than it, such as `of 40 calls`. A `Badge` or a `Link` can
+   * stand there too.
+   */
+  note?: ReactNode;
   /** A color of its own, such as for the one that is meant. */
   color?: ChartColor;
 };
@@ -55,23 +61,26 @@ export function BarList({
   const isNone = items.length === 0;
   const state = stateOf(own, isNone);
   const write = writerOf(locale, format);
-  const most = max ?? Math.max(0, ...items.map(({ value }) => partOf(value)));
+  const most = max ?? Math.max(0, ...items.map(({ value }) => partOf(value ?? 0)));
   const widthOf = (value: number): number =>
     most <= 0 ? 0 : Math.min(100, (partOf(value) / most) * 100);
   return (
     <div className={cx(s['list'], className)} aria-busy={busyOf(own)}>
       {isNone && (state !== null || isShown(empty)) ? null : (
         <ul className={s['bars']} aria-label={label}>
-          {items.map(({ label: name, value, color: mine }, at) => (
+          {items.map(({ label: name, value, note, color: mine }, at) => (
             // oxlint-disable-next-line react/no-array-index-key -- two rows may have the same name
             <li key={at} className={s['row']}>
-              <span className={s['name']}>{name}</span>{' '}
-              <span className={s['value']}>{write(value)}</span>
+              <span className={s['name']}>
+                {name}
+                {isShown(note) ? <span className={s['note']}> {note}</span> : null}
+              </span>{' '}
+              <span className={s['value']}>{value === null ? '–' : write(value)}</span>
               <span className={s['track']} aria-hidden="true">
                 <span
                   className={s['bar']}
                   style={styleOf({
-                    width: `${Number(widthOf(value).toFixed(3))}%`,
+                    width: `${Number(widthOf(value ?? 0).toFixed(3))}%`,
                     '--mark': singleOf(mine ?? color),
                   })}
                 />

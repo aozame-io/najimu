@@ -24,6 +24,12 @@ export type ChartSeries = {
    * after the number on hover and in the table. A row without them has only its number.
    */
   note?: string;
+  /**
+   * In a bar chart, the key of a color for single bars, such as a grey for the months of last year.
+   * What it names is written as `color` is. A row without one has the color of the series. Say what
+   * the color means in words too, such as in the name of the row or in a `note`.
+   */
+  rowColor?: string;
 };
 
 /** A number that matters, as a line across the plot. */
@@ -66,6 +72,25 @@ export const singleOf = (color: ChartColor | undefined): string =>
 /** The color of each series, in their order. */
 export const colorsOf = (series: readonly { color?: ChartColor }[]): string[] =>
   series.map(({ color }, at) => (series.length === 1 ? singleOf(color) : colorOf(color, at)));
+
+/** The colors of the bars that have one of their own, in the order of the series. */
+export const rowColorsOf = (
+  data: readonly ChartRow[],
+  series: readonly ChartSeries[],
+): (string | undefined)[][] =>
+  data.map((row) =>
+    series.map(({ rowColor }) => {
+      const color = rowColor === undefined ? undefined : row[rowColor];
+      return isColor(color) ? colorOf(color, 0) : undefined;
+    }),
+  );
+
+/** A row holds anything. What is no color leaves the color of the series. */
+function isColor(value: unknown): value is ChartColor {
+  if (typeof value === 'string') return value !== '';
+  if (typeof value === 'number') return Number.isInteger(value) && value >= 1 && value <= COLORS;
+  return typeof value === 'object' && value !== null && 'light' in value && 'dark' in value;
+}
 
 export function colorOf(color: ChartColor | undefined, index: number): string {
   if (color === undefined) return `var(--najimu-chart-${(index % COLORS) + 1})`;
