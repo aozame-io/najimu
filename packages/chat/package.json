@@ -1,6 +1,6 @@
 {
   "name": "@najimu/chat",
-  "version": "0.1.3",
+  "version": "0.1.4",
   "private": true,
   "description": "Chats for React, Preact and hono/jsx: messages, replies of an assistant, voice, video calls and an emoji picker",
   "keywords": [
