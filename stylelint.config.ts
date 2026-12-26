@@ -60,10 +60,5 @@ export default {
       files: ['packages/core/src/provider.module.css', 'packages/ui/jsx/lib/look.module.css'],
       rules: { 'najimu/token-values': null, 'najimu/known-tokens': null },
     },
-    {
-      // グラフの系列の色そのもの。トークンには無い
-      files: ['packages/charts/src/colors.module.css'],
-      rules: { 'najimu/token-values': null },
-    },
   ],
 } satisfies Config;
