@@ -1,6 +1,7 @@
 /** What the scatter chart takes. */
 import type { ChartColor, ChartFormat, ChartMark, ChartRow } from './data';
 import type { StateProps } from './state';
+import type { TimeFormat } from './times';
 
 export type ScatterAxis = {
   /** The key of its number in each row of `data`. */
@@ -18,6 +19,22 @@ export type ScatterAxis = {
   max?: number;
   /** How its numbers are written: options of `Intl.NumberFormat`, or a function. */
   format?: ChartFormat;
+};
+
+/** Days or times from left to right. */
+export type ScatterTimeAxis = {
+  /** The key of its day or time in each row of `data`: `2026-12-22`, or `2026-12-22T09:30` as a clock on the wall shows it. One with a time zone, such as a `Z` at its end, throws an error. */
+  key: string;
+  /** What it says, written at the axis: `Merged`. */
+  label: string;
+  /** What is under `key` are days or times. */
+  time: true;
+  /** The day or time where the axis starts. Left out, at a round one before the first. */
+  min?: string;
+  /** The day or time where the axis ends. Left out, at a round one after the last. */
+  max?: string;
+  /** How they are written beside a point and in the table: options of `Intl.DateTimeFormat`. The axis writes its own as short as it can. */
+  format?: TimeFormat;
 };
 
 export type ScatterSeries = {
@@ -45,8 +62,8 @@ export type ScatterChartProps = StateProps & {
   data: readonly ChartRow[];
   /** The key of the name of a point. */
   name: string;
-  /** What is measured from left to right. */
-  x: ScatterAxis;
+  /** What is measured from left to right: numbers, or with `time` days or times. */
+  x: ScatterAxis | ScatterTimeAxis;
   /** What is measured from bottom to top. */
   y: ScatterAxis;
   /** The key of the kind of a point: each kind is a series, with its color and its shape. */

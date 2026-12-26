@@ -2341,6 +2341,8 @@ export const PROPS_ZH: Readonly<Record<string, string>> = {
     '供屏幕阅读器读出的名称。省略时为应用语言中的 `Dice`。',
   'What it measures, written at the axis: `Lines changed`.':
     '它衡量什么，写在轴旁：`Lines changed`。',
+  'What is measured from left to right: numbers, or with `time` days or times.':
+    '从左到右测量的内容：数字，或使用 `time` 时为日期或时间。',
   'Logarithmic: each step is ten times the one before. For numbers from very small to very large, such as sizes and durations. Numbers that are not above zero have no place on it.':
     '对数轴：每一格是前一格的十倍。适合从很小到很大的数字，例如大小和时长。不大于零的数字在上面没有位置。',
   'Where the axis starts. Left out, at a round number below the smallest value.':
@@ -2358,7 +2360,6 @@ export const PROPS_ZH: Readonly<Record<string, string>> = {
   'Says whether the point of a row is one of them.': '返回某一行的点是否属于它们。',
   'One row for each point.': '每个点一行。',
   'The key of the name of a point.': '点的名称所在的键。',
-  'What is measured from left to right.': '从左到右衡量什么。',
   'What is measured from bottom to top.': '从下到上衡量什么。',
   'The key of the kind of a point: each kind is a series, with its color and its shape.':
     '点的种类所在的键：每一种是一个系列，有自己的颜色和形状。',

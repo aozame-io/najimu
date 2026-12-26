@@ -4,10 +4,13 @@ import { mkdir, mkdtemp, rm, symlink } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { dirname, join } from 'node:path';
 
+import { warmChrome } from '../../../tests/chrome';
 import { install, PACK_TIME } from '../../../tests/packed';
 
 const FRAMEWORKS = ['react', 'preact', 'hono'] as const;
 type Framework = (typeof FRAMEWORKS)[number];
+
+warmChrome();
 
 let app: string;
 const packed = (): string => join(app, 'node_modules/@najimu/charts');
@@ -262,3 +265,20 @@ export const all = [
     // oxlint-enable no-await-in-loop
   }
 }, 120_000);
+
+test('a table wider than its place is scrolled there, and the chart stays as wide as the place', async () => {
+  const css = await Bun.file(join(packed(), 'styles.css')).text();
+  const path = process.env['BUN_CHROME_PATH'] ?? '';
+  const argv = process.getuid?.() === 0 ? ['--no-sandbox'] : [];
+  await using view = new Bun.WebView({
+    backend: { type: 'chrome', url: false, argv, ...(path === '' ? {} : { path }) },
+  });
+  await view.navigate('about:blank');
+  const widths = await view.evaluate<number[]>(`(() => {
+    document.body.innerHTML = ${JSON.stringify(`<style>${css}</style><div id="place" style="width:120px">${chartOf(pageOf('react', 1))}</div>`)};
+    document.querySelector('details').open = true;
+    return [document.querySelector('#place').scrollWidth, document.querySelector('table').offsetWidth];
+  })()`);
+  expect(widths[0]).toBe(120);
+  expect(widths[1]).toBeGreaterThan(120);
+}, 60_000);

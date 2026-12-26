@@ -1,6 +1,7 @@
 /** The points of a scatter chart: where they are, which is nearest, and which comes next. */
 import { nameOf, valueOf, type ChartRow } from './data';
 import { logScaleOf, placeOf, scaleOf, type Scale } from './scale';
+import { timeOf } from './times';
 
 export type Row = {
   /** What tells the row apart: what is under `id`, or its place in the data. */
@@ -26,6 +27,8 @@ type Keys = {
   id: string;
   name: string;
   x: string;
+  /** What is under `x` are days or times. */
+  isTime?: boolean;
   y: string;
   /** Left out, all rows are of the first series. */
   group: string | undefined;
@@ -45,7 +48,7 @@ export function rowsOf(data: readonly ChartRow[], keys: Keys): Row[] {
         name: nameOf(row, keys.name),
         series,
         isHighlighted: keys.isHighlighted(row),
-        x: valueOf(row, keys.x),
+        x: keys.isTime === true ? timeOf(row[keys.x]) : valueOf(row, keys.x),
         y: valueOf(row, keys.y),
         row,
       },

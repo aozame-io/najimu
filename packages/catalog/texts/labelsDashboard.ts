@@ -12,6 +12,7 @@ export const DASHBOARD_JA: Readonly<Record<string, string>> = {
   Highlighted: '目立たせる',
   Thousand: '1,000 個の点',
   Linear: '対数でない軸',
+  Times: '日時の軸',
 };
 
 export const DASHBOARD_ZH: Readonly<Record<string, string>> = {
@@ -26,4 +27,5 @@ export const DASHBOARD_ZH: Readonly<Record<string, string>> = {
   Highlighted: '突出显示',
   Thousand: '一千个点',
   Linear: '非对数轴',
+  Times: '日期和时间的轴',
 };

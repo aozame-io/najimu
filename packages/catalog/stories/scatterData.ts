@@ -22,3 +22,14 @@ export const pullRequests = (count: number) =>
   });
 
 export const PULLS = pullRequests(160);
+
+/** Ninety builds in the three weeks before Christmas, with the time they ended and the minutes they took. */
+export const BUILDS = Array.from({ length: 90 }, (_, index) => {
+  const minutes = Math.round(chance(index + 1) * 21 * 24 * 60);
+  return {
+    id: index + 1,
+    name: `#${index + 1}`,
+    ended: new Date(Date.UTC(2026, 11, 2, 0, minutes)).toISOString().slice(0, 16),
+    minutes: Number((6 + middling(index + 300) * 3).toFixed(1)),
+  };
+});

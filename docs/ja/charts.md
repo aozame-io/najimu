@@ -310,7 +310,48 @@ export default function Merged() {
 どれが選ばれたかは `onSelect` が、行の `id` の値で知らせます。`selected` を渡すと、選ぶ点をアプリが決められます。
 これらにはページのスクリプトが要ります。スクリプトが無くても、点と表は出ます。
 
-<!-- props: ScatterChartProps ScatterAxis ScatterSeries ScatterHighlight -->
+### 日付と時刻 {#days-and-times}
+
+`time: true` を渡すと、`x` は日付（`2026-12-22`）か時刻（`2026-12-22T09:30`）の軸になります。軸は線の所で始まって線の所で終わり、線は
+きりのよい所に引きます。ちょうどの時刻、0 時、月曜日、月や年の最初の日です。
+
+```tsx file=src/Builds.tsx live=390
+import { ScatterChart } from '@najimu/charts/react';
+
+const builds = [
+  { name: '#411', ended: '2026-12-21T09:40', minutes: 6.2 },
+  { name: '#412', ended: '2026-12-21T16:05', minutes: 7.1 },
+  { name: '#413', ended: '2026-12-22T11:20', minutes: 6.4 },
+  { name: '#414', ended: '2026-12-23T10:15', minutes: 12.8 },
+  { name: '#415', ended: '2026-12-23T18:30', minutes: 6.9 },
+  { name: '#416', ended: '2026-12-25T14:00', minutes: 5.8 },
+];
+
+export default function Builds() {
+  return (
+    <ScatterChart
+      label="Builds by when they ended and how long they took"
+      data={builds}
+      name="name"
+      nameLabel="Build"
+      x={{ key: 'ended', label: 'Ended', time: true }}
+      y={{ key: 'minutes', label: 'Minutes', min: 0 }}
+    />
+  );
+}
+```
+
+時刻は、[`Schedule`](./components/dates.md) と同じく、壁の時計が示すとおりに、タイムゾーンなしで書きます。読む人の時刻に直してから渡してください。
+多くの API が返す `2026-12-22T09:30:00Z` のように、タイムゾーンの付いた時刻を渡すとエラーになります。点が間違った時刻に出ないようにするためです。
+次のように書くと、東京の時刻の `2026-12-22T18:30:00` になります。
+
+```ts nocheck
+const ended = new Date(at).toLocaleString('sv-SE', { timeZone: 'Asia/Tokyo' }).replace(' ', 'T');
+```
+
+時刻が `null` か空の行は、点が出ず、表にだけ出ます。
+
+<!-- props: ScatterChartProps ScatterAxis ScatterTimeAxis ScatterSeries ScatterHighlight -->
 
 ## 2 つの軸を色で見せる {#two-things-by-color}
 
@@ -455,4 +496,4 @@ export default function Profit() {
 ズームと、値の軸が 2 本あるチャートはありません。そういうものにはチャートのライブラリを使い、上のチャートの色を渡してください。
 世界地図は [`@najimu/maps`](./maps.md) にあります。
 
-<!-- translated from: 69594126e8ce -->
+<!-- translated from: b21a7e3e52a7 -->

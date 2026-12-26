@@ -2741,6 +2741,10 @@ VRM 是人物的文件。通过 `vrm` 传入 `@pixiv/three-vrm` 后，人物会�
 
 `highlight` 让一些点突出显示，并在图例中说明它们是什么。横线表示目标。
 
+## charts-scatterchart--times
+
+使用 `time` 时，从左到右的轴是日期或时间，按墙上时钟显示的样子书写。
+
 ## charts-scatterchart--thousand
 
 一千个点，绘图区更高。点重叠得越多，颜色越深。

@@ -9,9 +9,10 @@ import { MarkLines, MarkTexts } from './marks';
 import { Numbers } from './numbers';
 import { PointPicker } from './pointPicker';
 import { groupsOf, plottedOf, pointAxisOf, rowsOf, type Plotted, type Row } from './points';
-import { placeOf } from './scale';
+import { placeOf, type Scale } from './scale';
 import type { ScatterChartProps, ScatterSeries } from './scatterProps';
 import { busyOf, isShown, stateOf } from './state';
+import { timeAxisWriterOf, timeScaleOf, timeWriterOf } from './times';
 
 // The chart colors, which are no class
 import './colors.module.css';
@@ -20,6 +21,32 @@ import s from './scatterChart.module.css';
 
 /** A column of the table. */
 type Column = { key: string; label: string; of: (row: Row) => number | string | null };
+
+type Across = {
+  scale: Scale;
+  /** Writes a value beside its point and in the table. */
+  write: (value: number) => string;
+  /** Writes a line of the axis. */
+  writeTick: (value: number) => string;
+};
+
+/** The axis from left to right: of numbers, or of days and times. */
+function acrossOf(x: ScatterChartProps['x'], values: (number | null)[], locale: string): Across {
+  if ('time' in x) {
+    const scale = timeScaleOf(values, x);
+    return {
+      scale,
+      write: timeWriterOf(locale, x.format, values),
+      writeTick: timeAxisWriterOf(locale, scale),
+    };
+  }
+  const scale = pointAxisOf(values, x);
+  return {
+    scale,
+    write: writerOf(locale, x.format),
+    writeTick: axisWriterOf(locale, x.format, scale),
+  };
+}
 
 /** The radius of a point, and of one that stands out, in pixels. */
 const RADIUS = { plain: 4, highlighted: 6.5 };
@@ -66,6 +93,7 @@ export function ScatterChart({
     group,
     series,
     x: x.key,
+    isTime: 'time' in x,
     y: y.key,
     isHighlighted: (row) => highlight?.when(row) === true,
   });
@@ -85,17 +113,19 @@ export function ScatterChart({
     );
 
   const marks = knownMarks(givenMarks);
-  const across = pointAxisOf(
-    rows.map((row) => row.x),
+  const {
+    scale: across,
+    write: writeX,
+    writeTick: writeAcross,
+  } = acrossOf(
     x,
+    rows.map((row) => row.x),
+    locale,
   );
   const up = pointAxisOf([...rows.map((row) => row.y), ...marks.map(({ value }) => value)], y);
   const points = plottedOf(rows, across, up);
-  const [writeX, writeY] = [writerOf(locale, x.format), writerOf(locale, y.format)];
-  const [writeAcross, writeUp] = [
-    axisWriterOf(locale, x.format, across),
-    axisWriterOf(locale, y.format, up),
-  ];
+  const writeY = writerOf(locale, y.format);
+  const writeUp = axisWriterOf(locale, y.format, up);
   const isRing = (at: number): boolean =>
     (series[at]?.shape ?? (at % 2 === 1 ? 'ring' : 'dot')) === 'ring';
   const colors = series.map(({ color }, at) => colorOf(color, at));
@@ -208,7 +238,7 @@ export function ScatterChart({
             markOf={(point) => key(point.series)}
           />
         </div>
-        <div className={s['across']} aria-hidden="true">
+        <div className={cx(s['across'], 'time' in x && s['is-time'])} aria-hidden="true">
           {across.ticks.map((tick, at) => (
             <span
               key={tick}

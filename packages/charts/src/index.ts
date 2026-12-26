@@ -16,6 +16,7 @@ export type {
   ScatterChartProps,
   ScatterHighlight,
   ScatterSeries,
+  ScatterTimeAxis,
 } from './scatterProps';
 export { Sparkline, type SparklineProps } from './sparkline';
 export { chartsJa, chartsZhHans } from './words';

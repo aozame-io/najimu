@@ -41,4 +41,8 @@ export const zhCharts = {
   'of 40 calls': '共 40 个电话',
   'of 4 calls': '共 4 个电话',
   'of 52 calls': '共 52 个电话',
+  'Builds by when they ended and how long they took': '按结束时间和所用时长排列的构建',
+  Build: '构建',
+  Ended: '结束时间',
+  Minutes: '分钟',
 };
