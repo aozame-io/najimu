@@ -3,7 +3,7 @@ import { EventTimeline, type EventTimelineProps } from '@najimu/dashboard/preact
 import type { Meta, StoryObj } from '@soroe/soroe';
 import { expect } from '@soroe/soroe/test';
 
-import { busyDays, busyPeriods, events, kinds, outage, redHours } from './eventData';
+import { busyDays, busyPeriods, events, kinds, outage, redHours, shortOutages } from './eventData';
 import { inEnglish } from './language';
 
 /**
@@ -63,6 +63,16 @@ export const Weeks: Story = {
     events: busyDays(180),
     periods: busyPeriods,
     note: redHours,
+  },
+};
+/** Periods one after the other share a lane, however many a day has. One at the same time stands beside them. */
+export const ManyPeriods: Story = {
+  args: {
+    label: 'Jobs',
+    unit: 'day',
+    newestFirst: true,
+    events: busyDays(3),
+    periods: shortOutages,
   },
 };
 /** `from` and `to` show quiet hours at the ends too. A period without an end still goes on. */

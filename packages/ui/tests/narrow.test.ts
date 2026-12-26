@@ -155,4 +155,40 @@ describe.each(FRAMEWORKS)('%s', (framework) => {
       expect(reach).toEqual(room);
     },
   );
+
+  test.each(['oldest', 'newest'])(
+    'periods one after the other take one narrow lane, and all can be seen: %s first',
+    async (order) => {
+      await pages.load(framework);
+      const { wide, day } = await run<{ wide: number; day: number[][] }>(`(() => {
+        const rows = [...document.querySelectorAll('#narrow-${order} ol > li')];
+        rows[0].scrollIntoView();
+        return new Promise((done) => requestAnimationFrame(() => requestAnimationFrame(() => {
+          const row = rows.find((one) => one.querySelector('button'));
+          const { top, bottom } = row.getBoundingClientRect();
+          done({
+            wide: row.firstElementChild.getBoundingClientRect().width,
+            day: [...row.querySelectorAll('[class*="band"][style]')].map((band) => band.getBoundingClientRect())
+              .map((band) => [band.top - top, bottom - band.bottom, band.height]),
+          });
+        })));
+      })()`);
+      expect(wide).toBeLessThan(20);
+      expect(day).toHaveLength(3);
+      day.forEach(([above, below, height]) => {
+        expect(above).toBeGreaterThanOrEqual(0);
+        // One that goes on reaches over the edge by 1px
+        expect(below).toBeGreaterThanOrEqual(-1);
+        expect(height).toBeGreaterThanOrEqual(4);
+      });
+      // None on top of another, from the top
+      const inOrder = day.toSorted(([a = 0], [b = 0]) => a - b);
+      inOrder.slice(1).forEach(([above = 0], i) => {
+        const [before = 0, , height = 0] = inOrder[i] ?? [];
+        expect(above).toBeGreaterThanOrEqual(before + height);
+      });
+      // 20 minutes do not look like half a day, however tall the row is
+      expect(day[0]?.[2]).toBeLessThan(6);
+    },
+  );
 });

@@ -89,6 +89,10 @@
 
 半年分の日々です。見えていない行は、そこまで送るまで配置を計算しません。
 
+## components-eventtimeline--many-periods
+
+重ならない期間は、1 日に何本あっても同じ列に入ります。同じ時間に重なるものだけが横に並びます。
+
 ## components-eventtimeline--newest-first
 
 `newestFirst` を渡すと最後の行がいちばん上に来るので、今日からさかのぼって読めます。`open` で、その行を最初から開いておけます。`note` は行の右端に短い言葉を出します。

@@ -63,3 +63,18 @@ export function redHours({ events: shown }: EventSpan): string | undefined {
   const alerts = shown.filter(({ kind }) => kind === 'alert').length;
   return alerts === 0 ? undefined : `Red ${(alerts / 5).toFixed(1)} h`;
 }
+
+const red = (start: string, end: string): EventPeriod => ({ id: start, label: 'Red', start, end });
+/** Short ones on one day, one until the next morning, and work that goes on beside them. */
+export const shortOutages: readonly EventPeriod[] = [
+  red(`${dayAfter(1)}T00:00`, `${dayAfter(1)}T00:20`),
+  red(`${dayAfter(1)}T03:51`, `${dayAfter(1)}T04:02`),
+  red(`${dayAfter(1)}T13:00`, `${dayAfter(2)}T09:08`),
+  {
+    id: 'move',
+    label: 'Move',
+    tone: 'warning',
+    start: `${dayAfter(1)}T10:00`,
+    end: `${dayAfter(1)}T16:00`,
+  },
+];
