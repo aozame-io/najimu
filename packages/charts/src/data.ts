@@ -19,6 +19,11 @@ export type ChartSeries = {
   color?: ChartColor;
   /** In a line chart, a broken line: for what is not measured now, such as last month or a forecast. */
   dashed?: boolean;
+  /**
+   * The key of a few words about each of its numbers, such as `of 4 calls` beside a share. They show
+   * after the number on hover and in the table. A row without them has only its number.
+   */
+  note?: string;
 };
 
 /** A number that matters, as a line across the plot. */
@@ -72,6 +77,10 @@ export const valuesOf = (
   data: readonly ChartRow[],
   series: readonly ChartSeries[],
 ): (number | null)[][] => data.map((row) => series.map(({ key }) => valueOf(row, key)));
+
+/** The few words about each number, in the order of the series. Empty where there are none. */
+export const notesOf = (data: readonly ChartRow[], series: readonly ChartSeries[]): string[][] =>
+  data.map((row) => series.map(({ note }) => (note === undefined ? '' : nameOf(row, note))));
 
 /** Where a part of a stack starts and ends, on the value axis. */
 export type Part = { from: number; to: number };

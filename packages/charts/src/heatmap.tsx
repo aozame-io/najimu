@@ -14,6 +14,7 @@ import {
 } from './data';
 import { Numbers } from './numbers';
 import { busyOf, isShown, stateOf, type StateProps } from './state';
+import { TAPPED } from './tapped';
 import { useQuiet } from './useQuiet';
 
 // The chart colors, which are no class
@@ -109,7 +110,7 @@ export function Heatmap({
     namedEvery(columns.length, NAMES / 2),
   ];
   return (
-    <figure ref={figureRef} {...about}>
+    <figure ref={figureRef} {...about} {...TAPPED}>
       <div className={s['plot']} aria-hidden="true">
         {rows.map(({ label: name }, row) => (
           // oxlint-disable-next-line react/no-array-index-key -- two rows may have the same name

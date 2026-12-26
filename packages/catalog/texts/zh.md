@@ -2680,6 +2680,10 @@ VRM 是人物的文件。通过 `vrm` 传入 `@pixiv/three-vrm` 后，人物会�
 
 `marks` 在重要的数值（如目标）处画一条线。数值轴会延伸到这条线，屏幕阅读器也会读到它。
 
+## charts-barchart--notes
+
+`note` 在每个数字之后加上简短的说明，悬停时和表格中都会显示：这里是比例对应的电话总数。
+
 ## charts-linechart--before
 
 带 `dashed` 的系列画成虚线：这里是用来和本周比较的上周。

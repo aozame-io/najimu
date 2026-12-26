@@ -35,4 +35,11 @@ export const jaCharts = {
   Fix: '修正',
   'Open for more than two days': '2 日より長く開いていた',
   'Goal: one day': '目標: 1 日',
+  'Calls answered in time': '時間内に出た電話',
+  'In time': '時間内',
+  'of 38 calls': '38 件のうち',
+  'of 41 calls': '41 件のうち',
+  'of 40 calls': '40 件のうち',
+  'of 4 calls': '4 件のうち',
+  'of 52 calls': '52 件のうち',
 };

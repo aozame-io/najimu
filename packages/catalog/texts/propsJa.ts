@@ -1564,6 +1564,8 @@ export const PROPS_JA: Readonly<Record<string, string>> = {
     'カレンダーの横に並ぶ、1 回押すだけで選べる期間。`Last 7 days` や `This month` など。',
   'In a line chart, a broken line: for what is not measured now, such as last month or a forecast.':
     '折れ線グラフで破線にします。先月の数や予測など、今測ったものではない数のため。',
+  'The key of a few words about each of its numbers, such as `of 4 calls` beside a share. They show after the number on hover and in the table. A row without them has only its number.':
+    'それぞれの数に添える短い言葉のキー。割合の横の「4 件のうち」など。ポインターを重ねたときと表で、数の後ろに出ます。言葉の無い行は数だけです。',
   'What it is, written on the line: `Goal`.': '何の線か。線の上に書きます。`Goal` など。',
   'Left out, the color of the text.': '省くと、文字の色です。',
   'Its name.': '名前。',

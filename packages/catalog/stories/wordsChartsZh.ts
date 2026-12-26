@@ -34,4 +34,11 @@ export const zhCharts = {
   Fix: '修复',
   'Open for more than two days': '打开超过两天',
   'Goal: one day': '目标：一天',
+  'Calls answered in time': '及时接听的电话',
+  'In time': '及时',
+  'of 38 calls': '共 38 个电话',
+  'of 41 calls': '共 41 个电话',
+  'of 40 calls': '共 40 个电话',
+  'of 4 calls': '共 4 个电话',
+  'of 52 calls': '共 52 个电话',
 };

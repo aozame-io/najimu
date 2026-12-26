@@ -43,7 +43,7 @@ Preact では `@najimu/charts/preact` から、hono/jsx では `@najimu/charts/h
 
 - **小さい。** 下にチャートのライブラリは無く、canvas も使いません。描く領域は HTML と CSS で、SVG は線と輪と点にだけ使います。
 - **HTML だけで出来上がる。** ブラウザーで何も測りません。サーバーがチャートを丸ごと書き、チャートは置かれた場所の幅に合わせて伸び縮みします。
-  ポインターを重ねたときの数は CSS で出すので、レポートのような HTML だけのページでも、スクリプトなしで出ます。
+  ポインターを重ねたときの数は CSS で出すので、レポートのような HTML だけのページでも、スクリプトなしで出ます。指でタップしたときも同じです。
   散布図の点の数を出すときだけ、ページのスクリプトが要ります。
 - **見えなくても読める。** どのチャートの数も、表か一覧の文字として入っています。系列の名前は凡例に出ます。
 
@@ -60,6 +60,35 @@ Preact では `@najimu/charts/preact` から、hono/jsx では `@najimu/charts/h
 `series` の項目は次のとおりです。
 
 <!-- props: ChartSeries -->
+
+### 数に添える短い言葉 {#a-few-words-about-a-number}
+
+同じ 75% でも、4 件のうちと 400 件のうちでは意味が違います。`note` には、系列のそれぞれの数に添える短い言葉のキーを渡します。
+言葉は、ポインターを重ねたときと表で、数の後ろに出ます。
+
+```tsx file=src/Answered.tsx live=330
+import { BarChart } from '@najimu/charts/react';
+
+const days = [
+  { day: 'Mon', share: 0.92, calls: 'of 38 calls' },
+  { day: 'Tue', share: 0.88, calls: 'of 41 calls' },
+  { day: 'Wed', share: 0.95, calls: 'of 40 calls' },
+  { day: 'Thu', share: 0.75, calls: 'of 4 calls' },
+];
+
+export default function Answered() {
+  return (
+    <BarChart
+      label="Calls answered in time"
+      data={days}
+      x="day"
+      max={1}
+      format={{ style: 'percent' }}
+      series={[{ key: 'share', label: 'In time', note: 'calls' }]}
+    />
+  );
+}
+```
 
 ### 数が届くまで {#numbers-that-are-on-their-way}
 
@@ -408,6 +437,7 @@ export default function Profit() {
 - 散布図の点は一覧にもなっていて、矢印キーで次の点へ進めます。すべての点は表にあります。
 - `marks` の名前と数は、表の前に読み上げられます。
 - ポインターを重ねたときの数は表と同じです。<kbd>Esc</kbd> を押すと、ポインターを動かさなくても消えます。
+- 指でタップしても、その場所の数が出ます。そのために、チャートはタップやクリックでフォーカスを受け取ります。<kbd>Tab</kbd> キーでは止まりません。
 - スパークラインは 1 枚の絵です。何を表すかは `label` が伝えます。
 
 ## スタイル {#styles}
@@ -425,4 +455,4 @@ export default function Profit() {
 ズームと、値の軸が 2 本あるチャートはありません。そういうものにはチャートのライブラリを使い、上のチャートの色を渡してください。
 世界地図は [`@najimu/maps`](./maps.md) にあります。
 
-<!-- translated from: 44feba1ae55a -->
+<!-- translated from: 69594126e8ce -->
