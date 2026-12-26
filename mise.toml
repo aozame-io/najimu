@@ -113,8 +113,18 @@ depends = ["setup"]
 dir = "packages/catalog"
 run = "bunx --bun soroe test"
 
+[tasks."test:stories:react"]
+description = "カタログの全部の見本を、npm に出す形の部品と React で描いて、play を確かめる。引数は soroe test に渡る（例: `mise run test:stories:react -- Dialog`）"
+depends = ["setup"]
+run = "bun packages/catalog/packed.ts react"
+
+[tasks."test:stories:hono"]
+description = "test:stories:react と同じことを hono/jsx で"
+depends = ["setup"]
+run = "bun packages/catalog/packed.ts hono"
+
 [tasks."test:a11y"]
-description = "カタログの全部の見本を、ダークテーマ・ハイコントラスト・幅 320px で確かめる（axe、フォーカスの線、はみ出し）"
+description = "カタログの全部の見本を、ダークテーマ・ハイコントラスト・幅 320px で確かめる（axe、フォーカスの線、はみ出し）。小さい画面での小窓と、狭い場所に置いたときの幅も"
 depends = ["setup"]
 run = "bun test --parallel --timeout 20000 packages/catalog/tests/a11y"
 
@@ -237,7 +247,7 @@ depends = ["setup"]
 run = "gitleaks git -v --redact --no-banner --config .gitleaks.toml"
 
 [tasks.check]
-description = "CI の「検査とテスト」と同じ検査。見本をブラウザーで動かす test:stories・test:a11y・test:docs・test:e2e は時間がかかるので、CI の別のジョブが回す"
+description = "CI の「検査とテスト」と同じ検査。見本をブラウザーで動かす test:stories（:react・:hono）・test:a11y・test:docs・test:e2e は時間がかかるので、CI の別のジョブが回す"
 depends = [
   "fmt:check",
   "lint",

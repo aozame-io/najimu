@@ -1,0 +1,3 @@
+# 部品と見本の `#jsx` を hono につなぐ。条件を付けないと Preact になる
+[serve.static]
+plugins = ["./honoPlugin.ts"]

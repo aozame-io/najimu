@@ -1,6 +1,6 @@
 /** @jsxRuntime automatic */
 /** @jsxImportSource #jsx */
-import type { ComponentProps, ReactNode } from '#jsx';
+import { fieldProps, type ComponentProps, type ReactNode } from '#jsx';
 
 import { checkedOf } from '../../src/dom';
 import { lookOf, type LookProps } from '../look';
@@ -43,7 +43,7 @@ export function ChoiceCard({
   return (
     <label {...lookOf(s['card'], { accent, className, style })} data-choice-card="">
       <input
-        {...props}
+        {...fieldProps(props)}
         {...(checked === undefined ? {} : { checked })}
         className={s['input']}
         type={type}

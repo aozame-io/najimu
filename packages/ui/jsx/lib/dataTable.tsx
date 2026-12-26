@@ -259,7 +259,7 @@ export function DataTable<Row extends { id: string }>(props: DataTableProps<Row>
     </Table>
   );
   return (
-    <div aria-busy={isBusy(parts) ? 'true' : undefined}>
+    <div className={s['data']} aria-busy={isBusy(parts) ? 'true' : undefined}>
       {table}
       {isFiltered ? (
         <div className={s['found']}>

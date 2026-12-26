@@ -6,8 +6,16 @@
   "//": "npm には出さない（pack.ts を置かない）。サイトの catalog/ に出るカタログで、Preact で描く。カタログを動かす Soroe は npm のもの",
   "type": "module",
   "imports": {
-    "#jsx": "@najimu/core/jsx/preact",
-    "#jsx/*": "@najimu/core/jsx/preact"
+    "#jsx": {
+      "react": "@najimu/core/jsx/react",
+      "hono": "@najimu/core/jsx/hono",
+      "default": "@najimu/core/jsx/preact"
+    },
+    "#jsx/*": {
+      "react": "react/*",
+      "hono": "hono/jsx/*",
+      "default": "@najimu/core/jsx/preact"
+    }
   },
   "devDependencies": {
     "@najimu/barcode": "workspace:*",

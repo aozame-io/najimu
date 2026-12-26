@@ -1,3 +1,8 @@
+/* In a grid or a row it gets narrower than its table, which scrolls then */
+.data {
+  min-width: 0;
+}
+
 .sort {
   display: inline-flex;
   gap: var(--najimu-space-xs);

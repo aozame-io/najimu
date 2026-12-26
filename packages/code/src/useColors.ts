@@ -1,10 +1,15 @@
-import { useEffect, useMemo, useState } from '#jsx';
+import { useEffect, useLayoutEffect, useMemo, useState } from '#jsx';
 
 import { colorsOf, isLoaded, loadLanguage, type Line } from './colors';
 
 /** Fetches a language. The answer changes when it is there, or when another language is asked for. */
 export function useLanguage(language: string | undefined): string {
   const [loaded, setLoaded] = useState('');
+  // One that is there already comes in before the page is painted, but not in the first drawing: that
+  // has to be what the server wrote, which has no colors
+  useLayoutEffect(() => {
+    if (language !== undefined && isLoaded(language)) setLoaded(language);
+  }, [language]);
   useEffect(() => {
     if (language === undefined || isLoaded(language)) return undefined;
     let isGone = false;
@@ -21,8 +26,7 @@ export function useLanguage(language: string | undefined): string {
       isGone = true;
     };
   }, [language]);
-  const isThere = language !== undefined && (loaded === language || isLoaded(language));
-  return isThere ? language : '';
+  return language !== undefined && loaded === language ? language : '';
 }
 
 /** The lines of a text in colors. Undefined until its language is there: the text shows plain meanwhile. */

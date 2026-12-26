@@ -1,6 +1,14 @@
 /** @jsxRuntime automatic */
 /** @jsxImportSource #jsx */
-import { useEffect, useId, useRef, type ComponentProps, type ReactNode } from '#jsx';
+import {
+  fieldProps,
+  textAreaProps,
+  useEffect,
+  useId,
+  useRef,
+  type ComponentProps,
+  type ReactNode,
+} from '#jsx';
 
 import { checkedOf, cx } from '../src/dom';
 import { lookOf, type Look, type LookProps } from './look';
@@ -44,7 +52,7 @@ export function TextField({
       type="text"
       aria-invalid={invalid ? 'true' : undefined}
       disabled={disabled}
-      {...props}
+      {...fieldProps(props)}
       {...(isBare
         ? lookOf(cx(s['input'], invalid && s['is-invalid']), { size, accent, className, style })
         : { className: s['within'] })}
@@ -96,7 +104,7 @@ export function TextArea({
     <textarea
       rows={3}
       aria-invalid={invalid ? 'true' : undefined}
-      {...props}
+      {...textAreaProps(props)}
       {...lookOf(cx(s['input'], code && s['is-code'], invalid && s['is-invalid']), {
         size,
         accent,
@@ -171,7 +179,7 @@ export function Switch({
       htmlFor={inputId}
     >
       <input
-        {...props}
+        {...fieldProps(props)}
         {...(busy ? { 'aria-busy': 'true', 'aria-disabled': 'true' } : {})}
         id={inputId}
         type="checkbox"
@@ -214,7 +222,7 @@ export function Choice({
   return (
     <label {...lookOf(s['option'], { size, accent, className, style })} lang={lang} title={title}>
       <input
-        {...props}
+        {...fieldProps(props)}
         {...(checked === undefined ? {} : { checked })}
         type={type}
         onChange={(e: { target: EventTarget | null }) => onChange?.(checkedOf(e))}

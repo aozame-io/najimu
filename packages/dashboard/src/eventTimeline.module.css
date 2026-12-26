@@ -1,5 +1,8 @@
 .timeline {
   display: grid;
+
+  /* Rows out of sight keep the width that they had: in an `auto` column a window that gets narrower stays as wide */
+  grid-template-columns: minmax(0, 1fr);
   gap: var(--najimu-space-m);
 }
 

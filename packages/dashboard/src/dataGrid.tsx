@@ -4,6 +4,7 @@ import { wordsOf } from '#core/internal';
 import { useEffect, useRef, useState, type ReactNode } from '#jsx';
 import { VisuallyHidden, type LoadProps } from '#ui';
 import {
+  chosen,
   enCommon,
   cx,
   isComposing,
@@ -177,6 +178,7 @@ export function DataGrid<Row extends { id: string }>(props: DataGridProps<Row>) 
       <select
         className={s['field']}
         aria-label={column.title}
+        value={text}
         onChange={(e: FieldEvent) => {
           // Chosen from the open list, it is done. The arrows on the closed one only go through it
           if (isByKeyRef.current) setEditing((now) => now && { ...now, text: textOf(e) });
@@ -192,7 +194,7 @@ export function DataGrid<Row extends { id: string }>(props: DataGridProps<Row>) 
         }}
       >
         {column.edit.map(({ id, title }) => (
-          <option key={id} value={id} selected={id === text}>
+          <option key={id} value={id} selected={chosen(id === text)}>
             {title}
           </option>
         ))}
