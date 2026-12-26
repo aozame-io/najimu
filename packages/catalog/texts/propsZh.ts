@@ -1,6 +1,35 @@
 // oxlint-disable max-lines -- 訳の表。分けても読みやすくならない
 /** Najimu の props の説明の簡体字中国語訳。キーは部品のソース（packages/）のコメントで、1 行に直したもの。無いものは英語のまま出る */
 export const PROPS_ZH: Readonly<Record<string, string>> = {
+  'What the list can be narrowed by. Each gets a button that opens its fields.':
+    '可按什么筛选。每一项都有一个打开其输入框的按钮。',
+  'What it is narrowed to, by the `id` of the field. Left out, the bar keeps it itself.':
+    '当前的筛选条件，按字段的 `id` 保存。省略时由筛选栏自己保存。',
+  'The filters at first, while the bar keeps them.': '由筛选栏自己保存时的初始条件。',
+  'Told at each change. `filterRows` narrows a list by them, and a `DataTable` takes them too.':
+    '每次变化时调用。可用 `filterRows` 筛选列表，也可直接传给 `DataTable`。',
+  'How many things are left. It shows, and screen readers hear each change.':
+    '剩余的数量。会显示出来，每次变化时屏幕阅读器都会读出。',
+  'The name of the bar for screen readers, and of the sheet in a narrow place: `Filters`.':
+    '供屏幕阅读器使用的筛选栏名称，在窄的地方也是面板的标题：`Filters`。',
+  'The locale of days and numbers. Left out, it is that of the provider, or of the page.':
+    '日期和数字的语言区域。省略时使用提供者或页面的语言。',
+  'What stands before the buttons: a `SearchField` or a `SearchBox`.':
+    '放在按钮前面的内容：`SearchField` 或 `SearchBox`。',
+  'As the `id` of a column of a `DataTable`, or of what `filterRows` gets.':
+    '与 `DataTable` 的列或传给 `filterRows` 的列的 `id` 相同。',
+  'How it is filtered: a text, a range of numbers or of days, or choices to tick.':
+    '筛选方式：文字、数字或日期的范围，或可勾选的选项。',
+  'How many there are of it, where you know.': '该项的数量，已知时传入。',
+  'The words. Left out, the field keeps them itself.': '输入的文字。省略时由输入框自己保存。',
+  'Its name in a form that is sent, with the words.': '提交表单时的名称，值为输入的文字。',
+  'What is suggested: words that were searched before, pages, people. With `onSearch`, what was found.':
+    '建议的内容：以前搜索过的词、页面、人。有 `onSearch` 时传入找到的内容。',
+  'Finds the suggestions elsewhere, such as on a server. Called for each change of the words.':
+    '在别处（例如服务器）查找建议。文字每次变化时调用。',
+  'Enter: search for these words.': '按下 Enter 时：用这些文字搜索。',
+  'A suggestion was chosen. Left out, its title is searched for, as if it was typed.':
+    '选中了建议。省略时，会像输入了它的标题一样进行搜索。',
   'How many characters fit, counted as `maxLength` of HTML does. The count stands below the field. Nothing is cut off: a longer text stays, is marked as wrong, and stops the form.':
     '可容纳的字符数，计数方式与 HTML 的 `maxLength` 相同。当前字符数显示在输入框下方。过长的文字不会被截断，而是保留并标记为错误，同时阻止表单提交。',
   'As high as the text in it, from `rows` up to half of the window. Then it scrolls.':

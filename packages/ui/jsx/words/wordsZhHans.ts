@@ -12,10 +12,14 @@ import { zhHansTime } from '../time/wordsTime';
 /** The words of the components in Simplified Chinese: `words={{ 'zh-Hans': zhHans }}` on the provider. */
 import type { Words } from './words';
 import { zhHansActions } from './wordsActions';
+import { zhHansField } from './wordsField';
+import { zhHansFilter } from './wordsFilter';
 
 export const zhHans: Words = {
   ...zhHansActions,
   ...zhHansCamera,
+  ...zhHansField,
+  ...zhHansFilter,
   ...zhHansGuide,
   ...zhHansIcons,
   ...zhHansInstall,
@@ -37,13 +41,9 @@ export const zhHans: Words = {
   choose: '请选择',
   found: (count) => (count === 0 ? '没有结果' : `${String(count)} 条结果`),
   chosen: '已选择',
-  addNew: (text) => `添加“${text}”`,
-  chooseUpTo: (max) => `最多可选 ${String(max)} 项`,
   selectAll: '全选',
   remove: (title) => `移除${title}`,
   required: '必填',
-  charactersUpTo: (limit) => `最多 ${String(limit)} 个字符`,
-  tooLong: (limit) => `内容过长，最多 ${String(limit)} 个字符。`,
   clear: '清除',
   showPassword: '显示密码',
   decrease: '减少',
@@ -94,8 +94,6 @@ export const zhHans: Words = {
   filterBy: (column) => `按${column}筛选`,
   filteredBy: (column) => `已按${column}筛选`,
   clearFilters: '清除筛选',
-  columns: '显示的列',
-  sum: '合计',
   minimum: '最小值',
   maximum: '最大值',
   sortedBy: (column, direction) => `${column}，${direction === 'ascending' ? '升序' : '降序'}`,

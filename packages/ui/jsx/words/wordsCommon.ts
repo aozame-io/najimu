@@ -19,18 +19,11 @@ export type CommonWords = {
   /** What a search came to, also for 0. */
   found: (count: number) => string;
   chosen: string;
-  /** The last line of a list, for words that are not in it: `Add “music”`. */
-  addNew: (text: string) => string;
-  /** When no more can be chosen. */
-  chooseUpTo: (max: number) => string;
   selectAll: string;
   remove: (title: string) => string;
   /** Fields */
   /** After the label of a field that has to be filled in. */
   required: string;
-  /** How long a text may be, before and after it is too long. */
-  charactersUpTo: (limit: number) => string;
-  tooLong: (limit: number) => string;
   clear: string;
   showPassword: string;
   decrease: string;
@@ -100,9 +93,6 @@ export type CommonWords = {
   filterBy: (column: string) => string;
   filteredBy: (column: string) => string;
   clearFilters: string;
-  /** The button over the table that chooses the columns to show, and the name of the last row. */
-  columns: string;
-  sum: string;
   /** The two ends of a range of numbers. */
   minimum: string;
   maximum: string;
@@ -134,13 +124,9 @@ export const enCommon: CommonWords = {
     return count === 1 ? '1 result' : `${String(count)} results`;
   },
   chosen: 'Chosen',
-  addNew: (text) => `Add “${text}”`,
-  chooseUpTo: (max) => `No more than ${String(max)} can be chosen`,
   selectAll: 'Choose all',
   remove: (title) => `Remove ${title}`,
   required: 'Required',
-  charactersUpTo: (limit) => `Up to ${String(limit)} characters`,
-  tooLong: (limit) => `Too long. Use up to ${String(limit)} characters.`,
   clear: 'Clear',
   showPassword: 'Show password',
   decrease: 'Decrease',
@@ -191,8 +177,6 @@ export const enCommon: CommonWords = {
   filterBy: (column) => `Filter by ${column}`,
   filteredBy: (column) => `Filtered by ${column}`,
   clearFilters: 'Clear filters',
-  columns: 'Columns',
-  sum: 'Total',
   minimum: 'Minimum',
   maximum: 'Maximum',
   sortedBy: (column, direction) => `${column}, ${direction}`,

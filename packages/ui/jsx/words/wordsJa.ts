@@ -12,10 +12,14 @@ import { jaTime } from '../time/wordsTime';
 /** The words of the components in Japanese: `words={{ ja }}` on the provider. */
 import type { Words } from './words';
 import { jaActions } from './wordsActions';
+import { jaField } from './wordsField';
+import { jaFilter } from './wordsFilter';
 
 export const ja: Words = {
   ...jaActions,
   ...jaCamera,
+  ...jaField,
+  ...jaFilter,
   ...jaGuide,
   ...jaIcons,
   ...jaInstall,
@@ -37,13 +41,9 @@ export const ja: Words = {
   choose: '選んでください',
   found: (count) => (count === 0 ? '見つかりません' : `${String(count)} 件`),
   chosen: '選んだもの',
-  addNew: (text) => `「${text}」を追加`,
-  chooseUpTo: (max) => `選べるのは ${String(max)} 個までです`,
   selectAll: 'すべて選ぶ',
   remove: (title) => `${title}を外す`,
   required: '必須',
-  charactersUpTo: (limit) => `${String(limit)} 文字まで`,
-  tooLong: (limit) => `長すぎます。${String(limit)} 文字までにしてください。`,
   clear: '消す',
   showPassword: 'パスワードを表示',
   decrease: '減らす',
@@ -94,8 +94,6 @@ export const ja: Words = {
   filterBy: (column) => `${column}で絞り込む`,
   filteredBy: (column) => `${column}で絞り込み中`,
   clearFilters: '絞り込みをやめる',
-  columns: '表示する列',
-  sum: '合計',
   minimum: '最小',
   maximum: '最大',
   sortedBy: (column, direction) => `${column}、${direction === 'ascending' ? '昇順' : '降順'}`,

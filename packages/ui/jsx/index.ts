@@ -203,7 +203,10 @@ export {
   type Filters,
   type Sort,
 } from './table/tableRows';
-export { type FilterOption } from './table/tableFilter';
+export { type FilterKind, type FilterOption } from './table/tableFilter';
+export { FilterBar, type FilterBarProps } from './table/filterBar';
+export { type FilterField } from './table/filterText';
+export { SearchBox, type SearchBoxProps } from './select/searchBox';
 export { VirtualList, type VirtualListProps } from './lists/virtualList';
 export { ColorPicker, type ColorPickerProps } from './color/colorPicker';
 export {

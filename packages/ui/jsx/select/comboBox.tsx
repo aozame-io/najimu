@@ -16,6 +16,7 @@ import { lookOf, type LookProps } from '../lib/look';
 import { useOwn } from '../lib/useOwn';
 import { keepFocus, MANUAL, showBeside } from '../overlays/popup';
 import { enCommon } from '../words/wordsCommon';
+import { enField } from '../words/wordsField';
 import type { ListItem } from './listNav';
 import { Tags } from './tags';
 import { useCombo } from './useCombo';
@@ -23,7 +24,7 @@ import { useCombo } from './useCombo';
 import m from '../../src/motion.module.css';
 import s from '../forms/choose.module.css';
 
-const useWords = /* @__PURE__ */ wordsOf(enCommon);
+const useWords = /* @__PURE__ */ wordsOf(enCommon, enField);
 
 type FieldProps<T extends ListItem> = LookProps &
   LoadProps & {

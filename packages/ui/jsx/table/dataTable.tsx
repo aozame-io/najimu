@@ -13,6 +13,7 @@ import { MoreRow } from '../lists/loadMore';
 import { isBusy, isShown, type MoreProps } from '../lists/moreParts';
 import { useKept, useNow } from '../lists/useKept';
 import { enCommon } from '../words/wordsCommon';
+import { enFilter } from '../words/wordsFilter';
 import type { Column, DataTableProps } from './dataTableProps';
 import { Table } from './table';
 import { ColumnChoice } from './tableColumns';
@@ -33,7 +34,7 @@ import t from './table.module.css';
 
 export type { Column, DataTableProps } from './dataTableProps';
 
-const useWords = /* @__PURE__ */ wordsOf(enCommon);
+const useWords = /* @__PURE__ */ wordsOf(enCommon, enFilter);
 
 /** A table whose rows can be sorted by a column and chosen. For a plain one use `Table`. */
 export function DataTable<Row extends { id: string }>(props: DataTableProps<Row>) {

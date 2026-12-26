@@ -174,6 +174,19 @@
 
 图片、文件夹，以及每个种类的图标。
 
+## components-filterbar
+
+用于筛选列表、表格或卡片页面。
+
+- `fields` 的每一项都有一个按钮，按下即可打开。生效的条件列在下方，可逐个移除
+- `filters` 与 `DataTable` 的形式相同，用 `filterRows` 可以筛选任何列表，也可以交给服务器
+- 在窄的地方，按钮合并为一个，打开包含所有条件的面板
+- 内容中可以放 `SearchField` 或 `SearchBox`
+
+## components-filterbar--narrow
+
+在窄的地方，所有条件都在一个按钮里。
+
 ## components-iconpicker
 
 从 `@najimu/icons` 的图标中按名称搜索并选择，还可以选定样式和颜色。用于用户在应用中创建的文件夹、标签或项目。
@@ -255,6 +268,18 @@
 ## components-qrcode--with-logo
 
 `logo` 在正中放一张图片。它会遮住一部分，因此二维码会用最强的纠错级别。
+
+## components-searchbox
+
+输入时给出建议的搜索框。
+
+- 按 Enter 时，无论列表中是否有，都会用这些文字搜索（`onSubmit`）。只能从列表中选择时，请用 `ComboBox`
+- `items` 可以是以前搜索过的词、页面或人。传入 `onSearch` 则由服务器查找
+- 选中建议后会用它搜索。传入 `onChoose` 可以自行决定，例如打开它的页面
+
+## components-searchbox--open
+
+展开状态的示例。
 
 ## components-selectionbar
 

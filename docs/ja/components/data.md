@@ -3,6 +3,7 @@
 このページのコードには、`@najimu/ui` のほかに `@najimu/dashboard` も要ります。[パッケージ](../install.md#packages)を見てください。
 
 - 行と列: `Table`。並べ替え、絞り込み、行の選択があるなら `DataTable`
+- 一覧の絞り込みと、検索の欄: [`FilterBar` と `SearchBox`](#searching-and-filtering)
 - 1 つのものについての項目と値: `DataList`
 - 入れ子のもの: `Tree`
 - 縦に並べる項目。少しずつ読み込むときも: `List`
@@ -858,6 +859,115 @@ export default function Jobs() {
 
 <!-- props: EventTimeline TimelineEvent EventKind EventPeriod EventSpan -->
 
+## 検索と絞り込み {#searching-and-filtering}
+
+`FilterBar` は、一覧、カードのページ、地図など、表でないものも絞り込めます。`fields` の 1 つずつにボタンが付き、効いている条件は下に並んで、
+1 つずつ外せます。残った数は `count` で伝えます。`SearchField` は中に入れてください。
+
+```tsx file=src/Orders.tsx live=360
+import {
+  FilterBar,
+  filterRows,
+  List,
+  SearchField,
+  Stack,
+  type FilterField,
+  type Filters,
+} from '@najimu/ui/react';
+import { useState } from 'react';
+
+type Order = { id: string; customer: string; status: string; total: number; day: string };
+
+const ORDERS: Order[] = [
+  { id: '1041', customer: 'Ada Park', status: 'open', total: 120, day: '2026-12-21' },
+  { id: '1040', customer: 'Ben Ito', status: 'sent', total: 45, day: '2026-12-20' },
+  { id: '1039', customer: 'Cho Lee', status: 'open', total: 80, day: '2026-12-18' },
+];
+
+const FIELDS: FilterField[] = [
+  {
+    id: 'status',
+    title: 'Status',
+    filter: [
+      { id: 'open', title: 'Open', count: 2 },
+      { id: 'sent', title: 'Sent', count: 1 },
+    ],
+  },
+  { id: 'total', title: 'Total', filter: 'number' },
+  { id: 'day', title: 'Day', filter: 'date' },
+];
+
+const COLUMNS = [
+  { id: 'customer', value: (order: Order) => order.customer },
+  { id: 'status', value: (order: Order) => order.status },
+  { id: 'total', value: (order: Order) => order.total },
+  { id: 'day', value: (order: Order) => order.day },
+];
+
+export default function Orders() {
+  const [filters, setFilters] = useState<Filters>({ status: { values: ['open'] } });
+  const [text, setText] = useState('');
+  const orders = filterRows(ORDERS, COLUMNS, { ...filters, customer: { text } });
+  return (
+    <Stack>
+      <FilterBar fields={FIELDS} filters={filters} onFilter={setFilters} count={orders.length}>
+        <SearchField
+          aria-label="Find a customer"
+          placeholder="Find a customer"
+          value={text}
+          onChange={(event) => setText(event.currentTarget.value)}
+        />
+      </FilterBar>
+      <List label="Orders">
+        {orders.map(({ id, customer, total }) => (
+          <span key={id}>
+            {customer}: ${total}
+          </span>
+        ))}
+      </List>
+    </Stack>
+  );
+}
+```
+
+- 絞り込みは、`DataTable` と同じ `filterRows` でします。ページに全部は無いときは、`filters` をサーバーに送ってください
+- `DataTable` にも同じ `filters` を渡せます。そのときは表が件数を出すので、`count` は省いてください
+- `filter` は `"text"`、`"number"`、`"date"` か、印を付けて選ぶ選択肢です。選択肢が 10 を超えると、探す欄が付きます
+- 480 ピクセルより狭い場所では、全部が 1 つのボタンにまとまり、下から出るシートで開きます
+
+<!-- props: FilterBar FilterField FilterOption -->
+
+### 打っている間の候補 {#suggestions-while-typing}
+
+`SearchBox` は、検索する言葉の候補を出します。Enter を押すと、一覧にあってもなくても、打った言葉で検索します。一覧からだけ選んでもらうなら
+[`ComboBox`](./choosing.md#find-by-typing) を使ってください。
+
+```tsx file=src/ShopSearch.tsx live=260
+import { SearchBox, Stack, type ListItem } from '@najimu/ui/react';
+import { useState } from 'react';
+
+const SUGGESTIONS: ListItem[] = [
+  { id: 'sencha', title: 'Sencha', group: 'Searched before' },
+  { id: 'green', title: 'Green tea', group: 'Categories' },
+  { id: 'pots', title: 'Teapots', group: 'Categories' },
+];
+
+export default function ShopSearch() {
+  const [asked, setAsked] = useState('');
+  return (
+    <Stack>
+      <SearchBox aria-label="Search the shop" items={SUGGESTIONS} onSubmit={setAsked} />
+      {asked === '' ? null : <span>Results for {asked}</span>}
+    </Stack>
+  );
+}
+```
+
+`onChoose` には候補そのものが届くので、そのページを開くこともできます。候補をサーバーで探すときの `onSearch`、`loading`、`error`、`onRetry` は、`ComboBox` と
+同じです。
+
+<!-- props: SearchBox -->
+
 ## 検索した言葉 {#words-that-were-searched-for}
 
 `Highlight` は文の中の検索した言葉に印を付けます。大文字と小文字は区別しません。
@@ -882,4 +992,4 @@ export default function Results() {
 
 <!-- props: Highlight -->
 
-<!-- translated from: b53b36c80e18 -->
+<!-- translated from: b099d171fa44 -->

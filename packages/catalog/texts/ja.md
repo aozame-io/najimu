@@ -174,6 +174,19 @@
 
 画像、フォルダと、種類ごとの印です。
 
+## components-filterbar
+
+一覧や表、カードのページを絞り込みます。
+
+- `fields` の 1 つずつにボタンが付いて、押すと開く。効いている条件は下に並び、1 つずつ外せる
+- `filters` は `DataTable` と同じ形。`filterRows` でどんな一覧も絞り込める。サーバーに任せてもよい
+- 狭い場所では、ボタンが 1 つにまとまり、全部の条件が入ったシートを開く
+- 中には `SearchField` や `SearchBox` を入れる
+
+## components-filterbar--narrow
+
+狭い場所では、全部が 1 つのボタンに入ります。
+
 ## components-iconpicker
 
 `@najimu/icons` のアイコンを名前で検索して選び、スタイルと色も決められます。利用者がアプリで作るフォルダ、ラベル、プロジェクトなどに使います。
@@ -255,6 +268,18 @@
 ## components-qrcode--with-logo
 
 `logo` で真ん中に画像を置く。コードの一部が隠れるので、いちばん強いコードになる。
+
+## components-searchbox
+
+打っている間に候補を出す、検索の欄です。
+
+- Enter で、一覧にあってもなくても、その言葉で検索する（`onSubmit`）。一覧からだけ選ぶなら `ComboBox`
+- `items` は、前に検索した言葉、ページ、人など。`onSearch` を渡すと、サーバーで探す
+- 候補を選ぶと、その言葉で検索する。`onChoose` を渡すと、ページを開くなど、することを自分で決められる
+
+## components-searchbox--open
+
+開いたままの見本。
 
 ## components-selectionbar
 

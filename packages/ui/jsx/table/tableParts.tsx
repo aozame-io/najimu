@@ -8,11 +8,12 @@ import { checkedOf, cx } from '../../src/dom';
 import { IconButton } from '../buttons/button';
 import { ariaBool } from '../lib/aria';
 import { enCommon } from '../words/wordsCommon';
+import { enFilter } from '../words/wordsFilter';
 import type { Column } from './dataTableProps';
 
 import s from './dataTable.module.css';
 
-const useWords = /* @__PURE__ */ wordsOf(enCommon);
+const useWords = /* @__PURE__ */ wordsOf(enCommon, enFilter);
 
 /** A checkbox for all of them, which also says when it is only some. */
 export function AllBox({ label, count, of, onChange }: AllBoxProps) {

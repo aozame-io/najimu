@@ -1,6 +1,35 @@
 // oxlint-disable max-lines -- 訳の表。分けても読みやすくならない
 /** Najimu の props の説明の日本語訳。キーは部品のソース（packages/）のコメントで、1 行に直したもの。無いものは英語のまま出る */
 export const PROPS_JA: Readonly<Record<string, string>> = {
+  'What the list can be narrowed by. Each gets a button that opens its fields.':
+    '何で絞り込めるか。それぞれにボタンが付き、押すと欄が開きます。',
+  'What it is narrowed to, by the `id` of the field. Left out, the bar keeps it itself.':
+    '今の絞り込み。`fields` の `id` ごとに持ちます。省くと、バーが自分で持ちます。',
+  'The filters at first, while the bar keeps them.': 'バーが自分で持つときの、最初の絞り込み。',
+  'Told at each change. `filterRows` narrows a list by them, and a `DataTable` takes them too.':
+    '変わるたびに呼ばれます。`filterRows` で一覧を絞り込めます。`DataTable` にもそのまま渡せます。',
+  'How many things are left. It shows, and screen readers hear each change.':
+    '残った数。画面に出て、変わるたびに読み上げられます。',
+  'The name of the bar for screen readers, and of the sheet in a narrow place: `Filters`.':
+    '読み上げで使うバーの名前。狭い場所では、シートの見出しにもなります: `Filters`。',
+  'The locale of days and numbers. Left out, it is that of the provider, or of the page.':
+    '日付と数の書き方の言語。省くと、プロバイダーかページの言語です。',
+  'What stands before the buttons: a `SearchField` or a `SearchBox`.':
+    'ボタンの前に置くもの。`SearchField` か `SearchBox` です。',
+  'As the `id` of a column of a `DataTable`, or of what `filterRows` gets.':
+    '`DataTable` の列や、`filterRows` に渡す列の `id` と同じもの。',
+  'How it is filtered: a text, a range of numbers or of days, or choices to tick.':
+    '絞り込み方。文字、数や日付の範囲、印を付けて選ぶ選択肢のどれかです。',
+  'How many there are of it, where you know.': 'それがいくつあるか。分かるときに渡します。',
+  'The words. Left out, the field keeps them itself.': '打った言葉。省くと、欄が自分で持ちます。',
+  'Its name in a form that is sent, with the words.': '送るフォームでの名前。値は打った言葉です。',
+  'What is suggested: words that were searched before, pages, people. With `onSearch`, what was found.':
+    '候補。前に検索した言葉、ページ、人など。`onSearch` があるときは、見つかったものを渡します。',
+  'Finds the suggestions elsewhere, such as on a server. Called for each change of the words.':
+    'サーバーなど、ほかの場所で候補を探します。言葉が変わるたびに呼ばれます。',
+  'Enter: search for these words.': 'Enter が押されたとき。この言葉で検索してください。',
+  'A suggestion was chosen. Left out, its title is searched for, as if it was typed.':
+    '候補が選ばれたとき。省くと、その題名を打ったのと同じように検索します。',
   'How many characters fit, counted as `maxLength` of HTML does. The count stands below the field. Nothing is cut off: a longer text stays, is marked as wrong, and stops the form.':
     '入る文字数。HTML の `maxLength` と同じ数え方です。欄の下に今の文字数が出ます。長すぎる文は切らずに残し、間違いの印を付けて、フォームの送信を止めます。',
   'As high as the text in it, from `rows` up to half of the window. Then it scrolls.':

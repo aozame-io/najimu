@@ -12,7 +12,7 @@
 
 ## 入力する {#type-something}
 
-- `TextField`、`TextArea`、`NumberField`、`SearchField`、`PasswordField`、`CodeField`、`InlineEdit`: [文字と数](./text-fields.md)
+- `TextField`、`TextArea`、`NumberField`、`SearchField`、`SearchBox`、`PasswordField`、`CodeField`、`InlineEdit`: [文字と数](./text-fields.md)
 - `FileField`、`DropZone`、`UploadList`: [文字と数](./text-fields.md#files)
 - `DateField`、`TimeField`、`TimeSelect`、`MonthSelect`、`DatePicker`、`DateRangePicker`、`Calendar`、`RangeCalendar`: [日付と時刻](./dates.md)
 - `FormField`、`Fieldset`、ラベル、説明、エラー: [フォーム](../forms.md)
@@ -60,7 +60,7 @@
 
 ## データを見せる {#show-data}
 
-- `Table`、`DataTable`、`DataGrid`、`DataList`、`Tree`、`VirtualList`、`SortableList`、`Board`、`Tags`、`Stat`、`Timeline`、`EventTimeline`: [データ](./data.md)
+- `Table`、`DataTable`、`FilterBar`、`DataGrid`、`DataList`、`Tree`、`VirtualList`、`SortableList`、`Board`、`Tags`、`Stat`、`Timeline`、`EventTimeline`: [データ](./data.md)
 - `FileBrowser`、`FilePreview`、`FileContent`、`FileThumbnail`、`SelectionBar`: [ファイル](./files.md)
 - `FontViewer`: [フォント](./fonts.md)
 - `CsvViewer`、`JsonViewer`、`SheetView`: [CSV と JSON のビューアー](./viewers.md)
@@ -105,4 +105,4 @@
 
 - `Dice`、`rollDice`、`parseDice`: [ダイス](./dice.md)
 
-<!-- translated from: ce7c24cdbcd1 -->
+<!-- translated from: 09efcd60c54b -->

@@ -23,7 +23,7 @@ type ComboOptions<T extends ListItem> = {
   onChoose: (item: T, adding: boolean) => void;
   /** Makes an item of words that are not in the list, where it can. */
   onCreate?: ((text: string) => T | undefined) | undefined;
-  /** The line that does it. */
+  /** The line that does it. Read only with `onCreate`. */
   newLine: (text: string) => Omit<ListItem, 'id'>;
   /** It is not known yet what there is, or no more can be chosen. */
   noCreate?: boolean;
@@ -114,6 +114,7 @@ export function useCombo<T extends ListItem>(o: ComboOptions<T>) {
   return {
     text,
     open,
+    close,
     shown,
     /** What the line for a new item says, while there is one. */
     createLabel: line?.title,

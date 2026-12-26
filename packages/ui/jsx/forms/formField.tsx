@@ -6,10 +6,11 @@ import { useEffect, useId, useRef, useState, type ReactNode } from '#jsx';
 import { cx } from '../../src/dom';
 import { VisuallyHidden } from '../layout/layout';
 import { enCommon } from '../words/wordsCommon';
+import { enField } from '../words/wordsField';
 
 import s from './formField.module.css';
 
-const useWords = /* @__PURE__ */ wordsOf(enCommon);
+const useWords = /* @__PURE__ */ wordsOf(enCommon, enField);
 
 /** What ties the control to its label and its messages. Spread it on the control. */
 export type FormControl = {

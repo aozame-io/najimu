@@ -3,6 +3,7 @@
 Beside `@najimu/ui`, the code on this page needs `@najimu/dashboard`; see [Packages](../install.md#packages).
 
 - Rows and columns: `Table`. To sort them, filter them or choose some: `DataTable`
+- What narrows a list, and a field to search with: [`FilterBar` and `SearchBox`](#searching-and-filtering)
 - The facts about one thing: `DataList`
 - Things inside of things: `Tree`
 - Items below each other, also when they come part by part: `List`
@@ -861,6 +862,115 @@ export default function Jobs() {
   are the same for everyone
 
 <!-- props: EventTimeline TimelineEvent EventKind EventPeriod EventSpan -->
+
+## Searching and filtering
+
+`FilterBar` narrows what is not a table too: a list, a page of cards, a map. Each of its `fields` gets a button, what is on stands
+below with a button to take it away, and `count` says what is left. A `SearchField` goes in it as its content.
+
+```tsx file=src/Orders.tsx live=360
+import {
+  FilterBar,
+  filterRows,
+  List,
+  SearchField,
+  Stack,
+  type FilterField,
+  type Filters,
+} from '@najimu/ui/react';
+import { useState } from 'react';
+
+type Order = { id: string; customer: string; status: string; total: number; day: string };
+
+const ORDERS: Order[] = [
+  { id: '1041', customer: 'Ada Park', status: 'open', total: 120, day: '2026-12-21' },
+  { id: '1040', customer: 'Ben Ito', status: 'sent', total: 45, day: '2026-12-20' },
+  { id: '1039', customer: 'Cho Lee', status: 'open', total: 80, day: '2026-12-18' },
+];
+
+const FIELDS: FilterField[] = [
+  {
+    id: 'status',
+    title: 'Status',
+    filter: [
+      { id: 'open', title: 'Open', count: 2 },
+      { id: 'sent', title: 'Sent', count: 1 },
+    ],
+  },
+  { id: 'total', title: 'Total', filter: 'number' },
+  { id: 'day', title: 'Day', filter: 'date' },
+];
+
+const COLUMNS = [
+  { id: 'customer', value: (order: Order) => order.customer },
+  { id: 'status', value: (order: Order) => order.status },
+  { id: 'total', value: (order: Order) => order.total },
+  { id: 'day', value: (order: Order) => order.day },
+];
+
+export default function Orders() {
+  const [filters, setFilters] = useState<Filters>({ status: { values: ['open'] } });
+  const [text, setText] = useState('');
+  const orders = filterRows(ORDERS, COLUMNS, { ...filters, customer: { text } });
+  return (
+    <Stack>
+      <FilterBar fields={FIELDS} filters={filters} onFilter={setFilters} count={orders.length}>
+        <SearchField
+          aria-label="Find a customer"
+          placeholder="Find a customer"
+          value={text}
+          onChange={(event) => setText(event.currentTarget.value)}
+        />
+      </FilterBar>
+      <List label="Orders">
+        {orders.map(({ id, customer, total }) => (
+          <span key={id}>
+            {customer}: ${total}
+          </span>
+        ))}
+      </List>
+    </Stack>
+  );
+}
+```
+
+- `filterRows` does the filtering, as in a `DataTable`. For more than your page has, send the `filters` to your server
+- A `DataTable` takes the same `filters`. Then leave `count` out: the table says it
+- A field has `filter="text"`, `"number"` or `"date"`, or choices to tick. With more than 10 choices there is a field to find one
+- In a narrow place, less than 480 pixels, all are under one button, which opens a sheet from the bottom
+
+<!-- props: FilterBar FilterField FilterOption -->
+
+### Suggestions while typing
+
+`SearchBox` suggests what to search for. Enter searches for what was typed, in the list or not. To choose only from the list,
+use a [`ComboBox`](./choosing.md#find-by-typing).
+
+```tsx file=src/ShopSearch.tsx live=260
+import { SearchBox, Stack, type ListItem } from '@najimu/ui/react';
+import { useState } from 'react';
+
+const SUGGESTIONS: ListItem[] = [
+  { id: 'sencha', title: 'Sencha', group: 'Searched before' },
+  { id: 'green', title: 'Green tea', group: 'Categories' },
+  { id: 'pots', title: 'Teapots', group: 'Categories' },
+];
+
+export default function ShopSearch() {
+  const [asked, setAsked] = useState('');
+  return (
+    <Stack>
+      <SearchBox aria-label="Search the shop" items={SUGGESTIONS} onSubmit={setAsked} />
+      {asked === '' ? null : <span>Results for {asked}</span>}
+    </Stack>
+  );
+}
+```
+
+`onChoose` gets the suggestion itself, such as to open its page. `onSearch`, `loading`, `error` and `onRetry` work as in a `ComboBox`, for suggestions
+from your server.
+
+<!-- props: SearchBox -->
 
 ## Words that were searched for
 

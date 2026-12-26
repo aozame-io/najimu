@@ -10,11 +10,12 @@ import { Choice, Choices } from '../forms/field';
 import { AUTO } from '../overlays/popup';
 import { usePopover } from '../overlays/usePopover';
 import { enCommon } from '../words/wordsCommon';
+import { enFilter } from '../words/wordsFilter';
 
 import m from '../../src/motion.module.css';
 import s from './tableFilter.module.css';
 
-const useWords = /* @__PURE__ */ wordsOf(enCommon);
+const useWords = /* @__PURE__ */ wordsOf(enCommon, enFilter);
 
 export type ColumnChoiceProps = {
   /** Those that can be hidden. */

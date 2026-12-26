@@ -59,6 +59,7 @@
 - `FormField` は `limit` で文字数を数え、`TextArea` は `grows` で文に合わせて伸びます。[フォーム](./forms.md#how-long-a-text-may-be)へ
 - `ComboBox` と `MultiSelect` は、`onCreate` で一覧に無いものを足せます。`MultiSelect` には `max` もあります。[選ぶ部品](./components/choosing.md#words-that-are-not-in-the-list-yet)へ
 - `DropZone` に `maxFileSize` と `maxFiles` が付き、`onRefuse` に理由が届きます。[ファイル](./components/text-fields.md#files)へ
+- どんな一覧も絞り込める `FilterBar` と、候補の出る検索欄の `SearchBox` が入りました。[データ](./components/data.md#searching-and-filtering)へ
 
 ## 0.1.4 {#new-in-014}
 
@@ -70,4 +71,4 @@
 - `BarChart` は `rowColor` で 1 本ごとに色を変えられます。`BarList` は `null` と `note` を受け取り、`ScatterChart` には押したときの `onOpen` が付きました。[チャート](./charts.md)を見てください
 - `EventTimeline` は、重ならない `periods` を同じ列にまとめます
 
-<!-- translated from: a3e3e042339a -->
+<!-- translated from: 49acaf00956c -->

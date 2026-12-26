@@ -78,6 +78,7 @@ const CONTROLS = {
   DatePicker: control(ui.DatePicker, { locale: 'en-GB', value: '2026-12-22', onChange: nothing }, [
     '2026-12-22',
   ]),
+  SearchBox: control(ui.SearchBox, { items: ITEMS, defaultValue: 'a' }, ['a']),
 };
 
 /** What the browser sends: the `FormData` of happy-dom also takes a `<textarea disabled>`. */
