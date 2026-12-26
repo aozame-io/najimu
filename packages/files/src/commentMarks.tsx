@@ -49,6 +49,9 @@ export type CommentToggleProps<Place extends CommentPlace = CommentPlace> = {
   disabled?: boolean;
 };
 
+/** More than this is not counted on the icon, which it would cover: `99+`. The name of the button says how many. */
+const MOST = 99;
+
 /** The button in the bar of a viewer that shows the comments, with how many are open. */
 export function CommentToggle<Place extends CommentPlace>(props: CommentToggleProps<Place>) {
   const { comments, state, disabled = false } = props;
@@ -65,7 +68,7 @@ export function CommentToggle<Place extends CommentPlace>(props: CommentTogglePr
       onClick={state.toggle}
     >
       <Icon name={MessagesIcon} size="l" />
-      {count === 0 ? null : <span className={s['count']}>{count}</span>}
+      {count === 0 ? null : <span className={s['count']}>{count > MOST ? `${MOST}+` : count}</span>}
     </Tool>
   );
 }

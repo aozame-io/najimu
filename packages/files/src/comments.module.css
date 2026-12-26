@@ -391,8 +391,7 @@ button.place:focus-visible {
   inset-inline-end: 0;
   min-width: 14px;
   padding: 0 var(--najimu-space-2xs);
-  /* stylelint-disable-next-line najimu/token-values -- a number in the corner of an icon: with the smallest token it would cover the icon */
-  font-size: 10px;
+  font-size: var(--najimu-text-s);
   font-weight: var(--najimu-weight-bold);
   font-variant-numeric: tabular-nums;
   line-height: 14px;
