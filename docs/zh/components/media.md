@@ -204,7 +204,7 @@ export default function Lesson() {
 - 给出 `tracks` 后会有字幕菜单。文件是 WebVTT
 - 浏览器自己的小窗口（画中画）的按钮只在浏览器支持时出现。那个窗口会留在其他标签页和应用之上。要把视频留在自己页面的角落，
   请用下面的小窗口
-- `onTheaterChange` 会加上影院模式按钮。播放器只有按钮：由页面把它变宽，并把 `theater` 传回来
+- `onTheaterChange` 会加上影院模式按钮。播放器只有按钮：由页面把它变宽，并把 `theater` 传回来。下文的 `StageLayout` 会替你完成变宽
 - 在左边或右边三分之一处双击或双点，会后退或前进。在中间则进入全屏。按钮和按键也能做同样的事，所以不必双点
 - `autoPlay` 只在有 `muted` 时起作用：浏览器不会自动播放有声音的视频
 
@@ -325,6 +325,58 @@ export default function Live() {
 | HEIC                          | 只有 Safari 17。其他情况通过 `decode` 使用解码器     |
 | TIFF                          | 只有 Safari。其他情况通过 `decode` 使用解码器        |
 
+## 视频和旁边的聊天 {#a-video-with-a-chat-beside-it}
+
+`StageLayout` 把一个大的内容和一个窄的内容并排放置，就像直播视频的页面。`stage` 是大的部分，`aside` 在它旁边，子元素在下方。这个例子
+还用到 `@najimu/chat`。
+
+```tsx file=src/LiveVideo.tsx
+import { Chat, ChatInput, ChatMessage, ChatMessages } from '@najimu/chat/react';
+import { StageLayout, Video } from '@najimu/media/react';
+import { Heading } from '@najimu/ui/react';
+import { useState } from 'react';
+
+type Message = { id: string; name: string; text: string };
+type Props = { messages: Message[]; onSend: (text: string) => void };
+
+export default function LiveVideo({ messages, onSend }: Props) {
+  const [wide, setWide] = useState(false);
+  return (
+    <StageLayout
+      wide={wide}
+      stage={
+        <Video title="Harbor, live" src="/harbor.mp4" theater={wide} onTheaterChange={setWide} />
+      }
+      asideLabel="Chat"
+      aside={
+        <Chat>
+          <ChatMessages label="Messages" compact>
+            {messages.map(({ id, name, text }) => (
+              <ChatMessage key={id} name={name}>
+                {text}
+              </ChatMessage>
+            ))}
+          </ChatMessages>
+          <ChatInput label="Message" onSend={onSend} />
+        </Chat>
+      }
+    >
+      <Heading level={2}>Harbor, live</Heading>
+    </StageLayout>
+  );
+}
+```
+
+- `stage` 可以是任何内容：`Video`、通话、幻灯片，或下文小窗口的位置。自身没有高度的内容需要给它一个高度
+- `aside` 带有 `asideLabel` 的标题和关闭按钮。关闭后，`stage` 下方会出现重新打开它的按钮，已经输入的内容仍然保留。要由应用控制开关，请传入
+  `asideOpen` 和 `onAsideOpenChange`
+- `wide` 是影院模式：`stage` 在不超过窗口高度的范围内占满整个宽度。在很宽的地方（90rem 以上）`aside` 留在旁边，否则移到下方，与子元素并排。
+  请把页面的整个宽度交给 `StageLayout`，否则没有可以扩展的空间
+- 在窄的地方（不到 52rem），所有内容上下排列
+- 它不收发任何数据。消息来自你的服务器，写下的内容通过 `onSend` 交给你。消息很多时，只保留最后几百条
+
+<!-- props: StageLayout -->
+
 ## 持续播放的小窗口 {#a-small-window-that-keeps-playing}
 
 使用者继续向下滚动或打开其他页面时，`MiniWindowHost` 让视频、播放器或通话在角落里继续。它在 `UiProvider` 之内把所有页面包起来，
@@ -361,7 +413,11 @@ export default function App() {
 ```
 
 - 位置有一半在屏幕上时，内容就在那里。滚动离开，或到了没有该位置的页面，它就在角落里
-- 在角落里时，它带有一个栏，上面有 `title` 和按钮：放回原处、移到另一个角、变大或变小、关闭。这个栏也可以拖动；没有只能靠拖动完成的操作
+- 在角落里时，它带有一个栏，上面有 `title` 和按钮：放回原处、移到另一个角、变大或变小、关闭。这个栏也可以拖动。
+  拖动内侧的边可以改变宽度，用方向键也一样；没有只能靠拖动完成的操作
+- 其中的 `Video` 会多一个按钮，即使它的位置还在屏幕上，也能把它送到角落。其他内容请调用 `useMiniWindow().dock()`
+- `corner` 是它最初所在的角。页面右侧有聊天时，用 `bottom-start` 就不会挡住输入框
+- `title` 要与其中 `Video` 的 `title` 不同：屏幕阅读器会把两者都列出来
 - 内容由 `MiniWindowHost` 只绘制一次，也不会在文档中被移动。所以视频不会从头开始，在其中输入的文字也会保留
 - 用另一个 `name` 调用 `show()`，就换成那个内容。用同一个 `name`，只是更新内容
 - “放回原处”会滚动到该位置。位置所在的页面没有打开时，它调用 `onReturn`：在那里前往该页面。两者都没有时，不显示这个按钮
@@ -380,4 +436,4 @@ export default function App() {
 - 由用户裁剪或旋转的图片、头像：[裁剪和头像](./cropping.md)
 - 需要保持形状的视频、地图或框架：[`AspectRatio`](./layout.md#a-box-that-keeps-its-shape)
 
-<!-- translated from: a40649c926d9 -->
+<!-- translated from: 1ed900e76205 -->

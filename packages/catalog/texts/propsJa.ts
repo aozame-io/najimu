@@ -49,6 +49,18 @@ export const PROPS_JA: Readonly<Record<string, string>> = {
     '動かせるもの。`onSearch` を使うときは、今までに打った言葉で見つかったもの。',
   'Finds the commands elsewhere, such as on a server. Called for each change of the words, and with none when it closes.':
     'サーバーなど、ほかの場所で操作を探します。言葉が変わるたびに呼ばれ、閉じたときは空の文字で呼ばれます。',
+  'What is looked at: a `Video`, a `MiniWindowSlot`, a call, slides.':
+    '見せるもの。`Video`、`MiniWindowSlot`、通話、スライドなど。',
+  'Beside the stage, as high as it: a `Chat`, the people of a call, what plays next. In a narrow place it is below. Closed, it stays as it was, with what was typed in it.':
+    '`stage` の横に、同じ高さで置くもの。`Chat`、通話の参加者、次に再生するものなど。狭い所では下に来ます。閉じても中身はそのままで、書きかけの文も残ります。',
+  'What `aside` is, for its heading and the button that opens it: `Chat`.':
+    '`aside` が何かを表す言葉。見出しと、開くボタンに使います。例: `Chat`',
+  'Theater view: the stage takes all the width there is, up to the height of the window.':
+    'シアター表示。`stage` が、ウィンドウの高さに収まる範囲で、幅いっぱいに広がります。',
+  'Below the stage: the title, a description, comments.':
+    '`stage` の下に置くもの。題名、説明、コメントなど。',
+  'For many short messages of many people, as beside a live video: the name and the message in one line, without bubbles, all at the same side.':
+    '大勢が短いメッセージをたくさん書く所のため。ライブ動画の横などに使います。名前とメッセージが 1 行に並び、吹き出しは無く、全員が同じ側に出ます。',
   'The key of its day or time in each row of `data`: `2026-12-22`, or `2026-12-22T09:30` as a clock on the wall shows it. One with a time zone, such as a `Z` at its end, throws an error.':
     '`data` の各行で、日付や時刻が入っているキー。値は `2026-12-22` か、壁の時計のとおりの `2026-12-22T09:30` です。末尾の `Z` のようにタイムゾーンが付いているとエラーになります。',
   'What it says, written at the axis: `Merged`.': '軸のところに書く言葉。例: `Merged`',
