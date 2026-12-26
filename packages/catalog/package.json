@@ -39,9 +39,9 @@
     "@najimu/theme": "workspace:*",
     "@najimu/ui": "workspace:*",
     "@pixiv/three-vrm": "3.7.0",
-    "@soroe/addon-a11y": "0.1.0-alpha.9",
-    "@soroe/addon-mdx": "0.1.0-alpha.9",
-    "@soroe/soroe": "0.1.0-alpha.9",
+    "@soroe/addon-a11y": "0.1.0-alpha.10",
+    "@soroe/addon-mdx": "0.1.0-alpha.10",
+    "@soroe/soroe": "0.1.0-alpha.10",
     "maplibre-gl": "6.23.1",
     "preact": "11.3.0",
     "react": "19.3.1"
