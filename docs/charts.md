@@ -1,7 +1,7 @@
 # Charts
 
 `@najimu/charts` draws numbers in the look of Najimu: a bar chart, side by side or stacked, a line chart, a
-donut chart, a ranking, a scatter chart, a heatmap and a sparkline. It is a package of its own, so an app without charts carries none of
+donut chart, a ranking, a scatter chart, a chart of what is watched over time, a heatmap and a sparkline. It is a package of its own, so an app without charts carries none of
 it. To put charts on one page and let people arrange them, see [Dashboards](./components/dashboards.md).
 
 ```sh
@@ -45,7 +45,7 @@ the theme from the [`UiProvider`](./install.md) of your app.
   rings and points.
 - **Complete in the HTML.** Nothing is measured in the browser. A server writes the whole chart, and it follows the
   width of its place. The numbers on hover are CSS, so a page that is only HTML, such as a report, shows them
-  without any script, also when a finger taps. Only the points of a scatter chart need the script of the page to say theirs.
+  without any script, also when a finger taps. Only a scatter chart and a `TimeSeriesChart` need the script of the page to say theirs.
 - **Read without seeing it.** The numbers of every chart are there as text, in a table or in a list, and series are named
   in a legend.
 
@@ -201,6 +201,68 @@ export default function Visits() {
 
 Two measures of different size, such as visits and a rate in percent, are two charts. There is one value axis, on
 purpose: with two, where the lines cross depends on how the axes were chosen and says nothing about the numbers.
+
+## Numbers that are watched
+
+`TimeSeriesChart` is for what a dashboard watches: response times, requests, processors in use. The plot is a period of time, and a row can be
+at any time in it. `LineChart` has one place for each row instead, and writes its name below: take that one for days and months in a report.
+
+```tsx file=src/Latency.tsx live=420
+import { TimeSeriesChart, type TimeSpan } from '@najimu/charts/react';
+import { useState } from 'react';
+
+const rows = Array.from({ length: 60 }, (_, minute) => {
+  const slow = minute > 34 && minute < 46 ? 240 : 0;
+  return {
+    at: `2026-12-22T09:${String(minute).padStart(2, '0')}`,
+    p50: 48 + (minute % 7) * 2 + slow / 4,
+    p95: 130 + (minute % 5) * 9 + slow,
+  };
+});
+
+export default function Latency() {
+  const [span, setSpan] = useState<TimeSpan>();
+  return (
+    <>
+      <TimeSeriesChart
+        label="Response time"
+        data={rows}
+        x="at"
+        series={[
+          { key: 'p50', label: 'p50' },
+          { key: 'p95', label: 'p95' },
+        ]}
+        format={{ style: 'unit', unit: 'millisecond' }}
+        marks={[{ value: 300, label: 'Alert', color: 8 }]}
+        events={[{ at: '2026-12-22T09:33', label: 'Release 4.2' }]}
+        stats={['last', 'mean', 'max']}
+        onZoom={setSpan}
+        {...span}
+      />
+      <button type="button" disabled={span === undefined} onClick={() => setSpan(undefined)}>
+        Show all
+      </button>
+    </>
+  );
+}
+```
+
+- **The numbers of a time** show at the pointer, and with the arrow keys. A finger reads them by moving along the plot.
+- **A press on a name** in the legend hides that series, and the value axis follows. `stats` puts the last, the smallest, the mean and the
+  largest number beside each name.
+- **A drag marks a part**, and `onZoom` gives you its ends. Load that part and give it back as `from` and `to`. With the keyboard, <kbd>Shift</kbd>
+  and the arrow keys mark it, and <kbd>Enter</kbd> zooms. A drag is not for everyone, and a finger does not zoom at all: also offer the
+  period as a choice on your page.
+- **Charts of the same `group`** show the time under the pointer together, so that a peak in one can be looked up in the others.
+- **`shape`** draws lines, lines with a fill, or bars. `stacked` puts the series on top of each other, and `log` makes the value axis logarithmic.
+
+Many rows are no problem: from about two thousand on, the chart draws only what can be told apart on the screen. The smallest and the largest number of each
+part are always among it, so a peak of a single row is never lost. The table has each row up to 120 of them. With more, it says the last,
+smallest, mean and largest number of each series.
+
+Times are written as in [Days and times](#days-and-times): without a time zone, and here also with seconds.
+
+<!-- props: TimeSeriesChartProps TimeSeries TimeEvent -->
 
 ## A goal and the period before
 
@@ -529,6 +591,7 @@ Red and green do not mean bad and good here. They are two series like the others
 - `label` is the name of the chart and the caption of the table. `xLabel` is the heading of its first column.
 - `DonutChart` and `BarList` are lists for screen readers, with every number written out.
 - The points of a scatter chart are also a list, where the arrow keys go from one to the next. The table has all of them.
+- A `TimeSeriesChart` is a slider along the time that says the numbers there. What happened, its `events`, is read before the table.
 - The names and numbers of `marks` are read before the table.
 - The numbers on hover are the same as in the table. <kbd>Esc</kbd> puts them away while the pointer stays.
 - A tap on a place shows its numbers too. For that the chart takes the focus of a tap or a click. It is no stop for the <kbd>Tab</kbd> key.
@@ -547,5 +610,5 @@ one line:
 
 ## What is not here
 
-Zooming, and anything with two value axes. For those, take a chart library and give it
+Anything with two value axes. For that, take a chart library and give it
 the chart colors above. A map of the world is in [`@najimu/maps`](./maps.md).
