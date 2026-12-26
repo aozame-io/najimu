@@ -33,6 +33,16 @@ describe('the frame of a chat', () => {
 });
 
 describe('the list of messages', () => {
+  test('compact, every message has its name in sight', async () => {
+    const messages = [first, { key: 'b', name: 'Ada', joined: true, children: 'Lunch?' }];
+    draw(ui.ChatMessages, { label: 'Talk', compact: true, children: messages.map(message) });
+    await flush(60);
+    expect(one('.najimu-list').className).toBe('najimu-list is-compact');
+    expect(all('.najimu-name').map((name) => name.textContent)).toEqual(['Najimu', 'Ada']);
+    await list(messages);
+    expect(one('.najimu-list').className).toBe('najimu-list');
+    expect(all('.najimu-name')).toHaveLength(0);
+  });
   test('the place that scrolls has the name and can be reached with the keys', async () => {
     await list([first]);
     const scroller = one('.najimu-messages');

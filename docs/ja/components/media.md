@@ -204,7 +204,8 @@ export default function Lesson() {
 - `tracks` を渡すと字幕のメニューが出る。ファイルは WebVTT
 - ブラウザーの小さいウィンドウ（Picture in Picture）のボタンは、ブラウザーが対応しているときだけ出る。このウィンドウは
   ほかのタブやアプリの上にも残る。自分のページの隅に動画を残すには、下の小さいウィンドウを使う
-- `onTheaterChange` を渡すとシアター表示のボタンが出る。プレイヤーにあるのはボタンだけで、ページが幅を広げて `theater` を渡し返す
+- `onTheaterChange` を渡すとシアター表示のボタンが出る。プレイヤーにあるのはボタンだけで、ページが幅を広げて `theater` を渡し返す。
+  下の `StageLayout` を使うと、幅を広げるところまで任せられる
 - 左か右の 3 分の 1 をダブルクリックかダブルタップすると、戻るか進む。真ん中なら全画面になる。同じ操作がボタンとキーにもあるので、
   ダブルタップをしなくても使える
 - `autoPlay` が動くのは `muted` を付けたときだけ。ブラウザーは音の出る動画を自動では再生しない
@@ -332,6 +333,60 @@ export default function Live() {
 | HEIC                          | Safari 17 だけ。ほかは、`decode` に変換の関数を渡す            |
 | TIFF                          | Safari だけ。ほかは、`decode` に変換の関数を渡す               |
 
+## 動画とその横のチャット {#a-video-with-a-chat-beside-it}
+
+`StageLayout` は、大きいものの横に細いものを並べます。ライブ動画のページのような形です。`stage` が大きいほう、`aside` がその横で、
+子要素は下に来ます。この例では `@najimu/chat` も使います。
+
+```tsx file=src/LiveVideo.tsx
+import { Chat, ChatInput, ChatMessage, ChatMessages } from '@najimu/chat/react';
+import { StageLayout, Video } from '@najimu/media/react';
+import { Heading } from '@najimu/ui/react';
+import { useState } from 'react';
+
+type Message = { id: string; name: string; text: string };
+type Props = { messages: Message[]; onSend: (text: string) => void };
+
+export default function LiveVideo({ messages, onSend }: Props) {
+  const [wide, setWide] = useState(false);
+  return (
+    <StageLayout
+      wide={wide}
+      stage={
+        <Video title="Harbor, live" src="/harbor.mp4" theater={wide} onTheaterChange={setWide} />
+      }
+      asideLabel="Chat"
+      aside={
+        <Chat>
+          <ChatMessages label="Messages" compact>
+            {messages.map(({ id, name, text }) => (
+              <ChatMessage key={id} name={name}>
+                {text}
+              </ChatMessage>
+            ))}
+          </ChatMessages>
+          <ChatInput label="Message" onSend={onSend} />
+        </Chat>
+      }
+    >
+      <Heading level={2}>Harbor, live</Heading>
+    </StageLayout>
+  );
+}
+```
+
+- `stage` には何でも置けます。`Video`、通話、スライド、下で説明する小さいウィンドウの置き場所などです。自分の高さを持たないものには、
+  高さを付けてください
+- `aside` には、`asideLabel` の見出しと閉じるボタンが付きます。閉じると、`stage` の下に開くボタンが出ます。書きかけの文は残ります。
+  開け閉めをアプリで持つなら、`asideOpen` と `onAsideOpenChange` を渡します
+- `wide` はシアター表示です。`stage` が、ウィンドウの高さに収まる範囲で幅いっぱいに広がります。とても広い所（90rem 以上）では `aside` は横に
+  残り、それより狭ければ下に移って子要素の横に並びます。`StageLayout` にはページの幅を全部渡してください。余りが無いと広がりません
+- 狭い所（52rem 未満）では、全部が縦に並びます
+- 送受信はしません。メッセージはアプリのサーバーから受け取り、書かれた文は `onSend` で渡されます。書き込みの多いチャットでは、最後の
+  数百件だけを残してください
+
+<!-- props: StageLayout -->
+
 ## 再生を続ける小さいウィンドウ {#a-small-window-that-keeps-playing}
 
 `MiniWindowHost` は、使う人がスクロールして先を読んでも、ほかのページを開いても、動画やプレイヤーや通話を隅で続けます。
@@ -370,7 +425,10 @@ export default function App() {
 
 - 置き場所の半分が画面に見えている間、中身はそこにあります。スクロールして見えなくなるか、置き場所のないページに移ると、隅へ移ります
 - 隅にある間は `title` とボタンの並んだバーが付きます。ボタンは元の場所に戻す、別の隅へ動かす、大きくする・小さくする、閉じるです。
-  バーはドラッグもできますが、ドラッグでしかできない操作はありません
+  バーはドラッグもできます。内側の端をドラッグすると幅が変わり、矢印キーでも同じことができます。ドラッグでしかできない操作はありません
+- 中の `Video` にはボタンが 1 つ増え、置き場所が画面に見えていても隅へ送れます。ほかの中身では `useMiniWindow().dock()` を呼びます
+- `corner` は最初に置く隅です。ページの右側にチャットがあるなら、`bottom-start` にすると入力欄を隠しません
+- `title` は、中の `Video` の `title` と別の言葉にします。読み上げソフトの一覧に両方が出るためです
 - 中身は `MiniWindowHost` が 1 回だけ描き、文書の中で動かしません。動画は最初からにならず、中に入力した文字も残ります
 - 別の `name` で `show()` を呼ぶと、その中身に入れ替わります。同じ `name` なら、中身を新しくするだけです
 - 「元の場所に戻す」は置き場所までスクロールします。置き場所のあるページが開いていないときは `onReturn` を呼ぶので、そこでそのページへ
@@ -391,4 +449,4 @@ export default function App() {
 - 使う人が切り抜いたり回したりする画像、プロフィール画像: [切り抜きとプロフィール画像](./cropping.md)
 - 形を保ちたい動画、地図、フレーム: [`AspectRatio`](./layout.md#a-box-that-keeps-its-shape)
 
-<!-- translated from: a40649c926d9 -->
+<!-- translated from: 1ed900e76205 -->

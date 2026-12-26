@@ -53,6 +53,9 @@ export default function Assistant() {
 
 メッセージの下のボタンは `actions` に入れます。`IconButton` と `CopyButton` を使ってください。一緒に届いたファイルは `ChatAttachment` にして `attachments` に入れます。
 
+ライブ動画やゲームの横では、大勢が短いメッセージを書きます。そこでは `ChatMessages` に `compact` を付けます。名前とメッセージが 1 行に並び、
+吹き出しは出ません。例は[動画とその横のチャット](./media.md#a-video-with-a-chat-beside-it)にあります。
+
 <!-- props: ChatMessage -->
 
 ## 少しずつ届く返事 {#a-reply-that-comes-in-piece-by-piece}
@@ -168,4 +171,4 @@ export default function WithFiles() {
 
 <!-- props: ChatSuggestions -->
 
-<!-- translated from: 2e432a474945 -->
+<!-- translated from: fa30f3016534 -->
