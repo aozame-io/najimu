@@ -23,6 +23,7 @@
 - `IconPicker`、`IconPickerButton`、`PickedIcon`: [アイコンピッカー](./icon-picker.md)
 - `Recorder`、`Waveform`、`useRecorder`: [録音](./recorder.md)
 - `VoiceCall`、`VoiceOrb`、`useMicrophone`、`useVoiceLevel`: [声での会話](./voice.md)
+- `VideoCall`、`CallGrid`、`CallTile`、`CallControls`、`CallSound`、`CallLobby`、`CallDevices`、`IncomingCall`、`useCallMedia`、`useScreenShare`、`useCallDevices`: [ビデオ通話](./calls.md)
 - `LocationButton`、`useCurrentLocation`: [現在地](./location.md)
 - `PhotoCamera`、`CodeScanner`、`useCamera`、`readCodes`: [カメラ](./camera.md)
 
@@ -105,4 +106,4 @@
 
 - `Dice`、`rollDice`、`parseDice`: [ダイス](./dice.md)
 
-<!-- translated from: ce7c24cdbcd1 -->
+<!-- translated from: 386f9a533ce4 -->

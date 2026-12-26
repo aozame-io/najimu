@@ -1,0 +1,222 @@
+# ビデオ通話
+
+このページのコードには、`@najimu/ui` のほかに `@najimu/chat` も要ります。[パッケージ](../install.md#packages)を見てください。
+
+映像のある通話の画面です。通話に入る前の確認、参加者と操作のボタン、着信の知らせがあります。部品は映像を見せ、音を鳴らし、カメラとマイクを開きますが、どこにも送りません。接続は、WebRTC や通話のサービスを使ってアプリが作り、参加者ごとのストリームを部品に渡します。
+
+声だけの会話には、[声での会話](./voice.md)を使います。
+
+## 通話 {#a-call}
+
+`VideoCall` は、渡された高さいっぱいに広がります。通話にいる人は全員 `people` に入れます。画面の前の本人も入れて、`mine` を付けます。
+
+```tsx file=src/Meeting.tsx
+import {
+  CallDevices,
+  VideoCall,
+  useCallMedia,
+  useScreenShare,
+  type CallPerson,
+} from '@najimu/chat/react';
+import { useEffect } from 'react';
+
+type Props = {
+  /** The others, with the streams that the connection of the app gives. */
+  others: CallPerson[];
+  /** Hand on what is sent: `sender.replaceTrack(track)` of a WebRTC connection. */
+  send: (kind: 'audio' | 'video' | 'screen', track: MediaStreamTrack | null) => void;
+  onLeave: () => void;
+};
+
+export default function Meeting({ others, send, onLeave }: Props) {
+  const media = useCallMedia();
+  const screen = useScreenShare();
+  const { audioTrack, videoTrack } = media;
+  const { stream: shared } = screen;
+  useEffect(() => send('audio', audioTrack ?? null), [send, audioTrack]);
+  useEffect(() => send('video', videoTrack ?? null), [send, videoTrack]);
+  useEffect(() => send('screen', shared?.getVideoTracks()[0] ?? null), [send, shared]);
+
+  const me: CallPerson = {
+    id: 'me',
+    name: 'Sora',
+    mine: true,
+    stream: media.stream,
+    mirrored: media.mirrored,
+    muted: media.muted,
+    cameraOff: media.cameraOff,
+  };
+  if (media.state === 'off') {
+    return (
+      <button type="button" onClick={media.start}>
+        Join
+      </button>
+    );
+  }
+  return (
+    <div style={{ height: '100dvh' }}>
+      <VideoCall
+        label="Weekly meeting"
+        people={[...others, me]}
+        muted={media.muted}
+        onMuteChange={media.setMuted}
+        cameraOff={media.cameraOff}
+        onCameraOffChange={media.setCameraOff}
+        sharing={screen.state === 'on'}
+        onSharingChange={
+          screen.supported ? (on) => (on ? screen.start() : screen.stop()) : undefined
+        }
+        microphoneError={media.microphoneError}
+        cameraError={media.cameraError}
+        devices={
+          <CallDevices
+            microphone={media.microphoneId}
+            onMicrophoneChange={media.setMicrophoneId}
+            camera={media.cameraId}
+            onCameraChange={media.setCameraId}
+          />
+        }
+        onEnd={() => {
+          media.stop();
+          screen.stop();
+          onLeave();
+        }}
+      />
+    </div>
+  );
+}
+```
+
+- ボタンは、`onMuteChange`、`onCameraOffChange`、`onSharingChange`、`onHandRaisedChange`、`onEnd` を渡したものだけが出ます。チャットを開くボタンなどは `actions` に足します
+- `state` は通話の状態で、`calling`、`connecting`、`on`、`reconnecting`、`ended` のどれかです。映像の上に言葉で出て、変わったときに読み上げられます。`stateLabel` で別の言葉にできます
+- `caption` は話している内容の文字です。聞こえない人が読みます。映像の下に専用の行を取ります。話が途切れている間は `''` を渡すと、映像の大きさが変わりません
+- ブラウザーは、何かを押すまで音を止めることがあります。そのときは、音を出すボタンが出ます
+
+<!-- props: VideoCall -->
+
+## 参加者 {#the-people}
+
+`muted`、`handRaised`、`weak` か `lost` の `connection` は、その人の映像の上に出ます。`speaking` を付けると線で囲みます。だれが話しているかは、通話のサービスの多くが教えてくれます。少ない人数なら、[声での会話](./voice.md#the-microphone-and-the-level)の `useVoiceLevel` で測れます。
+
+カメラがオフの間や映像が届かない間は、`src` の画像か、名前の頭文字が出ます。
+
+相手がカメラをオフにしたことは、ミュートと同じようにアプリから伝えて、`cameraOff` に入れてください。ブラウザーだけでは気づけないことがあり、そのときは最後の映像が止まったまま残ります。
+
+- 映像は、場所に合わせてできるだけ大きくなるように、列の数を変えて並びます
+- 2 人のときは、相手の映像の隅に、自分の映像が小さく出ます
+- 共有された画面も `people` の 1 つです。別の `id` を付けて `screen: true` にし、共有している間だけ入れます。端を切らず、自動で大きく見せます。ほかの人は、映像の上のピンで大きくできます
+- `max` を超えた人は、次のページに並びます。描くのは今のページの映像だけですが、声は全員分が聞こえます
+
+`CallGrid` は、ここから枠とボタンを除いたものです。
+
+<!-- props: CallGrid -->
+
+`CallTile` は 1 人分の映像で、自分で並べるときに使います。映像が画面から消えても声が途切れないように、音は鳴らしません。`CallSound` を 1 つ、横に置いてください。
+
+```tsx file=src/OwnLayout.tsx
+import { CallSound, CallTile, type CallPerson } from '@najimu/chat/react';
+
+export default function OwnLayout({
+  speaker,
+  listeners,
+}: {
+  speaker: CallPerson;
+  listeners: CallPerson[];
+}) {
+  return (
+    <>
+      <CallTile name={speaker.name} stream={speaker.stream} speaking />
+      <CallSound streams={[speaker, ...listeners].map(({ stream }) => stream)} />
+    </>
+  );
+}
+```
+
+<!-- props: CallTile -->
+
+<!-- props: CallSound -->
+
+## 通話に入る前 {#before-the-call}
+
+`CallLobby` では、ほかの人に見える前に、自分の映り方と、マイクに声が入っているかを確かめられます。
+
+```tsx file=src/Lobby.tsx
+import { CallDevices, CallLobby, type CallMediaState } from '@najimu/chat/react';
+
+type Props = { media: CallMediaState; isJoining: boolean; onJoin: () => void };
+
+export default function Lobby({ media, isJoining, onJoin }: Props) {
+  return (
+    <CallLobby
+      label="Weekly meeting"
+      name="Sora"
+      stream={media.stream}
+      mirrored={media.mirrored}
+      muted={media.muted}
+      onMuteChange={media.setMuted}
+      cameraOff={media.cameraOff}
+      onCameraOffChange={media.setCameraOff}
+      microphoneError={media.microphoneError}
+      cameraError={media.cameraError}
+      busy={isJoining}
+      onJoin={onJoin}
+    >
+      <CallDevices
+        microphone={media.microphoneId}
+        onMicrophoneChange={media.setMicrophoneId}
+        camera={media.cameraId}
+        onCameraChange={media.setCameraId}
+      />
+    </CallLobby>
+  );
+}
+```
+
+通話に入ってもカメラがついたままになるように、`useCallMedia` は 2 つの画面を囲む部品で使います。
+
+<!-- props: CallLobby -->
+
+`CallDevices` は、マイク、カメラ、スピーカーの一覧です。ブラウザーは、どれかを許可したあとでしか一覧を教えないので、その前は何も出ません。Android のように、ブラウザーから音の出し先を変えられないときは、スピーカーの一覧を出しません。
+
+<!-- props: CallDevices -->
+
+## 着信 {#somebody-calls}
+
+`IncomingCall` は、だれからの電話かを伝えます。出てきたときに読み上げられ、フォーカスは作業していた所から動きません。音を鳴らす、ページの上に置く、相手があきらめたら片付ける、の 3 つはアプリがします。
+
+```tsx file=src/Ringing.tsx
+import { IncomingCall } from '@najimu/chat/react';
+
+type Props = { onAnswer: (camera: boolean) => void; onDecline: () => void };
+
+export default function Ringing({ onAnswer, onDecline }: Props) {
+  return (
+    <IncomingCall
+      name="Ada"
+      detail="Design team"
+      onAnswer={() => onAnswer(true)}
+      onAnswerWithoutCamera={() => onAnswer(false)}
+      onDecline={onDecline}
+    />
+  );
+}
+```
+
+<!-- props: IncomingCall -->
+
+## カメラとマイク {#the-camera-and-the-microphone}
+
+`useCallMedia` はカメラとマイクを一緒に開くので、ブラウザーが許可を尋ねるのは 1 回です。`start` を呼ぶまでは何も開きません。`start` は、ボタンを押したときに呼んでください。
+
+- `audioTrack` と `videoTrack` が、相手に送るものです。カメラをつけ直したときや、別の機器に替えたときは新しいものになるので、変わるたびに接続へ渡します
+- `stream` には両方が入っています。自分の映像に使います
+- `setMuted(true)` の間も、マイクは開いたままで、無音を送ります。`setCameraOff(true)` にするとカメラを手放し、カメラのランプも消えます
+- 片方が使えなくても、もう片方は動きます。理由は `microphoneError` と `cameraError` に、`denied`、`missing`、`busy`、`unsupported`、`failed` のどれかで入ります。`VideoCall` と `CallLobby` は、それを言葉にして伝えます。使えなかったほうはオフになり、オンにするともう一度試します
+- `defaultMuted` と `defaultCameraOff` で、はじめからオフにできます。`defaultMicrophoneId` と `defaultCameraId` には、前の通話で使った機器を渡します
+- `stop` を呼んだときと、ページから離れたときに、両方を手放します
+
+`useScreenShare` は、画面、ウィンドウ、タブのどれかを共有します。Android のように、ブラウザーが対応していないときは `supported` が `false` になるので、ボタンを出さないでください。使う人がブラウザーのバーで共有をやめたときにも終わります。何も選ばずに一覧を閉じても、`error` にはなりません。
+
+`useCallDevices` は、機器の一覧を返します。自分で画面を作るときに使います。
+
+<!-- translated from: 454fdce2c618 -->

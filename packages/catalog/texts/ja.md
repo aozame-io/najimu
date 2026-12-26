@@ -42,6 +42,14 @@
 
 小数点、桁区切り、マイナスの記号を言語に合わせます。ここではドイツ語です。
 
+## components-calllobby
+
+通話に入る前の画面です。自分がどう映るか、声が届いているかを確かめて、参加のボタンを押します。
+
+- `useCallMedia` の `stream` を渡す。映像の下の線は、マイクに入った音に合わせて動く
+- 映像とボタンの間には、`CallDevices` や名前の欄など、通話に要るものを置く
+- フォームなので、欄で Enter を押しても参加できる
+
 ## components-conversationlist
 
 メッセージアプリの会話の一覧です。1 行に、最後のメッセージか、入力中の表示か、書きかけの下書きと、未読の数が出ます。
@@ -204,6 +212,14 @@
 
 日本語の例です。言語はプロバイダーの言語で決まり、名前、種類、検索が日本語になります。
 
+## components-incomingcall
+
+だれかから電話が来たことを知らせます。相手の名前と、出るボタン、断るボタンがあります。
+
+- 出てきたときに読み上げられる。フォーカスは、作業していた所から動かない
+- `onAnswer` の中でマイクとカメラを始める。ブラウザーは、押したときにだけ許すことがある
+- 音を鳴らす、ページの上に置く、片付ける、の 3 つはアプリがする
+
 ## components-list
 
 同じ種類の項目を縦に並べます。`onLoadMore` を渡すと、少しずつ読み込みます。
@@ -267,6 +283,38 @@
 ## components-selectionbar--nothing-chosen
 
 何も選んでいない間は `idle` が出ます。
+
+## components-videocall
+
+映像のある通話です。参加者を場所に合わせてできるだけ大きく並べ、その下に操作のボタンを置きます。
+
+- 接続（WebRTC や通話のサービス）はアプリが作り、参加者ごとの `stream` を渡す。部品は映像を見せて音を鳴らすだけで、どこにも送らない
+- 2 人のときは、自分の映像が隅に小さく出る。共有された画面は自動で大きくなり、ほかの人もピンで大きくできる
+- ボタンは、`onMuteChange`、`onCameraOffChange`、`onSharingChange`、`onHandRaisedChange`、`onEnd` を渡したものだけが出る
+- マイクとカメラは `useCallMedia`、画面は `useScreenShare` で開く
+- 渡された高さいっぱいに広がる
+
+このページの参加者は絵で、見ている人のカメラとマイクは使いません。
+
+## components-videocall--calling
+
+まだ相手が出ていないとき。`stateLabel` で別の言葉にできる。
+
+## components-videocall--many
+
+`max` 枚を超えた人は次のページに並ぶ。声は全員分が聞こえる。
+
+## components-videocall--meeting
+
+人数が増えると、入る中でいちばん大きくなるように並べ替える。話している人は線で囲み、知っておきたいことは映像の上に出す。
+
+## components-videocall--refused
+
+カメラとマイクが許可されなかったとき。次に何をすればよいかを伝える。ボタンを押すと、もう一度試す。
+
+## components-videocall--shared-screen
+
+共有された画面も `people` の 1 つで、`screen` を付ける。自動で大きくなり、端が切れない。
 
 ## components-virtuallist--infinite-scroll
 

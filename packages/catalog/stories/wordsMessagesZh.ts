@@ -43,4 +43,12 @@ export const zhMessages: Readonly<Record<string, string>> = {
   'The plan is at https://example.com/plan.': '计划在 https://example.com/plan 。',
   '@Aoi Tanaka can you look at it today?': '@Aoi Tanaka 今天可以看一下吗？',
   'I will, @Ada Lovelace.': '好的，@Ada Lovelace',
+  'Weekly meeting': '每周例会',
+  'Your name': '姓名',
+  'This is where we were last month.': '上个月我们进展到这里。',
+  'You are in the call': '你已加入通话',
+  'Design team': '设计团队',
+  Answered: '已接听',
+  'Answered without the camera': '已不开摄像头接听',
+  Declined: '已拒绝',
 };

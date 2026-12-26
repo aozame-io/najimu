@@ -46,6 +46,12 @@ const CASES: Case[] = [
     lands: button(/^Thumbs up, 3 people/u),
   },
   {
+    name: 'a person in a call is made large',
+    story: 'components-videocall--meeting',
+    press: button('Show large: Ben'),
+    lands: (page) => page.getByRole('button', { name: 'Show large: Ben', pressed: true }),
+  },
+  {
     name: 'the last of the chosen is removed',
     story: 'components-combobox--several',
     press: button('Remove Australia'),

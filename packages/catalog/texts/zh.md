@@ -42,6 +42,14 @@
 
 小数点、分组和负号随语言而定：这里是德语。
 
+## components-calllobby
+
+通话前的画面：看看自己的样子，确认声音能否听到，然后按按钮加入。
+
+- 传入 `useCallMedia` 的 `stream`。画面下方的线会随麦克风的声音变化
+- 画面和按钮之间放通话需要的内容，如 `CallDevices` 或姓名输入框
+- 它是一个表单，在输入框中按 Enter 也能加入
+
 ## components-conversationlist
 
 消息应用的对话列表。每一行显示最后一条消息、正在输入的提示或未发送的草稿，以及未读数量。
@@ -204,6 +212,14 @@
 
 日语的例子：名称、分组和搜索的语言由提供者的语言决定。
 
+## components-incomingcall
+
+有人来电：显示是谁，以及接听和拒绝的按钮。
+
+- 出现时会被朗读，焦点仍留在用户正在操作的地方
+- 请在 `onAnswer` 中启动麦克风和摄像头，因为浏览器可能只在按下时允许
+- 播放铃声、放在页面上方、以及移除它，都由应用来做
+
 ## components-list
 
 把同一类项目从上到下排列。有 `onLoadMore` 时，项目分批到达。
@@ -267,6 +283,38 @@
 ## components-selectionbar--nothing-chosen
 
 没有选择任何内容时显示 `idle`。
+
+## components-videocall
+
+带画面的通话：在可用的空间里尽量大地显示参加的人，下方是操作按钮。
+
+- 连接（WebRTC 或通话服务）由应用建立，并传入每个人的 `stream`。组件只显示画面、播放声音，不向任何地方发送
+- 只有两个人时，自己的画面在角落里缩小显示。共享的屏幕会自动放大，其他人也可以用图钉放大
+- 按钮只在传入对应的函数时出现：`onMuteChange`、`onCameraOffChange`、`onSharingChange`、`onHandRaisedChange`、`onEnd`
+- 麦克风和摄像头用 `useCallMedia` 打开，屏幕用 `useScreenShare`
+- 它会占满给定的高度
+
+示例中的人都是图画，不会使用你的摄像头和麦克风。
+
+## components-videocall--calling
+
+对方还没有接听。可以用 `stateLabel` 换成别的说法。
+
+## components-videocall--many
+
+超过 `max` 的人在后面的页中，但所有人的声音都能听到。
+
+## components-videocall--meeting
+
+人多时会自动排列，让每个画面尽可能大。正在说话的人有边框，需要知道的信息显示在画面上。
+
+## components-videocall--refused
+
+摄像头和麦克风未获允许时，会说明接下来该做什么。按按钮可以重试。
+
+## components-videocall--shared-screen
+
+共享的屏幕也是 `people` 中的一项，加上 `screen` 即可。它会自动放大，而且不会被裁切。
 
 ## components-virtuallist--infinite-scroll
 

@@ -68,6 +68,7 @@ Najimu 是一套用于 React、Preact 和 hono/jsx 的组件，图标在 `@najim
 - [图标选择器](./components/icon-picker.md)
 - [录音](./components/recorder.md)
 - [语音对话](./components/voice.md)
+- [视频通话](./components/calls.md)
 - [当前位置](./components/location.md)
 - [相机](./components/camera.md)
 - [二维码和条形码](./components/codes.md)
@@ -87,4 +88,4 @@ Najimu 是一套用于 React、Preact 和 hono/jsx 的组件，图标在 `@najim
 - [计算器](./components/calculator.md)
 - [骰子](./components/dice.md)
 
-<!-- translated from: 258321929686 -->
+<!-- translated from: 87c75313cb71 -->

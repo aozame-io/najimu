@@ -70,6 +70,7 @@ Najimu is a set of components for React, Preact and hono/jsx, with `@najimu/icon
 - [Icon picker](./components/icon-picker.md)
 - [Recorder](./components/recorder.md)
 - [Voice conversation](./components/voice.md)
+- [Video calls](./components/calls.md)
 - [Location](./components/location.md)
 - [Camera](./components/camera.md)
 - [QR codes and barcodes](./components/codes.md)
