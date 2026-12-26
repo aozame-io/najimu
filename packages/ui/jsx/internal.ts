@@ -22,7 +22,6 @@ export { type KeyOf, type SendOn, sendKeyOf, sends, typesOnScreen } from './lib/
 export { ChatMentions, type ChatMentionsProps, type MentionPerson } from './lib/chatMentions';
 export { ChatText, type ChatTextProps } from './lib/chatText';
 export { copyErrorOf, writeClipboard } from './lib/clipboard';
-export { chosen } from './lib/chosen';
 export {
   type Crop,
   type Point,

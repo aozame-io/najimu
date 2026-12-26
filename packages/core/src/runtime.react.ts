@@ -12,8 +12,8 @@ export {
   type ReactElement,
   type ReactNode,
 } from 'react';
-/** Whether the `value` of a `<select>` reaches the HTML a server writes, as the chosen `<option>`. */
-export const WRITES_SELECT_VALUE = true as boolean;
+/** A `<select>`, as the framework takes it. `runtime.hono.ts` has a component of its own. */
+export const NativeSelect = 'select';
 
 /** The props of an `<input>`, as the framework takes them. `runtime.hono.ts` has some to change. */
 export const fieldProps = <P extends object>(props: P): P => props;

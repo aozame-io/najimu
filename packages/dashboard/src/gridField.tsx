@@ -1,8 +1,8 @@
 /** @jsxRuntime automatic */
 /** @jsxImportSource #jsx */
 /** The field that a cell of a DataGrid turns into while it is edited. */
-import { useRef } from '#jsx';
-import { chosen, cx } from '#ui/internal';
+import { NativeSelect, useRef } from '#jsx';
+import { cx } from '#ui/internal';
 
 import { textOf, type FieldEvent, type KeyEvent } from './gridEvents';
 
@@ -27,7 +27,7 @@ export function GridField({ column, text, onText, onDone, onLeave, onKey }: Grid
   /** Whether the last thing done to a list of choices was a key. */
   const isByKeyRef = useRef(false);
   return typeof column.edit === 'object' ? (
-    <select
+    <NativeSelect
       className={s['field']}
       aria-label={column.title}
       value={text}
@@ -46,11 +46,11 @@ export function GridField({ column, text, onText, onDone, onLeave, onKey }: Grid
       }}
     >
       {column.edit.map(({ id, title }) => (
-        <option key={id} value={id} selected={chosen(id === text)}>
+        <option key={id} value={id}>
           {title}
         </option>
       ))}
-    </select>
+    </NativeSelect>
   ) : (
     <input
       className={cx(s['field'], column.end === true && s['is-end'])}

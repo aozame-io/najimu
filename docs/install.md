@@ -233,13 +233,12 @@ This page has no client JavaScript, and the dialog still opens and closes: the b
 goes for `Disclosure`, `Accordion`, links and plain form controls. Components with state, such as `ComboBox`,
 `Calendar` and `DatePicker`, need `hono/jsx/dom` in the browser.
 
-Three things differ from the other frameworks:
+Two things differ from the other frameworks:
 
 - `hydrateRoot` of hono/jsx draws again what the server sent. A dialog that was opened, or text that was typed,
   before that is lost. Keep the interactive parts small, each with a root of its own
-- The server does not write the `value` of a `Select` into the HTML. Put `selected` on the `<option>` instead
-- `defaultValue` does nothing on a `Select`. Put `selected` on the `<option>` instead. The other fields start with their
-  `defaultValue` and `defaultChecked`
+- A `Select` finds the option of its `value` or `defaultValue` among its own children. For an `<option>` that a component
+  of yours draws, put `selected` on it
 
 ## Pages without a bundler
 

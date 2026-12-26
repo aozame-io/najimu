@@ -1,12 +1,11 @@
 /** @jsxRuntime automatic */
 /** @jsxImportSource #jsx */
 import { directionOf } from '#core/internal';
-import { useEffect, useId, useRef, useState } from '#jsx';
+import { NativeSelect, useEffect, useId, useRef, useState } from '#jsx';
 
 import { cx } from '../../src/dom';
 import { takeKey, type ListKeyEvent } from '../listNav';
 import { lookOf, type LookProps } from '../look';
-import { chosen } from './chosen';
 import { FormValue } from './formValue';
 import type { FieldEvent } from './input';
 import {
@@ -112,7 +111,7 @@ export function PartsField(props: OwnProps) {
   /** The part the typing went on to. Its text stays selected until something is typed there. */
   const nextRef = useRef<Control | undefined>(undefined);
   useEffect(() => {
-    // hono/jsx does not write the value of a <select>
+    // The lists show what the date has
     controlsIn(groupRef.current).forEach((el) => {
       if (el instanceof HTMLSelectElement) el.value = wordOf(partOf(el));
     });
@@ -225,7 +224,7 @@ export function PartsField(props: OwnProps) {
     const choices = typing.choices[part];
     if (choices !== undefined)
       return (
-        <select
+        <NativeSelect
           key={part}
           {...shared}
           className={s['part']}
@@ -233,16 +232,11 @@ export function PartsField(props: OwnProps) {
           onChange={(e: FieldEvent) => type(e, true)}
         >
           {choices.map((choice) => (
-            <option
-              key={choice.id}
-              value={choice.id}
-              // React and Preact mark it themselves, and React warns when a caller does
-              selected={chosen(choice.id === wordOf(part))}
-            >
+            <option key={choice.id} value={choice.id}>
               {choice.title}
             </option>
           ))}
-        </select>
+        </NativeSelect>
       );
     const { hint, width } = hintOf(title, typing.limits[part]?.length ?? 2);
     return (

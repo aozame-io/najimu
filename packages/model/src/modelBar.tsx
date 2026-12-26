@@ -10,7 +10,7 @@ import {
   ZoomInIcon,
   ZoomOutIcon,
 } from '#icons';
-import { useEffect, useRef, type ReactNode } from '#jsx';
+import { NativeSelect, useEffect, useRef, type ReactNode } from '#jsx';
 import { ToolButton, ToolSeparator } from '#ui';
 
 import { FARTHEST, nameOf, NEAREST, VIEW_NAMES, type ModelViewName } from './orbit';
@@ -105,7 +105,7 @@ export function ModelBar(props: ModelBarProps) {
           onZoom(1.25);
         }}
       />
-      <select
+      <NativeSelect
         ref={viewsRef}
         className={s['choice']}
         aria-label={words.view}
@@ -121,7 +121,7 @@ export function ModelBar(props: ModelBarProps) {
             {words.views[name]}
           </option>
         ))}
-      </select>
+      </NativeSelect>
       {/* They come when the model is there. Without a key, hono/jsx makes them of the buttons after them, and the focus is on another one */}
       {canPlay ? <ToolSeparator key="separator" /> : null}
       {canPlay ? (
@@ -133,7 +133,7 @@ export function ModelBar(props: ModelBarProps) {
         />
       ) : null}
       {animations.length < 2 ? null : (
-        <select
+        <NativeSelect
           key="animation"
           ref={animationsRef}
           className={s['choice']}
@@ -147,10 +147,10 @@ export function ModelBar(props: ModelBarProps) {
               {name}
             </option>
           ))}
-        </select>
+        </NativeSelect>
       )}
       {faces.length === 0 ? null : (
-        <select
+        <NativeSelect
           key="face"
           ref={facesRef}
           className={s['choice']}
@@ -167,7 +167,7 @@ export function ModelBar(props: ModelBarProps) {
                 name}
             </option>
           ))}
-        </select>
+        </NativeSelect>
       )}
       <span className={s['space']} />
       <ToolButton

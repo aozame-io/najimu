@@ -9,7 +9,7 @@ import {
   ZoomInIcon,
   ZoomOutIcon,
 } from '#icons';
-import { useEffect, useRef, type ReactNode } from '#jsx';
+import { NativeSelect, useEffect, useRef, type ReactNode } from '#jsx';
 import { ToolButton, ToolSeparator } from '#ui';
 
 import { styleOf } from './cx';
@@ -136,7 +136,7 @@ export function PdfBar(props: PdfBarProps) {
             onZoomStep(-1);
           }}
         />
-        <select
+        <NativeSelect
           ref={scalesRef}
           className={s['zoom']}
           aria-label={words.zoom}
@@ -154,7 +154,7 @@ export function PdfBar(props: PdfBarProps) {
               {percentOf(scale, locale)}
             </option>
           ))}
-        </select>
+        </NativeSelect>
         <ToolButton
           icon={<ZoomInIcon />}
           label={words.zoomIn}

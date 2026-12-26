@@ -5,7 +5,6 @@ import { useMemo, useState } from '#jsx';
 import { cx } from '../../src/dom';
 import { Select, type SelectProps } from '../field';
 import { lookOf, type LookProps } from '../look';
-import { chosen } from './chosen';
 import { useLocale } from './context';
 import { FormValue } from './formValue';
 import type { FieldEvent } from './input';
@@ -65,13 +64,9 @@ export function TimeSelect({
         onChange?.(e);
       }}
     >
-      {placeholder === undefined ? null : (
-        <option value="" selected={chosen(now === '')}>
-          {placeholder}
-        </option>
-      )}
+      {placeholder === undefined ? null : <option value="">{placeholder}</option>}
       {times.map((time) => (
-        <option key={time} value={time} selected={chosen(time === now)}>
+        <option key={time} value={time}>
           {words(time)}
         </option>
       ))}
@@ -153,11 +148,9 @@ export function MonthSelect({
   const lists = {
     year: (
       <Select key="year" {...shared('year')}>
-        <option value="" selected={chosen(now.year === '')}>
-          {words.names.year}
-        </option>
+        <option value="">{words.names.year}</option>
         {yearsBetween(min, max).map((year) => (
-          <option key={year} value={String(year)} selected={chosen(String(year) === now.year)}>
+          <option key={year} value={String(year)}>
             {words.year(year)}
           </option>
         ))}
@@ -165,18 +158,11 @@ export function MonthSelect({
     ),
     month: (
       <Select key="month" {...shared('month')}>
-        <option value="" selected={chosen(now.month === '')}>
-          {words.names.month}
-        </option>
+        <option value="">{words.names.month}</option>
         {words.months.map((title, i) => {
           const month = String(i + 1).padStart(2, '0');
           return (
-            <option
-              key={month}
-              value={month}
-              disabled={outOfRange(month)}
-              selected={chosen(month === now.month)}
-            >
+            <option key={month} value={month} disabled={outOfRange(month)}>
               {title}
             </option>
           );

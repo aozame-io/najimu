@@ -1,6 +1,6 @@
 /** What the components need from the framework, for hono/jsx, under React's names (`runtime.react.ts`). */
-import type { Child } from 'hono/jsx';
-import type { JSX } from 'hono/jsx/jsx-runtime';
+import { cloneElement, Fragment, isValidElement, type Child } from 'hono/jsx';
+import { jsx, type JSX } from 'hono/jsx/jsx-runtime';
 
 export {
   createContext,
@@ -15,8 +15,6 @@ export { useEffect } from './runtime.honoEffects';
 export type ReactNode = Child;
 export type ReactElement = JSX.Element;
 export type ComponentProps<T extends keyof JSX.IntrinsicElements> = JSX.IntrinsicElements[T];
-/** Whether the `value` of a `<select>` reaches the HTML a server writes, as the chosen `<option>`. */
-export const WRITES_SELECT_VALUE = false as boolean;
 
 /** What hono/jsx takes in another way than React and Preact. */
 type Taken = {
@@ -53,4 +51,55 @@ export function textAreaProps<P extends object>(props: P): P {
   return typeof document === 'undefined' && own.value !== undefined
     ? { ...own, children: own.value }
     : own;
+}
+
+/** The text of an `<option>`, which is its value where it has none. */
+const textOf = (children: unknown): string =>
+  Array.isArray(children)
+    ? children.map(textOf).join('')
+    : typeof children === 'string' || typeof children === 'number'
+      ? String(children)
+      : '';
+
+/** The children of a `<select>`, with `selected` on the options that are chosen. */
+function marked(children: Child, isChosen: (value: string) => boolean): Child {
+  if (Array.isArray(children)) return children.map((one) => marked(one, isChosen));
+  if (!isValidElement(children)) return children;
+  const { tag, key } = children;
+  const props: { value?: unknown; children?: Child } = children.props;
+  const inside = props.children;
+  let copy;
+  if (tag === 'option') {
+    const value: unknown = props.value ?? textOf(inside);
+    copy = cloneElement(children, { selected: isChosen(String(value)) });
+  } else if (tag === 'optgroup' || tag === '' || tag === Fragment) {
+    const own = marked(inside, isChosen);
+    copy = cloneElement(children, {}, ...(Array.isArray(own) ? own : [own]));
+  } else return children;
+  if (key !== undefined) copy.key = key;
+  return copy;
+}
+
+const selectOf = (props: Record<string, unknown>): ReactElement =>
+  // oxlint-disable-next-line typescript/no-unsafe-type-assertion -- the type that JSX itself has for it
+  jsx('select', props) as unknown as ReactElement;
+
+/**
+ * A `<select>` that starts with its `defaultValue`, and whose `value` is in the HTML of a server.
+ * hono/jsx has neither, so the `<option>` says it. An option inside a component of the app is not
+ * seen here.
+ */
+export function NativeSelect(props: ComponentProps<'select'>): ReactElement {
+  const { defaultValue, ...rest }: Taken & { children?: Child } = props;
+  const given: unknown = rest.value ?? defaultValue;
+  if (given === undefined || given === null) return selectOf(rest);
+  const values = new Set((Array.isArray(given) ? given : [given]).map(String));
+  const { value, ...others } = rest;
+  // A server has no use for `value`, and in the browser hono/jsx takes one that is not a list
+  const isKept = value !== undefined && !Array.isArray(value) && typeof document !== 'undefined';
+  return selectOf({
+    ...others,
+    ...(isKept ? { value } : {}),
+    children: marked(rest.children, (one) => values.has(one)),
+  });
 }

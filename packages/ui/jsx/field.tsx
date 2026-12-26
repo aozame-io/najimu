@@ -2,6 +2,7 @@
 /** @jsxImportSource #jsx */
 import {
   fieldProps,
+  NativeSelect,
   textAreaProps,
   useEffect,
   useId,
@@ -123,7 +124,7 @@ export type SelectProps = Own<ComponentProps<'select'>> & {
 /** One value out of a list, as `<option>`s: the browser's own list. In a bar, use `ToolSelect`. */
 export function Select({ invalid = false, size, accent, className, style, ...props }: SelectProps) {
   return (
-    <select
+    <NativeSelect
       aria-invalid={invalid ? 'true' : undefined}
       {...props}
       {...lookOf(cx(s['input'], invalid && s['is-invalid']), { size, accent, className, style })}
