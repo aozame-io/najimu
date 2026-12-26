@@ -8,6 +8,7 @@
 - 随时间变化的数字，与目标或上一期比较：[`LineChart` 和 `BarChart`](../charts.md#a-goal-and-the-period-before)
 - 整体的各个部分：[`DonutChart`](../charts.md#parts-of-a-whole)
 - 哪些最多：[`BarList`](../charts.md#a-ranking)
+- 响应时间等持续观察的数字：[`TimeSeriesChart`](../charts.md#numbers-that-are-watched)
 - 什么时候忙：[`Heatmap`](../charts.md#two-things-by-color)
 - 所有小组件显示的时间段：[带 `presets` 的 `DateRangePicker`](./dates.md#periods-with-one-press)
 
@@ -137,4 +138,4 @@ export function restore(all: ReadonlyMap<string, DashboardItem>, first: Dashboar
 Najimu 的目录中，“Examples / Shop overview”是一个完成的页面：顶部是时间段，下面是八个小组件，还可以添加、撤销和恢复最初的排列。
 它的源代码在 `packages/catalog/stories/shop` 中。
 
-<!-- translated from: 9f13c7685f86 -->
+<!-- translated from: 435cf448aaa3 -->

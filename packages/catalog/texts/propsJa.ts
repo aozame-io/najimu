@@ -2494,4 +2494,42 @@ export const PROPS_JA: Readonly<Record<string, string>> = {
     'ボタンになる `<summary>` と `MenuBody`。',
   'Lays the list over the page, lined up with this side of the button. Left out, the CSS places it.':
     '一覧をページの上に重ね、ボタンのこの側にそろえます。省くと CSS で置きます。',
+  'One row for each time that was measured.': '測った時刻ごとに 1 行。',
+  'The key of the time of a row: `2026-12-22T09:30:15` as a clock on the wall shows it. One with a time zone, such as a `Z` at its end, throws an error.':
+    '行の時刻のキー。`2026-12-22T09:30:15` のように、壁の時計が示すとおりに書きます。末尾の `Z` のようなタイムゾーンが付いていると、エラーになります。',
+  'The time where the plot starts, also when nothing was measured then. Left out, the first in `data`.':
+    '描く期間の始まり。その時刻に何も測っていなくてもかまいません。省くと `data` の最初の時刻です。',
+  'The time where the plot ends. Left out, the last in `data`.':
+    '描く期間の終わり。省くと `data` の最後の時刻です。',
+  'Lines, lines with a light fill below, or a bar for each row. Bars of several series are always on top of each other.':
+    '線、下を薄く塗った線、行ごとの棒のどれか。棒は、系列がいくつかあると必ず積み上がります。',
+  'The series are parts of one sum, on top of each other. For numbers from zero up.':
+    '系列を 1 つの合計の内訳として積み上げます。0 以上の数に使います。',
+  'A logarithmic value axis, for numbers from very small to very large. Those not above zero are gaps. Not with `stacked` or bars.':
+    '値の軸を対数にします。とても小さい数からとても大きい数まである場合に使います。0 以下の数は空きになります。`stacked` と棒では効きません。',
+  'Lines across the plot at a number that matters, such as the one that sets off an alert.':
+    'アラートが鳴る値のように、大事な数に引く横線。',
+  'What happened meanwhile: releases, incidents.': 'その間に起きたこと。リリースや障害など。',
+  'Charts of the page with the same `group` show the time under the pointer together.':
+    'ページの中で `group` が同じチャートは、ポインターのある時刻を一緒に示します。',
+  'Called with the part of the time that the user has marked: by dragging over the plot, or with Shift and the arrow keys, then Enter. Load that part, and give it back as `from` and `to`.':
+    '使う人が選んだ期間を受け取ります。選び方は、描く領域でのドラッグか、Shift と矢印キーのあとの Enter です。その期間のデータを読み込み、`from` と `to` に渡してください。',
+  'Numbers of each whole series beside its name, in this order. The legend is then a small table.':
+    '系列の名前の横に、系列全体についての数をこの順で出します。凡例は小さな表になります。',
+  'The names of the series below the plot, which also hide and show them. Left out, they are there when there are two or more, or `stats`.':
+    '描く領域の下に出る系列の名前。押すと系列を隠したり出したりできます。省くと、系列が 2 つ以上あるときか `stats` があるときに出ます。',
+  'The height of the plot in pixels, without the legend and the times. Left out, 200.':
+    '描く領域の高さ（ピクセル）。凡例と時刻は含みません。省くと 200 です。',
+  'The heading of the first column of the table. Left out: "Time", in the language of the app.':
+    '表の最初の列の見出し。省くと、アプリの言語で「時刻」と出ます。',
+  'A locale for the numbers and times, such as `de-DE`. Left out, that of `UiProvider`, then of the page.':
+    '数と時刻のロケール。`de-DE` など。省くと `UiProvider` のもの、それも無ければページのものです。',
+  'Its name, for the legend, the numbers at the pointer and the table.':
+    '系列の名前。凡例、ポインターの所の数、表に出ます。',
+  'A broken line: for what is not measured now, such as the week before or a forecast.':
+    '破線。先週の値や予測のように、今測っているのではないものに使います。',
+  'When it was, written as in `data`.': '起きた時刻。`data` と同じ書き方です。',
+  'When it was over. Given, the time between is shaded: an incident, a maintenance.':
+    '終わった時刻。渡すと、その間に色が付きます。障害やメンテナンスに使います。',
+  'What it was, in a few words.': '何が起きたかを短い言葉で。',
 };
