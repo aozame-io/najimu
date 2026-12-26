@@ -108,6 +108,39 @@ describe.each(FRAMEWORKS)('%s', (framework) => {
     await pages.view.resize(800, 600);
   });
 
+  test('a popup opened before the script listens is filled and beside its button', async () => {
+    await pages.load(framework, false);
+    const opened = await run<{ parts: number; gap: number }[]>(`
+      import('./page-${framework}.js').then(async ({ start }) => {
+        const results = [];
+        const openers = ['Fill', 'Day', 'Folder', 'Sign'].map((name) => '#narrow-early [data-early="' + name + '"] button[commandfor]');
+        const root = document.getElementById('root');
+        const panels = () => openers.map((opener) => document.querySelector(opener).commandForElement);
+        // As soon as they are drawn: the effects come after. Manual ones stay open side by side
+        const open = () => panels().forEach((panel) => {
+          if (panel.matches(':popover-open')) return;
+          panel.setAttribute('popover', 'manual');
+          panel.showPopover();
+        });
+        open();
+        const drawn = new MutationObserver(open);
+        drawn.observe(root, { childList: true, subtree: true });
+        start(root);
+        await new Promise((r) => setTimeout(r, 30));
+        drawn.disconnect();
+        await new Promise((r) => setTimeout(r, 500));
+        return panels().map((panel) => ({
+          parts: panel.querySelectorAll('input, [data-day], [role="treeitem"]').length,
+          gap: Math.round(panel.getBoundingClientRect().top - panel.previousElementSibling.getBoundingClientRect().bottom),
+        }));
+      })`);
+    expect(opened).toHaveLength(4);
+    opened.forEach(({ parts, gap }) => {
+      expect(parts).toBeGreaterThan(0);
+      expect(gap).toBe(6);
+    });
+  });
+
   test('a calendar is as wide as its days, or with `fill` as its place', async () => {
     await pages.load(framework);
     const widths = (id: string) =>
