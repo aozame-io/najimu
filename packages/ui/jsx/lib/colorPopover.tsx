@@ -1,11 +1,12 @@
 /** @jsxRuntime automatic */
 /** @jsxImportSource #jsx */
-import { useEffect, useId, useRef } from '#jsx';
+import { useId } from '#jsx';
 
 import { cx } from '../../src/dom';
 import { ColorGroup, type ColorGroupProps } from './colorParts';
 import { parseCode } from './colorSpaces';
-import { AUTO, holdPopover } from './popup';
+import { AUTO } from './popup';
+import { usePopover } from './usePopover';
 
 import m from '../../src/motion.module.css';
 import s from './colorPopover.module.css';
@@ -29,8 +30,7 @@ export function ColorPopover({
   ...group
 }: ColorPopoverProps) {
   const id = useId();
-  const ref = useRef<HTMLDivElement>(null);
-  useEffect(() => (ref.current === null ? undefined : holdPopover(ref.current, align)), [align]);
+  const { ref, wasOpen } = usePopover(align);
   const given = parseCode(group.value) ?? '#000000';
   const code = group.alpha === true ? given : given.slice(0, 7);
   // The browser opens it, gives the focus back, and tells screen readers that the button opens it
@@ -53,7 +53,7 @@ export function ColorPopover({
         aria-label={label}
       >
         <ColorGroup {...group} label={label}>
-          {children}
+          {wasOpen ? children : null}
         </ColorGroup>
       </div>
     </span>

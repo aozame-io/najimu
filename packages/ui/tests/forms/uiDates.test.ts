@@ -3,6 +3,7 @@ import { afterEach, describe, expect, mock, test } from 'bun:test';
 
 import { get, press, standInForPopovers } from '../../../../tests/chooseLists';
 import { flush, setupDom } from '../../../../tests/dom';
+import { togglePopover } from '../../../../tests/popovers';
 import type { ComponentChildren } from '../../../../tests/preact';
 
 setupDom();
@@ -165,23 +166,18 @@ describe('the fields', () => {
     expect(onChange.mock.calls).toEqual([['2026-12-22'], [undefined], ['09:30']]);
   });
 
-  const toggle = async (panel: HTMLElement, isOpen: boolean): Promise<void> => {
-    // happy-dom does not know `:popover-open`
-    Object.assign(panel, { matches: () => isOpen });
-    panel.dispatchEvent(new Event('toggle'));
-    await flush(60);
-  };
   test('a picker opens at its day, and closes with the choice', async () => {
     standInForPopovers();
     const onChange = mock();
     const props = { ...LABELS, openLabel: 'Open', id: 'day', name: 'day', onChange };
     await draw(jsx(ui.DatePicker, { ...props, value: '2026-11-05' }));
     const panel = get('[role="dialog"]');
-    await toggle(panel, true);
+    expect(panel.children.length).toBe(0); // not before it opens
+    await togglePopover(panel);
     expect(document.activeElement).toBe(cell('2026-11-05'));
     await press(cell('2026-11-05'), 'PageUp', 'Enter');
     expect(onChange.mock.calls).toEqual([['2026-10-05']]);
-    await toggle(panel, false);
+    await togglePopover(panel, false);
     expect(at()).toBe('2026-11-05'); // begins at the value again, which did not change here
   });
   test('two dates: one at a time or both, and marked when they are the wrong way round', async () => {
@@ -190,6 +186,7 @@ describe('the fields', () => {
     const value = { start: '2026-12-10', end: '2026-12-01' };
     const labels = { openLabel: 'Open', endLabels: ['From', 'To'], hints: ['1', '2'] } as const;
     await draw(jsx(ui.DateRangePicker, { ...LABELS, ...labels, value, onChange }));
+    await togglePopover(get('[role="dialog"]'));
     expect(get('input[aria-label="day From"]').getAttribute('aria-invalid')).toBe('true');
     type('day To', '12');
     type('month From', '');

@@ -15,9 +15,10 @@ import { FormValue } from './formValue';
 import { VisuallyHidden } from './layout';
 import { LoadLine } from './loadParts';
 import { loadState, type LoadProps } from './loadState';
-import { AUTO, holdPopover } from './popup';
+import { AUTO } from './popup';
 import { useTreeLines } from './treeLines';
 import { findInTree } from './treePath';
+import { usePopover } from './usePopover';
 import { enCommon } from './wordsCommon';
 
 import f from '../../src/field.module.css';
@@ -25,6 +26,8 @@ import m from '../../src/motion.module.css';
 import s from './choose.module.css';
 
 const useWords = /* @__PURE__ */ wordsOf(enCommon);
+
+const NONE: readonly TreeItem[] = [];
 
 export type TreeSelectProps = LookProps &
   LoadProps & {
@@ -76,8 +79,7 @@ export function TreeSelect(props: TreeSelectProps) {
   } = props;
   const popupId = useId();
   const state = loadState(useWords(), props);
-  const popupRef = useRef<HTMLDivElement>(null);
-  const [isOpen, setIsOpen] = useState(false);
+  const { ref: popupRef, isOpen, wasOpen } = usePopover('start');
   const lines = useTreeLines(props.onRetryItem);
   const chosen = findInTree(items, value);
   const [expanded, setExpanded] = useState<readonly string[]>(() => chosen?.above ?? []);
@@ -89,11 +91,6 @@ export function TreeSelect(props: TreeSelectProps) {
     setExpanded(next);
     onExpand?.(next, at);
   };
-  useEffect(
-    () =>
-      popupRef.current === null ? undefined : holdPopover(popupRef.current, 'start', setIsOpen),
-    [],
-  );
   useEffect(() => {
     const popup = popupRef.current;
     if (!isOpen || popup === null) return;
@@ -104,7 +101,7 @@ export function TreeSelect(props: TreeSelectProps) {
         : 0;
     popup.style.minWidth = `${String(width)}px`;
     popup.querySelector<HTMLElement>('[role="treeitem"][tabindex="0"]')?.focus();
-  }, [isOpen]);
+  }, [isOpen, popupRef]);
   const choose = (next: string): void => {
     const isFolder = findInTree(items, next)?.item.children !== undefined;
     if (leavesOnly && isFolder) {
@@ -146,7 +143,7 @@ export function TreeSelect(props: TreeSelectProps) {
       <div {...AUTO} ref={popupRef} id={popupId} className={cx(s['popup'], s['tree'], m['pops'])}>
         <TreeRows
           label={props['aria-label'] ?? placeholder}
-          items={items}
+          items={wasOpen ? items : NONE}
           expanded={expanded}
           onExpand={expand}
           selected={value}
