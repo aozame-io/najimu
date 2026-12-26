@@ -52,5 +52,6 @@
 - `BarChart` 可以用 `rowColor` 为单根柱子指定颜色，`BarList` 接受 `null` 和 `note`，`ScatterChart` 有了按下时调用的 `onOpen`。请看[图表](./charts.md)
 - `SearchField` 也会调用应用的 `onKeyDown`，以前不会
 - `EventTimeline` 把不重叠的 `periods` 放在同一列
+- 新增软件包 `@najimu/organization`，包含管理组织的组件：成员、邀请、权限和团队。请看[组织](./components/organizations.md)
 
-<!-- translated from: 2e03981c9aa6 -->
+<!-- translated from: 282bb7e1671a -->

@@ -101,6 +101,7 @@ export { useDragArea } from './lib/useDragArea';
 export { useKept, useNow } from './lib/useKept';
 export { useLoaded } from './lib/useLoaded';
 export { useMainFocus } from './lib/useMainFocus';
+export { useOwn } from './lib/useOwn';
 export { cellsIn, usePickerCells } from './lib/usePickerCells';
 export { type ListKeyEvent, isComposing, plain, startingWith, takeKey } from './listNav';
 export { lookOf } from './look';

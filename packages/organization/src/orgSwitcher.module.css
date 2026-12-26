@@ -1,0 +1,65 @@
+.button,
+.item {
+  box-sizing: border-box;
+  display: flex;
+  gap: var(--najimu-space-m);
+  align-items: center;
+  width: 100%;
+  min-height: var(--najimu-control-l);
+  padding: var(--najimu-space-2xs) var(--najimu-space-s);
+  font: inherit;
+  line-height: 1.25;
+  color: inherit;
+  text-align: start;
+  cursor: pointer;
+  background: none;
+  border: 0;
+  border-radius: var(--najimu-radius-s);
+}
+
+.button {
+  max-width: 20rem;
+  user-select: none;
+  border: 1px solid var(--najimu-border);
+}
+
+.button:hover,
+.item:hover {
+  background: var(--najimu-surface-hover);
+}
+
+.item:focus-visible {
+  outline: 2px solid var(--najimu-accent-text);
+  outline-offset: -2px;
+}
+
+.words {
+  display: grid;
+  flex: 1;
+  min-width: 0;
+}
+
+.name {
+  font-weight: var(--najimu-weight-medium);
+  overflow-wrap: anywhere;
+}
+
+.detail {
+  font-size: var(--najimu-text-s);
+  color: var(--najimu-text-muted);
+}
+
+/* The button is one line high in a bar, whatever the organization is called. The menu has the whole name */
+.button .name,
+.button .detail {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.check {
+  display: inline-flex;
+  flex: none;
+  width: var(--najimu-icon-m);
+  color: var(--najimu-accent-text);
+}

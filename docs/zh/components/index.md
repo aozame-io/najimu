@@ -70,6 +70,7 @@
 - `PageTools`：[检查页面的工具](./page-tools.md)
 - `PictureButton`：[将页面的一部分保存为图片](./picture-button.md)
 - `Dashboard`：[仪表盘](./dashboards.md)
+- `MemberList`、`InviteForm`、`EmailsField`、`InvitationList`、`PermissionTable`、`OrgChart`、`OrgSwitcher`：[组织](./organizations.md)
 - `TiltCard`、`PaymentCard`、`MemberCard`、`Ticket`：[卡片和票券](./cards.md)
 - `Avatar`、`AvatarGroup`、`Code`、`CodeBlock`、`Kbd`、`Highlight`、`RelativeTime`：[数据](./data.md#people-code-and-keys)
 - `AvatarUpload`、`ImageCrop`、`useImageCrop`：[裁剪和头像](./cropping.md)
@@ -104,4 +105,4 @@
 
 - `Dice`、`rollDice`、`parseDice`：[骰子](./dice.md)
 
-<!-- translated from: ce7c24cdbcd1 -->
+<!-- translated from: 6e5a45ee82a7 -->

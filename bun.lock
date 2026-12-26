@@ -80,6 +80,7 @@
         "@najimu/media": "workspace:*",
         "@najimu/model": "workspace:*",
         "@najimu/office": "workspace:*",
+        "@najimu/organization": "workspace:*",
         "@najimu/pdf": "workspace:*",
         "@najimu/street-map": "workspace:*",
         "@najimu/theme": "workspace:*",
@@ -281,6 +282,21 @@
       "dependencies": {
         "@najimu/core": "workspace:*",
         "@najimu/files": "workspace:*",
+        "@najimu/theme": "workspace:*",
+        "@najimu/ui": "workspace:*",
+      },
+      "devDependencies": {
+        "@najimu/icons": "workspace:*",
+        "hono": "5.0.3",
+        "preact": "11.3.0",
+        "react": "19.3.1",
+      },
+    },
+    "packages/organization": {
+      "name": "@najimu/organization",
+      "version": "0.1.3",
+      "dependencies": {
+        "@najimu/core": "workspace:*",
         "@najimu/theme": "workspace:*",
         "@najimu/ui": "workspace:*",
       },
@@ -511,6 +527,8 @@
     "@najimu/model": ["@najimu/model@workspace:packages/model"],
 
     "@najimu/office": ["@najimu/office@workspace:packages/office"],
+
+    "@najimu/organization": ["@najimu/organization@workspace:packages/organization"],
 
     "@najimu/pdf": ["@najimu/pdf@workspace:packages/pdf"],
 

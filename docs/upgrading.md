@@ -55,3 +55,4 @@ There is **no error** for these.
 - `BarChart` colors single bars with `rowColor`, `BarList` takes `null` and a `note`, and `ScatterChart` has `onOpen` for a press. See [Charts](./charts.md)
 - `SearchField` calls the `onKeyDown` of the app, which it left out before
 - `EventTimeline` puts `periods` that do not overlap into one column
+- A new package, `@najimu/organization`, has the parts to manage an organization: members, invitations, permissions, teams. See [Organizations](./components/organizations.md)

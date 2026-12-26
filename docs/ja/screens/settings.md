@@ -4,6 +4,7 @@
 [カタログ](https://aozame-io.github.io/najimu/catalog/?path=/story/examples-account-settings--profile)で開けます。使うときは
 [`packages/catalog/stories/settings/`](https://github.com/aozame-io/najimu/tree/main/packages/catalog/stories/settings)
 のファイルをコピーします。見本はどこにも何も送りません。`shared.ts` の `later` の所に、アプリのリクエストを書きます。
+権限とチームまで含めた組織の管理は、[組織](../components/organizations.md)を見てください。
 
 ## ページ {#the-pages}
 
@@ -157,4 +158,4 @@ API キーと 2 段階認証の予備のコードは作った直後に 1 回だ�
 - 2 段階認証の QR コード。[`QrCode`](../components/codes.md) に渡すアドレスはサーバーで作り、横にキーを文字でも出します
 - 支払い。カードの番号は支払いサービスのページで入力し、自分のフォームには入力させません
 
-<!-- translated from: 04cf304cb018 -->
+<!-- translated from: 2b4e181e39ac -->

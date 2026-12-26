@@ -119,7 +119,7 @@ export const zh: Record<keyof typeof ja, string> = {
   View: '视图',
   Views: '视图',
   Ready: '就绪',
-  Owner: '负责人',
+  Owner: '所有者',
   '2 people': '2 人',
   'How to install': '安装方法',
   One: '第一项',

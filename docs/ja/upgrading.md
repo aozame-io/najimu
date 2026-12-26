@@ -55,5 +55,6 @@
 - `BarChart` は `rowColor` で 1 本ごとに色を変えられます。`BarList` は `null` と `note` を受け取り、`ScatterChart` には押したときの `onOpen` が付きました。[チャート](./charts.md)を見てください
 - `SearchField` は、アプリの `onKeyDown` も呼びます。前は呼んでいませんでした
 - `EventTimeline` は、重ならない `periods` を同じ列にまとめます
+- 組織を管理する部品のパッケージ `@najimu/organization` が増えました。メンバー、招待、権限、チームを扱えます。[組織](./components/organizations.md)を見てください
 
-<!-- translated from: 2e03981c9aa6 -->
+<!-- translated from: 282bb7e1671a -->

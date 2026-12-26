@@ -8,11 +8,22 @@ import {
   dashboardZhHans,
 } from '../../packages/dashboard/src/words';
 import { en as mediaEn, mediaJa, mediaZhHans } from '../../packages/media/src/words';
+import {
+  en as organizationEn,
+  organizationJa,
+  organizationZhHans,
+} from '../../packages/organization/src/words';
 import { en as enUi, ja as jaUi, zhHans as zhHansUi } from '../../packages/ui/jsx/lib/words';
 
-const en = { ...enUi, ...chatEn, ...dashboardEn, ...mediaEn };
-const ja = { ...jaUi, ...chatJa, ...dashboardJa, ...mediaJa };
-const zhHans = { ...zhHansUi, ...chatZhHans, ...dashboardZhHans, ...mediaZhHans };
+const en = { ...enUi, ...chatEn, ...dashboardEn, ...mediaEn, ...organizationEn };
+const ja = { ...jaUi, ...chatJa, ...dashboardJa, ...mediaJa, ...organizationJa };
+const zhHans = {
+  ...zhHansUi,
+  ...chatZhHans,
+  ...dashboardZhHans,
+  ...mediaZhHans,
+  ...organizationZhHans,
+};
 
 test('a player says where it is in each language', () => {
   expect(en.timeOf('1 minute', '3 minutes')).toBe('1 minute of 3 minutes');
@@ -169,4 +180,19 @@ test('the card of an album names its button by the album, in each language', () 
     '播放Small Hours',
     '暂停Small Hours',
   ]);
+});
+
+test('the people of an organization are spoken of in each language', () => {
+  expect([en.people(1), en.people(12), ja.people(12), zhHans.people(12)]).toEqual([
+    '1 person',
+    '12 people',
+    '12 人',
+    '12 人',
+  ]);
+  expect([en.roleOf('Ada'), ja.roleOf('エイダ'), zhHans.roleOf('艾达')]).toEqual([
+    'Role: Ada',
+    '役割: エイダ',
+    '角色：艾达',
+  ]);
+  expect(ja.lastWithRole('オーナー')).toContain('「オーナー」');
 });

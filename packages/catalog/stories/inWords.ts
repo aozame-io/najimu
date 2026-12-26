@@ -6,9 +6,9 @@ const TEXTS =
   /^(?:children|label|title|placeholder|text|name|nameLabel|hint|note|description|error|message|draft|detail|question|group|header|empty|unit|aria-label|alt)$/u;
 /** Lists of things with such texts in them. */
 const LISTS =
-  /^(?:children|items|options|columns|rows|groups|commands|steps|series|marks|presets|colors|files|pins|initial|tips|events|kinds|periods)$/u;
+  /^(?:children|items|options|columns|rows|groups|commands|steps|series|marks|presets|colors|files|pins|initial|tips|events|kinds|periods|members|roles|permissions|invitations|organizations|units)$/u;
 /** One thing with such texts in it. In other parts the same prop is a plain value, which stays. */
-const THINGS = /^(?:x|y|highlight)$/u;
+const THINGS = /^(?:x|y|highlight|lead)$/u;
 /** More is a list to scroll through, such as the 10,000 lines of `VirtualList`. */
 const MOST = 200;
 

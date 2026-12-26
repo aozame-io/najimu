@@ -52,6 +52,18 @@ const CASES: Case[] = [
     lands: (page) => page.getByRole('combobox'),
   },
   {
+    name: 'an invitation is taken back',
+    story: 'examples-manage-an-organization--people',
+    press: button('Take back: emi@example.com'),
+    lands: button('Take back: farid@example.com'),
+  },
+  {
+    name: 'an address is removed',
+    story: 'components-emailsfield--default',
+    press: button('Remove aoi@example.com'),
+    lands: (page) => page.getByRole('textbox', { name: 'Email addresses' }),
+  },
+  {
     name: 'an action takes its row away',
     story: 'components-swipeactions--open',
     press: button('Delete'),

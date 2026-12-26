@@ -1,8 +1,7 @@
 /**
  * What the page "All components" shows: the components of React Aria Components and Mantine (as seen on
- * 2026-12-22), chosen because both have them or because most web apps need them. Once it is made, its name
- * goes in `have` (tests/componentList.test.ts looks whether it is really exported). The titles have
- * their translations in componentTitles.ts.
+ * 2026-12-22), chosen because both have them or because most web apps need them. The name of one that is made
+ * goes in `have` (tests/componentList.test.ts looks for it). The translations are in componentTitles.ts.
  */
 export type Planned = {
   title: string;
@@ -28,6 +27,8 @@ export const GROUPS: Record<string, Planned[]> = {
     { title: 'Label, hint and error', have: 'FormField', aria: 'TextField', mantine: 'Input' },
     { title: 'Checkbox and radio', have: 'Choice', aria: 'Checkbox', mantine: 'Checkbox' },
     { title: 'Choice as a card', have: 'ChoiceCard', mantine: 'Checkbox.Card' },
+    { title: 'Several email addresses', have: 'EmailsField' },
+    { title: 'Invitation of people', have: 'InviteForm' },
     {
       title: 'A group of them',
       have: 'Choices',
@@ -249,6 +250,11 @@ export const GROUPS: Record<string, Planned[]> = {
     { title: 'Words about the fields of a screen', have: 'GuideTips' },
     { title: 'Cards in columns', have: 'Board' },
     { title: 'Widgets to arrange', have: 'Dashboard' },
+    { title: 'Members and their roles', have: 'MemberList' },
+    { title: 'Open invitations', have: 'InvitationList' },
+    { title: 'What each role may do', have: 'PermissionTable' },
+    { title: 'Switch of organizations', have: 'OrgSwitcher' },
+    { title: 'Teams as a chart', have: 'OrgChart' },
     { title: 'Conversation', have: 'Chat' },
     { title: 'Assistant replies', have: 'ChatTool' },
     { title: 'List of conversations', have: 'ConversationList' },
