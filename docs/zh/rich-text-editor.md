@@ -2,9 +2,6 @@
 
 `RichTextEditor` 是按成品的样子书写文本的编辑框：粗体就是粗体，列表就是列表。应用得到的是 Markdown，与 [Markdown 编辑器](./markdown-editor.md)相同，所以写下的内容可以用 [`Markdown`](./markdown.md) 显示，不需要保存新的格式。
 
-> `@najimu/markdown` 还没有发布到 npm。包名注册后的第一个版本会包含它；在那之前，它在仓库的
-> `packages/markdown` 里。
-
 ```tsx file=src/Note.tsx live=330
 import { RichTextEditor } from '@najimu/markdown/react/rich';
 import { useState } from 'react';

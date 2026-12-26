@@ -2,9 +2,6 @@
 
 `MarkdownEditor` 是用来书写 Markdown 的文本框，带有写符号的按钮和预览。它来自 `@najimu/markdown`，也就是 [`Markdown`](./markdown.md) 所在的包，预览由 `Markdown` 绘制。
 
-> `@najimu/markdown` 还没有发布到 npm。包名注册后的第一个版本会包含它；在那之前，它在仓库的
-> `packages/markdown` 里。
-
 ```tsx file=src/Note.tsx live=330
 import { MarkdownEditor } from '@najimu/markdown/react';
 import { useState } from 'react';

@@ -4,8 +4,6 @@
 
 `@najimu/model` 以 Najimu 的外观显示 3D 模型：可以用手、键盘或按钮旋转、移动模型，并从近处观看。它是独立的包，不使用 3D 的应用不会带上它。
 
-> `@najimu/model` 还没有发布到 npm。登记名称后的第一个版本会包含它；在那之前，它位于仓库的 `packages/model`。
-
 ```sh
 bun add @najimu/model @najimu/ui three
 ```
