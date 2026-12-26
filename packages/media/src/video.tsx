@@ -2,11 +2,12 @@
 /** @jsxImportSource #jsx */
 import { safeHref, wordsOf, useKeptFocus } from '#core/internal';
 import { DownloadIcon } from '#icons';
-import { useEffect, useRef, useState, type ReactNode } from '#jsx';
+import { useContext, useEffect, useRef, useState, type ReactNode } from '#jsx';
 import { Button, VisuallyHidden } from '#ui';
 import { enCommon, cx, Icon } from '#ui/internal';
 
 import { useMedia, type MediaErrorKind } from './media';
+import { DockContext } from './miniWindow';
 import { useChange } from './useChange';
 import { VideoBar } from './videoBar';
 import { actionOf, formatOf, placeOf, rateFrom, type VideoAction } from './videoKeys';
@@ -115,6 +116,7 @@ export function Video({
   const { state, controls } = useMedia(video);
   const full = useFullscreen(root, video);
   const pip = usePictureInPicture(video);
+  const dock = useContext(DockContext);
   const captions = useCaptions(video, tracks.length);
   const own: MediaErrorKind | undefined = noSource.taken ? undefined : state.error;
   const failed = own ?? (noSource.none ? 'unsupported' : undefined);
@@ -258,6 +260,7 @@ export function Video({
         captions={captions}
         pip={pip}
         full={full}
+        onDock={full.on ? undefined : dock}
         theater={onTheaterChange === undefined ? undefined : theater}
         onTheaterChange={onTheaterChange}
       />

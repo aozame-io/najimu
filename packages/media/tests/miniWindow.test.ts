@@ -1,73 +1,20 @@
 /** The small window that keeps something playing in a corner, and its place on a page. */
 import { afterEach, beforeEach, describe, expect, mock, test } from 'bun:test';
 
-import { flush, setupDom, waitFor } from '../../../tests/dom';
+import { flush, waitFor } from '../../../tests/dom';
 import { all, clear, draw, named, one } from '../../../tests/stage';
 import type { MiniWindowState } from '../src/miniWindow';
+import { box, FakeIntersectionObserver, press, seen, setup, tell } from './miniWindowPage';
 
-setupDom();
 const ui = await import('../src/index');
 const { cornerAt, nextCorner } = await import('../src/miniWindow');
 const { jsx, useState } = await import('../../../tests/preact');
-
-/** Stands in for the browser telling how much of a slot is on the screen. */
-type Told = (entries: readonly object[]) => void;
-const seen: { told: Told | undefined; stopped: number } = { told: undefined, stopped: 0 };
-function tell(ratio: number, tall = false): void {
-  seen.told?.([
-    {
-      intersectionRatio: ratio,
-      rootBounds: { height: 600 },
-      intersectionRect: { height: tall ? 400 : 100, width: 300 },
-    },
-  ]);
-}
-class FakeIntersectionObserver {
-  constructor(told: Told) {
-    seen.told = told;
-  }
-  observe(): void {}
-  disconnect(): void {
-    seen.stopped += 1;
-  }
-}
 
 beforeEach(() => {
   Object.assign(globalThis, { IntersectionObserver: FakeIntersectionObserver });
   seen.stopped = 0;
 });
 afterEach(clear);
-
-type Page = { slot?: boolean; onReturn?: () => void; onClose?: () => void };
-
-function setup(page: Page): { mini: () => MiniWindowState; start: () => void } {
-  let mini: MiniWindowState | undefined;
-  function Watch() {
-    mini = ui.useMiniWindow();
-    return page.slot === true
-      ? jsx(ui.MiniWindowSlot, { name: 'talk', className: 'mine', children: 'Play' })
-      : null;
-  }
-  draw(ui.MiniWindowHost, { children: jsx(Watch, {}) });
-  const get = (): MiniWindowState => {
-    if (mini === undefined) throw new Error('not drawn');
-    return mini;
-  };
-  return {
-    mini: get,
-    start: () =>
-      get().show({
-        name: 'talk',
-        title: 'Harbor talk',
-        content: jsx('p', { children: 'Playing' }),
-        ratio: '16 / 9',
-        onReturn: page.onReturn,
-        onClose: page.onClose,
-      }),
-  };
-}
-const box = (): HTMLElement => named('Harbor talk');
-const press = (name: string): void => named(name).click();
 
 describe('corners', () => {
   test('go around, and the nearest one is by the halves of the window', () => {
@@ -176,10 +123,13 @@ describe('a mini window', () => {
     press('Move to another corner');
     press('Larger');
     await flush(120);
-    expect(box().className).toBe('najimu-window is-docked is-bottom-start is-large');
+    expect([box().className, box().style.width]).toEqual([
+      'najimu-window is-docked is-bottom-start',
+      '512px',
+    ]);
     press('Smaller');
     await flush(120);
-    expect(box().className).toBe('najimu-window is-docked is-bottom-start');
+    expect(box().style.width).toBe('320px');
     press('Close');
     await flush(120);
     expect([onClose.mock.calls.length, mini().shown, all('section').length]).toEqual([

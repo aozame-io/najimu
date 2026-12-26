@@ -1,0 +1,135 @@
+.stage-layout {
+  min-width: 0;
+  container-type: inline-size;
+  color: var(--najimu-text);
+}
+
+/* One below the other, until there is room beside */
+.grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--najimu-space-l);
+  max-width: 80rem;
+  margin-inline: auto;
+}
+
+.grid.is-wide {
+  max-width: none;
+}
+
+.stage {
+  display: grid;
+  min-width: 0;
+}
+
+/* The buttons of a video and the top of what is below stay in sight */
+.is-wide > .stage > * {
+  max-height: max(15rem, calc(100dvh - 6rem));
+}
+
+.aside {
+  position: relative;
+  min-width: 0;
+  height: min(28rem, 60dvh);
+}
+
+.aside[hidden] {
+  display: none;
+}
+
+.aside-box {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  background: var(--najimu-surface-raised);
+  border: 1px solid var(--najimu-border);
+  border-radius: var(--najimu-radius-m);
+}
+
+.head {
+  display: flex;
+  flex: none;
+  gap: var(--najimu-space-s);
+  align-items: center;
+  padding: var(--najimu-space-xs);
+  padding-inline-start: var(--najimu-space-m);
+  border-block-end: 1px solid var(--najimu-border);
+}
+
+.label {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  font-weight: var(--najimu-weight-medium);
+  white-space: nowrap;
+}
+
+/* A `Chat` fills it, and anything longer scrolls */
+.aside-body {
+  position: relative;
+  display: grid;
+  flex: 1;
+  grid-template-rows: minmax(0, 1fr);
+  grid-template-columns: minmax(0, 1fr);
+  min-height: 0;
+  overflow: auto;
+}
+
+.below {
+  min-width: 0;
+}
+
+.below:empty {
+  display: none;
+}
+
+.open {
+  display: flex;
+  justify-content: flex-end;
+  margin-block-end: var(--najimu-space-m);
+}
+
+@container (width >= 52rem) {
+  .has-aside {
+    grid-template-columns: minmax(0, 1fr) 20rem;
+  }
+
+  .has-aside > .aside {
+    height: auto;
+    min-height: 20rem;
+  }
+
+  .has-aside > .below {
+    grid-column: 1;
+  }
+
+  /* The stage gets the whole width, and what was beside it is beside what is below */
+  .has-aside.is-wide > .stage {
+    grid-column: 1 / -1;
+  }
+
+  .has-aside.is-wide > .aside {
+    grid-row: 2;
+    grid-column: 2;
+    height: min(28rem, 60dvh);
+  }
+
+  .has-aside.is-wide > .below {
+    grid-row: 2;
+  }
+}
+
+/* Enough for a large stage and the chat beside it */
+@container (width >= 90rem) {
+  .has-aside.is-wide > .stage {
+    grid-column: 1;
+  }
+
+  .has-aside.is-wide > .aside {
+    grid-row: 1;
+    height: auto;
+  }
+}
