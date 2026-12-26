@@ -1,5 +1,5 @@
 /** @jsxImportSource #jsx */
-import { DataGrid } from '../../../dashboard/src/index';
+import { DataGrid, EventTimeline } from '../../../dashboard/src/index';
 import { Carousel } from '../../../media/src/index';
 /** What has to fit beside a long text, or into the whole width, in places as narrow as on a phone. */
 import {
@@ -44,6 +44,12 @@ const STATS = ['Tests', 'Builds', 'Reviews'].map((label) => ({
   ),
 }));
 const ALL = STATS.map(({ stat }) => stat);
+/** Three on a day, one after the other, and one until the next morning. */
+const OUTAGES = [
+  { id: 'a', label: 'Red', start: '2026-12-25T00:00', end: '2026-12-25T00:20' },
+  { id: 'b', label: 'Red', start: '2026-12-25T03:51', end: '2026-12-25T04:02' },
+  { id: 'c', label: 'Red', start: '2026-12-25T13:00', end: '2026-12-26T09:08' },
+];
 /** What scrolls by itself, with more in it than there is room for. */
 const SCROLLERS = {
   table: (
@@ -150,6 +156,17 @@ export function createNarrowGallery(useState: UseState) {
             ))}
           />
         </div>
+        {[false, true].map((newestFirst) => (
+          <div key={String(newestFirst)} id={newestFirst ? 'narrow-newest' : 'narrow-oldest'}>
+            <EventTimeline
+              label="Red"
+              unit="day"
+              newestFirst={newestFirst}
+              events={[{ id: 'one', at: '2026-12-25T12:00', title: LONG }]}
+              periods={OUTAGES}
+            />
+          </div>
+        ))}
         {Object.entries(SCROLLERS).map(([name, scroller]) => (
           <div
             key={name}

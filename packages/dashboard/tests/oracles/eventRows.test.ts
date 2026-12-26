@@ -49,6 +49,15 @@ oracle({
       ],
       unit: 'hour',
     },
+    {
+      events: [],
+      periods: [
+        { start: 0, length: 20 },
+        { start: 231, length: 11 },
+        { start: 780, length: 1208 },
+      ],
+      unit: 'day',
+    },
   ],
   check: async ({ events, periods, unit }) => {
     const size = unit === 'hour' ? 60 : 1440;
@@ -89,9 +98,21 @@ oracle({
         });
       });
     });
-    // Two periods at once are never in the same lane
-    rows.forEach(({ bands }) => {
-      expect(new Set(bands.map((band) => band.lane)).size).toBe(bands.length);
+    // Two periods at once are never in the same lane, and without any at once there is one lane
+    const lanes = new Map(
+      rows.flatMap(({ bands }) => bands.map(({ period, lane }) => [period.id, lane] as const)),
+    );
+    const times = periods.map(({ start, length }, id) => ({
+      id,
+      start,
+      end: length === null ? Infinity : start + length,
+    }));
+    const atOnce = times.flatMap((a, i) =>
+      times.slice(i + 1).flatMap((b) => (a.end <= b.start || b.end <= a.start ? [] : [[a, b]])),
+    );
+    atOnce.forEach(([a, b]) => {
+      expect(lanes.get(a?.id ?? -1)).not.toBe(lanes.get(b?.id ?? -1));
     });
+    if (atOnce.length === 0) expect([...lanes.values()].every((lane) => lane === 0)).toBe(true);
   },
 });

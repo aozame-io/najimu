@@ -116,7 +116,7 @@ describe('the newest first', () => {
     const at = '2026-12-22T09:00';
     const periods = [{ id: 'o', label: 'Restart', start: at, end: at }];
     await show({ newestFirst: true, events: [], periods });
-    expect(one('.najimu-band').style.insetBlockStart).toBe('');
+    expect(one('.najimu-band').style.insetBlockStart).toBe('calc(var(--row) * 0.875)');
     expect(one('.najimu-band').className).toContain('is-bottom');
   });
 });
