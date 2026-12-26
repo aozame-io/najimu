@@ -38,6 +38,8 @@ export default function Languages() {
 描き直すのは、その言語で何かを出している部品だけです。選んだ言語を次も使うなら、`UiProvider` の `onChange` で保存し、次に `locale` として
 渡してください。
 
+独自のテーマがあるページに部品を少しだけ置くときは、[`page={false}`](./theming.md#in-a-page-with-a-theme-of-its-own) を見てください。
+
 `<html>` 要素にも `lang` を付けてください。ブラウザーは `lang` を見て漢字の字形を選びます。
 
 ## 言葉 {#words}
@@ -144,4 +146,4 @@ export default function RightToLeft() {
 
 自分の CSS では `margin-left` の代わりに `margin-inline-start` を使うと、一緒に向きが変わります。
 
-<!-- translated from: 19fbd75061f8 -->
+<!-- translated from: 72619b680309 -->

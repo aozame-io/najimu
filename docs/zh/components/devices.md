@@ -175,8 +175,8 @@ export default function OwnScreen() {
 - `deviceShape` 返回包围屏幕的设备的尺寸：`width` 和 `height` 是整个设备的大小，`insets` 是屏幕四周边框的宽度，`corners` 是屏幕圆角的大小。它们都是设备的 CSS 像素，使用时要乘以绘制时的 `scale`
 - `deviceKind` 根据屏幕的尺寸决定画成什么样子，适合由用户输入尺寸的情况
 - `deviceTilt` 返回某个角度对应的 CSS `transform`。`tilted` 会画出从侧面看到的设备厚度
-- `TurnPad` 覆盖外层的整个元素，让用户转动设备。`deviceAngles` 包含有名称的角度的数值，`deviceAngleId` 查找某个角度的名称，可用于角度菜单
+- `TurnPad` 覆盖外层的整个元素，让用户转动设备。`deviceAngles` 包含有名称的角度的数值，`deviceAngleId` 查找某个角度的名称，可用于角度菜单。在有自己主题的页面中，请用 [`page={false}` 的 `UiProvider`](../theming.md#in-a-page-with-a-theme-of-its-own) 传入文字
 
 <!-- props: DeviceArt TurnPad -->
 
-<!-- translated from: fb1a135bd5d8 -->
+<!-- translated from: b79ec1ca91a5 -->

@@ -79,6 +79,26 @@ export default function DarkPart() {
 }
 ```
 
+### 独自のテーマがあるページに置く {#in-a-page-with-a-theme-of-its-own}
+
+いちばん外側の `UiProvider` は、アプリの背後のページのために、テーマと `tokens` を `<html>` 要素にも書きます。ほかの仕組みで管理しているページに Najimu の部品を少しだけ置くなら、`page={false}` を渡して止めてください。言語、言葉、テーマ、`tokens` はプロバイダーの中にだけ届き、外側は何も変わりません。
+
+```tsx file=src/Meeting.tsx live
+import { Calendar, ja, UiProvider } from '@najimu/ui/react';
+import { useState } from 'react';
+
+export default function Meeting() {
+  const [day, setDay] = useState('2026-12-26');
+  return (
+    <UiProvider page={false} locale="ja-JP" words={{ ja }}>
+      <Calendar value={day} onChange={setDay} />
+    </UiProvider>
+  );
+}
+```
+
+`theme` を省くと、部品は周りのテーマに合わせます。ページに `data-najimu-theme` があればそのテーマ、無ければライトです。`useUi` は周りのテーマを知らないので、`useUi` でテーマを選ぶまでは `light` を返します。
+
 ## 自分の色を使う {#your-own-colors}
 
 `UiProvider` に `tokens` を渡します。色、角丸、大きさ、書体を決められます。色は、両方のテーマで同じ 1 つの値か、テーマごとの値で書きます。
@@ -263,4 +283,4 @@ export default function OwnButtons() {
 
 部品自身のクラス名（`najimu-button-btn` など）に CSS を書かないでください。内部の都合で付けた名前なので、どのバージョンでも変わることがあります。
 
-<!-- translated from: 75896c4cfcdd -->
+<!-- translated from: e85c1d1daa15 -->

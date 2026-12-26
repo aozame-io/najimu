@@ -78,6 +78,26 @@ export default function DarkPart() {
 }
 ```
 
+### 放在有自己主题的页面中 {#in-a-page-with-a-theme-of-its-own}
+
+最外层的 `UiProvider` 会把主题和 `tokens` 也写到 `<html>` 元素上，供应用背后的页面使用。如果页面由其他机制管理，只放入少量 Najimu 组件，请用 `page={false}` 关闭这一行为。这样，语言、文字、主题和 `tokens` 只作用于 provider 里面，外面不会有任何改变：
+
+```tsx file=src/Meeting.tsx live
+import { Calendar, ja, UiProvider } from '@najimu/ui/react';
+import { useState } from 'react';
+
+export default function Meeting() {
+  const [day, setDay] = useState('2026-12-26');
+  return (
+    <UiProvider page={false} locale="ja-JP" words={{ ja }}>
+      <Calendar value={day} onChange={setDay} />
+    </UiProvider>
+  );
+}
+```
+
+省略 `theme` 时，组件使用周围的主题：页面上有 `data-najimu-theme` 就用它，没有则为浅色。`useUi` 不知道周围的主题，在用它选择主题之前返回 `light`。
+
 ## 使用自己的颜色 {#your-own-colors}
 
 把 `tokens` 传给 `UiProvider`：颜色、圆角、尺寸和字体。颜色可以是两套主题共用的一个值，也可以每套主题各一个：
@@ -247,4 +267,4 @@ export default function OwnButtons() {
 
 不要针对组件自己的类名（`najimu-button-btn` 等）编写 CSS。它们属于内部细节，任何版本都可能改变。
 
-<!-- translated from: 75896c4cfcdd -->
+<!-- translated from: e85c1d1daa15 -->

@@ -184,6 +184,7 @@ export default function OwnScreen() {
 - `deviceKind` says what a screen of some size is drawn as, for a size that the user types in
 - `deviceTilt` is the CSS `transform` for an angle. `tilted` draws the edge of the device, which is seen from the side
 - `TurnPad` lies over the element around it and lets the user turn the device. `deviceAngles` has the degrees of the named angles, and
-  `deviceAngleId` finds the name of an angle, for a menu of them
+  `deviceAngleId` finds the name of an angle, for a menu of them. In a page with a theme of its own, it gets its words from a
+  [`UiProvider` with `page={false}`](../theming.md#in-a-page-with-a-theme-of-its-own)
 
 <!-- props: DeviceArt TurnPad -->

@@ -58,9 +58,33 @@ const { blob, skipped } = await pictureOf(chart, { format: 'svg' });
 
 `skipped` names what the element has and the SVG does not show, in English.
 
+### An area of the page
+
+With `area`, the picture shows a part of the page in place of the element's own. It is in pixels of the page from its left top corner, however far
+the page is scrolled. Give `document.documentElement` as the element to have everything in it, open dialogs too:
+
+```ts nocheck
+const page = document.documentElement;
+
+// All of a long page, with more pixels than usual
+await savePicture(page, 'page', {
+  area: { x: 0, y: 0, width: page.scrollWidth, height: page.scrollHeight },
+  maxPixels: 8192 ** 2,
+});
+
+// What is in the window now
+const area = { x: scrollX, y: scrollY, width: innerWidth, height: innerHeight };
+const { blob } = await pictureOf(page, { area });
+```
+
+What is fixed to the window, or sticks to its edge, is in the picture where it is on the page at that moment. With another element, only what
+is in that element is shown.
+
 ## What to know
 
 - Pictures of another origin are in it only when their server lets the page read them (CORS). The others are left out
 - An SVG names its fonts and does not hold them. Text looks the same only where the font is installed
 - What is inside an `<iframe>` is not in the picture
-- A very large element gets fewer pixels, as phones refuse a canvas of more than 4096 × 4096
+- A very large picture gets fewer pixels, as an iPhone draws none with more than 4096 × 4096 altogether. `maxPixels` raises that for the
+  browsers of computers, which draw more. Where it is too much for the browser, making the picture fails. An SVG has no such limit
+- A dialog that is written inside a box that is scrolled is cut to that box in a PNG and a WebP

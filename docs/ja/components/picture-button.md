@@ -53,11 +53,32 @@ const { blob, skipped } = await pictureOf(chart, { format: 'svg' });
 
 `skipped` には、要素にあって SVG では表せなかったものの名前が英語で入ります。
 
+### ページの範囲を選ぶ {#an-area-of-the-page}
+
+`area` を渡すと、要素の大きさの代わりに、ページの中のその範囲を画像にします。値はページの左上から数えたピクセルで、どれだけスクロールしていても変わりません。要素に `document.documentElement` を渡せば、開いているダイアログも含めて全部が入ります。
+
+```ts nocheck
+const page = document.documentElement;
+
+// All of a long page, with more pixels than usual
+await savePicture(page, 'page', {
+  area: { x: 0, y: 0, width: page.scrollWidth, height: page.scrollHeight },
+  maxPixels: 8192 ** 2,
+});
+
+// What is in the window now
+const area = { x: scrollX, y: scrollY, width: innerWidth, height: innerHeight };
+const { blob } = await pictureOf(page, { area });
+```
+
+画面に固定した要素や、端に貼り付く要素は、そのときページで見えている位置に入ります。ほかの要素を渡すと、その要素の中にあるものだけが入ります。
+
 ## 知っておくこと {#what-to-know}
 
 - 別のオリジンの画像は、そのサーバーがページに読み取りを許している場合（CORS）だけ入ります。それ以外は抜けます
 - SVG に入るのはフォントの名前だけで、フォント自体は入りません。同じ見た目になるのは、そのフォントが入っている環境だけです
 - `<iframe>` の中は画像に入りません
-- とても大きな要素では画素数を減らします。4096 × 4096 を超える canvas をスマートフォンが受け付けないためです
+- とても大きな画像では画素数を減らします。iPhone は、全体で 4096 × 4096 を超える画像を描けないためです。もっと描けるパソコンのブラウザー向けには、`maxPixels` で上限を上げられます。ブラウザーの限界を超えると、画像を作れずエラーになります。SVG にこの上限はありません
+- スクロールする枠の中に書いたダイアログは、枠をスクロールしていると、PNG と WebP では枠の形に切り取られます
 
-<!-- translated from: 1b8e3923ea66 -->
+<!-- translated from: a5a8edaceea3 -->

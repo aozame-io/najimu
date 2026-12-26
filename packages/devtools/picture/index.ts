@@ -4,5 +4,5 @@
  * components of Najimu.
  */
 export { pictureOf, savePicture } from './picture';
-export type { Picture, PictureFormat, PictureOptions } from './picture';
+export type { Picture, PictureArea, PictureFormat, PictureOptions } from './picture';
 export type { Skipped } from './skipped';

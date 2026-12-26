@@ -39,6 +39,8 @@ export default function Languages() {
 Only the components that show something in the language are drawn again. To keep a choice for the next visit, save it in
 `onChange` of `UiProvider`, and give it back as `locale`.
 
+For a few parts in a page that has a theme of its own, see [`page={false}`](./theming.md#in-a-page-with-a-theme-of-its-own).
+
 Set `lang` on the `<html>` element too. Browsers choose the shapes of Chinese and Japanese characters by it.
 
 ## Words
