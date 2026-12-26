@@ -1,6 +1,102 @@
 // oxlint-disable max-lines -- 訳の表。分けても読みやすくならない
 /** Najimu の props の説明の簡体字中国語訳。キーは部品のソース（packages/）のコメントで、1 行に直したもの。無いものは英語のまま出る */
 export const PROPS_ZH: Readonly<Record<string, string>> = {
+  'As `2026-12-22T09:30`, the time where the user is or where the thing happens: it has no time zone. `undefined` until both the day and the time are there. Left out, the control keeps it itself.':
+    '形如 `2026-12-22T09:30`，为用户所在地或事情发生地的时间，不带时区。日期和时间齐全之前为 `undefined`。省略时由控件自己保存。',
+  'The day and the time at first, where the app does not keep them.':
+    '应用不保存时的初始日期和时间。',
+  'The first and the last that can be chosen: `2026-12-22T09:00`, or a day for all of it.':
+    '可选的最早和最晚时间：`2026-12-22T09:00`，或只写日期表示整天。',
+  'Two lists in place of the name of the month, to go far with a few presses: to the year of a birth. They have the years from `min` to `max`, or 100 back and 10 ahead. Not in calendars with other months.':
+    '用两个列表代替月份名称，几下就能到达较远的月份，例如出生年份。年份从 `min` 到 `max`，未指定时为前 100 年到后 10 年。在月份划分不同的历法中不显示。',
+  'Told which month shows, at first and after each turn, by its first and last day: to fetch which of its days are free.':
+    '在最初以及每次换月时，告知所显示月份的第一天和最后一天，用于获取哪些日子有空。',
+  'How many wait there, such as unread messages. Not shown for 0, and `99+` for more than 99.':
+    '等待处理的数量，例如未读消息。为 0 时不显示，超过 99 时显示 `99+`。',
+  'The same in words, for screen readers: `3 unread messages`. Else they read the number.':
+    '供屏幕阅读器使用的文字：`3 unread messages`。省略时只读出数字。',
+  'A few words more, below the title.': '标题下方的简短说明。',
+  'What has to be put right in this step, below the title: `The card was declined.`':
+    '该步骤需要改正的内容，显示在标题下方：`The card was declined.`',
+  'The page of the step. A step that is behind, or has an `error`, then is a link to it.':
+    '步骤的页面。已完成或有 `error` 的步骤会成为指向它的链接。',
+  'Goes back: a step that is behind, or has an `error`, then is a button. For pages, use `href`.':
+    '返回操作：已完成或有 `error` 的步骤会成为按钮。分为多个页面时请用 `href`。',
+  'What the list can be narrowed by. Each gets a button that opens its fields.':
+    '可按什么筛选。每一项都有一个打开其输入框的按钮。',
+  'What it is narrowed to, by the `id` of the field. Left out, the bar keeps it itself.':
+    '当前的筛选条件，按字段的 `id` 保存。省略时由筛选栏自己保存。',
+  'The filters at first, while the bar keeps them.': '由筛选栏自己保存时的初始条件。',
+  'Told at each change. `filterRows` narrows a list by them, and a `DataTable` takes them too.':
+    '每次变化时调用。可用 `filterRows` 筛选列表，也可直接传给 `DataTable`。',
+  'How many things are left. It shows, and screen readers hear each change.':
+    '剩余的数量。会显示出来，每次变化时屏幕阅读器都会读出。',
+  'The name of the bar for screen readers, and of the sheet in a narrow place: `Filters`.':
+    '供屏幕阅读器使用的筛选栏名称，在窄的地方也是面板的标题：`Filters`。',
+  'The locale of days and numbers. Left out, it is that of the provider, or of the page.':
+    '日期和数字的语言区域。省略时使用提供者或页面的语言。',
+  'What stands before the buttons: a `SearchField` or a `SearchBox`.':
+    '放在按钮前面的内容：`SearchField` 或 `SearchBox`。',
+  'As the `id` of a column of a `DataTable`, or of what `filterRows` gets.':
+    '与 `DataTable` 的列或传给 `filterRows` 的列的 `id` 相同。',
+  'How it is filtered: a text, a range of numbers or of days, or choices to tick.':
+    '筛选方式：文字、数字或日期的范围，或可勾选的选项。',
+  'How many there are of it, where you know.': '该项的数量，已知时传入。',
+  'The words. Left out, the field keeps them itself.': '输入的文字。省略时由输入框自己保存。',
+  'Its name in a form that is sent, with the words.': '提交表单时的名称，值为输入的文字。',
+  'What is suggested: words that were searched before, pages, people. With `onSearch`, what was found.':
+    '建议的内容：以前搜索过的词、页面、人。有 `onSearch` 时传入找到的内容。',
+  'Finds the suggestions elsewhere, such as on a server. Called for each change of the words.':
+    '在别处（例如服务器）查找建议。文字每次变化时调用。',
+  'Enter: search for these words.': '按下 Enter 时：用这些文字搜索。',
+  'A suggestion was chosen. Left out, its title is searched for, as if it was typed.':
+    '选中了建议。省略时，会像输入了它的标题一样进行搜索。',
+  'How many characters fit, counted as `maxLength` of HTML does. The count stands below the field. Nothing is cut off: a longer text stays, is marked as wrong, and stops the form.':
+    '可容纳的字符数，计数方式与 HTML 的 `maxLength` 相同。当前字符数显示在输入框下方。过长的文字不会被截断，而是保留并标记为错误，同时阻止表单提交。',
+  'As high as the text in it, from `rows` up to half of the window. Then it scrolls.':
+    '高度随其中的文字变化，从 `rows` 开始，最高为窗口的一半，之后滚动。',
+  'Lets people add what is not in the list, such as a new tag: `(text) => ({ id: text, title: text })`. What it gives back is chosen. Give back nothing where the app adds it itself, later.':
+    '允许添加列表中没有的内容，例如新标签：`(text) => ({ id: text, title: text })`。返回的内容会被选中。如果由应用稍后自行添加，则不返回任何内容。',
+  'How many can be chosen. Then the others are off, until one is taken away.':
+    '最多可选的数量。达到后，其他选项不可选，直到移除一项。',
+  'The largest file that is taken, in bytes: `5_000_000` is 5 MB. Check it on the server too.':
+    '可接受的最大文件大小（字节）：`5_000_000` 为 5 MB。服务器上也要检查。',
+  'With `multiple`, how many are taken at a time. Of more, the first ones are.':
+    '使用 `multiple` 时一次可接受的数量。超出时接受靠前的文件。',
+  'Files that were not taken, and why each was not. Say so, with a `Notice`.':
+    '未被接受的文件，以及各自的原因。请用 `Notice` 告知。',
+  'What stands below the column, in a last row: `(rows) => sum(rows)`. It gets the rows that are shown, after the filters. Of rows that come in pages these are only some: let your server count.':
+    '最后一行中显示在该列下方的内容：`(rows) => sum(rows)`。它得到筛选后显示的行。分页加载时这些只是一部分，请由服务器计算。',
+  'The user can hide it, with a button over the table. The first column always shows.':
+    '用户可以用表格上方的按钮隐藏该列。第一列始终显示。',
+  'More about a row, which opens below it with a button at its start. `null` for a row that has none. It is only asked for while the row is open.':
+    '某一行的更多内容，用行首的按钮在其下方展开。没有内容的行返回 `null`。只在该行展开时调用。',
+  'The name of that button: `(row) => "Details of " + row.name`.':
+    '该按钮的名称：`(row) => "Details of " + row.name`。',
+  'The ids of the rows that are open. Left out, the table keeps them.':
+    '已展开的行的 id。省略时由表格自己保存。',
+  'Those that are open at first, while the table keeps them.': '由表格自己保存时，最初展开的行。',
+  'The ids of the columns that are hidden. Left out, the table keeps them. See `hideable`.':
+    '已隐藏的列的 id。省略时由表格自己保存。参见 `hideable`。',
+  'Those that are hidden at first, while the table keeps them.': '由表格自己保存时，最初隐藏的列。',
+  'What it tells of is still going on: a ring turns in place of the icon. Say what in the text.':
+    '所告知的事情仍在进行：图标的位置显示转动的圆环。请在文字中写明是什么。',
+  'A name of your own for it. A toast with the same `id` that is still there gets the new words and options in its place: first `Sending…` with `busy`, then `Sent`.':
+    '自己取的名字。如果相同 `id` 的提示还在显示，就在原处换成新的文字和选项：先是带 `busy` 的 `Sending…`，然后是 `Sent`。',
+  'What it tells of is still going on: a ring turns, and it stays until the next one with its `id`.':
+    '所告知的事情仍在进行：圆环转动，并一直保留到带有相同 `id` 的下一条提示出现。',
+  'Where it leads: it is a link then, which can also be opened in a new tab. Without `checked`.':
+    '指向的地址。此时它是链接，也可以在新标签页中打开。不能与 `checked` 一起使用。',
+  '`danger`: it takes something away. Put it last, after a `MenuSeparator`.':
+    '`danger`：会删除某些内容。请放在最后，前面加 `MenuSeparator`。',
+  'It cannot be chosen now, and the keys pass it by. Say why in another place.':
+    '现在不能选择，键盘移动时也会跳过。请在别处说明原因。',
+  'What is in it. A function gets what closes it: `(close) => <Button onClick={close}>Done</Button>`.':
+    '其中的内容。写成函数时，会得到用于关闭它的函数：`(close) => <Button onClick={close}>Done</Button>`。',
+  'What there is to run. With `onSearch`, what was found for the words so far.':
+    '可以执行的命令。使用 `onSearch` 时，是目前输入的文字所找到的命令。',
+  'Finds the commands elsewhere, such as on a server. Called for each change of the words, and with none when it closes.':
+    '在别处（例如服务器上）查找命令。文字每次变化时都会调用，关闭时以空文字调用。',
   'What is looked at: a `Video`, a `MiniWindowSlot`, a call, slides.':
     '要看的内容：`Video`、`MiniWindowSlot`、通话、幻灯片。',
   'Beside the stage, as high as it: a `Chat`, the people of a call, what plays next. In a narrow place it is below. Closed, it stays as it was, with what was typed in it.':
@@ -88,8 +184,6 @@ export const PROPS_ZH: Readonly<Record<string, string>> = {
     '最初选中的月份，用于应用不保存该值时。',
   'The chosen month, as `2026-03` in every language. Undefined while one of the two is not chosen. Left out, the control keeps it itself.':
     '所选月份，在每种语言中都为 `2026-03`。两者之一未选时为 undefined。省略时由组件自己保存。',
-  'In a bar chart, the key of a color for single bars, such as a grey for the months of last year. What it names is written as `color` is. A row without one has the color of the series. Say what the color means in words too, such as in the name of the row or in a `note`.':
-    '在柱状图中，单根柱子的颜色所在的键，例如去年的月份用灰色。颜色的写法与 `color` 相同。没有颜色的行使用系列的颜色。请同时用文字说明颜色的含义，例如写在行的名称或 `note` 里。',
   '`null` where there is no number: a dash stands in its place, and there is no bar.':
     '没有数字时为 `null`：显示“–”，并且没有条形。',
   'A few words after the name, quieter than it, such as `of 40 calls`. A `Badge` or a `Link` can stand there too.':
@@ -404,8 +498,6 @@ export const PROPS_ZH: Readonly<Record<string, string>> = {
     '要放入什么：`Drop pictures here, or choose them`。',
   'More about it, such as the kinds and the size.': '更多说明，例如类型和大小。',
   'As in HTML: `image/*,.pdf`.': '与 HTML 相同：`image/*,.pdf`。',
-  'Files that were dropped and that `accept` does not take. Say so, with a `Notice`.':
-    '放入的文件中 `accept` 不接受的那些。请用 `Notice` 告知用户。',
   'Called with all of them, in the new order.': '以新的顺序传入所有项目。',
   'The name of the handle: `(title) => "Move " + title`.':
     '手柄的名称：`(title) => "Move " + title`。',
@@ -733,8 +825,6 @@ export const PROPS_ZH: Readonly<Record<string, string>> = {
     '数值轴的终点。省略时取大于最大值的一个整齐的数。',
   'The height of the plot in pixels, without the legend and the names. Left out, 200.':
     '绘图区的高度（像素），不含图例和名称。省略时为 200。',
-  'The names of the series above the plot. Left out, they are there when there are two or more.':
-    '绘图区上方的系列名称。省略时，有两个或更多系列才显示。',
   '`false` takes away the link that opens the numbers as a table. Screen readers get the table either way.':
     '`false` 会去掉以表格打开数值的链接。无论哪种情况，读屏软件都能得到表格。',
   'The heading of the first column of the table: what `x` is, such as `Day`.':
@@ -743,8 +833,6 @@ export const PROPS_ZH: Readonly<Record<string, string>> = {
     '打开表格的链接文字。省略时为“Data table”，以英语、日语或中文显示。',
   'A locale for the numbers, such as `de-DE`. Left out, that of `UiProvider`, then of the page.':
     '数值使用的区域设置，例如 `de-DE`。省略时用 `UiProvider` 的，其次用页面的。',
-  'The series of a row on top of each other, as parts of one bar, instead of side by side.':
-    '一行中的各系列不并排，而是作为一根柱子的各部分叠在一起。',
   'A light fill from each line down to zero. Best with one series: fills of several hide each other.':
     '从每条线向下到零的浅色填充。最适合单个系列：多个系列的填充会互相遮挡。',
   'What the line says, in words, for screen readers: `Orders, last 12 weeks: up from 120 to 176`. Nothing else of it is read.':
@@ -1330,6 +1418,117 @@ export const PROPS_ZH: Readonly<Record<string, string>> = {
     '读取 PDF 的引擎。省略时为 pdf.js（由应用安装的 `pdfjs-dist`）。',
   'A locale for the words and the numbers, such as `ja`. Left out, that of `UiProvider`, then of the page.':
     '文字和数字使用的语言区域，例如 `ja`。省略时用 `UiProvider` 的，其次用页面的。',
+  'The form is not sent without an address.': '没有地址时，表单不会发送。',
+  'The addresses, each once. Only what is an address gets here. Left out, the control keeps them itself.':
+    '地址，每个只出现一次。只有格式正确的地址才会进入。省略时由控件自己保存。',
+  'The addresses at first, where the app does not keep them.': '应用不保存值时，最初的地址。',
+  'Why an address cannot be taken, in words for the user: `Already a member`. `undefined`: it can. One that cannot stays in the field with the reason.':
+    '不能接受某个地址的原因，写给用户看，例如“已经是成员”。`undefined` 表示可以接受。不能接受的地址会和原因一起留在输入框中。',
+  'Its name in a form that is sent, with a value for each address.':
+    '表单发送时的名称，每个地址对应一个值。',
+  'The rows.': '行。',
+  'The columns.': '列。',
+  'The ids of the permissions of each role, by the id of the role. Left out, the control keeps them itself.':
+    '以角色的 id 为键，列出每个角色拥有的权限 id。省略时由控件自己保存。',
+  'What each role may do at first, where the app does not keep it.':
+    '应用不保存值时，每个角色最初的权限。',
+  'Called with all roles, and with what was changed.': '调用时传入所有角色的值，以及更改的内容。',
+  'Signs in place of the checkboxes: for people who may look, but not change it.':
+    '用标记代替复选框，供只能查看、不能更改的人使用。',
+  'Its name in a form that is sent, with a value such as `admin:invite` for each permission that a role has.':
+    '表单发送时的名称。角色拥有的每个权限对应一个值，例如 `admin:invite`。',
+  'The roles that can be given, each with a line on what it can do.':
+    '可以授予的角色，每个用一行说明能做什么。',
+  'The id of the role that is chosen at first. Take the one that can do least. Left out, the user has to choose.':
+    '最初选中的角色的 id。请使用权限最少的角色。省略时用户必须自己选择。',
+  'Called with addresses that can be right and a role.': '调用时传入格式正确的地址和一个角色。',
+  'The invitations are on their way: nothing can be changed. Once it is over, the form is empty again, or stays as it is when there is an `error`. Say it in `onInvite`, before anything is waited for.':
+    '正在发送邀请，此时不能更改任何内容。结束后表单会清空，有 `error` 时则保持原样。请在 `onInvite` 中、开始等待之前设为 true。',
+  'Why they could not be sent, for the user. It is read at once, and what was typed stays.':
+    '未能发送的原因，写给用户看。它会立即被朗读，已输入的内容会保留。',
+  'More fields, between the role and the button: a `MultiSelect` of the teams.':
+    '角色与按钮之间的更多字段，例如选择团队的 `MultiSelect`。',
+  'Buttons before the one that sends: `Cancel`, in a dialog.':
+    '发送按钮之前的按钮，例如对话框中的“取消”。',
+  'The name of the button that sends: `Send invitations`.': '发送按钮的名称。省略时为“发送邀请”。',
+  'The teams at the top: most often one, the organization itself.':
+    '最上层的团队，通常只有一个，即组织本身。',
+  'The ids of the teams whose own teams show. Left out, the chart keeps it itself.':
+    '展开显示下级团队的团队 id。省略时由图自己保存。',
+  'What shows at first, while the chart keeps it. Left out, the first two levels do.':
+    '由图自己保存时，最初展开的团队。省略时显示前两层。',
+  'Gets what shows then, and the team that was opened or closed.':
+    '传入当前展开的所有团队，以及刚刚展开或收起的团队。',
+  'The id of the chosen team.': '所选团队的 id。',
+  'A team was pressed. Left out, the teams are no buttons.':
+    '按下某个团队时调用。省略时团队不是按钮。',
+  'Below each other at any width, each level further in. Without it, teams stand beside each other below the one they are in, and the chart does this by itself only in a narrow place.':
+    '在任何宽度下都纵向排列，每层向内缩进。省略时，团队在所属团队下方横向排列，只有在窄处才自动改为纵向。',
+  'More in the box of a team: a `Badge`, an `AvatarGroup`.':
+    '团队方框中的更多内容，例如 `Badge` 或 `AvatarGroup`。',
+  'Sends it again, with a new time to answer. Left out, there is no button for it.':
+    '重新发送，并给出新的期限。省略时没有这个按钮。',
+  'Takes it back: the link in the mail must not work any more. Left out, there is no button for it.':
+    '撤回邀请。邮件中的链接必须失效。省略时没有这个按钮。',
+  'The moment to count from, as in `RelativeTime`. Left out, the clock of the browser.':
+    '计算时间的基准时刻，与 `RelativeTime` 相同。省略时使用浏览器的时钟。',
+  'The id of the member who looks at it: `You` stands beside the name.':
+    '正在查看的成员的 id，名字旁会显示“我”。',
+  'Another role was chosen. The list shows the role in `members`: change it there. Left out, roles are only shown.':
+    '选择了其他角色时调用。列表显示 `members` 中的角色，请在那里更改。省略时只显示角色。',
+  'The id of a role that someone always has to have, such as the owner: the last one who has it keeps it. It only works with all members in the list. With `onLoadMore` or `onSearch`, say `fixed`.':
+    '必须始终有人担任的角色的 id，例如所有者。最后一个拥有它的人会保留该角色。只有列表包含所有成员时才有效。使用 `onLoadMore` 或 `onSearch` 时，请用 `fixed` 说明。',
+  'What else can be done with a member, as `MenuItem`s. `isLast`: by `keepOne`, they cannot leave.':
+    '可以对成员进行的其他操作，以 `MenuItem` 返回。`isLast` 表示由于 `keepOne`，该成员不能离开。',
+  'Shows a field that finds members by name and address, and a list to look at one role.':
+    '显示按姓名和地址查找成员的输入框，以及按角色筛选的列表。',
+  'Finds the members elsewhere, such as on a server. Called for each change. It shows the field too.':
+    '在其他地方（例如服务器）查找成员。每次更改都会调用。它也会显示输入框。',
+  'The id of the one that is open.': '当前打开的组织的 id。',
+  'Another one was chosen: go there.': '选择了其他组织时调用，请切换过去。',
+  'Below the organizations: a `MenuItem` that makes a new one.':
+    '组织列表下方的内容，例如用于新建组织的 `MenuItem`。',
+  'The id of the role.': '角色的 id。',
+  'The picture. Without one the first letters of the name show.': '照片。省略时显示姓名的首字母。',
+  'Below the name, after the address: the teams, when they were last here.':
+    '显示在姓名和地址下方的内容，例如所属团队、上次来访的时间。',
+  'Beside the name: a `Badge` that says `Suspended` or `Guest`.':
+    '显示在姓名旁的内容，例如写着“已停用”或“访客”的 `Badge`。',
+  'They cannot get in at the moment. The row is paler, and for `keepOne` they do not count.':
+    '目前无法进入。该行会变淡，`keepOne` 也不计入此人。',
+  'Why the role cannot be changed, for the user. It shows below the role, in place of the list.':
+    '不能更改角色的原因，写给用户看。它显示在角色下方，代替选择列表。',
+  'Something about them is being saved: nothing in the row can be pressed.':
+    '正在保存与此人有关的内容，该行的任何控件都不能按。',
+  'What people with it can do, in one line. It shows where a role is chosen for new members.':
+    '用一行说明拥有该角色的人能做什么。为新成员选择角色时会显示。',
+  'It cannot be given: only an owner makes another owner. Those who have it keep it.':
+    '不能授予的角色，例如只有所有者才能指定新的所有者。已经拥有的人会保留。',
+  'The id of the role that is looked at. `undefined`: all.':
+    '筛选的角色 id。`undefined` 表示全部。',
+  'The id of the role that all of them get.': '所有人得到的角色的 id。',
+  'The id of the role that they get.': '将得到的角色的 id。',
+  'When it was sent: a `Date`, a time in milliseconds, or text in ISO 8601.':
+    '发送的时间：`Date`、毫秒数或 ISO 8601 格式的文字。',
+  'Until when it works. After that `Expired` stands beside the address.':
+    '有效期限。过后地址旁会显示“已过期”。',
+  'It is being sent again or taken back: nothing in the row can be pressed.':
+    '正在重新发送或撤回，该行的任何控件都不能按。',
+  'What it lets people do, below the title.': '允许做的事，显示在标题下方。',
+  'The heading it stands under. Keep those of one group next to each other.':
+    '所属的标题。同一组的请放在一起。',
+  'The ids of the permissions that it cannot do without: who may edit has to be able to look. Turned on, it turns these on too. Turned off, they turn it off.':
+    '必须同时拥有的权限的 id：能编辑的人必须能查看。允许该权限时会同时允许它们，取消它们时也会取消该权限。',
+  'What it may do cannot be changed, as with an owner who may do everything.':
+    '该角色能做的事不能更改，例如可以做任何操作的所有者。',
+  'The others that changed along with it, because of `needs`.':
+    '由于 `needs` 而一起更改的其他权限。',
+  'Who leads it.': '负责人。',
+  'How many people are in it.': '其中的人数。',
+  'The teams in it.': '其中的团队。',
+  'The logo. Without one the first letters of the name show.': '标志。省略时显示名称的首字母。',
+  'Below the name: the plan, or the role the user has there.':
+    '显示在名称下方的内容，例如套餐，或用户在其中的角色。',
   '`false` leaves out the links of the pages: those to an address open in another tab, those to a page go there.':
     '`false` 去掉页面上的链接。保留时，指向地址的链接在另一个标签页中打开，指向页面的链接会到那一页。',
   "`false` takes away the button that shows small pictures of the pages; `'open'` shows them from the start.":
@@ -1531,7 +1730,6 @@ export const PROPS_ZH: Readonly<Record<string, string>> = {
     '按钮的其他文字。省略时按区域设置使用英语、日语或中文。',
   'The widgets, in their order. Plain data: save it, and hand it back the next time.':
     '小组件，按顺序排列。它只是普通数据：保存下来，下次再传入。',
-  'What a widget shows.': '小组件显示的内容。',
   'Whether the user can move, resize and remove the widgets now.':
     '用户现在是否可以移动、调整大小和移除小组件。',
   'Called with all widgets after one was moved, resized or removed.':
@@ -2467,6 +2665,84 @@ export const PROPS_ZH: Readonly<Record<string, string>> = {
     '作为按钮的 `<summary>` 和一个 `MenuBody`。',
   'Lays the list over the page, lined up with this side of the button. Left out, the CSS places it.':
     '让列表覆盖在页面之上，并与按钮的这一侧对齐。省略时由 CSS 决定位置。',
+  'Who takes part, the most important first. The person at the screen has `mine`.':
+    '参加的人，最重要的在前。屏幕前的本人加上 `mine`。',
+  'What they are, for screen readers: `People in the call`.':
+    '这些是什么，供屏幕阅读器使用：`People in the call`。',
+  'The id of the one that is shown large, `null` for nobody. Left out, the grid keeps it itself: a screen that is shared is large until the person chooses something else.':
+    '放大显示的人的 id，`null` 表示没有。省略时由组件自己记住：共享的屏幕会放大，直到用户选择别的。',
+  'The most tiles at once, 9 if left out. The others are behind a button, and are still heard.':
+    '同时显示的最多数量，省略时为 9。其他人要按按钮才能看到，但声音仍能听到。',
+  'The speaker the voices come out of: an id of `useCallDevices`.':
+    '播放声音的扬声器：`useCallDevices` 中的 id。',
+  'The camera is off. With `onCameraOffChange`, a button changes it.':
+    '摄像头已关闭。传入 `onCameraOffChange` 时会有切换按钮。',
+  'The person shares a screen. With `onSharingChange`, a button changes it.':
+    '正在共享屏幕。传入 `onSharingChange` 时会有切换按钮。',
+  'The person raised a hand. With `onHandRaisedChange`, a button changes it.':
+    '已举手。传入 `onHandRaisedChange` 时会有切换按钮。',
+  'What a button with a gear opens: `CallDevices`.': '齿轮按钮打开的内容：`CallDevices`。',
+  'Leaves the call.': '离开通话。',
+  'The name of the button that leaves: `Leave the call`.': '离开按钮的名称：`Leave the call`。',
+  'More buttons, before the one that leaves: for the chat, for reactions.':
+    '离开按钮之前的其他按钮：聊天、回应等。',
+  'Why the microphone gives nothing, as `useCallMedia` tells it. It is said, with what to do next.':
+    '麦克风无法使用的原因，来自 `useCallMedia`。会连同接下来该做什么一起说明。',
+  'Why the camera gives nothing, in the same way.': '摄像头无法使用的原因，用法相同。',
+  'What else went wrong, and what to do about it.': '其他出错的情况，以及该怎么做。',
+  'What the call is, for screen readers: `Call with Ada`.':
+    '这是什么通话，供屏幕阅读器使用：`Call with Ada`。',
+  '`on` if left out. The others are said over the pictures.':
+    '省略时为 `on`。其他状态会以文字显示在画面上。',
+  'Other words for the state: `Waiting for Ada`.': '状态的其他说法：`Waiting for Ada`。',
+  "What is being said, as text, for those who cannot hear it. It has a line of its own below the pictures. Between two sentences give `''`: the line keeps its place, and the pictures their size.":
+    "正在说的内容的文字，供听不到的人阅读。它在画面下方单独占一行。两句话之间传入 `''` 时，该行保留，画面大小不变。",
+  'At the start of the bar: the title of the meeting, how long it has been going.':
+    '按钮栏开头的内容：会议标题、已进行的时间。',
+  'The picture and the sound, as they come from the connection of the app.':
+    '画面和声音，即应用的连接收到的内容。',
+  'The address of a picture of them, for while the camera is off. Without one, the first letters of the name.':
+    '摄像头关闭时显示的头像地址。没有时显示姓名的首字母。',
+  'Whether the picture is turned as in a mirror. Left out, that of `mine` is. `false` for the back camera of a phone.':
+    '画面是否像镜子一样左右翻转。省略时只翻转 `mine` 的画面。手机后置摄像头请用 `false`。',
+  'What is joined, for screen readers: `Weekly meeting`.':
+    '要加入的是什么，供屏幕阅读器使用：`Weekly meeting`。',
+  'Joins the call: by the button, and by Enter in a field of `children`.':
+    '加入通话：按按钮，或在 `children` 的输入框中按 Enter。',
+  'The text of the button: `Join`.': '按钮的文字：`Join`。',
+  'It is on its way: the button turns, and another press does nothing.':
+    '正在加入：按钮中的标记会转动，再按也没有反应。',
+  'Between the picture and the button: `CallDevices`, a field for the name, who is there already.':
+    '画面和按钮之间的内容：`CallDevices`、姓名输入框、已在通话中的人。',
+  'Who calls.': '来电的人。',
+  'The address of a picture of them.': '他们的图片地址。',
+  'More about it: the team, what the call is for.': '更多信息：团队、通话的目的。',
+  'Answers. Start the microphone and the camera in it: browsers want a press for that.':
+    '接听。请在其中启动麦克风和摄像头，因为浏览器需要用户按下按钮。',
+  'With it, a button answers without the camera.': '传入时，会有不开摄像头接听的按钮。',
+  'The person at the screen: seen as in a mirror, and not heard.':
+    '屏幕前的本人：像镜子一样显示，不播放声音。',
+  'It is a screen that `name` shares: shown whole, and large.':
+    '`name` 共享的屏幕：完整并放大显示。',
+  'The camera is off. Left out, it is seen from the `stream`, which the browser of the others may only tell late: until then the last picture stands still.':
+    '摄像头已关闭。省略时根据 `stream` 判断，但对方的浏览器可能很晚才察觉，在此之前最后的画面会停在那里。',
+  'Whether their voice is heard now: a line goes around them.':
+    '现在是否在说话：说话时周围有边框。',
+  'Said only when it is not `good`.': '只在不是 `good` 时提示。',
+  'Whether it is shown large. With `onPinnedChange`, a button changes it.':
+    '是否放大显示。传入 `onPinnedChange` 时会有切换按钮。',
+  'More over the picture, at its top: a `Badge`, a `Menu`.':
+    '画面顶部的其他内容：`Badge`、`Menu`。',
+  'The id of the microphone in use. With `onMicrophoneChange` there is a list of them.':
+    '正在使用的麦克风的 id。传入 `onMicrophoneChange` 时会有列表。',
+  'The id of the camera in use. With `onCameraChange` there is a list of them.':
+    '正在使用的摄像头的 id。传入 `onCameraChange` 时会有列表。',
+  'The id of the speaker. With `onSpeakerChange` there is a list of them, where the browser can send sound to another one. Give the id to `CallGrid` or `VideoCall` too.':
+    '扬声器的 id。传入 `onSpeakerChange` 时，在可以切换声音输出的浏览器中会有列表。请把同一个 id 也传给 `CallGrid` 或 `VideoCall`。',
+  'The streams that are heard: those of the others, not of the person at the screen.':
+    '要播放的流：其他人的，不包括屏幕前的本人。',
+  'The speaker it comes out of: an id of `useCallDevices`. Left out, that of the system.':
+    '播放声音的扬声器：`useCallDevices` 中的 id。省略时使用系统的扬声器。',
   'One row for each time that was measured.': '每个测量时间一行。',
   'The key of the time of a row: `2026-12-22T09:30:15` as a clock on the wall shows it. One with a time zone, such as a `Z` at its end, throws an error.':
     '行的时间所在的键。写成 `2026-12-22T09:30:15`，即墙上时钟显示的时间。带时区（例如末尾的 `Z`）会抛出错误。',
@@ -2505,4 +2781,223 @@ export const PROPS_ZH: Readonly<Record<string, string>> = {
   'When it was over. Given, the time between is shaded: an incident, a maintenance.':
     '结束的时间。给出时，其间会加上底色：故障、维护。',
   'What it was, in a few words.': '用几个词说明发生了什么。',
+  'The things that are watched, such as hosts or containers, by what they have in common.':
+    '被观察的内容，例如主机或容器，按共同点分组。',
+  'From where on a number is good, high or too high. Left out, the colors go from light to strong in five steps.':
+    '从哪个数字起算是良好、偏高或过高。省略时，颜色从浅到深分为五级。',
+  'The number with the lightest color. Left out, the smallest there is. Not with `levels`.':
+    '颜色最浅的数字。省略时是其中最小的。有 `levels` 时无效。',
+  'The number with the strongest color. Left out, the largest there is. Not with `levels`.':
+    '颜色最深的数字。省略时是其中最大的。有 `levels` 时无效。',
+  'One of the eight chart colors by its number, or any CSS color. Left out, the main color of the app. Not with `levels`.':
+    '八种图表颜色之一的编号，或任意 CSS 颜色。省略时是应用的主色。有 `levels` 时无效。',
+  'What the chart shows, in a few words: the name of the list for screen readers.':
+    '用几个词说明图表显示什么：屏幕阅读器读出的列表名称。',
+  'In any order: the largest are drawn first.': '顺序不限：从最大的开始绘制。',
+  'The height in pixels. Left out, 260.': '高度（像素）。省略时为 260。',
+  'Lines at the number that this share of all is not above: `[0.5, 0.95]` for the median and the 95th percentile.':
+    '在全部数字中有这一比例不超过的数字处画线：`[0.5, 0.95]` 是中位数和第 95 百分位数。',
+  'How the numbers that were measured are written: options of `Intl.NumberFormat`, or a function.':
+    '测得数字的写法：`Intl.NumberFormat` 的选项或一个函数。',
+  'What is counted, for the numbers on hover and the table: `Requests`. Left out: "Count", in the language of the app.':
+    '统计的是什么，用于悬停时的数字和表格，例如 `请求`。省略时是应用语言的“数量”。',
+  'What is measured, as the heading of the first column of the table: `Response time`.':
+    '测量的是什么，作为表格第一列的表头，例如 `响应时间`。',
+  'The height of the plot in pixels, without the names below it. Left out, 200.':
+    '绘图区的高度（像素），不含下方的名称。省略时为 200。',
+  'All the numbers. The chart counts them.': '全部数字，由图表统计。',
+  'About how many bars there are. Their ends are at round numbers. Left out, 20.':
+    '柱子的大致数量，边界落在整数处。省略时为 20。',
+  'From top to bottom.': '从上到下。',
+  'The states there are, with their names and colors.': '有哪些状态，以及各自的名称和颜色。',
+  'The time where the chart starts, written as in the spans.':
+    '图表开始的时间，写法与 `spans` 相同。',
+  'The time where it ends.': '图表结束的时间。',
+  'The key of the state whose share of the time is at the end of each row: `up`, for how long a service was there.':
+    '状态的键，每行末尾显示处于该状态的时间比例：例如 `up`，表示服务可用的时间。',
+  '`false` takes away the link that opens the spans as a table. Screen readers get the table either way.':
+    '`false` 会去掉以表格打开各时间段的链接。屏幕阅读器始终可以读到表格。',
+  'A locale for the times, such as `de-DE`. Left out, that of `UiProvider`, then of the page.':
+    '时间的区域设置，例如 `de-DE`。省略时用 `UiProvider` 的，其次是页面的。',
+  'What the steps lead to, in a few words: the name of the list for screen readers.':
+    '用几个词说明这些步骤通向什么：屏幕阅读器读出的列表名称。',
+  'The steps in their order, with how many got there.': '按顺序排列的步骤，以及到达每一步的数量。',
+  'What is measured, in a few words. It is written below the number.':
+    '用几个词说明测量的是什么，写在数字下方。',
+  'The number of now. `null` when nothing was measured: a dash stands in its place.':
+    '当前的数字。没有测量时为 `null`，以短横线代替。',
+  'Where the arc starts. Left out, 0.': '弧线起点的数字。省略时为 0。',
+  'Where the arc ends: all there is, or the most that is expected.':
+    '弧线终点的数字：全部数量，或预期的最大值。',
+  'From where on a number is good, high or too high. The arc has the color of its level, and the word is below the number.':
+    '从哪个数字起算是良好、偏高或过高。弧线使用该级别的颜色，级别名称写在数字下方。',
+  'A color for a node and what goes out of it, by its name. The others have the main color of the app.':
+    '节点及其流出部分的颜色，按名称指定。其余使用应用的主色。',
+  'Frames with this in their names stand out, and the others step back. For a search field above the chart.':
+    '名称中包含该文字的函数会突出显示，其余变淡。可与图表上方的搜索框配合使用。',
+  'One for each span of time, in order.': '每个时间段一个，按顺序排列。',
+  'The color when the last number is above the first. Left out, that of what is good in the app. Those bodies are hollow, so that the color does not say it alone.':
+    '最后的数字高于最初的数字时的颜色。省略时是应用中表示良好的颜色。上涨时方框为空心，不只靠颜色表达。',
+  'The color when the last number is below the first. Left out, that of an error in the app.':
+    '最后的数字低于最初的数字时的颜色。省略时是应用中表示错误的颜色。',
+  'The frame that all others are in. `null` while there is none.':
+    '包含其他所有调用的最上层调用。还没有时为 `null`。',
+  'The height in pixels. Left out, 300.': '高度（像素）。省略时为 300。',
+  'What goes from where to where. A flow that leads back to where it came from throws an error.':
+    '从哪里到哪里，数量多少。如果有流向回到来处，会抛出错误。',
+  'What the map shows, in a few words: its name for screen readers.':
+    '用几个词说明图中显示什么：屏幕阅读器读出的名称。',
+  'What was measured, in a few words: its name for screen readers.':
+    '用几个词说明测量的是什么：屏幕阅读器读出的名称。',
+  'Which calls which. Those between keys that are not in `nodes` are left out.':
+    '谁调用谁。含有 `nodes` 中没有的键的连线不会绘制。',
+  'A locale for the dates, such as `de-DE`. Left out, that of `UiProvider`, then of the page.':
+    '日期的区域设置，例如 `de-DE`。省略时用 `UiProvider` 的，其次是页面的。',
+  'Below the numbers: a small chart of how the budget went.':
+    '放在数字下方的内容：例如显示预算变化的小图表。',
+  'Called for Enter, with the text: the time to ask the server.':
+    '按 Enter 时调用，并收到文字：此时向服务器查询。',
+  'Called for a press on a span, and for Enter.': '按下某项处理或按 Enter 时调用。',
+  'Called while it is typed.': '输入时调用。',
+  'Fetch the numbers again. Called for a press, and by itself after each `value`.':
+    '重新获取数字。按下时调用，并按 `value` 的间隔自动调用。',
+  'How many there are of each state, above the list. Left out, they are there.':
+    '在列表上方显示各状态的数量。省略时显示。',
+  'How often it refreshes by itself, as a duration of ISO 8601: `PT30S`. `null` for never. Left out, the control keeps it itself.':
+    '自动刷新的间隔，写成 ISO 8601 的时长：`PT30S`。`null` 表示不自动刷新。省略时由组件自己保存。',
+  'In any order: those that need someone are shown first. Those of one state stay as they are given.':
+    '顺序不限：需要处理的排在前面。同一状态内保持传入的顺序。',
+  'In the order they are shown.': '按显示的顺序排列。',
+  'Instead of the list when there is none: that all is well.':
+    '一条都没有时代替列表显示的内容：说明一切正常。',
+  'Long lines go on below. Else they end at the edge, and are whole when opened.':
+    '长行换行显示。否则在边缘处截断，展开后可看到全部。',
+  'Marks a query that the server cannot read.': '标记服务器无法解析的查询。',
+  'Over which time: `30 days`.': '目标的时间范围：`30 天`。',
+  'Shows a button at each field, to look for the lines with the same value.':
+    '在每个字段处显示按钮，用于查找具有相同值的行。',
+  'Stays at the end while new lines come, until the reader scrolls away. For lines with the newest last.':
+    '有新行时保持在末尾，直到读者滚动离开。用于最新行在最后的情况。',
+  'The `id` of the span whose details the app shows.': '应用正在显示详情的处理的 `id`。',
+  'The height in pixels. Left out, 360.': '高度（像素）。省略时为 360。',
+  'The name of the field: `Search the logs`. In a `FormField`, leave it out.':
+    '字段的名称：`搜索日志`。在 `FormField` 中请省略。',
+  'The numbers are on their way: the button turns, and nothing more is asked for until they are there.':
+    '数字正在获取：按钮旋转，到达之前不会再次请求。',
+  'The same at first, where the app does not keep it. Left out, never.':
+    '应用不保存时的初始间隔。省略时不自动刷新。',
+  'The share that did go well: `0.9994`. `null` when nothing was measured yet.':
+    '实际成功的比例：`0.9994`。尚未测量时为 `null`。',
+  'The share that has to go well, below 1: `0.999` for 99.9%.':
+    '必须成功的比例，小于 1：99.9% 写成 `0.999`。',
+  'The span at first, where the app does not keep it. Left out, the last hour.':
+    '应用不保存时的初始时间范围。省略时为最近一小时。',
+  'The span that is shown. Left out, the control keeps it itself.':
+    '当前显示的时间范围。省略时由组件自己保存。',
+  'The spans up to now to choose with one press, as durations of ISO 8601. Left out, from 15 minutes to 30 days.':
+    '一次按下即可选择的、截至现在的时间范围，写成 ISO 8601 的时长。省略时从 15 分钟到 30 天。',
+  'The text at first, where the app does not keep it.': '应用不保存时的初始文字。',
+  'The text of the query. Left out, the control keeps it itself.':
+    '查询的文字。省略时由组件自己保存。',
+  'The time zone that the times are of, such as `Asia/Tokyo`. Left out, that of the browser.':
+    '时间所属的时区，例如 `Asia/Tokyo`。省略时用浏览器的时区。',
+  'What has to work: `Payments go through`.': '必须正常的是什么：`支付成功`。',
+  'What shows when there is no line, and nothing is loading or failed.':
+    '没有任何行，也没有在加载或失败时显示的内容。',
+  'What the lines are of, for screen readers: `Logs of the shop`.':
+    '是什么的日志，供屏幕阅读器使用：`商店的日志`。',
+  'What the list is of, for screen readers: `Alerts of the shop`.':
+    '是什么的列表，供屏幕阅读器使用：`商店的警报`。',
+  'What the trace is of, for screen readers: `GET /orders`.':
+    '是什么的追踪，供屏幕阅读器使用：`GET /orders`。',
+  'What the user can ask for, with the values that are known.': '用户可以查询的键，以及已知的值。',
+  'What there is to choose. Left out, from 10 seconds to 15 minutes.':
+    '可选的间隔。省略时从 10 秒到 15 分钟。',
+  'What was done, in any order.': '所做的处理，顺序不限。',
+  'Words to mark in the lines, as they were searched for.': '在各行中标出的词，即搜索的词。',
+  'A button at each widget that shows it over the whole page, while it is not edited.':
+    '在每个小组件上显示按钮，把它放大到整个页面。编辑时不显示。',
+  'A press on a part, or on its name beside the ring: show more of it.':
+    '按下某一部分或圆环旁的名称时调用：用于显示它的详情。',
+  'A press on a place along the axis: show more of its row, such as the orders of that month.':
+    '按下横轴上的某处时调用，并收到该行：用于显示详情，例如该月的订单。',
+  'At the end of the line of its title: a `Menu`, or a button to add a card.':
+    '放在列标题行末尾的内容：`Menu`，或添加卡片的按钮。',
+  'Below the cards of a column: a button that adds one, or how many more there are.':
+    '放在一列卡片下方的内容：添加卡片的按钮，或剩余的数量。',
+  'How the rows are sorted, for the arrow beside the title. `null` for not at all.':
+    '各行的排序方式，显示为标题旁的箭头。未排序时为 `null`。',
+  'Shows a button below that adds a row. The new row gets the focus once it is in `rows`.':
+    '在下方显示添加一行的按钮。新行进入 `rows` 后会获得焦点。',
+  'The names of the series above the plot. Left out, they are there when there are two or more, or `rowColors`.':
+    '图表上方的系列名称。省略时，有两个以上系列或有 `rowColors` 时显示。',
+  'A press on the title of a `sortable` column: sort the `rows` yourself. The grid does not, or a row would jump away while it is edited.':
+    '按下 `sortable` 列的标题时调用：请自行对 `rows` 排序。表格不会自动排序，否则正在编辑的行会跳走。',
+  'The series of a row on top of each other, as parts of one bar, instead of side by side. With `share` every bar is as high, and its parts are shares of the whole: `min`, `max` and `marks` are shares then too, such as `0.5`.':
+    '把一行的各系列叠成一根柱子，而不是并排。使用 `share` 时每根柱子一样高，各部分是占整体的比例：此时 `min`、`max` 和 `marks` 也写成比例，例如 `0.5`。',
+  'What a widget shows. `isLarge` while it is shown over the whole page (`enlargeable`): there is room for a higher chart then.':
+    '小组件显示的内容。放大到整个页面时（`enlargeable`）`isLarge` 为 `true`：此时可以显示更高的图表。',
+  'In a bar chart, the key of a color for single bars, such as a grey for the months of last year. What it names is written as `color` is. A row without one has the color of the series. Say what the color means in `rowColors`, in the name of the row or in a `note`.':
+    '柱状图中单根柱子的颜色所在的键，例如把去年的月份设为灰色。写法与 `color` 相同。没有颜色的行使用系列的颜色。请在 `rowColors`、行的名称或 `note` 中说明颜色的含义。',
+  "What each color of `rowColor` means, such as `{ color: 2, label: 'Late' }`. The words are in the legend, and after the number on hover and in the table.":
+    "`rowColor` 中每种颜色的含义，例如 `{ color: 2, label: '延迟' }`。显示在图例、悬停时的数字旁和表格中。",
+  'The least number of this level. It goes up to the next one.':
+    '该级别的最小数字，一直到下一级别为止。',
+  'What it means, in a word or two: `High`. The color does not say it alone.':
+    '用一两个词说明含义：`偏高`。只靠颜色无法说明。',
+  'Good, on the way to bad, bad, or nothing to say of. The colors are those of the app.':
+    '良好、趋于变差、差，或没有特别含义。颜色使用应用的颜色。',
+  'The numbers when they are counted already, from small to large, as a server of metrics does. Each has a bar as wide as the others.':
+    '已经统计好的数字，按从小到大排列，与指标服务器返回的形式相同。每根柱子一样宽。',
+  'Where it starts. A number that is just that is in it.': '起点。正好等于它的数字也包含在内。',
+  'Where it ends, and the next one starts.': '终点，也是下一个的起点。',
+  'What was in these states: `Payments`.': '处于这些状态的是什么：`支付`。',
+  'From the first to the last. Where there is none, nothing is known.':
+    '从最早到最晚排列。没有内容的地方表示情况未知。',
+  'The address of its page. The name is then a link.': '页面的地址。传入后名称会成为链接。',
+  'When it began: `2026-12-22T09:30` as a clock on the wall shows it, without a time zone.':
+    '开始的时间：`2026-12-22T09:30`，即墙上时钟显示的时间，不带时区。',
+  'The key of its state.': '状态的键。',
+  'When it was over. Left out, it goes on until the next one, or to the end.':
+    '结束的时间。省略时持续到下一段开始或到最后。',
+  'What is under `state` in the spans that are in it.': '处于该状态的时间段在 `state` 中写的键。',
+  'Its name, for the legend, the hover and the table: `Down`.':
+    '名称，用于图例、悬停提示和表格：`停止`。',
+  'Whether it is good or bad. It counts before `color`.': '是好还是坏。优先于 `color`。',
+  'Left out, the states take the chart colors in order.': '省略时，各状态依次使用图表颜色。',
+  'What these have in common: `Tokyo`.': '它们的共同点：`东京`。',
+  'Its name: `web-01`.': '名称：`web-01`。',
+  'The number of now. `null` when nothing is heard of it: its field is dashed.':
+    '当前的数字。没有消息时为 `null`：格子显示为虚线。',
+  'The address of its page. The field is then a link.': '页面的地址。传入后格子会成为链接。',
+  'What the links name it by.': '`links` 中引用它的键。',
+  'Its name: `Payments`.': '名称：`支付`。',
+  'A few words below the name: `120 requests a minute`. With a `tone`, say here what it means: the color does not say it alone.':
+    '名称下方的简短说明：`每分钟 120 个请求`。使用 `tone` 时请在这里说明含义：只靠颜色无法说明。',
+  'Good, on the way to bad, or bad: the color of its edge.': '良好、趋于变差或差：决定边缘的颜色。',
+  'The address of its page. The node is then a link.': '页面的地址。传入后节点会成为链接。',
+  'The key of the one that calls.': '调用方的键。',
+  'The key of the one that is called.': '被调用方的键。',
+  'A few words on the line, such as the share that failed.': '线上的简短说明，例如失败的比例。',
+  'Its name, such as that of the function.': '名称，例如函数名。',
+  'All that was spent in it, with what it called.': '在其中花费的全部，包括它调用的部分。',
+  'What it called.': '它调用的内容。',
+  'The name of its place on the axis, such as the day.': '横轴上的名称，例如日期。',
+  'The first number of the time.': '该时间段的第一个数字。',
+  'The last number of the time.': '该时间段的最后一个数字。',
+  'How large its field is, compared with the others. What is not above zero has none.':
+    '与其他相比格子的大小。不大于零的没有格子。',
+  'Which of the groups it belongs to, by name. Those of a group are beside each other, in one color.':
+    '所属分组的名称。同组的彼此相邻，使用同一种颜色。',
+  'A color of its own: one of the eight chart colors by its number, or any CSS color.':
+    '单独的颜色：八种图表颜色之一的编号，或任何 CSS 颜色。',
+  'The name of what it comes from: `Search`.': '来源的名称：`搜索`。',
+  'The name of what it goes to. The same name is always the same node.':
+    '去向的名称。相同的名称始终是同一个节点。',
+  'How much. The flow is as thick as this.': '数量，即流的粗细。',
+  'A few words below the title: what is counted, or since when.':
+    '标题下方的简短说明：统计的是什么，或从何时开始。',
+  'Its title becomes a button that calls `onSort`.': '标题变成按钮，按下会调用 `onSort`。',
+  'Where it is, below its title among the hours: `Room 2`.':
+    '地点，在按小时显示时位于标题下方：`2 号会议室`。',
 };

@@ -1,0 +1,105 @@
+/* The names take what they need, the strips share the rest */
+.rows {
+  display: grid;
+  grid-template-columns: fit-content(30%) minmax(0, 1fr);
+  gap: var(--najimu-space-s) var(--najimu-space-m);
+}
+
+.rows.has-share {
+  grid-template-columns: fit-content(30%) minmax(0, 1fr) auto;
+}
+
+.row {
+  display: grid;
+  grid-template-columns: subgrid;
+  grid-column: 1 / -1;
+  align-items: center;
+}
+
+/* Time goes to the right in every language */
+.strip {
+  position: relative;
+  height: 24px;
+  background: repeating-linear-gradient(135deg, var(--najimu-track) 0 1px, transparent 1px 6px);
+  border-radius: calc(var(--najimu-radius-s) / 2);
+  direction: ltr;
+}
+
+/* The name of the state is on its soft color, where it can be read, and the full color is the line below it */
+.span {
+  position: absolute;
+  inset-block: 0;
+  min-width: 2px;
+  container-type: inline-size;
+  background: color-mix(in srgb, var(--mark) 28%, var(--najimu-surface));
+  border-block-end: 4px solid var(--mark);
+  box-shadow: inset 1px 0 0 var(--najimu-surface);
+}
+
+.span:hover {
+  outline: 2px solid var(--najimu-text);
+}
+
+.state {
+  display: block;
+  padding-inline: var(--najimu-space-s);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  line-height: 20px;
+  color: var(--najimu-text);
+  white-space: nowrap;
+}
+
+/* In `em`, as larger text needs more room */
+@container (max-width: 5em) {
+  .state {
+    display: none;
+  }
+}
+
+.span .tip {
+  inset-block: calc(100% + var(--najimu-space-s)) auto;
+  inset-inline-start: 0;
+}
+
+.span.is-end .tip {
+  inset-inline: auto 0;
+}
+
+.span:hover .tip {
+  display: grid;
+}
+
+.share {
+  font-variant-numeric: tabular-nums;
+  color: var(--najimu-text);
+  text-align: end;
+}
+
+.times {
+  position: relative;
+  height: 1lh;
+  font-variant-numeric: tabular-nums;
+  direction: ltr;
+}
+
+.time {
+  position: absolute;
+  white-space: nowrap;
+  transform: translateX(-50%);
+}
+
+.time.is-first {
+  transform: none;
+}
+
+.time.is-last {
+  transform: translateX(-100%);
+}
+
+/* In `em`, as larger text needs more room: 640px where the app has not changed the size of the text */
+@container (max-width: 53.333em) {
+  .time.is-extra {
+    visibility: hidden;
+  }
+}

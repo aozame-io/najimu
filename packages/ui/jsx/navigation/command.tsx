@@ -1,7 +1,7 @@
 /** @jsxRuntime automatic */
 /** @jsxImportSource #jsx */
 import { wordsOf } from '#core/internal';
-import { useEffect, useId, useState } from '#jsx';
+import { useEffect, useId, useRef, useState } from '#jsx';
 
 import { LoadLine } from '../feedback/loadParts';
 import { loadState, type LoadProps } from '../feedback/loadState';
@@ -44,7 +44,13 @@ export type CommandPaletteProps = LoadProps & {
   title: string;
   /** The name of the field, also shown in it: `Find a command`. */
   searchLabel: string;
+  /** What there is to run. With `onSearch`, what was found for the words so far. */
   commands: readonly Command[];
+  /**
+   * Finds the commands elsewhere, such as on a server. Called for each change of the words, and with
+   * none when it closes.
+   */
+  onSearch?: ((text: string) => void) | undefined;
   /** What is said, and shown when there is none. */
   countText?: (count: number) => string;
 };
@@ -59,6 +65,7 @@ export function CommandPalette({
   title,
   searchLabel,
   commands,
+  onSearch,
   countText,
   ...load
 }: CommandPaletteProps) {
@@ -70,16 +77,21 @@ export function CommandPalette({
   const listId = useId();
   const [text, setText] = useState('');
   const [active, setActive] = useState<string | undefined>(undefined);
-  const shown = matching(commands, text);
+  const shown = onSearch === undefined ? matching(commands, text) : commands;
   // The best one is ready for Enter
   const at = active ?? moved(shown, undefined, 'first');
   const empty = (): void => {
+    if (text !== '') onSearch?.('');
     setText('');
     setActive(undefined);
   };
   // `onClose` is not called when the app closes it
+  const emptyRef = useRef(empty);
   useEffect(() => {
-    if (open === false) empty();
+    emptyRef.current = empty;
+  });
+  useEffect(() => {
+    if (open === false) emptyRef.current();
   }, [open]);
   const run = (command: Command): void => {
     const dialog = document.querySelector(`#${CSS.escape(id)}`);
@@ -122,8 +134,10 @@ export function CommandPalette({
         autoComplete="off"
         value={text}
         onInput={(e: FieldEvent) => {
-          setText(inputOf(e)?.value ?? '');
+          const typed = inputOf(e)?.value ?? '';
+          setText(typed);
           setActive(undefined);
+          onSearch?.(typed);
         }}
         onKeyDown={onKeyDown}
       />

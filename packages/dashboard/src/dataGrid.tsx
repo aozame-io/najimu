@@ -2,7 +2,7 @@
 /** @jsxImportSource #jsx */
 import { wordsOf } from '#core/internal';
 import { useEffect, useRef, useState, type ReactNode } from '#jsx';
-import { VisuallyHidden, type LoadProps } from '#ui';
+import { VisuallyHidden, type LoadProps, type Sort } from '#ui';
 import {
   enCommon,
   cx,
@@ -15,9 +15,11 @@ import {
   useNow,
 } from '#ui/internal';
 
+import { useAddedRow } from './addedRow';
 import { cellAfter, cellForKey, isTyped, type CellAt } from './gridCells';
 import { textOf, type KeyEvent } from './gridEvents';
 import { GridField } from './gridField';
+import { AddRow, GridHead } from './gridHead';
 
 import s from './dataGrid.module.css';
 
@@ -35,6 +37,8 @@ export type GridColumn<Row> = {
    * gives the id). Without it the cells are only read.
    */
   edit?: 'text' | 'number' | readonly { id: string; title: string }[];
+  /** Its title becomes a button that calls `onSort`. */
+  sortable?: boolean;
   /** For numbers: at the end, so that the digits stand under each other. */
   end?: boolean;
 };
@@ -47,6 +51,15 @@ export type DataGridProps<Row extends { id: string }> = LoadProps & {
   rows: readonly Row[];
   /** A cell was changed: put the text into the row, or refuse it by leaving the row as it is. */
   onEdit: (row: Row, column: string, value: string) => void;
+  /** How the rows are sorted, for the arrow beside the title. `null` for not at all. */
+  sort?: Sort | null | undefined;
+  /**
+   * A press on the title of a `sortable` column: sort the `rows` yourself. The grid does not, or a
+   * row would jump away while it is edited.
+   */
+  onSort?: ((sort: Sort) => void) | undefined;
+  /** Shows a button below that adds a row. The new row gets the focus once it is in `rows`. */
+  onAdd?: (() => void) | undefined;
   /** Shown when there are no rows, and nothing is loading or failed: an `Empty`. */
   empty?: ReactNode;
 };
@@ -92,6 +105,10 @@ export function DataGrid<Row extends { id: string }>(props: DataGridProps<Row>) 
     const cell = gridRef.current?.querySelectorAll('tbody tr')[to.row]?.children[to.column];
     if (cell instanceof HTMLElement) cell.focus();
   };
+  const add = useAddedRow(rows, (row) => {
+    const column = columns.findIndex(({ edit }) => edit !== undefined);
+    go({ row, column: Math.max(0, column) });
+  });
   const start = (row: Row, column: GridColumn<Row>, typed?: string): void => {
     if (column.edit === undefined) return;
     const isLetter = typed !== undefined && typeof column.edit === 'string';
@@ -231,52 +248,44 @@ export function DataGrid<Row extends { id: string }>(props: DataGridProps<Row>) 
     );
   };
   return (
-    <div className={cx(t['scroll'], s['scroll'])}>
-      <table
-        ref={gridRef}
-        className={s['grid']}
-        // oxlint-disable-next-line jsx-a11y/no-noninteractive-element-to-interactive-role -- 矢印で動き、セルを編集する表（ARIA の grid）
-        role="grid"
-        aria-label={label}
-        aria-busy={state.busy}
-      >
-        <thead>
-          <tr>
-            {columns.map(({ id, title, end: isEnd }, i) => (
-              <th
-                key={id}
-                scope="col"
-                className={cx(isEnd === true && s['is-end'], i === 0 && t['name'])}
-              >
-                {title}
-              </th>
-            ))}
-          </tr>
-        </thead>
-        <tbody>
-          {rows.map((row, rowAt) => {
-            const cells = columns.map((column) => (column.cell ?? column.value)(row));
-            const hereAt = here.row === rowAt ? here.column : undefined;
-            // Its field has to know the rows of now: drawn each time
-            const edited = editing?.row === row.id ? {} : undefined;
-            return kept(row.id, [shape, rowAt, hereAt, edited, ...cells], () => (
-              <tr>{columns.map((column, i) => cell(row, column, rowAt, i, cells[i]))}</tr>
-            ));
-          })}
-          {state.said === null && !isEmpty ? null : (
-            <tr>
-              <td colSpan={columns.length} className={cx(!isEmpty && s['state'])}>
-                {isEmpty ? (
-                  props.empty
-                ) : (
-                  <LoadLine state={state} onRetry={props.onRetry} block={rows.length === 0} />
-                )}
-              </td>
-            </tr>
-          )}
-        </tbody>
-      </table>
-      <VisuallyHidden status>{state.said}</VisuallyHidden>
-    </div>
+    <>
+      <div className={cx(t['scroll'], s['scroll'])}>
+        <table
+          ref={gridRef}
+          className={s['grid']}
+          // oxlint-disable-next-line jsx-a11y/no-noninteractive-element-to-interactive-role -- 矢印で動き、セルを編集する表（ARIA の grid）
+          role="grid"
+          aria-label={label}
+          aria-busy={state.busy}
+        >
+          <GridHead columns={columns} sort={props.sort} onSort={props.onSort} />
+          <tbody>
+            {rows.map((row, rowAt) => {
+              const cells = columns.map((column) => (column.cell ?? column.value)(row));
+              const hereAt = here.row === rowAt ? here.column : undefined;
+              // Its field has to know the rows of now: drawn each time
+              const edited = editing?.row === row.id ? {} : undefined;
+              return kept(row.id, [shape, rowAt, hereAt, edited, ...cells], () => (
+                <tr>{columns.map((column, i) => cell(row, column, rowAt, i, cells[i]))}</tr>
+              ));
+            })}
+            {state.said === null && !isEmpty ? null : (
+              <tr>
+                <td colSpan={columns.length} className={cx(!isEmpty && s['state'])}>
+                  {isEmpty ? (
+                    props.empty
+                  ) : (
+                    <LoadLine state={state} onRetry={props.onRetry} block={rows.length === 0} />
+                  )}
+                </td>
+              </tr>
+            )}
+          </tbody>
+        </table>
+        <VisuallyHidden status>{state.said}</VisuallyHidden>
+      </div>
+
+      {props.onAdd === undefined ? null : <AddRow onAdd={() => add(props.onAdd)} />}
+    </>
   );
 }

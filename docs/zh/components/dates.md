@@ -5,6 +5,7 @@
 - `DatePicker`：需要查看后决定的日子，如送货日期。可以输入，也可以从日历中选择
 - `DateField`：用户已经知道的日子，如生日。只能输入
 - `DateRangePicker`：从某天到某天
+- `DateTimePicker`：带时间的日期，例如会议开始时间
 - `TimeField`：一天中的时间
 - `Calendar` 和 `RangeCalendar`：始终展开的一个月
 - `Schedule`：显示在日期和时间上的日程
@@ -53,6 +54,31 @@ export default function Booking() {
 加上 `native` 后，`DateField` 和 `TimeField` 会成为浏览器自带的输入框，手机上会显示系统自己的选择器。
 
 <!-- props: DatePicker DateField TimeField DateRangePicker DateRange -->
+
+## 带时间的日期 {#a-day-with-a-time}
+
+`DateTimePicker` 用一个值表示两者：`2026-12-22T09:30`。两者齐全之前为 `undefined`。
+
+```tsx file=src/Publish.tsx live=460
+import { DateTimePicker, FormField } from '@najimu/ui/react';
+import { useState } from 'react';
+
+export default function Publish() {
+  const [at, setAt] = useState<string>();
+  return (
+    <FormField label="Goes out" hint="The time in Tokyo">
+      {(control) => (
+        <DateTimePicker {...control} name="at" min="2026-12-22T09:00" value={at} onChange={setAt} />
+      )}
+    </FormField>
+  );
+}
+```
+
+与 HTML 的 `datetime-local` 相同，值不带时区。请在控件附近说明是哪里的时间；如果用户分布在多个时区，请把时区一并发送。带时区的值，例如
+`2026-12-22T09:30Z`，会显示为空。
+
+<!-- props: DateTimePicker -->
 
 ## 从列表中选择时间或月份 {#a-time-or-a-month-from-a-list}
 
@@ -157,6 +183,21 @@ export default function Appointment() {
 日历的宽度与日期的排列一致。在手机上，`fill` 让它占满所在位置的宽度。
 
 <!-- props: Calendar RangeCalendar -->
+
+## 较远的月份 {#a-month-far-away}
+
+加上 `jumps` 后，日历的月和年变成列表。打开日历的控件也可以使用：`<DatePicker jumps />`。`onMonthChange` 告知所显示月份的第一天和最后一天，
+便于从服务器获取这些日子的信息。
+
+```tsx file=src/Birthday.tsx live=420
+import { Calendar } from '@najimu/ui/react';
+import { useState } from 'react';
+
+export default function Birthday() {
+  const [day, setDay] = useState('1990-04-01');
+  return <Calendar jumps min="1920-01-01" max="2026-12-22" value={day} onChange={setDay} />;
+}
+```
 
 ## 节假日 {#holidays}
 
@@ -277,6 +318,8 @@ export default function MovableSchedule() {
 
 `onResize` 和 `onMove` 一样，会收到日程和它的新时间，由应用的代码放进日程。上面的示例用同一个函数处理两者。下边缘很窄，所以请让 `onOpen` 打开的表单也能修改结束时间。
 
+日程的 `place` 说明地点，在周和日的视图中显示在时间下方。
+
 <!-- props: Schedule ScheduleEvent -->
 
-<!-- translated from: 180385c6caa9 -->
+<!-- translated from: fc39f97420a9 -->

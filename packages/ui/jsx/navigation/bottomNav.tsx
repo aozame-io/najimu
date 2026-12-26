@@ -4,10 +4,11 @@ import { safeHref } from '#core/internal';
 import type { ReactNode } from '#jsx';
 
 import { Icon, type IconLike } from '../icons/icon';
+import { NavCount, type Counted } from './navCount';
 
 import s from './bottomNav.module.css';
 
-export type BottomNavItem = {
+export type BottomNavItem = Counted & {
   /** One or two words: it is always shown below the icon. */
   title: ReactNode;
   href: string;
@@ -31,11 +32,12 @@ export function BottomNav({ label, items }: BottomNavProps) {
   return (
     <nav className={s['bottom-nav']} aria-label={label}>
       <ul>
-        {items.map(({ title, href, icon, current = false }) => (
+        {items.map(({ title, href, icon, current = false, count, countLabel }) => (
           <li key={href}>
             <a {...safeHref(href)} aria-current={current ? 'page' : undefined}>
               <Icon name={icon} />
               <span>{title}</span>
+              <NavCount count={count} countLabel={countLabel} onIcon />
             </a>
           </li>
         ))}

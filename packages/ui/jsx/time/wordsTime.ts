@@ -1,5 +1,7 @@
 /** The words of the stopwatch and the timer. They are part of `Words` (../words/words.ts). */
 export type TimeWords = {
+  /** DateTimePicker: the name of its second field. */
+  time: string;
   /** The names of the two for screen readers, where the app gives none. */
   stopwatch: string;
   timer: string;
@@ -20,6 +22,7 @@ export type TimeWords = {
 };
 
 export const enTime: TimeWords = {
+  time: 'Time',
   stopwatch: 'Stopwatch',
   timer: 'Timer',
   start: 'Start',
@@ -34,6 +37,7 @@ export const enTime: TimeWords = {
 };
 
 export const jaTime: TimeWords = {
+  time: '時刻',
   stopwatch: 'ストップウォッチ',
   timer: 'タイマー',
   start: 'スタート',
@@ -48,6 +52,7 @@ export const jaTime: TimeWords = {
 };
 
 export const zhHansTime: TimeWords = {
+  time: '时间',
   stopwatch: '秒表',
   timer: '计时器',
   start: '开始',

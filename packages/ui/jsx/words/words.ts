@@ -19,11 +19,15 @@ import { enTime, type TimeWords } from '../time/wordsTime';
  */
 import { enActions, type ActionWords } from './wordsActions';
 import { enCommon, type CommonWords } from './wordsCommon';
+import { enField, type FieldWords } from './wordsField';
+import { enFilter, type FilterWords } from './wordsFilter';
 
 export type Words = ActionWords &
   CameraWords &
   DiceWords &
   DragWords &
+  FieldWords &
+  FilterWords &
   GuideWords &
   IconWords &
   InstallWords &
@@ -40,6 +44,8 @@ export type Words = ActionWords &
 export const en: Words = {
   ...enActions,
   ...enCamera,
+  ...enField,
+  ...enFilter,
   ...enGuide,
   ...enIcons,
   ...enInstall,

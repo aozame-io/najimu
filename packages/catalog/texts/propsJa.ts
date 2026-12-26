@@ -1,6 +1,104 @@
 // oxlint-disable max-lines -- 訳の表。分けても読みやすくならない
 /** Najimu の props の説明の日本語訳。キーは部品のソース（packages/）のコメントで、1 行に直したもの。無いものは英語のまま出る */
 export const PROPS_JA: Readonly<Record<string, string>> = {
+  'As `2026-12-22T09:30`, the time where the user is or where the thing happens: it has no time zone. `undefined` until both the day and the time are there. Left out, the control keeps it itself.':
+    '`2026-12-22T09:30` の形。使う人のいる場所か、それが行われる場所の時刻で、タイムゾーンは付きません。日付と時刻がそろうまでは `undefined` です。省くと、部品が自分で持ちます。',
+  'The day and the time at first, where the app does not keep them.':
+    'アプリが持たないときの、最初の日付と時刻。',
+  'The first and the last that can be chosen: `2026-12-22T09:00`, or a day for all of it.':
+    '選べる最初と最後。`2026-12-22T09:00` の形か、その日全部なら日付だけ。',
+  'Two lists in place of the name of the month, to go far with a few presses: to the year of a birth. They have the years from `min` to `max`, or 100 back and 10 ahead. Not in calendars with other months.':
+    '月の名前の代わりに一覧を 2 つ置き、生まれた年のような遠い月へ少ない操作で移れます。年は `min` から `max` まで、無ければ 100 年前から 10 年先までです。月の分け方が違う暦では出ません。',
+  'Told which month shows, at first and after each turn, by its first and last day: to fetch which of its days are free.':
+    '出ている月の最初と最後の日を、初めと、月が変わるたびに伝えます。空いている日を取りに行くときに使います。',
+  'How many wait there, such as unread messages. Not shown for 0, and `99+` for more than 99.':
+    'そこで待っているものの数。未読のメッセージなど。0 なら出ず、99 を超えると `99+` です。',
+  'The same in words, for screen readers: `3 unread messages`. Else they read the number.':
+    '読み上げで使う言葉: `3 unread messages`。省くと、数だけを読みます。',
+  'A few words more, below the title.': '題名の下に出す、短い補足。',
+  'What has to be put right in this step, below the title: `The card was declined.`':
+    'この手順で直すこと。題名の下に出ます: `The card was declined.`',
+  'The page of the step. A step that is behind, or has an `error`, then is a link to it.':
+    '手順のページ。済んだ手順と、`error` のある手順が、そこへのリンクになります。',
+  'Goes back: a step that is behind, or has an `error`, then is a button. For pages, use `href`.':
+    '前に戻る操作。済んだ手順と、`error` のある手順がボタンになります。ページに分かれているなら `href` を使ってください。',
+  'What the list can be narrowed by. Each gets a button that opens its fields.':
+    '何で絞り込めるか。それぞれにボタンが付き、押すと欄が開きます。',
+  'What it is narrowed to, by the `id` of the field. Left out, the bar keeps it itself.':
+    '今の絞り込み。`fields` の `id` ごとに持ちます。省くと、バーが自分で持ちます。',
+  'The filters at first, while the bar keeps them.': 'バーが自分で持つときの、最初の絞り込み。',
+  'Told at each change. `filterRows` narrows a list by them, and a `DataTable` takes them too.':
+    '変わるたびに呼ばれます。`filterRows` で一覧を絞り込めます。`DataTable` にもそのまま渡せます。',
+  'How many things are left. It shows, and screen readers hear each change.':
+    '残った数。画面に出て、変わるたびに読み上げられます。',
+  'The name of the bar for screen readers, and of the sheet in a narrow place: `Filters`.':
+    '読み上げで使うバーの名前。狭い場所では、シートの見出しにもなります: `Filters`。',
+  'The locale of days and numbers. Left out, it is that of the provider, or of the page.':
+    '日付と数の書き方の言語。省くと、プロバイダーかページの言語です。',
+  'What stands before the buttons: a `SearchField` or a `SearchBox`.':
+    'ボタンの前に置くもの。`SearchField` か `SearchBox` です。',
+  'As the `id` of a column of a `DataTable`, or of what `filterRows` gets.':
+    '`DataTable` の列や、`filterRows` に渡す列の `id` と同じもの。',
+  'How it is filtered: a text, a range of numbers or of days, or choices to tick.':
+    '絞り込み方。文字、数や日付の範囲、印を付けて選ぶ選択肢のどれかです。',
+  'How many there are of it, where you know.': 'それがいくつあるか。分かるときに渡します。',
+  'The words. Left out, the field keeps them itself.': '打った言葉。省くと、欄が自分で持ちます。',
+  'Its name in a form that is sent, with the words.': '送るフォームでの名前。値は打った言葉です。',
+  'What is suggested: words that were searched before, pages, people. With `onSearch`, what was found.':
+    '候補。前に検索した言葉、ページ、人など。`onSearch` があるときは、見つかったものを渡します。',
+  'Finds the suggestions elsewhere, such as on a server. Called for each change of the words.':
+    'サーバーなど、ほかの場所で候補を探します。言葉が変わるたびに呼ばれます。',
+  'Enter: search for these words.': 'Enter が押されたとき。この言葉で検索してください。',
+  'A suggestion was chosen. Left out, its title is searched for, as if it was typed.':
+    '候補が選ばれたとき。省くと、その題名を打ったのと同じように検索します。',
+  'How many characters fit, counted as `maxLength` of HTML does. The count stands below the field. Nothing is cut off: a longer text stays, is marked as wrong, and stops the form.':
+    '入る文字数。HTML の `maxLength` と同じ数え方です。欄の下に今の文字数が出ます。長すぎる文は切らずに残し、間違いの印を付けて、フォームの送信を止めます。',
+  'As high as the text in it, from `rows` up to half of the window. Then it scrolls.':
+    '中の文に合わせて高くなります。`rows` の高さから始まり、画面の半分まで伸びて、その先はスクロールします。',
+  'Lets people add what is not in the list, such as a new tag: `(text) => ({ id: text, title: text })`. What it gives back is chosen. Give back nothing where the app adds it itself, later.':
+    '新しいタグのように、一覧に無いものを足せるようにします: `(text) => ({ id: text, title: text })`。返したものが選ばれます。アプリがあとで自分で足すときは、何も返しません。',
+  'How many can be chosen. Then the others are off, until one is taken away.':
+    '選べる数。そこまで選ぶと、1 つ外すまでほかは選べません。',
+  'The largest file that is taken, in bytes: `5_000_000` is 5 MB. Check it on the server too.':
+    '受け取る 1 ファイルの大きさの上限(バイト)。`5_000_000` で 5 MB です。サーバーでも確かめてください。',
+  'With `multiple`, how many are taken at a time. Of more, the first ones are.':
+    '`multiple` のときに、1 回で受け取る数。多いときは、先のものから受け取ります。',
+  'Files that were not taken, and why each was not. Say so, with a `Notice`.':
+    '受け取らなかったファイルと、それぞれの理由。`Notice` で伝えてください。',
+  'What stands below the column, in a last row: `(rows) => sum(rows)`. It gets the rows that are shown, after the filters. Of rows that come in pages these are only some: let your server count.':
+    '最後の行で、この列の下に出すもの。例: `(rows) => sum(rows)`。絞り込んだあとの、表示されている行を受け取ります。ページに分けた行では一部だけになるので、合計はサーバーで数えてください。',
+  'The user can hide it, with a button over the table. The first column always shows.':
+    '表の上のボタンで、使う人がこの列を隠せます。最初の列はいつも出ます。',
+  'More about a row, which opens below it with a button at its start. `null` for a row that has none. It is only asked for while the row is open.':
+    '行の詳しい内容。行の先頭のボタンで、行の下に開きます。無い行では `null` を返します。行が開いている間だけ呼ばれます。',
+  'The name of that button: `(row) => "Details of " + row.name`.':
+    'そのボタンの名前。例: `(row) => "Details of " + row.name`',
+  'The ids of the rows that are open. Left out, the table keeps them.':
+    '開いている行の id。書かなければ表が自分で持ちます。',
+  'Those that are open at first, while the table keeps them.':
+    '表が自分で持つとき、最初に開いておく行。',
+  'The ids of the columns that are hidden. Left out, the table keeps them. See `hideable`.':
+    '隠している列の id。書かなければ表が自分で持ちます。`hideable` を見てください。',
+  'Those that are hidden at first, while the table keeps them.':
+    '表が自分で持つとき、最初に隠しておく列。',
+  'What it tells of is still going on: a ring turns in place of the icon. Say what in the text.':
+    '知らせていることがまだ進んでいるとき。アイコンの代わりに輪が回ります。何が進んでいるかは文に書きます。',
+  'A name of your own for it. A toast with the same `id` that is still there gets the new words and options in its place: first `Sending…` with `busy`, then `Sent`.':
+    '自分で付ける名前。同じ `id` のトーストがまだ出ていれば、その場で新しい文とオプションに替わります。例: `busy` を付けた `Sending…` のあとに `Sent`',
+  'What it tells of is still going on: a ring turns, and it stays until the next one with its `id`.':
+    '知らせていることがまだ進んでいるとき。輪が回り、同じ `id` の次のトーストが来るまで消えません。',
+  'Where it leads: it is a link then, which can also be opened in a new tab. Without `checked`.':
+    '移動先。リンクになり、新しいタブでも開けます。`checked` とは一緒に使えません。',
+  '`danger`: it takes something away. Put it last, after a `MenuSeparator`.':
+    '`danger` は、何かを消す操作です。`MenuSeparator` の後の最後に置きます。',
+  'It cannot be chosen now, and the keys pass it by. Say why in another place.':
+    '今は選べません。キーでも飛ばします。理由は別の場所に書いてください。',
+  'What is in it. A function gets what closes it: `(close) => <Button onClick={close}>Done</Button>`.':
+    '中身。関数を書くと、閉じるための関数を受け取れます。例: `(close) => <Button onClick={close}>Done</Button>`',
+  'What there is to run. With `onSearch`, what was found for the words so far.':
+    '動かせるもの。`onSearch` を使うときは、今までに打った言葉で見つかったもの。',
+  'Finds the commands elsewhere, such as on a server. Called for each change of the words, and with none when it closes.':
+    'サーバーなど、ほかの場所で操作を探します。言葉が変わるたびに呼ばれ、閉じたときは空の文字で呼ばれます。',
   'What is looked at: a `Video`, a `MiniWindowSlot`, a call, slides.':
     '見せるもの。`Video`、`MiniWindowSlot`、通話、スライドなど。',
   'Beside the stage, as high as it: a `Chat`, the people of a call, what plays next. In a narrow place it is below. Closed, it stays as it was, with what was typed in it.':
@@ -95,8 +193,6 @@ export const PROPS_JA: Readonly<Record<string, string>> = {
     '最初に選ばれている月。アプリが値を持たないときに書きます。',
   'The chosen month, as `2026-03` in every language. Undefined while one of the two is not chosen. Left out, the control keeps it itself.':
     '選ばれている月。どの言語でも `2026-03` の形です。2 つのどちらかが選ばれていない間は undefined。書かなければ部品が自分で持ちます。',
-  'In a bar chart, the key of a color for single bars, such as a grey for the months of last year. What it names is written as `color` is. A row without one has the color of the series. Say what the color means in words too, such as in the name of the row or in a `note`.':
-    '棒グラフで、1 本ごとの色が入っているキー。去年の月を灰色にするときなどに使います。色の書き方は `color` と同じです。色の無い行は系列の色になります。色の意味は、行の名前や `note` に言葉でも書いてください。',
   '`null` where there is no number: a dash stands in its place, and there is no bar.':
     '数が無いときは `null`。「–」と出て、棒は付きません。',
   'A few words after the name, quieter than it, such as `of 40 calls`. A `Badge` or a `Link` can stand there too.':
@@ -425,8 +521,6 @@ export const PROPS_JA: Readonly<Record<string, string>> = {
     '何を入れる所か。例: `Drop pictures here, or choose them`',
   'More about it, such as the kinds and the size.': '種類や大きさなど、詳しいこと。',
   'As in HTML: `image/*,.pdf`.': 'HTML と同じ書き方。例: `image/*,.pdf`',
-  'Files that were dropped and that `accept` does not take. Say so, with a `Notice`.':
-    '落とされたうち、`accept` に合わないもの。`Notice` で伝えてください。',
   'Called with all of them, in the new order.': '新しい順番で、全部の項目が渡されます。',
   'The name of the handle: `(title) => "Move " + title`.':
     '持ち手の名前。例: `(title) => "Move " + title`',
@@ -766,8 +860,6 @@ export const PROPS_JA: Readonly<Record<string, string>> = {
     '値の軸の終わり。省くと、いちばん大きい値より上のきりのよい数。',
   'The height of the plot in pixels, without the legend and the names. Left out, 200.':
     '描く領域の高さ（ピクセル）。凡例と名前は含みません。省くと 200。',
-  'The names of the series above the plot. Left out, they are there when there are two or more.':
-    '描く領域の上に出す系列の名前。省くと、系列が 2 つ以上のときに出ます。',
   '`false` takes away the link that opens the numbers as a table. Screen readers get the table either way.':
     '`false` にすると、数字を表で開くリンクが無くなります。どちらでも、スクリーンリーダーには表が届きます。',
   'The heading of the first column of the table: what `x` is, such as `Day`.':
@@ -776,8 +868,6 @@ export const PROPS_JA: Readonly<Record<string, string>> = {
     '表を開くリンクの言葉。省くと「Data table」が英語、日本語、中国語のどれかで出ます。',
   'A locale for the numbers, such as `de-DE`. Left out, that of `UiProvider`, then of the page.':
     '数字のロケール（`de-DE` など）。省くと `UiProvider` のもの、それも無ければページのもの。',
-  'The series of a row on top of each other, as parts of one bar, instead of side by side.':
-    '1 行の系列を横に並べず、1 本の棒の部分として積み重ねます。',
   'A light fill from each line down to zero. Best with one series: fills of several hide each other.':
     '線から 0 までを薄く塗ります。系列が 1 つのときに向きます。いくつもあると、塗りが互いを隠します。',
   'What the line says, in words, for screen readers: `Orders, last 12 weeks: up from 120 to 176`. Nothing else of it is read.':
@@ -1387,6 +1477,121 @@ export const PROPS_JA: Readonly<Record<string, string>> = {
     'PDF を読むもの。省くと pdf.js（アプリがインストールする `pdfjs-dist`）。',
   'A locale for the words and the numbers, such as `ja`. Left out, that of `UiProvider`, then of the page.':
     '言葉と数字のロケール（`ja` など）。省くと `UiProvider` のロケール、それも無ければページのロケール。',
+  'The form is not sent without an address.': 'アドレスが 1 つも無い間は、フォームが送られません。',
+  'The addresses, each once. Only what is an address gets here. Left out, the control keeps them itself.':
+    'アドレス。同じものは 1 つだけです。アドレスとして正しいものだけが入ります。省くと部品が自分で持ちます。',
+  'The addresses at first, where the app does not keep them.':
+    'アプリが値を持たないときの、最初のアドレス。',
+  'Why an address cannot be taken, in words for the user: `Already a member`. `undefined`: it can. One that cannot stays in the field with the reason.':
+    'そのアドレスを受け取れない理由。「もうメンバーです」のように、使う人に向けて書きます。`undefined` なら受け取ります。受け取れないものは、理由と一緒に欄に残ります。',
+  'Its name in a form that is sent, with a value for each address.':
+    'フォームで送るときの名前。アドレスごとに値を 1 つ送ります。',
+  'The rows.': '行。',
+  'The columns.': '列。',
+  'The ids of the permissions of each role, by the id of the role. Left out, the control keeps them itself.':
+    '役割の id ごとの、許可した権限の id。省くと部品が自分で持ちます。',
+  'What each role may do at first, where the app does not keep it.':
+    'アプリが値を持たないときの、最初の権限。',
+  'Called with all roles, and with what was changed.':
+    '全部の役割の値と、変わったところが渡されます。',
+  'Signs in place of the checkboxes: for people who may look, but not change it.':
+    'チェックボックスの代わりに印を出します。見るだけで変えられない人のためのものです。',
+  'Its name in a form that is sent, with a value such as `admin:invite` for each permission that a role has.':
+    'フォームで送るときの名前。役割が持つ権限ごとに、`admin:invite` のような値を送ります。',
+  'The roles that can be given, each with a line on what it can do.':
+    '付けられる役割。それぞれに、できることを 1 行で書きます。',
+  'The id of the role that is chosen at first. Take the one that can do least. Left out, the user has to choose.':
+    '最初に選んである役割の id。できることが一番少ない役割にします。省くと、使う人が必ず選びます。',
+  'Called with addresses that can be right and a role.': '形の正しいアドレスと役割が渡されます。',
+  'The invitations are on their way: nothing can be changed. Once it is over, the form is empty again, or stays as it is when there is an `error`. Say it in `onInvite`, before anything is waited for.':
+    '招待を送っている間です。何も変えられません。終わるとフォームは空に戻り、`error` があれば書いたものが残ります。`onInvite` の中で、何かを待つ前に true にします。',
+  'Why they could not be sent, for the user. It is read at once, and what was typed stays.':
+    '送れなかった理由。使う人に向けて書きます。すぐに読み上げられ、書いたものは残ります。',
+  'More fields, between the role and the button: a `MultiSelect` of the teams.':
+    '役割とボタンの間に足す欄。チームを選ぶ `MultiSelect` など。',
+  'Buttons before the one that sends: `Cancel`, in a dialog.':
+    '送るボタンの前に置くボタン。ダイアログの中の「キャンセル」など。',
+  'The name of the button that sends: `Send invitations`.':
+    '送るボタンの名前。省くと「招待を送る」です。',
+  'The teams at the top: most often one, the organization itself.':
+    '一番上のチーム。たいていは組織そのものの 1 つです。',
+  'The ids of the teams whose own teams show. Left out, the chart keeps it itself.':
+    '中のチームを見せているチームの id。省くと図が自分で持ちます。',
+  'What shows at first, while the chart keeps it. Left out, the first two levels do.':
+    '図が自分で持つときの、最初に開いているチーム。省くと上の 2 段が見えます。',
+  'Gets what shows then, and the team that was opened or closed.':
+    '開いているチームの全部と、いま開けたか閉じたチームが渡されます。',
+  'The id of the chosen team.': '選んだチームの id。',
+  'A team was pressed. Left out, the teams are no buttons.':
+    'チームが押されたとき。省くと、チームはボタンになりません。',
+  'Below each other at any width, each level further in. Without it, teams stand beside each other below the one they are in, and the chart does this by itself only in a narrow place.':
+    'どの幅でも、段ごとに字下げして縦に並べます。省くと、チームは上のチームの下に横に並び、狭い所でだけ自動で縦になります。',
+  'More in the box of a team: a `Badge`, an `AvatarGroup`.':
+    'チームの枠の中に足すもの。`Badge` や `AvatarGroup` など。',
+  'Sends it again, with a new time to answer. Left out, there is no button for it.':
+    'もう一度送り、期限を新しくします。省くとボタンが出ません。',
+  'Takes it back: the link in the mail must not work any more. Left out, there is no button for it.':
+    '招待を取り消します。メールの中のリンクを使えなくしてください。省くとボタンが出ません。',
+  'The moment to count from, as in `RelativeTime`. Left out, the clock of the browser.':
+    '`RelativeTime` と同じ、数える基準の時刻。省くとブラウザーの時計を使います。',
+  'The id of the member who looks at it: `You` stands beside the name.':
+    '見ている本人の id。名前の横に「自分」と出ます。',
+  'Another role was chosen. The list shows the role in `members`: change it there. Left out, roles are only shown.':
+    '別の役割が選ばれたとき。一覧は `members` の役割を見せるので、そちらを変えます。省くと役割は見せるだけです。',
+  'The id of a role that someone always has to have, such as the owner: the last one who has it keeps it. It only works with all members in the list. With `onLoadMore` or `onSearch`, say `fixed`.':
+    'オーナーのように、必ず誰かが持つ役割の id。最後の 1 人は、その役割のままになります。全員が一覧にあるときだけ効きます。`onLoadMore` や `onSearch` を使うなら `fixed` で伝えます。',
+  'What else can be done with a member, as `MenuItem`s. `isLast`: by `keepOne`, they cannot leave.':
+    'メンバーにできるほかの操作を `MenuItem` で返します。`isLast` は、`keepOne` によって外せない人のとき true です。',
+  'Shows a field that finds members by name and address, and a list to look at one role.':
+    '名前とアドレスで探す欄と、役割で絞り込む一覧を出します。',
+  'Finds the members elsewhere, such as on a server. Called for each change. It shows the field too.':
+    'サーバーなど、ほかの所でメンバーを探します。変わるたびに呼ばれます。これだけでも探す欄が出ます。',
+  'The id of the one that is open.': '開いている組織の id。',
+  'Another one was chosen: go there.': '別の組織が選ばれたとき。その組織へ移ります。',
+  'Below the organizations: a `MenuItem` that makes a new one.':
+    '組織の下に置くもの。新しい組織を作る `MenuItem` など。',
+  'The id of the role.': '役割の id。',
+  'The picture. Without one the first letters of the name show.':
+    '写真。省くと名前の頭文字が出ます。',
+  'Below the name, after the address: the teams, when they were last here.':
+    '名前とアドレスの下に出すもの。入っているチームや、最後に来た日など。',
+  'Beside the name: a `Badge` that says `Suspended` or `Guest`.':
+    '名前の横に出すもの。「停止中」や「ゲスト」の `Badge` など。',
+  'They cannot get in at the moment. The row is paler, and for `keepOne` they do not count.':
+    'いまは入れない人です。行が薄くなり、`keepOne` では数えません。',
+  'Why the role cannot be changed, for the user. It shows below the role, in place of the list.':
+    '役割を変えられない理由。使う人に向けて書きます。選ぶ一覧の代わりに、役割の下に出ます。',
+  'Something about them is being saved: nothing in the row can be pressed.':
+    'この人について何かを保存している間です。行の中は何も押せません。',
+  'What people with it can do, in one line. It shows where a role is chosen for new members.':
+    'この役割でできることを 1 行で。新しいメンバーの役割を選ぶ所に出ます。',
+  'It cannot be given: only an owner makes another owner. Those who have it keep it.':
+    '付けられない役割です。オーナーを増やせるのはオーナーだけ、というときに使います。もう持っている人はそのままです。',
+  'The id of the role that is looked at. `undefined`: all.':
+    '絞り込む役割の id。`undefined` なら全部です。',
+  'The id of the role that all of them get.': '全員に付ける役割の id。',
+  'The id of the role that they get.': '付ける役割の id。',
+  'When it was sent: a `Date`, a time in milliseconds, or text in ISO 8601.':
+    '送った時刻。`Date`、ミリ秒の数、ISO 8601 の文字のどれかです。',
+  'Until when it works. After that `Expired` stands beside the address.':
+    '使える期限。過ぎるとアドレスの横に「期限切れ」と出ます。',
+  'It is being sent again or taken back: nothing in the row can be pressed.':
+    'もう一度送っているか、取り消している間です。行の中は何も押せません。',
+  'What it lets people do, below the title.': 'できるようになること。題名の下に出ます。',
+  'The heading it stands under. Keep those of one group next to each other.':
+    '上に出る見出し。同じまとまりのものは続けて並べます。',
+  'The ids of the permissions that it cannot do without: who may edit has to be able to look. Turned on, it turns these on too. Turned off, they turn it off.':
+    '一緒に要る権限の id。編集できる人は、見ることもできなければなりません。この権限を許可するとそれらも付き、それらを外すとこの権限も外れます。',
+  'What it may do cannot be changed, as with an owner who may do everything.':
+    'できることを変えられない役割です。何でもできるオーナーなどに使います。',
+  'The others that changed along with it, because of `needs`.':
+    '`needs` によって、一緒に変わったほかの権限。',
+  'Who leads it.': '率いている人。',
+  'How many people are in it.': '入っている人の数。',
+  'The teams in it.': '中に入っているチーム。',
+  'The logo. Without one the first letters of the name show.': 'ロゴ。省くと名前の頭文字が出ます。',
+  'Below the name: the plan, or the role the user has there.':
+    '名前の下に出すもの。プランや、使う人のそこでの役割など。',
   '`false` leaves out the links of the pages: those to an address open in another tab, those to a page go there.':
     '`false` でページのリンクを外します。付けたままなら、アドレスへのリンクは別のタブで開き、ページへのリンクはそのページへ移動します。',
   "`false` takes away the button that shows small pictures of the pages; `'open'` shows them from the start.":
@@ -1598,7 +1803,6 @@ export const PROPS_JA: Readonly<Record<string, string>> = {
     'ボタンの言葉を差し替えます。省くと、ロケールに合わせて英語、日本語、中国語のどれかになります。',
   'The widgets, in their order. Plain data: save it, and hand it back the next time.':
     'ウィジェットを並び順に。ただのデータなので、保存しておいて次に渡せます。',
-  'What a widget shows.': 'ウィジェットに表示する中身。',
   'Whether the user can move, resize and remove the widgets now.':
     '使う人が今、ウィジェットを動かし、大きさを変え、外せるかどうか。',
   'Called with all widgets after one was moved, resized or removed.':
@@ -2564,6 +2768,87 @@ export const PROPS_JA: Readonly<Record<string, string>> = {
     'ボタンになる `<summary>` と `MenuBody`。',
   'Lays the list over the page, lined up with this side of the button. Left out, the CSS places it.':
     '一覧をページの上に重ね、ボタンのこの側にそろえます。省くと CSS で置きます。',
+  'Who takes part, the most important first. The person at the screen has `mine`.':
+    '参加者。大事な人から順に並べます。画面の前の本人には `mine` を付けます。',
+  'What they are, for screen readers: `People in the call`.':
+    '何が並んでいるか。読み上げソフト用です。例: `People in the call`',
+  'The id of the one that is shown large, `null` for nobody. Left out, the grid keeps it itself: a screen that is shared is large until the person chooses something else.':
+    '大きく見せる 1 人の id。だれも大きくしないなら `null`。省くと部品が自分で覚えます。共有された画面は、使う人がほかを選ぶまで大きく出ます。',
+  'The most tiles at once, 9 if left out. The others are behind a button, and are still heard.':
+    '一度に並べる数の上限。省くと 9。残りの人はボタンで見られ、声はそのまま聞こえます。',
+  'The speaker the voices come out of: an id of `useCallDevices`.':
+    '声を出すスピーカー。`useCallDevices` の id です。',
+  'The camera is off. With `onCameraOffChange`, a button changes it.':
+    'カメラがオフ。`onCameraOffChange` を渡すと、切り替えるボタンが出ます。',
+  'The person shares a screen. With `onSharingChange`, a button changes it.':
+    '画面を共有中。`onSharingChange` を渡すと、切り替えるボタンが出ます。',
+  'The person raised a hand. With `onHandRaisedChange`, a button changes it.':
+    '手を挙げている。`onHandRaisedChange` を渡すと、切り替えるボタンが出ます。',
+  'What a button with a gear opens: `CallDevices`.': '歯車のボタンで開くもの。`CallDevices` など。',
+  'Leaves the call.': '通話から抜けます。',
+  'The name of the button that leaves: `Leave the call`.':
+    '抜けるボタンの名前。例: `Leave the call`',
+  'More buttons, before the one that leaves: for the chat, for reactions.':
+    '抜けるボタンの前に足すボタン。チャットやリアクションなど。',
+  'Why the microphone gives nothing, as `useCallMedia` tells it. It is said, with what to do next.':
+    'マイクが使えない理由。`useCallMedia` の値を渡すと、次にすることと一緒に伝えます。',
+  'Why the camera gives nothing, in the same way.':
+    'カメラが使えない理由。使い方はマイクと同じです。',
+  'What else went wrong, and what to do about it.':
+    'ほかにうまくいかなかったことと、どうすればよいか。',
+  'What the call is, for screen readers: `Call with Ada`.':
+    '何の通話か。読み上げソフト用です。例: `Call with Ada`',
+  '`on` if left out. The others are said over the pictures.':
+    '省くと `on`。ほかの状態は、映像の上に言葉で出ます。',
+  'Other words for the state: `Waiting for Ada`.': '状態を表す別の言葉。例: `Waiting for Ada`',
+  "What is being said, as text, for those who cannot hear it. It has a line of its own below the pictures. Between two sentences give `''`: the line keeps its place, and the pictures their size.":
+    "話している内容の文字。聞こえない人が読みます。映像の下に専用の行を取ります。話が途切れている間は `''` を渡すと、行が残り、映像の大きさが変わりません。",
+  'At the start of the bar: the title of the meeting, how long it has been going.':
+    'ボタンの列の先頭に置くもの。会議の名前や経過時間など。',
+  'The picture and the sound, as they come from the connection of the app.':
+    '映像と音。アプリの接続から受け取ったものをそのまま渡します。',
+  'The address of a picture of them, for while the camera is off. Without one, the first letters of the name.':
+    'カメラがオフの間に出す、本人の画像のアドレス。無いときは名前の頭文字が出ます。',
+  'Whether the picture is turned as in a mirror. Left out, that of `mine` is. `false` for the back camera of a phone.':
+    '映像を鏡のように左右逆にするか。省くと `mine` の映像だけ逆にします。スマートフォンの背面のカメラでは `false` にします。',
+  'What is joined, for screen readers: `Weekly meeting`.':
+    '何に参加するか。読み上げソフト用です。例: `Weekly meeting`',
+  'Joins the call: by the button, and by Enter in a field of `children`.':
+    '通話に参加します。ボタンのほか、`children` の欄で Enter を押したときにも呼ばれます。',
+  'The text of the button: `Join`.': 'ボタンの文字。例: `Join`',
+  'It is on its way: the button turns, and another press does nothing.':
+    '参加の途中。ボタンの中で印が回り、もう一度押しても何も起きません。',
+  'Between the picture and the button: `CallDevices`, a field for the name, who is there already.':
+    '映像とボタンの間に置くもの。`CallDevices`、名前の欄、先に来ている人など。',
+  'Who calls.': '電話をかけてきた人。',
+  'The address of a picture of them.': 'その人の画像のアドレス。',
+  'More about it: the team, what the call is for.': '補足。チームの名前や、通話の用件など。',
+  'Answers. Start the microphone and the camera in it: browsers want a press for that.':
+    '電話に出ます。この中でマイクとカメラを始めてください。ブラウザーは、押したときにだけ許すことがあります。',
+  'With it, a button answers without the camera.': '渡すと、カメラなしで出るボタンが付きます。',
+  'The person at the screen: seen as in a mirror, and not heard.':
+    '画面の前の本人。鏡のように映り、声は鳴らしません。',
+  'It is a screen that `name` shares: shown whole, and large.':
+    '`name` が共有している画面。端を切らずに、大きく見せます。',
+  'The camera is off. Left out, it is seen from the `stream`, which the browser of the others may only tell late: until then the last picture stands still.':
+    'カメラがオフ。省くと `stream` から判断しますが、相手のブラウザーが気づくのが遅いことがあり、それまでは最後の映像が止まったまま残ります。',
+  'Whether their voice is heard now: a line goes around them.':
+    '今話しているか。話している間は線で囲みます。',
+  'Said only when it is not `good`.': '`good` でないときだけ伝えます。',
+  'Whether it is shown large. With `onPinnedChange`, a button changes it.':
+    '大きく見せているか。`onPinnedChange` を渡すと、切り替えるボタンが出ます。',
+  'More over the picture, at its top: a `Badge`, a `Menu`.':
+    '映像の上の端に足すもの。`Badge` や `Menu` など。',
+  'The id of the microphone in use. With `onMicrophoneChange` there is a list of them.':
+    '使っているマイクの id。`onMicrophoneChange` を渡すと、マイクの一覧が出ます。',
+  'The id of the camera in use. With `onCameraChange` there is a list of them.':
+    '使っているカメラの id。`onCameraChange` を渡すと、カメラの一覧が出ます。',
+  'The id of the speaker. With `onSpeakerChange` there is a list of them, where the browser can send sound to another one. Give the id to `CallGrid` or `VideoCall` too.':
+    'スピーカーの id。`onSpeakerChange` を渡すと、音の出し先を変えられるブラウザーでは一覧が出ます。同じ id を `CallGrid` か `VideoCall` にも渡します。',
+  'The streams that are heard: those of the others, not of the person at the screen.':
+    '鳴らすストリーム。ほかの人のもので、画面の前の本人のものは入れません。',
+  'The speaker it comes out of: an id of `useCallDevices`. Left out, that of the system.':
+    '音を出すスピーカー。`useCallDevices` の id です。省くと、端末で選ばれているものから出ます。',
   'One row for each time that was measured.': '測った時刻ごとに 1 行。',
   'The key of the time of a row: `2026-12-22T09:30:15` as a clock on the wall shows it. One with a time zone, such as a `Z` at its end, throws an error.':
     '行の時刻のキー。`2026-12-22T09:30:15` のように、壁の時計が示すとおりに書きます。末尾の `Z` のようなタイムゾーンが付いていると、エラーになります。',
@@ -2602,4 +2887,234 @@ export const PROPS_JA: Readonly<Record<string, string>> = {
   'When it was over. Given, the time between is shaded: an incident, a maintenance.':
     '終わった時刻。渡すと、その間に色が付きます。障害やメンテナンスに使います。',
   'What it was, in a few words.': '何が起きたかを短い言葉で。',
+  'The things that are watched, such as hosts or containers, by what they have in common.':
+    'ホストやコンテナのように監視するものを、共通点ごとにまとめて渡します。',
+  'From where on a number is good, high or too high. Left out, the colors go from light to strong in five steps.':
+    'どの数から良い、高い、高すぎるのか。省くと、薄い色から濃い色までの 5 段階になります。',
+  'The number with the lightest color. Left out, the smallest there is. Not with `levels`.':
+    '一番薄い色になる数。省くと、ある中で一番小さい数です。`levels` があると効きません。',
+  'The number with the strongest color. Left out, the largest there is. Not with `levels`.':
+    '一番濃い色になる数。省くと、ある中で一番大きい数です。`levels` があると効きません。',
+  'One of the eight chart colors by its number, or any CSS color. Left out, the main color of the app. Not with `levels`.':
+    '8 つあるチャートの色の番号か、CSS の色。省くとアプリの主な色です。`levels` があると効きません。',
+  'What the chart shows, in a few words: the name of the list for screen readers.':
+    '何のチャートかを短い言葉で。スクリーンリーダーが読む一覧の名前になります。',
+  'In any order: the largest are drawn first.': '順番は自由です。大きいものから描きます。',
+  'The height in pixels. Left out, 260.': '高さ（ピクセル）。省くと 260 です。',
+  'Lines at the number that this share of all is not above: `[0.5, 0.95]` for the median and the 95th percentile.':
+    '全体のうちこの割合がそれ以下に収まる数の所に、線を引きます。`[0.5, 0.95]` なら中央値と 95 パーセンタイルです。',
+  'How the numbers that were measured are written: options of `Intl.NumberFormat`, or a function.':
+    '測った数の書き方。`Intl.NumberFormat` のオプションか、関数を渡します。',
+  'What is counted, for the numbers on hover and the table: `Requests`. Left out: "Count", in the language of the app.':
+    '何を数えたか。ホバーしたときの数と表に出ます。`リクエスト` など。省くと、アプリの言語で「個数」と出ます。',
+  'What is measured, as the heading of the first column of the table: `Response time`.':
+    '何を測ったか。表の最初の列の見出しになります。`応答時間` など。',
+  'The height of the plot in pixels, without the names below it. Left out, 200.':
+    '描く領域の高さ（ピクセル）。下の名前は含みません。省くと 200 です。',
+  'All the numbers. The chart counts them.': '数の全部。チャートが数えます。',
+  'About how many bars there are. Their ends are at round numbers. Left out, 20.':
+    '棒のおおよその本数。棒の端は切りのよい数になります。省くと 20 です。',
+  'From top to bottom.': '上から下への順です。',
+  'The states there are, with their names and colors.': '状態の種類と、その名前と色。',
+  'The time where the chart starts, written as in the spans.':
+    '描く期間の始まり。`spans` と同じ書き方です。',
+  'The time where it ends.': '描く期間の終わり。',
+  'The key of the state whose share of the time is at the end of each row: `up`, for how long a service was there.':
+    '行の端に、この状態だった時間の割合を出します。サービスが動いていた割合なら `up` のように、状態のキーを渡します。',
+  '`false` takes away the link that opens the spans as a table. Screen readers get the table either way.':
+    '`false` にすると、期間を表で開くリンクが消えます。スクリーンリーダーには、どちらでも表が渡ります。',
+  'A locale for the times, such as `de-DE`. Left out, that of `UiProvider`, then of the page.':
+    '時刻のロケール。`de-DE` など。省くと `UiProvider` のもの、それも無ければページのものです。',
+  'What the steps lead to, in a few words: the name of the list for screen readers.':
+    '何に向かう段階なのかを短い言葉で。スクリーンリーダーが読む一覧の名前になります。',
+  'The steps in their order, with how many got there.': '順番どおりの段階と、そこまで進んだ数。',
+  'What is measured, in a few words. It is written below the number.':
+    '何を測ったかを短い言葉で。数の下に出ます。',
+  'The number of now. `null` when nothing was measured: a dash stands in its place.':
+    '今の数。測れていないときは `null` にすると、代わりに横線が出ます。',
+  'Where the arc starts. Left out, 0.': '弧の始まりの数。省くと 0 です。',
+  'Where the arc ends: all there is, or the most that is expected.':
+    '弧の終わりの数。全部の量か、見込まれる一番大きい数です。',
+  'From where on a number is good, high or too high. The arc has the color of its level, and the word is below the number.':
+    'どの数から良い、高い、高すぎるのか。弧はその段階の色になり、段階の名前が数の下に出ます。',
+  'A color for a node and what goes out of it, by its name. The others have the main color of the app.':
+    '項目と、そこから出る流れの色。項目の名前で指定します。ほかはアプリの主な色になります。',
+  'Frames with this in their names stand out, and the others step back. For a search field above the chart.':
+    '名前にこの文字を含む関数を目立たせ、ほかを薄くします。チャートの上に置く検索欄と組み合わせます。',
+  'One for each span of time, in order.': '期間ごとに 1 つ、順番に並べます。',
+  'The color when the last number is above the first. Left out, that of what is good in the app. Those bodies are hollow, so that the color does not say it alone.':
+    '最後の数が最初の数より大きいときの色。省くと、アプリで良いことを表す色です。色だけに頼らないよう、上がったときの箱は中が空になります。',
+  'The color when the last number is below the first. Left out, that of an error in the app.':
+    '最後の数が最初の数より小さいときの色。省くと、アプリでエラーを表す色です。',
+  'The frame that all others are in. `null` while there is none.':
+    'ほかの全部を含む一番上の呼び出し。まだ無いときは `null` です。',
+  'The height in pixels. Left out, 300.': '高さ（ピクセル）。省くと 300 です。',
+  'What goes from where to where. A flow that leads back to where it came from throws an error.':
+    'どこからどこへ、どれだけ進むか。元の所へ戻る流れがあるとエラーになります。',
+  'What the map shows, in a few words: its name for screen readers.':
+    '何の図かを短い言葉で。スクリーンリーダーが読む名前になります。',
+  'What was measured, in a few words: its name for screen readers.':
+    '何を測ったかを短い言葉で。スクリーンリーダーが読む名前になります。',
+  'Which calls which. Those between keys that are not in `nodes` are left out.':
+    'どれがどれを呼ぶか。`nodes` に無いキーが入っているものは描きません。',
+  'A locale for the dates, such as `de-DE`. Left out, that of `UiProvider`, then of the page.':
+    '日付のロケール。`de-DE` など。省くと `UiProvider` のもの、それも無ければページのものです。',
+  'Below the numbers: a small chart of how the budget went.':
+    '数の下に置くもの。許容量がどう減ったかの小さなグラフなどです。',
+  'Called for Enter, with the text: the time to ask the server.':
+    'Enter で呼ばれ、文字を受け取ります。サーバーに問い合わせるのはこのときです。',
+  'Called for a press on a span, and for Enter.': '処理を押したときと、Enter で呼ばれます。',
+  'Called while it is typed.': '入力するたびに呼ばれます。',
+  'Fetch the numbers again. Called for a press, and by itself after each `value`.':
+    '数を取り直します。押したときと、`value` の間隔ごとに呼ばれます。',
+  'How many there are of each state, above the list. Left out, they are there.':
+    '状態ごとの件数を一覧の上に出します。省くと出ます。',
+  'How often it refreshes by itself, as a duration of ISO 8601: `PT30S`. `null` for never. Left out, the control keeps it itself.':
+    '自動更新の間隔。`PT30S` のような ISO 8601 の期間で書きます。`null` なら自動では更新しません。省くと部品が自分で持ちます。',
+  'In any order: those that need someone are shown first. Those of one state stay as they are given.':
+    '順番は自由です。対応が要るものから先に並びます。同じ状態の中では、渡した順のままです。',
+  'In the order they are shown.': '表示する順に並べます。',
+  'Instead of the list when there is none: that all is well.':
+    '1 件も無いときに一覧の代わりに出すもの。問題が無いことを伝えます。',
+  'Long lines go on below. Else they end at the edge, and are whole when opened.':
+    '長い行を折り返します。付けないと端で切れ、開くと全部読めます。',
+  'Marks a query that the server cannot read.': 'サーバーが読めないクエリに印を付けます。',
+  'Over which time: `30 days`.': 'どの期間での目標か。`30 日間` など。',
+  'Shows a button at each field, to look for the lines with the same value.':
+    'それぞれの項目にボタンが付き、同じ値の行を探せます。',
+  'Stays at the end while new lines come, until the reader scrolls away. For lines with the newest last.':
+    '新しい行が来ても末尾を見せ続けます。読む人がスクロールして離れると止まります。新しい行が最後に来る並びで使います。',
+  'The `id` of the span whose details the app shows.': 'アプリが詳細を見せている処理の `id`。',
+  'The height in pixels. Left out, 360.': '高さ（ピクセル）。省くと 360 です。',
+  'The name of the field: `Search the logs`. In a `FormField`, leave it out.':
+    '欄の名前。`ログを検索` など。`FormField` の中では要りません。',
+  'The numbers are on their way: the button turns, and nothing more is asked for until they are there.':
+    '数を取りに行っている間 `true` にします。ボタンが回り、届くまで次の更新はしません。',
+  'The same at first, where the app does not keep it. Left out, never.':
+    'アプリが持たないときの、最初の間隔。省くと自動では更新しません。',
+  'The share that did go well: `0.9994`. `null` when nothing was measured yet.':
+    '実際にうまくいった割合。`0.9994` など。まだ測れていないときは `null` です。',
+  'The share that has to go well, below 1: `0.999` for 99.9%.':
+    'うまくいく必要がある割合。1 より小さい数で、99.9% なら `0.999` です。',
+  'The span at first, where the app does not keep it. Left out, the last hour.':
+    'アプリが持たないときの、最初の期間。省くと過去 1 時間です。',
+  'The span that is shown. Left out, the control keeps it itself.':
+    '表示している期間。省くと部品が自分で持ちます。',
+  'The spans up to now to choose with one press, as durations of ISO 8601. Left out, from 15 minutes to 30 days.':
+    'ひと押しで選べる、今までの期間。ISO 8601 の期間で書きます。省くと 15 分から 30 日までです。',
+  'The text at first, where the app does not keep it.': 'アプリが持たないときの、最初の文字。',
+  'The text of the query. Left out, the control keeps it itself.':
+    'クエリの文字。省くと部品が自分で持ちます。',
+  'The time zone that the times are of, such as `Asia/Tokyo`. Left out, that of the browser.':
+    '時刻のタイムゾーン。`Asia/Tokyo` など。省くとブラウザーのものです。',
+  'What has to work: `Payments go through`.': '何がうまくいく必要があるか。`決済が通る` など。',
+  'What shows when there is no line, and nothing is loading or failed.':
+    '1 行も無く、読み込み中でも失敗でもないときに出すもの。',
+  'What the lines are of, for screen readers: `Logs of the shop`.':
+    '何のログか。スクリーンリーダー用です。`店のログ` など。',
+  'What the list is of, for screen readers: `Alerts of the shop`.':
+    '何の一覧か。スクリーンリーダー用です。`店のアラート` など。',
+  'What the trace is of, for screen readers: `GET /orders`.':
+    '何のトレースか。スクリーンリーダー用です。`GET /orders` など。',
+  'What the user can ask for, with the values that are known.':
+    '使う人が指定できるキーと、わかっている値。',
+  'What there is to choose. Left out, from 10 seconds to 15 minutes.':
+    '選べる間隔。省くと 10 秒から 15 分までです。',
+  'What was done, in any order.': '行った処理。順番は自由です。',
+  'Words to mark in the lines, as they were searched for.':
+    '行の中で目立たせる言葉。検索した言葉を渡します。',
+  'A button at each widget that shows it over the whole page, while it is not edited.':
+    'ウィジェットごとに、画面いっぱいに見せるボタンを出します。編集中は出ません。',
+  'A press on a part, or on its name beside the ring: show more of it.':
+    '部分か、輪の横の名前を押したときに呼ばれます。その部分をくわしく見せるときに使います。',
+  'A press on a place along the axis: show more of its row, such as the orders of that month.':
+    '横軸のどこかを押したときに呼ばれ、その行を受け取ります。その月の注文など、くわしい内容を見せるときに使います。',
+  'At the end of the line of its title: a `Menu`, or a button to add a card.':
+    '列の題名の行の端に置くもの。`Menu` や、カードを足すボタンなどです。',
+  'Below the cards of a column: a button that adds one, or how many more there are.':
+    '列のカードの下に置くもの。カードを足すボタンや、残りの件数などです。',
+  'How the rows are sorted, for the arrow beside the title. `null` for not at all.':
+    '行の並び方。題名の横の矢印に出ます。並べていなければ `null` です。',
+  'Shows a button below that adds a row. The new row gets the focus once it is in `rows`.':
+    '表の下に、行を足すボタンを出します。新しい行が `rows` に入ると、そこへフォーカスが移ります。',
+  'The names of the series above the plot. Left out, they are there when there are two or more, or `rowColors`.':
+    'グラフの上に出す系列の名前。省くと、系列が 2 つ以上あるか `rowColors` があるときに出ます。',
+  'A press on the title of a `sortable` column: sort the `rows` yourself. The grid does not, or a row would jump away while it is edited.':
+    '`sortable` な列の題名を押したときに呼ばれます。`rows` の並べ替えはアプリがします。表が並べ替えると、編集中の行が別の場所へ飛んでしまうからです。',
+  'The series of a row on top of each other, as parts of one bar, instead of side by side. With `share` every bar is as high, and its parts are shares of the whole: `min`, `max` and `marks` are shares then too, such as `0.5`.':
+    '行の系列を横に並べず、1 本の棒に積み上げます。`share` ではどの棒も同じ高さになり、全体に占める割合で分かれます。このとき `min`、`max`、`marks` も `0.5` のような割合で書きます。',
+  'What a widget shows. `isLarge` while it is shown over the whole page (`enlargeable`): there is room for a higher chart then.':
+    'ウィジェットの中身。画面いっぱいに見せている間（`enlargeable`）は `isLarge` が `true` になります。グラフを高くする余裕があります。',
+  'In a bar chart, the key of a color for single bars, such as a grey for the months of last year. What it names is written as `color` is. A row without one has the color of the series. Say what the color means in `rowColors`, in the name of the row or in a `note`.':
+    '棒グラフで、1 本ごとの色が入っているキー。去年の月を灰色にするときなどに使います。色の書き方は `color` と同じです。色の無い行は系列の色になります。色の意味は `rowColors`、行の名前、`note` のどれかで伝えてください。',
+  "What each color of `rowColor` means, such as `{ color: 2, label: 'Late' }`. The words are in the legend, and after the number on hover and in the table.":
+    "`rowColor` のそれぞれの色の意味。`{ color: 2, label: '遅れ' }` のように書きます。凡例と、マウスを乗せたときの数の横と、表に出ます。",
+  'The least number of this level. It goes up to the next one.':
+    'この段階の一番小さい数。次の段階の手前までがこの段階です。',
+  'What it means, in a word or two: `High`. The color does not say it alone.':
+    '何を表すかを短い言葉で。`高い` など。色だけでは伝わらないので書きます。',
+  'Good, on the way to bad, bad, or nothing to say of. The colors are those of the app.':
+    '良い、悪くなりかけ、悪い、どれでもない、のどれか。色はアプリのものです。',
+  'The numbers when they are counted already, from small to large, as a server of metrics does. Each has a bar as wide as the others.':
+    '数え終わっている数。メトリクスのサーバーが返す形で、小さい順に並べます。棒の幅はどれも同じです。',
+  'Where it starts. A number that is just that is in it.':
+    '始まりの数。ちょうどこの数もここに入ります。',
+  'Where it ends, and the next one starts.': '終わりの数。次の区切りはここから始まります。',
+  'What was in these states: `Payments`.': '何の状態か。`決済` など。',
+  'From the first to the last. Where there is none, nothing is known.':
+    '始めから終わりまでの順に並べます。何も無い所は、わからない時間として空きます。',
+  'The address of its page. The name is then a link.':
+    'ページのアドレス。渡すと名前がリンクになります。',
+  'When it began: `2026-12-22T09:30` as a clock on the wall shows it, without a time zone.':
+    '始まった時刻。`2026-12-22T09:30` のように、壁の時計が示すとおりに、タイムゾーンを付けずに書きます。',
+  'The key of its state.': '状態のキー。',
+  'When it was over. Left out, it goes on until the next one, or to the end.':
+    '終わった時刻。省くと、次の始まりか、最後まで続きます。',
+  'What is under `state` in the spans that are in it.': 'この状態の期間が `state` に持つキー。',
+  'Its name, for the legend, the hover and the table: `Down`.':
+    '状態の名前。凡例と、マウスを乗せたときと、表に出ます。`停止` など。',
+  'Whether it is good or bad. It counts before `color`.':
+    '良い状態か悪い状態か。`color` より優先されます。',
+  'Left out, the states take the chart colors in order.': '省くと、チャートの色を順に使います。',
+  'What these have in common: `Tokyo`.': 'まとまりの名前。`東京` など。',
+  'Its name: `web-01`.': '名前。`web-01` など。',
+  'The number of now. `null` when nothing is heard of it: its field is dashed.':
+    '今の数。応答が無いときは `null` にします。マスの枠が破線になります。',
+  'The address of its page. The field is then a link.':
+    'ページのアドレス。渡すとマスがリンクになります。',
+  'What the links name it by.': '`links` で指すときのキー。',
+  'Its name: `Payments`.': '名前。`決済` など。',
+  'A few words below the name: `120 requests a minute`. With a `tone`, say here what it means: the color does not say it alone.':
+    '名前の下に出る短い説明。`毎分 120 リクエスト` など。`tone` を付けるときは、その意味をここに書きます。色だけでは伝わりません。',
+  'Good, on the way to bad, or bad: the color of its edge.':
+    '良い、悪くなりかけ、悪い、のどれか。端の色が変わります。',
+  'The address of its page. The node is then a link.':
+    'ページのアドレス。渡すと箱がリンクになります。',
+  'The key of the one that calls.': '呼ぶ側のキー。',
+  'The key of the one that is called.': '呼ばれる側のキー。',
+  'A few words on the line, such as the share that failed.':
+    '線の上に出る短い説明。失敗した割合などです。',
+  'Its name, such as that of the function.': '名前。関数の名前などです。',
+  'All that was spent in it, with what it called.':
+    'ここで使った量の全部。呼び出した先の分も含みます。',
+  'What it called.': 'ここから呼び出したもの。',
+  'The name of its place on the axis, such as the day.': '横軸に出る名前。日付などです。',
+  'The first number of the time.': 'その期間の最初の数。',
+  'The last number of the time.': 'その期間の最後の数。',
+  'How large its field is, compared with the others. What is not above zero has none.':
+    'ほかと比べたマスの大きさ。0 以下のものはマスが出ません。',
+  'Which of the groups it belongs to, by name. Those of a group are beside each other, in one color.':
+    '入るグループの名前。同じグループのものは隣り合い、同じ色になります。',
+  'A color of its own: one of the eight chart colors by its number, or any CSS color.':
+    '個別の色。8 つのチャートの色の番号か、CSS の色を渡します。',
+  'The name of what it comes from: `Search`.': 'どこから来るかの名前。`検索` など。',
+  'The name of what it goes to. The same name is always the same node.':
+    'どこへ行くかの名前。同じ名前は、いつも同じ箱になります。',
+  'How much. The flow is as thick as this.': '量。流れの太さになります。',
+  'A few words below the title: what is counted, or since when.':
+    '題名の下に出る短い説明。何を数えたか、いつからかなどです。',
+  'Its title becomes a button that calls `onSort`.':
+    '題名がボタンになり、押すと `onSort` が呼ばれます。',
+  'Where it is, below its title among the hours: `Room 2`.':
+    '場所。時間の並ぶ表示で、題名と時刻の下に出ます。`会議室 2` など。',
 };

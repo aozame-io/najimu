@@ -47,7 +47,7 @@ Set `lang` on the `<html>` element too. Browsers choose the shapes of Chinese an
 
 Some components say a few words themselves, for example the name of a button with only an icon. They are in English. Japanese (`ja`) and
 Simplified Chinese (`zhHans`) are ready to import, as above, and your app carries only the ones you import. The
-[packages](./install.md#packages) `barcode`, `cards`, `charts`, `chat`, `dashboard`, `devtools`, `files` and `media` bring their own, with names
+[packages](./install.md#packages) `barcode`, `cards`, `charts`, `chat`, `dashboard`, `devtools`, `files`, `media` and `organization` bring their own, with names
 like `chatJa` and `chatZhHans`. Give several as a list: `words={{ ja: [ja, chatJa, chartsJa] }}`. For another
 language, write them yourself. What you leave out stays in English:
 

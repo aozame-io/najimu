@@ -87,6 +87,29 @@ export default function Archive() {
 
 如果想自己保存消息列表，请在 `NoticeArea` 中为每条消息显示一个 `Toast`。应用中放一个 `NoticeArea`，为空时也保留在页面上：屏幕阅读器只朗读出现在它已知区域中的内容。
 
+对于需要一些时间的事情，请给提示一个 `id`。下一条相同 `id` 的提示会在原处替换它。带有 `busy` 时圆环转动，并一直保留到那时。
+
+```tsx file=src/SendReport.tsx live=200
+import { Button, Toasts, useToast } from '@najimu/ui/react';
+
+function SendButton() {
+  const toast = useToast();
+  const send = () => {
+    toast('Sending the report…', { id: 'report', busy: true });
+    setTimeout(() => toast('The report is sent.', { id: 'report', tone: 'success' }), 2000);
+  };
+  return <Button onClick={send}>Send the report</Button>;
+}
+
+export default function SendReport() {
+  return (
+    <Toasts>
+      <SendButton />
+    </Toasts>
+  );
+}
+```
+
 <!-- props: ToastOptions Toast NoticeArea -->
 
 ## 等待 {#waiting}
@@ -500,4 +523,4 @@ await Bun.write('public/offline.html', `<!doctype html>${page.toString()}`);
 加上 `fill` 后，页面和窗口一样高，并且会绘制背景。`theme="system"` 不需要 JavaScript 就能跟随设备的浅色或深色设置。这个文件包含所有组件的样式，
 大约 100 KB。出现 500 时让服务器发送它，并让 Service Worker 保存它，以便设备离线时使用。
 
-<!-- translated from: 17082c5c8f63 -->
+<!-- translated from: ee5027c9cef3 -->

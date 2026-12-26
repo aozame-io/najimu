@@ -1,0 +1,8 @@
+.failed {
+  color: var(--najimu-danger);
+}
+
+/* There, so that a screen reader reads what appears in it, but without the space around it */
+.failed:empty {
+  position: absolute;
+}

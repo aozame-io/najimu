@@ -12,24 +12,28 @@ export type ToastProps = NoticeProps & {
   seconds?: number;
 };
 
-/**
- * A `Notice` in a `NoticeArea` that goes by itself. One with `actions`, or one that says that
- * something failed, stays until it is closed: nobody can be sure to read or reach it in time.
- */
-export function Toast({ onClose, seconds = 6, actions, ...props }: ToastProps) {
+/** `turn` begins the time again: `Toasts` gives another one when it puts other words in it. */
+export function TimedToast({
+  onClose,
+  seconds = 6,
+  actions,
+  turn = 0,
+  ...props
+}: ToastProps & { turn?: number }) {
   const [held, setHeld] = useState(false);
   const closeRef = useRef(onClose);
   const ref = useRef<HTMLDivElement>(null);
   useEffect(() => {
     closeRef.current = onClose;
   });
-  const close = (): void => leave(ref.current, () => closeRef.current());
-  const stays = held || actions !== undefined || props.tone === 'danger';
+  // As it is now: while it fades out, `Toasts` may put other words in it, which are not to go
+  const close = (): void => leave(ref.current, closeRef.current);
+  const stays = held || actions !== undefined || props.tone === 'danger' || (props.busy ?? false);
   useEffect(() => {
     if (stays) return undefined;
     const timer = setTimeout(close, seconds * 1000);
     return () => clearTimeout(timer);
-  }, [stays, seconds]);
+  }, [stays, seconds, turn]);
   return (
     <div
       ref={ref}
@@ -42,4 +46,13 @@ export function Toast({ onClose, seconds = 6, actions, ...props }: ToastProps) {
       <Notice {...props} actions={actions} onClose={close} />
     </div>
   );
+}
+
+/**
+ * A `Notice` in a `NoticeArea` that goes by itself. One with `actions`, one that is `busy`, or one
+ * that says that something failed, stays until it is closed: nobody can be sure to read or reach it
+ * in time.
+ */
+export function Toast(props: ToastProps) {
+  return <TimedToast {...props} />;
 }

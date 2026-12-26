@@ -12,10 +12,14 @@ import { jaTime } from '../time/wordsTime';
 /** The words of the components in Japanese: `words={{ ja }}` on the provider. */
 import type { Words } from './words';
 import { jaActions } from './wordsActions';
+import { jaField } from './wordsField';
+import { jaFilter } from './wordsFilter';
 
 export const ja: Words = {
   ...jaActions,
   ...jaCamera,
+  ...jaField,
+  ...jaFilter,
   ...jaGuide,
   ...jaIcons,
   ...jaInstall,

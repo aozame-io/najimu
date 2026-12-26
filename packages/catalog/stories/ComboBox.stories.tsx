@@ -130,3 +130,44 @@ export const FromServer: StoryObj<ComboBoxProps> = {
     await waitFor(() => expect(canvas.getByRole('combobox')).toHaveValue('Brazil'));
   }),
 };
+
+const TAGS: ListItem[] = [
+  { id: 'design', title: 'Design' },
+  { id: 'research', title: 'Research' },
+  { id: 'writing', title: 'Writing' },
+];
+function TagField() {
+  const [value, setValue] = useState<ListItem[]>(TAGS.slice(0, 1));
+  return (
+    <FormField label="Tags" hint="Up to 4. Enter adds a new one.">
+      {(control) => (
+        <MultiSelect
+          {...control}
+          items={TAGS}
+          value={value}
+          onChange={setValue}
+          onCreate={(text) => ({ id: text.toLowerCase(), title: text })}
+          max={4}
+        />
+      )}
+    </FormField>
+  );
+}
+/**
+ * With `onCreate`, words that are not in the list can be added: with Enter, or with the last line of
+ * the list. `max` says how many can be chosen.
+ */
+export const NewOnes: StoryObj<ComboBoxProps> = {
+  render: () => <TagField />,
+  play: inEnglish(async ({ canvas, userEvent }) => {
+    const field = canvas.getByRole('combobox', { name: 'Tags' });
+    await userEvent.type(field, 'Travel');
+    await waitFor(() => expect(canvas.getByRole('option', { name: 'Add “Travel”' })).toBeVisible());
+    await userEvent.keyboard('{Enter}');
+    await expect(await canvas.findByRole('button', { name: 'Remove Travel' })).toBeVisible();
+    await userEvent.type(field, 'Res');
+    await userEvent.click(await canvas.findByRole('option', { name: 'Add “Res”' }));
+    await waitFor(() => expect(canvas.getByRole('button', { name: 'Remove Res' })).toBeVisible());
+    await expect(field).toHaveFocus();
+  }),
+};

@@ -51,6 +51,20 @@
 - `ChatMessages` 新增 `compact`，用于视频旁边消息很多的聊天
 - `MiniWindowHost` 的小窗口可以拖动边缘来改变宽度，其中的 `Video` 多了一个把它送到角落的按钮。`useMiniWindow().dock()` 的作用相同
 - `SearchField` 也会调用应用的 `onKeyDown`，以前不会
+- `MenuItem` 新增用于链接的 `href`、`tone="danger"` 和 `disabled`。参见[菜单](./components/overlays.md#a-list-of-actions)
+- `Popover` 的内容可以写成函数，从内部关闭它
+- `CommandPalette` 新增 `onSearch`，可以在服务器上查找
+- 提示可以带 `id`、`title` 和 `busy`：相同 `id` 的下一条会在原处替换它。`Notice` 也新增了 `busy`
+- `DataTable` 新增合计行（列的 `total`）、可展开的行（`details`）和可隐藏的列（`hideable`）。参见[数据](./components/data.md#totals-details-and-hidden-columns)
+- `FormField` 用 `limit` 统计字符数，`TextArea` 用 `grows` 随文字变高。参见[表单](./forms.md#how-long-a-text-may-be)
+- `ComboBox` 和 `MultiSelect` 可用 `onCreate` 添加列表中没有的内容，`MultiSelect` 还有 `max`。参见[选择](./components/choosing.md#words-that-are-not-in-the-list-yet)
+- `DropZone` 有 `maxFileSize` 和 `maxFiles`，`onRefuse` 会收到原因。参见[文件](./components/text-fields.md#files)
+- 新增可筛选任何列表的 `FilterBar`，以及给出建议的搜索框 `SearchBox`。参见[数据](./components/data.md#searching-and-filtering)
+- 新增同时选择日期和时间的 `DateTimePicker`。日历可用 `jumps` 跳到较远的月份，用 `onMonthChange` 得知显示的月份。参见[日期](./components/dates.md#a-day-with-a-time)
+- `Steps` 新增 `description`、`error` 和返回操作，`NavList` 和 `BottomNav` 的项目新增 `count`。参见[导航](./components/navigation.md#steps)
+- 应用清除值后，`MonthSelect` 会变为空
+- `@najimu/chat` 新增了视频通话的界面：`VideoCall`、`CallLobby`、`IncomingCall`，以及用于摄像头和麦克风的 `useCallMedia`。请参阅[视频通话](./components/calls.md)
+- 新增软件包 `@najimu/organization`，包含管理组织的组件：成员、邀请、权限和团队。请看[组织](./components/organizations.md)
 
 ## 0.1.4 {#new-in-014}
 
@@ -62,4 +76,4 @@
 - `BarChart` 可以用 `rowColor` 为单根柱子指定颜色，`BarList` 接受 `null` 和 `note`，`ScatterChart` 有了按下时调用的 `onOpen`。请看[图表](./charts.md)
 - `EventTimeline` 把不重叠的 `periods` 放在同一列
 
-<!-- translated from: ff74c2587124 -->
+<!-- translated from: 6118bfacf996 -->

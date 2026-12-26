@@ -65,6 +65,8 @@ export default function MainMenu() {
 場所が狭いときは、`compact` を付けるとアイコンだけになります。題はアイコンの名前とツールチップに残り、下の階層のページは出ません。
 ページを畳む [`AppLayout`](./layout.md#a-side-panel-at-the-end) の中では自動でこの形になります。
 
+`count` で、未読のメッセージなどの数をページの横に出せます。`countLabel` は、読み上げで使う言葉です: `3 unread messages`。`BottomNav` の項目にも、同じように渡せます。
+
 <!-- props: NavList NavItem SkipLink -->
 
 ## 今いる場所 {#where-the-page-is}
@@ -136,7 +138,11 @@ export default function Checkout() {
 }
 ```
 
-<!-- props: Steps -->
+- `description` は、入力した内容のような短い補足を題名の下に出します
+- `error` は、その手順で直すことを伝えます。番号の代わりに注意のアイコンが出ます
+- それぞれの `href` か、全体の `onSelect` で、済んだ手順やエラーのある手順に戻れます。まだ来ていない手順は押せません
+
+<!-- props: Steps Step -->
 
 ## 1 ページの中の切り替え {#views-of-one-page}
 
@@ -194,4 +200,4 @@ export default function Questions() {
 
 <!-- props: Disclosure -->
 
-<!-- translated from: d425fec0c6c5 -->
+<!-- translated from: cfca58789dde -->

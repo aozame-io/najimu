@@ -14,8 +14,7 @@
 }
 
 .crumbs,
-.nav,
-.steps {
+.nav {
   padding: 0;
   margin: 0;
   list-style: none;
@@ -75,6 +74,7 @@
 }
 
 .nav a {
+  position: relative;
   display: flex;
   gap: var(--najimu-space-m);
   align-items: center;
@@ -115,50 +115,6 @@
   clip-path: inset(50%);
 }
 
-.steps {
-  display: flex;
-  flex-wrap: wrap;
-  gap: var(--najimu-space-m) var(--najimu-space-2xl);
-}
-
-.steps li {
-  display: flex;
-  gap: var(--najimu-space-m);
-  align-items: center;
-  color: var(--najimu-text-muted);
-}
-
-.steps li[aria-current] {
-  font-weight: var(--najimu-weight-medium);
-  color: var(--najimu-text);
-}
-
-.step-number {
-  box-sizing: border-box;
-  display: grid;
-  flex: none;
-  place-items: center;
-  min-width: var(--najimu-control-s);
-  height: var(--najimu-control-s);
-  border: 1px solid var(--najimu-input-border);
-  border-radius: var(--najimu-radius-full);
-}
-
-.step-number.is-done {
-  color: var(--najimu-accent-text);
-  border-color: var(--najimu-accent-text);
-}
-
-.steps li[aria-current] .step-number {
-  color: var(--najimu-on-accent-mark);
-  background: var(--najimu-accent-mark);
-  border-color: transparent;
-}
-
-.step-done {
-  font-size: var(--najimu-text-s);
-}
-
 .skip:focus,
 .crumbs a:focus-visible,
 .nav a:focus-visible {
@@ -179,8 +135,7 @@
 }
 
 @media (forced-colors: active) {
-  .nav a[aria-current],
-  .steps li[aria-current] .step-number {
+  .nav a[aria-current] {
     color: HighlightText;
     forced-color-adjust: none;
     background: Highlight;

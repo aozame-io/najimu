@@ -21,6 +21,8 @@ export type DonutChartProps = StateProps & {
   total?: string;
   /** Small, under the number in the middle: what it counts, such as `Orders`. */
   totalLabel?: string;
+  /** A press on a part, or on its name beside the ring: show more of it. */
+  onOpen?: ((item: ChartItem) => void) | undefined;
   /** A locale for the numbers, such as `de-DE`. Left out, that of `UiProvider`, then of the page. */
   locale?: string;
   /** For its place on the page, such as the width. */
@@ -46,6 +48,7 @@ export function DonutChart({
   total,
   totalLabel,
   className,
+  onOpen,
   empty,
   ...own
 }: DonutChartProps) {
@@ -82,7 +85,11 @@ export function DonutChart({
               <circle
                 // oxlint-disable-next-line react/no-array-index-key -- two parts may have the same name
                 key={at}
-                className={s['part']}
+                className={cx(s['part'], onOpen !== undefined && s['is-open'])}
+                onClick={() => {
+                  const item = items[at];
+                  if (item !== undefined) onOpen?.(item);
+                }}
                 cx="50"
                 cy="50"
                 r="42"
@@ -102,15 +109,32 @@ export function DonutChart({
         </div>
       </div>
       <ul className={s['parts']}>
-        {items.map(({ label: name, value, color }, at) => (
-          // oxlint-disable-next-line react/no-array-index-key -- two parts may have the same name
-          <li key={at} className={s['entry']}>
-            <span className={s['key']} style={styleOf({ '--mark': colorOf(color, at) })} />
-            <span className={s['name']}>{name}</span>{' '}
-            <span className={s['value']}>{write(value)}</span>{' '}
-            <span className={s['share']}>{writeShare(shares[at] ?? 0)}</span>
-          </li>
-        ))}
+        {items.map((item, at) => {
+          const inside = (
+            <>
+              <span className={s['key']} style={styleOf({ '--mark': colorOf(item.color, at) })} />
+              <span className={s['name']}>{item.label}</span>{' '}
+              <span className={s['value']}>{write(item.value)}</span>{' '}
+              <span className={s['share']}>{writeShare(shares[at] ?? 0)}</span>
+            </>
+          );
+          return (
+            // oxlint-disable-next-line react/no-array-index-key -- two parts may have the same name
+            <li key={at} className={onOpen === undefined ? s['entry'] : undefined}>
+              {onOpen === undefined ? (
+                inside
+              ) : (
+                <button
+                  type="button"
+                  className={cx(s['entry'], s['press'])}
+                  onClick={() => onOpen(item)}
+                >
+                  {inside}
+                </button>
+              )}
+            </li>
+          );
+        })}
       </ul>
       {state === null ? null : <div className={s['state']}>{state}</div>}
     </figure>

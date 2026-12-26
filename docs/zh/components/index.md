@@ -12,9 +12,9 @@
 
 ## 输入 {#type-something}
 
-- `TextField`、`TextArea`、`NumberField`、`SearchField`、`PasswordField`、`CodeField`、`InlineEdit`：[文本和数字](./text-fields.md)
+- `TextField`、`TextArea`、`NumberField`、`SearchField`、`SearchBox`、`PasswordField`、`CodeField`、`InlineEdit`：[文本和数字](./text-fields.md)
 - `FileField`、`DropZone`、`UploadList`：[文本和数字](./text-fields.md#files)
-- `DateField`、`TimeField`、`TimeSelect`、`MonthSelect`、`DatePicker`、`DateRangePicker`、`Calendar`、`RangeCalendar`：[日期和时间](./dates.md)
+- `DateField`、`TimeField`、`TimeSelect`、`MonthSelect`、`DatePicker`、`DateRangePicker`、`DateTimePicker`、`Calendar`、`RangeCalendar`：[日期和时间](./dates.md)
 - `FormField`、`Fieldset`、标签、提示和错误：[表单](../forms.md)
 - `Chat`、`ChatMessages`、`ChatMessage`、`ChatInput`、`ChatAttachment`、`ChatSuggestions`：[聊天](./chat.md)
 - `ChatReasoning`、`ChatTool`、`ChatSources`、`ChatBranch`、`ChatFeedback`、`ChatEdit`：[与助手对话](./assistant.md)
@@ -23,6 +23,7 @@
 - `IconPicker`、`IconPickerButton`、`PickedIcon`：[图标选择器](./icon-picker.md)
 - `Recorder`、`Waveform`、`useRecorder`：[录音](./recorder.md)
 - `VoiceCall`、`VoiceOrb`、`useMicrophone`、`useVoiceLevel`：[语音对话](./voice.md)
+- `VideoCall`、`CallGrid`、`CallTile`、`CallControls`、`CallSound`、`CallLobby`、`CallDevices`、`IncomingCall`、`useCallMedia`、`useScreenShare`、`useCallDevices`：[视频通话](./calls.md)
 - `LocationButton`、`useCurrentLocation`：[当前位置](./location.md)
 - `PhotoCamera`、`CodeScanner`、`useCamera`、`readCodes`：[相机](./camera.md)
 
@@ -59,7 +60,7 @@
 
 ## 显示数据 {#show-data}
 
-- `Table`、`DataTable`、`DataGrid`、`DataList`、`Tree`、`VirtualList`、`SortableList`、`Board`、`Tags`、`Stat`、`Timeline`、`EventTimeline`：[数据](./data.md)
+- `Table`、`DataTable`、`FilterBar`、`DataGrid`、`DataList`、`Tree`、`VirtualList`、`SortableList`、`Board`、`Tags`、`Stat`、`Timeline`、`EventTimeline`：[数据](./data.md)
 - `FileBrowser`、`FilePreview`、`FileContent`、`FileThumbnail`、`SelectionBar`：[文件](./files.md)
 - `FontViewer`：[字体](./fonts.md)
 - `CsvViewer`、`JsonViewer`、`SheetView`：[CSV 和 JSON 查看器](./viewers.md)
@@ -69,7 +70,8 @@
 - `DrawArea`、`drawingSvg`：[在照片和页面上绘制](./drawing.md)
 - `PageTools`：[检查页面的工具](./page-tools.md)
 - `PictureButton`：[将页面的一部分保存为图片](./picture-button.md)
-- `Dashboard`：[仪表盘](./dashboards.md)
+- `Dashboard`、`TimeRangePicker`、`RefreshButton`、`QueryField`、`LogView`、`TraceView`、`AlertList`、`ServiceGoal`：[仪表盘](./dashboards.md)
+- `MemberList`、`InviteForm`、`EmailsField`、`InvitationList`、`PermissionTable`、`OrgChart`、`OrgSwitcher`：[组织](./organizations.md)
 - `TiltCard`、`PaymentCard`、`MemberCard`、`Ticket`：[卡片和票券](./cards.md)
 - `Avatar`、`AvatarGroup`、`Code`、`CodeBlock`、`Kbd`、`Highlight`、`RelativeTime`：[数据](./data.md#people-code-and-keys)
 - `AvatarUpload`、`ImageCrop`、`useImageCrop`：[裁剪和头像](./cropping.md)
@@ -104,4 +106,4 @@
 
 - `Dice`、`rollDice`、`parseDice`：[骰子](./dice.md)
 
-<!-- translated from: 4b68493f1d81 -->
+<!-- translated from: 21add8781160 -->

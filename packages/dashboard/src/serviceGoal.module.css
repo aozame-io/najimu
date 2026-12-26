@@ -1,0 +1,32 @@
+.goal {
+  display: grid;
+  gap: var(--najimu-space-s);
+  min-width: 0;
+  color: var(--najimu-text);
+}
+
+.label {
+  font-weight: var(--najimu-weight-medium);
+}
+
+.numbers {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 var(--najimu-space-m);
+  align-items: baseline;
+}
+
+.actual {
+  font-size: var(--najimu-text-2xl);
+  font-weight: var(--najimu-weight-bold);
+  font-variant-numeric: tabular-nums;
+}
+
+.actual.is-missed {
+  color: var(--najimu-danger);
+}
+
+.target {
+  font-size: var(--najimu-text-s);
+  color: var(--najimu-text-muted);
+}

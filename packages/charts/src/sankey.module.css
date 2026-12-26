@@ -1,0 +1,124 @@
+/* From left to right in every language, as a line of time */
+.plot {
+  position: relative;
+  height: var(--plot-height);
+  direction: ltr;
+}
+
+.flows {
+  padding: 0;
+  margin: 0;
+  list-style: none;
+}
+
+/* As wide as from the left edge of the first nodes to that of the last */
+.shape,
+.nodes {
+  position: absolute;
+  inset-block: 0;
+  inset-inline: 0 10px;
+  width: calc(100% - 10px);
+  height: 100%;
+  pointer-events: none;
+}
+
+.band {
+  pointer-events: fill;
+  opacity: 0.25;
+  fill: var(--mark);
+}
+
+.flow:hover .band {
+  opacity: 0.55;
+}
+
+.node {
+  position: absolute;
+  width: 10px;
+  min-height: 2px;
+  background: var(--mark);
+  border-radius: calc(var(--najimu-radius-s) / 4);
+}
+
+/* Beside its node, up to the next one */
+.name {
+  position: absolute;
+  inset-block-start: 50%;
+  inset-inline-start: calc(100% + var(--najimu-space-xs));
+  max-width: calc((100cqi - 10px) / var(--layers) - 24px);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  color: var(--najimu-text);
+  white-space: nowrap;
+  translate: 0 -50%;
+}
+
+.node.is-last .name {
+  inset-inline: auto calc(100% + var(--najimu-space-xs));
+}
+
+.name b {
+  font-weight: var(--najimu-weight-bold);
+  font-variant-numeric: tabular-nums;
+}
+
+/* The number below its name, where there is little room */
+@container (max-width: 40em) {
+  .name {
+    white-space: normal;
+  }
+
+  .name b {
+    display: block;
+  }
+
+  /* These two share the space between them */
+  .node:is(.is-last, .is-before) .name {
+    max-width: calc((100cqi - 10px) / var(--layers) / 2);
+  }
+}
+
+/* There for screen readers all the time, and as small as nothing until the pointer is here */
+.flow .tip {
+  inset-block: 0 auto;
+  inset-inline: 0 auto;
+  display: block;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  overflow: hidden;
+  white-space: nowrap;
+  border: 0;
+  clip-path: inset(50%);
+}
+
+.flow:hover .tip {
+  inset-block: var(--y) auto;
+  inset-inline: var(--x) auto;
+  display: grid;
+  width: max-content;
+  height: auto;
+  padding: var(--najimu-space-s) var(--najimu-space-m);
+  white-space: normal;
+  border: 1px solid var(--najimu-border);
+  clip-path: none;
+  translate: -50% calc(-100% - var(--najimu-space-s));
+}
+
+.flow:hover .tip.is-start {
+  inset-inline-start: 10px;
+  translate: 0 calc(-100% - var(--najimu-space-s));
+}
+
+.flow:hover .tip.is-end {
+  inset-inline: auto 10px;
+  translate: 0 calc(-100% - var(--najimu-space-s));
+}
+
+.flow:hover .tip.is-high {
+  translate: -50% var(--najimu-space-s);
+}
+
+.flow:hover .tip.is-high:is(.is-start, .is-end) {
+  translate: 0 var(--najimu-space-s);
+}

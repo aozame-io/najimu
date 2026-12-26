@@ -63,6 +63,8 @@ export default function MainMenu() {
 位置较窄时，加上 `compact` 就只显示图标。标题仍是图标的名称和提示，下一级的页面不显示。在会收起页面列表的
 [`AppLayout`](./layout.md#a-side-panel-at-the-end) 中，它会自动变成这种形式。
 
+`count` 在页面旁显示数量，例如未读消息；`countLabel` 是供屏幕阅读器读出的文字：`3 unread messages`。`BottomNav` 的项目也可以这样使用。
+
 <!-- props: NavList NavItem SkipLink -->
 
 ## 当前位置 {#where-the-page-is}
@@ -134,7 +136,11 @@ export default function Checkout() {
 }
 ```
 
-<!-- props: Steps -->
+- `description` 在标题下方显示简短说明，例如已填写的内容
+- `error` 说明该步骤需要改正什么，此时编号会换成警告图标
+- 通过每个步骤的 `href` 或整体的 `onSelect`，可以返回已完成或有错误的步骤。尚未到达的步骤不能按
+
+<!-- props: Steps Step -->
 
 ## 同一页面的不同视图 {#views-of-one-page}
 
@@ -191,4 +197,4 @@ export default function Questions() {
 
 <!-- props: Disclosure -->
 
-<!-- translated from: d425fec0c6c5 -->
+<!-- translated from: cfca58789dde -->

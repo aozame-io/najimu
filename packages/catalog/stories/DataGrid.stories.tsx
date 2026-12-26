@@ -1,6 +1,6 @@
 /** @jsxImportSource #jsx */
 import { DataGrid, type DataGridProps, type GridColumn } from '@najimu/dashboard/preact';
-import { Badge } from '@najimu/ui/preact';
+import { Badge, type Sort } from '@najimu/ui/preact';
 import type { Meta, StoryObj } from '@soroe/soroe';
 import { expect, waitFor } from '@soroe/soroe/test';
 
@@ -24,19 +24,35 @@ const TONES: Partial<Record<string, 'success' | 'accent' | 'danger'>> = {
 const stateOf = (id: string) => STATES.find((state) => state.id === id)?.title ?? id;
 
 const COLUMNS: GridColumn<Item>[] = [
-  { id: 'name', title: 'Name', value: ({ name }) => name, edit: 'text' },
+  { id: 'name', title: 'Name', sortable: true, value: ({ name }) => name, edit: 'text' },
   {
     id: 'state',
     title: 'State',
+    sortable: true,
     value: ({ state }) => state,
     cell: ({ state }) => <Badge tone={TONES[state] ?? 'neutral'}>{stateOf(state)}</Badge>,
     edit: STATES,
   },
-  { id: 'count', title: 'Count', value: ({ count }) => count, edit: 'number', end: true },
-  { id: 'price', title: 'Price', value: ({ price }) => price, edit: 'number', end: true },
+  {
+    id: 'count',
+    title: 'Count',
+    sortable: true,
+    value: ({ count }) => count,
+    edit: 'number',
+    end: true,
+  },
+  {
+    id: 'price',
+    title: 'Price',
+    sortable: true,
+    value: ({ price }) => price,
+    edit: 'number',
+    end: true,
+  },
   {
     id: 'total',
     title: 'Total',
+    sortable: true,
     value: ({ count, price }) => String(Number(count) * Number(price)),
     end: true,
   },
@@ -99,5 +115,58 @@ export const Default: StoryObj<Args> = {
     await userEvent.keyboard('{Escape}{ArrowLeft}{ArrowLeft}{Enter}');
     await userEvent.selectOptions(await canvas.findByRole('combobox', { name: 'State' }), 'stock');
     await waitFor(() => expect(canvas.getAllByText('In stock')).toHaveLength(3));
+  }),
+};
+
+/**
+ * The title of a `sortable` column calls `onSort`, and the button below calls `onAdd`. The app sorts and
+ * adds; the new row gets the focus, wherever it is.
+ */
+export const SortingAndAdding: StoryObj<Args> = {
+  render: function Sorting({ rows: first, columns, ...props }) {
+    const [rows, setRows] = useState([...first]);
+    const [sort, setSort] = useState<Sort | null>(null);
+    return (
+      <DataGrid
+        {...props}
+        rows={rows}
+        columns={columns}
+        sort={sort}
+        onSort={(next) => {
+          const valueOf = columns.find(({ id }) => id === next.column)?.value ?? String;
+          const turn = next.direction === 'ascending' ? 1 : -1;
+          setSort(next);
+          setRows(
+            rows.toSorted(
+              (a, b) => turn * valueOf(a).localeCompare(valueOf(b), 'en', { numeric: true }),
+            ),
+          );
+        }}
+        onAdd={() => {
+          const id = String(rows.length);
+          setSort(null);
+          setRows((now) => [...now, { id, name: '', state: 'ordered', count: '0', price: '0' }]);
+        }}
+        onEdit={(row, column, value) => {
+          const at = rows.findIndex(({ id }) => id === row.id);
+          setRows(rows.with(at, { ...row, [column]: value }));
+        }}
+      />
+    );
+  },
+  play: inEnglish(async ({ canvas, userEvent }) => {
+    await userEvent.click(canvas.getByRole('button', { name: 'Name' }));
+    await waitFor(() =>
+      expect(canvas.getAllByRole('rowheader').map((el) => el.textContent)).toEqual([
+        'Coffee beans',
+        'Milk',
+        'Paper filters',
+        'Sugar',
+      ]),
+    );
+    await userEvent.click(canvas.getByRole('button', { name: 'Add a row' }));
+    await waitFor(() => expect(canvas.getAllByRole('rowheader')[4]).toHaveFocus());
+    await userEvent.keyboard('Tea{Enter}');
+    await expect(canvas.getByRole('rowheader', { name: 'Tea' })).toBeVisible();
   }),
 };

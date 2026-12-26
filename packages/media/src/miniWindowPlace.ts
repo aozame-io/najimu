@@ -1,4 +1,4 @@
-import { useEffect, useState } from '#jsx';
+import { useEffect, useLayoutEffect, useState } from '#jsx';
 
 /** Whether at least half of the slot is on the screen. Without a slot it is not. */
 export function useOnScreen(slot: HTMLElement | undefined): boolean {
@@ -25,6 +25,25 @@ export function useOnScreen(slot: HTMLElement | undefined): boolean {
     return () => watch.disconnect();
   }, [slot]);
   return slot !== undefined && (seen.slot === slot ? seen.is : true);
+}
+
+const isShown = (el: Element): boolean =>
+  // Not in every DOM, whatever the types say
+  !('checkVisibility' in el) || el.checkVisibility();
+
+/**
+ * Gives the window the focus when going to the corner or back takes away what had it, such as the volume in
+ * the small window. The page can scroll by itself, so it is not only on a press.
+ */
+export function useFocusInside(box: HTMLElement | null, docked: boolean): void {
+  // Read before the change: afterwards nothing says where the focus was
+  const wasInside = box?.contains(document.activeElement) === true;
+  useLayoutEffect(() => {
+    if (!wasInside) return;
+    const now = document.activeElement;
+    if (now === null || now === document.body || !isShown(now)) box.focus({ preventScroll: true });
+    // oxlint-disable-next-line react/exhaustive-deps -- only when it moves
+  }, [docked]);
 }
 
 export type Drag = { x: number; y: number };

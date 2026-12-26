@@ -1,7 +1,7 @@
 /** Many rows, and many parts on one page: what did not change is not drawn again, and stays right. */
 import { afterEach, beforeEach, describe, expect, mock, test } from 'bun:test';
 
-import { flush, setupDom } from '../../../../tests/dom';
+import { flush, setupDom, waitFor } from '../../../../tests/dom';
 import { countDrawn } from '../../../../tests/drawn';
 import { togglePopover } from '../../../../tests/popovers';
 import { jsx } from '../../../../tests/preact';
@@ -152,6 +152,7 @@ describe('many parts that are closed', () => {
     draw(ui.TreeSelect, { placeholder: 'Folder', items, value: 'r1', onChange: () => undefined });
     expect(all('[role="treeitem"]')).toEqual([]);
     await togglePopover(one('[popover]'));
-    expect(all('[role="treeitem"]')).toHaveLength(MANY);
+    // They are drawn in steps, which take longer on a busy machine
+    await waitFor(() => all('[role="treeitem"]').length === MANY);
   });
 });

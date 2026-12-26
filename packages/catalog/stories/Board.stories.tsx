@@ -1,6 +1,6 @@
 /** @jsxImportSource #jsx */
 import { Board, type BoardProps } from '@najimu/dashboard/preact';
-import { Avatar, Badge } from '@najimu/ui/preact';
+import { Avatar, Badge, Button } from '@najimu/ui/preact';
 import type { Meta, StoryObj } from '@soroe/soroe';
 import { expect, waitFor } from '@soroe/soroe/test';
 
@@ -92,6 +92,29 @@ export const Cards: StoryObj<Args> = {
       )}
     </Tasks>
   ),
+};
+
+/** `footer` puts something below the cards of each column: here a button that adds one. `actions` is beside its title. */
+export const Adding: StoryObj<Args> = {
+  render: function Adding({ items: first, ...props }) {
+    const [items, setItems] = useState([...first]);
+    const add = (column: string): void =>
+      setItems((now) => [...now, { id: String(now.length), title: 'New task', column }]);
+    const footer = ({ id }: { id: string }) => (
+      <Button quiet onClick={() => add(id)}>
+        Add a task
+      </Button>
+    );
+    return <Board {...props} items={items} onMove={setItems} footer={footer} />;
+  },
+  play: inEnglish(async ({ canvas, canvasElement, userEvent }) => {
+    await userEvent.click(
+      canvas.getAllByRole('button', { name: 'Add a task' })[1] ?? canvasElement,
+    );
+    await waitFor(() =>
+      expect(titlesIn(canvasElement, 'Doing')).toEqual(['Send the invoice', 'New task']),
+    );
+  }),
 };
 
 /** A column may be empty: a card goes into it as into any other. */

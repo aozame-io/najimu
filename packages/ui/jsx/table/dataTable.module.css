@@ -108,3 +108,35 @@ table td.box {
   color: var(--najimu-text-muted);
   text-align: center;
 }
+
+/* The button that chooses the columns, over the end of the table */
+.tools {
+  display: flex;
+  justify-content: end;
+  padding: var(--najimu-space-xs) var(--najimu-space-s);
+}
+
+.opener > * {
+  transition: rotate var(--najimu-motion-fast) ease-out;
+}
+
+/* What opened belongs to the row over it */
+tr.is-open > * {
+  border-bottom-color: transparent;
+}
+
+.details > td {
+  padding-block-start: 0;
+}
+
+.data tfoot > tr > * {
+  font-weight: var(--najimu-weight-bold);
+}
+
+.opener:dir(rtl) > * {
+  rotate: 180deg;
+}
+
+.opener.is-open > * {
+  rotate: 90deg;
+}

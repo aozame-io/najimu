@@ -17,25 +17,26 @@ npm、pnpm、Yarn でも入ります（例: `npm install @najimu/ui`）。
 `@najimu/ui` に入っているのは、どのアプリでも使う部品です。ほかは用途ごとのパッケージに分かれているので、使うものだけを `@najimu/ui` と
 一緒にインストールしてください。バージョンは全部同じなので、更新するときはそろえます。
 
-| パッケージ           | 入っているもの                                                            |
-| -------------------- | ------------------------------------------------------------------------- |
-| `@najimu/ui`         | ボタン、入力欄、ダイアログ、メニュー、表、日付、色、レイアウト            |
-| `@najimu/icons`      | アイコン                                                                  |
-| `@najimu/chat`       | メッセージ、アシスタントの返事、リアクション、絵文字、音声                |
-| `@najimu/media`      | 画像、動画、音楽、録音、カメラ、切り抜き                                  |
-| `@najimu/files`      | ファイルの一覧、アップロード、プレビュー、CSV と JSON、フォント、コメント |
-| `@najimu/dashboard`  | ダッシュボード、ボード、予定表、編集できる表                              |
-| `@najimu/cards`      | 会員証、支払いカード、チケット                                            |
-| `@najimu/barcode`    | QR コードとバーコードの表示と読み取り                                     |
-| `@najimu/devtools`   | コードの実行、フレーム、端末の枠、ページを調べるツール                    |
-| `@najimu/charts`     | グラフ                                                                    |
-| `@najimu/maps`       | 世界と国の地図                                                            |
-| `@najimu/street-map` | 道まで見られる地図                                                        |
-| `@najimu/markdown`   | Markdown の表示とエディター                                               |
-| `@najimu/code`       | コードと変更点                                                            |
-| `@najimu/pdf`        | PDF ファイル                                                              |
-| `@najimu/office`     | Excel と Word のファイル                                                  |
-| `@najimu/model`      | 3D モデル                                                                 |
+| パッケージ             | 入っているもの                                                            |
+| ---------------------- | ------------------------------------------------------------------------- |
+| `@najimu/ui`           | ボタン、入力欄、ダイアログ、メニュー、表、日付、色、レイアウト            |
+| `@najimu/icons`        | アイコン                                                                  |
+| `@najimu/chat`         | メッセージ、アシスタントの返事、リアクション、絵文字、音声、ビデオ通話    |
+| `@najimu/media`        | 画像、動画、音楽、録音、カメラ、切り抜き                                  |
+| `@najimu/files`        | ファイルの一覧、アップロード、プレビュー、CSV と JSON、フォント、コメント |
+| `@najimu/dashboard`    | ダッシュボード、ボード、予定表、編集できる表                              |
+| `@najimu/organization` | メンバー、招待、役割と権限、チーム、組織の切り替え                        |
+| `@najimu/cards`        | 会員証、支払いカード、チケット                                            |
+| `@najimu/barcode`      | QR コードとバーコードの表示と読み取り                                     |
+| `@najimu/devtools`     | コードの実行、フレーム、端末の枠、ページを調べるツール                    |
+| `@najimu/charts`       | グラフ                                                                    |
+| `@najimu/maps`         | 世界と国の地図                                                            |
+| `@najimu/street-map`   | 道まで見られる地図                                                        |
+| `@najimu/markdown`     | Markdown の表示とエディター                                               |
+| `@najimu/code`         | コードと変更点                                                            |
+| `@najimu/pdf`          | PDF ファイル                                                              |
+| `@najimu/office`       | Excel と Word のファイル                                                  |
+| `@najimu/model`        | 3D モデル                                                                 |
 
 `@najimu/theme`（色、大きさ、書体の CSS）と `@najimu/core`（`UiProvider`）は、自動で一緒に入ります。
 
@@ -260,4 +261,4 @@ Najimu は最新の Chrome、Edge、Firefox、Safari に向けて作っていま
 `Button` を 1 つ描いてみてください。ブラウザーの素のボタンに見えるなら、スタイルが入っていません。Hono なら `UiProvider` があるか、
 ほかのフレームワークなら、パッケージが読み込む CSS をバンドラーが扱えるかを見てください。ダークテーマでページが白いままなら、`body` の指定がありません。
 
-<!-- translated from: a2842f66fcee -->
+<!-- translated from: e31f52db9cf5 -->

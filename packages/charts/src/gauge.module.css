@@ -1,0 +1,68 @@
+.gauge {
+  display: grid;
+  gap: var(--najimu-space-xs);
+  justify-items: center;
+  min-width: 0;
+  font-size: var(--najimu-text-s);
+  color: var(--najimu-text-muted);
+}
+
+.dial {
+  position: relative;
+  width: 160px;
+  max-width: 100%;
+}
+
+.drawing {
+  display: block;
+  width: 100%;
+}
+
+.track,
+.arc,
+.level {
+  fill: none;
+  stroke: var(--mark);
+  stroke-width: 9;
+}
+
+.track {
+  stroke: var(--najimu-track);
+}
+
+.level {
+  stroke-width: 2.5;
+}
+
+.middle {
+  position: absolute;
+  inset: 20% 18% 16%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+}
+
+.value {
+  font-size: var(--najimu-text-xl);
+  font-weight: var(--najimu-weight-bold);
+  font-variant-numeric: tabular-nums;
+  line-height: 1.2;
+  color: var(--najimu-text);
+}
+
+/* Below the two ends of the arc */
+.ends {
+  display: flex;
+  justify-content: space-between;
+  padding-inline: 8%;
+  font-variant-numeric: tabular-nums;
+  direction: ltr;
+}
+
+.label {
+  color: var(--najimu-text);
+  text-align: center;
+  overflow-wrap: anywhere;
+}
