@@ -206,7 +206,8 @@ export default function Lesson() {
 - With `tracks` there is a captions menu. The files are WebVTT
 - The button for the browser's own small window (Picture in Picture) is there only where the browser has one. That window stays
   over other tabs and apps. To keep a video in a corner of your own pages, use the small window below
-- `onTheaterChange` adds a theater button. The player has only the button: the page makes it wide, and passes `theater` back
+- `onTheaterChange` adds a theater button. The player has only the button: the page makes it wide, and passes `theater` back. `StageLayout`, below,
+  does that
 - A double click, or a double tap, on the left or the right third goes back or forward. In the middle it opens full screen. The same
   is on buttons and keys, so nothing needs the double tap
 - `autoPlay` works only with `muted`: browsers do not start a video with sound by themselves
@@ -332,6 +333,60 @@ The same holds for pictures. As of December 2026:
 | HEIC                          | Safari 17 only. Elsewhere with a decoder, through `decode` |
 | TIFF                          | Safari only. Elsewhere with a decoder, through `decode`    |
 
+## A video with a chat beside it
+
+`StageLayout` puts something large beside something narrow, as on the page of a live video. `stage` is the large part, `aside` the one
+beside it, and the children go below. This one uses `@najimu/chat` too.
+
+```tsx file=src/LiveVideo.tsx
+import { Chat, ChatInput, ChatMessage, ChatMessages } from '@najimu/chat/react';
+import { StageLayout, Video } from '@najimu/media/react';
+import { Heading } from '@najimu/ui/react';
+import { useState } from 'react';
+
+type Message = { id: string; name: string; text: string };
+type Props = { messages: Message[]; onSend: (text: string) => void };
+
+export default function LiveVideo({ messages, onSend }: Props) {
+  const [wide, setWide] = useState(false);
+  return (
+    <StageLayout
+      wide={wide}
+      stage={
+        <Video title="Harbor, live" src="/harbor.mp4" theater={wide} onTheaterChange={setWide} />
+      }
+      asideLabel="Chat"
+      aside={
+        <Chat>
+          <ChatMessages label="Messages" compact>
+            {messages.map(({ id, name, text }) => (
+              <ChatMessage key={id} name={name}>
+                {text}
+              </ChatMessage>
+            ))}
+          </ChatMessages>
+          <ChatInput label="Message" onSend={onSend} />
+        </Chat>
+      }
+    >
+      <Heading level={2}>Harbor, live</Heading>
+    </StageLayout>
+  );
+}
+```
+
+- `stage` can be anything: a `Video`, a call, slides, or the slot of the small window below. What has no height of its own needs one
+- `aside` has a heading with `asideLabel` and a button that closes it. Closed, a button below the stage opens it again, and what was
+  typed in it is still there. `asideOpen` with `onAsideOpenChange` leaves that to the app
+- `wide` is the theater view: the stage takes the whole width, up to the height of the window. In a very wide place (90rem) the
+  aside stays beside it, else it goes below, beside the children. Give the `StageLayout` the whole width of the page, or there is
+  nothing to grow into
+- In a narrow place (under 52rem) all is one below the other
+- It sends and gets nothing. The messages come from your server, and `onSend` gives you what was written. For a busy chat, keep only
+  the last few hundred messages
+
+<!-- props: StageLayout -->
+
 ## A small window that keeps playing
 
 `MiniWindowHost` keeps a video, a player or a call going in a corner while the person scrolls on or opens another page. It goes once
@@ -370,7 +425,12 @@ export default function App() {
 
 - While half of the slot is on the screen the content sits there. Scrolled away, or on a page without the slot, it is in the corner
 - In the corner it has a bar with its `title` and buttons: back to its place, to another corner, larger or smaller, close. The bar
-  can be dragged too; nothing needs dragging
+  can be dragged too, and so can the inner edge, which makes the window wider. The arrow keys move that edge as well: nothing needs
+  dragging
+- A `Video` in it has one more button, which sends it to the corner while its place is still on the screen. For anything else, call
+  `useMiniWindow().dock()`
+- `corner` is where it starts. With a chat at the end of the page, `bottom-start` does not cover the field
+- Give it a `title` other than that of the `Video` in it: screen readers list both
 - The content is drawn once, by the host, and is never moved in the document. So a video does not start again, and what was typed
   into it stays
 - `show()` with another `name` puts that content in its place. With the same `name` it only brings the content up to date

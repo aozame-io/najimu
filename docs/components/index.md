@@ -76,7 +76,7 @@ also has a table of the props, made from the source.
 - `TiltCard`, `PaymentCard`, `MemberCard`, `Ticket`: [Cards and tickets](./cards.md)
 - `Avatar`, `AvatarGroup`, `Code`, `CodeBlock`, `Kbd`, `Highlight`, `RelativeTime`: [Data](./data.md#people-code-and-keys)
 - `AvatarUpload`, `ImageCrop`, `useImageCrop`: [Cropping and profile pictures](./cropping.md)
-- `Image`, `Gallery`, `Carousel`, `Video`, `MiniWindowHost`: [Pictures and video](./media.md)
+- `Image`, `Gallery`, `Carousel`, `Video`, `StageLayout`, `MiniWindowHost`: [Pictures and video](./media.md)
 - `QrCode`, `Barcode`, `qrCodeSvg`, `barcodeSvg`, `codeImage`, `qrCodeError`, `barcodeError`: [QR codes and barcodes](./codes.md)
 - `Keyboard`: [On-screen keyboard](./keyboard.md)
 

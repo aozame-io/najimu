@@ -22,6 +22,8 @@ export type MiniWindowState = {
   shown: MiniWindowContent | undefined;
   /** True while it is in the corner, false while it is at its place on the page. */
   docked: boolean;
+  /** Puts it in the corner although its place is on the screen, until the person brings it back. */
+  dock: () => void;
   /** Shows the content. With the name of what is shown, it only brings the content up to date. */
   show: (content: MiniWindowContent) => void;
   /** Takes it away. */
@@ -33,6 +35,8 @@ type Snapshot = {
   /** The slot on the page now, and whose place it is. */
   placed: { name: string; slot: HTMLElement } | undefined;
   docked: boolean;
+  /** It was sent to the corner, so it stays there although its place is on the screen. */
+  isAway: boolean;
 };
 
 export type MiniWindowStore = {
@@ -43,6 +47,9 @@ export type MiniWindowStore = {
   close: () => void;
   place: (name: string, slot: HTMLElement | undefined) => void;
   setDocked: (docked: boolean) => void;
+  dock: () => void;
+  /** Lets it sit at its place again. */
+  undock: () => void;
   /** The window itself, for moving the focus to it. */
   box: HTMLElement | null;
   /** It was closed with its button: the place of its content takes the focus. */
@@ -54,7 +61,7 @@ export type MiniWindowStore = {
  * are not drawn again when the window changes: only the window, the slots and what calls `useMiniWindow`.
  */
 export function createMiniWindowStore(): MiniWindowStore {
-  let now: Snapshot = { shown: undefined, placed: undefined, docked: false };
+  let now: Snapshot = { shown: undefined, placed: undefined, docked: false, isAway: false };
   const listeners = new Set<() => void>();
   const set = (next: Partial<Snapshot>): void => {
     now = { ...now, ...next };
@@ -70,21 +77,29 @@ export function createMiniWindowStore(): MiniWindowStore {
       listeners.add(changed);
       return () => void listeners.delete(changed);
     },
-    show: (content) => set({ shown: content }),
-    close: () => set({ shown: undefined, docked: false }),
+    show: (content) =>
+      set({ shown: content, isAway: now.isAway && now.shown?.name === content.name }),
+    close: () => set({ shown: undefined, docked: false, isAway: false }),
     place: (name, slot) => {
       if (slot !== undefined) set({ placed: { name, slot } });
-      else if (now.placed?.name === name) set({ placed: undefined });
+      else if (now.placed?.name === name) set({ placed: undefined, isAway: false });
     },
     setDocked: (docked) => {
       if (docked !== now.docked) set({ docked });
     },
+    dock: () => {
+      if (now.shown !== undefined) set({ isAway: true });
+    },
+    undock: () => set({ isAway: false }),
   };
 }
 
 export const MiniWindowContext = /* @__PURE__ */ createContext<MiniWindowStore | undefined>(
   undefined,
 );
+
+/** For what is shown in the window: how to go to the corner, while it is at its place on the page. */
+export const DockContext = /* @__PURE__ */ createContext<(() => void) | undefined>(undefined);
 
 export function useMiniWindowStore(): MiniWindowStore {
   const store = useContext(MiniWindowContext);
@@ -107,7 +122,7 @@ export function useSnapshot(store: MiniWindowStore): Snapshot {
 export function useMiniWindow(): MiniWindowState {
   const store = useMiniWindowStore();
   const { shown, docked } = useSnapshot(store);
-  return { shown, docked, show: store.show, close: store.close };
+  return { shown, docked, dock: store.dock, show: store.show, close: store.close };
 }
 
 const CORNERS: readonly MiniWindowCorner[] = ['bottom-end', 'bottom-start', 'top-start', 'top-end'];
