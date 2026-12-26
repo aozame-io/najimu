@@ -868,7 +868,7 @@ export default function Jobs() {
 `FilterBar` narrows what is not a table too: a list, a page of cards, a map. Each of its `fields` gets a button, what is on stands
 below with a button to take it away, and `count` says what is left. A `SearchField` goes in it as its content.
 
-```tsx file=src/Orders.tsx live=360
+```tsx file=src/FindOrders.tsx live=360
 import {
   FilterBar,
   filterRows,

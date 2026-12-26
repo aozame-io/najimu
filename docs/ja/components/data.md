@@ -864,7 +864,7 @@ export default function Jobs() {
 `FilterBar` は、一覧、カードのページ、地図など、表でないものも絞り込めます。`fields` の 1 つずつにボタンが付き、効いている条件は下に並んで、
 1 つずつ外せます。残った数は `count` で伝えます。`SearchField` は中に入れてください。
 
-```tsx file=src/Orders.tsx live=360
+```tsx file=src/FindOrders.tsx live=360
 import {
   FilterBar,
   filterRows,
@@ -992,4 +992,4 @@ export default function Results() {
 
 <!-- props: Highlight -->
 
-<!-- translated from: b099d171fa44 -->
+<!-- translated from: bfb4aaff871b -->
