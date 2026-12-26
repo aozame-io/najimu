@@ -1,6 +1,6 @@
 {
   "name": "@najimu/catalog",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "private": true,
   "description": "The catalog of Najimu: its stories and docs",
   "//": "npm には出さない（pack.ts を置かない）。サイトの catalog/ に出るカタログで、Preact で描く。カタログを動かす Soroe は npm のもの",
