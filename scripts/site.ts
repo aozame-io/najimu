@@ -3,10 +3,12 @@
  * main に入ると .github/workflows/site.yml がこれを GitHub Pages に出す。
  *
  * 切れたリンクは VitePress が、見出しの無い `#…` のリンク、目次（docs/README.md）に無いページ、
- * 訳（docs/ja・docs/zh）と原文の食い違いはこのスクリプトが落とす。
+ * 訳（docs/ja・docs/zh）と原文の食い違い、カタログに無い見本へのリンクはこのスクリプトが落とす。
+ * よそのサイトへのリンクは見ない。向こうの都合で落ちると、直す所の無い PR まで止まる。
  */
 import { join, resolve } from 'node:path';
 
+import { deadCatalogLinks } from '../site/catalogLinks';
 import { currentChannel } from '../site/channels';
 import { deadAnchors, englishPages, readSidebar } from '../site/docs';
 import { linkJapaneseFont, writeJapaneseFont } from '../site/japaneseFont';
@@ -76,3 +78,13 @@ await writeLlms(SITE + channel.path);
 const catalog = join(dist, CATALOG_DIR);
 await Bun.$`bunx --bun soroe build -o ${catalog}`.cwd(join(root, 'packages/catalog'));
 await linkJapaneseFont(catalog, base);
+
+// oxlint-disable-next-line typescript/no-unsafe-type-assertion -- 上の soroe build が書いた目次
+const { entries } = (await Bun.file(join(catalog, 'index.json')).json()) as { entries: object };
+const written = await Array.fromAsync(
+  new Bun.Glob('{README.md,packages/*/README.md,docs/**/*.md}').scan({ cwd: root }),
+);
+const texts = await Promise.all(
+  written.map(async (file) => [file, await Bun.file(join(root, file)).text()] as const),
+);
+stopOn(deadCatalogLinks(new Map(texts), new Set(Object.keys(entries))));

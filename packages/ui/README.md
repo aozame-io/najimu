@@ -33,6 +33,8 @@ export function Invite() {
 | Preact 11        | `@najimu/ui/preact` |
 | hono/jsx, hono 5 | `@najimu/ui/hono`   |
 
+- Without a framework, `@najimu/ui/dom` has the small parts as
+  [functions that return an element](https://aozame-io.github.io/najimu/without-a-framework).
 - Put `UiProvider` around the app once, inside `<body>`. When hono renders on a server without a
   bundler for CSS, it writes the styles into the page. Everywhere else the bundler brings them, and
   `UiProvider` adds none.

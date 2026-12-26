@@ -11,6 +11,7 @@
  * - `preact.server.js`: all components in one file without CSS, also for a page that loads it from a
  *   CDN: a browser cannot read `imports`
  * - `styles.css`: all the CSS in one file, to link by hand
+ * - `dom/` and `dom.server.js`: the same two for the parts that need no framework
  * - A folder for data that a component loads when it shows, and a script for what needs no framework
  *
  * The framework and the other packages of Najimu stay imports. pack.ts says what of it an app gets.
@@ -19,6 +20,7 @@ import { basename, dirname, join } from 'node:path';
 
 import type { BunPlugin } from 'bun';
 
+import { isClient } from './client';
 import {
   EXTERNAL,
   fixNames,
@@ -48,6 +50,8 @@ export const styleName = (file: string): string => `#style/${file}`;
 export const NO_STYLE = 'noStyle.js';
 /** The single file of a package that has names for the other packages too. */
 export const WHOLE = 'whole.js';
+/** The folder of the parts that need no framework, and the end of `@najimu/<name>/dom`. */
+export const DOM = 'dom';
 /** What they are for hono/jsx there. */
 export const GIVEN_STYLES = 'styles/given.js';
 
@@ -120,22 +124,6 @@ async function dataFiles(library: Library): Promise<[name: string, text: string]
     }),
   );
   return folders.flat();
-}
-
-/**
- * Whether a file is for the browser: in a React framework with server components, those with hooks,
- * handlers or a context are. The words have functions in them, which a server component may only hand on
- * by reference. A plain function (`todayIn`) stays one that a server component can call, and what makes
- * the tags and the picture of a shared link runs on the server.
- */
-function isClient(path: string, text: string): boolean {
-  const name = basename(path);
-  if (/^share[A-Z]\w*\.tsx$/u.test(name)) return false;
-  return (
-    name.endsWith('.tsx') ||
-    /^words(?:[A-Z]\w*)?\.ts$/u.test(name) ||
-    /^import (?!type )[^;]* from '#jsx'/mu.test(text)
-  );
 }
 
 /** What the server of hono/jsx loads instead of CSS. The CSS of core, with the tokens, comes first. */
@@ -260,7 +248,26 @@ export async function buildLibrary(library: Library, outdir: string): Promise<vo
       ),
     );
   };
+  const domParts = async ([index, ...globs]: readonly [string, ...string[]]): Promise<unknown> => {
+    // Nothing of a framework is in them, so any will do for the build
+    const [any] = SINGLE;
+    const parts = await find(from, globs);
+    const [files, whole, text] = await Promise.all([
+      compile(any, 'import', [...new Set([index, ...parts])]),
+      compile(any, 'none', [index]),
+      Bun.file(join(from, index)).text(),
+    ]);
+    const names = indexOf(files, text);
+    const shown = [...files.keys()].filter((name) => names.includes(`'./${name}'`));
+    return Promise.all([
+      ...[...fold(files, shown, () => false), ['index.js', names] as const].map(([name, js]) =>
+        write(`${DOM}/${name}`, js),
+      ),
+      write(`${DOM}.server.js`, whole.get('index.js') ?? ''),
+    ]);
+  };
   await Promise.all([
+    ...(library.dom === undefined ? [] : [domParts(library.dom)]),
     write('styles.css', [...(isCore || linked.length > 0 ? [theme] : []), ...linked, own].join('')),
     ...[...data, ...[...plain, ...alone].map(({ file, js }) => [file, js] as const)].map(
       ([name, text]) => write(name, text),

@@ -30,13 +30,17 @@ export { type Look, type LookProps, type Size } from './look';
 export { Kbd } from './kbd';
 export { Link, type LinkProps } from './link';
 export {
+  MenuAnchor,
   MenuBody,
+  MenuDetails,
   MenuField,
   MenuItem,
   MenuSeparator,
+  type MenuDetailsProps,
   type MenuFieldProps,
   type MenuItemProps,
 } from './menu';
+export { LogList, LogName, LogText, PanelHeader } from './panel';
 export {
   Tab,
   TabList,

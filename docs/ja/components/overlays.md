@@ -38,6 +38,32 @@ export default function OrderMenu() {
 
 <!-- props: Menu MenuItem -->
 
+## 自分で作ったものから開くメニュー {#a-menu-from-something-of-your-own}
+
+`Menu` は自分のボタンを持っています。画像の付いた名前など、ほかのものから同じ一覧を開くには、`MenuDetails` に自分の `<summary>` と
+`MenuBody` を入れます。キー操作、Escape、外側のクリックは `Menu` と同じように動きます。
+
+```tsx file=src/OwnMenu.tsx live=240
+import { MenuBody, MenuDetails, MenuItem } from '@najimu/ui/react';
+
+export default function OwnMenu() {
+  return (
+    <MenuDetails floats="start">
+      <summary aria-haspopup="menu">Dana, Admin</summary>
+      <MenuBody aria-label="Account">
+        <MenuItem title="Settings" onClick={() => {}} />
+        <MenuItem title="Sign out" onClick={() => {}} />
+      </MenuBody>
+    </MenuDetails>
+  );
+}
+```
+
+`floats` を付けると、一覧はページの上に重なり、スクロールする枠の中でも切れません。一覧を自分で開け閉めするなら、自分のボタンと `MenuBody` を `MenuAnchor` に入れます。
+一覧はボタンの下に出ます。このときは、閉じる動きとキー操作も自分で作り、`MenuBody` の `hidden` を切り替えます。
+
+<!-- props: MenuDetails -->
+
 ## 同じ操作を右クリックで {#the-same-actions-on-a-right-click}
 
 `ContextMenu` は、コンテキストメニューを求めた場所に `MenuItem` の一覧を開きます。右クリック、長押し、Shift+F10、メニューキーで開きます。
@@ -333,4 +359,4 @@ export default function Commands() {
 
 <!-- props: CommandPalette Command -->
 
-<!-- translated from: b970e1efc539 -->
+<!-- translated from: 4ec5c6b5e066 -->

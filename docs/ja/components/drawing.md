@@ -4,7 +4,7 @@
 
 `DrawArea` の中に入れたものには、線や文字を書き込めます。壊れた所の写真、PDF のページ、図面、下書きなどに使えます。道具はペン、直線、矢印、四角、丸、文字、消しゴムで、元に戻す操作とやり直しもできます。
 
-書いた人の名前と返信が付くコメントには [`CommentArea`](./comments.md) があります。あとから図形を動かしたりつないだりする図には、[図のエディター](https://aozame-io.github.io/soroe/ja/ui/diagram)を使ってください。
+書いた人の名前と返信が付くコメントには [`CommentArea`](./comments.md) があります。あとから図形を動かしたりつないだりする図には、図のエディター [Meguri](https://github.com/aozame-io/meguri) を使ってください。
 
 ## 書き込める写真 {#a-photo-to-draw-on}
 
@@ -89,4 +89,4 @@ board.stop();
 - 幅によって折り返しが変わる文章に、書き込みの位置を合わせ続けること。縦と横の比が変わらないもののための部品です
 - 複数の端末から同時に書き込むこと
 
-<!-- translated from: ee4dba645cad -->
+<!-- translated from: 3653a9cce7a2 -->

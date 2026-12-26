@@ -2,11 +2,12 @@
  * Writes the package that npm gets: `bun packages/icons/pack.ts <folder>`. For each framework one
  * script and its types. The icons are plain functions, so bundlers drop the ones an app leaves out.
  * `<framework>/solid` gives the solid icons under the plain names, for an app that uses only those.
+ * `drawings` and `drawings/solid` have what the icons draw, as data without a framework.
  */
 import { join } from 'node:path';
 
 import { declarationsOf } from '../../scripts/library/types';
-import { buildIcons, FRAMEWORKS, type Framework } from './build';
+import { buildIcons, DRAWINGS, FRAMEWORKS, type Framework } from './build';
 import { listIcons, picture, solidName } from './list';
 import own from './package.json' with { type: 'json' };
 
@@ -67,6 +68,12 @@ export async function packIcons(outdir: string): Promise<void> {
       ]);
     }),
   );
+  await Promise.all(
+    Object.entries(DRAWINGS).map(async ([name, all]) => {
+      const dts = Object.keys(all).map((key) => `export declare const ${key}: string;\n`);
+      await Bun.write(join(outdir, `${name}.d.ts`), dts.join(''));
+    }),
+  );
   // oxlint-disable-next-line no-restricted-syntax -- 2 つだけ
   for (const file of ['README.md', 'LICENSE'])
     // oxlint-disable-next-line no-await-in-loop -- 同上
@@ -84,9 +91,9 @@ export async function packIcons(outdir: string): Promise<void> {
     type: 'module',
     sideEffects: false,
     exports: Object.fromEntries(
-      FRAMEWORKS.flatMap((f) => [
-        [`./${f}`, { types: `./${f}.d.ts`, default: `./${f}.js` }],
-        [`./${f}/solid`, { types: `./${f}/solid.d.ts`, default: `./${f}/solid.js` }],
+      [...FRAMEWORKS.flatMap((f) => [f, `${f}/solid`]), ...Object.keys(DRAWINGS)].map((entry) => [
+        `./${entry}`,
+        { types: `./${entry}.d.ts`, default: `./${entry}.js` },
       ]),
     ),
     publishConfig: { access: 'public' },

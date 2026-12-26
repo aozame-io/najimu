@@ -19,7 +19,6 @@ export const PROPS_ZH: Readonly<Record<string, string>> = {
   'For the result of what the user did: a screen reader reads it when it appears.':
     '用于用户操作的结果：出现时屏幕阅读器会朗读。',
   'The label.': '标签。',
-  "The language of the label, when it is not the UI's.": '标签的语言，当它与界面语言不同时。',
   '`radiogroup` for radio buttons, `group` for checkboxes.':
     '单选按钮用 `radiogroup`，复选框用 `group`。',
   'The question, for screen readers.': '问题，供屏幕阅读器使用。',
@@ -40,7 +39,6 @@ export const PROPS_ZH: Readonly<Record<string, string>> = {
     '无障碍名称和工具提示，包括快捷键：`Zoom in [⌥ +]`。',
   'On or off, for a tool that stays pressed. Leave it out for one that only does something.':
     '保持按下状态的工具是开还是关。只执行操作的工具请省略。',
-  'Below the checkboxes.': '显示在复选框下方。',
   "An item with the value '' resets the choice.": "值为 '' 的项目会重置选择。",
   "Matched against the items' values.": '与各项目的值进行比较。',
   'An icon before the value.': '值前面的图标。',
@@ -131,8 +129,6 @@ export const PROPS_ZH: Readonly<Record<string, string>> = {
   'The name of this part of the page: `Pages`.': '页面这一部分的名称：`Pages`。',
   'The page that is open, from 1.': '当前打开的页，从 1 开始。',
   'How many there are.': '总页数。',
-  'The address of a page. Links work before any client JavaScript, and in a new tab.':
-    '某一页的地址。链接在客户端 JavaScript 加载之前就能使用，也能在新标签页中打开。',
   'For the digits of the pages: `ar-EG`. Left out, those of the provider.':
     '用于页码的数字：`ar-EG`。省略时与 provider 相同。',
   'To change the page without loading: it takes the place of following the link.':
@@ -182,7 +178,6 @@ export const PROPS_ZH: Readonly<Record<string, string>> = {
   'Given by a `FormField`.': '由 `FormField` 提供。',
   'Finds the items elsewhere, such as on a server. Called for each change of the words.':
     '在别处查找，例如服务器。文字每次变化时调用。',
-  '`Searching`, while the items are on their way.': '等待项目到达时的文字：`Searching`。',
   "What is said, and shown when there is none: `(count) => count === 0 ? 'No results' : ...`.":
     "朗读的文字，没有结果时也会显示：`(count) => count === 0 ? 'No results' : ...`。",
   'The name of the button that opens the list: `Show the list`.':
@@ -279,8 +274,6 @@ export const PROPS_ZH: Readonly<Record<string, string>> = {
     '更小的样式，用于页面中失败的一部分，例如卡片、面板。',
   'As high as the window, with the message in the middle: for a page that shows nothing else.':
     '和窗口一样高，文字位于正中：用于不显示其他内容的页面。',
-  'The drawing of a kind of error. Only for the eye: the words beside it say what happened.':
-    '每种错误的插图。只给眼睛看：发生了什么由旁边的文字说明。',
   'What went wrong, as far as the drawing and the words go.': '出了什么问题。插图和文字由它决定。',
   'Shown when there are no rows: an `Empty`.': '没有行时显示的内容：一个 `Empty`。',
   'There is more: called when the end comes into sight, or when the button is pressed. Add the items that come to the ones that are there. Leave it out once there is no more.':
@@ -303,7 +296,6 @@ export const PROPS_ZH: Readonly<Record<string, string>> = {
   'The ids of the items that are open.': '已展开项目的 id。',
   'No line around it until it is pointed at: for a bar, a row, or beside a more important one.':
     '指向它之前不显示边框。用在工具条、行里，或更重要的按钮旁边。',
-  '`s` for rows and narrow bars.': '在行里或窄的工具条里用 `s`。',
   'Gets what is open then, and the item that was opened or closed. Without it, all stays as it is.':
     '接收操作后展开的项目，以及被展开或关闭的项目。省略时无法展开或关闭。',
   'Whether a letter leads to the next item that starts with it. Not where letters are shortcuts.':
@@ -695,8 +687,6 @@ export const PROPS_ZH: Readonly<Record<string, string>> = {
     '有它时日程可以变长或变短：用指针拖动下边缘，或按 Alt、Shift 和方向键。调用时传入日程和它的新时间，开始时间不变。',
   'Said after an event was moved or changed its length: `(title, when) => title + ", " + when`.':
     '移动日程或改变长度后朗读的文字：`(title, when) => title + ", " + when`。',
-  'Said after a move: `(title, when) => title + ", " + when`.':
-    '移动后朗读的文字：`(title, when) => title + ", " + when`。',
   'What the code is, for screen readers: `The example with a loop`.':
     '代码的说明，供屏幕阅读器使用：`The example with a loop`。',
   'The JavaScript to run. `await` works at the top, `return` gives a value back, and so does a single expression such as `1 + 1`. TypeScript is not JavaScript: it does not run.':
@@ -1769,38 +1759,6 @@ export const PROPS_ZH: Readonly<Record<string, string>> = {
   'Why it did not arrive, for the user. It shows in place of the `detail`.':
     '没有到达的原因，写给用户看。代替 `detail` 显示。',
   'With an `error`, a button that sends it again.': '与 `error` 一起传入时，显示重新发送的按钮。',
-  // DiagramEditor
-  'What the drawing is, in a few words: the name of the editor for screen readers.':
-    '用几个词说明这是什么图：屏幕阅读器读出的编辑器名称。',
-  'The drawing, as `readDiagram` or `newDiagram` gives it. Another one than the editor passed to `onChange` last is opened anew, without a way back to the one before.':
-    '由 `readDiagram` 或 `newDiagram` 得到的图。如果传入的不是编辑器最后传给 `onChange` 的那一个，就会重新打开，并且不能撤销回之前的图。',
-  'The drawing to begin with, when the editor keeps it itself.':
-    '初始的图，用于由编辑器自己保存图的情况。',
-  'An edit was made: once for each step that can be undone, not while something is dragged.':
-    '编辑后调用：每个可以撤销的步骤调用一次，拖动过程中不调用。',
-  "Ctrl+S or ⌘S on the drawing, and “Save” in the menu. Left out, there is no such item, and the key is the browser's.":
-    '在图上按 Ctrl+S 或 ⌘S，以及选择菜单中的“保存”时调用。省略时没有这个菜单项，按键保持浏览器的行为。',
-  '“Open” in the menu, when the app has a way of its own to choose a file. Left out, a file from the device is opened.':
-    '选择菜单中的“打开”时调用，用于应用以自己的方式选择文件的情况。省略时打开设备上的文件。',
-  "The shapes of the reader's own below the list of shapes, when the app keeps them.":
-    '用户自己的图形，显示在图形列表下方，用于由应用保存的情况。',
-  "The reader's own shapes to begin with, when the editor keeps them itself.":
-    '用户自己的图形的初始值，用于由编辑器自己保存的情况。',
-  'A shape was kept, or taken out of them.': '保存或删除图形时调用。',
-  'Templates of the app, before ours in the window that the File menu opens. `drawing` is the text of a `.drawio` file.':
-    '应用自己的模板，在“文件”菜单打开的窗口中排在自带模板之前。`drawing` 是 `.drawio` 文件的文本。',
-  'What draws the formulas in the texts: `mathjax` from `@soroe/diagram/math`. It is loaded with the first page that has formulas. Left out, they stay as they are written.':
-    '绘制文字中公式的函数：传入 `@soroe/diagram/math` 的 `mathjax`。首次打开含有公式的页面时加载。省略时公式按原文显示。',
-  'The name of the files that are downloaded, without the end such as `.drawio`.':
-    '下载文件的名称，不含 `.drawio` 这样的扩展名。',
-  'What the drawing is on in the dark theme: `theme` for dark paper and colors that suit it, `white` for white paper and the colors of the file.':
-    '深色主题下的纸张：`theme` 使用深色纸张和与之相配的颜色，`white` 使用白纸和文件中的颜色。',
-  'To look at: it can be moved, zoomed and downloaded, not changed.':
-    '只供查看：可以移动、缩放和下载，不能修改。',
-  'A locale for the words, such as `ja`. Left out, that of `UiProvider`, then of the page.':
-    '界面文字的语言区域，例如 `ja`。省略时用 `UiProvider` 的，其次用页面的。',
-  "Words of your own in place of ours: `{ save: 'Publish' }`.":
-    "用自己的文字替换内置文字：`{ save: 'Publish' }`。",
   "The keys: `numberKeys`, `decimalKeys`, `latinKeys`, `kanaKeys`, or a layout of the app's own.":
     '按键：`numberKeys`、`decimalKeys`、`latinKeys`、`kanaKeys`，或应用自己的布局。',
   'The id of the field it types into. The keyboard of the device then stays away from that field. Without one it types into the field that has the focus, or had it last.':
@@ -2427,4 +2385,8 @@ export const PROPS_ZH: Readonly<Record<string, string>> = {
     '除样式自己标注的提供方之外，还要标注的名称。如果没有标注任何提供方，则显示 `© OpenStreetMap`。',
   'Where a conversation by voice is. `listening`: the person may speak. `thinking`: the answer is being made. `speaking`: the answer is heard.':
     '语音对话当前的状态。`listening`：可以说话；`thinking`：正在生成回答；`speaking`：正在播放回答。',
+  'The `<summary>`, which is the button, and a `MenuBody`.':
+    '作为按钮的 `<summary>` 和一个 `MenuBody`。',
+  'Lays the list over the page, lined up with this side of the button. Left out, the CSS places it.':
+    '让列表覆盖在页面之上，并与按钮的这一侧对齐。省略时由 CSS 决定位置。',
 };

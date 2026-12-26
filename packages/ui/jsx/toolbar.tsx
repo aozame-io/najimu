@@ -21,6 +21,7 @@ export function Tool({ active = false, className, ...props }: ToolProps) {
   return (
     <button
       type="button"
+      data-on={active ? '' : undefined}
       {...props}
       className={cx(s['tool'], active && s['is-active'], className)}
     />
@@ -85,12 +86,14 @@ export function ToolMenu({
   disabled = false,
   children,
 }: ToolMenuProps) {
+  const isOn = items.some((item) => item.checked);
   return (
     <MenuDetails>
       <summary
-        className={cx(s['tool'], items.some((item) => item.checked) && s['is-active'])}
+        className={cx(s['tool'], isOn && s['is-active'])}
         title={label}
         aria-label={label}
+        data-on={isOn ? '' : undefined}
         aria-disabled={disabled ? 'true' : undefined}
         onClick={(e: { preventDefault: () => void }) => {
           if (disabled) e.preventDefault();

@@ -1541,6 +1541,10 @@ Web アプリをホーム画面や Dock に追加する手順です。追加の�
 - 位置と開け閉め（`hidden`・外側のクリック・Escape）は、開く側が持つ
 - 入・切のある項目には `checked` を渡す。メニューは開いたままなので、いくつも続けて変えられる
 
+## components-menu--own-button
+
+`MenuDetails` は、自分で書いた `<summary>` から一覧を開きます。キー操作は `Menu` と同じです。
+
 ## components-menubutton
 
 押すと操作の一覧が開くボタンです。開け閉めもキー操作も、この部品が持ちます。
@@ -1699,6 +1703,13 @@ Web アプリをホーム画面や Dock に追加する手順です。追加の�
 
 - 中身はリンク。`href` に住所を書くので、新しいタブでも開け、JavaScript が無くても動く
 - ページを読み直さずに替えるときは `onChange` も渡す。中身が替わったら、一覧の見出しへフォーカスを移す
+
+## components-panelheader
+
+開発者ツールのように、作業の横に置くパネルの部品です。上の帯と、起きたことの一覧があります。
+
+- 帯には、表示中のものを先に、操作をその後に置く
+- 1 行は `<li>`。何についての行かは `LogName`、渡した文字をそのまま見せるのは `LogText`
 
 ## components-passwordfield
 
@@ -2284,6 +2295,14 @@ Web アプリをホーム画面や Dock に追加する手順です。追加の�
 ## components-voicecall--transcript
 
 ここまでに話した内容は、チャットのメッセージとして下に置く。答えは、聞こえている間は字幕として出る。
+
+## components-without-a-framework
+
+`@najimu/ui/dom` には、小さな部品が、要素を返す関数として入っています。同じ名前の部品と見た目がそろい、フレームワークは要りません。
+
+- 先に props、続けて中身を渡す（`button({ tone: 'primary' }, 'Save')`）
+- 関数は 1 度だけ描く。値が変わったら、要素を変えるか置き換える
+- React、Preact、hono/jsx のアプリでは、部品を使う
 
 ## charts-barchart
 

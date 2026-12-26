@@ -161,6 +161,24 @@ export default function InUi() {
 
 An icon of any other set works the same way, and gets the same size: `icon={<Star />}`.
 
+## As data
+
+`@najimu/icons/drawings` has what each icon draws, as text for the `d` of a `<path>` on a grid of 16×16. Use it for a canvas, a picture that
+a server makes, or a page [without a framework](./without-a-framework.md). The name is that of the icon without `Icon`: `star` for `StarIcon`.
+
+```ts file=src/drawings.ts
+import { star } from '@najimu/icons/drawings';
+
+const path = new Path2D(star);
+export function drawStar(canvas: CanvasRenderingContext2D): void {
+  canvas.lineWidth = 1.3;
+  canvas.stroke(path);
+}
+```
+
+Draw it with `stroke` and no `fill`, with a line of 1.3 and round ends. `@najimu/icons/drawings/solid` has the 82 icons that are drawn again to be
+filled, under the same names. A bundler keeps only the drawings you import by name.
+
 ## All icons
 
 Press an icon to copy the line that imports it.

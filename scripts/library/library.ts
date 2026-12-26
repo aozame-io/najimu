@@ -34,6 +34,12 @@ export type Library = {
   plain?: Readonly<Record<string, string>>;
   /** The same, but the components have it in themselves: only what an app loads without them. */
   alone?: Readonly<Record<string, string>>;
+  /**
+   * Parts that are functions which return an element, for any framework or none: `@najimu/<name>/dom`. The
+   * first script has all their names, seen from `source`. They come as the components of a framework do:
+   * a script each that imports its CSS, and one file without CSS (`DOM` in build.ts).
+   */
+  dom?: readonly [index: string, ...scripts: string[]];
   /** Texts of the package beside `README.md` and `LICENSE`. */
   texts?: readonly string[];
   /** Whose CSS is in `styles.css` too, for a page that links it by hand. */

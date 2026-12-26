@@ -1540,6 +1540,10 @@
 - 位置以及打开和关闭（`hidden`、点击外部、Escape）由打开它的一方负责
 - 有开关状态的项目要传入 `checked`。菜单保持打开，可以连续改变多项
 
+## components-menu--own-button
+
+`MenuDetails` 从你自己的 `<summary>` 打开列表，键盘操作与 `Menu` 相同。
+
 ## components-menubutton
 
 点击后打开操作列表的按钮。打开、关闭和键盘操作都由这个组件负责。
@@ -1697,6 +1701,13 @@
 
 - 它们是链接，地址写在 `href` 中，所以可以在新标签页打开，没有 JavaScript 也能工作
 - 想不重新加载页面就切换时，再传入 `onChange`。内容切换后，把焦点移到列表的标题
+
+## components-panelheader
+
+像开发者工具那样放在工作区旁边的面板：顶部的栏，以及列出所发生事情的列表。
+
+- 栏里先放当前显示的内容，再放操作
+- 每一行是一个 `<li>`：`LogName` 说明这一行是关于什么的，`LogText` 按原样显示文字
 
 ## components-passwordfield
 
@@ -2282,6 +2293,14 @@
 ## components-voicecall--transcript
 
 到目前为止说过的内容，作为聊天消息放在下方。回答在播放期间显示为字幕。
+
+## components-without-a-framework
+
+`@najimu/ui/dom` 以返回元素的函数提供小组件。外观与同名的组件一致，不需要框架。
+
+- 先传入 props，再传入内容：`button({ tone: 'primary' }, 'Save')`
+- 函数只绘制一次。内容改变时，修改元素或替换它
+- 在 React、Preact 或 hono/jsx 的应用中，请使用组件
 
 ## charts-barchart
 

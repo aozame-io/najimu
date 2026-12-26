@@ -99,6 +99,8 @@ export const TITLES_ZH: Readonly<Record<string, string>> = {
   Table: '表格',
   'Name of a key': '按键名称',
   Toolbar: '工具栏',
+  'Bar of a panel': '面板顶部的栏',
+  'Lines of what happened': '所发生事情的列表',
   Grid: '网格',
   Separator: '分隔线',
   'Picture or initials of a person': '头像或姓名首字母',

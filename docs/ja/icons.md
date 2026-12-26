@@ -158,6 +158,25 @@ export default function InUi() {
 
 ほかのアイコン集のアイコンも `icon={<Star />}` のように渡せて、同じ大きさになります。
 
+## データとして使う {#as-data}
+
+`@najimu/icons/drawings` には、各アイコンの図形が、`<path>` の `d` に入れる文字列として入っています。16×16 のマスに描いたものです。
+canvas に描くとき、サーバーで画像を作るとき、[フレームワークなし](./without-a-framework.md)のページで使います。名前はアイコンの名前から `Icon` を
+取ったものです。たとえば `StarIcon` は `star` です。
+
+```ts file=src/drawings.ts
+import { star } from '@najimu/icons/drawings';
+
+const path = new Path2D(star);
+export function drawStar(canvas: CanvasRenderingContext2D): void {
+  canvas.lineWidth = 1.3;
+  canvas.stroke(path);
+}
+```
+
+`fill` は使わず、太さ 1.3 で端の丸い線（`stroke`）で描きます。塗り用に描き直した 82 個は、`@najimu/icons/drawings/solid` に同じ名前で入っています。
+名前で import した図形だけが、バンドラーでアプリに入ります。
+
 ## すべてのアイコン {#all-icons}
 
 アイコンを押すと、読み込むための 1 行をコピーします。
@@ -190,4 +209,4 @@ export default function Links() {
 }
 ```
 
-<!-- translated from: 3d36aa3ade81 -->
+<!-- translated from: 56d616afd6ff -->

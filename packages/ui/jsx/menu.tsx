@@ -13,6 +13,11 @@ import { Kbd } from './kbd';
 import s from '../src/menu.module.css';
 import m from '../src/motion.module.css';
 
+/** What a menu opens from: the button and the `MenuBody`, which is placed below it. */
+export function MenuAnchor({ className, ...props }: ComponentProps<'div'>) {
+  return <div {...props} className={cx(s['menu'], className)} />;
+}
+
 /**
  * The box of a popup menu. Whoever opens it places it and sets `hidden`. A box of checkboxes and
  * fields, as in `ToolMenu`, is a labelled `group`: a `menu` may only hold menu items.
@@ -105,6 +110,13 @@ export function MenuField({ label, children }: MenuFieldProps) {
   );
 }
 
+export type MenuDetailsProps = {
+  /** Lays the list over the page, lined up with this side of the button. Left out, the CSS places it. */
+  floats?: 'start' | 'end';
+  /** The `<summary>`, which is the button, and a `MenuBody`. */
+  children: ReactNode;
+};
+
 /**
  * `<details>` as a menu: its `<summary>` opens it; Escape, a click elsewhere and Tab close it. With
  * `floats` the list lies over the page, so that a box that scrolls, such as a table, does not cut it off.
@@ -118,4 +130,3 @@ export function MenuDetails({ floats, children }: MenuDetailsProps) {
     </details>
   );
 }
-type MenuDetailsProps = { floats?: 'start' | 'end'; children: ReactNode };
