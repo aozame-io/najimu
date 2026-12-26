@@ -114,8 +114,10 @@ function Window({ store, first }: { store: MiniWindowStore; first: MiniWindowCor
       )}
       style={docked ? { width: `${String(width)}px` } : undefined}
     >
+      {/* With a key each: else hono/jsx makes the bar out of the content when the edge comes, and the video starts anew */}
       {docked ? (
         <div
+          key="edge"
           ref={setEdge}
           className={cx(s['edge'], side === 'start' && s['is-start'])}
           role="separator"
@@ -128,6 +130,7 @@ function Window({ store, first }: { store: MiniWindowStore; first: MiniWindowCor
         />
       ) : null}
       <div
+        key="bar"
         className={s['bar']}
         hidden={!docked}
         onPointerDown={(event) => {
@@ -175,7 +178,7 @@ function Window({ store, first }: { store: MiniWindowStore; first: MiniWindowCor
         />
       </div>
       <div
-        key={shown.name}
+        key={`content-${shown.name}`}
         className={s['content']}
         style={docked && shown.ratio !== undefined ? { aspectRatio: shown.ratio } : undefined}
       >
