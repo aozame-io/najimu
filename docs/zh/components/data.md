@@ -11,7 +11,7 @@
 - 由用户决定的顺序：`SortableList`；自己的元素用 [`DragArea`](./drag-and-drop.md)
 - 在列之间移动的卡片：`Board`
 - 附属于某物的短词：`Tags`
-- 少量已发生的事件：`Timeline`。按小时或按天显示数百个事件：`EventTimeline`
+- 少量已发生的事件：`Timeline`。按小时、按天或按周显示数百个事件：`EventTimeline`
 
 ## 表格 {#tables}
 
@@ -717,8 +717,8 @@ export default function OrderHistory() {
 
 ## 大量事件 {#many-events}
 
-`EventTimeline` 适用于数百个事件：一行代表一小时，使用 `unit="day"` 时代表一天。同一行的事件是并排的圆点，按下该行即可展开，用文字显示。没有
-事件的小时或日期合并为一行。
+`EventTimeline` 适用于数百个事件：一行代表一小时，也可以用 `unit` 改为一天或一周。同一行的事件是并排的圆点，按下该行即可展开，用文字显示。没有
+事件的小时、日期或星期合并为一行。
 
 ```tsx file=src/ShopEvents.tsx live
 import {
@@ -767,7 +767,36 @@ export default function ShopEvents() {
 - 传入 `from` 和 `to` 时，两端没有事件的时间也会显示。没有事件的行不能展开
 - 内容没有变化时请传入同一个数组，这样不会在每次绘制时重新计算各行
 
-<!-- props: EventTimeline TimelineEvent EventKind EventPeriod -->
+要从今天往回读时，用 `newestFirst` 把最新的放在最上面。跨越好几个月时，可以让一行代表一周。`note` 在行末显示简短的文字，例如该行内容的合计。
+
+```tsx file=src/Jobs.tsx live
+import { EventTimeline, type EventSpan, type TimelineEvent } from '@najimu/dashboard/react';
+
+const jobs: TimelineEvent[] = [
+  { id: '1', at: '2026-12-08', title: 'Release 4.1 is out' },
+  { id: '2', at: '2026-12-15T10:20', title: 'The tests fail', size: 'l' },
+  { id: '3', at: '2026-12-17T09:05', title: 'The tests pass' },
+  { id: '4', at: '2026-12-23', title: 'Release 4.2 is out' },
+];
+const redHours: Record<string, number> = { '2026-12-14': 46.8 };
+
+function note({ start }: EventSpan) {
+  const hours = redHours[start.slice(0, 10)];
+  return hours === undefined ? null : `Red ${hours} h`;
+}
+
+export default function Jobs() {
+  return (
+    <EventTimeline label="Jobs" events={jobs} unit="week" weekStart={1} newestFirst note={note} />
+  );
+}
+```
+
+- `note` 会收到该行的 `start`、`end` 和 `events`。没有事件的行也会调用它，这样的行可能长达数周。它也可以返回 `Badge`，但不要放可以按的东西：
+  行本身就是按钮
+- 一周的第一天按读者所在国家的习惯。在 `note` 中按周查找数值时，请设置 `weekStart`，让所有人看到的星期都一致
+
+<!-- props: EventTimeline TimelineEvent EventKind EventPeriod EventSpan -->
 
 ## 搜索的词 {#words-that-were-searched-for}
 
@@ -793,4 +822,4 @@ export default function Results() {
 
 <!-- props: Highlight -->
 
-<!-- translated from: 1f58f555ed74 -->
+<!-- translated from: 8fdd1ba4561a -->

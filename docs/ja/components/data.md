@@ -11,7 +11,7 @@
 - 使う人が決める順番: `SortableList`。自分で作った要素なら [`DragArea`](./drag-and-drop.md)
 - 列から列へ動かすカード: `Board`
 - 付いている短い言葉: `Tags`
-- 起きたことが数件なら `Timeline`。数百件を時間や日ごとに見せるなら `EventTimeline`
+- 起きたことが数件なら `Timeline`。数百件を時間、日、週ごとに見せるなら `EventTimeline`
 
 ## 表 {#tables}
 
@@ -721,8 +721,8 @@ export default function OrderHistory() {
 
 ## 多くの出来事 {#many-events}
 
-`EventTimeline` は数百件の出来事に使います。1 行が 1 時間を表し、`unit="day"` なら 1 日を表します。行の中の出来事は横に並ぶ点になり、行を
-押すと開いて言葉で出ます。何も起きなかった時間や日は 1 行にまとまります。
+`EventTimeline` は数百件の出来事に使います。1 行が 1 時間を表し、`unit` で 1 日か 1 週間にもできます。行の中の出来事は横に並ぶ点になり、行を
+押すと開いて言葉で出ます。何も起きなかった時間や日や週は 1 行にまとまります。
 
 ```tsx file=src/ShopEvents.tsx live
 import {
@@ -772,7 +772,37 @@ export default function ShopEvents() {
 - `from` と `to` を渡すと、両端の静かな時間も出ます。何も起きなかった行は開きません
 - 中身が変わらない間は同じ配列を渡してください。描くたびに行を計算し直さずに済みます
 
-<!-- props: EventTimeline TimelineEvent EventKind EventPeriod -->
+今日からさかのぼって読むなら、`newestFirst` で新しいものを上にします。何か月分もあるときは、1 行を 1 週間にできます。`note` は、行の中身の
+合計のような短い言葉を行の右端に出します。
+
+```tsx file=src/Jobs.tsx live
+import { EventTimeline, type EventSpan, type TimelineEvent } from '@najimu/dashboard/react';
+
+const jobs: TimelineEvent[] = [
+  { id: '1', at: '2026-12-08', title: 'Release 4.1 is out' },
+  { id: '2', at: '2026-12-15T10:20', title: 'The tests fail', size: 'l' },
+  { id: '3', at: '2026-12-17T09:05', title: 'The tests pass' },
+  { id: '4', at: '2026-12-23', title: 'Release 4.2 is out' },
+];
+const redHours: Record<string, number> = { '2026-12-14': 46.8 };
+
+function note({ start }: EventSpan) {
+  const hours = redHours[start.slice(0, 10)];
+  return hours === undefined ? null : `Red ${hours} h`;
+}
+
+export default function Jobs() {
+  return (
+    <EventTimeline label="Jobs" events={jobs} unit="week" weekStart={1} newestFirst note={note} />
+  );
+}
+```
+
+- `note` は行の `start` と `end` と `events` を受け取ります。何も起きなかった行でも呼ばれ、その行は何週間分にもなることがあります。`Badge`
+  も返せますが、行そのものがボタンなので、押せるものは入れないでください
+- 週の始まりは、読む人の国の習慣に合わせます。`note` で週ごとの値を引くときは `weekStart` を決めて、誰が見ても同じ週になるようにしてください
+
+<!-- props: EventTimeline TimelineEvent EventKind EventPeriod EventSpan -->
 
 ## 検索した言葉 {#words-that-were-searched-for}
 
@@ -798,4 +828,4 @@ export default function Results() {
 
 <!-- props: Highlight -->
 
-<!-- translated from: 1f58f555ed74 -->
+<!-- translated from: 8fdd1ba4561a -->

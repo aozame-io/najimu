@@ -59,16 +59,16 @@
   bottom: -1px;
 }
 
-.is-through.ends {
+.is-through.is-bottom {
   bottom: 0;
 }
 
-.begins {
+.is-top {
   border-start-start-radius: var(--najimu-radius-s);
   border-start-end-radius: var(--najimu-radius-s);
 }
 
-.ends {
+.is-bottom {
   border-end-start-radius: var(--najimu-radius-s);
   border-end-end-radius: var(--najimu-radius-s);
 }
@@ -135,7 +135,7 @@ button.head:focus-visible {
   color: var(--najimu-text-muted);
 }
 
-/* The hours or days from and to need the room of both columns */
+/* The hours, days or weeks from and to need the room of both columns */
 .is-empty .when {
   width: auto;
   min-width: 92px;
@@ -211,6 +211,17 @@ button.head:focus-visible {
   color: var(--najimu-text-muted);
 }
 
+/* Beside the number of events. It wraps before it takes the room of the dots */
+.note {
+  flex: none;
+  max-width: 40%;
+  margin-inline-start: auto;
+  font-size: var(--najimu-text-s);
+  font-variant-numeric: tabular-nums;
+  text-align: end;
+  overflow-wrap: anywhere;
+}
+
 .count {
   display: flex;
   flex: none;
@@ -245,6 +256,11 @@ button[aria-expanded="true"] .count svg {
   color: var(--najimu-text-muted);
 }
 
+/* With the day in front of the time */
+.is-weeks .clock {
+  width: 116px;
+}
+
 .sign {
   display: grid;
   flex: none;
@@ -271,6 +287,19 @@ button[aria-expanded="true"] .count svg {
 .detail {
   display: block;
   color: var(--najimu-text-muted);
+}
+
+/* On a phone the dots need the whole row: the note is below them */
+@media (width < 480px) {
+  .head {
+    flex-wrap: wrap;
+  }
+
+  .note {
+    flex-basis: 100%;
+    order: 1;
+    max-width: none;
+  }
 }
 
 @media (forced-colors: active) {

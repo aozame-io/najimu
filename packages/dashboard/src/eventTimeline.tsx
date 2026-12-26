@@ -2,9 +2,9 @@
 /** @jsxImportSource #jsx */
 import { useMemo, type ReactNode } from '#jsx';
 import { useLocale } from '#ui';
-import type { Tone } from '#ui/internal';
+import { cx, weekStartOf, type Tone, type Weekday } from '#ui/internal';
 
-import { eventRows, startOf, type EventUnit } from './eventRows';
+import { eventRows, slotsOf, startOf, type EventUnit } from './eventRows';
 import { EventTimelineRow, Mark, type Row } from './eventTimelineRow';
 import { eventTimes } from './eventTimes';
 
@@ -51,13 +51,32 @@ export type EventPeriod = {
   tone?: Tone;
 };
 
+/** What a row stands for, and what is in it. */
+export type EventSpan = {
+  /** Its first moment, as a clock on the wall shows it: `2026-12-22T00:00`. */
+  start: string;
+  /** The moment it is over, which is the first one of the next: `2026-12-23T00:00`. */
+  end: string;
+  /** Its events, in the order they are shown. Empty where nothing happened. */
+  events: readonly TimelineEvent[];
+};
+
 export type EventTimelineProps = {
   /** What the list is of, for screen readers: `Events of the server`. */
   label: string;
   /** What happened, in any order. */
   events: readonly TimelineEvent[];
-  /** What a row stands for. */
+  /** What a row stands for. A `week` is for events over many months. */
   unit?: EventUnit;
+  /** With `unit="week"`, the day a week begins with, 0 for Sunday. Else as usual in the country. */
+  weekStart?: Weekday;
+  /** The last row on top, and the last event first in each row: for reading back from today. */
+  newestFirst?: boolean;
+  /**
+   * A few words at the end of a row, such as `Red 9.4 h` or a `Badge`. Asked for each row, also for a
+   * stretch in which nothing happened. Nothing to press: the row is a button itself.
+   */
+  note?: (span: EventSpan) => ReactNode;
   /** The kinds of events, with their names, colors and shapes. */
   kinds?: readonly EventKind[];
   /** What went on for a while: a band beside the rows. */
@@ -73,11 +92,14 @@ export type EventTimelineProps = {
 const NO_KINDS: readonly EventKind[] = [];
 const NO_PERIODS: readonly EventPeriod[] = [];
 
-/** Many events, one row for each hour or day: dots side by side, and bands for what went on meanwhile. */
+/** Many events, one row for each hour, day or week: dots side by side, and bands for what went on meanwhile. */
 export function EventTimeline({
   label,
   events,
   unit = 'hour',
+  weekStart: givenStart,
+  newestFirst = false,
+  note,
   kinds = NO_KINDS,
   periods = NO_PERIODS,
   from,
@@ -85,26 +107,31 @@ export function EventTimeline({
   empty,
 }: EventTimelineProps) {
   const locale = useLocale(undefined);
+  const weekStart = givenStart ?? weekStartOf(locale);
   const rows = useMemo(
-    () => eventRows(events, periods, { unit, from, to }),
-    [events, periods, unit, from, to],
+    () => eventRows(events, periods, { unit, weekStart, newestFirst, from, to }),
+    [events, periods, unit, weekStart, newestFirst, from, to],
   );
-  const yearOf = (slot: number | undefined): number => startOf(slot ?? 0, unit).getUTCFullYear();
+  const slots = useMemo(() => slotsOf(unit, weekStart), [unit, weekStart]);
+  const yearOf = (slot: number | undefined): number => startOf(slot ?? 0, slots).getUTCFullYear();
   const withYear = yearOf(rows[0]?.start) !== yearOf(rows.at(-1)?.start);
-  const times = useMemo(() => eventTimes(locale, unit, withYear), [locale, unit, withYear]);
+  const times = useMemo(() => eventTimes(locale, slots, withYear), [locale, slots, withYear]);
 
   if (rows.length === 0) return empty === undefined ? null : <>{empty}</>;
   const lanes = Math.max(0, ...rows.flatMap((row) => row.bands.map((band) => band.lane + 1)));
   const byKey = new Map(kinds.map((kind) => [kind.key, kind]));
   /** The day above the first of its hours. An empty stretch over several days names them itself. */
   const dayOf = (row: Row | undefined): string | undefined => {
-    if (unit === 'day' || row === undefined) return undefined;
+    if (unit !== 'hour' || row === undefined) return undefined;
     const day = times.dateOf(row.start);
     return day === times.dateOf(row.end - 1) ? day : undefined;
   };
 
+  /** `2026-12-22T00:00` */
+  const wallOf = (slot: number): string => startOf(slot, slots).toISOString().slice(0, 16);
+
   return (
-    <div className={s['timeline']}>
+    <div className={cx(s['timeline'], unit === 'week' && s['is-weeks'])}>
       {kinds.length > 0 && (
         <ul className={s['legend']}>
           {kinds.map((kind) => (
@@ -126,6 +153,12 @@ export function EventTimeline({
               date={day === dayOf(rows[i - 1]) ? undefined : day}
               kindOf={(event) => byKey.get(event.kind ?? '')}
               times={times}
+              newestFirst={newestFirst}
+              note={note?.({
+                start: wallOf(row.start),
+                end: wallOf(row.end),
+                events: row.events,
+              })}
             />
           );
         })}

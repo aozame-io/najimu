@@ -29,7 +29,9 @@
   transform: scaleX(-1);
 }
 
+/* `relative`: what a slide hides for the eye alone would else reach out of the row and widen the page */
 .track {
+  position: relative;
   display: flex;
   gap: var(--najimu-space-m);
   overflow-x: auto;
