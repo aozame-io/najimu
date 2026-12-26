@@ -58,6 +58,15 @@ describe('on a table', () => {
     draw(ui.CsvViewer, { label: 'Stock', text: TEXT, comments: { threads, onAdd }, ...more });
     await flush(60);
   };
+
+  test.each([
+    [12, '12'],
+    [99, '99'],
+    [120, '99+'],
+  ])('should say %i in the name of the button, and %s on its icon', async (count, drawn) => {
+    await show(Array.from({ length: count }, (_, at) => threadOn(`t${at}`, MILK)));
+    expect(named(`${count} open comments`).textContent).toBe(drawn);
+  });
   const cell = (row: number, column: number): HTMLElement =>
     one(`[role="gridcell"][data-row="${row}"][data-column="${column}"]`);
   const key = async (name: string): Promise<void> => {
