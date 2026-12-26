@@ -72,9 +72,9 @@ export function CommentField() {
 - **On its own path** (`…/react/rich`, `…/preact/rich`, `…/hono/rich`): it brings an editing engine,
   [ProseMirror](https://prosemirror.net/), which only a page that edits loads
 
-Guide and props: <https://aozame-io.github.io/najimu/ui/markdown>,
-<https://aozame-io.github.io/najimu/ui/markdown-editor> and
-<https://aozame-io.github.io/najimu/ui/rich-text-editor>.
+Guide and props: <https://aozame-io.github.io/najimu/markdown>,
+<https://aozame-io.github.io/najimu/markdown-editor> and
+<https://aozame-io.github.io/najimu/rich-text-editor>.
 
 ## License
 

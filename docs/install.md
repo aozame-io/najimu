@@ -60,7 +60,8 @@ createRoot(document.querySelector('#root')!).render(
 It takes the [language and the country](./languages.md) of your app, and its [theme](./theming.md#light-and-dark). Without them, the
 components speak English and are light.
 
-The styles come with the components: your bundler adds those of the components you use, and no others. When Hono draws the page on a
+The styles come with the components: your bundler adds those of the components you use, and no others. For that, import the components by
+name. With `import * as ui` or `export *`, Bun adds the styles of all components, and esbuild adds them all in any case. When Hono draws the page on a
 server, `UiProvider` writes them into the page.
 
 <!-- props: UiProvider -->
@@ -79,6 +80,24 @@ body {
 
 The styles of the components are in the cascade layer `najimu`. CSS outside of a layer wins over it, whatever its selector, so
 you never need `!important` to change something.
+
+So a rule for all elements, such as `button { font: inherit; color: inherit }` in a reset, wins too, and takes the weight and the color
+from tabs and tools. Put such rules in a layer inside `najimu`. There the components win over them, wherever your CSS is loaded, and the
+rest of your CSS still wins over the components:
+
+```css
+@layer najimu.reset {
+  button,
+  input,
+  select,
+  textarea {
+    font: inherit;
+    color: inherit;
+  }
+}
+```
+
+A reset from a package goes there with `@import url('…') layer(najimu.reset);`.
 
 ## React
 

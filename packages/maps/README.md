@@ -45,7 +45,7 @@ export function Users() {
   the light and the dark theme. Names of countries come from the browser (`Intl.DisplayNames`), in the language of
   `UiProvider`.
 
-The guide is at <https://aozame-io.github.io/najimu/ui/maps>.
+The guide is at <https://aozame-io.github.io/najimu/maps>.
 
 ## The outlines
 

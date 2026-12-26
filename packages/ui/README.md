@@ -40,13 +40,15 @@ export function Invite() {
   `<UiProvider locale="ja-JP" theme="system" words={{ ja }}>`. The components speak English; `ja` and
   `zhHans` are ready to import, and any other language is an object of the same shape. Inside,
   `useUi()` returns `{ locale, theme, setLocale, setTheme }` for a switch in your header.
-- A bundler keeps only the components you use, and only their styles.
+- A bundler keeps only the components you use, and only their styles, when you import them by name. esbuild keeps the
+  styles of all components.
 - With a strict Content-Security-Policy, give the nonce of `style-src` to hono's provider:
   `<UiProvider nonce={nonce}>`.
 - `@najimu/ui/styles.css` has all the styles in one file, for a page that no bundler makes, such as
   React or Preact drawn only on a server. It includes those of `@najimu/core` and `@najimu/theme`. Link it only there (in hono with
   `<UiProvider styles={false}>`), or the page gets the styles twice.
-- All CSS is in `@layer najimu`, so your own CSS wins.
+- All CSS is in `@layer najimu`, so your own CSS wins. That includes a reset such as `button { font: inherit }`:
+  [put it in `@layer najimu.reset`](https://aozame-io.github.io/najimu/install#set-up-your-app).
 
 For the text and background of the page, use the same values:
 
