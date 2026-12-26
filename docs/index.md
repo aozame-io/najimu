@@ -13,6 +13,10 @@ hero:
       text: See the components
       link: /components/
     - theme: alt
+      text: Open the sample apps
+      link: /apps/
+      target: _self
+    - theme: alt
       text: Open the catalog
       link: /catalog/
       target: _self
@@ -91,3 +95,4 @@ either without the other.
 3. Build a [form](./forms.md)
 
 The [Najimu catalog](https://aozame-io.github.io/najimu/catalog/) shows every component in every state.
+To see whole apps, each in a look of its own, open the [sample apps](./samples.md).

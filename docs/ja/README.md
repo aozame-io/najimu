@@ -34,6 +34,7 @@ Najimu は React、Preact、hono/jsx で使う部品のセットです。アイ�
 
 ## コピーして使う画面
 
+- [サンプルアプリ](./samples.md)
 - [コピーして使う画面](./screens/index.md)
 - [ログイン](./screens/sign-in.md)
 - [設定画面](./screens/settings.md)
@@ -88,4 +89,4 @@ Najimu は React、Preact、hono/jsx で使う部品のセットです。アイ�
 - [電卓](./components/calculator.md)
 - [ダイス](./components/dice.md)
 
-<!-- translated from: 2afea93d2560 -->
+<!-- translated from: 258321929686 -->

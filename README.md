@@ -43,9 +43,10 @@ mise run fmt     # 整形と、自動で直せる指摘の修正
 mise run pack    # 19 個を npm に出す形で dist/ に書き出して確かめる。1 つだけなら bun packages/ui/pack.ts dist/ui
 mise run test:e2e   # 部品をブラウザーで人のように操作する試験（Preact と React）
 
+mise run dev:samples   # サンプルアプリ（samples/）を開く
 mise run dev:catalog   # カタログ（packages/catalog）を開く
 mise run site:dev      # ガイドのサイト（docs/ と site/）を開く
-mise run site:build    # ガイドとカタログを、公開する形にビルドする
+mise run site:build    # ガイドとカタログとサンプルアプリを、公開する形にビルドする
 ```
 
 - パッケージの間の依存に輪は作りません。ほかのパッケージの中身は `internal.ts` から読みます。

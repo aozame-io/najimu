@@ -2,6 +2,8 @@
 
 Najimu 的每种颜色、尺寸和字体都是以 `--najimu-` 开头的 CSS 变量。修改变量，所有组件都会随之改变。
 
+在[示例应用](./samples.md)中，可以在完整的应用上尝试六种外观，并复制自己调好的外观的代码。
+
 ## 浅色和深色 {#light-and-dark}
 
 默认是浅色主题。要更改时，给 `UiProvider` 传入 `dark`，或传入 `system` 以跟随设备的设置。在其内部的任何地方都可以用 `useUi` 更改，
@@ -247,4 +249,4 @@ export default function OwnButtons() {
 
 不要针对组件自己的类名（`najimu-button-btn` 等）编写 CSS。它们属于内部细节，任何版本都可能改变。
 
-<!-- translated from: 75896c4cfcdd -->
+<!-- translated from: fcf21d973b48 -->

@@ -1,0 +1,6 @@
+/* Over the page while it scrolls */
+.player {
+  position: sticky;
+  bottom: 0;
+  z-index: var(--najimu-layer-sticky);
+}

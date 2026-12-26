@@ -12,7 +12,7 @@ export type Locale = {
   /** `<html lang>` */
   lang: string;
   description: string;
-  nav: { guide: string; components: string; icons: string; catalog: string };
+  nav: { guide: string; components: string; icons: string; samples: string; catalog: string };
   /** npm の正式版でないものを見ているときの断り書き（site/channels.ts） */
   channel: { prerelease: string; unreleased: string; released: string; planned: string };
   /** Najimu のガイド（docs/）の props の表と、動く見本の名前 */
@@ -49,7 +49,13 @@ export const ENGLISH = {
   label: 'English',
   lang: 'en',
   description: 'Accessible UI components for React, Preact and hono/jsx, with no CSS to import.',
-  nav: { guide: 'Guide', components: 'Components', icons: 'Icons', catalog: 'Catalog' },
+  nav: {
+    guide: 'Guide',
+    components: 'Components',
+    icons: 'Icons',
+    samples: 'Samples',
+    catalog: 'Catalog',
+  },
   channel: {
     prerelease: 'These pages describe {version}, a prerelease. To install it:',
     unreleased:
@@ -84,7 +90,13 @@ export const LOCALES: Record<string, Locale> = {
     lang: 'ja',
     description:
       'React、Preact、hono/jsx で使える、アクセシブルな UI 部品。CSS の読み込みは要りません。',
-    nav: { guide: 'ガイド', components: '部品', icons: 'アイコン', catalog: 'カタログ' },
+    nav: {
+      guide: 'ガイド',
+      components: '部品',
+      icons: 'アイコン',
+      samples: 'サンプル',
+      catalog: 'カタログ',
+    },
     channel: {
       prerelease: 'プレリリース {version} のドキュメントです。インストールするには:',
       unreleased:
@@ -161,7 +173,7 @@ export const LOCALES: Record<string, Locale> = {
     label: '简体中文',
     lang: 'zh-CN',
     description: '用于 React、Preact 和 hono/jsx 的无障碍 UI 组件，不用导入 CSS。',
-    nav: { guide: '指南', components: '组件', icons: '图标', catalog: '目录' },
+    nav: { guide: '指南', components: '组件', icons: '图标', samples: '示例', catalog: '目录' },
     channel: {
       prerelease: '本文档对应预发布版本 {version}。安装命令：',
       unreleased: '本文档对应开发中的 main 分支，可能包含尚未发布到 npm 的功能。',

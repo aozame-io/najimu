@@ -18,10 +18,11 @@ import { FONT_CSS, REST_CSS } from './meta';
 /** Fontsource の名前 */
 const FAMILY = 'Noto Sans JP Variable';
 
-/** 字を集めるファイル。ガイド、画面の言葉、カタログ */
+/** 字を集めるファイル。ガイド、画面の言葉、サンプルアプリ、カタログ */
 const TEXTS = [
   'docs/ja/**/*.md',
   'site/*.ts',
+  'samples/**/*.{ts,tsx}',
   'packages/*/{src,texts,stories,docs}/**/*.{ts,tsx,mdx,md}',
 ];
 

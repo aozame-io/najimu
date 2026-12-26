@@ -8,7 +8,7 @@ import { currentChannel } from '../channels';
 import { EXCLUDED, joinCjkLines, readSidebar, siteHref, slugify } from '../docs';
 import { firstLanguageScript } from '../firstLanguage';
 import { ENGLISH, LOCALES, translationOf, type Locale } from '../locales';
-import { BASE, CATALOG_DIR, FONT_CSS, REPO, SITE } from '../meta';
+import { APPS_DIR, BASE, CATALOG_DIR, FONT_CSS, REPO, SITE } from '../meta';
 import { isCurrent } from '../translations';
 import { examplesInDev } from '../ui/examples';
 import { withUi } from '../ui/markdown';
@@ -47,6 +47,11 @@ const nav = ({ nav: text }: Pick<Locale, 'nav'>, code?: string): DefaultTheme.Na
     },
     { text: text.components, link: `${base}components/`, activeMatch: `^${base}components/` },
     { text: text.icons, link: `${base}icons` },
+    {
+      text: text.samples,
+      link: `/${APPS_DIR}/${code === undefined ? '' : `?lang=${code}`}`,
+      target: '_self',
+    },
     { text: text.catalog, link: `/${CATALOG_DIR}/`, target: '_self' },
     ...(channel.menu.length > 1 ? [{ text: channel.label, items: channel.menu }] : []),
   ];

@@ -15,6 +15,7 @@
         "@types/bun": "1.5.0",
         "@types/react": "19.3.4",
         "@types/react-dom": "19.3.0",
+        "axe-core": "4.14.1",
         "fast-check": "5.0.1",
         "hono": "5.0.3",
         "knip": "6.57.0",
@@ -343,6 +344,21 @@
         "react-dom": "19.3.1",
       },
     },
+    "samples": {
+      "name": "@najimu/samples",
+      "devDependencies": {
+        "@najimu/charts": "workspace:*",
+        "@najimu/core": "workspace:*",
+        "@najimu/dashboard": "workspace:*",
+        "@najimu/icons": "workspace:*",
+        "@najimu/media": "workspace:*",
+        "@najimu/ui": "workspace:*",
+        "hono": "5.0.3",
+        "preact": "11.3.0",
+        "react": "19.3.1",
+        "react-dom": "19.3.1",
+      },
+    },
     "site": {
       "name": "@najimu/site",
       "devDependencies": {
@@ -496,6 +512,8 @@
     "@najimu/office": ["@najimu/office@workspace:packages/office"],
 
     "@najimu/pdf": ["@najimu/pdf@workspace:packages/pdf"],
+
+    "@najimu/samples": ["@najimu/samples@workspace:samples"],
 
     "@najimu/site": ["@najimu/site@workspace:site"],
 

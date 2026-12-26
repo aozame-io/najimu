@@ -60,6 +60,12 @@ export default {
     // サイト。設定とテーマは knip の VitePress の対応が見つけ、残りは scripts/site.ts から読む
     // *.data.ts の default export は、VitePress が data loader として読む
     site: { entry: ['.vitepress/theme/*.data.ts'] },
+    // サンプルアプリ。入口は build.ts が名前で束ねる。hono のアプリは、写してから読む
+    samples: {
+      entry: ['{react,preact,hono}/*/main.tsx', 'preact/barMain.tsx'],
+      // react-dom は束ねるときに要る。core は build.ts が写す先で、ほかの部品が読む
+      project: part.project,
+    },
     // カタログ。設定・preview・ストーリーは CLI が実行時にパスで読む
     'packages/catalog': {
       entry: [

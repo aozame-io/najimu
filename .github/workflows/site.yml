@@ -1,4 +1,4 @@
-# ガイドとカタログ（site/）を GitHub Pages に出す。https://aozame-io.github.io/najimu/
+# ガイドとカタログ（site/）とサンプルアプリ（samples/）を GitHub Pages に出す。https://aozame-io.github.io/najimu/
 #
 # npm に出した版と、サイトの版をそろえる（site/channels.ts）。
 #   /        一番新しい正式版（まだ無いうちは一番新しいプレリリース。それも無ければ main）
@@ -17,6 +17,7 @@ on:
     paths: &paths
       - 'docs/**'
       - 'packages/**'
+      - 'samples/**'
       - 'site/**'
       - 'scripts/**'
       - 'bun.lock'
