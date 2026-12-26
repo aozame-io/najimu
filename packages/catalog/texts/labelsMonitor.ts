@@ -6,6 +6,8 @@ export const MONITOR_JA: Readonly<Record<string, string>> = {
   Logarithmic: '対数の軸',
   Together: 'カーソルをそろえる',
   Many: '十万個の数',
+  Checks: '毎分の確認',
+  Counted: '数え済み',
 };
 
 export const MONITOR_ZH: Readonly<Record<string, string>> = {
@@ -14,4 +16,6 @@ export const MONITOR_ZH: Readonly<Record<string, string>> = {
   Logarithmic: '对数轴',
   Together: '光标联动',
   Many: '十万个数字',
+  Checks: '每分钟检查',
+  Counted: '已统计',
 };

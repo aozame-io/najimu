@@ -303,6 +303,21 @@
   }
 }
 
+/* Long ones at the ends stay within the plot */
+@container (max-width: 40em) {
+  .are-long > :first-child {
+    justify-content: flex-start;
+  }
+
+  .are-long > :last-child {
+    justify-content: flex-end;
+  }
+
+  .are-long > .is-extra {
+    overflow: clip;
+  }
+}
+
 /* A phone with large text */
 @container (max-width: 20em) {
   .names > .is-rare {

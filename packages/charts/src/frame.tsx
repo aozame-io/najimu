@@ -81,9 +81,17 @@ export type FrameProps = Omit<ChartProps, 'min' | 'max'> & {
   mark: 'bar' | 'line';
   /** What is drawn once for the whole plot, under the columns. */
   under?: ReactElement | undefined;
+  /** How many names fit below the plot. Left out, as many as short ones do. */
+  mostNames?: number;
+  /** The same, over them: lines at places between. */
+  over?: ReactElement | undefined;
+  /** What `over` says, for screen readers. */
+  said?: readonly string[];
   /** What is drawn at each place: the bars of a row, or the points of the lines. */
-  renderColumn: (row: number) => ReactElement;
+  renderColumn: (row: number) => ReactElement | null;
 };
+
+const NONE: readonly never[] = [];
 
 /** Up to this many names fit under a plot, and half of them under a narrow one. */
 const NAMES = 12;
@@ -108,6 +116,9 @@ export function Frame({
   scale,
   mark,
   under,
+  over,
+  mostNames,
+  said = NONE,
   renderColumn,
   empty,
   ...own
@@ -141,8 +152,8 @@ export function Frame({
   const rowColors = mark === 'bar' ? rowColorsOf(data, series) : [];
   const marks = knownMarks(given);
   const [every, everyNarrow] = [
-    namedEvery(names.length, NAMES),
-    namedEvery(names.length, NAMES / 2),
+    namedEvery(names.length, mostNames ?? NAMES),
+    namedEvery(names.length, (mostNames ?? NAMES) / 2),
   ];
   const key = (at: number, mine?: string): ReactElement => (
     <span
@@ -213,9 +224,10 @@ export function Frame({
               </div>
             ))}
           </div>
+          {over}
           <MarkLines {...{ scale, marks }} />
         </div>
-        <div className={s['names']}>
+        <div className={cx(s['names'], mostNames !== undefined && s['are-long'])}>
           {names.map((name, row) => (
             <span
               // oxlint-disable-next-line react/no-array-index-key -- two rows may have the same name
@@ -231,6 +243,11 @@ export function Frame({
         </div>
       </div>
       <MarkTexts {...{ marks, write }} />
+      {said.map((text) => (
+        <div key={text} className={s['hidden']}>
+          {text}
+        </div>
+      ))}
       <Numbers
         isOpenable={table}
         {...{ label, xLabel, tableLabel, locale, names, series, values, notes, write }}

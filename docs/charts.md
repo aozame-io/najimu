@@ -264,6 +264,137 @@ Times are written as in [Days and times](#days-and-times): without a time zone, 
 
 <!-- props: TimeSeriesChartProps TimeSeries TimeEvent -->
 
+### One number and its levels
+
+`Gauge` shows one number between the least and the most it can be. `levels` say from where on it is good, high or too high: the thin arc around it
+shows them, and the word of the level is below the number, so that the color does not say it alone. Without a number, `null`, a dash stands there.
+
+```tsx file=src/Processor.tsx live=220
+import { Gauge } from '@najimu/charts/react';
+
+export default function Processor() {
+  return (
+    <Gauge
+      label="Processor in use"
+      value={0.74}
+      max={1}
+      format={{ style: 'percent' }}
+      levels={[
+        { from: 0, label: 'Fine', tone: 'success' },
+        { from: 0.7, label: 'High', tone: 'warning' },
+        { from: 0.9, label: 'Too high', tone: 'danger' },
+      ]}
+    />
+  );
+}
+```
+
+<!-- props: GaugeProps ChartLevel -->
+
+### How often each size comes
+
+An average hides that most answers are fast and a few very slow. `Histogram` counts how many there are of each size. Give it all the numbers as `values`,
+or, when a server has counted them already, `bins`. The bins need not be of the same size: each has a bar as wide as the others.
+
+```tsx file=src/ResponseTimes.tsx live=300
+import { Histogram } from '@najimu/charts/react';
+
+const bins = [
+  { from: 0, to: 25, count: 600 },
+  { from: 25, to: 50, count: 910 },
+  { from: 50, to: 100, count: 640 },
+  { from: 100, to: 250, count: 210 },
+  { from: 250, to: 500, count: 75 },
+];
+
+export default function ResponseTimes() {
+  return (
+    <Histogram
+      label="Response time"
+      bins={bins}
+      percentiles={[0.5, 0.95]}
+      format={{ style: 'unit', unit: 'millisecond', maximumFractionDigits: 0 }}
+      countLabel="Requests"
+      xLabel="Response time"
+    />
+  );
+}
+```
+
+From `bins`, a percentile is worked out as if the numbers of a bin were spread evenly in it. It is as exact as the bins are fine.
+
+<!-- props: HistogramProps HistogramBin -->
+
+### Which state it was in
+
+`StateTimeline` shows when each of several things was in which state. A span without a `to` goes on until the next one starts. Where no span is, nothing is known, and that
+part is hatched. The times are written as everywhere in the charts: [as a clock on the wall shows them](#days-and-times).
+
+```tsx file=src/Services.tsx live=220
+import { StateTimeline } from '@najimu/charts/react';
+
+export default function Services() {
+  return (
+    <StateTimeline
+      label="Services today"
+      from="2026-12-22T00:00"
+      to="2026-12-23T00:00"
+      share="up"
+      states={[
+        { key: 'up', label: 'Up', tone: 'success' },
+        { key: 'down', label: 'Down', tone: 'danger' },
+      ]}
+      rows={[
+        {
+          label: 'Payments',
+          spans: [
+            { from: '2026-12-22T00:00', state: 'up' },
+            { from: '2026-12-22T10:25', state: 'down' },
+            { from: '2026-12-22T11:40', state: 'up' },
+          ],
+        },
+        { label: 'Search', spans: [{ from: '2026-12-22T00:00', state: 'up' }] },
+      ]}
+    />
+  );
+}
+```
+
+With one check a minute, give all of them: equal ones that follow each other become one span. `share` counts only the time of which something is known.
+
+<!-- props: StateTimelineProps StateRow StateSpan TimelineState -->
+
+### Many hosts at once
+
+`HostMap` has a small field for each of many equal things. It is for finding the few that are not as the others: the name and the number show at the pointer. The worse the
+level, the stronger its color, so those stand out also for people who see red and green alike.
+
+```tsx file=src/Hosts.tsx live=220
+import { HostMap } from '@najimu/charts/react';
+
+const hosts = Array.from({ length: 40 }, (_, at) => ({
+  label: `web-${at + 1}`,
+  value: at === 12 ? null : ((at * 37) % 100) / 100,
+}));
+
+export default function Hosts() {
+  return (
+    <HostMap
+      label="Processor in use by host"
+      groups={[{ label: 'Tokyo', items: hosts }]}
+      levels={[
+        { from: 0, label: 'Fine', tone: 'success' },
+        { from: 0.7, label: 'High', tone: 'warning' },
+        { from: 0.9, label: 'Too high', tone: 'danger' },
+      ]}
+      format={{ style: 'percent' }}
+    />
+  );
+}
+```
+
+<!-- props: HostMapProps HostMapGroup HostMapItem -->
+
 ## A goal and the period before
 
 A number says little without another one to compare it with. `marks` draws a line across a bar or line chart at a number that
@@ -326,6 +457,58 @@ export default function Share() {
 ```
 
 <!-- props: DonutChartProps -->
+
+### Parts by their size
+
+`Treemap` is for dozens of parts of very different size, such as the disk by folder: each is a field as large as its number. Those of a `group` are beside each other in one color.
+To compare two parts that are nearly the same, a [`BarList`](#a-ranking) is better.
+
+```tsx file=src/Disk.tsx live=340
+import { Treemap } from '@najimu/charts/react';
+
+export default function Disk() {
+  return (
+    <Treemap
+      label="Disk in use"
+      format={{ style: 'unit', unit: 'gigabyte' }}
+      items={[
+        { label: 'photos', value: 412, group: 'Files' },
+        { label: 'films', value: 268, group: 'Files' },
+        { label: 'orders', value: 230, group: 'Database' },
+        { label: 'events', value: 145, group: 'Database' },
+        { label: 'access.log', value: 96, group: 'Logs' },
+      ]}
+    />
+  );
+}
+```
+
+A field that is too small for its words says them on hover, and screen readers read all of them.
+
+<!-- props: TreemapProps TreemapItem -->
+
+### From step to step
+
+`Funnel` shows how many go on from step to step. Between two steps stands how many of the one before went on: that is where to look for what goes wrong.
+
+```tsx file=src/Checkout.tsx live=240
+import { Funnel } from '@najimu/charts/react';
+
+export default function Checkout() {
+  return (
+    <Funnel
+      label="From the visit to the order"
+      items={[
+        { label: 'Visited the shop', value: 12480 },
+        { label: 'Put it in the cart', value: 1864 },
+        { label: 'Paid', value: 968 },
+      ]}
+    />
+  );
+}
+```
+
+<!-- props: FunnelProps ChartItem -->
 
 ## A ranking
 
@@ -589,7 +772,7 @@ Red and green do not mean bad and good here. They are two series like the others
 - Under a bar chart, a line chart and a heatmap, "Data table" opens the numbers as a table. That table is what screen readers read; the plot is
   hidden from them. `table={false}` takes the link away and keeps the table for screen readers.
 - `label` is the name of the chart and the caption of the table. `xLabel` is the heading of its first column.
-- `DonutChart` and `BarList` are lists for screen readers, with every number written out.
+- `DonutChart`, `BarList`, `Treemap`, `Funnel` and `HostMap` are lists for screen readers, with every number written out. A `Gauge` is a meter.
 - The points of a scatter chart are also a list, where the arrow keys go from one to the next. The table has all of them.
 - A `TimeSeriesChart` is a slider along the time that says the numbers there. What happened, its `events`, is read before the table.
 - The names and numbers of `marks` are read before the table.

@@ -8,7 +8,12 @@ lets people arrange them. What goes on it:
 - One number and how it changed: [`Stat`](./data.md), with a [`Sparkline`](../charts.md#sparkline)
 - Numbers over time, against a goal or against the period before: [`LineChart` and `BarChart`](../charts.md#a-goal-and-the-period-before)
 - Numbers that are watched, such as response times: [`TimeSeriesChart`](../charts.md#numbers-that-are-watched)
-- The parts of a whole: [`DonutChart`](../charts.md#parts-of-a-whole)
+- One number and its levels, such as a processor in use: [`Gauge`](../charts.md#one-number-and-its-levels)
+- How often each size comes: [`Histogram`](../charts.md#how-often-each-size-comes)
+- When a service was up or down: [`StateTimeline`](../charts.md#which-state-it-was-in)
+- Many hosts at once: [`HostMap`](../charts.md#many-hosts-at-once)
+- How many go on from step to step: [`Funnel`](../charts.md#from-step-to-step)
+- The parts of a whole: [`DonutChart`](../charts.md#parts-of-a-whole), or [`Treemap`](../charts.md#parts-by-their-size) for dozens of them
 - What there is most of: [`BarList`](../charts.md#a-ranking)
 - When it is busy: [`Heatmap`](../charts.md#two-things-by-color)
 - The period all of them show: [`DateRangePicker` with `presets`](./dates.md#periods-with-one-press)
