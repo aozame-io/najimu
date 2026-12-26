@@ -70,7 +70,7 @@
 - `DrawArea`、`drawingSvg`: [写真やページへの書き込み](./drawing.md)
 - `PageTools`: [ページを調べる道具](./page-tools.md)
 - `PictureButton`: [画面の一部を画像で保存する](./picture-button.md)
-- `Dashboard`: [ダッシュボード](./dashboards.md)
+- `Dashboard`、`TimeRangePicker`、`RefreshButton`、`QueryField`、`LogView`、`TraceView`、`AlertList`、`ServiceGoal`: [ダッシュボード](./dashboards.md)
 - `TiltCard`、`PaymentCard`、`MemberCard`、`Ticket`: [カードとチケット](./cards.md)
 - `Avatar`、`AvatarGroup`、`Code`、`CodeBlock`、`Kbd`、`Highlight`、`RelativeTime`: [データ](./data.md#people-code-and-keys)
 - `AvatarUpload`、`ImageCrop`、`useImageCrop`: [切り抜きとプロフィール画像](./cropping.md)
@@ -105,4 +105,4 @@
 
 - `Dice`、`rollDice`、`parseDice`: [ダイス](./dice.md)
 
-<!-- translated from: ce7c24cdbcd1 -->
+<!-- translated from: e7fc2e2562e7 -->

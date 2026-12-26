@@ -10,6 +10,9 @@ export const MONITOR_JA: Readonly<Record<string, string>> = {
   Counted: '数え済み',
   Colors: '色を変える',
   Highlight: '目立たせる',
+  Fixed: '決まった期間',
+  Follow: '末尾を追う',
+  Marked: '印を付ける',
 };
 
 export const MONITOR_ZH: Readonly<Record<string, string>> = {
@@ -22,4 +25,7 @@ export const MONITOR_ZH: Readonly<Record<string, string>> = {
   Counted: '已统计',
   Colors: '更改颜色',
   Highlight: '突出显示',
+  Fixed: '固定时间段',
+  Follow: '跟随末尾',
+  Marked: '标记',
 };

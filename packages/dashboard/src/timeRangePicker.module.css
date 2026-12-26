@@ -1,0 +1,52 @@
+.picker {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: var(--najimu-space-2xs);
+  align-items: center;
+  max-width: 100%;
+}
+
+.main {
+  display: inline-block;
+  min-width: 0;
+}
+
+/* Where it would be in the text; from there the script puts it beside the button */
+.panel {
+  position: fixed;
+  inset: auto;
+  box-sizing: border-box;
+  width: max-content;
+  max-width: calc(100vw - 2 * var(--najimu-space-m));
+  max-height: calc(100dvh - 2 * var(--najimu-space-xl));
+  padding: var(--najimu-space-l);
+  margin: 0;
+  overflow-y: auto;
+  color: var(--najimu-text);
+  background: var(--najimu-surface-raised);
+  border: 1px solid var(--najimu-border);
+  border-radius: var(--najimu-radius-m);
+  box-shadow: var(--najimu-shadow-m);
+}
+
+.sides {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--najimu-space-l) var(--najimu-space-xl);
+}
+
+.lasts {
+  display: grid;
+  grid-auto-rows: min-content;
+}
+
+.last {
+  justify-content: start;
+}
+
+.own {
+  display: grid;
+  gap: var(--najimu-space-m);
+  align-content: start;
+  min-width: 0;
+}

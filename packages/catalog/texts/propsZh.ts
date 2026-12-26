@@ -2564,4 +2564,68 @@ export const PROPS_ZH: Readonly<Record<string, string>> = {
     '用几个词说明测量的是什么：屏幕阅读器读出的名称。',
   'Which calls which. Those between keys that are not in `nodes` are left out.':
     '谁调用谁。含有 `nodes` 中没有的键的连线不会绘制。',
+  'A locale for the dates, such as `de-DE`. Left out, that of `UiProvider`, then of the page.':
+    '日期的区域设置，例如 `de-DE`。省略时用 `UiProvider` 的，其次是页面的。',
+  'Below the numbers: a small chart of how the budget went.':
+    '放在数字下方的内容：例如显示预算变化的小图表。',
+  'Called for Enter, with the text: the time to ask the server.':
+    '按 Enter 时调用，并收到文字：此时向服务器查询。',
+  'Called for a press on a span, and for Enter.': '按下某项处理或按 Enter 时调用。',
+  'Called while it is typed.': '输入时调用。',
+  'Fetch the numbers again. Called for a press, and by itself after each `value`.':
+    '重新获取数字。按下时调用，并按 `value` 的间隔自动调用。',
+  'How many there are of each state, above the list. Left out, they are there.':
+    '在列表上方显示各状态的数量。省略时显示。',
+  'How often it refreshes by itself, as a duration of ISO 8601: `PT30S`. `null` for never. Left out, the control keeps it itself.':
+    '自动刷新的间隔，写成 ISO 8601 的时长：`PT30S`。`null` 表示不自动刷新。省略时由组件自己保存。',
+  'In any order: those that need someone are shown first. Those of one state stay as they are given.':
+    '顺序不限：需要处理的排在前面。同一状态内保持传入的顺序。',
+  'In the order they are shown.': '按显示的顺序排列。',
+  'Instead of the list when there is none: that all is well.':
+    '一条都没有时代替列表显示的内容：说明一切正常。',
+  'Long lines go on below. Else they end at the edge, and are whole when opened.':
+    '长行换行显示。否则在边缘处截断，展开后可看到全部。',
+  'Marks a query that the server cannot read.': '标记服务器无法解析的查询。',
+  'Over which time: `30 days`.': '目标的时间范围：`30 天`。',
+  'Shows a button at each field, to look for the lines with the same value.':
+    '在每个字段处显示按钮，用于查找具有相同值的行。',
+  'Stays at the end while new lines come, until the reader scrolls away. For lines with the newest last.':
+    '有新行时保持在末尾，直到读者滚动离开。用于最新行在最后的情况。',
+  'The `id` of the span whose details the app shows.': '应用正在显示详情的处理的 `id`。',
+  'The height in pixels. Left out, 360.': '高度（像素）。省略时为 360。',
+  'The name of the field: `Search the logs`. In a `FormField`, leave it out.':
+    '字段的名称：`搜索日志`。在 `FormField` 中请省略。',
+  'The numbers are on their way: the button turns, and nothing more is asked for until they are there.':
+    '数字正在获取：按钮旋转，到达之前不会再次请求。',
+  'The same at first, where the app does not keep it. Left out, never.':
+    '应用不保存时的初始间隔。省略时不自动刷新。',
+  'The share that did go well: `0.9994`. `null` when nothing was measured yet.':
+    '实际成功的比例：`0.9994`。尚未测量时为 `null`。',
+  'The share that has to go well, below 1: `0.999` for 99.9%.':
+    '必须成功的比例，小于 1：99.9% 写成 `0.999`。',
+  'The span at first, where the app does not keep it. Left out, the last hour.':
+    '应用不保存时的初始时间范围。省略时为最近一小时。',
+  'The span that is shown. Left out, the control keeps it itself.':
+    '当前显示的时间范围。省略时由组件自己保存。',
+  'The spans up to now to choose with one press, as durations of ISO 8601. Left out, from 15 minutes to 30 days.':
+    '一次按下即可选择的、截至现在的时间范围，写成 ISO 8601 的时长。省略时从 15 分钟到 30 天。',
+  'The text at first, where the app does not keep it.': '应用不保存时的初始文字。',
+  'The text of the query. Left out, the control keeps it itself.':
+    '查询的文字。省略时由组件自己保存。',
+  'The time zone that the times are of, such as `Asia/Tokyo`. Left out, that of the browser.':
+    '时间所属的时区，例如 `Asia/Tokyo`。省略时用浏览器的时区。',
+  'What has to work: `Payments go through`.': '必须正常的是什么：`支付成功`。',
+  'What shows when there is no line, and nothing is loading or failed.':
+    '没有任何行，也没有在加载或失败时显示的内容。',
+  'What the lines are of, for screen readers: `Logs of the shop`.':
+    '是什么的日志，供屏幕阅读器使用：`商店的日志`。',
+  'What the list is of, for screen readers: `Alerts of the shop`.':
+    '是什么的列表，供屏幕阅读器使用：`商店的警报`。',
+  'What the trace is of, for screen readers: `GET /orders`.':
+    '是什么的追踪，供屏幕阅读器使用：`GET /orders`。',
+  'What the user can ask for, with the values that are known.': '用户可以查询的键，以及已知的值。',
+  'What there is to choose. Left out, from 10 seconds to 15 minutes.':
+    '可选的间隔。省略时从 10 秒到 15 分钟。',
+  'What was done, in any order.': '所做的处理，顺序不限。',
+  'Words to mark in the lines, as they were searched for.': '在各行中标出的词，即搜索的词。',
 };

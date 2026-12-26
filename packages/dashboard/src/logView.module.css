@@ -1,0 +1,169 @@
+.view {
+  position: relative;
+  min-width: 0;
+  container-type: inline-size;
+}
+
+.box {
+  overflow: auto;
+  font-family: var(--najimu-font-mono);
+  font-size: var(--najimu-text-s);
+  color: var(--najimu-text);
+  border: 1px solid var(--najimu-border);
+  border-radius: var(--najimu-radius-m);
+}
+
+.box:focus-visible {
+  outline: 2px solid var(--najimu-accent-text);
+  outline-offset: 1px;
+}
+
+.lines {
+  padding: 0;
+  margin: 0;
+  list-style: none;
+}
+
+/* Lines out of sight are not laid out, so that thousands of them stay light */
+.line {
+  contain-intrinsic-height: auto 25px;
+  content-visibility: auto;
+  border-inline-start: 3px solid var(--tone, transparent);
+}
+
+.is-accent {
+  --tone: var(--najimu-accent);
+}
+
+.is-warning {
+  --tone: var(--najimu-warning);
+}
+
+.is-danger {
+  --tone: var(--najimu-danger);
+}
+
+.row {
+  display: flex;
+  gap: var(--najimu-space-m);
+  min-height: 24px;
+  padding: var(--najimu-space-2xs) var(--najimu-space-m);
+}
+
+summary.row {
+  cursor: pointer;
+}
+
+summary.row:hover,
+details[open] > .row {
+  background: var(--najimu-surface-hover);
+}
+
+summary.row:focus-visible {
+  outline: 2px solid var(--najimu-accent-text);
+  outline-offset: -2px;
+}
+
+.time {
+  flex: none;
+  color: var(--najimu-text-muted);
+}
+
+.level {
+  flex: none;
+  width: 5ch;
+  color: var(--tone, var(--najimu-text-muted));
+  text-transform: uppercase;
+}
+
+.is-accent .level {
+  color: var(--najimu-accent-text);
+}
+
+.text {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.is-wrapped .text,
+details[open] .text {
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+}
+
+.fields {
+  display: grid;
+  grid-template-columns: fit-content(40%) minmax(0, 1fr);
+  gap: var(--najimu-space-2xs) var(--najimu-space-l);
+  padding: var(--najimu-space-s) var(--najimu-space-xl) var(--najimu-space-m);
+  margin: 0;
+  background: var(--najimu-surface-hover);
+}
+
+.pair {
+  display: grid;
+  grid-template-columns: subgrid;
+  grid-column: 1 / -1;
+  align-items: baseline;
+}
+
+.pair dt {
+  color: var(--najimu-text-muted);
+  overflow-wrap: anywhere;
+}
+
+.pair dd {
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+
+.find {
+  min-height: 24px;
+  padding: 0;
+  font: inherit;
+  color: var(--najimu-accent-text);
+  text-align: start;
+  text-decoration: underline;
+  cursor: pointer;
+  background: none;
+  border: 0;
+  border-radius: var(--najimu-radius-s);
+}
+
+.find:focus-visible {
+  outline: 2px solid var(--najimu-accent-text);
+}
+
+.day {
+  padding: var(--najimu-space-s) var(--najimu-space-m) var(--najimu-space-2xs);
+  font-weight: var(--najimu-weight-bold);
+  color: var(--najimu-text-muted);
+}
+
+.empty {
+  display: grid;
+  place-content: center;
+  height: 100%;
+  color: var(--najimu-text-muted);
+}
+
+.to-end {
+  position: absolute;
+  inset-block-end: var(--najimu-space-m);
+  inset-inline-end: var(--najimu-space-xl);
+  box-shadow: var(--najimu-shadow-m);
+}
+
+/* The text below its time, so that there is something to read of it */
+@container (max-width: 30em) {
+  .row {
+    flex-wrap: wrap;
+    column-gap: var(--najimu-space-s);
+  }
+
+  .text {
+    flex: 1 0 100%;
+  }
+}

@@ -69,7 +69,7 @@
 - `DrawArea`、`drawingSvg`：[在照片和页面上绘制](./drawing.md)
 - `PageTools`：[检查页面的工具](./page-tools.md)
 - `PictureButton`：[将页面的一部分保存为图片](./picture-button.md)
-- `Dashboard`：[仪表盘](./dashboards.md)
+- `Dashboard`、`TimeRangePicker`、`RefreshButton`、`QueryField`、`LogView`、`TraceView`、`AlertList`、`ServiceGoal`：[仪表盘](./dashboards.md)
 - `TiltCard`、`PaymentCard`、`MemberCard`、`Ticket`：[卡片和票券](./cards.md)
 - `Avatar`、`AvatarGroup`、`Code`、`CodeBlock`、`Kbd`、`Highlight`、`RelativeTime`：[数据](./data.md#people-code-and-keys)
 - `AvatarUpload`、`ImageCrop`、`useImageCrop`：[裁剪和头像](./cropping.md)
@@ -104,4 +104,4 @@
 
 - `Dice`、`rollDice`、`parseDice`：[骰子](./dice.md)
 
-<!-- translated from: ce7c24cdbcd1 -->
+<!-- translated from: e7fc2e2562e7 -->

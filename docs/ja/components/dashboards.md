@@ -19,6 +19,9 @@
 - 時間を使った所: [`FlameGraph`](../charts.md#where-the-time-went)
 - どこからどこへ: [`Sankey`](../charts.md#from-where-to-where)
 - いつ混むか: [`Heatmap`](../charts.md#two-things-by-color)
+- サービスのログと、1 つのリクエストの中身: [`LogView`](#logs-and-a-search-for-them) と [`TraceView`](#the-parts-of-one-request)
+- 起きている問題: [`AlertList`](#what-is-wrong-and-the-goal)。あとどれだけ失敗してよいか: [`ServiceGoal`](#what-is-wrong-and-the-goal)
+- 過去 1 時間などの期間: [`TimeRangePicker`](#the-time-that-all-of-it-shows)
 - 全部のウィジェットが表す期間: [`presets` を付けた `DateRangePicker`](./dates.md#periods-with-one-press)
 
 チャートは `@najimu/charts` という別のパッケージにあります。`Dashboard` だけなら要りません。
@@ -145,9 +148,242 @@ export function restore(all: ReadonlyMap<string, DashboardItem>, first: Dashboar
 データはウィジェットごとに読み込みます。待っている間は `Skeleton` を、失敗したら `LoadError` を中に置きます。`LoadError` の `onRetry` でやり直せます。こうすると、遅い数が 1 つあってもほかのウィジェットは待たされません。
 [知らせる](./feedback.md#waiting)を見てください。
 
+## 画面全体の期間 {#the-time-that-all-of-it-shows}
+
+`TimeRangePicker` で、ダッシュボード全体が表す期間を選びます。今までの一定時間か、ある時刻から別の時刻までです。`RefreshButton` は、押したときか決まった間隔で
+数を取り直します。
+
+```tsx file=src/Watched.tsx live=420
+import { TimeSeriesChart } from '@najimu/charts/react';
+import {
+  RefreshButton,
+  TimeRangePicker,
+  timeRangeOf,
+  type TimeRange,
+} from '@najimu/dashboard/react';
+import { Inline, Stack } from '@najimu/ui/react';
+import { useState } from 'react';
+
+/** Stands for the server of the app: 60 numbers between both ends. */
+function requestsBetween(from: string, to: string) {
+  const start = Date.parse(`${from}Z`);
+  const step = (Date.parse(`${to}Z`) - start) / 60;
+  return Array.from({ length: 61 }, (_, i) => ({
+    at: new Date(start + step * i).toISOString().slice(0, 19),
+    requests: 120 + Math.round(40 * Math.sin(i / 6) + 9 * Math.cos(i * 2)),
+  }));
+}
+
+export function Watched() {
+  const [range, setRange] = useState<TimeRange>({ last: 'PT1H' });
+  const [now, setNow] = useState(() => new Date());
+  const { from, to } = timeRangeOf(range, { now });
+  return (
+    <Stack>
+      <Inline>
+        <TimeRangePicker
+          value={range}
+          onChange={(next) => {
+            setRange(next);
+            setNow(new Date());
+          }}
+        />
+        <RefreshButton onRefresh={() => setNow(new Date())} defaultValue="PT30S" />
+      </Inline>
+      <TimeSeriesChart
+        label="Requests a second"
+        rows={requestsBetween(from, to)}
+        xKey="at"
+        series={[{ key: 'requests', label: 'Requests' }]}
+      />
+    </Stack>
+  );
+}
+```
+
+`TimeRange` は選ばれた形のまま保存します。ページのアドレスに入れるときも同じです。「過去 1 時間」は、明日開いても過去 1 時間になります。`timeRangeOf` で
+始まりと終わりが求まるので、チャートとサーバーに渡します。時刻はタイムゾーンの無い、壁の時計が示すとおりのものです。見る人がいろいろな場所にいるときは、
+両方に `timeZone` を渡します。
+
+`loading` の間、`RefreshButton` は次の更新をしません。遅いサーバーに二重に問い合わせることがなくなります。誰もページを見ていない間も休みます。
+レポートのように日の単位で選ぶときは、[`DateRangePicker`](./dates.md#periods-with-one-press) を使います。
+
+<!-- props: TimeRangePicker RefreshButton -->
+
+## ログと、その検索 {#logs-and-a-search-for-them}
+
+`LogView` はサービスが書いた行を見せ、`QueryField` はそれを絞り込みます。
+
+```tsx file=src/ShopLogs.tsx live=420
+import { LogView, QueryField, parseQuery, type LogLine } from '@najimu/dashboard/react';
+import { Stack } from '@najimu/ui/react';
+import { useState } from 'react';
+
+const KEYS = [
+  { key: 'service', label: 'Name of the service', values: ['web', 'orders', 'payments'] },
+  { key: 'level', label: 'How serious it is', values: ['info', 'warn', 'error'] },
+];
+
+const LINES: LogLine[] = [
+  {
+    id: '1',
+    at: '2026-12-22T09:30:01.120',
+    level: 'info',
+    text: 'GET /products 200',
+    fields: { service: 'web' },
+  },
+  {
+    id: '2',
+    at: '2026-12-22T09:30:02.480',
+    level: 'warn',
+    text: 'Stock is slow to answer',
+    fields: { service: 'orders' },
+  },
+  {
+    id: '3',
+    at: '2026-12-22T09:30:03.015',
+    level: 'error',
+    text: 'The bank did not answer',
+    fields: { service: 'payments' },
+  },
+];
+
+/** Stands for the server of the app. */
+function search(query: string) {
+  return LINES.filter((line) =>
+    parseQuery(query).every(({ key, value, not }) => {
+      const found =
+        key === undefined
+          ? line.text.toLowerCase().includes(value.toLowerCase())
+          : String(key === 'level' ? line.level : line.fields?.[key]) === value;
+      return found !== not;
+    }),
+  );
+}
+
+export function ShopLogs() {
+  const [query, setQuery] = useState('');
+  const [asked, setAsked] = useState('');
+  return (
+    <Stack>
+      <QueryField
+        aria-label="Search the logs"
+        placeholder="service:web -level:info"
+        keys={KEYS}
+        value={query}
+        onChange={setQuery}
+        onSubmit={setAsked}
+      />
+      <LogView
+        label="Logs of the shop"
+        lines={search(asked)}
+        empty="No line has this in it"
+        onFind={(key, value) => {
+          setQuery(`${key}:${value}`);
+          setAsked(`${key}:${value}`);
+        }}
+      />
+    </Stack>
+  );
+}
+```
+
+検索をするのはアプリです。`QueryField` は渡されたキーと値を候補に出し、Enter で `onSubmit` を呼ぶだけです。`parseQuery` で文字を項目に分けると、
+`key`、`operator`、`value` と、前に `-` が付いたかどうかの `not` になります。書かれた文字を、そのままデータベースのクエリに入れないでください。
+
+`fields` には、その行についてほかにわかっていることを入れます。行を開くと出ます。`onFind` を渡すと、同じ値を探すボタンがそれぞれに付きます。
+`follow` を付けると、読む人がスクロールして離れるまで一番新しい行を見せ続けます。全部の行がページにあるので、ブラウザーの検索で見つかります。
+その分、出すのは多くても数千行にして、期間を短くして探してもらいます。
+
+<!-- props: LogView QueryField -->
+
+## 1 つのリクエストの中身 {#the-parts-of-one-request}
+
+`TraceView` は、リクエストの中の処理と、それぞれにかかった時間を見せます。ほかの処理を待たせている長いものが目に入ります。
+
+```tsx file=src/Checkout.tsx live=260
+import { TraceView, type TraceSpan } from '@najimu/dashboard/react';
+import { useState } from 'react';
+
+const SPANS: TraceSpan[] = [
+  { id: 'a', name: 'POST /checkout', service: 'web', start: 0, duration: 820 },
+  { id: 'b', parent: 'a', name: 'createOrder', service: 'orders', start: 20, duration: 210 },
+  { id: 'c', parent: 'b', name: 'INSERT orders', service: 'database', start: 90, duration: 118 },
+  {
+    id: 'd',
+    parent: 'a',
+    name: 'charge',
+    service: 'payments',
+    start: 240,
+    duration: 560,
+    error: 'no answer',
+  },
+];
+
+export function Checkout() {
+  const [selected, setSelected] = useState<string>();
+  return (
+    <TraceView label="POST /checkout" spans={SPANS} selected={selected} onSelect={setSelected} />
+  );
+}
+```
+
+`start` と `duration` はミリ秒です。`start` はどこから数えてもよく、エポックからの値でも構いません。一番早いものが軸の 0 になります。
+`parent` の処理がまだ届いていないものは一番上の段に出るので、途中のトレースも読めます。たくさんのリクエストを合計して見るときは
+[`FlameGraph`](../charts.md#where-the-time-went) を使います。
+
+<!-- props: TraceView -->
+
+## 起きている問題と、目標 {#what-is-wrong-and-the-goal}
+
+`AlertList` は、起きている問題を、対応が要るものから順に並べます。`ServiceGoal` は、サービスが目標（SLO）をどれくらい守れているかと、
+目標を割るまでにあとどれだけ失敗してよいかを見せます。
+
+```tsx file=src/Health.tsx live=360
+import { AlertList, ServiceGoal } from '@najimu/dashboard/react';
+import { Button, Card, Empty, Stack } from '@najimu/ui/react';
+
+export function Health({ onSilence }: { onSilence: (id: string) => void }) {
+  return (
+    <Stack>
+      <Card>
+        <ServiceGoal label="Payments go through" target={0.999} actual={0.9995} period="30 days" />
+      </Card>
+      <AlertList
+        label="Alerts of the shop"
+        empty={<Empty>Nothing is wrong</Empty>}
+        items={[
+          { id: 'disk', title: 'The disk is nearly full', state: 'resolved', time: '40 minutes' },
+          {
+            id: 'pay',
+            title: 'Many payments fail',
+            state: 'firing',
+            time: '12 minutes',
+            detail: '6.2% of 5%',
+            href: '/alerts/pay',
+            actions: (
+              <Button size="s" onClick={() => onSilence('pay')}>
+                Silence
+              </Button>
+            ),
+          },
+        ]}
+      />
+    </Stack>
+  );
+}
+```
+
+状態は `firing`（発生中）、`pending`（様子見）、`silenced`（通知を止めている）、`resolved`（解決済み）の 4 つです。新しいアラートが来ても、一覧からの
+お知らせはありません。知らせるには [`toast`](./feedback.md) を使います。
+
+`target` と `actual` はパーセントではなく割合です。99.9% は `0.999` と書きます。数は切り上げないので、99.89% が、守れた 99.9% のように見えることはありません。
+
+<!-- props: AlertList ServiceGoal -->
+
 ## 写して使えるページ {#a-whole-page-to-copy}
 
 Najimu のカタログの「Examples / Shop overview」に、出来上がったページがあります。上に期間、その下に 8 つのウィジェットがあり、足す、元に戻す、最初に戻す操作もできます。
 ソースは `packages/catalog/stories/shop` にあります。
 
-<!-- translated from: 9647e123d344 -->
+<!-- translated from: 183ff2626c84 -->

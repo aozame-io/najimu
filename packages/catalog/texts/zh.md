@@ -2957,6 +2957,77 @@ VRM 是人物的文件。通过 `vrm` 传入 `@pixiv/three-vrm` 后，人物会�
 
 有 `href` 时，每个节点都是该服务页面的链接。
 
+## components-alertlist
+
+列出服务的问题，需要处理的排在前面。
+
+- 状态不只用颜色，还用文字和形状表达
+- `detail` 写当前数字和限值，`actions` 放处理用的按钮
+
+## components-logview
+
+显示服务写出的行，每行带有时间和级别。
+
+- 有 `fields` 的行可以展开阅读，也可以查找具有相同值的其他行
+- 级别同时用文字和颜色表示
+- 看不见的行也在页面上，因此浏览器的搜索能找到。请显示几千行以内，更早的行用 `onLoadMore` 加载
+
+## components-logview--marked
+
+标出搜索的词。使用 `wrap` 时长行会换行。
+
+## components-logview--follow
+
+使用 `follow` 时，会保持在最新的行，直到读者滚动离开。
+
+## components-queryfield
+
+用一行文字查询日志、追踪或数字，例如 `service:web -level:debug duration:>500`。
+
+- 输入时先提示键，再提示该键的值
+- 按 Enter 会调用 `onSubmit`。文字的含义由应用决定，`parseQuery` 可以把它拆开
+
+## components-queryfield--invalid
+
+服务器无法解析的查询。
+
+## components-refreshbutton
+
+按下时或自动重新获取仪表盘的数字。
+
+- `loading` 期间不会再次请求，不会重复询问缓慢的服务器
+- 没有人看的页面不会请求。再次可见时，如果已到时间就立即刷新
+
+## components-servicegoal
+
+显示服务达成目标（SLO）的情况，以及错误预算还剩多少：在未达成目标之前还可以出错的量。
+
+- 目标为 99.9% 时，允许 0.1% 出错。达到 99.95% 就是用掉了一半
+- 数字不会向上取整：99.89% 不会看起来像达成了 99.9%
+
+## components-servicegoal--several
+
+剩余充足、所剩不多和已经用完的情况。
+
+## components-timerangepicker
+
+选择整个仪表盘显示的时间范围：截至现在的一段时间，或从某一时间到另一时间。
+
+- 箭头移到前后的时间段，放大镜让时间段加倍
+- 截至现在的一段时间写成 ISO 8601 的时长，例如 `PT15M`。`timeRangeOf` 给出它的两端
+
+## components-timerangepicker--fixed
+
+从某一时间到另一时间。时间是墙上时钟显示的时间，不带时区。
+
+## components-traceview
+
+上下排列显示一个请求由哪些处理组成、各花了多长时间：可以找出让其他处理等待的那一个。
+
+- 处理的顺序不限，`parent` 说明它属于哪一个
+- 三角形可以收起其中的处理。按下一行会选中它，由应用显示详情
+- 用键盘时，方向键移动、展开和收起，Enter 选中
+
 ## components-dashboard
 
 并排的小组件：数字、图表、列表。在 `editing` 时，每个人可以按自己的需要排列。

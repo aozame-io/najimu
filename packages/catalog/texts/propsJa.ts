@@ -2660,4 +2660,70 @@ export const PROPS_JA: Readonly<Record<string, string>> = {
     '何を測ったかを短い言葉で。スクリーンリーダーが読む名前になります。',
   'Which calls which. Those between keys that are not in `nodes` are left out.':
     'どれがどれを呼ぶか。`nodes` に無いキーが入っているものは描きません。',
+  'A locale for the dates, such as `de-DE`. Left out, that of `UiProvider`, then of the page.':
+    '日付のロケール。`de-DE` など。省くと `UiProvider` のもの、それも無ければページのものです。',
+  'Below the numbers: a small chart of how the budget went.':
+    '数の下に置くもの。許容量がどう減ったかの小さなグラフなどです。',
+  'Called for Enter, with the text: the time to ask the server.':
+    'Enter で呼ばれ、文字を受け取ります。サーバーに問い合わせるのはこのときです。',
+  'Called for a press on a span, and for Enter.': '処理を押したときと、Enter で呼ばれます。',
+  'Called while it is typed.': '入力するたびに呼ばれます。',
+  'Fetch the numbers again. Called for a press, and by itself after each `value`.':
+    '数を取り直します。押したときと、`value` の間隔ごとに呼ばれます。',
+  'How many there are of each state, above the list. Left out, they are there.':
+    '状態ごとの件数を一覧の上に出します。省くと出ます。',
+  'How often it refreshes by itself, as a duration of ISO 8601: `PT30S`. `null` for never. Left out, the control keeps it itself.':
+    '自動更新の間隔。`PT30S` のような ISO 8601 の期間で書きます。`null` なら自動では更新しません。省くと部品が自分で持ちます。',
+  'In any order: those that need someone are shown first. Those of one state stay as they are given.':
+    '順番は自由です。対応が要るものから先に並びます。同じ状態の中では、渡した順のままです。',
+  'In the order they are shown.': '表示する順に並べます。',
+  'Instead of the list when there is none: that all is well.':
+    '1 件も無いときに一覧の代わりに出すもの。問題が無いことを伝えます。',
+  'Long lines go on below. Else they end at the edge, and are whole when opened.':
+    '長い行を折り返します。付けないと端で切れ、開くと全部読めます。',
+  'Marks a query that the server cannot read.': 'サーバーが読めないクエリに印を付けます。',
+  'Over which time: `30 days`.': 'どの期間での目標か。`30 日間` など。',
+  'Shows a button at each field, to look for the lines with the same value.':
+    'それぞれの項目にボタンが付き、同じ値の行を探せます。',
+  'Stays at the end while new lines come, until the reader scrolls away. For lines with the newest last.':
+    '新しい行が来ても末尾を見せ続けます。読む人がスクロールして離れると止まります。新しい行が最後に来る並びで使います。',
+  'The `id` of the span whose details the app shows.': 'アプリが詳細を見せている処理の `id`。',
+  'The height in pixels. Left out, 360.': '高さ（ピクセル）。省くと 360 です。',
+  'The name of the field: `Search the logs`. In a `FormField`, leave it out.':
+    '欄の名前。`ログを検索` など。`FormField` の中では要りません。',
+  'The numbers are on their way: the button turns, and nothing more is asked for until they are there.':
+    '数を取りに行っている間 `true` にします。ボタンが回り、届くまで次の更新はしません。',
+  'The same at first, where the app does not keep it. Left out, never.':
+    'アプリが持たないときの、最初の間隔。省くと自動では更新しません。',
+  'The share that did go well: `0.9994`. `null` when nothing was measured yet.':
+    '実際にうまくいった割合。`0.9994` など。まだ測れていないときは `null` です。',
+  'The share that has to go well, below 1: `0.999` for 99.9%.':
+    'うまくいく必要がある割合。1 より小さい数で、99.9% なら `0.999` です。',
+  'The span at first, where the app does not keep it. Left out, the last hour.':
+    'アプリが持たないときの、最初の期間。省くと過去 1 時間です。',
+  'The span that is shown. Left out, the control keeps it itself.':
+    '表示している期間。省くと部品が自分で持ちます。',
+  'The spans up to now to choose with one press, as durations of ISO 8601. Left out, from 15 minutes to 30 days.':
+    'ひと押しで選べる、今までの期間。ISO 8601 の期間で書きます。省くと 15 分から 30 日までです。',
+  'The text at first, where the app does not keep it.': 'アプリが持たないときの、最初の文字。',
+  'The text of the query. Left out, the control keeps it itself.':
+    'クエリの文字。省くと部品が自分で持ちます。',
+  'The time zone that the times are of, such as `Asia/Tokyo`. Left out, that of the browser.':
+    '時刻のタイムゾーン。`Asia/Tokyo` など。省くとブラウザーのものです。',
+  'What has to work: `Payments go through`.': '何がうまくいく必要があるか。`決済が通る` など。',
+  'What shows when there is no line, and nothing is loading or failed.':
+    '1 行も無く、読み込み中でも失敗でもないときに出すもの。',
+  'What the lines are of, for screen readers: `Logs of the shop`.':
+    '何のログか。スクリーンリーダー用です。`店のログ` など。',
+  'What the list is of, for screen readers: `Alerts of the shop`.':
+    '何の一覧か。スクリーンリーダー用です。`店のアラート` など。',
+  'What the trace is of, for screen readers: `GET /orders`.':
+    '何のトレースか。スクリーンリーダー用です。`GET /orders` など。',
+  'What the user can ask for, with the values that are known.':
+    '使う人が指定できるキーと、わかっている値。',
+  'What there is to choose. Left out, from 10 seconds to 15 minutes.':
+    '選べる間隔。省くと 10 秒から 15 分までです。',
+  'What was done, in any order.': '行った処理。順番は自由です。',
+  'Words to mark in the lines, as they were searched for.':
+    '行の中で目立たせる言葉。検索した言葉を渡します。',
 };
