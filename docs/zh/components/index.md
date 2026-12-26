@@ -74,7 +74,7 @@
 - `TiltCard`、`PaymentCard`、`MemberCard`、`Ticket`：[卡片和票券](./cards.md)
 - `Avatar`、`AvatarGroup`、`Code`、`CodeBlock`、`Kbd`、`Highlight`、`RelativeTime`：[数据](./data.md#people-code-and-keys)
 - `AvatarUpload`、`ImageCrop`、`useImageCrop`：[裁剪和头像](./cropping.md)
-- `Image`、`Gallery`、`Carousel`、`Video`、`MiniWindowHost`：[图片和视频](./media.md)
+- `Image`、`Gallery`、`Carousel`、`Video`、`StageLayout`、`MiniWindowHost`：[图片和视频](./media.md)
 - `QrCode`、`Barcode`、`qrCodeSvg`、`barcodeSvg`、`codeImage`、`qrCodeError`、`barcodeError`：[二维码和条形码](./codes.md)
 - `Keyboard`：[屏幕键盘](./keyboard.md)
 
@@ -105,4 +105,4 @@
 
 - `Dice`、`rollDice`、`parseDice`：[骰子](./dice.md)
 
-<!-- translated from: 6e5a45ee82a7 -->
+<!-- translated from: 1d19d71bdc43 -->

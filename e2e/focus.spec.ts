@@ -101,6 +101,24 @@ const CASES: Case[] = [
     lands: (page) => page.getByRole('slider', { name: 'Volume' }),
   },
   {
+    name: 'what is beside a video is closed',
+    story: 'components-stagelayout--theater',
+    press: button('Close'),
+    lands: button('Chat'),
+  },
+  {
+    name: 'what is beside a video is opened',
+    story: 'components-stagelayout--closed',
+    press: button('Chat'),
+    lands: button('Close'),
+  },
+  {
+    name: 'a video goes to the small window',
+    story: 'components-stagelayout--small-window',
+    press: button('Small window'),
+    lands: (page) => page.getByRole('region', { name: 'The square' }),
+  },
+  {
     name: 'the list of a map is closed',
     story: 'maps-streetmap--list-of-places',
     press: button('Close the list'),

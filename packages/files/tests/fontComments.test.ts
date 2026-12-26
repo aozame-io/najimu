@@ -104,6 +104,10 @@ describe('comments', () => {
     await press('Comment on B U+0042');
     await send('Too wide');
     await press('C U+0043');
+    // The comment goes where the font is now: on a slow machine that is drawn after the wait
+    const chosen = '.najimu-cell[aria-pressed="true"]';
+    await waitFor(() => all(chosen).some((cell) => cell.textContent === 'C'));
+    await flush();
     await press('Add a comment');
     await send('Too thin');
     expect(onAdd.mock.calls.map(([text, place]) => [text, place])).toEqual([

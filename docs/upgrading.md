@@ -50,6 +50,9 @@ There is **no error** for these.
 - `FormField` takes `required` without a word: it is said in the language of the page
 - `Progress` without `value` shows that something goes on. `max` is 1 when it is left out, also in `ProgressCircle` and `Meter`
 - `SegmentedControl` has `disabled`
+- `StageLayout` puts a chat or anything else beside a video or a call, and has a theater view. See [Pictures and video](./components/media.md#a-video-with-a-chat-beside-it)
+- `ChatMessages` has `compact`, for a busy chat beside a video
+- The small window of `MiniWindowHost` can be dragged wider at its edge, and a `Video` in it has a button that sends it to the corner. `useMiniWindow().dock()` does the same
 - `SearchField` calls the `onKeyDown` of the app, which it left out before
 - A new package, `@najimu/organization`, has the parts to manage an organization: members, invitations, permissions, teams. See [Organizations](./components/organizations.md)
 
