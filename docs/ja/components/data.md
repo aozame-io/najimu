@@ -793,13 +793,24 @@ function note({ start }: EventSpan) {
 
 export default function Jobs() {
   return (
-    <EventTimeline label="Jobs" events={jobs} unit="week" weekStart={1} newestFirst note={note} />
+    <EventTimeline
+      label="Jobs"
+      events={jobs}
+      unit="week"
+      weekStart={1}
+      newestFirst
+      open={1}
+      note={note}
+    />
   );
 }
 ```
 
 - `note` は行の `start` と `end` と `events` を受け取ります。何も起きなかった行でも呼ばれ、その行は何週間分にもなることがあります。`Badge`
   も返せますが、行そのものがボタンなので、押せるものは入れないでください
+- `open` を渡すと、最初から開いた行ができます。スクリプトの無いページでも開いています。`open={1}` は、何かが起きた行のうちいちばん上の行です。
+  `newestFirst` なら最新の行になります。ほかの行は `open={({ start }) => start.startsWith('2026-12-14')}` のように関数で選びます。そのあとは
+  読む人が開け閉めします
 - 週の始まりは、読む人の国の習慣に合わせます。`note` で週ごとの値を引くときは `weekStart` を決めて、誰が見ても同じ週になるようにしてください
 
 <!-- props: EventTimeline TimelineEvent EventKind EventPeriod EventSpan -->
@@ -828,4 +839,4 @@ export default function Results() {
 
 <!-- props: Highlight -->
 
-<!-- translated from: 8fdd1ba4561a -->
+<!-- translated from: 10afb097ba0c -->

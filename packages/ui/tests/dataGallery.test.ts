@@ -176,4 +176,29 @@ describe.each(FRAMEWORKS)('%s', (framework) => {
     expect(await made()).toMatchObject({ 2: ['Fruit', 'Nuts'] });
     expect(await run('document.activeElement.ariaLabel')).toBe('Move Fruit');
   });
+
+  test('the newest row of an event timeline is open before any script runs, and closes with a press', async () => {
+    /** Of each row: whether its button says that it is open, and which events can be seen. */
+    const rows = () =>
+      view.evaluate<[string, string[]][]>(`
+        [...document.querySelectorAll('#events ol > li')].map((row) => [
+          row.querySelector('button').getAttribute('aria-expanded'),
+          [...row.querySelectorAll('li')].filter((el) => el.checkVisibility() && el.offsetHeight > 0)
+            .map((el) => el.querySelector('[class*="title"]').textContent.trim()),
+        ])`);
+    const first: [string, string[]][] = [
+      ['true', ['The new one']],
+      ['false', []],
+    ];
+    await pages.load(framework, false);
+    expect(await rows()).toEqual(first);
+    await pages.load(framework);
+    await data();
+    expect(await rows()).toEqual(first);
+    await run(`document.querySelector('#events button').click()`);
+    expect(await rows()).toEqual([
+      ['false', []],
+      ['false', []],
+    ]);
+  });
 });

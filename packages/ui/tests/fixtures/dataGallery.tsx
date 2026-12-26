@@ -1,5 +1,5 @@
 /** @jsxImportSource #jsx */
-import { DataGrid, type GridColumn } from '../../../dashboard/src/index';
+import { DataGrid, EventTimeline, type GridColumn } from '../../../dashboard/src/index';
 import { DropZone } from '../../../files/src/index';
 /** The components for a lot of things: a table, a tree and a long list, with what they report. */
 import {
@@ -140,6 +140,18 @@ export function createDataGallery(useState: UseState) {
             columns={TASK_COLUMNS}
             rows={[{ ...TASK, name: '1040' }]}
             onEdit={() => {}}
+          />
+        </div>
+        <div id="events">
+          <EventTimeline
+            label="Events"
+            unit="day"
+            newestFirst
+            open={1}
+            events={[
+              { id: 'old', at: '2026-12-21', title: 'The old one' },
+              { id: 'new', at: '2026-12-22', title: 'The new one' },
+            ]}
           />
         </div>
         <output id="made">{JSON.stringify([color, files, order.map(({ title }) => title)])}</output>

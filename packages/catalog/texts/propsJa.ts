@@ -529,6 +529,8 @@ export const PROPS_JA: Readonly<Record<string, string>> = {
     '`unit="week"` のときの週の始まりの曜日。0 が日曜。省くと、その国の習慣に合わせます。',
   'The last row on top, and the last event first in each row: for reading back from today.':
     '最後の行をいちばん上にし、行の中でも最後の出来事を先に出します。今日からさかのぼって読むときに。',
+  'Which rows are open at first, also in a page without a script. A number counts from the top, past those in which nothing happened: with `newestFirst`, `1` is the newest. Or say it for each row.':
+    '最初から開いておく行。スクリプトの無いページでも開いています。数は、何も起きなかった行を飛ばして上から数えます。`newestFirst` なら `1` が最新の行です。行ごとに決める関数も渡せます。',
   'A few words at the end of a row, such as `Red 9.4 h` or a `Badge`. Asked for each row, also for a stretch in which nothing happened. Nothing to press: the row is a button itself.':
     '行の右端に出す短い言葉。`Red 9.4 h` や `Badge` など。何も起きなかった行も含めて、行ごとに呼ばれます。行そのものがボタンなので、押せるものは入れないでください。',
   'Its first moment, as a clock on the wall shows it: `2026-12-22T00:00`.':

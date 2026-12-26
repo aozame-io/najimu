@@ -15,17 +15,17 @@ For an app of your own, [install the package](./install.md) instead. A bundler t
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>Orders</title>
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@najimu/ui@0.1.1/styles.css" />
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@najimu/ui@0.1.2/styles.css" />
     <script type="importmap">
       {
         "imports": {
           "preact": "https://cdn.jsdelivr.net/npm/preact@11.3.0/dist/preact.mjs",
           "preact/hooks": "https://cdn.jsdelivr.net/npm/preact@11.3.0/hooks/dist/hooks.mjs",
           "preact/jsx-runtime": "https://cdn.jsdelivr.net/npm/preact@11.3.0/jsx-runtime/dist/jsxRuntime.mjs",
-          "@najimu/core/preact": "https://cdn.jsdelivr.net/npm/@najimu/core@0.1.1/preact.server.js",
-          "@najimu/core/preact/internal": "https://cdn.jsdelivr.net/npm/@najimu/core@0.1.1/preact.whole.js",
-          "@najimu/ui/preact": "https://cdn.jsdelivr.net/npm/@najimu/ui@0.1.1/preact.server.js",
-          "@najimu/icons/preact": "https://cdn.jsdelivr.net/npm/@najimu/icons@0.1.1/preact.js"
+          "@najimu/core/preact": "https://cdn.jsdelivr.net/npm/@najimu/core@0.1.2/preact.server.js",
+          "@najimu/core/preact/internal": "https://cdn.jsdelivr.net/npm/@najimu/core@0.1.2/preact.whole.js",
+          "@najimu/ui/preact": "https://cdn.jsdelivr.net/npm/@najimu/ui@0.1.2/preact.server.js",
+          "@najimu/icons/preact": "https://cdn.jsdelivr.net/npm/@najimu/icons@0.1.2/preact.js"
         }
       }
     </script>
@@ -79,7 +79,7 @@ What differs from an app with a bundler:
 
 - **The stylesheet is yours to link.** `styles.css` has the styles of all components and the `--najimu-` variables. Without it the
   components look like plain HTML
-- **Write the versions out.** `@najimu/ui@0.1.1`, not `@najimu/ui` or `@latest`: until 1.0, props can change between versions, and
+- **Write the versions out.** `@najimu/ui@0.1.2`, not `@najimu/ui` or `@latest`: until 1.0, props can change between versions, and
   a page nobody builds again should keep working. The newest version is on [npm](https://www.npmjs.com/package/@najimu/ui).
   All `@najimu` packages have the same version numbers
 - **`h()` instead of JSX.** JSX needs a build step. `h(Button, { tone: 'primary' }, 'Save')` is what
@@ -154,7 +154,7 @@ Build this page with Najimu (@najimu/ui), in one HTML file without a build step.
   stylesheet links (styles and typeface) and import map, with exact versions, and Preact's `h()`
   instead of JSX.
 - The components and their props, with a comment on each, are in
-  https://cdn.jsdelivr.net/npm/@najimu/ui@0.1.1/preact.d.ts. Read it before using a component, and use
+  https://cdn.jsdelivr.net/npm/@najimu/ui@0.1.2/preact.d.ts. Read it before using a component, and use
   no prop that is not in it.
 - Use the components for everything they cover (layout with Stack, Grid and Card; Heading; Button;
   FormField with TextField, Select, Switch; DataTable; Tabs; Dialog; Notice; Stat; Badge) and write

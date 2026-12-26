@@ -42,12 +42,13 @@ export const Days: Story = {
 export const HalfAYear: Story = {
   args: { label: 'Jobs', unit: 'day', events: busyDays(180), periods: busyPeriods },
 };
-/** `newestFirst` puts the last row on top, for reading back from today. `note` writes a few words at the end of a row. */
+/** `newestFirst` puts the last row on top, for reading back from today, and `open` has it open at first. `note` writes a few words at the end of a row. */
 export const NewestFirst: Story = {
   args: {
     label: 'Jobs',
     unit: 'day',
     newestFirst: true,
+    open: 1,
     events: busyDays(30),
     periods: busyPeriods,
     note: redHours,
