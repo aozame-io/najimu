@@ -54,6 +54,8 @@ There is **no error** for these.
 - `ChatMessages` has `compact`, for a busy chat beside a video
 - The small window of `MiniWindowHost` can be dragged wider at its edge, and a `Video` in it has a button that sends it to the corner. `useMiniWindow().dock()` does the same
 - `SearchField` calls the `onKeyDown` of the app, which it left out before
+- `@najimu/chat` has the screens of a video call: `VideoCall`, `CallLobby`, `IncomingCall`, and `useCallMedia` for the camera and the
+  microphone. See [Video calls](./components/calls.md)
 
 ## New in 0.1.4
 

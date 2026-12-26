@@ -1,5 +1,6 @@
 /** @jsxRuntime automatic */
 /** @jsxImportSource #jsx */
+import { NEW_TAB } from '#core/internal';
 import { useEffect, useState, type ReactNode } from '#jsx';
 
 import type { WordDocument } from './document';
@@ -155,7 +156,7 @@ function One({ inline, view }: { inline: Inline; view: DocxView }) {
       if (inline.href !== undefined)
         return (
           // oxlint-disable-next-line no-restricted-syntax -- only http, https and mailto get here
-          <a href={inline.href} target="_blank" rel="noopener noreferrer">
+          <a href={inline.href} {...NEW_TAB}>
             {children}
           </a>
         );

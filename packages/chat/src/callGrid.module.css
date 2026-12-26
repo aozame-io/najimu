@@ -1,0 +1,168 @@
+.grid {
+  position: relative;
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: var(--najimu-space-m);
+  width: 100%;
+  min-width: 0;
+  height: 100%;
+  min-height: 12em;
+}
+
+/* What is in it takes its size from here, and never the other way round */
+.stage {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+  container-type: size;
+}
+
+.stage:focus-visible {
+  outline: 2px solid var(--najimu-accent-text);
+  outline-offset: 2px;
+  border-radius: var(--najimu-radius-m);
+}
+
+/* The last row stands in the middle when it is not full */
+.tiles {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--najimu-space-m);
+  place-content: center center;
+  padding: 0;
+  margin: 0;
+  list-style: none;
+}
+
+/* A hair less than its part: what a browser rounds up would else wrap the row */
+.tiles > .place {
+  flex: none;
+  width: calc((100% - var(--najimu-space-m) * (var(--columns) - 1)) / var(--columns) - 0.1px);
+  height: calc((100% - var(--najimu-space-m) * (var(--rows) - 1)) / var(--rows) - 0.1px);
+}
+
+.tile {
+  height: 100%;
+  aspect-ratio: auto;
+}
+
+/* One is large: the others are in a row below it, or beside it where the place is wide */
+.large,
+.strip {
+  position: absolute;
+  inset-inline: 0;
+}
+
+.large {
+  inset-block: 0 calc(6rem + var(--najimu-space-m));
+}
+
+.large:last-child {
+  inset-block-end: 0;
+}
+
+.strip {
+  inset-block-end: 0;
+  display: flex;
+  gap: var(--najimu-space-m);
+  height: 6rem;
+  padding: 0;
+  margin: 0;
+  overflow: auto;
+  list-style: none;
+  scrollbar-width: thin;
+}
+
+.strip > .place {
+  flex: none;
+  width: 9rem;
+  height: 100%;
+}
+
+/* In the middle while there is room, and from the start when there is none */
+.strip > .place:first-child {
+  margin-inline-start: auto;
+}
+
+.strip > .place:last-child {
+  margin-inline-end: auto;
+}
+
+@container (width > 40rem) and (aspect-ratio > 1.2) {
+  .large {
+    inset-block: 0;
+    inset-inline: 0 calc(12rem + var(--najimu-space-m));
+  }
+
+  .large:last-child {
+    inset-inline-end: 0;
+  }
+
+  .strip {
+    inset-block: 0;
+    inset-inline: auto 0;
+    flex-direction: column;
+    width: 12rem;
+    height: auto;
+  }
+
+  .strip > .place {
+    width: 100%;
+    height: 6.75rem;
+  }
+
+  .strip > .place:first-child {
+    margin-block-start: auto;
+    margin-inline-start: 0;
+  }
+
+  .strip > .place:last-child {
+    margin-block-end: auto;
+    margin-inline-end: 0;
+  }
+}
+
+/* The own picture over that of the other one */
+.corner {
+  position: absolute;
+  inset-block-end: var(--najimu-space-m);
+  inset-inline-end: var(--najimu-space-m);
+  z-index: var(--najimu-layer-raised);
+  width: clamp(6rem, 24%, 14rem);
+  aspect-ratio: 4 / 3;
+  border: 2px solid var(--najimu-surface);
+  border-radius: var(--najimu-radius-m);
+  box-shadow: var(--najimu-shadow-m);
+}
+
+.pages {
+  display: flex;
+  flex: none;
+  gap: var(--najimu-space-m);
+  align-items: center;
+  justify-content: center;
+  font-size: var(--najimu-text-s);
+  color: var(--najimu-text-muted);
+}
+
+.pages > [aria-disabled] {
+  cursor: default;
+  opacity: 0.5;
+}
+
+.held {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--najimu-space-m);
+  align-items: center;
+  justify-content: center;
+  padding: var(--najimu-space-m);
+  font-size: var(--najimu-text-s);
+  color: var(--najimu-text);
+  background: var(--najimu-surface-raised);
+  border: 1px solid var(--najimu-border);
+  border-radius: var(--najimu-radius-m);
+}

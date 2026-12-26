@@ -41,7 +41,7 @@ describe('the credits a style writes as HTML', () => {
     [
       '<a href="https://openfreemap.org" target="_blank">OpenFreeMap</a> <a href="https://openmaptiles.org/">&copy; OpenMapTiles</a> Data from <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>',
       [
-        { text: 'OpenFreeMap', href: 'https://openfreemap.org' },
+        { text: 'OpenFreeMap', href: 'https://openfreemap.org/' },
         { text: '© OpenMapTiles', href: 'https://openmaptiles.org/' },
         { text: 'Data from' },
         { text: 'OpenStreetMap', href: 'https://www.openstreetmap.org/copyright' },

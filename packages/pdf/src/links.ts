@@ -1,19 +1,10 @@
 /**
  * The links of a page: a place over the page for each, which leads to an address or to a page of the
- * file. A PDF can name any address, also one that runs a script: only the kinds below become links.
+ * file. A PDF can name any address, also one that runs a script: only the web and a mail become links.
  */
+import { NEW_TAB, wholeAddress } from '#core/internal';
+
 import type { PdfLink } from './engine';
-
-/** What an address in a PDF may start with. `javascript:`, `data:`, `file:` and the rest lead nowhere. */
-const ALLOWED = new Set(['http:', 'https:', 'mailto:']);
-
-/** The address as a link may have it, or nothing where it is of another kind or no address at all. */
-export function safeAddress(url: string): string | undefined {
-  // Relative to nothing: an address in a PDF is whole, and a part of one would lead into the app
-  if (!URL.canParse(url)) return undefined;
-  const parsed = new URL(url);
-  return ALLOWED.has(parsed.protocol) ? parsed.href : undefined;
-}
 
 export type LinkOptions = {
   classes: { links: string; link: string };
@@ -29,12 +20,10 @@ export type LinkOptions = {
 
 function linkOf(doc: Document, link: PdfLink, options: LinkOptions): HTMLAnchorElement | undefined {
   const anchor = doc.createElement('a');
-  const address = link.url === undefined ? undefined : safeAddress(link.url);
+  const address = wholeAddress(link.url, 'mail');
   if (address !== undefined) {
     anchor.href = address;
-    // Another tab, which gets no hold of this one and is not told where the reader came from
-    anchor.target = '_blank';
-    anchor.rel = 'noopener noreferrer';
+    Object.assign(anchor, NEW_TAB);
     // The words of the link are in the text of the page, under it: its name is where it leads
     anchor.setAttribute('aria-label', address);
   } else if (link.page !== undefined && link.page >= 1 && link.page <= options.pages) {
