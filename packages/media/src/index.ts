@@ -49,6 +49,7 @@ export {
   type MiniWindowState,
 } from './miniWindow';
 export { MiniWindowHost, type MiniWindowHostProps } from './miniWindowHost';
+export { StageLayout, type StageLayoutProps } from './stageLayout';
 export { MiniWindowSlot, type MiniWindowSlotProps } from './miniWindowSlot';
 export {
   Video,

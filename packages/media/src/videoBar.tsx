@@ -37,6 +37,8 @@ type VideoBarProps = {
   captions: { shown: number; show: (index: number) => void };
   pip: Switch;
   full: Switch;
+  /** Goes to the corner of the page. Only inside a `MiniWindowHost`, while it is at its place. */
+  onDock: (() => void) | undefined;
   theater: boolean | undefined;
   onTheaterChange: ((theater: boolean) => void) | undefined;
 };
@@ -52,6 +54,7 @@ export function VideoBar({
   captions,
   pip,
   full,
+  onDock,
   theater,
   onTheaterChange,
 }: VideoBarProps) {
@@ -136,6 +139,9 @@ export function VideoBar({
             onClick={pip.toggle}
           />
         ) : null}
+        {onDock === undefined ? null : (
+          <IconButton key="dock" icon={<ShrinkIcon />} label={words.smallWindow} onClick={onDock} />
+        )}
         {theater === undefined ? null : (
           <IconButton
             key="theater"
