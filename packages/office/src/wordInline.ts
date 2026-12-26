@@ -1,5 +1,7 @@
 /** Reads what stands in a line of a Word file: text, links, pictures and the signs of notes. */
-import { safeAddress, type Relation } from './parts';
+import { wholeAddress } from '#core/internal';
+
+import type { Relation } from './parts';
 import { mathText } from './wordMath';
 import type { Inline, TextLook } from './wordModel';
 import { signOf } from './wordNumbers';
@@ -172,7 +174,7 @@ function piecesOf(parent: XmlNode | undefined, look: TextLook, context: InlineCo
       case 'hyperlink': {
         if (!context.piece(LINK)) return [];
         const children = piecesOf(node, look, context);
-        const href = safeAddress(context.relations.get(attrs['id'] ?? '')?.address);
+        const href = wholeAddress(context.relations.get(attrs['id'] ?? '')?.address, 'mail');
         const to = href === undefined ? attrs['anchor'] : undefined;
         return href === undefined && to === undefined
           ? children

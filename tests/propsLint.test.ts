@@ -30,6 +30,7 @@ const PARTS = {
   'a prop for HTML': `type P = { innerHTML: string };`,
   'props spread as they come': `const a = (props: P) => <div {...props} />;`,
   'an address as it comes': `const a = ({ href }: P) => <a href={href}>x</a>;`,
+  'a new tab with a rel of its own': `const a = <Link href="/a" target="_blank" rel="noopener">x</Link>;`,
   'a field with onSelect': `type P = { name?: string; onSelect: (id: string) => void };`,
   'a field with onSelect, before its name': `type P = { onSelect: (id: string) => void; name?: string };`,
   'a field that gives an event': `type P = { onChange?: (e: FieldEvent) => void };`,

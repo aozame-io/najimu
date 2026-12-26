@@ -1,5 +1,6 @@
 /** @jsxRuntime automatic */
 /** @jsxImportSource #jsx */
+import { NEW_TAB } from '#core/internal';
 import { SheetView } from '#files';
 import { useState, type ReactNode } from '#jsx';
 
@@ -41,8 +42,7 @@ function tableOf({ book, data, locale }: XlsxSheetProps) {
         className={cx(s['cell-text'], s['cell-link'])}
         // oxlint-disable-next-line no-restricted-syntax -- only http, https and mailto get here
         href={href}
-        target="_blank"
-        rel="noopener noreferrer"
+        {...NEW_TAB}
       >
         {text}
       </a>

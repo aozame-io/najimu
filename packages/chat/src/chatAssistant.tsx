@@ -1,6 +1,6 @@
 /** @jsxRuntime automatic */
 /** @jsxImportSource #jsx */
-import { wordsOf } from '#core/internal';
+import { wordsOf, NEW_TAB, textAddress } from '#core/internal';
 import {
   ChevronRightIcon,
   CircleAlertIcon,
@@ -250,13 +250,10 @@ export type ChatSourcesProps = {
   newTab?: boolean;
 };
 
-/** An address a text from anybody may link to: the web, or a page of the site itself. */
-const isSafe = (href: string): boolean => /^https?:\/\//iu.test(href) || !/^[^/?#]*:/u.test(href);
-
 /** The pages an answer was taken from, numbered, folded away below one line. */
 export function ChatSources({ items, label, open = false, newTab = false }: ChatSourcesProps) {
   const words = useWords();
-  const to = newTab ? { target: '_blank', rel: 'noopener noreferrer' } : {};
+  const to = newTab ? NEW_TAB : {};
   return (
     <details className={s['fold']} open={open}>
       <summary className={s['line']}>
@@ -267,20 +264,23 @@ export function ChatSources({ items, label, open = false, newTab = false }: Chat
         </span>
       </summary>
       <ol className={s['sources']}>
-        {items.map(({ title, href, site }, at) => (
-          // oxlint-disable-next-line react/no-array-index-key -- a model may name the same page twice
-          <li key={at}>
-            {isSafe(href) ? (
-              // oxlint-disable-next-line no-restricted-syntax -- isSafe, which is stricter
-              <a href={href} {...to}>
-                {title}
-              </a>
-            ) : (
-              <span>{title}</span>
-            )}
-            {site === undefined ? null : <span className={s['site']}>{site}</span>}
-          </li>
-        ))}
+        {items.map(({ title, href, site }, at) => {
+          const address = textAddress(href, 'web');
+          return (
+            // oxlint-disable-next-line react/no-array-index-key -- a model may name the same page twice
+            <li key={at}>
+              {address === undefined ? (
+                <span>{title}</span>
+              ) : (
+                // oxlint-disable-next-line no-restricted-syntax -- textAddress has read it, which is stricter
+                <a href={address} {...to}>
+                  {title}
+                </a>
+              )}
+              {site === undefined ? null : <span className={s['site']}>{site}</span>}
+            </li>
+          );
+        })}
       </ol>
     </details>
   );

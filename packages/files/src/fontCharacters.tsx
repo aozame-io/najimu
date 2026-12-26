@@ -2,7 +2,7 @@
 /** @jsxImportSource #jsx */
 import { wordsOf } from '#core/internal';
 import { ChevronLeftIcon, ChevronRightIcon } from '#icons';
-import { useEffect, useMemo, useRef, useState } from '#jsx';
+import { useEffect, useLayoutEffect, useMemo, useRef, useState } from '#jsx';
 import { IconButton, Select, TextField, CopyButton, DataList } from '#ui';
 import { enCommon, cx, emojiMove } from '#ui/internal';
 
@@ -81,7 +81,8 @@ export function FontCharacters({ family, characters, locale, noted }: Props) {
     setChosen(goTo.character);
   }, [goTo, characters]);
   const onChoose = noted?.onChoose;
-  useEffect(() => {
+  // Before anybody can press the next button: a comment is about the one that is chosen by then
+  useLayoutEffect(() => {
     onChoose?.(chosen);
   }, [onChoose, chosen]);
   const wentRef = useRef<typeof goTo>(undefined);

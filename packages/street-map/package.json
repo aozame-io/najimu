@@ -29,6 +29,11 @@
     "./react": "./src/index.ts"
   },
   "imports": {
+    "#core/internal": {
+      "react": "@najimu/core/react/internal",
+      "hono": "@najimu/core/hono/internal",
+      "default": "@najimu/core/preact/internal"
+    },
     "#icons": "@najimu/icons",
     "#jsx": {
       "react": "@najimu/core/jsx/react",

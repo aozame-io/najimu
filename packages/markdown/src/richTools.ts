@@ -1,8 +1,9 @@
 /** The buttons of the rich text editor, and how the address of a link is read. */
+import { textAddress } from '#core/internal';
+
 import type { DrawingName } from './drawings';
 import type { Command } from './pm';
 import { code, heading, list, mark, quote, type Pressed } from './richCommands';
-import { safeUrl } from './url';
 
 type ToolName = Exclude<DrawingName, 'preview'>;
 export type RichTool = {
@@ -53,5 +54,5 @@ export function addressOf(typed: string): string | undefined {
   const address = typed.trim();
   if (address === '') return undefined;
   if (OWN_MACHINE.test(address)) return `http://${address}`;
-  return safeUrl(SITE.test(address) ? `https://${address}` : address, 'link');
+  return textAddress(SITE.test(address) ? `https://${address}` : address, 'link');
 }
