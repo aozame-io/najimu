@@ -150,7 +150,7 @@
   padding-inline: 12%;
 }
 
-.slot {
+.bars > span {
   position: relative;
   flex: 0 1 24px;
   min-width: 1px;
@@ -212,6 +212,11 @@
   box-shadow: var(--najimu-shadow-m);
 }
 
+/* In a column, the name of the place and below it a line for each series */
+.column .tip {
+  color: var(--najimu-text-muted);
+}
+
 .column.is-end .tip {
   inset-inline: auto calc(50% + var(--najimu-space-m));
 }
@@ -226,17 +231,18 @@
   display: none;
 }
 
-.tip-title {
-  color: var(--najimu-text-muted);
-}
-
-.tip-row {
+.tip-row,
+.column .tip > div {
   display: flex;
   gap: var(--najimu-space-s);
   align-items: center;
 }
 
-.tip-value {
+.column .tip > div {
+  color: var(--najimu-text);
+}
+
+.column .tip b {
   padding-inline-start: var(--najimu-space-l);
   margin-inline-start: auto;
   font-weight: var(--najimu-weight-bold);
@@ -250,6 +256,9 @@
 
 /* A line at a number that matters. Over the marks, and under the numbers on hover */
 .mark {
+  /* Not the color of the first series */
+  --mark: initial;
+
   position: absolute;
   inset-inline: 0;
   pointer-events: none;
@@ -276,7 +285,7 @@
 }
 
 /* A long name is written over the edges of its place, to both sides */
-.name {
+.names > span {
   display: flex;
   flex: 1 1 0;
   justify-content: center;
@@ -285,7 +294,7 @@
 }
 
 @container (max-width: 480px) {
-  .name.is-extra {
+  .names > .is-extra {
     visibility: hidden;
   }
 }
@@ -325,7 +334,7 @@
   border-collapse: collapse;
 }
 
-.cell {
+.table :is(th, td) {
   padding: var(--najimu-space-xs) var(--najimu-space-l);
   font-weight: var(--najimu-weight-normal);
   text-align: end;
@@ -333,12 +342,12 @@
   border-block-end: 1px solid var(--najimu-border);
 }
 
-.cell.is-name {
+.table :is(th, td):first-child {
   padding-inline-start: 0;
   text-align: start;
 }
 
-.cell.is-head {
+.table thead th {
   color: var(--najimu-text-muted);
 }
 

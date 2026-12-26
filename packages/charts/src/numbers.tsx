@@ -1,6 +1,5 @@
 /** @jsxRuntime automatic */
 /** @jsxImportSource #jsx */
-import { cx } from './cx';
 import { tableWordOf, type ChartSeries } from './data';
 
 import s from './chart.module.css';
@@ -27,14 +26,12 @@ function DataTable({ label, xLabel, names, series, values, notes, write }: Numbe
         <tr>
           {xLabel === undefined ? (
             // oxlint-disable-next-line jsx-a11y/control-has-associated-label -- the corner above the names, when what they are is not said
-            <td className={cx(s['cell'], s['is-name'])} />
+            <td />
           ) : (
-            <th scope="col" className={cx(s['cell'], s['is-name'], s['is-head'])}>
-              {xLabel}
-            </th>
+            <th scope="col">{xLabel}</th>
           )}
           {series.map(({ key, label: name }) => (
-            <th key={key} scope="col" className={cx(s['cell'], s['is-head'])}>
+            <th key={key} scope="col">
               {name}
             </th>
           ))}
@@ -44,14 +41,12 @@ function DataTable({ label, xLabel, names, series, values, notes, write }: Numbe
         {names.map((name, row) => (
           // oxlint-disable-next-line react/no-array-index-key -- two rows may have the same name
           <tr key={row}>
-            <th scope="row" className={cx(s['cell'], s['is-name'])}>
-              {name}
-            </th>
+            <th scope="row">{name}</th>
             {series.map(({ key }, at) => {
               const value = values[row]?.[at] ?? null;
               const note = notes?.[row]?.[at] ?? '';
               return (
-                <td key={key} className={s['cell']}>
+                <td key={key}>
                   {typeof value === 'number' ? write(value, at) : (value ?? '')}
                   {note === '' ? null : <span className={s['note']}>{` ${note}`}</span>}
                 </td>
