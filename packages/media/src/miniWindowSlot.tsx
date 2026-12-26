@@ -40,9 +40,28 @@ export function MiniWindowSlot({
     return () => store.place(name, undefined);
   }, [name, store]);
   const here = shown?.name === name;
+  // The button in here gives way to another, when the content starts and when it is closed
+  const wasInRef = useRef(false);
+  const wasHereRef = useRef(here);
+  useEffect(() => {
+    if (wasHereRef.current === here) return;
+    wasHereRef.current = here;
+    const isOurs = wasInRef.current || (!here && store.returns);
+    wasInRef.current = false;
+    Object.assign(store, { returns: false });
+    if (isOurs && document.activeElement === document.body)
+      ref.current?.querySelector<HTMLElement>('button, a[href]')?.focus({ preventScroll: true });
+  }, [here, store]);
   return (
     <div
       ref={ref}
+      onFocusCapture={() => {
+        wasInRef.current = true;
+      }}
+      onBlurCapture={(e: { relatedTarget: EventTarget | null }) => {
+        // Without a next one, it may be because the button went away
+        if (e.relatedTarget !== null) wasInRef.current = false;
+      }}
       className={cx(s['slot'], here && s['is-anchor'], className)}
       style={{ aspectRatio: ratio }}
     >

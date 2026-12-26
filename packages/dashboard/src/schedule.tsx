@@ -105,6 +105,7 @@ export function Schedule<E extends ScheduleEvent>(props: ScheduleProps<E>) {
   const { hours = DEFAULT_HOURS, todayLabel = words.today, viewLabel = words.view } = props;
   const { allDayLabel = words.allDay, addLabel = words.addOn, moreText = words.moreEvents } = props;
   const titleId = useId();
+  const scrollRef = useRef<HTMLDivElement>(null);
   const state = loadState(words, props);
   const calendar = calendarOf(locale);
   const format = formatsOf(locale);
@@ -131,10 +132,11 @@ export function Schedule<E extends ScheduleEvent>(props: ScheduleProps<E>) {
   const goTo =
     onViewChange &&
     ((to: string, next: ScheduleView): void => {
+      // The day that was pressed goes with its view: on to the new one, which has the title as its name
+      scrollRef.current?.focus({ preventScroll: true });
       onDayChange(to);
       onViewChange(next);
     });
-  const scrollRef = useRef<HTMLDivElement>(null);
   /** The days and the times as they are read out: `Tuesday, December 22, 2026, 9:30 – 10:00 AM`. */
   const when = (times: Times): string => {
     const isWhole = isWholeDay(times);

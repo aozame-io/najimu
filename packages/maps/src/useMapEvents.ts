@@ -78,8 +78,12 @@ export function useMapEvents(figureRef: { current: HTMLElement | null }, events:
         event.target instanceof Element ? event.target.closest<HTMLElement>('[data-zoom]') : null;
       const how = tool?.dataset['zoom'];
       const id = idOf(event.target);
-      if (how === 'in' || how === 'out' || how === 'all') eventsRef.current.onZoom?.(how);
-      else if (id !== null) eventsRef.current.onChoose(id);
+      if (how === 'in' || how === 'out' || how === 'all') {
+        // `Show all` goes away once all is shown: on to the button beside it
+        const beside = how === 'all' ? tool?.previousElementSibling : null;
+        if (beside instanceof HTMLElement && tool === document.activeElement) beside.focus();
+        eventsRef.current.onZoom?.(how);
+      } else if (id !== null) eventsRef.current.onChoose(id);
     };
     const key = (event: KeyboardEvent): void => {
       const { places, names, current, onChoose, onZoom } = eventsRef.current;

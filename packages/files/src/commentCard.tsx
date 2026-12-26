@@ -164,7 +164,16 @@ export function CommentCard<Place extends CommentPlace>(props: CommentCardProps<
         {saving.hasFailed ? words.commentFailed : null}
       </div>
       {rest > 0 ? (
-        <button type="button" className={s['rest']} onClick={onSelect}>
+        <button
+          type="button"
+          className={s['rest']}
+          onClick={(e: { currentTarget: unknown }) => {
+            // This button goes away: on to that of the thread, above the replies it opens
+            if (e.currentTarget instanceof Element)
+              e.currentTarget.closest('[data-comment]')?.querySelector('button')?.focus();
+            onSelect();
+          }}
+        >
           {words.replies(rest)}
         </button>
       ) : null}

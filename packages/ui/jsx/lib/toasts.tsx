@@ -5,6 +5,7 @@ import { useMemo, useRef, useState, type ReactNode } from '#jsx';
 import { Button } from '../button';
 import { leave } from '../motion';
 import { AREA } from './noticeArea';
+import { giveFocusBack } from './noticeFocus';
 import { Toast } from './toast';
 import { useGlide } from './useGlide';
 import { ToastContext, type ShowToast, type ToastOptions } from './useToast';
@@ -89,8 +90,9 @@ export function Toasts({ children }: { children?: ReactNode }) {
                   actions: (
                     <Button
                       onClick={(e: { currentTarget: EventTarget | null }) => {
-                        action.onPress();
                         const { currentTarget } = e;
+                        giveFocusBack(currentTarget);
+                        action.onPress();
                         const toast =
                           currentTarget instanceof Element
                             ? currentTarget.closest<HTMLElement>('[data-toast]')

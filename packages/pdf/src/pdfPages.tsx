@@ -81,7 +81,15 @@ export function PdfPages(props: PdfPagesProps) {
             {state.status === 'error' ? words.errors[state.error ?? 'unknown'] : null}
           </p>
           {state.status === 'error' && state.error !== 'password' ? (
-            <Button onClick={onRetry}>{words.retry}</Button>
+            <Button
+              onClick={(e: { currentTarget: unknown }) => {
+                // The button goes away: on to the whole viewer, which stays
+                if (e.currentTarget instanceof Element) e.currentTarget.closest('section')?.focus();
+                onRetry();
+              }}
+            >
+              {words.retry}
+            </Button>
           ) : null}
         </div>
         {noted.offer === undefined ? null : (

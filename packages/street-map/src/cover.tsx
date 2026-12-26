@@ -23,7 +23,15 @@ export function MapStatus({ state, words, onRetry }: SaidProps) {
         {status === 'ready' && hasGap ? words.gap : null}
       </p>
       {status === 'error' || (status === 'ready' && hasGap) ? (
-        <Button onClick={onRetry}>{words.retry}</Button>
+        <Button
+          onClick={(e: { currentTarget: unknown }) => {
+            // The button goes away: on to the whole map, which stays
+            if (e.currentTarget instanceof Element) e.currentTarget.closest('section')?.focus();
+            onRetry();
+          }}
+        >
+          {words.retry}
+        </Button>
       ) : null}
     </div>
   );

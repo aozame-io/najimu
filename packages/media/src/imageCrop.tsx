@@ -124,6 +124,9 @@ export function ImageCrop({ crop, label, round = false, ratios, className }: Ima
     state.crop.flip,
   );
   const off = isReady ? {} : { disabled: true };
+  /** Pressed until nothing is left to take back, the button keeps the focus, which a `disabled` one loses. */
+  const spent = (isSpent: boolean) =>
+    isReady ? { 'aria-disabled': isSpent ? ('true' as const) : undefined } : off;
   const move = (key: string): (() => void) => {
     const [x, y] = MOVES[key] ?? [0, 0];
     return tell(() => controls.moveBy(x, y));
@@ -258,13 +261,13 @@ export function ImageCrop({ crop, label, round = false, ratios, className }: Ima
           <IconButton
             icon={<UndoIcon />}
             label={words.undo}
-            disabled={!state.canUndo}
+            {...spent(!state.canUndo)}
             onClick={tell(controls.undo)}
           />
           <IconButton
             icon={<ResetIcon />}
             label={words.reset}
-            disabled={!state.changed}
+            {...spent(!state.changed)}
             onClick={tell(controls.reset)}
           />
         </span>

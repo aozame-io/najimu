@@ -1,6 +1,6 @@
 /** @jsxRuntime automatic */
 /** @jsxImportSource #jsx */
-import { wordsOf } from '#core/internal';
+import { wordsOf, useKeptFocus } from '#core/internal';
 import { ChevronDownIcon } from '#icons';
 import type { ReactNode } from '#jsx';
 import { IconButton, type LookProps } from '#ui';
@@ -66,6 +66,8 @@ export function NowPlaying({
 }: NowPlayingProps) {
   const words = useWords();
   const { track, state, controls, upcoming } = player;
+  // With its last track played, the queue goes away
+  const queueRef = useKeptFocus();
   const hasLyrics = lyrics !== undefined && lyrics.length > 0;
   const hasQueue = !noQueue && upcoming.length > 0;
   return (
@@ -130,7 +132,7 @@ export function NowPlaying({
               />
             ) : null}
             {hasQueue ? (
-              <div className={s['queue']}>
+              <div ref={queueRef} className={s['queue']}>
                 <span className={s['queue-title']}>{words.upNext}</span>
                 <TrackList
                   label={words.upNext}

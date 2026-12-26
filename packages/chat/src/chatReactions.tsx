@@ -76,7 +76,7 @@ export function ChatReactions({ items, onToggle, children }: ChatReactionsProps)
             {...look}
             aria-pressed={ariaBool(mine)}
             onClick={() => {
-              messageRef.current = ref.current?.closest('article') ?? null;
+              messageRef.current = ref.current?.closest('article') ?? ref.current;
               onToggle(emoji);
             }}
           >
