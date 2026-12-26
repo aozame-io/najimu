@@ -6,6 +6,10 @@ import {
   Card,
   Choice,
   Choices,
+  ColorInput,
+  ColorPlane,
+  ColorPopover,
+  ComboBox,
   List,
   RangeCalendar,
   SortableList,
@@ -23,6 +27,8 @@ const BOTH = [undefined, true] as const;
 const BOXES = (['checkbox', 'radio'] as const).flatMap((type) =>
   [true, false].map((checked) => ({ type, checked })),
 );
+
+const MANY = Array.from({ length: 30 }, (_, i) => ({ id: String(i), title: `Item ${String(i)}` }));
 
 const remove = ({ title }: { title: string }) => (
   <Button aria-label={`Delete ${title}`}>Delete</Button>
@@ -73,6 +79,21 @@ export function createNarrowGallery(useState: UseState) {
             />
           </div>
         ))}
+        {/* In the middle of a low window, where a popup has room neither above nor below */}
+        <div id="narrow-popups" style={{ position: 'fixed', top: '200px', left: '0' }}>
+          <ColorPopover label="Fill" value="#5b5bd6" onChange={() => undefined}>
+            <ColorPlane />
+            <ColorInput />
+          </ColorPopover>
+          <ComboBox
+            aria-label="Many"
+            items={MANY}
+            value={undefined}
+            onChange={() => undefined}
+            countText={(n) => `${String(n)} found`}
+            openLabel="Open many"
+          />
+        </div>
       </section>
     );
   };
