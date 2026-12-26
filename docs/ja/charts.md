@@ -258,6 +258,137 @@ export default function Latency() {
 
 <!-- props: TimeSeriesChartProps TimeSeries TimeEvent -->
 
+### 1 つの数と段階 {#one-number-and-its-levels}
+
+`Gauge` は、下限と上限の間にある 1 つの数を見せます。`levels` には、どの数から良い、高い、高すぎるのかを渡します。外側の細い弧が段階を表し、
+段階の名前が数の下に出るので、色だけに頼りません。数が無いときは `null` を渡すと、横線が出ます。
+
+```tsx file=src/Processor.tsx live=220
+import { Gauge } from '@najimu/charts/react';
+
+export default function Processor() {
+  return (
+    <Gauge
+      label="Processor in use"
+      value={0.74}
+      max={1}
+      format={{ style: 'percent' }}
+      levels={[
+        { from: 0, label: 'Fine', tone: 'success' },
+        { from: 0.7, label: 'High', tone: 'warning' },
+        { from: 0.9, label: 'Too high', tone: 'danger' },
+      ]}
+    />
+  );
+}
+```
+
+<!-- props: GaugeProps ChartLevel -->
+
+### 大きさごとの個数 {#how-often-each-size-comes}
+
+平均だけでは、ほとんどの応答が速くて少しだけとても遅いことが隠れます。`Histogram` は、大きさごとにいくつあるかを数えます。数を全部 `values` で渡すか、
+サーバーがもう数えているなら `bins` で渡してください。区切りの幅はそろっていなくてもかまいません。棒の幅はどれも同じになります。
+
+```tsx file=src/ResponseTimes.tsx live=300
+import { Histogram } from '@najimu/charts/react';
+
+const bins = [
+  { from: 0, to: 25, count: 600 },
+  { from: 25, to: 50, count: 910 },
+  { from: 50, to: 100, count: 640 },
+  { from: 100, to: 250, count: 210 },
+  { from: 250, to: 500, count: 75 },
+];
+
+export default function ResponseTimes() {
+  return (
+    <Histogram
+      label="Response time"
+      bins={bins}
+      percentiles={[0.5, 0.95]}
+      format={{ style: 'unit', unit: 'millisecond', maximumFractionDigits: 0 }}
+      countLabel="Requests"
+      xLabel="Response time"
+    />
+  );
+}
+```
+
+`bins` から求めるパーセンタイルは、区切りの中に数が均等に散らばっているとみなした値です。区切りが細かいほど正確になります。
+
+<!-- props: HistogramProps HistogramBin -->
+
+### いつどの状態だったか {#which-state-it-was-in}
+
+`StateTimeline` は、いくつかのものがいつどの状態だったかを見せます。`to` の無い期間は、次の期間が始まるまで続きます。期間の無い所は何もわからない時間で、
+斜線になります。時刻はほかのチャートと同じく、[壁の時計が示すとおり](#days-and-times)に書きます。
+
+```tsx file=src/Services.tsx live=220
+import { StateTimeline } from '@najimu/charts/react';
+
+export default function Services() {
+  return (
+    <StateTimeline
+      label="Services today"
+      from="2026-12-22T00:00"
+      to="2026-12-23T00:00"
+      share="up"
+      states={[
+        { key: 'up', label: 'Up', tone: 'success' },
+        { key: 'down', label: 'Down', tone: 'danger' },
+      ]}
+      rows={[
+        {
+          label: 'Payments',
+          spans: [
+            { from: '2026-12-22T00:00', state: 'up' },
+            { from: '2026-12-22T10:25', state: 'down' },
+            { from: '2026-12-22T11:40', state: 'up' },
+          ],
+        },
+        { label: 'Search', spans: [{ from: '2026-12-22T00:00', state: 'up' }] },
+      ]}
+    />
+  );
+}
+```
+
+1 分ごとに確認しているなら、結果を全部渡してください。同じ結果が続くと 1 つの期間になります。`share` は、わかっている時間だけで割合を出します。
+
+<!-- props: StateTimelineProps StateRow StateSpan TimelineState -->
+
+### たくさんのホストを一度に {#many-hosts-at-once}
+
+`HostMap` は、たくさんの同じ種類のものを 1 つずつ小さなマスで見せます。ほかと違う少数を見つけるためのもので、名前と数はポインターを載せると出ます。
+悪い段階ほど色が濃くなるので、赤と緑の区別がつきにくい人にも目立ちます。
+
+```tsx file=src/Hosts.tsx live=220
+import { HostMap } from '@najimu/charts/react';
+
+const hosts = Array.from({ length: 40 }, (_, at) => ({
+  label: `web-${at + 1}`,
+  value: at === 12 ? null : ((at * 37) % 100) / 100,
+}));
+
+export default function Hosts() {
+  return (
+    <HostMap
+      label="Processor in use by host"
+      groups={[{ label: 'Tokyo', items: hosts }]}
+      levels={[
+        { from: 0, label: 'Fine', tone: 'success' },
+        { from: 0.7, label: 'High', tone: 'warning' },
+        { from: 0.9, label: 'Too high', tone: 'danger' },
+      ]}
+      format={{ style: 'percent' }}
+    />
+  );
+}
+```
+
+<!-- props: HostMapProps HostMapGroup HostMapItem -->
+
 ## 目標と前の期間 {#a-goal-and-the-period-before}
 
 数は、比べる相手が無いとほとんど何も伝えません。`marks` は、棒グラフと折れ線グラフの大事な数の位置に、名前の付いた線を横に引きます。
@@ -318,6 +449,58 @@ export default function Share() {
 ```
 
 <!-- props: DonutChartProps -->
+
+### 大きさで見る内訳 {#parts-by-their-size}
+
+`Treemap` は、フォルダごとのディスク使用量のように、大きさの差が大きい何十個もの内訳に向いています。それぞれが数に合った大きさの面になり、`group` が同じものは隣り合って
+同じ色になります。ほとんど同じ 2 つを比べるなら、[`BarList`](#a-ranking) のほうが向いています。
+
+```tsx file=src/Disk.tsx live=340
+import { Treemap } from '@najimu/charts/react';
+
+export default function Disk() {
+  return (
+    <Treemap
+      label="Disk in use"
+      format={{ style: 'unit', unit: 'gigabyte' }}
+      items={[
+        { label: 'photos', value: 412, group: 'Files' },
+        { label: 'films', value: 268, group: 'Files' },
+        { label: 'orders', value: 230, group: 'Database' },
+        { label: 'events', value: 145, group: 'Database' },
+        { label: 'access.log', value: 96, group: 'Logs' },
+      ]}
+    />
+  );
+}
+```
+
+言葉が入らない小さな面は、ホバーで読めます。スクリーンリーダーは全部を読みます。
+
+<!-- props: TreemapProps TreemapItem -->
+
+### 段階ごとの減り方 {#from-step-to-step}
+
+`Funnel` は、段階ごとにどれだけ先へ進んだかを見せます。段階と段階の間には、前の段階から進んだ割合が出ます。うまくいっていない所を探すなら、まずここを見てください。
+
+```tsx file=src/Checkout.tsx live=240
+import { Funnel } from '@najimu/charts/react';
+
+export default function Checkout() {
+  return (
+    <Funnel
+      label="From the visit to the order"
+      items={[
+        { label: 'Visited the shop', value: 12480 },
+        { label: 'Put it in the cart', value: 1864 },
+        { label: 'Paid', value: 968 },
+      ]}
+    />
+  );
+}
+```
+
+<!-- props: FunnelProps ChartItem -->
 
 ## ランキング {#a-ranking}
 
@@ -572,7 +755,7 @@ export default function Profit() {
 - 棒グラフ、折れ線グラフ、ヒートマップの下には「データの表」があり、開くと数が表で出ます。スクリーンリーダーが読むのはこの表で、描く領域はスクリーンリーダーから隠してあります。
   `table={false}` はこのリンクを消し、スクリーンリーダー向けの表は残します。
 - `label` はチャートの名前で、表のキャプションにもなります。`xLabel` は表の最初の列の見出しです。
-- `DonutChart` と `BarList` はスクリーンリーダーに一覧として伝わります。数はすべて文字で書いてあります。
+- `DonutChart`、`BarList`、`Treemap`、`Funnel`、`HostMap` はスクリーンリーダーに一覧として伝わります。数はすべて文字で書いてあります。
 - 散布図の点は一覧にもなっていて、矢印キーで次の点へ進めます。すべての点は表にあります。
 - `TimeSeriesChart` は時間に沿って動かすスライダーで、その時刻の数を読み上げます。`events` の内容は表の前に読み上げられます。
 - `marks` の名前と数は、表の前に読み上げられます。
@@ -595,4 +778,4 @@ export default function Profit() {
 値の軸が 2 本あるチャートはありません。それにはチャートのライブラリを使い、上のチャートの色を渡してください。
 世界地図は [`@najimu/maps`](./maps.md) にあります。
 
-<!-- translated from: 24fc97fca02b -->
+<!-- translated from: 3a62ab4c35a6 -->

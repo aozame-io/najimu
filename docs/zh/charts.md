@@ -252,6 +252,137 @@ export default function Latency() {
 
 <!-- props: TimeSeriesChartProps TimeSeries TimeEvent -->
 
+### 一个数字及其级别 {#one-number-and-its-levels}
+
+`Gauge` 显示最小值与最大值之间的一个数字。`levels` 说明从哪个数字起算是良好、偏高或过高：外侧的细弧线显示各级别，
+级别名称写在数字下方，不只靠颜色表达。没有数字时传入 `null`，会显示短横线。
+
+```tsx file=src/Processor.tsx live=220
+import { Gauge } from '@najimu/charts/react';
+
+export default function Processor() {
+  return (
+    <Gauge
+      label="Processor in use"
+      value={0.74}
+      max={1}
+      format={{ style: 'percent' }}
+      levels={[
+        { from: 0, label: 'Fine', tone: 'success' },
+        { from: 0.7, label: 'High', tone: 'warning' },
+        { from: 0.9, label: 'Too high', tone: 'danger' },
+      ]}
+    />
+  );
+}
+```
+
+<!-- props: GaugeProps ChartLevel -->
+
+### 各种大小出现的次数 {#how-often-each-size-comes}
+
+平均值会掩盖大多数响应很快、少数很慢的情况。`Histogram` 统计每种大小有多少个。用 `values` 传入全部数字；
+如果服务器已经统计好，就传入 `bins`。各区间的大小可以不同，柱子的宽度都一样。
+
+```tsx file=src/ResponseTimes.tsx live=300
+import { Histogram } from '@najimu/charts/react';
+
+const bins = [
+  { from: 0, to: 25, count: 600 },
+  { from: 25, to: 50, count: 910 },
+  { from: 50, to: 100, count: 640 },
+  { from: 100, to: 250, count: 210 },
+  { from: 250, to: 500, count: 75 },
+];
+
+export default function ResponseTimes() {
+  return (
+    <Histogram
+      label="Response time"
+      bins={bins}
+      percentiles={[0.5, 0.95]}
+      format={{ style: 'unit', unit: 'millisecond', maximumFractionDigits: 0 }}
+      countLabel="Requests"
+      xLabel="Response time"
+    />
+  );
+}
+```
+
+由 `bins` 得出的百分位数，假定区间内的数字均匀分布。区间越细，结果越准确。
+
+<!-- props: HistogramProps HistogramBin -->
+
+### 什么时间处于什么状态 {#which-state-it-was-in}
+
+`StateTimeline` 显示几项内容各自在什么时间处于什么状态。没有 `to` 的时间段持续到下一段开始。没有时间段的地方情况不明，
+以斜线显示。时间的写法与其他图表相同：[墙上时钟显示的时间](#days-and-times)。
+
+```tsx file=src/Services.tsx live=220
+import { StateTimeline } from '@najimu/charts/react';
+
+export default function Services() {
+  return (
+    <StateTimeline
+      label="Services today"
+      from="2026-12-22T00:00"
+      to="2026-12-23T00:00"
+      share="up"
+      states={[
+        { key: 'up', label: 'Up', tone: 'success' },
+        { key: 'down', label: 'Down', tone: 'danger' },
+      ]}
+      rows={[
+        {
+          label: 'Payments',
+          spans: [
+            { from: '2026-12-22T00:00', state: 'up' },
+            { from: '2026-12-22T10:25', state: 'down' },
+            { from: '2026-12-22T11:40', state: 'up' },
+          ],
+        },
+        { label: 'Search', spans: [{ from: '2026-12-22T00:00', state: 'up' }] },
+      ]}
+    />
+  );
+}
+```
+
+如果每分钟检查一次，请传入全部结果：连续相同的结果会合为一段。`share` 只计算情况已知的时间。
+
+<!-- props: StateTimelineProps StateRow StateSpan TimelineState -->
+
+### 一次查看许多主机 {#many-hosts-at-once}
+
+`HostMap` 为许多同类内容各显示一个小方格，用来找出与众不同的少数几个：指针移上去会显示名称和数字。
+级别越差，颜色越深，因此难以区分红色和绿色的人也能注意到。
+
+```tsx file=src/Hosts.tsx live=220
+import { HostMap } from '@najimu/charts/react';
+
+const hosts = Array.from({ length: 40 }, (_, at) => ({
+  label: `web-${at + 1}`,
+  value: at === 12 ? null : ((at * 37) % 100) / 100,
+}));
+
+export default function Hosts() {
+  return (
+    <HostMap
+      label="Processor in use by host"
+      groups={[{ label: 'Tokyo', items: hosts }]}
+      levels={[
+        { from: 0, label: 'Fine', tone: 'success' },
+        { from: 0.7, label: 'High', tone: 'warning' },
+        { from: 0.9, label: 'Too high', tone: 'danger' },
+      ]}
+      format={{ style: 'percent' }}
+    />
+  );
+}
+```
+
+<!-- props: HostMapProps HostMapGroup HostMapItem -->
+
 ## 目标与上一期 {#a-goal-and-the-period-before}
 
 没有可比较的对象，一个数字说明不了多少。`marks` 在柱状图或折线图中重要的数值处横穿画一条线，线上写着名称。数值轴会延伸到它，
@@ -311,6 +442,58 @@ export default function Share() {
 ```
 
 <!-- props: DonutChartProps -->
+
+### 按大小显示各部分 {#parts-by-their-size}
+
+`Treemap` 适合几十个大小悬殊的部分，例如各文件夹占用的磁盘：每个区域的大小与数字成比例。同一 `group` 的内容相邻，颜色相同。
+要比较两个几乎相同的部分，[`BarList`](#a-ranking) 更合适。
+
+```tsx file=src/Disk.tsx live=340
+import { Treemap } from '@najimu/charts/react';
+
+export default function Disk() {
+  return (
+    <Treemap
+      label="Disk in use"
+      format={{ style: 'unit', unit: 'gigabyte' }}
+      items={[
+        { label: 'photos', value: 412, group: 'Files' },
+        { label: 'films', value: 268, group: 'Files' },
+        { label: 'orders', value: 230, group: 'Database' },
+        { label: 'events', value: 145, group: 'Database' },
+        { label: 'access.log', value: 96, group: 'Logs' },
+      ]}
+    />
+  );
+}
+```
+
+太小而放不下文字的区域，悬停时显示。屏幕阅读器会读出全部。
+
+<!-- props: TreemapProps TreemapItem -->
+
+### 每一步的减少 {#from-step-to-step}
+
+`Funnel` 显示每一步有多少继续前进。两步之间显示上一步中继续前进的比例：要找出问题所在，先看这里。
+
+```tsx file=src/Checkout.tsx live=240
+import { Funnel } from '@najimu/charts/react';
+
+export default function Checkout() {
+  return (
+    <Funnel
+      label="From the visit to the order"
+      items={[
+        { label: 'Visited the shop', value: 12480 },
+        { label: 'Put it in the cart', value: 1864 },
+        { label: 'Paid', value: 968 },
+      ]}
+    />
+  );
+}
+```
+
+<!-- props: FunnelProps ChartItem -->
 
 ## 排行 {#a-ranking}
 
@@ -560,7 +743,7 @@ export default function Profit() {
 - 柱状图、折线图和热力图下方的“数据表”可以把数字展开为表格。屏幕阅读器读的是这个表格；绘图区对它们隐藏。`table={false}`
   去掉这个链接，但保留给屏幕阅读器的表格。
 - `label` 是图表的名称，也是表格的标题。`xLabel` 是表格第一列的表头。
-- 对屏幕阅读器来说，`DonutChart` 和 `BarList` 是列表，每个数字都写了出来。
+- 对屏幕阅读器来说，`DonutChart`、`BarList`、`Treemap`、`Funnel` 和 `HostMap` 是列表，每个数字都写了出来。
 - 散点图的点同时也是一个列表，用方向键从一个点到下一个点。表格中有全部的点。
 - `TimeSeriesChart` 是沿时间移动的滑块，会朗读该处的数字。`events` 的内容在表格之前朗读。
 - `marks` 的名称和数字在表格之前朗读。
@@ -583,4 +766,4 @@ export default function Profit() {
 任何有两条数值轴的图表。这类图表请使用图表库，并把上面的图表颜色交给它。
 世界地图在 [`@najimu/maps`](./maps.md) 中。
 
-<!-- translated from: 24fc97fca02b -->
+<!-- translated from: 3a62ab4c35a6 -->
