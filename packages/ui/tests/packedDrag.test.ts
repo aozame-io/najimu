@@ -5,6 +5,7 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 
 import { FRAMEWORKS } from '../../../scripts/library/compile';
+import { nodeLoads } from '../../../tests/nodeLoads';
 import { install, PACK_TIME } from '../../../tests/packed';
 
 let dir: string;
@@ -20,7 +21,8 @@ test('it has no framework, no styles and no component in it, and loads where the
   expect(await read('ui/drag.js')).not.toMatch(/\bimport\b|use client/u);
   const names = `import * as drag from '@najimu/ui/drag'; console.log(Object.keys(drag).sort().join(' '));`;
   await Bun.write(join(dir, 'names.mjs'), names);
-  const said = await Bun.$`node names.mjs`.cwd(dir).text();
+  await nodeLoads(join(dir, 'names.mjs'));
+  const said = await Bun.$`bun names.mjs`.cwd(dir).text();
   expect(said).toBe(
     'dragArea dragHandle dragItem dragList dropPlace moveBetween moveInTree moveItems\n',
   );
@@ -32,7 +34,8 @@ test('drawing is one script too, and its components take it from there', async (
     join(dir, 'drawNames.mjs'),
     `import * as draw from '@najimu/devtools/draw'; console.log(Object.keys(draw).sort().join(' '));`,
   );
-  const said = await Bun.$`node drawNames.mjs`.cwd(dir).text();
+  await nodeLoads(join(dir, 'drawNames.mjs'));
+  const said = await Bun.$`bun drawNames.mjs`.cwd(dir).text();
   expect(said).toBe('drawOnArea drawOnPage drawingSvg historyKey\n');
   await Promise.all(
     FRAMEWORKS.map(async (framework) => {
@@ -50,7 +53,8 @@ test('the tools over a page are one script too', async () => {
     join(dir, 'pageNames.mjs'),
     `import * as page from '@najimu/devtools/page'; console.log(Object.keys(page).sort().join(' '));`,
   );
-  const said = await Bun.$`node pageNames.mjs`.cwd(dir).text();
+  await nodeLoads(join(dir, 'pageNames.mjs'));
+  const said = await Bun.$`bun pageNames.mjs`.cwd(dir).text();
   expect(said).toBe(
     'FORMATS emulatePage formatColor inspectPage measurePage pickColor variablesWith\n',
   );
@@ -69,7 +73,8 @@ test('pictures of the page are one script too, with the library that draws them 
     join(dir, 'pictureNames.mjs'),
     `import * as picture from '@najimu/devtools/picture'; console.log(Object.keys(picture).sort().join(' '));`,
   );
-  const said = await Bun.$`node pictureNames.mjs`.cwd(dir).text();
+  await nodeLoads(join(dir, 'pictureNames.mjs'));
+  const said = await Bun.$`bun pictureNames.mjs`.cwd(dir).text();
   expect(said).toBe('pictureOf savePicture\n');
   await Promise.all(
     FRAMEWORKS.map(async (framework) => {
