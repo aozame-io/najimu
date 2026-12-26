@@ -127,13 +127,11 @@ test('all three frameworks write the same charts on a server, complete without a
   expect(bars).toContain('>1.420<');
   expect(bars).toContain('aria-label="Bars"');
   expect(bars).toContain(
-    'class="najimu-chart-bar najimu-chart-is-up" style="bottom:25%;height:71%;--mark:var(--najimu-chart-1)"',
+    'class="najimu-chart-bar najimu-chart-is-up" style="bottom:25%;height:71%"',
   );
   expect(bars).toContain('style="bottom:25%;height:1.55%;--mark:tomato"');
   expect(bars).toContain('<summary class="najimu-chart-summary">Data table</summary>');
-  expect(chartOf(pageOf('react', 1))).toContain(
-    '<th scope="col" class="najimu-chart-cell najimu-chart-is-name najimu-chart-is-head">Month</th>',
-  );
+  expect(chartOf(pageOf('react', 1))).toContain('<th scope="col">Month</th>');
   const lines = chartOf(pageOf('react', 2));
   expect(lines).toContain(
     '<path class="najimu-chart-area" d="M16.67 75L16.67 4L50 56L83.33 49.5L83.33 75Z">',

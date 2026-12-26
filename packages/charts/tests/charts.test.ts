@@ -37,7 +37,7 @@ describe('a bar chart', () => {
     // One series needs no legend
     expect(all('ul')).toHaveLength(0);
     expect(texts('.najimu-tick')).toEqual(['0', '500', '1,000', '1,500', '2,000']);
-    expect(texts('.najimu-name')).toEqual(['Jan', 'Feb', 'Mar', 'Apr']);
+    expect(texts('.najimu-names > span')).toEqual(['Jan', 'Feb', 'Mar', 'Apr']);
     // The plot is for the eye; the table is what is read
     expect(one('.najimu-body').getAttribute('aria-hidden')).toBe('true');
     expect(one('summary').textContent).toBe('Data table');
@@ -59,24 +59,26 @@ describe('a bar chart', () => {
     });
     // The axis is -100 to 100
     expect(styles('.najimu-bar')).toEqual([
-      'bottom: 50%; height: 50%; --mark: var(--najimu-chart-1);',
-      'bottom: 0%; height: 50%; --mark: var(--najimu-chart-1);',
+      'bottom: 50%; height: 50%;',
+      'bottom: 0%; height: 50%;',
     ]);
+    // The first series has the color of the chart, so that no bar has to say it
+    expect(one('figure').getAttribute('style')).toContain('--mark: var(--najimu-chart-1);');
     expect(all('.najimu-bar').map((el) => el.className)).toEqual([
       'najimu-bar is-up',
       'najimu-bar is-down',
     ]);
     // A row without a number keeps its place
     expect(all('.najimu-column')).toHaveLength(4);
-    expect(texts('.najimu-tip-value')).toEqual(['100', '-100', '0', '–']);
+    expect(texts('.najimu-tip b')).toEqual(['100', '-100', '0', '–']);
   });
 
   test('two series stand side by side, with a legend that names them', () => {
     draw(charts.BarChart, { ...bar, series: [ORDERS, { ...RETURNS, color: 'tomato' }] });
     expect(texts('li')).toEqual(['Orders', 'Returns']);
-    expect(styles('li .najimu-key')).toEqual(['--mark: var(--najimu-chart-1);', '--mark: tomato;']);
+    expect(styles('li .najimu-key')).toEqual(['', '--mark: tomato;']);
     expect(
-      all('.najimu-column').map((column) => column.querySelectorAll('.najimu-slot').length),
+      all('.najimu-column').map((column) => column.querySelectorAll('.najimu-bars > span').length),
     ).toEqual([2, 2, 2, 2]);
     // Mar has no returns: its place is empty, and the table has an empty cell
     expect(
@@ -103,7 +105,7 @@ describe('a bar chart', () => {
       series: ['a', 'b', 'c', 'd'].map((key) => ({ key, label: key.toUpperCase() })),
     });
     expect(all('ul')).toHaveLength(0);
-    expect(all('.najimu-slot')).toHaveLength(1);
+    expect(all('.najimu-bars > span')).toHaveLength(1);
     // The axis is -100 to 100; a part of zero draws nothing
     expect(styles('.najimu-bar').map((style) => style.split(' --')[0])).toEqual([
       'bottom: 50%; height: 20%;',
@@ -116,7 +118,7 @@ describe('a bar chart', () => {
       'najimu-bar is-down',
     ]);
     expect(styles('.najimu-bar').map((style) => style.split('--mark: ')[1])).toEqual([
-      'var(--najimu-chart-1);',
+      undefined, // that of the chart
       'var(--najimu-chart-2);',
       'var(--najimu-chart-4);',
     ]);
@@ -178,10 +180,7 @@ describe('a line chart', () => {
       'M12.5 79L37.5 81L62.5 74.5L87.5 22',
       'M12.5 98.45L37.5 98.8M87.5 98.1',
     ]);
-    expect(styles('g')).toEqual([
-      '--mark: var(--najimu-chart-1);',
-      '--mark: var(--najimu-chart-2);',
-    ]);
+    expect(styles('g')).toEqual(['', '--mark: var(--najimu-chart-2);']);
     expect(all('.najimu-key').every((key) => key.classList.contains('is-line'))).toBe(true);
     expect(all('.najimu-column').every((column) => column.classList.contains('has-line'))).toBe(
       true,
@@ -275,10 +274,10 @@ describe('numbers that are on their way, or did not come', () => {
   });
   test('with rows, the plot stays and the words are below it', () => {
     draw(charts.BarChart, { ...bar, loading: true });
-    expect(texts('.najimu-name')).toHaveLength(4);
+    expect(texts('.najimu-names > span')).toHaveLength(4);
     expect(one('figure').lastElementChild?.textContent).toBe('Loading');
     draw(charts.BarChart, { ...bar, error: 'Not all came.' });
-    expect(texts('.najimu-name')).toHaveLength(4);
+    expect(texts('.najimu-names > span')).toHaveLength(4);
     expect(one('figure').lastElementChild?.textContent).toBe('Not all came.');
   });
 });

@@ -3,7 +3,7 @@
 import { useLocale } from '#core';
 import type { ReactElement, ReactNode } from '#jsx';
 
-import { cx, styleOf } from './cx';
+import { cx, markOf, styleOf } from './cx';
 import {
   axisWriterOf,
   colorOf,
@@ -119,7 +119,10 @@ export function Frame({
     className: cx(s['chart'], className),
     'aria-label': label,
     'aria-busy': busyOf(own),
-    style: styleOf({ '--plot-height': `${height}px` }),
+    style: styleOf({
+      '--plot-height': `${height}px`,
+      '--mark': colorOf(series[0]?.color, 0),
+    }),
   };
   if (!hasRows && (state !== null || isShown(empty)))
     return (
@@ -146,7 +149,7 @@ export function Frame({
         mark === 'line' && s['is-line'],
         mark === 'line' && series[at]?.dashed === true && s['is-dashed'],
       )}
-      style={styleOf({ '--mark': colors[at] ?? '' })}
+      style={markOf(colors[at] ?? '', at)}
     />
   );
   return (
@@ -191,17 +194,15 @@ export function Frame({
               >
                 {renderColumn(row)}
                 <div className={s['tip']}>
-                  <div className={s['tip-title']}>{name}</div>
+                  {name}
                   {series.map(({ key: id, label: seriesName }, at) => {
                     const value = values[row]?.[at] ?? null;
                     const note = notes[row]?.[at] ?? '';
                     return (
-                      <div key={id} className={s['tip-row']}>
+                      <div key={id}>
                         {key(at)}
                         <span>{seriesName}</span>
-                        <span className={s['tip-value']}>
-                          {value === null ? '–' : write(value)}
-                        </span>
+                        <b>{value === null ? '–' : write(value)}</b>
                         {note === '' ? null : <span className={s['note']}>{note}</span>}
                       </div>
                     );
@@ -217,7 +218,7 @@ export function Frame({
             <span
               // oxlint-disable-next-line react/no-array-index-key -- two rows may have the same name
               key={row}
-              className={cx(s['name'], row % everyNarrow !== 0 && s['is-extra'])}
+              className={cx(row % everyNarrow !== 0 && s['is-extra'])}
             >
               {row % every === 0 ? name : ''}
             </span>
