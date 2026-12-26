@@ -154,6 +154,8 @@ export function holdMenu(details: HTMLDetailsElement, floats?: 'start' | 'end'):
     const isInMenu = e.target instanceof Element && details.contains(e.target);
     if (details.open && !isInMenu) placePopup(details, floats);
   };
+  // It may have been opened before the script was there
+  placePopup(details, floats);
   if (floats !== undefined) document.addEventListener('scroll', onScroll, true);
   document.addEventListener('pointerdown', onPointer);
   details.addEventListener('toggle', onToggle);

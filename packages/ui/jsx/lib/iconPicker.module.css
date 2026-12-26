@@ -115,6 +115,7 @@
   text-align: center;
 }
 
+/* Not `height`: which of the two stylesheets comes last is up to the app */
 .pop {
-  height: min(calc(13 * var(--emoji-pop-cell)), calc(100dvh - 2 * var(--najimu-space-xl)));
+  --emoji-pop-height: calc(13 * var(--emoji-pop-cell));
 }

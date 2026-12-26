@@ -1,6 +1,6 @@
 {
   "name": "@najimu/devtools",
-  "version": "0.1.3",
+  "version": "0.1.4",
   "private": true,
   "description": "Parts for tools made by and for developers: frames, code that runs apart, devices, tools over a page, pictures and drawing, for React, Preact and hono/jsx",
   "keywords": [
