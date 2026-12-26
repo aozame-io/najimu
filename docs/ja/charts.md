@@ -1,7 +1,7 @@
 # チャート
 
 `@najimu/charts` は数を Najimu の見た目で描きます。あるのは、棒グラフ（並べる形と積み上げる形）、折れ線グラフ、ドーナツグラフ、
-ランキング、散布図、ヒートマップ、スパークラインです。Najimu とは別のパッケージなので、チャートを使わないアプリには何も入りません。
+ランキング、散布図、監視用の時系列グラフ、ヒートマップ、スパークラインです。Najimu とは別のパッケージなので、チャートを使わないアプリには何も入りません。
 チャートを 1 つのページに並べ、使う人が配置を変えられるようにするには、[ダッシュボード](./components/dashboards.md)を見てください。
 
 ```sh
@@ -44,7 +44,7 @@ Preact では `@najimu/charts/preact` から、hono/jsx では `@najimu/charts/h
 - **小さい。** 下にチャートのライブラリは無く、canvas も使いません。描く領域は HTML と CSS で、SVG は線と輪と点にだけ使います。
 - **HTML だけで出来上がる。** ブラウザーで何も測りません。サーバーがチャートを丸ごと書き、チャートは置かれた場所の幅に合わせて伸び縮みします。
   ポインターを重ねたときの数は CSS で出すので、レポートのような HTML だけのページでも、スクリプトなしで出ます。指でタップしたときも同じです。
-  散布図の点の数を出すときだけ、ページのスクリプトが要ります。
+  散布図と `TimeSeriesChart` の数を出すときだけ、ページのスクリプトが要ります。
 - **見えなくても読める。** どのチャートの数も、表か一覧の文字として入っています。系列の名前は凡例に出ます。
 
 ## データ {#data}
@@ -197,6 +197,66 @@ export default function Visits() {
 
 訪問数とパーセントの率のように大きさの違う 2 つの量は、2 つのチャートに分けます。値の軸はわざと 1 本にしています。2 本にすると、
 線がどこで交わるかは軸の取り方で決まり、数については何も表しません。
+
+## 監視する数 {#numbers-that-are-watched}
+
+`TimeSeriesChart` は、応答時間、リクエスト数、CPU の使用率など、ダッシュボードで見張る数のためのチャートです。描く領域は 1 つの期間で、
+行はその中のどの時刻にあってもかまいません。`LineChart` は行ごとに 1 つの場所を取り、下に名前を書きます。レポートの日や月には、そちらを使います。
+
+```tsx file=src/Latency.tsx live=420
+import { TimeSeriesChart, type TimeSpan } from '@najimu/charts/react';
+import { useState } from 'react';
+
+const rows = Array.from({ length: 60 }, (_, minute) => {
+  const slow = minute > 34 && minute < 46 ? 240 : 0;
+  return {
+    at: `2026-12-22T09:${String(minute).padStart(2, '0')}`,
+    p50: 48 + (minute % 7) * 2 + slow / 4,
+    p95: 130 + (minute % 5) * 9 + slow,
+  };
+});
+
+export default function Latency() {
+  const [span, setSpan] = useState<TimeSpan>();
+  return (
+    <>
+      <TimeSeriesChart
+        label="Response time"
+        data={rows}
+        x="at"
+        series={[
+          { key: 'p50', label: 'p50' },
+          { key: 'p95', label: 'p95' },
+        ]}
+        format={{ style: 'unit', unit: 'millisecond' }}
+        marks={[{ value: 300, label: 'Alert', color: 8 }]}
+        events={[{ at: '2026-12-22T09:33', label: 'Release 4.2' }]}
+        stats={['last', 'mean', 'max']}
+        onZoom={setSpan}
+        {...span}
+      />
+      <button type="button" disabled={span === undefined} onClick={() => setSpan(undefined)}>
+        Show all
+      </button>
+    </>
+  );
+}
+```
+
+- **その時刻の数**は、ポインターを載せるか矢印キーを押すと出ます。指では、描く領域をなぞって読めます。
+- **凡例の名前を押す**と系列が隠れ、値の軸も合わせて変わります。`stats` を渡すと、最新、最小、平均、最大の数が名前の横に出ます。
+- **ドラッグすると期間を選べて**、`onZoom` が両端を渡します。その期間のデータを読み込み、`from` と `to` に渡してください。キーボードでは
+  <kbd>Shift</kbd> と矢印キーで選び、<kbd>Enter</kbd> で拡大します。ドラッグできない人もいて、指では拡大できません。
+  ページには期間を選ぶ部品も置いてください。
+- **`group` が同じチャート**は、ポインターのある時刻を一緒に示します。1 つのチャートで見つけた山を、ほかのチャートでも確かめられます。
+- **`shape`** で、線、下を塗った線、棒を選びます。`stacked` は系列を積み上げ、`log` は値の軸を対数にします。
+
+行が多くても動きます。およそ 2,000 行を超えると、画面で見分けられる分だけを描きます。細かく区切った時間ごとの最小と最大は必ず残すので、
+1 行だけの山も消えません。表には 120 行までは全部の行が入り、それより多いと系列ごとの最新、最小、平均、最大が入ります。
+
+時刻の書き方は[日付と時刻](#days-and-times)と同じで、タイムゾーンは付けません。ここでは秒も書けます。
+
+<!-- props: TimeSeriesChartProps TimeSeries TimeEvent -->
 
 ## 目標と前の期間 {#a-goal-and-the-period-before}
 
@@ -514,6 +574,7 @@ export default function Profit() {
 - `label` はチャートの名前で、表のキャプションにもなります。`xLabel` は表の最初の列の見出しです。
 - `DonutChart` と `BarList` はスクリーンリーダーに一覧として伝わります。数はすべて文字で書いてあります。
 - 散布図の点は一覧にもなっていて、矢印キーで次の点へ進めます。すべての点は表にあります。
+- `TimeSeriesChart` は時間に沿って動かすスライダーで、その時刻の数を読み上げます。`events` の内容は表の前に読み上げられます。
 - `marks` の名前と数は、表の前に読み上げられます。
 - ポインターを重ねたときの数は表と同じです。<kbd>Esc</kbd> を押すと、ポインターを動かさなくても消えます。
 - 指でタップしても、その場所の数が出ます。そのために、チャートはタップやクリックでフォーカスを受け取ります。<kbd>Tab</kbd> キーでは止まりません。
@@ -531,7 +592,7 @@ export default function Profit() {
 
 ## ここに無いもの {#what-is-not-here}
 
-ズームと、値の軸が 2 本あるチャートはありません。そういうものにはチャートのライブラリを使い、上のチャートの色を渡してください。
+値の軸が 2 本あるチャートはありません。それにはチャートのライブラリを使い、上のチャートの色を渡してください。
 世界地図は [`@najimu/maps`](./maps.md) にあります。
 
-<!-- translated from: 7095f90c63c8 -->
+<!-- translated from: 24fc97fca02b -->

@@ -4,6 +4,8 @@ import { useLocale } from '#core';
 
 import { cx, styleOf } from './cx';
 import {
+  leastOf,
+  mostOf,
   singleOf,
   namedEvery,
   STEPS,
@@ -103,8 +105,8 @@ export function Heatmap({
     }),
   );
   const known = values.flat().filter((value) => value !== null);
-  const low = min ?? (known.length === 0 ? 0 : Math.min(...known));
-  const high = max ?? (known.length === 0 ? 0 : Math.max(...known));
+  const low = min ?? (known.length === 0 ? 0 : leastOf(known));
+  const high = max ?? (known.length === 0 ? 0 : mostOf(known));
   const [every, everyNarrow] = [
     namedEvery(columns.length, NAMES),
     namedEvery(columns.length, NAMES / 2),
