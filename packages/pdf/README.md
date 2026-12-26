@@ -67,7 +67,7 @@ The styles come with the viewer when a bundler builds the app. A page that hono/
 server without a bundler for CSS puts `<PdfStyles />` on the page once; a page without a build at all
 links `@najimu/pdf/styles.css` after `@najimu/ui/styles.css`.
 
-The guide is at <https://aozame-io.github.io/najimu/ui/pdf>.
+The guide is at <https://aozame-io.github.io/najimu/pdf>.
 
 ## What is not here
 

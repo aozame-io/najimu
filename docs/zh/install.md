@@ -59,7 +59,7 @@ createRoot(document.querySelector('#root')!).render(
 
 应用的[语言和地区](./languages.md)以及[主题](./theming.md#light-and-dark)也传给它。不传时，组件使用英文和浅色主题。
 
-样式随组件一起引入：打包工具只会加入你用到的组件的样式。由 Hono 在服务器上绘制页面时，`UiProvider` 会把样式写进页面。
+样式随组件一起引入：打包工具只会加入你用到的组件的样式。为此，请按名称导入组件。使用 `import * as ui` 或 `export *` 时，Bun 会加入所有组件的样式；esbuild 则无论怎么写都会全部加入。由 Hono 在服务器上绘制页面时，`UiProvider` 会把样式写进页面。
 
 <!-- props: UiProvider -->
 
@@ -75,6 +75,22 @@ body {
 ```
 
 组件的样式都在级联层 `najimu` 中。层以外的 CSS 无论选择器是什么都会优先，所以修改样式从不需要 `!important`。
+
+因此，作用于所有元素的规则（例如重置样式中的 `button { font: inherit; color: inherit }`）也会优先，标签页和工具按钮会失去自己的字重和颜色。请把这类规则放进 `najimu` 里面的层。这样无论你的 CSS 何时加载，组件的样式都优先于这些规则，而你其余的 CSS 仍然优先于组件：
+
+```css
+@layer najimu.reset {
+  button,
+  input,
+  select,
+  textarea {
+    font: inherit;
+    color: inherit;
+  }
+}
+```
+
+来自包的重置样式，可以用 `@import url('…') layer(najimu.reset);` 放进同一层。
 
 ## React {#react}
 
@@ -229,4 +245,4 @@ export default app;
 
 渲染一个 `Button`。如果它看起来是浏览器的原生按钮，说明缺少样式：使用 Hono 时请检查 `UiProvider`，其他情况请检查打包工具能否处理包所导入的 CSS。如果深色主题下页面仍是白色，说明缺少 `body` 的规则。
 
-<!-- translated from: d477c7628e9a -->
+<!-- translated from: 07d8f2d1c3ff -->

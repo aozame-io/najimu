@@ -60,7 +60,8 @@ createRoot(document.querySelector('#root')!).render(
 アプリの[言語と国](./languages.md)と[テーマ](./theming.md#light-and-dark)も、ここに渡します。渡さなければ、部品の言葉は英語で、
 テーマはライトになります。
 
-スタイルは部品と一緒に入り、バンドラーが足すのは使っている部品の分だけです。Hono がサーバーでページを描くときは、
+スタイルは部品と一緒に入り、バンドラーが足すのは使っている部品の分だけです。そのために、部品は名前を挙げて import して
+ください。`import * as ui` や `export *` で読み込むと、Bun は全部の部品のスタイルを足します。esbuild は、どう書いても全部を足します。Hono がサーバーでページを描くときは、
 `UiProvider` がスタイルをページに書きます。
 
 <!-- props: UiProvider -->
@@ -79,6 +80,24 @@ body {
 
 部品のスタイルはカスケードレイヤー `najimu` に入っています。レイヤーの外の CSS は、セレクターが何であってもこれより優先されます。変えるために
 `!important` を付ける必要はありません。
+
+そのため、リセット CSS の `button { font: inherit; color: inherit }` のように全部の要素に当たる指定も部品より優先され、タブやツールの
+ボタンから文字の太さと色が消えます。こうした指定は、`najimu` の中のレイヤーに入れてください。CSS を読み込む順番に関係なく部品のスタイルが
+優先されるようになり、それ以外の自分の CSS は、これまでどおり部品より優先されます。
+
+```css
+@layer najimu.reset {
+  button,
+  input,
+  select,
+  textarea {
+    font: inherit;
+    color: inherit;
+  }
+}
+```
+
+パッケージのリセット CSS は、`@import url('…') layer(najimu.reset);` で同じレイヤーに入ります。
 
 ## React {#react}
 
@@ -241,4 +260,4 @@ React や Preact をサーバーだけで描き、ブラウザー向けのバン
 `Button` を 1 つ描いてみてください。ブラウザーの素のボタンに見えるなら、スタイルが入っていません。Hono なら `UiProvider` があるか、
 ほかのフレームワークなら、パッケージが読み込む CSS をバンドラーが扱えるかを見てください。ダークテーマでページが白いままなら、`body` の指定がありません。
 
-<!-- translated from: d477c7628e9a -->
+<!-- translated from: 07d8f2d1c3ff -->

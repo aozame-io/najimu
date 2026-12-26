@@ -83,3 +83,38 @@ test('the order of the stylesheets does not change how a component looks', async
   expect(Number(count)).toBeGreaterThan(200);
   expect(found).toEqual([]);
 }, 30_000);
+
+/** Runs in the page: the weight and the color of a tab, and the font of a button of the app itself. */
+function looks(orders: readonly string[][]): string[] {
+  document.head.innerHTML = '<style></style>';
+  document.body.innerHTML =
+    '<div style="font: 20px serif; color: red"><button class="najimu-tabs-tab">Tab</button><button>Own</button></div>';
+  const style = document.querySelector('style');
+  const [tab, own] = document.querySelectorAll('button');
+  return orders.map((order) => {
+    if (style === null || tab === undefined || own === undefined) return '';
+    style.textContent = order.join('\n');
+    const { fontWeight, color } = getComputedStyle(tab);
+    return [fontWeight, color, getComputedStyle(own).fontSize].join(' ');
+  });
+}
+
+test('a reset in the layer that the guide names takes nothing from the components, in any order', async () => {
+  const guide = await Bun.file(join(import.meta.dir, '../../../docs/install.md')).text();
+  const layered = /^@layer najimu\.reset \{\n(?<rules>[\s\S]+?)^\}\n/mu.exec(guide);
+  const [reset = '', rules = ''] = [layered?.[0], layered?.groups?.['rules']];
+  const css = await Bun.file(join(pages.modules, '@najimu/ui/styles.css')).text();
+  await pages.load('react', false);
+  const orders = [[css], [reset, css], [css, reset], [css, rules]];
+  const [without, first, last, outside] = JSON.parse(
+    await pages.view.evaluate<string>(
+      `JSON.stringify((${looks.toString()})(${JSON.stringify(orders)}))`,
+    ),
+  ) as string[];
+  const tab = without?.replace(/ \S+$/u, '');
+  // The button of the app has the font of the reset, and the tab its own weight and color
+  expect([first, last]).toEqual([`${tab} 20px`, `${tab} 20px`]);
+  expect(without).not.toEndWith(' 20px');
+  // Outside of a layer it wins, as all CSS of the app does
+  expect(outside).toBe('400 rgb(255, 0, 0) 20px');
+}, 30_000);

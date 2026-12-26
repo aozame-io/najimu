@@ -41,6 +41,6 @@ import { StarIcon } from '@najimu/icons/react';
 - Your editor shows each icon next to its name while you type.
 - They fit into every `icon` of `@najimu/ui`: `<IconButton icon={<SearchIcon />} label="Search" />`.
 
-See [all icons](https://aozame-io.github.io/najimu/ui/icons).
+See [all icons](https://aozame-io.github.io/najimu/icons).
 
 MIT © aozame-io
