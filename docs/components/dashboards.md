@@ -7,6 +7,7 @@ lets people arrange them. What goes on it:
 
 - One number and how it changed: [`Stat`](./data.md), with a [`Sparkline`](../charts.md#sparkline)
 - Numbers over time, against a goal or against the period before: [`LineChart` and `BarChart`](../charts.md#a-goal-and-the-period-before)
+- Numbers that are watched, such as response times: [`TimeSeriesChart`](../charts.md#numbers-that-are-watched)
 - The parts of a whole: [`DonutChart`](../charts.md#parts-of-a-whole)
 - What there is most of: [`BarList`](../charts.md#a-ranking)
 - When it is busy: [`Heatmap`](../charts.md#two-things-by-color)
