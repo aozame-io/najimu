@@ -795,13 +795,24 @@ function note({ start }: EventSpan) {
 
 export default function Jobs() {
   return (
-    <EventTimeline label="Jobs" events={jobs} unit="week" weekStart={1} newestFirst note={note} />
+    <EventTimeline
+      label="Jobs"
+      events={jobs}
+      unit="week"
+      weekStart={1}
+      newestFirst
+      open={1}
+      note={note}
+    />
   );
 }
 ```
 
 - `note` gets the `start` and `end` of the row and its `events`. It is asked for a quiet stretch too, which can be several weeks long.
   It can also give a `Badge`, but nothing to press: the row is a button itself
+- `open` has rows open at first, also in a page without a script. `open={1}` is the first row from the top in which something happened:
+  with `newestFirst`, the newest. For another one, give a function: `open={({ start }) => start.startsWith('2026-12-14')}`. From then on
+  the reader opens and closes them
 - A week begins as usual in the country of the reader. Where `note` looks something up by the week, set `weekStart`, so that the weeks
   are the same for everyone
 

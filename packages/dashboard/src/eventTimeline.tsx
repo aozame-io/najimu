@@ -77,6 +77,11 @@ export type EventTimelineProps = {
    * stretch in which nothing happened. Nothing to press: the row is a button itself.
    */
   note?: (span: EventSpan) => ReactNode;
+  /**
+   * Which rows are open at first, also in a page without a script. A number counts from the top, past
+   * those in which nothing happened: with `newestFirst`, `1` is the newest. Or say it for each row.
+   */
+  open?: number | ((span: EventSpan) => boolean);
   /** The kinds of events, with their names, colors and shapes. */
   kinds?: readonly EventKind[];
   /** What went on for a while: a band beside the rows. */
@@ -100,6 +105,7 @@ export function EventTimeline({
   weekStart: givenStart,
   newestFirst = false,
   note,
+  open = 0,
   kinds = NO_KINDS,
   periods = NO_PERIODS,
   from,
@@ -130,6 +136,17 @@ export function EventTimeline({
   /** `2026-12-22T00:00` */
   const wallOf = (slot: number): string => startOf(slot, slots).toISOString().slice(0, 16);
 
+  const spanOf = ({ start, end, events: inRow }: Row): EventSpan => ({
+    start: wallOf(start),
+    end: wallOf(end),
+    events: inRow,
+  });
+  const opened = new Set(
+    rows
+      .filter((row) => row.events.length > 0)
+      .filter((row, i) => (typeof open === 'number' ? i < open : open(spanOf(row)))),
+  );
+
   return (
     <div className={cx(s['timeline'], unit === 'week' && s['is-weeks'])}>
       {kinds.length > 0 && (
@@ -154,11 +171,8 @@ export function EventTimeline({
               kindOf={(event) => byKey.get(event.kind ?? '')}
               times={times}
               newestFirst={newestFirst}
-              note={note?.({
-                start: wallOf(row.start),
-                end: wallOf(row.end),
-                events: row.events,
-              })}
+              note={note?.(spanOf(row))}
+              open={opened.has(row)}
             />
           );
         })}

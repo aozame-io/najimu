@@ -12,7 +12,7 @@ export type Pages = {
   modules: string;
   packages: readonly string[];
   view: Bun.WebView;
-  /** What the server draws. Empty for Preact. */
+  /** What the server draws. */
   html: ReadonlyMap<Framework, string>;
   /** Opens the page. Without `isStarted` there is only the HTML of the server. */
   load: (framework: Framework, isStarted?: boolean) => Promise<void>;
