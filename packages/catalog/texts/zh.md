@@ -200,11 +200,16 @@
 - `loading` 和 `error` 时，已有的项目会保留，提示显示在末尾
 - 没有更多时请省略 `onLoadMore`。用 `noMore` 说明
 - `actions` 在每一行末端放按钮或菜单
+- 直接放在 `Card` 中时，各行与标题对齐，最后一行下面没有线
 - 屏幕阅读器会读出正在加载，以及到达了多少个
 
 ## components-list--actions
 
 文字换行时，按钮仍留在行的末端。
+
+## components-list--in-card
+
+各行与 `Card` 的标题对齐，卡片的边框就是列表的末尾。
 
 ## components-list--infinite-scroll
 

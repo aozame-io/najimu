@@ -65,6 +65,7 @@ export const NAMES_ZH: Readonly<Record<string, string>> = {
   'In A Field': '在输入框中',
   'In A Text': '在句子中',
   'In A Theme': '统一改变',
+  'In Card': '在卡片中',
   'In Columns': '分列排列',
   'In Components': '在组件中',
   'In Steps': '步骤',

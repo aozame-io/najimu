@@ -1,6 +1,6 @@
 /** @jsxImportSource #jsx */
 import { TrashIcon } from '@najimu/icons';
-import { Empty as Nothing, IconButton, List, type ListProps } from '@najimu/ui/preact';
+import { Card, Empty as Nothing, IconButton, List, type ListProps } from '@najimu/ui/preact';
 import type { Meta, StoryObj } from '@soroe/soroe';
 import { expect, waitFor } from '@soroe/soroe/test';
 
@@ -19,6 +19,7 @@ type Args = ListProps<Order>;
  * - By itself at the end, or with a button (`more="button"`): take the button when a footer follows
  * - `loading` and `error` leave the items that are there, and show at the end
  * - `actions` puts a button or a menu at the end of each row
+ * - Right in a `Card` the rows begin where its title does, and there is no line below the last one
  * - Leave `onLoadMore` out once there is no more. `noMore` says so
  * - Screen readers hear that more is loading, and how many came
  */
@@ -42,6 +43,16 @@ export const Actions: StoryObj<Args> = {
     ],
     actions: ({ id }) => <IconButton icon={<TrashIcon />} label={`Delete ${id}`} />,
   },
+};
+
+/** The rows are in line with the title of the `Card`, and its edge is the end of the list. */
+export const InCard: StoryObj<Args> = {
+  args: Actions.args ?? {},
+  render: (args) => (
+    <Card title="Tasks" level={2} style={{ maxWidth: '360px' }}>
+      <List {...args} />
+    </Card>
+  ),
 };
 
 /** Three parts of five. The third one fails once. */

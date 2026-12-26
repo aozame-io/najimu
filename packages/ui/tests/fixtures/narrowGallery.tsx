@@ -3,6 +3,7 @@
 import {
   Button,
   Calendar,
+  Card,
   Choice,
   Choices,
   List,
@@ -45,6 +46,18 @@ export function createNarrowGallery(useState: UseState) {
           <List label="Rows" items={rows} actions={remove}>
             {({ title }) => title}
           </List>
+        </div>
+        <div id="narrow-card">
+          <Card title="Rows">
+            <List label="Rows in a card" items={rows} actions={remove}>
+              {({ title }) => title}
+            </List>
+          </Card>
+          <Card title="Rows">
+            <List label="Rows on their way" items={[]} loading>
+              {() => null}
+            </List>
+          </Card>
         </div>
         <div id="narrow-sortable">
           <SortableList label="Rows in order" items={rows} onOrder={setRows} actions={remove} />
