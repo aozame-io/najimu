@@ -259,6 +259,8 @@ test('a list is shown as wide as its field, and hides when it is let go', () => 
   popup.style.top = '';
   dispatchEvent(new Event('resize')); // it stays beside the field
   expect(popup.style.top).toBe('6px');
+  // As high as the room below the field, which is at the top of the window
+  expect(popup.style.maxHeight).toBe(`${String(innerHeight - 12)}px`);
   letGo?.();
   expect(open.has(popup)).toBe(false);
   expect([showBeside(null, field), showBeside(popup, null)]).toEqual([undefined, undefined]);

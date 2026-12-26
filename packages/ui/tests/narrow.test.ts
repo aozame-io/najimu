@@ -80,6 +80,34 @@ describe.each(FRAMEWORKS)('%s', (framework) => {
     expect(alone?.every(({ start, end }) => start > 0 && end > 0)).toBe(true);
   });
 
+  test('in a low window all of a popup is in reach, and a list leaves its field in sight', async () => {
+    await pages.load(framework);
+    await pages.view.resize(800, 420);
+    const opened = (button: string) =>
+      run<{ top: number; bottom: number; isApart: boolean; list: number }>(`
+        new Promise((r) => setTimeout(r, 100)).then(() => {
+          document.querySelector('#narrow-popups :popover-open')?.hidePopover();
+          document.querySelector('#narrow-popups ${button}').click();
+          return new Promise((r) => setTimeout(r, 400));
+        }).then(() => {
+          const popup = document.querySelector('#narrow-popups :popover-open');
+          const { top, bottom } = popup.getBoundingClientRect();
+          const field = popup.parentElement.querySelector('input, button').getBoundingClientRect();
+          const isApart = bottom < field.top || top > field.bottom;
+          const list = popup.querySelector('[role="listbox"]')?.getBoundingClientRect().bottom ?? 0;
+          return { top, bottom, isApart, list };
+        })`);
+    const colors = await opened('button[commandfor]');
+    expect(colors.top).toBeGreaterThanOrEqual(6);
+    expect(colors.bottom).toBe(414);
+    const list = await opened('[aria-label="Open many"]');
+    expect(list.isApart).toBe(true);
+    expect(list.top).toBeGreaterThanOrEqual(6);
+    expect(list.bottom).toBeLessThanOrEqual(414);
+    expect(list.list).toBeLessThanOrEqual(list.bottom); // it scrolls, and is not cut off
+    await pages.view.resize(800, 600);
+  });
+
   test('a calendar is as wide as its days, or with `fill` as its place', async () => {
     await pages.load(framework);
     const widths = (id: string) =>

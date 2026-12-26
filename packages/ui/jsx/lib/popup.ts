@@ -9,7 +9,10 @@ const px = (n: number): string => `${String(Math.round(n))}px`;
 
 export type Side = 'above' | 'below';
 
-/** Where a popup of a size goes in a window: on the wanted side if it fits, else on the other. */
+/**
+ * Where a popup of a size goes in a window: on the wanted side if it fits, else on the other. One that
+ * fits on neither side lies over its anchor, as all of it has to be in reach.
+ */
 export function placeFor(
   anchor: Pick<DOMRect, 'bottom' | 'left' | 'right' | 'top' | 'width'>,
   popup: { width: number; height: number },
@@ -19,6 +22,7 @@ export function placeFor(
   const below = anchor.bottom + GAP;
   const above = anchor.top - GAP - popup.height;
   const fitsBelow = below + popup.height <= height;
+  const lowest = fitsBelow ? below : height - popup.height - GAP;
   const isBelow = side === 'below' ? fitsBelow || above < 0 : above < 0 && fitsBelow;
   const left = {
     start: anchor.left,
@@ -27,24 +31,33 @@ export function placeFor(
   }[align];
   return {
     left: Math.max(GAP, Math.min(left, width - popup.width - GAP)),
-    top: Math.max(GAP, isBelow ? below : above),
+    top: Math.max(GAP, isBelow ? lowest : above),
   };
 }
 
-/** Keeps an open popup beside its anchor while the page scrolls. Returns what lets it go. */
+/** The height that is free on the roomier side of an anchor. */
+const roomBeside = ({ top, bottom }: DOMRect): number =>
+  Math.floor(Math.max(top, innerHeight - bottom) - 2 * GAP);
+
+/**
+ * Keeps an open popup beside its anchor while the page scrolls and while the popup grows. One that
+ * `shrinks` never lies over its anchor: it gets lower instead. Returns what lets it go.
+ */
 export function holdBeside(
   popup: HTMLElement,
   anchor: Element,
-  where: { side: Side; align: 'start' | 'center' | 'end' },
+  where: { side: Side; align: 'start' | 'center' | 'end'; shrinks?: boolean },
 ): () => void {
   const place = (): void => {
     const isRtl = getComputedStyle(anchor).direction === 'rtl';
     const align = isRtl
       ? ({ start: 'end', center: 'center', end: 'start' } as const)[where.align]
       : where.align;
+    const at = anchor.getBoundingClientRect();
+    if (where.shrinks === true) popup.style.maxHeight = px(roomBeside(at));
     const size = { width: popup.offsetWidth, height: popup.offsetHeight };
     const { left, top } = placeFor(
-      anchor.getBoundingClientRect(),
+      at,
       size,
       { side: where.side, align },
       { width: document.documentElement.clientWidth, height: innerHeight },
@@ -55,7 +68,10 @@ export function holdBeside(
   place();
   addEventListener('scroll', place, true);
   addEventListener('resize', place);
+  const grows = typeof ResizeObserver === 'undefined' ? undefined : new ResizeObserver(place);
+  grows?.observe(popup);
   return () => {
+    grows?.disconnect();
     removeEventListener('scroll', place, true);
     removeEventListener('resize', place);
   };
@@ -82,12 +98,15 @@ export function holdPopover(
   };
 }
 
-/** Shows the list of a field below it, at least as wide, with the item at the keys in sight. */
+/**
+ * Shows the list of a field below it, at least as wide, with the item at the keys in sight. The field
+ * stays in sight too, as it is typed in.
+ */
 export function showBeside(popup: HTMLElement | null, field: HTMLElement | null) {
   if (popup === null || field === null) return undefined;
   popup.showPopover();
   popup.style.minWidth = px(field.offsetWidth);
-  const letGo = holdBeside(popup, field, { side: 'below', align: 'start' });
+  const letGo = holdBeside(popup, field, { side: 'below', align: 'start', shrinks: true });
   popup.querySelector('[data-active]')?.scrollIntoView({ block: 'nearest' });
   return () => {
     letGo();

@@ -54,8 +54,13 @@ describe('the place of a popup', () => {
     expect(placeFor(at(0, 0), popup, end, window).left).toBe(6);
     const start = { side: 'below', align: 'start' } as const;
     expect(placeFor(at(260, 0), popup, start, window).left).toBe(194);
-    const tall = { width: 100, height: 500 };
-    expect(placeFor(at(0, 100), tall, start, window).top).toBe(126);
+    const above = { side: 'above', align: 'start' } as const;
+    // Fits neither above nor below: over its button, 6 px from the edge
+    const tall = { width: 100, height: 150 };
+    expect(placeFor(at(0, 90), tall, start, window).top).toBe(44);
+    expect(placeFor(at(0, 90), tall, above, window).top).toBe(6);
+    // Taller than the window: it starts in sight
+    expect(placeFor(at(0, 100), { width: 100, height: 500 }, start, window).top).toBe(6);
   });
 });
 

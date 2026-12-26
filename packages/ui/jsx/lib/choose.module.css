@@ -42,6 +42,12 @@
   box-shadow: var(--najimu-shadow-m);
 }
 
+/* In a low window the script makes it lower: then the list in it scrolls, and what is said below stays */
+.popup:not(.tree):popover-open {
+  display: flex;
+  flex-direction: column;
+}
+
 /* A tree to choose from (`TreeSelect`): the browser opens it */
 .popup.tree {
   max-height: 300px;
@@ -50,6 +56,8 @@
 }
 
 .popup > [role="listbox"] {
+  flex: 0 1 auto;
+  min-height: 0;
   max-height: 260px;
 }
 
