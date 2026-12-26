@@ -14,8 +14,6 @@ export {
   type CaptureOptions,
   type MicError,
   type Recording,
-  type Crop,
-  type CropOutput,
   type PictureError,
   type PictureFile,
   type PictureType,
@@ -28,6 +26,8 @@ export {
   type CameraOptions,
   type CameraState,
 } from '#ui/internal';
+export { type Crop } from './cropMath';
+export { type CropOutput } from './cropPicture';
 export { MediaVolume, type MediaVolumeProps } from './mediaVolume';
 export { Cover, type CoverProps } from './cover';
 export { usePlayer, type Player, type PlayerOptions } from './player';

@@ -1,13 +1,12 @@
-/**
- * Reading a picture file in the browser, and writing a part of it as a new file. The file is drawn
- * once, made smaller where it is large, and what is written is drawn from that: nothing of the file
- * but its pixels gets out, so not where and when a photo was taken. Nothing is sent anywhere.
- */
-import { outSize, placing, type Area, type Crop } from './cropMath';
-import type { ImageDecode } from './imageDecode';
+/** Reading a picture file in the browser: it is drawn once, made smaller where it is large. Nothing is sent anywhere. */
 
-/** A picture ready to be cut: drawn the right way up, no side longer than the limit. */
-export type CropSource = Area & {
+/** Turns a file the browser could not show into one it can: an address, or the bytes of a PNG, a JPEG or a WebP. */
+export type ImageDecode = (src: string) => Promise<string | Blob>;
+
+/** A picture that was read: drawn the right way up, no side longer than the limit. */
+export type ReadPicture = {
+  width: number;
+  height: number;
   /** What the pixels are taken from. */
   canvas: HTMLCanvasElement;
 };
@@ -22,17 +21,6 @@ export type PictureFile = Blob | string;
 export type PictureError = { kind: 'unsupported'; format: string } | { kind: 'unreadable' };
 
 export type PictureType = 'image/webp' | 'image/jpeg' | 'image/png';
-
-export type CropOutput = {
-  /** In pixels. Left out, every pixel of the picture that is in the frame. The height follows from the shape. */
-  width?: number;
-  /** The format, or several, the best first: a browser that cannot write one takes the next. Else a PNG. */
-  type?: PictureType | readonly PictureType[];
-  /** From 0 to 1, for WebP and JPEG. */
-  quality?: number;
-  /** What shows through where the picture is clear, in a JPEG, which has no clear pixels. Any CSS color. */
-  background?: string;
-};
 
 /** The formats every browser of today opens. For the others, the failure is the browser's, not the file's. */
 const OPENED = /^image\/(?:png|jpeg|webp|gif|avif|bmp|svg\+xml|x-icon|vnd\.microsoft\.icon|apng)$/u;
@@ -83,7 +71,7 @@ export async function readPicture(
   file: PictureFile,
   limit: number,
   decode?: ImageDecode,
-): Promise<CropSource> {
+): Promise<ReadPicture> {
   // The addresses that are made here, to be given back when the picture is drawn
   const own: string[] = [];
   const addressOf = (picture: PictureFile): string => {
@@ -120,59 +108,4 @@ export async function readPicture(
       URL.revokeObjectURL(made);
     });
   }
-}
-
-/** Draws the crop of the picture into all of a canvas. The preview and the file are drawn by this. */
-export function drawCrop(
-  canvas: HTMLCanvasElement,
-  source: CropSource,
-  crop: Crop,
-  ratio: number,
-  background?: string,
-): void {
-  const context = canvas.getContext('2d');
-  if (context === null) return;
-  const out = { width: canvas.width, height: canvas.height };
-  context.setTransform(1, 0, 0, 1, 0, 0);
-  context.clearRect(0, 0, out.width, out.height);
-  if (background !== undefined) {
-    context.fillStyle = background;
-    context.fillRect(0, 0, out.width, out.height);
-  }
-  context.imageSmoothingQuality = 'high';
-  context.setTransform(...placing(crop, source, ratio, out));
-  context.drawImage(source.canvas, 0, 0);
-}
-
-const written = (canvas: HTMLCanvasElement, type: string, quality?: number): Promise<Blob | null> =>
-  new Promise((resolve) => {
-    canvas.toBlob(resolve, type, quality);
-  });
-
-/**
- * The crop as a new file. Its `type` says which format was written: a browser writes a PNG where it
- * cannot write what was asked for.
- */
-export async function writeCrop(
-  source: CropSource,
-  crop: Crop,
-  ratio: number,
-  output: CropOutput = {},
-): Promise<Blob> {
-  const { type = 'image/png', quality, background = 'white' } = output;
-  const canvas = document.createElement('canvas');
-  const size = outSize(crop, source, ratio, output.width);
-  canvas.width = size.width;
-  canvas.height = size.height;
-  let last: Blob | null = null;
-  // oxlint-disable-next-line no-restricted-syntax -- the next format is tried only when this one was not written
-  for (const wanted of typeof type === 'string' ? [type] : type) {
-    drawCrop(canvas, source, crop, ratio, wanted === 'image/jpeg' ? background : undefined);
-    // oxlint-disable-next-line no-await-in-loop -- as above
-    last = await written(canvas, wanted, quality);
-    if (last?.type === wanted) return last;
-  }
-  // Read from another site without leave, or too large for this device
-  if (last === null) throw new Error('The picture could not be written.');
-  return last;
 }

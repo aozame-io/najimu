@@ -3,7 +3,8 @@
  * the wheel makes it larger. Every one of these is a shortcut: the buttons and sliders of
  * `ImageCrop` do the same without them.
  */
-import type { Point } from '#ui/internal';
+
+import type { Point } from './cropMath';
 
 export type Follow = {
   /** In widths of the frame. */

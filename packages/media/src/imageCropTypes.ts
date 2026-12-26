@@ -1,5 +1,8 @@
 /** What `useImageCrop` takes and gives. */
-import type { Crop, Point, CropOutput, CropSource, PictureError, ImageDecode } from '#ui/internal';
+import type { ReadPicture, PictureError, ImageDecode } from '#ui/internal';
+
+import type { Crop, Point } from './cropMath';
+import type { CropOutput } from './cropPicture';
 
 export type ImageCropOptions = {
   /** Width by height of the frame: `1`, `16 / 9`. */
@@ -64,5 +67,5 @@ export type ImageCropHandle = {
   state: ImageCropState;
   controls: ImageCropControls;
   /** For `ImageCrop`: what it draws from. */
-  source: CropSource | undefined;
+  source: ReadPicture | undefined;
 };
