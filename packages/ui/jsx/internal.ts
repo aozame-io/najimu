@@ -93,6 +93,8 @@ export {
 export { afterHold, followDrag } from './lib/reorder';
 export { sliderStyles } from './lib/sliderStyles';
 export { Track } from './lib/slider';
+export { useSide } from './lib/appSides';
+export { holdSideWidth, type SideSize } from './lib/sideWidth';
 export { swallowClick } from './lib/swipe';
 export { tableStyles } from './lib/tableStyles';
 export { type ValueColumn } from './lib/tableRows';
