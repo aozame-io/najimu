@@ -12,6 +12,7 @@
         "@guidepup/setup": "0.30.0",
         "@happy-dom/global-registrator": "21.0.4",
         "@playwright/test": "1.66.1",
+        "@soroe/soroe": "0.1.0-alpha.10",
         "@types/bun": "1.5.0",
         "@types/react": "19.3.4",
         "@types/react-dom": "19.3.0",
