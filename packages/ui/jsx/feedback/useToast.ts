@@ -4,6 +4,15 @@ import type { NoticeTone } from './notice';
 
 export type ToastOptions = {
   tone?: NoticeTone;
+  /** A few words in bold above the text, when the text is longer than a sentence. */
+  title?: ReactNode;
+  /**
+   * A name of your own for it. A toast with the same `id` that is still there gets the new words and
+   * options in its place: first `Sending…` with `busy`, then `Sent`.
+   */
+  id?: string;
+  /** What it tells of is still going on: a ring turns, and it stays until the next one with its `id`. */
+  busy?: boolean;
   /** A button in it, such as `{ label: 'Undo', onPress: undo }`. The toast then stays until it is closed. */
   action?: { label: string; onPress: () => void };
   /** How long it stays, in seconds. */

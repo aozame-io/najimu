@@ -286,7 +286,7 @@ export default function Countries() {
 }
 ```
 
-只能选择列表中的内容。焦点离开输入框后，其他文字会消失。要自由输入，请使用 `TextField`。
+只能选择列表中的内容。焦点离开输入框后，其他文字会消失。要自由输入，请使用 `TextField`；要添加新项目，请使用 [`onCreate`](#words-that-are-not-in-the-list-yet)。
 
 如果列表在服务器上，就在服务器上搜索：每次变化时 `onSearch` 会给出输入的文字，`items` 接受你找到的内容，`loading` 表示仍在查找。请求服务器之前请稍等片刻，并忽略来得太晚的结果。搜索失败时，把给用户看的句子交给 `error`，把重新搜索的方法交给 `onRetry`：列表会显示这两者，按 Enter 也可以重试。详见[反馈](./feedback.md#loading-and-failing-inside-a-component)。
 
@@ -329,6 +329,44 @@ export function PersonField({ find }: { find: (text: string) => Promise<ListItem
 ```
 
 请传入在多次渲染之间保持不变的 `find`，例如组件外部的函数。
+
+### 列表中还没有的内容 {#words-that-are-not-in-the-list-yet}
+
+传入 `onCreate` 后，用户可以添加自己的内容，例如标签。列表末尾会出现“添加“travel””，按 Enter 也可以添加。返回新的项目，它就会被选中。
+用 `max` 指定最多可选的数量。
+
+```tsx file=src/TagField.tsx live
+import { FormField, MultiSelect, type ListItem } from '@najimu/ui/react';
+import { useState } from 'react';
+
+const TAGS: ListItem[] = [
+  { id: 'design', title: 'Design' },
+  { id: 'research', title: 'Research' },
+  { id: 'writing', title: 'Writing' },
+];
+
+export default function TagField() {
+  const [tags, setTags] = useState<ListItem[]>(TAGS.slice(0, 1));
+  return (
+    <FormField label="Tags" hint="Up to 5">
+      {(control) => (
+        <MultiSelect
+          {...control}
+          items={TAGS}
+          value={tags}
+          onChange={setTags}
+          onCreate={(text) => ({ id: text.toLowerCase(), title: text })}
+          max={5}
+        />
+      )}
+    </FormField>
+  );
+}
+```
+
+- 列表中已有的内容，即使写法不同（`DESIGN`），也会直接选中，不会重复创建
+- 如果由服务器决定 `id`，则不返回任何内容，先保存，再自行把新项目放入 `value`
+- 显示 `loading` 或 `error` 时不能添加：正在查找的可能正是它
 
 <!-- props: ComboBox MultiSelect -->
 
@@ -389,4 +427,4 @@ export default function Review() {
 
 <!-- props: Rating -->
 
-<!-- translated from: 145bbd4af4da -->
+<!-- translated from: 024545f853d7 -->

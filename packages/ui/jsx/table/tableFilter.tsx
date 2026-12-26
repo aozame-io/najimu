@@ -1,7 +1,7 @@
 /** @jsxRuntime automatic */
 /** @jsxImportSource #jsx */
 import { wordsOf } from '#core/internal';
-import { FilterIcon } from '#icons';
+import { ChevronDownIcon, FilterIcon } from '#icons';
 import { useEffect, useId, useState, type ReactNode } from '#jsx';
 
 import { cx } from '../../src/dom';
@@ -9,19 +9,30 @@ import { Button, IconButton } from '../buttons/button';
 import { Choice, Choices, TextField } from '../forms/field';
 import { FormField } from '../forms/formField';
 import { inputOf, type FieldEvent } from '../forms/input';
+import { Icon } from '../icons/icon';
 import { AUTO } from '../overlays/popup';
 import { usePopover } from '../overlays/usePopover';
+import { matching } from '../select/listNav';
 import { DateField } from '../time/dateField';
 import { enCommon } from '../words/wordsCommon';
+import { enFilter } from '../words/wordsFilter';
 import { isFiltering, type Filter } from './tableRows';
 
 import m from '../../src/motion.module.css';
 import s from './tableFilter.module.css';
 
-const useWords = /* @__PURE__ */ wordsOf(enCommon);
+const useWords = /* @__PURE__ */ wordsOf(enCommon, enFilter);
 
 /** One thing to tick in a filter. `id` is what the `value` of the column gives. */
-export type FilterOption = { id: string; title: string };
+export type FilterOption = {
+  id: string;
+  title: string;
+  /** How many there are of it, where you know. */
+  count?: number;
+};
+
+/** From how many choices on there is a field to find one. */
+const MANY = 10;
 
 /** How a column is filtered: the kind of field, or the choices to tick. */
 export type FilterKind = 'text' | 'number' | 'date' | readonly FilterOption[];
@@ -34,6 +45,8 @@ export type ColumnFilterProps = {
   /** `undefined` takes the filter of the column away. */
   onFilter: (filter: Filter | undefined) => void;
   locale?: string | undefined;
+  /** The button says the title. Else it is an icon beside it. */
+  isNamed?: boolean;
 };
 
 /** Digits as they are typed in Japanese too: `１２` is 12. Nothing, or no number, is no end. */
@@ -63,10 +76,72 @@ function NumberEnd({ id, value, onChange }: EndProps) {
   );
 }
 
+type OptionsProps = {
+  name: string;
+  options: readonly FilterOption[];
+  values: readonly string[];
+  onChange: (values: string[]) => void;
+};
+
+/** The choices to tick. A long list has a field over it that finds some. */
+function OptionList({ name, options, values, onChange }: OptionsProps) {
+  const words = useWords();
+  const [text, setText] = useState('');
+  const isLong = options.length > MANY;
+  const shown = isLong ? matching(options, text) : options;
+  return (
+    <>
+      {isLong ? (
+        <TextField
+          type="search"
+          className={s['find']}
+          aria-label={words.findIn(name)}
+          placeholder={words.find}
+          autoComplete="off"
+          value={text}
+          onInput={(e: FieldEvent) => setText(inputOf(e)?.value ?? '')}
+        />
+      ) : null}
+      <Choices role="group" label={name}>
+        {shown.map(({ id, title, count }) => (
+          <Choice
+            key={id}
+            type="checkbox"
+            checked={values.includes(id)}
+            onChange={(on) =>
+              onChange(on ? [...values, id] : values.filter((value) => value !== id))
+            }
+          >
+            {title}
+            {count === undefined ? null : (
+              <>
+                {' '}
+                <span className={s['count']}>{count}</span>
+              </>
+            )}
+          </Choice>
+        ))}
+      </Choices>
+      {isLong ? (
+        <span className={s['found']} role="status">
+          {text === '' ? null : words.found(shown.length)}
+        </span>
+      ) : null}
+    </>
+  );
+}
+
 type Named = { name: string };
 
 /** The fields of one kind of filter. */
-function Fields({ title, kind, filter, onFilter, locale, name }: ColumnFilterProps & Named) {
+export function FilterFields({
+  title,
+  kind,
+  filter,
+  onFilter,
+  locale,
+  name,
+}: ColumnFilterProps & Named) {
   const words = useWords();
   const now: Filter = filter ?? {};
   if (kind === 'text') {
@@ -136,20 +211,12 @@ function Fields({ title, kind, filter, onFilter, locale, name }: ColumnFilterPro
   }
   const values = 'values' in now ? now.values : [];
   return (
-    <Choices role="group" label={name}>
-      {kind.map(({ id, title: option }) => (
-        <Choice
-          key={id}
-          type="checkbox"
-          checked={values.includes(id)}
-          onChange={(on) =>
-            onFilter({ values: on ? [...values, id] : values.filter((value) => value !== id) })
-          }
-        >
-          {option}
-        </Choice>
-      ))}
-    </Choices>
+    <OptionList
+      name={name}
+      options={kind}
+      values={values}
+      onChange={(next) => onFilter({ values: next })}
+    />
   );
 }
 
@@ -171,12 +238,23 @@ export function ColumnFilter(props: ColumnFilterProps): ReactNode {
   const opener: Record<string, string> = { command: 'toggle-popover', commandfor: id };
   return (
     <span className={s['anchor']}>
-      <IconButton
-        {...opener}
-        className={cx(s['open'], isOn && s['is-on'])}
-        icon={<FilterIcon />}
-        label={isOn ? words.filteredBy(title) : name}
-      />
+      {props.isNamed === true ? (
+        <Button
+          {...opener}
+          className={cx(s['named'], isOn && s['is-on'])}
+          aria-label={isOn ? words.filteredBy(title) : name}
+        >
+          {title}
+          <Icon name={ChevronDownIcon} size="s" />
+        </Button>
+      ) : (
+        <IconButton
+          {...opener}
+          className={cx(s['open'], isOn && s['is-on'])}
+          icon={<FilterIcon />}
+          label={isOn ? words.filteredBy(title) : name}
+        />
+      )}
       <div
         {...AUTO}
         ref={ref}
@@ -187,7 +265,7 @@ export function ColumnFilter(props: ColumnFilterProps): ReactNode {
       >
         {wasOpen ? (
           <>
-            <Fields {...props} name={name} />
+            <FilterFields {...props} name={name} />
             <div className={s['actions']}>
               <Button quiet onClick={() => onFilter(undefined)}>
                 {words.clear}

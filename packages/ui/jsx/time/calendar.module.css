@@ -18,6 +18,24 @@
   font-weight: var(--najimu-weight-bold);
 }
 
+.title.is-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  white-space: nowrap;
+  clip-path: inset(50%);
+}
+
+.jump {
+  display: flex;
+  gap: var(--najimu-space-xs);
+}
+
+.jump select {
+  width: auto;
+}
+
 .grid {
   margin-top: var(--najimu-space-s);
   border-spacing: 0 var(--najimu-space-2xs);

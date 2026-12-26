@@ -1,6 +1,102 @@
 // oxlint-disable max-lines -- 訳の表。分けても読みやすくならない
 /** Najimu の props の説明の簡体字中国語訳。キーは部品のソース（packages/）のコメントで、1 行に直したもの。無いものは英語のまま出る */
 export const PROPS_ZH: Readonly<Record<string, string>> = {
+  'As `2026-12-22T09:30`, the time where the user is or where the thing happens: it has no time zone. `undefined` until both the day and the time are there. Left out, the control keeps it itself.':
+    '形如 `2026-12-22T09:30`，为用户所在地或事情发生地的时间，不带时区。日期和时间齐全之前为 `undefined`。省略时由控件自己保存。',
+  'The day and the time at first, where the app does not keep them.':
+    '应用不保存时的初始日期和时间。',
+  'The first and the last that can be chosen: `2026-12-22T09:00`, or a day for all of it.':
+    '可选的最早和最晚时间：`2026-12-22T09:00`，或只写日期表示整天。',
+  'Two lists in place of the name of the month, to go far with a few presses: to the year of a birth. They have the years from `min` to `max`, or 100 back and 10 ahead. Not in calendars with other months.':
+    '用两个列表代替月份名称，几下就能到达较远的月份，例如出生年份。年份从 `min` 到 `max`，未指定时为前 100 年到后 10 年。在月份划分不同的历法中不显示。',
+  'Told which month shows, at first and after each turn, by its first and last day: to fetch which of its days are free.':
+    '在最初以及每次换月时，告知所显示月份的第一天和最后一天，用于获取哪些日子有空。',
+  'How many wait there, such as unread messages. Not shown for 0, and `99+` for more than 99.':
+    '等待处理的数量，例如未读消息。为 0 时不显示，超过 99 时显示 `99+`。',
+  'The same in words, for screen readers: `3 unread messages`. Else they read the number.':
+    '供屏幕阅读器使用的文字：`3 unread messages`。省略时只读出数字。',
+  'A few words more, below the title.': '标题下方的简短说明。',
+  'What has to be put right in this step, below the title: `The card was declined.`':
+    '该步骤需要改正的内容，显示在标题下方：`The card was declined.`',
+  'The page of the step. A step that is behind, or has an `error`, then is a link to it.':
+    '步骤的页面。已完成或有 `error` 的步骤会成为指向它的链接。',
+  'Goes back: a step that is behind, or has an `error`, then is a button. For pages, use `href`.':
+    '返回操作：已完成或有 `error` 的步骤会成为按钮。分为多个页面时请用 `href`。',
+  'What the list can be narrowed by. Each gets a button that opens its fields.':
+    '可按什么筛选。每一项都有一个打开其输入框的按钮。',
+  'What it is narrowed to, by the `id` of the field. Left out, the bar keeps it itself.':
+    '当前的筛选条件，按字段的 `id` 保存。省略时由筛选栏自己保存。',
+  'The filters at first, while the bar keeps them.': '由筛选栏自己保存时的初始条件。',
+  'Told at each change. `filterRows` narrows a list by them, and a `DataTable` takes them too.':
+    '每次变化时调用。可用 `filterRows` 筛选列表，也可直接传给 `DataTable`。',
+  'How many things are left. It shows, and screen readers hear each change.':
+    '剩余的数量。会显示出来，每次变化时屏幕阅读器都会读出。',
+  'The name of the bar for screen readers, and of the sheet in a narrow place: `Filters`.':
+    '供屏幕阅读器使用的筛选栏名称，在窄的地方也是面板的标题：`Filters`。',
+  'The locale of days and numbers. Left out, it is that of the provider, or of the page.':
+    '日期和数字的语言区域。省略时使用提供者或页面的语言。',
+  'What stands before the buttons: a `SearchField` or a `SearchBox`.':
+    '放在按钮前面的内容：`SearchField` 或 `SearchBox`。',
+  'As the `id` of a column of a `DataTable`, or of what `filterRows` gets.':
+    '与 `DataTable` 的列或传给 `filterRows` 的列的 `id` 相同。',
+  'How it is filtered: a text, a range of numbers or of days, or choices to tick.':
+    '筛选方式：文字、数字或日期的范围，或可勾选的选项。',
+  'How many there are of it, where you know.': '该项的数量，已知时传入。',
+  'The words. Left out, the field keeps them itself.': '输入的文字。省略时由输入框自己保存。',
+  'Its name in a form that is sent, with the words.': '提交表单时的名称，值为输入的文字。',
+  'What is suggested: words that were searched before, pages, people. With `onSearch`, what was found.':
+    '建议的内容：以前搜索过的词、页面、人。有 `onSearch` 时传入找到的内容。',
+  'Finds the suggestions elsewhere, such as on a server. Called for each change of the words.':
+    '在别处（例如服务器）查找建议。文字每次变化时调用。',
+  'Enter: search for these words.': '按下 Enter 时：用这些文字搜索。',
+  'A suggestion was chosen. Left out, its title is searched for, as if it was typed.':
+    '选中了建议。省略时，会像输入了它的标题一样进行搜索。',
+  'How many characters fit, counted as `maxLength` of HTML does. The count stands below the field. Nothing is cut off: a longer text stays, is marked as wrong, and stops the form.':
+    '可容纳的字符数，计数方式与 HTML 的 `maxLength` 相同。当前字符数显示在输入框下方。过长的文字不会被截断，而是保留并标记为错误，同时阻止表单提交。',
+  'As high as the text in it, from `rows` up to half of the window. Then it scrolls.':
+    '高度随其中的文字变化，从 `rows` 开始，最高为窗口的一半，之后滚动。',
+  'Lets people add what is not in the list, such as a new tag: `(text) => ({ id: text, title: text })`. What it gives back is chosen. Give back nothing where the app adds it itself, later.':
+    '允许添加列表中没有的内容，例如新标签：`(text) => ({ id: text, title: text })`。返回的内容会被选中。如果由应用稍后自行添加，则不返回任何内容。',
+  'How many can be chosen. Then the others are off, until one is taken away.':
+    '最多可选的数量。达到后，其他选项不可选，直到移除一项。',
+  'The largest file that is taken, in bytes: `5_000_000` is 5 MB. Check it on the server too.':
+    '可接受的最大文件大小（字节）：`5_000_000` 为 5 MB。服务器上也要检查。',
+  'With `multiple`, how many are taken at a time. Of more, the first ones are.':
+    '使用 `multiple` 时一次可接受的数量。超出时接受靠前的文件。',
+  'Files that were not taken, and why each was not. Say so, with a `Notice`.':
+    '未被接受的文件，以及各自的原因。请用 `Notice` 告知。',
+  'What stands below the column, in a last row: `(rows) => sum(rows)`. It gets the rows that are shown, after the filters. Of rows that come in pages these are only some: let your server count.':
+    '最后一行中显示在该列下方的内容：`(rows) => sum(rows)`。它得到筛选后显示的行。分页加载时这些只是一部分，请由服务器计算。',
+  'The user can hide it, with a button over the table. The first column always shows.':
+    '用户可以用表格上方的按钮隐藏该列。第一列始终显示。',
+  'More about a row, which opens below it with a button at its start. `null` for a row that has none. It is only asked for while the row is open.':
+    '某一行的更多内容，用行首的按钮在其下方展开。没有内容的行返回 `null`。只在该行展开时调用。',
+  'The name of that button: `(row) => "Details of " + row.name`.':
+    '该按钮的名称：`(row) => "Details of " + row.name`。',
+  'The ids of the rows that are open. Left out, the table keeps them.':
+    '已展开的行的 id。省略时由表格自己保存。',
+  'Those that are open at first, while the table keeps them.': '由表格自己保存时，最初展开的行。',
+  'The ids of the columns that are hidden. Left out, the table keeps them. See `hideable`.':
+    '已隐藏的列的 id。省略时由表格自己保存。参见 `hideable`。',
+  'Those that are hidden at first, while the table keeps them.': '由表格自己保存时，最初隐藏的列。',
+  'What it tells of is still going on: a ring turns in place of the icon. Say what in the text.':
+    '所告知的事情仍在进行：图标的位置显示转动的圆环。请在文字中写明是什么。',
+  'A name of your own for it. A toast with the same `id` that is still there gets the new words and options in its place: first `Sending…` with `busy`, then `Sent`.':
+    '自己取的名字。如果相同 `id` 的提示还在显示，就在原处换成新的文字和选项：先是带 `busy` 的 `Sending…`，然后是 `Sent`。',
+  'What it tells of is still going on: a ring turns, and it stays until the next one with its `id`.':
+    '所告知的事情仍在进行：圆环转动，并一直保留到带有相同 `id` 的下一条提示出现。',
+  'Where it leads: it is a link then, which can also be opened in a new tab. Without `checked`.':
+    '指向的地址。此时它是链接，也可以在新标签页中打开。不能与 `checked` 一起使用。',
+  '`danger`: it takes something away. Put it last, after a `MenuSeparator`.':
+    '`danger`：会删除某些内容。请放在最后，前面加 `MenuSeparator`。',
+  'It cannot be chosen now, and the keys pass it by. Say why in another place.':
+    '现在不能选择，键盘移动时也会跳过。请在别处说明原因。',
+  'What is in it. A function gets what closes it: `(close) => <Button onClick={close}>Done</Button>`.':
+    '其中的内容。写成函数时，会得到用于关闭它的函数：`(close) => <Button onClick={close}>Done</Button>`。',
+  'What there is to run. With `onSearch`, what was found for the words so far.':
+    '可以执行的命令。使用 `onSearch` 时，是目前输入的文字所找到的命令。',
+  'Finds the commands elsewhere, such as on a server. Called for each change of the words, and with none when it closes.':
+    '在别处（例如服务器上）查找命令。文字每次变化时都会调用，关闭时以空文字调用。',
   'What is looked at: a `Video`, a `MiniWindowSlot`, a call, slides.':
     '要看的内容：`Video`、`MiniWindowSlot`、通话、幻灯片。',
   'Beside the stage, as high as it: a `Chat`, the people of a call, what plays next. In a narrow place it is below. Closed, it stays as it was, with what was typed in it.':
@@ -402,8 +498,6 @@ export const PROPS_ZH: Readonly<Record<string, string>> = {
     '要放入什么：`Drop pictures here, or choose them`。',
   'More about it, such as the kinds and the size.': '更多说明，例如类型和大小。',
   'As in HTML: `image/*,.pdf`.': '与 HTML 相同：`image/*,.pdf`。',
-  'Files that were dropped and that `accept` does not take. Say so, with a `Notice`.':
-    '放入的文件中 `accept` 不接受的那些。请用 `Notice` 告知用户。',
   'Called with all of them, in the new order.': '以新的顺序传入所有项目。',
   'The name of the handle: `(title) => "Move " + title`.':
     '手柄的名称：`(title) => "Move " + title`。',

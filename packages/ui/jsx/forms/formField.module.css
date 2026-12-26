@@ -22,7 +22,19 @@
   color: var(--najimu-text-muted);
 }
 
-.error {
+.count {
+  position: relative;
+  width: 100%;
+  max-width: 420px; /* as wide as the fields */
+  margin: 0;
+  font-size: var(--najimu-text-s);
+  font-variant-numeric: tabular-nums;
+  color: var(--najimu-text-muted);
+  text-align: end;
+}
+
+.error,
+.count.is-over {
   color: var(--najimu-danger);
 }
 

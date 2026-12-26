@@ -147,7 +147,23 @@ export default function Pictures() {
 
 浏览器根据文件名判断类型，所以请在服务器上检查内容。
 
-<!-- props: DropZone FileField -->
+`maxFileSize` 和 `maxFiles` 可以拒绝过大和过多的文件。`onRefuse` 会收到每个文件的原因（`type`、`size` 或 `count`），便于告知用户如何处理。
+
+```tsx nocheck
+<DropZone
+  title="Drop pictures here, or choose them"
+  accept="image/*"
+  multiple
+  maxFileSize={5_000_000}
+  maxFiles={10 - files.length}
+  onFiles={add}
+  onRefuse={(_, refused) =>
+    setTooLarge(refused.filter(({ reason }) => reason === 'size').map(({ file }) => file.name))
+  }
+/>
+```
+
+<!-- props: DropZone FileField RefusedFile -->
 
 ### 正在上传的文件 {#files-on-their-way}
 
@@ -203,4 +219,4 @@ export default function Attachments() {
 
 <!-- props: UploadList Upload -->
 
-<!-- translated from: c4124fc0d24a -->
+<!-- translated from: cd3eb3280a5c -->

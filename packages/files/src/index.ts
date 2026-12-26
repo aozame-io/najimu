@@ -12,7 +12,7 @@ export {
   type DownloadsState,
   type DownloadSource,
 } from './useDownloads';
-export { DropZone, type DropZoneProps } from './dropZone';
+export { DropZone, type DropZoneProps, type RefusedFile } from './dropZone';
 export { FileBrowser, type FileBrowserProps } from './fileBrowser';
 export { type FileColumn } from './fileColumns';
 export { FileContent, type FileContentProps } from './fileContent';

@@ -107,12 +107,15 @@ export type TextAreaProps = SafeProps<'textarea'> &
     invalid?: boolean;
     /** For JSON and the like: a fixed-width font. */
     code?: boolean;
+    /** As high as the text in it, from `rows` up to half of the window. Then it scrolls. */
+    grows?: boolean;
   };
 
 /** Several lines of text. */
 export function TextArea({
   invalid = false,
   code = false,
+  grows = false,
   size,
   accent,
   className,
@@ -124,12 +127,15 @@ export function TextArea({
       rows={3}
       aria-invalid={invalid ? 'true' : undefined}
       {...safeProps(textAreaProps(props))}
-      {...lookOf(cx(s['input'], code && s['is-code'], invalid && s['is-invalid']), {
-        size,
-        accent,
-        className,
-        style,
-      })}
+      {...lookOf(
+        cx(s['input'], code && s['is-code'], grows && s['grows'], invalid && s['is-invalid']),
+        {
+          size,
+          accent,
+          className,
+          style,
+        },
+      )}
     />
   );
 }

@@ -1,0 +1,58 @@
+/* As wide as its place, which says whether the buttons have room */
+.bar {
+  position: relative;
+  width: 100%;
+  container-type: inline-size;
+}
+
+.line,
+.buttons,
+.state {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--najimu-space-s);
+  align-items: center;
+}
+
+.search {
+  flex: 1 1 220px;
+  max-width: 420px;
+}
+
+.state {
+  margin-block-start: var(--najimu-space-m);
+  color: var(--najimu-text-muted);
+}
+
+.all {
+  display: none;
+}
+
+.all.is-on {
+  color: var(--najimu-accent-text);
+  background: var(--najimu-accent-soft);
+  border-color: color-mix(in srgb, currentcolor 30%, transparent);
+}
+
+.sheet {
+  display: grid;
+  gap: var(--najimu-space-l);
+}
+
+/* In sight however long the fields are */
+.end {
+  position: sticky;
+  bottom: calc(-1 * var(--najimu-space-xl));
+  padding-block-end: var(--najimu-space-m);
+  background: var(--najimu-surface-raised);
+}
+
+@container (width < 480px) {
+  .one {
+    display: none;
+  }
+
+  .all {
+    display: inline-flex;
+  }
+}

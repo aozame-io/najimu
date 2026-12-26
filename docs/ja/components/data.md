@@ -3,6 +3,7 @@
 このページのコードには、`@najimu/ui` のほかに `@najimu/dashboard` も要ります。[パッケージ](../install.md#packages)を見てください。
 
 - 行と列: `Table`。並べ替え、絞り込み、行の選択があるなら `DataTable`
+- 一覧の絞り込みと、検索の欄: [`FilterBar` と `SearchBox`](#searching-and-filtering)
 - 1 つのものについての項目と値: `DataList`
 - 入れ子のもの: `Tree`
 - 縦に並べる項目。少しずつ読み込むときも: `List`
@@ -197,6 +198,49 @@ export default function ServerOrders({ load }: Props) {
 残ります。
 
 日付や金額のように、短くて 1 行のままにしたい列には `nowrap` を付けます。入りきらないときは表が横にスクロールします。
+
+### 合計、詳しい内容、隠せる列 {#totals-details-and-hidden-columns}
+
+```tsx file=src/Invoices.tsx live
+import { DataTable, type Column } from '@najimu/ui/react';
+
+type Invoice = { id: string; customer: string; total: number; day: string; note: string };
+
+const INVOICES: Invoice[] = [
+  { id: '88', customer: 'Aoi Tanaka', total: 48, day: '2026-12-18', note: 'Paid by card.' },
+  { id: '89', customer: 'Ben Okafor', total: 12, day: '2026-12-20', note: 'Sent twice.' },
+  { id: '90', customer: 'Chloé Martin', total: 96, day: '2026-12-22', note: 'Paid in cash.' },
+];
+
+const COLUMNS: Column<Invoice>[] = [
+  { id: 'customer', title: 'Customer', cell: ({ customer }) => customer },
+  { id: 'day', title: 'Day', nowrap: true, hideable: true, cell: ({ day }) => day },
+  {
+    id: 'total',
+    title: 'Total',
+    end: true,
+    cell: ({ total }) => `$${total}`,
+    total: (rows) => `$${rows.reduce((sum, { total }) => sum + total, 0)}`,
+  },
+];
+
+export default function Invoices() {
+  return (
+    <DataTable
+      label="Invoices"
+      columns={COLUMNS}
+      rows={INVOICES}
+      details={({ note }) => note}
+      detailsLabel={({ customer }) => `Details of ${customer}`}
+    />
+  );
+}
+```
+
+- 列に `total` を付けると、最後に合計の行が付きます。表示されている行を受け取るので、絞り込みに合わせて変わります。行の一部しか無いときは、
+  サーバーで数えた値を出してください
+- `details` を渡すと、各行の先頭にボタンが付き、行の下に詳しい内容が開きます。行が開いている間だけ呼ばれるので、中身を取ってくる部品も置けます
+- 列に `hideable` を付けると、表の上に、出す列を選ぶボタンが付きます。選んだ列を覚えておくなら、`hidden` を自分で持ち、`onHide` で受け取ります
 
 ### スマホで見る表 {#tables-on-a-phone}
 
@@ -819,6 +863,111 @@ export default function Jobs() {
 
 <!-- props: EventTimeline TimelineEvent EventKind EventPeriod EventSpan -->
 
+## 検索と絞り込み {#searching-and-filtering}
+
+`FilterBar` は、一覧、カードのページ、地図など、表でないものも絞り込めます。`fields` の 1 つずつにボタンが付き、効いている条件は下に並んで、
+1 つずつ外せます。残った数は `count` で伝えます。`SearchField` は中に入れてください。
+
+```tsx file=src/FindOrders.tsx live=360
+import {
+  FilterBar,
+  filterRows,
+  List,
+  SearchField,
+  Stack,
+  type FilterField,
+  type Filters,
+} from '@najimu/ui/react';
+import { useState } from 'react';
+
+type Order = { id: string; customer: string; status: string; total: number; day: string };
+
+const ORDERS: Order[] = [
+  { id: '1041', customer: 'Ada Park', status: 'open', total: 120, day: '2026-12-21' },
+  { id: '1040', customer: 'Ben Ito', status: 'sent', total: 45, day: '2026-12-20' },
+  { id: '1039', customer: 'Cho Lee', status: 'open', total: 80, day: '2026-12-18' },
+];
+
+const FIELDS: FilterField[] = [
+  {
+    id: 'status',
+    title: 'Status',
+    filter: [
+      { id: 'open', title: 'Open', count: 2 },
+      { id: 'sent', title: 'Sent', count: 1 },
+    ],
+  },
+  { id: 'total', title: 'Total', filter: 'number' },
+  { id: 'day', title: 'Day', filter: 'date' },
+];
+
+const COLUMNS = [
+  { id: 'customer', value: (order: Order) => order.customer },
+  { id: 'status', value: (order: Order) => order.status },
+  { id: 'total', value: (order: Order) => order.total },
+  { id: 'day', value: (order: Order) => order.day },
+];
+
+export default function Orders() {
+  const [filters, setFilters] = useState<Filters>({ status: { values: ['open'] } });
+  const [text, setText] = useState('');
+  const orders = filterRows(ORDERS, COLUMNS, { ...filters, customer: { text } });
+  return (
+    <Stack>
+      <FilterBar fields={FIELDS} filters={filters} onFilter={setFilters} count={orders.length}>
+        <SearchField
+          aria-label="Find a customer"
+          placeholder="Find a customer"
+          value={text}
+          onChange={(event) => setText(event.currentTarget.value)}
+        />
+      </FilterBar>
+      <List label="Orders" items={orders}>
+        {({ customer, total }) => `${customer}: $${total}`}
+      </List>
+    </Stack>
+  );
+}
+```
+
+- 絞り込みは、`DataTable` と同じ `filterRows` でします。ページに全部は無いときは、`filters` をサーバーに送ってください
+- `DataTable` にも同じ `filters` を渡せます。そのときは表が件数を出すので、`count` は省いてください
+- `filter` は `"text"`、`"number"`、`"date"` か、印を付けて選ぶ選択肢です。選択肢が 10 を超えると、探す欄が付きます
+- 480 ピクセルより狭い場所では、全部が 1 つのボタンにまとまり、下から出るシートで開きます
+
+<!-- props: FilterBar FilterField FilterOption -->
+
+### 打っている間の候補 {#suggestions-while-typing}
+
+`SearchBox` は、検索する言葉の候補を出します。Enter を押すと、一覧にあってもなくても、打った言葉で検索します。一覧からだけ選んでもらうなら
+[`ComboBox`](./choosing.md#find-by-typing) を使ってください。
+
+```tsx file=src/ShopSearch.tsx live=260
+import { SearchBox, Stack, type ListItem } from '@najimu/ui/react';
+import { useState } from 'react';
+
+const SUGGESTIONS: ListItem[] = [
+  { id: 'sencha', title: 'Sencha', group: 'Searched before' },
+  { id: 'green', title: 'Green tea', group: 'Categories' },
+  { id: 'pots', title: 'Teapots', group: 'Categories' },
+];
+
+export default function ShopSearch() {
+  const [asked, setAsked] = useState('');
+  return (
+    <Stack>
+      <SearchBox aria-label="Search the shop" items={SUGGESTIONS} onSubmit={setAsked} />
+      {asked === '' ? null : <span>Results for {asked}</span>}
+    </Stack>
+  );
+}
+```
+
+`onChoose` には候補そのものが届くので、そのページを開くこともできます。候補をサーバーで探すときの `onSearch`、`loading`、`error`、`onRetry` は、`ComboBox` と
+同じです。
+
+<!-- props: SearchBox -->
+
 ## 検索した言葉 {#words-that-were-searched-for}
 
 `Highlight` は文の中の検索した言葉に印を付けます。大文字と小文字は区別しません。
@@ -843,4 +992,4 @@ export default function Results() {
 
 <!-- props: Highlight -->
 
-<!-- translated from: a0acb01b1c0e -->
+<!-- translated from: 54ef090ae4d9 -->

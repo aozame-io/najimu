@@ -2,7 +2,7 @@
 /** @jsxImportSource #jsx */
 import { wordsOf } from '#core/internal';
 import { ChevronUpIcon, ChevronsUpDownIcon } from '#icons';
-import { useEffect, useRef, useState, type ReactNode } from '#jsx';
+import { useState, type ReactNode } from '#jsx';
 
 import { checkedOf, cx } from '../../src/dom';
 import { Button } from '../buttons/button';
@@ -13,14 +13,17 @@ import { MoreRow } from '../lists/loadMore';
 import { isBusy, isShown, type MoreProps } from '../lists/moreParts';
 import { useKept, useNow } from '../lists/useKept';
 import { enCommon } from '../words/wordsCommon';
+import { enFilter } from '../words/wordsFilter';
+import type { Column, DataTableProps } from './dataTableProps';
 import { Table } from './table';
+import { ColumnChoice } from './tableColumns';
 import { ColumnFilter, type FilterKind } from './tableFilter';
+import { AllBox, Opener, Totals } from './tableParts';
 import {
   filterRows,
   isFiltering,
   sortRows,
   valuesOf,
-  type CellValue,
   type Filter,
   type Filters,
   type Sort,
@@ -29,99 +32,37 @@ import {
 import s from './dataTable.module.css';
 import t from './table.module.css';
 
-const useWords = /* @__PURE__ */ wordsOf(enCommon);
+export type { Column, DataTableProps } from './dataTableProps';
 
-export type Column<Row> = {
-  id: string;
-  title: string;
-  cell: (row: Row) => ReactNode;
-  /**
-   * What the column is sorted and filtered by: a text, a number, or a day as `2026-12-22`. With it
-   * the table sorts and filters the rows itself. Leave it out when your server does it.
-   */
-  value?: (row: Row) => CellValue;
-  /** Its title becomes a button that sorts by it. */
-  sortable?: boolean;
-  /**
-   * Puts a filter in its head: for text, for a range of numbers or of days, or a few to tick.
-   * `'select'` offers the values that the rows have; `[{ id, title }]` names them yourself.
-   */
-  filter?: 'select' | FilterKind;
-  /** For numbers: at the end, so that the digits stand under each other. */
-  end?: boolean;
-  /** Keeps it on one line. For short values, which a narrow window would break, Japanese ones most of all. */
-  nowrap?: boolean;
-};
-
-export type DataTableProps<Row extends { id: string }> = MoreProps & {
-  /** What the rows are, for screen readers. */
-  label: string;
-  /** The first one names the row. */
-  columns: readonly Column<Row>[];
-  /**
-   * The table sorts and filters them by the `value` of a column. For a column without one they are
-   * shown as given: sorting and filtering it is up to you, or to your server.
-   */
-  rows: readonly Row[];
-  /** Left out, the table keeps the order the user asks for. `null`: none, and you keep it. */
-  sort?: Sort | null | undefined;
-  /** The order at first, while the table keeps it. */
-  defaultSort?: Sort;
-  onSort?: (sort: Sort) => void;
-  /** Left out, the table keeps what the user filters by. */
-  filters?: Filters | undefined;
-  /** The filters at first, while the table keeps them. */
-  defaultFilters?: Filters;
-  onFilter?: (filters: Filters) => void;
-  /** The language whose order the text is sorted in: `ja`. Left out, it is that of the provider. */
-  locale?: string;
-  /** The ids of the chosen rows. With `onSelect`, each row has a checkbox. */
-  selected?: readonly string[];
-  onSelect?: (selected: string[]) => void;
-  /** `Choose all` */
-  selectAllLabel?: string;
-  /** `(row) => "Choose " + row.name` */
-  selectLabel?: (row: Row) => string;
-  /** Shown when there are no rows: an `Empty`. */
-  empty?: ReactNode;
-};
-
-/** A checkbox for all of them, which also says when it is only some. */
-function AllBox({ label, count, of, onChange }: AllBoxProps) {
-  const boxRef = useRef<HTMLInputElement>(null);
-  const isSome = count > 0 && count < of;
-  useEffect(() => {
-    if (boxRef.current !== null) boxRef.current.indeterminate = isSome;
-  }, [isSome]);
-  return (
-    <input
-      ref={boxRef}
-      type="checkbox"
-      aria-label={label}
-      checked={of > 0 && count === of}
-      onChange={(e: { target: EventTarget | null }) => onChange(checkedOf(e))}
-    />
-  );
-}
-type AllBoxProps = { label: string; count: number; of: number; onChange: (on: boolean) => void };
+const useWords = /* @__PURE__ */ wordsOf(enCommon, enFilter);
 
 /** A table whose rows can be sorted by a column and chosen. For a plain one use `Table`. */
 export function DataTable<Row extends { id: string }>(props: DataTableProps<Row>) {
-  const { label, columns, onSort, onFilter, selected = [], onSelect, empty } = props;
+  const { label, columns: all, onSort, onFilter, selected = [], onSelect, empty } = props;
+  const { details, onExpand, onHide } = props;
   const { onLoadMore, more, loading, error, onRetry, noMore } = props;
   const parts: MoreProps = { onLoadMore, more, loading, error, onRetry, noMore };
   const isWaiting = isBusy(parts) || isShown(error);
   const words = useWords();
   const locale = useLocale(props.locale);
   const { selectAllLabel = words.selectAll, selectLabel = ({ id }) => id } = props;
+  const { detailsLabel = ({ id }) => `${words.details} ${id}` } = props;
   const [ownSort, setOwnSort] = useState(props.defaultSort);
   const [ownFilters, setOwnFilters] = useState<Filters>(props.defaultFilters ?? {});
   const [said, setSaid] = useState('');
+  const [ownExpanded, setOwnExpanded] = useState(props.defaultExpanded ?? []);
+  const [ownHidden, setOwnHidden] = useState(props.defaultHidden ?? []);
+  const expanded = props.expanded ?? ownExpanded;
+  const hidden = props.hidden ?? ownHidden;
+  const canHide = all.filter(({ hideable }, at) => at > 0 && hideable === true);
+  // One that is hidden still sorts and filters: the line below the table says so
+  const columns = all.filter((column) => !(canHide.includes(column) && hidden.includes(column.id)));
   const sort = props.sort === undefined ? ownSort : props.sort;
   const filters = props.filters ?? ownFilters;
-  const rows = sortRows(filterRows(props.rows, columns, filters), columns, sort, locale);
-  const isFiltered = columns.some(({ id }) => isFiltering(filters[id]));
+  const rows = sortRows(filterRows(props.rows, all, filters), all, sort, locale);
+  const isFiltered = all.some(({ id }) => isFiltering(filters[id]));
   const chosen = new Set(selected);
+  const open = new Set(expanded);
   const count = rows.filter(({ id }) => chosen.has(id)).length;
   const isEmpty = rows.length === 0 && !isWaiting && (empty !== undefined || isFiltered);
   /** What is chosen on another page stays chosen. */
@@ -129,10 +70,16 @@ export function DataTable<Row extends { id: string }>(props: DataTableProps<Row>
     const here = new Set(rows.map(({ id }) => id));
     return selected.filter((id) => !here.has(id));
   };
-  const now = useNow({ selected, onSelect });
+  const now = useNow({ selected, onSelect, expanded, onExpand });
   const select = (id: string, on: boolean): void => {
     const others = now.current.selected.filter((other) => other !== id);
     now.current.onSelect?.(on ? [...others, id] : others);
+  };
+  const expand = (id: string): void => {
+    const others = now.current.expanded.filter((other) => other !== id);
+    const next = others.length < now.current.expanded.length ? others : [...others, id];
+    setOwnExpanded(next);
+    now.current.onExpand?.(next, id);
   };
   const sortBy = (column: string): void => {
     const isTurned = sort?.column === column && sort.direction === 'ascending';
@@ -162,17 +109,14 @@ export function DataTable<Row extends { id: string }>(props: DataTableProps<Row>
     cx(end === true && s['is-end'], nowrap === true && s['is-nowrap']);
   /** The first column names the row. */
   const nameClass = (column: Column<Row>): string | undefined => cx(cellClass(column), t['name']);
+  const classOf = (column: Column<Row>, at: number): string | undefined =>
+    at === 0 ? nameClass(column) : cellClass(column);
   const head = (column: Column<Row>, at: number): ReactNode => {
     const { id, title, sortable } = column;
     const direction = sort?.column === id ? sort.direction : undefined;
     const kind = kindOf(column);
     return (
-      <th
-        key={id}
-        scope="col"
-        aria-sort={direction}
-        className={at === 0 ? nameClass(column) : cellClass(column)}
-      >
+      <th key={id} scope="col" aria-sort={direction} className={classOf(column, at)}>
         <span className={cx(kind !== undefined && s['head'])}>
           {sortable === true ? (
             <button className={s['sort']} type="button" onClick={() => sortBy(id)}>
@@ -200,6 +144,8 @@ export function DataTable<Row extends { id: string }>(props: DataTableProps<Row>
       </th>
     );
   };
+  /** The cells before those of the columns. */
+  const extra = (onSelect === undefined ? 0 : 1) + (details === undefined ? 0 : 1);
   /** What the cells have from their columns. */
   const shape = columns.map((column) => `${column.id} ${cellClass(column) ?? ''}`).join('\n');
   const kept = useKept();
@@ -219,6 +165,11 @@ export function DataTable<Row extends { id: string }>(props: DataTableProps<Row>
               />
             </th>
           )}
+          {details === undefined ? null : (
+            <td className={s['box']}>
+              <VisuallyHidden>{words.details}</VisuallyHidden>
+            </td>
+          )}
           {columns.map(head)}
         </tr>
       </thead>
@@ -227,44 +178,85 @@ export function DataTable<Row extends { id: string }>(props: DataTableProps<Row>
           const isSelected = chosen.has(row.id);
           const boxLabel = onSelect === undefined ? undefined : selectLabel(row);
           const cells = columns.map((column) => column.cell(row));
-          return kept(row.id, [shape, isSelected, boxLabel, ...cells], () => (
-            <tr className={cx(isSelected && s['is-selected'])}>
-              {onSelect === undefined ? null : (
-                <td className={s['box']}>
-                  <input
-                    type="checkbox"
-                    aria-label={boxLabel}
-                    checked={isSelected}
-                    onChange={(e: { target: EventTarget | null }) => select(row.id, checkedOf(e))}
-                  />
-                </td>
-              )}
-              {columns.map((column, i) =>
-                i === 0 ? (
-                  <th key={column.id} scope="row" className={nameClass(column)}>
-                    <div className={cx(column.nowrap !== true && t['readable'])}>{cells[i]}</div>
-                  </th>
-                ) : (
-                  <td key={column.id} className={cellClass(column)}>
-                    {cells[i]}
+          const isOpen = details !== undefined && open.has(row.id);
+          const inside = isOpen ? details(row) : undefined;
+          const openerLabel = details === undefined ? undefined : detailsLabel(row);
+          const from = [shape, isSelected, boxLabel, isOpen, inside, openerLabel, ...cells];
+          return kept(row.id, from, () => {
+            const line = (
+              <tr className={cx(isSelected && s['is-selected'], isShown(inside) && s['is-open'])}>
+                {onSelect === undefined ? null : (
+                  <td className={s['box']}>
+                    <input
+                      type="checkbox"
+                      aria-label={boxLabel}
+                      checked={isSelected}
+                      onChange={(e: { target: EventTarget | null }) => select(row.id, checkedOf(e))}
+                    />
                   </td>
-                ),
-              )}
-            </tr>
-          ));
+                )}
+                {openerLabel === undefined ? null : (
+                  <td className={s['box']}>
+                    <Opener label={openerLabel} isOpen={isOpen} onPress={() => expand(row.id)} />
+                  </td>
+                )}
+                {columns.map((column, i) =>
+                  i === 0 ? (
+                    <th key={column.id} scope="row" className={nameClass(column)}>
+                      <div className={cx(column.nowrap !== true && t['readable'])}>{cells[i]}</div>
+                    </th>
+                  ) : (
+                    <td key={column.id} className={cellClass(column)}>
+                      {cells[i]}
+                    </td>
+                  ),
+                )}
+              </tr>
+            );
+            // Always or never the same shape: else a row that opens would be a new one, and lose the focus
+            return details === undefined ? (
+              line
+            ) : (
+              <>
+                {line}
+                {isShown(inside) ? (
+                  <tr className={s['details']}>
+                    {/* oxlint-disable-next-line jsx-a11y/control-has-associated-label -- 中身を行の名前とそろえるための、空の所 */}
+                    <td colSpan={extra} />
+                    <td colSpan={columns.length}>{inside}</td>
+                  </tr>
+                ) : null}
+              </>
+            );
+          });
         })}
         {isEmpty ? (
           <tr>
-            <td colSpan={columns.length + (onSelect === undefined ? 0 : 1)}>
+            <td colSpan={columns.length + extra}>
               {isFiltered ? <p className={s['none']}>{words.found(0)}</p> : empty}
             </td>
           </tr>
         ) : null}
       </tbody>
+      {rows.length === 0 ? null : (
+        <Totals columns={columns} rows={rows} extra={extra} classOf={classOf} />
+      )}
     </Table>
   );
   return (
     <div className={s['data']} aria-busy={isBusy(parts) ? 'true' : undefined}>
+      {canHide.length === 0 ? null : (
+        <div className={s['tools']}>
+          <ColumnChoice
+            columns={canHide}
+            hidden={hidden}
+            onHide={(next) => {
+              setOwnHidden(next);
+              onHide?.(next);
+            }}
+          />
+        </div>
+      )}
       {table}
       {isFiltered ? (
         <div className={s['found']}>

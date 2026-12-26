@@ -1,6 +1,6 @@
 /** @jsxRuntime automatic */
 /** @jsxImportSource #jsx */
-import { safeProps, type SafeProps } from '#core/internal';
+import { safeHref, safeProps, type SafeProps } from '#core/internal';
 import { CheckIcon } from '#icons';
 import { useEffect, useRef, type ReactNode } from '#jsx';
 
@@ -34,6 +34,12 @@ export type MenuItemProps = {
   onClick?: () => void;
   /** The id of a `Dialog` to open, as in `Button`. */
   opens?: string | undefined;
+  /** Where it leads: it is a link then, which can also be opened in a new tab. Without `checked`. */
+  href?: string | undefined;
+  /** `danger`: it takes something away. Put it last, after a `MenuSeparator`. */
+  tone?: 'neutral' | 'danger' | undefined;
+  /** It cannot be chosen now, and the keys pass it by. Say why in another place. */
+  disabled?: boolean | undefined;
   /** Makes it a toggle, with a check mark while it is on. */
   checked?: boolean | undefined;
   icon?: IconLike | undefined;
@@ -41,17 +47,21 @@ export type MenuItemProps = {
   keys?: string | undefined;
 };
 
-/** One action of a menu. */
-export function MenuItem({ title, onClick, opens, checked, icon, keys }: MenuItemProps) {
-  return (
-    <button
-      className={s['menu-item']}
-      type="button"
-      {...command(opens)}
-      role={checked === undefined ? 'menuitem' : 'menuitemcheckbox'}
-      aria-checked={checked === undefined ? undefined : ariaBool(checked)}
-      {...(onClick === undefined ? {} : { onClick })}
-    >
+/** A link is chosen with Enter only. In a menu, Space chooses too. */
+function pressWithSpace(e: { key: string; currentTarget: unknown; preventDefault: () => void }) {
+  if (e.key !== ' ' || !(e.currentTarget instanceof HTMLElement)) return;
+  e.preventDefault(); // else the page scrolls
+  e.currentTarget.click();
+}
+
+/** One action of a menu, or with `href` a page that it leads to. */
+export function MenuItem(props: MenuItemProps) {
+  const { title, onClick, opens, href, tone = 'neutral', disabled = false } = props;
+  const { checked, icon, keys } = props;
+  const className = cx(s['menu-item'], tone === 'danger' && s['is-danger']);
+  const press = onClick === undefined ? {} : { onClick };
+  const inside = (
+    <>
       {icon === undefined ? (
         <span className={s['menu-check']}>
           {checked === true ? <Icon name={CheckIcon} /> : null}
@@ -61,6 +71,33 @@ export function MenuItem({ title, onClick, opens, checked, icon, keys }: MenuIte
       )}
       <span className={s['menu-title']}>{title}</span>
       {keys === undefined ? null : <Kbd>{keys}</Kbd>}
+    </>
+  );
+  // A link that is off is none: a button can say that it is
+  if (href !== undefined && !disabled)
+    return (
+      <a
+        {...safeHref(href)}
+        className={className}
+        role="menuitem"
+        tabIndex={0}
+        onKeyDown={pressWithSpace}
+        {...press}
+      >
+        {inside}
+      </a>
+    );
+  return (
+    <button
+      className={className}
+      type="button"
+      {...command(opens)}
+      role={checked === undefined ? 'menuitem' : 'menuitemcheckbox'}
+      aria-checked={checked === undefined ? undefined : ariaBool(checked)}
+      disabled={disabled}
+      {...press}
+    >
+      {inside}
     </button>
   );
 }

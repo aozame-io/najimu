@@ -13,9 +13,9 @@ also has a table of the props, made from the source.
 
 ## Type something
 
-- `TextField`, `TextArea`, `NumberField`, `SearchField`, `PasswordField`, `CodeField`, `InlineEdit`: [Text and numbers](./text-fields.md)
+- `TextField`, `TextArea`, `NumberField`, `SearchField`, `SearchBox`, `PasswordField`, `CodeField`, `InlineEdit`: [Text and numbers](./text-fields.md)
 - `FileField`, `DropZone`, `UploadList`: [Text and numbers](./text-fields.md#files)
-- `DateField`, `TimeField`, `TimeSelect`, `MonthSelect`, `DatePicker`, `DateRangePicker`, `Calendar`, `RangeCalendar`: [Dates and times](./dates.md)
+- `DateField`, `TimeField`, `TimeSelect`, `MonthSelect`, `DatePicker`, `DateRangePicker`, `DateTimePicker`, `Calendar`, `RangeCalendar`: [Dates and times](./dates.md)
 - `FormField`, `Fieldset`, labels, hints and errors: [Forms](../forms.md)
 - `Chat`, `ChatMessages`, `ChatMessage`, `ChatInput`, `ChatAttachment`, `ChatSuggestions`: [Chat](./chat.md)
 - `ChatReasoning`, `ChatTool`, `ChatSources`, `ChatBranch`, `ChatFeedback`, `ChatEdit`:
@@ -63,7 +63,7 @@ also has a table of the props, made from the source.
 
 ## Show data
 
-- `Table`, `DataTable`, `DataGrid`, `DataList`, `Tree`, `VirtualList`, `SortableList`, `Board`, `Tags`, `Stat`, `Timeline`, `EventTimeline`: [Data](./data.md)
+- `Table`, `DataTable`, `FilterBar`, `DataGrid`, `DataList`, `Tree`, `VirtualList`, `SortableList`, `Board`, `Tags`, `Stat`, `Timeline`, `EventTimeline`: [Data](./data.md)
 - `FileBrowser`, `FilePreview`, `FileContent`, `FileThumbnail`, `SelectionBar`: [Files](./files.md)
 - `FontViewer`: [Fonts](./fonts.md)
 - `CsvViewer`, `JsonViewer`, `SheetView`: [Viewers for CSV and JSON](./viewers.md)

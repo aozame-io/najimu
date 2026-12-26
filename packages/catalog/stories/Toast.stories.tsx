@@ -89,3 +89,32 @@ export const FromAnywhere: StoryObj<ToastProps> = {
     await waitFor(() => expect(canvas.queryByText('The task is archived.')).toBeNull());
   }),
 };
+
+function Send() {
+  const toast = useToast();
+  return (
+    <>
+      <Button onClick={() => toast('Sending…', { id: 'send', busy: true })}>Send</Button>
+      <Button onClick={() => toast('Sent.', { id: 'send', tone: 'success', seconds: 0.3 })}>
+        Finish
+      </Button>
+    </>
+  );
+}
+
+/** With an `id`, the next words come in the same place. With `busy` it stays until then. */
+export const InSteps: StoryObj<ToastProps> = {
+  render: () => (
+    <Toasts>
+      <Send />
+    </Toasts>
+  ),
+  play: inEnglish(async ({ canvas, userEvent }) => {
+    await userEvent.click(canvas.getByRole('button', { name: 'Send' }));
+    await expect(await canvas.findByText('Sending…')).toBeVisible();
+    await userEvent.click(canvas.getByRole('button', { name: 'Finish' }));
+    await expect(await canvas.findByText('Sent.')).toBeVisible();
+    await expect(canvas.queryByText('Sending…')).toBeNull();
+    await waitFor(() => expect(canvas.queryByText('Sent.')).toBeNull());
+  }),
+};

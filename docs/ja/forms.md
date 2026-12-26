@@ -23,6 +23,28 @@ export default function Email() {
 
 <!-- props: FormField -->
 
+## 文字数の上限 {#how-long-a-text-may-be}
+
+`limit` を渡すと、`12 / 160` のように、欄の下に文字数が出ます。`maxLength` のように、貼り付けた文を途中で切ることはありません。
+長すぎる文はそのまま残し、長すぎることを欄が伝え、ブラウザーはフォームを送りません。
+
+```tsx file=src/About.tsx live
+import { FormField, TextArea } from '@najimu/ui/react';
+
+export default function About() {
+  return (
+    <FormField label="About you" hint="Everybody can read it." limit={160}>
+      {(control) => <TextArea {...control} name="about" rows={2} grows />}
+    </FormField>
+  );
+}
+```
+
+- 数え方は `maxLength` と同じです。文字は 1、絵文字の多くは 2 と数えます。サーバーでも、同じ数え方で長さを確かめてください
+- 読み上げでは、欄と一緒に「160 文字まで」と読み、長すぎるとエラーを読みます。打つたびに文字数を読むことはありません
+- `grows` を付けた `TextArea` は、中の文に合わせて `rows` の高さから画面の半分まで伸びます
+- `limit` は `TextField` と `TextArea` のためのものです。書式付きの文を書くエディターには、数えられる文字だけの値がありません
+
 ## 確かめて送る {#check-and-send}
 
 入力は、キーを打つたびではなく送るときに確かめます。欄ごとに何が違うかを書き、直してほしい最初の欄にフォーカスを移します。
@@ -177,4 +199,4 @@ export default function Delivery() {
 値、エラー、変更の通知を扱えるライブラリなら、どれとも組み合わせられます。エラーを `FormField` に、値とハンドラーを入力欄に
 渡してください。部品は、ライブラリが知らないと困るような状態を持ちません。
 
-<!-- translated from: f6c01b55525c -->
+<!-- translated from: 9fac1e205ecb -->

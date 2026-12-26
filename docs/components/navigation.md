@@ -65,6 +65,9 @@ It is only seen with the keyboard.
 Where there is little room, `compact` shows only the icons. The titles stay as the names and the tooltips of the icons, and the pages
 below others are left out. An [`AppLayout`](./layout.md#a-side-panel-at-the-end) that folds its pages does this by itself.
 
+`count` puts a number beside a page, such as unread messages, and `countLabel` says it in words to screen readers: `3 unread messages`. The items of a
+`BottomNav` have both too.
+
 <!-- props: NavList NavItem SkipLink -->
 
 ## Where the page is
@@ -137,7 +140,11 @@ export default function Checkout() {
 }
 ```
 
-<!-- props: Steps -->
+- `description` says a little more below the title, such as what was entered
+- `error` says what has to be put right in a step. It then has a warning in place of its number
+- An `href` in each step, or `onSelect` on all, leads back to the steps that are behind or have an error. Steps that are still to come cannot be pressed
+
+<!-- props: Steps Step -->
 
 ## Views of one page
 

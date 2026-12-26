@@ -4,7 +4,8 @@
   white-space: normal;
 }
 
-.open.is-on {
+.open.is-on,
+.named.is-on {
   color: var(--najimu-accent-text);
   background: var(--najimu-accent-soft);
 }
@@ -28,9 +29,21 @@
   box-shadow: var(--najimu-shadow-m);
 }
 
-.panel input:not([type="checkbox"]) {
-  box-sizing: border-box;
-  width: 100%;
+.named.is-on {
+  border-color: color-mix(in srgb, currentcolor 30%, transparent);
+}
+
+.panel .find {
+  margin-block-end: var(--najimu-space-m);
+}
+
+.count {
+  color: var(--najimu-text-muted);
+}
+
+.found {
+  font-size: var(--najimu-text-s);
+  color: var(--najimu-text-muted);
 }
 
 .range {
