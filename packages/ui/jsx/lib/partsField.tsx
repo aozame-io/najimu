@@ -1,11 +1,12 @@
 /** @jsxRuntime automatic */
 /** @jsxImportSource #jsx */
 import { directionOf } from '#core/internal';
-import { useEffect, useId, useRef, useState, WRITES_SELECT_VALUE } from '#jsx';
+import { useEffect, useId, useRef, useState } from '#jsx';
 
 import { cx } from '../../src/dom';
 import { takeKey, type ListKeyEvent } from '../listNav';
 import { lookOf, type LookProps } from '../look';
+import { chosen } from './chosen';
 import { FormValue } from './formValue';
 import type { FieldEvent } from './input';
 import {
@@ -236,7 +237,7 @@ export function PartsField(props: OwnProps) {
               key={choice.id}
               value={choice.id}
               // React and Preact mark it themselves, and React warns when a caller does
-              selected={WRITES_SELECT_VALUE ? undefined : choice.id === wordOf(part)}
+              selected={chosen(choice.id === wordOf(part))}
             >
               {choice.title}
             </option>

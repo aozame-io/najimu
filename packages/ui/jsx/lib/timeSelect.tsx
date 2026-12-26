@@ -1,10 +1,11 @@
 /** @jsxRuntime automatic */
 /** @jsxImportSource #jsx */
-import { useMemo, useState, WRITES_SELECT_VALUE } from '#jsx';
+import { useMemo, useState } from '#jsx';
 
 import { cx } from '../../src/dom';
 import { Select, type SelectProps } from '../field';
 import { lookOf, type LookProps } from '../look';
+import { chosen } from './chosen';
 import { useLocale } from './context';
 import { FormValue } from './formValue';
 import type { FieldEvent } from './input';
@@ -12,9 +13,6 @@ import { monthWords, partsOfMonth, timesBetween, timeWords, yearsBetween } from 
 
 import s from './timeSelect.module.css';
 
-/** React and Preact mark the chosen option themselves, and React warns when a caller does. */
-const chosen = (isChosen: boolean): boolean | undefined =>
-  WRITES_SELECT_VALUE ? undefined : isChosen;
 const valueOf = (e: FieldEvent): string =>
   e.currentTarget instanceof HTMLSelectElement ? e.currentTarget.value : '';
 

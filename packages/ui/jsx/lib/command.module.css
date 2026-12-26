@@ -9,7 +9,8 @@ dialog.palette {
 }
 
 .list {
-  height: min(320px, 50dvh);
+  /* In a low window, no more than is left beside the field and what is above and below it */
+  height: min(320px, 50dvh, 88dvh - 132px);
   margin: var(--najimu-space-m) calc(-1 * var(--najimu-space-xs)) 0;
 }
 

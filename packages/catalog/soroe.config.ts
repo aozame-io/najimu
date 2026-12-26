@@ -1,5 +1,7 @@
 import { defineConfig } from '@soroe/soroe';
 
+import { staticDirs } from './staticDirs';
+
 /**
  * The JSX components of the design system, drawn with Preact (`mise run dev:catalog`). The site
  * publishes this catalog as `catalog/`.
@@ -18,15 +20,7 @@ export default defineConfig({
     '@soroe/soroe/addons/pseudo-states',
     '@soroe/soroe/addons/devtools',
   ],
-  staticDirs: [
-    // What pdf.js needs to read a file whose fonts are not inside it: the PDF viewer's stories point to them
-    ...['cmaps', 'standard_fonts'].map((name) => ({
-      from: `../../node_modules/pdfjs-dist/${name}`,
-      to: `/pdfjs/${name}`,
-    })),
-    // For the font viewer: Geist, with its weights from 400 to 700
-    { from: '../../tests/samples/fonts', to: '/fonts' },
-  ],
+  staticDirs: staticDirs('../..'),
   // The stories paint their own background, light or dark as the UI is
   features: { backgrounds: false },
   storySort: {

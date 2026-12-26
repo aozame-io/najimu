@@ -187,7 +187,8 @@ export function Video({
           src={sources === undefined ? src : undefined}
           poster={poster}
           preload={preload}
-          autoPlay={autoPlay}
+          // Left out when it is off: a server with hono/jsx would write `autoPlay="false"`, and the attribute alone starts it
+          autoPlay={autoPlay ? true : undefined}
           muted={muted}
           loop={loop}
           playsInline

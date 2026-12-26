@@ -2,7 +2,7 @@
 /** @jsxImportSource #jsx */
 import { wordsOf } from '#core/internal';
 import { ChevronLeftIcon, ChevronRightIcon, ThumbsDownIcon, ThumbsUpIcon } from '#icons';
-import { useEffect, useRef, useState, type ReactElement } from '#jsx';
+import { textAreaProps, useEffect, useRef, useState, type ReactElement } from '#jsx';
 import { Button, IconButton, VisuallyHidden } from '#ui';
 import { enCommon, cx, ariaBool, sendKeyOf, sends, type KeyOf } from '#ui/internal';
 
@@ -148,7 +148,7 @@ export function ChatEdit({
         className={s['field']}
         aria-label={label}
         rows={3}
-        value={text}
+        {...textAreaProps({ value: text })}
         onInput={() => setText(fieldRef.current?.value ?? '')}
         onKeyDown={onKeyDown}
       />

@@ -6,6 +6,7 @@ import { useContext, useState } from '#jsx';
 
 import { Select } from '../field';
 import { Icon } from '../icon';
+import { chosen } from './chosen';
 import { colorHarmony, colorScale, HARMONIES, type ColorHarmonyKind } from './colorPalette';
 import { contrastOf, inkOn, parseCode } from './colorSpaces';
 import { ColorContext, useColor, type OwnColor } from './colorState';
@@ -116,13 +117,14 @@ export function ColorHarmony({
       {kinds.length < 2 ? null : (
         <Select
           aria-label={words.harmony}
+          value={shown}
           onChange={(e: FieldEvent) => {
             const el = e.currentTarget;
             setPicked(HARMONIES.find((one) => el instanceof HTMLSelectElement && one === el.value));
           }}
         >
           {kinds.map((one) => (
-            <option key={one} value={one} selected={one === shown}>
+            <option key={one} value={one} selected={chosen(one === shown)}>
               {words[one]}
             </option>
           ))}

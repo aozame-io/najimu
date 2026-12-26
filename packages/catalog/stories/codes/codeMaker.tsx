@@ -64,7 +64,7 @@ export function CodeMaker() {
             }
           >
             {KINDS.map(({ value: name, title }) => (
-              <option key={name} value={name} selected={name === kind}>
+              <option key={name} value={name}>
                 {title}
               </option>
             ))}

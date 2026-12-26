@@ -26,7 +26,7 @@ export type CatalogPage = {
   onEach: (
     part: number,
     theme: 'Light' | 'Dark',
-    look: () => Promise<string[]>,
+    look: (id: string) => Promise<string[]>,
   ) => Promise<string[]>;
 };
 
@@ -40,9 +40,10 @@ async function waitForRuntime(view: Bun.WebView, until = Date.now() + 30_000): P
 
 /**
  * Builds the catalog and opens it before the tests of a file. Each file has its own page, so that
- * `bun test --parallel` goes through the stories in several pages at once.
+ * `bun test --parallel` goes through the stories in several pages at once. `hasAxe: false` leaves axe out,
+ * for what does not change with it.
  */
-export function catalogPage(): CatalogPage {
+export function catalogPage({ hasAxe = true, parts = PARTS.length } = {}): CatalogPage {
   let dir: string;
   let view: Bun.WebView;
   let server: Bun.Server<undefined>;
@@ -74,6 +75,9 @@ export function catalogPage(): CatalogPage {
     });
     await view.navigate(`${server.url.href}iframe.html`);
     await waitForRuntime(view);
+    // Where @soroe/addon-a11y puts its check
+    if (!hasAxe)
+      await view.evaluate(`Reflect.deleteProperty(globalThis, Symbol.for('soroe.a11y.run'))`);
     // Else the page has no focus events once the Tab key has left it for the browser's own buttons
     await view.cdp('Emulation.setFocusEmulationEnabled', { enabled: true });
   }, 60_000);
@@ -93,7 +97,7 @@ export function catalogPage(): CatalogPage {
         })),
       }),
     async onEach(part, theme, look) {
-      const mine = stories.filter((_, at) => at % PARTS.length === part - 1);
+      const mine = stories.filter((_, at) => at % parts === part - 1);
       if (mine.length === 0) return ['the catalog has no stories'];
       const wrong: string[] = [];
       // oxlint-disable-next-line no-restricted-syntax -- 1 つのページで順に描く
@@ -104,10 +108,26 @@ export function catalogPage(): CatalogPage {
         );
         if (status !== 'passed') wrong.push(`${id}: ${error ?? JSON.stringify(rest)}`);
         // oxlint-disable-next-line no-await-in-loop -- 同上
-        const found = await look();
+        const found = await look(id);
         wrong.push(...found.map((text) => `${id}: ${text}`));
       }
       return wrong;
     },
+  };
+}
+
+/**
+ * Four pages that share the stories, for a test that waits more than it works. Returns what is wrong on all
+ * of them. `look` gets the page that the story is on.
+ */
+export function catalogPages(): (
+  look: (page: CatalogPage, id: string) => Promise<string[]>,
+) => Promise<string[]> {
+  const pages = Array.from({ length: 4 }, () => catalogPage({ hasAxe: false, parts: 4 }));
+  return async (look) => {
+    const wrong = await Promise.all(
+      pages.map((page, at) => page.onEach(at + 1, 'Light', (id) => look(page, id))),
+    );
+    return wrong.flat();
   };
 }

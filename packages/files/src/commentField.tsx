@@ -87,7 +87,7 @@ export function CommentField(props: CommentFieldProps) {
       aria-label={label}
       placeholder={label}
       rows={2}
-      readOnly={saving.isBusy}
+      readOnly={saving.isBusy ? true : undefined}
       onInput={() => setIsEmpty((fieldRef.current?.value ?? '').trim() === '')}
       onKeyDown={onKeyDown}
     />

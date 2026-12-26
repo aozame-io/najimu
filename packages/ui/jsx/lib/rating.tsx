@@ -2,7 +2,7 @@
 /** @jsxImportSource #jsx */
 import { wordsOf } from '#core/internal';
 import { StarIcon } from '#icons';
-import { useId } from '#jsx';
+import { fieldProps, useId } from '#jsx';
 
 import { lookOf, type LookProps } from '../look';
 import { inputOf, type FieldEvent } from './input';
@@ -85,7 +85,7 @@ export function Rating({
             aria-label={words.outOf(n, max)}
             disabled={disabled}
             {...(value === undefined
-              ? { defaultChecked: n === defaultValue }
+              ? fieldProps({ defaultChecked: n === defaultValue })
               : { checked: n === Math.round(value) })}
             onChange={(e: FieldEvent) => {
               if (inputOf(e)?.checked === true) onChange?.(n);

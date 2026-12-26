@@ -8,6 +8,9 @@
   box-sizing: border-box;
   flex: 1;
   min-width: 80px;
+
+  /* Else the shape of its drawing, 100 to 1, is the least width: in a grid it made the page 800px wide */
+  max-width: 100%;
   height: 10px;
   background: var(--najimu-surface-hover);
   border: 1px solid var(--najimu-input-border);

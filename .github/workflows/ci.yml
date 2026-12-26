@@ -41,7 +41,20 @@ jobs:
       - run: mise run pack
 
   examples:
-    name: 見本を Chrome で動かす
+    name: 見本を Chrome で動かす（${{ matrix.name }}）
+    strategy:
+      # 1 つが落ちても、ほかは最後まで見る
+      fail-fast: false
+      matrix:
+        include:
+          - name: Preact とガイド
+            tasks: 'test:stories ::: test:docs'
+          - name: React、npm の形
+            tasks: 'test:stories:react'
+          - name: hono、npm の形
+            tasks: 'test:stories:hono'
+          - name: a11y と、はみ出し
+            tasks: 'test:a11y'
     runs-on: ubuntu-24.04
     timeout-minutes: 30
     steps:
@@ -59,12 +72,8 @@ jobs:
         run: google-chrome --headless --user-data-dir="$RUNNER_TEMP/chrome-warm" --dump-dom about:blank
         timeout-minutes: 3
         continue-on-error: true
-      # 1 つ落ちても残りを回して、壊れた所を 1 度に全部見せる
-      - run: mise run test:stories
-      - run: mise run test:a11y
-        if: ${{ !cancelled() }}
-      - run: mise run test:docs
-        if: ${{ !cancelled() }}
+      # `:::` で並べたものは、1 つずつ回す
+      - run: mise run --jobs 1 --continue-on-error ${{ matrix.tasks }}
 
   e2e:
     name: 部品をブラウザーで操作する（${{ matrix.name }}）

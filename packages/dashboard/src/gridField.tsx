@@ -2,7 +2,7 @@
 /** @jsxImportSource #jsx */
 /** The field that a cell of a DataGrid turns into while it is edited. */
 import { useRef } from '#jsx';
-import { cx } from '#ui/internal';
+import { chosen, cx } from '#ui/internal';
 
 import { textOf, type FieldEvent, type KeyEvent } from './gridEvents';
 
@@ -30,6 +30,7 @@ export function GridField({ column, text, onText, onDone, onLeave, onKey }: Grid
     <select
       className={s['field']}
       aria-label={column.title}
+      value={text}
       onChange={(e: FieldEvent) => {
         // Chosen from the open list, it is done. The arrows on the closed one only go through it
         if (isByKeyRef.current) onText(textOf(e));
@@ -45,7 +46,7 @@ export function GridField({ column, text, onText, onDone, onLeave, onKey }: Grid
       }}
     >
       {column.edit.map(({ id, title }) => (
-        <option key={id} value={id} selected={id === text}>
+        <option key={id} value={id} selected={chosen(id === text)}>
           {title}
         </option>
       ))}
