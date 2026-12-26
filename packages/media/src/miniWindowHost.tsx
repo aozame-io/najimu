@@ -109,6 +109,8 @@ function Window({ store, first }: { store: MiniWindowStore; first: MiniWindowCor
           icon={<CloseIcon />}
           label={words.close}
           onClick={() => {
+            // Its place on the page gets the keyboard, with the button that starts it again
+            Object.assign(store, { returns: true });
             shown.onClose?.();
             store.close();
           }}

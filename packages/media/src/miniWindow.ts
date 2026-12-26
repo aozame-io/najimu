@@ -45,6 +45,8 @@ export type MiniWindowStore = {
   setDocked: (docked: boolean) => void;
   /** The window itself, for moving the focus to it. */
   box: HTMLElement | null;
+  /** It was closed with its button: the place of its content takes the focus. */
+  returns: boolean;
 };
 
 /**
@@ -62,6 +64,7 @@ export function createMiniWindowStore(): MiniWindowStore {
   };
   return {
     box: null,
+    returns: false,
     get: () => now,
     subscribe: (changed) => {
       listeners.add(changed);

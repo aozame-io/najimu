@@ -66,5 +66,7 @@ export function cropStage(ui: Ui): CropStage {
 /** The buttons and sliders that cannot be used now. */
 export const off = (): string[] =>
   all('button, input')
-    .filter((el) => (el as HTMLButtonElement).disabled)
+    .filter(
+      (el) => (el as HTMLButtonElement).disabled || el.getAttribute('aria-disabled') === 'true',
+    )
     .map((el) => el.getAttribute('aria-label') ?? '');

@@ -53,6 +53,7 @@ export function ViewerFrame(props: ViewerFrameProps) {
     <section
       className={cx(s['viewer'], className)}
       aria-label={label}
+      tabIndex={-1}
       aria-busy={state.status === 'loading' ? 'true' : undefined}
     >
       {download === false && tools === null ? null : (
@@ -83,7 +84,15 @@ export function ViewerFrame(props: ViewerFrameProps) {
             {state.status === 'error' ? words.errors[state.kind] : null}
           </p>
           {state.status === 'error' && ['missing', 'network', 'unknown'].includes(state.kind) ? (
-            <Button onClick={retry}>{words.retry}</Button>
+            <Button
+              onClick={(e: { currentTarget: unknown }) => {
+                // The button goes away: on to the whole viewer, which stays
+                if (e.currentTarget instanceof Element) e.currentTarget.closest('section')?.focus();
+                retry();
+              }}
+            >
+              {words.retry}
+            </Button>
           ) : null}
         </div>
       </div>

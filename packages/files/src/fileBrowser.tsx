@@ -227,7 +227,7 @@ export function FileBrowser<T extends FileItem>(props: FileBrowserProps<T>) {
   const isWaiting = isBusy(parts);
   const isEmpty = items.length === 0;
   const list = (
-    <div ref={listRef}>
+    <div ref={listRef} tabIndex={-1}>
       {isEmpty ? null : (
         <div
           role="grid"

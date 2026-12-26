@@ -258,7 +258,15 @@ export function PlaceField(props: PlaceFieldProps) {
           onBlur={take}
         />
         {point === null ? null : (
-          <Button quiet onClick={() => choose(null)}>
+          <Button
+            quiet
+            onClick={(e: { currentTarget: unknown }) => {
+              // This button goes with the pin: on to the field that is empty now
+              if (e.currentTarget instanceof Element)
+                e.currentTarget.parentElement?.querySelector('input')?.focus();
+              choose(null);
+            }}
+          >
             {words.clear}
           </Button>
         )}

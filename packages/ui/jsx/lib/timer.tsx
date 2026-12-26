@@ -7,6 +7,7 @@ import { Button } from '../button';
 import { lookOf, type LookProps } from '../look';
 import { useLocale } from './context';
 import { markOf, secondsLeft } from './elapsed';
+import { focusFirst } from './focusFirst';
 import { VisuallyHidden } from './layout';
 import { formatTime, spokenTime } from './mediaTime';
 import { Ring } from './progress';
@@ -74,7 +75,14 @@ export function Timer({ duration, label, extendBy = 60, onDone, ...look }: Timer
             <VisuallyHidden>{words.addTime(spokenTime(extendBy, locale))}</VisuallyHidden>
           </Button>
         ) : null}
-        <Button quiet disabled={fresh} onClick={timer.reset}>
+        <Button
+          quiet
+          disabled={fresh}
+          onClick={(e: { currentTarget: unknown }) => {
+            focusFirst(e.currentTarget);
+            timer.reset();
+          }}
+        >
           {words.reset}
         </Button>
       </span>

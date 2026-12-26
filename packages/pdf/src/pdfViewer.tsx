@@ -200,7 +200,12 @@ export function PdfViewer(props: PdfViewerProps) {
 
   return (
     // oxlint-disable-next-line jsx-a11y/no-noninteractive-element-interactions -- a shortcut for the keys that reach the viewer; the button in the bar does the same
-    <section className={cx(s['viewer'], className)} aria-label={label} onKeyDown={shortcut}>
+    <section
+      className={cx(s['viewer'], className)}
+      aria-label={label}
+      tabIndex={-1}
+      onKeyDown={shortcut}
+    >
       <PdfBar
         state={state}
         words={words}
