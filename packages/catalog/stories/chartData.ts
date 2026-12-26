@@ -39,6 +39,15 @@ export const THIS_WEEK = [
   { day: 'Sun', now: null, before: 47 },
 ];
 
+/** How many calls were answered in time, and of how many: on some days there were only a few. */
+export const ANSWERED = [
+  { day: 'Mon', share: 0.92, calls: 'of 38 calls' },
+  { day: 'Tue', share: 0.88, calls: 'of 41 calls' },
+  { day: 'Wed', share: 0.95, calls: 'of 40 calls' },
+  { day: 'Thu', share: 0.75, calls: 'of 4 calls' },
+  { day: 'Fri', share: 0.9, calls: 'of 52 calls' },
+];
+
 /** Where the orders of a month came from. */
 export const SOURCES = [
   { label: 'Online', value: 430 },

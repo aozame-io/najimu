@@ -1,17 +1,17 @@
 /**
- * The rows of an event timeline: one for each hour or day in which something happened, and one for all
+ * The rows of an event timeline: one for each hour, day or week in which something happened, and one for all
  * the empty ones between two of them. Times are texts as in ./scheduleTimes.ts: `2026-12-22T09:30`, or a
  * whole day, `2026-12-22`.
  */
-import { MS_A_DAY } from '#ui/internal';
+import { MS_A_DAY, type Weekday } from '#ui/internal';
 
-export type EventUnit = 'hour' | 'day';
+export type EventUnit = 'hour' | 'day' | 'week';
 
 type Moment = { at: string };
 /** What went on for a while. Without an end it still goes on. */
 type Lasting = { start: string; end?: string | undefined };
 
-/** As much of a period as is in one row. `from` and `to` are parts of the height of the row, 0 to 1. */
+/** As much of a period as is in one row. `from` and `to` are parts of the height of the row, 0 to 1 from its top. */
 export type Band<P> = {
   period: P;
   lane: number;
@@ -21,7 +21,7 @@ export type Band<P> = {
   ends: boolean;
 };
 
-/** The hours or days from `start` until `end`, counted from 1970. An empty stretch has no events. */
+/** The hours, days or weeks from `start` until `end`, counted from 1970. An empty stretch has no events. */
 export type EventRow<E, P> = {
   start: number;
   end: number;
@@ -30,14 +30,32 @@ export type EventRow<E, P> = {
   bands: Band<P>[];
 };
 
-const UNIT_MS: Record<EventUnit, number> = { hour: 3_600_000, day: MS_A_DAY };
+const UNIT_MS: Record<EventUnit, number> = {
+  hour: 3_600_000,
+  day: MS_A_DAY,
+  week: 7 * MS_A_DAY,
+};
+/** 1970 began on a Thursday. */
+const FIRST_WEEKDAY = 4;
+
+/** What a row stands for: how long it is, and when the first one after 1970 began, in milliseconds. */
+export type Slots = { unit: EventUnit; size: number; origin: number };
+
+/** `weekStart` is for weeks alone: the day they begin with, 0 for Sunday. */
+export const slotsOf = (unit: EventUnit, weekStart: Weekday = 0): Slots => ({
+  unit,
+  size: UNIT_MS[unit],
+  origin: unit === 'week' ? ((weekStart - FIRST_WEEKDAY + 7) % 7) * MS_A_DAY : 0,
+});
+
 const isWholeDay = (at: string): boolean => !at.includes('T');
 
 /** A time in milliseconds as if it was one in UTC, so that every day has 24 hours. NaN if it is none. */
 export const msOf = (at: string): number => Date.parse(isWholeDay(at) ? `${at}T00:00Z` : `${at}Z`);
 
-/** The start of an hour or day, for `Intl` with `timeZone: 'UTC'`. */
-export const startOf = (slot: number, unit: EventUnit): Date => new Date(slot * UNIT_MS[unit]);
+/** The start of an hour, day or week, for `Intl` with `timeZone: 'UTC'`. */
+export const startOf = (slot: number, { size, origin }: Slots): Date =>
+  new Date(slot * size + origin);
 
 /** Where a period ends, in milliseconds. A whole day is over at its end. */
 function endOf({ start, end }: Lasting): number {
@@ -56,10 +74,13 @@ type Stretch<P> = {
 };
 
 /** The periods by their start, each in the first lane that is free in all of its rows. */
-function stretchesOf<P extends Lasting>(periods: readonly P[], size: number): Stretch<P>[] {
+function stretchesOf<P extends Lasting>(
+  periods: readonly P[],
+  placeOf: (ms: number) => number,
+): Stretch<P>[] {
   const until: number[] = [];
   return periods
-    .map((period) => ({ period, from: msOf(period.start) / size, to: endOf(period) / size }))
+    .map((period) => ({ period, from: placeOf(msOf(period.start)), to: placeOf(endOf(period)) }))
     .filter(({ from, to }) => !Number.isNaN(from + to))
     .toSorted((a, b) => a.from - b.from)
     .map((stretch) => {
@@ -74,6 +95,10 @@ function stretchesOf<P extends Lasting>(periods: readonly P[], size: number): St
 
 export type EventRowsOptions = {
   unit: EventUnit;
+  /** The day a week begins with, 0 for Sunday. */
+  weekStart?: Weekday | undefined;
+  /** The last row and the last event of each row come first. */
+  newestFirst?: boolean | undefined;
   /** The first and the last time to show, even if nothing happened then. */
   from?: string | undefined;
   to?: string | undefined;
@@ -82,15 +107,16 @@ export type EventRowsOptions = {
 export function eventRows<E extends Moment, P extends Lasting>(
   events: readonly E[],
   periods: readonly P[],
-  { unit, from, to }: EventRowsOptions,
+  { unit, weekStart, newestFirst = false, from, to }: EventRowsOptions,
 ): EventRow<E, P>[] {
-  const size = UNIT_MS[unit];
-  const stretches = stretchesOf(periods, size);
+  const { size, origin } = slotsOf(unit, weekStart);
+  const placeOf = (ms: number): number => (ms - origin) / size;
+  const stretches = stretchesOf(periods, placeOf);
   const bySlot = new Map<number, { ms: number; event: E }[]>();
   events.forEach((event) => {
     const ms = msOf(event.at);
     if (Number.isNaN(ms)) return;
-    const slot = Math.floor(ms / size);
+    const slot = Math.floor(placeOf(ms));
     const same = bySlot.get(slot);
     if (same === undefined) bySlot.set(slot, [{ ms, event }]);
     else same.push({ ms, event });
@@ -105,7 +131,7 @@ export function eventRows<E extends Moment, P extends Lasting>(
   const known = [...busy].toSorted((a, b) => a - b);
   const edge = (at: string | undefined, other: number | undefined): number | undefined => {
     const ms = at === undefined ? Number.NaN : msOf(at);
-    return Number.isNaN(ms) ? other : Math.floor(ms / size);
+    return Number.isNaN(ms) ? other : Math.floor(placeOf(ms));
   };
   const begin = edge(from, known[0]);
   const finish = edge(to, known.at(-1));
@@ -114,14 +140,19 @@ export function eventRows<E extends Moment, P extends Lasting>(
   const bandsOf = (slot: number): Band<P>[] =>
     stretches
       .filter(({ first, last }) => first <= slot && slot <= last)
-      .map((stretch) => ({
-        period: stretch.period,
-        lane: stretch.lane,
-        from: Math.max(0, stretch.from - slot),
-        to: Math.min(1, stretch.to - slot),
-        begins: stretch.first === slot,
-        ends: stretch.last === slot,
-      }));
+      .map((stretch) => {
+        const start = Math.max(0, stretch.from - slot);
+        const end = Math.min(1, stretch.to - slot);
+        return {
+          period: stretch.period,
+          lane: stretch.lane,
+          // Time runs up the row where the newest is on top
+          from: newestFirst ? 1 - end : start,
+          to: newestFirst ? 1 - start : end,
+          begins: stretch.first === slot,
+          ends: stretch.last === slot,
+        };
+      });
   const emptyRow = (start: number, end: number): EventRow<E, P> => ({
     start,
     end,
@@ -135,7 +166,9 @@ export function eventRows<E extends Moment, P extends Lasting>(
   known.forEach((slot) => {
     if (slot < begin || slot > finish) return;
     if (slot > next) rows.push(emptyRow(next, slot));
-    const here = (bySlot.get(slot) ?? []).toSorted((a, b) => a.ms - b.ms);
+    const here = (bySlot.get(slot) ?? []).toSorted((a, b) =>
+      newestFirst ? b.ms - a.ms : a.ms - b.ms,
+    );
     rows.push({
       start: slot,
       end: slot + 1,
@@ -146,14 +179,14 @@ export function eventRows<E extends Moment, P extends Lasting>(
     next = slot + 1;
   });
   if (next <= finish) rows.push(emptyRow(next, finish + 1));
-  return rows;
+  return newestFirst ? rows.toReversed() : rows;
 }
 
 /** How many of the dots of a row are drawn. */
 export const MOST_DOTS = 60;
 const SIZES = { s: 0, m: 1, l: 2 };
 
-/** The events a row draws, in their order. Where there are too many, the small and late ones are left out. */
+/** The events a row draws, in their order. Where there are too many, the small ones and the last ones are left out. */
 export function drawnOf<E extends { size?: keyof typeof SIZES | undefined }>(
   events: readonly E[],
 ): E[] {

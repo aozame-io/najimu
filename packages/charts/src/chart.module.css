@@ -6,6 +6,9 @@
   container-type: inline-size;
   font-size: var(--najimu-text-s);
   color: var(--najimu-text-muted);
+
+  /* A tap shows the numbers (tapped.ts); the whole chart does not flash for it */
+  -webkit-tap-highlight-color: transparent;
 }
 
 .legend {
@@ -238,6 +241,11 @@
   margin-inline-start: auto;
   font-weight: var(--najimu-weight-bold);
   font-variant-numeric: tabular-nums;
+}
+
+/* A few words about a number, after it */
+.note {
+  color: var(--najimu-text-muted);
 }
 
 /* A line at a number that matters. Over the marks, and under the numbers on hover */

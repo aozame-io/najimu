@@ -510,7 +510,20 @@ export const PROPS_ZH: Readonly<Record<string, string>> = {
   'What the list is of, for screen readers: `Events of the server`.':
     '列表的内容，供屏幕阅读器使用：`Events of the server`。',
   'What happened, in any order.': '发生的事件，顺序不限。',
-  'What a row stands for.': '一行代表的时间单位。',
+  'What a row stands for. A `week` is for events over many months.':
+    '一行代表的时间单位。`week` 适用于跨越好几个月的事件。',
+  'With `unit="week"`, the day a week begins with, 0 for Sunday. Else as usual in the country.':
+    '`unit="week"` 时一周的第一天，0 为星期日。省略时按该国家的习惯。',
+  'The last row on top, and the last event first in each row: for reading back from today.':
+    '最后一行排在最上面，每行中也先显示最后的事件：适合从今天往回读。',
+  'A few words at the end of a row, such as `Red 9.4 h` or a `Badge`. Asked for each row, also for a stretch in which nothing happened. Nothing to press: the row is a button itself.':
+    '行末的简短文字，例如 `Red 9.4 h` 或 `Badge`。每一行都会调用，包括没有事件的行。行本身就是按钮，请不要放可以按的东西。',
+  'Its first moment, as a clock on the wall shows it: `2026-12-22T00:00`.':
+    '该行的第一个时刻，按墙上时钟显示的写法：`2026-12-22T00:00`。',
+  'The moment it is over, which is the first one of the next: `2026-12-23T00:00`.':
+    '该行结束的时刻，也就是下一行的第一个时刻：`2026-12-23T00:00`。',
+  'Its events, in the order they are shown. Empty where nothing happened.':
+    '该行的事件，按显示的顺序。没有事件时为空。',
   'The kinds of events, with their names, colors and shapes.': '事件的种类，包括名称、颜色和形状。',
   'What went on for a while: a band beside the rows.': '持续一段时间的情况，显示为行旁边的色带。',
   'The first time to show, even if nothing happened: `2026-12-22T00:00`. Left out, the first event or period.':
@@ -1501,6 +1514,8 @@ export const PROPS_ZH: Readonly<Record<string, string>> = {
     '日历旁边一按即选的时间段，如 `Last 7 days`、`This month`。',
   'In a line chart, a broken line: for what is not measured now, such as last month or a forecast.':
     '在折线图中画成虚线：用于不是当前测得的数据，如上个月或预测。',
+  'The key of a few words about each of its numbers, such as `of 4 calls` beside a share. They show after the number on hover and in the table. A row without them has only its number.':
+    '每个数字的简短说明所在的键，例如比例旁边的“共 4 个电话”。悬停时和表格中显示在数字之后。没有说明的行只有数字。',
   'What it is, written on the line: `Goal`.': '这条线是什么，写在线上，如 `Goal`。',
   'Left out, the color of the text.': '省略时为文字的颜色。',
   'Its name.': '名称。',

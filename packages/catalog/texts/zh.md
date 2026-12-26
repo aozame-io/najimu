@@ -73,12 +73,12 @@
 
 ## components-eventtimeline
 
-把大量事件按每小时或每天一行排列。
+把大量事件按每小时、每天或每周一行排列。
 
 - 同一行的事件是并排的圆点。按下该行即可展开，用文字显示
 - 颜色、形状和大小是给眼睛看的。`kinds` 的名称和 `title` 用文字说明同样的内容
 - 故障等持续一段时间的情况，显示为行旁边的色带
-- 没有事件的小时或日期合并为一行
+- 没有事件的小时、日期或星期合并为一行
 - 事件不多、希望文字始终可见时，请使用 `Timeline`
 
 ## components-eventtimeline--days
@@ -88,6 +88,14 @@
 ## components-eventtimeline--half-a-year
 
 半年的日期。看不见的行在滚动到之前不会计算布局。
+
+## components-eventtimeline--newest-first
+
+传入 `newestFirst` 时，最后一行排在最上面，可以从今天往回读。`note` 在行末显示简短的文字。
+
+## components-eventtimeline--weeks
+
+每行代表一周，适用于跨越好几个月的事件。
 
 ## components-eventtimeline--still-going-on
 
@@ -2679,6 +2687,10 @@ VRM 是人物的文件。通过 `vrm` 传入 `@pixiv/three-vrm` 后，人物会�
 ## charts-barchart--goal
 
 `marks` 在重要的数值（如目标）处画一条线。数值轴会延伸到这条线，屏幕阅读器也会读到它。
+
+## charts-barchart--notes
+
+`note` 在每个数字之后加上简短的说明，悬停时和表格中都会显示：这里是比例对应的电话总数。
 
 ## charts-linechart--before
 

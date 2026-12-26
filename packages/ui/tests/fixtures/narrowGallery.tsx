@@ -1,4 +1,5 @@
 /** @jsxImportSource #jsx */
+import { Carousel } from '../../../media/src/index';
 /** What has to fit beside a long text, or into the whole width, in places as narrow as on a phone. */
 import {
   Button,
@@ -13,6 +14,7 @@ import {
   List,
   RangeCalendar,
   SortableList,
+  Stat,
 } from '../../jsx/index';
 
 type UseState = <T>(first: T) => [T, (next: T) => void];
@@ -92,6 +94,15 @@ export function createNarrowGallery(useState: UseState) {
             onChange={() => undefined}
             countText={(n) => `${String(n)} found`}
             openLabel="Open many"
+          />
+        </div>
+        {/* The place that scrolls if anything reaches out of the row of slides */}
+        <div id="narrow-slides" style={{ position: 'relative', overflowX: 'auto' }}>
+          <Carousel
+            label="Numbers"
+            slides={['Tests', 'Builds', 'Reviews'].map((label) => (
+              <Stat key={label} label={label} before="3.6 hours" value="11.5 hours" />
+            ))}
           />
         </div>
       </section>

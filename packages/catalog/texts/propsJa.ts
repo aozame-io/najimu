@@ -533,7 +533,20 @@ export const PROPS_JA: Readonly<Record<string, string>> = {
   'What the list is of, for screen readers: `Events of the server`.':
     '何の一覧か。読み上げソフト用です。例: `Events of the server`',
   'What happened, in any order.': '起きたこと。順は問いません。',
-  'What a row stands for.': '1 行が表す長さ。',
+  'What a row stands for. A `week` is for events over many months.':
+    '1 行が表す長さ。`week` は何か月にもわたる出来事に。',
+  'With `unit="week"`, the day a week begins with, 0 for Sunday. Else as usual in the country.':
+    '`unit="week"` のときの週の始まりの曜日。0 が日曜。省くと、その国の習慣に合わせます。',
+  'The last row on top, and the last event first in each row: for reading back from today.':
+    '最後の行をいちばん上にし、行の中でも最後の出来事を先に出します。今日からさかのぼって読むときに。',
+  'A few words at the end of a row, such as `Red 9.4 h` or a `Badge`. Asked for each row, also for a stretch in which nothing happened. Nothing to press: the row is a button itself.':
+    '行の右端に出す短い言葉。`Red 9.4 h` や `Badge` など。何も起きなかった行も含めて、行ごとに呼ばれます。行そのものがボタンなので、押せるものは入れないでください。',
+  'Its first moment, as a clock on the wall shows it: `2026-12-22T00:00`.':
+    '行の最初の時刻。壁の時計が示すとおりに書いたもの。例: `2026-12-22T00:00`。',
+  'The moment it is over, which is the first one of the next: `2026-12-23T00:00`.':
+    '行が終わる時刻。次の行の最初の時刻と同じです。例: `2026-12-23T00:00`。',
+  'Its events, in the order they are shown. Empty where nothing happened.':
+    '行の中の出来事。画面に出る順です。何も起きなかった行では空です。',
   'The kinds of events, with their names, colors and shapes.':
     '出来事の種類。名前と色と形を持ちます。',
   'What went on for a while: a band beside the rows.': 'しばらく続いたこと。行の横の帯になります。',
@@ -1564,6 +1577,8 @@ export const PROPS_JA: Readonly<Record<string, string>> = {
     'カレンダーの横に並ぶ、1 回押すだけで選べる期間。`Last 7 days` や `This month` など。',
   'In a line chart, a broken line: for what is not measured now, such as last month or a forecast.':
     '折れ線グラフで破線にします。先月の数や予測など、今測ったものではない数のため。',
+  'The key of a few words about each of its numbers, such as `of 4 calls` beside a share. They show after the number on hover and in the table. A row without them has only its number.':
+    'それぞれの数に添える短い言葉のキー。割合の横の「4 件のうち」など。ポインターを重ねたときと表で、数の後ろに出ます。言葉の無い行は数だけです。',
   'What it is, written on the line: `Goal`.': '何の線か。線の上に書きます。`Goal` など。',
   'Left out, the color of the text.': '省くと、文字の色です。',
   'Its name.': '名前。',

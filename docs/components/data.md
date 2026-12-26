@@ -11,7 +11,7 @@ Beside `@najimu/ui`, the code on this page needs `@najimu/dashboard`; see [Packa
 - An order that the user decides: `SortableList`, or [`DragArea`](./drag-and-drop.md) for elements of your own
 - Cards that go from one column to another: `Board`
 - Short words that belong to something: `Tags`
-- A few things that happened: `Timeline`. Hundreds of them, by the hour or day: `EventTimeline`
+- A few things that happened: `Timeline`. Hundreds of them, by the hour, day or week: `EventTimeline`
 
 ## Tables
 
@@ -722,8 +722,8 @@ export default function OrderHistory() {
 
 ## Many events {#many-events}
 
-`EventTimeline` is for hundreds of events: a row stands for an hour, or for a day with `unit="day"`. The events of a row are dots side by
-side, and a press on the row opens it and shows them in words. Hours or days in which nothing happened share one row.
+`EventTimeline` is for hundreds of events: a row stands for an hour, or for a day or a week with `unit`. The events of a row are dots side by
+side, and a press on the row opens it and shows them in words. Hours, days or weeks in which nothing happened share one row.
 
 ```tsx file=src/ShopEvents.tsx live
 import {
@@ -774,7 +774,38 @@ export default function ShopEvents() {
 - `from` and `to` show quiet hours at the ends too. A row in which nothing happened does not open
 - Pass the same arrays again while nothing in them changed, so that the rows are not worked out anew at each draw
 
-<!-- props: EventTimeline TimelineEvent EventKind EventPeriod -->
+To read back from today, put the newest on top with `newestFirst`. For many months, a row can be a week. `note` writes a few words at the
+end of a row, such as a sum of what is in it.
+
+```tsx file=src/Jobs.tsx live
+import { EventTimeline, type EventSpan, type TimelineEvent } from '@najimu/dashboard/react';
+
+const jobs: TimelineEvent[] = [
+  { id: '1', at: '2026-12-08', title: 'Release 4.1 is out' },
+  { id: '2', at: '2026-12-15T10:20', title: 'The tests fail', size: 'l' },
+  { id: '3', at: '2026-12-17T09:05', title: 'The tests pass' },
+  { id: '4', at: '2026-12-23', title: 'Release 4.2 is out' },
+];
+const redHours: Record<string, number> = { '2026-12-14': 46.8 };
+
+function note({ start }: EventSpan) {
+  const hours = redHours[start.slice(0, 10)];
+  return hours === undefined ? null : `Red ${hours} h`;
+}
+
+export default function Jobs() {
+  return (
+    <EventTimeline label="Jobs" events={jobs} unit="week" weekStart={1} newestFirst note={note} />
+  );
+}
+```
+
+- `note` gets the `start` and `end` of the row and its `events`. It is asked for a quiet stretch too, which can be several weeks long.
+  It can also give a `Badge`, but nothing to press: the row is a button itself
+- A week begins as usual in the country of the reader. Where `note` looks something up by the week, set `weekStart`, so that the weeks
+  are the same for everyone
+
+<!-- props: EventTimeline TimelineEvent EventKind EventPeriod EventSpan -->
 
 ## Words that were searched for
 

@@ -124,4 +124,15 @@ describe.each(FRAMEWORKS)('%s', (framework) => {
       [350, 50, 50],
     ]);
   });
+
+  test('what is hidden for the eye in a slide stays in the row that scrolls', async () => {
+    await pages.load(framework);
+    const { place, row, reach } = await run<Record<'place' | 'row' | 'reach', number>>(`(() => {
+      const place = document.querySelector('#narrow-slides');
+      const row = place.querySelector('[role="group"]');
+      return { place: place.clientWidth, row: row.scrollWidth, reach: place.scrollWidth };
+    })()`);
+    expect(row).toBeGreaterThan(place * 2);
+    expect(reach).toBe(place);
+  });
 });

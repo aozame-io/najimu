@@ -73,12 +73,12 @@
 
 ## components-eventtimeline
 
-多くの出来事を、1 時間か 1 日を 1 行にして並べます。
+多くの出来事を、1 時間、1 日、1 週間のどれかを 1 行にして並べます。
 
 - 行の中の出来事は、横に並ぶ点になる。行を押すと開いて、言葉で出る
 - 色と形と大きさは目で見るためのもの。同じことを `kinds` の名前と `title` の言葉でも伝える
 - 障害のようにしばらく続いたことは、行の横の帯になる
-- 何も起きなかった時間や日は、1 行にまとまる
+- 何も起きなかった時間や日や週は、1 行にまとまる
 - 数が少なく、文をいつも見せておきたいときは `Timeline`
 
 ## components-eventtimeline--days
@@ -88,6 +88,14 @@
 ## components-eventtimeline--half-a-year
 
 半年分の日々です。見えていない行は、そこまで送るまで配置を計算しません。
+
+## components-eventtimeline--newest-first
+
+`newestFirst` を渡すと最後の行がいちばん上に来るので、今日からさかのぼって読めます。`note` は行の右端に短い言葉を出します。
+
+## components-eventtimeline--weeks
+
+1 行が 1 週間です。何か月にもわたる出来事に使います。
 
 ## components-eventtimeline--still-going-on
 
@@ -2682,6 +2690,10 @@ Excel のものではないファイルです。もう一度試しても同じ�
 ## charts-barchart--goal
 
 `marks` は、目標など大事な数の位置に線を引きます。軸はその線まで伸び、読み上げソフトにも伝わります。
+
+## charts-barchart--notes
+
+`note` を渡すと、それぞれの数の後ろに短い言葉が付きます。ポインターを重ねたときと表に出ます。ここでは、割合が何件のうちかです。
 
 ## charts-linechart--before
 
