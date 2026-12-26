@@ -2,7 +2,7 @@
 
 What an app has to change when it takes a new version, and what it gets. A version that is not listed needs no change.
 
-## After 0.1.3
+## After 0.1.4
 
 This version makes the props safer and gives every control of a form the names that HTML has. TypeScript shows most of the places to
 change. Those that it cannot show are marked with **no error**.
@@ -39,7 +39,6 @@ There is **no error** for these.
 - A `SegmentedControl` without `name` is not sent. Before, it was sent under a name nobody had given
 - The reset of a form brings back what a control began with, where the app does not hold the value
 - `MiniWindow` follows its place with the CSS of the browser only, which Chrome 125, Firefox 147 and Safari 26 have
-- A chart or a map with one color takes the `accent` of your theme. `color: 1` on the series brings the old one back
 
 ### What is new
 
@@ -54,7 +53,14 @@ There is **no error** for these.
 - `StageLayout` puts a chat or anything else beside a video or a call, and has a theater view. See [Pictures and video](./components/media.md#a-video-with-a-chat-beside-it)
 - `ChatMessages` has `compact`, for a busy chat beside a video
 - The small window of `MiniWindowHost` can be dragged wider at its edge, and a `Video` in it has a button that sends it to the corner. `useMiniWindow().dock()` does the same
+- `SearchField` calls the `onKeyDown` of the app, which it left out before
+
+## New in 0.1.4
+
+Nothing to rewrite. One thing looks different: a chart or a map with one color takes the `accent` of your theme. `color: 1` on the series brings the old one back.
+
+What is new:
+
 - `UiProvider tokens` takes `headingSize`, `fontWeight`, `fontWeightBold`, `space`, `shadow`, `shadowSmall` and `chartColors`. See [Theming](./theming.md)
 - `BarChart` colors single bars with `rowColor`, `BarList` takes `null` and a `note`, and `ScatterChart` has `onOpen` for a press. See [Charts](./charts.md)
-- `SearchField` calls the `onKeyDown` of the app, which it left out before
 - `EventTimeline` puts `periods` that do not overlap into one column
