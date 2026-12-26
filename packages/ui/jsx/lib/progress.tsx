@@ -10,14 +10,16 @@ import s from './progress.module.css';
 export type ProgressProps = Omit<LookProps, 'size'> & {
   /** What is going on, for screen readers. With `text`, it is also shown over the bar. */
   label: string;
-  value: number;
-  max: number;
+  /** How much is done. Left out, that is not known: the bar only says that it goes on. */
+  value?: number | undefined;
+  /** What `value` is when all is done. */
+  max?: number;
   /** The value in words, shown over the bar beside the label: `12 of 30`, `40%`. */
   text?: string;
 };
 
-/** How much is done, when that is known. Else use `Spinner`. */
-export function Progress({ label, value, max, text, ...look }: ProgressProps) {
+/** How much is done. For something short of which that is not known, `Spinner`. */
+export function Progress({ label, value, max = 1, text, ...look }: ProgressProps) {
   const bar = { 'aria-label': label, value, max };
   if (text === undefined) return <progress {...lookOf(s['progress'], look)} {...bar} />;
   return (
@@ -59,7 +61,8 @@ export type ProgressCircleProps = Omit<LookProps, 'size'> & {
   /** What is going on, for screen readers. */
   label: string;
   value: number;
-  max: number;
+  /** What `value` is when all is done. */
+  max?: number;
   /** `l` has room for a few characters in its middle. */
   size?: 'm' | 'l';
   /** In the middle of an `l` one, for the eye: `70%`. Screen readers get the value itself. */
@@ -70,7 +73,7 @@ export type ProgressCircleProps = Omit<LookProps, 'size'> & {
 export function ProgressCircle({
   label,
   value,
-  max,
+  max = 1,
   size = 'm',
   children,
   ...look
@@ -99,10 +102,10 @@ export type SpinnerProps = LookProps & { label?: string };
 
 /** Something is going on. With `label` it speaks for itself; leave it out next to text that says it. */
 export function Spinner({ label, ...look }: SpinnerProps) {
-  const own = lookOf(s['spinner'], look);
+  const outer = lookOf(s['spinner'], look);
   return label === undefined ? (
-    <span {...own} aria-hidden="true" />
+    <span {...outer} aria-hidden="true" />
   ) : (
-    <span {...own} role="img" aria-label={label} />
+    <span {...outer} role="img" aria-label={label} />
   );
 }

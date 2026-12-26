@@ -1,6 +1,6 @@
 /** @jsxRuntime automatic */
 /** @jsxImportSource #jsx */
-import type { ComponentProps } from '#jsx';
+import { safeProps, type SafeProps } from '#core/internal';
 
 import { cx } from '../src/dom';
 import { command } from './commandFor';
@@ -21,7 +21,7 @@ type ButtonLook = Look & {
 const baseClass = (tone: ButtonTone, quiet: boolean): string | undefined =>
   cx(s['btn'], tone !== 'neutral' && s[`is-${tone}`], quiet && s['is-quiet']);
 
-export type ButtonProps = ComponentProps<'button'> &
+export type ButtonProps = SafeProps<'button'> &
   ButtonLook & {
     /** The id of a `Dialog` to open. The browser does it, so it works without client JavaScript. */
     opens?: string;
@@ -58,14 +58,14 @@ export function Button({
     <button
       type="button"
       {...command(opens, closes)}
-      {...props}
+      {...safeProps(props)}
       {...(busy ? BUSY : {})}
       {...lookOf(base, { size, accent, className, style })}
     />
   );
 }
 
-export type ButtonLinkProps = ComponentProps<'a'> & ButtonLook & { href: string };
+export type ButtonLinkProps = SafeProps<'a'> & ButtonLook & { href: string };
 
 /** A link that looks like a button: it leads somewhere, where a `Button` does something. */
 export function ButtonLink({
@@ -79,13 +79,16 @@ export function ButtonLink({
   ...props
 }: ButtonLinkProps) {
   return (
-    <a {...props} {...lookOf(baseClass(tone, quiet), { size, accent, className, style })}>
+    <a
+      {...safeProps(props)}
+      {...lookOf(baseClass(tone, quiet), { size, accent, className, style })}
+    >
       {children}
     </a>
   );
 }
 
-export type IconButtonProps = Omit<ComponentProps<'button'>, 'children'> &
+export type IconButtonProps = Omit<SafeProps<'button'>, 'children'> &
   Look & {
     icon: IconLike;
     /** The accessible name and the tooltip. */
@@ -117,7 +120,7 @@ export function IconButton({
       {...command(opens, closes)}
       title={label}
       aria-label={label}
-      {...props}
+      {...safeProps(props)}
       {...(busy ? BUSY : {})}
       {...lookOf(cx(s['icon-btn'], busy && s['is-busy']), { size, accent, className, style })}
     >

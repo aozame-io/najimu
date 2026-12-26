@@ -1,13 +1,13 @@
 /** @jsxRuntime automatic */
 /** @jsxImportSource #jsx */
-import { wordsOf } from '#core/internal';
-import type { ComponentProps } from '#jsx';
+import { wordsOf, safeProps, type SafeProps } from '#core/internal';
 
 import { cx } from '../../src/dom';
 import { lookOf, type LookProps } from '../look';
 import { useLocale } from './context';
 import { inputOf, type FieldEvent } from './input';
 import { percent } from './percent';
+import { useOwn } from './useOwn';
 import { enCommon } from './wordsCommon';
 
 import s from './slider.module.css';
@@ -15,7 +15,7 @@ import s from './slider.module.css';
 const useWords = /* @__PURE__ */ wordsOf(enCommon);
 
 type RangeProps = Omit<
-  ComponentProps<'input'>,
+  SafeProps<'input'>,
   | 'type'
   | 'role'
   | 'list'
@@ -56,8 +56,11 @@ function useFormat(own: RangeProps['format']): (value: number) => string {
 }
 
 export type SliderProps = RangeProps & {
-  value: number;
-  onChange: (value: number) => void;
+  /** Left out, the control keeps it itself. */
+  value?: number;
+  /** The value at first, where the app does not keep it. Left out, the middle, as in HTML. */
+  defaultValue?: number;
+  onChange?: ((value: number) => void) | undefined;
   /** Given by a `FormField`. */
   invalid?: boolean;
 };
@@ -66,27 +69,18 @@ export type SliderProps = RangeProps & {
  * A value where about right is enough. Give it an `id` with a `<label>`, or an `aria-label`. For an
  * exact one use `NumberField`.
  */
-export function Slider({
-  value,
-  onChange,
-  min = 0,
-  max = 100,
-  step = 1,
-  format: own,
-  invalid = false,
-  size,
-  accent,
-  className,
-  style,
-  ...props
-}: SliderProps) {
+export function Slider(all: SliderProps) {
+  const { min = 0, max = 100, step = 1, format: own, invalid = false, ...given } = all;
+  const { size, accent, className, style, ...rest } = given;
+  const { value: _value, defaultValue: _default, onChange: _onChange, ...props } = rest;
+  const { value, change, ref } = useOwn(all, (min + max) / 2);
   const format = useFormat(own);
   return (
-    <span {...lookOf(s['slider'], { size, accent, className, style })}>
+    <span ref={ref} {...lookOf(s['slider'], { size, accent, className, style })}>
       <span className={s['rail']}>
         <Track from={0} to={percent(value, min, max)} />
         <input
-          {...props}
+          {...safeProps(props)}
           className={s['input']}
           type="range"
           min={min}
@@ -95,7 +89,7 @@ export function Slider({
           value={value}
           aria-valuetext={format(value)}
           aria-invalid={invalid ? 'true' : undefined}
-          onInput={(e: FieldEvent) => onChange(Number(inputOf(e)?.value))}
+          onInput={(e: FieldEvent) => change(Number(inputOf(e)?.value))}
         />
       </span>
       <span className={s['value']} aria-hidden="true">
@@ -110,26 +104,22 @@ export type RangeSliderProps = Omit<RangeProps, 'id' | 'aria-label'> & {
   label: string;
   /** The names of its two ends: `['From', 'To']`. */
   endLabels?: readonly [string, string];
-  value: readonly [number, number];
-  onChange: (value: [number, number]) => void;
+  /** Its two ends. Left out, the control keeps them itself. */
+  value?: readonly [number, number];
+  /** The two ends at first, where the app does not keep them. Left out, all of it. */
+  defaultValue?: readonly [number, number];
+  onChange?: ((value: [number, number]) => void) | undefined;
 };
 
 /** A range between two values. One end does not go past the other. */
-export function RangeSlider({
-  label,
-  endLabels,
-  value,
-  onChange,
-  min = 0,
-  max = 100,
-  step = 1,
-  format: own,
-  size,
-  accent,
-  className,
-  style,
-  ...props
-}: RangeSliderProps) {
+export function RangeSlider(all: RangeSliderProps) {
+  const { label, endLabels, min = 0, max = 100, step = 1, format: own, ...given } = all;
+  const { size, accent, className, style, ...rest } = given;
+  const { value: _value, defaultValue: _default, onChange: _onChange, ...props } = rest;
+  const { value, change, ref } = useOwn<readonly [number, number], [number, number]>(all, [
+    min,
+    max,
+  ]);
   const format = useFormat(own);
   const words = useWords();
   const [low, high] = value;
@@ -140,11 +130,12 @@ export function RangeSlider({
     const next = end === 0 ? Math.min(to, high) : Math.max(to, low);
     // Also when the value stays the same, and nothing is drawn again
     input.value = String(next);
-    onChange(end === 0 ? [next, high] : [low, next]);
+    change(end === 0 ? [next, high] : [low, next]);
   };
   const ends = [0, 1] as const;
   return (
     <span
+      ref={ref}
       {...lookOf(s['slider'], { size, accent, className, style })}
       role="group"
       aria-label={label}
@@ -154,7 +145,7 @@ export function RangeSlider({
         {ends.map((end) => (
           <input
             key={end}
-            {...props}
+            {...safeProps(props)}
             className={cx(
               s['input'],
               s['is-end'],

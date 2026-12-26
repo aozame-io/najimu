@@ -41,8 +41,8 @@ export function Appearance() {
               { id: 'light', title: 'Light' },
               { id: 'dark', title: 'Dark' },
             ]}
-            selected={theme}
-            onSelect={setTheme}
+            value={theme}
+            onChange={setTheme}
           />
         </SettingRow>
         <SettingRow title="Language" description="Also decides how dates and numbers are written.">
@@ -69,8 +69,8 @@ export function Appearance() {
           <SegmentedControl
             label="Text size"
             items={SIZES}
-            selected={SIZES.find(({ id }) => Number(id) === textSize)?.id}
-            onSelect={(id) => setTextSize(Number(id))}
+            value={SIZES.find(({ id }) => Number(id) === textSize)?.id}
+            onChange={(id) => setTextSize(Number(id))}
           />
         </SettingRow>
       </Card>

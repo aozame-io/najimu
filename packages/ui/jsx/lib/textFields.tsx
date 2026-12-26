@@ -30,6 +30,9 @@ export type SearchFieldProps = FieldProps & {
   clearLabel?: string;
 };
 
+type SearchKeyEvent = Parameters<NonNullable<SearchFieldProps['onKeyDown']>>[0] &
+  FieldKeyEvent & { defaultPrevented: boolean };
+
 function clear(e: FieldEvent): void {
   const input = inputOf(e);
   if (input === null) return;
@@ -44,6 +47,7 @@ export function SearchField({
   accent,
   className,
   style,
+  onKeyDown,
   ...props
 }: SearchFieldProps) {
   const words = useWords();
@@ -57,8 +61,10 @@ export function SearchField({
         {...props}
         type="search"
         className={s['search']}
-        onKeyDown={(e: FieldKeyEvent) => {
-          if (e.key !== 'Escape' || (inputOf(e)?.value ?? '') === '') return;
+        onKeyDown={(e: SearchKeyEvent) => {
+          onKeyDown?.(e);
+          // The app may keep a key for itself
+          if (e.defaultPrevented || e.key !== 'Escape' || (inputOf(e)?.value ?? '') === '') return;
           // Not also the dialog around it
           e.preventDefault();
           e.stopPropagation();

@@ -27,7 +27,7 @@ export function ChatText({ children, mentions = NONE, me = NONE }: ChatTextProps
         if (part.kind === 'text') return part.text;
         if (part.kind === 'link') {
           return (
-            // oxlint-disable-next-line react/no-array-index-key -- the parts have no other name
+            // oxlint-disable-next-line react/no-array-index-key, no-restricted-syntax -- the parts have no other name; a link begins with http
             <a key={i} className={s['link']} href={part.text} target="_blank" rel="noreferrer">
               {part.text}
             </a>

@@ -254,8 +254,8 @@ have them since:
 - Firefox 144 (October 2025)
 - Safari 26.2 (December 2025)
 
-For older ones, load a polyfill of invoker commands before your app, or open the dialog yourself with
-`showModal()`.
+Najimu is made for the latest Chrome, Edge, Firefox and Safari. For older ones, load a polyfill of invoker commands before your app, or
+keep `open` of the `Dialog` in your own state.
 
 The automatic tests run in Chrome only.
 

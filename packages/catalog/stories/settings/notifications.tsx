@@ -37,10 +37,10 @@ function TopicRow({ topic, paused }: { topic: Topic; paused: boolean }) {
     <SettingRow title={topic.title} description={topic.description}>
       {/* The group names what the two switches are about: each one alone only says `Email` */}
       <Stack row role="group" aria-label={topic.title}>
-        <Switch checked={email} disabled={paused} onChange={() => setEmail(!email)}>
+        <Switch checked={email} disabled={paused} onChange={setEmail}>
           By email
         </Switch>
-        <Switch checked={push} disabled={paused} onChange={() => setPush(!push)}>
+        <Switch checked={push} disabled={paused} onChange={setPush}>
           On your devices
         </Switch>
       </Stack>
@@ -61,9 +61,7 @@ export function Notifications() {
           title="Pause all notifications"
           description="Nothing is sent until you turn this off. Messages about the safety of your account still come."
         >
-          {(control) => (
-            <Switch {...control} checked={paused} onChange={() => setPaused(!paused)} />
-          )}
+          {(control) => <Switch {...control} checked={paused} onChange={setPaused} />}
         </SettingRow>
       </Card>
       <Card title="What to tell you about" level={2}>

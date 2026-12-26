@@ -1,0 +1,62 @@
+# 升级
+
+使用新版本时，应用需要修改什么，以及新增了什么。没有列出的版本不需要修改。
+
+## 0.1.4 之后 {#after-014}
+
+这个版本让 props 更安全，并让表单的每个控件都使用与 HTML 相同的名称。需要修改的地方大多会由 TypeScript 指出。它指不出的，标有**不报错**。
+
+### 需要改写的 props {#props-to-rewrite}
+
+| 之前                                                                                                     | 之后                                                                 | 原因                                         |
+| -------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------- | -------------------------------------------- |
+| `<SegmentedControl selected={x} onSelect={f}>`                                                           | `<SegmentedControl value={x} onChange={f}>`                          | 表单发送的内容使用 HTML 的名称               |
+| `<ListBox selected={x} onSelect={f}>`                                                                    | `<ListBox value={x} onChange={f}>`                                   | 同上                                         |
+| `<Switch onChange={(e) => f(e.currentTarget.checked)}>`                                                  | `<Switch onChange={f}>`                                              | 与 `Choice` 一样得到 `true` 或 `false`       |
+| `<TimeSelect onChange={(e) => f(e.currentTarget.value)}>`                                                | `<TimeSelect onChange={f}>`                                          | 与 `TimeField` 一样得到时间或 `undefined`    |
+| `<TimeSelect ref={r}>`                                                                                   | 传入 `id`                                                            | 它自己保存值并响应重置，不再只是浏览器的列表 |
+| `<TextField type="checkbox">`、`radio`、`range`、`color`、`submit`、`button`、`reset`、`image`、`hidden` | `Choice`、`Slider`、`ColorPicker`、`Button`；`hidden` 请用 `<input>` | 它们只有文本框的外观，没有用处               |
+
+### 不能再写的 props {#props-that-can-no-longer-be-written}
+
+即使绕过类型传入，例如把数据用 `{...settings}` 展开，也不起作用。
+
+| 之前                                                                                              | 之后                                                                   | 原因                                                             |
+| ------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------- | ---------------------------------------------------------------- |
+| `dangerouslySetInnerHTML`、`innerHTML`、`outerHTML`、`srcDoc`                                     | 写 `children`。用户的文字用 `Markdown`，HTML 页面用 `<Frame html={…}>` | 文字里的脚本会以你的应用的身份运行                               |
+| `href="javascript:…"`，`action` 和 `formAction` 也一样                                            | `Button` 的 `onClick`                                                  | 同上。这样的链接现在没有地址                                     |
+| `onclick="…"`，写成字符串的处理函数                                                               | `onClick={f}`                                                          | 同上                                                             |
+| 对 `html` 或自己的页面写 `<Frame sandbox={['allow-scripts', 'allow-same-origin']}>`（**不报错**） | 信任的页面用 `sandbox={false}`，否则不写 `allow-same-origin`           | 两项都有时，页面可以去掉 sandbox。现在会去掉 `allow-same-origin` |
+
+### 行为有变化的 {#what-behaves-in-another-way}
+
+这些都**不报错**。
+
+- 没有正在进行的事时，即使写了 `busy={false}`，`ConfirmDialog` 也会在按下按钮时关闭。请在 `onConfirm` 中、开始等待之前把 `busy` 设为 `true`。以前只要写了 `busy` 就会保持打开
+- 带有 `required` 的 `RichSelect` 和 `TreeSelect` 在没有选择时会阻止表单发送，与其他控件相同
+- 没有 `name` 的 `SegmentedControl` 不会被发送。以前会用一个没人起过的名称发送
+- 应用不保存值的控件，在重置表单时会恢复初始值
+- `MiniWindow` 只用浏览器的 CSS 跟随它的位置，Chrome 125、Firefox 147 和 Safari 26 起支持
+
+### 新增的 {#what-is-new}
+
+- `RichSelect`、`TreeSelect`、`ComboBox`、`MultiSelect`、`ListBox`、`Slider`、`RangeSlider`、`DateField`、`TimeField`、`DatePicker`、`DateRangePicker`、`MonthSelect`、`TimeSelect`、
+  `SegmentedControl`、`ColorPicker`、`ColorGroup` 和 `ColorPopover` 都可以省略 `value`、`defaultValue` 和 `onChange`。加上 `name`，不保存任何状态就能在表单中使用。请看[表单](./forms.md#values)
+- `Dialog`、`ConfirmDialog`、`Drawer` 和 `CommandPalette` 接受 `open` 和 `onClose`，这时不需要 `id`。`ConfirmDialog` 还有 `onCancel`
+- `ToolButton` 与 `Button` 一样有 `opens` 和 `closes`
+- `FormField` 的 `required` 不写文字时，会用页面的语言显示“必填”
+- 没有 `value` 的 `Progress` 只表明正在进行。省略 `max` 时为 1，`ProgressCircle` 和 `Meter` 也一样
+- `SegmentedControl` 有了 `disabled`
+- `SearchField` 也会调用应用的 `onKeyDown`，以前不会
+
+## 0.1.4 {#new-in-014}
+
+不需要改写。只有一处外观不同：只有一种颜色的图表和地图会使用主题的 `accent`。在系列上写 `color: 1` 就会恢复原来的颜色。
+
+新增内容：
+
+- `UiProvider` 的 `tokens` 增加了 `headingSize`、`fontWeight`、`fontWeightBold`、`space`、`shadow`、`shadowSmall` 和 `chartColors`。请看[主题](./theming.md)
+- `BarChart` 可以用 `rowColor` 为单根柱子指定颜色，`BarList` 接受 `null` 和 `note`，`ScatterChart` 有了按下时调用的 `onOpen`。请看[图表](./charts.md)
+- `EventTimeline` 把不重叠的 `periods` 放在同一列
+
+<!-- translated from: 54c77153c340 -->

@@ -7,6 +7,9 @@ import { useState } from '#jsx';
 
 import { inEnglish } from './language';
 
+/** Opened by a button, which names it. */
+type Args = ConfirmDialogProps & { id: string };
+
 /**
  * Relatives of `Dialog`. `<Button opens={id}>` opens them.
  *
@@ -16,7 +19,7 @@ import { inEnglish } from './language';
  *   about, and on the button what it does, not "OK". If it can be undone, do not ask: a `Toast`
  *   with "Undo" is better
  */
-const meta: Meta<ConfirmDialogProps> = {
+const meta: Meta<Args> = {
   title: 'Components/Drawer',
   component: ConfirmDialog,
   subcomponents: { Drawer },
@@ -31,7 +34,7 @@ const meta: Meta<ConfirmDialogProps> = {
 export default meta;
 
 /** Shown open. */
-export const ConfirmOpen: StoryObj<ConfirmDialogProps> = {
+export const ConfirmOpen: StoryObj<Args> = {
   render: (args) => (
     <>
       <Button opens={args.id}>Delete…</Button>
@@ -43,7 +46,7 @@ export const ConfirmOpen: StoryObj<ConfirmDialogProps> = {
     await expect(await canvas.findByRole('alertdialog')).toBeVisible();
   }),
 };
-export const Side: StoryObj<ConfirmDialogProps> = {
+export const Side: StoryObj<Args> = {
   render: () => (
     <>
       <Button opens="pages">Pages</Button>
@@ -72,7 +75,7 @@ export const Side: StoryObj<ConfirmDialogProps> = {
  * A sheet from the bottom, as phone apps have them. It is as high as what is in it. Pulling the
  * handle down closes it; so do the close button and Escape.
  */
-export const Bottom: StoryObj<ConfirmDialogProps> = {
+export const Bottom: StoryObj<Args> = {
   render: () => (
     <>
       <Button opens="sort">Sort…</Button>
@@ -101,7 +104,7 @@ export const Bottom: StoryObj<ConfirmDialogProps> = {
   }),
 };
 /** Shown open. The automatic checks look at its colors and its edges too. */
-export const Open: StoryObj<ConfirmDialogProps> = {
+export const Open: StoryObj<Args> = {
   render: () => (
     <>
       <Button opens="details">Details</Button>
@@ -115,7 +118,7 @@ export const Open: StoryObj<ConfirmDialogProps> = {
     await expect(await canvas.findByText('It was made yesterday.')).toBeVisible();
   }),
 };
-export const Confirm: StoryObj<ConfirmDialogProps> = {
+export const Confirm: StoryObj<Args> = {
   render: (args) => (
     <>
       <Button opens={args.id}>Delete…</Button>
@@ -133,7 +136,7 @@ export const Confirm: StoryObj<ConfirmDialogProps> = {
   }),
 };
 
-function Deleting({ fails, ...props }: ConfirmDialogProps & { fails: boolean }) {
+function Deleting({ fails, ...props }: Args & { fails: boolean }) {
   const [state, setState] = useState<'ready' | 'busy' | 'failed'>('ready');
   return (
     <>
@@ -155,7 +158,7 @@ function Deleting({ fails, ...props }: ConfirmDialogProps & { fails: boolean }) 
  * With `busy` the dialog stays until the answer is there. Nothing in it can be pressed, and it
  * closes by itself when that went well.
  */
-export const Busy: StoryObj<ConfirmDialogProps> = {
+export const Busy: StoryObj<Args> = {
   render: (args) => <Deleting {...args} fails={false} />,
   play: inEnglish(async ({ canvas, userEvent }) => {
     await userEvent.click(canvas.getByRole('button', { name: 'Delete…' }));
@@ -171,7 +174,7 @@ export const Busy: StoryObj<ConfirmDialogProps> = {
 };
 
 /** When it did not work, the dialog stays open with the `error`, and the same button tries again. */
-export const Failure: StoryObj<ConfirmDialogProps> = {
+export const Failure: StoryObj<Args> = {
   render: (args) => <Deleting {...args} fails />,
   play: inEnglish(async ({ canvas, userEvent }) => {
     await userEvent.click(canvas.getByRole('button', { name: 'Delete…' }));

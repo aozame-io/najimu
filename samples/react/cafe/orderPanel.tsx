@@ -66,8 +66,8 @@ function OrderForm({ onSend }: { onSend: (sent: Sent) => void }) {
         <SegmentedControl
           label={t.pickup}
           items={WAITS.map((id) => ({ id, title: t.minutes(Number(id)) }))}
-          selected={wait}
-          onSelect={setWait}
+          value={wait}
+          onChange={setWait}
         />
         <FormField label={t.name} required={t.required} error={error}>
           {(control) => <TextField {...control} name="name" autoComplete="nickname" />}

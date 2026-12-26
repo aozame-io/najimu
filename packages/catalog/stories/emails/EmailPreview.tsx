@@ -70,8 +70,8 @@ export function EmailPreview({ mail, language = 'en', dark = false }: EmailPrevi
             { id: 'html', title: 'HTML' },
             { id: 'text', title: 'Text only' },
           ]}
-          selected={version}
-          onSelect={setVersion}
+          value={version}
+          onChange={setVersion}
         />
         <SegmentedControl
           label="Colors"
@@ -79,8 +79,8 @@ export function EmailPreview({ mail, language = 'en', dark = false }: EmailPrevi
             { id: 'light', title: 'Light' },
             { id: 'dark', title: 'Dark' },
           ]}
-          selected={colors}
-          onSelect={setColors}
+          value={colors}
+          onChange={setColors}
         />
         <SegmentedControl
           label="Width"
@@ -88,8 +88,8 @@ export function EmailPreview({ mail, language = 'en', dark = false }: EmailPrevi
             { id: 'wide', title: 'Wide' },
             { id: 'narrow', title: 'Narrow' },
           ]}
-          selected={width}
-          onSelect={setWidth}
+          value={width}
+          onChange={setWidth}
         />
       </Stack>
       {version === 'html' ? (

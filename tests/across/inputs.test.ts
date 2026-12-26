@@ -164,7 +164,7 @@ describe('the fields with buttons', () => {
   });
   test('the parts of a choice are one group with a name', () => {
     const items = ['a', 'b'].map((id) => ({ id, title: id }));
-    draw(ui.SegmentedControl, { label: 'View', items, selected: 'a', onSelect: mock() });
+    draw(ui.SegmentedControl, { label: 'View', items, value: 'a', onChange: mock() });
     expect(one('[role="radiogroup"]').getAttribute('aria-label')).toBe('View');
     const names = all('input').map((el) => el.getAttribute('name'));
     expect(names[0]).not.toBe('');

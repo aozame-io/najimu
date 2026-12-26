@@ -61,7 +61,7 @@ function Controls({ size, accent }: Look) {
           Save
         </Button>
         <Button {...look}>Cancel</Button>
-        <SegmentedControl {...look} label="View" items={VIEWS} selected="day" onSelect={nothing} />
+        <SegmentedControl {...look} label="View" items={VIEWS} value="day" onChange={nothing} />
         <Switch {...look} checked onChange={nothing}>
           Notify me
         </Switch>

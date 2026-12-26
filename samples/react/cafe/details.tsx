@@ -38,8 +38,8 @@ export function Details({ item, onAdd }: DetailsProps) {
             <SegmentedControl
               label={t.size}
               items={(['s', 'm', 'l'] as const).map((id) => ({ id, title: t.sizes[id] }))}
-              selected={size}
-              onSelect={setSize}
+              value={size}
+              onChange={setSize}
             />
             <Choice type="checkbox" checked={oat} onChange={setOat}>
               {t.oat}

@@ -271,6 +271,7 @@ export function ChatSources({ items, label, open = false, newTab = false }: Chat
           // oxlint-disable-next-line react/no-array-index-key -- a model may name the same page twice
           <li key={at}>
             {isSafe(href) ? (
+              // oxlint-disable-next-line no-restricted-syntax -- isSafe, which is stricter
               <a href={href} {...to}>
                 {title}
               </a>

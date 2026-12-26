@@ -1,10 +1,14 @@
 /** @jsxRuntime automatic */
 /** @jsxImportSource #jsx */
+import { wordsOf } from '#core/internal';
 import { useId, type ReactNode } from '#jsx';
 
 import { cx } from '../../src/dom';
+import { enCommon } from './wordsCommon';
 
 import s from './formField.module.css';
+
+const useWords = /* @__PURE__ */ wordsOf(enCommon);
 
 /** What ties the control to its label and its messages. Spread it on the control. */
 export type FormControl = {
@@ -18,8 +22,8 @@ export type FormFieldProps = {
   /** The id of the control. Left out, it gets one of its own. */
   id?: string;
   label: ReactNode;
-  /** The word that says it has to be filled in, after the label: `Required`. Not only a `*`. */
-  required?: string;
+  /** Has to be filled in: `Required` stands after the label. A text says it in other words. */
+  required?: boolean | string;
   /** What to write, before the user gets it wrong. */
   hint?: ReactNode;
   /** Why the value cannot be used, and what to do. It marks the control as invalid. */
@@ -33,6 +37,8 @@ const isShown = (text: ReactNode): boolean =>
 
 /** A control of a form with its label, and below it a hint and what is wrong. */
 export function FormField({ id: given, label, required, hint, error, children }: FormFieldProps) {
+  const words = useWords();
+  const isRequired = required !== undefined && required !== false && required !== '';
   const ownId = useId();
   const id = given ?? ownId;
   const hasHint = isShown(hint);
@@ -42,13 +48,15 @@ export function FormField({ id: given, label, required, hint, error, children }:
       {/* Named, for a control of several parts, such as a date */}
       <label className={s['label']} id={`${id}-label`} htmlFor={id}>
         {label}
-        {required === undefined ? null : <span className={s['required']}>{required}</span>}
+        {isRequired ? (
+          <span className={s['required']}>{required === true ? words.required : required}</span>
+        ) : null}
       </label>
       {children({
         id,
         'aria-describedby': cx(hasHint && `${id}-hint`, invalid && `${id}-error`),
         invalid,
-        required: required !== undefined,
+        required: isRequired,
       })}
       {hasHint ? (
         <p className={s['hint']} id={`${id}-hint`}>

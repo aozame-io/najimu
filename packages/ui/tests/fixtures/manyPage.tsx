@@ -130,7 +130,7 @@ const PARTS = {
     </List>
   ),
   listBox: (times: number) => (
-    <ListBox label="x" items={changed(MANY, times)} selected={[]} onSelect={noop} />
+    <ListBox label="x" items={changed(MANY, times)} value={[]} onChange={noop} />
   ),
   tree: (times: number) => (
     <Tree

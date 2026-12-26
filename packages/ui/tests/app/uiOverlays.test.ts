@@ -172,7 +172,7 @@ test('a drawer and a question are dialogs, and each button says what it does', (
     }),
   ]);
   const buttons = [...document.querySelectorAll('button')];
-  expect(buttons.map((el) => el.getAttribute('commandfor'))).toEqual(['d', 'c', 'c']);
+  expect(buttons.map((el) => el.getAttribute('commandfor'))).toEqual(['d', 'c', null]);
   expect(document.querySelector('#c')?.getAttribute('role')).toBe('alertdialog');
   buttons.at(-1)?.click();
   expect(done).toBe(1);

@@ -380,9 +380,8 @@ export default function App() {
 - It sits after the pages in the document. The slot holds a button, seen only with the keyboard focus, that moves the focus to the
   content
 
-Where the browser can keep one box over another by itself (CSS anchor positioning: Chrome 125, Firefox 147, Safari 26), the content
-follows its slot without a script, also inside a part of the page that scrolls. In older browsers a script moves it, which can lag
-a little behind fast scrolling.
+The browser keeps the content over its slot by itself (CSS anchor positioning: Chrome 125, Firefox 147, Safari 26), also inside a part
+of the page that scrolls.
 
 <!-- props: MiniWindowHost -->
 

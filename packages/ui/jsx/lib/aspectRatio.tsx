@@ -8,7 +8,7 @@ import s from './aspectRatio.module.css';
 
 export type AspectRatioProps = {
   /** Width by height: `16 / 9`, `1`. */
-  ratio?: number;
+  ratio?: number | string;
   /** One picture, video, map or frame. It fills the box, and is cut where it does not fit. */
   children: ReactNode;
   /** For its place on the page, such as the width. */

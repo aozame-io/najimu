@@ -18,7 +18,7 @@ const LANGUAGES = [
 function LanguageSwitch() {
   const { locale = 'en-GB', setLocale } = useUi();
   return (
-    <SegmentedControl label="Language" items={LANGUAGES} selected={locale} onSelect={setLocale} />
+    <SegmentedControl label="Language" items={LANGUAGES} value={locale} onChange={setLocale} />
   );
 }
 
@@ -138,4 +138,4 @@ export default function RightToLeft() {
 
 在自己的 CSS 中，请写 `margin-inline-start` 而不是 `margin-left`，这样你的部分也会一起反转。
 
-<!-- translated from: 72619b680309 -->
+<!-- translated from: 596ea6c90249 -->

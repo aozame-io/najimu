@@ -14,6 +14,7 @@ import type { MonthProps } from './month';
 import type { PartLabels } from './partsField';
 import { AUTO } from './popup';
 import { RangePresets, type RangePreset } from './rangePresets';
+import { useOwn } from './useOwn';
 import { usePopover } from './usePopover';
 import { enCommon } from './wordsCommon';
 
@@ -23,6 +24,7 @@ import s from './datePicker.module.css';
 const useWords = /* @__PURE__ */ wordsOf(enCommon);
 
 const NONE: PartLabels = {};
+const NO_DATES: DateRange = { start: undefined, end: undefined };
 const NO_PRESETS: readonly RangePreset[] = [];
 
 type OwnProps = LookProps & {
@@ -42,8 +44,10 @@ function WithCalendar({
   children,
   renderCalendar,
   look,
+  outer,
 }: {
   look: LookProps;
+  outer: { current: HTMLSpanElement | null };
   openLabel: string | undefined;
   disabled: boolean;
   children: ReactNode;
@@ -66,7 +70,7 @@ function WithCalendar({
   };
   const opener: Record<string, string> = { command: 'toggle-popover', commandfor: id };
   return (
-    <span {...lookOf(s['picker'], look)}>
+    <span ref={outer} {...lookOf(s['picker'], look)}>
       <span className={s['fields']}>
         {children}
         <IconButton {...opener} icon={<CalendarIcon />} label={openLabel} disabled={disabled} />
@@ -91,9 +95,11 @@ export type DatePickerProps = MonthProps &
     id?: string;
     'aria-label'?: string;
     'aria-describedby'?: string | undefined;
-    /** As `2026-12-22`. `undefined` while there is no whole date. */
-    value: string | undefined;
-    onChange: (value: string | undefined) => void;
+    /** As `2026-12-22`. `undefined` while there is no whole date. Left out, the control keeps it itself. */
+    value?: string | undefined;
+    /** The date at first, where the app does not keep it. */
+    defaultValue?: string | undefined;
+    onChange?: ((value: string | undefined) => void) | undefined;
     /** Its name in a form that is sent. */
     name?: string;
   };
@@ -114,9 +120,11 @@ export function DatePicker(props: DatePickerProps) {
     style,
     ...rest
   } = props;
+  const { value, change, ref, resets } = useOwn<string | undefined>(props, undefined);
   const {
-    value,
-    onChange,
+    value: _value,
+    defaultValue: _default,
+    onChange: _onChange,
     'aria-label': label,
     'aria-describedby': hint,
     partLabels = NONE,
@@ -124,6 +132,7 @@ export function DatePicker(props: DatePickerProps) {
   } = rest;
   return (
     <WithCalendar
+      outer={ref}
       look={{ size, accent, className, style }}
       openLabel={openLabel}
       disabled={disabled}
@@ -132,16 +141,18 @@ export function DatePicker(props: DatePickerProps) {
           {...month}
           value={value}
           onChange={(day) => {
-            onChange(day);
+            change(day);
             close();
           }}
         />
       )}
     >
       <DateField
+        // An unfinished date goes too when the form is set back
+        key={String(resets)}
         {...(id === undefined ? {} : { id })}
         {...(name === undefined ? {} : { name })}
-        {...{ value, onChange, invalid, required, disabled }}
+        {...{ value, onChange: change, invalid, required, disabled }}
         {...{ partLabels, locale }}
         min={month.min}
         max={month.max}
@@ -159,8 +170,11 @@ export type DateRangePickerProps = MonthProps &
     hints?: readonly [string, string];
     /** The names of the two fields in a form that is sent: `['from', 'to']`. */
     names?: readonly [string, string];
-    value: DateRange;
-    onChange: (value: DateRange) => void;
+    /** Left out, the control keeps it itself. */
+    value?: DateRange;
+    /** The dates at first, where the app does not keep them. */
+    defaultValue?: DateRange;
+    onChange?: ((value: DateRange) => void) | undefined;
     /** Periods to choose with one press, beside the calendar: `Last 7 days`, `This month`. */
     presets?: readonly RangePreset[];
     'aria-describedby'?: string | undefined;
@@ -172,9 +186,11 @@ export function DateRangePicker(props: DateRangePickerProps) {
   const words = useWords();
   const { openLabel, invalid = false, required = false, disabled = false, ...own } = props;
   const { size, accent, className, style, ...rest } = own;
+  const { value, change, ref, resets } = useOwn<DateRange>(props, NO_DATES);
   const {
-    value,
-    onChange,
+    value: _value,
+    defaultValue: _default,
+    onChange: _onChange,
     endLabels = [words.from, words.to],
     hints,
     names,
@@ -187,6 +203,7 @@ export function DateRangePicker(props: DateRangePickerProps) {
   const isTurned = start !== undefined && end !== undefined && start > end;
   const field = (key: 'start' | 'end', label: string, name?: string): ReactNode => (
     <DateField
+      key={`${key} ${String(resets)}`}
       {...(name === undefined ? {} : { name })}
       {...{ required, disabled, partLabels, locale }}
       invalid={invalid || isTurned}
@@ -195,11 +212,12 @@ export function DateRangePicker(props: DateRangePickerProps) {
       aria-label={label}
       aria-describedby={hint}
       value={value[key]}
-      onChange={(day) => onChange({ start, end, [key]: day })}
+      onChange={(day) => change({ start, end, [key]: day })}
     />
   );
   return (
     <WithCalendar
+      outer={ref}
       look={{ size, accent, className, style }}
       openLabel={openLabel}
       disabled={disabled}
@@ -208,7 +226,7 @@ export function DateRangePicker(props: DateRangePickerProps) {
           presets={presets}
           value={value}
           onChoose={(range) => {
-            onChange(range);
+            change(range);
             close();
           }}
         >
@@ -217,7 +235,7 @@ export function DateRangePicker(props: DateRangePickerProps) {
             value={value}
             {...(hints === undefined ? {} : { hints })}
             onChange={(range) => {
-              onChange(range);
+              change(range);
               close();
             }}
           />

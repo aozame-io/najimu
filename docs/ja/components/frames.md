@@ -85,8 +85,8 @@ export default function Video() {
 sandbox がしないことが 2 つあります。
 
 - **アプリと同じオリジン**のページが、そのページ自身としてスクリプトを動かせる（`allow-scripts` と `allow-same-origin` の両方が
-  ある）と、アプリのページに手が届き、sandbox を外せる。そのため `Frame` は、並べて書かない限り、
-  自分のページに `allow-same-origin` を付けない。自分で書いていない HTML を、この 2 つを両方許したフレームに入れてはいけない。
+  ある）と、アプリのページに手が届き、sandbox を外せる。これでは何も守れない。そのため `Frame` は、スクリプトを許した自分のページと
+  `html` には、両方を並べて書いても `allow-same-origin` を付けない。信頼できる自分のページには `sandbox={false}` と書く。
   サーバーはアプリのアドレスを知らないので、サーバーではホストのあるアドレス（`https://…`）を、自分のものでも別のオリジンと
   して扱う。自分のページのアドレスはホストを付けずに書く（`/help`）
 - `allow-same-origin` の無い `allow-scripts` では、ページのオリジンに名前が無くなる。多くのページはこれでは動かない。ブラウザーが
@@ -285,4 +285,4 @@ connectParent({ origin: 'https://app.example', takes: ['css', 'theme'] });
 - 文字列の TypeScript を、ブラウザーで JavaScript に変えることはしない。関数はアプリの中に書く
 - 部品を中のページに描くことはできない
 
-<!-- translated from: 504dbe01a1a4 -->
+<!-- translated from: b0777ba59cfc -->

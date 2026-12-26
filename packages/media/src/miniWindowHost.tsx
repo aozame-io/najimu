@@ -15,7 +15,7 @@ import {
   type MiniWindowCorner,
   type MiniWindowStore,
 } from './miniWindow';
-import { anchors, dragBox, useOnScreen, useOver } from './miniWindowPlace';
+import { dragBox, useOnScreen } from './miniWindowPlace';
 import { enMedia } from './wordsMedia';
 
 import s from './miniWindow.module.css';
@@ -47,7 +47,6 @@ function Window({ store, first }: { store: MiniWindowStore; first: MiniWindowCor
   const slot = shown !== undefined && placed?.name === shown.name ? placed.slot : undefined;
   const over = useOnScreen(slot);
   const docked = shown !== undefined && !over;
-  useOver(box, slot, over);
   useEffect(() => store.setDocked(docked), [store, docked]);
 
   if (shown === undefined) return null;
@@ -66,7 +65,6 @@ function Window({ store, first }: { store: MiniWindowStore; first: MiniWindowCor
         docked ? s['is-docked'] : s['is-over'],
         docked && s[`is-${corner}`],
         docked && large && s['is-large'],
-        !docked && anchors() && s['is-anchored'],
       )}
     >
       <div

@@ -15,8 +15,8 @@ export function LanguageChoice() {
     <SegmentedControl
       label={t.language}
       items={LANGUAGES}
-      selected={settings.lang}
-      onSelect={(lang) => changeSettings({ lang })}
+      value={settings.lang}
+      onChange={(lang) => changeSettings({ lang })}
     />
   );
 }
@@ -28,8 +28,8 @@ export function ThemeChoice() {
     <SegmentedControl
       label={t.theme}
       items={THEMES.map((id) => ({ id, title: t.themes[id] }))}
-      selected={theme}
-      onSelect={(next) => changeSettings({ theme: next })}
+      value={theme}
+      onChange={(next) => changeSettings({ theme: next })}
     />
   );
 }

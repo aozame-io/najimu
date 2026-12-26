@@ -15,7 +15,7 @@ import {
   TextField,
   UiProvider,
 } from '@najimu/ui/react';
-import { StrictMode, useRef, useState, type ChangeEvent } from 'react';
+import { StrictMode, useRef, useState } from 'react';
 import { createRoot } from 'react-dom/client';
 
 function App() {
@@ -36,9 +36,9 @@ function App() {
     setMembers((all) => [...all, name.trim()]);
     setSaid(`${name.trim()} was invited.`);
   };
-  const switchTheme = (event: ChangeEvent<HTMLInputElement>): void => {
-    setDark(event.target.checked);
-    document.documentElement.dataset.najimuTheme = event.target.checked ? 'dark' : 'light';
+  const switchTheme = (isDark: boolean): void => {
+    setDark(isDark);
+    document.documentElement.dataset.najimuTheme = isDark ? 'dark' : 'light';
   };
 
   return (

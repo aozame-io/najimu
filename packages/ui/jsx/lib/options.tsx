@@ -1,7 +1,8 @@
 /** @jsxRuntime automatic */
 /** @jsxImportSource #jsx */
+import { safeProps, type SafeProps } from '#core/internal';
 import { CheckIcon } from '#icons';
-import { useEffect, useRef, type ComponentProps, type ReactNode } from '#jsx';
+import { useEffect, useRef, type ReactNode } from '#jsx';
 
 import { cx } from '../../src/dom';
 import { ariaBool } from '../aria';
@@ -11,7 +12,7 @@ import { byGroup, optionId, optionIds } from './optionId';
 
 import s from './options.module.css';
 
-export type OptionsProps<T extends ListItem> = Omit<ComponentProps<'div'>, 'role' | 'id'> & {
+export type OptionsProps<T extends ListItem> = Omit<SafeProps<'div'>, 'role' | 'id'> & {
   id: string;
   items: readonly T[];
   /** Where the keys are. */
@@ -74,7 +75,7 @@ export function Options<T extends ListItem>({
     // Chrome lets the Tab key into anything that scrolls, unless it has a `tabindex`
     <div
       tabIndex={-1}
-      {...props}
+      {...safeProps(props)}
       ref={list}
       id={id}
       className={cx(s['options'], className)}

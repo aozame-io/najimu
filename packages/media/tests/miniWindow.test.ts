@@ -31,15 +31,9 @@ class FakeIntersectionObserver {
     seen.stopped += 1;
   }
 }
-const supports = { anchors: false };
 
 beforeEach(() => {
   Object.assign(globalThis, { IntersectionObserver: FakeIntersectionObserver });
-  supports.anchors = false;
-  Object.defineProperty(globalThis, 'CSS', {
-    configurable: true,
-    value: { supports: (): boolean => supports.anchors },
-  });
   seen.stopped = 0;
 });
 afterEach(clear);
@@ -127,39 +121,11 @@ describe('a mini window', () => {
     jump.click();
     expect(document.activeElement).toBe(box());
   });
-  test('sits over its slot, and follows it where the browser does not', async () => {
-    const { start } = setup({ slot: true });
-    const slot = one('.najimu-slot');
-    let top = 40;
-    slot.getBoundingClientRect = (): DOMRect => new DOMRect(10, top, 300, 200);
-    start();
-    await flush(120);
-    const { style } = box();
-    expect([style.top, style.left, style.width, style.height]).toEqual([
-      '40px',
-      '10px',
-      '300px',
-      '200px',
-    ]);
-    top = -20;
-    document.dispatchEvent(new Event('scroll'));
-    globalThis.dispatchEvent(new Event('resize'));
-    await flush(40);
-    expect(style.top).toBe('-20px');
-    tell(0.1);
-    await flush(120);
-    expect([style.top, style.width, box().className]).toEqual([
-      '',
-      '',
-      'najimu-window is-docked is-bottom-end',
-    ]);
-  });
-  test('with anchor positioning the browser keeps it there', async () => {
-    supports.anchors = true;
+  test('the browser keeps it over its slot, by the name of an anchor', async () => {
     const { start } = setup({ slot: true });
     start();
     await flush(120);
-    expect(box().className).toBe('najimu-window is-over is-anchored');
+    expect(box().className).toBe('najimu-window is-over');
     expect(one('.najimu-slot').className).toBe('najimu-slot is-anchor mine');
     one('.najimu-slot').getBoundingClientRect = (): DOMRect => new DOMRect(10, 40, 300, 200);
     document.dispatchEvent(new Event('scroll'));

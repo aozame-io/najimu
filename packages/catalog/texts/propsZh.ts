@@ -1,6 +1,82 @@
 // oxlint-disable max-lines -- 訳の表。分けても読みやすくならない
 /** Najimu の props の説明の簡体字中国語訳。キーは部品のソース（packages/）のコメントで、1 行に直したもの。無いものは英語のまま出る */
 export const PROPS_ZH: Readonly<Record<string, string>> = {
+  'The key of its day or time in each row of `data`: `2026-12-22`, or `2026-12-22T09:30` as a clock on the wall shows it. One with a time zone, such as a `Z` at its end, throws an error.':
+    '`data` 每一行中存放日期或时间的键：`2026-12-22`，或按墙上时钟写的 `2026-12-22T09:30`。带有时区（如末尾的 `Z`）时会抛出错误。',
+  'What it says, written at the axis: `Merged`.': '写在坐标轴处的文字，例如 `Merged`。',
+  'What is under `key` are days or times.': '表示 `key` 对应的是日期或时间。',
+  'The day or time where the axis starts. Left out, at a round one before the first.':
+    '坐标轴开始的日期或时间。省略时从第一个值之前的整数位置开始。',
+  'The day or time where the axis ends. Left out, at a round one after the last.':
+    '坐标轴结束的日期或时间。省略时在最后一个值之后的整数位置结束。',
+  'How they are written beside a point and in the table: options of `Intl.DateTimeFormat`. The axis writes its own as short as it can.':
+    '在点旁边和表格中的写法：`Intl.DateTimeFormat` 的选项。坐标轴上的文字由它自己尽量写短。',
+  'What the `opens` of a `Button` names. An app that keeps `open` needs none.':
+    '`Button` 的 `opens` 所写的名称。自己保存 `open` 的应用不需要它。',
+  'Whether it is open, where the app keeps that: for a shortcut, such as Ctrl K. As in `Dialog`.':
+    '是否打开，用于应用自己保存时：例如 Ctrl K 这样的快捷键。与 `Dialog` 相同。',
+  'It was closed: by Escape, or by running a command.': '按 Escape 或运行命令而关闭时调用。',
+  'What the `opens` and `closes` of a `Button` name. An app that keeps `open` needs none.':
+    '`Button` 的 `opens` 和 `closes` 所写的名称。自己保存 `open` 的应用不需要它。',
+  'Whether it is open, where the app keeps that: to open it from a shortcut or after an answer. The browser closes it too, on Escape: say `onClose={() => setOpen(false)}`. Left out, it is opened by the `opens` of a `Button`.':
+    '是否打开，用于应用自己保存时：用快捷键或在得到回应之后打开。按 Escape 时浏览器也会关闭它，所以请写 `onClose={() => setOpen(false)}`。省略时由 `Button` 的 `opens` 打开。',
+  'Whether it is open, where the app keeps that: before leaving a page, or from the item of a menu. As in `Dialog`, with `onClose={() => setOpen(false)}`.':
+    '是否打开，用于应用自己保存时：在离开页面之前或从菜单项打开。与 `Dialog` 相同，请同时写 `onClose={() => setOpen(false)}`。',
+  'It was closed, whatever the answer was. Not called when the app closes it with `open`.':
+    '关闭时调用，无论回答是什么。应用用 `open` 关闭时不调用。',
+  'The user said no: with the button, with Escape, or with the back of a phone.':
+    '用户放弃时调用：用按钮、Escape 或手机的返回。',
+  'What was confirmed is under way: the dialog stays, and nothing in it can be pressed. Once it is over the dialog closes by itself, or stays when there is an `error`. Say it in `onConfirm`, before anything is waited for: a dialog that is confirmed with nothing under way closes at once.':
+    '所确认的事正在进行：对话框保持打开，里面的内容都不能按。结束后自行关闭，有 `error` 时保持打开。请在 `onConfirm` 中、开始等待之前设置：没有正在进行的事时，确认后立即关闭。',
+  'As `2026-12-22`. `undefined` while there is no whole date. Left out, the control keeps it itself.':
+    '格式为 `2026-12-22`。日期不完整时为 `undefined`。省略时由组件自己保存。',
+  'The date at first, where the app does not keep it.': '最初的日期，用于应用不保存该值时。',
+  'The dates at first, where the app does not keep them.': '最初的两个日期，用于应用不保存该值时。',
+  'The item that is chosen. Left out, the control keeps it itself.':
+    '已选择的项目。省略时由组件自己保存。',
+  'The items that are chosen. Left out, the control keeps them itself.':
+    '已选择的各个项目。省略时由组件自己保存。',
+  'What is chosen at first, where the app does not keep it.':
+    '最初选中的内容，用于应用不保存该值时。',
+  'How much is done. Left out, that is not known: the bar only says that it goes on.':
+    '已完成多少。省略时表示未知：进度条只表明仍在进行。',
+  'What `value` is when all is done.': '全部完成时的 `value`。',
+  'The id of what is chosen. Left out, the control keeps it itself.':
+    '所选内容的 id。省略时由组件自己保存。',
+  'Shown while nothing is chosen, in place of `Choose`: `Choose a folder`.':
+    '尚未选择时代替“请选择”显示的文字，例如 `Choose a folder`。',
+  'Shown while nothing is chosen, in place of `Choose`.': '尚未选择时代替“请选择”显示的文字。',
+  'Left out, the control keeps it itself.': '省略时由组件自己保存。',
+  'The value at first, where the app does not keep it. Left out, the middle, as in HTML.':
+    '最初的值，用于应用不保存该值时。省略时与 HTML 一样为中间值。',
+  'Its two ends. Left out, the control keeps them itself.': '两端的值。省略时由组件自己保存。',
+  'The two ends at first, where the app does not keep them. Left out, all of it.':
+    '最初的两端，用于应用不保存该值时。省略时为整个范围。',
+  'The name in the form that is sent. Without one it is not sent.':
+    '在所提交表单中的名称。没有名称则不提交。',
+  'Has to be filled in: `Required` stands after the label. A text says it in other words.':
+    '必须填写：标签后面显示“必填”。传入文字时改用该文字。',
+  "What the page inside may do. Without it, a page of another origin runs its scripts and forms as itself, and cannot take the page around it elsewhere, open windows or start downloads; a page of the app's own origin runs them, but not as itself; `html` may do nothing. `false` takes the sandbox away: for a page of the app's own that it trusts. With `allow-scripts`, such a page and `html` do not get `allow-same-origin`, since they could take the sandbox off themselves.":
+    '里面的页面可以做什么。不写时，其他来源的页面以它自己的身份运行脚本和表单，但不能把外面的页面带到别处、打开窗口或开始下载；与应用同源的页面可以运行脚本和表单，但不是以它自己的身份；`html` 什么都不能做。`false` 去掉 sandbox，用于应用信任的自己的页面。有 `allow-scripts` 时，自己的页面和 `html` 不会得到 `allow-same-origin`，因为它们可以自己去掉 sandbox。',
+  'As `#5b5bd6`. Left out, the control keeps it itself.':
+    '格式为 `#5b5bd6`。省略时由组件自己保存。',
+  'The color at first, where the app does not keep it. Left out, black, as in HTML.':
+    '最初的颜色，用于应用不保存该值时。省略时与 HTML 一样为黑色。',
+  'As `#5b5bd6`. With `alpha` also `#5b5bd680`, where the last two digits say how much shows. Left out, the group keeps it itself.':
+    '格式为 `#5b5bd6`。有 `alpha` 时也可为 `#5b5bd680`，最后两位表示不透明程度。省略时由组件自己保存。',
+  'Gets the time as in `value`, and `undefined` for the `placeholder`.':
+    '得到与 `value` 相同格式的时间；选中 `placeholder` 时为 `undefined`。',
+  'The ids of what is chosen. Left out, the list keeps them itself.':
+    '所选内容的 id。省略时由列表自己保存。',
+  'For the keyboard of a phone, and for what the browser checks and fills in.':
+    '手机键盘、浏览器的检查和自动填写会随之变化。',
+  '`undefined` while it is not complete. Left out, the control keeps it itself.':
+    '不完整时为 `undefined`。省略时由组件自己保存。',
+  'The value at first, where the app does not keep it.': '最初的值，用于应用不保存该值时。',
+  'The month that is chosen at first, where the app does not keep it.':
+    '最初选中的月份，用于应用不保存该值时。',
+  'The chosen month, as `2026-03` in every language. Undefined while one of the two is not chosen. Left out, the control keeps it itself.':
+    '所选月份，在每种语言中都为 `2026-03`。两者之一未选时为 undefined。省略时由组件自己保存。',
   'In a bar chart, the key of a color for single bars, such as a grey for the months of last year. What it names is written as `color` is. A row without one has the color of the series. Say what the color means in words too, such as in the name of the row or in a `note`.':
     '在柱状图中，单根柱子的颜色所在的键，例如去年的月份用灰色。颜色的写法与 `color` 相同。没有颜色的行使用系列的颜色。请同时用文字说明颜色的含义，例如写在行的名称或 `note` 里。',
   '`null` where there is no number: a dash stands in its place, and there is no bar.':
@@ -21,8 +97,6 @@ export const PROPS_ZH: Readonly<Record<string, string>> = {
   'An icon of `@najimu/icons` or of any other set: `<SearchIcon />`.':
     '`@najimu/icons` 或其他图标集的图标，例如 `<SearchIcon />`。',
   'The accessible name and the tooltip.': '无障碍名称和工具提示。',
-  'What the `opens` and `closes` of a `Button` name.':
-    '`Button` 的 `opens` 和 `closes` 所写的名称。',
   'The whole message, line breaks included.': '完整的消息，包括换行。',
   'For the result of what the user did: a screen reader reads it when it appears.':
     '用于用户操作的结果：出现时屏幕阅读器会朗读。',
@@ -71,8 +145,6 @@ export const PROPS_ZH: Readonly<Record<string, string>> = {
   'Draws the control: `(control) => <TextField {...control} name="title" />`.':
     '绘制控件：`(control) => <TextField {...control} name="title" />`。',
   'The id of the control. Left out, it gets one of its own.': '控件的 id。省略时会自动生成。',
-  'The word that says it has to be filled in, after the label: `Required`. Not only a `*`.':
-    '说明必须填写的文字，显示在标签之后：`Required`。不要只写 `*`。',
   'What to write, before the user gets it wrong.': '在用户出错之前，说明该怎么填写。',
   'Why the value cannot be used, and what to do. It marks the control as invalid.':
     '这个值为什么不能用，以及该怎么办。控件会被标记为无效。',
@@ -120,7 +192,6 @@ export const PROPS_ZH: Readonly<Record<string, string>> = {
     '显示已输入内容的按钮的名称：`Show password`。',
   'The name of the button that empties the field: `Clear`.': '清空输入框的按钮的名称：`Clear`。',
   'What is chosen, for screen readers.': '选择的是什么，供屏幕阅读器使用。',
-  'The name in the form that is sent.': '在发送的表单中的名称。',
   'What is measured, for screen readers.': '度量的是什么，供屏幕阅读器使用。',
   'The value in words: `3 of 5 GB`. Say there, too, what the color says.':
     '用文字表示的值：`3 of 5 GB`。颜色表达的意思也请写在这里。',
@@ -149,7 +220,6 @@ export const PROPS_ZH: Readonly<Record<string, string>> = {
   'The name of the button that closes it: `Close`.': '关闭按钮的名称：`Close`。',
   'How long it stays, in seconds. The time stops while the pointer or the focus is on it.':
     '显示的时间，以秒为单位。指针或焦点在上面时会停止计时。',
-  'What the `opens` of a `Button` names.': '`Button` 的 `opens` 所写的名称。',
   'The question, with what it is about: `Delete “Report”?`.':
     '说明针对什么的问题：`Delete “Report”?`。',
   'What happens, and whether it can be undone.': '会发生什么，以及能否撤销。',
@@ -193,19 +263,14 @@ export const PROPS_ZH: Readonly<Record<string, string>> = {
   'The name of the button that opens the list: `Show the list`.':
     '打开列表的按钮的名称：`Show the list`。',
   'The name of the list of what is chosen: `Chosen`.': '已选内容列表的名称：`Chosen`。',
-  'What the `opens` of a `Button` names. For a shortcut of the app, call `showModal()` on it.':
-    '`Button` 的 `opens` 所写的名称。要用应用的快捷键打开，请对它调用 `showModal()`。',
   'The name of the field, also shown in it: `Find a command`.':
     '输入框的名称，也显示在其中：`Find a command`。',
   'What is said, and shown when there is none.': '朗读的文字，没有结果时也会显示。',
   'A second line, smaller.': '较小的第二行。',
   'Other words that find it.': '也能用来找到它的其他词。',
   'Its shortcut, written for the platform.': '快捷键，按所在平台的写法。',
-  'The ids of what is chosen.': '已选项的 id。',
   'Any number of them. Else choosing one lets the other go.':
     '可以选任意多个。否则选中一个会取消另一个。',
-  'The id of what is chosen.': '已选项的 id。',
-  'Shown while nothing is chosen: `Choose one`.': '尚未选择时显示的文字：`Choose one`。',
   'Its name in a form that is sent.': '在发送的表单中的名称。',
   'The day that is chosen: `2026-12-22`.': '选中的日期：`2026-12-22`。',
   'The language and the country: `ja-JP`. They say the words, the digits, the day a week begins with, the days off and the calendar. Left out, it is that of the provider, or of the page. Another calendar is asked for as `ja-JP-u-ca-japanese`.':
@@ -240,8 +305,6 @@ export const PROPS_ZH: Readonly<Record<string, string>> = {
   "The browser's own field, as in `DateField`.": '使用浏览器自带的输入框，与 `DateField` 相同。',
   'How far apart the times are, in seconds. Under 60, there are seconds in the field too.':
     '时间的间隔，以秒为单位。小于 60 时，输入框中也会有秒。',
-  'As `2026-12-22`. `undefined` while there is no whole date.':
-    '形如 `2026-12-22`。没有完整日期时为 `undefined`。',
   'The name of the button that opens the calendar: `Open the calendar`.':
     '打开日历的按钮的名称：`Open the calendar`。',
   "The names of the parts that are typed. Else the browser's words in that language.":
@@ -322,7 +385,6 @@ export const PROPS_ZH: Readonly<Record<string, string>> = {
     '每一项的高度，以像素为单位。所有项目相同。',
   'The height of the part that shows, in pixels.': '可见部分的高度，以像素为单位。',
   'What the color is for, for screen readers.': '颜色的用途，供屏幕阅读器使用。',
-  'As `#5b5bd6`.': '形如 `#5b5bd6`。',
   "The names of the parts: `{ h: 'Hue', s: 'Saturation', v: 'Brightness', hex: 'Hex' }`.":
     "各部分的名称：`{ h: 'Hue', s: 'Saturation', v: 'Brightness', hex: 'Hex' }`。",
   'For the digits that screen readers hear: `ar-EG`.': '用于屏幕阅读器朗读的数字：`ar-EG`。',
@@ -590,15 +652,12 @@ export const PROPS_ZH: Readonly<Record<string, string>> = {
     '决定使用 12 小时制还是 24 小时制的语言和国家。',
   'Given by a `FormField`, whose label then names both lists.':
     '由 `FormField` 传入，它的标签会成为两个列表的名称。',
-  'The chosen month, as `2026-03` in every language. Undefined while one of the two is not chosen.':
-    '选中的月份，在任何语言中都是 `2026-03` 的形式。月份和年份有一个未选时为 undefined。',
   'The first and the last month to choose: `2020-01`, `2030-12`. Their years are the list of years.':
     '可选的第一个和最后一个月份：`2020-01`、`2030-12`。年份列表就是这两个年份之间的年份。',
   'The language that says the names of the months, and whether the year comes first.':
     '决定月份名称以及年份是否在前的语言。',
   'Only an item that holds no others can be chosen. One that does opens and closes.':
     '只能选择不包含其他项的项。包含其他项的项只会展开和收起。',
-  'Shown while nothing is chosen: `Choose a folder`.': '未选择时显示的文字：`Choose a folder`。',
   'The tree to choose from. An item with `children` holds others.':
     '可供选择的树。带有 `children` 的项包含其他项。',
   'What is on it, for screen readers.': '上面放的是什么，供屏幕阅读器朗读。',
@@ -736,8 +795,6 @@ export const PROPS_ZH: Readonly<Record<string, string>> = {
     '有 `fit` 时：不会高于这个像素数。这时里面的页面会滚动。',
   'The width the page inside is laid out at, in pixels: `1280`. Where the frame is narrower, the page is shown smaller instead of being squeezed.':
     '里面的页面排版时使用的宽度，以像素为单位：`1280`。内嵌框架更窄时，页面会缩小显示，而不是被挤压。',
-  "What the page inside may do. Without it, a page of another origin runs its scripts and forms as itself, and cannot take the page around it elsewhere, open windows or start downloads; a page of the app's own origin runs them, but not as itself; `html` may do nothing. `false` takes the sandbox away. A page of the app's own origin can take off a sandbox that has both `allow-scripts` and `allow-same-origin`: say `false` for one that the app trusts.":
-    '里面的页面可以做什么。不写时，其他来源的页面以它自己的身份运行脚本和表单，但不能把外面的页面带到别处、打开窗口或开始下载；与应用同源的页面可以运行脚本和表单，但不是以它自己的身份；`html` 什么都不能做。`false` 去掉 sandbox。与应用同源的页面可以去掉同时有 `allow-scripts` 和 `allow-same-origin` 的 sandbox：对应用信任的页面请写 `false`。',
   'The device features the page inside may use, as the `allow` attribute: `fullscreen; clipboard-write`.':
     '里面的页面可以使用的设备功能，写法与 `allow` 属性相同：`fullscreen; clipboard-write`。',
   '`eager` loads it with the page. Otherwise it loads when it comes near the screen.':
@@ -760,8 +817,6 @@ export const PROPS_ZH: Readonly<Record<string, string>> = {
     "把内嵌框架所在位置的主题交给里面的页面：浅色或深色，以及作为 `--najimu-*` 属性的颜色和尺寸，供它的 CSS 使用。适用的页面与 `css` 相同（`takes: ['theme']`）。",
   "Functions to run in the page inside when it has come, each made by `frameScript(fn, ...args)`. In `html` they run only where `sandbox` has `allow-scripts`; a page of another origin has to take them (`takes: ['scripts']`).":
     "里面的页面到来后在其中运行的函数，每个都由 `frameScript(fn, ...args)` 生成。在 `html` 中，只有 `sandbox` 含有 `allow-scripts` 时才会运行；其他来源的页面必须接受它们（`takes: ['scripts']`）。",
-  'As `#5b5bd6`. With `alpha` also `#5b5bd680`, where the last two digits say how much shows.':
-    '形如 `#5b5bd6`。加上 `alpha` 后也可以是 `#5b5bd680`，最后两位表示颜色的不透明程度。',
   'The parts, in any order and with any layout between them.':
     '放在里面的部件，顺序和它们之间的布局都可以自由安排。',
   'Lets the color be see-through. Put a `ColorSlider channel="alpha"` in for it.':
@@ -1705,8 +1760,6 @@ export const PROPS_ZH: Readonly<Record<string, string>> = {
     '可以对它们做的操作：使用 `quiet` 的 `Button`，放不下的放进 `Menu`。',
   'What stands in the same place while nothing is chosen, such as the filters.':
     '没有选择任何内容时在同一位置显示的内容，例如筛选器。',
-  'What was confirmed is under way. Left out, the dialog closes when it is confirmed. Given, `false` too, it stays: while it is `true` nothing in it can be pressed, and once it is over the dialog closes by itself, or stays when there is an `error`.':
-    '已确认的操作正在进行。省略时，确认后对话框就会关闭。只要传入（`false` 也算），对话框就会保持打开：为 `true` 期间里面的内容都不能按，结束后自行关闭；有 `error` 时则保持打开。',
   'Why it did not work, for the user. It shows over the buttons, and is read at once.':
     '没有成功的原因，写给用户看。显示在按钮上方，并立即朗读。',
   'Files are on their way, and no more can be added until that is over. Where more can be, leave it out and show each file in an `UploadList`.':
