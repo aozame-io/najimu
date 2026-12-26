@@ -4,7 +4,9 @@
  */
 import type { ModelAvatar } from './avatar';
 import type { Camera } from './orbit';
-import type { ModelVrm } from './vrm';
+
+/** What is used of `@pixiv/three-vrm`. Its types are its own: an app without avatars does not have them. */
+export type ModelVrm = { VRMLoaderPlugin: new (parser: never) => { name: string } };
 
 /** Where the model is: an address, or the bytes of the file. */
 export type ModelSource = string | URL | Uint8Array | ArrayBuffer | Blob;

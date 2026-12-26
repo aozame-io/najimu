@@ -1,10 +1,8 @@
 /** Brings the person in a VRM to life, with `@pixiv/three-vrm`, which the app hands over. */
 import type { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 
+import type { ModelVrm } from './engine';
 import { isObject } from './gltf';
-
-/** What is used of `@pixiv/three-vrm`. Its types are its own: an app without avatars does not have them. */
-export type ModelVrm = { VRMLoaderPlugin: new (parser: never) => { name: string } };
 
 /** The person: it moves only while it is told to. */
 export type Living = {
