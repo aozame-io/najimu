@@ -8,9 +8,9 @@ import { all, clear, draw, named, one } from '../../../../tests/stage';
 
 setupDom();
 const ui = await import('../../jsx/index');
-const calendars = await import('../../jsx/lib/calendars');
-const dates = await import('../../jsx/lib/dates');
-const { inputOf, keepTyped, tellChange } = await import('../../jsx/lib/input');
+const calendars = await import('../../jsx/time/calendars');
+const dates = await import('../../jsx/time/dates');
+const { inputOf, keepTyped, tellChange } = await import('../../jsx/forms/input');
 
 beforeEach(standInForPopovers);
 afterEach(clear);

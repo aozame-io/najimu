@@ -1,8 +1,15 @@
 /** The calculator of Najimu without its screen: decimal numbers, the keys, and what is shown. */
 import { describe, expect, test } from 'bun:test';
 
-import { CLEARED, press, pressAll, shownText, startingAt, type CalcKey } from '../../jsx/lib/calc';
-import { formatNumber, keyOf, shownNumber, waiting } from '../../jsx/lib/calcShown';
+import {
+  CLEARED,
+  press,
+  pressAll,
+  shownText,
+  startingAt,
+  type CalcKey,
+} from '../../jsx/calculator/calc';
+import { formatNumber, keyOf, shownNumber, waiting } from '../../jsx/calculator/calcShown';
 import {
   add,
   divide,
@@ -14,10 +21,10 @@ import {
   wholeDigits,
   ZERO,
   type Decimal,
-} from '../../jsx/lib/decimal';
-import { en } from '../../jsx/lib/words';
-import { ja } from '../../jsx/lib/wordsJa';
-import { zhHans } from '../../jsx/lib/wordsZhHans';
+} from '../../jsx/calculator/decimal';
+import { en } from '../../jsx/words/words';
+import { ja } from '../../jsx/words/wordsJa';
+import { zhHans } from '../../jsx/words/wordsZhHans';
 
 const num = (text: string): Decimal => {
   const value = parse(text);

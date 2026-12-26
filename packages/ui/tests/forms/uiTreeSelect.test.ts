@@ -5,7 +5,7 @@ import { flush, setupDom } from '../../../../tests/dom';
 import { all, clear, draw, one } from '../../../../tests/stage';
 
 setupDom();
-const { findInTree } = await import('../../jsx/lib/treePath');
+const { findInTree } = await import('../../jsx/tree/treePath');
 const ui = await import('../../jsx/index');
 
 afterEach(() => {

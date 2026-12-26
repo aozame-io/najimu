@@ -7,7 +7,7 @@ import { all, clear, draw, one } from '../../../../tests/stage';
 setupDom();
 const { jsx } = await import('../../../../tests/preact');
 const ui = await import('../../jsx/index');
-const { BLOCKED, keepsWorking } = await import('../../jsx/lib/busyEvents');
+const { BLOCKED, keepsWorking } = await import('../../jsx/feedback/busyEvents');
 
 afterEach(clear);
 

@@ -8,7 +8,7 @@ import { all, clear, draw, one } from '../../../../tests/stage';
 setupDom();
 const { jsx } = await import('../../../../tests/preact');
 const ui = await import('../../jsx/index');
-const { placeAt } = await import('../../jsx/lib/menuAt');
+const { placeAt } = await import('../../jsx/overlays/menuAt');
 
 beforeEach(() => {
   standInForPopovers();

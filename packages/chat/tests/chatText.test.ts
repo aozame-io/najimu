@@ -3,8 +3,8 @@ import { afterEach, describe, expect, test } from 'bun:test';
 
 import { setupDom } from '../../../tests/dom';
 import { all, clear, draw, one } from '../../../tests/stage';
-import { textPartsOf } from '../../ui/jsx/lib/chatTextParts';
-import { mentionAt } from '../../ui/jsx/lib/mentionAt';
+import { textPartsOf } from '../../ui/jsx/chat/chatTextParts';
+import { mentionAt } from '../../ui/jsx/chat/mentionAt';
 
 setupDom();
 const ui = await import('../src/index');

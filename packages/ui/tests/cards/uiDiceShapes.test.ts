@@ -2,9 +2,9 @@
 import { afterEach, describe, expect, mock, spyOn, test } from 'bun:test';
 
 import { range } from '../../../../tests/range';
-import { parseDice, rollDice } from '../../jsx/lib/dice';
-import { diceSolid } from '../../jsx/lib/diceSolids';
-import { piecesOf, throwsFor, trayFor } from '../../jsx/lib/diceThrow';
+import { parseDice, rollDice } from '../../jsx/dice/dice';
+import { diceSolid } from '../../jsx/dice/diceSolids';
+import { piecesOf, throwsFor, trayFor } from '../../jsx/dice/diceThrow';
 
 afterEach(() => mock.restore());
 

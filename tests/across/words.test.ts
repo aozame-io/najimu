@@ -8,7 +8,7 @@ import {
   dashboardZhHans,
 } from '../../packages/dashboard/src/words';
 import { en as mediaEn, mediaJa, mediaZhHans } from '../../packages/media/src/words';
-import { en as enUi, ja as jaUi, zhHans as zhHansUi } from '../../packages/ui/jsx/lib/words';
+import { en as enUi, ja as jaUi, zhHans as zhHansUi } from '../../packages/ui/jsx/words/words';
 
 const en = { ...enUi, ...chatEn, ...dashboardEn, ...mediaEn };
 const ja = { ...jaUi, ...chatJa, ...dashboardJa, ...mediaJa };
