@@ -1,6 +1,17 @@
 // oxlint-disable max-lines -- 訳の表。分けても読みやすくならない
 /** Najimu の props の説明の簡体字中国語訳。キーは部品のソース（packages/）のコメントで、1 行に直したもの。無いものは英語のまま出る */
 export const PROPS_ZH: Readonly<Record<string, string>> = {
+  'What is looked at: a `Video`, a `MiniWindowSlot`, a call, slides.':
+    '要看的内容：`Video`、`MiniWindowSlot`、通话、幻灯片。',
+  'Beside the stage, as high as it: a `Chat`, the people of a call, what plays next. In a narrow place it is below. Closed, it stays as it was, with what was typed in it.':
+    '放在 `stage` 旁边、与它同高的内容：`Chat`、通话的参与者、接下来播放的内容。在窄的地方位于下方。关闭后内容保持原样，已经输入的文字也会保留。',
+  'What `aside` is, for its heading and the button that opens it: `Chat`.':
+    '`aside` 是什么，用于它的标题和打开它的按钮：`Chat`。',
+  'Theater view: the stage takes all the width there is, up to the height of the window.':
+    '影院模式：`stage` 在不超过窗口高度的范围内占满整个宽度。',
+  'Below the stage: the title, a description, comments.': '`stage` 下方的内容：标题、说明、评论。',
+  'For many short messages of many people, as beside a live video: the name and the message in one line, without bubbles, all at the same side.':
+    '用于很多人发送大量短消息的地方，例如直播视频旁边：名称和消息在同一行，没有气泡，都在同一侧。',
   'The key of its day or time in each row of `data`: `2026-12-22`, or `2026-12-22T09:30` as a clock on the wall shows it. One with a time zone, such as a `Z` at its end, throws an error.':
     '`data` 每一行中存放日期或时间的键：`2026-12-22`，或按墙上时钟写的 `2026-12-22T09:30`。带有时区（如末尾的 `Z`）时会抛出错误。',
   'What it says, written at the axis: `Merged`.': '写在坐标轴处的文字，例如 `Merged`。',
