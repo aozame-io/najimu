@@ -246,7 +246,8 @@ export function diceSolid(sides: SolidSides): Solid {
 
 /** Seen from above and a little from the front, so that the sides show too. */
 const TIP = (28 * Math.PI) / 180;
-const [LOW, HIGH] = [Math.cos(TIP), Math.sin(TIP)];
+const LOW = Math.cos(TIP);
+const HIGH = Math.sin(TIP);
 /** From where the light comes: above, on the left, and from behind the reader. */
 const LIGHT = unit([-0.45, 0.3, 1]);
 

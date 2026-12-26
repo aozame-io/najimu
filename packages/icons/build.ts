@@ -1,6 +1,7 @@
 /** The scripts of the package, without the types: pack.ts and the examples of the guide need them. */
 import { join } from 'node:path';
 
+import { markPure } from '../../scripts/library/pure';
 // oxlint-disable import/no-namespace -- 全部の絵を書き出すため
 import * as lines from './src/drawings';
 import * as solids from './src/drawings.solid';
@@ -17,7 +18,7 @@ async function script(framework: Framework): Promise<string> {
   });
   const [js] = outputs;
   if (js === undefined) throw new Error(`nothing was built for ${framework}`);
-  return js.text();
+  return markPure(await js.text());
 }
 
 /** The lines of the icons and their solid drawings, by name: data for any framework or none. */

@@ -3,6 +3,8 @@ import { basename } from 'node:path';
 
 import type { BunPlugin } from 'bun';
 
+import { markPure } from './pure';
+
 /** The condition of `#jsx` in package.json → where the framework's JSX runtime is. */
 export const SOURCES = { preact: 'preact', react: 'react', hono: 'hono/jsx' } as const;
 export type Framework = keyof typeof SOURCES;
@@ -73,7 +75,10 @@ export async function outputs(config: Bun.BuildConfig): Promise<Map<string, stri
     await Promise.all(
       files.map(async (file): Promise<[string, string]> => {
         const text = await file.text();
-        return [basename(file.path), file.path.endsWith('.js') ? onlyUsedHooks(text) : text];
+        return [
+          basename(file.path),
+          file.path.endsWith('.js') ? await markPure(onlyUsedHooks(text)) : text,
+        ];
       }),
     ),
   );

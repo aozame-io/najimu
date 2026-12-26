@@ -72,24 +72,27 @@ function dataBytes(written: Written, version: number, size: number): Uint8Array 
 }
 
 /** Powers of 2 and their logarithms in the field of 256 numbers that QR codes count in. */
-const POWERS = new Uint8Array(255);
-const LOGS = new Uint8Array(256);
-// oxlint-disable-next-line no-restricted-syntax -- each power comes from the one before
-for (let i = 0, value = 1; i < 255; i += 1) {
-  POWERS[i] = value;
-  LOGS[value] = i;
-  value *= 2;
-  if (value > 255) value ^= 0x1_1d;
+function fieldOf256(): { powers: Uint8Array; logs: Uint8Array } {
+  const [powers, logs] = [new Uint8Array(255), new Uint8Array(256)];
+  let value = 1;
+  powers.forEach((_, i) => {
+    powers[i] = value;
+    logs[value] = i;
+    value *= 2;
+    if (value > 255) value ^= 0x1_1d;
+  });
+  return { powers, logs };
 }
+const FIELD = fieldOf256();
 
 const times = (a: number, b: number): number =>
-  a === 0 || b === 0 ? 0 : (POWERS[((LOGS[a] ?? 0) + (LOGS[b] ?? 0)) % 255] ?? 0);
+  a === 0 || b === 0 ? 0 : (FIELD.powers[((FIELD.logs[a] ?? 0) + (FIELD.logs[b] ?? 0)) % 255] ?? 0);
 
 /** (x - 1)(x - 2)(x - 4)… without its first factor, which is always 1. */
 function divisorOf(length: number): Uint8Array {
   const divisor = new Uint8Array(length);
   divisor[length - 1] = 1;
-  POWERS.subarray(0, length).forEach((power) => {
+  FIELD.powers.subarray(0, length).forEach((power) => {
     divisor.forEach((value, i) => {
       divisor[i] = times(value, power) ^ (divisor[i + 1] ?? 0);
     });
