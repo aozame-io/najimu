@@ -1,5 +1,6 @@
 /** @jsxRuntime automatic */
 /** @jsxImportSource #jsx */
+import { wordsOf } from '#core/internal';
 import { ChevronDownIcon, ChevronUpIcon, GripIcon } from '#icons';
 import { useRef, useState, type ReactNode } from '#jsx';
 
@@ -7,11 +8,13 @@ import { dragHandle, dragItem, dragList, moveItems } from '../../drag/index';
 import { ariaBool } from '../aria';
 import { IconButton } from '../button';
 import { takeKey, type ListKeyEvent } from '../listNav';
-import { useWords } from './context';
 import { VisuallyHidden } from './layout';
 import { useDragArea } from './useDragArea';
+import { enDrag } from './wordsDrag';
 
 import s from './sortableList.module.css';
+
+const useWords = /* @__PURE__ */ wordsOf(enDrag);
 
 export type SortableListProps<T extends { id: string; title: string }> = {
   /** What is in it, for screen readers. */

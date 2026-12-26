@@ -1,6 +1,7 @@
 /** @jsxRuntime automatic */
 /** @jsxImportSource #jsx */
 /** What `PhotoCamera` and `CodeScanner` share: the box with the picture, the row below it, and the reason when there is none. */
+import { wordsOf } from '#core/internal';
 import { CameraIcon, SyncIcon, ZapIcon } from '#icons';
 import type { ReactNode } from '#jsx';
 
@@ -9,12 +10,14 @@ import { ariaBool } from '../aria';
 import { Button, IconButton } from '../button';
 import { Icon } from '../icon';
 import { lookOf, type LookProps } from '../look';
-import { useWords } from './context';
 import { VisuallyHidden } from './layout';
 import type { CameraState } from './useCamera';
 import type { MainFocus } from './useMainFocus';
+import { enCamera } from './wordsCamera';
 
 import s from './camera.module.css';
+
+const useWords = /* @__PURE__ */ wordsOf(enCamera);
 
 type CameraViewProps = LookProps & {
   camera: CameraState;

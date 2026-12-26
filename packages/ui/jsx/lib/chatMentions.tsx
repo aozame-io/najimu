@@ -1,18 +1,21 @@
 /** @jsxRuntime automatic */
 /** @jsxImportSource #jsx */
+import { wordsOf } from '#core/internal';
 import { useEffect, useId, useLayoutEffect, useMemo, useRef, useState, type ReactNode } from '#jsx';
 
 import { LIST_MOVES, moved, type ListItem } from '../listNav';
 import { Avatar } from './avatar';
 import { isConverting, sendKeyOf, type SendKey } from './chatKeys';
-import { useWords } from './context';
 import { VisuallyHidden } from './layout';
 import { mentionAt, type Mention } from './mentionAt';
 import { optionId } from './optionId';
 import { Options } from './options';
 import { keepFocus } from './popup';
+import { enCommon } from './wordsCommon';
 
 import s from './chatMentions.module.css';
+
+const useWords = /* @__PURE__ */ wordsOf(enCommon);
 
 export type MentionPerson = {
   /** What is written after the `@`: `Ada Lovelace`, `everyone`. */

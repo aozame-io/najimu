@@ -1,5 +1,6 @@
 /** @jsxRuntime automatic */
 /** @jsxImportSource #jsx */
+import { wordsOf } from '#core/internal';
 import {
   CircleCheckIcon,
   CircleXIcon,
@@ -13,10 +14,12 @@ import type { ReactNode } from '#jsx';
 import { cx } from '../../src/dom';
 import { IconButton } from '../button';
 import { Icon } from '../icon';
-import { useWords } from './context';
 import { AREA } from './noticeArea';
+import { enCommon } from './wordsCommon';
 
 import s from './notice.module.css';
+
+const useWords = /* @__PURE__ */ wordsOf(enCommon);
 
 export type NoticeTone = 'info' | 'success' | 'warning' | 'danger';
 

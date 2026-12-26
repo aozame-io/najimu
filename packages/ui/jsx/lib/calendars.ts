@@ -2,27 +2,26 @@
  * The months of the calendars that are in use: Gregorian, Japanese, Buddhist, Islamic, Persian,
  * Hebrew and the others that `Intl` knows. Days stay the texts of dates.ts, whatever the calendar.
  */
+import { dateFormat } from '#core/internal';
+
 import { addDays, dateOf, dayOf, daysIntoWeek, FIRST, LAST, MS_A_DAY, type Weekday } from './dates';
 
+const UTC = { timeZone: 'UTC' };
 const CALENDARS_LIKE_GREGORY = new Set(['gregory', 'buddhist', 'japanese', 'roc', 'iso8601']);
 /** Whether its months are those of `2026-12-22`, and only the years have other numbers. */
 export const isLikeGregory = (calendar: string): boolean => CALENDARS_LIKE_GREGORY.has(calendar);
 
 /** The calendar of a locale: its own, or the one that is asked for, as in `ja-JP-u-ca-japanese`. */
 export const calendarOf = (locale: string): string =>
-  new Intl.DateTimeFormat(locale).resolvedOptions().calendar;
+  dateFormat(locale, UTC).resolvedOptions().calendar;
 
-const formats = new Map<string, Intl.DateTimeFormat>();
 /** The number of a day in its month, and the name of the month. */
 function inCalendar(day: string, calendar: string): { date: number; month: string } {
-  const intl =
-    formats.get(calendar) ??
-    new Intl.DateTimeFormat(`en-u-nu-latn-ca-${calendar}`, {
-      timeZone: 'UTC',
-      month: 'long',
-      day: 'numeric',
-    });
-  formats.set(calendar, intl);
+  const intl = dateFormat(`en-u-nu-latn-ca-${calendar}`, {
+    ...UTC,
+    month: 'long',
+    day: 'numeric',
+  });
   const parts = intl.formatToParts(dateOf(day));
   const of = (type: string): string => parts.find((part) => part.type === type)?.value ?? '';
   return { date: Number(of('day')), month: of('month') };

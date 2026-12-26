@@ -1,17 +1,19 @@
 /** @jsxRuntime automatic */
 /** @jsxImportSource #jsx */
-import { useKeptFocus } from '#core/internal';
+import { wordsOf, useKeptFocus } from '#core/internal';
 import { CircleXIcon } from '#icons';
 import type { ReactNode } from '#jsx';
 
 import { cx } from '../../src/dom';
 import { Button } from '../button';
 import { Icon } from '../icon';
-import { useWords } from './context';
 import type { LoadState } from './loadState';
 import { Spinner } from './progress';
+import { enCommon } from './wordsCommon';
 
 import s from './loadParts.module.css';
+
+const useWords = /* @__PURE__ */ wordsOf(enCommon);
 
 export type LoadingProps = {
   /** What is on its way, when `Loading` says too little: `Loading the members`. */

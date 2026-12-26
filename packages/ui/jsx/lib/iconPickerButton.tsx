@@ -1,20 +1,23 @@
 /** @jsxRuntime automatic */
 /** @jsxImportSource #jsx */
+import { wordsOf } from '#core/internal';
 import { AppsIcon } from '#icons';
 import { useEffect, useId, useRef, useState } from '#jsx';
 
 import { cx } from '../../src/dom';
 import { IconButton } from '../button';
 import type { Look } from '../look';
-import { useWords } from './context';
 import type { IconValue } from './iconList';
 import { IconPicker, type IconPickerProps } from './iconPicker';
 import { PickedIcon } from './pickedIcon';
 import { AUTO, holdPopover } from './popup';
+import { enIcons } from './wordsIcons';
 
 import m from '../../src/motion.module.css';
 import e from './emojiPicker.module.css';
 import s from './iconPicker.module.css';
+
+const useWords = /* @__PURE__ */ wordsOf(enIcons);
 
 export type IconPickerButtonProps = Omit<IconPickerProps, 'autoFocus' | 'className' | 'style'> &
   Look & {

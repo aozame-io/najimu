@@ -20,6 +20,11 @@ export type ListItem = {
  * stay, where they make another letter: が is not か.
  */
 export const plain = (text: string): string =>
+  isAscii(text) ? text.toLowerCase().trim() : folded(text);
+
+/** Most lists are English words: nothing of what `folded` looks for is in them. */
+const isAscii = (text: string): boolean => /^[\u0020-\u007E]*$/u.test(text);
+const folded = (text: string): string =>
   text
     .normalize('NFKD')
     .toLowerCase()
@@ -31,11 +36,23 @@ export const plain = (text: string): string =>
     .normalize('NFKC')
     .trim();
 
+/** What an item is found by. Kept, as each letter that is typed looks through all items again. */
+const searched = new WeakMap<ListItem, { from: string; plain: string }>();
+function searchedOf(item: ListItem): string {
+  const from = [item.title, item.keywords ?? '', item.group ?? ''].join(' ');
+  const known = searched.get(item);
+  // The app may have changed the item meanwhile
+  if (known?.from === from) return known.plain;
+  const made = { from, plain: plain(from) };
+  searched.set(item, made);
+  return made.plain;
+}
+
 /** The items that have every word of `text` in them. */
 export function matching<T extends ListItem>(items: readonly T[], text: string): readonly T[] {
   const words = plain(text).split(/\s+/u);
   return items.filter((item) => {
-    const all = plain([item.title, item.keywords ?? '', item.group ?? ''].join(' '));
+    const all = searchedOf(item);
     return words.every((word) => all.includes(word));
   });
 }

@@ -1,5 +1,6 @@
 /** @jsxRuntime automatic */
 /** @jsxImportSource #jsx */
+import { wordsOf } from '#core/internal';
 import { useLayoutEffect, useRef, useState, type ReactNode } from '#jsx';
 import type { ColorSwatch } from '#ui';
 import { cx } from '#ui/internal';
@@ -14,9 +15,11 @@ import {
 } from '../draw/index';
 import { DrawBar } from './drawBar';
 import { COLORS, WIDTHS } from './drawPens';
-import { useWords } from './words';
+import { enDraw } from './wordsDraw';
 
 import s from './drawArea.module.css';
+
+const useWords = /* @__PURE__ */ wordsOf(enDraw);
 
 export type DrawAreaProps = {
   /** What is drawn on: a photo, a page of a PDF, a plan, a card. */

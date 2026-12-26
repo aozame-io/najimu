@@ -1,5 +1,6 @@
 /** @jsxRuntime automatic */
 /** @jsxImportSource #jsx */
+import { wordsOf } from '#core/internal';
 import { CalendarIcon } from '#icons';
 import { useEffect, useId, useRef, useState, type ReactNode } from '#jsx';
 
@@ -7,15 +8,18 @@ import { cx } from '../../src/dom';
 import { IconButton } from '../button';
 import { lookOf, type LookProps } from '../look';
 import { Calendar, RangeCalendar, type DateRange } from './calendar';
-import { useLocale, useWords } from './context';
+import { useLocale } from './context';
 import { DateField } from './dateField';
 import type { MonthProps } from './month';
 import type { PartLabels } from './partsField';
 import { AUTO, holdPopover } from './popup';
 import { RangePresets, type RangePreset } from './rangePresets';
+import { enCommon } from './wordsCommon';
 
 import m from '../../src/motion.module.css';
 import s from './datePicker.module.css';
+
+const useWords = /* @__PURE__ */ wordsOf(enCommon);
 
 const NONE: PartLabels = {};
 const NO_PRESETS: readonly RangePreset[] = [];

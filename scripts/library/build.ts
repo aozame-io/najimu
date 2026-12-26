@@ -96,16 +96,9 @@ const compiled = (library: Library, styles: Styles): BunPlugin => ({
   },
 });
 
-/**
- * Without the spaces and with shorter syntax, the scripts are a fifth smaller to install. The names
- * stay: a component keeps its name in the framework's developer tools and in a stack trace. The app's
- * own bundler shortens them.
- */
-const MINIFY = { whitespace: true, syntax: true, identifiers: false };
-
 /** A script without a framework, with all it needs in it. */
 async function single(entry: string): Promise<string> {
-  const files = await outputs({ entrypoints: [entry], minify: MINIFY });
+  const files = await outputs({ entrypoints: [entry] });
   return files.get(basename(entry).replace(/\.ts$/u, '.js')) ?? '';
 }
 
@@ -203,7 +196,6 @@ export async function buildLibrary(library: Library, outdir: string): Promise<vo
       plugins: [siblings(framework), compiled(library, styles)],
       splitting: styles !== 'none',
       naming: '[name].[ext]',
-      minify: MINIFY,
     });
   /** Where an index finds what is in no file of its folder: in another package, or in a script for all. */
   const outside =

@@ -1,8 +1,13 @@
 /** @jsxRuntime automatic */
 /** @jsxImportSource #jsx */
-import { useWords } from './context';
+
+import { wordsOf } from '#core/internal';
+
+import { enInstall } from './wordsInstall';
 
 import s from './installSteps.module.css';
+
+const useWords = /* @__PURE__ */ wordsOf(enInstall);
 
 export type InstallStepsProps = {
   /**

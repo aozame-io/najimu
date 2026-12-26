@@ -1,17 +1,19 @@
 /** @jsxRuntime automatic */
 /** @jsxImportSource #jsx */
-import { useKeptFocus } from '#core/internal';
+import { wordsOf, useKeptFocus } from '#core/internal';
 import { CheckIcon, EllipsisIcon, PencilIcon, TrashIcon, UndoIcon } from '#icons';
 import { useState } from '#jsx';
 import { IconButton, MenuItem, Avatar, Menu, RelativeTime } from '#ui';
-import { cx, ariaBool, ChatText } from '#ui/internal';
+import { enActions, cx, ariaBool, ChatText } from '#ui/internal';
 
 import { CommentField } from './commentField';
 import type { CommentEntry, CommentPlace, Comments, CommentThread } from './commentTypes';
 import { useSaving } from './saving';
-import { useWords } from './words';
+import { enComments } from './wordsComments';
 
 import s from './comments.module.css';
+
+const useWords = /* @__PURE__ */ wordsOf(enActions, enComments);
 
 type EntryProps<Place extends CommentPlace> = {
   entry: CommentEntry;

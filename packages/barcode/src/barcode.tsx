@@ -1,9 +1,13 @@
 /** @jsxRuntime automatic */
 /** @jsxImportSource #jsx */
+import { wordsOf } from '#core/internal';
+
 import { fullValue } from './barcodeBars';
 import { drawBarcode, type BarcodeOptions } from './codeDrawing';
 import { CodeView, type CodeViewProps } from './codeView';
-import { useWords } from './words';
+import { enCodes } from './wordsCodes';
+
+const useWords = /* @__PURE__ */ wordsOf(enCodes);
 
 export type BarcodeProps = CodeViewProps &
   BarcodeOptions & {

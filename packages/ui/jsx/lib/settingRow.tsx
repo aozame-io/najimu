@@ -1,13 +1,17 @@
 /** @jsxRuntime automatic */
 /** @jsxImportSource #jsx */
+import { wordsOf } from '#core/internal';
 import { useEffect, useId, useRef, type ReactNode } from '#jsx';
 
 import { cx } from '../../src/dom';
 import { Button } from '../button';
-import { useWords } from './context';
 import { VisuallyHidden } from './layout';
+import { enActions } from './wordsActions';
+import { enCommon } from './wordsCommon';
 
 import s from './settingRow.module.css';
+
+const useWords = /* @__PURE__ */ wordsOf(enCommon, enActions);
 
 /** What ties a control to the title and the description of its row. Spread it on the control. */
 export type SettingControl = {

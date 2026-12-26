@@ -1,5 +1,6 @@
 /** @jsxRuntime automatic */
 /** @jsxImportSource #jsx */
+import { wordsOf } from '#core/internal';
 import { ChevronDownIcon } from '#icons';
 import { useEffect, useRef, useState, type ReactNode } from '#jsx';
 
@@ -8,7 +9,6 @@ import { IconButton } from '../button';
 import { TextField } from '../field';
 import type { ListItem } from '../listNav';
 import { lookOf, type LookProps } from '../look';
-import { useWords } from './context';
 import { FormValue } from './formValue';
 import { VisuallyHidden } from './layout';
 import { LoadLine } from './loadParts';
@@ -17,9 +17,12 @@ import { Options } from './options';
 import { keepFocus, MANUAL, showBeside } from './popup';
 import { Tags } from './tags';
 import { useCombo } from './useCombo';
+import { enCommon } from './wordsCommon';
 
 import m from '../../src/motion.module.css';
 import s from './choose.module.css';
+
+const useWords = /* @__PURE__ */ wordsOf(enCommon);
 
 type FieldProps<T extends ListItem> = LookProps &
   LoadProps & {

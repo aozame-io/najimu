@@ -1,9 +1,17 @@
 /** @jsxRuntime automatic */
 /** @jsxImportSource #jsx */
+import { wordsOf } from '#core/internal';
 import { CopyIcon, DownloadIcon } from '#icons';
 import { useRef, useState } from '#jsx';
 import { Button, MenuItem, Menu } from '#ui';
-import { Icon, copyErrorOf, writeClipboard, deviceStyles as s } from '#ui/internal';
+import {
+  enActions,
+  type ActionWords,
+  Icon,
+  copyErrorOf,
+  writeClipboard,
+  deviceStyles as s,
+} from '#ui/internal';
 
 import {
   pictureOf,
@@ -12,7 +20,9 @@ import {
   type PictureOptions,
   type Skipped,
 } from '../picture/index';
-import { useWords, type Words } from './words';
+import { enPicture, type PictureWords } from './wordsPicture';
+
+const useWords = /* @__PURE__ */ wordsOf(enActions, enPicture);
 
 export type PictureAction = PictureFormat | 'copy';
 
@@ -38,7 +48,7 @@ type Live =
 
 const ACTIONS = ['png', 'svg', 'copy'] as const;
 
-function doneWords(words: Words, live: Live): string | null {
+function doneWords(words: ActionWords & PictureWords, live: Live): string | null {
   if (live.state === 'making') return words.pictureMaking;
   if (live.state !== 'done') return null;
   if (live.action === 'copy') return words.copied;
@@ -46,7 +56,11 @@ function doneWords(words: Words, live: Live): string | null {
   return words.pictureLeftOut(live.skipped.map((name) => words.pictureSkipped[name] ?? name));
 }
 
-function failWords(words: Words, action: PictureAction, error: unknown): string {
+function failWords(
+  words: ActionWords & PictureWords,
+  action: PictureAction,
+  error: unknown,
+): string {
   if (action !== 'copy') return words.pictureFailed;
   const why = copyErrorOf(error);
   if (why === 'failed') return words.pictureFailed;

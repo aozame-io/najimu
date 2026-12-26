@@ -1,16 +1,20 @@
 /** @jsxRuntime automatic */
 /** @jsxImportSource #jsx */
+import { wordsOf } from '#core/internal';
 import { ChevronDownIcon, ChevronUpIcon, TrashIcon } from '#icons';
 
 import { Button, IconButton } from '../button';
 import { Select, TextArea, TextField } from '../field';
-import { useWords } from './context';
 import { FormField } from './formField';
 import type { GuideDraft } from './guideDrafts';
 import { does } from './guideEditorHold';
 import { isByPlace } from './guideSelector';
+import { enDrag } from './wordsDrag';
+import { enGuide } from './wordsGuide';
 
 import s from './guideEditor.module.css';
+
+const useWords = /* @__PURE__ */ wordsOf(enDrag, enGuide);
 
 /** The fields have no `value`: the panel fills them in, as it listens to them (`does`). */
 export function GuideEditorForm({

@@ -1,9 +1,11 @@
 /** @jsxRuntime automatic */
 /** @jsxImportSource #jsx */
+import { wordsOf } from '#core/internal';
 import { ChevronDownIcon, ChevronUpIcon } from '#icons';
 import { useEffect, useMemo, useRef, useState } from '#jsx';
 import { Button, IconButton, CopyButton, type LoadProps, SearchField } from '#ui';
 import {
+  enCommon,
   cx,
   isComposing,
   takeKey,
@@ -35,10 +37,12 @@ import { jsonRow } from './jsonRow';
 import { NoText } from './noText';
 import { useJsonComments } from './useJsonComments';
 import { ValueBar } from './valueBar';
-import { useWords } from './words';
+import { enViewers } from './wordsViewers';
 
 import s from './jsonViewer.module.css';
 import v from './textViewer.module.css';
+
+const useWords = /* @__PURE__ */ wordsOf(enCommon, enViewers);
 
 export type JsonViewerProps = LoadProps & {
   /**

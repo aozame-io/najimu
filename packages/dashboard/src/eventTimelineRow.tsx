@@ -1,6 +1,7 @@
 /** @jsxRuntime automatic */
 /** @jsxImportSource #jsx */
 /** One row of an event timeline (./eventTimeline.tsx): its bands, its dots, and its events when it is open. */
+import { wordsOf } from '#core/internal';
 import { ChevronDownIcon } from '#icons';
 import { useId, useState, type ReactNode } from '#jsx';
 import { VisuallyHidden } from '#ui';
@@ -9,9 +10,11 @@ import { cx, ariaBool, Icon } from '#ui/internal';
 import { drawnOf, type Band, type EventRow } from './eventRows';
 import type { EventKind, EventPeriod, TimelineEvent } from './eventTimeline';
 import type { EventTimes } from './eventTimes';
-import { useWords } from './words';
+import { enEvents } from './wordsEvents';
 
 import s from './eventTimeline.module.css';
+
+const useWords = /* @__PURE__ */ wordsOf(enEvents);
 
 export type Row = EventRow<TimelineEvent, EventPeriod>;
 type KindOf = (event: TimelineEvent) => EventKind | undefined;

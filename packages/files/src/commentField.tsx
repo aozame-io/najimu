@@ -1,13 +1,23 @@
 /** @jsxRuntime automatic */
 /** @jsxImportSource #jsx */
+import { wordsOf } from '#core/internal';
 import { useEffect, useLayoutEffect, useRef, useState } from '#jsx';
 import { Button } from '#ui';
-import { sendKeyOf, sends, type KeyOf, ChatMentions, type MentionPerson } from '#ui/internal';
+import {
+  enCommon,
+  sendKeyOf,
+  sends,
+  type KeyOf,
+  ChatMentions,
+  type MentionPerson,
+} from '#ui/internal';
 
 import { useSaving } from './saving';
-import { useWords } from './words';
+import { enComments } from './wordsComments';
 
 import s from './comments.module.css';
+
+const useWords = /* @__PURE__ */ wordsOf(enCommon, enComments);
 
 type CommentFieldProps = {
   /** What the field is, for screen readers, and what it says while it is empty. */

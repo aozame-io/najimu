@@ -35,6 +35,13 @@ describe('finding an item', () => {
     expect(ids('europe it')).toEqual(['it']);
     expect(ids('europe japan')).toEqual([]);
   });
+  test('a new list is searched anew, also with an item that has another title now', () => {
+    expect(ids('peru')).toEqual([]);
+    const more = [...ITEMS, { id: 'pe', title: 'Peru' }];
+    expect(matching(more, 'peru').map(({ id }) => id)).toEqual(['pe']);
+    const renamed = [...ITEMS.slice(0, 3), { id: 'fr', title: 'Peru' }];
+    expect(matching(renamed, 'peru').map(({ id }) => id)).toEqual(['fr']);
+  });
   test('the moves skip what is off and go round', () => {
     expect(moved(ITEMS, 'ja', 'next')).toBe('it');
     expect(moved(ITEMS, 'it', 'previous')).toBe('ja');

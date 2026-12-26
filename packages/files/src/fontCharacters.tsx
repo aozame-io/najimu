@@ -1,15 +1,19 @@
 /** @jsxRuntime automatic */
 /** @jsxImportSource #jsx */
+import { wordsOf } from '#core/internal';
 import { ChevronLeftIcon, ChevronRightIcon } from '#icons';
 import { useEffect, useMemo, useRef, useState } from '#jsx';
 import { IconButton, Select, TextField, CopyButton, DataList } from '#ui';
-import { cx, emojiMove } from '#ui/internal';
+import { enCommon, cx, emojiMove } from '#ui/internal';
 
 import { codeOf, drawnOf, findCharacters, groupCharacters, isSeen, scriptName } from './fontText';
 import type { NotedCharacters } from './useFontComments';
-import { useWords } from './words';
+import { enComments } from './wordsComments';
+import { enFont } from './wordsFont';
 
 import s from './fontViewer.module.css';
+
+const useWords = /* @__PURE__ */ wordsOf(enCommon, enComments, enFont);
 
 /** So many are drawn at a time: a Japanese font has twenty thousand. */
 const PAGE = 240;

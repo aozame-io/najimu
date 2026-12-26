@@ -1,4 +1,5 @@
 /** What the parts for files know of a file: its kind, its size in words and its place in a list. */
+import { dateFormat, numberFormat } from '#core/internal';
 import type { ReactNode } from '#jsx';
 import { sortRows, type Sort } from '#ui';
 import type { ValueColumn } from '#ui/internal';
@@ -90,7 +91,7 @@ export function formatBytes(bytes: number, locale?: string): string {
     value /= 1000;
     unit += 1;
   }
-  return new Intl.NumberFormat(locale, {
+  return numberFormat(locale, {
     style: 'unit',
     unit: UNITS[unit] ?? 'byte',
     maximumFractionDigits: Math.round(value * 10) < 100 ? 1 : 0,
@@ -111,7 +112,7 @@ export function formatModified(modified: FileItem['modified'], locale: string): 
   const time = timeOf(modified);
   if (time === undefined) return '';
   const isDay = typeof modified === 'string' && DAY.test(modified);
-  return new Intl.DateTimeFormat(locale, {
+  return dateFormat(locale, {
     dateStyle: 'medium',
     ...(isDay ? { timeZone: 'UTC' } : {}),
   }).format(time);

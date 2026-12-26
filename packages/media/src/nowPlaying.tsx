@@ -1,9 +1,10 @@
 /** @jsxRuntime automatic */
 /** @jsxImportSource #jsx */
+import { wordsOf } from '#core/internal';
 import { ChevronDownIcon } from '#icons';
 import type { ReactNode } from '#jsx';
 import { IconButton, type LookProps } from '#ui';
-import { cx, lookOf } from '#ui/internal';
+import { enCommon, cx, lookOf } from '#ui/internal';
 
 import { Cover } from './cover';
 import type { LyricLine } from './lyrics';
@@ -13,9 +14,11 @@ import { MediaVolume } from './mediaVolume';
 import type { Player } from './player';
 import { PlayerStatus, Transport } from './playerBar';
 import { TrackList } from './trackList';
-import { useWords } from './words';
+import { enMusic } from './wordsMusic';
 
 import s from './nowPlaying.module.css';
+
+const useWords = /* @__PURE__ */ wordsOf(enCommon, enMusic);
 
 export type NowPlayingProps = LookProps & {
   /** What `usePlayer` gives. */

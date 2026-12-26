@@ -1,10 +1,11 @@
 /** How a schedule writes its days and times in a language. */
+import { dateFormat } from '#core/internal';
 import { dateOf } from '#ui/internal';
 
 /** Formats for days, `2026-12-22`, and for times, `2026-12-22T09:30`, as they are, in no time zone. */
 export function formatsOf(locale: string) {
   const intlOf = (options: Intl.DateTimeFormatOptions): Intl.DateTimeFormat =>
-    new Intl.DateTimeFormat(locale, { ...options, timeZone: 'UTC' });
+    dateFormat(locale, { ...options, timeZone: 'UTC' });
   const day =
     (options: Intl.DateTimeFormatOptions): ((at: string) => string) =>
     (at) =>

@@ -1,8 +1,10 @@
 /** @jsxRuntime automatic */
 /** @jsxImportSource #jsx */
+import { wordsOf } from '#core/internal';
 import { VolumeIcon, VolumeOffIcon } from '#icons';
 import { IconButton, type LookProps, useLocale } from '#ui';
 import {
+  enCommon,
   cx,
   lookOf,
   inputOf,
@@ -12,9 +14,9 @@ import {
   sliderStyles as r,
 } from '#ui/internal';
 
-import { useWords } from './words';
-
 import s from './mediaSeek.module.css';
+
+const useWords = /* @__PURE__ */ wordsOf(enCommon);
 
 export type MediaVolumeProps = LookProps & {
   /** From 0 to 1. */

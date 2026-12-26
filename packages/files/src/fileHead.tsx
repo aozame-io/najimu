@@ -1,13 +1,16 @@
 /** @jsxRuntime automatic */
 /** @jsxImportSource #jsx */
+import { wordsOf } from '#core/internal';
 import { ChevronUpIcon, ChevronsUpDownIcon } from '#icons';
 import type { ReactNode } from '#jsx';
 import { VisuallyHidden, type Sort } from '#ui';
-import { cx, Icon, dataTableStyles as t } from '#ui/internal';
+import { enCommon, cx, Icon, dataTableStyles as t } from '#ui/internal';
 
-import { useWords } from './words';
+import { enFiles } from './wordsFiles';
 
 import s from './fileBrowser.module.css';
+
+const useWords = /* @__PURE__ */ wordsOf(enCommon, enFiles);
 
 export type FileHeadProps = {
   columns: readonly { id: string; title: string; sortable?: boolean; end?: boolean }[];

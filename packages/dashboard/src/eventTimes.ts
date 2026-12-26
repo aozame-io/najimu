@@ -1,4 +1,5 @@
 /** How an event timeline writes its times, in the form of a country. */
+import { dateFormat, numberFormat } from '#core/internal';
 import { MS_A_DAY } from '#ui/internal';
 
 import { msOf, startOf, type Slots } from './eventRows';
@@ -20,23 +21,23 @@ export function eventTimes(locale: string, slots: Slots, withYear: boolean): Eve
   const { unit } = slots;
   const timeZone = 'UTC';
   const year = withYear ? 'numeric' : undefined;
-  const clock = new Intl.DateTimeFormat(locale, { timeZone, hour: 'numeric', minute: '2-digit' });
-  const day = new Intl.DateTimeFormat(locale, {
+  const clock = dateFormat(locale, { timeZone, hour: 'numeric', minute: '2-digit' });
+  const day = dateFormat(locale, {
     timeZone,
     year,
     month: 'short',
     day: 'numeric',
     weekday: 'short',
   });
-  const days = new Intl.DateTimeFormat(locale, { timeZone, year, month: 'short', day: 'numeric' });
-  const hours = new Intl.DateTimeFormat(locale, {
+  const days = dateFormat(locale, { timeZone, year, month: 'short', day: 'numeric' });
+  const hours = dateFormat(locale, {
     timeZone,
     month: 'short',
     day: 'numeric',
     hour: 'numeric',
     minute: '2-digit',
   });
-  const number = new Intl.NumberFormat(locale);
+  const number = numberFormat(locale, {});
 
   return {
     clock: (at) => {

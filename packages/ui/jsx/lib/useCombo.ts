@@ -12,6 +12,7 @@ import {
 } from '../listNav';
 import { inputOf, type FieldEvent } from './input';
 import { optionId } from './optionId';
+import { useOpened } from './useOpened';
 
 type ComboOptions<T extends ListItem> = {
   items: readonly T[];
@@ -35,7 +36,7 @@ export function useCombo<T extends ListItem>(o: ComboOptions<T>) {
   const listId = useId();
   /** What is typed. Undefined: nothing since the last choice. */
   const [text, setText] = useState<string | undefined>(undefined);
-  const [open, setOpen] = useState(false);
+  const { open, setOpen, wasOpen } = useOpened();
   const [active, setActive] = useState<string | undefined>(undefined);
 
   const shown = text === undefined || o.onSearch !== undefined ? o.items : matching(o.items, text);
@@ -76,7 +77,7 @@ export function useCombo<T extends ListItem>(o: ComboOptions<T>) {
     open,
     shown,
     toggle: () => (open ? close() : setOpen(true)),
-    list: { id: listId, items: shown, active, onChoose: choose },
+    list: { id: listId, items: wasOpen ? shown : [], active, onChoose: choose },
     input: {
       role: 'combobox',
       autoComplete: 'off',

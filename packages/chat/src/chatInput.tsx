@@ -1,9 +1,11 @@
 /** @jsxRuntime automatic */
 /** @jsxImportSource #jsx */
+import { wordsOf } from '#core/internal';
 import { ArrowUpIcon, PaperclipIcon, StopIcon } from '#icons';
 import { useEffect, useRef, useState, type ReactNode } from '#jsx';
 import { IconButton, type LookProps } from '#ui';
 import {
+  enActions,
   cx,
   Icon,
   lookOf,
@@ -15,9 +17,11 @@ import {
   type SendOn,
 } from '#ui/internal';
 
-import { useWords } from './words';
+import { enChat } from './wordsChat';
 
 import s from './chatInput.module.css';
+
+const useWords = /* @__PURE__ */ wordsOf(enActions, enChat);
 
 export type ChatInputProps = Omit<LookProps, 'size'> & {
   /** What the field is, for screen readers: `Message`. */

@@ -1,5 +1,6 @@
 /** @jsxRuntime automatic */
 /** @jsxImportSource #jsx */
+import { wordsOf } from '#core/internal';
 import { useId, useState } from '#jsx';
 
 import { Dialog } from '../dialog';
@@ -14,15 +15,17 @@ import {
   type ListItem,
   type ListKeyEvent,
 } from '../listNav';
-import { useWords } from './context';
 import { inputOf, type FieldEvent } from './input';
 import { VisuallyHidden } from './layout';
 import { LoadLine } from './loadParts';
 import { loadState, type LoadProps } from './loadState';
 import { optionId } from './optionId';
 import { Options } from './options';
+import { enCommon } from './wordsCommon';
 
 import s from './command.module.css';
+
+const useWords = /* @__PURE__ */ wordsOf(enCommon);
 
 export type Command = ListItem & {
   onRun: () => void;

@@ -1,8 +1,11 @@
 /** What is going on with the comments of a viewer: which one is chosen, and what is being written. */
+import { wordsOf } from '#core/internal';
 import { useMemo, useState } from '#jsx';
 
 import type { CommentPlace, CommentThread } from './commentTypes';
-import { useWords } from './words';
+import { enComments } from './wordsComments';
+
+const useWords = /* @__PURE__ */ wordsOf(enComments);
 
 export type CommentsState<Place extends CommentPlace = CommentPlace> = {
   /** Whether the list is beside the file. */

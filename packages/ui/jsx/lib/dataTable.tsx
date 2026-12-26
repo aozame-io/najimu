@@ -1,12 +1,13 @@
 /** @jsxRuntime automatic */
 /** @jsxImportSource #jsx */
+import { wordsOf } from '#core/internal';
 import { ChevronUpIcon, ChevronsUpDownIcon } from '#icons';
 import { useEffect, useRef, useState, type ReactNode } from '#jsx';
 
 import { checkedOf, cx } from '../../src/dom';
 import { Button } from '../button';
 import { Icon } from '../icon';
-import { useLocale, useWords } from './context';
+import { useLocale } from './context';
 import { VisuallyHidden } from './layout';
 import { MoreRow } from './loadMore';
 import { isBusy, isShown, type MoreProps } from './moreParts';
@@ -22,9 +23,12 @@ import {
   type Filters,
   type Sort,
 } from './tableRows';
+import { enCommon } from './wordsCommon';
 
 import s from './dataTable.module.css';
 import t from './table.module.css';
+
+const useWords = /* @__PURE__ */ wordsOf(enCommon);
 
 export type Column<Row> = {
   id: string;
@@ -116,10 +120,14 @@ export function DataTable<Row extends { id: string }>(props: DataTableProps<Row>
   const filters = props.filters ?? ownFilters;
   const rows = sortRows(filterRows(props.rows, columns, filters), columns, sort, locale);
   const isFiltered = columns.some(({ id }) => isFiltering(filters[id]));
-  const count = rows.filter(({ id }) => selected.includes(id)).length;
+  const chosen = new Set(selected);
+  const count = rows.filter(({ id }) => chosen.has(id)).length;
   const isEmpty = rows.length === 0 && !isWaiting && (empty !== undefined || isFiltered);
   /** What is chosen on another page stays chosen. */
-  const elsewhere = (): string[] => selected.filter((id) => !rows.some((row) => row.id === id));
+  const elsewhere = (): string[] => {
+    const here = new Set(rows.map(({ id }) => id));
+    return selected.filter((id) => !here.has(id));
+  };
   const select = (id: string, on: boolean): void => {
     const others = selected.filter((other) => other !== id);
     onSelect?.(on ? [...others, id] : others);
@@ -211,7 +219,7 @@ export function DataTable<Row extends { id: string }>(props: DataTableProps<Row>
       </thead>
       <tbody>
         {rows.map((row) => {
-          const isSelected = selected.includes(row.id);
+          const isSelected = chosen.has(row.id);
           return (
             <tr key={row.id} className={cx(isSelected && s['is-selected'])}>
               {onSelect === undefined ? null : (

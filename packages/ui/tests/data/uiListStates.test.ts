@@ -33,9 +33,12 @@ const key = (el: Element, name: string, more: KeyboardEventInit = {}) => {
 const TAKEN = { isTaken: true, wentOn: false };
 const LEFT = { isTaken: false, wentOn: true };
 
+const options = (): HTMLElement[] => all('[role="option"]');
+const chosen = (): (string | null)[] =>
+  all('[aria-selected="true"]').map(({ textContent }) => textContent);
+
 describe('the items', () => {
   const list = { id: 'list', items: ITEMS, selected: ['it'], onChoose: mock() };
-  const options = (): HTMLElement[] => all('[role="option"]');
   test('the one at the keys, the chosen ones and those that are off are told apart', () => {
     draw(Options, { ...list, active: 'fr' });
     const only = (is: (el: HTMLElement) => boolean): (string | null)[] =>
@@ -141,14 +144,18 @@ describe('a rich select', () => {
   const props = { items: ITEMS, value: undefined, onChange: mock(), placeholder: 'Choose' };
   const button = (): HTMLElement => one('button');
   const states = ['aria-invalid', 'aria-required', 'id'];
-  test('says what a field says, when it is so', () => {
+  test('says what a field says, when it is so', async () => {
     draw(ui.RichSelect, props);
     expect(states.map((name) => button().getAttribute(name))).toEqual([null, null, null]);
     expect(button().classList.contains('is-invalid')).toBe(false);
     draw(ui.RichSelect, { ...props, invalid: true, required: true, id: 'country', value: 'it' });
     expect(states.map((name) => button().getAttribute(name))).toEqual(['true', 'true', 'country']);
     expect(button().classList.contains('is-invalid')).toBe(true);
-    expect(all('[aria-selected="true"]').map((el) => el.textContent)).toEqual(['ItalyRome']);
+    // A form can have many of them with long lists, so the items wait until it opens
+    expect(options()).toEqual([]);
+    button().click();
+    await waitFor(() => options().length === ITEMS.length);
+    expect(chosen()).toEqual(['ItalyRome']);
   });
   test('Escape closes its list and not the dialog around it, which the next one does', async () => {
     draw(ui.RichSelect, props);
@@ -176,7 +183,16 @@ describe('a combobox', () => {
     ]);
     draw(ui.ComboBox, { ...props, id: 'country', disabled: true, value: ITEMS[0] });
     expect([field().disabled, field().id, field().value]).toEqual([true, 'country', 'Japan']);
-    expect(all('[aria-selected="true"]').map((el) => el.textContent)).toEqual(['Japan']);
+  });
+  test('has its items on the page from the first time it opens, and keeps them to fade away', async () => {
+    draw(ui.ComboBox, { ...props, value: ITEMS[0] });
+    expect(options()).toEqual([]);
+    field().click();
+    await waitFor(() => options().length === ITEMS.length);
+    expect(chosen()).toEqual(['Japan']);
+    expect(key(field(), 'Escape')).toEqual(TAKEN);
+    await waitFor(() => open.size === 0);
+    expect(options().length).toBe(ITEMS.length);
   });
   test('says how many there are only while it is open', async () => {
     draw(ui.ComboBox, props);

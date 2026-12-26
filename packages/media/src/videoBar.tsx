@@ -1,5 +1,6 @@
 /** @jsxRuntime automatic */
 /** @jsxImportSource #jsx */
+import { wordsOf } from '#core/internal';
 import {
   CaptionsIcon,
   ExpandIcon,
@@ -12,14 +13,17 @@ import {
   TheaterIcon,
 } from '#icons';
 import { IconButton, MenuItem, useLocale, Menu } from '#ui';
+import { enCommon } from '#ui/internal';
 
 import type { MediaControls, MediaState } from './media';
 import { MediaSeek } from './mediaSeek';
 import { MediaVolume } from './mediaVolume';
 import type { VideoTrack } from './video';
-import { useWords } from './words';
+import { enVideo } from './wordsVideo';
 
 import s from './video.module.css';
+
+const useWords = /* @__PURE__ */ wordsOf(enCommon, enVideo);
 
 type Switch = { can: boolean; on: boolean; toggle: () => void };
 

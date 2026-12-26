@@ -1,15 +1,26 @@
 /** @jsxRuntime automatic */
 /** @jsxImportSource #jsx */
-import { useKeptFocus } from '#core/internal';
+import { wordsOf, useKeptFocus } from '#core/internal';
 import { ArrowDownIcon } from '#icons';
 import { useContext, useEffect, useRef, useState, type ReactNode } from '#jsx';
 import { Button, type LookProps, VisuallyHidden, type LoadProps } from '#ui';
-import { cx, Icon, lookOf, followEnd, type Follow, LoadLine, loadState } from '#ui/internal';
+import {
+  enCommon,
+  cx,
+  Icon,
+  lookOf,
+  followEnd,
+  type Follow,
+  LoadLine,
+  loadState,
+} from '#ui/internal';
 
 import { ChatListContext, useChatList } from './chatList';
-import { useWords } from './words';
+import { enChat } from './wordsChat';
 
 import s from './chat.module.css';
+
+const useWords = /* @__PURE__ */ wordsOf(enCommon, enChat);
 
 export type ChatProps = Omit<LookProps, 'size' | 'accent'> & {
   /** `ChatMessages`, and a `ChatInput` below. */

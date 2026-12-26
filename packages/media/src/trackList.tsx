@@ -1,15 +1,18 @@
 /** @jsxRuntime automatic */
 /** @jsxImportSource #jsx */
+import { wordsOf } from '#core/internal';
 import { PlayIcon } from '#icons';
 import type { ReactNode } from '#jsx';
 import { type LookProps, VisuallyHidden, Skeleton } from '#ui';
-import { cx, lookOf, LoadLine, loadState, formatTime } from '#ui/internal';
+import { enCommon, cx, lookOf, LoadLine, loadState, formatTime } from '#ui/internal';
 
 import { Cover } from './cover';
 import type { Track } from './playQueue';
-import { useWords } from './words';
+import { enMusic } from './wordsMusic';
 
 import s from './trackList.module.css';
+
+const useWords = /* @__PURE__ */ wordsOf(enCommon, enMusic);
 
 export type TrackListProps = LookProps & {
   tracks: readonly Track[];

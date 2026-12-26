@@ -1,5 +1,6 @@
 /** @jsxRuntime automatic */
 /** @jsxImportSource #jsx */
+import { wordsOf } from '#core/internal';
 import { MessageIcon } from '#icons';
 /** The comments of a `FontViewer`: which characters have one, and what the views and the list need for them. */
 import { useMemo, useState, type ReactNode } from '#jsx';
@@ -12,9 +13,13 @@ import type { CommentPlace, Comments, CommentThread } from './commentTypes';
 import type { FontInfo } from './fontFile';
 import { codeOf } from './fontText';
 import { useComments, type CommentsState } from './useComments';
-import { useWords } from './words';
+import { enComments } from './wordsComments';
+import { enFont } from './wordsFont';
+import { enViewers } from './wordsViewers';
 
 import s from './fontViewer.module.css';
+
+const useWords = /* @__PURE__ */ wordsOf(enComments, enFont, enViewers);
 
 /** Where in a font a comment is, to be saved as JSON. */
 export type FontPlace = CommentPlace & {

@@ -1,15 +1,18 @@
 /** @jsxRuntime automatic */
 /** @jsxImportSource #jsx */
+import { wordsOf } from '#core/internal';
 import type { ReactNode } from '#jsx';
 import { cx } from '#ui/internal';
 
 import { CardDetails, type CardDetail } from './cardDetails';
 import { CardLight } from './cardLight';
 import { TurnedCard, type CardLook } from './turnedCard';
-import { useWords } from './words';
+import { enCards } from './wordsCards';
 
 import parts from './cardParts.module.css';
 import s from './ticket.module.css';
+
+const useWords = /* @__PURE__ */ wordsOf(enCards);
 
 export type TicketProps = Omit<CardLook, 'image'> & {
   /** What it lets in to: the name of the event, or `Tokyo → Kyoto`. */

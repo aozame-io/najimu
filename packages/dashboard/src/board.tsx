@@ -1,5 +1,6 @@
 /** @jsxRuntime automatic */
 /** @jsxImportSource #jsx */
+import { wordsOf } from '#core/internal';
 import {
   ChevronDownIcon,
   ChevronLeftIcon,
@@ -18,6 +19,8 @@ import {
   Skeleton,
 } from '#ui';
 import {
+  enCommon,
+  enDrag,
   dragHandle,
   type DragStep,
   cx,
@@ -30,9 +33,10 @@ import {
 } from '#ui/internal';
 
 import { withCard } from './boardPlaces';
-import { useWords } from './words';
 
 import s from './board.module.css';
+
+const useWords = /* @__PURE__ */ wordsOf(enCommon, enDrag);
 
 export type BoardColumn = { id: string; title: string };
 

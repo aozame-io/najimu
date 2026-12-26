@@ -1,5 +1,6 @@
 /** @jsxRuntime automatic */
 /** @jsxImportSource #jsx */
+import { wordsOf } from '#core/internal';
 import { ChevronRightIcon } from '#icons';
 import { useEffect, useId, useRef, useState } from '#jsx';
 
@@ -16,7 +17,6 @@ import {
 } from '../listNav';
 import { lookOf, type LookProps } from '../look';
 import { createTyped } from '../typed';
-import { useWords } from './context';
 import { FormValue } from './formValue';
 import { VisuallyHidden } from './layout';
 import { LoadLine } from './loadParts';
@@ -24,10 +24,14 @@ import { loadState, type LoadProps } from './loadState';
 import { optionId } from './optionId';
 import { Options } from './options';
 import { keepFocus, MANUAL, showBeside } from './popup';
+import { useOpened } from './useOpened';
+import { enCommon } from './wordsCommon';
 
 import f from '../../src/field.module.css';
 import m from '../../src/motion.module.css';
 import s from './choose.module.css';
+
+const useWords = /* @__PURE__ */ wordsOf(enCommon);
 
 export type RichSelectProps = LookProps &
   LoadProps & {
@@ -69,7 +73,7 @@ export function RichSelect(props: RichSelectProps) {
   } = props;
   const listId = useId();
   const state = loadState(useWords(), props);
-  const [open, setOpen] = useState(false);
+  const { open, setOpen, wasOpen } = useOpened();
   const [active, setActive] = useState<string | undefined>(undefined);
   const typed = useRef(createTyped());
   const button = useRef<HTMLButtonElement>(null);
@@ -141,7 +145,7 @@ export function RichSelect(props: RichSelectProps) {
         <Options
           id={listId}
           aria-label={props['aria-label'] ?? placeholder}
-          items={items}
+          items={wasOpen ? items : []}
           active={active}
           selected={value === undefined ? [] : [value]}
           onChoose={(item) => choose(item.id)}

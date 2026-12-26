@@ -1,16 +1,18 @@
 /** @jsxRuntime automatic */
 /** @jsxImportSource #jsx */
+import { wordsOf } from '#core/internal';
 import { ArrowUpIcon, BackspaceIcon, CornerDownLeftIcon } from '#icons';
 import { useEffect, useRef, useState, type ReactNode } from '#jsx';
 
 import type { KeyEvent } from '../../src/keys';
-import { useWords } from './context';
 import { changeBefore, deleteBack, isTextField, typeText, type TextField } from './keyboardField';
 import type { KeyboardKeyParts, KeyboardLayout } from './keyboardKeys';
 import { keyBeside } from './keyboardNav';
 import { columnsOf, isGap, randoms, rowsOf } from './keyboardRows';
 import { KeyButton, KeyGap, KeyPad, KeyRow, type KeyTone } from './keyButton';
-import type { Words } from './words';
+import { enKeyboard, type KeyboardWords } from './wordsKeyboard';
+
+const useWords = /* @__PURE__ */ wordsOf(enKeyboard);
 
 export type KeyboardProps = {
   /** The keys: `numberKeys`, `decimalKeys`, `latinKeys`, `kanaKeys`, or a layout of the app's own. */
@@ -42,7 +44,7 @@ type Shown = { plane: string; back?: string | undefined };
 type Drawn = { label: ReactNode; name: string | undefined; tone: KeyTone; pressed?: boolean };
 
 /** What stands on a key and how it is named, where the layout does not say. */
-function drawn(key: KeyboardKeyParts, words: Words): Drawn {
+function drawn(key: KeyboardKeyParts, words: KeyboardWords): Drawn {
   const { label, name } = key;
   if (key.act === 'backspace') {
     return {

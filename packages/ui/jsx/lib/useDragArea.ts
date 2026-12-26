@@ -1,8 +1,11 @@
+import { wordsOf } from '#core/internal';
 import { createContext, useLayoutEffect, useMemo, useRef, useState } from '#jsx';
 
 import { dragArea, type DragArea, type DragOptions } from '../../drag/index';
 import { motionMs } from '../motion';
-import { useWords } from './context';
+import { enDrag } from './wordsDrag';
+
+const useWords = /* @__PURE__ */ wordsOf(enDrag);
 
 /** What a component gives: the rest comes from the provider. */
 export type DragAreaOptions = Omit<DragOptions, 'say' | 'duration' | 'words'> & {

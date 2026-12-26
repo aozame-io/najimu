@@ -1,16 +1,22 @@
 /** @jsxRuntime automatic */
 /** @jsxImportSource #jsx */
+import { wordsOf } from '#core/internal';
+
 import { cx } from '../../src/dom';
 import { Button } from '../button';
 import { lookOf, type LookProps } from '../look';
-import { useLocale, useWords } from './context';
+import { useLocale } from './context';
 import { markOf, secondsLeft } from './elapsed';
 import { VisuallyHidden } from './layout';
 import { formatTime, spokenTime } from './mediaTime';
 import { Ring } from './progress';
 import { useTimer } from './useTimer';
+import { enCommon } from './wordsCommon';
+import { enTime } from './wordsTime';
 
 import s from './timer.module.css';
+
+const useWords = /* @__PURE__ */ wordsOf(enCommon, enTime);
 
 export type TimerProps = LookProps & {
   /** How long it runs, in seconds. Changing it sets the timer back. */

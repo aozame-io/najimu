@@ -1,6 +1,6 @@
 /** @jsxRuntime automatic */
 /** @jsxImportSource #jsx */
-import { useKeptFocus } from '#core/internal';
+import { wordsOf, useKeptFocus } from '#core/internal';
 import {
   PauseIcon,
   PlayIcon,
@@ -12,16 +12,18 @@ import {
 } from '#icons';
 import type { ReactNode } from '#jsx';
 import { Button, IconButton, type LookProps, VisuallyHidden } from '#ui';
-import { cx, lookOf, percent } from '#ui/internal';
+import { enCommon, cx, lookOf, percent } from '#ui/internal';
 
 import { Cover } from './cover';
 import { MediaSeek } from './mediaSeek';
 import { MediaVolume } from './mediaVolume';
 import type { Player } from './player';
 import { repeatAfter } from './playQueue';
-import { useWords } from './words';
+import { enMusic } from './wordsMusic';
 
 import s from './playerBar.module.css';
+
+const useWords = /* @__PURE__ */ wordsOf(enCommon, enMusic);
 
 /** The button that plays and pauses. While the track waits for its data it turns, after a moment. */
 function PlayButton({ player, large = false }: { player: Player; large?: boolean }) {

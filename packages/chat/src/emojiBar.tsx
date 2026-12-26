@@ -1,11 +1,14 @@
 /** @jsxRuntime automatic */
 /** @jsxImportSource #jsx */
+import { wordsOf } from '#core/internal';
 import { cx, emojiPickerStyles as s } from '#ui/internal';
 
 import type { EmojiSection } from './emojiCells';
 import { EMOJI_FONT } from './emojiDrawn';
 import { EMOJI_TONES, handIn, type EmojiTone } from './emojiList';
-import { useWords } from './words';
+import { enEmoji } from './wordsEmoji';
+
+const useWords = /* @__PURE__ */ wordsOf(enEmoji);
 
 /** The picture of the button that goes to a group. All of them are on every device. */
 const SIGNS: Record<string, string> = {

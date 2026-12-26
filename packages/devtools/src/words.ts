@@ -1,26 +1,11 @@
 /** What the components of this package say themselves, beside the words of `@najimu/ui`. */
-import { wordsOf } from '#core/internal';
-import { en as enUi, type Words as UiWords } from '#ui';
+import { jaCode, zhHansCode, type CodeWords } from './wordsCode';
+import { jaDevice, zhHansDevice, type DeviceWords } from './wordsDevice';
+import { jaDraw, zhHansDraw, type DrawWords } from './wordsDraw';
+import { jaPage, zhHansPage, type PageToolWords } from './wordsPage';
+import { jaPicture, zhHansPicture, type PictureWords } from './wordsPicture';
 
-import { enCode, jaCode, zhHansCode, type CodeWords } from './wordsCode';
-import { enDevice, jaDevice, zhHansDevice, type DeviceWords } from './wordsDevice';
-import { jaDraw, zhHansDraw } from './wordsDraw';
-import { jaPage, zhHansPage } from './wordsPage';
-import { jaPicture, zhHansPicture } from './wordsPicture';
-import { enTools, type ToolWords } from './wordsTools';
-
-type OwnWords = CodeWords & DeviceWords & ToolWords;
-export type Words = UiWords & OwnWords;
-
-const en: Words = {
-  ...enUi,
-  ...enCode,
-  ...enDevice,
-  ...enTools,
-};
-
-/** In the language of the app. */
-export const useWords = /* @__PURE__ */ wordsOf(en);
+type OwnWords = CodeWords & DeviceWords & DrawWords & PageToolWords & PictureWords;
 
 /** The words of this package in Japanese: `words={{ ja: [ja, devtoolsJa] }}` on the provider. */
 export const devtoolsJa: OwnWords = { ...jaCode, ...jaDevice, ...jaDraw, ...jaPage, ...jaPicture };

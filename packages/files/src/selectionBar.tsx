@@ -1,13 +1,16 @@
 /** @jsxRuntime automatic */
 /** @jsxImportSource #jsx */
+import { wordsOf } from '#core/internal';
 import { CloseIcon } from '#icons';
 import { useEffect, useRef, type ReactNode } from '#jsx';
 import { IconButton, VisuallyHidden } from '#ui';
 import { cx } from '#ui/internal';
 
-import { useWords } from './words';
+import { enFiles } from './wordsFiles';
 
 import s from './selectionBar.module.css';
+
+const useWords = /* @__PURE__ */ wordsOf(enFiles);
 
 export type SelectionBarProps = {
   /** How many are chosen. With 0 the bar shows `idle`. */

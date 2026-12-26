@@ -1,12 +1,15 @@
 /** @jsxRuntime automatic */
 /** @jsxImportSource #jsx */
+import { wordsOf } from '#core/internal';
 import type { ReactNode } from '#jsx';
 
 import { DARK, drawQr, LIGHT, type QrCodeOptions } from './codeDrawing';
 import { CodeView, type CodeViewProps } from './codeView';
-import { useWords } from './words';
+import { enCodes } from './wordsCodes';
 
 import s from './codes.module.css';
+
+const useWords = /* @__PURE__ */ wordsOf(enCodes);
 
 export type QrCodeProps = CodeViewProps &
   QrCodeOptions & {

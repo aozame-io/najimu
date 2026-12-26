@@ -1,17 +1,20 @@
 /** @jsxRuntime automatic */
 /** @jsxImportSource #jsx */
+import { wordsOf } from '#core/internal';
 import { ChevronLeftIcon, ChevronRightIcon, CloseIcon } from '#icons';
 import { useEffect, useRef, type ReactNode } from '#jsx';
 import { IconButton, VisuallyHidden } from '#ui';
-import { cx, isShown, motionStyles as m } from '#ui/internal';
+import { enCommon, cx, isShown, motionStyles as m } from '#ui/internal';
 
 import { FileContent } from './fileContent';
 import { viewerFor, type FileSource, type FileViewer } from './fileReading';
 import { kindOf, type FileItem } from './files';
 import { FileThumbnail } from './fileThumbnail';
-import { useWords } from './words';
+import { enFiles } from './wordsFiles';
 
 import s from './filePreview.module.css';
+
+const useWords = /* @__PURE__ */ wordsOf(enCommon, enFiles);
 
 export type FilePreviewProps<T extends FileItem> = {
   /** The files to go through, in the order of the list. Folders are passed over. */

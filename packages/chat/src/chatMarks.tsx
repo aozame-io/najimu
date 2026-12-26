@@ -1,13 +1,16 @@
 /** @jsxRuntime automatic */
 /** @jsxImportSource #jsx */
+import { wordsOf } from '#core/internal';
 import { CheckCheckIcon, CheckIcon } from '#icons';
 import { useEffect, useState, type ReactNode } from '#jsx';
 import { type IconLike, AvatarGroup, type AvatarProps, useLocale, VisuallyHidden } from '#ui';
 import { cx, Icon } from '#ui/internal';
 
-import { useWords } from './words';
+import { enMessages } from './wordsMessages';
 
 import s from './chatMarks.module.css';
+
+const useWords = /* @__PURE__ */ wordsOf(enMessages);
 
 export type ChatDividerProps = {
   /** The day, or that what follows is new: `Today`, `New messages`. */

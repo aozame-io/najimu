@@ -1,9 +1,12 @@
 /** @jsxRuntime automatic */
 /** @jsxImportSource #jsx */
+import { wordsOf } from '#core/internal';
 import { CameraIcon, CheckIcon, CloseIcon, ResetIcon } from '#icons';
 import { useEffect, useRef, useState, type ReactNode } from '#jsx';
 import { Button, IconButton, type LookProps } from '#ui';
 import {
+  enCommon,
+  enCamera,
   Icon,
   type CameraError,
   type Photo,
@@ -16,7 +19,9 @@ import {
   cameraStyles as s,
 } from '#ui/internal';
 
-import { useWords } from './words';
+import { enCrop } from './wordsCrop';
+
+const useWords = /* @__PURE__ */ wordsOf(enCommon, enCamera, enCrop);
 
 export type PhotoCameraProps = LookProps &
   Pick<CameraOptions, 'height' | 'onError' | 'side' | 'source' | 'width'> &

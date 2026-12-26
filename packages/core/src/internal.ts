@@ -2,6 +2,7 @@
 export { inTheme } from './color';
 export { localeTag, useGivenLocale } from './context';
 export { directionOf } from './direction';
+export { dateFormat, numberFormat, relativeFormat } from './intl';
 export { giveStyles } from './serverStyles';
 export { wordsOf } from './useWords';
 export { linkOf } from './follow';
