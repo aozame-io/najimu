@@ -61,7 +61,7 @@ type TextRule = {
 };
 
 /** `value` of a `font-size` or `line-height` for the reader's setting; the same when it does not matter. */
-function scaleSize(value: string, by: Conditions, { root, read }: TextRule): string {
+export function scaleSize(value: string, by: Conditions, { root, read }: TextRule): string {
   const factor = by.textZoom ?? by.textScale ?? 1;
   const all = by.textZoom !== undefined;
   const keyword = KEYWORDS[value.toLowerCase()];
