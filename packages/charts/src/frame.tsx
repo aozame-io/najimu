@@ -11,6 +11,7 @@ import {
   namedEvery,
   nameOf,
   notesOf,
+  rowColorsOf,
   valuesOf,
   writerOf,
   type ChartFormat,
@@ -137,19 +138,20 @@ export function Frame({
   const names = data.map((row) => nameOf(row, x));
   const values = valuesOf(data, series);
   const notes = notesOf(data, series);
+  const rowColors = mark === 'bar' ? rowColorsOf(data, series) : [];
   const marks = knownMarks(given);
   const [every, everyNarrow] = [
     namedEvery(names.length, NAMES),
     namedEvery(names.length, NAMES / 2),
   ];
-  const key = (at: number): ReactElement => (
+  const key = (at: number, mine?: string): ReactElement => (
     <span
       className={cx(
         s['key'],
         mark === 'line' && s['is-line'],
         mark === 'line' && series[at]?.dashed === true && s['is-dashed'],
       )}
-      style={markOf(colors[at] ?? '', at)}
+      style={mine === undefined ? markOf(colors[at] ?? '', at) : styleOf({ '--mark': mine })}
     />
   );
   return (
@@ -200,7 +202,7 @@ export function Frame({
                     const note = notes[row]?.[at] ?? '';
                     return (
                       <div key={id}>
-                        {key(at)}
+                        {key(at, rowColors[row]?.[at])}
                         <span>{seriesName}</span>
                         <b>{value === null ? '–' : write(value)}</b>
                         {note === '' ? null : <span className={s['note']}>{note}</span>}

@@ -83,6 +83,14 @@ export const PROPS_JA: Readonly<Record<string, string>> = {
     '最初に選ばれている月。アプリが値を持たないときに書きます。',
   'The chosen month, as `2026-03` in every language. Undefined while one of the two is not chosen. Left out, the control keeps it itself.':
     '選ばれている月。どの言語でも `2026-03` の形です。2 つのどちらかが選ばれていない間は undefined。書かなければ部品が自分で持ちます。',
+  'In a bar chart, the key of a color for single bars, such as a grey for the months of last year. What it names is written as `color` is. A row without one has the color of the series. Say what the color means in words too, such as in the name of the row or in a `note`.':
+    '棒グラフで、1 本ごとの色が入っているキー。去年の月を灰色にするときなどに使います。色の書き方は `color` と同じです。色の無い行は系列の色になります。色の意味は、行の名前や `note` に言葉でも書いてください。',
+  '`null` where there is no number: a dash stands in its place, and there is no bar.':
+    '数が無いときは `null`。「–」と出て、棒は付きません。',
+  'A few words after the name, quieter than it, such as `of 40 calls`. A `Badge` or a `Link` can stand there too.':
+    '名前の後ろに、名前より控えめに出す短い言葉。「40 件のうち」など。`Badge` や `Link` も置けます。',
+  'Called with the id and the row of a point that is pressed: by a click, a tap, or Enter while the arrow keys are on it. For opening something: a press then does not choose the point, and the arrow keys, which go from point to point, do not call it.':
+    '点が押されたときに、その id と行を渡して呼びます。クリック、タップ、矢印キーで点に来てからの Enter のどれかです。何かを開くときに使います。これを渡すと、押しても点は選ばれません。矢印キーで点から点へ移るだけでは呼びません。',
   'What the color says. `neutral` says nothing: a count, a tag.':
     '色が伝えること。`neutral` は何も伝えません（件数やタグなど）。',
   'What a color says. `neutral` says nothing: a count, a tag.':

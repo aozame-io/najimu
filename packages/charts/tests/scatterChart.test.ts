@@ -205,6 +205,24 @@ describe('choosing a point', () => {
     ]);
   });
 
+  test('with `onOpen` a press opens the point, and the arrow keys only go there', async () => {
+    const [opened, chosen]: unknown[][] = [[], []];
+    const list = await live({
+      onOpen: (id, row) => void opened?.push(`${id} ${String(row['name'])}`),
+      onSelect: (id) => void chosen?.push(id),
+    });
+    // The third is not near any point
+    [110, 110, 150].forEach((x) => {
+      list.dispatchEvent(pointer('click', x, 53));
+    });
+    expect([opened, chosen]).toEqual([['8 #8', '8 #8'], []]);
+    ['ArrowRight', 'ArrowRight', 'Enter', ' '].forEach((key) => {
+      press(key);
+    });
+    press('Enter', { repeat: true });
+    expect([opened, chosen]).toEqual([Array.from({ length: 4 }, () => '8 #8'), ['7', '8']]);
+  });
+
   test('the pointer shows a point without choosing it, until Escape or until it leaves', async () => {
     const list = await live({ selected: '7' });
     await tipIs('#7');

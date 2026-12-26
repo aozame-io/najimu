@@ -92,6 +92,34 @@ export default function Answered() {
 }
 ```
 
+### A bar of another color
+
+`rowColor` of a series names the key of a color for single bars: a grey for what is over, or a color for the one that is meant. The color does not
+say what it means, so say that in words too, as the year in the names below, or with a `note`.
+
+```tsx file=src/LastYear.tsx live=330
+import { BarChart } from '@najimu/charts/react';
+
+const OLD = 'var(--najimu-text-muted)';
+const quarters = [
+  { quarter: 'Q3 2025', orders: 620, color: OLD },
+  { quarter: 'Q4 2025', orders: 710, color: OLD },
+  { quarter: 'Q1 2026', orders: 690 },
+  { quarter: 'Q2 2026', orders: 840 },
+];
+
+export default function LastYear() {
+  return (
+    <BarChart
+      label="Orders by quarter"
+      data={quarters}
+      x="quarter"
+      series={[{ key: 'orders', label: 'Orders', rowColor: 'color' }]}
+    />
+  );
+}
+```
+
 ### Numbers that are on their way
 
 While the numbers are fetched, give the chart `loading`. With no rows yet, the words take the place of the plot and are as high as it, so nothing
@@ -261,6 +289,8 @@ export default function Pages() {
 }
 ```
 
+`note` puts a few words after a name, such as `of 40 calls`, or a `Badge`. A `value` of `null` is written as a dash, for what has no number.
+
 <!-- props: BarListProps BarListItem -->
 
 ## Points
@@ -316,7 +346,9 @@ export default function Merged() {
 Near a point, the pointer shows its name and its numbers. A click chooses the point, and a tap chooses the nearest one, so
 nobody has to hit it. With the keyboard, every point is reached with the left and right arrows alone, which go along `x`,
 and with up and down alone, which go along `y`. <kbd>Esc</kbd> lets the point go. `onSelect` tells you which one is chosen, by
-what is under `id` in its row, and `selected` lets you choose it yourself. This needs the script of the page. Without it,
+what is under `id` in its row, and `selected` lets you choose it yourself. To open something with a press, such as
+the page of a pull request, give it `onOpen`: a click, a tap or <kbd>Enter</kbd> then opens the point instead of choosing it, and the arrow keys do not
+open anything on their way. All of this needs the script of the page. Without it,
 the points and the table are there all the same.
 
 ### Days and times

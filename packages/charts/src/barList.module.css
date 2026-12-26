@@ -22,6 +22,10 @@
   overflow-wrap: anywhere;
 }
 
+.note {
+  color: var(--najimu-text-muted);
+}
+
 .value {
   font-weight: var(--najimu-weight-bold);
   font-variant-numeric: tabular-nums;

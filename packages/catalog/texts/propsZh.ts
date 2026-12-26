@@ -77,6 +77,14 @@ export const PROPS_ZH: Readonly<Record<string, string>> = {
     '最初选中的月份，用于应用不保存该值时。',
   'The chosen month, as `2026-03` in every language. Undefined while one of the two is not chosen. Left out, the control keeps it itself.':
     '所选月份，在每种语言中都为 `2026-03`。两者之一未选时为 undefined。省略时由组件自己保存。',
+  'In a bar chart, the key of a color for single bars, such as a grey for the months of last year. What it names is written as `color` is. A row without one has the color of the series. Say what the color means in words too, such as in the name of the row or in a `note`.':
+    '在柱状图中，单根柱子的颜色所在的键，例如去年的月份用灰色。颜色的写法与 `color` 相同。没有颜色的行使用系列的颜色。请同时用文字说明颜色的含义，例如写在行的名称或 `note` 里。',
+  '`null` where there is no number: a dash stands in its place, and there is no bar.':
+    '没有数字时为 `null`：显示“–”，并且没有条形。',
+  'A few words after the name, quieter than it, such as `of 40 calls`. A `Badge` or a `Link` can stand there too.':
+    '名称后面的几个字，比名称低调，例如“共 40 个电话”。也可以放 `Badge` 或 `Link`。',
+  'Called with the id and the row of a point that is pressed: by a click, a tap, or Enter while the arrow keys are on it. For opening something: a press then does not choose the point, and the arrow keys, which go from point to point, do not call it.':
+    '按下某个点时，以它的 id 和行来调用：单击、点按，或用方向键到达后按 Enter。用于打开内容：这时按下不会选择该点，用方向键在点之间移动也不会调用它。',
   'What the color says. `neutral` says nothing: a count, a tag.':
     '颜色表达的意思。`neutral` 不表达任何意思，例如数量、标签。',
   'What a color says. `neutral` says nothing: a count, a tag.':

@@ -52,3 +52,6 @@ There is **no error** for these.
 - `Progress` without `value` shows that something goes on. `max` is 1 when it is left out, also in `ProgressCircle` and `Meter`
 - `SegmentedControl` has `disabled`
 - `UiProvider tokens` takes `headingSize`, `fontWeight`, `fontWeightBold`, `space`, `shadow`, `shadowSmall` and `chartColors`. See [Theming](./theming.md)
+- `BarChart` colors single bars with `rowColor`, `BarList` takes `null` and a `note`, and `ScatterChart` has `onOpen` for a press. See [Charts](./charts.md)
+- `SearchField` calls the `onKeyDown` of the app, which it left out before
+- `EventTimeline` puts `periods` that do not overlap into one column

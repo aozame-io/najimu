@@ -1,7 +1,7 @@
 /** @jsxRuntime automatic */
 /** @jsxImportSource #jsx */
 import { cx, markOf, styleOf } from './cx';
-import { axisOf, colorsOf, fromZero, stackOf, valuesOf, type Part } from './data';
+import { axisOf, colorsOf, fromZero, rowColorsOf, stackOf, valuesOf, type Part } from './data';
 import { Frame, type ChartProps } from './frame';
 import { placeOf, type Scale } from './scale';
 
@@ -56,17 +56,19 @@ export function BarChart({ stacked = false, min, max, ...props }: BarChartProps)
     );
   };
   const colors = colorsOf(series);
-  const bar = (parts: readonly (Part | null)[], at: number) => {
+  const own = rowColorsOf(data, series);
+  const bar = (parts: readonly (Part | null)[], at: number, row: number) => {
     const part = parts[at];
     if (part === null || part === undefined || part.to === part.from) return null;
     const isUp = part.to > part.from;
+    const color = own[row]?.[at];
     return (
       <span
         key={series[at]?.key}
         className={cx(s['bar'], isEnd(parts, at) && (isUp ? s['is-up'] : s['is-down']))}
         style={styleOf({
           ...boxOf(scale, part, stacked && part.from !== 0),
-          ...markOf(colors[at] ?? '', at),
+          ...(color === undefined ? markOf(colors[at] ?? '', at) : { '--mark': color }),
         })}
       />
     );
@@ -81,9 +83,9 @@ export function BarChart({ stacked = false, min, max, ...props }: BarChartProps)
         return (
           <div className={s['bars']}>
             {stacked ? (
-              <span>{parts.map((_, at) => bar(parts, at))}</span>
+              <span>{parts.map((_, at) => bar(parts, at, row))}</span>
             ) : (
-              parts.map((_, at) => <span key={series[at]?.key}>{bar(parts, at)}</span>)
+              parts.map((_, at) => <span key={series[at]?.key}>{bar(parts, at, row)}</span>)
             )}
           </div>
         );

@@ -52,5 +52,8 @@
 - `value` の無い `Progress` は、進んでいることだけを見せます。`max` は省くと 1 です。`ProgressCircle` と `Meter` も同じです
 - `SegmentedControl` に `disabled` が付きました
 - `UiProvider` の `tokens` に `headingSize`、`fontWeight`、`fontWeightBold`、`space`、`shadow`、`shadowSmall`、`chartColors` が増えました。[テーマ](./theming.md)を見てください
+- `BarChart` は `rowColor` で 1 本ごとに色を変えられます。`BarList` は `null` と `note` を受け取り、`ScatterChart` には押したときの `onOpen` が付きました。[チャート](./charts.md)を見てください
+- `SearchField` は、アプリの `onKeyDown` も呼びます。前は呼んでいませんでした
+- `EventTimeline` は、重ならない `periods` を同じ列にまとめます
 
-<!-- translated from: 19b3df99eca2 -->
+<!-- translated from: 2e03981c9aa6 -->

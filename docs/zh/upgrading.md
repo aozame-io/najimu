@@ -49,5 +49,8 @@
 - 没有 `value` 的 `Progress` 只表明正在进行。省略 `max` 时为 1，`ProgressCircle` 和 `Meter` 也一样
 - `SegmentedControl` 有了 `disabled`
 - `UiProvider` 的 `tokens` 增加了 `headingSize`、`fontWeight`、`fontWeightBold`、`space`、`shadow`、`shadowSmall` 和 `chartColors`。请看[主题](./theming.md)
+- `BarChart` 可以用 `rowColor` 为单根柱子指定颜色，`BarList` 接受 `null` 和 `note`，`ScatterChart` 有了按下时调用的 `onOpen`。请看[图表](./charts.md)
+- `SearchField` 也会调用应用的 `onKeyDown`，以前不会
+- `EventTimeline` 把不重叠的 `periods` 放在同一列
 
-<!-- translated from: 19b3df99eca2 -->
+<!-- translated from: 2e03981c9aa6 -->
