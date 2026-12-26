@@ -1,0 +1,28 @@
+.sample-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--najimu-space-s);
+  align-items: center;
+  justify-content: space-between;
+  padding: var(--najimu-space-s) var(--najimu-space-m);
+  font: var(--najimu-text-m) / 1.45 var(--najimu-font);
+  color: var(--najimu-text);
+  background: var(--najimu-surface);
+  border-bottom: 1px solid var(--najimu-border);
+}
+
+.sample-bar > span {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--najimu-space-s);
+}
+
+.sample-text {
+  margin: 0;
+}
+
+@media (width <= 480px) {
+  .sample-wide {
+    display: none;
+  }
+}

@@ -1,0 +1,11 @@
+/* As many as fit, over the whole width: a `Grid` leaves room for more at the end */
+.numbers,
+.two {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(150px, 100%), 1fr));
+  gap: var(--najimu-space-l);
+}
+
+.two {
+  grid-template-columns: repeat(auto-fit, minmax(min(340px, 100%), 1fr));
+}

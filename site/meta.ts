@@ -17,3 +17,6 @@ export const REST_CSS = 'fonts/ja-rest.css';
 
 /** カタログ（packages/catalog）を置くフォルダ。`<SITE>catalog/` で開く */
 export const CATALOG_DIR = 'catalog';
+
+/** サンプルアプリ（samples/）を置くフォルダ。`<SITE>apps/` で開く */
+export const APPS_DIR = 'apps';

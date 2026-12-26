@@ -1,0 +1,19 @@
+{
+  "name": "@najimu/samples",
+  "private": true,
+  "description": "Small apps for different uses, each in a look of its own",
+  "//": "npm には出さない（pack.ts を置かない）。サイトの apps/ に出るサンプルアプリ。使う人と同じく、npm に出す形の部品で組み立てる（build.ts）",
+  "type": "module",
+  "devDependencies": {
+    "@najimu/charts": "workspace:*",
+    "@najimu/core": "workspace:*",
+    "@najimu/dashboard": "workspace:*",
+    "@najimu/icons": "workspace:*",
+    "@najimu/media": "workspace:*",
+    "@najimu/ui": "workspace:*",
+    "hono": "5.0.3",
+    "preact": "11.3.0",
+    "react": "19.3.1",
+    "react-dom": "19.3.1"
+  }
+}

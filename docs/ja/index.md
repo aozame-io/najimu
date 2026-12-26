@@ -13,6 +13,10 @@ hero:
       text: 部品を見る
       link: /ja/components/
     - theme: alt
+      text: サンプルアプリを開く
+      link: /apps/?lang=ja
+      target: _self
+    - theme: alt
       text: カタログを開く
       link: /catalog/
       target: _self
@@ -89,5 +93,6 @@ Najimu は、コンポーネントカタログ [Soroe](https://aozame-io.github.
 3. [フォーム](./forms.md)を作る
 
 [Najimu のカタログ](https://aozame-io.github.io/najimu/catalog/)では、すべての部品をすべての状態で見られます。
+アプリまるごとの例は、[サンプルアプリ](./samples.md)で見られます。見た目は 1 つずつ違います。
 
-<!-- translated from: f0f968e7900f -->
+<!-- translated from: 8486d172229d -->

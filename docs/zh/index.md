@@ -13,6 +13,10 @@ hero:
       text: 查看组件
       link: /zh/components/
     - theme: alt
+      text: 打开示例应用
+      link: /apps/?lang=zh
+      target: _self
+    - theme: alt
       text: 打开目录
       link: /catalog/
       target: _self
@@ -85,5 +89,6 @@ Najimu 源自为组件目录 [Soroe](https://aozame-io.github.io/soroe/) 的界�
 3. 制作一个[表单](./forms.md)
 
 在 [Najimu 目录](https://aozame-io.github.io/najimu/catalog/)中可以看到每个组件的每种状态。
+想看完整的应用，请打开[示例应用](./samples.md)，每个外观都不同。
 
-<!-- translated from: f0f968e7900f -->
+<!-- translated from: 8486d172229d -->

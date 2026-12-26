@@ -1,0 +1,41 @@
+.bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--najimu-space-s);
+  align-items: center;
+  padding: var(--najimu-space-s) var(--najimu-space-m);
+  font: var(--najimu-text-m) / 1.45 var(--najimu-font);
+  color: var(--najimu-text);
+  background: var(--najimu-surface);
+  border-bottom: 1px solid var(--najimu-border);
+}
+
+.end {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--najimu-space-s);
+  margin-inline-start: auto;
+}
+
+.sample {
+  display: inline-flex;
+}
+
+.sample > span {
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 36px;
+  border: 1px solid;
+}
+
+.sample > span > span {
+  width: 16px;
+  height: 16px;
+}
+
+@media (width <= 480px) {
+  .wide {
+    display: none;
+  }
+}

@@ -185,6 +185,10 @@ run = "bun scripts/release.ts register"
 # 公開を信頼させる `npm trust` に当たるものが Bun に無いので、npm のために入れる（release.yml と同じ版）
 tools = { node = "26.15.1" }
 
+[tasks."dev:samples"]
+description = "サンプルアプリ（samples/）を npm に出す形の部品で組み立てて開く。直したら起こし直す"
+run = "bun samples/serve.ts 6317"
+
 [tasks."dev:catalog"]
 description = "カタログ（packages/catalog）を Preact で開く"
 depends = ["setup"]
