@@ -45,6 +45,20 @@ export {
 } from './frameChannel';
 export { DeviceFrame, type DeviceFrameProps, type OwnDevice } from './deviceFrame';
 export { devices, type Device, type DeviceGroup, type DeviceId } from './devices';
-export type { DeviceKind } from './deviceShape';
-export type { Angle as DeviceAngle, AngleId as DeviceAngleId } from './deviceTilt';
+export { DeviceArt, type DeviceArtProps } from './deviceArt';
+export {
+  deviceKind,
+  deviceShape,
+  type DeviceAbout,
+  type DeviceKind,
+  type DeviceShape,
+} from './deviceShape';
+export {
+  angleId as deviceAngleId,
+  ANGLES as deviceAngles,
+  deviceTilt,
+  type Angle as DeviceAngle,
+  type AngleId as DeviceAngleId,
+} from './deviceTilt';
+export { TurnPad, type TurnPadProps } from './turnPad';
 export { devtoolsJa, devtoolsZhHans } from './words';

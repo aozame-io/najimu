@@ -1,22 +1,95 @@
+/**
+ * README と docs/ から、公開したサイト（SITE）とこのリポジトリ（REPO）へ絶対 URL で張ったリンクに、行き先があるか。
+ * パッケージの README は npm にも出るので、絶対 URL で書く。docs/ の中の相対リンクは `mise run site:build` が見る。
+ */
 import { expect, test } from 'bun:test';
+import { stat } from 'node:fs/promises';
+import { join } from 'node:path';
 
-import { deadOwnLinks } from '../../site/ownLinks';
+import { slugify } from '../../site/docs';
+import { CATALOG_DIR, REPO, SITE } from '../../site/meta';
 
-test('このリポジトリとサイトへの絶対 URL は、行き先が無ければ見つける。よそのサイトは見ない', async () => {
-  const text = [
-    '[a](https://github.com/aozame-io/najimu/blob/main/docs/a.md#top). [b](https://github.com/aozame-io/najimu/tree/main/docs/b)',
-    '[a](https://aozame-io.github.io/najimu/a) https://aozame-io.github.io/najimu/ [b](https://aozame-io.github.io/najimu/b)',
-    '[s](https://aozame-io.github.io/najimu/catalog/?path=/story/a--one) [t](https://aozame-io.github.io/najimu/catalog/?path=/docs/gone--docs)',
-    'https://github.com/aozame-io/najimu/issues https://example.com/gone',
-  ].join('\n');
-  const dead = await deadOwnLinks(new Map([['x.md', text]]), {
-    inRepo: (path) => Promise.resolve(path === 'docs/a.md'),
-    inSite: (path) => Promise.resolve(['', 'a'].includes(path)),
-    entries: new Set(['a--one']),
+const ROOT = join(import.meta.dir, '../..');
+
+/** サイトのパスの元になる docs/ のページ。`main/` はまだ出していない版の置き場所で、ページは同じ */
+function pageOf(path: string): string {
+  const page = path.replace(/^main\//u, '');
+  return `docs/${page === '' || page.endsWith('/') ? `${page}index` : page.replace(/\.html$/u, '')}.md`;
+}
+
+/** リンクの行き先のファイルかフォルダ（リポジトリからのパス）。自分たちのものでなければ undefined */
+function targetOf(url: string): string | undefined {
+  const [path = ''] = url.split(/[?#]/u);
+  if (path.startsWith(SITE)) {
+    const page = path.slice(SITE.length);
+    return page.startsWith(`${CATALOG_DIR}/`) ? 'packages/catalog' : pageOf(page);
+  }
+  return new RegExp(`^${RegExp.escape(REPO)}/(?:blob|tree)/main/(?<file>.+)`, 'u').exec(path)
+    ?.groups?.['file'];
+}
+
+const headings = (markdown: string): string[] =>
+  [...markdown.matchAll(/^#{1,6} (?<text>.+)$/gmu)].map(({ groups }) => {
+    const text = groups?.['text'] ?? '';
+    // 訳の見出しは、原文と同じ id を `{#…}` で書いている
+    return /\{#(?<id>[^}]+)\}$/u.exec(text)?.groups?.['id'] ?? slugify(text.replaceAll('`', ''));
   });
-  expect(dead).toEqual([
-    'x.md の https://github.com/aozame-io/najimu/tree/main/docs/b の行き先が無い',
-    'x.md の https://aozame-io.github.io/najimu/b の行き先が無い',
-    'x.md の https://aozame-io.github.io/najimu/catalog/?path=/docs/gone--docs の行き先が無い',
-  ]);
+
+async function isDead(url: string): Promise<boolean> {
+  const target = targetOf(url);
+  if (target === undefined) return false;
+  const path = join(ROOT, target);
+  const found = await stat(path).catch(() => undefined);
+  if (found === undefined) return true;
+  const hash = url.split('#')[1];
+  if (hash === undefined || !target.endsWith('.md')) return false;
+  return !headings(await Bun.file(path).text()).includes(decodeURIComponent(hash));
+}
+
+const deadLinks = async (markdown: string): Promise<string[]> => {
+  const urls = [...markdown.matchAll(/https:\/\/[^\s<>()"'`]+/gu)].map(([url]) =>
+    url.replace(/[.,:;]+$/u, ''),
+  );
+  const dead = await Promise.all(urls.map(isDead));
+  return urls.filter((_, i) => dead[i] === true);
+};
+
+test.each([
+  [`${SITE}ui/icons`],
+  [`${SITE}ja/no-such-page`],
+  [`${SITE}install#no-such-heading`],
+  [`${REPO}/blob/main/docs/ui/street-map.md`],
+])('行き先の無いリンクを挙げる: %s', async (url) => {
+  expect(await deadLinks(`See [the guide](${url}), or <${url}>.`)).toEqual([url, url]);
+});
+
+test.each([
+  [SITE],
+  [`${SITE}icons`],
+  [`${SITE}ja/components/`],
+  [`${SITE}main/theming#light-and-dark`],
+  [`${SITE}ja/install#nextjs-and-server-components`],
+  [`${SITE}catalog/?path=/docs/a`],
+  [`${REPO}/tree/main/packages/ui#readme`],
+  [`${REPO}/releases`],
+  ['https://example.com/ui/icons'],
+])('行き先のあるリンクと、よそのサイトは挙げない: %s', async (url) => {
+  expect(await deadLinks(`See ${url}.`)).toEqual([]);
+});
+
+test('README と docs/ のリンクに行き先がある', async () => {
+  const globs = ['README.md', 'packages/*/README.md', 'docs/**/*.md'];
+  const listed = await Promise.all(
+    globs.map((glob) => Array.fromAsync(new Bun.Glob(glob).scan({ cwd: ROOT }))),
+  );
+  const files = listed.flat();
+  expect(files).toContain('packages/icons/README.md');
+  expect(files).toContain('docs/ja/index.md');
+  const found = await Promise.all(
+    files.toSorted().map(async (file) => {
+      const dead = await deadLinks(await Bun.file(join(ROOT, file)).text());
+      return dead.map((url) => `${file}: ${url}`);
+    }),
+  );
+  expect(found.flat()).toEqual([]);
 });

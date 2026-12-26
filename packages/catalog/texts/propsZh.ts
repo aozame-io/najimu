@@ -2228,6 +2228,21 @@ export const PROPS_ZH: Readonly<Record<string, string>> = {
     '从哪一侧看：`left`、`right`、`above`、`below`、`corner`，或最大 75 的角度。`x` 是上下倾斜，大于 0 时朝上；`y` 是左右转动，大于 0 时朝右。',
   'Lets the user turn it, by dragging or with the arrow keys: called with the new `angle`. While it is given, a press on the device turns it, and does not reach what is on the screen.':
     '让用户通过拖动或方向键转动它，调用时传入新的 `angle`。传入期间，按住设备会转动它，无法点到屏幕上的内容。',
+  'What is drawn, from `deviceShape`.': '要画的设备形状，由 `deviceShape` 得到。',
+  'How large it is drawn: 1 is a pixel of the device for a pixel of the page.':
+    '绘制的大小。为 1 时，设备的一个像素就是页面的一个像素。',
+  'The color of what is on the screen, which goes on in the strip beside the camera of a phone.':
+    '屏幕上内容的颜色，手机摄像头两侧的区域也用这个颜色。',
+  'Draws the edge of the device too, for one that is seen from another side with `deviceTilt`.':
+    '同时画出设备的厚度，用于通过 `deviceTilt` 从其他角度展示时。',
+  'How the device is turned now: a name such as `left`, or degrees up to 75.':
+    '设备当前的朝向：`left` 等名称，或最大 75 的角度。',
+  'Called with the new `angle`, while it is dragged and for each key.':
+    '拖动期间以及每次按键时调用，传入新的 `angle`。',
+  'The name of the device that it turns, for screen readers.':
+    '所转动设备的名称，供屏幕阅读器使用。',
+  'For another place than all of the element around it, or for `touch-action: none` where the page does not scroll: a swipe up or down then turns the device too.':
+    '用于放在与外层整个元素不同的位置。在不滚动的页面上设为 `touch-action: none` 后，纵向滑动也会转动设备。',
   'The camera to begin with: `back`.': '最先使用的相机：`back`。',
   'Another place the picture comes from, in place of the camera: for a test, or for an app in a shell of its own.':
     '代替相机的画面来源：用于测试，或运行在自有外壳中的应用。',

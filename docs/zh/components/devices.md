@@ -122,4 +122,61 @@ export default function Own() {
 
 <!-- props: DeviceFrame -->
 
-<!-- translated from: 75777cd473e8 -->
+## 由应用自己放置屏幕 {#a-screen-that-your-app-places-itself}
+
+`DeviceFrame` 会把屏幕上的内容放进设备里。有些情况下做不到，例如显示或隐藏设备时 `<iframe>` 不能重新加载，或者画布有自己的缩放。这时可以用 `DeviceArt`：它只画设备，屏幕由应用自己叠放在上面。
+
+```tsx file=src/OwnScreen.tsx live=520
+import {
+  DeviceArt,
+  deviceShape,
+  deviceTilt,
+  TurnPad,
+  type DeviceAngle,
+} from '@najimu/devtools/react';
+import { useState } from 'react';
+
+const SCALE = 0.45;
+const shape = deviceShape('punch', { width: 412, height: 924 });
+const px = (n: number) => `${n * SCALE}px`;
+
+export default function OwnScreen() {
+  const [angle, setAngle] = useState<DeviceAngle>({ x: 0, y: 30 });
+  const { width, height, screen, insets, corners } = shape;
+  return (
+    <div style={{ position: 'relative', width: px(width), height: px(height) }}>
+      <div style={{ transform: deviceTilt(shape, angle, SCALE), transformStyle: 'preserve-3d' }}>
+        <DeviceArt
+          shape={shape}
+          scale={SCALE}
+          background="#d8f3dc"
+          tilted={angle.x !== 0 || angle.y !== 0}
+        />
+        <div
+          style={{
+            position: 'absolute',
+            top: px(insets.top),
+            left: px(insets.left),
+            width: px(screen.width),
+            height: px(screen.height),
+            borderRadius: corners.map(px).join(' '),
+            background: '#d8f3dc',
+          }}
+        >
+          <p style={{ margin: 0, padding: 16, color: '#1b4332' }}>Your screen</p>
+        </div>
+      </div>
+      <TurnPad angle={angle} onAngle={setAngle} name="Pixel 11" />
+    </div>
+  );
+}
+```
+
+- `deviceShape` 返回包围屏幕的设备的尺寸：`width` 和 `height` 是整个设备的大小，`insets` 是屏幕四周边框的宽度，`corners` 是屏幕圆角的大小。它们都是设备的 CSS 像素，使用时要乘以绘制时的 `scale`
+- `deviceKind` 根据屏幕的尺寸决定画成什么样子，适合由用户输入尺寸的情况
+- `deviceTilt` 返回某个角度对应的 CSS `transform`。`tilted` 会画出从侧面看到的设备厚度
+- `TurnPad` 覆盖外层的整个元素，让用户转动设备。`deviceAngles` 包含有名称的角度的数值，`deviceAngleId` 查找某个角度的名称，可用于角度菜单
+
+<!-- props: DeviceArt TurnPad -->
+
+<!-- translated from: fb1a135bd5d8 -->

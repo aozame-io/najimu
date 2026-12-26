@@ -126,4 +126,61 @@ export default function Own() {
 
 <!-- props: DeviceFrame -->
 
-<!-- translated from: 75777cd473e8 -->
+## 画面の位置をアプリで決める {#a-screen-that-your-app-places-itself}
+
+`DeviceFrame` は、画面に映すものを端末の中に入れます。端末の枠を付け外ししても `<iframe>` を読み込み直したくないときや、独自の拡大と縮小があるキャンバスでは、その形にできません。そのときは `DeviceArt` で端末の絵だけを描き、画面はアプリがその上に重ねます。
+
+```tsx file=src/OwnScreen.tsx live=520
+import {
+  DeviceArt,
+  deviceShape,
+  deviceTilt,
+  TurnPad,
+  type DeviceAngle,
+} from '@najimu/devtools/react';
+import { useState } from 'react';
+
+const SCALE = 0.45;
+const shape = deviceShape('punch', { width: 412, height: 924 });
+const px = (n: number) => `${n * SCALE}px`;
+
+export default function OwnScreen() {
+  const [angle, setAngle] = useState<DeviceAngle>({ x: 0, y: 30 });
+  const { width, height, screen, insets, corners } = shape;
+  return (
+    <div style={{ position: 'relative', width: px(width), height: px(height) }}>
+      <div style={{ transform: deviceTilt(shape, angle, SCALE), transformStyle: 'preserve-3d' }}>
+        <DeviceArt
+          shape={shape}
+          scale={SCALE}
+          background="#d8f3dc"
+          tilted={angle.x !== 0 || angle.y !== 0}
+        />
+        <div
+          style={{
+            position: 'absolute',
+            top: px(insets.top),
+            left: px(insets.left),
+            width: px(screen.width),
+            height: px(screen.height),
+            borderRadius: corners.map(px).join(' '),
+            background: '#d8f3dc',
+          }}
+        >
+          <p style={{ margin: 0, padding: 16, color: '#1b4332' }}>Your screen</p>
+        </div>
+      </div>
+      <TurnPad angle={angle} onAngle={setAngle} name="Pixel 11" />
+    </div>
+  );
+}
+```
+
+- `deviceShape` は、画面を囲む端末の寸法を返します。`width` と `height` は端末全体の大きさ、`insets` は画面の上下左右にある枠の幅、`corners` は画面の角の丸みです。どれも端末の CSS ピクセルなので、描くときの `scale` を掛けて使います
+- `deviceKind` は、画面の大きさから端末の形を決めます。使う人が大きさを入力するときに使います
+- `deviceTilt` は、角度に合う CSS の `transform` を返します。`tilted` を付けると、横から見える端末の厚みも描きます
+- `TurnPad` は外側の要素全体に重なり、使う人が端末の向きを変えられるようにします。名前の付いた角度の値は `deviceAngles` にあります。`deviceAngleId` は角度から名前を探すので、角度を選ぶメニューに使えます
+
+<!-- props: DeviceArt TurnPad -->
+
+<!-- translated from: fb1a135bd5d8 -->

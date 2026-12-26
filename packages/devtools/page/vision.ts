@@ -1,8 +1,10 @@
 /**
  * How a page looks to people who see less, or other colors: filters for CSS, taken from Storybook's
  * a11y addon (MIT, see THIRD_PARTY_NOTICES.md) so that the simulations look the same.
+ *
+ * `VISION` has the CSS `filter` for each. Those with a `url()` need `VISION_FILTER_DEFS` in the page.
  */
-const VISION = {
+export const VISION = {
   blurred: 'blur(2px)',
   reducedContrast: 'url("#storybook-a11y-vision-reduced-contrast")',
   deuteranopia: 'url("#storybook-a11y-vision-deuteranopia")',
@@ -25,7 +27,8 @@ export type Vision = keyof typeof VISION;
 // negative values to 0, and its second matrix maps each side onto its half-plane.
 // Achromatopsia uses the sRGB relative luminance weights, which apply to linear light.
 // Reduced contrast adds half of the linear range to every channel, as Chrome DevTools does.
-const VISION_FILTER_DEFS = `<svg id="storybook-a11y-vision-filters" aria-hidden="true" color-interpolation-filters="linearRGB" style="position:absolute;width:0;height:0;overflow:hidden">
+/** The SVG that the filters with a `url()` point to: put it once in the page, as HTML. */
+export const VISION_FILTER_DEFS = `<svg id="storybook-a11y-vision-filters" aria-hidden="true" color-interpolation-filters="linearRGB" style="position:absolute;width:0;height:0;overflow:hidden">
   <defs>
     <filter id="storybook-a11y-vision-reduced-contrast">
       <feComponentTransfer in="SourceGraphic">

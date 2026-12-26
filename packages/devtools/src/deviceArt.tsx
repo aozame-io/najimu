@@ -1,6 +1,6 @@
 /** @jsxRuntime automatic */
 /** @jsxImportSource #jsx */
-import { type DeviceShape, deviceSize, hasStrip, LAPTOP, MONITOR, slab } from './deviceShape';
+import { type DeviceShape, hasStrip, LAPTOP, MONITOR, slab } from './deviceShape';
 
 /** The colors of the drawn thing, the same in both themes, like those of a picture. */
 const BODY = '#1b1d21';
@@ -12,15 +12,18 @@ const METAL_DARK = '#8b919c';
 // In `style`, for the frameworks do not agree on the name of the attribute
 const OUTLINE = { stroke: EDGE, strokeWidth: '2px' };
 
-type ArtProps = {
+export type DeviceArtProps = {
+  /** What is drawn, from `deviceShape`. */
   shape: DeviceShape;
   /** How large it is drawn: 1 is a pixel of the device for a pixel of the page. */
   scale?: number;
-  /** The background of what is on the screen, which goes on in the strip above it. */
-  background: string;
-  /** Seen from another side, so that its edge shows. */
+  /** The color of what is on the screen, which goes on in the strip beside the camera of a phone. */
+  background?: string;
+  /** Draws the edge of the device too, for one that is seen from another side with `deviceTilt`. */
   tilted?: boolean;
 };
+
+type HandheldProps = { shape: DeviceShape; background: string; w: number; h: number };
 
 type Box = { x: number; y: number; w: number; h: number };
 
@@ -41,7 +44,7 @@ function Camera({ kind, strip }: { kind: DeviceShape['kind']; strip: Box }) {
 }
 
 /** A phone or a tablet, upright. `w` and `h` are the screen's sides as the device stands. */
-function Handheld({ shape, background, w, h }: Omit<ArtProps, 'scale'> & { w: number; h: number }) {
+function Handheld({ shape, background, w, h }: HandheldProps) {
   const { kind, isTurned, insets, corners } = shape;
   const [top, side, bottom] = isTurned
     ? [insets.left, insets.top, insets.right]
@@ -88,12 +91,12 @@ function Handheld({ shape, background, w, h }: Omit<ArtProps, 'scale'> & { w: nu
   );
 }
 
-function Laptop({ shape: { screen, insets } }: Pick<ArtProps, 'shape'>) {
-  const width = screen.w + insets.left + insets.right;
+function Laptop({ shape: { screen, insets } }: Pick<DeviceArtProps, 'shape'>) {
+  const width = screen.width + insets.left + insets.right;
   const lid = {
     x: insets.left - LAPTOP.side,
-    w: screen.w + 2 * LAPTOP.side,
-    h: LAPTOP.top + screen.h + LAPTOP.below,
+    w: screen.width + 2 * LAPTOP.side,
+    h: LAPTOP.top + screen.height + LAPTOP.below,
   };
   const notch = width * 0.14;
   return (
@@ -121,9 +124,9 @@ function Laptop({ shape: { screen, insets } }: Pick<ArtProps, 'shape'>) {
   );
 }
 
-function Monitor({ shape: { screen, insets } }: Pick<ArtProps, 'shape'>) {
-  const width = screen.w + insets.left + insets.right;
-  const bottom = insets.top + screen.h + MONITOR.below;
+function Monitor({ shape: { screen, insets } }: Pick<DeviceArtProps, 'shape'>) {
+  const width = screen.width + insets.left + insets.right;
+  const bottom = insets.top + screen.height + MONITOR.below;
   const stand = insets.bottom - MONITOR.below;
   const neck = width * 0.16;
   const foot = width * 0.32;
@@ -174,13 +177,18 @@ function Edge({ shape, scale }: { shape: DeviceShape; scale: number }) {
 }
 
 /**
- * The drawing of a device. Its place and its corners come from `deviceShape`: put what is on the screen
- * over it, at the insets. Tilted, it needs `transform-style: preserve-3d` on the elements around it.
+ * Only the drawing of a device, for a screen that your app places itself; `DeviceFrame` does both. Put
+ * what is on the screen over it, at the `insets` of the shape. Tilted, the element around it needs
+ * `transform-style: preserve-3d`.
  */
-export function DeviceArt({ shape, scale = 1, background, tilted = false }: ArtProps) {
-  const { kind, screen, isTurned } = shape;
-  const { w: width, h: height } = deviceSize(shape);
-  const [w, h] = isTurned ? [screen.h, screen.w] : [screen.w, screen.h];
+export function DeviceArt({
+  shape,
+  scale = 1,
+  background = 'var(--najimu-surface)',
+  tilted = false,
+}: DeviceArtProps) {
+  const { kind, screen, width, height, isTurned } = shape;
+  const [w, h] = isTurned ? [screen.height, screen.width] : [screen.width, screen.height];
   const drawing = (
     <svg
       width={width * scale}

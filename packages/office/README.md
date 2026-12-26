@@ -40,7 +40,7 @@ The styles come with the viewers when a bundler builds the app. A page that hono
 without a bundler for CSS puts `<OfficeStyles />` on the page once; a page without a build at all links
 `@najimu/office/styles.css` after `@najimu/ui/styles.css`.
 
-The guide, with all that is not shown, is at <https://aozame-io.github.io/najimu/ui/office>.
+The guide, with all that is not shown, is at <https://aozame-io.github.io/najimu/office>.
 
 ## Licence
 

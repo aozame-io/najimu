@@ -2313,6 +2313,21 @@ export const PROPS_JA: Readonly<Record<string, string>> = {
     'どこから見るか。`left`、`right`、`above`、`below`、`corner` か、75 までの角度。`x` は上下の傾きで、0 より大きいと上を向きます。`y` は左右の向きで、0 より大きいと右を向きます。',
   'Lets the user turn it, by dragging or with the arrow keys: called with the new `angle`. While it is given, a press on the device turns it, and does not reach what is on the screen.':
     '使う人がドラッグか矢印キーで向きを変えられるようにします。新しい `angle` を渡して呼ばれます。渡している間は、端末を押すと向きが変わり、画面の中のものは押せません。',
+  'What is drawn, from `deviceShape`.': '描く端末の形。`deviceShape` で作ります。',
+  'How large it is drawn: 1 is a pixel of the device for a pixel of the page.':
+    '描く大きさ。1 なら、端末の 1 ピクセルがページの 1 ピクセルになります。',
+  'The color of what is on the screen, which goes on in the strip beside the camera of a phone.':
+    '画面に映すものの色。スマートフォンのカメラの横の帯も同じ色になります。',
+  'Draws the edge of the device too, for one that is seen from another side with `deviceTilt`.':
+    '端末の厚みも描きます。`deviceTilt` で斜めから見せるときに付けます。',
+  'How the device is turned now: a name such as `left`, or degrees up to 75.':
+    '今の端末の向き。`left` などの名前か、75 までの角度。',
+  'Called with the new `angle`, while it is dragged and for each key.':
+    'ドラッグしている間と、キーを押すたびに、新しい `angle` を渡して呼ばれます。',
+  'The name of the device that it turns, for screen readers.':
+    '向きを変える端末の名前。読み上げソフトが読みます。',
+  'For another place than all of the element around it, or for `touch-action: none` where the page does not scroll: a swipe up or down then turns the device too.':
+    '外側の要素全体とは違う位置に置くときに使います。ページがスクロールしない場所では `touch-action: none` にすると、縦になぞっても向きが変わります。',
   'The camera to begin with: `back`.': '最初に使うカメラ。省くと `back` です。',
   'Another place the picture comes from, in place of the camera: for a test, or for an app in a shell of its own.':
     'カメラの代わりに使う映像。テストや、独自の枠の中で動くアプリに使います。',

@@ -73,6 +73,62 @@ page.stop();
 - `variablesWith` finds the CSS variables that have a color, and `formatColor` writes a color as HEX, RGB or OKLCH
 - The tools speak English. `words` has other words by the English text: `measurePage({ words: { Close: '閉じる' } })`
 
+## Tools of your own
+
+The calls above are made of smaller parts, for a tool that has its own buttons, or that is turned on and off many times:
+
+```ts file=src/ownTools.ts
+import {
+  createHoverOverlay,
+  createInspector,
+  createRulers,
+  describeBoxes,
+  pickPixel,
+  pointAtColor,
+  RULER_SIZE,
+} from '@najimu/devtools/page';
+
+export const inspector = createInspector();
+inspector.enable();
+inspector.disable();
+
+// The boxes that Measure draws, and the rulers beside them
+const boxes = createHoverOverlay({
+  label: describeBoxes,
+  inset: RULER_SIZE + 4,
+  onDraw: (target) => rulers.shade(target),
+});
+const rulers = createRulers({ onPause: boxes.setPaused });
+export const measure = (isOn: boolean) =>
+  [boxes, rulers].forEach((tool) => (isOn ? tool.enable() : tool.disable()));
+
+export async function pick() {
+  const color = await pickPixel();
+  if (color === 'unsupported') return (await pointAtColor())?.color;
+  return color === 'none' ? undefined : color;
+}
+```
+
+- `createInspector`, `createRulers` and `createHoverOverlay` give something to `enable` and `disable`. `label` says what stands beside the
+  element, and `elementAt` finds the element at a point, also inside shadow roots
+- `pickPixel` only opens the eyedropper of the browser, and `pointAtColor` only reads the color of an element. `pickColor` is both. A page
+  that opens the eyedropper for another one in an `<iframe>` needs them apart
+- `sameColor` compares two colors, and `contrastWith` tells how well one is read on the other
+- `canvasScale` is how large a pixel of this page is on the screen, in a frame that is drawn smaller
+
+`VISION` has the CSS `filter` for each kind of vision, for a part of the page instead of all of it. The filters are in
+`VISION_FILTER_DEFS`, which has to be in the page once:
+
+```ts file=src/seeAs.ts
+import { VISION, VISION_FILTER_DEFS, type Vision } from '@najimu/devtools/page';
+
+document.body.insertAdjacentHTML('beforeend', VISION_FILTER_DEFS);
+
+export const seeAs = (el: HTMLElement, vision: Vision) => {
+  el.style.filter = VISION[vision];
+};
+```
+
 ## What to know
 
 - Any pixel can be picked in Chrome and Edge on a computer. In other browsers it is the color of the element that is pressed, so not one

@@ -1,8 +1,12 @@
 /** @jsxRuntime automatic */
 /** @jsxImportSource #jsx */
 import { useEffect, useRef } from '#jsx';
+import { cx } from '#ui/internal';
 
-import { type Angle, FRONT, MAX_ANGLE, pulled } from './deviceTilt';
+import { type Angle, type AngleId, angleOf, FRONT, MAX_ANGLE, pulled } from './deviceTilt';
+import { useWords } from './words';
+
+import s from './turnPad.module.css';
 
 /** Degrees that a drag turns the device by. */
 const PER_PIXEL = 0.4;
@@ -25,25 +29,27 @@ type Key = Pick<
 >;
 
 export type TurnPadProps = {
-  angle: Angle;
+  /** How the device is turned now: a name such as `left`, or degrees up to 75. */
+  angle: AngleId | Angle;
+  /** Called with the new `angle`, while it is dragged and for each key. */
   onAngle: (angle: Angle) => void;
-  /** What it turns, and the angle in words, for screen readers. */
-  label: string;
-  angleText: string;
-  /** How it is used, for the mouse. */
-  title: string;
+  /** The name of the device that it turns, for screen readers. */
+  name?: string | undefined;
   /**
-   * For its place over the device. It needs `touch-action: none`, or the one direction that it leaves
-   * to the page.
+   * For another place than all of the element around it, or for `touch-action: none` where the page does
+   * not scroll: a swipe up or down then turns the device too.
    */
   className?: string | undefined;
 };
 
 /**
- * Lies over a device and turns it, as if its front was held by the pointer. The arrow keys do the
- * same; a double click or Home shows the front. A slider for both ways, and its text says both.
+ * Lies over a device that your app draws with `DeviceArt` and turns it, as if its front was held by the
+ * pointer. The arrow keys do the same; a double click or Home shows the front. It fills the element
+ * around it, which needs a `position`.
  */
-export function TurnPad({ angle, onAngle, label, angleText, title, className }: TurnPadProps) {
+export function TurnPad({ angle: seenFrom, onAngle, name, className }: TurnPadProps) {
+  const words = useWords();
+  const angle = angleOf(seenFrom);
   const ref = useRef<HTMLDivElement>(null);
   const dragRef = useRef<AbortController>(undefined);
   // A drag goes on while it is drawn again, and calls what was given last
@@ -97,18 +103,19 @@ export function TurnPad({ angle, onAngle, label, angleText, title, className }: 
     e.stopPropagation();
   };
 
+  // A slider for both ways, and its text says both
   return (
     <div
       ref={ref}
-      className={className}
+      className={cx(s['pad'], className)}
       role="slider"
       tabIndex={0}
-      title={title}
-      aria-label={label}
+      title={words.turnDeviceHow}
+      aria-label={words.turnDevice(name)}
       aria-valuemin={-MAX_ANGLE}
       aria-valuemax={MAX_ANGLE}
       aria-valuenow={angle.y}
-      aria-valuetext={angleText}
+      aria-valuetext={words.deviceAngle(angle.x, angle.y)}
       onPointerDown={(e: Press) => startDrag(e)}
       onKeyDown={(e: Key) => turnByKey(e)}
     />

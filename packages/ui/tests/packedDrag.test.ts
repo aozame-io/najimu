@@ -56,7 +56,11 @@ test('the tools over a page are one script too', async () => {
   await nodeLoads(join(dir, 'pageNames.mjs'));
   const said = await Bun.$`bun pageNames.mjs`.cwd(dir).text();
   expect(said).toBe(
-    'FORMATS emulatePage formatColor inspectPage measurePage pickColor variablesWith\n',
+    `${[
+      'FORMATS RULER_SIZE VISION VISION_FILTER_DEFS canvasScale contrastWith createHoverOverlay',
+      'createInspector createRulers describeBoxes elementAt emulatePage formatColor inspectPage',
+      'measurePage pickColor pickPixel pointAtColor sameColor variablesWith',
+    ].join(' ')}\n`,
   );
   await Promise.all(
     FRAMEWORKS.map(async (framework) => {

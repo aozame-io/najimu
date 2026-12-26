@@ -11,3 +11,7 @@ catalog-static
 # yomiyasu の検査の記録
 .yomiyasu/
 __pycache__/
+# e2e/ の試験が作るカタログと、落ちたときの記録
+e2e/.out/
+playwright-report/
+test-results/

@@ -3,19 +3,18 @@
  * main に入ると .github/workflows/site.yml がこれを GitHub Pages に出す。
  *
  * 切れたリンクは VitePress が、見出しの無い `#…` のリンク、目次（docs/README.md）に無いページ、
- * 訳（docs/ja・docs/zh）と原文の食い違い、このリポジトリとサイトへの絶対 URL の切れたリンクはこのスクリプトが落とす。
+ * 訳（docs/ja・docs/zh）と原文の食い違い、カタログに無い見本へのリンクはこのスクリプトが落とす。
  * よそのサイトへのリンクは見ない。向こうの都合で落ちると、直す所の無い PR まで止まる。
  */
-import { exists } from 'node:fs/promises';
 import { join, resolve } from 'node:path';
 
+import { deadCatalogLinks } from '../site/catalogLinks';
 import { currentChannel } from '../site/channels';
 import { deadAnchors, englishPages, readSidebar } from '../site/docs';
 import { linkJapaneseFont, writeJapaneseFont } from '../site/japaneseFont';
 import { LLMS_FILE, llmsPages, llmsText } from '../site/llms';
 import { ENGLISH } from '../site/locales';
 import { BASE, CATALOG_DIR, SITE } from '../site/meta';
-import { deadOwnLinks } from '../site/ownLinks';
 import { buildExamples } from '../site/ui/examples';
 import { EXAMPLES_DIR } from '../site/ui/markdown';
 import { headingProblems, inspectTranslations } from './docsTranslations';
@@ -88,11 +87,4 @@ const written = await Array.fromAsync(
 const texts = await Promise.all(
   written.map(async (file) => [file, await Bun.file(join(root, file)).text()] as const),
 );
-stopOn(
-  await deadOwnLinks(new Map(texts), {
-    inRepo: (path) => exists(join(root, path)),
-    inSite: async (path) =>
-      (await exists(join(dist, path))) || (await exists(join(dist, `${path}.html`))),
-    entries: new Set(Object.keys(entries)),
-  }),
-);
+stopOn(deadCatalogLinks(new Map(texts), new Set(Object.keys(entries))));

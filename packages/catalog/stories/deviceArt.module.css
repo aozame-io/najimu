@@ -1,0 +1,13 @@
+.place {
+  position: relative;
+}
+
+.turn {
+  transform-style: preserve-3d;
+}
+
+.screen {
+  position: absolute;
+  container-type: inline-size;
+  overflow: hidden;
+}

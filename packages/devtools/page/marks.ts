@@ -1,7 +1,7 @@
 /** What the rulers draw over the story: dragged distances and the gaps between elements. */
 import { gapsBetween, lengthOf, type Box, type Line, type Point } from './geometry';
 import { px } from './overlay';
-import { THICKNESS } from './rulerSize';
+import { RULER_SIZE } from './rulerSize';
 import { rulerElement as el } from './scales';
 
 function lineNode({ from, to, dashed }: Line, k: number): HTMLElement {
@@ -35,7 +35,7 @@ function areaNode({ left, top, right, bottom }: Box): HTMLElement {
 function addLabel(marks: HTMLElement, scale: number, text: string, { x, y }: Point): void {
   const label = el('div', 'label', document.createTextNode(text));
   marks.append(label);
-  const edge = THICKNESS / scale + 2;
+  const edge = RULER_SIZE / scale + 2;
   const left = Math.max(edge, Math.min(x, innerWidth - label.offsetWidth - 2));
   const top = Math.max(edge, Math.min(y, innerHeight - label.offsetHeight - 2));
   Object.assign(label.style, { left: `${String(left)}px`, top: `${String(top)}px` });
