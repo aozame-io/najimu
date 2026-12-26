@@ -127,6 +127,14 @@ const inRows = async <T extends number | Record<string, number>>(script: string)
 const count = (selector: string): Promise<number> =>
   pages.view.evaluate<number>(`document.querySelectorAll('#many ${selector}').length`);
 
+/** The same, once there are so many, or after ten seconds. */
+const countOnce = async (selector: string, there: number, tries = 100): Promise<number> => {
+  const now = await count(selector);
+  if (now >= there || tries === 0) return now;
+  await Bun.sleep(100);
+  return countOnce(selector, there, tries - 1);
+};
+
 /** A part, how many of what are on the page then, and the longest that a change to one may take. */
 const PARTS: [part: string, selector: string, there: number, change: number][] = [
   ['table', 'tbody tr', 2000, 4],
@@ -154,7 +162,8 @@ describe.each(FRAMEWORKS)('%s', (framework) => {
     '%s: the first draw, and a change to one',
     async (part, selector, there, change) => {
       expect(await inRows(`return show('${part}');`)).toBeLessThan(50);
-      expect(await count(selector)).toBe(there);
+      // A tree draws the rows in sight first, and the others right after
+      expect(await countOnce(selector, there)).toBe(there);
       expect(await inRows(`return best(() => press('#change'));`)).toBeLessThan(change);
       expect(
         await pages.view.evaluate<string>(`document.querySelector('output').textContent`),
