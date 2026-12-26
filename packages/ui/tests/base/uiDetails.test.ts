@@ -119,6 +119,17 @@ describe('a popup', () => {
     expect(placeFor(at, popup, below, { width: 300, height: 175 }).top).toBe(44);
   });
 
+  test('that is open already is held at once', () => {
+    const panel = document.createElement('div');
+    document.body.append(document.createElement('button'), panel);
+    Object.assign(panel, { matches: () => true });
+    const onToggle = mock((_isOpen: boolean): void => undefined);
+    const letGo = holdPopover(panel, 'start', onToggle);
+    expect(onToggle.mock.calls).toEqual([[true]]);
+    expect(panel.style.top).toBe('6px');
+    letGo();
+  });
+
   test('is let go for good: a later opening tells nobody', () => {
     const panel = document.createElement('div');
     const onToggle = mock((): void => undefined);

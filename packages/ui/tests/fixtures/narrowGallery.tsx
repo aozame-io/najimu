@@ -12,12 +12,15 @@ import {
   ColorPlane,
   ColorPopover,
   ComboBox,
+  DatePicker,
+  IconPickerButton,
   List,
   RangeCalendar,
   SortableList,
   Splitter,
   Stat,
   Table,
+  TreeSelect,
 } from '../../jsx/index';
 
 type UseState = <T>(first: T) => [T, (next: T) => void];
@@ -132,6 +135,32 @@ export function createNarrowGallery(useState: UseState) {
             />
           </div>
         ))}
+        {/* What is opened before the script listens. It lies over other parts, and lets presses through */}
+        <div
+          id="narrow-early"
+          style={{ position: 'fixed', top: '0', left: '400px', pointerEvents: 'none' }}
+        >
+          <div data-early="Fill">
+            <ColorPopover label="Fill early" value="#5b5bd6" onChange={() => undefined}>
+              <ColorInput />
+            </ColorPopover>
+          </div>
+          <div data-early="Day">
+            <DatePicker aria-label="Day" value={DAY} onChange={() => undefined} />
+          </div>
+          <div data-early="Folder">
+            <TreeSelect
+              aria-label="Folder"
+              placeholder="Folder"
+              items={ROWS}
+              value="short"
+              onChange={() => undefined}
+            />
+          </div>
+          <div data-early="Sign">
+            <IconPickerButton label="Sign" />
+          </div>
+        </div>
         {/* In the middle of a low window, where a popup has room neither above nor below */}
         <div id="narrow-popups" style={{ position: 'fixed', top: '200px', left: '0' }}>
           <ColorPopover label="Fill" value="#5b5bd6" onChange={() => undefined}>
