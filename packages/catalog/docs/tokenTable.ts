@@ -2,13 +2,13 @@ import { resolveToken, tokensOf, type Theme } from '../../theme/readTokens';
 import { TOKENS } from '../../theme/tokenNames';
 /** The tables of the page "Tokens". The values come from the CSS, so they are never out of date. */
 import { h } from './h';
+import { tokensCss } from './tokensCss' with { type: 'macro' };
 import { USES, type TokenGroup, type TokenName } from './tokenUses';
 
 import s from './tokenTable.module.css';
-import baseCss from '@najimu/theme/tokens/base.css' with { type: 'text' };
-import purposeCss from '@najimu/theme/tokens/purpose.css' with { type: 'text' };
 
-const css = `${baseCss}\n${purposeCss}`;
+// A macro's promise is awaited while bundling: what is here is the text
+const css = await tokensCss();
 const BY_THEME = { light: tokensOf(css, 'light'), dark: tokensOf(css, 'dark') };
 
 const COLORS: ReadonlySet<TokenGroup> = new Set<TokenGroup>(['color', 'part', 'code']);
