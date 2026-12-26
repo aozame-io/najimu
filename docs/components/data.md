@@ -922,12 +922,8 @@ export default function Orders() {
           onChange={(event) => setText(event.currentTarget.value)}
         />
       </FilterBar>
-      <List label="Orders">
-        {orders.map(({ id, customer, total }) => (
-          <span key={id}>
-            {customer}: ${total}
-          </span>
-        ))}
+      <List label="Orders" items={orders}>
+        {({ customer, total }) => `${customer}: $${total}`}
       </List>
     </Stack>
   );
