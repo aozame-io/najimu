@@ -114,7 +114,14 @@ function CommentPanel<Place extends CommentPlace>(props: PanelProps<Place>) {
             <IconButton icon={<PlusIcon />} label={words.commentAdd} data-new="" onClick={onNew} />
           </span>
         )}
-        <IconButton icon={<CloseIcon />} label={words.close} onClick={state.toggle} />
+        <IconButton
+          icon={<CloseIcon />}
+          label={words.close}
+          onClick={() => {
+            inner?.toggleRef.current?.focus();
+            state.toggle();
+          }}
+        />
       </div>
       {resolved.length === 0 ? null : (
         <SegmentedControl<Shown>

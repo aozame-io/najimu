@@ -2,6 +2,7 @@
 import { afterEach, beforeEach, describe, expect, mock, test } from 'bun:test';
 
 import { flush, setupDom } from '../../../../tests/dom';
+import { togglePopover } from '../../../../tests/popovers';
 import { jsx } from '../../../../tests/preact';
 import { all, clear, draw, named, one } from '../../../../tests/stage';
 
@@ -147,8 +148,8 @@ describe('the icon picker', () => {
     await picker({ defaultValue: { name: 'StarIcon', color: '#123456' } });
     expect(all('input[type="radio"][aria-label]:checked')).toEqual([]);
     expect(named('Another color: #123456').tagName).toBe('BUTTON');
-    const code = one('[role="dialog"] input:not([type="range"])') as HTMLInputElement;
-    expect(code.value).toBe('#123456');
+    await togglePopover(one('[role="dialog"]'));
+    expect(one('[role="dialog"] input:not([type="range"])')).toHaveProperty('value', '#123456');
   });
 
   test('only the icons, the styles and the colors that the app names', async () => {
@@ -293,8 +294,7 @@ describe('the chosen icon', () => {
     expect(odd.getAttribute('style')).toBe(icon.getAttribute('style'));
     expect(odd.querySelector('path')).not.toBeNull();
     expect(icon.getAttribute('aria-hidden')).toBe('true');
-    clear();
-    const unknown = await picked({ name: 'NoSuchIcon' });
-    expect(unknown.childElementCount).toBe(0);
+    await picked({ name: 'NoSuchIcon' });
+    expect(all('svg *')).toEqual([]);
   });
 });

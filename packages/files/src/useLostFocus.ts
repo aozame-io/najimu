@@ -6,7 +6,8 @@ const at = (list: HTMLElement | null, place: number): HTMLElement | undefined =>
 /**
  * A file that had the focus may go away, or to another place in the page: the focus would fall to the
  * top of the page. It goes to the file at the keys then, or to the one that took the place of the one
- * that is gone. Not when the user has pressed elsewhere since.
+ * that is gone. In an empty folder it goes to the list itself. Not when the user has pressed elsewhere
+ * since.
  */
 export function useLostFocus(
   listRef: { readonly current: HTMLElement | null },
@@ -45,8 +46,8 @@ export function useLostFocus(
     beforeRef.current = { order, place: Math.max(to, 0) };
     if (!isOursRef.current) return;
     const focus = (): void => {
-      if (document.activeElement === document.body)
-        at(listRef.current, Math.max(to, 0))?.focus({ preventScroll: true });
+      if ([document.body, listRef.current].some((el) => el === document.activeElement))
+        (at(listRef.current, Math.max(to, 0)) ?? listRef.current)?.focus({ preventScroll: true });
     };
     const modal = document.querySelector('dialog:modal');
     // The question that led to it is still open, and gives the focus back when it closes

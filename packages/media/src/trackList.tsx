@@ -1,6 +1,6 @@
 /** @jsxRuntime automatic */
 /** @jsxImportSource #jsx */
-import { wordsOf } from '#core/internal';
+import { wordsOf, useKeptFocus } from '#core/internal';
 import { PlayIcon } from '#icons';
 import type { ReactNode } from '#jsx';
 import { type LookProps, VisuallyHidden, Skeleton } from '#ui';
@@ -63,8 +63,10 @@ function Row(props: { track: Track; place: number; list: Shared }) {
   const words = useWords();
   const isCurrent = track.id === list.current;
   const isPlaying = isCurrent && list.playing;
+  // Played from a queue, it leaves the queue
+  const keptRef = useKeptFocus();
   return (
-    <li className={cx(s['row'], isCurrent && s['is-current'])}>
+    <li ref={keptRef} className={cx(s['row'], isCurrent && s['is-current'])}>
       <button
         type="button"
         className={s['main']}

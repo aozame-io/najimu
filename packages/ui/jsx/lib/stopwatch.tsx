@@ -7,6 +7,7 @@ import { Button } from '../button';
 import { lookOf, type LookProps } from '../look';
 import { useLocale } from './context';
 import { formatElapsed, type Precision } from './elapsed';
+import { focusFirst } from './focusFirst';
 import { VisuallyHidden } from './layout';
 import { spokenTime } from './mediaTime';
 import { useStopwatch } from './useStopwatch';
@@ -74,7 +75,8 @@ export function Stopwatch({
         <Button
           quiet
           disabled={fresh}
-          onClick={() => {
+          onClick={(e: { currentTarget: unknown }) => {
+            focusFirst(e.currentTarget);
             watch.reset();
             setSaid('');
           }}

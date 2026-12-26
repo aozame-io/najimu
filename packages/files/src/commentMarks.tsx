@@ -6,7 +6,7 @@ import { Tool } from '#ui';
 import { cx, ariaBool, Icon, keepFocus } from '#ui/internal';
 
 import type { CommentPlace, Comments, CommentThread } from './commentTypes';
-import type { CommentsState } from './useComments';
+import { innerOf, type CommentsState } from './useComments';
 import { enComments } from './wordsComments';
 
 import s from './comments.module.css';
@@ -56,6 +56,7 @@ export function CommentToggle<Place extends CommentPlace>(props: CommentTogglePr
   const count = comments.threads.filter((thread) => thread.resolved !== true).length;
   return (
     <Tool
+      ref={innerOf(state)?.toggleRef ?? null}
       className={s['toggle']}
       title={words.comments}
       aria-label={count === 0 ? words.comments : words.commentCount(count)}

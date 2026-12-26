@@ -3,6 +3,7 @@ import { afterEach, describe, expect, mock, test } from 'bun:test';
 
 import { flush, setupDom } from '../../../tests/dom';
 import { layOut, point, press } from '../../../tests/dragPage';
+import { togglePopover } from '../../../tests/popovers';
 import { all, clear, draw, named, one } from '../../../tests/stage';
 import type { DashboardItem, DashboardProps } from '../src/index';
 
@@ -266,7 +267,7 @@ describe('the periods beside the calendar of DateRangePicker', () => {
       today: '2026-12-22',
       locale: 'en-US',
     });
-    await flush();
+    await togglePopover(one('[role="dialog"]'));
     const buttons = [...named('Periods').querySelectorAll('button')];
     expect(buttons.map((el) => el.getAttribute('aria-pressed'))).toEqual(['true', 'false']);
     buttons[1]?.click();
@@ -274,11 +275,12 @@ describe('the periods beside the calendar of DateRangePicker', () => {
     expect(hide).toHaveBeenCalled();
     Reflect.deleteProperty(HTMLElement.prototype, 'hidePopover');
   });
-  test('are not there without `presets`', () => {
+  test('are not there without `presets`', async () => {
     draw(ui.DateRangePicker, {
       value: { start: undefined, end: undefined },
       onChange: () => undefined,
     });
+    await togglePopover(one('[role="dialog"]'));
     expect(all('[aria-label="Periods"]')).toHaveLength(0);
   });
 });

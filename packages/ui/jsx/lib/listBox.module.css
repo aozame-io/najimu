@@ -12,6 +12,9 @@
 .list {
   flex: 0 1 auto;
   min-height: 0;
+
+  /* That of the frame, once more: without it the browser lays out each item again whenever one changes */
+  max-height: 260px;
   border-radius: inherit;
 }
 
