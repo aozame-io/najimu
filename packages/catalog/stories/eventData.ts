@@ -1,5 +1,5 @@
 /** The events of a made-up server, for the stories of the event timeline. */
-import type { EventKind, EventPeriod, TimelineEvent } from '@najimu/dashboard/preact';
+import type { EventKind, EventPeriod, EventSpan, TimelineEvent } from '@najimu/dashboard/preact';
 
 export const kinds: readonly EventKind[] = [
   { key: 'deploy', label: 'Deploy', tone: 'accent' },
@@ -57,3 +57,9 @@ export const busyPeriods: readonly EventPeriod[] = [
   { id: 'outage', label: 'Outage', start: dayAfter(5), end: dayAfter(5) },
   { id: 'freeze', label: 'No releases', tone: 'neutral', start: dayAfter(12), end: dayAfter(18) },
 ];
+
+/** A made-up sum for the end of a row: as if each alert had lasted for 12 minutes. */
+export function redHours({ events: shown }: EventSpan): string | undefined {
+  const alerts = shown.filter(({ kind }) => kind === 'alert').length;
+  return alerts === 0 ? undefined : `Red ${(alerts / 5).toFixed(1)} h`;
+}

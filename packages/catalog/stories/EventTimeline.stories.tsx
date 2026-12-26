@@ -3,16 +3,16 @@ import { EventTimeline, type EventTimelineProps } from '@najimu/dashboard/preact
 import type { Meta, StoryObj } from '@soroe/soroe';
 import { expect } from '@soroe/soroe/test';
 
-import { busyDays, busyPeriods, events, kinds, outage } from './eventData';
+import { busyDays, busyPeriods, events, kinds, outage, redHours } from './eventData';
 import { inEnglish } from './language';
 
 /**
- * Many events, one row for each hour or day.
+ * Many events, one row for each hour, day or week.
  *
  * - The events of a row are dots side by side. A press on the row opens it and shows them in words
  * - Color, shape and size are for the eye. The names of the `kinds` and the `title` say the same in words
  * - What went on for a while, such as an outage, is a band beside the rows
- * - Hours or days in which nothing happened share one row
+ * - Hours, days or weeks in which nothing happened share one row
  * - For a few events with their texts always open, use `Timeline`
  */
 const meta: Meta<EventTimelineProps> = {
@@ -41,6 +41,28 @@ export const Days: Story = {
 /** Half a year of days. Rows out of sight are not laid out until they are scrolled to. */
 export const HalfAYear: Story = {
   args: { label: 'Jobs', unit: 'day', events: busyDays(180), periods: busyPeriods },
+};
+/** `newestFirst` puts the last row on top, for reading back from today. `note` writes a few words at the end of a row. */
+export const NewestFirst: Story = {
+  args: {
+    label: 'Jobs',
+    unit: 'day',
+    newestFirst: true,
+    events: busyDays(30),
+    periods: busyPeriods,
+    note: redHours,
+  },
+};
+/** A row for each week: for events over many months. */
+export const Weeks: Story = {
+  args: {
+    label: 'Jobs',
+    unit: 'week',
+    newestFirst: true,
+    events: busyDays(180),
+    periods: busyPeriods,
+    note: redHours,
+  },
 };
 /** `from` and `to` show quiet hours at the ends too. A period without an end still goes on. */
 export const StillGoingOn: Story = {

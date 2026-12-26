@@ -41,7 +41,15 @@ export function Mark({
 /** A part of a closed row, so that an open one does not move where a band begins or ends. */
 const partOfRow = (part: number): string => `calc(var(--row) * ${part.toFixed(3)})`;
 
-function Bands({ bands, lanes }: { bands: readonly Band<EventPeriod>[]; lanes: number }) {
+/** One that takes no time, right at the lower edge, stands on that edge. */
+const topOf = (from: number): string | number | undefined => {
+  if (from === 1) return undefined;
+  return from === 0 ? 0 : partOfRow(from);
+};
+
+type BandsProps = { bands: readonly Band<EventPeriod>[]; lanes: number; newestFirst: boolean };
+
+function Bands({ bands, lanes, newestFirst }: BandsProps) {
   return (
     <div className={s['bands']} aria-hidden="true">
       {Array.from({ length: lanes }, (_, lane) => (
@@ -53,13 +61,13 @@ function Bands({ bands, lanes }: { bands: readonly Band<EventPeriod>[]; lanes: n
                 className={cx(
                   s['band'],
                   s[`is-${period.tone ?? 'danger'}`],
-                  begins && s['begins'],
-                  ends && s['ends'],
+                  (newestFirst ? ends : begins) && s['is-top'],
+                  (newestFirst ? begins : ends) && s['is-bottom'],
                   to === 1 && s['is-through'],
                 )}
                 key={period.id}
                 style={{
-                  insetBlockStart: from === 0 ? 0 : partOfRow(from),
+                  insetBlockStart: topOf(from),
                   height: to === 1 ? undefined : partOfRow(to - from),
                 }}
               />
@@ -150,9 +158,20 @@ export type EventTimelineRowProps = Shared & {
   lanes: number;
   /** The date above the time: in the first row of a day. */
   date?: string | undefined;
+  newestFirst: boolean;
+  /** At the end of the row. */
+  note?: ReactNode;
 };
 
-export function EventTimelineRow({ row, lanes, date, kindOf, times }: EventTimelineRowProps) {
+export function EventTimelineRow({
+  row,
+  lanes,
+  date,
+  kindOf,
+  times,
+  newestFirst,
+  note,
+}: EventTimelineRowProps) {
   const words = useWords();
   const id = useId();
   const [isOpen, setIsOpen] = useState(false);
@@ -170,7 +189,7 @@ export function EventTimelineRow({ row, lanes, date, kindOf, times }: EventTimel
   const what: ReactNode = (
     <span className={s['main']}>
       <Periods bands={bands} times={times} />
-      {isEmpty ? <span className={s['none']}>{words.eventNone}</span> : null}
+      {isEmpty ? <span className={s['none']}>{words.eventNone} </span> : null}
       {canOpen ? (
         <span className={s['marks']} aria-hidden="true">
           {drawn.map((event) => (
@@ -182,9 +201,15 @@ export function EventTimelineRow({ row, lanes, date, kindOf, times }: EventTimel
     </span>
   );
 
+  // Whatever draws nothing has no room of its own
+  const end =
+    note === undefined || note === null || typeof note === 'boolean' || note === '' ? null : (
+      <span className={s['note']}>{note} </span>
+    );
+
   return (
     <li className={cx(s['row'], isEmpty && s['is-empty'])}>
-      <Bands bands={bands} lanes={lanes} />
+      <Bands bands={bands} lanes={lanes} newestFirst={newestFirst} />
       <div className={s['body']}>
         {canOpen ? (
           <button
@@ -198,6 +223,7 @@ export function EventTimelineRow({ row, lanes, date, kindOf, times }: EventTimel
           >
             {when}
             {what}
+            {end}
             <span className={s['count']}>
               <span aria-hidden="true">{times.count(events.length)} </span>
               <VisuallyHidden>{words.eventCount(events.length)}</VisuallyHidden>
@@ -208,6 +234,7 @@ export function EventTimelineRow({ row, lanes, date, kindOf, times }: EventTimel
           <div className={s['head']}>
             {when}
             {what}
+            {end}
           </div>
         )}
         {isOpen && canOpen ? (

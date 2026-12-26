@@ -6,6 +6,7 @@ export {
   EventTimeline,
   type EventKind,
   type EventPeriod,
+  type EventSpan,
   type EventTimelineProps,
   type EventUnit,
   type TimelineEvent,
