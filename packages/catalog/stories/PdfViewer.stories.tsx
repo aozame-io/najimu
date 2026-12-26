@@ -120,7 +120,8 @@ export const Links: Story = {
   play: inEnglish(async ({ canvas, userEvent }) => {
     await userEvent.click(await canvas.findByRole('link', { name: 'Go to page 4' }));
     await waitFor(() => expect(canvas.getByRole('textbox', { name: 'Page' })).toHaveValue('4'));
-    await expect(canvas.getByRole('link', { name: 'https://example.com/' })).toHaveAttribute(
+    // A page that is painted anew, as when the width of the window changes, has no links for a moment
+    await expect(await canvas.findByRole('link', { name: 'https://example.com/' })).toHaveAttribute(
       'target',
       '_blank',
     );
