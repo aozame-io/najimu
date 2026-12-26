@@ -168,9 +168,13 @@ export const SmallWindow: StoryObj<StageLayoutProps> = {
       <Playing {...args} />
     </MiniWindowHost>
   ),
-  play: inEnglish(async ({ canvas, userEvent }) => {
-    await userEvent.click(await canvas.findByRole('button', { name: 'Small window' }));
+  play: inEnglish(async ({ canvas, canvasElement, userEvent }) => {
+    const dock = await canvas.findByRole('button', { name: 'Small window' });
+    const video = canvasElement.querySelector('video');
+    await userEvent.click(dock);
     const edge = await canvas.findByRole('separator', { name: 'Resize The square' });
+    // The same one goes on playing: a new one would start anew
+    await expect(canvasElement.querySelector('video')).toBe(video);
     edge.focus();
     // Again until it is heard: the edge listens a moment after it is drawn
     await waitFor(async () => {
@@ -179,5 +183,6 @@ export const SmallWindow: StoryObj<StageLayoutProps> = {
     });
     await userEvent.click(canvas.getByRole('button', { name: 'Back to its place' }));
     await waitFor(() => expect(canvas.getByRole('button', { name: 'Small window' })).toBeVisible());
+    await expect(canvasElement.querySelector('video')).toBe(video);
   }),
 };
