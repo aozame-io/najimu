@@ -3,61 +3,39 @@
  * script and its types. The icons are plain functions, so bundlers drop the ones an app leaves out.
  * `<framework>/solid` gives the solid icons under the plain names, for an app that uses only those.
  */
-import { mkdir, mkdtemp, rm } from 'node:fs/promises';
 import { join } from 'node:path';
 
-import { generateDtsBundle } from 'dts-bundle-generator';
-
+import { declarationsOf } from '../../scripts/library/types';
 import { buildIcons, FRAMEWORKS, type Framework } from './build';
 import { listIcons, picture, solidName } from './list';
 import own from './package.json' with { type: 'json' };
 
 const HERE = import.meta.dir;
-/** The types, with the picture of each icon in its comment: editors show it. */
-async function declarations(framework: Framework, temp: string): Promise<string> {
-  const config = join(temp, `${framework}.json`);
-  const entry = join(HERE, 'src/all.ts');
-  await Bun.write(
-    config,
-    JSON.stringify({
-      compilerOptions: {
-        target: 'ESNext',
-        lib: ['ESNext', 'DOM', 'DOM.Iterable'],
-        module: 'ESNext',
-        moduleResolution: 'bundler',
-        strict: true,
-        exactOptionalPropertyTypes: true,
-        skipLibCheck: true,
-        customConditions: [framework],
-        types: [],
-      },
-      files: [entry],
-    }),
-  );
-  const [dts] = generateDtsBundle(
-    [
-      {
-        filePath: entry,
-        libraries: { importedLibraries: [...FRAMEWORKS], allowedTypesLibraries: [] },
-        output: { noBanner: true },
-      },
-    ],
-    { preferredConfigPath: config },
-  );
-  if (dts === undefined) throw new Error(`no declarations for ${framework}`);
+/** The types of the package, by file, with the picture of each icon in its comment: editors show it. */
+async function declarations(framework: Framework): Promise<Map<string, string>> {
+  const files = await declarationsOf(framework, [join(HERE, 'src/all.ts')]);
   const icons = await listIcons();
-  // The solid icons have no comment in their file: they get the words of the line icon
-  return icons.reduce((text, icon) => {
-    const line = `/** ${icon.words} */\nexport declare const ${icon.name}:`;
-    const solid = `export declare const ${solidName(icon.name)}:`;
-    if (!text.includes(line)) throw new Error(`${framework}.d.ts has no ${icon.name}`);
-    if (!text.includes(solid)) throw new Error(`${framework}.d.ts has no ${solidName(icon.name)}`);
-    const shown = (d: string, isSolid: boolean): string =>
-      `/** ![](data:image/svg+xml;base64,${btoa(picture(d, isSolid))}) ${icon.words} */\n`;
-    return text
-      .replace(line, `${shown(icon.d, false)}export declare const ${icon.name}:`)
-      .replace(solid, `${shown(icon.solid, true)}${solid}`);
-  }, dts);
+  /** Puts the comment of each icon before its line in the file. The solid icons have none of their own. */
+  const show = (file: string, kind: 'line' | 'solid'): void => {
+    const text = icons.reduce(
+      (dts, { name, words, d, solid }) => {
+        const isSolid = kind === 'solid';
+        const declared = `export declare const ${isSolid ? solidName(name) : name}:`;
+        const line = isSolid ? declared : `/** ${words} */\n${declared}`;
+        if (!dts.includes(line)) throw new Error(`${framework}: ${file} has no ${name}`);
+        const image = btoa(picture(isSolid ? solid : d, isSolid));
+        return dts.replace(
+          line,
+          `/** ![](data:image/svg+xml;base64,${image}) ${words} */\n${declared}`,
+        );
+      },
+      files.get(file) ?? '',
+    );
+    files.set(file, text);
+  };
+  show('icons/src/icons.d.ts', 'line');
+  show('icons/src/icons.solid.d.ts', 'solid');
+  return files;
 }
 
 /** `StarSolidIcon as StarIcon` for every icon: what `<framework>/solid` gives. */
@@ -70,22 +48,25 @@ async function solidOnly(framework: Framework): Promise<{ js: string; dts: strin
 
 export async function packIcons(outdir: string): Promise<void> {
   await buildIcons(outdir);
-  // Not there until something is installed for this package alone
-  await mkdir(join(HERE, 'node_modules'), { recursive: true });
-  const temp = await mkdtemp(join(HERE, 'node_modules/.types-'));
-  try {
-    // oxlint-disable-next-line no-restricted-syntax -- 型の生成は同期の重い処理なので、並べても速くならない
-    for (const framework of FRAMEWORKS) {
-      // oxlint-disable no-await-in-loop -- 型の生成は同期の重い処理なので、並べても速くならない
-      await Bun.write(join(outdir, `${framework}.d.ts`), await declarations(framework, temp));
-      const { js, dts } = await solidOnly(framework);
-      await Bun.write(join(outdir, framework, 'solid.js'), js);
-      await Bun.write(join(outdir, framework, 'solid.d.ts'), dts);
-      // oxlint-enable no-await-in-loop
-    }
-  } finally {
-    await rm(temp, { recursive: true, force: true });
-  }
+  await Promise.all(
+    FRAMEWORKS.map(async (framework) => {
+      const [files, { js, dts }] = await Promise.all([
+        declarations(framework),
+        solidOnly(framework),
+      ]);
+      await Promise.all([
+        ...[...files].map(([path, text]) =>
+          Bun.write(join(outdir, framework, 'types', path), text),
+        ),
+        Bun.write(
+          join(outdir, `${framework}.d.ts`),
+          `export * from './${framework}/types/icons/src/all.js';\n`,
+        ),
+        Bun.write(join(outdir, framework, 'solid.js'), js),
+        Bun.write(join(outdir, framework, 'solid.d.ts'), dts),
+      ]);
+    }),
+  );
   // oxlint-disable-next-line no-restricted-syntax -- 2 つだけ
   for (const file of ['README.md', 'LICENSE'])
     // oxlint-disable-next-line no-await-in-loop -- 同上

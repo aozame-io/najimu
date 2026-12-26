@@ -2,7 +2,8 @@
 import { describe, expect, test } from 'bun:test';
 
 import { colorsOf, isLoaded, loadLanguage, MOST_COLORED, type Role } from '../src/colors';
-import { CODE_ENDINGS, LANGUAGES, languageOf } from '../src/languages';
+import { languageOf } from '../src/languageOf';
+import { CODE_ENDINGS, LANGUAGES } from '../src/languages';
 import { isIn, linesOf, longestOf } from '../src/lines';
 
 const words = (text: string, language: string, role: Role): string[] =>

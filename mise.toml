@@ -10,8 +10,6 @@ experimental = true
 [tools]
 # 版は必ず明示で書く（`latest` を置かない）。bun は package.json の `packageManager` と同じ版にする
 bun = "1.5.0"
-# 設定ファイルを Node で読む道具（syncpack・markdownlint）のため
-node = "26.15.1"
 # コミットに鍵が混ざるのを止める（secrets* タスク）
 gitleaks = "8.30.1"
 # GitHub Actions のワークフローの検査（lint:actions タスク）。arbitre は run: のシェルを shellcheck で見る
@@ -62,13 +60,13 @@ run = "bunx --bun stylelint --max-warnings=0 '**/*.css'"
 [tasks."lint:md"]
 description = "Markdown の検査"
 depends = ["setup"]
-run = "bunx --bun markdownlint-cli2"
+run = "bun lint --no-script --max-warnings=0 --config markdown.config.ts '**/*.md'"
 
 [tasks."lint:deps"]
 description = "依存の版がすべて直指定か、bun.lock に同じパッケージの版が重なっていないか、packages/* の版がそろっているか"
 depends = ["setup"]
 run = [
-  "bunx syncpack lint",
+  "bunx --bun syncpack lint",
   "bun dedupe --check",
   "bun scripts/release.ts check",
   "bun scripts/release.ts step-main",
@@ -97,6 +95,8 @@ run = [
 description = "試験（ブラウザーを使う。初回は 19 個のパッケージを npm の形にするので数分かかる）"
 depends = ["setup"]
 run = "bun test --parallel --timeout 20000"
+# 部品を Node.js のサーバーでも使えるか、本物の Node で動かして見る試験がある（packages/ui/tests）
+tools = { node = "26.15.1" }
 
 [tasks."ui:icons"]
 description = "アイコンピッカーの英語の名前と検索語を、packages/icons/src/icons.ts のコメントから書き出し直す。アイコンを足したときに走らせる。日本語と中国語の名前は、隣の ja.ts と zh.ts に手で足す"
@@ -129,6 +129,8 @@ depends = ["setup"]
 # npm がブラウザーでの承認を求めるので、画面をそのまま渡す
 raw = true
 run = "bun scripts/release.ts register"
+# 公開を信頼させる `npm trust` に当たるものが Bun に無いので、npm のために入れる（release.yml と同じ版）
+tools = { node = "26.15.1" }
 
 [tasks."dev:catalog"]
 description = "カタログ（packages/catalog）を Preact で開く"

@@ -10,7 +10,7 @@ import { DiffFile } from './diffFile';
 import type { DiffPlace } from './diffKeys';
 import type { FileDiff } from './diffRows';
 import type { DrawnNotes } from './drawnNotes';
-import { languageOf } from './languages';
+import { languageOf } from './languageOf';
 import { wordsOf, type CodeWords } from './words';
 
 import c from './code.module.css';

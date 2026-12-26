@@ -15,6 +15,7 @@ export {
   type ModelPoint,
   type ModelScene,
   type ModelSource,
+  type ModelVrm,
   type OnScreen,
 } from './engine';
 export { modelFiles } from './modelFiles';
@@ -22,5 +23,4 @@ export { ModelStyles, type ModelStylesProps } from './modelStyles';
 export { ModelViewer, type ModelViewerProps } from './modelViewer';
 export type { Camera as ModelCamera, ModelViewName } from './orbit';
 export type { ModelPlace } from './useModelComments';
-export type { ModelVrm } from './vrm';
 export type { ModelOwnWords, ModelWords } from './words';

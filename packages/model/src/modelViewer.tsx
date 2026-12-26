@@ -5,7 +5,7 @@ import { useEffect, useId, useRef, useState } from '#jsx';
 import { DataList, LoadError, Loading, useLocale, VisuallyHidden } from '#ui';
 
 import { cx } from './cx';
-import type { ModelEngine, ModelError, ModelInfo, ModelSource } from './engine';
+import type { ModelEngine, ModelError, ModelInfo, ModelSource, ModelVrm } from './engine';
 import { keyed, type KeyEvent } from './keys';
 import { sameAs } from './load';
 import { ModelBar } from './modelBar';
@@ -14,7 +14,6 @@ import { sightOf, VIEWS, type Camera, type ModelViewName } from './orbit';
 import { createStage, type Stage, type StageState } from './stage';
 import { threeEngine } from './three';
 import { useModelComments, type ModelPlace } from './useModelComments';
-import type { ModelVrm } from './vrm';
 import { wordsOf, type ModelOwnWords, type ModelWords } from './words';
 import { avatarLines } from './wordsAvatar';
 
