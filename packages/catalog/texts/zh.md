@@ -42,6 +42,14 @@
 
 小数点、分组和负号随语言而定：这里是德语。
 
+## components-calllobby
+
+通话前的画面：看看自己的样子，确认声音能否听到，然后按按钮加入。
+
+- 传入 `useCallMedia` 的 `stream`。画面下方的线会随麦克风的声音变化
+- 画面和按钮之间放通话需要的内容，如 `CallDevices` 或姓名输入框
+- 它是一个表单，在输入框中按 Enter 也能加入
+
 ## components-conversationlist
 
 消息应用的对话列表。每一行显示最后一条消息、正在输入的提示或未发送的草稿，以及未读数量。
@@ -174,6 +182,19 @@
 
 图片、文件夹，以及每个种类的图标。
 
+## components-filterbar
+
+用于筛选列表、表格或卡片页面。
+
+- `fields` 的每一项都有一个按钮，按下即可打开。生效的条件列在下方，可逐个移除
+- `filters` 与 `DataTable` 的形式相同，用 `filterRows` 可以筛选任何列表，也可以交给服务器
+- 在窄的地方，按钮合并为一个，打开包含所有条件的面板
+- 内容中可以放 `SearchField` 或 `SearchBox`
+
+## components-filterbar--narrow
+
+在窄的地方，所有条件都在一个按钮里。
+
 ## components-iconpicker
 
 从 `@najimu/icons` 的图标中按名称搜索并选择，还可以选定样式和颜色。用于用户在应用中创建的文件夹、标签或项目。
@@ -203,6 +224,14 @@
 ## components-iconpicker--japanese
 
 日语的例子：名称、分组和搜索的语言由提供者的语言决定。
+
+## components-incomingcall
+
+有人来电：显示是谁，以及接听和拒绝的按钮。
+
+- 出现时会被朗读，焦点仍留在用户正在操作的地方
+- 请在 `onAnswer` 中启动麦克风和摄像头，因为浏览器可能只在按下时允许
+- 播放铃声、放在页面上方、以及移除它，都由应用来做
 
 ## components-list
 
@@ -256,6 +285,18 @@
 
 `logo` 在正中放一张图片。它会遮住一部分，因此二维码会用最强的纠错级别。
 
+## components-searchbox
+
+输入时给出建议的搜索框。
+
+- 按 Enter 时，无论列表中是否有，都会用这些文字搜索（`onSubmit`）。只能从列表中选择时，请用 `ComboBox`
+- `items` 可以是以前搜索过的词、页面或人。传入 `onSearch` 则由服务器查找
+- 选中建议后会用它搜索。传入 `onChoose` 可以自行决定，例如打开它的页面
+
+## components-searchbox--open
+
+展开状态的示例。
+
 ## components-selectionbar
 
 显示选择了多少行或文件，以及可以对它们做什么。
@@ -267,6 +308,38 @@
 ## components-selectionbar--nothing-chosen
 
 没有选择任何内容时显示 `idle`。
+
+## components-videocall
+
+带画面的通话：在可用的空间里尽量大地显示参加的人，下方是操作按钮。
+
+- 连接（WebRTC 或通话服务）由应用建立，并传入每个人的 `stream`。组件只显示画面、播放声音，不向任何地方发送
+- 只有两个人时，自己的画面在角落里缩小显示。共享的屏幕会自动放大，其他人也可以用图钉放大
+- 按钮只在传入对应的函数时出现：`onMuteChange`、`onCameraOffChange`、`onSharingChange`、`onHandRaisedChange`、`onEnd`
+- 麦克风和摄像头用 `useCallMedia` 打开，屏幕用 `useScreenShare`
+- 它会占满给定的高度
+
+示例中的人都是图画，不会使用你的摄像头和麦克风。
+
+## components-videocall--calling
+
+对方还没有接听。可以用 `stateLabel` 换成别的说法。
+
+## components-videocall--many
+
+超过 `max` 的人在后面的页中，但所有人的声音都能听到。
+
+## components-videocall--meeting
+
+人多时会自动排列，让每个画面尽可能大。正在说话的人有边框，需要知道的信息显示在画面上。
+
+## components-videocall--refused
+
+摄像头和麦克风未获允许时，会说明接下来该做什么。按按钮可以重试。
+
+## components-videocall--shared-screen
+
+共享的屏幕也是 `people` 中的一项，加上 `screen` 即可。它会自动放大，而且不会被裁切。
 
 ## components-virtuallist--infinite-scroll
 
@@ -564,6 +637,7 @@
 - `fill` 让日历占满所在位置的宽度，例如在手机上
 - 如果"今天"由店铺所在地的时间决定，使用 `today={todayIn('Asia/Tokyo')}`
 - 方向键也能到达不可选的日期（`min`、`max`、`isOff`），这样听屏幕阅读器的人也能知道哪些日期不可选
+- `jumps` 把标题变成月和年的列表，`onMonthChange` 告知正在显示的月份
 
 ## components-calendar--wide
 
@@ -584,6 +658,10 @@
 ## components-calendar--some-days-off
 
 到年底为止，周末除外。
+
+## components-calendar--far-away
+
+加上 `jumps` 后，月和年变成列表，用于生日或很久以前的日期。
 
 ## components-carousel
 
@@ -859,6 +937,10 @@
 
 展开状态的示例。
 
+## components-combobox--new-ones
+
+传入 `onCreate` 后，可以用 Enter 或列表的最后一行添加列表中没有的内容。`max` 指定最多可选的数量。
+
 ## components-commandpalette
 
 按名称查找应用能做的事情并执行。
@@ -870,6 +952,10 @@
 ## components-commandpalette--open
 
 展开状态的示例。
+
+## components-commandpalette--found-elsewhere
+
+传入 `onSearch` 后，由应用查找命令，例如在服务器上。
 
 ## components-datagrid
 
@@ -917,6 +1003,7 @@
 - 没有 `value` 时，由你的应用或服务器完成：监听 `onSort` 和 `onFilter`，并按要显示的样子传入 `rows`
 - 第一列是行的名称。数字列用 `end` 对齐到末尾
 - 分页时，在其他页面选中的内容会保持选中
+- 列的 `total` 会在最后加上合计行，`details` 让行可以展开，`hideable` 让列可以隐藏
 
 ## components-datatable--filtered
 
@@ -925,6 +1012,10 @@
 ## components-datatable--sorted-by-you
 
 像服务器那样，由应用来排序：列没有 `value`。
+
+## components-datatable--totals-and-details
+
+合计行、可展开的行和可隐藏的列。
 
 ## components-datepicker
 
@@ -942,6 +1033,7 @@
 - 中国农历和希伯来历只在输入时使用公历
 - 年月日的读法来自浏览器中该语言的说法。要改变时用 `partLabels`
 - `DateField` 和 `TimeField` 不写 `locale` 时会使用浏览器自带的输入框：顺序跟随用户的设置，手机上会显示系统的选择界面
+- `DateTimePicker` 把日期和时间合在一起，值为 `2026-12-22T09:30`
 
 ## components-datepicker--countries
 
@@ -950,6 +1042,10 @@
 ## components-datepicker--open
 
 展开状态的示例。
+
+## components-datepicker--with-time
+
+`DateTimePicker` 把日期和时间合在一个控件里。值不带时区。
 
 ## components-dialog
 
@@ -1153,6 +1249,10 @@
 
 `busy` 期间不能再添加文件。焦点保留在浏览器的按钮上。
 
+## components-dropzone--with-limits
+
+过大的文件和超出数量的文件会连同原因传给 `onRefuse`。
+
 ## components-emojipicker
 
 列出所有可选的表情符号，并可按名称搜索。
@@ -1242,6 +1342,10 @@
 - 必填项要把对应的文字（例如"必填"）传给 `required`，不要只用 `*`
 - `error` 出现时会被读出来。提交失败时，还要把焦点移到第一个需要修正的输入框
 - 连续排列时放进 `Stack`
+
+## components-formfield--limited
+
+传入 `limit` 后，输入框下方会显示字符数。过长的文字会保留并标记为错误。加上 `grows` 的 `TextArea` 会随文字变高。
 
 ## components-frame
 
@@ -1543,10 +1647,15 @@
 
 - 位置以及打开和关闭（`hidden`、点击外部、Escape）由打开它的一方负责
 - 有开关状态的项目要传入 `checked`。菜单保持打开，可以连续改变多项
+- 传入 `href` 的项目是链接。删除类操作用 `tone="danger"`，目前不能做的用 `disabled`
 
 ## components-menu--own-button
 
 `MenuDetails` 从你自己的 `<summary>` 打开列表，键盘操作与 `Menu` 相同。
+
+## components-menu--kinds-of-items
+
+前往页面的链接、目前不能做的事，以及删除操作。
 
 ## components-menubutton
 
@@ -1603,6 +1712,14 @@
 ## components-navigation--folded
 
 层级多于 `max` 时，中间的层级会折叠成一个按钮。点击按钮会列出被折叠的层级，所以每一级都能到达。
+
+## components-navigation--with-counts
+
+`count` 在页面旁显示数量，`countLabel` 是供屏幕阅读器读出的文字。
+
+## components-navigation--going-back
+
+步骤可以带 `description` 和 `error`。有 `onSelect` 或各自的 `href` 时，可以返回已完成或有错误的步骤。
 
 ## components-notice
 
@@ -1763,6 +1880,10 @@
 ## components-popover--open
 
 展开状态的示例。自动检查也会查看颜色和是否溢出。
+
+## components-popover--closed-from-inside
+
+内容为函数时，可以从内部关闭。
 
 ## components-progress
 
@@ -2143,6 +2264,10 @@
 ## components-toast--from-anywhere
 
 从任何地方显示。一个应用只放一个 `Toasts`。
+
+## components-toast--in-steps
+
+有 `id` 时，后续内容会出现在同一位置。`busy` 期间不会消失。
 
 ## components-toolbar
 
@@ -2859,6 +2984,223 @@ VRM 是人物的文件。通过 `vrm` 传入 `@pixiv/three-vrm` 后，人物会�
 
 同一 `group` 的两个图表：指针所在的时间在两者中都显示。在其中一个上拖动可选中一段，应用再把它作为 `from` 和 `to` 传给两者。用键盘时，Shift 加方向键选中，Enter 放大。
 
+## charts-funnel
+
+从第一个页面到付款完成的订单，每一步有多少人继续。
+
+- 两步之间显示上一步中有多少继续前进。要找出问题所在，先看这里
+- 右侧是到达该步的数量，以及占第一步的比例
+
+## charts-gauge
+
+用弧线显示最小值与最大值之间的一个数字：处理器使用率、连接池。
+
+- 外侧的细弧线是各个级别，可以看出离下一级还有多远
+- 级别名称写在数字下方，不只靠颜色表达
+- 对屏幕阅读器来说，它是带有数字和级别的仪表
+
+## charts-gauge--plain
+
+没有级别时，弧线使用应用的主色。
+
+## charts-gauge--unknown
+
+没有测量时显示短横线，与零不同。
+
+## charts-histogram
+
+显示各种大小的数字出现的次数：响应时间、订单金额。平均值会掩盖大多数很快、少数很慢的情况，而这里可以看到。
+
+- `values` 是全部数字，由图表统计。`bins` 是已经统计好的数字
+- `percentiles` 会画线：全部数字中有 95% 不超过 p95
+
+## charts-histogram--counted
+
+使用服务器已经统计好的数字。各区间的大小可以不同。
+
+## charts-hostmap
+
+一次显示许多同类内容，每个占一个小方格：例如数据中心各主机的繁忙程度。
+
+- 用来找出与众不同的少数几个。指针移上去会显示名称和数字
+- 虚线方格表示没有收到任何消息
+- 有 `href` 时，方格是该主机页面的链接，获得焦点时也会显示数字
+
+## charts-hostmap--steps
+
+没有级别时，颜色从浅到深分为五级。这个示例中的方格是链接。
+
+## charts-statetimeline
+
+显示几项内容各自在什么时间处于什么状态：正常或停止的服务，运行或失败的任务。
+
+- 宽度足够时，状态名称写在色带中；悬停时和表格中始终可以看到
+- 斜线部分是情况不明的时间
+- `share` 会在行末显示已知时间中处于该状态的比例
+
+## charts-statetimeline--checks
+
+一天中每分钟检查一次。连续相同的结果合为一条色带。
+
+## charts-treemap
+
+用面积显示整体的各部分，大小与数字成比例：各文件夹占用的磁盘、各服务的费用。
+
+- 适合几十个大小悬殊的部分。要比较两个几乎相同的，`BarList` 更合适
+- 同一 `group` 的内容相邻，颜色相同
+- 太小而放不下文字的区域，悬停时显示。屏幕阅读器会读出全部
+
+## charts-treemap--links
+
+没有分组时，全部使用同一种颜色。有 `href` 的区域是链接。
+
+## charts-candlestick
+
+显示每个时间段内数字从哪里开始、在哪里结束、到过哪里：价格或队列长度。
+
+- 方框从最初的数字到最后的数字，线从最低到最高
+- 数字上涨时方框为空心，不只靠颜色表达
+- 数值轴不从零开始，因为这里重要的是细小变化
+
+## charts-candlestick--colors
+
+按照日本的习惯，上涨为红色，下跌为蓝色，并在买入价格处画线。
+
+## charts-flamegraph
+
+显示时间花在哪里：每个函数的宽度与其耗时成比例，位于调用它的函数下方。
+
+- 按下后该函数会占满图表宽度，按上方的函数可以返回
+- 下方显示指针处函数的数字，包括它自身的耗时
+- 用键盘时，方向键在树中移动，Enter 放大，Escape 返回
+
+## charts-flamegraph--highlight
+
+名称中包含该文字的函数会突出显示，便于查找从多处调用的函数。
+
+## charts-sankey
+
+显示在多个步骤中从哪里到哪里、数量多少：访客从第一个页面到下单，费用从预算到团队。
+
+- 流的粗细与数字成比例，节点的高度是经过它的总量
+- 指针移上去会显示该流的数字和占比，屏幕阅读器读到的是列表
+- 流只能向前。回到来处的流会报错
+
+## charts-sankey--colors
+
+为重要的节点指定颜色，从它流出的部分也使用同一颜色。
+
+## charts-servicemap
+
+从左到右显示哪个服务调用哪个服务：可以看出缓慢的服务影响到哪里。
+
+- 位置由图表决定，返回的连线从下方经过
+- 指针或焦点所在节点的连线会突出显示
+- `tone` 的颜色表示什么，用 `note` 写明
+
+## charts-servicemap--links
+
+有 `href` 时，每个节点都是该服务页面的链接。
+
+## components-alertlist
+
+列出服务的问题，需要处理的排在前面。
+
+- 状态不只用颜色，还用文字和形状表达
+- `detail` 写当前数字和限值，`actions` 放处理用的按钮
+
+## components-logview
+
+显示服务写出的行，每行带有时间和级别。
+
+- 有 `fields` 的行可以展开阅读，也可以查找具有相同值的其他行
+- 级别同时用文字和颜色表示
+- 看不见的行也在页面上，因此浏览器的搜索能找到。请显示几千行以内，更早的行用 `onLoadMore` 加载
+
+## components-logview--marked
+
+标出搜索的词。使用 `wrap` 时长行会换行。
+
+## components-logview--follow
+
+使用 `follow` 时，会保持在最新的行，直到读者滚动离开。
+
+## components-queryfield
+
+用一行文字查询日志、追踪或数字，例如 `service:web -level:debug duration:>500`。
+
+- 输入时先提示键，再提示该键的值
+- 按 Enter 会调用 `onSubmit`。文字的含义由应用决定，`parseQuery` 可以把它拆开
+
+## components-queryfield--invalid
+
+服务器无法解析的查询。
+
+## components-refreshbutton
+
+按下时或自动重新获取仪表盘的数字。
+
+- `loading` 期间不会再次请求，不会重复询问缓慢的服务器
+- 没有人看的页面不会请求。再次可见时，如果已到时间就立即刷新
+
+## components-servicegoal
+
+显示服务达成目标（SLO）的情况，以及错误预算还剩多少：在未达成目标之前还可以出错的量。
+
+- 目标为 99.9% 时，允许 0.1% 出错。达到 99.95% 就是用掉了一半
+- 数字不会向上取整：99.89% 不会看起来像达成了 99.9%
+
+## components-servicegoal--several
+
+剩余充足、所剩不多和已经用完的情况。
+
+## components-timerangepicker
+
+选择整个仪表盘显示的时间范围：截至现在的一段时间，或从某一时间到另一时间。
+
+- 箭头移到前后的时间段，放大镜让时间段加倍
+- 截至现在的一段时间写成 ISO 8601 的时长，例如 `PT15M`。`timeRangeOf` 给出它的两端
+
+## components-timerangepicker--fixed
+
+从某一时间到另一时间。时间是墙上时钟显示的时间，不带时区。
+
+## components-traceview
+
+上下排列显示一个请求由哪些处理组成、各花了多长时间：可以找出让其他处理等待的那一个。
+
+- 处理的顺序不限，`parent` 说明它属于哪一个
+- 三角形可以收起其中的处理。按下一行会选中它，由应用显示详情
+- 用键盘时，方向键移动、展开和收起，Enter 选中
+
+## charts-barchart--colors
+
+`rowColor` 给单根柱子上色，`rowColors` 说明颜色的含义：显示在图例、悬停提示和表格中。
+
+## charts-barchart--pressed
+
+传入 `onOpen` 后每一处都可以按下。Tab 键只停一次，之后用方向键移动。
+
+## charts-barchart--shares
+
+使用 `stacked="share"` 时每根柱子一样高，各部分是占整体的比例。
+
+## charts-donutchart--pressed
+
+传入 `onOpen` 后，各部分及其名称都可以按下。
+
+## components-board--adding
+
+`footer` 在每一列的卡片下方放置内容：这里是添加卡片的按钮。`actions` 显示在标题旁。
+
+## components-dashboard--enlarging
+
+使用 `enlargeable` 可以把小组件放大到整个页面。`children` 通过 `isLarge` 得知。
+
+## components-datagrid--sorting-and-adding
+
+按下 `sortable` 列的标题会调用 `onSort`，按下方的按钮会调用 `onAdd`。排序和添加由应用完成；新行无论在哪里都会获得焦点。
+
 ## components-dashboard
 
 并排的小组件：数字、图表、列表。在 `editing` 时，每个人可以按自己的需要排列。
@@ -3429,3 +3771,80 @@ VRM 是人物的文件。通过 `vrm` 传入 `@pixiv/three-vrm` 后，人物会�
 ## components-shareimage--with-picture
 
 照片，或页面本身的画面。
+
+## components-emailsfield
+
+一次输入多个邮箱地址，可以键入，也可以从邮件或表格中粘贴。
+
+- 用逗号、分号、空格或换行分隔，中文和日文键盘的全角符号也可以。`Ada <ada@example.com>` 只取出地址
+- 不是地址的内容不会被丢掉：它留在输入框中并给出提示，表单也不会发送
+- `check` 可以附上原因拒绝某个地址，例如对方已经是成员
+- 在空的输入框中按 Backspace，最后一个地址会回到框中，可以只改一个字母
+
+## components-inviteform
+
+一次邀请多个人，并授予同一个角色。
+
+- 每个角色都说明能做什么。`disabled` 的角色不能授予
+- 请省略 `defaultRole`，或使用权限最少的角色，以免失误增加管理员
+- 发送期间为 `busy`。有 `error` 时已输入的内容会保留，否则表单会清空
+
+## components-inviteform--failure
+
+已经选中权限最少的角色。
+
+## components-invitationlist
+
+还没有人回复的邀请。过了 `expires` 会显示“已过期”，`onResend` 可以重新发送。让撤回的邀请链接失效，是服务器的工作。
+
+## components-memberlist
+
+组织中的人，附有各自的角色和其他操作的菜单。
+
+- 它由行组成，不是表格：在手机上，角色和菜单会移到名字下方
+- `keepOne` 指定必须始终有人担任的角色。最后一个所有者会保留它，该行会说明原因
+- `search` 在列表中查找成员。有数千人时，用 `onSearch` 和 `onLoadMore` 交给服务器
+
+## components-memberlist--read-only
+
+不传入 `onRole` 和 `actions`，供只能查看的人使用。
+
+## components-permissiontable
+
+每个角色能做什么：每个权限一行，每个角色一列。
+
+- `needs` 把权限联系起来。允许编辑会同时允许查看，取消查看会同时取消编辑
+- `fixed` 的角色不能更改，例如可以做任何操作的所有者
+- 它只负责显示和更改。无论页面显示什么，服务器都必须检查每个请求
+
+## components-permissiontable--read-only
+
+用标记代替复选框，供只能查看、不能更改的人使用。
+
+## components-orgswitcher
+
+显示当前组织的按钮，按下后打开其他组织的列表。请放在 `AppLayout` 顶栏的开头，或页面列表的上方。按键与 `Menu` 相同：方向键、Home、End 和字母。
+
+## components-orgchart
+
+组织的团队：哪个团队属于哪个团队、由谁负责、有多少人。
+
+- 按团队下方的数字，可以展开或收起其中的团队。最初显示两层
+- 横向放不下时，团队会自动改为纵向排列
+- 要移动团队，请在对话框中放一个 `TreeSelect`。这比在大图上拖动更快
+
+## components-orgchart--outline
+
+在任何宽度下都纵向排列，并展开所有团队。
+
+## examples-manage-an-organization
+
+管理组织的页面：成员与邀请、每个角色能做什么，以及团队。请复制 `stories/organization/` 中的文件，并把 `later` 换成自己的请求。谁可以做什么由服务器决定，并且每个请求都必须再次检查。
+
+## examples-manage-an-organization--roles
+
+一起保存。更改内容后会出现保存栏。
+
+## examples-manage-an-organization--teams
+
+先在图中选择团队，再决定移动到哪里。

@@ -1,19 +1,44 @@
 /** @jsxRuntime automatic */
 /** @jsxImportSource #jsx */
+import { useLocale } from '#core';
+
 import { cx, markOf, styleOf } from './cx';
-import { axisOf, colorsOf, fromZero, rowColorsOf, stackOf, valuesOf, type Part } from './data';
+import {
+  axisOf,
+  colorsOf,
+  fromZero,
+  partOf,
+  stackOf,
+  valuesOf,
+  writerOf,
+  type ChartFormat,
+  type Part,
+} from './data';
 import { Frame, type ChartProps } from './frame';
+import { rowColorsOf } from './rowColors';
 import { placeOf, type Scale } from './scale';
 
 import s from './chart.module.css';
 
 export type BarChartProps = ChartProps & {
-  /** The series of a row on top of each other, as parts of one bar, instead of side by side. */
-  stacked?: boolean;
+  /**
+   * The series of a row on top of each other, as parts of one bar, instead of side by side. With
+   * `share` every bar is as high, and its parts are shares of the whole: `min`, `max` and `marks` are
+   * shares then too, such as `0.5`.
+   */
+  stacked?: boolean | 'share';
 };
 
 /** The space between the parts of a stack: the surface shows through, whatever its color. */
 const GAP = 2;
+
+const SHARE: ChartFormat = { style: 'percent', maximumFractionDigits: 0 };
+
+/** Each number as a share of its row. What is below zero is no part of a whole. */
+function sharesOf(values: readonly (number | null)[]): (number | null)[] {
+  const sum = values.reduce<number>((all, value) => all + partOf(value ?? 0), 0);
+  return values.map((value) => (value === null || sum === 0 ? null : partOf(value) / sum));
+}
 
 /** Where a part is drawn, from the bottom of the plot. A part that stands on another leaves the gap. */
 function boxOf(scale: Scale, part: Part, isOnAnother: boolean) {
@@ -30,22 +55,26 @@ function boxOf(scale: Scale, part: Part, isOnAnother: boolean) {
 
 /**
  * Amounts side by side, one group of bars for each row of `data`: sales by month, people by team.
- * With `stacked`, the series of a row are parts of one bar, and its height is their sum.
+ * With `stacked`, the series of a row are parts of one bar, and its height is their sum, or the whole
+ * for `share`.
  *
  * The numbers show when the pointer is on a group. They are always in the table below, which is also
  * what screen readers get.
  */
 export function BarChart({ stacked = false, min, max, ...props }: BarChartProps) {
   const { data, series } = props;
-  const rows = valuesOf(data, series).map((values) =>
-    stacked ? stackOf(values) : fromZero(values),
-  );
-  const scale = axisOf(rows, { min, max, marks: props.marks });
+  const writeShare = writerOf(useLocale(props.locale), SHARE);
+  const isShare = stacked === 'share';
+  const isStack = stacked !== false;
+  const values = valuesOf(data, series);
+  const shares = isShare ? values.map(sharesOf) : [];
+  const rows = (isShare ? shares : values).map((row) => (isStack ? stackOf(row) : fromZero(row)));
+  const scale = axisOf(rows, { min, max: max ?? (isShare ? 1 : undefined), marks: props.marks });
   // The part of a stack that is farthest from zero has the round end
   const isEnd = (parts: readonly (Part | null)[], at: number): boolean => {
     const part = parts[at];
     if (part === null || part === undefined || part.to === part.from) return false;
-    if (!stacked) return true;
+    if (!isStack) return true;
     const isUp = part.to > part.from;
     return !parts.some(
       (other, index) =>
@@ -67,7 +96,7 @@ export function BarChart({ stacked = false, min, max, ...props }: BarChartProps)
         key={series[at]?.key}
         className={cx(s['bar'], isEnd(parts, at) && (isUp ? s['is-up'] : s['is-down']))}
         style={styleOf({
-          ...boxOf(scale, part, stacked && part.from !== 0),
+          ...boxOf(scale, part, isStack && part.from !== 0),
           ...(color === undefined ? markOf(colors[at] ?? '', at) : { '--mark': color }),
         })}
       />
@@ -78,11 +107,16 @@ export function BarChart({ stacked = false, min, max, ...props }: BarChartProps)
       {...props}
       scale={scale}
       mark="bar"
+      axisFormat={isShare ? SHARE : undefined}
+      noteOf={(row, at) => {
+        const share = shares[row]?.[at] ?? null;
+        return share === null ? '' : writeShare(share);
+      }}
       renderColumn={(row) => {
         const parts = rows[row] ?? [];
         return (
           <div className={s['bars']}>
-            {stacked ? (
+            {isStack ? (
               <span>{parts.map((_, at) => bar(parts, at, row))}</span>
             ) : (
               parts.map((_, at) => <span key={series[at]?.key}>{bar(parts, at, row)}</span>)

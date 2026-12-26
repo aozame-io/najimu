@@ -1,7 +1,7 @@
 /** @jsxRuntime automatic */
 /** @jsxImportSource #jsx */
 import { safeHref, wordsOf } from '#core/internal';
-import { CheckIcon, EllipsisIcon } from '#icons';
+import { EllipsisIcon } from '#icons';
 import { useContext, useEffect, useId, useRef, type ReactNode } from '#jsx';
 
 import { cx } from '../../src/dom';
@@ -11,6 +11,7 @@ import { NavCompactContext } from '../lib/context';
 import { AUTO, holdPopover } from '../overlays/popup';
 import { initials } from '../text/initials';
 import { enCommon } from '../words/wordsCommon';
+import { NavCount, type Counted } from './navCount';
 
 import m from '../../src/motion.module.css';
 import s from './navigation.module.css';
@@ -98,7 +99,7 @@ export function Breadcrumbs({ label, items, max, moreLabel }: BreadcrumbsProps) 
   );
 }
 
-export type NavItem = {
+export type NavItem = Counted & {
   title: ReactNode;
   href: string;
   icon?: IconLike;
@@ -111,7 +112,7 @@ export type NavItem = {
 function NavItems({ items, compact }: { items: readonly NavItem[]; compact: boolean }) {
   return (
     <ul className={cx(s['nav'], compact && s['is-compact'])}>
-      {items.map(({ title, href, icon, current = false, items: below }) => {
+      {items.map(({ title, href, icon, current = false, items: below, count, countLabel }) => {
         const text = typeof title === 'string' ? title : undefined;
         return (
           <li key={href}>
@@ -127,6 +128,7 @@ function NavItems({ items, compact }: { items: readonly NavItem[]; compact: bool
                 </span>
               ) : null}
               {compact ? <span className={s['nav-title']}>{title}</span> : title}
+              <NavCount count={count} countLabel={countLabel} onIcon={compact} />
             </a>
             {below === undefined || compact ? null : <NavItems items={below} compact={false} />}
           </li>
@@ -155,32 +157,5 @@ export function NavList({ label, items, compact }: NavListProps) {
     <nav aria-label={label}>
       <NavItems items={items} compact={compact ?? isFolded} />
     </nav>
-  );
-}
-
-export type StepsProps = {
-  label: string;
-  items: readonly { id: string; title: ReactNode }[];
-  current: string;
-  /** Said after the title of a step that is behind: `Done`. */
-  doneLabel?: string;
-};
-
-/** The steps of something that is done in order, and which one the user is at. */
-export function Steps({ label, items, current, doneLabel }: StepsProps) {
-  const words = useWords();
-  const at = items.findIndex(({ id }) => id === current);
-  return (
-    <ol className={s['steps']} aria-label={label}>
-      {items.map(({ id, title }, i) => (
-        <li key={id} aria-current={i === at ? 'step' : undefined}>
-          <span className={cx(s['step-number'], i < at && s['is-done'])}>
-            {i < at ? <Icon name={CheckIcon} /> : i + 1}
-          </span>
-          {title}
-          {i < at ? <span className={s['step-done']}>{doneLabel ?? words.done}</span> : null}
-        </li>
-      ))}
-    </ol>
   );
 }

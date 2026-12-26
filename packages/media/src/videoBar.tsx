@@ -1,6 +1,6 @@
 /** @jsxRuntime automatic */
 /** @jsxImportSource #jsx */
-import { wordsOf } from '#core/internal';
+import { useKeptFocus, wordsOf } from '#core/internal';
 import {
   CaptionsIcon,
   ExpandIcon,
@@ -59,6 +59,8 @@ export function VideoBar({
   onTheaterChange,
 }: VideoBarProps) {
   const words = useWords();
+  // The page scrolls and the video goes to the corner: the button for it goes away
+  const dockRef = useKeptFocus();
   const locale = useLocale(undefined);
   const times = new Intl.NumberFormat(locale, { maximumFractionDigits: 2 });
   const rate = (value: number): string => `${times.format(value)}×`;
@@ -140,7 +142,13 @@ export function VideoBar({
           />
         ) : null}
         {onDock === undefined ? null : (
-          <IconButton key="dock" icon={<ShrinkIcon />} label={words.smallWindow} onClick={onDock} />
+          <IconButton
+            key="dock"
+            ref={dockRef}
+            icon={<ShrinkIcon />}
+            label={words.smallWindow}
+            onClick={onDock}
+          />
         )}
         {theater === undefined ? null : (
           <IconButton

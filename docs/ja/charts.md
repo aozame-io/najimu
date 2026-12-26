@@ -92,8 +92,8 @@ export default function Answered() {
 
 ### 1 本だけ色を変える {#a-bar-of-another-color}
 
-系列の `rowColor` には、棒ごとの色が入っているキーを渡します。終わった期間を灰色にしたり、目立たせたい 1 本だけ色を変えたりできます。色だけでは
-意味が伝わらないので、言葉でも書いてください。下の例では名前に年を入れています。`note` に書いてもかまいません。
+系列の `rowColor` には、棒ごとの色が入っているキーを渡します。終わった期間を灰色にしたり、目立たせたい 1 本だけ色を変えたりできます。`rowColors` には
+色の意味を書きます。凡例と、数の横と、表に出ます。使わないときは、名前か `note` で意味を伝えてください。
 
 ```tsx file=src/LastYear.tsx live=330
 import { BarChart } from '@najimu/charts/react';
@@ -112,8 +112,47 @@ export default function LastYear() {
       label="Orders by quarter"
       data={quarters}
       x="quarter"
-      series={[{ key: 'orders', label: 'Orders', rowColor: 'color' }]}
+      series={[
+        {
+          key: 'orders',
+          label: 'Orders',
+          rowColor: 'color',
+          rowColors: [{ color: OLD, label: 'Last year' }],
+        },
+      ]}
     />
+  );
+}
+```
+
+### 押してくわしく見る {#more-of-one-place}
+
+`onOpen` を渡すと、横軸のそれぞれの場所を押せるようになり、その行が渡されます。くわしい内容のページや `Dialog` を開くときに使います。<kbd>Tab</kbd> キーで
+止まるのはグラフ全体で 1 か所だけで、そこから矢印キーで移ります。`DonutChart` にも同じものがあり、押した部分が渡されます。
+
+```tsx file=src/MonthOrders.tsx live=360
+import { BarChart } from '@najimu/charts/react';
+import { useState } from 'react';
+
+const months = [
+  { month: 'Jan', orders: 420 },
+  { month: 'Feb', orders: 380 },
+  { month: 'Mar', orders: 510 },
+];
+
+export default function MonthOrders() {
+  const [opened, setOpened] = useState('');
+  return (
+    <>
+      <BarChart
+        label="Orders by month"
+        data={months}
+        x="month"
+        series={[{ key: 'orders', label: 'Orders' }]}
+        onOpen={(row) => setOpened(String(row['month']))}
+      />
+      <p>{opened === '' ? 'Press a month' : `The orders of ${opened}`}</p>
+    </>
   );
 }
 ```
@@ -134,6 +173,8 @@ export default function LastYear() {
 
 `stacked` を付けると、行の系列が 1 本の棒の部分になります。棒の高さは系列の合計で、0 より小さい数は 0 の線から下へ伸びます。
 注文をどこから来たかで分けるときのように、合計に意味があるときに使います。
+
+`stacked="share"` にすると、どの棒も同じ高さになり、全体に占める割合で分かれます。数と割合は、どちらもマウスを乗せたときと表に出ます。
 
 ```tsx file=src/Sources.tsx live=330
 import { BarChart } from '@najimu/charts/react';
@@ -258,6 +299,231 @@ export default function Latency() {
 
 <!-- props: TimeSeriesChartProps TimeSeries TimeEvent -->
 
+### 1 つの数と段階 {#one-number-and-its-levels}
+
+`Gauge` は、下限と上限の間にある 1 つの数を見せます。`levels` には、どの数から良い、高い、高すぎるのかを渡します。外側の細い弧が段階を表し、
+段階の名前が数の下に出るので、色だけに頼りません。数が無いときは `null` を渡すと、横線が出ます。
+
+```tsx file=src/Processor.tsx live=220
+import { Gauge } from '@najimu/charts/react';
+
+export default function Processor() {
+  return (
+    <Gauge
+      label="Processor in use"
+      value={0.74}
+      max={1}
+      format={{ style: 'percent' }}
+      levels={[
+        { from: 0, label: 'Fine', tone: 'success' },
+        { from: 0.7, label: 'High', tone: 'warning' },
+        { from: 0.9, label: 'Too high', tone: 'danger' },
+      ]}
+    />
+  );
+}
+```
+
+<!-- props: GaugeProps ChartLevel -->
+
+### 大きさごとの個数 {#how-often-each-size-comes}
+
+平均だけでは、ほとんどの応答が速くて少しだけとても遅いことが隠れます。`Histogram` は、大きさごとにいくつあるかを数えます。数を全部 `values` で渡すか、
+サーバーがもう数えているなら `bins` で渡してください。区切りの幅はそろっていなくてもかまいません。棒の幅はどれも同じになります。
+
+```tsx file=src/ResponseTimes.tsx live=300
+import { Histogram } from '@najimu/charts/react';
+
+const bins = [
+  { from: 0, to: 25, count: 600 },
+  { from: 25, to: 50, count: 910 },
+  { from: 50, to: 100, count: 640 },
+  { from: 100, to: 250, count: 210 },
+  { from: 250, to: 500, count: 75 },
+];
+
+export default function ResponseTimes() {
+  return (
+    <Histogram
+      label="Response time"
+      bins={bins}
+      percentiles={[0.5, 0.95]}
+      format={{ style: 'unit', unit: 'millisecond', maximumFractionDigits: 0 }}
+      countLabel="Requests"
+      xLabel="Response time"
+    />
+  );
+}
+```
+
+`bins` から求めるパーセンタイルは、区切りの中に数が均等に散らばっているとみなした値です。区切りが細かいほど正確になります。
+
+<!-- props: HistogramProps HistogramBin -->
+
+### いつどの状態だったか {#which-state-it-was-in}
+
+`StateTimeline` は、いくつかのものがいつどの状態だったかを見せます。`to` の無い期間は、次の期間が始まるまで続きます。期間の無い所は何もわからない時間で、
+斜線になります。時刻はほかのチャートと同じく、[壁の時計が示すとおり](#days-and-times)に書きます。
+
+```tsx file=src/Services.tsx live=220
+import { StateTimeline } from '@najimu/charts/react';
+
+export default function Services() {
+  return (
+    <StateTimeline
+      label="Services today"
+      from="2026-12-22T00:00"
+      to="2026-12-23T00:00"
+      share="up"
+      states={[
+        { key: 'up', label: 'Up', tone: 'success' },
+        { key: 'down', label: 'Down', tone: 'danger' },
+      ]}
+      rows={[
+        {
+          label: 'Payments',
+          spans: [
+            { from: '2026-12-22T00:00', state: 'up' },
+            { from: '2026-12-22T10:25', state: 'down' },
+            { from: '2026-12-22T11:40', state: 'up' },
+          ],
+        },
+        { label: 'Search', spans: [{ from: '2026-12-22T00:00', state: 'up' }] },
+      ]}
+    />
+  );
+}
+```
+
+1 分ごとに確認しているなら、結果を全部渡してください。同じ結果が続くと 1 つの期間になります。`share` は、わかっている時間だけで割合を出します。
+
+<!-- props: StateTimelineProps StateRow StateSpan TimelineState -->
+
+### たくさんのホストを一度に {#many-hosts-at-once}
+
+`HostMap` は、たくさんの同じ種類のものを 1 つずつ小さなマスで見せます。ほかと違う少数を見つけるためのもので、名前と数はポインターを載せると出ます。
+悪い段階ほど色が濃くなるので、赤と緑の区別がつきにくい人にも目立ちます。
+
+```tsx file=src/Hosts.tsx live=220
+import { HostMap } from '@najimu/charts/react';
+
+const hosts = Array.from({ length: 40 }, (_, at) => ({
+  label: `web-${at + 1}`,
+  value: at === 12 ? null : ((at * 37) % 100) / 100,
+}));
+
+export default function Hosts() {
+  return (
+    <HostMap
+      label="Processor in use by host"
+      groups={[{ label: 'Tokyo', items: hosts }]}
+      levels={[
+        { from: 0, label: 'Fine', tone: 'success' },
+        { from: 0.7, label: 'High', tone: 'warning' },
+        { from: 0.9, label: 'Too high', tone: 'danger' },
+      ]}
+      format={{ style: 'percent' }}
+    />
+  );
+}
+```
+
+<!-- props: HostMapProps HostMapGroup HostMapItem -->
+
+### どのサービスがどれを呼ぶか {#which-service-calls-which}
+
+`ServiceMap` は、呼び出す側から呼び出される側へ、サービスを左から右に並べます。置き場所は自動で決まります。`tone` を付けると、項目や線に色が付きます。色だけでは伝わらないので、
+何を表すかは `note` に書いてください。呼び出しが一周して戻るときの線は、下を通ります。
+
+```tsx file=src/ServiceCalls.tsx live=200
+import { ServiceMap } from '@najimu/charts/react';
+
+export default function ServiceCalls() {
+  return (
+    <ServiceMap
+      label="Services of the shop"
+      nodes={[
+        { key: 'web', label: 'Website', note: '840 a minute', tone: 'success' },
+        { key: 'pay', label: 'Payments', note: '6% failed', tone: 'danger' },
+        { key: 'orders', label: 'Orders', note: '96 a minute', tone: 'success' },
+        { key: 'bank', label: 'Bank', note: '1.8 s', tone: 'danger' },
+      ]}
+      links={[
+        { from: 'web', to: 'pay', note: '6%', tone: 'danger' },
+        { from: 'web', to: 'orders' },
+        { from: 'pay', to: 'bank' },
+      ]}
+    />
+  );
+}
+```
+
+図が置き場所より広いときはスクロールできます。サービスが数百個あるなら、注目するサービスの周りだけを渡してください。
+
+<!-- props: ServiceMapProps ServiceNode ServiceLink -->
+
+### 時間を使った所 {#where-the-time-went}
+
+`FlameGraph` は、プログラムやリクエストがどこで時間を使ったかを見せます。関数はそれぞれ `value` に合った幅になり、呼び出した関数の下に並びます。`value` には、呼び出した先の時間も
+含めてください。押すと拡大し、上の関数を押すと戻ります。キーボードでは矢印キーで移り、<kbd>Enter</kbd> で拡大、<kbd>Esc</kbd> で戻ります。
+
+```tsx file=src/Profile.tsx live=180
+import { FlameGraph } from '@najimu/charts/react';
+
+const root = {
+  label: 'GET /orders',
+  value: 412,
+  children: [
+    { label: 'authenticate', value: 38 },
+    {
+      label: 'listOrders',
+      value: 296,
+      children: [
+        { label: 'query', value: 214 },
+        { label: 'withPrices', value: 74 },
+      ],
+    },
+    { label: 'render', value: 70 },
+  ],
+};
+
+export default function Profile() {
+  return (
+    <FlameGraph label="One request" root={root} format={{ style: 'unit', unit: 'millisecond' }} />
+  );
+}
+```
+
+何か所からも呼ばれる関数を探すときは、検索欄の文字を `highlight` に渡してください。幅が全体の 1000 分の 1 に満たないものは、拡大するまで描きません。
+
+<!-- props: FlameGraphProps FlameFrame -->
+
+### 始まり、終わり、最高、最低 {#start-end-highest-and-lowest}
+
+`Candlestick` は、期間ごとに数がどこから始まってどこで終わり、どこまで動いたかを見せます。上がったときは箱の中が空になります。上がったときの色は、緑の国もあれば赤の国もあります。
+`rising` と `falling` で色を選べます。
+
+```tsx file=src/Price.tsx live=300
+import { Candlestick } from '@najimu/charts/react';
+
+export default function Price() {
+  return (
+    <Candlestick
+      label="Price of the share"
+      xLabel="Day"
+      data={[
+        { label: 'Mon', open: 1480, high: 1512, low: 1471, close: 1503 },
+        { label: 'Tue', open: 1503, high: 1509, low: 1466, close: 1474 },
+        { label: 'Wed', open: 1474, high: 1498, low: 1470, close: 1495 },
+        { label: 'Thu', open: 1495, high: 1541, low: 1490, close: 1536 },
+      ]}
+    />
+  );
+}
+```
+
+<!-- props: CandlestickProps Candle -->
+
 ## 目標と前の期間 {#a-goal-and-the-period-before}
 
 数は、比べる相手が無いとほとんど何も伝えません。`marks` は、棒グラフと折れ線グラフの大事な数の位置に、名前の付いた線を横に引きます。
@@ -318,6 +584,83 @@ export default function Share() {
 ```
 
 <!-- props: DonutChartProps -->
+
+### 大きさで見る内訳 {#parts-by-their-size}
+
+`Treemap` は、フォルダごとのディスク使用量のように、大きさの差が大きい何十個もの内訳に向いています。それぞれが数に合った大きさの面になり、`group` が同じものは隣り合って
+同じ色になります。ほとんど同じ 2 つを比べるなら、[`BarList`](#a-ranking) のほうが向いています。
+
+```tsx file=src/Disk.tsx live=340
+import { Treemap } from '@najimu/charts/react';
+
+export default function Disk() {
+  return (
+    <Treemap
+      label="Disk in use"
+      format={{ style: 'unit', unit: 'gigabyte' }}
+      items={[
+        { label: 'photos', value: 412, group: 'Files' },
+        { label: 'films', value: 268, group: 'Files' },
+        { label: 'orders', value: 230, group: 'Database' },
+        { label: 'events', value: 145, group: 'Database' },
+        { label: 'access.log', value: 96, group: 'Logs' },
+      ]}
+    />
+  );
+}
+```
+
+言葉が入らない小さな面は、ホバーで読めます。スクリーンリーダーは全部を読みます。
+
+<!-- props: TreemapProps TreemapItem -->
+
+### 段階ごとの減り方 {#from-step-to-step}
+
+`Funnel` は、段階ごとにどれだけ先へ進んだかを見せます。段階と段階の間には、前の段階から進んだ割合が出ます。うまくいっていない所を探すなら、まずここを見てください。
+
+```tsx file=src/Checkout.tsx live=240
+import { Funnel } from '@najimu/charts/react';
+
+export default function Checkout() {
+  return (
+    <Funnel
+      label="From the visit to the order"
+      items={[
+        { label: 'Visited the shop', value: 12480 },
+        { label: 'Put it in the cart', value: 1864 },
+        { label: 'Paid', value: 968 },
+      ]}
+    />
+  );
+}
+```
+
+<!-- props: FunnelProps ChartItem -->
+
+### どこからどこへ {#from-where-to-where}
+
+`Sankey` は、何段階かにわたって、どこからどこへどれだけ進んだかを見せます。同じ名前は必ず同じ項目になり、段は `flows` から決まります。流れは先へ進むだけで、元の所へ戻るものがあると
+エラーになります。呼び出しのように一周することがあるなら、[`ServiceMap`](#which-service-calls-which) を使ってください。
+
+```tsx file=src/Journeys.tsx live=360
+import { Sankey } from '@najimu/charts/react';
+
+export default function Journeys() {
+  return (
+    <Sankey
+      label="Visits to the shop"
+      flows={[
+        { from: 'Search engine', to: 'Product page', value: 4100 },
+        { from: 'Newsletter', to: 'Product page', value: 1500 },
+        { from: 'Product page', to: 'Cart', value: 1900 },
+        { from: 'Product page', to: 'Went away', value: 3700 },
+      ]}
+    />
+  );
+}
+```
+
+<!-- props: SankeyProps SankeyFlow -->
 
 ## ランキング {#a-ranking}
 
@@ -572,7 +915,7 @@ export default function Profit() {
 - 棒グラフ、折れ線グラフ、ヒートマップの下には「データの表」があり、開くと数が表で出ます。スクリーンリーダーが読むのはこの表で、描く領域はスクリーンリーダーから隠してあります。
   `table={false}` はこのリンクを消し、スクリーンリーダー向けの表は残します。
 - `label` はチャートの名前で、表のキャプションにもなります。`xLabel` は表の最初の列の見出しです。
-- `DonutChart` と `BarList` はスクリーンリーダーに一覧として伝わります。数はすべて文字で書いてあります。
+- `DonutChart`、`BarList`、`Treemap`、`Funnel`、`Sankey`、`HostMap`、`ServiceMap` はスクリーンリーダーに一覧として伝わります。数はすべて文字で書いてあります。`Gauge` はメーター、`FlameGraph` はツリーとして伝わります。
 - 散布図の点は一覧にもなっていて、矢印キーで次の点へ進めます。すべての点は表にあります。
 - `TimeSeriesChart` は時間に沿って動かすスライダーで、その時刻の数を読み上げます。`events` の内容は表の前に読み上げられます。
 - `marks` の名前と数は、表の前に読み上げられます。
@@ -595,4 +938,4 @@ export default function Profit() {
 値の軸が 2 本あるチャートはありません。それにはチャートのライブラリを使い、上のチャートの色を渡してください。
 世界地図は [`@najimu/maps`](./maps.md) にあります。
 
-<!-- translated from: 24fc97fca02b -->
+<!-- translated from: 2d35e6ae4aa9 -->

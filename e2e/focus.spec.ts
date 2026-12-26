@@ -46,10 +46,29 @@ const CASES: Case[] = [
     lands: button(/^Thumbs up, 3 people/u),
   },
   {
+    name: 'a person in a call is made large',
+    story: 'components-videocall--meeting',
+    press: button('Show large: Ben'),
+    lands: (page) => page.getByRole('button', { name: 'Show large: Ben', pressed: true }),
+  },
+  {
     name: 'the last of the chosen is removed',
     story: 'components-combobox--several',
     press: button('Remove Australia'),
     lands: (page) => page.getByRole('combobox'),
+  },
+  {
+    name: 'an invitation is taken back',
+    story: 'examples-manage-an-organization--people',
+    press: button('Take back: emi@example.com'),
+    // The first button of the row that is in its place now
+    lands: button('Send again: farid@example.com'),
+  },
+  {
+    name: 'an address is removed',
+    story: 'components-emailsfield--default',
+    press: button('Remove aoi@example.com'),
+    lands: button('Remove chloe@example.com'),
   },
   {
     name: 'an action takes its row away',
@@ -164,6 +183,36 @@ FRAMEWORKS.forEach((framework) => {
         await expect(undo).toHaveAttribute('aria-disabled', 'true', { timeout: 100 });
       }).toPass();
       await expect(undo).toBeFocused();
+    });
+
+    // Not by a press: the page scrolls, and the player has less in the corner than at its place
+    test('should stay in a video that goes to the small window and back as the page scrolls', async ({
+      page,
+    }) => {
+      await page.goto(storyUrl(framework, 'components-stagelayout--small-window'));
+      await page.setViewportSize({ width: 800, height: 600 });
+      await settled(page);
+      const player = page.getByRole('region', { name: 'The square' });
+      const edge = page.getByRole('separator', { name: 'Resize The square' });
+      const scrollTo = (top: number): Promise<void> =>
+        page.evaluate((to) => window.scrollTo(0, to), top);
+      const hasFocus = (): Promise<boolean> =>
+        player.evaluate((el) => {
+          const now = document.activeElement;
+          return el.contains(now) && now?.checkVisibility() === true;
+        });
+      const goAndBack = async (control: Locator): Promise<void> => {
+        await control.focus();
+        await scrollTo(10_000);
+        await expect(edge).toBeVisible();
+        await expect.poll(hasFocus).toBe(true);
+        await edge.focus();
+        await scrollTo(0);
+        await expect(edge).toBeHidden();
+        await expect.poll(hasFocus).toBe(true);
+      };
+      await goAndBack(page.getByRole('slider', { name: 'Volume' }));
+      await goAndBack(button('Small window')(page));
     });
 
     test('should go back to where it was from the buttons of a toast', async ({ page }) => {

@@ -16,7 +16,7 @@ import {
   type MiniWindowCorner,
   type MiniWindowStore,
 } from './miniWindow';
-import { dragBox, useOnScreen } from './miniWindowPlace';
+import { dragBox, useFocusInside, useOnScreen } from './miniWindowPlace';
 import { enMedia } from './wordsMedia';
 
 import s from './miniWindow.module.css';
@@ -61,6 +61,7 @@ function Window({ store, first }: { store: MiniWindowStore; first: MiniWindowCor
   const over = isSeen && !isAway;
   const docked = shown !== undefined && !over;
   useEffect(() => store.setDocked(docked), [store, docked]);
+  useFocusInside(box, docked);
 
   // It grows away from the edge of the window that it is at
   const side = corner.endsWith('end') ? 'end' : 'start';

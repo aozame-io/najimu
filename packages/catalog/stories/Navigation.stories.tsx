@@ -1,5 +1,5 @@
 /** @jsxImportSource #jsx */
-import { ComponentIcon, FileTextIcon } from '@najimu/icons';
+import { ComponentIcon, FileTextIcon, MailIcon } from '@najimu/icons';
 import { Breadcrumbs, NavList, SkipLink, Steps, type NavItem } from '@najimu/ui/preact';
 import type { Meta, StoryObj } from '@soroe/soroe';
 import { expect } from '@soroe/soroe/test';
@@ -124,5 +124,54 @@ export const Skip: StoryObj<Args> = {
   play: inEnglish(async ({ canvas, userEvent }) => {
     await userEvent.tab();
     await expect(canvas.getByRole('link', { name: 'Skip to content' })).toHaveFocus();
+  }),
+};
+
+/** `count` puts a number beside a page, and `countLabel` says it to screen readers. */
+export const WithCounts: StoryObj<Args> = {
+  render: () => (
+    <NavList
+      label="Mail"
+      items={[
+        {
+          title: 'Inbox',
+          href: '#inbox',
+          icon: <MailIcon />,
+          count: 3,
+          countLabel: '3 unread',
+          current: true,
+        },
+        { title: 'Drafts', href: '#drafts', icon: <FileTextIcon />, count: 120 },
+        { title: 'Sent', href: '#sent', icon: <ComponentIcon />, count: 0 },
+      ]}
+    />
+  ),
+  play: inEnglish(async ({ canvas }) => {
+    await expect(canvas.getByRole('link', { name: 'Inbox , 3 unread' })).toBeVisible();
+    await expect(canvas.getByRole('link', { name: 'Sent' })).toBeVisible();
+  }),
+};
+/**
+ * A step can have a `description` and an `error`. With `onSelect`, or an `href` in each, people can go
+ * back to the steps that are behind them or have an error.
+ */
+export const GoingBack: StoryObj<Args> = {
+  render: () => (
+    <Steps
+      label="Order"
+      current="check"
+      onSelect={() => undefined}
+      items={[
+        { id: 'address', title: 'Address', description: '1 Main Street' },
+        { id: 'pay', title: 'Payment', error: 'The card was declined.' },
+        { id: 'check', title: 'Check' },
+      ]}
+    />
+  ),
+  play: inEnglish(async ({ canvas }) => {
+    await expect(canvas.getAllByRole('button').map((el) => el.textContent)).toEqual([
+      'Address',
+      'Payment',
+    ]);
   }),
 };

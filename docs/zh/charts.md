@@ -88,8 +88,8 @@ export default function Answered() {
 
 ### 单独一根柱子的颜色 {#a-bar-of-another-color}
 
-系列的 `rowColor` 指出单根柱子的颜色所在的键：已经结束的时期用灰色，或让要强调的一根使用别的颜色。颜色本身不说明含义，所以也请用文字写出来，
-如下面名称中的年份，或写在 `note` 里。
+系列的 `rowColor` 指出单根柱子的颜色所在的键：已经结束的时期用灰色，或让要强调的一根使用别的颜色。`rowColors` 说明每种颜色的含义：
+显示在图例、悬停时的数字旁和表格中。不使用时，请在名称或 `note` 里写明含义。
 
 ```tsx file=src/LastYear.tsx live=330
 import { BarChart } from '@najimu/charts/react';
@@ -108,8 +108,47 @@ export default function LastYear() {
       label="Orders by quarter"
       data={quarters}
       x="quarter"
-      series={[{ key: 'orders', label: 'Orders', rowColor: 'color' }]}
+      series={[
+        {
+          key: 'orders',
+          label: 'Orders',
+          rowColor: 'color',
+          rowColors: [{ color: OLD, label: 'Last year' }],
+        },
+      ]}
     />
+  );
+}
+```
+
+### 按下查看详情 {#more-of-one-place}
+
+传入 `onOpen` 后，横轴上的每一处都可以按下，并会收到该行：可以打开页面或 `Dialog` 显示详情。<kbd>Tab</kbd> 键在图表上只停一次，之后用方向键移动。
+`DonutChart` 也可以传入，会收到被按下的部分。
+
+```tsx file=src/MonthOrders.tsx live=360
+import { BarChart } from '@najimu/charts/react';
+import { useState } from 'react';
+
+const months = [
+  { month: 'Jan', orders: 420 },
+  { month: 'Feb', orders: 380 },
+  { month: 'Mar', orders: 510 },
+];
+
+export default function MonthOrders() {
+  const [opened, setOpened] = useState('');
+  return (
+    <>
+      <BarChart
+        label="Orders by month"
+        data={months}
+        x="month"
+        series={[{ key: 'orders', label: 'Orders' }]}
+        onOpen={(row) => setOpened(String(row['month']))}
+      />
+      <p>{opened === '' ? 'Press a month' : `The orders of ${opened}`}</p>
+    </>
   );
 }
 ```
@@ -129,6 +168,8 @@ export default function LastYear() {
 
 使用 `stacked` 时，一行中的各系列是同一根柱子的各部分。柱子的高度是各系列之和；小于零的数字从零线向下。
 在总和有意义时使用，例如按来源划分的订单。
+
+使用 `stacked="share"` 时每根柱子一样高，各部分是占整体的比例。悬停时和表格中会同时显示数字和比例。
 
 ```tsx file=src/Sources.tsx live=330
 import { BarChart } from '@najimu/charts/react';
@@ -252,6 +293,231 @@ export default function Latency() {
 
 <!-- props: TimeSeriesChartProps TimeSeries TimeEvent -->
 
+### 一个数字及其级别 {#one-number-and-its-levels}
+
+`Gauge` 显示最小值与最大值之间的一个数字。`levels` 说明从哪个数字起算是良好、偏高或过高：外侧的细弧线显示各级别，
+级别名称写在数字下方，不只靠颜色表达。没有数字时传入 `null`，会显示短横线。
+
+```tsx file=src/Processor.tsx live=220
+import { Gauge } from '@najimu/charts/react';
+
+export default function Processor() {
+  return (
+    <Gauge
+      label="Processor in use"
+      value={0.74}
+      max={1}
+      format={{ style: 'percent' }}
+      levels={[
+        { from: 0, label: 'Fine', tone: 'success' },
+        { from: 0.7, label: 'High', tone: 'warning' },
+        { from: 0.9, label: 'Too high', tone: 'danger' },
+      ]}
+    />
+  );
+}
+```
+
+<!-- props: GaugeProps ChartLevel -->
+
+### 各种大小出现的次数 {#how-often-each-size-comes}
+
+平均值会掩盖大多数响应很快、少数很慢的情况。`Histogram` 统计每种大小有多少个。用 `values` 传入全部数字；
+如果服务器已经统计好，就传入 `bins`。各区间的大小可以不同，柱子的宽度都一样。
+
+```tsx file=src/ResponseTimes.tsx live=300
+import { Histogram } from '@najimu/charts/react';
+
+const bins = [
+  { from: 0, to: 25, count: 600 },
+  { from: 25, to: 50, count: 910 },
+  { from: 50, to: 100, count: 640 },
+  { from: 100, to: 250, count: 210 },
+  { from: 250, to: 500, count: 75 },
+];
+
+export default function ResponseTimes() {
+  return (
+    <Histogram
+      label="Response time"
+      bins={bins}
+      percentiles={[0.5, 0.95]}
+      format={{ style: 'unit', unit: 'millisecond', maximumFractionDigits: 0 }}
+      countLabel="Requests"
+      xLabel="Response time"
+    />
+  );
+}
+```
+
+由 `bins` 得出的百分位数，假定区间内的数字均匀分布。区间越细，结果越准确。
+
+<!-- props: HistogramProps HistogramBin -->
+
+### 什么时间处于什么状态 {#which-state-it-was-in}
+
+`StateTimeline` 显示几项内容各自在什么时间处于什么状态。没有 `to` 的时间段持续到下一段开始。没有时间段的地方情况不明，
+以斜线显示。时间的写法与其他图表相同：[墙上时钟显示的时间](#days-and-times)。
+
+```tsx file=src/Services.tsx live=220
+import { StateTimeline } from '@najimu/charts/react';
+
+export default function Services() {
+  return (
+    <StateTimeline
+      label="Services today"
+      from="2026-12-22T00:00"
+      to="2026-12-23T00:00"
+      share="up"
+      states={[
+        { key: 'up', label: 'Up', tone: 'success' },
+        { key: 'down', label: 'Down', tone: 'danger' },
+      ]}
+      rows={[
+        {
+          label: 'Payments',
+          spans: [
+            { from: '2026-12-22T00:00', state: 'up' },
+            { from: '2026-12-22T10:25', state: 'down' },
+            { from: '2026-12-22T11:40', state: 'up' },
+          ],
+        },
+        { label: 'Search', spans: [{ from: '2026-12-22T00:00', state: 'up' }] },
+      ]}
+    />
+  );
+}
+```
+
+如果每分钟检查一次，请传入全部结果：连续相同的结果会合为一段。`share` 只计算情况已知的时间。
+
+<!-- props: StateTimelineProps StateRow StateSpan TimelineState -->
+
+### 一次查看许多主机 {#many-hosts-at-once}
+
+`HostMap` 为许多同类内容各显示一个小方格，用来找出与众不同的少数几个：指针移上去会显示名称和数字。
+级别越差，颜色越深，因此难以区分红色和绿色的人也能注意到。
+
+```tsx file=src/Hosts.tsx live=220
+import { HostMap } from '@najimu/charts/react';
+
+const hosts = Array.from({ length: 40 }, (_, at) => ({
+  label: `web-${at + 1}`,
+  value: at === 12 ? null : ((at * 37) % 100) / 100,
+}));
+
+export default function Hosts() {
+  return (
+    <HostMap
+      label="Processor in use by host"
+      groups={[{ label: 'Tokyo', items: hosts }]}
+      levels={[
+        { from: 0, label: 'Fine', tone: 'success' },
+        { from: 0.7, label: 'High', tone: 'warning' },
+        { from: 0.9, label: 'Too high', tone: 'danger' },
+      ]}
+      format={{ style: 'percent' }}
+    />
+  );
+}
+```
+
+<!-- props: HostMapProps HostMapGroup HostMapItem -->
+
+### 哪个服务调用哪个 {#which-service-calls-which}
+
+`ServiceMap` 按调用关系从左到右排列服务，位置自动决定。`tone` 为节点或连线加上颜色。颜色本身不足以表达，
+请在 `note` 中写明它表示什么。调用形成回路时，返回的连线从下方经过。
+
+```tsx file=src/ServiceCalls.tsx live=200
+import { ServiceMap } from '@najimu/charts/react';
+
+export default function ServiceCalls() {
+  return (
+    <ServiceMap
+      label="Services of the shop"
+      nodes={[
+        { key: 'web', label: 'Website', note: '840 a minute', tone: 'success' },
+        { key: 'pay', label: 'Payments', note: '6% failed', tone: 'danger' },
+        { key: 'orders', label: 'Orders', note: '96 a minute', tone: 'success' },
+        { key: 'bank', label: 'Bank', note: '1.8 s', tone: 'danger' },
+      ]}
+      links={[
+        { from: 'web', to: 'pay', note: '6%', tone: 'danger' },
+        { from: 'web', to: 'orders' },
+        { from: 'pay', to: 'bank' },
+      ]}
+    />
+  );
+}
+```
+
+图比所在位置宽时可以滚动。如果有几百个服务，请只传入所关注服务周围的部分。
+
+<!-- props: ServiceMapProps ServiceNode ServiceLink -->
+
+### 时间花在哪里 {#where-the-time-went}
+
+`FlameGraph` 显示程序或请求的时间花在哪里：每个函数的宽度与 `value` 成比例，位于调用它的函数下方。`value` 也包含它所调用部分的时间。按下可以放大，
+按上方的函数可以返回。用键盘时，方向键在树中移动，<kbd>Enter</kbd> 放大，<kbd>Esc</kbd> 返回。
+
+```tsx file=src/Profile.tsx live=180
+import { FlameGraph } from '@najimu/charts/react';
+
+const root = {
+  label: 'GET /orders',
+  value: 412,
+  children: [
+    { label: 'authenticate', value: 38 },
+    {
+      label: 'listOrders',
+      value: 296,
+      children: [
+        { label: 'query', value: 214 },
+        { label: 'withPrices', value: 74 },
+      ],
+    },
+    { label: 'render', value: 70 },
+  ],
+};
+
+export default function Profile() {
+  return (
+    <FlameGraph label="One request" root={root} format={{ style: 'unit', unit: 'millisecond' }} />
+  );
+}
+```
+
+要查找从多处调用的函数，请把搜索框的文字传给 `highlight`。宽度不足千分之一的函数在放大之前不会绘制。
+
+<!-- props: FlameGraphProps FlameFrame -->
+
+### 开始、结束、最高和最低 {#start-end-highest-and-lowest}
+
+`Candlestick` 显示每个时间段内数字从哪里开始、在哪里结束、到过哪里。数字上涨时方框为空心。有些国家用绿色表示上涨，有些用红色：
+可以用 `rising` 和 `falling` 选择颜色。
+
+```tsx file=src/Price.tsx live=300
+import { Candlestick } from '@najimu/charts/react';
+
+export default function Price() {
+  return (
+    <Candlestick
+      label="Price of the share"
+      xLabel="Day"
+      data={[
+        { label: 'Mon', open: 1480, high: 1512, low: 1471, close: 1503 },
+        { label: 'Tue', open: 1503, high: 1509, low: 1466, close: 1474 },
+        { label: 'Wed', open: 1474, high: 1498, low: 1470, close: 1495 },
+        { label: 'Thu', open: 1495, high: 1541, low: 1490, close: 1536 },
+      ]}
+    />
+  );
+}
+```
+
+<!-- props: CandlestickProps Candle -->
+
 ## 目标与上一期 {#a-goal-and-the-period-before}
 
 没有可比较的对象，一个数字说明不了多少。`marks` 在柱状图或折线图中重要的数值处横穿画一条线，线上写着名称。数值轴会延伸到它，
@@ -311,6 +577,83 @@ export default function Share() {
 ```
 
 <!-- props: DonutChartProps -->
+
+### 按大小显示各部分 {#parts-by-their-size}
+
+`Treemap` 适合几十个大小悬殊的部分，例如各文件夹占用的磁盘：每个区域的大小与数字成比例。同一 `group` 的内容相邻，颜色相同。
+要比较两个几乎相同的部分，[`BarList`](#a-ranking) 更合适。
+
+```tsx file=src/Disk.tsx live=340
+import { Treemap } from '@najimu/charts/react';
+
+export default function Disk() {
+  return (
+    <Treemap
+      label="Disk in use"
+      format={{ style: 'unit', unit: 'gigabyte' }}
+      items={[
+        { label: 'photos', value: 412, group: 'Files' },
+        { label: 'films', value: 268, group: 'Files' },
+        { label: 'orders', value: 230, group: 'Database' },
+        { label: 'events', value: 145, group: 'Database' },
+        { label: 'access.log', value: 96, group: 'Logs' },
+      ]}
+    />
+  );
+}
+```
+
+太小而放不下文字的区域，悬停时显示。屏幕阅读器会读出全部。
+
+<!-- props: TreemapProps TreemapItem -->
+
+### 每一步的减少 {#from-step-to-step}
+
+`Funnel` 显示每一步有多少继续前进。两步之间显示上一步中继续前进的比例：要找出问题所在，先看这里。
+
+```tsx file=src/Checkout.tsx live=240
+import { Funnel } from '@najimu/charts/react';
+
+export default function Checkout() {
+  return (
+    <Funnel
+      label="From the visit to the order"
+      items={[
+        { label: 'Visited the shop', value: 12480 },
+        { label: 'Put it in the cart', value: 1864 },
+        { label: 'Paid', value: 968 },
+      ]}
+    />
+  );
+}
+```
+
+<!-- props: FunnelProps ChartItem -->
+
+### 从哪里到哪里 {#from-where-to-where}
+
+`Sankey` 显示在多个步骤中从哪里到哪里、数量多少。相同的名称总是同一个节点，层次由 `flows` 决定。流只能向前，
+回到来处的流会抛出错误。像调用关系那样可能形成回路时，请使用 [`ServiceMap`](#which-service-calls-which)。
+
+```tsx file=src/Journeys.tsx live=360
+import { Sankey } from '@najimu/charts/react';
+
+export default function Journeys() {
+  return (
+    <Sankey
+      label="Visits to the shop"
+      flows={[
+        { from: 'Search engine', to: 'Product page', value: 4100 },
+        { from: 'Newsletter', to: 'Product page', value: 1500 },
+        { from: 'Product page', to: 'Cart', value: 1900 },
+        { from: 'Product page', to: 'Went away', value: 3700 },
+      ]}
+    />
+  );
+}
+```
+
+<!-- props: SankeyProps SankeyFlow -->
 
 ## 排行 {#a-ranking}
 
@@ -560,7 +903,7 @@ export default function Profit() {
 - 柱状图、折线图和热力图下方的“数据表”可以把数字展开为表格。屏幕阅读器读的是这个表格；绘图区对它们隐藏。`table={false}`
   去掉这个链接，但保留给屏幕阅读器的表格。
 - `label` 是图表的名称，也是表格的标题。`xLabel` 是表格第一列的表头。
-- 对屏幕阅读器来说，`DonutChart` 和 `BarList` 是列表，每个数字都写了出来。
+- 对屏幕阅读器来说，`DonutChart`、`BarList`、`Treemap`、`Funnel`、`Sankey`、`HostMap` 和 `ServiceMap` 是列表，每个数字都写了出来。`Gauge` 是仪表，`FlameGraph` 是树。
 - 散点图的点同时也是一个列表，用方向键从一个点到下一个点。表格中有全部的点。
 - `TimeSeriesChart` 是沿时间移动的滑块，会朗读该处的数字。`events` 的内容在表格之前朗读。
 - `marks` 的名称和数字在表格之前朗读。
@@ -583,4 +926,4 @@ export default function Profit() {
 任何有两条数值轴的图表。这类图表请使用图表库，并把上面的图表颜色交给它。
 世界地图在 [`@najimu/maps`](./maps.md) 中。
 
-<!-- translated from: 24fc97fca02b -->
+<!-- translated from: 2d35e6ae4aa9 -->

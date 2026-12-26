@@ -79,3 +79,25 @@ export const EveryControl: StoryObj<FormFieldProps> = {
     </Stack>
   ),
 };
+
+/**
+ * With `limit`, the count of the characters stands below the field. A text that is too long stays
+ * as it is, and is marked as wrong. `grows` makes a `TextArea` as high as its text.
+ */
+export const Limited: StoryObj<FormFieldProps> = {
+  args: {
+    label: 'About you',
+    hint: 'Everybody can read it.',
+    limit: 40,
+    children: (control) => <TextArea {...control} grows />,
+  },
+  play: inEnglish(async ({ canvas, userEvent }) => {
+    const field = canvas.getByRole('textbox', { name: 'About you' });
+    await expect(field).toHaveAccessibleDescription('Everybody can read it. Up to 40 characters');
+    await userEvent.type(field, 'I like long walks');
+    await expect(canvas.getByText('17 / 40')).toBeVisible();
+    await userEvent.type(field, ', and to write more than there is room for');
+    await expect(field).toBeInvalid();
+    await expect(canvas.getByText('Too long. Use up to 40 characters.')).toBeVisible();
+  }),
+};

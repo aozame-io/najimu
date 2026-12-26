@@ -39,6 +39,15 @@
   color: var(--najimu-text-muted);
 }
 
+.actions {
+  flex: none;
+  margin-inline-start: auto;
+}
+
+.foot {
+  margin-block-start: var(--najimu-space-s);
+}
+
 .cards {
   display: flex;
   flex-direction: column;

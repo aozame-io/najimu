@@ -67,3 +67,14 @@ export const Open: StoryObj<Args> = {
     await expect(await canvas.findByRole('option', { name: /^New story/u })).toBeVisible();
   }),
 };
+/** With `onSearch` the app finds the commands, such as on a server. */
+export const FoundElsewhere: StoryObj<Args> = {
+  args: { onSearch: fn() },
+  play: inEnglish(async ({ canvas, userEvent, args }) => {
+    await userEvent.click(canvas.getByRole('button', { name: 'Commands…' }));
+    const field = await canvas.findByRole('combobox', { name: 'Find a command' });
+    await userEvent.type(field, 'x');
+    await expect(args.onSearch).toHaveBeenCalledWith('x');
+    await expect(canvas.getAllByRole('option')).toHaveLength(3);
+  }),
+};

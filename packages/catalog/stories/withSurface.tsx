@@ -7,6 +7,7 @@ import { dashboardJa, dashboardZhHans } from '@najimu/dashboard/preact';
 import { devtoolsJa, devtoolsZhHans } from '@najimu/devtools/preact';
 import { filesJa, filesZhHans } from '@najimu/files/preact';
 import { mediaJa, mediaZhHans } from '@najimu/media/preact';
+import { organizationJa, organizationZhHans } from '@najimu/organization/preact';
 import { ja, UiProvider, zhHans } from '@najimu/ui/preact';
 import type { Decorator } from '@soroe/soroe';
 
@@ -16,7 +17,18 @@ import { themeOf } from './themeOf';
 import s from './surface.module.css';
 
 const WORDS = {
-  ja: [ja, barcodeJa, cardsJa, chartsJa, chatJa, dashboardJa, devtoolsJa, filesJa, mediaJa],
+  ja: [
+    ja,
+    barcodeJa,
+    cardsJa,
+    chartsJa,
+    chatJa,
+    dashboardJa,
+    devtoolsJa,
+    filesJa,
+    mediaJa,
+    organizationJa,
+  ],
   'zh-Hans': [
     zhHans,
     barcodeZhHans,
@@ -27,6 +39,7 @@ const WORDS = {
     devtoolsZhHans,
     filesZhHans,
     mediaZhHans,
+    organizationZhHans,
   ],
 };
 

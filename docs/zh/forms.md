@@ -21,6 +21,28 @@ export default function Email() {
 
 <!-- props: FormField -->
 
+## 文字长度上限 {#how-long-a-text-may-be}
+
+传入 `limit` 后，输入框下方会显示字符数，例如 `12 / 160`。它不会像 `maxLength` 那样截断粘贴的文字。过长的文字会保留，
+输入框会提示过长，浏览器也不会提交表单。
+
+```tsx file=src/About.tsx live
+import { FormField, TextArea } from '@najimu/ui/react';
+
+export default function About() {
+  return (
+    <FormField label="About you" hint="Everybody can read it." limit={160}>
+      {(control) => <TextArea {...control} name="about" rows={2} grows />}
+    </FormField>
+  );
+}
+```
+
+- 计数方式与 `maxLength` 相同：一个字计 1，大多数表情符号计 2。服务器上也要用相同方式检查长度
+- 屏幕阅读器会随输入框读出“最多 160 个字符”，过长时读出错误，不会在每次按键时读出字符数
+- 加上 `grows` 的 `TextArea` 会随文字变高，从 `rows` 的高度到窗口的一半
+- `limit` 适用于 `TextField` 和 `TextArea`。富文本编辑器没有可计数的纯文本值
+
 ## 检查并发送 {#check-and-send}
 
 请在发送表单时检查，而不是每次按键时。在每个字段旁说明问题，并把焦点移到第一个需要修改的字段：
@@ -171,4 +193,4 @@ export default function Delivery() {
 
 只要能提供值、错误和通知变化的方法，任何库都可以使用。把错误传给 `FormField`，把值和处理函数传给控件。组件不会保存表单库必须知道的状态。
 
-<!-- translated from: f6c01b55525c -->
+<!-- translated from: 9fac1e205ecb -->

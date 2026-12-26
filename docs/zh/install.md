@@ -17,25 +17,26 @@ bun add @najimu/ui
 `@najimu/ui` 包含每个应用都会用到的组件，其余按用途分在各个软件包中。请只把需要的与 `@najimu/ui` 一起安装。所有软件包的版本相同，
 更新时请一起更新。
 
-| 软件包               | 内容                                               |
-| -------------------- | -------------------------------------------------- |
-| `@najimu/ui`         | 按钮、输入框、对话框、菜单、表格、日期、颜色、布局 |
-| `@najimu/icons`      | 图标                                               |
-| `@najimu/chat`       | 消息、助手回复、回应、表情、语音                   |
-| `@najimu/media`      | 图片、视频、音乐、录音、相机、裁剪                 |
-| `@najimu/files`      | 文件列表、上传、预览、CSV 和 JSON、字体、批注      |
-| `@najimu/dashboard`  | 仪表盘、看板、日程、可编辑的表格                   |
-| `@najimu/cards`      | 会员卡、支付卡、票券                               |
-| `@najimu/barcode`    | 二维码和条形码的显示与读取                         |
-| `@najimu/devtools`   | 运行代码、框架、设备外框、页面工具                 |
-| `@najimu/charts`     | 图表                                               |
-| `@najimu/maps`       | 世界和国家地图                                     |
-| `@najimu/street-map` | 可看到街道的地图                                   |
-| `@najimu/markdown`   | Markdown 的显示与编辑器                            |
-| `@najimu/code`       | 代码与变更                                         |
-| `@najimu/pdf`        | PDF 文件                                           |
-| `@najimu/office`     | Excel 和 Word 文件                                 |
-| `@najimu/model`      | 3D 模型                                            |
+| 软件包                 | 内容                                               |
+| ---------------------- | -------------------------------------------------- |
+| `@najimu/ui`           | 按钮、输入框、对话框、菜单、表格、日期、颜色、布局 |
+| `@najimu/icons`        | 图标                                               |
+| `@najimu/chat`         | 消息、助手回复、回应、表情、语音、视频通话         |
+| `@najimu/media`        | 图片、视频、音乐、录音、相机、裁剪                 |
+| `@najimu/files`        | 文件列表、上传、预览、CSV 和 JSON、字体、批注      |
+| `@najimu/dashboard`    | 仪表盘、看板、日程、可编辑的表格                   |
+| `@najimu/organization` | 成员、邀请、角色与权限、团队、组织切换             |
+| `@najimu/cards`        | 会员卡、支付卡、票券                               |
+| `@najimu/barcode`      | 二维码和条形码的显示与读取                         |
+| `@najimu/devtools`     | 运行代码、框架、设备外框、页面工具                 |
+| `@najimu/charts`       | 图表                                               |
+| `@najimu/maps`         | 世界和国家地图                                     |
+| `@najimu/street-map`   | 可看到街道的地图                                   |
+| `@najimu/markdown`     | Markdown 的显示与编辑器                            |
+| `@najimu/code`         | 代码与变更                                         |
+| `@najimu/pdf`          | PDF 文件                                           |
+| `@najimu/office`       | Excel 和 Word 文件                                 |
+| `@najimu/model`        | 3D 模型                                            |
 
 `@najimu/theme`（颜色、尺寸和字体的 CSS）和 `@najimu/core`（`UiProvider`）会自动一起安装。
 
@@ -244,4 +245,4 @@ Najimu 面向最新的 Chrome、Edge、Firefox 和 Safari。对于更早的浏�
 
 渲染一个 `Button`。如果它看起来是浏览器的原生按钮，说明缺少样式：使用 Hono 时请检查 `UiProvider`，其他情况请检查打包工具能否处理包所导入的 CSS。如果深色主题下页面仍是白色，说明缺少 `body` 的规则。
 
-<!-- translated from: a2842f66fcee -->
+<!-- translated from: e31f52db9cf5 -->

@@ -12,9 +12,9 @@
 
 ## 入力する {#type-something}
 
-- `TextField`、`TextArea`、`NumberField`、`SearchField`、`PasswordField`、`CodeField`、`InlineEdit`: [文字と数](./text-fields.md)
+- `TextField`、`TextArea`、`NumberField`、`SearchField`、`SearchBox`、`PasswordField`、`CodeField`、`InlineEdit`: [文字と数](./text-fields.md)
 - `FileField`、`DropZone`、`UploadList`: [文字と数](./text-fields.md#files)
-- `DateField`、`TimeField`、`TimeSelect`、`MonthSelect`、`DatePicker`、`DateRangePicker`、`Calendar`、`RangeCalendar`: [日付と時刻](./dates.md)
+- `DateField`、`TimeField`、`TimeSelect`、`MonthSelect`、`DatePicker`、`DateRangePicker`、`DateTimePicker`、`Calendar`、`RangeCalendar`: [日付と時刻](./dates.md)
 - `FormField`、`Fieldset`、ラベル、説明、エラー: [フォーム](../forms.md)
 - `Chat`、`ChatMessages`、`ChatMessage`、`ChatInput`、`ChatAttachment`、`ChatSuggestions`: [チャット](./chat.md)
 - `ChatReasoning`、`ChatTool`、`ChatSources`、`ChatBranch`、`ChatFeedback`、`ChatEdit`: [アシスタントとのチャット](./assistant.md)
@@ -23,6 +23,7 @@
 - `IconPicker`、`IconPickerButton`、`PickedIcon`: [アイコンピッカー](./icon-picker.md)
 - `Recorder`、`Waveform`、`useRecorder`: [録音](./recorder.md)
 - `VoiceCall`、`VoiceOrb`、`useMicrophone`、`useVoiceLevel`: [声での会話](./voice.md)
+- `VideoCall`、`CallGrid`、`CallTile`、`CallControls`、`CallSound`、`CallLobby`、`CallDevices`、`IncomingCall`、`useCallMedia`、`useScreenShare`、`useCallDevices`: [ビデオ通話](./calls.md)
 - `LocationButton`、`useCurrentLocation`: [現在地](./location.md)
 - `PhotoCamera`、`CodeScanner`、`useCamera`、`readCodes`: [カメラ](./camera.md)
 
@@ -60,7 +61,7 @@
 
 ## データを見せる {#show-data}
 
-- `Table`、`DataTable`、`DataGrid`、`DataList`、`Tree`、`VirtualList`、`SortableList`、`Board`、`Tags`、`Stat`、`Timeline`、`EventTimeline`: [データ](./data.md)
+- `Table`、`DataTable`、`FilterBar`、`DataGrid`、`DataList`、`Tree`、`VirtualList`、`SortableList`、`Board`、`Tags`、`Stat`、`Timeline`、`EventTimeline`: [データ](./data.md)
 - `FileBrowser`、`FilePreview`、`FileContent`、`FileThumbnail`、`SelectionBar`: [ファイル](./files.md)
 - `FontViewer`: [フォント](./fonts.md)
 - `CsvViewer`、`JsonViewer`、`SheetView`: [CSV と JSON のビューアー](./viewers.md)
@@ -70,7 +71,8 @@
 - `DrawArea`、`drawingSvg`: [写真やページへの書き込み](./drawing.md)
 - `PageTools`: [ページを調べる道具](./page-tools.md)
 - `PictureButton`: [画面の一部を画像で保存する](./picture-button.md)
-- `Dashboard`: [ダッシュボード](./dashboards.md)
+- `Dashboard`、`TimeRangePicker`、`RefreshButton`、`QueryField`、`LogView`、`TraceView`、`AlertList`、`ServiceGoal`: [ダッシュボード](./dashboards.md)
+- `MemberList`、`InviteForm`、`EmailsField`、`InvitationList`、`PermissionTable`、`OrgChart`、`OrgSwitcher`: [組織](./organizations.md)
 - `TiltCard`、`PaymentCard`、`MemberCard`、`Ticket`: [カードとチケット](./cards.md)
 - `Avatar`、`AvatarGroup`、`Code`、`CodeBlock`、`Kbd`、`Highlight`、`RelativeTime`: [データ](./data.md#people-code-and-keys)
 - `AvatarUpload`、`ImageCrop`、`useImageCrop`: [切り抜きとプロフィール画像](./cropping.md)
@@ -105,4 +107,4 @@
 
 - `Dice`、`rollDice`、`parseDice`: [ダイス](./dice.md)
 
-<!-- translated from: 4b68493f1d81 -->
+<!-- translated from: 21add8781160 -->

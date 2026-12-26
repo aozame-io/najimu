@@ -60,6 +60,7 @@
   color: inherit;
   text-align: start;
   white-space: nowrap;
+  text-decoration: none;
   cursor: pointer;
   background: none;
   border: 0;
@@ -68,6 +69,16 @@
 
 .menu-item:hover {
   background: var(--najimu-surface-hover);
+}
+
+.menu-item.is-danger {
+  color: var(--najimu-danger);
+}
+
+.menu-item:disabled {
+  cursor: default;
+  background: none;
+  opacity: 0.5;
 }
 
 .menu-item:focus-visible {

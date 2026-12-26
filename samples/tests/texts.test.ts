@@ -9,6 +9,7 @@ import { TRIP_TEXTS } from '../preact/trip/texts';
 import { CAFE_TEXTS } from '../react/cafe/menu';
 import { MONITOR_TEXTS } from '../react/monitor/texts';
 import { QUESTIONS, QUIZ_TEXTS } from '../react/quiz/questions';
+import { WATCH_TEXTS } from '../react/watch/texts';
 import { langOf, localeOf } from '../shared/language';
 
 /** The same in every language on purpose. */
@@ -28,6 +29,7 @@ describe.each([
   ['the list', HOME_TEXTS],
   ['the café', CAFE_TEXTS],
   ['the plant', MONITOR_TEXTS],
+  ['the shop', WATCH_TEXTS],
   ['the trip', TRIP_TEXTS],
   ['the radio', RADIO_TEXTS],
   ['the quiz', QUIZ_TEXTS],

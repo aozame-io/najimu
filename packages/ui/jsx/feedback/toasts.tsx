@@ -7,10 +7,31 @@ import { leave } from '../lib/motion';
 import { useGlide } from '../lists/useGlide';
 import { AREA } from './noticeArea';
 import { giveFocusBack } from './noticeFocus';
-import { Toast } from './toast';
+import { TimedToast } from './toast';
 import { ToastContext, type ShowToast, type ToastOptions } from './useToast';
 
-type Shown = ToastOptions & { id: number; text: ReactNode };
+type Shown = Omit<ToastOptions, 'id'> & {
+  id: number;
+  /** What the app calls it. */
+  name: string | undefined;
+  text: ReactNode;
+  /** How often it got other words. */
+  turn: number;
+};
+
+/** The list with one more, or with one changed in its place where the app names one that is there. */
+function withToast(
+  { last, shown }: List,
+  text: ReactNode,
+  { id: name, ...options }: ToastOptions,
+): List {
+  const old = name === undefined ? undefined : shown.find((one) => one.name === name);
+  if (old === undefined)
+    return { last: last + 1, shown: [...shown, { ...options, id: last + 1, name, text, turn: 0 }] };
+  const next = { ...options, id: old.id, name, text, turn: old.turn + 1 };
+  return { last, shown: shown.map((one) => (one === old ? next : one)) };
+}
+type List = { last: number; shown: readonly Shown[] };
 
 /** How long after a dialog closes a toast shows, in milliseconds. */
 const AFTER_DIALOG = 300;
@@ -47,7 +68,7 @@ function afterModals(run: () => void): void {
 
 /** Shows what `useToast` says, for all that is in it. Once in the app, inside `UiProvider`. */
 export function Toasts({ children }: { children?: ReactNode }) {
-  const [state, setState] = useState<{ last: number; shown: readonly Shown[] }>({
+  const [state, setState] = useState<List>({
     last: 0,
     shown: [],
   });
@@ -58,10 +79,7 @@ export function Toasts({ children }: { children?: ReactNode }) {
     (): ShowToast => (text, options) => {
       const add = (): void => {
         hold();
-        setState(({ last, shown }) => ({
-          last: last + 1,
-          shown: [...shown, { ...options, id: last + 1, text }],
-        }));
+        setState((list) => withToast(list, text, options ?? {}));
       };
       // The button that confirms in a dialog runs its `onClick` before the dialog closes. A toast
       // shown then would be behind the dialog, so it waits until the dialog is closed, and a moment
@@ -70,19 +88,26 @@ export function Toasts({ children }: { children?: ReactNode }) {
     },
     [hold],
   );
-  const close = (id: number): void => {
+  /** Closes it, if it still says what it said when that was asked for. */
+  const close = (id: number, turn: number): void => {
     hold();
-    setState(({ last, shown }) => ({ last, shown: shown.filter((one) => one.id !== id) }));
+    setState(({ last, shown }) => ({
+      last,
+      shown: shown.filter((one) => one.id !== id || one.turn !== turn),
+    }));
   };
   return (
     <ToastContext.Provider value={show}>
       {children}
       <div {...AREA} ref={areaRef}>
-        {state.shown.map(({ id, text, tone = 'info', action, seconds }) => (
-          <Toast
+        {state.shown.map(({ id, text, tone = 'info', title, busy, action, seconds, turn }) => (
+          <TimedToast
             key={id}
             tone={tone}
-            onClose={() => close(id)}
+            title={title}
+            turn={turn}
+            {...(busy === undefined ? {} : { busy })}
+            onClose={() => close(id, turn)}
             {...(seconds === undefined ? {} : { seconds })}
             {...(action === undefined
               ? {}
@@ -97,7 +122,7 @@ export function Toasts({ children }: { children?: ReactNode }) {
                           currentTarget instanceof Element
                             ? currentTarget.closest<HTMLElement>('[data-toast]')
                             : null;
-                        leave(toast, () => close(id));
+                        leave(toast, () => close(id, turn));
                       }}
                     >
                       {action.label}
@@ -106,7 +131,7 @@ export function Toasts({ children }: { children?: ReactNode }) {
                 })}
           >
             {text}
-          </Toast>
+          </TimedToast>
         ))}
       </div>
     </ToastContext.Provider>

@@ -27,9 +27,14 @@ export type ChartSeries = {
   /**
    * In a bar chart, the key of a color for single bars, such as a grey for the months of last year.
    * What it names is written as `color` is. A row without one has the color of the series. Say what
-   * the color means in words too, such as in the name of the row or in a `note`.
+   * the color means in `rowColors`, in the name of the row or in a `note`.
    */
   rowColor?: string;
+  /**
+   * What each color of `rowColor` means, such as `{ color: 2, label: 'Late' }`. The words are in the
+   * legend, and after the number on hover and in the table.
+   */
+  rowColors?: readonly { color: ChartColor; label: string }[];
 };
 
 /** A number that matters, as a line across the plot. */
@@ -58,7 +63,7 @@ export type ChartItem = {
 export type ChartFormat = Intl.NumberFormatOptions | ((value: number) => string);
 
 /** The chart colors there are. A ninth series starts again at the first: put the small ones together. */
-const COLORS = 8;
+export const CHART_COLORS = 8;
 
 /**
  * The color of a chart that has only one: the main color of the app. There is nothing beside it to be
@@ -73,27 +78,8 @@ export const singleOf = (color: ChartColor | undefined): string =>
 export const colorsOf = (series: readonly { color?: ChartColor }[]): string[] =>
   series.map(({ color }, at) => (series.length === 1 ? singleOf(color) : colorOf(color, at)));
 
-/** The colors of the bars that have one of their own, in the order of the series. */
-export const rowColorsOf = (
-  data: readonly ChartRow[],
-  series: readonly ChartSeries[],
-): (string | undefined)[][] =>
-  data.map((row) =>
-    series.map(({ rowColor }) => {
-      const color = rowColor === undefined ? undefined : row[rowColor];
-      return isColor(color) ? colorOf(color, 0) : undefined;
-    }),
-  );
-
-/** A row holds anything. What is no color leaves the color of the series. */
-function isColor(value: unknown): value is ChartColor {
-  if (typeof value === 'string') return value !== '';
-  if (typeof value === 'number') return Number.isInteger(value) && value >= 1 && value <= COLORS;
-  return typeof value === 'object' && value !== null && 'light' in value && 'dark' in value;
-}
-
 export function colorOf(color: ChartColor | undefined, index: number): string {
-  if (color === undefined) return `var(--najimu-chart-${(index % COLORS) + 1})`;
+  if (color === undefined) return `var(--najimu-chart-${(index % CHART_COLORS) + 1})`;
   if (typeof color === 'number') return `var(--najimu-chart-${color})`;
   return typeof color === 'string' ? color : `light-dark(${color.light}, ${color.dark})`;
 }
@@ -178,8 +164,18 @@ export function writerOf(
   return (value) => numbers.format(value);
 }
 
+/** Writes a range the short way of the language: `60–80 ms`, and not the unit twice. */
+export function rangeWriterOf(
+  locale: string,
+  format: ChartFormat | undefined,
+): (from: number, to: number) => string {
+  if (typeof format === 'function') return (from, to) => `${format(from)}–${format(to)}`;
+  const numbers = new Intl.NumberFormat(locale, format);
+  return (from, to) => numbers.formatRange(from, to);
+}
+
 /**
- * The same for the numbers along the axis: short (`20K`) once the axis reaches ten thousand, unless
+ * As `writerOf`, for the numbers along the axis: short (`20K`) once the axis reaches ten thousand, unless
  * the format says how itself.
  */
 export function axisWriterOf(

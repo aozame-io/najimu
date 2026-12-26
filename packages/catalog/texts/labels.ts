@@ -25,6 +25,8 @@ import { MEDIA_JA, MEDIA_ZH } from './labelsMedia';
 import { MESSAGES_JA, MESSAGES_ZH } from './labelsMessages';
 import { MODEL_JA, MODEL_ZH } from './labelsModel';
 import { MONITOR_JA, MONITOR_ZH } from './labelsMonitor';
+import { MORE_JA, MORE_ZH } from './labelsMore';
+import { ORGANIZATION_JA, ORGANIZATION_ZH } from './labelsOrganization';
 import { PHONE_JA, PHONE_ZH } from './labelsPhone';
 import { RUNNER_JA, RUNNER_ZH } from './labelsRunner';
 import { SHARE_JA, SHARE_ZH } from './labelsShare';
@@ -45,6 +47,7 @@ export const TITLES: Readonly<Record<string, Words>> = {
     'Card wallet': 'カード入れ',
     'Small app': '小さいアプリ',
     'Manage a team': 'チームの管理',
+    'Manage an organization': '組織の管理',
     'File storage': 'ファイルの保管',
     'Shop overview': '店のダッシュボード',
     'Messaging app': 'メッセージアプリ',
@@ -79,6 +82,7 @@ export const TITLES: Readonly<Record<string, Words>> = {
     'Card wallet': '卡包',
     'Small app': '小型应用',
     'Manage a team': '团队管理',
+    'Manage an organization': '组织管理',
     'File storage': '文件存储',
     'Shop overview': '商店仪表板',
     'Messaging app': '消息应用',
@@ -110,6 +114,7 @@ export const NAMES: Readonly<Record<string, Words>> = {
     ...NAMES_JA,
     ...MAPS_JA,
     ...MEDIA_JA,
+    ...MORE_JA,
     ...MESSAGES_JA,
     ...DASHBOARD_JA,
     ...DEVICE_JA,
@@ -130,6 +135,7 @@ export const NAMES: Readonly<Record<string, Words>> = {
     ...DRAW_JA,
     ...EVENTS_JA,
     ...FILES_JA,
+    ...ORGANIZATION_JA,
     ...PHONE_JA,
     ...ASSISTANT_JA,
     ...SHARE_JA,
@@ -138,6 +144,7 @@ export const NAMES: Readonly<Record<string, Words>> = {
     ...NAMES_ZH,
     ...MAPS_ZH,
     ...MEDIA_ZH,
+    ...MORE_ZH,
     ...MESSAGES_ZH,
     ...DASHBOARD_ZH,
     ...DEVICE_ZH,
@@ -158,6 +165,7 @@ export const NAMES: Readonly<Record<string, Words>> = {
     ...DRAW_ZH,
     ...EVENTS_ZH,
     ...FILES_ZH,
+    ...ORGANIZATION_ZH,
     ...PHONE_ZH,
     ...ASSISTANT_ZH,
     ...SHARE_ZH,

@@ -115,7 +115,15 @@ describe('a place to drop files', () => {
     expect(zone().className).not.toContain('is-over');
     await drag('drop', [pdf, one, two]); // only one of them, without `multiple`
     expect(onFiles.mock.calls).toEqual([[[one]]]);
-    expect(onRefuse.mock.calls).toEqual([[[pdf, two]]]);
+    expect(onRefuse.mock.calls).toEqual([
+      [
+        [pdf, two],
+        [
+          { file: pdf, reason: 'type' },
+          { file: two, reason: 'count' },
+        ],
+      ],
+    ]);
   });
   test('turned off, it takes nothing, and the page does not go to the file', async () => {
     const onFiles = mock();

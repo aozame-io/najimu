@@ -1,0 +1,20 @@
+.name {
+  color: var(--najimu-text);
+  overflow-wrap: anywhere;
+}
+
+a.name {
+  text-decoration: underline;
+  text-decoration-color: var(--najimu-text-muted);
+  text-underline-offset: 2px;
+  border-radius: calc(var(--najimu-radius-s) / 2);
+}
+
+a.name:hover {
+  color: var(--najimu-accent-text);
+}
+
+a.name:focus-visible {
+  outline: 2px solid var(--najimu-accent-text);
+  outline-offset: 1px;
+}

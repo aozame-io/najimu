@@ -1,3 +1,4 @@
+// oxlint-disable max-lines -- 部品の一覧の表。分けても読みやすくならない
 /**
  * What the page "All components" shows: the components of React Aria Components and Mantine (as seen on
  * 2026-12-22), chosen because both have them or because most web apps need them. Once it is made, its name
@@ -28,6 +29,8 @@ export const GROUPS: Record<string, Planned[]> = {
     { title: 'Label, hint and error', have: 'FormField', aria: 'TextField', mantine: 'Input' },
     { title: 'Checkbox and radio', have: 'Choice', aria: 'Checkbox', mantine: 'Checkbox' },
     { title: 'Choice as a card', have: 'ChoiceCard', mantine: 'Checkbox.Card' },
+    { title: 'Several email addresses', have: 'EmailsField' },
+    { title: 'Invitation of people', have: 'InviteForm' },
     {
       title: 'A group of them',
       have: 'Choices',
@@ -38,6 +41,7 @@ export const GROUPS: Record<string, Planned[]> = {
     { title: 'Group of fields', have: 'Fieldset', aria: 'Group', mantine: 'Fieldset' },
     { title: 'Number field', have: 'NumberField', aria: 'NumberField', mantine: 'NumberInput' },
     { title: 'Search field', have: 'SearchField', aria: 'SearchField' },
+    { title: 'Search field with suggestions', have: 'SearchBox', mantine: 'Autocomplete' },
     { title: 'Password field', have: 'PasswordField', mantine: 'PasswordInput' },
     { title: 'Field for a code', have: 'CodeField', mantine: 'PinInput' },
     { title: 'Strength of a password', have: 'PasswordStrength' },
@@ -219,8 +223,10 @@ export const GROUPS: Record<string, Planned[]> = {
       aria: 'DateRangePicker',
       mantine: 'DatePickerInput',
     },
+    { title: 'Date and time picker', have: 'DateTimePicker', mantine: 'DateTimePicker' },
     { title: 'Time field', have: 'TimeField', aria: 'TimeField', mantine: 'TimeInput' },
     { title: 'Table to sort and select', have: 'DataTable', aria: 'Table', mantine: 'Table' },
+    { title: 'Bar of filters', have: 'FilterBar' },
     { title: 'Table to edit', have: 'DataGrid' },
     { title: 'Tree', have: 'Tree', aria: 'Tree', mantine: 'Tree' },
     { title: 'Place to drop files', have: 'DropZone', aria: 'DropZone', mantine: 'Dropzone' },
@@ -250,6 +256,11 @@ export const GROUPS: Record<string, Planned[]> = {
     { title: 'Words about the fields of a screen', have: 'GuideTips' },
     { title: 'Cards in columns', have: 'Board' },
     { title: 'Widgets to arrange', have: 'Dashboard' },
+    { title: 'Members and their roles', have: 'MemberList' },
+    { title: 'Open invitations', have: 'InvitationList' },
+    { title: 'What each role may do', have: 'PermissionTable' },
+    { title: 'Switch of organizations', have: 'OrgSwitcher' },
+    { title: 'Teams as a chart', have: 'OrgChart' },
     { title: 'Conversation', have: 'Chat' },
     { title: 'Assistant replies', have: 'ChatTool' },
     { title: 'List of conversations', have: 'ConversationList' },
@@ -273,6 +284,12 @@ export const GROUPS: Record<string, Planned[]> = {
     { title: 'Barcode', have: 'Barcode' },
     { title: 'Dice', have: 'Dice' },
     { title: 'Voice conversation', have: 'VoiceCall' },
+    { title: 'Video call', have: 'VideoCall' },
+    { title: 'People in a call', have: 'CallGrid' },
+    { title: 'One person in a call', have: 'CallTile' },
+    { title: 'Screen before a call', have: 'CallLobby' },
+    { title: 'Choosing a microphone and a camera', have: 'CallDevices' },
+    { title: 'Incoming call', have: 'IncomingCall' },
     { title: 'Schedule', have: 'Schedule' },
     { title: 'List that loads more', have: 'List' },
     { title: 'Very long list', have: 'VirtualList', aria: 'Virtualizer' },

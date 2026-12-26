@@ -17,6 +17,7 @@ const PARTS = [
   'media',
   'model',
   'office',
+  'organization',
   'pdf',
   'street-map',
 ];

@@ -1,9 +1,19 @@
 /** @jsxRuntime automatic */
 /** @jsxImportSource #jsx */
 import { wordsOf } from '#core/internal';
-import type { ReactNode } from '#jsx';
-import { dragItem, dragList, IconButton, Card, VisuallyHidden } from '#ui';
-import { cx } from '#ui/internal';
+import { ExpandIcon } from '#icons';
+import { useState, type ReactNode } from '#jsx';
+import {
+  Button,
+  Card,
+  Dialog,
+  DialogActions,
+  dragItem,
+  dragList,
+  IconButton,
+  VisuallyHidden,
+} from '#ui';
+import { cx, enCommon } from '#ui/internal';
 
 import { sizeOf } from './dashboardPlaces';
 import { Corner, WidgetTools } from './dashboardTools';
@@ -12,12 +22,14 @@ import { enDashboard } from './wordsDashboard';
 
 import s from './dashboard.module.css';
 
-const useWords = /* @__PURE__ */ wordsOf(enDashboard);
+const useWords = /* @__PURE__ */ wordsOf(enCommon, enDashboard);
 
 export type DashboardItem = {
   id: string;
   /** What it shows. A heading, and the name of its handle. */
   title: string;
+  /** A few words below the title: what is counted, or since when. */
+  description?: string;
   /** How many of the four columns it takes, 1 to 4. Left out, 1. */
   width?: number;
   /** How many rows it takes, 1 to 4. Left out, 1. A row grows with what is in it. */
@@ -31,8 +43,13 @@ export type DashboardProps<T extends DashboardItem> = {
   label: string;
   /** The widgets, in their order. Plain data: save it, and hand it back the next time. */
   items: readonly T[];
-  /** What a widget shows. */
-  children: (item: T) => ReactNode;
+  /**
+   * What a widget shows. `isLarge` while it is shown over the whole page (`enlargeable`): there is room
+   * for a higher chart then.
+   */
+  children: (item: T, place: { isLarge: boolean }) => ReactNode;
+  /** A button at each widget that shows it over the whole page, while it is not edited. */
+  enlargeable?: boolean;
   /** Whether the user can move, resize and remove the widgets now. */
   editing?: boolean;
   /** Called with all widgets after one was moved, resized or removed. */
@@ -53,14 +70,26 @@ export type DashboardProps<T extends DashboardItem> = {
 export function Dashboard<T extends DashboardItem>(props: DashboardProps<T>) {
   const words = useWords();
   const { label, items, children, editing = false, onChange, actions, level = 2, empty } = props;
+  const { enlargeable = false } = props;
+  const [large, setLarge] = useState<string | undefined>(undefined);
+  const enlarged = editing ? undefined : items.find(({ id }) => id === large);
   const Title = `h${level}` as const;
   const { boardRef, ...board } = useWidgets(items, onChange);
   const { sizing } = board;
 
   const head = (item: T, at: number): ReactNode => {
-    const { title, titleHidden = false } = item;
+    const { title, description, titleHidden = false } = item;
     const isHidden = titleHidden && !editing;
-    const heading = <Title className={isHidden ? s['hidden'] : s['title']}>{title}</Title>;
+    const name = <Title className={isHidden ? s['hidden'] : s['title']}>{title}</Title>;
+    const heading =
+      description === undefined || isHidden ? (
+        name
+      ) : (
+        <div className={s['heading']}>
+          {name}
+          <p className={s['description']}>{description}</p>
+        </div>
+      );
     if (editing)
       return (
         <WidgetTools {...{ item, at, board }} count={items.length}>
@@ -68,11 +97,21 @@ export function Dashboard<T extends DashboardItem>(props: DashboardProps<T>) {
         </WidgetTools>
       );
     const own = actions?.(item) ?? null;
-    if (isHidden && own === null) return heading;
+    if (isHidden && own === null && !enlargeable) return heading;
     return (
       <div className={s['head']}>
         {heading}
-        <div className={s['actions']}>{own}</div>
+        <div className={s['actions']}>
+          {own}
+          {enlargeable ? (
+            <IconButton
+              icon={<ExpandIcon />}
+              label={words.enlargeWidget(title)}
+              aria-haspopup="dialog"
+              onClick={() => setLarge(item.id)}
+            />
+          ) : null}
+        </div>
       </div>
     );
   };
@@ -103,7 +142,7 @@ export function Dashboard<T extends DashboardItem>(props: DashboardProps<T>) {
             >
               <Card className={s['card']}>
                 {head(item, at)}
-                <div className={s['content']}>{children(item)}</div>
+                <div className={s['content']}>{children(item, { isLarge: false })}</div>
               </Card>
               {editing ? (
                 <IconButton
@@ -119,6 +158,20 @@ export function Dashboard<T extends DashboardItem>(props: DashboardProps<T>) {
           );
         })}
       </ul>
+      {enlargeable ? (
+        <Dialog
+          className={s['large']}
+          title={enlarged?.title ?? ''}
+          description={enlarged?.description}
+          open={enlarged !== undefined}
+          onClose={() => setLarge(undefined)}
+        >
+          {enlarged === undefined ? null : children(enlarged, { isLarge: true })}
+          <DialogActions>
+            <Button onClick={() => setLarge(undefined)}>{words.close}</Button>
+          </DialogActions>
+        </Dialog>
+      ) : null}
       <VisuallyHidden status>{board.said}</VisuallyHidden>
     </div>
   );

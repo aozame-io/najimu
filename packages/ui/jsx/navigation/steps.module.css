@@ -1,0 +1,102 @@
+.steps {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--najimu-space-m) var(--najimu-space-2xl);
+  padding: 0;
+  margin: 0;
+  list-style: none;
+}
+
+.steps li {
+  display: flex;
+  gap: var(--najimu-space-m);
+  color: var(--najimu-text-muted);
+}
+
+.steps li[aria-current] {
+  color: var(--najimu-text);
+}
+
+.number {
+  box-sizing: border-box;
+  display: grid;
+  flex: none;
+  place-items: center;
+  min-width: var(--najimu-control-s);
+  height: var(--najimu-control-s);
+  border: 1px solid var(--najimu-input-border);
+  border-radius: var(--najimu-radius-full);
+}
+
+.number.is-done {
+  color: var(--najimu-accent-text);
+  border-color: var(--najimu-accent-text);
+}
+
+.steps li[aria-current] .number {
+  color: var(--najimu-on-accent-mark);
+  background: var(--najimu-accent-mark);
+  border-color: transparent;
+}
+
+.number.has-error,
+.steps li[aria-current] .number.has-error {
+  color: var(--najimu-danger);
+  background: var(--najimu-danger-soft);
+  border-color: currentcolor;
+}
+
+.text {
+  display: grid;
+  align-content: start;
+}
+
+/* The first line is as high as the number beside it */
+.title {
+  display: flex;
+  gap: var(--najimu-space-m);
+  align-items: center;
+  min-height: var(--najimu-control-s);
+}
+
+.steps li[aria-current] .title {
+  font-weight: var(--najimu-weight-medium);
+}
+
+.title a,
+.title button {
+  padding: 0;
+  font: inherit;
+  color: var(--najimu-accent-text);
+  text-align: start;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+  cursor: pointer;
+  background: none;
+  border: 0;
+}
+
+.title a:focus-visible,
+.title button:focus-visible {
+  outline: 2px solid var(--najimu-accent-text);
+  outline-offset: 2px;
+  border-radius: var(--najimu-radius-s);
+}
+
+.done,
+.more,
+.error {
+  font-size: var(--najimu-text-s);
+}
+
+.error {
+  color: var(--najimu-danger);
+}
+
+@media (forced-colors: active) {
+  .steps li[aria-current] .number {
+    color: HighlightText;
+    forced-color-adjust: none;
+    background: Highlight;
+  }
+}

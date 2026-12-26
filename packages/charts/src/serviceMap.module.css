@@ -1,0 +1,98 @@
+.scroll {
+  overflow-x: auto;
+  border-radius: var(--najimu-radius-s);
+}
+
+.scroll:focus-visible {
+  outline: 2px solid var(--najimu-accent-text);
+}
+
+/* From left to right in every language */
+.map {
+  position: relative;
+  margin-inline: auto;
+  direction: ltr;
+}
+
+.nodes {
+  padding: 0;
+  margin: 0;
+  list-style: none;
+}
+
+.node {
+  position: absolute;
+  z-index: var(--najimu-layer-raised);
+}
+
+.card {
+  display: grid;
+  align-content: center;
+  height: 100%;
+  padding-inline: var(--najimu-space-m);
+  color: var(--najimu-text);
+  text-decoration: none;
+  background: var(--najimu-surface);
+  border: 1px solid var(--najimu-border);
+  border-inline-start: 4px solid var(--mark, var(--najimu-border));
+  border-radius: var(--najimu-radius-m);
+}
+
+a.card:hover {
+  background: var(--najimu-surface-hover);
+}
+
+a.card:focus-visible {
+  outline: 2px solid var(--najimu-accent-text);
+  outline-offset: 1px;
+}
+
+.name,
+.note {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.name {
+  font-weight: var(--najimu-weight-medium);
+}
+
+.note {
+  font-variant-numeric: tabular-nums;
+  color: var(--najimu-text-muted);
+}
+
+.lines {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.line {
+  fill: none;
+  stroke: var(--mark, var(--najimu-text-muted));
+  stroke-width: 1.5;
+  marker-end: var(--arrow);
+}
+
+.line.is-near {
+  stroke-width: 2.5;
+}
+
+.is-far {
+  opacity: 0.25;
+}
+
+/* In the middle of its line */
+.said {
+  position: absolute;
+  padding-inline: var(--najimu-space-xs);
+  font-variant-numeric: tabular-nums;
+  color: var(--najimu-text);
+  white-space: nowrap;
+  pointer-events: none;
+  background: var(--najimu-surface);
+  border-radius: var(--najimu-radius-s);
+  translate: -50% -50%;
+}

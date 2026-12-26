@@ -3,6 +3,7 @@
 除 `@najimu/ui` 外，本页的代码还需要 `@najimu/dashboard`。请看[软件包](../install.md#packages)。
 
 - 行和列：`Table`。要排序、筛选或选择行：`DataTable`
+- 筛选列表和搜索框：[`FilterBar` 和 `SearchBox`](#searching-and-filtering)
 - 关于一件东西的信息：`DataList`
 - 层层嵌套的内容：`Tree`
 - 从上到下排列的项目，也可以分批加载：`List`
@@ -197,6 +198,48 @@ export default function ServerOrders({ load }: Props) {
 
 对于日期、金额等应保持在一行的短值，请给列加上 `nowrap`。空间不足时，表格会横向滚动。
 
+### 合计、详情与可隐藏的列 {#totals-details-and-hidden-columns}
+
+```tsx file=src/Invoices.tsx live
+import { DataTable, type Column } from '@najimu/ui/react';
+
+type Invoice = { id: string; customer: string; total: number; day: string; note: string };
+
+const INVOICES: Invoice[] = [
+  { id: '88', customer: 'Aoi Tanaka', total: 48, day: '2026-12-18', note: 'Paid by card.' },
+  { id: '89', customer: 'Ben Okafor', total: 12, day: '2026-12-20', note: 'Sent twice.' },
+  { id: '90', customer: 'Chloé Martin', total: 96, day: '2026-12-22', note: 'Paid in cash.' },
+];
+
+const COLUMNS: Column<Invoice>[] = [
+  { id: 'customer', title: 'Customer', cell: ({ customer }) => customer },
+  { id: 'day', title: 'Day', nowrap: true, hideable: true, cell: ({ day }) => day },
+  {
+    id: 'total',
+    title: 'Total',
+    end: true,
+    cell: ({ total }) => `$${total}`,
+    total: (rows) => `$${rows.reduce((sum, { total }) => sum + total, 0)}`,
+  },
+];
+
+export default function Invoices() {
+  return (
+    <DataTable
+      label="Invoices"
+      columns={COLUMNS}
+      rows={INVOICES}
+      details={({ note }) => note}
+      detailsLabel={({ customer }) => `Details of ${customer}`}
+    />
+  );
+}
+```
+
+- 在列上写 `total` 会添加最后一行。它得到的是显示的行，因此会随筛选变化。如果只加载了部分行，请使用服务器计算的数值
+- `details` 会在每行前加一个按钮，在该行下方展开更多内容。它只在行展开时调用，因此也可以放置自行获取内容的组件
+- 在列上写 `hideable` 会在表格上方添加选择列的按钮。要记住选择，请自己保存 `hidden` 并监听 `onHide`
+
 ### 手机上的表格 {#tables-on-a-phone}
 
 在宽度不超过 760px 的窗口中，作为行名称的列不会窄于 10 个字（`10em`），其他列横向滚动时，这一列始终可见。`Table`、`DataTable` 和 `DataGrid` 都会自动这样做。
@@ -252,6 +295,8 @@ export default function StockGrid() {
 列用 `edit` 说明单元格如何编辑：`'text'`、`'number'`，或 `[{ id, title }]` 形式的选项列表。没有 `edit` 的列，单元格只能读，例如合计。值都是字符串。`onEdit` 会收到新的值，由应用的代码检查后放进行里。没有放进行里的值不会保留。
 
 只需要显示、排序和选择行时，用 `DataTable`。使用中文等输入法时，先按 Enter 或 F2 再输入：直接在单元格上输入的词不会开始编辑。
+
+列加上 `sortable` 后，标题变成按钮，按下会调用 `onSort`。由应用的代码对行排序，并用 `sort` 说明排序方式。`DataGrid` 不会自动排序，否则正在编辑的行会跳走。传入 `onAdd` 后，下方会出现添加一行的按钮：把新行放进 `rows`，它就会获得焦点。
 
 <!-- props: DataGrid GridColumn -->
 
@@ -546,6 +591,8 @@ export default function TaskBoard() {
 
 移动卡片有三种方式：拖动手柄；在手柄上按方向键；或按一下手柄，再使用出现的按钮。左右方向键把卡片移到相邻的列。`onMove` 会收到全部卡片，其中被移动的那张已在新位置。第二个参数说明哪张卡片移到了哪里，可用来发送给服务器。除标题外还想显示别的内容时，用 `children` 绘制卡片。在较窄的地方，各列会上下排列。
 
+`footer` 在每一列的卡片下方放置内容，例如添加卡片的按钮；`actions` 在列标题旁放置内容，例如 `Menu`。
+
 <!-- props: Board BoardColumn -->
 
 ## 标签 {#tags}
@@ -808,6 +855,110 @@ export default function Jobs() {
 
 <!-- props: EventTimeline TimelineEvent EventKind EventPeriod EventSpan -->
 
+## 搜索和筛选 {#searching-and-filtering}
+
+`FilterBar` 也可以筛选表格以外的内容：列表、卡片页面、地图。`fields` 的每一项都有一个按钮，生效的条件列在下方，可以逐个移除，`count` 说明还剩多少。
+`SearchField` 放在它的内容中。
+
+```tsx file=src/FindOrders.tsx live=360
+import {
+  FilterBar,
+  filterRows,
+  List,
+  SearchField,
+  Stack,
+  type FilterField,
+  type Filters,
+} from '@najimu/ui/react';
+import { useState } from 'react';
+
+type Order = { id: string; customer: string; status: string; total: number; day: string };
+
+const ORDERS: Order[] = [
+  { id: '1041', customer: 'Ada Park', status: 'open', total: 120, day: '2026-12-21' },
+  { id: '1040', customer: 'Ben Ito', status: 'sent', total: 45, day: '2026-12-20' },
+  { id: '1039', customer: 'Cho Lee', status: 'open', total: 80, day: '2026-12-18' },
+];
+
+const FIELDS: FilterField[] = [
+  {
+    id: 'status',
+    title: 'Status',
+    filter: [
+      { id: 'open', title: 'Open', count: 2 },
+      { id: 'sent', title: 'Sent', count: 1 },
+    ],
+  },
+  { id: 'total', title: 'Total', filter: 'number' },
+  { id: 'day', title: 'Day', filter: 'date' },
+];
+
+const COLUMNS = [
+  { id: 'customer', value: (order: Order) => order.customer },
+  { id: 'status', value: (order: Order) => order.status },
+  { id: 'total', value: (order: Order) => order.total },
+  { id: 'day', value: (order: Order) => order.day },
+];
+
+export default function Orders() {
+  const [filters, setFilters] = useState<Filters>({ status: { values: ['open'] } });
+  const [text, setText] = useState('');
+  const orders = filterRows(ORDERS, COLUMNS, { ...filters, customer: { text } });
+  return (
+    <Stack>
+      <FilterBar fields={FIELDS} filters={filters} onFilter={setFilters} count={orders.length}>
+        <SearchField
+          aria-label="Find a customer"
+          placeholder="Find a customer"
+          value={text}
+          onChange={(event) => setText(event.currentTarget.value)}
+        />
+      </FilterBar>
+      <List label="Orders" items={orders}>
+        {({ customer, total }) => `${customer}: $${total}`}
+      </List>
+    </Stack>
+  );
+}
+```
+
+- 筛选由 `filterRows` 完成，与 `DataTable` 相同。页面上没有全部数据时，请把 `filters` 发送到服务器
+- `DataTable` 可以使用同样的 `filters`。这时表格会显示数量，请省略 `count`
+- `filter` 是 `"text"`、`"number"`、`"date"`，或可勾选的选项。选项超过 10 个时会有查找框
+- 在窄于 480 像素的地方，所有条件合并到一个按钮，从底部打开面板
+
+<!-- props: FilterBar FilterField FilterOption -->
+
+### 输入时的建议 {#suggestions-while-typing}
+
+`SearchBox` 会建议要搜索的内容。按 Enter 时，无论列表中是否有，都会用输入的文字搜索。只能从列表中选择时，请用
+[`ComboBox`](./choosing.md#find-by-typing)。
+
+```tsx file=src/ShopSearch.tsx live=260
+import { SearchBox, Stack, type ListItem } from '@najimu/ui/react';
+import { useState } from 'react';
+
+const SUGGESTIONS: ListItem[] = [
+  { id: 'sencha', title: 'Sencha', group: 'Searched before' },
+  { id: 'green', title: 'Green tea', group: 'Categories' },
+  { id: 'pots', title: 'Teapots', group: 'Categories' },
+];
+
+export default function ShopSearch() {
+  const [asked, setAsked] = useState('');
+  return (
+    <Stack>
+      <SearchBox aria-label="Search the shop" items={SUGGESTIONS} onSubmit={setAsked} />
+      {asked === '' ? null : <span>Results for {asked}</span>}
+    </Stack>
+  );
+}
+```
+
+`onChoose` 会收到所选的建议，例如用来打开它的页面。从服务器获取建议时，`onSearch`、`loading`、`error` 和 `onRetry` 的用法与 `ComboBox` 相同。
+
+<!-- props: SearchBox -->
+
 ## 搜索的词 {#words-that-were-searched-for}
 
 `Highlight` 在文字中标出搜索的词，不区分大小写。
@@ -832,4 +983,4 @@ export default function Results() {
 
 <!-- props: Highlight -->
 
-<!-- translated from: 05bfda063b29 -->
+<!-- translated from: 54ef090ae4d9 -->

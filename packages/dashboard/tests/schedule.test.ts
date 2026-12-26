@@ -183,6 +183,13 @@ describe('the schedule', () => {
     expect(one('time[aria-current="date"]').getAttribute('datetime')).toBe('2026-12-22');
     expect(all('div.najimu-event.is-timed')).toHaveLength(5);
   });
+  test('says where an event is, after its time', () => {
+    const at = { id: 'r', title: 'Review', start: '2026-12-22T10:00', end: '2026-12-22T11:30' };
+    show({ events: [{ ...at, place: 'Room 2' }] });
+    expect(one('.najimu-event').textContent).toBe('Review 10:00 AM – 11:30 AM Room 2');
+    show({ events: [at] });
+    expect(all('.najimu-place')).toEqual([]);
+  });
   test('one day is alone, and its number leads nowhere', () => {
     show({ view: 'day' });
     expect(one('[aria-live]').textContent).toBe('Tuesday, December 22, 2026');

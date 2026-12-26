@@ -1,7 +1,7 @@
 /** @jsxImportSource #jsx */
 import { DonutChart, type DonutChartProps } from '@najimu/charts/preact';
 import type { Meta, StoryObj } from '@soroe/soroe';
-import { expect } from '@soroe/soroe/test';
+import { expect, fn } from '@soroe/soroe/test';
 
 import { SOURCES } from './chartData';
 import { inEnglish } from './language';
@@ -39,6 +39,15 @@ export const Reached: StoryObj<DonutChartProps> = {
       { label: 'Left', value: 180, color: 'var(--najimu-border)' },
     ],
   },
+};
+
+/** With `onOpen` a part and its name can be pressed. */
+export const Pressed: StoryObj<DonutChartProps> = {
+  args: { onOpen: fn() },
+  play: inEnglish(async ({ args, canvas, userEvent }) => {
+    await userEvent.click(canvas.getByRole('button', { name: /^Store/u }));
+    await expect(args.onOpen).toHaveBeenCalledWith(args.items[1]);
+  }),
 };
 
 /** While the numbers are on their way, `loading` says so where the ring will be, as high as it. */

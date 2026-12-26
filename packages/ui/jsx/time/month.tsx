@@ -11,8 +11,9 @@ import { useLocale } from '../lib/context';
 import { lookOf, type LookProps } from '../lib/look';
 import { takeKey, type ListKeyEvent } from '../select/listNav';
 import { enCommon } from '../words/wordsCommon';
-import { addMonths, calendarOf, dayAt, monthStart, weeksOf } from './calendars';
+import { addMonths, calendarOf, dayAt, isLikeGregory, monthStart, weeksOf } from './calendars';
 import {
+  addDays,
   dateOf,
   localToday,
   weekdayOf,
@@ -21,6 +22,7 @@ import {
   within,
   type Weekday,
 } from './dates';
+import { MonthJump } from './monthJump';
 
 import s from './calendar.module.css';
 
@@ -46,6 +48,16 @@ export type MonthProps = Omit<LookProps, 'size'> & {
   weekStart?: Weekday;
   /** For a page that is drawn on a server, which may be a day ahead of the user: see `todayIn`. */
   today?: string;
+  /**
+   * Two lists in place of the name of the month, to go far with a few presses: to the year of a birth.
+   * They have the years from `min` to `max`, or 100 back and 10 ahead. Not in calendars with other months.
+   */
+  jumps?: boolean;
+  /**
+   * Told which month shows, at first and after each turn, by its first and last day: to fetch which of its
+   * days are free.
+   */
+  onMonthChange?: ((month: { start: string; end: string }) => void) | undefined;
   /** What is special about a day, such as the name of a holiday. It gets a dot, and is written below. */
   noteOf?: ((day: string) => string | undefined) | undefined;
 };
@@ -70,6 +82,7 @@ export function Month(props: MonthProps & OwnProps) {
   const { noteOf, accent, className, style } = props;
   const { today = localToday(), weekStart = weekStartOf(locale) } = props;
   const calendar = calendarOf(locale);
+  const jumps = props.jumps === true && isLikeGregory(calendar);
   const weekend = weekendOf(locale);
   const titleId = useId();
   /** Where the reader went, and the `first` it was left from: another one from outside wins. */
@@ -90,6 +103,15 @@ export function Month(props: MonthProps & OwnProps) {
     wantedRef.current = '';
     gridRef.current?.querySelector<HTMLElement>('[tabindex="0"]')?.focus();
   }, [at]);
+
+  const first = monthStart(at, calendar);
+  const toldRef = useRef(props.onMonthChange);
+  useEffect(() => {
+    toldRef.current = props.onMonthChange;
+  });
+  useEffect(() => {
+    toldRef.current?.({ start: first, end: addDays(addMonths(first, 1, calendar), -1) });
+  }, [first, calendar]);
 
   const intlOf = (options: Intl.DateTimeFormatOptions): Intl.DateTimeFormat =>
     dateFormat(locale, { ...options, timeZone: 'UTC' });
@@ -112,7 +134,6 @@ export function Month(props: MonthProps & OwnProps) {
     if (canChoose(day)) onChoose(day);
   };
   const turn = (count: number): void => setMoved(within(addMonths(at, count, calendar), min, max));
-  const first = monthStart(at, calendar);
   const isInMonth = (day: string): boolean => monthStart(day, calendar) === first;
   /** Whether nothing of the month beside it can be chosen. */
   const isLast = (count: number): boolean =>
@@ -154,7 +175,16 @@ export function Month(props: MonthProps & OwnProps) {
           aria-disabled={isLast(-1) ? 'true' : undefined}
           onClick={() => turn(-1)}
         />
-        <span className={s['title']} id={titleId} aria-live="polite">
+        {jumps ? (
+          <MonthJump
+            at={at}
+            locale={locale}
+            min={min ?? addMonths(today, -1200)}
+            max={max ?? addMonths(today, 120)}
+            onJump={(day) => setMoved(within(day, min, max))}
+          />
+        ) : null}
+        <span className={cx(s['title'], jumps && s['is-hidden'])} id={titleId} aria-live="polite">
           {month(at)}
         </span>
         <IconButton
