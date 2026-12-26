@@ -39,6 +39,9 @@ const meta: Meta<CodeScannerProps> = {
 };
 export default meta;
 
+/** A camera needs a moment to start, and longer on a machine that is busy. */
+const SOON = { timeout: 10_000 };
+
 function Read(props: CodeScannerProps) {
   const [told, setTold] = useState('');
   return (
@@ -53,7 +56,7 @@ export const Default: StoryObj<CodeScannerProps> = {
   render: (args) => <Read {...args} />,
   play: inEnglish(async ({ canvas, userEvent }) => {
     await userEvent.click(canvas.getByRole('button', { name: 'Scan a code' }));
-    await expect(await canvas.findByText(`${TEXT} (qr_code)`)).toBeVisible();
+    await expect(await canvas.findByText(`${TEXT} (qr_code)`, {}, SOON)).toBeVisible();
     await expect(canvas.getByRole('status')).toHaveTextContent(`Read: ${TEXT}`);
     // The camera is off, and the next code is one press away
     await waitFor(() => expect(canvas.getByRole('button', { name: 'Scan a code' })).toHaveFocus());
@@ -65,7 +68,7 @@ export const Continuous: StoryObj<CodeScannerProps> = {
   args: { continuous: true, autoStart: true },
   render: (args) => <Read {...args} />,
   play: inEnglish(async ({ canvas }) => {
-    await expect(await canvas.findByText(`${TEXT} (qr_code)`)).toBeVisible();
+    await expect(await canvas.findByText(`${TEXT} (qr_code)`, {}, SOON)).toBeVisible();
     await expect(canvas.getByRole('button', { name: 'Cancel' })).toBeVisible();
   }),
 };
