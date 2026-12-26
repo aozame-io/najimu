@@ -10,7 +10,7 @@ import { ariaBool } from '../lib/aria';
 import { enCommon } from '../words/wordsCommon';
 import type { Column } from './dataTableProps';
 
-import s from "./dataTable.module.css";
+import s from './dataTable.module.css';
 
 const useWords = /* @__PURE__ */ wordsOf(enCommon);
 

@@ -149,7 +149,24 @@ export default function Pictures() {
 
 ブラウザーはファイルの名前で種類を決めるので、中身はサーバーで確かめてください。
 
-<!-- props: DropZone FileField -->
+`maxFileSize` と `maxFiles` で、大きすぎるファイルと多すぎるファイルを断れます。`onRefuse` には、ファイルごとの理由(`type`、`size`、
+`count`)も届くので、どうすればよいかを伝えられます。
+
+```tsx
+<DropZone
+  title="Drop pictures here, or choose them"
+  accept="image/*"
+  multiple
+  maxFileSize={5_000_000}
+  maxFiles={10 - files.length}
+  onFiles={add}
+  onRefuse={(_, refused) =>
+    setTooLarge(refused.filter(({ reason }) => reason === 'size').map(({ file }) => file.name))
+  }
+/>
+```
+
+<!-- props: DropZone FileField RefusedFile -->
 
 ### 送っている途中のファイル {#files-on-their-way}
 
@@ -205,4 +222,4 @@ export default function Attachments() {
 
 <!-- props: UploadList Upload -->
 
-<!-- translated from: c4124fc0d24a -->
+<!-- translated from: 6cd669d29d9d -->

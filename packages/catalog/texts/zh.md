@@ -859,6 +859,10 @@
 
 展开状态的示例。
 
+## components-combobox--new-ones
+
+传入 `onCreate` 后，可以用 Enter 或列表的最后一行添加列表中没有的内容。`max` 指定最多可选的数量。
+
 ## components-commandpalette
 
 按名称查找应用能做的事情并执行。
@@ -1162,6 +1166,10 @@
 
 `busy` 期间不能再添加文件。焦点保留在浏览器的按钮上。
 
+## components-dropzone--with-limits
+
+过大的文件和超出数量的文件会连同原因传给 `onRefuse`。
+
 ## components-emojipicker
 
 列出所有可选的表情符号，并可按名称搜索。
@@ -1251,6 +1259,10 @@
 - 必填项要把对应的文字（例如"必填"）传给 `required`，不要只用 `*`
 - `error` 出现时会被读出来。提交失败时，还要把焦点移到第一个需要修正的输入框
 - 连续排列时放进 `Stack`
+
+## components-formfield--limited
+
+传入 `limit` 后，输入框下方会显示字符数。过长的文字会保留并标记为错误。加上 `grows` 的 `TextArea` 会随文字变高。
 
 ## components-frame
 

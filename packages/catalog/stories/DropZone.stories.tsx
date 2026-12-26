@@ -47,3 +47,26 @@ export const Busy: StoryObj<DropZoneProps> = {
     );
   }),
 };
+
+/** Files that are too large, and more than there is room for, go to `onRefuse` with the reason. */
+export const WithLimits: StoryObj<DropZoneProps> = {
+  args: { maxFileSize: 5, maxFiles: 1, hint: 'One picture, up to 5 bytes' },
+  play: inEnglish(async ({ canvas, userEvent, args }) => {
+    const small = new File(['x'], 'small.png', { type: 'image/png' });
+    const large = new File(['too large'], 'large.png', { type: 'image/png' });
+    const second = new File(['y'], 'second.png', { type: 'image/png' });
+    await userEvent.upload(canvas.getByLabelText(args.title, { selector: 'input' }), [
+      large,
+      small,
+      second,
+    ]);
+    await expect(args.onFiles).toHaveBeenCalledWith([small]);
+    await expect(args.onRefuse).toHaveBeenCalledWith(
+      [large, second],
+      [
+        { file: large, reason: 'size' },
+        { file: second, reason: 'count' },
+      ],
+    );
+  }),
+};

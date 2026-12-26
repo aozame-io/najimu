@@ -1,6 +1,20 @@
 // oxlint-disable max-lines -- 訳の表。分けても読みやすくならない
 /** Najimu の props の説明の日本語訳。キーは部品のソース（packages/）のコメントで、1 行に直したもの。無いものは英語のまま出る */
 export const PROPS_JA: Readonly<Record<string, string>> = {
+  'How many characters fit, counted as `maxLength` of HTML does. The count stands below the field. Nothing is cut off: a longer text stays, is marked as wrong, and stops the form.':
+    '入る文字数。HTML の `maxLength` と同じ数え方です。欄の下に今の文字数が出ます。長すぎる文は切らずに残し、間違いの印を付けて、フォームの送信を止めます。',
+  'As high as the text in it, from `rows` up to half of the window. Then it scrolls.':
+    '中の文に合わせて高くなります。`rows` の高さから始まり、画面の半分まで伸びて、その先はスクロールします。',
+  'Lets people add what is not in the list, such as a new tag: `(text) => ({ id: text, title: text })`. What it gives back is chosen. Give back nothing where the app adds it itself, later.':
+    '新しいタグのように、一覧に無いものを足せるようにします: `(text) => ({ id: text, title: text })`。返したものが選ばれます。アプリがあとで自分で足すときは、何も返しません。',
+  'How many can be chosen. Then the others are off, until one is taken away.':
+    '選べる数。そこまで選ぶと、1 つ外すまでほかは選べません。',
+  'The largest file that is taken, in bytes: `5_000_000` is 5 MB. Check it on the server too.':
+    '受け取る 1 ファイルの大きさの上限(バイト)。`5_000_000` で 5 MB です。サーバーでも確かめてください。',
+  'With `multiple`, how many are taken at a time. Of more, the first ones are.':
+    '`multiple` のときに、1 回で受け取る数。多いときは、先のものから受け取ります。',
+  'Files that were not taken, and why each was not. Say so, with a `Notice`.':
+    '受け取らなかったファイルと、それぞれの理由。`Notice` で伝えてください。',
   'What stands below the column, in a last row: `(rows) => sum(rows)`. It gets the rows that are shown, after the filters. Of rows that come in pages these are only some: let your server count.':
     '最後の行で、この列の下に出すもの。例: `(rows) => sum(rows)`。絞り込んだあとの、表示されている行を受け取ります。ページに分けた行では一部だけになるので、合計はサーバーで数えてください。',
   'The user can hide it, with a button over the table. The first column always shows.':
@@ -447,8 +461,6 @@ export const PROPS_JA: Readonly<Record<string, string>> = {
     '何を入れる所か。例: `Drop pictures here, or choose them`',
   'More about it, such as the kinds and the size.': '種類や大きさなど、詳しいこと。',
   'As in HTML: `image/*,.pdf`.': 'HTML と同じ書き方。例: `image/*,.pdf`',
-  'Files that were dropped and that `accept` does not take. Say so, with a `Notice`.':
-    '落とされたうち、`accept` に合わないもの。`Notice` で伝えてください。',
   'Called with all of them, in the new order.': '新しい順番で、全部の項目が渡されます。',
   'The name of the handle: `(title) => "Move " + title`.':
     '持ち手の名前。例: `(title) => "Move " + title`',

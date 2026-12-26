@@ -8,6 +8,7 @@ import {
   isComposing,
   matching,
   moved,
+  plain,
   takeKey,
   type ListItem,
   type ListKeyEvent,
@@ -18,7 +19,16 @@ type ComboOptions<T extends ListItem> = {
   items: readonly T[];
   /** Finds the items elsewhere. Then `items` are shown as they are. */
   onSearch?: ((text: string) => void) | undefined;
-  onChoose: (item: T) => void;
+  /** `adding`: it was typed, so one that is chosen already stays. */
+  onChoose: (item: T, adding: boolean) => void;
+  /** Makes an item of words that are not in the list, where it can. */
+  onCreate?: ((text: string) => T | undefined) | undefined;
+  /** The line that does it. */
+  newLine: (text: string) => Omit<ListItem, 'id'>;
+  /** It is not known yet what there is, or no more can be chosen. */
+  noCreate?: boolean;
+  /** What is chosen, which `items` may not have. */
+  chosen?: readonly T[];
   /** Enter while nothing is under the arrows: the way to try again without a mouse. */
   onNone?: (() => void) | undefined;
   /** Stays open for the next one. */
@@ -27,6 +37,9 @@ type ComboOptions<T extends ListItem> = {
   /** Backspace in an empty field. */
   onBack?: () => void;
 };
+
+/** The `id` of the line that makes a new item. No app has it. */
+const NEW = '\u0000new';
 
 /**
  * A text field that finds items of a list, as the ARIA Authoring Practices describe a combobox: the
@@ -40,32 +53,58 @@ export function useCombo<T extends ListItem>(o: ComboOptions<T>) {
   const [active, setActive] = useState<string | undefined>(undefined);
 
   const shown = text === undefined || o.onSearch !== undefined ? o.items : matching(o.items, text);
+  const typed = o.onCreate === undefined ? '' : (text ?? '').trim();
+  const isTyped = (item: T): boolean => plain(item.title) === plain(typed);
+  const canCreate =
+    typed !== '' && o.noCreate !== true && ![...shown, ...(o.chosen ?? [])].some(isTyped);
+  const line = canCreate ? { ...o.newLine(typed), id: NEW } : undefined;
+  const listed: readonly ListItem[] = line === undefined ? shown : [...shown, line];
   const close = (): void => {
     setOpen(false);
     setText(undefined);
     setActive(undefined);
   };
-  const choose = (item: T): void => {
-    o.onChoose(item);
+  const next = (at: string | undefined): void => {
     if (o.keepOpen === true) {
       setText(undefined);
-      setActive(item.id);
+      setActive(at);
       if (text !== undefined) o.onSearch?.('');
     } else close();
+  };
+  const choose = (item: T, adding = false): void => {
+    o.onChoose(item, adding);
+    next(item.id);
+  };
+  const create = (): void => {
+    const made = o.onCreate?.(typed);
+    if (made === undefined) next(undefined);
+    else choose(made, true);
+  };
+  const chooseListed = ({ id }: ListItem): void => {
+    const item = shown.find((one) => one.id === id);
+    if (item !== undefined) choose(item);
+    else if (canCreate) create();
+  };
+  /** Enter after the words of a new item, with nothing under the arrows. */
+  const takeTyped = (): void => {
+    const known = shown.find(isTyped);
+    if (canCreate) create();
+    else if (known !== undefined && known.disabled !== true) choose(known, true);
+    else if (o.chosen?.some(isTyped) === true) next(undefined);
   };
   const onKeyDown = (e: ListKeyEvent & FieldEvent): void => {
     if (isComposing(e) || e.ctrlKey || e.metaKey) return;
     const move = ARROWS[e.key];
     if (move !== undefined) {
       setOpen(true);
-      if (open) setActive(moved(shown, active, move));
-      else setActive(moved(shown, undefined, move === 'next' ? 'first' : 'last'));
+      if (open) setActive(moved(listed, active, move));
+      else setActive(moved(listed, undefined, move === 'next' ? 'first' : 'last'));
       takeKey(e);
     } else if (e.key === 'Enter' && open) {
-      const item = shown.find(({ id }) => id === active);
-      if (item === undefined && o.onNone === undefined) return;
-      if (item === undefined) o.onNone?.();
-      else choose(item);
+      const item = listed.find(({ id }) => id === active);
+      if (item === undefined && o.onNone === undefined && typed === '') return;
+      if (item === undefined) (o.onNone ?? takeTyped)();
+      else chooseListed(item);
       takeKey(e);
     } else if (e.key === 'Escape' && open) {
       close();
@@ -76,15 +115,17 @@ export function useCombo<T extends ListItem>(o: ComboOptions<T>) {
     text,
     open,
     shown,
+    /** What the line for a new item says, while there is one. */
+    createLabel: line?.title,
     toggle: () => (open ? close() : setOpen(true)),
-    list: { id: listId, items: wasOpen ? shown : [], active, onChoose: choose },
+    list: { id: listId, items: wasOpen ? listed : [], active, onChoose: chooseListed },
     input: {
       role: 'combobox',
       autoComplete: 'off',
       'aria-autocomplete': 'list',
       'aria-expanded': ariaBool(open),
       'aria-controls': listId,
-      'aria-activedescendant': open ? optionId(listId, shown, active) : undefined,
+      'aria-activedescendant': open ? optionId(listId, listed, active) : undefined,
       onClick: () => setOpen(true),
       onBlur: close,
       onKeyDown,

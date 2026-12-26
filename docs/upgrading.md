@@ -56,6 +56,9 @@ There is **no error** for these.
 - `CommandPalette` has `onSearch`, to find things on a server
 - A toast can have an `id`, a `title` and `busy`: the next one with the same `id` takes its place. `Notice` has `busy` too
 - `DataTable` has a last row (`total` on a column), rows that open (`details`) and columns that can be hidden (`hideable`). See [Data](./components/data.md#totals-details-and-hidden-columns)
+- `FormField` counts the characters with `limit`, and `TextArea` grows with its text (`grows`). See [Forms](./forms.md#how-long-a-text-may-be)
+- `ComboBox` and `MultiSelect` add what is not in the list with `onCreate`, and `MultiSelect` has `max`. See [Choosing](./components/choosing.md#words-that-are-not-in-the-list-yet)
+- `DropZone` has `maxFileSize` and `maxFiles`, and `onRefuse` gets the reasons. See [Files](./components/text-fields.md#files)
 
 ## New in 0.1.4
 

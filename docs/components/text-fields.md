@@ -150,7 +150,24 @@ export default function Pictures() {
 
 The browser goes by the name of the file, so look at the content on the server.
 
-<!-- props: DropZone FileField -->
+`maxFileSize` and `maxFiles` keep out what is too large and too many. `onRefuse` gets the reason of each file, `type`, `size` or
+`count`, so that you can say what to do about it:
+
+```tsx
+<DropZone
+  title="Drop pictures here, or choose them"
+  accept="image/*"
+  multiple
+  maxFileSize={5_000_000}
+  maxFiles={10 - files.length}
+  onFiles={add}
+  onRefuse={(_, refused) =>
+    setTooLarge(refused.filter(({ reason }) => reason === 'size').map(({ file }) => file.name))
+  }
+/>
+```
+
+<!-- props: DropZone FileField RefusedFile -->
 
 ### Files on their way
 

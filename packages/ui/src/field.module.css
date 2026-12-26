@@ -94,6 +94,24 @@
   resize: vertical;
 }
 
+.grows {
+  max-height: 50dvh;
+  field-sizing: content;
+}
+
+/* `rows` has no say in a field that is as high as its text: an empty one is as high as three */
+.input.grows {
+  min-height: calc(3lh + 2 * var(--najimu-space-xs) + 2px);
+}
+
+.input.grows[rows="1"] {
+  min-height: var(--najimu-control-m);
+}
+
+.input.grows[rows="2"] {
+  min-height: calc(2lh + 2 * var(--najimu-space-xs) + 2px);
+}
+
 select.input[multiple] {
   min-height: 80px;
 }

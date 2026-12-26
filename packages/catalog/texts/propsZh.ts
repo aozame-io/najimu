@@ -1,6 +1,20 @@
 // oxlint-disable max-lines -- 訳の表。分けても読みやすくならない
 /** Najimu の props の説明の簡体字中国語訳。キーは部品のソース（packages/）のコメントで、1 行に直したもの。無いものは英語のまま出る */
 export const PROPS_ZH: Readonly<Record<string, string>> = {
+  'How many characters fit, counted as `maxLength` of HTML does. The count stands below the field. Nothing is cut off: a longer text stays, is marked as wrong, and stops the form.':
+    '可容纳的字符数，计数方式与 HTML 的 `maxLength` 相同。当前字符数显示在输入框下方。过长的文字不会被截断，而是保留并标记为错误，同时阻止表单提交。',
+  'As high as the text in it, from `rows` up to half of the window. Then it scrolls.':
+    '高度随其中的文字变化，从 `rows` 开始，最高为窗口的一半，之后滚动。',
+  'Lets people add what is not in the list, such as a new tag: `(text) => ({ id: text, title: text })`. What it gives back is chosen. Give back nothing where the app adds it itself, later.':
+    '允许添加列表中没有的内容，例如新标签：`(text) => ({ id: text, title: text })`。返回的内容会被选中。如果由应用稍后自行添加，则不返回任何内容。',
+  'How many can be chosen. Then the others are off, until one is taken away.':
+    '最多可选的数量。达到后，其他选项不可选，直到移除一项。',
+  'The largest file that is taken, in bytes: `5_000_000` is 5 MB. Check it on the server too.':
+    '可接受的最大文件大小（字节）：`5_000_000` 为 5 MB。服务器上也要检查。',
+  'With `multiple`, how many are taken at a time. Of more, the first ones are.':
+    '使用 `multiple` 时一次可接受的数量。超出时接受靠前的文件。',
+  'Files that were not taken, and why each was not. Say so, with a `Notice`.':
+    '未被接受的文件，以及各自的原因。请用 `Notice` 告知。',
   'What stands below the column, in a last row: `(rows) => sum(rows)`. It gets the rows that are shown, after the filters. Of rows that come in pages these are only some: let your server count.':
     '最后一行中显示在该列下方的内容：`(rows) => sum(rows)`。它得到筛选后显示的行。分页加载时这些只是一部分，请由服务器计算。',
   'The user can hide it, with a button over the table. The first column always shows.':
@@ -425,8 +439,6 @@ export const PROPS_ZH: Readonly<Record<string, string>> = {
     '要放入什么：`Drop pictures here, or choose them`。',
   'More about it, such as the kinds and the size.': '更多说明，例如类型和大小。',
   'As in HTML: `image/*,.pdf`.': '与 HTML 相同：`image/*,.pdf`。',
-  'Files that were dropped and that `accept` does not take. Say so, with a `Notice`.':
-    '放入的文件中 `accept` 不接受的那些。请用 `Notice` 告知用户。',
   'Called with all of them, in the new order.': '以新的顺序传入所有项目。',
   'The name of the handle: `(title) => "Move " + title`.':
     '手柄的名称：`(title) => "Move " + title`。',

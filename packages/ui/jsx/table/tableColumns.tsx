@@ -12,7 +12,7 @@ import { usePopover } from '../overlays/usePopover';
 import { enCommon } from '../words/wordsCommon';
 
 import m from '../../src/motion.module.css';
-import s from "./tableFilter.module.css";
+import s from './tableFilter.module.css';
 
 const useWords = /* @__PURE__ */ wordsOf(enCommon);
 
