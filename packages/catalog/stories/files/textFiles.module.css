@@ -1,0 +1,15 @@
+.text {
+  box-sizing: border-box;
+  height: 100%;
+  padding: var(--najimu-space-xl);
+  margin: 0;
+  overflow: auto;
+  font-family: inherit;
+  white-space: pre-wrap;
+}
+
+.text:focus-visible {
+  outline: 2px solid var(--najimu-accent-text);
+  outline-offset: -2px;
+  border-radius: var(--najimu-radius-m);
+}

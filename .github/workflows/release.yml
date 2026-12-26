@@ -126,3 +126,17 @@ jobs:
           RELEASE_SHA: ${{ github.event.workflow_run.head_sha }}
         # 全パッケージが npm に出ていて、タグ・リリースがまだ無いときだけ作る
         run: bun scripts/release.ts release
+
+  site:
+    name: サイトを出した版にそろえる
+    needs: release
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    permissions:
+      # site.yml を起動する。GITHUB_TOKEN で作ったタグやリリースはほかのワークフローを起こさないが、workflow_dispatch は起こせる
+      actions: write
+    steps:
+      - env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: gh workflow run site.yml --ref main

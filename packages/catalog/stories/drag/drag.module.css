@@ -1,0 +1,128 @@
+.list,
+.branch {
+  display: grid;
+  gap: var(--najimu-space-s);
+  align-content: start;
+  min-height: var(--najimu-control-l);
+  padding: 0;
+  margin: 0;
+  list-style: none;
+}
+
+.card,
+.shape,
+.page {
+  display: flex;
+  gap: var(--najimu-space-s);
+  align-items: center;
+  padding: var(--najimu-space-xs) var(--najimu-space-s);
+  overflow-wrap: anywhere;
+  background: var(--najimu-surface-raised);
+  border: 1px solid var(--najimu-border);
+  border-radius: var(--najimu-radius-s);
+}
+
+.board {
+  display: flex;
+  gap: var(--najimu-space-m);
+  align-items: flex-start;
+  overflow-x: auto;
+}
+
+.column {
+  flex: 0 0 13rem;
+  padding: var(--najimu-space-s);
+  background: var(--najimu-surface);
+  border: 1px solid var(--najimu-border);
+  border-radius: var(--najimu-radius-m);
+}
+
+.head {
+  display: flex;
+  gap: var(--najimu-space-s);
+  align-items: center;
+  margin: 0 0 var(--najimu-space-s);
+  font-size: var(--najimu-text-m);
+}
+
+.branch .branch {
+  min-height: 0;
+  padding-inline-start: var(--najimu-space-xl);
+  margin-top: var(--najimu-space-s);
+}
+
+.photos {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(7rem, 1fr));
+  gap: var(--najimu-space-m);
+}
+
+.photo {
+  display: grid;
+  place-items: end start;
+  aspect-ratio: 4 / 3;
+  padding: var(--najimu-space-s);
+  font: inherit;
+  color: var(--najimu-text);
+  border: 3px solid transparent;
+  border-radius: var(--najimu-radius-m);
+}
+
+.photo[aria-pressed="true"] {
+  border-color: var(--najimu-accent-mark);
+}
+
+.photo:focus-visible {
+  outline: 2px solid var(--najimu-accent-mark);
+  outline-offset: 2px;
+}
+
+.bin {
+  display: grid;
+  place-items: center;
+  min-height: 4rem;
+  margin-top: var(--najimu-space-l);
+  border: 1px dashed var(--najimu-border);
+  border-radius: var(--najimu-radius-m);
+}
+
+.sheet {
+  border-collapse: collapse;
+}
+
+.sheet :is(th, td) {
+  padding: var(--najimu-space-xs) var(--najimu-space-m);
+  text-align: start;
+  white-space: nowrap;
+  border-bottom: 1px solid var(--najimu-border);
+}
+
+.studio {
+  display: grid;
+  grid-template-columns: minmax(0, 9rem) minmax(0, 1fr);
+  gap: var(--najimu-space-m);
+}
+
+.canvas {
+  position: relative;
+  min-height: 18rem;
+  overflow: auto;
+  background: var(--najimu-surface);
+  border: 1px solid var(--najimu-border);
+  border-radius: var(--najimu-radius-m);
+}
+
+.shape {
+  position: absolute;
+}
+
+.cell {
+  display: flex;
+  gap: var(--najimu-space-s);
+  align-items: center;
+}
+
+/* A table that has no room scrolls by itself, not the page */
+.wide {
+  overflow-x: auto;
+}

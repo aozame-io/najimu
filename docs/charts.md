@@ -1,16 +1,14 @@
 # Charts
 
-`@najimu/charts` draws numbers in the look of Soroe UI: a bar chart, side by side or stacked, a line chart, a
+`@najimu/charts` draws numbers in the look of Najimu: a bar chart, side by side or stacked, a line chart, a
 donut chart, a ranking, a scatter chart, a heatmap and a sparkline. It is a package of its own, so an app without charts carries none of
-it. To put charts on one page and let people arrange them, see [Dashboards](https://github.com/aozame-io/soroe/blob/main/docs/ui/components/dashboards.md).
-
-> `@najimu/charts` is not on npm yet. Until its first version it is in this repository, in `packages/charts`.
->
-> The tables of props are not shown here yet: see the types of the package.
+it. To put charts on one page and let people arrange them, see [Dashboards](./components/dashboards.md).
 
 ```sh
-bun add @najimu/charts @soroe/ui@alpha
+bun add @najimu/charts @najimu/core
 ```
+
+It works without `@najimu/ui`: give your app the `UiProvider` of `@najimu/core/react`. An app with `@najimu/ui` has it already.
 
 ```tsx file=src/Orders.tsx live=330
 import { BarChart } from '@najimu/charts/react';
@@ -41,7 +39,7 @@ export default function Orders() {
 ```
 
 For Preact import from `@najimu/charts/preact`, for hono/jsx from `@najimu/charts/hono`. The charts read the locale and
-the theme from the [`UiProvider`](https://github.com/aozame-io/soroe/blob/main/docs/ui/install.md) of your app.
+the theme from the [`UiProvider`](./install.md) of your app.
 
 - **Small.** There is no chart library underneath and no canvas. The plot is HTML and CSS, with SVG only for lines,
   rings and points.
@@ -217,7 +215,7 @@ room, and a name can be a `Link`. It shows the items in the order you give them,
 
 ```tsx file=src/Pages.tsx live=260
 import { BarList } from '@najimu/charts/react';
-import { Link } from '@soroe/ui/react';
+import { Link } from '@najimu/ui/react';
 
 export default function Pages() {
   return (
@@ -328,12 +326,12 @@ export default function Busy() {
 ## Sparkline
 
 `Sparkline` is the shape of a row of numbers, as small as a word. Put it beside the number of now, in a
-[`Stat`](https://github.com/aozame-io/soroe/blob/main/docs/ui/components/data.md) or a table cell. It has no axis and no hover, and it goes from its smallest value to
+[`Stat`](./components/data.md) or a table cell. It has no axis and no hover, and it goes from its smallest value to
 its largest, so it shows the direction and not the size. Say in `label` what it shows: that is all screen readers get.
 
 ```tsx file=src/Week.tsx live
 import { Sparkline } from '@najimu/charts/react';
-import { Card, Stat } from '@soroe/ui/react';
+import { Card, Stat } from '@najimu/ui/react';
 
 const weeks = [120, 132, 128, 141, 150, 147, 139, 158, 163, 160, 171, 176];
 
@@ -410,7 +408,7 @@ light and of the dark theme (3:1). A ninth series starts again at the first, so 
 
 A series keeps its color when you say it: `color: 3` is the third chart color, and any CSS color works too, also as
 `{ light, dark }`. Say it when a filter can take series away, so that the ones that stay are not painted anew. To
-change a color everywhere, set its token in your own CSS, as for the [other tokens](https://github.com/aozame-io/soroe/blob/main/docs/ui/theming.md).
+change a color everywhere, set its token in your own CSS, as for the [other tokens](./theming.md).
 
 Red and green do not mean bad and good here. They are two series like the others.
 
@@ -427,16 +425,16 @@ Red and green do not mean bad and good here. They are two series like the others
 
 ## Styles
 
-The styles come with the charts when a bundler builds your app, as for the components of Soroe UI. Two cases need
+The styles come with the charts when a bundler builds your app, as for the components of Najimu. Two cases need
 one line:
 
 - A page that hono/jsx draws on a server without a bundler for CSS puts `<ChartStyles />` on the page once, inside
   `UiProvider`. It takes the `nonce` of a strict Content-Security-Policy.
-- A page without a build at all links `@najimu/charts/styles.css` after `@soroe/ui/styles.css`.
+- A page without a build at all links `@najimu/charts/styles.css` after `@najimu/core/styles.css`.
 
 <!-- props: ChartStylesProps -->
 
 ## What is not here
 
 Zooming, and anything with two value axes. For those, take a chart library and give it
-the chart colors above. A map of the world is in [`@soroe/maps`](https://github.com/aozame-io/soroe/blob/main/docs/ui/maps.md).
+the chart colors above. A map of the world is in [`@najimu/maps`](./maps.md).

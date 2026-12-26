@@ -1,0 +1,83 @@
+# ガイドとカタログ（site/）を GitHub Pages に出す。https://aozame-io.github.io/najimu/
+#
+# npm に出した版と、サイトの版をそろえる（site/channels.ts）。
+#   /        一番新しい正式版（まだ無いうちは一番新しいプレリリース。それも無ければ main）
+#   /alpha/  など、正式版より新しいプレリリースのチャンネル
+#   /main/   まだ npm に出していない main
+# Pages は 1 回のデプロイで全体が入れ替わるので、毎回全チャンネルを作る。
+# main に入ったときと、リリースがタグを打った後（release.yml が起動する）に動く。PR では、ビルドできるかだけを見る。
+#
+# **最初の 1 回だけ、リポジトリの Settings → Pages → Source を「GitHub Actions」にする。** していないと deploy で落ちる。
+# 鍵は置かない（Pages への認証は OIDC）。
+name: Site
+
+on:
+  push:
+    branches: [main]
+    paths: &paths
+      - 'docs/**'
+      - 'packages/**'
+      - 'site/**'
+      - 'scripts/**'
+      - 'bun.lock'
+      - 'mise.toml'
+      - '.github/workflows/site.yml'
+  pull_request:
+    paths: *paths
+  workflow_dispatch:
+
+permissions: {}
+
+concurrency:
+  # 出している途中で止めない。続けて入ったら、待っている分は最後の 1 つだけ残る。PR は、古い分を止める
+  group: site-${{ github.event_name == 'pull_request' && github.ref || 'main' }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+jobs:
+  build:
+    name: サイトをビルドする
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+          # ページの「最終更新」を git の履歴から出し、版のチャンネルをタグから作るので全部取る
+          fetch-depth: 0
+      - name: mise（ツールと依存関係）
+        uses: jdx/mise-action@409a78585f16b1cb5a75497118d8054c35839b01 # v5.6.2
+        with:
+          # mise.toml の min_version と同じ版。上げるときは両方
+          version: 2026.12.13
+          # 公開するものを作るので、ほかの実行が書いたキャッシュは使わない（zizmor の cache-poisoning）
+          cache: false
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+      - name: PR のガイドとカタログをビルドする
+        if: github.event_name == 'pull_request'
+        run: mise run docs:check && mise run site:build
+      - name: 全チャンネルをビルドする
+        if: github.event_name != 'pull_request'
+        run: mise run site:channels
+      - if: github.event_name != 'pull_request'
+        uses: actions/upload-pages-artifact@184611a949513b20f61dfa428290541c8711cfdf # v5.0.1
+        with:
+          path: site/.vitepress/channels
+
+  deploy:
+    name: GitHub Pages に出す
+    needs: build
+    if: github.event_name != 'pull_request'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - id: deploy
+        uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5.0.1

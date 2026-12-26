@@ -1,0 +1,78 @@
+/**
+ * 公開するサイト（ガイドとカタログ）を site/.vitepress/dist に作る（`mise run site:build`）。
+ * main に入ると .github/workflows/site.yml がこれを GitHub Pages に出す。
+ *
+ * 切れたリンクは VitePress が、見出しの無い `#…` のリンク、目次（docs/README.md）に無いページ、
+ * 訳（docs/ja・docs/zh）と原文の食い違いはこのスクリプトが落とす。
+ */
+import { join, resolve } from 'node:path';
+
+import { currentChannel } from '../site/channels';
+import { deadAnchors, englishPages, readSidebar } from '../site/docs';
+import { linkJapaneseFont, writeJapaneseFont } from '../site/japaneseFont';
+import { LLMS_FILE, llmsPages, llmsText } from '../site/llms';
+import { ENGLISH } from '../site/locales';
+import { BASE, CATALOG_DIR, SITE } from '../site/meta';
+import { buildExamples } from '../site/ui/examples';
+import { EXAMPLES_DIR } from '../site/ui/markdown';
+import { headingProblems, inspectTranslations } from './docsTranslations';
+
+const root = resolve(import.meta.dir, '..');
+const docs = join(root, 'docs');
+const dist = join(root, 'site/.vitepress/dist');
+
+/** 目次に出さないページ。トップページだけ */
+const UNLISTED = new Set(['index.md']);
+
+async function problems(): Promise<string[]> {
+  const sidebar = await readSidebar(docs);
+  const listed = new Set(sidebar.flatMap(({ items }) => items.map(({ link }) => link.slice(1))));
+  const pages = await englishPages(docs);
+  return pages
+    .filter((page) => !listed.has(page) && !UNLISTED.has(page))
+    .map((page) => `docs/${page} が目次（docs/README.md）に無い`);
+}
+
+/** llms.txt と、そこから行く Markdown（docs/ のページそのまま）を出力に置く。AI は HTML よりこちらを読む */
+async function writeLlms(home: string): Promise<void> {
+  const sections = await readSidebar(docs);
+  await Bun.write(join(dist, LLMS_FILE), llmsText(home, ENGLISH.description, sections));
+  await Promise.all(
+    llmsPages(sections).map((page) => Bun.write(join(dist, page), Bun.file(join(docs, page)))),
+  );
+}
+
+function stopOn(found: readonly string[]): void {
+  if (found.length === 0) return;
+  console.error(found.join('\n'));
+  process.exit(1);
+}
+
+const translations = await inspectTranslations();
+stopOn([...(await problems()), ...translations.problems]);
+translations.notices.forEach((notice) => {
+  console.warn(notice);
+});
+
+// VitePress が dist を作り直すので、カタログは後から入れる
+const built = await Bun.$`bunx --bun vitepress build site`.cwd(root).nothrow();
+if (built.exitCode !== 0) process.exit(built.exitCode);
+const files = await Array.fromAsync(new Bun.Glob('**/*.html').scan({ cwd: dist }));
+const html = new Map(
+  await Promise.all(
+    files.map(async (file) => [file, await Bun.file(join(dist, file)).text()] as const),
+  ),
+);
+const channel = currentChannel(process.env);
+const base = BASE + channel.path;
+stopOn([...(await headingProblems(translations.current, dist)), ...deadAnchors(html, base)]);
+await buildExamples(
+  docs,
+  join(dist, EXAMPLES_DIR),
+  join(root, 'site/.vitepress/cache/ui-examples'),
+);
+await writeJapaneseFont(root, dist);
+await writeLlms(SITE + channel.path);
+const catalog = join(dist, CATALOG_DIR);
+await Bun.$`bunx --bun soroe build -o ${catalog}`.cwd(join(root, 'packages/catalog'));
+await linkJapaneseFont(catalog, base);

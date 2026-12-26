@@ -87,7 +87,11 @@ run = "bunx --bun knip --treat-config-hints-as-errors"
 [tasks.typecheck]
 description = "型チェック（Preact・React・hono のそれぞれとして見る）"
 depends = ["setup"]
-run = ["bun check --no-script -p .", "bun scripts/typecheck.ts"]
+run = [
+  "bun check --no-script -p .",
+  "bun check --no-script -p packages/catalog",
+  "bun scripts/typecheck.ts",
+]
 
 [tasks.test]
 description = "試験（ブラウザーを使う。初回は 19 個のパッケージを npm の形にするので数分かかる）"
@@ -125,6 +129,42 @@ depends = ["setup"]
 # npm がブラウザーでの承認を求めるので、画面をそのまま渡す
 raw = true
 run = "bun scripts/release.ts register"
+
+[tasks."dev:catalog"]
+description = "カタログ（packages/catalog）を Preact で開く"
+depends = ["setup"]
+dir = "packages/catalog"
+run = "bunx --bun soroe dev"
+
+[tasks."docs:check"]
+description = "docs/ のコードを、npm に出す形の部品に当てて型を確かめる"
+depends = ["setup"]
+run = "bun scripts/docsSnippets.ts"
+
+[tasks."docs:translated"]
+description = "無い訳と古くなった訳（docs/ja・docs/zh）を並べる。ページを渡すと「今の原文から訳した」印を付ける"
+depends = ["setup"]
+run = "bun scripts/docsTranslations.ts"
+
+[tasks."site:dev"]
+description = "ガイドのサイト（site/。docs/ を VitePress で表示）を開く。カタログは入らない"
+depends = ["setup"]
+run = "bunx --bun vitepress dev site"
+
+[tasks."site:build"]
+description = "ガイドとカタログを site/.vitepress/dist にビルドする。切れたリンク、目次に無いページ、訳と原文の食い違いで落ちる"
+depends = ["setup"]
+run = "bun scripts/site.ts"
+
+[tasks."site:channels"]
+description = "公開するサイトの全チャンネル（npm に出した版と main。site/channels.ts）を site/.vitepress/channels にビルドする"
+depends = ["setup"]
+run = "bun scripts/siteChannels.ts"
+
+[tasks."site:preview"]
+description = "site:build で作ったサイトを開く"
+depends = ["setup"]
+run = "bunx --bun vitepress preview site"
 
 [tasks."secrets:staged"]
 description = "コミットしようとしている差分に鍵が無いか（pre-commit）"

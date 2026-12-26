@@ -1,0 +1,40 @@
+{
+  "name": "@najimu/catalog",
+  "version": "0.1.0",
+  "private": true,
+  "description": "The catalog of Najimu: its stories and docs",
+  "//": "npm には出さない（pack.ts を置かない）。サイトの catalog/ に出るカタログで、Preact で描く。カタログを動かす Soroe は npm のもの",
+  "type": "module",
+  "imports": {
+    "#jsx": "@najimu/core/jsx/preact",
+    "#jsx/*": "@najimu/core/jsx/preact"
+  },
+  "devDependencies": {
+    "@najimu/barcode": "workspace:*",
+    "@najimu/cards": "workspace:*",
+    "@najimu/charts": "workspace:*",
+    "@najimu/chat": "workspace:*",
+    "@najimu/code": "workspace:*",
+    "@najimu/core": "workspace:*",
+    "@najimu/dashboard": "workspace:*",
+    "@najimu/devtools": "workspace:*",
+    "@najimu/files": "workspace:*",
+    "@najimu/icons": "workspace:*",
+    "@najimu/maps": "workspace:*",
+    "@najimu/markdown": "workspace:*",
+    "@najimu/media": "workspace:*",
+    "@najimu/model": "workspace:*",
+    "@najimu/office": "workspace:*",
+    "@najimu/pdf": "workspace:*",
+    "@najimu/street-map": "workspace:*",
+    "@najimu/theme": "workspace:*",
+    "@najimu/ui": "workspace:*",
+    "@pixiv/three-vrm": "3.7.0",
+    "@soroe/addon-a11y": "0.1.0-alpha.9",
+    "@soroe/addon-mdx": "0.1.0-alpha.9",
+    "@soroe/soroe": "0.1.0-alpha.9",
+    "maplibre-gl": "6.23.1",
+    "preact": "11.3.0",
+    "react": "19.3.1"
+  }
+}
