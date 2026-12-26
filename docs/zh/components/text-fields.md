@@ -149,7 +149,7 @@ export default function Pictures() {
 
 `maxFileSize` 和 `maxFiles` 可以拒绝过大和过多的文件。`onRefuse` 会收到每个文件的原因（`type`、`size` 或 `count`），便于告知用户如何处理。
 
-```tsx
+```tsx nocheck
 <DropZone
   title="Drop pictures here, or choose them"
   accept="image/*"
@@ -219,4 +219,4 @@ export default function Attachments() {
 
 <!-- props: UploadList Upload -->
 
-<!-- translated from: 6cd669d29d9d -->
+<!-- translated from: cd3eb3280a5c -->
