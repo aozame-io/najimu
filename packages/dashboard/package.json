@@ -1,6 +1,6 @@
 {
   "name": "@najimu/dashboard",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "private": true,
   "description": "Dashboards, boards, schedules, timelines and grids of cells for React, Preact and hono/jsx",
   "keywords": [
