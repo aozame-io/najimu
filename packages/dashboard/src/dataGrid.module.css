@@ -86,3 +86,7 @@
 .grid td.state {
   padding: 0;
 }
+
+.add {
+  margin-block-start: var(--najimu-space-s);
+}

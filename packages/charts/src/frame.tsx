@@ -3,6 +3,7 @@
 import { useLocale } from '#core';
 import type { ReactElement, ReactNode } from '#jsx';
 
+import { Columns } from './columns';
 import { cx, markOf, styleOf } from './cx';
 import {
   axisWriterOf,
@@ -11,7 +12,6 @@ import {
   namedEvery,
   nameOf,
   notesOf,
-  rowColorsOf,
   valuesOf,
   writerOf,
   type ChartFormat,
@@ -21,6 +21,7 @@ import {
 } from './data';
 import { MarkLines, MarkTexts } from './marks';
 import { Numbers } from './numbers';
+import { colorNameOf, legendOf, rowColorsOf } from './rowColors';
 import { placeOf, type Scale } from './scale';
 import { busyOf, isShown, stateOf } from './state';
 import { TAPPED } from './tapped';
@@ -50,7 +51,7 @@ export type ChartProps = {
   marks?: readonly ChartMark[];
   /** The height of the plot in pixels, without the legend and the names. Left out, 200. */
   height?: number;
-  /** The names of the series above the plot. Left out, they are there when there are two or more. */
+  /** The names of the series above the plot. Left out, they are there when there are two or more, or `rowColors`. */
   legend?: boolean;
   /** `false` takes away the link that opens the numbers as a table. Screen readers get the table either way. */
   table?: boolean;
@@ -67,6 +68,8 @@ export type ChartProps = {
   error?: ReactNode;
   /** Shows `Try again` beside the `error`, and is called when it is pressed. */
   onRetry?: (() => void) | undefined;
+  /** A press on a place along the axis: show more of its row, such as the orders of that month. */
+  onOpen?: ((row: ChartRow) => void) | undefined;
   /** What shows in place of the plot when there is no row, and nothing is loading or failed. */
   empty?: ReactNode;
   /** A locale for the numbers, such as `de-DE`. Left out, that of `UiProvider`, then of the page. */
@@ -81,6 +84,10 @@ export type FrameProps = Omit<ChartProps, 'min' | 'max'> & {
   mark: 'bar' | 'line';
   /** What is drawn once for the whole plot, under the columns. */
   under?: ReactElement | undefined;
+  /** How the numbers of the axis and of the marks are written, where they are no numbers of `data`. */
+  axisFormat?: ChartFormat | undefined;
+  /** A few words after a number, before its `note`. */
+  noteOf?: ((row: number, at: number) => string) | undefined;
   /** How many names fit below the plot. Left out, as many as short ones do. */
   mostNames?: number;
   /** The same, over them: lines at places between. */
@@ -95,6 +102,8 @@ const NONE: readonly never[] = [];
 
 /** Up to this many names fit under a plot, and half of them under a narrow one. */
 const NAMES = 12;
+/** A name with more letters than this, such as `10:30 AM`, needs a wider plot. */
+const SHORT = 5;
 
 /**
  * Everything around the marks: the legend, the value axis, the names, the numbers on hover and the
@@ -108,18 +117,21 @@ export function Frame({
   format,
   marks: given,
   height = 200,
-  legend = series.length > 1,
+  mark,
+  legend = series.length > 1 || (mark === 'bar' && series.some(({ rowColors }) => rowColors)),
   table = true,
   xLabel,
   tableLabel,
   className,
   scale,
-  mark,
   under,
   over,
   mostNames,
   said = NONE,
   renderColumn,
+  axisFormat,
+  noteOf,
+  onOpen,
   empty,
   ...own
 }: FrameProps) {
@@ -145,11 +157,17 @@ export function Frame({
     );
 
   const write = writerOf(locale, format);
-  const writeAxis = axisWriterOf(locale, format, scale);
+  const writeAxis = axisWriterOf(locale, axisFormat ?? format, scale);
   const names = data.map((row) => nameOf(row, x));
   const values = valuesOf(data, series);
-  const notes = notesOf(data, series);
   const rowColors = mark === 'bar' ? rowColorsOf(data, series) : [];
+  const notes = notesOf(data, series).map((row, index) =>
+    row.map((note, at) => {
+      const one = series[at];
+      const meant = one === undefined ? '' : colorNameOf(one, rowColors[index]?.[at]);
+      return [noteOf?.(index, at) ?? '', note, meant].filter((text) => text !== '').join(', ');
+    }),
+  );
   const marks = knownMarks(given);
   const [every, everyNarrow] = [
     namedEvery(names.length, mostNames ?? NAMES),
@@ -169,16 +187,16 @@ export function Frame({
     <figure ref={figureRef} {...about} {...TAPPED}>
       {legend ? (
         <ul className={s['legend']}>
-          {series.map(({ key: id, label: name }, at) => (
-            <li key={id} className={s['entry']}>
-              {key(at)}
-              {name}
+          {legendOf(data, series, mark === 'bar').map((entry) => (
+            <li key={`${entry.at} ${entry.label}`} className={s['entry']}>
+              {key(entry.at, entry.isOwn === true ? entry.color : undefined)}
+              {entry.label}
             </li>
           ))}
         </ul>
       ) : null}
-      <div className={s['body']} aria-hidden="true">
-        <div className={s['axis']}>
+      <div className={s['body']} aria-hidden={onOpen === undefined ? 'true' : undefined}>
+        <div className={s['axis']} aria-hidden="true">
           {scale.ticks.map((tick) => (
             <span key={tick} className={s['tick']}>
               {writeAxis(tick)}
@@ -194,40 +212,25 @@ export function Frame({
             />
           ))}
           {under}
-          <div className={s['columns']}>
-            {names.map((name, row) => (
-              <div
-                // oxlint-disable-next-line react/no-array-index-key -- two rows may have the same name
-                key={row}
-                className={cx(
-                  s['column'],
-                  mark === 'line' && s['has-line'],
-                  row >= names.length / 2 && s['is-end'],
-                )}
-              >
-                {renderColumn(row)}
-                <div className={s['tip']}>
-                  {name}
-                  {series.map(({ key: id, label: seriesName }, at) => {
-                    const value = values[row]?.[at] ?? null;
-                    const note = notes[row]?.[at] ?? '';
-                    return (
-                      <div key={id}>
-                        {key(at, rowColors[row]?.[at])}
-                        <span>{seriesName}</span>
-                        <b>{value === null ? '–' : write(value)}</b>
-                        {note === '' ? null : <span className={s['note']}>{note}</span>}
-                      </div>
-                    );
-                  })}
-                </div>
-              </div>
-            ))}
-          </div>
+          <Columns
+            {...{ label, data, names, series, notes, renderColumn, onOpen }}
+            texts={values.map((row) => row.map((value) => (value === null ? '–' : write(value))))}
+            hasLine={mark === 'line'}
+            renderKey={(row, at) => key(at, rowColors[row]?.[at])}
+          />
           {over}
-          <MarkLines {...{ scale, marks }} />
+          <div aria-hidden="true">
+            <MarkLines {...{ scale, marks }} />
+          </div>
         </div>
-        <div className={cx(s['names'], mostNames !== undefined && s['are-long'])}>
+        <div
+          aria-hidden="true"
+          className={cx(
+            s['names'],
+            mostNames !== undefined && s['are-long'],
+            names.some((name) => name.length > SHORT) && s['are-wide'],
+          )}
+        >
           {names.map((name, row) => (
             <span
               // oxlint-disable-next-line react/no-array-index-key -- two rows may have the same name
@@ -242,7 +245,10 @@ export function Frame({
           ))}
         </div>
       </div>
-      <MarkTexts {...{ marks, write }} />
+      <MarkTexts
+        marks={marks}
+        write={axisFormat === undefined ? write : writerOf(locale, axisFormat)}
+      />
       {said.map((text) => (
         <div key={text} className={s['hidden']}>
           {text}

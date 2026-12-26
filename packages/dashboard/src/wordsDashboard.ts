@@ -2,6 +2,10 @@
 export type DashboardWords = {
   /** The corner of a widget, which changes its size: `Resize Orders`. */
   resizeWidget: (title: string) => string;
+  /** The button that shows a widget over the whole page: `Enlarge Orders`. */
+  enlargeWidget: (title: string) => string;
+  /** The button below a `DataGrid`: `Add a row`. */
+  addRow: string;
   narrower: string;
   wider: string;
   shorter: string;
@@ -14,6 +18,8 @@ export type DashboardWords = {
 
 export const enDashboard: DashboardWords = {
   resizeWidget: (title) => `Resize ${title}`,
+  enlargeWidget: (title) => `Enlarge ${title}`,
+  addRow: 'Add a row',
   narrower: 'Narrower',
   wider: 'Wider',
   shorter: 'Shorter',
@@ -24,6 +30,8 @@ export const enDashboard: DashboardWords = {
 
 export const jaDashboard: DashboardWords = {
   resizeWidget: (title) => `${title}の大きさを変える`,
+  enlargeWidget: (title) => `${title}を大きく見る`,
+  addRow: '行を足す',
   narrower: '幅を狭く',
   wider: '幅を広く',
   shorter: '高さを低く',
@@ -34,6 +42,8 @@ export const jaDashboard: DashboardWords = {
 
 export const zhHansDashboard: DashboardWords = {
   resizeWidget: (title) => `调整${title}的大小`,
+  enlargeWidget: (title) => `放大${title}`,
+  addRow: '添加一行',
   narrower: '变窄',
   wider: '变宽',
   shorter: '变矮',

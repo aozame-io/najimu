@@ -96,6 +96,22 @@
   overflow-wrap: anywhere;
 }
 
+.heading {
+  flex: 1;
+  min-width: 0;
+}
+
+.description {
+  margin: 0;
+  font-size: var(--najimu-text-s);
+  color: var(--najimu-text-muted);
+}
+
+/* Over the page, with some of it left to see where one is */
+.large.large {
+  width: calc(100vw - 2 * var(--najimu-space-xl));
+}
+
 .hidden {
   position: absolute;
   width: 1px;
@@ -106,6 +122,7 @@
 }
 
 .actions {
+  display: flex;
   flex: none;
   margin-inline-start: auto;
 }

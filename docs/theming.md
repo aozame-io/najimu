@@ -3,7 +3,7 @@
 Every color, size and font of Najimu is a CSS variable that begins with `--najimu-`. Change the variable, and
 all components follow.
 
-Try six different looks on whole apps, and copy the code of the one you make, in the [sample apps](./samples.md).
+Try seven different looks on whole apps, and copy the code of the one you make, in the [sample apps](./samples.md).
 
 ## Light and dark
 
