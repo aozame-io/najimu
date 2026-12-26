@@ -126,3 +126,18 @@
     visibility: hidden;
   }
 }
+
+/* Days and times are longer than numbers: those at the ends stay in the chart, and others go sooner */
+.is-time .number:first-child {
+  transform: translateX(calc(var(--najimu-space-l) * -1));
+}
+
+.is-time .number:last-child {
+  transform: translateX(calc(-100% + var(--najimu-space-l)));
+}
+
+@container (max-width: 640px) {
+  .is-time .number.is-extra {
+    visibility: hidden;
+  }
+}

@@ -319,7 +319,41 @@ and with up and down alone, which go along `y`. <kbd>Esc</kbd> lets the point go
 what is under `id` in its row, and `selected` lets you choose it yourself. This needs the script of the page. Without it,
 the points and the table are there all the same.
 
-<!-- props: ScatterChartProps ScatterAxis ScatterSeries ScatterHighlight -->
+### Days and times
+
+With `time: true`, `x` is an axis of days, `2026-12-22`, or of times, `2026-12-22T09:30`. The axis starts and ends on a line, and the lines
+are at round times: whole hours, midnights, Mondays, the first days of months or years.
+
+```tsx file=src/Builds.tsx live=390
+import { ScatterChart } from '@najimu/charts/react';
+
+const builds = [
+  { name: '#411', ended: '2026-12-21T09:40', minutes: 6.2 },
+  { name: '#412', ended: '2026-12-21T16:05', minutes: 7.1 },
+  { name: '#413', ended: '2026-12-22T11:20', minutes: 6.4 },
+  { name: '#414', ended: '2026-12-23T10:15', minutes: 12.8 },
+  { name: '#415', ended: '2026-12-23T18:30', minutes: 6.9 },
+  { name: '#416', ended: '2026-12-25T14:00', minutes: 5.8 },
+];
+
+export default function Builds() {
+  return (
+    <ScatterChart
+      label="Builds by when they ended and how long they took"
+      data={builds}
+      name="name"
+      nameLabel="Build"
+      x={{ key: 'ended', label: 'Ended', time: true }}
+      y={{ key: 'minutes', label: 'Minutes', min: 0 }}
+    />
+  );
+}
+```
+
+A time is what a clock on the wall shows, without a time zone, as in [`Schedule`](./components/dates.md). Turn the times into those
+of your readers before you give them to the chart. A time that has a time zone, such as `2026-12-22T09:30:00Z`, has no place on the axis.
+
+<!-- props: ScatterChartProps ScatterAxis ScatterTimeAxis ScatterSeries ScatterHighlight -->
 
 ## Two things by color
 

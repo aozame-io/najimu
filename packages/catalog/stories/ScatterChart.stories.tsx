@@ -4,7 +4,7 @@ import type { Meta, StoryObj } from '@soroe/soroe';
 import { expect, fn, userEvent, waitFor } from '@soroe/soroe/test';
 
 import { inEnglish } from './language';
-import { pullRequests, PULLS } from './scatterData';
+import { BUILDS, pullRequests, PULLS } from './scatterData';
 
 /**
  * How two measures go together: one point for each thing, such as the size of a pull request and the
@@ -77,4 +77,17 @@ export const Linear: StoryObj<ScatterChartProps> = {
     y: { key: 'hours', label: 'Hours until merged', min: 0 },
     series: [{ key: 'feature', label: 'Feature', color: 3 }],
   },
+};
+
+/** With `time`, the axis from left to right has days or times. They are written as a clock on the wall shows them. */
+export const Times: StoryObj<ScatterChartProps> = {
+  args: {
+    label: 'Builds by when they ended and how long they took',
+    data: BUILDS,
+    nameLabel: 'Build',
+    x: { key: 'ended', label: 'Ended', time: true },
+    y: { key: 'minutes', label: 'Minutes', min: 0 },
+  },
+  argTypes: { group: { table: { disable: true } } },
+  render: ({ group: _group, series: _series, ...args }) => <ScatterChart {...args} />,
 };

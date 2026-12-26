@@ -2432,6 +2432,8 @@ export const PROPS_JA: Readonly<Record<string, string>> = {
     '読み上げソフトが読む名前。省くと、アプリの言語の `Dice` です。',
   'What it measures, written at the axis: `Lines changed`.':
     '何の数か。軸のそばに書きます。`Lines changed` など。',
+  'What is measured from left to right: numbers, or with `time` days or times.':
+    '左から右へ測るもの。数か、`time` を付けて日付や時刻。',
   'Logarithmic: each step is ten times the one before. For numbers from very small to very large, such as sizes and durations. Numbers that are not above zero have no place on it.':
     '対数の軸にします。1 目盛りごとに 10 倍になります。大きさや時間のように、とても小さい数からとても大きい数まであるときのため。0 以下の数は置けません。',
   'Where the axis starts. Left out, at a round number below the smallest value.':
@@ -2450,7 +2452,6 @@ export const PROPS_JA: Readonly<Record<string, string>> = {
   'Says whether the point of a row is one of them.': '行の点がそれに当たるかを返します。',
   'One row for each point.': '1 つの点につき 1 行。',
   'The key of the name of a point.': '点の名前が入るキー。',
-  'What is measured from left to right.': '左から右へ測るもの。',
   'What is measured from bottom to top.': '下から上へ測るもの。',
   'The key of the kind of a point: each kind is a series, with its color and its shape.':
     '点の種類が入るキー。種類ごとに系列になり、色と形が付きます。',

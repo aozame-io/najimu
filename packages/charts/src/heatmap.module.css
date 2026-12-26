@@ -1,5 +1,8 @@
 .heatmap {
   display: grid;
+
+  /* A wide table is scrolled in its place, and does not make the chart and the page as wide */
+  grid-template-columns: minmax(0, 1fr);
   gap: var(--najimu-space-m);
   min-width: 0;
   margin: 0;

@@ -302,7 +302,41 @@ export default function Merged() {
 或只用上下方向键（沿 `y`）都能到达每一个点。<kbd>Esc</kbd> 取消选择。`onSelect` 用行中 `id` 的值告诉你选中了哪一个，
 `selected` 让你自己决定选中哪一个。这些需要页面的脚本。没有脚本时，点和表格仍然都在。
 
-<!-- props: ScatterChartProps ScatterAxis ScatterSeries ScatterHighlight -->
+### 日期和时间 {#days-and-times}
+
+使用 `time: true` 时，`x` 是日期（`2026-12-22`）或时间（`2026-12-22T09:30`）的轴。轴在线上开始，也在线上结束，线画在整齐的时间上：
+整点、零点、星期一、每月或每年的第一天。
+
+```tsx file=src/Builds.tsx live=390
+import { ScatterChart } from '@najimu/charts/react';
+
+const builds = [
+  { name: '#411', ended: '2026-12-21T09:40', minutes: 6.2 },
+  { name: '#412', ended: '2026-12-21T16:05', minutes: 7.1 },
+  { name: '#413', ended: '2026-12-22T11:20', minutes: 6.4 },
+  { name: '#414', ended: '2026-12-23T10:15', minutes: 12.8 },
+  { name: '#415', ended: '2026-12-23T18:30', minutes: 6.9 },
+  { name: '#416', ended: '2026-12-25T14:00', minutes: 5.8 },
+];
+
+export default function Builds() {
+  return (
+    <ScatterChart
+      label="Builds by when they ended and how long they took"
+      data={builds}
+      name="name"
+      nameLabel="Build"
+      x={{ key: 'ended', label: 'Ended', time: true }}
+      y={{ key: 'minutes', label: 'Minutes', min: 0 }}
+    />
+  );
+}
+```
+
+时间与 [`Schedule`](./components/dates.md) 中一样，按墙上时钟显示的样子书写，不带时区。请先换算成读者所在地的时间，再交给图表。
+带有时区的时间（例如 `2026-12-22T09:30:00Z`）在轴上没有位置。
+
+<!-- props: ScatterChartProps ScatterAxis ScatterTimeAxis ScatterSeries ScatterHighlight -->
 
 ## 用颜色显示两个维度 {#two-things-by-color}
 
@@ -445,4 +479,4 @@ export default function Profit() {
 缩放，以及任何有两条数值轴的图表。这些请使用图表库，并把上面的图表颜色交给它。
 世界地图在 [`@najimu/maps`](./maps.md) 中。
 
-<!-- translated from: 69594126e8ce -->
+<!-- translated from: fe0940b6b8d4 -->

@@ -42,4 +42,8 @@ export const jaCharts = {
   'of 40 calls': '40 件のうち',
   'of 4 calls': '4 件のうち',
   'of 52 calls': '52 件のうち',
+  'Builds by when they ended and how long they took': '終わった時刻とかかった時間で見たビルド',
+  Build: 'ビルド',
+  Ended: '終わった時刻',
+  Minutes: '分',
 };

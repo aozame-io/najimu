@@ -9,7 +9,7 @@ export type Scale = {
 };
 
 /** 1, 2 or 5 times a power of ten: the first that is not smaller than `raw`. */
-function roundStep(raw: number): number {
+export function roundStep(raw: number): number {
   const power = 10 ** Math.floor(Math.log10(raw));
   const found = [1, 2, 5, 10].find((times) => times * power >= raw) ?? 10;
   return found * power;
