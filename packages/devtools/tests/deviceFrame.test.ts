@@ -4,7 +4,7 @@ import { afterEach, describe, expect, mock, test } from 'bun:test';
 import { flush, setupDom } from '../../../tests/dom';
 import { jsx } from '../../../tests/preact';
 import { all, clear, draw, one } from '../../../tests/stage';
-import type { DeviceAngle, DeviceFrameProps } from '../src/index';
+import type { DeviceAngle, DeviceFrameProps, TurnPadProps } from '../src/index';
 
 setupDom();
 const ui = { ...(await import('../../ui/jsx/index')), ...(await import('../src/index')) };
@@ -197,5 +197,55 @@ describe('turned by the user', () => {
     expect(key('a')).toBe(true);
     expect(key('ArrowLeft', { altKey: true })).toBe(true);
     expect(onAngle).not.toHaveBeenCalled();
+  });
+});
+
+describe('the parts for a screen that the app places itself', () => {
+  test('the shape tells the size of the device, and what of it is on each side of the screen', () => {
+    const phone = ui.deviceShape('island', { width: 402, height: 874 });
+    expect([phone.width, phone.height, phone.isTurned]).toEqual([434, 954, false]);
+    expect(phone.insets).toEqual({ top: 66, right: 16, bottom: 14, left: 16 });
+    const lying = ui.deviceShape('island', { width: 874, height: 402 });
+    expect([lying.width, lying.height, lying.isTurned]).toEqual([954, 434, true]);
+    expect(lying.insets).toEqual({ top: 16, right: 14, bottom: 16, left: 66 });
+  });
+
+  test('the drawing is as large as the shape, times the scale, with an edge when it is tilted', () => {
+    const shape = ui.deviceShape('tablet', { width: 820, height: 1180 });
+    draw(ui.DeviceArt, { shape, scale: 0.5 });
+    expect(['width', 'height'].map((name) => one('svg').getAttribute(name))).toEqual([
+      String(shape.width / 2),
+      String(shape.height / 2),
+    ]);
+    const flat = all('div').length;
+    draw(ui.DeviceArt, { shape, scale: 0.5, tilted: true });
+    expect(all('div').length).toBeGreaterThan(flat);
+  });
+
+  test('the transform takes a name or degrees, is none from the front, and follows the scale', () => {
+    const shape = ui.deviceShape('punch', { width: 400, height: 800 });
+    expect(ui.deviceTilt(shape, 'front')).toBe('none');
+    expect(ui.deviceTilt(shape, 'left')).toBe(ui.deviceTilt(shape, ui.deviceAngles.left));
+    const far = (scale: number): number =>
+      Number(/perspective\((?<px>[\d.]+)px/u.exec(ui.deviceTilt(shape, 'left', scale))?.[1]);
+    expect(far(0.5)).toBeCloseTo(far(1) / 2);
+  });
+
+  test('an angle is found by its name again, and one of one’s own has none', () => {
+    Object.entries(ui.deviceAngles).forEach(([id, angle]) => {
+      expect<string | undefined>(ui.deviceAngleId(angle)).toBe(id);
+    });
+    expect(ui.deviceAngleId({ x: 1, y: 2 })).toBeUndefined();
+  });
+
+  test('the pad alone takes a named angle, and says the name of the device', async () => {
+    const onAngle = mock<(angle: DeviceAngle) => void>();
+    const props: TurnPadProps = { angle: 'left', onAngle, name: 'Till' };
+    draw(ui.TurnPad, props);
+    await flush(60);
+    const pad = one('[role="slider"]');
+    expect(pad.getAttribute('aria-label')).toBe('Turn Till');
+    pad.dispatchEvent(new KeyboardEvent('keydown', { key: 'ArrowRight', bubbles: true }));
+    expect(onAngle).toHaveBeenLastCalledWith({ x: 0, y: 45 });
   });
 });

@@ -3,13 +3,26 @@
  * page they run in. They know nothing of the components of
  * Najimu.
  */
-export { FORMATS, formatColor } from './color';
+export { contrastWith, FORMATS, formatColor, sameColor, type ContrastReading } from './color';
 export type { Conditions } from './mediaQuery';
-export type { Vision } from './vision';
+export { VISION, VISION_FILTER_DEFS, type Vision } from './vision';
 export type { Rgba } from './contrast';
 export { emulatePage, type PageConditions, type PageEmulator } from './look';
-export { inspectPage } from './inspect';
+export { createInspector, inspectPage, type InspectorOptions } from './inspect';
 export { measurePage } from './measure';
-export { pickColor, type PickedColor, type PickOptions } from './pick';
+export {
+  createHoverOverlay,
+  describeBoxes,
+  elementAt,
+  type BoxSides,
+  type HoverOverlay,
+  type HoverOverlayOptions,
+  type Sides,
+} from './overlay';
+export { pickColor, pointAtColor, type PickedColor, type PickOptions } from './pick';
+export { pickPixel, type PickPixelOptions } from './pixel';
+export { createRulers, type Rulers, type RulersOptions } from './rulers';
+export { RULER_SIZE } from './rulerSize';
 export type { PageText, PageToolOptions, PageWords } from './say';
+export { canvasScale } from './scale';
 export { variablesWith } from './tokens';

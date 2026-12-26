@@ -30,7 +30,9 @@ oracle({
     { w: 40, h: 40, depth: 40, x: 0, y: 75 },
   ],
   check: async ({ w, h, depth, x, y }) => {
-    const [scale = 0, far = 0, tip = 0, turn = 0] = numbers(tilt({ w, h }, depth, { x, y }));
+    const [scale = 0, far = 0, tip = 0, turn = 0] = numbers(
+      tilt({ width: w, height: h }, depth, { x, y }),
+    );
     expect([tip, turn]).toEqual([x, y]);
     expect(scale).toBeLessThanOrEqual(1);
     const [a, b] = [(tip * Math.PI) / 180, (turn * Math.PI) / 180];

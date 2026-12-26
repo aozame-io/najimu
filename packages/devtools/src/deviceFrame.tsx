@@ -5,10 +5,9 @@ import { cx } from '#ui/internal';
 
 import { DeviceArt } from './deviceArt';
 import { type Device, type DeviceId, devices } from './devices';
-import { type DeviceKind, deviceKind, deviceShape, deviceSize, slab } from './deviceShape';
-import { type Angle, type AngleId, ANGLES, FRONT, isFront, tilt } from './deviceTilt';
+import { type DeviceKind, deviceKind, deviceShape } from './deviceShape';
+import { type Angle, type AngleId, angleOf, deviceTilt, FRONT, isFront } from './deviceTilt';
 import { TurnPad } from './turnPad';
-import { useWords } from './words';
 
 import s from './deviceFrame.module.css';
 
@@ -57,7 +56,7 @@ export type DeviceFrameProps = {
 };
 
 const ownKind = ({ width, height, kind, name }: OwnDevice): DeviceKind =>
-  kind ?? deviceKind({ w: width, h: height }, { name });
+  kind ?? deviceKind({ width, height }, { name });
 
 const known = (id: DeviceId): Device => {
   const device = devices.find((one) => one.id === id);
@@ -84,18 +83,18 @@ export function DeviceFrame({
   onAngle,
   className,
 }: DeviceFrameProps) {
-  const words = useWords();
   const own: OwnDevice = typeof device === 'string' ? known(device) : device;
   const kind = ownKind(own);
   const canLie = landscape && kind !== 'laptop' && kind !== 'monitor';
   const sides = [own.width, own.height];
   const shape = deviceShape(
     kind,
-    canLie ? { w: Math.max(...sides), h: Math.min(...sides) } : { w: own.width, h: own.height },
+    canLie
+      ? { width: Math.max(...sides), height: Math.min(...sides) }
+      : { width: own.width, height: own.height },
   );
-  const { screen, insets, corners } = shape;
-  const { w, h } = deviceSize(shape);
-  const angle = typeof seenFrom === 'string' ? ANGLES[seenFrom] : seenFrom;
+  const { screen, width: w, height: h, insets, corners } = shape;
+  const angle = angleOf(seenFrom);
   const isUpright = isFront(angle);
   return (
     <div
@@ -105,18 +104,15 @@ export function DeviceFrame({
       {/* Drawn as large as the device is, then made as wide as its place by the style sheet */}
       <div className={s['fit']} style={vars({ width: px(w), height: px(h), '--device-w': px(w) })}>
         {/* Upright there is no transform at all: it would blur the text a little */}
-        <div
-          className={s['turn']}
-          style={isUpright ? {} : { transform: tilt({ w, h }, slab(shape).depth, angle) }}
-        >
+        <div className={s['turn']} style={isUpright ? {} : { transform: deviceTilt(shape, angle) }}>
           <DeviceArt shape={shape} background={background} tilted={!isUpright} />
           <div
             className={s['screen']}
             style={{
               top: px(insets.top),
               left: px(insets.left),
-              width: px(screen.w),
-              height: px(screen.h),
+              width: px(screen.width),
+              height: px(screen.height),
               borderRadius: corners.map(px).join(' '),
               background,
             }}
@@ -125,16 +121,7 @@ export function DeviceFrame({
           </div>
         </div>
       </div>
-      {onAngle === undefined ? null : (
-        <TurnPad
-          angle={angle}
-          onAngle={onAngle}
-          label={words.turnDevice(own.name)}
-          angleText={words.deviceAngle(angle.x, angle.y)}
-          title={words.turnDeviceHow}
-          className={s['pad']}
-        />
-      )}
+      {onAngle === undefined ? null : <TurnPad angle={angle} onAngle={onAngle} name={own.name} />}
     </div>
   );
 }

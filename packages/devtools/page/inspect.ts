@@ -95,12 +95,24 @@ function labelOf(media: (query: string) => MediaQueryList, say: Say) {
   };
 }
 
-/** `media` is the browser's own `matchMedia`. */
-function createInspector(
-  media: (query: string) => MediaQueryList,
-  say: Say = sayWith(),
-): HoverOverlay {
-  const overlay = createHoverOverlay({ name: 'najimuInspect', label: labelOf(media, say) });
+export type InspectorOptions = PageToolOptions & {
+  /**
+   * The browser's own `matchMedia`, which tells the CSS variables in use. Give one that was kept from
+   * before `emulatePage`, which changes that of the page.
+   */
+  matchMedia?: ((query: string) => MediaQueryList) | undefined;
+};
+
+/**
+ * What `inspectPage` starts, to turn on and off: the styles of the element under the pointer, or of the
+ * one the Tab key went to.
+ */
+export function createInspector({
+  words,
+  matchMedia = (query) => globalThis.matchMedia(query),
+}: InspectorOptions = {}): HoverOverlay {
+  const label = labelOf(matchMedia, sayWith(words));
+  const overlay = createHoverOverlay({ name: 'najimuInspect', label });
   return {
     ...overlay,
     disable: () => {
@@ -115,7 +127,7 @@ function createInspector(
  * variables it uses. Returns what ends it.
  */
 export function inspectPage({ words }: PageToolOptions = {}): () => void {
-  const inspector = createInspector((query) => globalThis.matchMedia(query), sayWith(words));
+  const inspector = createInspector({ words });
   inspector.enable();
   return inspector.disable;
 }
