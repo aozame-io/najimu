@@ -1,6 +1,6 @@
 {
   "$schema": "https://json.schemastore.org/tsconfig",
-  // 型チェックは `bun check`（`mise run typecheck`）。型の宣言は `bun build` の dts で作る（scripts/library/types.ts）。TypeScript 本体は、サイトの props の表（site/ui/props.ts）だけが使う
+  // 型チェックは `bun check`（`mise run typecheck`）。型の宣言は `bun build` の dts で作る（scripts/library/types.ts）
   "extends": "@aozame/dev-tools/tsconfig.json",
   "include": [
     "packages",

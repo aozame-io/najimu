@@ -5,6 +5,7 @@ import { tmpdir } from 'node:os';
 import { dirname, join } from 'node:path';
 
 import { warmChrome } from '../../../tests/chrome';
+import { nodeLoads } from '../../../tests/nodeLoads';
 import { install, PACK_TIME } from '../../../tests/packed';
 import { info, search } from '../../icons/src/drawings';
 import { openView, small, TWICE } from './packedPage';
@@ -151,7 +152,6 @@ test('hono/jsx on a server without a bundler: the provider writes the styles, on
 });
 
 test('Node.js, which cannot import CSS, draws the components of each framework', async () => {
-  // Bun reads CSS where Node.js stops, so this has to run in Node.js itself
   await Bun.write(
     join(app, 'node.mjs'),
     `import { jsx } from 'hono/jsx';
@@ -168,7 +168,9 @@ console.log(JSON.stringify([
 ]));
 `,
   );
-  const [react, hono, [first, ...others]] = (await Bun.$`node node.mjs`.cwd(app).json()) as [
+  // Bun reads CSS where Node.js stops, so what Node.js would load is looked at first
+  expect(await nodeLoads(join(app, 'node.mjs'))).toBeGreaterThan(100);
+  const [react, hono, [first, ...others]] = (await Bun.$`bun node.mjs`.cwd(app).json()) as [
     string,
     string,
     number[],

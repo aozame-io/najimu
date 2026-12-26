@@ -77,5 +77,18 @@ test('部品のソースから、型・必須・既定値・説明を読む', ()
   const tone = found.get('Button')?.props.find(({ name }) => name === 'tone');
   expect(tone?.type).toContain("'primary'");
   expect(tone?.fallback).toBeDefined();
-  // 全部の部品の型を読む。空いたマシンで 3 秒かかり、部品が増えるほど延びる
-}, 20_000);
+});
+
+test('型の書き方のちがいを読む', () => {
+  const found = describeUi();
+  const prop = (of: string, name: string) => found.get(of)?.props.find((one) => one.name === name);
+  // `(typeof DAYS)[number]` のような、値から作った数の候補
+  expect(prop('Calendar', 'weekStart')?.type).toBe('0 | 1 | 2 | 3 | 4 | 5 | 6');
+  // `Omit<CardLook, 'image'> & { image?: … }`: 書き直したほうだけ
+  expect(prop('Ticket', 'image')?.description).toBe('A picture at the top of the ticket.');
+  // `(options: Options = {})` と `({ precision = 'centisecond' }: Options = {})`
+  expect(prop('useDownloads', 'onArrive')).toBeDefined();
+  expect(prop('useStopwatch', 'precision')?.fallback).toBe("'centisecond'");
+  // props に説明が無ければ、その型の説明
+  expect(prop('VoiceOrb', 'state')?.description).toStartWith('Where a conversation by voice is.');
+});
