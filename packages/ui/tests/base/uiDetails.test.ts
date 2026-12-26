@@ -4,14 +4,14 @@ import { afterEach, beforeEach, describe, expect, mock, spyOn, test } from 'bun:
 import { standInForPopovers } from '../../../../tests/chooseLists';
 import { flush, setupDom, waitFor } from '../../../../tests/dom';
 import { all, clear, draw, named, one } from '../../../../tests/stage';
-import { followDrag } from '../../jsx/lib/reorder';
-import type { ShowToast } from '../../jsx/lib/useToast';
+import type { ShowToast } from '../../jsx/feedback/useToast';
+import { followDrag } from '../../jsx/lists/reorder';
 
 setupDom();
 const { jsx } = await import('../../../../tests/preact');
 const ui = await import('../../jsx/index');
-const { holdPopover, placeFor } = await import('../../jsx/lib/popup');
-const { numberIn } = await import('../../jsx/lib/typing');
+const { holdPopover, placeFor } = await import('../../jsx/overlays/popup');
+const { numberIn } = await import('../../jsx/forms/typing');
 
 beforeEach(standInForPopovers);
 afterEach(clear);

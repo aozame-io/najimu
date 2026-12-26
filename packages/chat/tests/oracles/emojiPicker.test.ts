@@ -16,7 +16,7 @@ import { expect } from 'bun:test';
 import { constantFrom, integer, record, uniqueArray, type Arbitrary } from 'fast-check';
 
 import { oracle } from '../../../../tests/oracle';
-import { emojiMove } from '../../../ui/jsx/lib/emojiKeys';
+import { emojiMove } from '../../../ui/jsx/emoji/emojiKeys';
 import {
   ALL_DRAWN,
   bareEmoji,

@@ -14,7 +14,7 @@ import {
   tiltOf,
   WHOLE,
   widest,
-} from '../../jsx/lib/cropMath';
+} from '../../jsx/pictures/cropMath';
 
 const WIDE = { width: 400, height: 200 };
 const MOST = 5;

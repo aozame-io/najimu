@@ -7,7 +7,7 @@ import { setupDom } from '../../../../tests/dom';
 import { oracle } from '../../../../tests/oracle';
 
 setupDom();
-const { selectorFor } = await import('../../jsx/lib/guideSelector');
+const { selectorFor } = await import('../../jsx/guide/guideSelector');
 
 type Tree = { tag: string; id: string | null; testid: string | null; children: Tree[] };
 

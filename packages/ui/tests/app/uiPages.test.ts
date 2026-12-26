@@ -8,7 +8,7 @@ setupDom();
 const { jsx, render } = await import('../../../../tests/preact');
 const ui = await import('../../jsx/index');
 const { BookIcon } = await import('../../../icons/src/icons');
-const { pagesToShow } = await import('../../jsx/lib/pages');
+const { pagesToShow } = await import('../../jsx/navigation/pages');
 
 afterEach(() => document.body.replaceChildren());
 

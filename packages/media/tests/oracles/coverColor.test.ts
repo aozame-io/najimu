@@ -1,5 +1,5 @@
 /**
- * The background that Najimu makes from the color of a cover (packages/ui/jsx/lib/coverColor.ts).
+ * The background that Najimu makes from the color of a cover (packages/media/src/coverColor.ts).
  *
  *   backdropOf([255, 200, 0])  → a dark yellow: the same hue, dark enough for light text
  *   backdropOf([10, 0, 30])    → [10, 0, 30]: dark enough as it is

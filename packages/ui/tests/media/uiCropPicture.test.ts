@@ -3,12 +3,12 @@ import { afterEach, beforeEach, describe, expect, test } from 'bun:test';
 
 import { setupDom } from '../../../../tests/dom';
 import { fakePictures, type FakePictures } from '../../../media/tests/fakePictures';
-import { WHOLE } from '../../jsx/lib/cropMath';
-import type { ImageDecode } from '../../jsx/lib/imageDecode';
+import { WHOLE } from '../../jsx/pictures/cropMath';
+import type { ImageDecode } from '../../jsx/pictures/imageDecode';
 
 setupDom();
 const { drawCrop, formatOf, readPicture, whyNot, writeCrop } =
-  await import('../../jsx/lib/cropPicture');
+  await import('../../jsx/pictures/cropPicture');
 
 let fakes: FakePictures;
 beforeEach(() => {

@@ -9,7 +9,7 @@ import type { CsvViewerProps } from '../src/index';
 setupDom();
 const ui = await import('../src/index');
 const { csvSheet } = await import('../src/csvSheet');
-const { typeValue } = await import('../../ui/jsx/lib/input');
+const { typeValue } = await import('../../ui/jsx/forms/input');
 
 afterEach(clear);
 

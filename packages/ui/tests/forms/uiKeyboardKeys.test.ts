@@ -7,8 +7,8 @@ import { all, draw, named } from '../../../../tests/stage';
 setupDom();
 const ui = await import('../../jsx/index');
 const { input, keyOf, lastField, press, settle, tidy } = await import('./keyboardStage');
-const { rowsOf, columnsOf } = await import('../../jsx/lib/keyboardRows');
-const { keyBeside } = await import('../../jsx/lib/keyboardNav');
+const { rowsOf, columnsOf } = await import('../../jsx/keyboard/keyboardRows');
+const { keyBeside } = await import('../../jsx/keyboard/keyboardNav');
 
 afterEach(tidy);
 

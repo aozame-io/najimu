@@ -7,7 +7,7 @@ import type { ComponentChildren } from '../../../../tests/preact';
 setupDom();
 const { jsx, render } = await import('../../../../tests/preact');
 const ui = await import('../../jsx/index');
-const { Icon } = await import('../../jsx/icon');
+const { Icon } = await import('../../jsx/icons/icon');
 const { CheckIcon, EllipsisIcon } = await import('../../../icons/src/icons');
 
 function draw(view: ComponentChildren): HTMLElement {

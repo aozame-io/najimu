@@ -8,9 +8,9 @@ setupDom();
 const ui = await import('../../jsx/index');
 const { byPointer, input, keyOf, pointer, press, settle, tap, tidy } =
   await import('./keyboardStage');
-const { REPEAT_AFTER, REPEAT_EVERY } = await import('../../jsx/lib/keyPress');
-const { selectionOf, isTextField, typeText } = await import('../../jsx/lib/keyboardField');
-const { lastCharacter } = await import('../../jsx/lib/keyboardText');
+const { REPEAT_AFTER, REPEAT_EVERY } = await import('../../jsx/keyboard/keyPress');
+const { selectionOf, isTextField, typeText } = await import('../../jsx/keyboard/keyboardField');
+const { lastCharacter } = await import('../../jsx/keyboard/keyboardText');
 
 /**
  * Browsers empty a number field that is given what is no finished number (HTML, "value

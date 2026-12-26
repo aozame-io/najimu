@@ -12,9 +12,9 @@ import { constantFrom, integer, record, tuple } from 'fast-check';
 
 import { oracle } from '../../../../tests/oracle';
 import { range } from '../../../../tests/range';
-import { addMonths, monthStart, weeksOf } from '../../jsx/lib/calendars';
-import { typedDate } from '../../jsx/lib/dateParts';
-import { typedTime } from '../../jsx/lib/timeParts';
+import { addMonths, monthStart, weeksOf } from '../../jsx/time/calendars';
+import { typedDate } from '../../jsx/time/dateParts';
+import { typedTime } from '../../jsx/time/timeParts';
 
 const DAY = 86_400_000;
 const on = (start: string, days: number): string =>

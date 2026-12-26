@@ -1,5 +1,5 @@
 /**
- * Writes the English names of the icon picker of Najimu (packages/ui/jsx/lib/iconData/en.ts) from the
+ * Writes the English names of the icon picker of Najimu (packages/ui/jsx/icons/iconData/en.ts) from the
  * comments of packages/icons/src/icons.ts: `mise run ui:icons`. Run it after an icon was added or its
  * words were changed; a test says when it was forgotten. The Japanese and Chinese names are written by
  * hand, beside it.
@@ -8,7 +8,7 @@ import { join } from 'node:path';
 
 import { listIcons, type ListedIcon } from '../packages/icons/list';
 
-export const FILE = join(import.meta.dir, '../packages/ui/jsx/lib/iconData/en.ts');
+export const FILE = join(import.meta.dir, '../packages/ui/jsx/icons/iconData/en.ts');
 
 /** `ArrowUpDownIcon` → `Arrow up down`, `Rotate3dIcon` → `Rotate 3d`. */
 const nameOf = (component: string): string => {
