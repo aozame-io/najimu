@@ -1,5 +1,6 @@
 /** @jsxRuntime automatic */
 /** @jsxImportSource #jsx */
+import { NEW_TAB } from '#core/internal';
 import { Button, Link, Spinner } from '#ui';
 
 import { cx } from './cx';
@@ -47,7 +48,7 @@ export function Credits({ credits, name }: { credits: readonly MapCredit[]; name
           {href === undefined ? (
             text
           ) : (
-            <Link href={href} target="_blank" rel="noopener">
+            <Link href={href} {...NEW_TAB}>
               {text}
             </Link>
           )}

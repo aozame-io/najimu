@@ -55,15 +55,3 @@ export async function mainPart(zip: Zip): Promise<string> {
   if (part === undefined || !zip.has(part)) throw invalid('not a file of Office');
   return part;
 }
-
-/** An address of a file as a link, when it is one that a page may have: no `javascript:`, no `file:`. */
-export function safeAddress(address: string | undefined): string | undefined {
-  if (address === undefined) return undefined;
-  try {
-    const { protocol, href } = new URL(address);
-    return ['http:', 'https:', 'mailto:'].includes(protocol) ? href : undefined;
-  } catch {
-    // Not a whole address: one beside the file, which is not here
-    return undefined;
-  }
-}

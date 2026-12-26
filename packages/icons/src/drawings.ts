@@ -132,6 +132,8 @@ export const send = 'M14.5 1.5 9.5 14.5 7 9 1.5 6.5ZM14.5 1.5 7 9';
 export const inbox = 'M4 3h8l2.5 6v4h-13V9ZM1.5 9h3.8l1 2h3.4l1-2h3.8';
 export const phone =
   'M5.5 2h-3a.5.5 0 0 0-.5.5C2 8.9 7.1 14 13.5 14a.5.5 0 0 0 .5-.5v-3l-3-1.2-1.4 1.4a9 9 0 0 1-4.3-4.3L6.7 5Z';
+export const phoneOff =
+  'M5.5 2h-3a.5.5 0 0 0-.5.5C2 8.9 7.1 14 13.5 14a.5.5 0 0 0 .5-.5v-3l-3-1.2-1.4 1.4a9 9 0 0 1-4.3-4.3L6.7 5ZM14 2 2 14';
 export const heart = 'M8 13.5 2.6 8.1a3.3 3.3 0 0 1 4.7-4.7L8 4.1l.7-.7a3.3 3.3 0 0 1 4.7 4.7Z';
 export const star = 'M8 1.8l1.9 3.9 4.3.6-3.1 3 .7 4.2L8 11.5l-3.8 2 .7-4.2-3.1-3 4.3-.6Z';
 export const bookmark = 'M4 2h8v12l-4-3-4 3Z';
@@ -139,6 +141,8 @@ export const thumbsUp =
   'M2 7h2.5v6.5H2ZM4.5 7 7 1.8c1.2 0 1.8.8 1.6 1.9L8.2 6H12a1.4 1.4 0 0 1 1.4 1.7l-1 4.7a1.4 1.4 0 0 1-1.4 1.1H4.5';
 export const thumbsDown =
   'M2 9h2.5V2.5H2ZM4.5 9 7 14.2c1.2 0 1.8-.8 1.6-1.9L8.2 10H12a1.4 1.4 0 0 0 1.4-1.7l-1-4.7A1.4 1.4 0 0 0 11 2.5H4.5';
+export const hand =
+  'M4.5 8.5V4a1 1 0 0 1 2 0V2.5a1 1 0 0 1 2 0V3a1 1 0 0 1 2 0V4.5a1 1 0 0 1 2 0V9.5a5 5 0 0 1-5 5 5 5 0 0 1-4.2-2.3L1.9 9.6a1 1 0 0 1 1.6-1.2ZM6.5 4V7.5M8.5 3V7.5M10.5 4.5V7.5';
 export const smile =
   'M14 8a6 6 0 1 1-12 0 6 6 0 0 1 12 0ZM5.5 9.5a3 3 0 0 0 5 0M6 6.2v.1M10 6.2v.1';
 export const atSign =
@@ -160,6 +164,8 @@ export const camera =
   'M1.5 4.5h3L6 2.5h4l1.5 2h3v9h-13ZM10.5 8.7a2.5 2.5 0 1 1-5 0 2.5 2.5 0 0 1 5 0Z';
 export const video =
   'M2.5 4h7a1 1 0 0 1 1 1v6a1 1 0 0 1-1 1h-7a1 1 0 0 1-1-1v-6a1 1 0 0 1 1-1ZM10.5 7l4-2.2v6.4l-4-2.2';
+export const videoOff =
+  'M2.5 4h7a1 1 0 0 1 1 1v6a1 1 0 0 1-1 1h-7a1 1 0 0 1-1-1v-6a1 1 0 0 1 1-1ZM10.5 7l4-2.2v6.4l-4-2.2M2.5 2l11 12';
 export const book =
   'M3 12.5v-9A1.5 1.5 0 0 1 4.5 2H13v9.5H4a1 1 0 0 0-1 1A1.5 1.5 0 0 0 4.5 14H13v-2.5';
 export const bookOpen =
@@ -217,6 +223,8 @@ export const component = 'M8 1.5 14 5v6l-6 3.5L2 11V5ZM2 5l6 3.5L14 5M8 8.5v6';
 // Devices and code
 export const monitor =
   'M2.5 2.5h11a1 1 0 0 1 1 1v6.5a1 1 0 0 1-1 1h-11a1 1 0 0 1-1-1v-6.5a1 1 0 0 1 1-1ZM8 11v2.5M5 13.5h6';
+export const screenShare =
+  'M2.5 2.5h11a1 1 0 0 1 1 1v6.5a1 1 0 0 1-1 1h-11a1 1 0 0 1-1-1v-6.5a1 1 0 0 1 1-1ZM8 11v2.5M5 13.5h6M8 8.8V4.8M6 6.6l2-2 2 2';
 export const laptop =
   'M4 3h8a1 1 0 0 1 1 1v5a1 1 0 0 1-1 1h-8a1 1 0 0 1-1-1v-5a1 1 0 0 1 1-1ZM1.5 12.5h13';
 export const smartphone =

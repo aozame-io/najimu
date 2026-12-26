@@ -2460,6 +2460,84 @@ export const PROPS_ZH: Readonly<Record<string, string>> = {
     '作为按钮的 `<summary>` 和一个 `MenuBody`。',
   'Lays the list over the page, lined up with this side of the button. Left out, the CSS places it.':
     '让列表覆盖在页面之上，并与按钮的这一侧对齐。省略时由 CSS 决定位置。',
+  'Who takes part, the most important first. The person at the screen has `mine`.':
+    '参加的人，最重要的在前。屏幕前的本人加上 `mine`。',
+  'What they are, for screen readers: `People in the call`.':
+    '这些是什么，供屏幕阅读器使用：`People in the call`。',
+  'The id of the one that is shown large, `null` for nobody. Left out, the grid keeps it itself: a screen that is shared is large until the person chooses something else.':
+    '放大显示的人的 id，`null` 表示没有。省略时由组件自己记住：共享的屏幕会放大，直到用户选择别的。',
+  'The most tiles at once, 9 if left out. The others are behind a button, and are still heard.':
+    '同时显示的最多数量，省略时为 9。其他人要按按钮才能看到，但声音仍能听到。',
+  'The speaker the voices come out of: an id of `useCallDevices`.':
+    '播放声音的扬声器：`useCallDevices` 中的 id。',
+  'The camera is off. With `onCameraOffChange`, a button changes it.':
+    '摄像头已关闭。传入 `onCameraOffChange` 时会有切换按钮。',
+  'The person shares a screen. With `onSharingChange`, a button changes it.':
+    '正在共享屏幕。传入 `onSharingChange` 时会有切换按钮。',
+  'The person raised a hand. With `onHandRaisedChange`, a button changes it.':
+    '已举手。传入 `onHandRaisedChange` 时会有切换按钮。',
+  'What a button with a gear opens: `CallDevices`.': '齿轮按钮打开的内容：`CallDevices`。',
+  'Leaves the call.': '离开通话。',
+  'The name of the button that leaves: `Leave the call`.': '离开按钮的名称：`Leave the call`。',
+  'More buttons, before the one that leaves: for the chat, for reactions.':
+    '离开按钮之前的其他按钮：聊天、回应等。',
+  'Why the microphone gives nothing, as `useCallMedia` tells it. It is said, with what to do next.':
+    '麦克风无法使用的原因，来自 `useCallMedia`。会连同接下来该做什么一起说明。',
+  'Why the camera gives nothing, in the same way.': '摄像头无法使用的原因，用法相同。',
+  'What else went wrong, and what to do about it.': '其他出错的情况，以及该怎么做。',
+  'What the call is, for screen readers: `Call with Ada`.':
+    '这是什么通话，供屏幕阅读器使用：`Call with Ada`。',
+  '`on` if left out. The others are said over the pictures.':
+    '省略时为 `on`。其他状态会以文字显示在画面上。',
+  'Other words for the state: `Waiting for Ada`.': '状态的其他说法：`Waiting for Ada`。',
+  "What is being said, as text, for those who cannot hear it. It has a line of its own below the pictures. Between two sentences give `''`: the line keeps its place, and the pictures their size.":
+    "正在说的内容的文字，供听不到的人阅读。它在画面下方单独占一行。两句话之间传入 `''` 时，该行保留，画面大小不变。",
+  'At the start of the bar: the title of the meeting, how long it has been going.':
+    '按钮栏开头的内容：会议标题、已进行的时间。',
+  'The picture and the sound, as they come from the connection of the app.':
+    '画面和声音，即应用的连接收到的内容。',
+  'The address of a picture of them, for while the camera is off. Without one, the first letters of the name.':
+    '摄像头关闭时显示的头像地址。没有时显示姓名的首字母。',
+  'Whether the picture is turned as in a mirror. Left out, that of `mine` is. `false` for the back camera of a phone.':
+    '画面是否像镜子一样左右翻转。省略时只翻转 `mine` 的画面。手机后置摄像头请用 `false`。',
+  'What is joined, for screen readers: `Weekly meeting`.':
+    '要加入的是什么，供屏幕阅读器使用：`Weekly meeting`。',
+  'Joins the call: by the button, and by Enter in a field of `children`.':
+    '加入通话：按按钮，或在 `children` 的输入框中按 Enter。',
+  'The text of the button: `Join`.': '按钮的文字：`Join`。',
+  'It is on its way: the button turns, and another press does nothing.':
+    '正在加入：按钮中的标记会转动，再按也没有反应。',
+  'Between the picture and the button: `CallDevices`, a field for the name, who is there already.':
+    '画面和按钮之间的内容：`CallDevices`、姓名输入框、已在通话中的人。',
+  'Who calls.': '来电的人。',
+  'The address of a picture of them.': '他们的图片地址。',
+  'More about it: the team, what the call is for.': '更多信息：团队、通话的目的。',
+  'Answers. Start the microphone and the camera in it: browsers want a press for that.':
+    '接听。请在其中启动麦克风和摄像头，因为浏览器需要用户按下按钮。',
+  'With it, a button answers without the camera.': '传入时，会有不开摄像头接听的按钮。',
+  'The person at the screen: seen as in a mirror, and not heard.':
+    '屏幕前的本人：像镜子一样显示，不播放声音。',
+  'It is a screen that `name` shares: shown whole, and large.':
+    '`name` 共享的屏幕：完整并放大显示。',
+  'The camera is off. Left out, it is seen from the `stream`, which the browser of the others may only tell late: until then the last picture stands still.':
+    '摄像头已关闭。省略时根据 `stream` 判断，但对方的浏览器可能很晚才察觉，在此之前最后的画面会停在那里。',
+  'Whether their voice is heard now: a line goes around them.':
+    '现在是否在说话：说话时周围有边框。',
+  'Said only when it is not `good`.': '只在不是 `good` 时提示。',
+  'Whether it is shown large. With `onPinnedChange`, a button changes it.':
+    '是否放大显示。传入 `onPinnedChange` 时会有切换按钮。',
+  'More over the picture, at its top: a `Badge`, a `Menu`.':
+    '画面顶部的其他内容：`Badge`、`Menu`。',
+  'The id of the microphone in use. With `onMicrophoneChange` there is a list of them.':
+    '正在使用的麦克风的 id。传入 `onMicrophoneChange` 时会有列表。',
+  'The id of the camera in use. With `onCameraChange` there is a list of them.':
+    '正在使用的摄像头的 id。传入 `onCameraChange` 时会有列表。',
+  'The id of the speaker. With `onSpeakerChange` there is a list of them, where the browser can send sound to another one. Give the id to `CallGrid` or `VideoCall` too.':
+    '扬声器的 id。传入 `onSpeakerChange` 时，在可以切换声音输出的浏览器中会有列表。请把同一个 id 也传给 `CallGrid` 或 `VideoCall`。',
+  'The streams that are heard: those of the others, not of the person at the screen.':
+    '要播放的流：其他人的，不包括屏幕前的本人。',
+  'The speaker it comes out of: an id of `useCallDevices`. Left out, that of the system.':
+    '播放声音的扬声器：`useCallDevices` 中的 id。省略时使用系统的扬声器。',
   'One row for each time that was measured.': '每个测量时间一行。',
   'The key of the time of a row: `2026-12-22T09:30:15` as a clock on the wall shows it. One with a time zone, such as a `Z` at its end, throws an error.':
     '行的时间所在的键。写成 `2026-12-22T09:30:15`，即墙上时钟显示的时间。带时区（例如末尾的 `Z`）会抛出错误。',

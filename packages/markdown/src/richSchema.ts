@@ -1,7 +1,8 @@
 /** What a rich text may hold: the blocks and marks of Markdown that the editor writes by itself. */
+import { textAddress } from '#core/internal';
+
 import { cx } from './cx';
 import { Schema, type MarkSpec, type NodeSpec } from './pm';
-import { safeUrl } from './url';
 
 import s from './markdown.module.css';
 
@@ -171,7 +172,7 @@ const marks = {
         tag: 'a[href]',
         // What is pasted is a text from anybody: a link that would run a script is no link
         getAttrs: (dom) => {
-          const href = safeUrl(dom.getAttribute('href') ?? '', 'link');
+          const href = textAddress(dom.getAttribute('href') ?? '', 'link');
           return href === undefined || href === ''
             ? false
             : { href, title: dom.getAttribute('title') ?? '' };
@@ -180,7 +181,7 @@ const marks = {
     ],
     // No `href` for an address the viewer would not follow either
     toDOM: (mark) => {
-      const href = safeUrl(String(mark.attrs['href']), 'link');
+      const href = textAddress(String(mark.attrs['href']), 'link');
       const title = String(mark.attrs['title']);
       return [
         'a',

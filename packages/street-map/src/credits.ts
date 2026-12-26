@@ -1,4 +1,6 @@
 /** Whom the map names in its corner. The licence of the data asks for it, so there is always somebody. */
+import { wholeAddress } from '#core/internal';
+
 import type { MapCredit, MapPicture } from './engine';
 
 /** What the licence of OpenStreetMap asks for: the name, and a way to the licence. */
@@ -15,18 +17,12 @@ export function givenCredits({ credit }: MapPicture): readonly MapCredit[] {
   return isList(credit) ? credit : [credit];
 }
 
-/** An address that may be a link: nothing that would run. */
-function safeHref(href: string | null | undefined): string | undefined {
-  if (href === null || href === undefined || !URL.canParse(href)) return undefined;
-  return /^https?:$/u.test(new URL(href).protocol) ? href : undefined;
-}
-
 /** The app's own first, then those of the map data, each once. OpenStreetMap when nobody is named. */
 export function creditsOf(given: readonly MapCredit[], ofData: readonly MapCredit[]): MapCredit[] {
   const named = new Map<string, MapCredit>();
   [...given, ...ofData].forEach(({ text, href }) => {
     const name = text.trim();
-    const link = safeHref(href);
+    const link = wholeAddress(href, 'web');
     if (name !== '' && !named.has(name))
       named.set(name, link === undefined ? { text: name } : { text: name, href: link });
   });
@@ -52,7 +48,7 @@ export function readCredits(html: string): MapCredit[] {
     if (node instanceof Element && node.tagName === 'A') {
       const before = loose.trim();
       const text = node.textContent.replaceAll(/\s+/gu, ' ').trim();
-      const href = safeHref(node.getAttribute('href'));
+      const href = wholeAddress(node.getAttribute('href'), 'web');
       // `© <a>OpenStreetMap</a>`: the sign belongs to the name after it
       const sign = before.endsWith('©') ? '© ' : '';
       if (sign !== '') loose = before.slice(0, -1);

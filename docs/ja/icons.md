@@ -116,7 +116,7 @@ Najimu では、[テーマ](./theming.md#your-own-colors)の `iconStyle`（`'lin
   `--najimu-icon-solid: 1` を書きます。アイコンの中の模様は抜きになり、線は 0.3 太くなります。矢印のように線だけのアイコンが隣の塗ったアイコンと
   同じ重さに見えるようにするためです。ソリッドのテーマの中で 1 つだけ線のままにするには `solid={false}` と書きます
 - **2 トーン**はアイコンの閉じた形を薄く塗ります。濃さは 0（塗らない）から 1（塗りつぶす）です。線だけのアイコンは変わりません
-- **アプリに入るのは import したアイコンだけ**です。ソリッド用に描き直したアイコン（221 個のうち 82 個）には絵が 2 つ入り、1 個につき 0.1 kB ほど増えます。
+- **アプリに入るのは import したアイコンだけ**です。ソリッド用に描き直したアイコン（225 個のうち 84 個）には絵が 2 つ入り、1 個につき 0.1 kB ほど増えます。
   全部をソリッドにするアプリは、線の絵を入れずに済みます。`@najimu/icons/react/solid` から元の名前のまま読み込むか、`StarSolidIcon` のように
   名前で選びます。この 2 つはいつもソリッドで、線の太さは 1.6（`--najimu-icon-solid-stroke`）です
 
@@ -174,7 +174,7 @@ export function drawStar(canvas: CanvasRenderingContext2D): void {
 }
 ```
 
-`fill` は使わず、太さ 1.3 で端の丸い線（`stroke`）で描きます。塗り用に描き直した 82 個は、`@najimu/icons/drawings/solid` に同じ名前で入っています。
+`fill` は使わず、太さ 1.3 で端の丸い線（`stroke`）で描きます。塗り用に描き直した 84 個は、`@najimu/icons/drawings/solid` に同じ名前で入っています。
 名前で import した図形だけが、バンドラーでアプリに入ります。
 
 ## すべてのアイコン {#all-icons}
@@ -209,4 +209,4 @@ export default function Links() {
 }
 ```
 
-<!-- translated from: 56d616afd6ff -->
+<!-- translated from: d56d55c388ef -->

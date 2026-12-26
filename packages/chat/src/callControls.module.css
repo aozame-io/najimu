@@ -1,0 +1,63 @@
+.controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--najimu-space-m);
+  align-items: center;
+  justify-content: center;
+  color: var(--najimu-text);
+}
+
+.control {
+  display: inline-grid;
+  place-items: center;
+  width: var(--najimu-control-xl);
+  height: var(--najimu-control-xl);
+  padding: 0;
+  color: var(--najimu-text);
+  cursor: pointer;
+  background: var(--najimu-button-bg);
+  border: 1px solid var(--najimu-button-border);
+  border-radius: var(--najimu-radius-full);
+}
+
+.control:hover {
+  background: var(--najimu-surface-hover);
+}
+
+.control:focus-visible {
+  outline: 2px solid var(--najimu-accent-text);
+  outline-offset: 2px;
+}
+
+.control.is-on {
+  color: var(--najimu-accent-text);
+  background: var(--najimu-accent-soft);
+  border-color: var(--najimu-accent-text);
+}
+
+/* Nobody hears or sees the person */
+.control.is-off {
+  color: var(--najimu-danger);
+  background: var(--najimu-danger-soft);
+  border-color: var(--najimu-danger);
+}
+
+/* Wider than the others, so that it is not pressed for one of them */
+.control.is-end {
+  width: calc(var(--najimu-control-xl) * 1.5);
+  color: var(--najimu-on-danger);
+  background: var(--najimu-danger);
+  border-color: transparent;
+}
+
+.control.is-end:hover {
+  background: color-mix(in srgb, var(--najimu-danger) 88%, var(--najimu-text));
+}
+
+/* In forced colors no background is seen */
+@media (forced-colors: active) {
+  .control.is-on,
+  .control.is-off {
+    border-width: 3px;
+  }
+}

@@ -57,7 +57,7 @@ describe('ChatText', () => {
       link.getAttribute('href'),
       link.getAttribute('target'),
       link.getAttribute('rel'),
-    ]).toEqual(['https://example.com/a', '_blank', 'noreferrer']);
+    ]).toEqual(['https://example.com/a', '_blank', 'noopener noreferrer']);
     expect(all('.najimu-mention').map((el) => el.classList.contains('is-me'))).toEqual([
       false,
       true,
