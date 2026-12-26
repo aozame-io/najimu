@@ -6,7 +6,7 @@ Beside `@najimu/ui`, the code on this page needs `@najimu/devtools`; see [Packag
 line, an arrow, a rectangle, an ellipse, text and an eraser, with undo and redo.
 
 For comments with an author and answers there is [`CommentArea`](./comments.md). For diagrams whose shapes are moved and joined later,
-see the [diagram editor](https://aozame-io.github.io/soroe/ui/diagram).
+see the diagram editor [Meguri](https://github.com/aozame-io/meguri).
 
 ## A photo to draw on
 

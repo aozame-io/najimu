@@ -4,7 +4,7 @@
 
 放进 `DrawArea` 的内容，都可以在上面画线和写字：损坏部位的照片、PDF 页面、图纸、草稿等。工具有画笔、直线、箭头、矩形、椭圆、文字和橡皮擦，并支持撤销和重做。
 
-如果需要带作者和回复的评论，请使用 [`CommentArea`](./comments.md)。如果之后还要移动和连接图形，请使用[图表编辑器](https://aozame-io.github.io/soroe/zh/ui/diagram)。
+如果需要带作者和回复的评论，请使用 [`CommentArea`](./comments.md)。如果之后还要移动和连接图形，请使用图表编辑器 [Meguri](https://github.com/aozame-io/meguri)。
 
 ## 可以绘制的照片 {#a-photo-to-draw-on}
 
@@ -89,4 +89,4 @@ board.stop();
 - 对于换行随宽度改变的文字，绘图不会继续与文字对应。它适合宽高比不变的内容
 - 多台设备同时绘制
 
-<!-- translated from: ee4dba645cad -->
+<!-- translated from: 3653a9cce7a2 -->

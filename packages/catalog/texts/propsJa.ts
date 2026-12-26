@@ -19,8 +19,6 @@ export const PROPS_JA: Readonly<Record<string, string>> = {
   'For the result of what the user did: a screen reader reads it when it appears.':
     '使う人がしたことの結果のため。現れると読み上げられます。',
   'The label.': 'ラベル。',
-  "The language of the label, when it is not the UI's.":
-    'ラベルの言語。画面の言語と違うときに書きます。',
   '`radiogroup` for radio buttons, `group` for checkboxes.':
     'ラジオボタンなら `radiogroup`、チェックボックスなら `group`。',
   'The question, for screen readers.': '質問。読み上げソフト用です。',
@@ -43,7 +41,6 @@ export const PROPS_JA: Readonly<Record<string, string>> = {
     'アクセシブルな名前とツールチップ。ショートカットも書きます。例: `Zoom in [⌥ +]`',
   'On or off, for a tool that stays pressed. Leave it out for one that only does something.':
     '押したままになる道具の、オンかオフ。何かをするだけの道具では省きます。',
-  'Below the checkboxes.': 'チェックボックスの下に出すもの。',
   "An item with the value '' resets the choice.": "値が '' の項目は、選んだものを元に戻します。",
   "Matched against the items' values.": '項目の値と比べます。',
   'An icon before the value.': '値の前のアイコン。',
@@ -137,8 +134,6 @@ export const PROPS_JA: Readonly<Record<string, string>> = {
   'The name of this part of the page: `Pages`.': 'ページのこの部分の名前。例: `Pages`',
   'The page that is open, from 1.': '開いているページ。1 から数えます。',
   'How many there are.': '全部でいくつあるか。',
-  'The address of a page. Links work before any client JavaScript, and in a new tab.':
-    'ページのアドレス。クライアントの JavaScript より先に使えて、新しいタブでも開けます。',
   'For the digits of the pages: `ar-EG`. Left out, those of the provider.':
     'ページの数字のため。例: `ar-EG`。省くとプロバイダーに合わせます。',
   'To change the page without loading: it takes the place of following the link.':
@@ -189,8 +184,6 @@ export const PROPS_JA: Readonly<Record<string, string>> = {
   'Given by a `FormField`.': '`FormField` が渡します。',
   'Finds the items elsewhere, such as on a server. Called for each change of the words.':
     'サーバーなど、ほかの場所で探します。言葉が変わるたびに呼ばれます。',
-  '`Searching`, while the items are on their way.':
-    '項目が届くのを待っている間の言葉。例: `Searching`',
   "What is said, and shown when there is none: `(count) => count === 0 ? 'No results' : ...`.":
     "読み上げられる言葉。1 つも無いときは画面にも出ます。例: `(count) => count === 0 ? 'No results' : ...`",
   'The name of the button that opens the list: `Show the list`.':
@@ -291,8 +284,6 @@ export const PROPS_JA: Readonly<Record<string, string>> = {
     '小さく出します。カードやパネルなど、ページの一部が失敗したときに使います。',
   'As high as the window, with the message in the middle: for a page that shows nothing else.':
     '画面の高さいっぱいにして、文を真ん中に置きます。ほかに何も出さないページで使います。',
-  'The drawing of a kind of error. Only for the eye: the words beside it say what happened.':
-    'エラーの種類ごとの絵。見るためだけのもので、何が起きたかは横の文が伝えます。',
   'What went wrong, as far as the drawing and the words go.':
     '何が起きたか。絵と文は、これで決まります。',
   'Shown when there are no rows: an `Empty`.': '行が無いときに出すもの。`Empty` を渡します。',
@@ -317,7 +308,6 @@ export const PROPS_JA: Readonly<Record<string, string>> = {
   'The ids of the items that are open.': '開いている項目の id。',
   'No line around it until it is pointed at: for a bar, a row, or beside a more important one.':
     '指すまで枠を出しません。バーや行の中、またはもっと大事なボタンの横で使います。',
-  '`s` for rows and narrow bars.': '行や狭いバーでは `s`。',
   'Gets what is open then, and the item that was opened or closed. Without it, all stays as it is.':
     'そのあと開いている項目と、開いた（閉じた）項目を受け取ります。省くと、開け閉めできなくなります。',
   'Whether a letter leads to the next item that starts with it. Not where letters are shortcuts.':
@@ -724,8 +714,6 @@ export const PROPS_JA: Readonly<Record<string, string>> = {
     'これがあると、予定を長く、または短くできます。下の端をポインターでつかむか、Alt と Shift と矢印キーで変えます。予定と新しい時刻が渡されます。始まりの時刻は変わりません。',
   'Said after an event was moved or changed its length: `(title, when) => title + ", " + when`.':
     '予定を動かしたあとと、長さを変えたあとに読み上げる言葉。例: `(title, when) => title + ", " + when`',
-  'Said after a move: `(title, when) => title + ", " + when`.':
-    '動かしたあとに読み上げる言葉。例: `(title, when) => title + ", " + when`',
   'What the code is, for screen readers: `The example with a loop`.':
     'コードの説明。読み上げソフト用です。例: `The example with a loop`',
   'The JavaScript to run. `await` works at the top, `return` gives a value back, and so does a single expression such as `1 + 1`. TypeScript is not JavaScript: it does not run.':
@@ -1839,38 +1827,6 @@ export const PROPS_JA: Readonly<Record<string, string>> = {
     '届かなかった理由を、使う人に伝える文。`detail` の代わりに出ます。',
   'With an `error`, a button that sends it again.':
     '`error` と一緒に渡すと、送り直すボタンが出ます。',
-  // DiagramEditor
-  'What the drawing is, in a few words: the name of the editor for screen readers.':
-    '何の図かを短く書きます。スクリーンリーダーが読むエディターの名前になります。',
-  'The drawing, as `readDiagram` or `newDiagram` gives it. Another one than the editor passed to `onChange` last is opened anew, without a way back to the one before.':
-    '`readDiagram` か `newDiagram` で作った図。エディターが最後に `onChange` へ渡したものと違う図を渡すと、新しく開きます。前の図には元に戻せません。',
-  'The drawing to begin with, when the editor keeps it itself.':
-    '最初の図。図をエディター自身が持つときに使います。',
-  'An edit was made: once for each step that can be undone, not while something is dragged.':
-    '編集したときに呼ばれます。元に戻せる操作 1 つにつき 1 回で、ドラッグしている途中には呼ばれません。',
-  "Ctrl+S or ⌘S on the drawing, and “Save” in the menu. Left out, there is no such item, and the key is the browser's.":
-    '図の上での Ctrl+S か ⌘S と、メニューの「保存」で呼ばれます。省くとメニューに「保存」は出ず、キーはブラウザーの動作のままです。',
-  '“Open” in the menu, when the app has a way of its own to choose a file. Left out, a file from the device is opened.':
-    'メニューの「開く」で呼ばれます。アプリの方法でファイルを選ぶときに使います。省くと端末のファイルを開きます。',
-  "The shapes of the reader's own below the list of shapes, when the app keeps them.":
-    '図形の一覧の下に出す、利用者が自分で登録した図形。アプリが保存するときに使います。',
-  "The reader's own shapes to begin with, when the editor keeps them itself.":
-    '利用者が自分で登録した図形の初期値。エディター自身が持つときに使います。',
-  'A shape was kept, or taken out of them.': '図形が登録されたか、削除されたときに呼ばれます。',
-  'Templates of the app, before ours in the window that the File menu opens. `drawing` is the text of a `.drawio` file.':
-    'アプリのひな形。「ファイル」メニューから開くウィンドウで、用意してあるひな形より先に並びます。`drawing` は `.drawio` ファイルのテキストです。',
-  'What draws the formulas in the texts: `mathjax` from `@soroe/diagram/math`. It is loaded with the first page that has formulas. Left out, they stay as they are written.':
-    '文字の中の数式を描くもの。`@soroe/diagram/math` の `mathjax` を渡します。数式のあるページを最初に開いたときに読み込みます。省くと、数式は書いたままの文字で出ます。',
-  'The name of the files that are downloaded, without the end such as `.drawio`.':
-    'ダウンロードするファイルの名前。`.drawio` のような拡張子は付けません。',
-  'What the drawing is on in the dark theme: `theme` for dark paper and colors that suit it, `white` for white paper and the colors of the file.':
-    'ダークテーマで図を描く紙。`theme` は暗い紙に合う色で、`white` は白い紙にファイルの色のまま描きます。',
-  'To look at: it can be moved, zoomed and downloaded, not changed.':
-    '表示だけにします。図を動かす、拡大・縮小する、ダウンロードすることはでき、変更はできません。',
-  'A locale for the words, such as `ja`. Left out, that of `UiProvider`, then of the page.':
-    '言葉のロケール（`ja` など）。省くと `UiProvider` のロケール、それも無ければページのロケール。',
-  "Words of your own in place of ours: `{ save: 'Publish' }`.":
-    "用意された言葉の代わりに使う言葉。`{ save: 'Publish' }` のように書きます。",
   "The keys: `numberKeys`, `decimalKeys`, `latinKeys`, `kanaKeys`, or a layout of the app's own.":
     'キーの配列。`numberKeys`、`decimalKeys`、`latinKeys`、`kanaKeys` か、アプリが自分で書いた配列を渡します。',
   'The id of the field it types into. The keyboard of the device then stays away from that field. Without one it types into the field that has the focus, or had it last.':

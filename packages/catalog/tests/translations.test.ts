@@ -2,10 +2,11 @@
 import { describe, expect, test } from 'bun:test';
 import { join } from 'node:path';
 
+import { describeUi } from '../../../site/ui/props';
 import { GROUPS } from '../docs/componentList';
 import { COMPONENT_TITLES } from '../docs/componentTitles';
 import { NAMES, TITLES } from '../texts/labels';
-import { DESCRIPTIONS, sectionsOf, translate } from '../texts/translate';
+import { DESCRIPTIONS, PROPS, sectionsOf, translate } from '../texts/translate';
 import { buildCatalog, CATALOG as catalog } from './built';
 
 const { entries, components, described } = await buildCatalog();
@@ -45,6 +46,12 @@ describe.each(['ja', 'zh'])('%s', (language) => {
     );
     expect(texts.length).toBeGreaterThan(100);
     expect([...new Set(missing)]).toEqual([]);
+    // The tables of the guide use the same translations (site/ui/props.ts)
+    const inGuide = [...describeUi().values()].flatMap(({ props }) =>
+      props.map((p) => p.description),
+    );
+    const used = new Set([...texts, ...inGuide].map((text = '') => text.replaceAll(/\s+/gu, ' ')));
+    expect(Object.keys(PROPS[language] ?? {}).filter((text) => !used.has(text))).toEqual([]);
   });
 
   test('docs pages: the same samples, tables and headings as in English', async () => {
