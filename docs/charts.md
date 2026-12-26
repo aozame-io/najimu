@@ -94,8 +94,8 @@ export default function Answered() {
 
 ### A bar of another color
 
-`rowColor` of a series names the key of a color for single bars: a grey for what is over, or a color for the one that is meant. The color does not
-say what it means, so say that in words too, as the year in the names below, or with a `note`.
+`rowColor` of a series names the key of a color for single bars: a grey for what is over, or a color for the one that is meant. `rowColors` says
+what each color means: the words are in the legend, and after the number on hover and in the table. Without it, say the meaning in the names or in a `note`.
 
 ```tsx file=src/LastYear.tsx live=330
 import { BarChart } from '@najimu/charts/react';
@@ -114,8 +114,47 @@ export default function LastYear() {
       label="Orders by quarter"
       data={quarters}
       x="quarter"
-      series={[{ key: 'orders', label: 'Orders', rowColor: 'color' }]}
+      series={[
+        {
+          key: 'orders',
+          label: 'Orders',
+          rowColor: 'color',
+          rowColors: [{ color: OLD, label: 'Last year' }],
+        },
+      ]}
     />
+  );
+}
+```
+
+### More of one place
+
+With `onOpen`, each place along the axis can be pressed, and you get its row: open a page or a `Dialog` with more of it. The <kbd>Tab</kbd> key
+stops once at the chart, and the arrow keys go on from there. `DonutChart` takes it too, and gives you the part.
+
+```tsx file=src/MonthOrders.tsx live=360
+import { BarChart } from '@najimu/charts/react';
+import { useState } from 'react';
+
+const months = [
+  { month: 'Jan', orders: 420 },
+  { month: 'Feb', orders: 380 },
+  { month: 'Mar', orders: 510 },
+];
+
+export default function MonthOrders() {
+  const [opened, setOpened] = useState('');
+  return (
+    <>
+      <BarChart
+        label="Orders by month"
+        data={months}
+        x="month"
+        series={[{ key: 'orders', label: 'Orders' }]}
+        onOpen={(row) => setOpened(String(row.month))}
+      />
+      <p>{opened === '' ? 'Press a month' : `The orders of ${opened}`}</p>
+    </>
   );
 }
 ```
@@ -137,6 +176,8 @@ moves when the numbers come. Rows that are already there stay, and the words go 
 
 With `stacked`, the series of a row are parts of one bar. The height of a bar is the sum of its series; numbers below
 zero go down from the zero line. Use it when the sum means something, such as orders by where they came from.
+
+With `stacked="share"` every bar is as high, and the parts are shares of the whole. The number and its share both show on hover and in the table.
 
 ```tsx file=src/Sources.tsx live=330
 import { BarChart } from '@najimu/charts/react';

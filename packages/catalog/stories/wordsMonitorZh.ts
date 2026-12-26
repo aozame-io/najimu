@@ -75,4 +75,9 @@ export const zhMonitor = {
   '7 days': '7 天',
   'Pages open': '页面可打开',
   'Search answers': '搜索有响应',
+  'With a sale': '有促销',
+  'Shares of the orders by where they came from': '按来源划分的订单比例',
+  'Add a task': '添加任务',
+  'Room 2': '2 号会议室',
+  'Since Monday': '自周一起',
 };

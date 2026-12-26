@@ -3048,6 +3048,34 @@ VRM 是人物的文件。通过 `vrm` 传入 `@pixiv/three-vrm` 后，人物会�
 - 三角形可以收起其中的处理。按下一行会选中它，由应用显示详情
 - 用键盘时，方向键移动、展开和收起，Enter 选中
 
+## charts-barchart--colors
+
+`rowColor` 给单根柱子上色，`rowColors` 说明颜色的含义：显示在图例、悬停提示和表格中。
+
+## charts-barchart--pressed
+
+传入 `onOpen` 后每一处都可以按下。Tab 键只停一次，之后用方向键移动。
+
+## charts-barchart--shares
+
+使用 `stacked="share"` 时每根柱子一样高，各部分是占整体的比例。
+
+## charts-donutchart--pressed
+
+传入 `onOpen` 后，各部分及其名称都可以按下。
+
+## components-board--adding
+
+`footer` 在每一列的卡片下方放置内容：这里是添加卡片的按钮。`actions` 显示在标题旁。
+
+## components-dashboard--enlarging
+
+使用 `enlargeable` 可以把小组件放大到整个页面。`children` 通过 `isLarge` 得知。
+
+## components-datagrid--sorting-and-adding
+
+按下 `sortable` 列的标题会调用 `onSort`，按下方的按钮会调用 `onAdd`。排序和添加由应用完成；新行无论在哪里都会获得焦点。
+
 ## components-dashboard
 
 并排的小组件：数字、图表、列表。在 `editing` 时，每个人可以按自己的需要排列。

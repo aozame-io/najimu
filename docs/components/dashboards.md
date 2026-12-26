@@ -118,6 +118,12 @@ a widget to the right with nothing to its left.
 `Dashboard` has no button to start editing or to add a widget. Those belong to your page: a `Button` that turns `editing` on, and a
 `Menu` of the widgets that are not there yet.
 
+## A widget over the whole page
+
+With `enlargeable`, each widget has a button that shows it over the whole page. `children` is then called with `isLarge` as well, so a
+chart can be higher there: `(item, { isLarge }) => <LineChart height={isLarge ? 480 : 200} … />`. `description` of an item is a few words
+below its title, such as what is counted.
+
 ## Saving the arrangement
 
 `onChange` gives you all widgets in their new order. Save only the id, the width and the height. The titles belong to your app: they

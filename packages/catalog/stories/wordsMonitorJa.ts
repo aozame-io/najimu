@@ -75,4 +75,9 @@ export const jaMonitor = {
   '7 days': '7 日間',
   'Pages open': 'ページが開く',
   'Search answers': '検索が応答する',
+  'With a sale': 'セールの月',
+  'Shares of the orders by where they came from': '注文の割合（どこから来たか）',
+  'Add a task': 'タスクを足す',
+  'Room 2': '会議室 2',
+  'Since Monday': '月曜から',
 };

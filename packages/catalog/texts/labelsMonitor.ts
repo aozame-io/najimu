@@ -13,6 +13,10 @@ export const MONITOR_JA: Readonly<Record<string, string>> = {
   Fixed: '決まった期間',
   Follow: '末尾を追う',
   Marked: '印を付ける',
+  Adding: 'カードを足す',
+  Enlarging: '大きく見る',
+  Pressed: '押して開く',
+  'Sorting And Adding': '並べ替えと行の追加',
 };
 
 export const MONITOR_ZH: Readonly<Record<string, string>> = {
@@ -28,4 +32,8 @@ export const MONITOR_ZH: Readonly<Record<string, string>> = {
   Fixed: '固定时间段',
   Follow: '跟随末尾',
   Marked: '标记',
+  Adding: '添加卡片',
+  Enlarging: '放大',
+  Pressed: '按下打开',
+  'Sorting And Adding': '排序与添加行',
 };

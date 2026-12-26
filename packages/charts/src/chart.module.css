@@ -196,6 +196,24 @@
   opacity: 1;
 }
 
+/* Over the marks of a place, which stay seen: the whole place can be pressed */
+.press {
+  position: absolute;
+  inset: 0;
+  z-index: var(--najimu-layer-raised);
+  width: 100%;
+  padding: 0;
+  cursor: pointer;
+  background: none;
+  border: 0;
+  border-radius: var(--najimu-radius-s);
+}
+
+.press:focus-visible {
+  outline: 2px solid var(--najimu-accent-text);
+  outline-offset: 2px;
+}
+
 /* The pointer goes through it to the next place: the numbers follow the pointer */
 .tip {
   position: absolute;
@@ -232,6 +250,10 @@
 /* Escape puts the numbers away until the pointer comes back */
 .chart.is-quiet .tip {
   display: none;
+}
+
+.chart:not(.is-quiet) .column:has(.press:focus-visible) .tip {
+  display: grid;
 }
 
 .tip-row,

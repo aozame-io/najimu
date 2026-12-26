@@ -277,6 +277,8 @@ export default function MovableSchedule() {
 
 `onResize` 和 `onMove` 一样，会收到日程和它的新时间，由应用的代码放进日程。上面的示例用同一个函数处理两者。下边缘很窄，所以请让 `onOpen` 打开的表单也能修改结束时间。
 
+日程的 `place` 说明地点，在周和日的视图中显示在时间下方。
+
 <!-- props: Schedule ScheduleEvent -->
 
-<!-- translated from: 180385c6caa9 -->
+<!-- translated from: 291dd80ab9df -->

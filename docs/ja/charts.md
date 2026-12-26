@@ -92,8 +92,8 @@ export default function Answered() {
 
 ### 1 本だけ色を変える {#a-bar-of-another-color}
 
-系列の `rowColor` には、棒ごとの色が入っているキーを渡します。終わった期間を灰色にしたり、目立たせたい 1 本だけ色を変えたりできます。色だけでは
-意味が伝わらないので、言葉でも書いてください。下の例では名前に年を入れています。`note` に書いてもかまいません。
+系列の `rowColor` には、棒ごとの色が入っているキーを渡します。終わった期間を灰色にしたり、目立たせたい 1 本だけ色を変えたりできます。`rowColors` には
+色の意味を書きます。凡例と、数の横と、表に出ます。使わないときは、名前か `note` で意味を伝えてください。
 
 ```tsx file=src/LastYear.tsx live=330
 import { BarChart } from '@najimu/charts/react';
@@ -112,8 +112,47 @@ export default function LastYear() {
       label="Orders by quarter"
       data={quarters}
       x="quarter"
-      series={[{ key: 'orders', label: 'Orders', rowColor: 'color' }]}
+      series={[
+        {
+          key: 'orders',
+          label: 'Orders',
+          rowColor: 'color',
+          rowColors: [{ color: OLD, label: 'Last year' }],
+        },
+      ]}
     />
+  );
+}
+```
+
+### 押してくわしく見る {#more-of-one-place}
+
+`onOpen` を渡すと、横軸のそれぞれの場所を押せるようになり、その行が渡されます。くわしい内容のページや `Dialog` を開くときに使います。<kbd>Tab</kbd> キーで
+止まるのはグラフ全体で 1 か所だけで、そこから矢印キーで移ります。`DonutChart` にも同じものがあり、押した部分が渡されます。
+
+```tsx file=src/MonthOrders.tsx live=360
+import { BarChart } from '@najimu/charts/react';
+import { useState } from 'react';
+
+const months = [
+  { month: 'Jan', orders: 420 },
+  { month: 'Feb', orders: 380 },
+  { month: 'Mar', orders: 510 },
+];
+
+export default function MonthOrders() {
+  const [opened, setOpened] = useState('');
+  return (
+    <>
+      <BarChart
+        label="Orders by month"
+        data={months}
+        x="month"
+        series={[{ key: 'orders', label: 'Orders' }]}
+        onOpen={(row) => setOpened(String(row.month))}
+      />
+      <p>{opened === '' ? 'Press a month' : `The orders of ${opened}`}</p>
+    </>
   );
 }
 ```
@@ -134,6 +173,8 @@ export default function LastYear() {
 
 `stacked` を付けると、行の系列が 1 本の棒の部分になります。棒の高さは系列の合計で、0 より小さい数は 0 の線から下へ伸びます。
 注文をどこから来たかで分けるときのように、合計に意味があるときに使います。
+
+`stacked="share"` にすると、どの棒も同じ高さになり、全体に占める割合で分かれます。数と割合は、どちらもマウスを乗せたときと表に出ます。
 
 ```tsx file=src/Sources.tsx live=330
 import { BarChart } from '@najimu/charts/react';
@@ -897,4 +938,4 @@ export default function Profit() {
 値の軸が 2 本あるチャートはありません。それにはチャートのライブラリを使い、上のチャートの色を渡してください。
 世界地図は [`@najimu/maps`](./maps.md) にあります。
 
-<!-- translated from: e8b6cfeeedec -->
+<!-- translated from: e07f62a571d2 -->

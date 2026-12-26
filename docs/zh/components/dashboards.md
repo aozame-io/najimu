@@ -114,6 +114,11 @@ export default function Overview() {
 
 `Dashboard` 没有开始编辑或添加小组件的按钮。它们属于你的页面：一个切换 `editing` 的 `Button`，和一个列出尚未放上的小组件的 `Menu`。
 
+## 放大小组件 {#a-widget-over-the-whole-page}
+
+使用 `enlargeable` 后，每个小组件都有放大到整个页面的按钮。此时 `children` 还会收到 `isLarge`，因此图表可以更高：
+`(item, { isLarge }) => <LineChart height={isLarge ? 480 : 200} … />`。`description` 是标题下方的简短说明，例如统计的是什么。
+
 ## 保存排列 {#saving-the-arrangement}
 
 `onChange` 会按新的顺序给出全部小组件。请只保存 id、宽度和高度。标题属于你的应用：它们随语言变化，而且更新之后某个小组件可能已不存在。
@@ -376,4 +381,4 @@ export function Health({ onSilence }: { onSilence: (id: string) => void }) {
 Najimu 的目录中，“Examples / Shop overview”是一个完成的页面：顶部是时间段，下面是八个小组件，还可以添加、撤销和恢复最初的排列。
 它的源代码在 `packages/catalog/stories/shop` 中。
 
-<!-- translated from: 183ff2626c84 -->
+<!-- translated from: b19f9fd38bb4 -->

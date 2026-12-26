@@ -230,6 +230,10 @@ button.event:hover {
   color: var(--najimu-text-muted);
 }
 
+.place {
+  color: var(--najimu-text-muted);
+}
+
 .more {
   padding: 0 var(--najimu-space-xs);
   font: inherit;
@@ -350,7 +354,8 @@ button.more:focus-visible {
 
 /* One line each, so that a short event cuts no line in half */
 .name,
-.is-timed > .time {
+.is-timed > .time,
+.is-timed > .place {
   display: block;
   overflow: hidden;
   text-overflow: ellipsis;
@@ -363,7 +368,8 @@ button.more:focus-visible {
 
 /* Less than an hour has room for one line: the name, then the time */
 .is-short > .name,
-.is-short > .time {
+.is-short > .time,
+.is-short > .place {
   display: inline;
 }
 

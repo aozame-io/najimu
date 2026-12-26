@@ -27,7 +27,7 @@ const MS: Record<Unit, number> = {
 };
 
 /** What a duration is made of. Months and years throw: how long they are depends on when. */
-export function durationParts(duration: string): DurationPart[] {
+function durationParts(duration: string): DurationPart[] {
   const groups = DURATION.exec(duration)?.groups;
   if (groups === undefined)
     throw new TypeError(

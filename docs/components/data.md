@@ -254,6 +254,8 @@ A column says with `edit` how its cells are edited: `'text'`, `'number'`, or a l
 
 To only show, sort and choose rows, use `DataTable`. With an input method, such as the one for Japanese, press Enter or F2 before typing: a word that is typed on the cell itself does not start the editing.
 
+The title of a `sortable` column is a button that calls `onSort`. Your code sorts the rows and says how in `sort`. The grid does not sort by itself, or a row would jump away while it is edited. `onAdd` shows a button below that adds a row: put it into `rows`, and it gets the focus.
+
 <!-- props: DataGrid GridColumn -->
 
 ## Facts about one thing
@@ -548,6 +550,8 @@ export default function TaskBoard() {
 ```
 
 A card moves in three ways: drag its handle, press the arrow keys on it, or press it and use the buttons that show up. The left and right arrows go to the column beside. `onMove` gets all cards with the moved one in its new place. Its second argument says which card went where, for your server. `children` draws a card with more than its title. In a narrow place the columns go below each other.
+
+`footer` puts something below the cards of each column, such as a button that adds one, and `actions` something beside its title, such as a `Menu`.
 
 <!-- props: Board BoardColumn -->
 

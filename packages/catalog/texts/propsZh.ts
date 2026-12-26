@@ -88,8 +88,6 @@ export const PROPS_ZH: Readonly<Record<string, string>> = {
     '最初选中的月份，用于应用不保存该值时。',
   'The chosen month, as `2026-03` in every language. Undefined while one of the two is not chosen. Left out, the control keeps it itself.':
     '所选月份，在每种语言中都为 `2026-03`。两者之一未选时为 undefined。省略时由组件自己保存。',
-  'In a bar chart, the key of a color for single bars, such as a grey for the months of last year. What it names is written as `color` is. A row without one has the color of the series. Say what the color means in words too, such as in the name of the row or in a `note`.':
-    '在柱状图中，单根柱子的颜色所在的键，例如去年的月份用灰色。颜色的写法与 `color` 相同。没有颜色的行使用系列的颜色。请同时用文字说明颜色的含义，例如写在行的名称或 `note` 里。',
   '`null` where there is no number: a dash stands in its place, and there is no bar.':
     '没有数字时为 `null`：显示“–”，并且没有条形。',
   'A few words after the name, quieter than it, such as `of 40 calls`. A `Badge` or a `Link` can stand there too.':
@@ -733,8 +731,6 @@ export const PROPS_ZH: Readonly<Record<string, string>> = {
     '数值轴的终点。省略时取大于最大值的一个整齐的数。',
   'The height of the plot in pixels, without the legend and the names. Left out, 200.':
     '绘图区的高度（像素），不含图例和名称。省略时为 200。',
-  'The names of the series above the plot. Left out, they are there when there are two or more.':
-    '绘图区上方的系列名称。省略时，有两个或更多系列才显示。',
   '`false` takes away the link that opens the numbers as a table. Screen readers get the table either way.':
     '`false` 会去掉以表格打开数值的链接。无论哪种情况，读屏软件都能得到表格。',
   'The heading of the first column of the table: what `x` is, such as `Day`.':
@@ -743,8 +739,6 @@ export const PROPS_ZH: Readonly<Record<string, string>> = {
     '打开表格的链接文字。省略时为“Data table”，以英语、日语或中文显示。',
   'A locale for the numbers, such as `de-DE`. Left out, that of `UiProvider`, then of the page.':
     '数值使用的区域设置，例如 `de-DE`。省略时用 `UiProvider` 的，其次用页面的。',
-  'The series of a row on top of each other, as parts of one bar, instead of side by side.':
-    '一行中的各系列不并排，而是作为一根柱子的各部分叠在一起。',
   'A light fill from each line down to zero. Best with one series: fills of several hide each other.':
     '从每条线向下到零的浅色填充。最适合单个系列：多个系列的填充会互相遮挡。',
   'What the line says, in words, for screen readers: `Orders, last 12 weeks: up from 120 to 176`. Nothing else of it is read.':
@@ -1531,7 +1525,6 @@ export const PROPS_ZH: Readonly<Record<string, string>> = {
     '按钮的其他文字。省略时按区域设置使用英语、日语或中文。',
   'The widgets, in their order. Plain data: save it, and hand it back the next time.':
     '小组件，按顺序排列。它只是普通数据：保存下来，下次再传入。',
-  'What a widget shows.': '小组件显示的内容。',
   'Whether the user can move, resize and remove the widgets now.':
     '用户现在是否可以移动、调整大小和移除小组件。',
   'Called with all widgets after one was moved, resized or removed.':
@@ -2639,4 +2632,30 @@ export const PROPS_ZH: Readonly<Record<string, string>> = {
     '可选的间隔。省略时从 10 秒到 15 分钟。',
   'What was done, in any order.': '所做的处理，顺序不限。',
   'Words to mark in the lines, as they were searched for.': '在各行中标出的词，即搜索的词。',
+  'A button at each widget that shows it over the whole page, while it is not edited.':
+    '在每个小组件上显示按钮，把它放大到整个页面。编辑时不显示。',
+  'A press on a part, or on its name beside the ring: show more of it.':
+    '按下某一部分或圆环旁的名称时调用：用于显示它的详情。',
+  'A press on a place along the axis: show more of its row, such as the orders of that month.':
+    '按下横轴上的某处时调用，并收到该行：用于显示详情，例如该月的订单。',
+  'At the end of the line of its title: a `Menu`, or a button to add a card.':
+    '放在列标题行末尾的内容：`Menu`，或添加卡片的按钮。',
+  'Below the cards of a column: a button that adds one, or how many more there are.':
+    '放在一列卡片下方的内容：添加卡片的按钮，或剩余的数量。',
+  'How the rows are sorted, for the arrow beside the title. `null` for not at all.':
+    '各行的排序方式，显示为标题旁的箭头。未排序时为 `null`。',
+  'Shows a button below that adds a row. The new row gets the focus once it is in `rows`.':
+    '在下方显示添加一行的按钮。新行进入 `rows` 后会获得焦点。',
+  'The names of the series above the plot. Left out, they are there when there are two or more, or `rowColors`.':
+    '图表上方的系列名称。省略时，有两个以上系列或有 `rowColors` 时显示。',
+  'A press on the title of a `sortable` column: sort the `rows` yourself. The grid does not, or a row would jump away while it is edited.':
+    '按下 `sortable` 列的标题时调用：请自行对 `rows` 排序。表格不会自动排序，否则正在编辑的行会跳走。',
+  'The series of a row on top of each other, as parts of one bar, instead of side by side. With `share` every bar is as high, and its parts are shares of the whole: `min`, `max` and `marks` are shares then too, such as `0.5`.':
+    '把一行的各系列叠成一根柱子，而不是并排。使用 `share` 时每根柱子一样高，各部分是占整体的比例：此时 `min`、`max` 和 `marks` 也写成比例，例如 `0.5`。',
+  'What a widget shows. `isLarge` while it is shown over the whole page (`enlargeable`): there is room for a higher chart then.':
+    '小组件显示的内容。放大到整个页面时（`enlargeable`）`isLarge` 为 `true`：此时可以显示更高的图表。',
+  'In a bar chart, the key of a color for single bars, such as a grey for the months of last year. What it names is written as `color` is. A row without one has the color of the series. Say what the color means in `rowColors`, in the name of the row or in a `note`.':
+    '柱状图中单根柱子的颜色所在的键，例如把去年的月份设为灰色。写法与 `color` 相同。没有颜色的行使用系列的颜色。请在 `rowColors`、行的名称或 `note` 中说明颜色的含义。',
+  "What each color of `rowColor` means, such as `{ color: 2, label: 'Late' }`. The words are in the legend, and after the number on hover and in the table.":
+    "`rowColor` 中每种颜色的含义，例如 `{ color: 2, label: '延迟' }`。显示在图例、悬停时的数字旁和表格中。",
 };

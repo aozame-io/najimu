@@ -278,6 +278,8 @@ export default function MovableSchedule() {
 
 `onResize` には、`onMove` と同じく予定とその新しい時刻が渡されます。アプリのコードで予定に入れます。上のサンプルは、どちらも同じ関数で受けています。下の端は細いので、`onOpen` で開くフォームでも終わりの時刻を変えられるようにしてください。
 
+予定に `place` を書くと、週と日の表示で、時刻の下に場所が出ます。
+
 <!-- props: Schedule ScheduleEvent -->
 
-<!-- translated from: 180385c6caa9 -->
+<!-- translated from: 291dd80ab9df -->

@@ -3051,6 +3051,34 @@ Excel のものではないファイルです。もう一度試しても同じ�
 - 三角を押すと、中の処理を閉じられる。行を押すと選べるので、アプリで詳細を見せる
 - キーボードでは矢印キーで移って開け閉めし、Enter で選ぶ
 
+## charts-barchart--colors
+
+`rowColor` で棒ごとに色を変え、`rowColors` で色の意味を書きます。意味は凡例と、数の横と、表に出ます。
+
+## charts-barchart--pressed
+
+`onOpen` を渡すと、それぞれの場所を押せます。Tab キーで止まるのは 1 か所だけで、そこから矢印キーで移ります。
+
+## charts-barchart--shares
+
+`stacked="share"` にすると、どの棒も同じ高さになり、全体に占める割合で分かれます。
+
+## charts-donutchart--pressed
+
+`onOpen` を渡すと、部分とその名前を押せます。
+
+## components-board--adding
+
+`footer` で、それぞれの列のカードの下に何かを置けます。ここではカードを足すボタンです。`actions` は題名の横に出ます。
+
+## components-dashboard--enlarging
+
+`enlargeable` を付けると、ウィジェットを画面いっぱいに見られます。`children` には `isLarge` で伝わります。
+
+## components-datagrid--sorting-and-adding
+
+`sortable` な列の題名を押すと `onSort` が、下のボタンを押すと `onAdd` が呼ばれます。並べ替えと追加はアプリがします。新しい行がどこに入っても、フォーカスはそこへ移ります。
+
 ## components-dashboard
 
 数字・チャート・リストなどのウィジェットを並べます。`editing` の間は、使う人が自分に合わせて並べ替えられます。

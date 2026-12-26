@@ -95,8 +95,6 @@ export const PROPS_JA: Readonly<Record<string, string>> = {
     '最初に選ばれている月。アプリが値を持たないときに書きます。',
   'The chosen month, as `2026-03` in every language. Undefined while one of the two is not chosen. Left out, the control keeps it itself.':
     '選ばれている月。どの言語でも `2026-03` の形です。2 つのどちらかが選ばれていない間は undefined。書かなければ部品が自分で持ちます。',
-  'In a bar chart, the key of a color for single bars, such as a grey for the months of last year. What it names is written as `color` is. A row without one has the color of the series. Say what the color means in words too, such as in the name of the row or in a `note`.':
-    '棒グラフで、1 本ごとの色が入っているキー。去年の月を灰色にするときなどに使います。色の書き方は `color` と同じです。色の無い行は系列の色になります。色の意味は、行の名前や `note` に言葉でも書いてください。',
   '`null` where there is no number: a dash stands in its place, and there is no bar.':
     '数が無いときは `null`。「–」と出て、棒は付きません。',
   'A few words after the name, quieter than it, such as `of 40 calls`. A `Badge` or a `Link` can stand there too.':
@@ -766,8 +764,6 @@ export const PROPS_JA: Readonly<Record<string, string>> = {
     '値の軸の終わり。省くと、いちばん大きい値より上のきりのよい数。',
   'The height of the plot in pixels, without the legend and the names. Left out, 200.':
     '描く領域の高さ（ピクセル）。凡例と名前は含みません。省くと 200。',
-  'The names of the series above the plot. Left out, they are there when there are two or more.':
-    '描く領域の上に出す系列の名前。省くと、系列が 2 つ以上のときに出ます。',
   '`false` takes away the link that opens the numbers as a table. Screen readers get the table either way.':
     '`false` にすると、数字を表で開くリンクが無くなります。どちらでも、スクリーンリーダーには表が届きます。',
   'The heading of the first column of the table: what `x` is, such as `Day`.':
@@ -776,8 +772,6 @@ export const PROPS_JA: Readonly<Record<string, string>> = {
     '表を開くリンクの言葉。省くと「Data table」が英語、日本語、中国語のどれかで出ます。',
   'A locale for the numbers, such as `de-DE`. Left out, that of `UiProvider`, then of the page.':
     '数字のロケール（`de-DE` など）。省くと `UiProvider` のもの、それも無ければページのもの。',
-  'The series of a row on top of each other, as parts of one bar, instead of side by side.':
-    '1 行の系列を横に並べず、1 本の棒の部分として積み重ねます。',
   'A light fill from each line down to zero. Best with one series: fills of several hide each other.':
     '線から 0 までを薄く塗ります。系列が 1 つのときに向きます。いくつもあると、塗りが互いを隠します。',
   'What the line says, in words, for screen readers: `Orders, last 12 weeks: up from 120 to 176`. Nothing else of it is read.':
@@ -1598,7 +1592,6 @@ export const PROPS_JA: Readonly<Record<string, string>> = {
     'ボタンの言葉を差し替えます。省くと、ロケールに合わせて英語、日本語、中国語のどれかになります。',
   'The widgets, in their order. Plain data: save it, and hand it back the next time.':
     'ウィジェットを並び順に。ただのデータなので、保存しておいて次に渡せます。',
-  'What a widget shows.': 'ウィジェットに表示する中身。',
   'Whether the user can move, resize and remove the widgets now.':
     '使う人が今、ウィジェットを動かし、大きさを変え、外せるかどうか。',
   'Called with all widgets after one was moved, resized or removed.':
@@ -2738,4 +2731,30 @@ export const PROPS_JA: Readonly<Record<string, string>> = {
   'What was done, in any order.': '行った処理。順番は自由です。',
   'Words to mark in the lines, as they were searched for.':
     '行の中で目立たせる言葉。検索した言葉を渡します。',
+  'A button at each widget that shows it over the whole page, while it is not edited.':
+    'ウィジェットごとに、画面いっぱいに見せるボタンを出します。編集中は出ません。',
+  'A press on a part, or on its name beside the ring: show more of it.':
+    '部分か、輪の横の名前を押したときに呼ばれます。その部分をくわしく見せるときに使います。',
+  'A press on a place along the axis: show more of its row, such as the orders of that month.':
+    '横軸のどこかを押したときに呼ばれ、その行を受け取ります。その月の注文など、くわしい内容を見せるときに使います。',
+  'At the end of the line of its title: a `Menu`, or a button to add a card.':
+    '列の題名の行の端に置くもの。`Menu` や、カードを足すボタンなどです。',
+  'Below the cards of a column: a button that adds one, or how many more there are.':
+    '列のカードの下に置くもの。カードを足すボタンや、残りの件数などです。',
+  'How the rows are sorted, for the arrow beside the title. `null` for not at all.':
+    '行の並び方。題名の横の矢印に出ます。並べていなければ `null` です。',
+  'Shows a button below that adds a row. The new row gets the focus once it is in `rows`.':
+    '表の下に、行を足すボタンを出します。新しい行が `rows` に入ると、そこへフォーカスが移ります。',
+  'The names of the series above the plot. Left out, they are there when there are two or more, or `rowColors`.':
+    'グラフの上に出す系列の名前。省くと、系列が 2 つ以上あるか `rowColors` があるときに出ます。',
+  'A press on the title of a `sortable` column: sort the `rows` yourself. The grid does not, or a row would jump away while it is edited.':
+    '`sortable` な列の題名を押したときに呼ばれます。`rows` の並べ替えはアプリがします。表が並べ替えると、編集中の行が別の場所へ飛んでしまうからです。',
+  'The series of a row on top of each other, as parts of one bar, instead of side by side. With `share` every bar is as high, and its parts are shares of the whole: `min`, `max` and `marks` are shares then too, such as `0.5`.':
+    '行の系列を横に並べず、1 本の棒に積み上げます。`share` ではどの棒も同じ高さになり、全体に占める割合で分かれます。このとき `min`、`max`、`marks` も `0.5` のような割合で書きます。',
+  'What a widget shows. `isLarge` while it is shown over the whole page (`enlargeable`): there is room for a higher chart then.':
+    'ウィジェットの中身。画面いっぱいに見せている間（`enlargeable`）は `isLarge` が `true` になります。グラフを高くする余裕があります。',
+  'In a bar chart, the key of a color for single bars, such as a grey for the months of last year. What it names is written as `color` is. A row without one has the color of the series. Say what the color means in `rowColors`, in the name of the row or in a `note`.':
+    '棒グラフで、1 本ごとの色が入っているキー。去年の月を灰色にするときなどに使います。色の書き方は `color` と同じです。色の無い行は系列の色になります。色の意味は `rowColors`、行の名前、`note` のどれかで伝えてください。',
+  "What each color of `rowColor` means, such as `{ color: 2, label: 'Late' }`. The words are in the legend, and after the number on hover and in the table.":
+    "`rowColor` のそれぞれの色の意味。`{ color: 2, label: '遅れ' }` のように書きます。凡例と、マウスを乗せたときの数の横と、表に出ます。",
 };

@@ -116,6 +116,11 @@ export default function Overview() {
 編集を始めるボタンとウィジェットを足すボタンは `Dashboard` に入っていません。どちらもページの側に置きます。`editing` を切り替える `Button` と、まだ載っていない
 ウィジェットを並べた `Menu` で作れます。
 
+## ウィジェットを大きく見る {#a-widget-over-the-whole-page}
+
+`enlargeable` を付けると、ウィジェットを画面いっぱいに見せるボタンが付きます。そのときは `children` に `isLarge` も渡されるので、グラフを高くできます。
+`(item, { isLarge }) => <LineChart height={isLarge ? 480 : 200} … />` のように書きます。`description` には、何を数えたかなどの短い説明を書きます。題名の下に出ます。
+
 ## 配置を保存する {#saving-the-arrangement}
 
 `onChange` には、全部のウィジェットが新しい順で渡されます。保存するのは id、幅、高さだけにします。題名はアプリの側のものです。言語によって変わり、
@@ -386,4 +391,4 @@ export function Health({ onSilence }: { onSilence: (id: string) => void }) {
 Najimu のカタログの「Examples / Shop overview」に、出来上がったページがあります。上に期間、その下に 8 つのウィジェットがあり、足す、元に戻す、最初に戻す操作もできます。
 ソースは `packages/catalog/stories/shop` にあります。
 
-<!-- translated from: 183ff2626c84 -->
+<!-- translated from: b19f9fd38bb4 -->

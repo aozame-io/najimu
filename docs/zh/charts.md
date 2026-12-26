@@ -88,8 +88,8 @@ export default function Answered() {
 
 ### 单独一根柱子的颜色 {#a-bar-of-another-color}
 
-系列的 `rowColor` 指出单根柱子的颜色所在的键：已经结束的时期用灰色，或让要强调的一根使用别的颜色。颜色本身不说明含义，所以也请用文字写出来，
-如下面名称中的年份，或写在 `note` 里。
+系列的 `rowColor` 指出单根柱子的颜色所在的键：已经结束的时期用灰色，或让要强调的一根使用别的颜色。`rowColors` 说明每种颜色的含义：
+显示在图例、悬停时的数字旁和表格中。不使用时，请在名称或 `note` 里写明含义。
 
 ```tsx file=src/LastYear.tsx live=330
 import { BarChart } from '@najimu/charts/react';
@@ -108,8 +108,47 @@ export default function LastYear() {
       label="Orders by quarter"
       data={quarters}
       x="quarter"
-      series={[{ key: 'orders', label: 'Orders', rowColor: 'color' }]}
+      series={[
+        {
+          key: 'orders',
+          label: 'Orders',
+          rowColor: 'color',
+          rowColors: [{ color: OLD, label: 'Last year' }],
+        },
+      ]}
     />
+  );
+}
+```
+
+### 按下查看详情 {#more-of-one-place}
+
+传入 `onOpen` 后，横轴上的每一处都可以按下，并会收到该行：可以打开页面或 `Dialog` 显示详情。<kbd>Tab</kbd> 键在图表上只停一次，之后用方向键移动。
+`DonutChart` 也可以传入，会收到被按下的部分。
+
+```tsx file=src/MonthOrders.tsx live=360
+import { BarChart } from '@najimu/charts/react';
+import { useState } from 'react';
+
+const months = [
+  { month: 'Jan', orders: 420 },
+  { month: 'Feb', orders: 380 },
+  { month: 'Mar', orders: 510 },
+];
+
+export default function MonthOrders() {
+  const [opened, setOpened] = useState('');
+  return (
+    <>
+      <BarChart
+        label="Orders by month"
+        data={months}
+        x="month"
+        series={[{ key: 'orders', label: 'Orders' }]}
+        onOpen={(row) => setOpened(String(row.month))}
+      />
+      <p>{opened === '' ? 'Press a month' : `The orders of ${opened}`}</p>
+    </>
   );
 }
 ```
@@ -129,6 +168,8 @@ export default function LastYear() {
 
 使用 `stacked` 时，一行中的各系列是同一根柱子的各部分。柱子的高度是各系列之和；小于零的数字从零线向下。
 在总和有意义时使用，例如按来源划分的订单。
+
+使用 `stacked="share"` 时每根柱子一样高，各部分是占整体的比例。悬停时和表格中会同时显示数字和比例。
 
 ```tsx file=src/Sources.tsx live=330
 import { BarChart } from '@najimu/charts/react';
@@ -885,4 +926,4 @@ export default function Profit() {
 任何有两条数值轴的图表。这类图表请使用图表库，并把上面的图表颜色交给它。
 世界地图在 [`@najimu/maps`](./maps.md) 中。
 
-<!-- translated from: e8b6cfeeedec -->
+<!-- translated from: e07f62a571d2 -->
