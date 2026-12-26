@@ -1,9 +1,9 @@
 /** The comments on a file, as every viewer of Najimu shows them: the list, and a new comment. */
 import { afterEach, describe, expect, mock, test } from 'bun:test';
 
-import { flush, waitFor } from '../../../../tests/dom';
-import { jsx } from '../../../../tests/preact';
-import { all, clear, draw, named, one } from '../../../../tests/stage';
+import { flush, waitFor } from '../../../tests/dom';
+import { jsx } from '../../../tests/preact';
+import { all, clear, draw, named, one } from '../../../tests/stage';
 import {
   button,
   cards,
@@ -19,7 +19,7 @@ import {
   ui,
   write,
   type Line,
-} from '../../../files/tests/commentStage';
+} from './commentStage';
 
 afterEach(clear);
 

@@ -1,11 +1,11 @@
 import { describe, expect, test } from 'bun:test';
 import { join } from 'node:path';
 
-import { parseBlocks, resolveToken, tokensOf, type Theme } from '../../theme/readTokens';
-import { TOKENS } from '../../theme/tokenNames';
+import { parseBlocks, resolveToken, tokensOf, type Theme } from '../readTokens';
+import { TOKENS } from '../tokenNames';
 
 const read = (file: string): Promise<string> =>
-  Bun.file(join(import.meta.dir, '../../theme/src/tokens', file)).text();
+  Bun.file(join(import.meta.dir, '../src/tokens', file)).text();
 const base = await read('base.css');
 const purpose = await read('purpose.css');
 const all = { light: tokensOf(base + purpose, 'light'), dark: tokensOf(base + purpose, 'dark') };
@@ -174,7 +174,7 @@ test.each(THEMES)(
 
 describe('phones', () => {
   test('the sizes for a finger come after the ordinary ones, and are larger', async () => {
-    const entry = await Bun.file(join(import.meta.dir, '../../theme/src/tokens.css')).text();
+    const entry = await Bun.file(join(import.meta.dir, '../src/tokens.css')).text();
     expect(entry.indexOf('tokens/touch.css')).toBeGreaterThan(entry.indexOf('tokens/purpose.css'));
     const [coarse] = parseBlocks(await read('touch.css'));
     const [sizes] = parseBlocks(purpose);

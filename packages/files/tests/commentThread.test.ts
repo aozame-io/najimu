@@ -1,8 +1,8 @@
 /** A thread of comments in Najimu: replies, and texts that are resolved, changed and deleted. */
 import { afterEach, describe, expect, mock, test } from 'bun:test';
 
-import { flush, waitFor } from '../../../../tests/dom';
-import { all, clear, named, one } from '../../../../tests/stage';
+import { flush, waitFor } from '../../../tests/dom';
+import { all, clear, named, one } from '../../../tests/stage';
 import {
   button,
   cards,
@@ -16,7 +16,7 @@ import {
   stateNow,
   write,
   type Thread,
-} from '../../../files/tests/commentStage';
+} from './commentStage';
 
 afterEach(clear);
 

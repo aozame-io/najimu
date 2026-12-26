@@ -1,8 +1,9 @@
 /** The files and folders of a storage: the list, choosing, keys and new names. */
 import { describe, expect, mock, test } from 'bun:test';
 
-import { flush, setupDom } from '../../../../tests/dom';
-import { all, named, one } from '../../../../tests/stage';
+import { flush, setupDom } from '../../../tests/dom';
+import { all, named, one } from '../../../tests/stage';
+import type { Sort } from '../../ui/jsx/index';
 import {
   chosen,
   forFile,
@@ -16,8 +17,7 @@ import {
   rows,
   setupFiles,
   show,
-} from '../../../files/tests/fileList';
-import type { Sort } from '../../jsx/index';
+} from './fileList';
 
 setupDom();
 setupFiles();
