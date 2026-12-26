@@ -23,6 +23,7 @@ import {
   type Filters,
   type Sort,
 } from './tableRows';
+import { useKept, useNow } from './useKept';
 import { enCommon } from './wordsCommon';
 
 import s from './dataTable.module.css';
@@ -128,9 +129,10 @@ export function DataTable<Row extends { id: string }>(props: DataTableProps<Row>
     const here = new Set(rows.map(({ id }) => id));
     return selected.filter((id) => !here.has(id));
   };
+  const now = useNow({ selected, onSelect });
   const select = (id: string, on: boolean): void => {
-    const others = selected.filter((other) => other !== id);
-    onSelect?.(on ? [...others, id] : others);
+    const others = now.current.selected.filter((other) => other !== id);
+    now.current.onSelect?.(on ? [...others, id] : others);
   };
   const sortBy = (column: string): void => {
     const isTurned = sort?.column === column && sort.direction === 'ascending';
@@ -198,6 +200,9 @@ export function DataTable<Row extends { id: string }>(props: DataTableProps<Row>
       </th>
     );
   };
+  /** What the cells have from their columns. */
+  const shape = columns.map((column) => `${column.id} ${cellClass(column) ?? ''}`).join('\n');
+  const kept = useKept();
   const table = (
     <Table label={label}>
       <thead>
@@ -220,13 +225,15 @@ export function DataTable<Row extends { id: string }>(props: DataTableProps<Row>
       <tbody>
         {rows.map((row) => {
           const isSelected = chosen.has(row.id);
-          return (
-            <tr key={row.id} className={cx(isSelected && s['is-selected'])}>
+          const boxLabel = onSelect === undefined ? undefined : selectLabel(row);
+          const cells = columns.map((column) => column.cell(row));
+          return kept(row.id, [shape, isSelected, boxLabel, ...cells], () => (
+            <tr className={cx(isSelected && s['is-selected'])}>
               {onSelect === undefined ? null : (
                 <td className={s['box']}>
                   <input
                     type="checkbox"
-                    aria-label={selectLabel(row)}
+                    aria-label={boxLabel}
                     checked={isSelected}
                     onChange={(e: { target: EventTarget | null }) => select(row.id, checkedOf(e))}
                   />
@@ -235,18 +242,16 @@ export function DataTable<Row extends { id: string }>(props: DataTableProps<Row>
               {columns.map((column, i) =>
                 i === 0 ? (
                   <th key={column.id} scope="row" className={nameClass(column)}>
-                    <div className={cx(column.nowrap !== true && t['readable'])}>
-                      {column.cell(row)}
-                    </div>
+                    <div className={cx(column.nowrap !== true && t['readable'])}>{cells[i]}</div>
                   </th>
                 ) : (
                   <td key={column.id} className={cellClass(column)}>
-                    {column.cell(row)}
+                    {cells[i]}
                   </td>
                 ),
               )}
             </tr>
-          );
+          ));
         })}
         {isEmpty ? (
           <tr>

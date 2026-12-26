@@ -6,6 +6,7 @@
 import { join } from 'node:path';
 
 import { GlobalRegistrator } from '@happy-dom/global-registrator';
+import type { ReactNode } from 'react';
 
 // oxlint-disable-next-line import/no-unassigned-import -- the names of the classes
 import './cssModules';
@@ -59,6 +60,12 @@ for (const file of files.toSorted()) {
   });
 }
 
+/** No story: it says another day in the browser than on the server, which React has to hear. */
+const addClock = (make: (tag: 'p', props: null, text: string) => unknown): void => {
+  const part = (): unknown => make('p', null, String(new Date().getDate()));
+  parts.set('(clock)', { part, props: {} });
+};
+
 const drawn: Record<string, Drawn> = {};
 const drawAll = (draw: (part: Part, props: Record<string, unknown>) => string): void => {
   parts.forEach(({ part, props }, id) => {
@@ -75,12 +82,17 @@ const NOT_OF_REACT = /^THREE\.|ECONNREFUSED|socket hang up|showPopover|^NotSuppo
 
 async function startOnHtml(): Promise<void> {
   // oxlint-disable-next-line import/no-extraneous-dependencies -- the packages have it
-  const { createElement } = await import('react');
+  const { createElement, useEffect } = await import('react');
   const { hydrateRoot } = await import('react-dom/client');
   // The browser is in another time zone than the server
   process.env.TZ = 'Asia/Tokyo';
   GlobalRegistrator.register({ url: 'http://localhost/', width: 1024, height: 768 });
   Object.defineProperty(document, 'fonts', { value: new EventTarget(), configurable: true });
+  /** Around the story, and so the last to say that it has started. */
+  const Started = ({ children, onStart }: { children?: ReactNode; onStart: () => void }) => {
+    useEffect(onStart, [onStart]);
+    return children;
+  };
   // oxlint-disable-next-line no-restricted-syntax -- one after the other, to know whose words they are
   for (const [id, { part, props }] of parts) {
     const { html } = drawn[id] ?? {};
@@ -95,11 +107,23 @@ async function startOnHtml(): Promise<void> {
     const box = document.createElement('div');
     box.innerHTML = html;
     document.body.append(box);
-    const root = hydrateRoot(box, createElement(part as () => null, props), {
-      onRecoverableError: hear,
-      onUncaughtError: hear,
-      onCaughtError: hear,
-    });
+    // Taking it away before it has started is an error of its own
+    const { promise, resolve } = Promise.withResolvers<undefined>();
+    const story = createElement(part as () => null, props);
+    const root = hydrateRoot(
+      box,
+      createElement(Started, { onStart: () => resolve(undefined) }, story),
+      {
+        onRecoverableError: hear,
+        onUncaughtError: (error) => {
+          hear(error);
+          resolve(undefined);
+        },
+        onCaughtError: hear,
+      },
+    );
+    // oxlint-disable-next-line no-await-in-loop -- 同上
+    await promise;
     // oxlint-disable-next-line no-await-in-loop -- 同上
     await Bun.sleep(5);
     root.unmount();
@@ -114,10 +138,12 @@ if (framework === 'react') {
   const { renderToString } = await import('react-dom/server');
   // Heard again when it starts
   console.error = () => undefined;
+  addClock(createElement);
   drawAll((part, props) => renderToString(createElement(part as () => null, props)));
   await startOnHtml();
 } else {
   const { jsx } = await import('hono/jsx');
+  addClock(jsx);
   drawAll((part, props) => String(jsx(part, props)));
 }
 await Bun.write(out, JSON.stringify(drawn));

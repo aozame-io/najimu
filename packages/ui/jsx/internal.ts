@@ -99,6 +99,7 @@ export { tableStyles } from './lib/tableStyles';
 export { type ValueColumn } from './lib/tableRows';
 export { type CameraOptions, type CameraState, useCamera } from './lib/useCamera';
 export { useDragArea } from './lib/useDragArea';
+export { useKept, useNow } from './lib/useKept';
 export { useLoaded } from './lib/useLoaded';
 export { useMainFocus } from './lib/useMainFocus';
 export { cellsIn, usePickerCells } from './lib/usePickerCells';

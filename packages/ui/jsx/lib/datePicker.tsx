@@ -2,7 +2,7 @@
 /** @jsxImportSource #jsx */
 import { wordsOf } from '#core/internal';
 import { CalendarIcon } from '#icons';
-import { useEffect, useId, useRef, useState, type ReactNode } from '#jsx';
+import { useEffect, useId, useState, type ReactNode } from '#jsx';
 
 import { cx } from '../../src/dom';
 import { IconButton } from '../button';
@@ -12,8 +12,9 @@ import { useLocale } from './context';
 import { DateField } from './dateField';
 import type { MonthProps } from './month';
 import type { PartLabels } from './partsField';
-import { AUTO, holdPopover } from './popup';
+import { AUTO } from './popup';
 import { RangePresets, type RangePreset } from './rangePresets';
+import { usePopover } from './usePopover';
 import { enCommon } from './wordsCommon';
 
 import m from '../../src/motion.module.css';
@@ -51,17 +52,14 @@ function WithCalendar({
   const words = useWords();
   const openLabel = ownLabel ?? words.openCalendar;
   const id = useId();
-  const popupRef = useRef<HTMLDivElement>(null);
+  const { ref: popupRef, isOpen, wasOpen } = usePopover('start');
   /** A calendar that opens again begins at what is chosen. */
   const [opened, setOpened] = useState(0);
   useEffect(() => {
-    const panel = popupRef.current;
-    if (panel === null) return undefined;
-    return holdPopover(panel, 'start', (isOpen) => {
-      if (isOpen) panel.querySelector<HTMLElement>('[data-day][tabindex="0"]')?.focus();
-      else setOpened((count) => count + 1);
-    });
-  }, []);
+    if (!isOpen) return undefined;
+    popupRef.current?.querySelector<HTMLElement>('[data-day][tabindex="0"]')?.focus();
+    return () => setOpened((count) => count + 1);
+  }, [isOpen, popupRef]);
   const close = (): void => {
     const panel = document.querySelector(`#${CSS.escape(id)}`);
     if (panel instanceof HTMLElement) panel.hidePopover();
@@ -81,7 +79,7 @@ function WithCalendar({
         role="dialog"
         aria-label={openLabel}
       >
-        <div key={String(opened)}>{renderCalendar(close)}</div>
+        {wasOpen ? <div key={String(opened)}>{renderCalendar(close)}</div> : null}
       </div>
     </span>
   );

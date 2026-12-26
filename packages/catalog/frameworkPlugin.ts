@@ -36,7 +36,10 @@ async function installedFile(modules: string, path: string): Promise<string | un
   const file = typeof target === 'string' ? target : (target['browser'] ?? target['default']);
   return file === undefined
     ? undefined
-    : join(root, file.replace('*', key.slice(pattern.length - 1)));
+    : join(
+        root,
+        file.replaceAll('*', () => key.slice(pattern.length - 1)),
+      );
 }
 
 /**

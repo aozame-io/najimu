@@ -17,7 +17,22 @@ import s from './fileBrowser.module.css';
 
 const useWords = /* @__PURE__ */ wordsOf(enFiles);
 
-export type FileCell = { id: string; end: boolean; content: ReactNode };
+type FileCell = { id: string; end: boolean; content: ReactNode };
+
+/** What is done with a file, by its id. */
+export type FileActs = {
+  /** The focus is on it. */
+  here: (id: string) => void;
+  open: (id: string) => void;
+  choose: (id: string, how: Choosing) => void;
+  key: (id: string, e: ListKeyEvent) => void;
+  press: (id: string, e: PressEvent) => void;
+  rename: (id: string, name: string | undefined, isByKey: boolean) => void;
+  menu: (id: string, x: number, y: number) => void;
+  isDragEnding: () => boolean;
+  /** Whether any is chosen: a tap then chooses too. */
+  isChoosing: () => boolean;
+};
 
 export type FileRowProps<T extends FileItem> = {
   item: T;
@@ -26,23 +41,17 @@ export type FileRowProps<T extends FileItem> = {
   isHere: boolean;
   /** Undefined where files cannot be chosen. */
   isSelected: boolean | undefined;
-  /** Whether any is chosen: a tap then chooses too. */
-  isChoosing: boolean;
   isDragged: boolean;
   isOver: boolean;
   isRenaming: boolean;
+  canOpen: boolean;
+  /** Whether a file has actions. */
+  hasMenu: boolean;
   cells: readonly FileCell[];
   /** What a tile or a narrow list shows below the name. */
   detail: string;
-  onHere: () => void;
-  onOpen: (() => void) | undefined;
-  onChoose: (how: Choosing) => void;
-  onKey: (e: ListKeyEvent) => void;
-  onPress: (e: PressEvent) => void;
-  isDragEnding: () => boolean;
-  onRename: (name: string | undefined, isByKey: boolean) => void;
-  /** Undefined where a file has no actions. */
-  onMenu: ((x: number, y: number) => void) | undefined;
+  /** Asked for when something is pressed: the row stays as it is while the list around it changes. */
+  now: { readonly current: FileActs };
 };
 
 type RowKeyEvent = ListKeyEvent & { target: EventTarget | null; currentTarget: EventTarget | null };
@@ -50,18 +59,19 @@ type ClickEvent = Pick<MouseEvent, 'ctrlKey' | 'metaKey' | 'shiftKey' | 'detail'
 
 /** A file of a FileBrowser: a row of the list, or a tile. */
 export function FileRow<T extends FileItem>(props: FileRowProps<T>) {
-  const { item, isTile, isHere, isSelected, cells, detail, onOpen, onChoose, onMenu } = props;
-  const { name, kind, src, marks, busy = false, progress } = item;
+  const { item, isTile, isHere, isSelected, cells, detail, now } = props;
+  const { id: file, name, kind, src, marks, busy = false, progress } = item;
   const words = useWords();
   /** What pressed last. Not every browser says it of a click. */
   const pointerRef = useRef('');
   const isWithShiftRef = useRef(false);
-  const open = busy ? undefined : onOpen;
+  const open = busy || !props.canOpen ? undefined : () => now.current.open(file);
+  const onChoose = (how: Choosing): void => now.current.choose(file, how);
   const isTouch = (): boolean => pointerRef.current === 'touch';
   const onClick = (e: ClickEvent): void => {
     const isOwn = e.target instanceof Element && e.target.closest('button, input, a') === null;
-    if (!isOwn || props.isDragEnding()) return;
-    if (isTouch() && !(props.isChoosing && isSelected !== undefined)) open?.();
+    if (!isOwn || now.current.isDragEnding()) return;
+    if (isTouch() && !(now.current.isChoosing() && isSelected !== undefined)) open?.();
     else if (isTouch()) onChoose('toggle');
     // The second press of a double click, which the three frameworks name differently
     else if (e.detail === 2) open?.();
@@ -80,7 +90,7 @@ export function FileRow<T extends FileItem>(props: FileRowProps<T>) {
       tabIndex={isHere ? 0 : -1}
       aria-selected={isSelected === undefined ? undefined : ariaBool(isSelected)}
       aria-busy={busy ? 'true' : undefined}
-      onFocus={props.onHere}
+      onFocus={() => now.current.here(file)}
       onClick={onClick}
       onKeyDown={(e: RowKeyEvent) => {
         // A press leaves the focus on the box or the name, and the keys go on from there. Only what
@@ -88,13 +98,13 @@ export function FileRow<T extends FileItem>(props: FileRowProps<T>) {
         const isOnPart =
           e.target instanceof Element && e.target.matches('[type="checkbox"], [title]');
         const isPress = e.key === ' ' || e.key === 'Enter';
-        if (e.target === e.currentTarget || (isOnPart && !isPress)) props.onKey(e);
+        if (e.target === e.currentTarget || (isOnPart && !isPress)) now.current.key(file, e);
       }}
       onPointerDown={(e: PressEvent) => {
         pointerRef.current = e.pointerType;
         const isOther =
           e.target instanceof Element && e.target.closest('input, [data-more]') !== null;
-        if (!isOther) props.onPress(e);
+        if (!isOther) now.current.press(file, e);
       }}
     >
       {isSelected === undefined ? null : (
@@ -128,7 +138,10 @@ export function FileRow<T extends FileItem>(props: FileRowProps<T>) {
         </span>
         <span className={s['text']}>
           {props.isRenaming ? (
-            <FileRename name={name} onEnd={props.onRename} />
+            <FileRename
+              name={name}
+              onEnd={(next, isByKey) => now.current.rename(file, next, isByKey)}
+            />
           ) : (
             <span className={s['line']}>
               {open === undefined ? (
@@ -143,7 +156,7 @@ export function FileRow<T extends FileItem>(props: FileRowProps<T>) {
                   title={name}
                   tabIndex={-1}
                   onClick={(e: ClickEvent) => {
-                    if (props.isDragEnding()) return;
+                    if (now.current.isDragEnding()) return;
                     const how = choosingOf(e);
                     if (isSelected !== undefined && how !== 'only') onChoose(how);
                     else open();
@@ -163,7 +176,7 @@ export function FileRow<T extends FileItem>(props: FileRowProps<T>) {
           {content}
         </div>
       ))}
-      {onMenu === undefined ? null : (
+      {props.hasMenu ? (
         <div role="gridcell" className={s['more']}>
           <IconButton
             icon={<EllipsisIcon />}
@@ -174,11 +187,11 @@ export function FileRow<T extends FileItem>(props: FileRowProps<T>) {
             onClick={(e: { currentTarget: unknown }) => {
               if (!(e.currentTarget instanceof Element)) return;
               const { left, bottom } = e.currentTarget.getBoundingClientRect();
-              onMenu(left, bottom);
+              now.current.menu(file, left, bottom);
             }}
           />
         </div>
-      )}
+      ) : null}
     </div>
   );
 }

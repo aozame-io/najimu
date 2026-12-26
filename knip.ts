@@ -52,7 +52,12 @@ export default {
     'packages/icons': { entry: ['src/all.ts', 'cut.ts'], project: ['**/*.{ts,tsx}'] },
     'packages/ui': {
       // tests/fixtures は、試験が利用者のアプリとしてパスで束ねる
-      entry: [...part.entry, 'tests/fixtures/*.ts', 'tests/fixtures/reactApp/main.tsx'],
+      entry: [
+        ...part.entry,
+        'tests/fixtures/*.ts',
+        'tests/fixtures/manyPage.tsx',
+        'tests/fixtures/reactApp/main.tsx',
+      ],
       project: part.project,
     },
     // サイト。設定とテーマは knip の VitePress の対応が見つけ、残りは scripts/site.ts から読む

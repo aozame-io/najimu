@@ -2,7 +2,7 @@
 /** @jsxImportSource #jsx */
 import { wordsOf } from '#core/internal';
 import { FilterIcon } from '#icons';
-import { useEffect, useId, useRef, useState, type ReactNode } from '#jsx';
+import { useEffect, useId, useState, type ReactNode } from '#jsx';
 
 import { cx } from '../../src/dom';
 import { Button, IconButton } from '../button';
@@ -10,8 +10,9 @@ import { Choice, Choices, TextField } from '../field';
 import { DateField } from './dateField';
 import { FormField } from './formField';
 import { inputOf, type FieldEvent } from './input';
-import { AUTO, holdPopover } from './popup';
+import { AUTO } from './popup';
 import { isFiltering, type Filter } from './tableRows';
+import { usePopover } from './usePopover';
 import { enCommon } from './wordsCommon';
 
 import m from '../../src/motion.module.css';
@@ -160,15 +161,11 @@ export function ColumnFilter(props: ColumnFilterProps): ReactNode {
   const { title, filter, onFilter } = props;
   const words = useWords();
   const id = useId();
-  const ref = useRef<HTMLDivElement>(null);
+  const { ref, isOpen, wasOpen } = usePopover('start');
+  // Open, the first field has the focus: what is typed next is the filter
   useEffect(() => {
-    const panel = ref.current;
-    if (panel === null) return undefined;
-    // Open, the first field has the focus: what is typed next is the filter
-    return holdPopover(panel, 'start', (isOpen) => {
-      if (isOpen) panel.querySelector('input')?.focus();
-    });
-  }, []);
+    if (isOpen) ref.current?.querySelector('input')?.focus();
+  }, [isOpen, ref]);
   const isOn = isFiltering(filter);
   const name = words.filterBy(title);
   const opener: Record<string, string> = { command: 'toggle-popover', commandfor: id };
@@ -188,12 +185,16 @@ export function ColumnFilter(props: ColumnFilterProps): ReactNode {
         role="dialog"
         aria-label={name}
       >
-        <Fields {...props} name={name} />
-        <div className={s['actions']}>
-          <Button quiet onClick={() => onFilter(undefined)}>
-            {words.clear}
-          </Button>
-        </div>
+        {wasOpen ? (
+          <>
+            <Fields {...props} name={name} />
+            <div className={s['actions']}>
+              <Button quiet onClick={() => onFilter(undefined)}>
+                {words.clear}
+              </Button>
+            </div>
+          </>
+        ) : null}
       </div>
     </span>
   );

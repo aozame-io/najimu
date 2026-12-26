@@ -2,7 +2,7 @@
 /** @jsxImportSource #jsx */
 import { wordsOf } from '#core/internal';
 import { PaletteIcon } from '#icons';
-import { useEffect, useId, useRef } from '#jsx';
+import { useId } from '#jsx';
 
 import { cx } from '../../src/dom';
 import { Icon } from '../icon';
@@ -12,7 +12,8 @@ import { parseCode } from './colorSpaces';
 import { ColorPlane } from './colorSurface';
 import type { ColorSwatch } from './colorSwatches';
 import { ICON_COLORS, TEXT_COLOR } from './iconList';
-import { AUTO, holdPopover } from './popup';
+import { AUTO } from './popup';
+import { usePopover } from './usePopover';
 import { enIcons } from './wordsIcons';
 
 import m from '../../src/motion.module.css';
@@ -31,8 +32,7 @@ function OtherColor({
 }: Pick<Props, 'color' | 'onColor'> & { isOn: boolean }) {
   const { otherColor } = useWords().iconPicker;
   const id = useId();
-  const ref = useRef<HTMLDivElement>(null);
-  useEffect(() => (ref.current === null ? undefined : holdPopover(ref.current, 'end')), []);
+  const { ref, wasOpen } = usePopover('end');
   // The browser opens it, gives the focus back, and tells screen readers that the button opens it
   const opener: Record<string, string> = { command: 'toggle-popover', commandfor: id };
   return (
@@ -61,9 +61,13 @@ function OtherColor({
           value={parseCode(color) ?? ICON_COLORS[0].value}
           onChange={onColor}
         >
-          <ColorPlane />
-          <ColorSlider channel="hue" />
-          <ColorInput />
+          {wasOpen ? (
+            <>
+              <ColorPlane />
+              <ColorSlider channel="hue" />
+              <ColorInput />
+            </>
+          ) : null}
         </ColorGroup>
       </div>
     </span>

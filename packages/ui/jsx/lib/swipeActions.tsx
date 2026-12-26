@@ -1,5 +1,6 @@
 /** @jsxRuntime automatic */
 /** @jsxImportSource #jsx */
+import { useKeptFocus } from '#core/internal';
 import { EllipsisIcon } from '#icons';
 import { useEffect, useId, useRef, useState, type ReactNode } from '#jsx';
 
@@ -36,6 +37,8 @@ export type SwipeActionsProps = {
 export function SwipeActions({ label, actions, children }: SwipeActionsProps) {
   const [isOpen, setIsOpen] = useState(false);
   const id = useId();
+  // An action such as `Delete` takes the row away
+  const keptRef = useKeptFocus();
   const contentRef = useRef<HTMLDivElement>(null);
   const actionsRef = useRef<HTMLDivElement>(null);
   const isOpenRef = useRef(isOpen);
@@ -62,6 +65,7 @@ export function SwipeActions({ label, actions, children }: SwipeActionsProps) {
   return (
     // oxlint-disable-next-line jsx-a11y/no-static-element-interactions -- Escape from the buttons inside: the row itself takes no key
     <div
+      ref={keptRef}
       className={cx(s['swipe'], isOpen && s['is-open'])}
       onKeyDown={(e) => {
         if (e.key !== 'Escape' || !isOpen) return;

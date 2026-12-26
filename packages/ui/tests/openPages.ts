@@ -24,7 +24,8 @@ export type Pages = {
 /** The packages whose components the page fixture has. */
 const PACKAGES = ['ui', 'dashboard', 'devtools', 'files', 'media'];
 
-export async function openPages(): Promise<Pages> {
+/** `page` is the fixture with `createPage`. */
+export async function openPages(page = 'page'): Promise<Pages> {
   const dir = await mkdtemp(join(tmpdir(), 'najimu-ui-'));
   const modules = join(dir, 'node_modules');
   await install(modules, ...PACKAGES);
@@ -37,10 +38,10 @@ export async function openPages(): Promise<Pages> {
   for (const framework of FRAMEWORKS) {
     const file = join(dir, `page-${framework}.js`);
     // oxlint-disable-next-line no-await-in-loop -- 同上
-    await Bun.write(file, await bundlePage(framework, modules));
+    await Bun.write(file, await bundlePage(framework, modules, page));
     // oxlint-disable-next-line no-await-in-loop -- 同上
-    const page = (await import(file)) as { html: () => string };
-    html.set(framework, page.html());
+    const built = (await import(file)) as { html: () => string };
+    html.set(framework, built.html());
   }
   // A page opened as a file may not load modules
   const server = Bun.serve({

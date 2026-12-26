@@ -2,7 +2,7 @@
 /** @jsxImportSource #jsx */
 import { wordsOf, useKeptFocus } from '#core/internal';
 import { CloseIcon, ExpandIcon, ImageIcon } from '#icons';
-import { useId, type ReactElement, type ReactNode } from '#jsx';
+import { useId, useRef, type ReactElement, type ReactNode } from '#jsx';
 import { Button, IconButton } from '#ui';
 import {
   enCommon,
@@ -97,6 +97,7 @@ export function Image(props: ImageProps) {
   const { src, alt, ratio, fit = 'cover', width, height, caption, zoom = false, className } = props;
   const words = useWords();
   const keptRef = useKeptFocus();
+  const boxRef = useRef<HTMLDivElement>(null);
   const id = useId();
   const { imgRef, is: loading, setState } = useLoading(src);
   const decoded = useDecoded(src, props.decode);
@@ -135,6 +136,8 @@ export function Image(props: ImageProps) {
   const enlarge = props.zoomLabel ?? words.enlarge;
   const box = (
     <div
+      ref={boxRef}
+      tabIndex={props.onRetry === undefined ? undefined : -1}
       className={cx(
         s['image'],
         ratio !== undefined && s['has-ratio'],
@@ -154,6 +157,8 @@ export function Image(props: ImageProps) {
                 key="retry"
                 size="s"
                 onClick={() => {
+                  // The button goes away: on to the place of the picture, whatever comes of it
+                  boxRef.current?.focus();
                   decoded.again();
                   setState(undefined);
                   props.onRetry?.();

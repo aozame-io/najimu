@@ -43,7 +43,7 @@ const FLAGS = new Set(
   ),
 );
 /** What `useId` gives in each framework, and the address of a file made on the spot. */
-const OWN = /:r\w+:|_R_\w+_|(?<=#)rs\w+(?=-)|^rs\w+(?=-)|blob:[\w-]+/gu;
+const OWN = /:r\w+:|_R_\w+_|(?<=#|^)r[0-9a-v]{1,4}(?=-)|blob:[\w-]+/gu;
 
 /** The elements of a page with their attributes, and its text, in a form that is the same for each framework. */
 function partsOf(html: string): { tags: string[]; text: string; flags: string[] } {
@@ -111,17 +111,14 @@ test('hono/jsx writes the same page as React', () => {
   expect(different).toEqual([]);
 });
 
-/** Calendars mark the day it is, and here the server is a day behind. An app gives them `today` (docs/components/dates.md). */
-const WITHOUT_TODAY = ['Team Default', 'UiProvider Default', 'UiProvider Nested'];
-
 test('React starts on the HTML of a server in another time zone, and finds nothing else than it drew', () => {
   const said = Object.entries(react).flatMap(([id, { started = [] }]) =>
     started.map((words) => ({ id, words })),
   );
-  const [expected, others] = [true, false].map((isExpected) =>
-    said.filter(({ id }) => WITHOUT_TODAY.includes(id) === isExpected),
+  const [clock, others] = [true, false].map((isClock) =>
+    said.filter(({ id }) => (id === '(clock)') === isClock),
   );
   expect(others?.map(({ id, words }) => `${id}: ${words}`)).toEqual([]);
-  // They keep this test honest: it does hear a difference
-  expect(new Set(expected?.map(({ id }) => id))).toEqual(new Set(WITHOUT_TODAY));
+  // It keeps this test honest: a difference is heard
+  expect(clock).not.toEqual([]);
 });

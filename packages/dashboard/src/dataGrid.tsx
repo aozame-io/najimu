@@ -4,18 +4,20 @@ import { wordsOf } from '#core/internal';
 import { useEffect, useRef, useState, type ReactNode } from '#jsx';
 import { VisuallyHidden, type LoadProps } from '#ui';
 import {
-  chosen,
   enCommon,
   cx,
   isComposing,
   takeKey,
-  type ListKeyEvent,
   LoadLine,
   loadState,
   tableStyles as t,
+  useKept,
+  useNow,
 } from '#ui/internal';
 
 import { cellAfter, cellForKey, isTyped, type CellAt } from './gridCells';
+import { textOf, type KeyEvent } from './gridEvents';
+import { GridField } from './gridField';
 
 import s from './dataGrid.module.css';
 
@@ -50,12 +52,6 @@ export type DataGridProps<Row extends { id: string }> = LoadProps & {
 };
 
 type Editing = { row: string; column: string; text: string };
-type KeyEvent = ListKeyEvent & { target: EventTarget | null; currentTarget: EventTarget | null };
-type FieldEvent = { target: EventTarget | null };
-
-const textOf = ({ target }: FieldEvent): string =>
-  target instanceof HTMLInputElement || target instanceof HTMLSelectElement ? target.value : '';
-
 /**
  * A table to work in as in a spreadsheet. The arrows go from cell to cell. Enter, F2, a double
  * click or simply typing edits a cell; Enter and Tab keep the change and go on, Escape drops it.
@@ -71,8 +67,6 @@ export function DataGrid<Row extends { id: string }>(props: DataGridProps<Row>) 
   /** The cell or the field gets the focus once it is drawn: only after a key or a press here. */
   const wantsRef = useRef<'cell' | 'field' | 'typed' | undefined>(undefined);
   const isEndedRef = useRef(false);
-  /** Whether the last thing done to a list of choices was a key. */
-  const isByKeyRef = useRef(false);
   const size = { rows: rows.length, columns: columns.length };
   const here = {
     row: Math.min(at.row, size.rows - 1),
@@ -173,48 +167,31 @@ export function DataGrid<Row extends { id: string }>(props: DataGridProps<Row>) 
     else return;
     takeKey(e);
   };
-  const field = (column: GridColumn<Row>, text: string): ReactNode =>
-    typeof column.edit === 'object' ? (
-      <select
-        className={s['field']}
-        aria-label={column.title}
-        value={text}
-        onChange={(e: FieldEvent) => {
-          // Chosen from the open list, it is done. The arrows on the closed one only go through it
-          if (isByKeyRef.current) setEditing((now) => now && { ...now, text: textOf(e) });
-          else end(textOf(e), here);
-        }}
-        onPointerDown={() => {
-          isByKeyRef.current = false;
-        }}
-        onBlur={(e: FieldEvent) => end(textOf(e), undefined)}
-        onKeyDown={(e: KeyEvent) => {
-          isByKeyRef.current = true;
-          onFieldKey(e);
-        }}
-      >
-        {column.edit.map(({ id, title }) => (
-          <option key={id} value={id} selected={chosen(id === text)}>
-            {title}
-          </option>
-        ))}
-      </select>
-    ) : (
-      <input
-        className={cx(s['field'], column.end === true && s['is-end'])}
-        aria-label={column.title}
-        inputMode={column.edit === 'number' ? 'decimal' : undefined}
-        value={text}
-        onInput={(e: FieldEvent) => setEditing((now) => now && { ...now, text: textOf(e) })}
-        onBlur={(e: FieldEvent) => end(textOf(e), undefined)}
-        onKeyDown={onFieldKey}
-      />
-    );
-  const cell = (row: Row, column: GridColumn<Row>, rowAt: number, columnAt: number): ReactNode => {
+  // A row that looks as before is not drawn again, and keeps its functions: they ask for those of now
+  const now = useNow({
+    onCellKey,
+    start: (id: string, columnAt: number) => {
+      const row = rows.find((one) => one.id === id);
+      const column = columns[columnAt];
+      if (row !== undefined && column !== undefined) start(row, column);
+    },
+    go,
+  });
+  const kept = useKept();
+  /** What the cells have from their columns. */
+  const shape = columns
+    .map(({ id, end: isEnd, edit }) => `${id} ${String(isEnd)} ${String(edit === undefined)}`)
+    .join('\n');
+  const cell = (
+    row: Row,
+    column: GridColumn<Row>,
+    rowAt: number,
+    columnAt: number,
+    content: ReactNode,
+  ): ReactNode => {
     const isHere = here.row === rowAt && here.column === columnAt;
     const isEdited = editing?.row === row.id && editing.column === column.id;
     const Cell = columnAt === 0 ? 'th' : 'td';
-    const content = (column.cell ?? column.value)(row);
     const shown = columnAt === 0 ? <div className={t['readable']}>{content}</div> : content;
     return (
       <Cell
@@ -230,15 +207,26 @@ export function DataGrid<Row extends { id: string }>(props: DataGridProps<Row>) 
         scope={columnAt === 0 ? 'row' : undefined}
         tabIndex={isHere && !isEdited ? 0 : -1}
         aria-readonly={column.edit === undefined ? 'true' : undefined}
-        onKeyDown={onCellKey}
+        onKeyDown={(e: KeyEvent) => now.current.onCellKey(e)}
         onClick={(e: { detail: number }) => {
           if (isEdited) return;
           // The second press of a double click, which the three frameworks name differently
-          if (e.detail === 2) start(row, column);
-          else go({ row: rowAt, column: columnAt });
+          if (e.detail === 2) now.current.start(row.id, columnAt);
+          else now.current.go({ row: rowAt, column: columnAt });
         }}
       >
-        {isEdited ? field(column, editing.text) : shown}
+        {isEdited ? (
+          <GridField
+            column={column}
+            text={editing.text}
+            onText={(text) => setEditing((was) => was && { ...was, text })}
+            onDone={(text) => end(text, here)}
+            onLeave={(text) => end(text, undefined)}
+            onKey={onFieldKey}
+          />
+        ) : (
+          shown
+        )}
       </Cell>
     );
   };
@@ -266,9 +254,15 @@ export function DataGrid<Row extends { id: string }>(props: DataGridProps<Row>) 
           </tr>
         </thead>
         <tbody>
-          {rows.map((row, rowAt) => (
-            <tr key={row.id}>{columns.map((column, i) => cell(row, column, rowAt, i))}</tr>
-          ))}
+          {rows.map((row, rowAt) => {
+            const cells = columns.map((column) => (column.cell ?? column.value)(row));
+            const hereAt = here.row === rowAt ? here.column : undefined;
+            // Its field has to know the rows of now: drawn each time
+            const edited = editing?.row === row.id ? {} : undefined;
+            return kept(row.id, [shape, rowAt, hereAt, edited, ...cells], () => (
+              <tr>{columns.map((column, i) => cell(row, column, rowAt, i, cells[i]))}</tr>
+            ));
+          })}
           {state.said === null && !isEmpty ? null : (
             <tr>
               <td colSpan={columns.length} className={cx(!isEmpty && s['state'])}>

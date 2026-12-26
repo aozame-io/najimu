@@ -170,7 +170,7 @@ export function MapCore({ stageRef, pressKeys, ...given }: MapCoreProps) {
   const { zoom } = state.view;
 
   return (
-    <section className={cx(s['map'], className)} aria-label={label}>
+    <section className={cx(s['map'], className)} aria-label={label} tabIndex={-1}>
       {/* The map is put in here by the engine: nothing is drawn inside */}
       {/* oxlint-disable-next-line jsx-a11y/no-static-element-interactions -- the map inside takes the keyboard; this hears its Enter */}
       <div ref={hostRef} className={s['host']} onKeyDown={enterKey} />
@@ -236,6 +236,7 @@ export function MapCore({ stageRef, pressKeys, ...given }: MapCoreProps) {
           <IconButton
             icon={<ListIcon />}
             label={words.list}
+            data-list=""
             aria-expanded={listing ? 'true' : 'false'}
             onClick={() => setListing(!listing)}
           />
@@ -265,7 +266,14 @@ export function MapCore({ stageRef, pressKeys, ...given }: MapCoreProps) {
             <IconButton
               icon={<CloseIcon />}
               label={words.closeList}
-              onClick={() => setListing(false)}
+              onClick={(e: { currentTarget: unknown }) => {
+                if (e.currentTarget instanceof Element)
+                  e.currentTarget
+                    .closest('section')
+                    ?.querySelector<HTMLElement>('[data-list]')
+                    ?.focus();
+                setListing(false);
+              }}
             />
           </div>
           <PlaceList {...rows} onPick={pick} />

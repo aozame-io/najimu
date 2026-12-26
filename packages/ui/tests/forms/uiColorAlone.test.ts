@@ -2,6 +2,7 @@
 import { afterEach, describe, expect, mock, test } from 'bun:test';
 
 import { flush, setupDom, waitFor } from '../../../../tests/dom';
+import { togglePopover } from '../../../../tests/popovers';
 import { all, clear, draw, named, one } from '../../../../tests/stage';
 
 setupDom();
@@ -137,7 +138,7 @@ describe('the eyedropper', () => {
 });
 
 describe('a picker behind a button', () => {
-  test('the button says what the color is for and its code, and opens a named panel', () => {
+  test('the button says what the color is for and its code, and opens a named panel', async () => {
     draw(ui.ColorPopover, {
       label: 'Accent',
       value: '#5B5BD680',
@@ -150,6 +151,8 @@ describe('a picker behind a button', () => {
     expect(opener.textContent).toBe('Accent#5b5bd6');
     expect(opener.getAttribute('commandfor')).toBe(one('[role="dialog"]').id);
     expect(one('[role="dialog"]').getAttribute('aria-label')).toBe('Accent');
+    expect(all('[role="img"]')).toEqual([]); // not before it opens
+    await togglePopover(one('[role="dialog"]'));
     expect(one('[role="img"]').getAttribute('aria-label')).toBe('New');
     expect(one('[role="img"]').children.length).toBe(2);
   });
