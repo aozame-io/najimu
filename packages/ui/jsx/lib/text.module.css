@@ -1,0 +1,95 @@
+.disclosure > summary {
+  display: flex;
+  gap: var(--najimu-space-s);
+  align-items: center;
+  width: fit-content;
+  min-height: var(--najimu-control-s);
+  font-weight: var(--najimu-weight-medium);
+  cursor: pointer;
+  list-style: none;
+  border-radius: var(--najimu-radius-s);
+}
+
+/*
+ * It opens to the height of what is in it, which only some browsers can go to; the others show it at
+ * once. Nothing is cut off once it is open: a focus ring or a menu may reach out of it.
+ */
+@supports (interpolate-size: allow-keywords) {
+  .disclosure {
+    interpolate-size: allow-keywords;
+  }
+
+  .disclosure::details-content {
+    block-size: 0;
+    overflow: clip;
+    transition:
+      block-size var(--najimu-motion-fast) ease-out,
+      content-visibility var(--najimu-motion-fast) allow-discrete;
+  }
+
+  .disclosure[open]::details-content {
+    block-size: auto;
+    overflow: visible;
+    transition:
+      block-size var(--najimu-motion-slow) ease-out,
+      content-visibility var(--najimu-motion-slow) allow-discrete,
+      overflow var(--najimu-motion-slow) step-end allow-discrete;
+  }
+}
+
+/* Our own arrow, as in the menus and the tree, in place of the browser's triangle */
+.disclosure > summary::-webkit-details-marker {
+  display: none;
+}
+
+.disclosure > summary > svg {
+  flex: none;
+  color: var(--najimu-text-muted);
+  transition: rotate var(--najimu-motion-fast);
+}
+
+.disclosure > summary:hover > svg {
+  color: var(--najimu-accent-text);
+}
+
+.disclosure > summary:dir(rtl) > svg {
+  scale: -1 1;
+}
+
+.disclosure[open] > summary > svg {
+  rotate: 90deg;
+}
+
+.disclosure[open] > summary:dir(rtl) > svg {
+  rotate: -90deg;
+}
+
+.disclosure > summary:focus-visible {
+  outline: 2px solid var(--najimu-accent-text);
+  outline-offset: 2px;
+}
+
+/* On the line of the arrow, whatever a heading looks like on the page */
+.disclosure > summary > :not(svg) {
+  display: inline;
+  margin: 0;
+  font: inherit;
+}
+
+.accordion {
+  border-top: 1px solid var(--najimu-border);
+}
+
+.accordion > .disclosure {
+  padding: var(--najimu-space-m) 0;
+  border-bottom: 1px solid var(--najimu-border);
+}
+
+.accordion > .disclosure > summary {
+  width: auto;
+}
+
+.disclosure > div {
+  padding-inline-start: calc(var(--najimu-icon-m) + var(--najimu-space-s));
+  padding-top: var(--najimu-space-m);
+}

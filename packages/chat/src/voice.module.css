@@ -1,0 +1,97 @@
+.call {
+  display: flex;
+  flex-direction: column;
+  gap: var(--najimu-space-m);
+  align-items: center;
+  min-width: 0;
+  color: var(--najimu-text);
+  text-align: center;
+}
+
+/* The shape: a middle that says who has the turn, in a ring that grows with the voice */
+.orb {
+  position: relative;
+  display: inline-grid;
+  flex: none;
+  place-items: center;
+  width: 9em;
+  height: 9em;
+}
+
+.halo,
+.core {
+  position: absolute;
+  border-radius: var(--najimu-radius-full);
+}
+
+.halo {
+  inset: 22%;
+  background: var(--najimu-surface-hover);
+  transition:
+    transform var(--najimu-motion-fast) ease-out,
+    opacity var(--najimu-motion-fast) ease-out;
+}
+
+.core {
+  inset: 30%;
+  background: var(--najimu-text-muted);
+}
+
+.orb.is-idle .core {
+  background: var(--najimu-border);
+}
+
+/* The person has the turn: an open ring, as an ear */
+.orb.is-listening .halo,
+.orb.is-speaking .halo {
+  background: var(--najimu-accent-soft);
+}
+
+.orb.is-listening .core {
+  background: var(--najimu-surface);
+  border: var(--najimu-space-xs) solid var(--najimu-accent);
+}
+
+/* The answer has the turn: filled */
+.orb.is-speaking .core {
+  background: var(--najimu-accent);
+}
+
+.orb.is-connecting .core,
+.orb.is-thinking .core {
+  animation: najimu-voice-wait var(--najimu-motion-loop) ease-in-out infinite;
+}
+
+@keyframes najimu-voice-wait {
+  50% {
+    opacity: 0.35;
+  }
+}
+
+/* The line keeps its height while it is empty, so that nothing jumps when the state comes */
+.state {
+  min-height: 1lh;
+  margin: 0;
+  font-weight: var(--najimu-weight-medium);
+}
+
+.caption {
+  max-width: 32em;
+  margin: 0;
+  color: var(--najimu-text-muted);
+  overflow-wrap: anywhere;
+}
+
+.error {
+  max-width: 32em;
+  margin: 0;
+  font-size: var(--najimu-text-s);
+  color: var(--najimu-danger);
+}
+
+.buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--najimu-space-s);
+  justify-content: center;
+}

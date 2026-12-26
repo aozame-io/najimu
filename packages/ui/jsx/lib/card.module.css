@@ -1,0 +1,40 @@
+.card {
+  padding: var(--najimu-space-l);
+  background: var(--najimu-surface-raised);
+  border: 1px solid var(--najimu-border);
+  border-radius: var(--najimu-radius-m);
+}
+
+.head {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--najimu-space-s) var(--najimu-space-m);
+  align-items: center;
+  min-height: var(--najimu-control-s);
+  margin-bottom: var(--najimu-space-m);
+}
+
+.title {
+  /* In a narrow card the actions go below the title before the title breaks into single words */
+  flex: 1 1 8rem;
+  min-width: 0;
+  margin: 0;
+  font-size: var(--najimu-text-m);
+  font-weight: var(--najimu-weight-medium);
+  overflow-wrap: anywhere;
+}
+
+.actions {
+  display: flex;
+  flex: none;
+  gap: var(--najimu-space-xs);
+  align-items: center;
+  margin-inline-start: auto;
+}
+
+.footer {
+  padding-top: var(--najimu-space-m);
+  margin-top: var(--najimu-space-l);
+  color: var(--najimu-text-muted);
+  border-top: 1px solid var(--najimu-border);
+}

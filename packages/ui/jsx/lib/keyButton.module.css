@@ -1,0 +1,122 @@
+/* Wide enough for fingers, and not so wide that the keys are far from each other */
+.pad {
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  gap: var(--najimu-space-s);
+  width: 100%;
+  max-width: calc(var(--key-columns) * var(--najimu-control-xl) * 1.75);
+}
+
+.row {
+  display: flex;
+  gap: var(--najimu-space-s);
+  justify-content: center;
+}
+
+/* Its share of the row: `span` columns and the gaps between them */
+.key,
+.gap {
+  box-sizing: border-box;
+  flex: none;
+  width: calc(
+    (100% - (var(--key-columns) - 1) * var(--najimu-space-s)) / var(--key-columns) *
+      var(--key-span) + (var(--key-span) - 1) * var(--najimu-space-s)
+  );
+}
+
+/* Keeps its room, so that the page does not jump when the keys come */
+.pad.is-hidden {
+  visibility: hidden;
+}
+
+.key {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 0;
+  min-height: var(--najimu-control-xl);
+  padding: 0;
+  overflow: hidden;
+  font: inherit;
+  font-size: var(--najimu-text-l);
+  color: var(--najimu-text);
+  touch-action: manipulation;
+  cursor: pointer;
+  user-select: none;
+  background: var(--najimu-button-bg);
+  border: 1px solid var(--najimu-button-border);
+  border-radius: var(--najimu-radius-m);
+  -webkit-tap-highlight-color: transparent;
+}
+
+.key > svg {
+  flex: none;
+  width: var(--najimu-icon-l);
+  height: var(--najimu-icon-l);
+}
+
+/* A key that does something, where the others type */
+.key.is-strong {
+  background: var(--najimu-surface-hover);
+}
+
+/* The one that ends the entry */
+.key.is-accent {
+  color: var(--najimu-on-accent);
+  background: var(--najimu-accent);
+  border-color: transparent;
+}
+
+.key[aria-pressed="true"] {
+  color: var(--najimu-accent-text);
+  background: var(--najimu-accent-soft);
+  border-color: var(--najimu-accent-text);
+}
+
+/* The line follows the round corners of the key */
+.key:focus-visible {
+  outline: 2px solid var(--najimu-accent-text);
+  outline-offset: 1px;
+}
+
+.key:disabled {
+  cursor: default;
+  opacity: 0.5;
+}
+
+@media (hover: hover) {
+  .key:hover:not(:disabled) {
+    border-color: var(--najimu-accent-text);
+  }
+}
+
+/* While it is held */
+.key:active:not(:disabled) {
+  background: color-mix(in srgb, var(--najimu-button-bg) 82%, var(--najimu-text));
+}
+
+.key.is-strong:active:not(:disabled) {
+  background: color-mix(in srgb, var(--najimu-surface-hover) 82%, var(--najimu-text));
+}
+
+.key.is-accent:active:not(:disabled) {
+  background: color-mix(in srgb, var(--najimu-accent) 82%, var(--najimu-text));
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .key {
+    transition: transform var(--najimu-motion-fast);
+  }
+
+  .key:active:not(:disabled) {
+    transform: scale(0.96);
+  }
+}
+
+@media (forced-colors: active) {
+  .key[aria-pressed="true"] {
+    color: HighlightText;
+    background: Highlight;
+  }
+}

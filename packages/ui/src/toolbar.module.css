@@ -1,0 +1,67 @@
+.tool {
+  display: inline-grid;
+  flex: none;
+  place-items: center;
+  width: var(--najimu-control-l);
+  height: var(--najimu-control-l);
+  padding: 0;
+  color: var(--najimu-bar-text);
+  cursor: pointer;
+  background: none;
+  border: 0;
+  border-radius: var(--najimu-radius-s);
+}
+
+.tool:hover {
+  color: var(--najimu-bar-hover);
+  background: var(--najimu-surface-hover);
+}
+
+.tool:focus-visible {
+  outline: 2px solid var(--najimu-accent-text);
+  outline-offset: -2px;
+}
+
+.tool.is-active,
+.tool[aria-pressed="true"] {
+  color: var(--najimu-bar-selected);
+  background: var(--najimu-accent-soft);
+}
+
+.tool:disabled,
+.tool[aria-disabled="true"] {
+  cursor: default;
+  background: none;
+  opacity: 0.5;
+}
+
+/* A bar or a box of tools that scrolls would clip the menu: fixed, below its button (keys.ts) */
+div.popup {
+  position: fixed;
+  inset: auto;
+  margin-top: var(--najimu-space-xs);
+}
+
+.sep {
+  flex: none;
+  width: 1px;
+  height: var(--najimu-icon-l);
+  margin: 0 var(--najimu-space-s);
+  background: var(--najimu-border);
+}
+
+/* High contrast: backgrounds are not drawn */
+@media (forced-colors: active) {
+  .tool.is-active,
+  .tool[aria-pressed="true"] {
+    color: HighlightText;
+    forced-color-adjust: none;
+    background: Highlight;
+  }
+
+  .tool:disabled,
+  .tool[aria-disabled="true"] {
+    color: GrayText;
+    opacity: 1;
+  }
+}

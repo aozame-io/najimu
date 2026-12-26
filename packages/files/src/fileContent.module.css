@@ -1,0 +1,12 @@
+/* In place of the file: in the middle of the room it would have */
+.says {
+  display: grid;
+  gap: var(--najimu-space-m);
+  place-content: center;
+  justify-items: center;
+  height: 100%;
+  padding: var(--najimu-space-xl);
+  margin: 0;
+  color: var(--najimu-text-muted);
+  text-align: center;
+}

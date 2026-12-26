@@ -1,0 +1,78 @@
+.recorder {
+  display: inline-flex;
+  flex-direction: column;
+  gap: var(--najimu-space-xs);
+  max-width: 100%;
+  color: var(--najimu-text);
+}
+
+.row {
+  display: inline-flex;
+  gap: var(--najimu-space-s);
+  align-items: center;
+  min-width: 0;
+  min-height: var(--najimu-control-l);
+}
+
+/* Stop, play and pause: the one thing to press while there is a recording */
+.round {
+  display: inline-grid;
+  flex: none;
+  place-items: center;
+  width: var(--najimu-control-m);
+  height: var(--najimu-control-m);
+  padding: 0;
+  color: var(--najimu-on-accent);
+  cursor: pointer;
+  background: var(--najimu-accent);
+  border: 0;
+  border-radius: var(--najimu-radius-full);
+}
+
+.round.is-stop {
+  color: var(--najimu-on-danger);
+  background: var(--najimu-danger);
+}
+
+.round:focus-visible {
+  outline: 2px solid var(--najimu-accent-text);
+  outline-offset: 2px;
+}
+
+.waveform {
+  display: inline-flex;
+  flex: 1;
+  gap: var(--najimu-space-2xs);
+  align-items: center;
+  width: 12em;
+  min-width: 0;
+  height: var(--najimu-control-m);
+}
+
+.bar {
+  flex: 1;
+  min-width: 1px;
+  max-width: 4px;
+  background: var(--najimu-text-muted);
+  border-radius: var(--najimu-radius-full);
+}
+
+.bar.is-played {
+  background: var(--najimu-accent-text);
+}
+
+/* The digits do not move while they count */
+.time {
+  flex: none;
+  font-size: var(--najimu-text-s);
+  font-variant-numeric: tabular-nums;
+  color: var(--najimu-text-muted);
+  white-space: nowrap;
+}
+
+.error {
+  max-width: 32em;
+  margin: 0;
+  font-size: var(--najimu-text-s);
+  color: var(--najimu-danger);
+}

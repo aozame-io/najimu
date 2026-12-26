@@ -12,7 +12,7 @@ type BrowserSettings = NonNullable<
   NonNullable<Parameters<typeof GlobalRegistrator.register>[0]>['settings']
 >;
 
-const ORIGIN = 'http://localhost';
+export const ORIGIN = 'http://localhost:6006';
 
 export function setupDom(body = '', settings: BrowserSettings = {}): void {
   beforeAll(() => {

@@ -1,0 +1,56 @@
+.calculator {
+  display: inline-grid;
+  gap: var(--najimu-space-m);
+  width: calc(4 * var(--najimu-control-xl) + 12 * var(--najimu-space-s));
+  max-width: 100%;
+}
+
+/* The number is the frame, with round corners. What waits lies over its upper part */
+.screen {
+  position: relative;
+  display: grid;
+  min-width: 0;
+}
+
+.waiting {
+  position: absolute;
+  inset: var(--najimu-space-s) var(--najimu-space-m) auto;
+  min-height: var(--najimu-control-s);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  font-size: var(--najimu-text-s);
+  font-variant-numeric: tabular-nums;
+  color: var(--najimu-text-muted);
+  text-align: end;
+  white-space: nowrap;
+  pointer-events: none;
+}
+
+/* An input of the browser is as wide as its text plus the padding: here the padding is inside */
+.display {
+  box-sizing: border-box;
+  width: 100%;
+  min-width: 0;
+  padding: calc(var(--najimu-space-s) + var(--najimu-control-s)) var(--najimu-space-m)
+    var(--najimu-space-s);
+  font: inherit;
+  font-size: var(--najimu-text-xl);
+  font-weight: var(--najimu-weight-medium);
+  font-variant-numeric: tabular-nums;
+  color: var(--najimu-input-text);
+  text-align: end;
+  background: var(--najimu-input-bg);
+  border: 1px solid var(--najimu-border);
+  border-radius: var(--najimu-radius-m);
+}
+
+.display:focus-visible {
+  outline: 2px solid var(--najimu-accent-text);
+  outline-offset: 1px;
+}
+
+.display.is-error {
+  font-size: var(--najimu-text-m);
+  line-height: calc(var(--najimu-text-xl) * 1.5);
+  color: var(--najimu-danger);
+}

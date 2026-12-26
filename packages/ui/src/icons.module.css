@@ -1,0 +1,39 @@
+.icon {
+  flex: none;
+  fill: none;
+  stroke: currentcolor;
+
+  /* In a solid theme the line is heavier, as @najimu/icons draws it. As a length: Firefox takes no
+     bare number from calc() here */
+  stroke-width: calc(1px * (var(--najimu-icon-stroke) + 0.3 * var(--najimu-icon-solid)));
+  stroke-linecap: var(--najimu-icon-cap);
+  stroke-linejoin: var(--najimu-icon-join);
+}
+
+/* An icon of another set. Its own fill and stroke stay; one without them is filled */
+.given {
+  display: inline-block;
+  flex: none;
+  fill: currentcolor;
+}
+
+.given > svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.is-s {
+  width: var(--najimu-icon-s);
+  height: var(--najimu-icon-s);
+}
+
+.is-m {
+  width: var(--najimu-icon-m);
+  height: var(--najimu-icon-m);
+}
+
+.is-l {
+  width: var(--najimu-icon-l);
+  height: var(--najimu-icon-l);
+}

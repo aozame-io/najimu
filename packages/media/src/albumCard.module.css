@@ -1,0 +1,94 @@
+.album-card {
+  display: grid;
+  gap: var(--najimu-space-xs);
+  align-content: start;
+  min-width: 0;
+}
+
+.art {
+  position: relative;
+  margin-block-end: var(--najimu-space-xs);
+}
+
+.play {
+  position: absolute;
+  inset-block-end: var(--najimu-space-s);
+  inset-inline-end: var(--najimu-space-s);
+  display: grid;
+  place-items: center;
+  width: var(--najimu-control-xl);
+  height: var(--najimu-control-xl);
+  padding: 0;
+  color: var(--najimu-on-accent);
+  cursor: pointer;
+  background: var(--najimu-accent);
+  border: 0;
+  border-radius: var(--najimu-radius-full);
+  box-shadow: var(--najimu-shadow-m);
+  opacity: 0;
+  transition: opacity var(--najimu-motion-fast);
+}
+
+.play:focus-visible {
+  outline: 2px solid var(--najimu-accent-text);
+  outline-offset: 2px;
+}
+
+.album-card.is-playing .play,
+.album-card:hover .play,
+.album-card:focus-within .play {
+  opacity: 1;
+}
+
+.title {
+  padding: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  font: inherit;
+  font-weight: var(--najimu-weight-bold);
+  color: var(--najimu-text);
+  text-align: start;
+  white-space: nowrap;
+  text-decoration: none;
+  background: none;
+  border: 0;
+  border-radius: var(--najimu-radius-s);
+}
+
+a.title,
+button.title {
+  cursor: pointer;
+}
+
+a.title:hover,
+button.title:hover {
+  text-decoration: underline;
+}
+
+.title:focus-visible {
+  outline: 2px solid var(--najimu-accent-text);
+  outline-offset: 2px;
+}
+
+.subtitle {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  font-size: var(--najimu-text-s);
+  color: var(--najimu-text-muted);
+  white-space: nowrap;
+}
+
+/* No pointer to point with: the button is always there */
+@media (hover: none) {
+  .play {
+    opacity: 1;
+  }
+}
+
+@media (forced-colors: active) {
+  .play {
+    color: HighlightText;
+    forced-color-adjust: none;
+    background: Highlight;
+  }
+}

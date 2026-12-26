@@ -1,0 +1,66 @@
+.lyrics {
+  display: grid;
+  gap: var(--najimu-space-s);
+  align-content: start;
+  max-height: 100%;
+  padding-block: var(--najimu-space-l);
+  overflow-y: auto;
+  scroll-behavior: smooth;
+  border-radius: var(--najimu-radius-s);
+}
+
+.lyrics:focus-visible {
+  outline: 2px solid var(--najimu-accent-text);
+  outline-offset: 2px;
+}
+
+.line {
+  display: block;
+  width: 100%;
+  padding: var(--najimu-space-xs) var(--najimu-space-s);
+  margin: 0;
+  font: inherit;
+  font-size: var(--najimu-text-xl);
+  font-weight: var(--najimu-weight-bold);
+  color: var(--najimu-text-muted);
+  text-align: start;
+  background: none;
+  border: 0;
+  border-radius: var(--najimu-radius-s);
+  transition: color var(--najimu-motion-fast);
+}
+
+/* A line without words is a pause in the song: it keeps the height of a line */
+.line:empty::before {
+  content: "\00a0";
+}
+
+button.line {
+  cursor: pointer;
+}
+
+button.line:hover {
+  color: var(--najimu-text);
+  background: var(--najimu-surface-hover);
+}
+
+button.line:focus-visible {
+  outline: 2px solid var(--najimu-accent-text);
+  outline-offset: -2px;
+}
+
+.line.is-current {
+  color: var(--najimu-text);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .lyrics {
+    scroll-behavior: auto;
+  }
+}
+
+@media (forced-colors: active) {
+  .line.is-current {
+    color: Highlight;
+  }
+}

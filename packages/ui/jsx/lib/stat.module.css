@@ -1,0 +1,73 @@
+.stat {
+  display: grid;
+  gap: var(--najimu-space-2xs);
+  min-width: 0;
+}
+
+.label {
+  color: var(--najimu-text-muted);
+}
+
+.values {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 var(--najimu-space-m);
+  align-items: baseline;
+}
+
+.before {
+  display: inline-flex;
+  gap: var(--najimu-space-m);
+  align-items: center;
+  font-size: var(--najimu-text-l);
+  font-variant-numeric: tabular-nums;
+  line-height: 1.2;
+  color: var(--najimu-text-muted);
+  overflow-wrap: anywhere;
+}
+
+/* The arrow goes on to the value */
+.before svg:dir(rtl) {
+  transform: scaleX(-1);
+}
+
+.value {
+  font-size: var(--najimu-text-2xl);
+  font-weight: var(--najimu-weight-bold);
+  font-variant-numeric: tabular-nums;
+  line-height: 1.2;
+  overflow-wrap: anywhere;
+}
+
+.size-l .label {
+  font-size: var(--najimu-text-l);
+}
+
+.size-l .before {
+  font-size: var(--najimu-text-xl);
+}
+
+.size-l .value {
+  font-size: calc(var(--najimu-text-xl) * 2);
+}
+
+.change {
+  display: flex;
+  gap: var(--najimu-space-xs);
+  align-items: center;
+  font-weight: var(--najimu-weight-medium);
+  color: var(--najimu-text-muted);
+}
+
+.change.is-success {
+  color: var(--najimu-success);
+}
+
+.change.is-danger {
+  color: var(--najimu-danger);
+}
+
+.hint {
+  font-size: var(--najimu-text-s);
+  color: var(--najimu-text-muted);
+}

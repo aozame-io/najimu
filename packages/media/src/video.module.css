@@ -1,0 +1,137 @@
+.video {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  min-height: 0;
+  container-type: inline-size;
+  overflow: hidden;
+  color: var(--najimu-text);
+  background: var(--najimu-surface-raised);
+  border: 1px solid var(--najimu-border);
+  border-radius: var(--najimu-radius-m);
+}
+
+.video:focus-visible {
+  outline: 2px solid var(--najimu-accent-text);
+  outline-offset: 2px;
+}
+
+.is-full {
+  border: 0;
+  border-radius: 0;
+}
+
+.stage {
+  position: relative;
+  display: grid;
+  flex: 1;
+  min-height: 0;
+  overflow: hidden;
+  /* stylelint-disable-next-line najimu/token-values -- behind a video it is black in both themes, as the bars around its picture are */
+  background: #000;
+}
+
+.picture {
+  grid-area: 1 / 1;
+  width: 100%;
+  min-width: 0;
+  height: 100%;
+  min-height: 0;
+  touch-action: manipulation;
+  object-fit: contain;
+}
+
+.waiting,
+.failed {
+  z-index: var(--najimu-layer-raised);
+  grid-area: 1 / 1;
+  place-self: center;
+  max-width: calc(100% - var(--najimu-space-l) * 2);
+  padding: var(--najimu-space-s) var(--najimu-space-m);
+  margin: 0;
+  font-size: var(--najimu-text-s);
+  color: var(--najimu-text);
+  background: var(--najimu-surface-raised);
+  border-radius: var(--najimu-radius-m);
+}
+
+/* Only after a moment, so that a quick start shows none. */
+.waiting {
+  opacity: 0;
+  animation: najimu-video-shown 0s var(--najimu-motion-wait) forwards;
+}
+
+@keyframes najimu-video-shown {
+  to {
+    opacity: 1;
+  }
+}
+
+.failed {
+  display: grid;
+  gap: var(--najimu-space-m);
+  padding: var(--najimu-space-l);
+  text-align: center;
+}
+
+.failed > p {
+  margin: 0;
+}
+
+.ways {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--najimu-space-m);
+  align-items: center;
+  justify-content: center;
+}
+
+.download {
+  display: inline-flex;
+  gap: var(--najimu-space-xs);
+  align-items: center;
+  color: var(--najimu-accent-text);
+}
+
+.download:focus-visible {
+  outline: 2px solid var(--najimu-accent-text);
+  outline-offset: 2px;
+  border-radius: var(--najimu-radius-s);
+}
+
+.bar {
+  display: grid;
+  flex: none;
+  gap: var(--najimu-space-xs);
+  padding: var(--najimu-space-s) var(--najimu-space-m);
+}
+
+.seek {
+  min-width: 0;
+}
+
+.buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--najimu-space-xs);
+  align-items: center;
+}
+
+.volume {
+  flex: 0 1 9rem;
+}
+
+.gap {
+  flex: 1;
+}
+
+/* In a narrow place, as a phone or the small window, the mute button stays and the keys still set the volume. */
+@container (width < 30rem) {
+  .volume > :last-child {
+    display: none;
+  }
+
+  .volume {
+    flex: none;
+  }
+}

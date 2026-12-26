@@ -1,0 +1,57 @@
+.options {
+  padding: var(--najimu-space-xs);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+
+.option {
+  display: flex;
+  gap: var(--najimu-space-m);
+  align-items: center;
+  min-height: var(--najimu-control-m);
+  padding: var(--najimu-space-2xs) var(--najimu-space-m);
+  cursor: pointer;
+  border-radius: var(--najimu-radius-s);
+}
+
+.option:hover {
+  background: var(--najimu-surface-hover);
+}
+
+.option.is-active {
+  outline: 2px solid var(--najimu-accent-text);
+  outline-offset: -2px;
+  background: var(--najimu-surface-hover);
+}
+
+.option[aria-disabled] {
+  cursor: default;
+  background: none;
+  opacity: 0.5;
+}
+
+.text {
+  display: grid;
+  flex: 1;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.text > small {
+  font-size: var(--najimu-text-s);
+  color: var(--najimu-text-muted);
+}
+
+.check {
+  display: inline-flex;
+  flex: none;
+  width: var(--najimu-icon-m);
+  color: var(--najimu-accent-text);
+}
+
+.group {
+  padding: var(--najimu-space-m) var(--najimu-space-m) var(--najimu-space-2xs);
+  font-size: var(--najimu-text-s);
+  font-weight: var(--najimu-weight-medium);
+  color: var(--najimu-text-muted);
+}

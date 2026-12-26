@@ -1,0 +1,132 @@
+/* The hidden text for screen readers, and the lines, are placed from here, not from the page */
+.area,
+.area [data-drag-line] {
+  position: relative;
+}
+
+/* An item without a handle: a finger rests on it to lift it, and selects no text */
+.area [data-drag-item]:not([data-drag-locked], :has([data-drag-handle])) {
+  -webkit-touch-callout: none;
+  cursor: grab;
+  user-select: none;
+}
+
+summary.handle {
+  flex: none;
+  touch-action: none;
+  cursor: grab;
+}
+
+.handle:active,
+.area[data-drag-active] [data-drag-item][data-dragging] {
+  cursor: grabbing;
+}
+
+/* What follows the pointer is above the page, as the eye sees it */
+.area > [data-drag-preview] > * {
+  box-shadow: var(--najimu-shadow-m);
+  scale: 1.02;
+  transition:
+    scale var(--najimu-motion-fast) ease-out,
+    opacity var(--najimu-motion-fast) ease-out;
+}
+
+@starting-style {
+  .area > [data-drag-preview] > * {
+    scale: 1;
+  }
+}
+
+.area > [data-drag-preview] > [data-drag-chip] {
+  padding: var(--najimu-space-xs) var(--najimu-space-m);
+  color: var(--najimu-text);
+  background: var(--najimu-surface-raised);
+  border: 1px solid var(--najimu-border);
+  border-radius: var(--najimu-radius-s);
+}
+
+.area > [data-drag-landing] > * {
+  scale: 1;
+}
+
+.area > [data-drag-refused] > * {
+  opacity: 0.45;
+}
+
+/* How many go along */
+.area > [data-drag-count]::after {
+  position: absolute;
+  inset-inline-end: calc(-1 * var(--najimu-space-s));
+  top: calc(-1 * var(--najimu-space-s));
+  min-width: 1.5rem;
+  padding-inline: var(--najimu-space-xs);
+  font-size: var(--najimu-text-s);
+  font-weight: var(--najimu-weight-medium);
+  line-height: 1.5rem;
+  color: var(--najimu-on-accent);
+  text-align: center;
+  content: attr(data-drag-count);
+  background: var(--najimu-accent);
+  border-radius: var(--najimu-radius-m);
+}
+
+/* A place that takes what is over it */
+.area [data-drop-place][data-drag-over] {
+  outline: 2px solid var(--najimu-accent-mark);
+  outline-offset: 2px;
+}
+
+.area [data-drag-refused] {
+  cursor: not-allowed;
+}
+
+.area[data-drag-active] [data-dragging] {
+  opacity: 0.5;
+}
+
+/* Where it goes when it is let go, in a list that makes no room */
+.area [data-drag-line]:not(tr)::before {
+  position: absolute;
+  pointer-events: none;
+  content: "";
+  background: var(--najimu-accent-mark);
+}
+
+.area [data-drag-line="top"]:not(tr)::before,
+.area [data-drag-line="bottom"]:not(tr)::before,
+.area [data-drag-line="into"]::before {
+  inset-inline: 0;
+  height: 2px;
+}
+
+.area [data-drag-line="top"]:not(tr)::before,
+.area [data-drag-line="into"]::before {
+  top: -1px;
+}
+
+.area [data-drag-line="bottom"]:not(tr)::before {
+  bottom: -1px;
+}
+
+.area [data-drag-line="start"]::before,
+.area [data-drag-line="end"]::before {
+  inset-block: 0;
+  width: 2px;
+}
+
+.area [data-drag-line="start"]::before {
+  inset-inline-start: -1px;
+}
+
+.area [data-drag-line="end"]::before {
+  inset-inline-end: -1px;
+}
+
+/* In a row of a table, anything of its own would be one more cell */
+.area tr[data-drag-line="top"] > * {
+  box-shadow: inset 0 2px var(--najimu-accent-mark);
+}
+
+.area tr[data-drag-line="bottom"] > * {
+  box-shadow: inset 0 -2px var(--najimu-accent-mark);
+}

@@ -1,0 +1,126 @@
+.now-playing {
+  container-type: inline-size;
+  color: var(--najimu-text);
+  background: var(--najimu-surface);
+  border-radius: var(--najimu-radius-m);
+}
+
+/* All of the screen: a screen has its own corners */
+.is-fill {
+  min-height: 100%;
+  border-radius: 0;
+}
+
+/* The color of the cover at the top, going darker: light text is readable on all of it */
+.has-backdrop {
+  background-image: linear-gradient(transparent, var(--najimu-bg));
+}
+
+.inside {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: var(--najimu-space-2xl);
+  align-items: start;
+  max-width: 960px;
+  padding: var(--najimu-space-2xl);
+  margin-inline: auto;
+}
+
+.inside > :only-child {
+  grid-column: 1 / -1;
+  max-width: 440px;
+  margin-inline: auto;
+}
+
+.main {
+  display: grid;
+  gap: var(--najimu-space-l);
+  justify-items: center;
+  min-width: 0;
+}
+
+.main > * {
+  min-width: 0;
+}
+
+.close {
+  justify-self: start;
+}
+
+.cover {
+  max-width: 360px;
+  border-radius: var(--najimu-radius-m);
+  box-shadow: var(--najimu-shadow-m);
+  transition: scale var(--najimu-motion-slow);
+}
+
+.cover.is-resting {
+  scale: 0.9;
+}
+
+.heading {
+  display: flex;
+  gap: var(--najimu-space-m);
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+}
+
+.titles {
+  display: grid;
+  min-width: 0;
+}
+
+.title,
+.artist {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.title {
+  font-size: var(--najimu-text-xl);
+  font-weight: var(--najimu-weight-bold);
+}
+
+.artist {
+  color: var(--najimu-text-muted);
+}
+
+.seek {
+  width: 100%;
+}
+
+.volume {
+  width: 100%;
+  max-width: 240px;
+}
+
+.side {
+  display: grid;
+  gap: var(--najimu-space-2xl);
+  min-width: 0;
+}
+
+.lyrics {
+  max-height: 22em;
+}
+
+.queue {
+  display: grid;
+  gap: var(--najimu-space-s);
+  min-width: 0;
+}
+
+.queue-title {
+  font-size: var(--najimu-text-s);
+  font-weight: var(--najimu-weight-bold);
+  color: var(--najimu-text-muted);
+}
+
+@container (inline-size < 640px) {
+  .inside {
+    grid-template-columns: minmax(0, 1fr);
+    padding: var(--najimu-space-xl);
+  }
+}

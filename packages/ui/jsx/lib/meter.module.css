@@ -1,0 +1,39 @@
+.meter {
+  display: flex;
+  gap: var(--najimu-space-l);
+  align-items: center;
+}
+
+.bar {
+  box-sizing: border-box;
+  flex: 1;
+  min-width: 80px;
+  height: 10px;
+  background: var(--najimu-surface-hover);
+  border: 1px solid var(--najimu-input-border);
+  border-radius: var(--najimu-radius-full);
+  fill: var(--najimu-accent-mark);
+}
+
+.bar > rect {
+  transition: width var(--najimu-motion-slow) ease-out;
+}
+
+.bar:dir(rtl) {
+  scale: -1 1;
+}
+
+.is-warning .bar {
+  fill: var(--najimu-warning);
+}
+
+.is-danger .bar {
+  fill: var(--najimu-danger);
+}
+
+@media (forced-colors: active) {
+  .meter .bar {
+    background: Canvas;
+    fill: Highlight;
+  }
+}

@@ -1,0 +1,56 @@
+.thumbnail {
+  position: relative;
+  display: inline-grid;
+  flex: none;
+  place-items: center;
+  width: var(--najimu-control-l);
+  height: var(--najimu-control-l);
+  overflow: hidden;
+  color: var(--najimu-text-muted);
+  background: var(--najimu-surface-hover);
+  border-radius: var(--najimu-radius-s);
+}
+
+.thumbnail.is-s {
+  width: var(--najimu-control-s);
+  height: var(--najimu-control-s);
+}
+
+.thumbnail.is-l {
+  display: grid;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 4 / 3;
+}
+
+.thumbnail.is-l > svg {
+  width: var(--najimu-control-xl);
+  height: var(--najimu-control-xl);
+}
+
+.thumbnail > img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.is-folder {
+  color: var(--najimu-accent-text);
+  background: var(--najimu-accent-soft);
+}
+
+.is-pdf {
+  color: var(--najimu-danger);
+  background: var(--najimu-danger-soft);
+}
+
+.is-spreadsheet {
+  color: var(--najimu-success);
+  background: var(--najimu-success-soft);
+}
+
+.is-presentation {
+  color: var(--najimu-warning);
+  background: var(--najimu-warning-soft);
+}

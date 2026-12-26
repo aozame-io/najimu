@@ -7,38 +7,45 @@
  *   without a bundler. In hono's, `ChartStyles` draws the CSS
  * - `styles.css`: all the CSS in one file, to link by hand
  *
- * The framework and `@soroe/ui` stay imports: the app brings them, and the charts read the locale from
+ * The framework and `@najimu/ui` stay imports: the app brings them, and the charts read the locale from
  * the same provider as the app's other components.
  */
 import { basename, join } from 'node:path';
 
 import type { BunPlugin } from 'bun';
 
-import { fixNames, FRAMEWORKS, SOURCES, type Framework } from './compile';
+import {
+  EXTERNAL,
+  fixNames,
+  FRAMEWORKS,
+  layer,
+  outputs,
+  siblings,
+  TOKENS,
+  type Framework,
+} from '../../scripts/library/compile';
+import { indexOf } from '../../scripts/library/indexFile';
 
 /** How the CSS gets to the page: the charts import theirs, `ChartStyles` draws it all, or neither. */
 type Styles = 'import' | 'component' | 'none';
 
 const SRC = join(import.meta.dir, 'src');
 
-const compiled = (framework: Framework, styles: Styles, allCss: string): BunPlugin => ({
+const compiled = (styles: Styles, allCss: string): BunPlugin => ({
   name: 'compiled-charts',
   setup(build) {
-    build.onResolve({ filter: /^#jsx\/./u }, ({ path }) => ({
-      path: path.replace('#jsx', SOURCES[framework]),
+    build.onResolve({ filter: /^\.\.\/styles\/|^@najimu\/theme\//u }, ({ path }) => ({
+      path,
       external: true,
     }));
-    build.onResolve({ filter: /^#soroe-ui$/u }, () => ({
-      path: `@soroe/ui/${framework}`,
-      external: true,
-    }));
-    build.onResolve({ filter: /^\.\.\/styles\//u }, ({ path }) => ({ path, external: true }));
     build.onLoad({ filter: /\.module\.css$/u }, async ({ path }) => {
       const file = basename(path, '.module.css');
       const { names } = fixNames(file, await Bun.file(path).text());
       return {
         contents: [
-          ...(styles === 'import' ? [`import '../styles/${file}.css';`] : []),
+          ...(styles === 'import'
+            ? [`import '${TOKENS}';`, `import '../styles/${file}.css';`]
+            : []),
           `export default ${JSON.stringify(Object.fromEntries(names))};`,
         ].join('\n'),
         loader: 'js',
@@ -51,22 +58,8 @@ const compiled = (framework: Framework, styles: Styles, allCss: string): BunPlug
   },
 });
 
-/** The files of a build: name → text. */
-async function outputs(config: Bun.BuildConfig): Promise<Map<string, string>> {
-  const { outputs: files } = await Bun.build(config);
-  if (files.length === 0) throw new Error('nothing was built');
-  return new Map(
-    await Promise.all(
-      files.map(async (file) => [basename(file.path), await file.text()] as [string, string]),
-    ),
-  );
-}
-
 const find = (glob: string): Promise<string[]> =>
   Array.fromAsync(new Bun.Glob(glob).scan({ cwd: SRC }));
-
-/** In the layer of `@soroe/ui`, whose name that package gives, so the app's own CSS wins over both alike. */
-const layer = (css: string): string => `@layer soroe {\n${css}\n}\n`;
 
 /** Each CSS Module, with the class names it has in the package. */
 async function pieces(): Promise<[name: string, css: string][]> {
@@ -80,24 +73,11 @@ async function pieces(): Promise<[name: string, css: string][]> {
   return modules.toSorted(([a], [b]) => (a < b ? -1 : 1));
 }
 
-const exportsOf = (js: string): string[] => new Bun.Transpiler({ loader: 'js' }).scan(js).exports;
-
-/** index.js of the charts that import their CSS: only `export … from`, each chart from its own file. */
-function indexOf(files: ReadonlyMap<string, string>): string {
-  const left = new Set(exportsOf(files.get('index.js') ?? ''));
-  const lines = [...files].flatMap(([file, js]) => {
-    if (file === 'index.js' || file.startsWith('chunk-')) return [];
-    const names = exportsOf(js).filter((name) => left.delete(name));
-    return names.length > 0 ? [`export { ${names.join(', ')} } from './${file}';`] : [];
-  });
-  if (left.size > 0) throw new Error(`not in a file of its own: ${[...left].join(', ')}`);
-  return `${lines.toSorted().join('\n')}\n`;
-}
-
 export async function buildCharts(outdir: string): Promise<void> {
   const write = (path: string, text: string): Promise<number> =>
     Bun.write(join(outdir, path), text);
-  const [css, sources] = await Promise.all([pieces(), find('*.tsx')]);
+  const [css, sources] = await Promise.all([pieces(), find('{*.tsx,words.ts}')]);
+  const index = await Bun.file(join(SRC, 'index.ts')).text();
   const allCss = layer(css.map(([, text]) => text).join('\n'));
 
   const compile = (
@@ -107,15 +87,15 @@ export async function buildCharts(outdir: string): Promise<void> {
   ): Promise<Map<string, string>> =>
     outputs({
       entrypoints: ['index.ts', ...files].map((file) => join(SRC, file)),
-      external: [...FRAMEWORKS.flatMap((name) => [name, `${name}/*`]), '@soroe/ui', '@soroe/ui/*'],
+      external: EXTERNAL,
       conditions: [framework],
-      plugins: [compiled(framework, styles, allCss)],
+      plugins: [siblings(framework), compiled(styles, allCss)],
       splitting: files.length > 0,
       naming: '[name].[ext]',
     });
   // The charts read the provider and listen for Escape: in a React framework with server components,
-  // they are for the browser
-  const components = new Set(sources.map((path) => `${basename(path, '.tsx')}.js`));
+  // they are for the browser. So are the words, which have functions in them
+  const components = new Set(sources.map((path) => `${path.replace(/\.tsx?$/u, '')}.js`));
   const marked = (framework: Framework, name: string, js: string): string =>
     framework === 'react' && components.has(name) ? `'use client';\n${js}` : js;
   await Promise.all([
@@ -127,7 +107,7 @@ export async function buildCharts(outdir: string): Promise<void> {
       ),
       compile(framework, 'import', ...sources).then((files) =>
         Promise.all(
-          Array.from(new Map([...files, ['index.js', indexOf(files)]]), ([name, js]) =>
+          Array.from(new Map([...files, ['index.js', indexOf(files, index)]]), ([name, js]) =>
             write(`${framework}/${name}`, marked(framework, name, js)),
           ),
         ),

@@ -1,0 +1,184 @@
+/* One line that opens what is folded away below it: a thought, the pages of an answer, a tool */
+.line {
+  box-sizing: border-box;
+  display: flex;
+  gap: var(--najimu-space-s);
+  align-items: center;
+  min-height: var(--najimu-control-m);
+  font-size: var(--najimu-text-s);
+  color: var(--najimu-text-muted);
+  list-style: none;
+  border-radius: var(--najimu-radius-m);
+}
+
+.line::-webkit-details-marker {
+  display: none;
+}
+
+summary.line {
+  width: fit-content;
+  max-width: 100%;
+  cursor: pointer;
+}
+
+summary.line:hover {
+  color: var(--najimu-text);
+}
+
+summary.line:focus-visible {
+  outline: 2px solid var(--najimu-accent-text);
+  outline-offset: 2px;
+}
+
+.line > svg,
+.line > span > svg {
+  flex: none;
+}
+
+.arrow {
+  display: inline-flex;
+  transition: rotate var(--najimu-motion-fast);
+}
+
+.arrow:dir(rtl) {
+  scale: -1 1;
+}
+
+.fold[open] > summary > .arrow {
+  rotate: 90deg;
+}
+
+.fold[open] > summary > .arrow:dir(rtl) {
+  rotate: -90deg;
+}
+
+/* A thought that is still coming in: the line breathes. The token stops it where motion is not wanted */
+.is-coming {
+  animation: najimu-chat-coming var(--najimu-motion-loop) ease-in-out infinite alternate;
+}
+
+@keyframes najimu-chat-coming {
+  to {
+    opacity: 0.5;
+  }
+}
+
+.thought {
+  padding: var(--najimu-space-s) var(--najimu-space-l);
+  margin-block: var(--najimu-space-xs);
+  font-size: var(--najimu-text-s);
+  color: var(--najimu-text-muted);
+  overflow-wrap: anywhere;
+  background: var(--najimu-surface-hover);
+  border-radius: var(--najimu-radius-m);
+}
+
+.tool {
+  box-sizing: border-box;
+  max-width: 100%;
+  background: var(--najimu-surface);
+  border: 1px solid var(--najimu-border);
+  border-radius: var(--najimu-radius-m);
+}
+
+.tool:focus-visible {
+  outline: 2px solid var(--najimu-accent-text);
+  outline-offset: 2px;
+}
+
+.tool .line {
+  padding-inline: var(--najimu-space-l);
+}
+
+.tool summary.line {
+  width: auto;
+}
+
+/* Inside the frame of the tool, along its corners */
+.tool summary.line:focus-visible {
+  outline-offset: -1px;
+}
+
+.mark {
+  display: inline-flex;
+  flex: none;
+}
+
+.is-done .mark {
+  color: var(--najimu-success);
+}
+
+.is-failed .mark,
+.is-denied .mark {
+  color: var(--najimu-danger);
+}
+
+/* A long name wraps, so that the state stays inside. It is often the name of a function, without spaces */
+.name {
+  min-width: 0;
+  font-weight: var(--najimu-weight-medium);
+  color: var(--najimu-text);
+  overflow-wrap: anywhere;
+}
+
+.detail {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.state {
+  flex: none;
+  margin-inline-start: auto;
+}
+
+.inside {
+  padding: var(--najimu-space-s) var(--najimu-space-l) var(--najimu-space-l);
+  overflow-wrap: anywhere;
+  border-top: 1px solid var(--najimu-border);
+}
+
+.ask {
+  display: flex;
+  flex-direction: column;
+  gap: var(--najimu-space-m);
+  padding: var(--najimu-space-m) var(--najimu-space-l) var(--najimu-space-l);
+  border-top: 1px solid var(--najimu-border);
+}
+
+.question {
+  margin: 0;
+}
+
+.answers {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--najimu-space-s);
+}
+
+.sources {
+  display: flex;
+  flex-direction: column;
+  gap: var(--najimu-space-xs);
+  padding-inline-start: var(--najimu-space-2xl);
+  margin-block: var(--najimu-space-xs);
+  font-size: var(--najimu-text-s);
+}
+
+.sources a {
+  color: var(--najimu-accent-text);
+  overflow-wrap: anywhere;
+  border-radius: var(--najimu-radius-s);
+}
+
+.sources a:focus-visible {
+  outline: 2px solid var(--najimu-accent-text);
+  outline-offset: 2px;
+}
+
+.site {
+  margin-inline-start: var(--najimu-space-s);
+  color: var(--najimu-text-muted);
+}

@@ -1,0 +1,239 @@
+.player-bar {
+  position: relative;
+  container-type: inline-size;
+  color: var(--najimu-text);
+  background: var(--najimu-surface-raised);
+  border-top: 1px solid var(--najimu-border);
+}
+
+.inside {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 2fr) minmax(0, 1fr);
+  gap: var(--najimu-space-l);
+  align-items: center;
+  padding: var(--najimu-space-m) var(--najimu-space-l);
+}
+
+.track {
+  display: flex;
+  gap: var(--najimu-space-m);
+  align-items: center;
+  min-width: 0;
+  padding: 0;
+  font: inherit;
+  color: inherit;
+  text-align: start;
+  background: none;
+  border: 0;
+  border-radius: var(--najimu-radius-s);
+}
+
+button.track {
+  cursor: pointer;
+}
+
+button.track:focus-visible {
+  outline: 2px solid var(--najimu-accent-text);
+  outline-offset: 2px;
+}
+
+.cover {
+  width: 48px;
+}
+
+.titles {
+  display: grid;
+  min-width: 0;
+}
+
+.title,
+.artist {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.title {
+  font-weight: var(--najimu-weight-bold);
+}
+
+.artist {
+  font-size: var(--najimu-text-s);
+  color: var(--najimu-text-muted);
+}
+
+button.track:hover .title {
+  text-decoration: underline;
+}
+
+.middle {
+  display: grid;
+  gap: var(--najimu-space-xs);
+  justify-items: center;
+  min-width: 0;
+}
+
+.seek {
+  width: 100%;
+}
+
+.transport {
+  display: inline-flex;
+  gap: var(--najimu-space-s);
+  align-items: center;
+}
+
+.transport.is-large {
+  gap: var(--najimu-space-l);
+}
+
+/* Shuffle and repeat that are on: the color, and a dot for those who do not see the color */
+.is-on {
+  position: relative;
+  color: var(--najimu-accent-text);
+}
+
+.is-on::after {
+  position: absolute;
+  inset-block-end: 1px;
+  inset-inline-start: calc(50% - 2px);
+  width: 4px;
+  height: 4px;
+  content: "";
+  background: currentcolor;
+  border-radius: var(--najimu-radius-full);
+}
+
+.play {
+  position: relative;
+  display: inline-grid;
+  flex: none;
+  place-items: center;
+  width: var(--najimu-control-l);
+  height: var(--najimu-control-l);
+  padding: 0;
+  color: var(--najimu-on-accent);
+  cursor: pointer;
+  background: var(--najimu-accent);
+  border: 0;
+  border-radius: var(--najimu-radius-full);
+}
+
+.play.is-large {
+  width: 56px;
+  height: 56px;
+  font-size: var(--najimu-text-xl);
+}
+
+.play:focus-visible {
+  outline: 2px solid var(--najimu-accent-text);
+  outline-offset: 2px;
+}
+
+.play:disabled {
+  cursor: default;
+  opacity: 0.5;
+}
+
+.play:hover:not(:disabled) {
+  background: color-mix(in srgb, var(--najimu-accent) 88%, var(--najimu-text));
+}
+
+/* Waiting for data: a ring that turns inside its edge (outside, it would count as cut off content), only after a moment, so that a quick start shows none */
+.play.is-waiting::after {
+  position: absolute;
+  inset: 2px;
+  content: "";
+  border: 2px solid var(--najimu-on-accent);
+  border-inline-start-color: transparent;
+  border-radius: var(--najimu-radius-full);
+  opacity: 0;
+  animation:
+    najimu-player-shown 0s calc(var(--najimu-motion-fast) * 2) forwards,
+    najimu-player-turn var(--najimu-motion-loop) linear infinite;
+}
+
+@keyframes najimu-player-shown {
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes najimu-player-turn {
+  to {
+    rotate: 1turn;
+  }
+}
+
+.end {
+  display: flex;
+  gap: var(--najimu-space-s);
+  align-items: center;
+  justify-content: flex-end;
+  min-width: 0;
+}
+
+.volume {
+  flex: 0 1 140px;
+}
+
+.error {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: var(--najimu-space-s);
+  align-items: center;
+  justify-content: center;
+  font-size: var(--najimu-text-s);
+  color: var(--najimu-danger);
+}
+
+/* How far the track is, where the bar is too narrow for the line that can be moved */
+.line {
+  position: absolute;
+  inset: -1px 0 auto;
+  display: none;
+  height: 2px;
+}
+
+.line > span {
+  display: block;
+  height: 100%;
+  background: var(--najimu-accent-mark);
+}
+
+@container (inline-size < 640px) {
+  .inside {
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: var(--najimu-space-m);
+    padding-inline: var(--najimu-space-m);
+  }
+
+  /* Only in the bar: the large view keeps all its buttons where it is narrow */
+  .seek,
+  .end,
+  .inside .extra,
+  .inside .back {
+    display: none;
+  }
+
+  .inside .error {
+    grid-column: 1 / -1;
+  }
+
+  .line {
+    display: block;
+  }
+}
+
+@media (forced-colors: active) {
+  .play {
+    color: HighlightText;
+    forced-color-adjust: none;
+    background: Highlight;
+  }
+
+  .line > span {
+    forced-color-adjust: none;
+    background: Highlight;
+  }
+}

@@ -1,0 +1,62 @@
+.branch {
+  display: inline-flex;
+  gap: var(--najimu-space-2xs);
+  align-items: center;
+}
+
+.branch > [aria-disabled="true"] {
+  cursor: default;
+  opacity: 0.4;
+}
+
+.place {
+  min-width: 3em;
+  font-size: var(--najimu-text-s);
+  font-variant-numeric: tabular-nums;
+  color: var(--najimu-text-muted);
+  text-align: center;
+}
+
+/* The two stay together where the row below a reply wraps */
+.rating {
+  display: inline-flex;
+  gap: var(--najimu-space-2xs);
+}
+
+.is-chosen {
+  color: var(--najimu-accent-text);
+  background: var(--najimu-accent-soft);
+}
+
+.edit {
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  gap: var(--najimu-space-m);
+  width: 100%;
+}
+
+.field {
+  box-sizing: border-box;
+  width: 100%;
+  min-height: calc(var(--najimu-control-xl) * 2);
+  padding: var(--najimu-space-m) var(--najimu-space-l);
+  font: inherit;
+  color: var(--najimu-text);
+  resize: vertical;
+  background: var(--najimu-surface);
+  border: 1px solid var(--najimu-button-border);
+  border-radius: var(--najimu-radius-m);
+}
+
+.field:focus-visible {
+  outline: 2px solid var(--najimu-accent-text);
+  outline-offset: -1px;
+}
+
+.buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--najimu-space-s);
+  justify-content: flex-end;
+}

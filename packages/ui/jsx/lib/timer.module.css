@@ -1,0 +1,31 @@
+.timer {
+  display: inline-grid;
+  gap: var(--najimu-space-l);
+  justify-items: center;
+}
+
+/* The ring, with the time in its middle */
+.dial {
+  display: grid;
+  place-items: center;
+  width: calc(5 * var(--najimu-control-m));
+  height: calc(5 * var(--najimu-control-m));
+}
+
+.left {
+  grid-area: 1 / 1;
+  font-size: var(--najimu-text-xl);
+  font-weight: var(--najimu-weight-medium);
+  font-variant-numeric: tabular-nums;
+}
+
+.dial.is-done .left {
+  color: var(--najimu-danger);
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--najimu-space-m);
+  justify-content: center;
+}

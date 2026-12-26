@@ -87,16 +87,27 @@ run = "bunx --bun knip --treat-config-hints-as-errors"
 [tasks.typecheck]
 description = "型チェック（Preact・React・hono のそれぞれとして見る）"
 depends = ["setup"]
-run = [
-  "bun check --no-script -p .",
-  "bun check --no-script -p packages/charts/tsconfig.react.json",
-  "bun check --no-script -p packages/charts/tsconfig.hono.json",
-]
+run = ["bun check --no-script -p .", "bun scripts/typecheck.ts"]
 
 [tasks.test]
-description = "試験"
+description = "試験（ブラウザーを使う。初回は 19 個のパッケージを npm の形にするので数分かかる）"
 depends = ["setup"]
-run = "bun test"
+run = "bun test --parallel --timeout 20000"
+
+[tasks."ui:icons"]
+description = "アイコンピッカーの英語の名前と検索語を、packages/icons/src/icons.ts のコメントから書き出し直す。アイコンを足したときに走らせる。日本語と中国語の名前は、隣の ja.ts と zh.ts に手で足す"
+depends = ["setup"]
+run = "bun scripts/iconNames.ts"
+
+[tasks."ui:emoji"]
+description = "絵文字ピッカーのデータ（packages/chat/src/emojiData）を、Unicode の公式データから書き出し直す。Unicode が絵文字を足したときに、scripts/emojiData.ts の版を上げて走らせる"
+depends = ["setup"]
+run = "bun scripts/emojiData.ts"
+
+[tasks."maps:data"]
+description = "地図のデータ（packages/maps/src/data）を Natural Earth から作り直す。Natural Earth の版が上がったときに走らせる"
+depends = ["setup"]
+run = "bun scripts/mapData.ts"
 
 [tasks.pack]
 description = "npm に出す形を dist/<フォルダ名> に書き出して、出せる形か確かめる（pack.ts のあるパッケージ全部）"

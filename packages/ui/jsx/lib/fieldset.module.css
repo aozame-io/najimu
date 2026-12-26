@@ -1,0 +1,28 @@
+.fieldset {
+  min-width: 0;
+  padding: 0;
+  margin: 0;
+  border: 0;
+}
+
+.legend {
+  padding: 0;
+  margin-bottom: var(--najimu-space-s);
+  font-size: var(--najimu-text-l);
+  font-weight: var(--najimu-weight-medium);
+}
+
+.note {
+  margin: 0 0 var(--najimu-space-m);
+  font-size: var(--najimu-text-s);
+  color: var(--najimu-text-muted);
+}
+
+.note.is-error {
+  margin: var(--najimu-space-xs) 0 0;
+  color: var(--najimu-danger);
+}
+
+.note:empty {
+  margin: 0;
+}

@@ -1,0 +1,97 @@
+.dice {
+  display: grid;
+  gap: var(--najimu-space-l);
+  width: 100%;
+  min-width: 0;
+  max-width: 28rem;
+}
+
+.tray {
+  overflow: hidden;
+  background: var(--najimu-bg);
+  border: 1px solid var(--najimu-border);
+  border-radius: calc(var(--najimu-radius-m) * 2);
+}
+
+/* A flick to the side throws; up and down still scrolls the page */
+.tray[data-throws] {
+  touch-action: pan-y pinch-zoom;
+  cursor: grab;
+  user-select: none;
+  -webkit-touch-callout: none;
+}
+
+.tray svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+/* stylelint-disable najimu/token-values -- shade is black and an edge catches white light, in both themes */
+.shadow {
+  fill: black;
+  stroke: rgb(0 0 0 / 35%);
+  stroke-width: 7px;
+}
+
+/* The line around it covers the seam to the next face, and makes the corners round */
+.edge {
+  --lit: color-mix(in srgb, var(--najimu-accent), white 22%);
+
+  fill: color-mix(in srgb, var(--lit), black var(--shade));
+  stroke: color-mix(in srgb, var(--lit), black var(--shade));
+  stroke-width: 3px;
+  stroke-linejoin: round;
+}
+
+.face {
+  fill: color-mix(in srgb, var(--najimu-accent), black var(--shade));
+  stroke: color-mix(in srgb, var(--najimu-accent), black var(--shade));
+  stroke-width: 3px;
+  stroke-linejoin: round;
+}
+
+/* stylelint-enable najimu/token-values */
+
+.tray text,
+.tray circle,
+.tray rect {
+  fill: var(--najimu-on-accent);
+}
+
+.tray text {
+  font-family: var(--najimu-font);
+  font-weight: var(--najimu-weight-bold);
+  text-anchor: middle;
+}
+
+.bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--najimu-space-l);
+  align-items: center;
+  min-height: calc(var(--najimu-text-2xl) * 1.2);
+}
+
+.result {
+  flex: 1;
+  min-width: 0;
+  font-variant-numeric: tabular-nums;
+  overflow-wrap: anywhere;
+}
+
+.sum {
+  color: var(--najimu-text-muted);
+  white-space: pre-wrap;
+}
+
+.total {
+  font-size: var(--najimu-text-2xl);
+  font-weight: var(--najimu-weight-medium);
+  line-height: 1.2;
+}
+
+.wrong {
+  margin: 0;
+  color: var(--najimu-text-muted);
+}

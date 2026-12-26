@@ -1,0 +1,55 @@
+.tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--najimu-space-s);
+  padding: 0;
+  margin: 0;
+  list-style: none;
+}
+
+/* The focus comes here when the last one is taken away */
+.tags:focus-visible {
+  outline: 2px solid var(--najimu-accent-text);
+  outline-offset: 2px;
+  border-radius: var(--najimu-radius-s);
+}
+
+.tag {
+  display: inline-flex;
+  align-items: center;
+  max-width: 100%;
+  min-height: var(--najimu-control-s);
+  background: var(--najimu-surface-hover);
+  border: 1px solid var(--najimu-border);
+  border-radius: var(--najimu-radius-s);
+}
+
+.title {
+  padding: 0 var(--najimu-space-m);
+  overflow-wrap: anywhere;
+}
+
+/* The colors of a `Badge`, with a line of the same color around */
+.tag.is-accent {
+  color: var(--najimu-accent-text);
+  background: var(--najimu-accent-soft);
+  border-color: color-mix(in srgb, currentcolor 30%, transparent);
+}
+
+.tag.is-success {
+  color: var(--najimu-success);
+  background: var(--najimu-success-soft);
+  border-color: color-mix(in srgb, currentcolor 30%, transparent);
+}
+
+.tag.is-warning {
+  color: var(--najimu-warning);
+  background: var(--najimu-warning-soft);
+  border-color: color-mix(in srgb, currentcolor 30%, transparent);
+}
+
+.tag.is-danger {
+  color: var(--najimu-danger);
+  background: var(--najimu-danger-soft);
+  border-color: color-mix(in srgb, currentcolor 30%, transparent);
+}

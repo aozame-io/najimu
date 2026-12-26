@@ -1,0 +1,19 @@
+.mentions {
+  position: relative;
+  flex: none;
+}
+
+/* Above the field, over the messages */
+.list {
+  position: absolute;
+  inset-block-end: calc(100% + var(--najimu-space-xs));
+  inset-inline: 0;
+  z-index: var(--najimu-layer-menu);
+  max-width: 360px;
+  max-height: 240px;
+  color: var(--najimu-text);
+  background: var(--najimu-surface-raised);
+  border: 1px solid var(--najimu-border);
+  border-radius: var(--najimu-radius-m);
+  box-shadow: var(--najimu-shadow-m);
+}

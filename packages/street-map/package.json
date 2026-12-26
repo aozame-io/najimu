@@ -1,0 +1,61 @@
+{
+  "name": "@najimu/street-map",
+  "version": "0.1.0",
+  "private": true,
+  "description": "A street map for Preact, React and hono/jsx, in the look of Najimu: pins, groups of pins, where you are, and a field to choose a place, on OpenStreetMap or any other tiles, on top of MapLibre",
+  "keywords": [
+    "map",
+    "openstreetmap",
+    "maplibre",
+    "geolocation",
+    "accessibility",
+    "react",
+    "preact",
+    "hono"
+  ],
+  "license": "MIT",
+  "homepage": "https://github.com/aozame-io/najimu/tree/main/packages/street-map#readme",
+  "bugs": "https://github.com/aozame-io/najimu/issues",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/aozame-io/najimu.git",
+    "directory": "packages/street-map"
+  },
+  "//": "npm に出す形は pack.ts が作る。ここは元のファイルで、exports はこのリポジトリのカタログと試験が読む。地図を描くのは MapLibre GL JS（maplibre-gl、BSD-3-Clause）で、同梱しない。使う人が入れる（peerDependencies）。国や県を塗り分ける地図は @najimu/maps。色と文字は @najimu/theme のトークン、言葉は UiProvider から取る",
+  "type": "module",
+  "exports": {
+    "./hono": "./src/index.ts",
+    "./preact": "./src/index.ts",
+    "./react": "./src/index.ts"
+  },
+  "imports": {
+    "#icons": "@najimu/icons",
+    "#jsx": {
+      "react": "@najimu/core/jsx/react",
+      "hono": "@najimu/core/jsx/hono",
+      "default": "@najimu/core/jsx/preact"
+    },
+    "#jsx/*": {
+      "react": "react/*",
+      "hono": "hono/jsx/*",
+      "default": "@najimu/core/jsx/preact"
+    },
+    "#ui": {
+      "react": "@najimu/ui/react",
+      "hono": "@najimu/ui/hono",
+      "default": "@najimu/ui/preact"
+    }
+  },
+  "dependencies": {
+    "@najimu/core": "workspace:*",
+    "@najimu/theme": "workspace:*",
+    "@najimu/ui": "workspace:*"
+  },
+  "devDependencies": {
+    "@najimu/icons": "workspace:*",
+    "hono": "5.0.3",
+    "maplibre-gl": "6.23.1",
+    "preact": "11.3.0",
+    "react": "19.3.1"
+  }
+}

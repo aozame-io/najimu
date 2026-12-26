@@ -1,0 +1,105 @@
+.sort {
+  display: inline-flex;
+  gap: var(--najimu-space-xs);
+  align-items: center;
+  min-height: var(--najimu-control-s);
+  padding: 0;
+  font: inherit;
+  color: inherit;
+  cursor: pointer;
+  background: none;
+  border: 0;
+  border-radius: var(--najimu-radius-s);
+}
+
+.sort:hover {
+  color: var(--najimu-text);
+}
+
+.sort:focus-visible {
+  outline: 2px solid var(--najimu-accent-text);
+  outline-offset: 2px;
+}
+
+.arrows {
+  display: inline-flex;
+}
+
+.arrows.is-ascending {
+  color: var(--najimu-accent-text);
+}
+
+.arrows.is-descending {
+  color: var(--najimu-accent-text);
+  rotate: 180deg;
+}
+
+th.is-end,
+td.is-end {
+  font-variant-numeric: tabular-nums;
+  text-align: end;
+}
+
+th.is-nowrap,
+td.is-nowrap {
+  white-space: nowrap;
+}
+
+table th.box,
+table td.box {
+  width: var(--najimu-control-s);
+  padding-inline-end: 0;
+}
+
+.box > input {
+  width: var(--najimu-icon-l);
+  height: var(--najimu-icon-l);
+  margin: var(--najimu-space-2xs);
+  vertical-align: middle;
+  accent-color: var(--najimu-accent-mark);
+}
+
+/* The browser draws an empty one in its own gray, which is another gray than ours in the dark */
+.box > input:not(:checked, :indeterminate) {
+  box-sizing: border-box;
+  appearance: none;
+  background: var(--najimu-input-bg);
+  border: 1px solid var(--najimu-input-border);
+  border-radius: var(--najimu-radius-s);
+}
+
+.box > input:focus-visible {
+  outline: 2px solid var(--najimu-accent-text);
+  outline-offset: 2px;
+}
+
+.is-selected {
+  /* For the name, which has a background of its own while the rest scrolls below it */
+  --table-row-tint: linear-gradient(var(--najimu-accent-soft), var(--najimu-accent-soft));
+
+  background: var(--najimu-accent-soft);
+}
+
+/* The title and the button of its filter, which stays beside it in a narrow column */
+.head {
+  display: inline-flex;
+  gap: var(--najimu-space-xs);
+  align-items: center;
+}
+
+.found {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--najimu-space-m);
+  align-items: center;
+  justify-content: space-between;
+  padding: var(--najimu-space-s) var(--najimu-space-l);
+  font-size: var(--najimu-text-s);
+  color: var(--najimu-text-muted);
+}
+
+.none {
+  margin: 0;
+  color: var(--najimu-text-muted);
+  text-align: center;
+}

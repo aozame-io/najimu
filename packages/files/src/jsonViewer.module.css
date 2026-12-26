@@ -1,0 +1,109 @@
+.tree {
+  --row-h: var(--najimu-control-s);
+
+  flex: 1;
+  min-height: 0;
+  padding: var(--najimu-space-s);
+  overflow: auto;
+  font-family: var(--najimu-font-mono);
+  font-size: var(--najimu-text-s);
+}
+
+.row {
+  display: flex;
+  gap: var(--najimu-space-xs);
+  align-items: center;
+  min-height: var(--najimu-control-s);
+  padding-inline-end: var(--najimu-space-m);
+  cursor: default;
+  border-radius: var(--najimu-radius-s);
+}
+
+.row:hover {
+  background: var(--najimu-surface-hover);
+}
+
+.row.is-selected {
+  background: var(--najimu-accent-soft);
+}
+
+.indent {
+  flex: none;
+}
+
+.arrow {
+  display: inline-flex;
+  flex: none;
+  width: var(--najimu-icon-s);
+  color: var(--najimu-text-muted);
+}
+
+.arrow:dir(rtl) {
+  rotate: 180deg;
+}
+
+.arrow.is-open {
+  rotate: 90deg;
+}
+
+/* As code: from the left in every language, on one line */
+.line {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: pre;
+}
+
+/* With a comment: the mark stands behind the value, and never leaves the row */
+.line.is-noted {
+  background: var(--najimu-warning-soft);
+  border-radius: var(--najimu-radius-s);
+}
+
+.pin {
+  display: inline-flex;
+  flex: none;
+}
+
+.key {
+  color: var(--najimu-code-attr);
+}
+
+.place,
+.count {
+  color: var(--najimu-text-muted);
+}
+
+.is-string {
+  color: var(--najimu-code-string);
+}
+
+.is-number {
+  color: var(--najimu-code-number);
+}
+
+.is-word {
+  color: var(--najimu-code-keyword);
+}
+
+.mistake {
+  display: grid;
+  flex: none;
+  gap: var(--najimu-space-m);
+  padding: var(--najimu-space-l);
+}
+
+.code {
+  padding: var(--najimu-space-m);
+  margin: 0;
+  overflow: auto;
+  font-family: var(--najimu-font-mono);
+  font-size: var(--najimu-text-s);
+  background: var(--najimu-bg);
+  border: 1px solid var(--najimu-border);
+  border-radius: var(--najimu-radius-s);
+}
+
+.code:focus-visible {
+  outline: 2px solid var(--najimu-accent-text);
+}

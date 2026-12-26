@@ -1,0 +1,66 @@
+{
+  "name": "@najimu/office",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Viewers for Excel and Word files (xlsx, docx) for Preact, React and hono/jsx, in the look of Najimu, without another library",
+  "keywords": [
+    "xlsx",
+    "docx",
+    "spreadsheet",
+    "viewer",
+    "accessibility",
+    "react",
+    "preact",
+    "hono"
+  ],
+  "license": "MIT",
+  "homepage": "https://github.com/aozame-io/najimu/tree/main/packages/office#readme",
+  "bugs": "https://github.com/aozame-io/najimu/issues",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/aozame-io/najimu.git",
+    "directory": "packages/office"
+  },
+  "//": "npm に出す形は pack.ts が作る。ここは元のファイルで、exports はこのリポジトリのカタログと試験が読む。xlsx と docx は自前で読む（外のライブラリは要らない。訳は src/zip.ts と src/xml.ts）。色と文字は @najimu/theme のトークン、言葉は UiProvider から取る",
+  "type": "module",
+  "exports": {
+    "./hono": "./src/index.ts",
+    "./preact": "./src/index.ts",
+    "./react": "./src/index.ts"
+  },
+  "imports": {
+    "#files": {
+      "react": "@najimu/files/react",
+      "hono": "@najimu/files/hono",
+      "default": "@najimu/files/preact"
+    },
+    "#icons": "@najimu/icons",
+    "#jsx": {
+      "react": "@najimu/core/jsx/react",
+      "hono": "@najimu/core/jsx/hono",
+      "default": "@najimu/core/jsx/preact"
+    },
+    "#jsx/*": {
+      "react": "react/*",
+      "hono": "hono/jsx/*",
+      "default": "@najimu/core/jsx/preact"
+    },
+    "#ui": {
+      "react": "@najimu/ui/react",
+      "hono": "@najimu/ui/hono",
+      "default": "@najimu/ui/preact"
+    }
+  },
+  "dependencies": {
+    "@najimu/core": "workspace:*",
+    "@najimu/files": "workspace:*",
+    "@najimu/theme": "workspace:*",
+    "@najimu/ui": "workspace:*"
+  },
+  "devDependencies": {
+    "@najimu/icons": "workspace:*",
+    "hono": "5.0.3",
+    "preact": "11.3.0",
+    "react": "19.3.1"
+  }
+}

@@ -1,0 +1,52 @@
+.list {
+  padding: 0;
+  margin: 0;
+  list-style: none;
+}
+
+.row {
+  position: relative;
+  display: flex;
+  gap: var(--najimu-space-m);
+  align-items: center;
+  min-height: var(--najimu-control-l);
+  padding: var(--najimu-space-xs) var(--najimu-space-s);
+  background: var(--najimu-surface-raised);
+  border-bottom: 1px solid var(--najimu-border);
+}
+
+/* What follows the pointer is above the page, as the eye sees it */
+.list > [data-drag-preview] > * {
+  box-shadow: var(--najimu-shadow-m);
+}
+
+button.handle {
+  touch-action: none;
+  cursor: grab;
+}
+
+.handle:active {
+  cursor: grabbing;
+}
+
+.handle[aria-pressed="true"] {
+  color: var(--najimu-accent-text);
+  background: var(--najimu-accent-soft);
+}
+
+.content {
+  flex: 1;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.buttons {
+  display: inline-flex;
+}
+
+.actions {
+  display: flex;
+  flex: none;
+  gap: var(--najimu-space-s);
+  align-items: center;
+}

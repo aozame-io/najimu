@@ -4,7 +4,7 @@ import { mkdir, mkdtemp, rm, symlink } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { dirname, join } from 'node:path';
 
-import { packCharts } from '../pack';
+import { install, PACK_TIME } from '../../../tests/packed';
 
 const FRAMEWORKS = ['react', 'preact', 'hono'] as const;
 type Framework = (typeof FRAMEWORKS)[number];
@@ -14,14 +14,13 @@ const packed = (): string => join(app, 'node_modules/@najimu/charts');
 
 beforeAll(async () => {
   app = await mkdtemp(join(tmpdir(), 'najimu-charts-'));
-  await packCharts(packed());
+  // Without @najimu/ui: the charts need only the core
+  await install(join(app, 'node_modules'), 'charts');
   await mkdir(join(app, 'node_modules/@types'), { recursive: true });
-  await mkdir(join(app, 'node_modules/@soroe'), { recursive: true });
   const installed = (name: string): string =>
     dirname(Bun.resolveSync(`${name}/package.json`, import.meta.dir));
   await Promise.all(
     [
-      '@soroe/ui',
       'react',
       'react-dom',
       'scheduler',
@@ -38,7 +37,7 @@ beforeAll(async () => {
     installed('@happy-dom/global-registrator'),
     join(app, 'node_modules/@happy-dom-registrator'),
   );
-}, 120_000);
+}, PACK_TIME);
 afterAll(() => rm(app, { recursive: true, force: true }));
 
 const PAGE: Record<Framework, string> = {
@@ -82,7 +81,7 @@ async function drawn(framework: Framework): Promise<string[]> {
     `/** @jsxRuntime automatic */
 /** @jsxImportSource ${source} */
 import { BarChart, ChartStyles, LineChart, ScatterChart, Sparkline } from '@najimu/charts/${framework}';
-import { UiProvider } from '@soroe/ui/${framework}';
+import { UiProvider } from '@najimu/core/${framework}';
 ${PAGE[framework]}
 ${CHARTS}
 console.log(JSON.stringify(pages.map(html)));`,
@@ -150,9 +149,9 @@ test('all three frameworks write the same charts on a server, complete without a
   );
 }, 60_000);
 
-test('every class in the HTML has its rule in the stylesheet, in the layer of Soroe UI', async () => {
+test('every class in the HTML has its rule in the stylesheet, in the layer of Najimu', async () => {
   const css = await Bun.file(join(packed(), 'styles.css')).text();
-  expect(css.startsWith('@layer soroe {')).toBe(true);
+  expect(css.startsWith('@layer najimu {')).toBe(true);
   expect(css).toContain('--najimu-chart-8:');
   const used = new Set(
     [0, 1, 2, 3, 5].flatMap((at) =>
@@ -190,7 +189,7 @@ test('an app that uses the sparkline alone gets neither the charts with axes nor
     entrypoints: [entry],
     minify: true,
     conditions: ['browser'],
-    external: ['preact', 'preact/*', '@soroe/ui', '@soroe/ui/*'],
+    external: ['preact', 'preact/*', '@najimu/core', '@najimu/core/*'],
   });
   const js = (await outputs.find((file) => file.path.endsWith('.js'))?.text()) ?? '';
   const css = (await outputs.find((file) => file.path.endsWith('.css'))?.text()) ?? '';
@@ -204,7 +203,7 @@ test('an app that uses the sparkline alone gets neither the charts with axes nor
   // In React the charts are for the browser: they read the provider
   expect(await Bun.file(join(packed(), 'react/barChart.js')).text()).toStartWith("'use client';");
   expect(await Bun.file(join(packed(), 'react.server.js')).text()).toContain(
-    'from "@soroe/ui/react"',
+    'from "@najimu/core/react',
   );
 });
 

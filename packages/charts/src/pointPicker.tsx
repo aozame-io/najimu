@@ -35,7 +35,7 @@ function PointTip({
   const { left, bottom } = point;
   const [name = '', ...lines] = linesOf(point);
   const isLeft = left > 50;
-  const side = `calc(${isLeft ? 100 - left : left}% + var(--soroe-space-l))`;
+  const side = `calc(${isLeft ? 100 - left : left}% + var(--najimu-space-l))`;
   return (
     <div
       className={cx(chart['tip'], chart['is-shown'], s['tip'])}
@@ -45,7 +45,7 @@ function PointTip({
         right: isLeft ? side : 'auto',
         top: bottom > 50 ? `${100 - bottom}%` : 'auto',
         bottom: bottom > 50 ? 'auto' : `${bottom}%`,
-        maxWidth: `min(260px, calc(${isLeft ? left : 100 - left}% - var(--soroe-space-l)))`,
+        maxWidth: `min(260px, calc(${isLeft ? left : 100 - left}% - var(--najimu-space-l)))`,
       }}
     >
       <div className={cx(chart['tip-row'], s['tip-name'])}>

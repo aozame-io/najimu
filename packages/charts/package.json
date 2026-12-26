@@ -2,7 +2,7 @@
   "name": "@najimu/charts",
   "version": "0.1.0",
   "private": true,
-  "description": "Bar, line, stacked and scatter charts and a sparkline for Preact, React and hono/jsx, in the look of Soroe UI. They draw on a server, with no script for the hover",
+  "description": "Bar, line, stacked and scatter charts and a sparkline for Preact, React and hono/jsx, in the look of Najimu. They draw on a server, with no script for the hover",
   "keywords": [
     "charts",
     "sparkline",
@@ -19,7 +19,7 @@
     "url": "git+https://github.com/aozame-io/najimu.git",
     "directory": "packages/charts"
   },
-  "//": "npm に出す形は pack.ts が作る（mise run pack → dist/charts）。ここは元のファイルで、private のまま置く。色と文字は @soroe/ui のトークン、言葉と国は UiProvider から取る。@soroe/ui は npm の版を使う",
+  "//": "npm に出す形は pack.ts が作る。ここは元のファイルで、private のまま置く",
   "type": "module",
   "exports": {
     "./hono": "./src/index.ts",
@@ -27,25 +27,32 @@
     "./react": "./src/index.ts"
   },
   "imports": {
+    "#core": {
+      "react": "@najimu/core/react",
+      "hono": "@najimu/core/hono",
+      "default": "@najimu/core/preact"
+    },
+    "#core/internal": {
+      "react": "@najimu/core/react/internal",
+      "hono": "@najimu/core/hono/internal",
+      "default": "@najimu/core/preact/internal"
+    },
     "#jsx": {
-      "react": "./src/runtime.react.ts",
-      "hono": "./src/runtime.hono.ts",
-      "default": "./src/runtime.preact.ts"
+      "react": "@najimu/core/jsx/react",
+      "hono": "@najimu/core/jsx/hono",
+      "default": "@najimu/core/jsx/preact"
     },
     "#jsx/*": {
       "react": "react/*",
       "hono": "hono/jsx/*",
-      "default": "./src/runtime.preact.ts"
-    },
-    "#soroe-ui": {
-      "react": "@soroe/ui/react",
-      "hono": "@soroe/ui/hono",
-      "default": "@soroe/ui/preact"
+      "default": "@najimu/core/jsx/preact"
     }
   },
+  "dependencies": {
+    "@najimu/core": "workspace:*",
+    "@najimu/theme": "workspace:*"
+  },
   "devDependencies": {
-    "@soroe/ui": "0.1.0-alpha.9",
-    "dts-bundle-generator": "10.0.0",
     "hono": "5.0.3",
     "preact": "11.3.0",
     "react": "19.3.1"

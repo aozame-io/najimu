@@ -1,0 +1,54 @@
+.stopwatch {
+  display: grid;
+  gap: var(--najimu-space-l);
+  justify-items: start;
+  min-width: 0;
+}
+
+.time {
+  font-size: var(--najimu-text-2xl);
+  font-weight: var(--najimu-weight-medium);
+  font-variant-numeric: tabular-nums;
+  line-height: 1.2;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--najimu-space-m);
+}
+
+/* The newest lap first, in a frame with round corners that the rows inside follow */
+.laps {
+  display: grid;
+  justify-self: stretch;
+  max-height: calc(6 * var(--najimu-control-l));
+  padding: 0;
+  margin: 0;
+  overflow: auto;
+  list-style: none;
+  border: 1px solid var(--najimu-border);
+  border-radius: var(--najimu-radius-m);
+}
+
+.lap {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto auto;
+  gap: var(--najimu-space-xl);
+  align-items: center;
+  min-height: var(--najimu-control-l);
+  padding-inline: var(--najimu-space-l);
+  font-variant-numeric: tabular-nums;
+}
+
+.lap:not(:last-child) {
+  border-bottom: 1px solid var(--najimu-border);
+}
+
+.took {
+  font-weight: var(--najimu-weight-medium);
+}
+
+.at {
+  color: var(--najimu-text-muted);
+}

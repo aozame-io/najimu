@@ -1,0 +1,32 @@
+.bar {
+  position: relative;
+  box-sizing: border-box;
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--najimu-space-m);
+  align-items: center;
+  min-height: var(--najimu-control-xl);
+  border-radius: var(--najimu-radius-m);
+}
+
+.bar:focus {
+  outline: none;
+}
+
+.bar.is-on {
+  padding-inline: var(--najimu-space-s);
+  background: var(--najimu-accent-soft);
+}
+
+.count {
+  font-weight: var(--najimu-weight-medium);
+  font-variant-numeric: tabular-nums;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--najimu-space-xs);
+  align-items: center;
+  margin-inline-start: auto;
+}

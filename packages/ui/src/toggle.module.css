@@ -1,0 +1,76 @@
+button.toggle[aria-pressed="true"] {
+  color: var(--najimu-accent-text);
+  background: var(--najimu-accent-soft);
+  border-color: var(--najimu-accent-text);
+}
+
+.segments {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: var(--najimu-space-2xs);
+  padding: var(--najimu-space-2xs);
+  background: var(--najimu-surface-hover);
+  border-radius: var(--najimu-radius-m);
+  isolation: isolate;
+}
+
+.segment {
+  position: relative;
+  cursor: pointer;
+}
+
+.segment input {
+  position: absolute;
+  margin: 0;
+  opacity: 0;
+}
+
+.title {
+  position: relative;
+  display: inline-flex;
+  gap: var(--najimu-space-s);
+  align-items: center;
+  min-height: var(--najimu-control-s);
+  padding: 0 var(--najimu-space-l);
+  border: 1px solid transparent;
+  border-radius: var(--najimu-radius-s);
+}
+
+.segment input:checked + .title {
+  color: var(--najimu-accent-text);
+}
+
+/* The box around the chosen one, below the words: it comes from the one that was chosen before */
+.segment input:checked + .title::after {
+  position: absolute;
+  inset: -1px;
+  z-index: calc(0 - var(--najimu-layer-raised));
+  content: "";
+  background: var(--najimu-surface-raised);
+  border: 1px solid var(--najimu-accent-text);
+  border-radius: inherit;
+}
+
+.segment input:focus-visible + .title {
+  outline: 2px solid var(--najimu-accent-text);
+  outline-offset: 1px;
+}
+
+.segment input:disabled + .title {
+  cursor: default;
+  opacity: 0.5;
+}
+
+@media (forced-colors: active) {
+  button.toggle[aria-pressed="true"],
+  .segment input:checked + .title {
+    color: HighlightText;
+    forced-color-adjust: none;
+    background: Highlight;
+  }
+
+  .segment input:disabled + .title {
+    color: GrayText;
+    opacity: 1;
+  }
+}

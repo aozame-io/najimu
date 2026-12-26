@@ -1,0 +1,69 @@
+.tabs {
+  display: flex;
+  flex: none;
+  gap: var(--najimu-space-2xs);
+  padding: 0 var(--najimu-space-m);
+  overflow: auto hidden; /* `hidden`: no scrollbar next to a row of tabs */
+  overscroll-behavior-x: contain;
+  background: var(--najimu-bar-bg);
+  border-bottom: 1px solid var(--najimu-border);
+}
+
+.tab {
+  position: relative;
+  display: inline-flex;
+  flex: none;
+  gap: var(--najimu-space-s);
+  align-items: center;
+  height: calc(var(--najimu-control-l) + var(--najimu-space-xs));
+  padding: 0 var(--najimu-space-m);
+  font: inherit;
+  font-weight: var(--najimu-weight-medium);
+  color: var(--najimu-bar-text);
+  cursor: pointer;
+  background: none;
+  border: 0;
+}
+
+.tab[hidden] {
+  display: none;
+}
+
+.tab:hover {
+  color: var(--najimu-bar-hover);
+}
+
+.tab:disabled {
+  color: var(--najimu-text-muted);
+  cursor: default;
+  opacity: 0.5;
+}
+
+.tab:focus-visible {
+  outline: 2px solid var(--najimu-accent-text);
+  outline-offset: -2px;
+  border-radius: var(--najimu-radius-s);
+}
+
+.tab.is-active {
+  color: var(--najimu-bar-selected);
+}
+
+/* The line below the chosen one, which comes from the tab that was chosen before (jsx/chosenMark.ts) */
+.tab.is-active::after {
+  position: absolute;
+  inset-inline: 0;
+  bottom: 0;
+  height: 2px;
+  pointer-events: none;
+  content: "";
+  background: var(--najimu-bar-selected);
+}
+
+/* High contrast: backgrounds are not drawn */
+@media (forced-colors: active) {
+  .tab.is-active::after {
+    forced-color-adjust: none;
+    background: Highlight;
+  }
+}

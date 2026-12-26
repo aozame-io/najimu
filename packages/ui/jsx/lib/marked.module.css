@@ -1,0 +1,15 @@
+.mark {
+  padding-block: 1px;
+  font-weight: var(--najimu-weight-medium);
+  color: var(--najimu-text);
+  background: var(--najimu-warning-soft);
+  border-radius: var(--najimu-radius-s);
+}
+
+/* High contrast: the system's own colors for a mark */
+@media (forced-colors: active) {
+  .mark {
+    color: MarkText;
+    background: Mark;
+  }
+}

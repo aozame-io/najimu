@@ -1,0 +1,142 @@
+.progress {
+  display: block;
+  width: 100%;
+  height: 4px;
+  overflow: hidden;
+  appearance: none;
+  background: var(--najimu-border);
+  border: 0;
+  border-radius: var(--najimu-radius-s);
+}
+
+.progress::-webkit-progress-bar {
+  background: none;
+}
+
+.progress::-webkit-progress-value {
+  background: var(--najimu-accent-mark);
+  transition: inline-size var(--najimu-motion-slow) ease-out;
+}
+
+.progress::-moz-progress-bar {
+  background: var(--najimu-accent-mark);
+}
+
+/* The label and the value in words over the bar */
+.with-text {
+  display: grid;
+  gap: var(--najimu-space-xs);
+}
+
+.words {
+  display: flex;
+  gap: var(--najimu-space-m);
+  justify-content: space-between;
+  font-size: var(--najimu-text-s);
+}
+
+.amount {
+  font-variant-numeric: tabular-nums;
+  color: var(--najimu-text-muted);
+}
+
+.spinner {
+  display: inline-block;
+  flex: none;
+  width: var(--najimu-icon-m);
+  height: var(--najimu-icon-m);
+  border: 2px solid var(--najimu-border);
+  border-top-color: var(--najimu-accent-mark);
+  border-radius: var(--najimu-radius-full);
+  animation: turn var(--najimu-motion-loop) linear infinite;
+}
+
+/* A ring that fills from the top, clockwise */
+.circle {
+  position: relative;
+  display: inline-grid;
+  flex: none;
+  place-items: center;
+  width: var(--najimu-control-s);
+  height: var(--najimu-control-s);
+  vertical-align: middle;
+}
+
+.circle.is-l {
+  width: calc(2 * var(--najimu-control-l));
+  height: calc(2 * var(--najimu-control-l));
+}
+
+.dial {
+  grid-area: 1 / 1;
+  width: 100%;
+  height: 100%;
+  rotate: -90deg;
+}
+
+.ring,
+.arc {
+  fill: none;
+  stroke: var(--najimu-border);
+  stroke-width: 4px;
+}
+
+.dial.is-thin :is(.ring, .arc) {
+  stroke-width: 2px;
+}
+
+.arc {
+  stroke: var(--najimu-accent-mark);
+  stroke-linecap: round;
+  transition: stroke-dasharray var(--najimu-motion-slow);
+}
+
+.inside {
+  grid-area: 1 / 1;
+  font-size: var(--najimu-text-s);
+  font-weight: var(--najimu-weight-medium);
+  font-variant-numeric: tabular-nums;
+}
+
+/* At nothing, the round end of the line would show as a dot */
+.dial.is-empty .arc {
+  stroke-linecap: butt;
+}
+
+@keyframes turn {
+  to {
+    transform: rotate(1turn);
+  }
+}
+
+/* High contrast: the system draws every border alike, and no backgrounds */
+@media (forced-colors: active) {
+  .progress {
+    border: 1px solid CanvasText;
+  }
+
+  .ring {
+    stroke: CanvasText;
+    stroke-width: 1px;
+  }
+
+  .arc {
+    stroke: Highlight;
+  }
+
+  .progress::-webkit-progress-value {
+    forced-color-adjust: none;
+    background: Highlight;
+  }
+
+  .progress::-moz-progress-bar {
+    forced-color-adjust: none;
+    background: Highlight;
+  }
+
+  .spinner {
+    forced-color-adjust: none;
+    border-color: GrayText;
+    border-top-color: Highlight;
+  }
+}

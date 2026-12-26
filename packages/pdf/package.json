@@ -1,0 +1,67 @@
+{
+  "name": "@najimu/pdf",
+  "version": "0.1.0",
+  "private": true,
+  "description": "A PDF viewer for Preact, React and hono/jsx, in the look of Najimu: pages, zoom, text to select and copy, and a download, on top of pdf.js",
+  "keywords": [
+    "pdf",
+    "viewer",
+    "pdfjs",
+    "accessibility",
+    "react",
+    "preact",
+    "hono"
+  ],
+  "license": "MIT",
+  "homepage": "https://github.com/aozame-io/najimu/tree/main/packages/pdf#readme",
+  "bugs": "https://github.com/aozame-io/najimu/issues",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/aozame-io/najimu.git",
+    "directory": "packages/pdf"
+  },
+  "//": "npm に出す形は pack.ts が作る。ここは元のファイルで、exports はこのリポジトリのカタログと試験が読む。PDF を読むのは pdf.js（pdfjs-dist、Apache-2.0）で、同梱しない。使う人が入れる（peerDependencies）。色と文字は @najimu/theme のトークン、言葉は UiProvider から取る",
+  "type": "module",
+  "exports": {
+    "./hono": "./src/index.ts",
+    "./preact": "./src/index.ts",
+    "./react": "./src/index.ts"
+  },
+  "imports": {
+    "#files": {
+      "react": "@najimu/files/react",
+      "hono": "@najimu/files/hono",
+      "default": "@najimu/files/preact"
+    },
+    "#icons": "@najimu/icons",
+    "#jsx": {
+      "react": "@najimu/core/jsx/react",
+      "hono": "@najimu/core/jsx/hono",
+      "default": "@najimu/core/jsx/preact"
+    },
+    "#jsx/*": {
+      "react": "react/*",
+      "hono": "hono/jsx/*",
+      "default": "@najimu/core/jsx/preact"
+    },
+    "#ui": {
+      "react": "@najimu/ui/react",
+      "hono": "@najimu/ui/hono",
+      "default": "@najimu/ui/preact"
+    }
+  },
+  "dependencies": {
+    "@najimu/core": "workspace:*",
+    "@najimu/files": "workspace:*",
+    "@najimu/theme": "workspace:*",
+    "@najimu/ui": "workspace:*"
+  },
+  "devDependencies": {
+    "@najimu/icons": "workspace:*",
+    "@napi-rs/canvas": "1.2.1",
+    "hono": "5.0.3",
+    "pdfjs-dist": "6.5.438",
+    "preact": "11.3.0",
+    "react": "19.3.1"
+  }
+}

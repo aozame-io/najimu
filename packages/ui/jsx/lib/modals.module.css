@@ -1,0 +1,111 @@
+dialog.drawer {
+  --faint: 1;
+  --away: 100% 0;
+
+  width: min(360px, calc(100vw - var(--najimu-space-3xl)));
+  height: 100dvh;
+  max-height: none;
+
+  /* Not under the notch or the bar to swipe home, on the side where the drawer is */
+  padding-block: calc(var(--najimu-space-xl) + var(--najimu-safe-top))
+    calc(var(--najimu-space-xl) + var(--najimu-safe-bottom));
+  padding-inline-end: calc(var(--najimu-space-xl) + var(--najimu-safe-end));
+  margin-block: 0;
+  margin-inline: auto 0;
+
+  /* Not the raised one: the chosen item of a `NavList` would be too faint on it in the dark theme */
+  background: var(--najimu-surface);
+  border-width: 0;
+  border-radius: 0;
+}
+
+dialog.drawer:dir(rtl) {
+  --away: -100% 0;
+}
+
+dialog.drawer.is-start {
+  --away: -100% 0;
+
+  padding-inline: calc(var(--najimu-space-xl) + var(--najimu-safe-start)) var(--najimu-space-xl);
+  margin-inline: 0 auto;
+}
+
+dialog.drawer.is-start:dir(rtl) {
+  --away: 100% 0;
+}
+
+/*
+ * A sheet at the bottom: as wide as a phone, as high as what is in it, and what is too long scrolls in
+ * it. `--keyboard` is the height the keyboard on the screen covers (./sheet.ts).
+ */
+dialog.drawer.is-bottom {
+  --keyboard: 0px;
+  --away: 0 100%;
+
+  width: 100%;
+  max-width: 560px;
+  height: fit-content;
+  max-height: calc(100dvh - var(--najimu-space-3xl) - var(--najimu-safe-top) - var(--keyboard));
+  padding-block: var(--najimu-space-2xl) calc(var(--najimu-space-xl) + var(--najimu-safe-bottom));
+  padding-inline: calc(var(--najimu-space-xl) + var(--najimu-safe-start))
+    calc(var(--najimu-space-xl) + var(--najimu-safe-end));
+  margin-block: auto var(--keyboard);
+  margin-inline: auto;
+  overscroll-behavior: contain;
+  border-start-start-radius: calc(2 * var(--najimu-radius-m));
+  border-start-end-radius: calc(2 * var(--najimu-radius-m));
+}
+
+/* Where a finger takes it: wider and higher than the line that shows */
+.handle {
+  position: absolute;
+  inset-block-start: 0;
+  inset-inline: 0;
+  display: grid;
+  place-items: start center;
+  height: var(--najimu-space-2xl);
+  padding-block-start: var(--najimu-space-m);
+  touch-action: none;
+  cursor: grab;
+}
+
+.handle::before {
+  width: var(--najimu-space-3xl);
+  height: var(--najimu-space-xs);
+  content: "";
+  background: var(--najimu-input-border);
+  border-radius: var(--najimu-radius-full);
+}
+
+/* Beside the title, which comes first for screen readers */
+.close {
+  position: absolute;
+  inset-block-start: calc(var(--najimu-space-l) + var(--najimu-safe-top));
+  inset-inline-end: calc(var(--najimu-space-l) + var(--najimu-safe-end));
+}
+
+/* The end of a drawer at the start is not an edge of the window */
+.is-start .close {
+  inset-inline-end: var(--najimu-space-l);
+}
+
+/* A sheet at the bottom does not reach the top of the window */
+.is-bottom .close {
+  inset-block-start: var(--najimu-space-l);
+}
+
+.drawer > h2 {
+  padding-inline-end: var(--najimu-control-l);
+}
+
+/* Always there, so that a screen reader hears what comes into it */
+.failed {
+  color: var(--najimu-danger);
+  overflow-wrap: anywhere;
+}
+
+@media (forced-colors: active) {
+  dialog.drawer {
+    border-inline-start-width: 1px;
+  }
+}

@@ -1,0 +1,7 @@
+{
+  // ルートの tsconfig は Preact として見る。ここは hono として見る
+  "extends": "../../tsconfig.json",
+  "compilerOptions": { "customConditions": ["hono"] },
+  "include": ["jsx/index.ts", "jsx/internal.ts", "../../types"],
+  "exclude": []
+}

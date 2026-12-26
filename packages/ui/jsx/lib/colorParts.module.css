@@ -1,0 +1,92 @@
+.group {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--najimu-space-m);
+  width: 240px;
+  max-width: 100%;
+}
+
+.rail {
+  position: relative;
+  display: block;
+  height: var(--najimu-control-s);
+}
+
+/* The pattern that shows through a color that is not all there */
+.track,
+.sample {
+  forced-color-adjust: none;
+  background: repeating-conic-gradient(var(--najimu-border) 0 25%, var(--najimu-surface) 0 50%) 0
+    0 / var(--najimu-space-m) var(--najimu-space-m);
+  border: 1px solid var(--najimu-input-border);
+}
+
+.track {
+  position: absolute;
+  inset-block: var(--najimu-space-2xs);
+  inset-inline: 0;
+  overflow: hidden;
+  border-radius: var(--najimu-radius-full);
+}
+
+.colors {
+  position: absolute;
+  inset: 0;
+}
+
+.colors:dir(rtl) {
+  scale: -1 1;
+}
+
+.slider {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  appearance: none;
+  touch-action: pan-y;
+  cursor: pointer;
+  background: none;
+  border-radius: var(--najimu-radius-full);
+}
+
+.slider:focus-visible {
+  outline: 2px solid var(--najimu-accent-text);
+  outline-offset: 1px;
+}
+
+/* A ring in the two colors of the page, so that one of them shows on any color */
+.slider::-webkit-slider-thumb {
+  box-sizing: border-box;
+  width: var(--najimu-control-s);
+  height: var(--najimu-control-s);
+  appearance: none;
+  outline: 2px solid var(--najimu-text);
+  outline-offset: -1px;
+  background: none;
+  border: 3px solid var(--najimu-surface);
+  border-radius: var(--najimu-radius-full);
+}
+
+.slider::-moz-range-thumb {
+  box-sizing: border-box;
+  width: var(--najimu-control-s);
+  height: var(--najimu-control-s);
+  outline: 2px solid var(--najimu-text);
+  outline-offset: -1px;
+  background: none;
+  border: 3px solid var(--najimu-surface);
+  border-radius: var(--najimu-radius-full);
+}
+
+.sample {
+  display: flex;
+  height: var(--najimu-control-l);
+  overflow: hidden;
+  border-radius: var(--najimu-radius-s);
+}
+
+.patch {
+  flex: 1;
+}

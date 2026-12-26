@@ -1,0 +1,97 @@
+/* It takes no room where the app put it */
+.home {
+  display: contents;
+}
+
+/* Over what is explained, and out of the way of every press */
+.ring {
+  position: fixed;
+  inset: auto;
+  box-sizing: border-box;
+  padding: 0;
+  margin: 0;
+  pointer-events: none;
+  background: none;
+  border: 0;
+  border-radius: var(--najimu-radius-m);
+}
+
+.ring[data-around] {
+  outline: 2px solid var(--najimu-accent-mark);
+}
+
+.is-dim {
+  /* Twice the window: what is explained may be scrolled far out of it */
+  box-shadow: 0 0 0 200vmax var(--najimu-backdrop);
+}
+
+.card {
+  position: fixed;
+  inset: auto;
+  box-sizing: border-box;
+  width: min(320px, calc(100vw - 2 * var(--najimu-space-m)));
+  max-height: calc(100dvh - 2 * var(--najimu-space-m));
+  padding: var(--najimu-space-xl);
+  margin: 0;
+  overflow-y: auto;
+  font-family: var(--najimu-font);
+  font-size: var(--najimu-text-m);
+  color: var(--najimu-text);
+  background: var(--najimu-surface-raised);
+  border: 1px solid var(--najimu-border);
+  border-radius: var(--najimu-radius-m);
+  box-shadow: var(--najimu-shadow-m);
+}
+
+.card[data-still] {
+  transition: none;
+}
+
+.card:focus-visible {
+  outline: 2px solid var(--najimu-accent-mark);
+  outline-offset: 2px;
+}
+
+.head {
+  display: flex;
+  gap: var(--najimu-space-m);
+  align-items: start;
+  justify-content: space-between;
+}
+
+.title {
+  font-size: var(--najimu-text-l);
+  overflow-wrap: anywhere;
+}
+
+.text {
+  margin-top: var(--najimu-space-xs);
+  overflow-wrap: anywhere;
+}
+
+.text > p,
+.wrong {
+  margin: var(--najimu-space-m) 0 0;
+}
+
+.missing {
+  color: var(--najimu-text-muted);
+}
+
+.wrong {
+  color: var(--najimu-danger);
+}
+
+.foot {
+  display: flex;
+  gap: var(--najimu-space-m);
+  align-items: center;
+  margin-top: var(--najimu-space-xl);
+}
+
+/* The buttons are at the end */
+.count {
+  margin-inline-end: auto;
+  font-size: var(--najimu-text-s);
+  color: var(--najimu-text-muted);
+}

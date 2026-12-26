@@ -1,0 +1,45 @@
+.anchor {
+  display: inline-block;
+  font-weight: var(--najimu-weight-normal);
+  white-space: normal;
+}
+
+.open.is-on {
+  color: var(--najimu-accent-text);
+  background: var(--najimu-accent-soft);
+}
+
+/* Where it would be in the head; from there the script puts it below the button */
+.panel {
+  position: fixed;
+  inset: auto;
+  box-sizing: border-box;
+  width: min(280px, calc(100vw - 2 * var(--najimu-space-m)));
+  max-height: calc(100dvh - 2 * var(--najimu-space-xl));
+  padding: var(--najimu-space-l);
+  margin: 0;
+  overflow-y: auto;
+  font-size: var(--najimu-text-m);
+  color: var(--najimu-text);
+  text-align: start;
+  background: var(--najimu-surface-raised);
+  border: 1px solid var(--najimu-border);
+  border-radius: var(--najimu-radius-m);
+  box-shadow: var(--najimu-shadow-m);
+}
+
+.panel input:not([type="checkbox"]) {
+  box-sizing: border-box;
+  width: 100%;
+}
+
+.range {
+  display: grid;
+  gap: var(--najimu-space-m);
+}
+
+.actions {
+  display: flex;
+  justify-content: flex-end;
+  margin-block-start: var(--najimu-space-m);
+}

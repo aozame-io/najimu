@@ -1,0 +1,66 @@
+.pages {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--najimu-space-xs);
+  padding: 0;
+  margin: 0;
+  list-style: none;
+}
+
+.page,
+.gap {
+  box-sizing: border-box;
+  display: grid;
+  place-items: center;
+  min-width: var(--najimu-control-m);
+  height: var(--najimu-control-m);
+  padding: 0 var(--najimu-space-xs);
+  color: inherit;
+  text-decoration: none;
+  border-radius: var(--najimu-radius-s);
+}
+
+.page {
+  border: 1px solid transparent;
+}
+
+.page:hover {
+  background: var(--najimu-surface-hover);
+}
+
+.page:focus-visible {
+  outline: 2px solid var(--najimu-accent-text);
+  outline-offset: 1px;
+}
+
+.page[aria-current] {
+  font-weight: var(--najimu-weight-medium);
+  color: var(--najimu-accent-text);
+  border-color: var(--najimu-accent-text);
+}
+
+.page[aria-disabled] {
+  background: none;
+  opacity: 0.5;
+}
+
+.page > svg:dir(rtl) {
+  scale: -1 1;
+}
+
+/* Nine of them fit in one line on a phone, where each is wider */
+@media (pointer: coarse) {
+  .pages {
+    gap: 0;
+  }
+}
+
+@media (forced-colors: active) {
+  .page {
+    border-color: Canvas;
+  }
+
+  .page[aria-current] {
+    border-color: Highlight;
+  }
+}

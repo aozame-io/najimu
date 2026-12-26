@@ -1,0 +1,68 @@
+/* One line where content will be or would be: as high as a row, so that nothing jumps when it comes */
+.load {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--najimu-space-m);
+  align-items: center;
+  min-height: var(--najimu-control-xl);
+  padding: var(--najimu-space-s) var(--najimu-space-l);
+  font-size: var(--najimu-text-m);
+  color: var(--najimu-text-muted);
+}
+
+/* The focus comes here from "Try again" while it loads */
+.load:focus-visible {
+  outline: 2px solid var(--najimu-accent-text);
+  outline-offset: -2px;
+  border-radius: var(--najimu-radius-s);
+}
+
+.load.is-block {
+  flex-direction: column;
+  justify-content: center;
+  min-height: calc(var(--najimu-control-xl) * 3);
+  padding: var(--najimu-space-2xl);
+  text-align: center;
+}
+
+/*
+ * A quick answer shows nothing at all. No timer: the wait is an animation in one step, which keeps
+ * its start until its end
+ */
+.load.is-late {
+  animation: najimu-load-late var(--najimu-motion-wait) step-end;
+}
+
+.load.is-error {
+  color: var(--najimu-text);
+}
+
+.load.is-error > svg {
+  flex: none;
+  color: var(--najimu-danger);
+}
+
+@keyframes najimu-load-late {
+  from {
+    opacity: 0;
+  }
+}
+
+/* In a row of other things: no room of its own, so the row is as high with it as without */
+.load.is-inline {
+  display: inline-flex;
+  flex-wrap: nowrap;
+  min-height: 0;
+  padding: 0;
+}
+
+/* In a row of a tree: the button goes below the words when both do not fit */
+.load.is-row {
+  flex: 1;
+  gap: var(--najimu-space-xs) var(--najimu-space-m);
+  min-width: 0;
+  min-height: 0;
+  padding: 0;
+  padding-block: var(--najimu-space-2xs);
+  overflow-wrap: break-word;
+}

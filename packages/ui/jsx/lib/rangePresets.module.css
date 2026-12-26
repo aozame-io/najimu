@@ -1,0 +1,27 @@
+/* Beside the calendar, or above it where the screen is narrow */
+.sides {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--najimu-space-m) var(--najimu-space-l);
+}
+
+.presets {
+  display: flex;
+  flex-direction: column;
+  gap: var(--najimu-space-2xs);
+}
+
+@media (width <= 480px) {
+  .presets {
+    flex-flow: row wrap;
+  }
+}
+
+button.preset {
+  justify-content: flex-start;
+}
+
+button.preset[aria-pressed="true"] {
+  color: var(--najimu-accent-text);
+  background: var(--najimu-accent-soft);
+}

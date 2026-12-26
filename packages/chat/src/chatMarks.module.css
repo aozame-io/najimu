@@ -1,0 +1,105 @@
+.divider {
+  display: flex;
+  gap: var(--najimu-space-m);
+  align-items: center;
+  font-size: var(--najimu-text-s);
+  color: var(--najimu-text-muted);
+  text-align: center;
+}
+
+.divider::before,
+.divider::after {
+  flex: 1;
+  min-width: var(--najimu-space-l);
+  content: "";
+  border-block-start: 1px solid var(--najimu-border);
+}
+
+.divider.is-unread {
+  font-weight: var(--najimu-weight-medium);
+  color: var(--najimu-accent-text);
+}
+
+.divider.is-unread::before,
+.divider.is-unread::after {
+  border-color: currentcolor;
+}
+
+.event {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--najimu-space-2xs) var(--najimu-space-s);
+  align-items: center;
+  justify-content: center;
+  font-size: var(--najimu-text-s);
+  color: var(--najimu-text-muted);
+  text-align: center;
+  overflow-wrap: anywhere;
+}
+
+.receipt {
+  display: inline-flex;
+  gap: var(--najimu-space-xs);
+  align-items: center;
+  font-size: var(--najimu-text-s);
+  color: var(--najimu-text-muted);
+}
+
+.receipt.is-read {
+  color: var(--najimu-accent-text);
+}
+
+/* As high as one line, also while it is empty */
+.typing {
+  box-sizing: content-box;
+  flex: none;
+  height: 1lh;
+  padding: 0 var(--najimu-space-l) var(--najimu-space-xs);
+  font-size: var(--najimu-text-s);
+  color: var(--najimu-text-muted);
+}
+
+.who {
+  display: flex;
+  gap: var(--najimu-space-s);
+  align-items: center;
+}
+
+.names {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.dots {
+  display: inline-flex;
+  flex: none;
+  gap: var(--najimu-space-2xs);
+}
+
+.dots > span {
+  width: 5px;
+  height: 5px;
+  background: currentcolor;
+  border-radius: var(--najimu-radius-full);
+  opacity: 0.35;
+  animation: najimu-typing-dot calc(var(--najimu-motion-loop) * 1.2) ease-in-out infinite;
+}
+
+.dots > span:nth-child(2) {
+  animation-delay: calc(var(--najimu-motion-loop) * 0.2);
+}
+
+.dots > span:nth-child(3) {
+  animation-delay: calc(var(--najimu-motion-loop) * 0.4);
+}
+
+@keyframes najimu-typing-dot {
+  30% {
+    opacity: 1;
+  }
+
+  60% {
+    opacity: 0.35;
+  }
+}

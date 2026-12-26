@@ -1,0 +1,55 @@
+{
+  "name": "@najimu/core",
+  "version": "0.1.0",
+  "private": true,
+  "description": "What the packages of Najimu share: the provider for the language, the theme and the look of an app, for React, Preact and hono/jsx",
+  "keywords": [
+    "provider",
+    "theme",
+    "i18n",
+    "react",
+    "preact",
+    "hono",
+    "ui"
+  ],
+  "license": "MIT",
+  "homepage": "https://github.com/aozame-io/najimu/tree/main/packages/core#readme",
+  "bugs": "https://github.com/aozame-io/najimu/issues",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/aozame-io/najimu.git",
+    "directory": "packages/core"
+  },
+  "type": "module",
+  "exports": {
+    "./hono": "./src/index.ts",
+    "./preact": "./src/index.ts",
+    "./react": "./src/index.ts",
+    "./hono/internal": "./src/internal.ts",
+    "./preact/internal": "./src/internal.ts",
+    "./react/internal": "./src/internal.ts",
+    "./jsx/react": "./src/runtime.react.ts",
+    "./jsx/hono": "./src/runtime.hono.ts",
+    "./jsx/preact": "./src/runtime.preact.ts"
+  },
+  "imports": {
+    "#jsx": {
+      "react": "./src/runtime.react.ts",
+      "hono": "./src/runtime.hono.ts",
+      "default": "./src/runtime.preact.ts"
+    },
+    "#jsx/*": {
+      "react": "react/*",
+      "hono": "hono/jsx/*",
+      "default": "./src/runtime.preact.ts"
+    }
+  },
+  "dependencies": {
+    "@najimu/theme": "workspace:*"
+  },
+  "devDependencies": {
+    "hono": "5.0.3",
+    "preact": "11.3.0",
+    "react": "19.3.1"
+  }
+}
