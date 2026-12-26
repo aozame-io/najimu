@@ -19,4 +19,12 @@ export type {
   ScatterTimeAxis,
 } from './scatterProps';
 export { Sparkline, type SparklineProps } from './sparkline';
+export { TimeSeriesChart } from './timeSeriesChart';
+export type {
+  TimeEvent,
+  TimeSeries,
+  TimeSeriesChartProps,
+  TimeSpan,
+  TimeStat,
+} from './timeSeriesProps';
 export { chartsJa, chartsZhHans } from './words';
