@@ -1,5 +1,5 @@
-/** Writes a color the ways style sheets do. */
-import type { Rgba } from './contrast';
+/** Writes a color the ways style sheets do, and reads how well two of them contrast. */
+import { contrastRatio, over, type Rgba } from './contrast';
 
 const round = (n: number, digits: number): string => String(Number(n.toFixed(digits)));
 
@@ -36,5 +36,23 @@ export function formatColor(color: Rgba, format: (typeof FORMATS)[number]): stri
   return `oklch(${round(l * 100, 1)}% ${round(c, 4)} ${round(h, 1)}${alpha})`;
 }
 
+/** Whether two colors are written the same as HEX. */
 export const sameColor = (a: Rgba, b: Rgba): boolean =>
   formatColor(a, 'HEX') === formatColor(b, 'HEX');
+
+export type ContrastReading = {
+  /** With two digits, rounded down, so that 4.49 does not read as a passing 4.5. */
+  ratio: string;
+  /** What it is enough for. `AA large` is large text and the parts of a control. */
+  passes: 'AAA' | 'AA' | 'AA large' | undefined;
+};
+
+/** How well a color is read on another. WCAG 2.2 asks for 4.5 (AAA: 7), and for 3 where it is large. */
+export function contrastWith(color: Rgba, background: Rgba): ContrastReading {
+  const behind = over(background, [255, 255, 255, 1]);
+  const ratio = contrastRatio(over(color, behind), behind);
+  return {
+    ratio: (Math.floor(ratio * 100) / 100).toFixed(2),
+    passes: ratio >= 7 ? 'AAA' : ratio >= 4.5 ? 'AA' : ratio >= 3 ? 'AA large' : undefined,
+  };
+}

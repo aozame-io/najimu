@@ -2,7 +2,7 @@
  * The styles of the rulers. They stand in a shadow root over the story, so that neither changes how
  * the other looks; `--k` is a pixel on the screen: the zoom of the canvas scales the whole page.
  */
-import { THICKNESS } from './rulerSize';
+import { RULER_SIZE } from './rulerSize';
 
 export const RULER_CSS = `
 :host { position: fixed; inset: 0; z-index: 2147483647; pointer-events: none; color-scheme: light;
@@ -14,8 +14,8 @@ button:focus-visible, .guide:focus-visible { outline: calc(2 * var(--k)) solid #
 /* Over a story of any color: a dark line and a light one */
 .guide:focus-visible { outline-color: #1d2330; box-shadow: 0 0 0 calc(2 * var(--k)) #ffd43b; }
 .ruler, .corner { position: absolute; top: 0; left: 0; overflow: hidden; color: #fff; background: #1d2330; }
-.top { width: 100%; height: calc(${String(THICKNESS)} * var(--k)); }
-.left { width: calc(${String(THICKNESS)} * var(--k)); height: 100%; }
+.top { width: 100%; height: calc(${String(RULER_SIZE)} * var(--k)); }
+.left { width: calc(${String(RULER_SIZE)} * var(--k)); height: 100%; }
 .corner { display: grid; place-items: center; width: calc(24 * var(--k)); height: calc(24 * var(--k)); }
 .ruler svg { display: block; width: 100%; height: 100%; }
 .ruler path { stroke: #aeb3bb; stroke-width: var(--k); }
@@ -37,10 +37,10 @@ button:focus-visible, .guide:focus-visible { outline: calc(2 * var(--k)) solid #
 .guide { position: absolute; pointer-events: auto; touch-action: none; }
 .guide::before { position: absolute; content: ""; background: #0a6ebd; box-shadow: 0 0 0 calc(0.5 * var(--k)) rgb(255 255 255 / 80%); }
 /* A guide starts below the ruler, so that it takes no room from the ruler's own target */
-.guide.x { top: calc(${String(THICKNESS)} * var(--k)); bottom: 0; width: calc(11 * var(--k)); margin-left: calc(-5 * var(--k)); cursor: ew-resize; }
-.guide.y { left: calc(${String(THICKNESS)} * var(--k)); right: 0; height: calc(11 * var(--k)); margin-top: calc(-5 * var(--k)); cursor: ns-resize; }
-.guide.x::before { top: calc(-${String(THICKNESS)} * var(--k)); bottom: 0; left: calc(5 * var(--k)); width: var(--k); }
-.guide.y::before { left: calc(-${String(THICKNESS)} * var(--k)); right: 0; top: calc(5 * var(--k)); height: var(--k); }
+.guide.x { top: calc(${String(RULER_SIZE)} * var(--k)); bottom: 0; width: calc(11 * var(--k)); margin-left: calc(-5 * var(--k)); cursor: ew-resize; }
+.guide.y { left: calc(${String(RULER_SIZE)} * var(--k)); right: 0; height: calc(11 * var(--k)); margin-top: calc(-5 * var(--k)); cursor: ns-resize; }
+.guide.x::before { top: calc(-${String(RULER_SIZE)} * var(--k)); bottom: 0; left: calc(5 * var(--k)); width: var(--k); }
+.guide.y::before { left: calc(-${String(RULER_SIZE)} * var(--k)); right: 0; top: calc(5 * var(--k)); height: var(--k); }
 .guide .label { background: #0a6ebd; }
 .guide.x .label { top: 0; left: calc(8 * var(--k)); }
 .guide.y .label { top: calc(8 * var(--k)); left: 0; }

@@ -5,51 +5,17 @@ import { flush, setupDom } from '../../../tests/dom';
 import { jsx } from '../../../tests/preact';
 import { all, clear, draw, named, one } from '../../../tests/stage';
 import type { PageToolsProps, PickedColor } from '../src/index';
+import { allOver, click, giveDropper, oneOver, pointAt, RED, setupPage, target } from './pageStage';
 
 setupDom();
+setupPage();
 const ui = await import('../src/index');
 const { devtoolsJa: ja } = await import('../src/words');
 const page = await import('../page/index');
 const { PageTools } = ui;
 const { UiProvider } = await import('../../core/src/index');
 
-const RED = '#ff0000';
-let painted = '';
-let style: HTMLStyleElement;
-beforeEach(() => {
-  Object.assign(HTMLCanvasElement.prototype, {
-    getContext: () => ({
-      clearRect: () => undefined,
-      fillRect: () => undefined,
-      set fillStyle(value: string) {
-        painted = value;
-      },
-      getImageData: () => ({ data: painted === RED ? [255, 0, 0, 255] : [0, 0, 0, 0] }),
-    }),
-  });
-  Object.defineProperty(globalThis, 'CSS', {
-    configurable: true,
-    value: { supports: (_: string, value: string) => value.startsWith('#') },
-  });
-  style = document.createElement('style');
-  style.textContent = `body { --brand: ${RED}; --najimu-accent: ${RED}; --tw-ring: ${RED}; --space: 4px }`;
-  document.head.append(style);
-});
-afterEach(() => {
-  clear();
-  style.remove();
-  Reflect.deleteProperty(globalThis, 'EyeDropper');
-});
-
-/** What the tools put on the page, outside of the bar. */
-const allOver = (selector: string): HTMLElement[] => [
-  ...document.querySelectorAll<HTMLElement>(selector),
-];
-const oneOver = (selector: string): HTMLElement => {
-  const [el] = allOver(selector);
-  if (el === undefined) throw new Error(`no ${selector}`);
-  return el;
-};
+afterEach(clear);
 
 const show = async (props: PageToolsProps = {}): Promise<void> => {
   draw(PageTools, props);
@@ -60,34 +26,6 @@ const press = async (name: string): Promise<void> => {
   await flush();
 };
 const isOn = (name: string): string | null => named(name).getAttribute('aria-pressed');
-/** Without a place of its own, which happy-dom has not: the element the pointer is on. */
-const pointAt = (el: Element): void => {
-  document.elementFromPoint = () => el;
-  document.dispatchEvent(new PointerEvent('pointermove', { bubbles: true }));
-};
-const click = (el: Element): MouseEvent => {
-  const event = new MouseEvent('click', { bubbles: true, cancelable: true, detail: 1 });
-  el.dispatchEvent(event);
-  return event;
-};
-const target = (): HTMLElement => {
-  const el = document.createElement('p');
-  el.textContent = 'Hello';
-  Object.assign(el.style, { backgroundColor: RED, color: RED });
-  document.body.append(el);
-  return el;
-};
-/** An eyedropper that takes `hex`, or that the user leaves with Escape. */
-const giveDropper = (hex: string | undefined): void => {
-  Object.assign(globalThis, {
-    EyeDropper: class {
-      open = (): Promise<{ sRGBHex: string }> =>
-        hex === undefined
-          ? Promise.reject(new DOMException('left', 'AbortError'))
-          : Promise.resolve({ sRGBHex: hex });
-    },
-  });
-};
 
 describe('the bar', () => {
   test('turns one tool on at a time, and off again, also when it goes', async () => {

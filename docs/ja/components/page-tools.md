@@ -69,6 +69,59 @@ page.stop();
 - `variablesWith` は、ある色を値に持つ CSS 変数を探します。`formatColor` は、色を HEX、RGB、OKLCH のどれかで書きます
 - 道具の表示は英語です。ほかの言葉は英語の文をキーにして `words` で渡します。例は `measurePage({ words: { Close: '閉じる' } })` です
 
+## 自分で道具を組み立てる {#tools-of-your-own}
+
+上の関数は、もっと小さな部品でできています。自作のボタンで動かす道具や、何度も入り切りする道具には、次の部品を使います。
+
+```ts file=src/ownTools.ts
+import {
+  createHoverOverlay,
+  createInspector,
+  createRulers,
+  describeBoxes,
+  pickPixel,
+  pointAtColor,
+  RULER_SIZE,
+} from '@najimu/devtools/page';
+
+export const inspector = createInspector();
+inspector.enable();
+inspector.disable();
+
+// The boxes that Measure draws, and the rulers beside them
+const boxes = createHoverOverlay({
+  label: describeBoxes,
+  inset: RULER_SIZE + 4,
+  onDraw: (target) => rulers.shade(target),
+});
+const rulers = createRulers({ onPause: boxes.setPaused });
+export const measure = (isOn: boolean) =>
+  [boxes, rulers].forEach((tool) => (isOn ? tool.enable() : tool.disable()));
+
+export async function pick() {
+  const color = await pickPixel();
+  if (color === 'unsupported') return (await pointAtColor())?.color;
+  return color === 'none' ? undefined : color;
+}
+```
+
+- `createInspector`、`createRulers`、`createHoverOverlay` が返すものは、`enable` で始まり、`disable` で止まります。要素の横に出す文は `label` で決めます。`elementAt` は、ある位置の要素をシャドウルートの中まで探します
+- `pickPixel` はブラウザーのスポイトを開くだけ、`pointAtColor` は要素の色を読むだけです。`pickColor` は両方を続けて使います。`<iframe>` の中のページのために外側のページがスポイトを開くときは、2 つを別々に使います
+- `sameColor` は 2 つの色が同じかどうかを、`contrastWith` は重ねたときのコントラストを調べます
+- `canvasScale` は、縮めて表示したフレームの中で、ページの 1 ピクセルが画面でどの大きさになるかを返します
+
+`VISION` には、見え方ごとの CSS の `filter` が入っています。ページの一部だけに掛けるときに使います。フィルターの中身は `VISION_FILTER_DEFS` にあるので、ページに 1 回だけ入れてください。
+
+```ts file=src/seeAs.ts
+import { VISION, VISION_FILTER_DEFS, type Vision } from '@najimu/devtools/page';
+
+document.body.insertAdjacentHTML('beforeend', VISION_FILTER_DEFS);
+
+export const seeAs = (el: HTMLElement, vision: Vision) => {
+  el.style.filter = VISION[vision];
+};
+```
+
 ## 知っておくこと {#what-to-know}
 
 - 画面のどの点からでも色を取れるのは、パソコンの Chrome と Edge です。ほかのブラウザーでは押した要素の色になるので、画像やグラデーションの中の色は取れません
@@ -77,4 +130,4 @@ page.stop();
 - 別のオリジンのスタイルシートは、ブラウザーがページに読ませません。そこにある変数とメディアクエリは対象になりません
 - `<iframe>` の中は調べません
 
-<!-- translated from: e8918cd4f177 -->
+<!-- translated from: 2949996279b5 -->

@@ -17,7 +17,7 @@ export function toRgba(color: string): Rgba | undefined {
   return [r, g, b, a / 255];
 }
 
-function over(top: Rgba, below: Rgba): Rgba {
+export function over(top: Rgba, below: Rgba): Rgba {
   const mix = (i: 0 | 1 | 2): number => top[i] * top[3] + below[i] * (1 - top[3]);
   return [mix(0), mix(1), mix(2), 1];
 }
@@ -31,7 +31,7 @@ function luminance(color: Rgba): number {
   return 0.2126 * channel(color[0]) + 0.7152 * channel(color[1]) + 0.0722 * channel(color[2]);
 }
 
-function contrastRatio(a: Rgba, b: Rgba): number {
+export function contrastRatio(a: Rgba, b: Rgba): number {
   const [light = 0, dark = 0] = [luminance(a), luminance(b)].toSorted((x, y) => y - x);
   return (light + 0.05) / (dark + 0.05);
 }

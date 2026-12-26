@@ -25,7 +25,7 @@
 }
 
 /* a drag is followed at once */
-.device-frame:has(> .pad:active) .turn {
+.device-frame:has(> [role="slider"]:active) .turn {
   transition: none;
 }
 
@@ -45,22 +45,4 @@
   object-fit: cover;
   object-position: top;
   border: 0;
-}
-
-/* Over the device. A swipe up or down still scrolls the page */
-.pad {
-  position: absolute;
-  inset: 0;
-  touch-action: pan-y;
-  cursor: grab;
-  border-radius: var(--najimu-radius-m);
-}
-
-.pad:active {
-  cursor: grabbing;
-}
-
-.pad:focus-visible {
-  outline: 2px solid var(--najimu-accent-text);
-  outline-offset: 2px;
 }

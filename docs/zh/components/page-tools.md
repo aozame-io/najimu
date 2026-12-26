@@ -69,6 +69,59 @@ page.stop();
 - `variablesWith` 查找值为某种颜色的 CSS 变量，`formatColor` 把颜色写成 HEX、RGB 或 OKLCH
 - 工具显示的是英语。其他语言用 `words` 传入，以英语原文为键：`measurePage({ words: { Close: '閉じる' } })`
 
+## 自己组合工具 {#tools-of-your-own}
+
+上面的函数由更小的部件组成。如果工具有自己的按钮，或需要反复开关，可以使用这些部件：
+
+```ts file=src/ownTools.ts
+import {
+  createHoverOverlay,
+  createInspector,
+  createRulers,
+  describeBoxes,
+  pickPixel,
+  pointAtColor,
+  RULER_SIZE,
+} from '@najimu/devtools/page';
+
+export const inspector = createInspector();
+inspector.enable();
+inspector.disable();
+
+// The boxes that Measure draws, and the rulers beside them
+const boxes = createHoverOverlay({
+  label: describeBoxes,
+  inset: RULER_SIZE + 4,
+  onDraw: (target) => rulers.shade(target),
+});
+const rulers = createRulers({ onPause: boxes.setPaused });
+export const measure = (isOn: boolean) =>
+  [boxes, rulers].forEach((tool) => (isOn ? tool.enable() : tool.disable()));
+
+export async function pick() {
+  const color = await pickPixel();
+  if (color === 'unsupported') return (await pointAtColor())?.color;
+  return color === 'none' ? undefined : color;
+}
+```
+
+- `createInspector`、`createRulers` 和 `createHoverOverlay` 返回的对象用 `enable` 打开，用 `disable` 关闭。`label` 决定元素旁边显示的文字，`elementAt` 查找某一点上的元素，包括 shadow root 里面的
+- `pickPixel` 只打开浏览器的取色器，`pointAtColor` 只读取元素的颜色，`pickColor` 则两者都用。外层页面替 `<iframe>` 里的页面打开取色器时，需要分开使用
+- `sameColor` 比较两种颜色是否相同，`contrastWith` 给出一种颜色在另一种颜色上的对比度
+- `canvasScale` 返回在缩小显示的框架中，页面的一个像素在屏幕上有多大
+
+`VISION` 包含每种视觉对应的 CSS `filter`，用于只处理页面的一部分。滤镜的内容在 `VISION_FILTER_DEFS` 里，需要在页面中放入一次：
+
+```ts file=src/seeAs.ts
+import { VISION, VISION_FILTER_DEFS, type Vision } from '@najimu/devtools/page';
+
+document.body.insertAdjacentHTML('beforeend', VISION_FILTER_DEFS);
+
+export const seeAs = (el: HTMLElement, vision: Vision) => {
+  el.style.filter = VISION[vision];
+};
+```
+
 ## 注意事项 {#what-to-know}
 
 - 只有电脑上的 Chrome 和 Edge 能拾取屏幕上任意一点的颜色。在其他浏览器中，得到的是所点元素的颜色，因此无法拾取图片或渐变里的颜色
@@ -77,4 +130,4 @@ page.stop();
 - 浏览器不允许页面读取其他来源的样式表，因此其中的变量和媒体查询不在范围内
 - 不检查 `<iframe>` 里面的内容
 
-<!-- translated from: e8918cd4f177 -->
+<!-- translated from: 2949996279b5 -->
