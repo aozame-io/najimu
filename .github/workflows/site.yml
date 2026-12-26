@@ -5,7 +5,7 @@
 #   /alpha/  など、正式版より新しいプレリリースのチャンネル
 #   /main/   まだ npm に出していない main
 # Pages は 1 回のデプロイで全体が入れ替わるので、毎回全チャンネルを作る。
-# main に入ったときと、リリースがタグを打った後（release.yml が起動する）に動く。PR では、ビルドできるかだけを見る。
+# main に入ったときと、リリースがタグを打った後（release.yml が起動する）に動く。PR では、ビルドできるかだけを見る（ガイドの見本は ci.yml が動かして確かめる）。
 #
 # **最初の 1 回だけ、リポジトリの Settings → Pages → Source を「GitHub Actions」にする。** していないと deploy で落ちる。
 # 鍵は置かない（Pages への認証は OIDC）。
@@ -57,7 +57,7 @@ jobs:
           GITHUB_TOKEN: ${{ github.token }}
       - name: PR のガイドとカタログをビルドする
         if: github.event_name == 'pull_request'
-        run: mise run docs:check && mise run site:build
+        run: mise run site:build
       - name: 全チャンネルをビルドする
         if: github.event_name != 'pull_request'
         run: mise run site:channels

@@ -26,7 +26,7 @@ Najimu - UI components for React, Preact, and Hono
 | [`@najimu/core`](packages/core)             | 言語・明暗・見た目を伝える `UiProvider`。ほかのパッケージが連れてくる |
 | [`@najimu/theme`](packages/theme)           | 色・余白・文字の値（CSS だけ）。ほかのパッケージが連れてくる          |
 
-使い方は[ガイド](docs/ja/README.md)にあります（[英語](docs/README.md)・[中国語](docs/zh/README.md)）。npm にはまだ出していません。
+使い方は[ガイド](docs/ja/README.md)にあります（[英語](docs/README.md)・[中国語](docs/zh/README.md)）。版ごとの違いは [Releases](https://github.com/aozame-io/najimu/releases) にあります。
 
 - `core` と `theme` は、ほかのパッケージの依存として入ります。地図やグラフだけを使うアプリに `ui` は入りません。
 - 版は全部そろえます。それぞれが、ほかの `@najimu/*` を同じ版で名指しするので、アプリの `core` は 1 つになります。

@@ -39,3 +39,29 @@ jobs:
       - run: mise run check
       # npm に出す形を全部作ってみる（公開のときに初めて落ちないように）
       - run: mise run pack
+
+  examples:
+    name: 見本を Chrome で動かす
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: mise（ツールと依存関係）
+        uses: jdx/mise-action@409a78585f16b1cb5a75497118d8054c35839b01 # v5.6.2
+        with:
+          # mise.toml の min_version と同じ版。上げるときは両方
+          version: 2026.12.13
+          cache: true
+      # まっさらなランナーでは Chrome の最初の起動が遅いので、1 度だけ単独で起こしておく。使えるかは後の試験が確かめる
+      - name: Chrome を温める
+        run: google-chrome --headless --user-data-dir="$RUNNER_TEMP/chrome-warm" --dump-dom about:blank
+        timeout-minutes: 3
+        continue-on-error: true
+      # 1 つ落ちても残りを回して、壊れた所を 1 度に全部見せる
+      - run: mise run test:stories
+      - run: mise run test:a11y
+        if: ${{ !cancelled() }}
+      - run: mise run test:docs
+        if: ${{ !cancelled() }}

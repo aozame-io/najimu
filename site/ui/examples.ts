@@ -19,6 +19,23 @@ const literal = (value: string): string =>
     (char) => `\\u${(char.codePointAt(0) ?? 0).toString(16).padStart(4, '0')}`,
   );
 
+/** 見本を出すページの見た目。見本の検査（scripts/docsSnippets.ts）も、同じ背景と字の色で見る */
+export const EXAMPLE_PAGE = `body {
+  padding: 24px;
+  margin: 0;
+  font: var(--najimu-text-m) / 1.45 var(--najimu-font);
+  color: var(--najimu-text);
+  background: var(--najimu-bg);
+}
+/* \`AppLayout\` は窓いっぱいになる。枠は中身に合わせて伸びるので、窓の高さのままだと伸び続ける */
+body:has(> #root .najimu-appLayout-app-layout) {
+  padding: 0;
+}
+.najimu-appLayout-app-layout {
+  min-height: 300px;
+}
+`;
+
 const PAGE = `<!doctype html>
 <html lang="en">
   <head>
@@ -28,21 +45,7 @@ const PAGE = `<!doctype html>
     <title>Najimu example</title>
     <link rel="stylesheet" href="styles.css" />
     <style>
-      body {
-        padding: 24px;
-        margin: 0;
-        font: var(--najimu-text-m) / 1.45 var(--najimu-font);
-        color: var(--najimu-text);
-        background: var(--najimu-bg);
-      }
-      /* \`AppLayout\` は窓いっぱいになる。枠は中身に合わせて伸びるので、窓の高さのままだと伸び続ける */
-      body:has(> #root .najimu-appLayout-app-layout) {
-        padding: 0;
-      }
-      .najimu-appLayout-app-layout {
-        min-height: 300px;
-      }
-    </style>
+${EXAMPLE_PAGE}    </style>
   </head>
   <body>
     <div id="root"></div>
