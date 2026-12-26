@@ -1,10 +1,10 @@
 /** What stays in shape beside a long text, and what takes the whole width, for each framework, in a real Chrome. */
 import { afterAll, beforeAll, describe, expect, test } from 'bun:test';
 
-import { FRAMEWORKS } from '../../../scripts/library/compile';
-import { warmChrome } from '../../../tests/chrome';
-import { PACK_TIME } from '../../../tests/packed';
-import { openPages, type Pages } from './openPages';
+import { openPages, type Pages } from '../../packages/ui/tests/openPages';
+import { FRAMEWORKS } from '../../scripts/library/compile';
+import { warmChrome } from '../chrome';
+import { PACK_TIME } from '../packed';
 
 warmChrome();
 

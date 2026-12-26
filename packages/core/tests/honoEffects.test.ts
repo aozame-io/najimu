@@ -3,8 +3,8 @@ import { afterEach, expect, test } from 'bun:test';
 import { jsx, useLayoutEffect, useState } from 'hono/jsx';
 import { createRoot } from 'hono/jsx/dom/client';
 
-import { flush, setupDom } from '../../../../tests/dom';
-import { useEffect } from '../../../core/src/runtime.honoEffects';
+import { flush, setupDom } from '../../../tests/dom';
+import { useEffect } from '../src/runtime.honoEffects';
 
 setupDom();
 afterEach(() => document.body.replaceChildren());

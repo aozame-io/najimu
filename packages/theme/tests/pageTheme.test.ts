@@ -6,7 +6,7 @@ import { chrome } from '../../icons/tests/page';
 
 warmChrome();
 
-const TOKENS = new URL('../../theme/src/tokens/', import.meta.url).pathname;
+const TOKENS = new URL('../src/tokens/', import.meta.url).pathname;
 let view: Bun.WebView;
 beforeAll(async () => {
   const names = await Array.fromAsync(new Bun.Glob('*.css').scan(TOKENS));

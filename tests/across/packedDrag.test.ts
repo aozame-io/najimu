@@ -4,9 +4,9 @@ import { mkdtemp, rm } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 
-import { FRAMEWORKS } from '../../../scripts/library/compile';
-import { nodeLoads } from '../../../tests/nodeLoads';
-import { install, PACK_TIME } from '../../../tests/packed';
+import { FRAMEWORKS } from '../../scripts/library/compile';
+import { nodeLoads } from '../nodeLoads';
+import { install, PACK_TIME } from '../packed';
 
 let dir: string;
 beforeAll(async () => {

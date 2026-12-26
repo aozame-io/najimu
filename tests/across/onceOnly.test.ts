@@ -7,9 +7,9 @@ import { mkdir, mkdtemp, readdir, rm, symlink } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { dirname, join } from 'node:path';
 
-import { FRAMEWORKS, SOURCES, type Framework } from '../../../scripts/library/compile';
-import { install, PACK_TIME } from '../../../tests/packed';
-import own from '../package.json' with { type: 'json' };
+import own from '../../packages/core/package.json' with { type: 'json' };
+import { FRAMEWORKS, SOURCES, type Framework } from '../../scripts/library/compile';
+import { install, PACK_TIME } from '../packed';
 
 let app: string;
 beforeAll(async () => {

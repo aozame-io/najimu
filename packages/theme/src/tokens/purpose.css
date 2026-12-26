@@ -3,7 +3,7 @@
  *
  * A theme (`addons.setConfig({ theme })`) sets the same names on <html>: src/theming.ts maps
  * Storybook's variable names to them. Its two base themes hold the colors below once more, because
- * they are also a public API; packages/ui/tests/tokens.test.ts keeps the two in step.
+ * they are also a public API; packages/theme/tests/tokens.test.ts keeps the two in step.
  * What each name is for is written in ../../docs/tokenNames.ts, which the catalog of this package shows.
  */
 
