@@ -1,0 +1,223 @@
+/* All in one place, as wide as the widest, and each moved up from there: a logarithmic axis is not even */
+.upward {
+  display: grid;
+  height: var(--plot-height);
+  font-variant-numeric: tabular-nums;
+  text-align: end;
+}
+
+.tick {
+  position: relative;
+  grid-area: 1 / 1;
+  align-self: end;
+  height: 0;
+  line-height: 0;
+}
+
+/* The lines go on beyond the period that is shown */
+.lines {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+}
+
+.line {
+  stroke-width: 1.5;
+}
+
+.is-stacked {
+  opacity: 0.35;
+}
+
+.bars {
+  fill: var(--mark);
+}
+
+/* When something happened. A line of its own kind: those of the values are dashed and go across */
+.event {
+  --mark: var(--najimu-text-muted);
+
+  position: absolute;
+  inset-block: 0;
+  border-inline-start: 1px solid var(--mark);
+}
+
+.event::before,
+.flag {
+  background: var(--mark, var(--najimu-text-muted));
+  clip-path: polygon(0 0, 100% 0, 50% 100%);
+}
+
+.event::before {
+  position: absolute;
+  inset-block-start: 0;
+  inset-inline-start: -5px;
+  width: 9px;
+  height: 7px;
+  content: "";
+}
+
+.event.is-span {
+  background: color-mix(in srgb, var(--mark) 14%, transparent);
+  border-inline-end: 1px solid var(--mark);
+}
+
+.flag {
+  flex: none;
+  width: 10px;
+  height: 7px;
+}
+
+/* The part of the time that is about to be zoomed into */
+.marked {
+  position: absolute;
+  inset-block: 0;
+  pointer-events: none;
+  background: color-mix(in srgb, var(--najimu-accent) 16%, transparent);
+  border-inline: 1px solid var(--najimu-accent-text);
+}
+
+.now {
+  position: absolute;
+  inset-block: 0;
+  pointer-events: none;
+  border-inline-start: 1px solid color-mix(in srgb, var(--najimu-border), var(--najimu-text-muted));
+}
+
+.dot {
+  position: absolute;
+  inset-inline-start: 0;
+  width: var(--najimu-space-m);
+  height: var(--najimu-space-m);
+  background: var(--mark);
+  border-radius: 50%;
+  box-shadow: 0 0 0 2px var(--najimu-surface);
+  transform: translate(-50%, 50%);
+}
+
+.tip {
+  max-width: min(320px, 50cqi);
+}
+
+.time {
+  color: var(--najimu-text-muted);
+}
+
+.row {
+  display: flex;
+  gap: var(--najimu-space-s);
+  align-items: center;
+  min-width: 0;
+}
+
+.row .name {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.row b {
+  padding-inline-start: var(--najimu-space-l);
+  margin-inline-start: auto;
+  font-weight: var(--najimu-weight-bold);
+  font-variant-numeric: tabular-nums;
+}
+
+/* All of the plot. What it shows lies over it and lets the pointer through. A finger can still scroll the page up and down */
+.slider {
+  position: absolute;
+  inset: 0;
+  touch-action: pan-y;
+  border-radius: var(--najimu-radius-s);
+}
+
+.slider.is-zoomable {
+  cursor: crosshair;
+}
+
+.slider:focus-visible {
+  outline: 2px solid var(--najimu-accent-text);
+  outline-offset: 2px;
+}
+
+.across {
+  position: relative;
+  grid-column: 2;
+  height: 1lh;
+  font-variant-numeric: tabular-nums;
+}
+
+.moment {
+  position: absolute;
+  white-space: nowrap;
+  transform: translateX(-50%);
+}
+
+/* Those at the edges stay in the chart */
+.moment.is-first {
+  transform: none;
+}
+
+.moment.is-last {
+  transform: translateX(-100%);
+}
+
+/* In `em`, as larger text needs more room: 640px where the app has not changed the size of the text */
+@container (max-width: 53.333em) {
+  .moment.is-extra {
+    visibility: hidden;
+  }
+}
+
+.legend {
+  gap: 0 var(--najimu-space-m);
+}
+
+.toggle {
+  display: inline-flex;
+  gap: var(--najimu-space-s);
+  align-items: center;
+  min-height: var(--najimu-control-s);
+  padding: 0 var(--najimu-space-xs);
+  font: inherit;
+  color: inherit;
+  text-align: start;
+  background: none;
+  border: 0;
+  border-radius: var(--najimu-radius-s);
+}
+
+button.toggle {
+  cursor: pointer;
+}
+
+button.toggle:hover {
+  background: var(--najimu-surface-hover);
+}
+
+.toggle:focus-visible {
+  outline: 2px solid var(--najimu-accent-text);
+  outline-offset: -2px;
+}
+
+/* Hidden: struck through too, as the color alone would not say it */
+.toggle[aria-pressed="false"] {
+  text-decoration: line-through;
+}
+
+.toggle[aria-pressed="false"] > span {
+  opacity: 0.3;
+}
+
+.stats {
+  max-height: 180px;
+  overflow: auto;
+}
+
+.stats:focus-visible {
+  outline: 2px solid var(--najimu-accent-text);
+  outline-offset: -2px;
+  border-radius: var(--najimu-radius-s);
+}

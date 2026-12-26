@@ -143,6 +143,14 @@ export function stackOf(values: readonly (number | null)[]): (Part | null)[] {
 export const fromZero = (values: readonly (number | null)[]): (Part | null)[] =>
   values.map((to) => (to === null ? null : { from: 0, to }));
 
+/** The smallest of them, or `first`. Not `Math.min(...values)`: a call with very many arguments throws. */
+export const leastOf = (values: readonly number[], first = Infinity): number =>
+  values.reduce((least, value) => Math.min(least, value), first);
+
+/** The largest of them, or `first`. */
+export const mostOf = (values: readonly number[], first = -Infinity): number =>
+  values.reduce((most, value) => Math.max(most, value), first);
+
 type Ends = {
   min?: number | undefined;
   max?: number | undefined;
@@ -155,8 +163,8 @@ export function axisOf(rows: readonly (readonly (Part | null)[])[], ends: Ends =
     ...rows.flat().flatMap((part) => (part === null ? [] : [part.from, part.to])),
     ...(ends.marks ?? []).map(({ value }) => value).filter((value) => Number.isFinite(value)),
   ];
-  const low = ends.min ?? Math.min(0, ...all);
-  const high = ends.max ?? Math.max(0, ...all);
+  const low = ends.min ?? leastOf(all, 0);
+  const high = ends.max ?? mostOf(all, 0);
   return scaleOf(low, Math.max(low, high));
 }
 

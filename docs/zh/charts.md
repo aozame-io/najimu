@@ -1,6 +1,6 @@
 # 图表
 
-`@najimu/charts` 用 Najimu 的外观绘制数字：柱状图（并排或堆叠）、折线图、环形图、排行、散点图、热力图和迷你图。它是一个独立的包，
+`@najimu/charts` 用 Najimu 的外观绘制数字：柱状图（并排或堆叠）、折线图、环形图、排行、散点图、用于监控的时间序列图、热力图和迷你图。它是一个独立的包，
 不用图表的应用不会带上它的任何内容。要把图表放在一个页面上并让用户排列，请看[仪表盘](./components/dashboards.md)。
 
 ```sh
@@ -42,7 +42,7 @@ Preact 从 `@najimu/charts/preact` 导入，hono/jsx 从 `@najimu/charts/hono` �
 
 - **小。** 底层没有图表库，也不用 canvas。绘图区是 HTML 和 CSS，只有线、圆环和点使用 SVG。
 - **HTML 即完整。** 不在浏览器中测量任何东西。服务器写出整个图表，图表跟随所在位置的宽度。悬停时显示的数字由 CSS 实现，
-  因此只有 HTML 的页面（例如报告）不用脚本也能显示，用手指轻触时也一样。只有散点图的点需要页面的脚本才能显示数字。
+  因此只有 HTML 的页面（例如报告）不用脚本也能显示，用手指轻触时也一样。只有散点图和 `TimeSeriesChart` 需要页面的脚本才能显示数字。
 - **看不见也能读。** 每个图表的数字都以文字形式存在于表格或列表中，系列的名称列在图例中。
 
 ## 数据 {#data}
@@ -192,6 +192,65 @@ export default function Visits() {
 
 大小不同的两种量（例如访问量和百分比的比率）要画成两个图表。数值轴有意只有一条：有两条时，线在哪里相交取决于轴的选取方式，
 并不说明数字本身。
+
+## 持续观察的数字 {#numbers-that-are-watched}
+
+`TimeSeriesChart` 用于仪表盘上持续观察的内容：响应时间、请求数、处理器使用率。绘图区是一个时间段，行可以在其中的任何时间。
+`LineChart` 则为每一行留一个位置，并在下方写出名称：报告中的日和月请用它。
+
+```tsx file=src/Latency.tsx live=420
+import { TimeSeriesChart, type TimeSpan } from '@najimu/charts/react';
+import { useState } from 'react';
+
+const rows = Array.from({ length: 60 }, (_, minute) => {
+  const slow = minute > 34 && minute < 46 ? 240 : 0;
+  return {
+    at: `2026-12-22T09:${String(minute).padStart(2, '0')}`,
+    p50: 48 + (minute % 7) * 2 + slow / 4,
+    p95: 130 + (minute % 5) * 9 + slow,
+  };
+});
+
+export default function Latency() {
+  const [span, setSpan] = useState<TimeSpan>();
+  return (
+    <>
+      <TimeSeriesChart
+        label="Response time"
+        data={rows}
+        x="at"
+        series={[
+          { key: 'p50', label: 'p50' },
+          { key: 'p95', label: 'p95' },
+        ]}
+        format={{ style: 'unit', unit: 'millisecond' }}
+        marks={[{ value: 300, label: 'Alert', color: 8 }]}
+        events={[{ at: '2026-12-22T09:33', label: 'Release 4.2' }]}
+        stats={['last', 'mean', 'max']}
+        onZoom={setSpan}
+        {...span}
+      />
+      <button type="button" disabled={span === undefined} onClick={() => setSpan(undefined)}>
+        Show all
+      </button>
+    </>
+  );
+}
+```
+
+- **某个时间的数字**显示在指针处，也可以用方向键查看。用手指时，沿绘图区移动即可读取。
+- **按下图例中的名称**会隐藏该系列，数值轴随之变化。`stats` 在每个名称旁显示最新、最小、平均和最大的数字。
+- **拖动可以选中一段**，`onZoom` 会给出它的两端。加载这一段，再作为 `from` 和 `to` 传回。用键盘时，<kbd>Shift</kbd> 加方向键选中，
+  <kbd>Enter</kbd> 放大。并非所有人都能拖动，手指也不能放大：请在页面上同时提供选择时间段的方式。
+- **`group` 相同的图表**会一起显示指针所在的时间，在一个图表中看到的峰值可以在其他图表中对照。
+- **`shape`** 选择线、带填充的线或柱子。`stacked` 让系列逐层堆叠，`log` 使用对数数值轴。
+
+行很多也没有问题：大约两千行以上时，图表只绘制屏幕上能分辨的部分。每一小段时间的最小值和最大值总会保留，因此只有一行的峰值也不会丢失。
+表格在 120 行以内包含每一行；更多时，给出每个系列的最新、最小、平均和最大的数字。
+
+时间的写法与[日期和时间](#days-and-times)相同：不带时区，这里还可以写秒。
+
+<!-- props: TimeSeriesChartProps TimeSeries TimeEvent -->
 
 ## 目标与上一期 {#a-goal-and-the-period-before}
 
@@ -503,6 +562,7 @@ export default function Profit() {
 - `label` 是图表的名称，也是表格的标题。`xLabel` 是表格第一列的表头。
 - 对屏幕阅读器来说，`DonutChart` 和 `BarList` 是列表，每个数字都写了出来。
 - 散点图的点同时也是一个列表，用方向键从一个点到下一个点。表格中有全部的点。
+- `TimeSeriesChart` 是沿时间移动的滑块，会朗读该处的数字。`events` 的内容在表格之前朗读。
 - `marks` 的名称和数字在表格之前朗读。
 - 悬停时显示的数字与表格中的相同。指针不动时，按 <kbd>Esc</kbd> 可以收起它们。
 - 用手指轻触一个位置，也会显示那里的数字。为此，图表会在轻触或点击时获得焦点。<kbd>Tab</kbd> 键不会停在它上面。
@@ -520,7 +580,7 @@ export default function Profit() {
 
 ## 这里没有的 {#what-is-not-here}
 
-缩放，以及任何有两条数值轴的图表。这些请使用图表库，并把上面的图表颜色交给它。
+任何有两条数值轴的图表。这类图表请使用图表库，并把上面的图表颜色交给它。
 世界地图在 [`@najimu/maps`](./maps.md) 中。
 
-<!-- translated from: 7095f90c63c8 -->
+<!-- translated from: 24fc97fca02b -->
