@@ -856,7 +856,7 @@ export default function Jobs() {
 `FilterBar` 也可以筛选表格以外的内容：列表、卡片页面、地图。`fields` 的每一项都有一个按钮，生效的条件列在下方，可以逐个移除，`count` 说明还剩多少。
 `SearchField` 放在它的内容中。
 
-```tsx file=src/Orders.tsx live=360
+```tsx file=src/FindOrders.tsx live=360
 import {
   FilterBar,
   filterRows,
@@ -983,4 +983,4 @@ export default function Results() {
 
 <!-- props: Highlight -->
 
-<!-- translated from: b099d171fa44 -->
+<!-- translated from: bfb4aaff871b -->

@@ -153,7 +153,7 @@ The browser goes by the name of the file, so look at the content on the server.
 `maxFileSize` and `maxFiles` keep out what is too large and too many. `onRefuse` gets the reason of each file, `type`, `size` or
 `count`, so that you can say what to do about it:
 
-```tsx
+```tsx nocheck
 <DropZone
   title="Drop pictures here, or choose them"
   accept="image/*"
