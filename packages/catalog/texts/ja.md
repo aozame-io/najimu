@@ -91,7 +91,7 @@
 
 ## components-eventtimeline--newest-first
 
-`newestFirst` を渡すと最後の行がいちばん上に来るので、今日からさかのぼって読めます。`note` は行の右端に短い言葉を出します。
+`newestFirst` を渡すと最後の行がいちばん上に来るので、今日からさかのぼって読めます。`open` で、その行を最初から開いておけます。`note` は行の右端に短い言葉を出します。
 
 ## components-eventtimeline--weeks
 

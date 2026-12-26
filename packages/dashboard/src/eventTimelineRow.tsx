@@ -161,6 +161,8 @@ export type EventTimelineRowProps = Shared & {
   newestFirst: boolean;
   /** At the end of the row. */
   note?: ReactNode;
+  /** Whether it starts open. */
+  open: boolean;
 };
 
 export function EventTimelineRow({
@@ -171,10 +173,11 @@ export function EventTimelineRow({
   times,
   newestFirst,
   note,
+  open,
 }: EventTimelineRowProps) {
   const words = useWords();
   const id = useId();
-  const [isOpen, setIsOpen] = useState(false);
+  const [isOpen, setIsOpen] = useState(open);
   const { events, bands, isEmpty } = row;
   const drawn = drawnOf(events);
   const left = events.length - drawn.length;

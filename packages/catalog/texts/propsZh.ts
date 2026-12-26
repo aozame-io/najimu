@@ -508,6 +508,8 @@ export const PROPS_ZH: Readonly<Record<string, string>> = {
     '`unit="week"` 时一周的第一天，0 为星期日。省略时按该国家的习惯。',
   'The last row on top, and the last event first in each row: for reading back from today.':
     '最后一行排在最上面，每行中也先显示最后的事件：适合从今天往回读。',
+  'Which rows are open at first, also in a page without a script. A number counts from the top, past those in which nothing happened: with `newestFirst`, `1` is the newest. Or say it for each row.':
+    '一开始就展开的行，在没有脚本的页面中也是如此。数字从上往下数，跳过没有事件的行：使用 `newestFirst` 时，`1` 是最新的一行。也可以传入函数，逐行决定。',
   'A few words at the end of a row, such as `Red 9.4 h` or a `Badge`. Asked for each row, also for a stretch in which nothing happened. Nothing to press: the row is a button itself.':
     '行末的简短文字，例如 `Red 9.4 h` 或 `Badge`。每一行都会调用，包括没有事件的行。行本身就是按钮，请不要放可以按的东西。',
   'Its first moment, as a clock on the wall shows it: `2026-12-22T00:00`.':

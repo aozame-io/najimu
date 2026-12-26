@@ -787,13 +787,23 @@ function note({ start }: EventSpan) {
 
 export default function Jobs() {
   return (
-    <EventTimeline label="Jobs" events={jobs} unit="week" weekStart={1} newestFirst note={note} />
+    <EventTimeline
+      label="Jobs"
+      events={jobs}
+      unit="week"
+      weekStart={1}
+      newestFirst
+      open={1}
+      note={note}
+    />
   );
 }
 ```
 
 - `note` 会收到该行的 `start`、`end` 和 `events`。没有事件的行也会调用它，这样的行可能长达数周。它也可以返回 `Badge`，但不要放可以按的东西：
   行本身就是按钮
+- `open` 让一些行一开始就展开，在没有脚本的页面中也是如此。`open={1}` 是从上往下第一个有事件的行；使用 `newestFirst` 时就是最新的一行。
+  要展开其他行，请传入函数：`open={({ start }) => start.startsWith('2026-12-14')}`。之后由读者自己展开和收起
 - 一周的第一天按读者所在国家的习惯。在 `note` 中按周查找数值时，请设置 `weekStart`，让所有人看到的星期都一致
 
 <!-- props: EventTimeline TimelineEvent EventKind EventPeriod EventSpan -->
@@ -822,4 +832,4 @@ export default function Results() {
 
 <!-- props: Highlight -->
 
-<!-- translated from: 8fdd1ba4561a -->
+<!-- translated from: 10afb097ba0c -->

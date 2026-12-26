@@ -91,7 +91,7 @@
 
 ## components-eventtimeline--newest-first
 
-传入 `newestFirst` 时，最后一行排在最上面，可以从今天往回读。`note` 在行末显示简短的文字。
+传入 `newestFirst` 时，最后一行排在最上面，可以从今天往回读。`open` 让这一行一开始就展开。`note` 在行末显示简短的文字。
 
 ## components-eventtimeline--weeks
 
