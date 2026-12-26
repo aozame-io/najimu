@@ -2564,6 +2564,87 @@ export const PROPS_JA: Readonly<Record<string, string>> = {
     'ボタンになる `<summary>` と `MenuBody`。',
   'Lays the list over the page, lined up with this side of the button. Left out, the CSS places it.':
     '一覧をページの上に重ね、ボタンのこの側にそろえます。省くと CSS で置きます。',
+  'Who takes part, the most important first. The person at the screen has `mine`.':
+    '参加者。大事な人から順に並べます。画面の前の本人には `mine` を付けます。',
+  'What they are, for screen readers: `People in the call`.':
+    '何が並んでいるか。読み上げソフト用です。例: `People in the call`',
+  'The id of the one that is shown large, `null` for nobody. Left out, the grid keeps it itself: a screen that is shared is large until the person chooses something else.':
+    '大きく見せる 1 人の id。だれも大きくしないなら `null`。省くと部品が自分で覚えます。共有された画面は、使う人がほかを選ぶまで大きく出ます。',
+  'The most tiles at once, 9 if left out. The others are behind a button, and are still heard.':
+    '一度に並べる数の上限。省くと 9。残りの人はボタンで見られ、声はそのまま聞こえます。',
+  'The speaker the voices come out of: an id of `useCallDevices`.':
+    '声を出すスピーカー。`useCallDevices` の id です。',
+  'The camera is off. With `onCameraOffChange`, a button changes it.':
+    'カメラがオフ。`onCameraOffChange` を渡すと、切り替えるボタンが出ます。',
+  'The person shares a screen. With `onSharingChange`, a button changes it.':
+    '画面を共有中。`onSharingChange` を渡すと、切り替えるボタンが出ます。',
+  'The person raised a hand. With `onHandRaisedChange`, a button changes it.':
+    '手を挙げている。`onHandRaisedChange` を渡すと、切り替えるボタンが出ます。',
+  'What a button with a gear opens: `CallDevices`.': '歯車のボタンで開くもの。`CallDevices` など。',
+  'Leaves the call.': '通話から抜けます。',
+  'The name of the button that leaves: `Leave the call`.':
+    '抜けるボタンの名前。例: `Leave the call`',
+  'More buttons, before the one that leaves: for the chat, for reactions.':
+    '抜けるボタンの前に足すボタン。チャットやリアクションなど。',
+  'Why the microphone gives nothing, as `useCallMedia` tells it. It is said, with what to do next.':
+    'マイクが使えない理由。`useCallMedia` の値を渡すと、次にすることと一緒に伝えます。',
+  'Why the camera gives nothing, in the same way.':
+    'カメラが使えない理由。使い方はマイクと同じです。',
+  'What else went wrong, and what to do about it.':
+    'ほかにうまくいかなかったことと、どうすればよいか。',
+  'What the call is, for screen readers: `Call with Ada`.':
+    '何の通話か。読み上げソフト用です。例: `Call with Ada`',
+  '`on` if left out. The others are said over the pictures.':
+    '省くと `on`。ほかの状態は、映像の上に言葉で出ます。',
+  'Other words for the state: `Waiting for Ada`.': '状態を表す別の言葉。例: `Waiting for Ada`',
+  "What is being said, as text, for those who cannot hear it. It has a line of its own below the pictures. Between two sentences give `''`: the line keeps its place, and the pictures their size.":
+    "話している内容の文字。聞こえない人が読みます。映像の下に専用の行を取ります。話が途切れている間は `''` を渡すと、行が残り、映像の大きさが変わりません。",
+  'At the start of the bar: the title of the meeting, how long it has been going.':
+    'ボタンの列の先頭に置くもの。会議の名前や経過時間など。',
+  'The picture and the sound, as they come from the connection of the app.':
+    '映像と音。アプリの接続から受け取ったものをそのまま渡します。',
+  'The address of a picture of them, for while the camera is off. Without one, the first letters of the name.':
+    'カメラがオフの間に出す、本人の画像のアドレス。無いときは名前の頭文字が出ます。',
+  'Whether the picture is turned as in a mirror. Left out, that of `mine` is. `false` for the back camera of a phone.':
+    '映像を鏡のように左右逆にするか。省くと `mine` の映像だけ逆にします。スマートフォンの背面のカメラでは `false` にします。',
+  'What is joined, for screen readers: `Weekly meeting`.':
+    '何に参加するか。読み上げソフト用です。例: `Weekly meeting`',
+  'Joins the call: by the button, and by Enter in a field of `children`.':
+    '通話に参加します。ボタンのほか、`children` の欄で Enter を押したときにも呼ばれます。',
+  'The text of the button: `Join`.': 'ボタンの文字。例: `Join`',
+  'It is on its way: the button turns, and another press does nothing.':
+    '参加の途中。ボタンの中で印が回り、もう一度押しても何も起きません。',
+  'Between the picture and the button: `CallDevices`, a field for the name, who is there already.':
+    '映像とボタンの間に置くもの。`CallDevices`、名前の欄、先に来ている人など。',
+  'Who calls.': '電話をかけてきた人。',
+  'The address of a picture of them.': 'その人の画像のアドレス。',
+  'More about it: the team, what the call is for.': '補足。チームの名前や、通話の用件など。',
+  'Answers. Start the microphone and the camera in it: browsers want a press for that.':
+    '電話に出ます。この中でマイクとカメラを始めてください。ブラウザーは、押したときにだけ許すことがあります。',
+  'With it, a button answers without the camera.': '渡すと、カメラなしで出るボタンが付きます。',
+  'The person at the screen: seen as in a mirror, and not heard.':
+    '画面の前の本人。鏡のように映り、声は鳴らしません。',
+  'It is a screen that `name` shares: shown whole, and large.':
+    '`name` が共有している画面。端を切らずに、大きく見せます。',
+  'The camera is off. Left out, it is seen from the `stream`, which the browser of the others may only tell late: until then the last picture stands still.':
+    'カメラがオフ。省くと `stream` から判断しますが、相手のブラウザーが気づくのが遅いことがあり、それまでは最後の映像が止まったまま残ります。',
+  'Whether their voice is heard now: a line goes around them.':
+    '今話しているか。話している間は線で囲みます。',
+  'Said only when it is not `good`.': '`good` でないときだけ伝えます。',
+  'Whether it is shown large. With `onPinnedChange`, a button changes it.':
+    '大きく見せているか。`onPinnedChange` を渡すと、切り替えるボタンが出ます。',
+  'More over the picture, at its top: a `Badge`, a `Menu`.':
+    '映像の上の端に足すもの。`Badge` や `Menu` など。',
+  'The id of the microphone in use. With `onMicrophoneChange` there is a list of them.':
+    '使っているマイクの id。`onMicrophoneChange` を渡すと、マイクの一覧が出ます。',
+  'The id of the camera in use. With `onCameraChange` there is a list of them.':
+    '使っているカメラの id。`onCameraChange` を渡すと、カメラの一覧が出ます。',
+  'The id of the speaker. With `onSpeakerChange` there is a list of them, where the browser can send sound to another one. Give the id to `CallGrid` or `VideoCall` too.':
+    'スピーカーの id。`onSpeakerChange` を渡すと、音の出し先を変えられるブラウザーでは一覧が出ます。同じ id を `CallGrid` か `VideoCall` にも渡します。',
+  'The streams that are heard: those of the others, not of the person at the screen.':
+    '鳴らすストリーム。ほかの人のもので、画面の前の本人のものは入れません。',
+  'The speaker it comes out of: an id of `useCallDevices`. Left out, that of the system.':
+    '音を出すスピーカー。`useCallDevices` の id です。省くと、端末で選ばれているものから出ます。',
   'One row for each time that was measured.': '測った時刻ごとに 1 行。',
   'The key of the time of a row: `2026-12-22T09:30:15` as a clock on the wall shows it. One with a time zone, such as a `Z` at its end, throws an error.':
     '行の時刻のキー。`2026-12-22T09:30:15` のように、壁の時計が示すとおりに書きます。末尾の `Z` のようなタイムゾーンが付いていると、エラーになります。',

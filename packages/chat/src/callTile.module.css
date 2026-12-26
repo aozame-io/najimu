@@ -1,0 +1,139 @@
+.tile {
+  position: relative;
+  box-sizing: border-box;
+  display: grid;
+  place-items: center;
+  width: 100%;
+  min-width: 0;
+  aspect-ratio: 16 / 9;
+  container-type: size;
+  overflow: hidden;
+  color: var(--najimu-text);
+  background: color-mix(in srgb, var(--najimu-text) 12%, var(--najimu-surface));
+  border-radius: var(--najimu-radius-m);
+}
+
+/* Over the picture, which would else hide it. Wider than any other line here, so that it is seen without its color */
+.tile.is-speaking::after {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  content: "";
+  border: 3px solid var(--najimu-accent-mark);
+  border-radius: inherit;
+}
+
+.picture {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* A screen: its edges matter, and what is beside it is dark as around a video */
+.picture.is-whole {
+  object-fit: contain;
+  /* stylelint-disable-next-line najimu/token-values -- behind a video it is black in both themes, as the bars around its picture are */
+  background: #000;
+}
+
+/* People know their own face from a mirror */
+.picture.is-mirror {
+  scale: -1 1;
+}
+
+.picture.is-waiting {
+  visibility: hidden;
+}
+
+.face {
+  display: grid;
+  place-items: center;
+}
+
+.face > svg {
+  width: var(--najimu-space-3xl);
+  height: var(--najimu-space-3xl);
+  color: var(--najimu-text-muted);
+}
+
+.top {
+  position: absolute;
+  inset-block-start: var(--najimu-space-s);
+  inset-inline: var(--najimu-space-s);
+  display: flex;
+  gap: var(--najimu-space-xs);
+  align-items: center;
+  pointer-events: none;
+}
+
+.top > * {
+  pointer-events: auto;
+}
+
+.foot {
+  position: absolute;
+  inset-block-end: var(--najimu-space-s);
+  inset-inline-start: var(--najimu-space-s);
+  box-sizing: border-box;
+  display: flex;
+  gap: var(--najimu-space-xs);
+  align-items: center;
+  max-width: calc(100% - var(--najimu-space-s) * 2);
+  padding: var(--najimu-space-2xs) var(--najimu-space-s);
+  font-size: var(--najimu-text-s);
+  background: var(--najimu-surface-raised);
+  border-radius: var(--najimu-radius-s);
+}
+
+.name {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.mark {
+  position: relative;
+  display: inline-grid;
+  flex: none;
+  place-items: center;
+}
+
+.mark > svg {
+  width: var(--najimu-icon-s);
+  height: var(--najimu-icon-s);
+}
+
+/* It has nothing around it that it could stand on */
+.top > .mark {
+  width: var(--najimu-control-s);
+  height: var(--najimu-control-s);
+  background: var(--najimu-surface-raised);
+  border-radius: var(--najimu-radius-s);
+}
+
+.pin {
+  display: inline-grid;
+  margin-inline-start: auto;
+  background: var(--najimu-surface-raised);
+  border-radius: var(--najimu-radius-s);
+}
+
+.is-pinned {
+  color: var(--najimu-accent-text);
+}
+
+@container (height < 9rem) {
+  .face {
+    scale: 0.6;
+  }
+}
+
+/* With a mouse the button waits until it can be meant. A finger has nothing to point with, so there it stays */
+@media (hover: hover) {
+  .tile:not(:hover, :focus-within) .pin:not(:has(.is-pinned)) {
+    opacity: 0;
+  }
+}
