@@ -4,7 +4,14 @@
  * Linux の Orca は X の画面とセッションの D-Bus が要る。ブラウザーも同じ画面・同じ D-Bus に居ないと Orca から
  * 見えないので、どちらかが無ければ `xvfb-run` と `dbus-run-session` の中で起こす（どちらも test:sr:install が入れる）。
  */
-const playwright = ['bunx', '--bun', 'playwright', 'test', '-c', 'e2e/screenReader'];
+// bunx から起こさない理由は install.ts にある
+const playwright = [
+  'bun',
+  'node_modules/@playwright/test/cli.js',
+  'test',
+  '-c',
+  'e2e/screenReader',
+];
 const wrap: string[] = [];
 if (process.platform === 'linux') {
   if (process.env['DISPLAY'] === undefined) wrap.push('xvfb-run', '--auto-servernum');

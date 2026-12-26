@@ -56,6 +56,7 @@ if (changes !== undefined) {
 if (process.exitCode !== 1) {
   const browser = process.platform === 'linux' ? 'firefox' : 'chromium';
   await $`bunx --bun guidepup setup ${ci ? ['--ci'] : []}`;
-  await $`bunx --bun playwright install ${process.platform === 'linux' ? ['--with-deps'] : []} ${browser}`;
+  // `bunx --bun playwright` だと、Windows では Playwright の起こす子プロセスが bunx になり、ファイルをパッケージ名として読む
+  await $`bun node_modules/@playwright/test/cli.js install ${process.platform === 'linux' ? ['--with-deps'] : []} ${browser}`;
   await $`bunx --bun guidepup install`;
 }
