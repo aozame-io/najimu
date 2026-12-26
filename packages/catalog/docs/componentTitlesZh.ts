@@ -63,6 +63,7 @@ export const TITLES_ZH: Readonly<Record<string, string>> = {
   'Pictures in a grid': '排成网格的图片',
   'Slides to scroll through': '滚动浏览的幻灯片',
   'Small window that keeps playing': '持续播放的小窗口',
+  'Large stage with a chat beside it': '大画面和旁边的聊天',
   'Video player': '视频播放器',
   'Time from a list': '从列表中选择时间',
   'One out of a tree': '从树中选择',
