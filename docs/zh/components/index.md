@@ -80,7 +80,7 @@
 
 - `AppLayout`、`Splitter`、`Stack`、`Grid`、`Card`、`AspectRatio`、`Heading`、`Separator`、`Muted`、`VisuallyHidden`：[布局](./layout.md)
 - `Frame`、`useFrameLink`、`connectParent`：[内嵌框架](./frames.md)
-- `DeviceFrame`、`devices`：[设备边框](./devices.md)
+- `DeviceFrame`、`DeviceArt`、`TurnPad`、`devices`：[设备边框](./devices.md)
 - `CodeRunner`、`runCode`：[运行代码](./code-runner.md)
 - `LinkCard`、`ShareTags`、`ShareImage`、`shareTags`、`shareTagsHtml`、`shareMarkdown`：[链接预览](./links.md)
 - `SettingRow`、`UnsavedBar`：[设置页面](../screens/settings.md#a-row-for-each-setting)
@@ -102,4 +102,4 @@
 
 - `Dice`、`rollDice`、`parseDice`：[骰子](./dice.md)
 
-<!-- translated from: a49b5f8aa2c5 -->
+<!-- translated from: 5319126a5d11 -->

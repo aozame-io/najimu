@@ -955,6 +955,21 @@ HTML 形式、テキスト形式があり、1 つの中身から書き出しま�
 - 開くのは `<Button opens="id">`、閉じるのは `<Button closes="id">` か Escape。JavaScript が無くても動く
 - 題は動詞で、これからすることを書く。ボタンは `DialogActions` に入れ、進むほうを最後に置く
 
+## components-deviceart
+
+端末の絵だけを描く部品です。読み込んだままにしたいフレームや、独自の拡大と縮小があるキャンバスのように、画面の位置をアプリが決めるときに使います。ほかの場面では `DeviceFrame` を使います。
+
+- `deviceShape` で、画面の上下左右に端末の枠がどれだけ付くかが分かる
+- `deviceTilt` は斜めから見せる CSS。`TurnPad` を重ねると、使う人が向きを変えられる
+
+## components-deviceart--default
+
+端末の絵だけです。画面には何も映していません。
+
+## components-deviceart--with-screen
+
+アプリが画面を重ねた例です。使う人が向きを変えられます。
+
 ## components-deviceframe
 
 スマートフォン、タブレット、ノートパソコン、モニターの絵で、写真やアプリの一部を囲みます。アプリの紹介ページや、スマートフォンでの見え方の確認に使います。

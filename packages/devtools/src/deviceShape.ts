@@ -1,11 +1,11 @@
 /**
  * The device drawn around a screen: which kind it is, and how much room it takes. The shapes are
- * Najimu's own simple ones (../jsx/deviceArt.tsx), not those of a product. A device never covers what is
+ * Najimu's own simple ones (./deviceArt.tsx), not those of a product. A device never covers what is
  * on its screen and never changes its size: the camera of a phone sits in a strip of its own above it.
  *
  * All numbers are CSS pixels of the device, before it is scaled.
  */
-export type Size = { w: number; h: number };
+export type Size = { width: number; height: number };
 
 export type DeviceKind =
   /** A phone by what is above its screen: a pill, a notch, a round camera, or a home button below. */
@@ -15,13 +15,16 @@ type Insets = { top: number; right: number; bottom: number; left: number };
 
 export type DeviceShape = {
   kind: DeviceKind;
-  /** What the device goes around. */
+  /** The screen as it is seen: wider than high for a phone on its side. */
   screen: Size;
+  /** The whole device, with what is around the screen. */
+  width: number;
+  height: number;
   /** A phone or a tablet on its side: drawn upright, then turned to the left. */
   isTurned: boolean;
   /** What the device takes on each side of the screen, as it is seen. */
   insets: Insets;
-  /** Corners of the screen, clockwise from the top left. */
+  /** How round the corners of the screen are, clockwise from the top left. */
   corners: [number, number, number, number];
 };
 
@@ -35,27 +38,30 @@ const HOME = /^iPhone (?:[5-8]|SE)/u;
 const PHONE_WIDTH = 600;
 const TABLET_WIDTH = 1100;
 
-/** What is known of a device besides its size. */
+/** What is known of a device besides its size. A viewport of Storybook can be given as it is. */
 export type DeviceAbout = {
+  /** Its name in the shops: an iPhone has the shape of that iPhone. */
   name?: string | undefined;
+  /** `mobile`, `tablet` or `desktop`. */
   type?: string | undefined;
+  /** The group it has in `devices`: `Laptops` are drawn with a keyboard. */
   group?: string | undefined;
 };
 
-/** What a screen of this size is drawn as. */
+/** What a screen of this size is drawn as, where nobody says it. */
 export function deviceKind(size: Size, { name = '', type, group }: DeviceAbout = {}): DeviceKind {
   if (HOME.test(name)) return 'home';
   if (NOTCH.test(name)) return 'notch';
   if (name.startsWith('iPhone')) return 'island';
-  const isWide = size.w >= size.h;
+  const isWide = size.width >= size.height;
   if (group === 'Laptops') return isWide ? 'laptop' : 'monitor';
-  const short = Math.min(size.w, size.h);
+  const short = Math.min(size.width, size.height);
   // An open foldable is a phone by its type, but it has the shape of a tablet
   if (type === 'mobile') return short < PHONE_WIDTH ? 'punch' : 'tablet';
   if (type === 'tablet') return 'tablet';
   if (type === 'desktop') return 'monitor';
   if (short < PHONE_WIDTH) return 'punch';
-  return short < TABLET_WIDTH && !(isWide && size.w > 1.5 * size.h) ? 'tablet' : 'monitor';
+  return short < TABLET_WIDTH && !(isWide && size.width > 1.5 * size.height) ? 'tablet' : 'monitor';
 }
 
 /** The keyboard half of a laptop and the foot of a monitor, below the screen. */
@@ -79,13 +85,18 @@ const HANDHELD = {
 };
 
 /** The room around an upright screen, and the radius of the screen's corners. */
-function upright(kind: DeviceKind, { w, h }: Size): Insets & { round: number } {
+function upright(kind: DeviceKind, { width, height }: Size): Insets & { round: number } {
   if (kind === 'laptop') {
-    const side = LAPTOP.side + Math.round(w * LAPTOP.overhang);
+    const side = LAPTOP.side + Math.round(width * LAPTOP.overhang);
     return around(side, LAPTOP.top, LAPTOP.below + LAPTOP.base, 0);
   }
   if (kind === 'monitor')
-    return around(MONITOR.side, MONITOR.side, MONITOR.below + Math.round(h * MONITOR.stand), 0);
+    return around(
+      MONITOR.side,
+      MONITOR.side,
+      MONITOR.below + Math.round(height * MONITOR.stand),
+      0,
+    );
   return HANDHELD[kind];
 }
 
@@ -93,39 +104,37 @@ function upright(kind: DeviceKind, { w, h }: Size): Insets & { round: number } {
 export const hasStrip = (kind: DeviceKind): boolean =>
   kind === 'island' || kind === 'notch' || kind === 'punch';
 
-/** `screen` as it is seen: a phone or a tablet that is wider than high lies on its side. */
+/**
+ * The device of this kind around a screen: how much room it takes on each side, and how large it is.
+ * `screen` is as it is seen, so a phone or a tablet that is wider than high lies on its side.
+ */
 export function deviceShape(kind: DeviceKind, screen: Size): DeviceShape {
-  const isTurned = kind !== 'laptop' && kind !== 'monitor' && screen.w > screen.h;
-  const u = upright(kind, isTurned ? { w: screen.h, h: screen.w } : screen);
+  const isTurned = kind !== 'laptop' && kind !== 'monitor' && screen.width > screen.height;
+  const u = upright(kind, isTurned ? { width: screen.height, height: screen.width } : screen);
   const top = hasStrip(kind) ? 0 : u.round;
+  // On its side, what was above the screen is on the left
+  const insets = isTurned
+    ? { top: u.right, right: u.bottom, bottom: u.left, left: u.top }
+    : { top: u.top, right: u.right, bottom: u.bottom, left: u.left };
   return {
     kind,
     screen,
+    width: screen.width + insets.left + insets.right,
+    height: screen.height + insets.top + insets.bottom,
     isTurned,
-    // On its side, what was above the screen is on the left
-    insets: isTurned
-      ? { top: u.right, right: u.bottom, bottom: u.left, left: u.top }
-      : { top: u.top, right: u.right, bottom: u.bottom, left: u.left },
+    insets,
     corners: isTurned ? [top, u.round, u.round, top] : [top, top, u.round, u.round],
   };
 }
 
 /** The part of a device that has a thickness: the lid of a laptop, a monitor without its foot. */
-export function slab({ kind, screen, insets, corners }: DeviceShape): Slab {
-  const w = screen.w + insets.left + insets.right;
-  const h = screen.h + insets.top + insets.bottom;
+export function slab({ kind, screen, width: w, height: h, insets, corners }: DeviceShape): Slab {
   if (kind === 'laptop') {
     const x = insets.left - LAPTOP.side;
-    return { x, w: screen.w + 2 * LAPTOP.side, h: h - LAPTOP.base, round: 20, depth: 14 };
+    return { x, w: screen.width + 2 * LAPTOP.side, h: h - LAPTOP.base, round: 20, depth: 14 };
   }
   if (kind === 'monitor')
-    return { x: 0, w, h: insets.top + screen.h + MONITOR.below, round: 14, depth: 40 };
+    return { x: 0, w, h: insets.top + screen.height + MONITOR.below, round: 14, depth: 40 };
   const round = kind === 'home' ? 52 : corners[2] + Math.min(insets.right, insets.bottom);
   return { x: 0, w, h, round, depth: kind === 'tablet' ? 16 : 24 };
 }
-
-/** The whole device, with what is around the screen. */
-export const deviceSize = ({ screen, insets }: DeviceShape): Size => ({
-  w: screen.w + insets.left + insets.right,
-  h: screen.h + insets.top + insets.bottom,
-});

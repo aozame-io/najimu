@@ -127,3 +127,63 @@ export default function Own() {
 ```
 
 <!-- props: DeviceFrame -->
+
+## A screen that your app places itself
+
+`DeviceFrame` puts what is on the screen into the device. Where that cannot be, as for an `<iframe>` that has to stay loaded while the
+device comes and goes, or on a canvas with a zoom of its own, `DeviceArt` is only the drawing, and your app puts the screen over it.
+
+```tsx file=src/OwnScreen.tsx live=520
+import {
+  DeviceArt,
+  deviceShape,
+  deviceTilt,
+  TurnPad,
+  type DeviceAngle,
+} from '@najimu/devtools/react';
+import { useState } from 'react';
+
+const SCALE = 0.45;
+const shape = deviceShape('punch', { width: 412, height: 924 });
+const px = (n: number) => `${n * SCALE}px`;
+
+export default function OwnScreen() {
+  const [angle, setAngle] = useState<DeviceAngle>({ x: 0, y: 30 });
+  const { width, height, screen, insets, corners } = shape;
+  return (
+    <div style={{ position: 'relative', width: px(width), height: px(height) }}>
+      <div style={{ transform: deviceTilt(shape, angle, SCALE), transformStyle: 'preserve-3d' }}>
+        <DeviceArt
+          shape={shape}
+          scale={SCALE}
+          background="#d8f3dc"
+          tilted={angle.x !== 0 || angle.y !== 0}
+        />
+        <div
+          style={{
+            position: 'absolute',
+            top: px(insets.top),
+            left: px(insets.left),
+            width: px(screen.width),
+            height: px(screen.height),
+            borderRadius: corners.map(px).join(' '),
+            background: '#d8f3dc',
+          }}
+        >
+          <p style={{ margin: 0, padding: 16, color: '#1b4332' }}>Your screen</p>
+        </div>
+      </div>
+      <TurnPad angle={angle} onAngle={setAngle} name="Pixel 11" />
+    </div>
+  );
+}
+```
+
+- `deviceShape` tells how large the device is around a screen (`width`, `height`), how much of that is on each side of the screen
+  (`insets`), and how round the corners of the screen are. All are CSS pixels of the device: multiply them by the `scale` you draw it at
+- `deviceKind` says what a screen of some size is drawn as, for a size that the user types in
+- `deviceTilt` is the CSS `transform` for an angle. `tilted` draws the edge of the device, which is seen from the side
+- `TurnPad` lies over the element around it and lets the user turn the device. `deviceAngles` has the degrees of the named angles, and
+  `deviceAngleId` finds the name of an angle, for a menu of them
+
+<!-- props: DeviceArt TurnPad -->

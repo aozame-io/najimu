@@ -1,7 +1,7 @@
 import { formatColor } from './color';
 import type { Rgba } from './contrast';
-import { pickPixel } from './pixel';
-import { pointAtColor, type Picked } from './pointer';
+import { pickPixel, type PickPixelOptions } from './pixel';
+import { startPointing, type Picked } from './pointer';
 import { sayWith, type PageToolOptions } from './say';
 
 export type PickedColor = {
@@ -13,27 +13,22 @@ export type PickedColor = {
   element?: Element;
 };
 
-export type PickOptions = PageToolOptions & {
-  /** Calls it off. */
-  signal?: AbortSignal | undefined;
-};
+export type PickOptions = PageToolOptions & PickPixelOptions;
 
 /**
- * Lets the user take a color: from any pixel where the browser has an eyedropper, and else (Firefox,
- * Safari) from the element they point at. `undefined` when they gave up. Call it from a click.
+ * Lets the user take the color of an element that they point at, in any browser. It reads styles, not
+ * pixels, so it cannot see into pictures and gradients. `undefined` when they gave up.
  */
-export async function pickColor({ words, signal }: PickOptions = {}): Promise<
+export function pointAtColor({ words, signal }: PickOptions = {}): Promise<
   PickedColor | undefined
 > {
-  const pixel = await pickPixel(signal);
-  if (pixel === 'none' || signal?.aborted === true) return undefined;
-  if (pixel !== 'unsupported') return { hex: formatColor(pixel, 'HEX'), color: pixel };
+  if (signal?.aborted === true) return Promise.resolve(undefined);
   return new Promise((resolve) => {
     const giveUp = (): void => {
       stop();
       resolve(undefined);
     };
-    const stop = pointAtColor((picked, element) => {
+    const stop = startPointing((picked, element) => {
       signal?.removeEventListener('abort', giveUp);
       resolve(
         picked === undefined || element === undefined
@@ -43,4 +38,16 @@ export async function pickColor({ words, signal }: PickOptions = {}): Promise<
     }, sayWith(words));
     signal?.addEventListener('abort', giveUp, { once: true });
   });
+}
+
+/**
+ * Lets the user take a color: from any pixel where the browser has an eyedropper, and else (Firefox,
+ * Safari) from the element they point at. `undefined` when they gave up. Call it from a click.
+ */
+export async function pickColor(options: PickOptions = {}): Promise<PickedColor | undefined> {
+  const { signal } = options;
+  const pixel = await pickPixel({ signal });
+  if (pixel === 'none' || signal?.aborted === true) return undefined;
+  if (pixel === 'unsupported') return pointAtColor(options);
+  return { hex: formatColor(pixel, 'HEX'), color: pixel };
 }

@@ -23,6 +23,7 @@ bun add @najimu/devtools   # or npm i, pnpm add, yarn add
   `words={{ ja: [ja, devtoolsJa] }}`, with `ja` from `@najimu/ui` and `devtoolsJa` from here. Chinese is `devtoolsZhHans`.
 - The styles come with the parts where a bundler builds the app, and with the provider where hono/jsx draws on a
   server. A page that no bundler makes links `@najimu/ui/styles.css` and then `@najimu/devtools/styles.css`.
+- `DeviceArt`, `TurnPad` and `deviceShape` are the parts of `DeviceFrame`, for a screen that your app places itself.
 - `@najimu/devtools/draw`, `/page` and `/picture` are the tools without a framework, and `/frame` is the end of the
   link that a page inside a `Frame` loads.
 

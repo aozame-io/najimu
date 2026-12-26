@@ -70,7 +70,7 @@ function take(e: Event): void {
 }
 
 /** Starts pointing. `done` gets what was picked, or nothing on Escape. Returns what stops it. */
-export function pointAtColor(
+export function startPointing(
   done: (picked?: Picked, el?: Element) => void,
   say: Say = sayWith(),
 ): () => void {

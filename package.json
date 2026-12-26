@@ -13,7 +13,11 @@
   "devDependencies": {
     "@aozame/dev-tools": "0.1.5",
     "@eslint/markdown": "9.1.0",
+    "@guidepup/guidepup": "0.41.1",
+    "@guidepup/playwright": "0.22.0",
+    "@guidepup/setup": "0.30.0",
     "@happy-dom/global-registrator": "21.0.4",
+    "@playwright/test": "1.66.1",
     "@types/bun": "1.5.0",
     "@types/react": "19.3.4",
     "@types/react-dom": "19.3.0",

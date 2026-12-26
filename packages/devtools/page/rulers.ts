@@ -4,7 +4,7 @@ import { createHint } from './hint';
 import { drawGaps, drawMeasured } from './marks';
 import { elementAt } from './overlay';
 import { RULER_CSS } from './rulerStyles';
-import { sayWith, type Say } from './say';
+import { sayWith, type PageToolOptions } from './say';
 /**
  * What makes Measure a ruler: scales along the canvas, a distance measured by dragging, the gaps
  * between two elements while Alt is held, and guide lines (./guides.ts). Loaded when Measure is
@@ -19,6 +19,11 @@ const SNAP = 5;
 /** Dragging in these means something else. */
 const OWN_DRAG =
   'input, textarea, select, [contenteditable]:not([contenteditable="false"]), [draggable="true"], [role="slider"], [data-najimu-tools]';
+
+export type RulersOptions = PageToolOptions & {
+  /** Told `true` while the boxes of a `createHoverOverlay` would be in the way: give it its `setPaused`. */
+  onPause?: ((paused: boolean) => void) | undefined;
+};
 
 export type Rulers = {
   enable: () => void;
@@ -39,8 +44,13 @@ function swallow(e: Event): void {
   e.stopImmediatePropagation();
 }
 
-/** `setPaused(true)` while the boxes of the hovered element would be in the way. */
-export function createRulers(setPaused: (paused: boolean) => void, say: Say = sayWith()): Rulers {
+/**
+ * Rulers along the window, with guide lines, distances by dragging, and gaps between two elements while Alt
+ * is held. `measurePage` has them together with the boxes of the element under the pointer.
+ */
+export function createRulers({ words, onPause }: RulersOptions = {}): Rulers {
+  const say = sayWith(words);
+  const setPaused = (paused: boolean): void => onPause?.(paused);
   const host = document.createElement('div');
   host.dataset['najimuRuler'] = '';
   const root = host.attachShadow({ mode: 'open' });

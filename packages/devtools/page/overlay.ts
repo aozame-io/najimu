@@ -45,14 +45,14 @@ function place(el: HTMLElement, x: number, y: number, w: number, h: number): voi
 
 export type BoxSides = { margin: Sides; border: Sides; padding: Sides };
 
-export type HoverOptions = {
-  /** `data-*` attribute (camelCase) that marks the overlay. */
-  name: string;
+export type HoverOverlayOptions = {
+  /** The `data-*` attribute that marks the overlay, in camelCase. */
+  name?: string;
   /** What the label says about an element. */
   label: (target: Element, boxes: BoxSides) => string | Node;
-  /** How far the label stays from the edges of the window. */
+  /** How far the label stays from the edges of the window, in pixels: `RULER_SIZE + 4` beside the rulers. */
   inset?: number;
-  /** Told what is drawn on, on every drawing. */
+  /** Told on every drawing which element it is on. */
   onDraw?: (target: Element | null) => void;
 };
 
@@ -73,9 +73,9 @@ export function describeBoxes(target: Element, { margin, border, padding }: BoxS
 
 type Overlay = { el: HTMLElement; draw: (target: Element | null) => void };
 
-function createOverlay(options: HoverOptions): Overlay {
+function createOverlay(options: HoverOverlayOptions): Overlay {
   const el = document.createElement('div');
-  el.dataset[options.name] = '';
+  el.dataset[options.name ?? 'najimuOverlay'] = '';
   Object.assign(el.style, {
     position: 'fixed',
     inset: '0',
@@ -172,7 +172,7 @@ export type HoverOverlay = {
 };
 
 /** Draws the overlay on the element under the pointer, or the one the Tab key went to, while enabled. */
-export function createHoverOverlay(options: HoverOptions): HoverOverlay {
+export function createHoverOverlay(options: HoverOverlayOptions): HoverOverlay {
   let overlay: Overlay | undefined;
   let last: Element | null = null;
   let paused = false;

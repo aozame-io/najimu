@@ -105,7 +105,7 @@ run = [
 description = "試験（ブラウザーを使う。初回は 19 個のパッケージを npm の形にするので数分かかる）"
 depends = ["setup"]
 # 時間のかかる packages/catalog/tests/a11y*.test.ts は test:a11y が回す
-run = "bun test --parallel --timeout 20000 --path-ignore-patterns='packages/catalog/tests/a11y*'"
+run = "bun test --parallel --timeout 20000 --path-ignore-patterns='e2e/**' --path-ignore-patterns='packages/catalog/tests/a11y*'"
 
 [tasks."test:stories"]
 description = "カタログの全部の見本を Chrome で描いて、play と a11y を確かめる（soroe test）"
@@ -122,6 +122,34 @@ run = "bun test --parallel --timeout 20000 packages/catalog/tests/a11y"
 description = "docs:check に加えて、ガイドの中で動く見本（live）を明暗の両方で Chrome に描いて、エラーと a11y を確かめる"
 depends = ["setup"]
 run = "bun scripts/docsSnippets.ts --test"
+
+[tasks."test:e2e"]
+description = "カタログの見本（小さいアプリ、ファイル一覧、アイコン）を、Preact と React の両方で、本物の Chrome で人のように動かす（Playwright）"
+depends = ["setup"]
+# 引数はそのまま Playwright に渡る（例: `mise run test:e2e -- files --headed`）
+run = "bunx --bun playwright test -c e2e"
+
+[tasks."test:e2e:webkit"]
+description = "test:e2e を Safari のエンジン（Playwright の WebKit）で回す。先に test:e2e:webkit:install"
+depends = ["setup"]
+env = { E2E_BROWSER = "webkit" }
+run = "bunx --bun playwright test -c e2e"
+
+[tasks."test:e2e:webkit:install"]
+description = "test:e2e:webkit が使う WebKit を入れる。Linux では `-- --with-deps` で OS のライブラリも入れる"
+depends = ["setup"]
+run = "bunx --bun playwright install webkit"
+
+[tasks."test:sr"]
+description = "本物の読み上げソフトでの試験（Windows は NVDA、macOS は VoiceOver、Linux は Orca）。先に test:sr:install。毎日の実行（.github/workflows/screen-reader.yml）が回す"
+depends = ["setup"]
+# 引数はそのまま Playwright に渡る（例: `mise run test:sr -- parts`）
+run = "bun e2e/screenReader/run.ts"
+
+[tasks."test:sr:install"]
+description = "test:sr の用意。OS の読み上げソフトと、それで読むブラウザーを入れる。macOS と Linux では OS に加える変更を先に出して止まるので、読んでから `-- --yes` を付ける"
+depends = ["setup"]
+run = "bun e2e/screenReader/install.ts"
 
 [tasks."ui:icons"]
 description = "アイコンピッカーの英語の名前と検索語を、packages/icons/src/icons.ts のコメントから書き出し直す。アイコンを足したときに走らせる。日本語と中国語の名前は、隣の ja.ts と zh.ts に手で足す"
@@ -209,7 +237,7 @@ depends = ["setup"]
 run = "gitleaks git -v --redact --no-banner --config .gitleaks.toml"
 
 [tasks.check]
-description = "CI の「検査とテスト」と同じ検査。見本を全部 Chrome で描く test:stories・test:a11y・test:docs は時間がかかるので、CI の別のジョブが回す"
+description = "CI の「検査とテスト」と同じ検査。見本をブラウザーで動かす test:stories・test:a11y・test:docs・test:e2e は時間がかかるので、CI の別のジョブが回す"
 depends = [
   "fmt:check",
   "lint",
