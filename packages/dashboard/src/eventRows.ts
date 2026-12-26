@@ -9,7 +9,7 @@ export type EventUnit = 'hour' | 'day' | 'week';
 
 type Moment = { at: string };
 /** What went on for a while. Without an end it still goes on. */
-type Lasting = { start: string; end?: string | undefined };
+type Lasting = { start: string; end?: string | undefined; tone?: string | undefined };
 
 /** As much of a period as is in one row. `from` and `to` are parts of the height of the row, 0 to 1 from its top. */
 export type Band<P> = {
@@ -73,23 +73,47 @@ type Stretch<P> = {
   lane: number;
 };
 
-/** The periods by their start, each in the first lane that is free in all of its rows. */
+/** The least of a row that a band takes, however short its period is: 4px of 32px. */
+export const SHORTEST = 1 / 8;
+
+/** What a period without a `tone` has. */
+export const PERIOD_TONE = 'danger';
+
+/** From where to where a band can be drawn: a very short one is larger than its period, within its rows. */
+const drawnFrom = ({ from, to, first }: Omit<Stretch<unknown>, 'lane'>): number =>
+  Math.max(first, Math.min(from, to - SHORTEST, first + 1 - SHORTEST));
+const drawnTo = ({ from, to, last }: Omit<Stretch<unknown>, 'lane'>): number =>
+  Math.min(last + 1, Math.max(to, from + SHORTEST, last + SHORTEST));
+
+/** The period that was put into a lane last. */
+type Lane = { to: number; drawnTo: number; tone: string };
+
+/**
+ * The periods by their start, each in the first lane where none goes on at the same time. Short ones
+ * close to each other may touch there and look like one. Those of another tone may not: one would
+ * hide what the other says.
+ */
 function stretchesOf<P extends Lasting>(
   periods: readonly P[],
   placeOf: (ms: number) => number,
 ): Stretch<P>[] {
-  const until: number[] = [];
+  const lanes: Lane[] = [];
   return periods
     .map((period) => ({ period, from: placeOf(msOf(period.start)), to: placeOf(endOf(period)) }))
     .filter(({ from, to }) => !Number.isNaN(from + to))
-    .toSorted((a, b) => a.from - b.from)
-    .map((stretch) => {
-      const first = Math.floor(stretch.from);
-      const last = Math.max(first, Math.ceil(stretch.to) - 1);
-      const free = until.findIndex((end) => end < first);
-      const lane = free === -1 ? until.length : free;
-      until[lane] = last;
-      return { period: stretch.period, from: stretch.from, to: stretch.to, first, last, lane };
+    .toSorted((a, b) => a.from - b.from || a.to - b.to)
+    .map(({ period, from, to }) => {
+      const first = Math.floor(from);
+      const last = Math.max(first, Math.ceil(to) - 1);
+      const stretch = { period, from, to, first, last };
+      const tone = period.tone ?? PERIOD_TONE;
+      const free = lanes.findIndex(
+        (before) =>
+          before.to <= from && (before.tone === tone || before.drawnTo <= drawnFrom(stretch)),
+      );
+      const lane = free === -1 ? lanes.length : free;
+      lanes[lane] = { to, drawnTo: drawnTo(stretch), tone };
+      return { period, from, to, first, last, lane };
     });
 }
 

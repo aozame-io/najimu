@@ -766,7 +766,7 @@ export default function ShopEvents() {
 - `kinds` name the kinds of events and give them a color, and a dot or a `ring`. The names are above the rows and at each event of an
   open row. `size` makes a dot larger; say in `title` why it is
 - `periods` are what went on for a while, such as an outage: a band beside the rows, with its name where it begins and where it ends.
-  Periods at the same time stand side by side. Without `end` a period still goes on
+  Periods at the same time stand side by side; one after the other they share a lane, where short ones close to each other look like one. Without `end` a period still goes on
 - Times are what a clock on the wall shows, `2026-12-22T09:30`, without a time zone, as in `Schedule`. Turn them into the time of the
   reader, or of the place it is about, before you pass them
 - A row draws up to 60 dots, the large ones first, and writes how many are left. The number at the end of the row and the open row

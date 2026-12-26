@@ -89,6 +89,10 @@
 
 半年的日期。看不见的行在滚动到之前不会计算布局。
 
+## components-eventtimeline--many-periods
+
+先后发生的时段在同一列，一天有多少个都一样。只有同时发生的才并排显示。
+
 ## components-eventtimeline--newest-first
 
 传入 `newestFirst` 时，最后一行排在最上面，可以从今天往回读。`open` 让这一行一开始就展开。`note` 在行末显示简短的文字。

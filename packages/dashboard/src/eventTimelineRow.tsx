@@ -7,7 +7,7 @@ import { useId, useState, type ReactNode } from '#jsx';
 import { VisuallyHidden } from '#ui';
 import { cx, ariaBool, Icon } from '#ui/internal';
 
-import { drawnOf, type Band, type EventRow } from './eventRows';
+import { drawnOf, PERIOD_TONE, SHORTEST, type Band, type EventRow } from './eventRows';
 import type { EventKind, EventPeriod, TimelineEvent } from './eventTimeline';
 import type { EventTimes } from './eventTimes';
 import { enEvents } from './wordsEvents';
@@ -44,11 +44,15 @@ export function Mark({
 /** A part of a closed row, so that an open one does not move where a band begins or ends. */
 const partOfRow = (part: number): string => `calc(var(--row) * ${part.toFixed(3)})`;
 
-/** One that takes no time, right at the lower edge, stands on that edge. */
-const topOf = (from: number): string | number | undefined => {
-  if (from === 1) return undefined;
-  return from === 0 ? 0 : partOfRow(from);
-};
+/**
+ * Where a band starts. One too short to be seen is drawn larger, on the side to which time runs, and
+ * never out of its row: that is cut off.
+ */
+function topOf(from: number, to: number, newestFirst: boolean): string {
+  const top = Math.min(from, (newestFirst ? to : 1) - SHORTEST);
+  // As text: of the number, hono/jsx makes `0px`
+  return top <= 0 ? '0' : partOfRow(top);
+}
 
 type BandsProps = { bands: readonly Band<EventPeriod>[]; lanes: number; newestFirst: boolean };
 
@@ -59,22 +63,27 @@ function Bands({ bands, lanes, newestFirst }: BandsProps) {
         <span className={s['lane']} key={lane}>
           {bands
             .filter((band) => band.lane === lane)
-            .map(({ period, from, to, begins, ends }) => (
-              <span
-                className={cx(
-                  s['band'],
-                  s[`is-${period.tone ?? 'danger'}`],
-                  (newestFirst ? ends : begins) && s['is-top'],
-                  (newestFirst ? begins : ends) && s['is-bottom'],
-                  to === 1 && s['is-through'],
-                )}
-                key={period.id}
-                style={{
-                  insetBlockStart: topOf(from),
-                  height: to === 1 ? undefined : partOfRow(to - from),
-                }}
-              />
-            ))}
+            .map(({ period, from, to, begins, ends }) => {
+              const isBottom = newestFirst ? begins : ends;
+              // One that stops at the lower edge does not grow with a row of several lines, unless it fills the row
+              const isThrough = to === 1 && (from === 0 || !isBottom);
+              return (
+                <span
+                  className={cx(
+                    s['band'],
+                    s[`is-${period.tone ?? PERIOD_TONE}`],
+                    (newestFirst ? ends : begins) && s['is-top'],
+                    isBottom && s['is-bottom'],
+                    isThrough && s['is-through'],
+                  )}
+                  key={period.id}
+                  style={{
+                    insetBlockStart: topOf(from, to, newestFirst),
+                    height: isThrough ? undefined : partOfRow(to - from),
+                  }}
+                />
+              );
+            })}
         </span>
       ))}
     </div>
