@@ -1,7 +1,5 @@
 import { useEffect, useState } from '#jsx';
-
-/** Turns a file the browser could not show into one it can: an address, or the bytes of a PNG, a JPEG or a WebP. */
-export type ImageDecode = (src: string) => Promise<string | Blob>;
+import type { ImageDecode } from '#ui/internal';
 
 type Decoded =
   | { src: string; is: 'decoding' | 'failed' }

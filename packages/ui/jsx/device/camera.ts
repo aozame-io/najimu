@@ -1,5 +1,5 @@
 /** The camera of the device, without anything to see: what `useCamera` stands on. Nothing is sent anywhere. */
-import type { PictureType } from '../pictures/cropPicture';
+import type { PictureType } from '../pictures/readPicture';
 
 /** Why there is no camera. Each has its own words, with what to do next. */
 export type CameraError = 'denied' | 'missing' | 'busy' | 'unsupported' | 'failed';

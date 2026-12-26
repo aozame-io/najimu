@@ -4,22 +4,15 @@
  */
 import { useEffect, useMemo, useRef, useState } from '#jsx';
 import {
-  changed,
-  fit,
-  mirrored,
-  moved,
-  reshaped,
-  tiltOf,
-  WHOLE,
-  type Crop,
   readPicture,
-  writeCrop,
-  type CropSource,
+  type ReadPicture,
   type PictureError,
   type PictureFile,
   type ImageDecode,
 } from '#ui/internal';
 
+import { changed, fit, mirrored, moved, reshaped, tiltOf, WHOLE, type Crop } from './cropMath';
+import { writeCrop } from './cropPicture';
 import type { ImageCropControls, ImageCropHandle, ImageCropOptions } from './imageCropTypes';
 
 const MAX_ZOOM = 5;
@@ -35,7 +28,7 @@ const MOST_TILT = 45;
 type Placed = { crop: Crop; ratio: number; tilt: number };
 type Loaded =
   | { status: 'empty' | 'loading' }
-  | { status: 'ready'; source: CropSource }
+  | { status: 'ready'; source: ReadPicture }
   | { status: 'failed'; error: PictureError };
 type Step = Placed & { kind: string; at: number };
 
@@ -109,7 +102,7 @@ export function useImageCrop(
 
   const controls = useMemo<ImageCropControls>(() => {
     /** Puts the picture somewhere else, and keeps where it was, to go back to. */
-    const place = (kind: string, to: (now: Placed, source: CropSource) => Placed): void => {
+    const place = (kind: string, to: (now: Placed, source: ReadPicture) => Placed): void => {
       const now = nowRef.current;
       if (now.loaded.status !== 'ready') return;
       const next = to(now.placed, now.loaded.source);
@@ -124,7 +117,7 @@ export function useImageCrop(
       setPlaced(next);
       setSteps(kept);
     };
-    type To = (crop: Crop, source: CropSource, ratio: number, tilt: number) => Crop;
+    type To = (crop: Crop, source: ReadPicture, ratio: number, tilt: number) => Crop;
     /** What the tilt is after a change, where that is known better than from the new rotation. */
     type Tilt = (tilt: number) => number;
     /** The moves of a finger, of a wheel or of a slider: many of them are one step. */
