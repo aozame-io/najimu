@@ -21,6 +21,7 @@
   "type": "module",
   "exports": {
     "./tokens.css": "./src/tokens.css",
+    "./chartColors.css": "./src/chartColors.css",
     "./tokens/*.css": "./src/tokens/*.css",
     "./fonts.css": "./src/tokens/fonts.css",
     "./fonts/*.woff2": "./src/fonts/*.woff2"
