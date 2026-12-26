@@ -56,8 +56,12 @@ const LIGHT_OR_DARK = 'clamp(0, (0.179 - (0.2126 * r + 0.7152 * g + 0.0722 * b))
 const on = (name: string): string =>
   `color(from var(--najimu-${name}) srgb-linear ${LIGHT_OR_DARK} ${LIGHT_OR_DARK} ${LIGHT_OR_DARK})`;
 
-/** The accent as a text, dark or light enough for 4.5:1 on every surface. The same as in look.module.css. */
-const ACCENT_TEXT = 'oklch(from var(--najimu-accent) var(--najimu-accent-lightness) c h)';
+/**
+ * The accent as a text, dark or light enough for 4.5:1, also on the pale accent and where the app has backgrounds
+ * with a color of their own: the bit of the text color in it is what fits those. The same as in look.module.css.
+ */
+const ACCENT_TEXT =
+  'color-mix(in srgb, oklch(from var(--najimu-accent) var(--najimu-accent-lightness) c h) 80%, var(--najimu-text))';
 
 /** The accent of what has only its color, such as a slider: 3:1 on every surface. As in look.module.css. */
 const ACCENT_MARK = 'oklch(from var(--najimu-accent) var(--najimu-accent-mark-lightness) c h)';

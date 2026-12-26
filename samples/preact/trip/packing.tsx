@@ -17,7 +17,6 @@ import { useState } from 'preact/hooks';
 import { useTexts } from '../shown';
 import { TRIP_TEXTS } from './texts';
 
-import checkbox from '../../shared/checkbox.module.css';
 import s from './trip.module.css';
 
 /** One of ours has its title in the texts, so that it follows the language. */
@@ -72,7 +71,6 @@ export function Packing() {
         {({ id, title }) => (
           <Choice
             type="checkbox"
-            className={checkbox['box']}
             checked={packed.includes(id)}
             onChange={(on) =>
               setPacked((all) => (on ? [...all, id] : all.filter((other) => other !== id)))

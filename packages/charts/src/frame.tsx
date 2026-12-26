@@ -218,7 +218,10 @@ export function Frame({
             <span
               // oxlint-disable-next-line react/no-array-index-key -- two rows may have the same name
               key={row}
-              className={cx(row % everyNarrow !== 0 && s['is-extra'])}
+              className={cx(
+                row % everyNarrow !== 0 && s['is-extra'],
+                row % (everyNarrow * 2) !== 0 && s['is-rare'],
+              )}
             >
               {row % every === 0 ? name : ''}
             </span>
