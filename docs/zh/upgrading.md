@@ -52,6 +52,7 @@
 - `Popover` 的内容可以写成函数，从内部关闭它
 - `CommandPalette` 新增 `onSearch`，可以在服务器上查找
 - 提示可以带 `id`、`title` 和 `busy`：相同 `id` 的下一条会在原处替换它。`Notice` 也新增了 `busy`
+- `DataTable` 新增合计行（列的 `total`）、可展开的行（`details`）和可隐藏的列（`hideable`）。参见[数据](./components/data.md#totals-details-and-hidden-columns)
 
 ## 0.1.4 {#new-in-014}
 
@@ -63,4 +64,4 @@
 - `BarChart` 可以用 `rowColor` 为单根柱子指定颜色，`BarList` 接受 `null` 和 `note`，`ScatterChart` 有了按下时调用的 `onOpen`。请看[图表](./charts.md)
 - `EventTimeline` 把不重叠的 `periods` 放在同一列
 
-<!-- translated from: 3585ac8de41c -->
+<!-- translated from: b3cf6759aa0a -->

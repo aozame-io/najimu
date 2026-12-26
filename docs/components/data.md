@@ -198,6 +198,50 @@ stay in `selected`.
 
 Give a column `nowrap` when its values are short and must stay on one line, such as dates and amounts. The table scrolls sideways when there is no room.
 
+### Totals, details and hidden columns
+
+```tsx file=src/Invoices.tsx live
+import { DataTable, type Column } from '@najimu/ui/react';
+
+type Invoice = { id: string; customer: string; total: number; day: string; note: string };
+
+const INVOICES: Invoice[] = [
+  { id: '88', customer: 'Aoi Tanaka', total: 48, day: '2026-12-18', note: 'Paid by card.' },
+  { id: '89', customer: 'Ben Okafor', total: 12, day: '2026-12-20', note: 'Sent twice.' },
+  { id: '90', customer: 'Chloé Martin', total: 96, day: '2026-12-22', note: 'Paid in cash.' },
+];
+
+const COLUMNS: Column<Invoice>[] = [
+  { id: 'customer', title: 'Customer', cell: ({ customer }) => customer },
+  { id: 'day', title: 'Day', nowrap: true, hideable: true, cell: ({ day }) => day },
+  {
+    id: 'total',
+    title: 'Total',
+    end: true,
+    cell: ({ total }) => `$${total}`,
+    total: (rows) => `$${rows.reduce((sum, { total }) => sum + total, 0)}`,
+  },
+];
+
+export default function Invoices() {
+  return (
+    <DataTable
+      label="Invoices"
+      columns={COLUMNS}
+      rows={INVOICES}
+      details={({ note }) => note}
+      detailsLabel={({ customer }) => `Details of ${customer}`}
+    />
+  );
+}
+```
+
+- `total` on a column adds a last row. It gets the rows that are shown, so it follows the filters. When only some of the rows are there, take the
+  number from your server
+- `details` puts a button before each row, which opens more about it below. It is called while the row is open, so it can also draw something that
+  fetches its content
+- `hideable` on a column adds a button over the table to choose the columns. To remember them, keep `hidden` yourself and listen to `onHide`
+
 ### Tables on a phone
 
 In a window of up to 760px, the column that names the rows does not get narrower than 10 characters (`10em`), and it stays in sight while the other columns scroll sideways. `Table`, `DataTable` and `DataGrid` do this by themselves.

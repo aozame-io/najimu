@@ -922,6 +922,7 @@ HTML 形式、テキスト形式があり、1 つの中身から書き出しま�
 - `value` が無ければ、使う側かサーバーでする。`onSort` と `onFilter` で受け取り、`rows` は表示するとおりに渡す
 - 最初の列が行の名前になる。数の列は `end` で右にそろえる
 - ページを分けたとき、ほかのページで選んだものは選んだまま残る
+- 列の `total` で最後に合計の行、`details` で開く行、`hideable` で隠せる列
 
 ## components-datatable--filtered
 
@@ -930,6 +931,10 @@ HTML 形式、テキスト形式があり、1 つの中身から書き出しま�
 ## components-datatable--sorted-by-you
 
 サーバーがするように、アプリが並べ替える例です。列に `value` はありません。
+
+## components-datatable--totals-and-details
+
+合計の行、開く行、隠せる列。
 
 ## components-datepicker
 

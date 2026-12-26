@@ -1,6 +1,20 @@
 // oxlint-disable max-lines -- 訳の表。分けても読みやすくならない
 /** Najimu の props の説明の簡体字中国語訳。キーは部品のソース（packages/）のコメントで、1 行に直したもの。無いものは英語のまま出る */
 export const PROPS_ZH: Readonly<Record<string, string>> = {
+  'What stands below the column, in a last row: `(rows) => sum(rows)`. It gets the rows that are shown, after the filters. Of rows that come in pages these are only some: let your server count.':
+    '最后一行中显示在该列下方的内容：`(rows) => sum(rows)`。它得到筛选后显示的行。分页加载时这些只是一部分，请由服务器计算。',
+  'The user can hide it, with a button over the table. The first column always shows.':
+    '用户可以用表格上方的按钮隐藏该列。第一列始终显示。',
+  'More about a row, which opens below it with a button at its start. `null` for a row that has none. It is only asked for while the row is open.':
+    '某一行的更多内容，用行首的按钮在其下方展开。没有内容的行返回 `null`。只在该行展开时调用。',
+  'The name of that button: `(row) => "Details of " + row.name`.':
+    '该按钮的名称：`(row) => "Details of " + row.name`。',
+  'The ids of the rows that are open. Left out, the table keeps them.':
+    '已展开的行的 id。省略时由表格自己保存。',
+  'Those that are open at first, while the table keeps them.': '由表格自己保存时，最初展开的行。',
+  'The ids of the columns that are hidden. Left out, the table keeps them. See `hideable`.':
+    '已隐藏的列的 id。省略时由表格自己保存。参见 `hideable`。',
+  'Those that are hidden at first, while the table keeps them.': '由表格自己保存时，最初隐藏的列。',
   'What it tells of is still going on: a ring turns in place of the icon. Say what in the text.':
     '所告知的事情仍在进行：图标的位置显示转动的圆环。请在文字中写明是什么。',
   'A name of your own for it. A toast with the same `id` that is still there gets the new words and options in its place: first `Sending…` with `busy`, then `Sent`.':

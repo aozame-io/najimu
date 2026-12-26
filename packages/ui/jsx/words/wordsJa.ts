@@ -90,6 +90,8 @@ export const ja: Words = {
   filterBy: (column) => `${column}で絞り込む`,
   filteredBy: (column) => `${column}で絞り込み中`,
   clearFilters: '絞り込みをやめる',
+  columns: '表示する列',
+  sum: '合計',
   minimum: '最小',
   maximum: '最大',
   sortedBy: (column, direction) => `${column}、${direction === 'ascending' ? '昇順' : '降順'}`,

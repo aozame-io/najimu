@@ -63,6 +63,12 @@ const PLAIN: Column<File>[] = [
   { id: 'size', title: 'Bytes', sortable: true, end: true, cell: (file) => String(file.size) },
   state,
 ];
+/** What stands below, and what can be hidden. */
+const EXTRA: Partial<Record<string, Partial<Column<File>>>> = {
+  size: { total: (rows) => String(rows.reduce((sum, { size }) => sum + size, 0)) },
+  changed: { hideable: true },
+};
+const MORE = COLUMNS.map((column): Column<File> => ({ ...column, ...EXTRA[column.id] }));
 type Args = DataTableProps<File>;
 
 /**
@@ -71,6 +77,7 @@ type Args = DataTableProps<File>;
  * - Give a column a `value`, and the table sorts and filters by it. `filter` puts the filter in its head
  * - Without `value`, your app or server does it: listen to `onSort` and `onFilter`, and pass `rows` as they are to be shown
  * - The first column names the row. Align numbers to the end with `end`
+ * - `total` on a column adds a last row, `details` lets a row open, and `hideable` lets the user hide a column
  * - With pages, what was selected on another page stays selected
  */
 const meta: Meta<Args> = {
@@ -171,6 +178,28 @@ export const LoadMoreButton: StoryObj<Args> = {
   play: inEnglish(async ({ canvas, userEvent }) => {
     await userEvent.click(canvas.getByRole('button', { name: 'Load more' }));
     await waitFor(() => expect(names(canvas)).toHaveLength(4));
+  }),
+};
+
+/** A last row, rows that open, and a column that can be hidden. */
+export const TotalsAndDetails: StoryObj<Args> = {
+  args: {
+    columns: MORE,
+    details: ({ name, changed }) => `${name} was last changed on ${changed}.`,
+    detailsLabel: ({ name }) => `Details of ${name}`,
+    defaultExpanded: ['dialog'],
+  },
+  render: (args) => <Files {...args} />,
+  play: inEnglish(async ({ canvas, userEvent }) => {
+    await expect(canvas.getByRole('rowheader', { name: 'Total' })).toBeVisible();
+    await expect(canvas.getByRole('cell', { name: '9434' })).toBeVisible();
+    await userEvent.click(canvas.getByRole('button', { name: 'Details of Menu.tsx' }));
+    await expect(await canvas.findByText(/^Menu.tsx was/u)).toBeVisible();
+    await userEvent.click(canvas.getByRole('button', { name: 'Columns' }));
+    await userEvent.click(await canvas.findByRole('checkbox', { name: 'Changed' }));
+    await waitFor(() =>
+      expect(canvas.queryByRole('columnheader', { name: /Changed/u })).toBeNull(),
+    );
   }),
 };
 export const NoRows: StoryObj<Args> = {

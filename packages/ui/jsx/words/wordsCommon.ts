@@ -93,6 +93,9 @@ export type CommonWords = {
   filterBy: (column: string) => string;
   filteredBy: (column: string) => string;
   clearFilters: string;
+  /** The button over the table that chooses the columns to show, and the name of the last row. */
+  columns: string;
+  sum: string;
   /** The two ends of a range of numbers. */
   minimum: string;
   maximum: string;
@@ -177,6 +180,8 @@ export const enCommon: CommonWords = {
   filterBy: (column) => `Filter by ${column}`,
   filteredBy: (column) => `Filtered by ${column}`,
   clearFilters: 'Clear filters',
+  columns: 'Columns',
+  sum: 'Total',
   minimum: 'Minimum',
   maximum: 'Maximum',
   sortedBy: (column, direction) => `${column}, ${direction}`,

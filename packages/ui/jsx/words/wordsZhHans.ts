@@ -90,6 +90,8 @@ export const zhHans: Words = {
   filterBy: (column) => `按${column}筛选`,
   filteredBy: (column) => `已按${column}筛选`,
   clearFilters: '清除筛选',
+  columns: '显示的列',
+  sum: '合计',
   minimum: '最小值',
   maximum: '最大值',
   sortedBy: (column, direction) => `${column}，${direction === 'ascending' ? '升序' : '降序'}`,

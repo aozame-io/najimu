@@ -55,6 +55,7 @@
 - `Popover` の中身を関数で書くと、中から閉じられます
 - `CommandPalette` に、サーバーで探すための `onSearch` が付きました
 - トーストに `id`、`title`、`busy` を渡せます。同じ `id` の次のトーストは、その場で入れ替わります。`Notice` にも `busy` が付きました
+- `DataTable` に、合計の行（列の `total`）、開く行（`details`）、隠せる列（`hideable`）が付きました。[データ](./components/data.md#totals-details-and-hidden-columns)を見てください
 
 ## 0.1.4 {#new-in-014}
 
@@ -66,4 +67,4 @@
 - `BarChart` は `rowColor` で 1 本ごとに色を変えられます。`BarList` は `null` と `note` を受け取り、`ScatterChart` には押したときの `onOpen` が付きました。[チャート](./charts.md)を見てください
 - `EventTimeline` は、重ならない `periods` を同じ列にまとめます
 
-<!-- translated from: 3585ac8de41c -->
+<!-- translated from: b3cf6759aa0a -->

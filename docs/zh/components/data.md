@@ -197,6 +197,48 @@ export default function ServerOrders({ load }: Props) {
 
 对于日期、金额等应保持在一行的短值，请给列加上 `nowrap`。空间不足时，表格会横向滚动。
 
+### 合计、详情与可隐藏的列 {#totals-details-and-hidden-columns}
+
+```tsx file=src/Invoices.tsx live
+import { DataTable, type Column } from '@najimu/ui/react';
+
+type Invoice = { id: string; customer: string; total: number; day: string; note: string };
+
+const INVOICES: Invoice[] = [
+  { id: '88', customer: 'Aoi Tanaka', total: 48, day: '2026-12-18', note: 'Paid by card.' },
+  { id: '89', customer: 'Ben Okafor', total: 12, day: '2026-12-20', note: 'Sent twice.' },
+  { id: '90', customer: 'Chloé Martin', total: 96, day: '2026-12-22', note: 'Paid in cash.' },
+];
+
+const COLUMNS: Column<Invoice>[] = [
+  { id: 'customer', title: 'Customer', cell: ({ customer }) => customer },
+  { id: 'day', title: 'Day', nowrap: true, hideable: true, cell: ({ day }) => day },
+  {
+    id: 'total',
+    title: 'Total',
+    end: true,
+    cell: ({ total }) => `$${total}`,
+    total: (rows) => `$${rows.reduce((sum, { total }) => sum + total, 0)}`,
+  },
+];
+
+export default function Invoices() {
+  return (
+    <DataTable
+      label="Invoices"
+      columns={COLUMNS}
+      rows={INVOICES}
+      details={({ note }) => note}
+      detailsLabel={({ customer }) => `Details of ${customer}`}
+    />
+  );
+}
+```
+
+- 在列上写 `total` 会添加最后一行。它得到的是显示的行，因此会随筛选变化。如果只加载了部分行，请使用服务器计算的数值
+- `details` 会在每行前加一个按钮，在该行下方展开更多内容。它只在行展开时调用，因此也可以放置自行获取内容的组件
+- 在列上写 `hideable` 会在表格上方添加选择列的按钮。要记住选择，请自己保存 `hidden` 并监听 `onHide`
+
 ### 手机上的表格 {#tables-on-a-phone}
 
 在宽度不超过 760px 的窗口中，作为行名称的列不会窄于 10 个字（`10em`），其他列横向滚动时，这一列始终可见。`Table`、`DataTable` 和 `DataGrid` 都会自动这样做。
@@ -832,4 +874,4 @@ export default function Results() {
 
 <!-- props: Highlight -->
 
-<!-- translated from: 05bfda063b29 -->
+<!-- translated from: b53b36c80e18 -->

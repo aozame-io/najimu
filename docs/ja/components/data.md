@@ -198,6 +198,49 @@ export default function ServerOrders({ load }: Props) {
 
 日付や金額のように、短くて 1 行のままにしたい列には `nowrap` を付けます。入りきらないときは表が横にスクロールします。
 
+### 合計、詳しい内容、隠せる列 {#totals-details-and-hidden-columns}
+
+```tsx file=src/Invoices.tsx live
+import { DataTable, type Column } from '@najimu/ui/react';
+
+type Invoice = { id: string; customer: string; total: number; day: string; note: string };
+
+const INVOICES: Invoice[] = [
+  { id: '88', customer: 'Aoi Tanaka', total: 48, day: '2026-12-18', note: 'Paid by card.' },
+  { id: '89', customer: 'Ben Okafor', total: 12, day: '2026-12-20', note: 'Sent twice.' },
+  { id: '90', customer: 'Chloé Martin', total: 96, day: '2026-12-22', note: 'Paid in cash.' },
+];
+
+const COLUMNS: Column<Invoice>[] = [
+  { id: 'customer', title: 'Customer', cell: ({ customer }) => customer },
+  { id: 'day', title: 'Day', nowrap: true, hideable: true, cell: ({ day }) => day },
+  {
+    id: 'total',
+    title: 'Total',
+    end: true,
+    cell: ({ total }) => `$${total}`,
+    total: (rows) => `$${rows.reduce((sum, { total }) => sum + total, 0)}`,
+  },
+];
+
+export default function Invoices() {
+  return (
+    <DataTable
+      label="Invoices"
+      columns={COLUMNS}
+      rows={INVOICES}
+      details={({ note }) => note}
+      detailsLabel={({ customer }) => `Details of ${customer}`}
+    />
+  );
+}
+```
+
+- 列に `total` を付けると、最後に合計の行が付きます。表示されている行を受け取るので、絞り込みに合わせて変わります。行の一部しか無いときは、
+  サーバーで数えた値を出してください
+- `details` を渡すと、各行の先頭にボタンが付き、行の下に詳しい内容が開きます。行が開いている間だけ呼ばれるので、中身を取ってくる部品も置けます
+- 列に `hideable` を付けると、表の上に、出す列を選ぶボタンが付きます。選んだ列を覚えておくなら、`hidden` を自分で持ち、`onHide` で受け取ります
+
 ### スマホで見る表 {#tables-on-a-phone}
 
 幅が 760px 以下のウィンドウでは、行の名前の列は 10 文字分（`10em`）より狭くならず、ほかの列を横にスクロールしている間もその列は見えたままです。`Table`、`DataTable`、`DataGrid` のどれも、設定しなくてもこう動きます。
@@ -839,4 +882,4 @@ export default function Results() {
 
 <!-- props: Highlight -->
 
-<!-- translated from: 05bfda063b29 -->
+<!-- translated from: b53b36c80e18 -->

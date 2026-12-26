@@ -55,6 +55,7 @@ There is **no error** for these.
 - The content of a `Popover` can be a function that gets what closes it
 - `CommandPalette` has `onSearch`, to find things on a server
 - A toast can have an `id`, a `title` and `busy`: the next one with the same `id` takes its place. `Notice` has `busy` too
+- `DataTable` has a last row (`total` on a column), rows that open (`details`) and columns that can be hidden (`hideable`). See [Data](./components/data.md#totals-details-and-hidden-columns)
 
 ## New in 0.1.4
 

@@ -1,6 +1,22 @@
 // oxlint-disable max-lines -- 訳の表。分けても読みやすくならない
 /** Najimu の props の説明の日本語訳。キーは部品のソース（packages/）のコメントで、1 行に直したもの。無いものは英語のまま出る */
 export const PROPS_JA: Readonly<Record<string, string>> = {
+  'What stands below the column, in a last row: `(rows) => sum(rows)`. It gets the rows that are shown, after the filters. Of rows that come in pages these are only some: let your server count.':
+    '最後の行で、この列の下に出すもの。例: `(rows) => sum(rows)`。絞り込んだあとの、表示されている行を受け取ります。ページに分けた行では一部だけになるので、合計はサーバーで数えてください。',
+  'The user can hide it, with a button over the table. The first column always shows.':
+    '表の上のボタンで、使う人がこの列を隠せます。最初の列はいつも出ます。',
+  'More about a row, which opens below it with a button at its start. `null` for a row that has none. It is only asked for while the row is open.':
+    '行の詳しい内容。行の先頭のボタンで、行の下に開きます。無い行では `null` を返します。行が開いている間だけ呼ばれます。',
+  'The name of that button: `(row) => "Details of " + row.name`.':
+    'そのボタンの名前。例: `(row) => "Details of " + row.name`',
+  'The ids of the rows that are open. Left out, the table keeps them.':
+    '開いている行の id。書かなければ表が自分で持ちます。',
+  'Those that are open at first, while the table keeps them.':
+    '表が自分で持つとき、最初に開いておく行。',
+  'The ids of the columns that are hidden. Left out, the table keeps them. See `hideable`.':
+    '隠している列の id。書かなければ表が自分で持ちます。`hideable` を見てください。',
+  'Those that are hidden at first, while the table keeps them.':
+    '表が自分で持つとき、最初に隠しておく列。',
   'What it tells of is still going on: a ring turns in place of the icon. Say what in the text.':
     '知らせていることがまだ進んでいるとき。アイコンの代わりに輪が回ります。何が進んでいるかは文に書きます。',
   'A name of your own for it. A toast with the same `id` that is still there gets the new words and options in its place: first `Sending…` with `busy`, then `Sent`.':

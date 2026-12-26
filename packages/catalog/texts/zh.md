@@ -921,6 +921,7 @@
 - 没有 `value` 时，由你的应用或服务器完成：监听 `onSort` 和 `onFilter`，并按要显示的样子传入 `rows`
 - 第一列是行的名称。数字列用 `end` 对齐到末尾
 - 分页时，在其他页面选中的内容会保持选中
+- 列的 `total` 会在最后加上合计行，`details` 让行可以展开，`hideable` 让列可以隐藏
 
 ## components-datatable--filtered
 
@@ -929,6 +930,10 @@
 ## components-datatable--sorted-by-you
 
 像服务器那样，由应用来排序：列没有 `value`。
+
+## components-datatable--totals-and-details
+
+合计行、可展开的行和可隐藏的列。
 
 ## components-datepicker
 
