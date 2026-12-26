@@ -2683,4 +2683,54 @@ export const PROPS_JA: Readonly<Record<string, string>> = {
   'When it was over. Given, the time between is shaded: an incident, a maintenance.':
     '終わった時刻。渡すと、その間に色が付きます。障害やメンテナンスに使います。',
   'What it was, in a few words.': '何が起きたかを短い言葉で。',
+  'The things that are watched, such as hosts or containers, by what they have in common.':
+    'ホストやコンテナのように監視するものを、共通点ごとにまとめて渡します。',
+  'From where on a number is good, high or too high. Left out, the colors go from light to strong in five steps.':
+    'どの数から良い、高い、高すぎるのか。省くと、薄い色から濃い色までの 5 段階になります。',
+  'The number with the lightest color. Left out, the smallest there is. Not with `levels`.':
+    '一番薄い色になる数。省くと、ある中で一番小さい数です。`levels` があると効きません。',
+  'The number with the strongest color. Left out, the largest there is. Not with `levels`.':
+    '一番濃い色になる数。省くと、ある中で一番大きい数です。`levels` があると効きません。',
+  'One of the eight chart colors by its number, or any CSS color. Left out, the main color of the app. Not with `levels`.':
+    '8 つあるチャートの色の番号か、CSS の色。省くとアプリの主な色です。`levels` があると効きません。',
+  'What the chart shows, in a few words: the name of the list for screen readers.':
+    '何のチャートかを短い言葉で。スクリーンリーダーが読む一覧の名前になります。',
+  'In any order: the largest are drawn first.': '順番は自由です。大きいものから描きます。',
+  'The height in pixels. Left out, 260.': '高さ（ピクセル）。省くと 260 です。',
+  'Lines at the number that this share of all is not above: `[0.5, 0.95]` for the median and the 95th percentile.':
+    '全体のうちこの割合がそれ以下に収まる数の所に、線を引きます。`[0.5, 0.95]` なら中央値と 95 パーセンタイルです。',
+  'How the numbers that were measured are written: options of `Intl.NumberFormat`, or a function.':
+    '測った数の書き方。`Intl.NumberFormat` のオプションか、関数を渡します。',
+  'What is counted, for the numbers on hover and the table: `Requests`. Left out: "Count", in the language of the app.':
+    '何を数えたか。ホバーしたときの数と表に出ます。`リクエスト` など。省くと、アプリの言語で「個数」と出ます。',
+  'What is measured, as the heading of the first column of the table: `Response time`.':
+    '何を測ったか。表の最初の列の見出しになります。`応答時間` など。',
+  'The height of the plot in pixels, without the names below it. Left out, 200.':
+    '描く領域の高さ（ピクセル）。下の名前は含みません。省くと 200 です。',
+  'All the numbers. The chart counts them.': '数の全部。チャートが数えます。',
+  'About how many bars there are. Their ends are at round numbers. Left out, 20.':
+    '棒のおおよその本数。棒の端は切りのよい数になります。省くと 20 です。',
+  'From top to bottom.': '上から下への順です。',
+  'The states there are, with their names and colors.': '状態の種類と、その名前と色。',
+  'The time where the chart starts, written as in the spans.':
+    '描く期間の始まり。`spans` と同じ書き方です。',
+  'The time where it ends.': '描く期間の終わり。',
+  'The key of the state whose share of the time is at the end of each row: `up`, for how long a service was there.':
+    '行の端に、この状態だった時間の割合を出します。サービスが動いていた割合なら `up` のように、状態のキーを渡します。',
+  '`false` takes away the link that opens the spans as a table. Screen readers get the table either way.':
+    '`false` にすると、期間を表で開くリンクが消えます。スクリーンリーダーには、どちらでも表が渡ります。',
+  'A locale for the times, such as `de-DE`. Left out, that of `UiProvider`, then of the page.':
+    '時刻のロケール。`de-DE` など。省くと `UiProvider` のもの、それも無ければページのものです。',
+  'What the steps lead to, in a few words: the name of the list for screen readers.':
+    '何に向かう段階なのかを短い言葉で。スクリーンリーダーが読む一覧の名前になります。',
+  'The steps in their order, with how many got there.': '順番どおりの段階と、そこまで進んだ数。',
+  'What is measured, in a few words. It is written below the number.':
+    '何を測ったかを短い言葉で。数の下に出ます。',
+  'The number of now. `null` when nothing was measured: a dash stands in its place.':
+    '今の数。測れていないときは `null` にすると、代わりに横線が出ます。',
+  'Where the arc starts. Left out, 0.': '弧の始まりの数。省くと 0 です。',
+  'Where the arc ends: all there is, or the most that is expected.':
+    '弧の終わりの数。全部の量か、見込まれる一番大きい数です。',
+  'From where on a number is good, high or too high. The arc has the color of its level, and the word is below the number.':
+    'どの数から良い、高い、高すぎるのか。弧はその段階の色になり、段階の名前が数の下に出ます。',
 };

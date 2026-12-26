@@ -7,9 +7,14 @@
 
 - 1 つの数とその変化: [`Stat`](./data.md) と[スパークライン](../charts.md#sparkline)
 - 時間に沿った数。目標や前の期間とも比べられます: [`LineChart` と `BarChart`](../charts.md#a-goal-and-the-period-before)
-- 全体の内訳: [`DonutChart`](../charts.md#parts-of-a-whole)
+- 全体の内訳: [`DonutChart`](../charts.md#parts-of-a-whole)。何十個もあるなら [`Treemap`](../charts.md#parts-by-their-size)
 - 何が多いか: [`BarList`](../charts.md#a-ranking)
 - 応答時間のような監視する数: [`TimeSeriesChart`](../charts.md#numbers-that-are-watched)
+- CPU 使用率のような 1 つの数と段階: [`Gauge`](../charts.md#one-number-and-its-levels)
+- 大きさごとの個数: [`Histogram`](../charts.md#how-often-each-size-comes)
+- サービスがいつ動いていたか: [`StateTimeline`](../charts.md#which-state-it-was-in)
+- たくさんのホスト: [`HostMap`](../charts.md#many-hosts-at-once)
+- 段階ごとの減り方: [`Funnel`](../charts.md#from-step-to-step)
 - いつ混むか: [`Heatmap`](../charts.md#two-things-by-color)
 - 全部のウィジェットが表す期間: [`presets` を付けた `DateRangePicker`](./dates.md#periods-with-one-press)
 
@@ -142,4 +147,4 @@ export function restore(all: ReadonlyMap<string, DashboardItem>, first: Dashboar
 Najimu のカタログの「Examples / Shop overview」に、出来上がったページがあります。上に期間、その下に 8 つのウィジェットがあり、足す、元に戻す、最初に戻す操作もできます。
 ソースは `packages/catalog/stories/shop` にあります。
 
-<!-- translated from: 435cf448aaa3 -->
+<!-- translated from: 2d4f5eac2167 -->

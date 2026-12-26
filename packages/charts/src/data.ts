@@ -178,8 +178,18 @@ export function writerOf(
   return (value) => numbers.format(value);
 }
 
+/** Writes a range the short way of the language: `60–80 ms`, and not the unit twice. */
+export function rangeWriterOf(
+  locale: string,
+  format: ChartFormat | undefined,
+): (from: number, to: number) => string {
+  if (typeof format === 'function') return (from, to) => `${format(from)}–${format(to)}`;
+  const numbers = new Intl.NumberFormat(locale, format);
+  return (from, to) => numbers.formatRange(from, to);
+}
+
 /**
- * The same for the numbers along the axis: short (`20K`) once the axis reaches ten thousand, unless
+ * As `writerOf`, for the numbers along the axis: short (`20K`) once the axis reaches ten thousand, unless
  * the format says how itself.
  */
 export function axisWriterOf(

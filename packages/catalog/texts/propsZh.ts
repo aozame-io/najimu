@@ -2583,4 +2583,54 @@ export const PROPS_ZH: Readonly<Record<string, string>> = {
   'When it was over. Given, the time between is shaded: an incident, a maintenance.':
     '结束的时间。给出时，其间会加上底色：故障、维护。',
   'What it was, in a few words.': '用几个词说明发生了什么。',
+  'The things that are watched, such as hosts or containers, by what they have in common.':
+    '被观察的内容，例如主机或容器，按共同点分组。',
+  'From where on a number is good, high or too high. Left out, the colors go from light to strong in five steps.':
+    '从哪个数字起算是良好、偏高或过高。省略时，颜色从浅到深分为五级。',
+  'The number with the lightest color. Left out, the smallest there is. Not with `levels`.':
+    '颜色最浅的数字。省略时是其中最小的。有 `levels` 时无效。',
+  'The number with the strongest color. Left out, the largest there is. Not with `levels`.':
+    '颜色最深的数字。省略时是其中最大的。有 `levels` 时无效。',
+  'One of the eight chart colors by its number, or any CSS color. Left out, the main color of the app. Not with `levels`.':
+    '八种图表颜色之一的编号，或任意 CSS 颜色。省略时是应用的主色。有 `levels` 时无效。',
+  'What the chart shows, in a few words: the name of the list for screen readers.':
+    '用几个词说明图表显示什么：屏幕阅读器读出的列表名称。',
+  'In any order: the largest are drawn first.': '顺序不限：从最大的开始绘制。',
+  'The height in pixels. Left out, 260.': '高度（像素）。省略时为 260。',
+  'Lines at the number that this share of all is not above: `[0.5, 0.95]` for the median and the 95th percentile.':
+    '在全部数字中有这一比例不超过的数字处画线：`[0.5, 0.95]` 是中位数和第 95 百分位数。',
+  'How the numbers that were measured are written: options of `Intl.NumberFormat`, or a function.':
+    '测得数字的写法：`Intl.NumberFormat` 的选项或一个函数。',
+  'What is counted, for the numbers on hover and the table: `Requests`. Left out: "Count", in the language of the app.':
+    '统计的是什么，用于悬停时的数字和表格，例如 `请求`。省略时是应用语言的“数量”。',
+  'What is measured, as the heading of the first column of the table: `Response time`.':
+    '测量的是什么，作为表格第一列的表头，例如 `响应时间`。',
+  'The height of the plot in pixels, without the names below it. Left out, 200.':
+    '绘图区的高度（像素），不含下方的名称。省略时为 200。',
+  'All the numbers. The chart counts them.': '全部数字，由图表统计。',
+  'About how many bars there are. Their ends are at round numbers. Left out, 20.':
+    '柱子的大致数量，边界落在整数处。省略时为 20。',
+  'From top to bottom.': '从上到下。',
+  'The states there are, with their names and colors.': '有哪些状态，以及各自的名称和颜色。',
+  'The time where the chart starts, written as in the spans.':
+    '图表开始的时间，写法与 `spans` 相同。',
+  'The time where it ends.': '图表结束的时间。',
+  'The key of the state whose share of the time is at the end of each row: `up`, for how long a service was there.':
+    '状态的键，每行末尾显示处于该状态的时间比例：例如 `up`，表示服务可用的时间。',
+  '`false` takes away the link that opens the spans as a table. Screen readers get the table either way.':
+    '`false` 会去掉以表格打开各时间段的链接。屏幕阅读器始终可以读到表格。',
+  'A locale for the times, such as `de-DE`. Left out, that of `UiProvider`, then of the page.':
+    '时间的区域设置，例如 `de-DE`。省略时用 `UiProvider` 的，其次是页面的。',
+  'What the steps lead to, in a few words: the name of the list for screen readers.':
+    '用几个词说明这些步骤通向什么：屏幕阅读器读出的列表名称。',
+  'The steps in their order, with how many got there.': '按顺序排列的步骤，以及到达每一步的数量。',
+  'What is measured, in a few words. It is written below the number.':
+    '用几个词说明测量的是什么，写在数字下方。',
+  'The number of now. `null` when nothing was measured: a dash stands in its place.':
+    '当前的数字。没有测量时为 `null`，以短横线代替。',
+  'Where the arc starts. Left out, 0.': '弧线起点的数字。省略时为 0。',
+  'Where the arc ends: all there is, or the most that is expected.':
+    '弧线终点的数字：全部数量，或预期的最大值。',
+  'From where on a number is good, high or too high. The arc has the color of its level, and the word is below the number.':
+    '从哪个数字起算是良好、偏高或过高。弧线使用该级别的颜色，级别名称写在数字下方。',
 };

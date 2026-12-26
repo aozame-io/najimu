@@ -1,0 +1,87 @@
+.fields {
+  position: relative;
+  height: var(--plot-height);
+  padding: 0;
+  margin: 0;
+  list-style: none;
+}
+
+.field {
+  position: absolute;
+}
+
+/* The space between two fields is in them, so that their places stay in percent */
+.inside {
+  position: absolute;
+  inset: 1px;
+  display: flex;
+  flex-direction: column;
+  padding: var(--najimu-space-xs) var(--najimu-space-s);
+  container-type: size;
+  overflow: hidden;
+  color: var(--najimu-text);
+  text-decoration: none;
+  background: color-mix(in srgb, var(--mark) 26%, var(--najimu-surface));
+  border-radius: calc(var(--najimu-radius-s) / 2);
+}
+
+.field:is(:hover, :focus-within) .inside {
+  outline: 2px solid var(--najimu-text);
+}
+
+.name,
+.value {
+  flex: none;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.name {
+  font-weight: var(--najimu-weight-medium);
+}
+
+.value {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Too small to read in: the words are only for the hover and for screen readers. In `em`, as larger text needs more room */
+@container (max-width: 3.5em) or (max-height: 1.4em) {
+  .name,
+  .value {
+    position: absolute;
+    inset-block: 0 auto;
+    inset-inline: 0 auto;
+    width: 1px;
+    height: 1px;
+    clip-path: inset(50%);
+  }
+}
+
+@container (max-height: 2.8em) {
+  .value {
+    position: absolute;
+    inset-block: 0 auto;
+    inset-inline: 0 auto;
+    width: 1px;
+    height: 1px;
+    clip-path: inset(50%);
+  }
+}
+
+.field .tip {
+  inset-block: calc(100% + var(--najimu-space-xs)) auto;
+  inset-inline-start: 0;
+}
+
+.field.is-low .tip {
+  inset-block: auto calc(100% + var(--najimu-space-xs));
+}
+
+.field.is-end .tip {
+  inset-inline: auto 0;
+}
+
+.field:is(:hover, :focus-within) .tip {
+  display: grid;
+}

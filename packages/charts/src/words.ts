@@ -15,6 +15,15 @@ type TimeWords = {
   chartMarked: (from: string, to: string) => string;
 };
 
+type NumberWords = {
+  chartCount: string;
+  chartState: string;
+  chartFrom: string;
+  chartTo: string;
+  /** How many of those at the step before are at this one: `62%`. */
+  chartOfBefore: (share: string) => string;
+};
+
 const en: Words = { loading: 'Loading', retry: 'Try again' };
 
 const enTime: TimeWords = {
@@ -27,14 +36,25 @@ const enTime: TimeWords = {
   chartMarked: (from, to) => `${from} to ${to}. Press Enter to zoom in`,
 };
 
+const enNumbers: NumberWords = {
+  chartCount: 'Count',
+  chartState: 'State',
+  chartFrom: 'From',
+  chartTo: 'To',
+  chartOfBefore: (share) => `${share} went on`,
+};
+
 /** In the language of the app. */
 export const useWords = /* @__PURE__ */ wordsOf(en);
 
 /** The words of the charts over time, in the language of the app. */
 export const useTimeWords = /* @__PURE__ */ wordsOf(enTime);
 
+/** The words of the charts of what is counted, and of states, in the language of the app. */
+export const useNumberWords = /* @__PURE__ */ wordsOf(enNumbers);
+
 /** The words of this package in Japanese: `words={{ ja: chartsJa }}` on the provider. */
-export const chartsJa: Words & TimeWords = {
+export const chartsJa: Words & TimeWords & NumberWords = {
   loading: '読み込み中',
   retry: 'やり直す',
   chartTime: '時刻',
@@ -44,9 +64,14 @@ export const chartsJa: Words & TimeWords = {
   chartMax: '最大',
   chartMore: (count) => `ほか ${count} 件`,
   chartMarked: (from, to) => `${from} から ${to} まで。Enter で拡大します`,
+  chartCount: '件数',
+  chartState: '状態',
+  chartFrom: '開始',
+  chartTo: '終了',
+  chartOfBefore: (share) => `${share} が次へ`,
 };
 /** The words of this package in Simplified Chinese. */
-export const chartsZhHans: Words & TimeWords = {
+export const chartsZhHans: Words & TimeWords & NumberWords = {
   loading: '正在加载',
   retry: '重试',
   chartTime: '时间',
@@ -56,4 +81,9 @@ export const chartsZhHans: Words & TimeWords = {
   chartMax: '最大',
   chartMore: (count) => `另有 ${count} 项`,
   chartMarked: (from, to) => `${from} 至 ${to}。按 Enter 放大`,
+  chartCount: '数量',
+  chartState: '状态',
+  chartFrom: '开始',
+  chartTo: '结束',
+  chartOfBefore: (share) => `${share} 继续`,
 };

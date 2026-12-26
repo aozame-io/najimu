@@ -1,0 +1,20 @@
+/* The bars touch each other but for a line: one goes on where the other ends */
+.bar {
+  position: absolute;
+  inset: auto 0.5px 0;
+  min-height: 1px;
+  background: var(--mark);
+  border-start-start-radius: calc(var(--najimu-radius-s) / 2);
+  border-start-end-radius: calc(var(--najimu-radius-s) / 2);
+}
+
+.line {
+  position: absolute;
+  inset-block: 0;
+  pointer-events: none;
+  border-inline-start: 1px dashed var(--najimu-text);
+}
+
+.line > span {
+  max-width: none;
+}
