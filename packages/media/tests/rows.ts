@@ -8,12 +8,15 @@ const WIDE = 100;
 export const scrolled = new Map<Element, number>();
 /** What the device says about motion. */
 export const motion = { less: false };
+/** How many of the next scrolls halt before they reach another child. */
+export const halts = { left: 0 };
 
 /** Call it once in a test file, after `setupDom()`. */
 export function setupRows(): void {
   beforeEach(() => {
     scrolled.clear();
     motion.less = false;
+    halts.left = 0;
     HTMLElement.prototype.getBoundingClientRect = function rect(this: HTMLElement) {
       const row = this.parentElement;
       const at = row === null ? 0 : [...row.children].indexOf(this);
@@ -24,7 +27,9 @@ export function setupRows(): void {
       this: HTMLElement,
       to?: ScrollToOptions | number,
     ) {
-      const left = typeof to === 'object' ? (to.left ?? 0) : 0;
+      const isHalted = halts.left > 0;
+      if (isHalted) halts.left -= 1;
+      const left = typeof to === 'object' && !isHalted ? (to.left ?? 0) : 0;
       scrolled.set(this, (scrolled.get(this) ?? 0) + left);
       this.dispatchEvent(new Event('scroll'));
     };

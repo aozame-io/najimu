@@ -63,6 +63,8 @@ export function useSnap(count: number, onIndexChange?: (index: number) => void):
   /** Where the last `go` is still on its way to. */
   const wantRef = useRef<number | undefined>(undefined);
   const howRef = useRef<'at once' | undefined>(undefined);
+  /** Where the row last came to rest on that way. */
+  const stoppedRef = useRef<number | undefined>(undefined);
   const tellRef = useRef(onIndexChange);
   useEffect(() => {
     tellRef.current = onIndexChange;
@@ -72,7 +74,6 @@ export function useSnap(count: number, onIndexChange?: (index: number) => void):
     if (track === null) return undefined;
     let frame = 0;
     let rest: ReturnType<typeof setTimeout> | undefined;
-    let stoppedAt: number | undefined;
     const read = (): number => {
       frame = 0;
       const now = nearestOf(startsOf(track));
@@ -86,9 +87,9 @@ export function useSnap(count: number, onIndexChange?: (index: number) => void):
     const settle = (): void => {
       const now = read();
       const want = wantRef.current;
-      if (want === undefined || stoppedAt === now) wantRef.current = undefined;
+      if (want === undefined || stoppedRef.current === now) wantRef.current = undefined;
       else scrollTo(track, want, howRef.current);
-      stoppedAt = wantRef.current === undefined ? undefined : now;
+      stoppedRef.current = wantRef.current === undefined ? undefined : now;
     };
     const onScroll = (): void => {
       if (frame === 0)
@@ -119,6 +120,8 @@ export function useSnap(count: number, onIndexChange?: (index: number) => void):
     const moved = scrollTo(track, placeIn(to, count), how);
     wantRef.current = moved ? placeIn(to, count) : undefined;
     howRef.current = how;
+    // A new way: that an earlier one had halted here says nothing about it
+    stoppedRef.current = undefined;
   };
   const shown = placeIn(index, count);
   const step = (by: number): void => go((wantRef.current ?? shown) + by);
