@@ -3,7 +3,7 @@ import { BarChart, type BarChartProps } from '@najimu/charts/preact';
 import type { Meta, StoryObj } from '@soroe/soroe';
 import { expect, fn } from '@soroe/soroe/test';
 
-import { DAYS, MONTHS, QUARTERS } from './chartData';
+import { ANSWERED, DAYS, MONTHS, QUARTERS } from './chartData';
 import { inEnglish } from './language';
 
 /**
@@ -70,6 +70,23 @@ export const Goal: StoryObj<BarChartProps> = {
   args: { marks: [{ value: 550, label: 'Goal' }] },
   play: inEnglish(async ({ canvas }) => {
     await expect(canvas.getByText('Goal: 550')).toBeInTheDocument();
+  }),
+};
+
+/** `note` puts a few words after each number, on hover and in the table: here how many calls a share is of. */
+export const Notes: StoryObj<BarChartProps> = {
+  args: {
+    label: 'Calls answered in time',
+    data: ANSWERED,
+    x: 'day',
+    xLabel: 'Day',
+    series: [{ key: 'share', label: 'In time', note: 'calls' }],
+    format: { style: 'percent' },
+    max: 1,
+  },
+  play: inEnglish(async ({ canvas }) => {
+    const table = canvas.getByRole('table', { hidden: true });
+    await expect(table).toHaveTextContent('Thu75% of 4 calls');
   }),
 };
 

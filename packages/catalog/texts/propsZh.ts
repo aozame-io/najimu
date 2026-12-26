@@ -1501,6 +1501,8 @@ export const PROPS_ZH: Readonly<Record<string, string>> = {
     '日历旁边一按即选的时间段，如 `Last 7 days`、`This month`。',
   'In a line chart, a broken line: for what is not measured now, such as last month or a forecast.':
     '在折线图中画成虚线：用于不是当前测得的数据，如上个月或预测。',
+  'The key of a few words about each of its numbers, such as `of 4 calls` beside a share. They show after the number on hover and in the table. A row without them has only its number.':
+    '每个数字的简短说明所在的键，例如比例旁边的“共 4 个电话”。悬停时和表格中显示在数字之后。没有说明的行只有数字。',
   'What it is, written on the line: `Goal`.': '这条线是什么，写在线上，如 `Goal`。',
   'Left out, the color of the text.': '省略时为文字的颜色。',
   'Its name.': '名称。',

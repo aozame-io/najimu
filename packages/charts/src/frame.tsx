@@ -10,6 +10,7 @@ import {
   knownMarks,
   namedEvery,
   nameOf,
+  notesOf,
   valuesOf,
   writerOf,
   type ChartFormat,
@@ -21,6 +22,7 @@ import { MarkLines, MarkTexts } from './marks';
 import { Numbers } from './numbers';
 import { placeOf, type Scale } from './scale';
 import { busyOf, isShown, stateOf } from './state';
+import { TAPPED } from './tapped';
 import { useQuiet } from './useQuiet';
 
 // The chart colors, which are no class
@@ -87,7 +89,7 @@ const NAMES = 12;
 
 /**
  * Everything around the marks: the legend, the value axis, the names, the numbers on hover and the
- * table. The hover is CSS only, so a chart drawn on a server needs no script.
+ * table. The hover is CSS only, so a chart drawn on a server needs no script, also under a finger.
  */
 export function Frame({
   label,
@@ -130,6 +132,7 @@ export function Frame({
   const writeAxis = axisWriterOf(locale, format, scale);
   const names = data.map((row) => nameOf(row, x));
   const values = valuesOf(data, series);
+  const notes = notesOf(data, series);
   const marks = knownMarks(given);
   const colors = series.map(({ color }, at) => colorOf(color, at));
   const [every, everyNarrow] = [
@@ -147,7 +150,7 @@ export function Frame({
     />
   );
   return (
-    <figure ref={figureRef} {...about}>
+    <figure ref={figureRef} {...about} {...TAPPED}>
       {legend ? (
         <ul className={s['legend']}>
           {series.map(({ key: id, label: name }, at) => (
@@ -191,6 +194,7 @@ export function Frame({
                   <div className={s['tip-title']}>{name}</div>
                   {series.map(({ key: id, label: seriesName }, at) => {
                     const value = values[row]?.[at] ?? null;
+                    const note = notes[row]?.[at] ?? '';
                     return (
                       <div key={id} className={s['tip-row']}>
                         {key(at)}
@@ -198,6 +202,7 @@ export function Frame({
                         <span className={s['tip-value']}>
                           {value === null ? '–' : write(value)}
                         </span>
+                        {note === '' ? null : <span className={s['note']}>{note}</span>}
                       </div>
                     );
                   })}
@@ -222,7 +227,7 @@ export function Frame({
       <MarkTexts {...{ marks, write }} />
       <Numbers
         isOpenable={table}
-        {...{ label, xLabel, tableLabel, locale, names, series, values, write }}
+        {...{ label, xLabel, tableLabel, locale, names, series, values, notes, write }}
       />
       {state}
     </figure>

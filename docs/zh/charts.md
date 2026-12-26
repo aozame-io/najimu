@@ -42,7 +42,7 @@ Preact 从 `@najimu/charts/preact` 导入，hono/jsx 从 `@najimu/charts/hono` �
 
 - **小。** 底层没有图表库，也不用 canvas。绘图区是 HTML 和 CSS，只有线、圆环和点使用 SVG。
 - **HTML 即完整。** 不在浏览器中测量任何东西。服务器写出整个图表，图表跟随所在位置的宽度。悬停时显示的数字由 CSS 实现，
-  因此只有 HTML 的页面（例如报告）不用脚本也能显示。只有散点图的点需要页面的脚本才能显示数字。
+  因此只有 HTML 的页面（例如报告）不用脚本也能显示，用手指轻触时也一样。只有散点图的点需要页面的脚本才能显示数字。
 - **看不见也能读。** 每个图表的数字都以文字形式存在于表格或列表中，系列的名称列在图例中。
 
 ## 数据 {#data}
@@ -57,6 +57,34 @@ Preact 从 `@najimu/charts/preact` 导入，hono/jsx 从 `@najimu/charts/hono` �
 `series` 的一项：
 
 <!-- props: ChartSeries -->
+
+### 数字的简短说明 {#a-few-words-about-a-number}
+
+同样是 75%，共 4 个电话和共 400 个电话的意思不同。`note` 指出每个数字的简短说明所在的键。说明在悬停时和表格中显示在数字之后。
+
+```tsx file=src/Answered.tsx live=330
+import { BarChart } from '@najimu/charts/react';
+
+const days = [
+  { day: 'Mon', share: 0.92, calls: 'of 38 calls' },
+  { day: 'Tue', share: 0.88, calls: 'of 41 calls' },
+  { day: 'Wed', share: 0.95, calls: 'of 40 calls' },
+  { day: 'Thu', share: 0.75, calls: 'of 4 calls' },
+];
+
+export default function Answered() {
+  return (
+    <BarChart
+      label="Calls answered in time"
+      data={days}
+      x="day"
+      max={1}
+      format={{ style: 'percent' }}
+      series={[{ key: 'share', label: 'In time', note: 'calls' }]}
+    />
+  );
+}
+```
 
 ### 数据到达之前 {#numbers-that-are-on-their-way}
 
@@ -399,6 +427,7 @@ export default function Profit() {
 - 散点图的点同时也是一个列表，用方向键从一个点到下一个点。表格中有全部的点。
 - `marks` 的名称和数字在表格之前朗读。
 - 悬停时显示的数字与表格中的相同。指针不动时，按 <kbd>Esc</kbd> 可以收起它们。
+- 用手指轻触一个位置，也会显示那里的数字。为此，图表会在轻触或点击时获得焦点。<kbd>Tab</kbd> 键不会停在它上面。
 - 迷你图是一张图片：它的 `label` 说明它显示什么。
 
 ## 样式 {#styles}
@@ -416,4 +445,4 @@ export default function Profit() {
 缩放，以及任何有两条数值轴的图表。这些请使用图表库，并把上面的图表颜色交给它。
 世界地图在 [`@najimu/maps`](./maps.md) 中。
 
-<!-- translated from: 44feba1ae55a -->
+<!-- translated from: 69594126e8ce -->

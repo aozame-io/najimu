@@ -45,7 +45,7 @@ the theme from the [`UiProvider`](./install.md) of your app.
   rings and points.
 - **Complete in the HTML.** Nothing is measured in the browser. A server writes the whole chart, and it follows the
   width of its place. The numbers on hover are CSS, so a page that is only HTML, such as a report, shows them
-  without any script. Only the points of a scatter chart need the script of the page to say theirs.
+  without any script, also when a finger taps. Only the points of a scatter chart need the script of the page to say theirs.
 - **Read without seeing it.** The numbers of every chart are there as text, in a table or in a list, and series are named
   in a legend.
 
@@ -62,6 +62,35 @@ Both take these props:
 An entry of `series`:
 
 <!-- props: ChartSeries -->
+
+### A few words about a number
+
+A share of 75% says something else when it is of 4 calls than when it is of 400. `note` names the key of a few words about each number of
+a series. They show after the number, on hover and in the table, for all series that have one.
+
+```tsx file=src/Answered.tsx live=330
+import { BarChart } from '@najimu/charts/react';
+
+const days = [
+  { day: 'Mon', share: 0.92, calls: 'of 38 calls' },
+  { day: 'Tue', share: 0.88, calls: 'of 41 calls' },
+  { day: 'Wed', share: 0.95, calls: 'of 40 calls' },
+  { day: 'Thu', share: 0.75, calls: 'of 4 calls' },
+];
+
+export default function Answered() {
+  return (
+    <BarChart
+      label="Calls answered in time"
+      data={days}
+      x="day"
+      max={1}
+      format={{ style: 'percent' }}
+      series={[{ key: 'share', label: 'In time', note: 'calls' }]}
+    />
+  );
+}
+```
 
 ### Numbers that are on their way
 
@@ -421,6 +450,7 @@ Red and green do not mean bad and good here. They are two series like the others
 - The points of a scatter chart are also a list, where the arrow keys go from one to the next. The table has all of them.
 - The names and numbers of `marks` are read before the table.
 - The numbers on hover are the same as in the table. <kbd>Esc</kbd> puts them away while the pointer stays.
+- A tap on a place shows its numbers too. For that the chart takes the focus of a tap or a click. It is no stop for the <kbd>Tab</kbd> key.
 - A sparkline is one picture: its `label` says what it shows.
 
 ## Styles

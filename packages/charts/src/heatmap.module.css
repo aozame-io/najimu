@@ -6,6 +6,9 @@
   container-type: inline-size;
   font-size: var(--najimu-text-s);
   color: var(--najimu-text-muted);
+
+  /* A tap shows the numbers (tapped.ts); the whole chart does not flash for it */
+  -webkit-tap-highlight-color: transparent;
 }
 
 /* The names of the rows take what they need, the fields share the rest */

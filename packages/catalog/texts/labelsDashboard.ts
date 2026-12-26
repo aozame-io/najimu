@@ -2,6 +2,7 @@
 
 export const DASHBOARD_JA: Readonly<Record<string, string>> = {
   Goal: '目標の線',
+  Notes: '数に添える言葉',
   Before: '前の期間と比べる',
   Reached: '目標までの割合',
   Shares: '割合',
@@ -15,6 +16,7 @@ export const DASHBOARD_JA: Readonly<Record<string, string>> = {
 
 export const DASHBOARD_ZH: Readonly<Record<string, string>> = {
   Goal: '目标线',
+  Notes: '数字的说明',
   Before: '与上一期比较',
   Reached: '目标完成度',
   Shares: '比例',
