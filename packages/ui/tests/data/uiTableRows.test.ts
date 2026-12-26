@@ -3,6 +3,7 @@ import { afterEach, describe, expect, mock, test } from 'bun:test';
 
 import { get } from '../../../../tests/chooseLists';
 import { flush, setupDom } from '../../../../tests/dom';
+import { togglePopover } from '../../../../tests/popovers';
 import type { ComponentChildren } from '../../../../tests/preact';
 import type { Column } from '../../jsx/index';
 
@@ -118,6 +119,11 @@ describe('the rules', () => {
   });
 });
 
+/** What is in a filter is drawn when it opens. */
+const openFilters = async (): Promise<void> => {
+  await Promise.all(all('[role="dialog"]').map((panel) => togglePopover(panel)));
+};
+
 describe('a data table with values', () => {
   test('sorts by itself, tells it, and says it to screen readers', async () => {
     const onSort = mock((_sort: { direction: string }): void => undefined);
@@ -148,6 +154,7 @@ describe('a data table with values', () => {
       'Filter by Kind',
       'Filter by Day',
     ]);
+    await openFilters();
     await type('input[type="search"]', 'FILE');
     expect(names()).toEqual(['file10', 'File2', 'file1']);
     expect(get('[role="status"]').textContent).toBe('3 results');
@@ -171,6 +178,7 @@ describe('a data table with values', () => {
   });
   test('the choices are the values of the rows, or yours', async () => {
     await draw(jsx(ui.DataTable<Row>, table));
+    await openFilters();
     const boxes = all('[aria-label="Filter by Kind"] input') as HTMLInputElement[];
     expect(all('[aria-label="Filter by Kind"] label').map((el) => el.textContent)).toEqual([
       'doc',
@@ -196,6 +204,7 @@ describe('a data table with values', () => {
     await draw(
       jsx(ui.DataTable<Row>, { ...table, columns: [...columns.slice(0, 1), kind, noValue] }),
     );
+    await openFilters();
     expect(all('[role="dialog"] label').map((el) => el.textContent)).toEqual(['Picture']);
   });
   test('with nothing left it says so, and one press brings the rows back', async () => {
@@ -225,6 +234,7 @@ describe('a data table with values', () => {
     const onFilter = mock();
     const plain = columns.map(({ value: _value, ...column }) => column);
     await draw(jsx(ui.DataTable<Row>, { ...table, columns: plain, onFilter }));
+    await openFilters();
     await type('input[type="search"]', 'zzz');
     expect(names()).toHaveLength(4);
     expect(onFilter.mock.calls).toEqual([[{ name: { text: 'zzz' } }]]);
@@ -232,8 +242,8 @@ describe('a data table with values', () => {
   test('opening a filter puts the focus in its first field', async () => {
     await draw(jsx(ui.DataTable<Row>, table));
     const panel = get('[role="dialog"]');
-    Object.assign(panel, { matches: () => true });
-    panel.dispatchEvent(new Event('toggle'));
+    expect(all('input')).toEqual([]); // not before it opens
+    await togglePopover(panel);
     expect(document.activeElement).toBe(get('input[type="search"]'));
   });
   test('the words are there in Japanese and Chinese', () => {

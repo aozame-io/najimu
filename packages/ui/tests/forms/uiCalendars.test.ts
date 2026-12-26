@@ -3,6 +3,7 @@ import { afterEach, beforeEach, describe, expect, mock, spyOn, test } from 'bun:
 
 import { open, standInForPopovers } from '../../../../tests/chooseLists';
 import { setupDom, waitFor } from '../../../../tests/dom';
+import { togglePopover } from '../../../../tests/popovers';
 import { all, clear, draw, named, one } from '../../../../tests/stage';
 
 setupDom();
@@ -153,12 +154,13 @@ describe('the fields', () => {
     const all4 = [true, true, true, 'hint'];
     expect(both()).toEqual([all4, all4]);
   });
-  test('a day from the calendar closes it', () => {
+  test('a day from the calendar closes it', async () => {
     const onChange = mock();
     const props = { ...MONTH, openLabel: 'Open', value: '2026-12-22', onChange };
     draw(ui.DatePicker, { ...props, 'aria-label': 'Day' });
     const panel = one('[role="dialog"]');
     panel.showPopover();
+    await togglePopover(panel);
     cell('2026-12-24').click();
     expect(onChange.mock.calls).toEqual([['2026-12-24']]);
     expect(open.has(panel)).toBe(false);

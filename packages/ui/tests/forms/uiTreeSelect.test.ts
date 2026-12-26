@@ -110,12 +110,15 @@ describe('a field that chooses from a tree', () => {
     });
     expect(one('[role="tree"]').getAttribute('aria-label')).toBe('Choose a folder');
   });
-  test('the way to what is chosen is open; with nothing chosen only the top shows', () => {
+  test('the way to what is chosen is open; with nothing chosen only the top shows', async () => {
     draw(ui.TreeSelect, { ...BASE, value: 'parts', onChange: () => undefined });
+    expect(rows().length).toBe(0); // not before it opens
+    await open();
     expect(rows().length).toBe(5);
     expect(row('Parts').getAttribute('aria-selected')).toBe('true');
     clear();
     draw(ui.TreeSelect, { ...BASE, value: undefined, onChange: () => undefined });
+    await open();
     expect(rows().length).toBe(2);
   });
   test('opening it says so on the button and moves the focus to the row the Tab key reaches', async () => {
