@@ -79,6 +79,7 @@ const { blob } = await pictureOf(page, { area });
 - SVG 只写入字体的名称，不包含字体本身。只有安装了该字体的环境中，文字看起来才一样
 - `<iframe>` 里面的内容不会进入图片
 - 非常大的图片会减少像素数，因为 iPhone 无法绘制总数超过 4096 × 4096 像素的图片。电脑的浏览器能绘制更多，可以用 `maxPixels` 提高上限。超出浏览器的能力时，生成图片会失败。SVG 没有这个上限
+- WebP 的宽和高各不能超过 16383 像素。很长的页面请保存为 PNG，这样更清晰
 - 写在滚动容器里面的对话框，在容器滚动后，PNG 和 WebP 中会按容器的形状裁切
 
-<!-- translated from: a5a8edaceea3 -->
+<!-- translated from: a4a0519ee5e7 -->
