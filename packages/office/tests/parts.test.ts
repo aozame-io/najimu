@@ -3,7 +3,7 @@ import { afterAll, describe, expect, test } from 'bun:test';
 
 import { OfficeError, officeError } from '../src/errors';
 import { bytesOf, LARGEST, sameAs, type OfficeSource } from '../src/load';
-import { resolvePart, safeAddress } from '../src/parts';
+import { resolvePart } from '../src/parts';
 import { pictureType } from '../src/pictures';
 import { fileNameOf } from '../src/save';
 import { en, ja, wordsOf, zh } from '../src/words';
@@ -76,8 +76,6 @@ test('a part is named from where it is named', () => {
   expect(resolvePart('xl/worksheets/a.xml', '../media/./b.png')).toBe('xl/media/b.png');
   expect(resolvePart('xl/a.xml', '/word/b.xml')).toBe('word/b.xml');
   expect(resolvePart('', '../../b.xml')).toBe('b.xml');
-  expect(safeAddress('mailto:a@b.test')).toBe('mailto:a@b.test');
-  expect(safeAddress(undefined)).toBeUndefined();
 });
 
 test('a picture is told by its bytes, and an SVG is none', () => {

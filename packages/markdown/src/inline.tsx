@@ -3,11 +3,11 @@
 /* oxlint-disable react/no-array-index-key -- what marked reads has no name but its place in the text */
 import type { Token, Tokens } from 'marked';
 
+import { NEW_TAB, textAddress } from '#core/internal';
 import type { ReactNode } from '#jsx';
 
 import { decoded } from './entities';
 import { inner, is, plain, wordsOf, type Options } from './tokens';
-import { safeUrl } from './url';
 
 import s from './markdown.module.css';
 
@@ -22,16 +22,15 @@ const titleOf = (title: string | null | undefined): string | undefined =>
   title === null || title === undefined ? undefined : decoded(title);
 
 /** A new tab knows nothing of the page it was opened from. */
-const tab = ({ newTab }: Options): { target?: string; rel?: string } =>
-  newTab ? { target: '_blank', rel: 'noopener noreferrer' } : {};
+const tab = ({ newTab }: Options): { target?: string; rel?: string } => (newTab ? NEW_TAB : {});
 
 function link(token: Tokens.Link, options: Options, key: number): ReactNode {
   const children = inline(token.tokens, options);
-  const href = safeUrl(decoded(token.href), 'link');
+  const href = textAddress(decoded(token.href), 'link');
   // A link to something that could run is only its words
   if (href === undefined) return children;
   return (
-    // oxlint-disable-next-line no-restricted-syntax -- safeUrl has read it, which is stricter
+    // oxlint-disable-next-line no-restricted-syntax -- textAddress has read it, which is stricter
     <a key={key} className={s['link']} href={href} title={titleOf(token.title)} {...tab(options)}>
       {children}
     </a>
@@ -42,16 +41,16 @@ function picture(token: Tokens.Image, options: Options, key: number): ReactNode 
   const alt = plain(token.tokens) || decoded(token.text);
   const address = decoded(token.href);
   if (!options.images) {
-    const href = safeUrl(address, 'link');
+    const href = textAddress(address, 'link');
     if (href === undefined || alt === '') return alt;
     return (
-      // oxlint-disable-next-line no-restricted-syntax -- safeUrl has read it, which is stricter
+      // oxlint-disable-next-line no-restricted-syntax -- textAddress has read it, which is stricter
       <a key={key} className={s['link']} href={href} title={titleOf(token.title)} {...tab(options)}>
         {alt}
       </a>
     );
   }
-  const src = safeUrl(address, 'picture');
+  const src = textAddress(address, 'web');
   if (src === undefined) return alt;
   return (
     <img
