@@ -6,5 +6,5 @@ export { codeFiles } from './codeFiles';
 export { CodeStyles, type CodeStylesProps } from './codeStyles';
 export { CodeViewer, type CodePlace, type CodeViewerProps } from './codeViewer';
 export { DiffViewer, type DiffPlace, type DiffView, type DiffViewerProps } from './diffViewer';
-export { languageOf } from './languages';
+export { languageOf } from './languageOf';
 export type { LineRange } from './lines';

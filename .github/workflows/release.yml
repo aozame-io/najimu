@@ -82,6 +82,10 @@ jobs:
       contents: read
       # npm の Trusted Publishing と provenance（来歴の証明）の署名に使う OIDC トークン
       id-token: write
+    env:
+      # npm のための Node。`bun publish` は Trusted Publishing も来歴の証明もできない。mise.toml には無いので、
+      # このジョブの全部のステップで効くようにここで足す（抜けると、ランナーに元からある古い npm が使われる）
+      MISE_NODE_VERSION: 26.15.1
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -91,7 +95,7 @@ jobs:
         uses: jdx/mise-action@409a78585f16b1cb5a75497118d8054c35839b01 # v5.6.2
         with:
           version: 2026.12.13
-          # node は npm のため（Trusted Publishing は 11.5.1 以上）。依存は mise の postinstall が入れる
+          # 依存は mise の postinstall が入れる
           install_args: node bun
           # 公開するジョブではキャッシュを読まない（ほかのジョブが書いたキャッシュを信じない）
           cache: false

@@ -1,40 +1,98 @@
-/** The type declarations of a package, in one file for each framework. */
-import { mkdir, mkdtemp, rm } from 'node:fs/promises';
-import { join } from 'node:path';
-
-import { generateDtsBundle } from 'dts-bundle-generator';
+/** The type declarations of a package, for each framework. */
+import { dirname, join, normalize, resolve } from 'node:path';
 
 import { FRAMEWORKS, SOURCES, type Framework } from './compile';
-import { onlyUsed } from './dtsImports';
 
-const ASSETS = join(import.meta.dir, '../../types/assets.d.ts');
+const ROOT = resolve(import.meta.dir, '../../packages');
+const HERE = 'types';
 
-async function configFor(framework: Framework, entries: readonly string[], temp: string) {
-  const path = join(temp, `${framework}.json`);
-  await Bun.write(
-    path,
-    JSON.stringify({
-      compilerOptions: {
-        target: 'ESNext',
-        lib: ['ESNext', 'DOM', 'DOM.Iterable'],
-        module: 'ESNext',
-        moduleResolution: 'bundler',
-        jsx: 'react-jsx',
-        strict: true,
-        exactOptionalPropertyTypes: true,
-        skipLibCheck: true,
-        customConditions: [framework],
-        types: [],
-      },
-      files: [...entries, ASSETS],
-    }),
+/** Another file, as Bun writes it in a declaration: `from './button.js'`, `import("./button.js")`. */
+const BESIDE = /(?<before>(?:from |import |import\()['"])(?<file>\.[^'"]+)\.js(?=['"])/gu;
+const pathOf = (path: string, file: string): string =>
+  normalize(join(dirname(path), `${file}.d.ts`));
+
+/** What a declaration takes from the files beside it. */
+const besides = (path: string, dts: string): string[] =>
+  [...dts.matchAll(BESIDE)].map((match) => pathOf(path, match.groups?.['file'] ?? ''));
+
+/** The packages that the scripts import too (`siblings` in compile.ts), by the file that gives their types. */
+const SIBLINGS: Readonly<Record<string, readonly [name: string, end: string]>> = {
+  'core/src/index.d.ts': ['core', ''],
+  'core/src/internal.d.ts': ['core', '/internal'],
+  'files/src/index.d.ts': ['files', ''],
+  'ui/jsx/index.d.ts': ['ui', ''],
+  'ui/jsx/internal.d.ts': ['ui', '/internal'],
+};
+
+/** A declaration that takes the types of another package from there, as its script does. */
+const fromSiblings = (framework: Framework, path: string, dts: string): string =>
+  dts.replaceAll(BESIDE, (written: string, before: string, file: string) => {
+    const [name, end] = SIBLINGS[pathOf(path, file)] ?? [];
+    return name === undefined || path.startsWith(`${name}/`)
+      ? written
+      : `${before}@najimu/${name}/${framework}${end ?? ''}`;
+  });
+
+/** The files that the entries lead to. Bun writes one for every source, also where only a script needs it. */
+function reached(all: ReadonlyMap<string, string>, entries: readonly string[]): Set<string> {
+  const found = new Set<string>();
+  const visit = (path: string): void => {
+    if (found.has(path)) return;
+    const dts = all.get(path);
+    if (dts === undefined) throw new Error(`no declarations for ${path}`);
+    found.add(path);
+    besides(path, dts).forEach(visit);
+  };
+  entries.forEach(visit);
+  return found;
+}
+
+/** Where a source is in the folder of the declarations: `ui/jsx/button.d.ts`. */
+const placeOf = (source: string): string =>
+  source.slice(ROOT.length + 1).replace(/\.tsx?$/u, '.d.ts');
+
+/** The declarations of the sources and of what they import, by their place. */
+export async function declarationsOf(
+  framework: Framework,
+  sources: readonly string[],
+): Promise<Map<string, string>> {
+  const { outputs } = await Bun.build({
+    entrypoints: [...sources],
+    root: ROOT,
+    tsconfig: join(ROOT, '../tsconfig.json'),
+    conditions: [framework],
+    packages: 'external',
+    dts: true,
+  });
+  const all = new Map(
+    await Promise.all(
+      outputs
+        .filter(({ kind }) => kind === 'declaration')
+        .map(async (file) => {
+          const path = normalize(file.path);
+          return [path, fromSiblings(framework, path, await file.text())] as const;
+        }),
+    ),
   );
-  return path;
+  const used = reached(all, sources.map(placeOf));
+  return new Map(
+    [...all]
+      .filter(([path]) => used.has(path))
+      .map(([path, dts]) => [
+        path,
+        dts
+          .replaceAll('#jsx/', `${SOURCES[framework]}/`)
+          .replaceAll('/jsx-dev-runtime', '/jsx-runtime')
+          // The drawing of an icon
+          .replaceAll(/^(?<name>\s+readonly \w+: )"<.*";$/gmu, '$<name>string;'),
+      ]),
+  );
 }
 
 /**
  * Writes `<framework>.d.ts` from `types.ts` of the package, and the like: `entries` has the source for
- * the end of each name. Types of the packages beside it are written out in it.
+ * the end of each name. Each passes on what is in `<framework>/types`, where every source has its own
+ * file.
  */
 export async function writeTypes(
   dir: string,
@@ -42,42 +100,28 @@ export async function writeTypes(
   entries: Readonly<Record<string, string>>,
   plain: Readonly<Record<string, string>> = {},
 ): Promise<void> {
-  // Not there until something is installed for this package alone
-  await mkdir(join(dir, 'node_modules'), { recursive: true });
-  const temp = await mkdtemp(join(dir, 'node_modules/.types-'));
-  const paths = Object.values({ ...entries, ...plain }).map((file) => join(dir, file));
-  const bundled = (files: readonly string[], config: string): string[] =>
-    generateDtsBundle(
-      files.map((file) => ({
-        filePath: join(dir, file),
-        libraries: { importedLibraries: [...FRAMEWORKS], allowedTypesLibraries: [] },
-        output: { noBanner: true },
-      })),
-      { preferredConfigPath: config },
-    );
-  try {
-    const configs = await Promise.all(
-      FRAMEWORKS.map(async (name) => [name, await configFor(name, paths, temp)] as const),
-    );
-    await Promise.all([
-      ...configs.flatMap(([framework, config]) => {
-        const texts = bundled(Object.values(entries), config);
-        return Object.keys(entries).map((end, i) =>
+  const [shared] = FRAMEWORKS;
+  await Promise.all(
+    FRAMEWORKS.map(async (framework) => {
+      // Any of the frameworks: nothing of one is in the plain ones
+      const names = [
+        ...Object.entries(entries).map(([end, file]) => [`${framework}${end}`, file] as const),
+        ...(framework === shared ? Object.entries(plain) : []),
+      ].map(([name, file]) => [name, join(dir, file)] as const);
+      const files = await declarationsOf(
+        framework,
+        names.map(([, source]) => source),
+      );
+      const folder = join(framework, HERE);
+      await Promise.all([
+        ...[...files].map(([path, dts]) => Bun.write(join(outdir, folder, path), dts)),
+        ...names.map(([name, source]) =>
           Bun.write(
-            join(outdir, `${framework}${end}.d.ts`),
-            onlyUsed(texts[i] ?? '')
-              .replaceAll('#jsx/', `${SOURCES[framework]}/`)
-              // The drawing of an icon
-              .replaceAll(/^(?<name>\treadonly \w+: )"<.*";$/gmu, '$<name>string;'),
+            join(outdir, `${name}.d.ts`),
+            `export * from './${folder}/${placeOf(source).replace(/\.d\.ts$/u, '.js')}';\n`,
           ),
-        );
-      }),
-      // Any of the configurations: nothing of a framework is in them
-      ...bundled(Object.values(plain), configs[0]?.[1] ?? '').map((text, i) =>
-        Bun.write(join(outdir, `${Object.keys(plain)[i] ?? ''}.d.ts`), text),
-      ),
-    ]);
-  } finally {
-    await rm(temp, { recursive: true, force: true });
-  }
+        ),
+      ]);
+    }),
+  );
 }

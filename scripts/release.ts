@@ -180,7 +180,19 @@ async function plan(): Promise<boolean> {
   return true;
 }
 
+/** Trusted Publishing ができる npm か。ランナーに元からある古い npm だと、公開の途中で初めて落ちる */
+async function isNpmReady(): Promise<boolean> {
+  const said = await Bun.$`npm --version`.text();
+  const version = said.trim();
+  if (Bun.semver.satisfies(version, '>=11.5.1')) return true;
+  annotate(
+    `npm ${version} では公開できない（Trusted Publishing は 11.5.1 以上）。何も出していない`,
+  );
+  return false;
+}
+
 async function publish(): Promise<boolean> {
+  if (!(await isNpmReady())) return false;
   // 公開の直前にもう一度確かめる（だめなら、どれも出さない）
   const state = await published();
   if (!(await check()) || !(await mayPublish(state))) return false;

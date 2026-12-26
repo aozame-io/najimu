@@ -96,7 +96,7 @@ export async function buildCode(outdir: string): Promise<void> {
     Bun.write(join(outdir, path), text);
   const [css, parts] = await Promise.all([pieces(), find('*.tsx')]);
   // What index.ts passes on that is no component
-  const sources = [...parts, 'languages.ts'];
+  const sources = [...parts, 'languageOf.ts'];
   const index = await Bun.file(join(SRC, 'index.ts')).text();
   const allCss = layer(css.map(([, text]) => text).join('\n'));
 

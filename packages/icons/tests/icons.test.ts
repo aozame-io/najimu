@@ -204,11 +204,12 @@ export const one = <p>${use}</p>;`.replace(
     expect(await check(framework, '<SearchIcon size={true} />'), framework).toContain(
       "Type 'boolean' is not assignable",
     );
-    const dts = await Bun.file(join(packed(), `${framework}.d.ts`)).text();
-    expect(dts).toMatch(
+    const typesOf = (name: string): Promise<string> =>
+      Bun.file(join(packed(), framework, `types/icons/src/${name}.d.ts`)).text();
+    expect(await typesOf('icons')).toMatch(
       /\/\*\* !\[\]\(data:image\/svg\+xml;base64,[\w+/=]+\) Find, [^*]+ \*\/\nexport declare const SearchIcon: Icon;/u,
     );
-    expect(dts).toMatch(
+    expect(await typesOf('icons.solid')).toMatch(
       /\/\*\* !\[\]\(data:image\/svg\+xml;base64,[\w+/=]+\) Find, [^*]+ \*\/\nexport declare const SearchSolidIcon: Icon;/u,
     );
     // oxlint-enable no-await-in-loop

@@ -132,7 +132,7 @@ export const LANGUAGES: Readonly<Record<string, Language>> = {
   yaml: { title: 'YAML', names: 'yml', load: () => import('highlight.js/lib/languages/yaml') },
 };
 
-const BY_NAME: ReadonlyMap<string, string> = /* @__PURE__ */ new Map(
+export const BY_NAME: ReadonlyMap<string, string> = /* @__PURE__ */ new Map(
   /* @__PURE__ */ Object.entries(LANGUAGES).flatMap(([id, { names }]) =>
     [id, ...names.split(' ').filter(Boolean)].map((name) => [name, id] as const),
   ),
@@ -152,10 +152,3 @@ const PLAIN = [
 
 /** Every end of a name, and whole name, of a file with code or plain text. */
 export const CODE_ENDINGS: readonly string[] = /* @__PURE__ */ [...BY_NAME.keys(), ...PLAIN];
-
-/** The language of a word such as `tsx`, or of a file name such as `Button.tsx`. Undefined for one we do not know. */
-export function languageOf(name: string | undefined): string | undefined {
-  if (name === undefined) return undefined;
-  const whole = name.toLowerCase().split('/').at(-1) ?? '';
-  return BY_NAME.get(whole) ?? BY_NAME.get(whole.slice(whole.lastIndexOf('.') + 1));
-}

@@ -35,7 +35,7 @@
       "rules": { "max-lines": "off" }
     },
     {
-      // CSS Modules の default をそのまま export し直すと、型の宣言を作る dts-bundle-generator が落ちる
+      // 説明のコメントを付けて出し直す。`export … from` にすると、ただの通り道に見える
       "files": ["packages/ui/jsx/lib/*Styles.ts"],
       "rules": { "unicorn/prefer-export-from": "off" }
     }

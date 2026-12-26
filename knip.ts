@@ -34,9 +34,15 @@ export default {
   ),
   workspaces: {
     '.': {
-      // oxfmt.config.ts は bun fmt が読む。scripts はコマンドとして起こす
+      // oxfmt.config.ts は bun fmt が、markdown.config.ts は bun lint が読む。scripts はコマンドとして起こす
       // tests/samples は、カタログ（packages/catalog）の見本も読む
-      entry: ['oxfmt.config.ts', 'scripts/*.ts', 'scripts/maps/*.ts', 'tests/samples/**/*.ts'],
+      entry: [
+        'oxfmt.config.ts',
+        'markdown.config.ts',
+        'scripts/*.ts',
+        'scripts/maps/*.ts',
+        'tests/samples/**/*.ts',
+      ],
       // 試しに作るアプリの node_modules へ、試験（packages/*/tests/pack.test.ts）が名前で置く
       ignoreDependencies: ['react-dom', 'hono'],
     },
