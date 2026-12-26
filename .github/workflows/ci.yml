@@ -109,8 +109,7 @@ jobs:
         if: matrix.install
         # 外から取ってくるので、止まったら 4 分で切ってやり直す
         run: bunx --bun --no-install dev-tools retry 240 3 mise run ${{ matrix.install }} -- --with-deps
-      # あとで消す: 新しい試験の揺れを見る
-      - run: mise run ${{ matrix.task }} -- --repeat-each=5 browser stories.spec
+      - run: mise run ${{ matrix.task }}
       - name: 落ちたときは Playwright のレポートとトレースを残す
         if: failure()
         continue-on-error: true
