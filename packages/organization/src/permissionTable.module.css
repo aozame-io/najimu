@@ -1,0 +1,66 @@
+/* Wins over the padding of the table: the whole cell can be pressed */
+td.cell {
+  padding: 0;
+  text-align: center;
+}
+
+th.role {
+  text-align: center;
+}
+
+.press {
+  display: grid;
+  place-items: center;
+  min-height: calc(var(--najimu-control-l) + var(--najimu-space-m));
+  cursor: pointer;
+}
+
+.press:has(:disabled) {
+  cursor: default;
+}
+
+.press input {
+  width: 16px;
+  height: 16px;
+  margin: 0;
+  accent-color: var(--najimu-accent-mark);
+  cursor: inherit;
+}
+
+.press input:focus-visible {
+  outline: 2px solid var(--najimu-accent-text);
+  outline-offset: 2px;
+}
+
+th.group {
+  padding-block: var(--najimu-space-l) var(--najimu-space-s);
+  font-size: var(--najimu-text-s);
+  font-weight: var(--najimu-weight-bold);
+  color: var(--najimu-text-muted);
+}
+
+/* Stays in sight while the roles scroll sideways */
+.group > span {
+  position: sticky;
+  inset-inline-start: var(--najimu-space-l);
+}
+
+.description {
+  display: block;
+  font-size: var(--najimu-text-s);
+  font-weight: var(--najimu-weight-normal);
+  color: var(--najimu-text-muted);
+}
+
+.yes,
+.no {
+  display: inline-flex;
+}
+
+.yes {
+  color: var(--najimu-success);
+}
+
+.no {
+  color: var(--najimu-text-muted);
+}

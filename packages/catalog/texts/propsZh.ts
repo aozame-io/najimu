@@ -1330,6 +1330,117 @@ export const PROPS_ZH: Readonly<Record<string, string>> = {
     '读取 PDF 的引擎。省略时为 pdf.js（由应用安装的 `pdfjs-dist`）。',
   'A locale for the words and the numbers, such as `ja`. Left out, that of `UiProvider`, then of the page.':
     '文字和数字使用的语言区域，例如 `ja`。省略时用 `UiProvider` 的，其次用页面的。',
+  'The form is not sent without an address.': '没有地址时，表单不会发送。',
+  'The addresses, each once. Only what is an address gets here. Left out, the control keeps them itself.':
+    '地址，每个只出现一次。只有格式正确的地址才会进入。省略时由控件自己保存。',
+  'The addresses at first, where the app does not keep them.': '应用不保存值时，最初的地址。',
+  'Why an address cannot be taken, in words for the user: `Already a member`. `undefined`: it can. One that cannot stays in the field with the reason.':
+    '不能接受某个地址的原因，写给用户看，例如“已经是成员”。`undefined` 表示可以接受。不能接受的地址会和原因一起留在输入框中。',
+  'Its name in a form that is sent, with a value for each address.':
+    '表单发送时的名称，每个地址对应一个值。',
+  'The rows.': '行。',
+  'The columns.': '列。',
+  'The ids of the permissions of each role, by the id of the role. Left out, the control keeps them itself.':
+    '以角色的 id 为键，列出每个角色拥有的权限 id。省略时由控件自己保存。',
+  'What each role may do at first, where the app does not keep it.':
+    '应用不保存值时，每个角色最初的权限。',
+  'Called with all roles, and with what was changed.': '调用时传入所有角色的值，以及更改的内容。',
+  'Signs in place of the checkboxes: for people who may look, but not change it.':
+    '用标记代替复选框，供只能查看、不能更改的人使用。',
+  'Its name in a form that is sent, with a value such as `admin:invite` for each permission that a role has.':
+    '表单发送时的名称。角色拥有的每个权限对应一个值，例如 `admin:invite`。',
+  'The roles that can be given, each with a line on what it can do.':
+    '可以授予的角色，每个用一行说明能做什么。',
+  'The id of the role that is chosen at first. Take the one that can do least. Left out, the user has to choose.':
+    '最初选中的角色的 id。请使用权限最少的角色。省略时用户必须自己选择。',
+  'Called with addresses that can be right and a role.': '调用时传入格式正确的地址和一个角色。',
+  'The invitations are on their way: nothing can be changed. Once it is over, the form is empty again, or stays as it is when there is an `error`. Say it in `onInvite`, before anything is waited for.':
+    '正在发送邀请，此时不能更改任何内容。结束后表单会清空，有 `error` 时则保持原样。请在 `onInvite` 中、开始等待之前设为 true。',
+  'Why they could not be sent, for the user. It is read at once, and what was typed stays.':
+    '未能发送的原因，写给用户看。它会立即被朗读，已输入的内容会保留。',
+  'More fields, between the role and the button: a `MultiSelect` of the teams.':
+    '角色与按钮之间的更多字段，例如选择团队的 `MultiSelect`。',
+  'Buttons before the one that sends: `Cancel`, in a dialog.':
+    '发送按钮之前的按钮，例如对话框中的“取消”。',
+  'The name of the button that sends: `Send invitations`.': '发送按钮的名称。省略时为“发送邀请”。',
+  'The teams at the top: most often one, the organization itself.':
+    '最上层的团队，通常只有一个，即组织本身。',
+  'The ids of the teams whose own teams show. Left out, the chart keeps it itself.':
+    '展开显示下级团队的团队 id。省略时由图自己保存。',
+  'What shows at first, while the chart keeps it. Left out, the first two levels do.':
+    '由图自己保存时，最初展开的团队。省略时显示前两层。',
+  'Gets what shows then, and the team that was opened or closed.':
+    '传入当前展开的所有团队，以及刚刚展开或收起的团队。',
+  'The id of the chosen team.': '所选团队的 id。',
+  'A team was pressed. Left out, the teams are no buttons.':
+    '按下某个团队时调用。省略时团队不是按钮。',
+  'Below each other at any width, each level further in. Without it, teams stand beside each other below the one they are in, and the chart does this by itself only in a narrow place.':
+    '在任何宽度下都纵向排列，每层向内缩进。省略时，团队在所属团队下方横向排列，只有在窄处才自动改为纵向。',
+  'More in the box of a team: a `Badge`, an `AvatarGroup`.':
+    '团队方框中的更多内容，例如 `Badge` 或 `AvatarGroup`。',
+  'Sends it again, with a new time to answer. Left out, there is no button for it.':
+    '重新发送，并给出新的期限。省略时没有这个按钮。',
+  'Takes it back: the link in the mail must not work any more. Left out, there is no button for it.':
+    '撤回邀请。邮件中的链接必须失效。省略时没有这个按钮。',
+  'The moment to count from, as in `RelativeTime`. Left out, the clock of the browser.':
+    '计算时间的基准时刻，与 `RelativeTime` 相同。省略时使用浏览器的时钟。',
+  'The id of the member who looks at it: `You` stands beside the name.':
+    '正在查看的成员的 id，名字旁会显示“我”。',
+  'Another role was chosen. The list shows the role in `members`: change it there. Left out, roles are only shown.':
+    '选择了其他角色时调用。列表显示 `members` 中的角色，请在那里更改。省略时只显示角色。',
+  'The id of a role that someone always has to have, such as the owner: the last one who has it keeps it. It only works with all members in the list. With `onLoadMore` or `onSearch`, say `fixed`.':
+    '必须始终有人担任的角色的 id，例如所有者。最后一个拥有它的人会保留该角色。只有列表包含所有成员时才有效。使用 `onLoadMore` 或 `onSearch` 时，请用 `fixed` 说明。',
+  'What else can be done with a member, as `MenuItem`s. `isLast`: by `keepOne`, they cannot leave.':
+    '可以对成员进行的其他操作，以 `MenuItem` 返回。`isLast` 表示由于 `keepOne`，该成员不能离开。',
+  'Shows a field that finds members by name and address, and a list to look at one role.':
+    '显示按姓名和地址查找成员的输入框，以及按角色筛选的列表。',
+  'Finds the members elsewhere, such as on a server. Called for each change. It shows the field too.':
+    '在其他地方（例如服务器）查找成员。每次更改都会调用。它也会显示输入框。',
+  'The id of the one that is open.': '当前打开的组织的 id。',
+  'Another one was chosen: go there.': '选择了其他组织时调用，请切换过去。',
+  'Below the organizations: a `MenuItem` that makes a new one.':
+    '组织列表下方的内容，例如用于新建组织的 `MenuItem`。',
+  'The id of the role.': '角色的 id。',
+  'The picture. Without one the first letters of the name show.': '照片。省略时显示姓名的首字母。',
+  'Below the name, after the address: the teams, when they were last here.':
+    '显示在姓名和地址下方的内容，例如所属团队、上次来访的时间。',
+  'Beside the name: a `Badge` that says `Suspended` or `Guest`.':
+    '显示在姓名旁的内容，例如写着“已停用”或“访客”的 `Badge`。',
+  'They cannot get in at the moment. The row is paler, and for `keepOne` they do not count.':
+    '目前无法进入。该行会变淡，`keepOne` 也不计入此人。',
+  'Why the role cannot be changed, for the user. It shows below the role, in place of the list.':
+    '不能更改角色的原因，写给用户看。它显示在角色下方，代替选择列表。',
+  'Something about them is being saved: nothing in the row can be pressed.':
+    '正在保存与此人有关的内容，该行的任何控件都不能按。',
+  'What people with it can do, in one line. It shows where a role is chosen for new members.':
+    '用一行说明拥有该角色的人能做什么。为新成员选择角色时会显示。',
+  'It cannot be given: only an owner makes another owner. Those who have it keep it.':
+    '不能授予的角色，例如只有所有者才能指定新的所有者。已经拥有的人会保留。',
+  'The id of the role that is looked at. `undefined`: all.':
+    '筛选的角色 id。`undefined` 表示全部。',
+  'The id of the role that all of them get.': '所有人得到的角色的 id。',
+  'The id of the role that they get.': '将得到的角色的 id。',
+  'When it was sent: a `Date`, a time in milliseconds, or text in ISO 8601.':
+    '发送的时间：`Date`、毫秒数或 ISO 8601 格式的文字。',
+  'Until when it works. After that `Expired` stands beside the address.':
+    '有效期限。过后地址旁会显示“已过期”。',
+  'It is being sent again or taken back: nothing in the row can be pressed.':
+    '正在重新发送或撤回，该行的任何控件都不能按。',
+  'What it lets people do, below the title.': '允许做的事，显示在标题下方。',
+  'The heading it stands under. Keep those of one group next to each other.':
+    '所属的标题。同一组的请放在一起。',
+  'The ids of the permissions that it cannot do without: who may edit has to be able to look. Turned on, it turns these on too. Turned off, they turn it off.':
+    '必须同时拥有的权限的 id：能编辑的人必须能查看。允许该权限时会同时允许它们，取消它们时也会取消该权限。',
+  'What it may do cannot be changed, as with an owner who may do everything.':
+    '该角色能做的事不能更改，例如可以做任何操作的所有者。',
+  'The others that changed along with it, because of `needs`.':
+    '由于 `needs` 而一起更改的其他权限。',
+  'Who leads it.': '负责人。',
+  'How many people are in it.': '其中的人数。',
+  'The teams in it.': '其中的团队。',
+  'The logo. Without one the first letters of the name show.': '标志。省略时显示名称的首字母。',
+  'Below the name: the plan, or the role the user has there.':
+    '显示在名称下方的内容，例如套餐，或用户在其中的角色。',
   '`false` leaves out the links of the pages: those to an address open in another tab, those to a page go there.':
     '`false` 去掉页面上的链接。保留时，指向地址的链接在另一个标签页中打开，指向页面的链接会到那一页。',
   "`false` takes away the button that shows small pictures of the pages; `'open'` shows them from the start.":

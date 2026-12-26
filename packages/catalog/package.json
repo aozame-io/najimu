@@ -33,6 +33,7 @@
     "@najimu/media": "workspace:*",
     "@najimu/model": "workspace:*",
     "@najimu/office": "workspace:*",
+    "@najimu/organization": "workspace:*",
     "@najimu/pdf": "workspace:*",
     "@najimu/street-map": "workspace:*",
     "@najimu/theme": "workspace:*",

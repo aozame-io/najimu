@@ -72,6 +72,7 @@
 - `PageTools`: [ページを調べる道具](./page-tools.md)
 - `PictureButton`: [画面の一部を画像で保存する](./picture-button.md)
 - `Dashboard`: [ダッシュボード](./dashboards.md)
+- `MemberList`、`InviteForm`、`EmailsField`、`InvitationList`、`PermissionTable`、`OrgChart`、`OrgSwitcher`: [組織](./organizations.md)
 - `TiltCard`、`PaymentCard`、`MemberCard`、`Ticket`: [カードとチケット](./cards.md)
 - `Avatar`、`AvatarGroup`、`Code`、`CodeBlock`、`Kbd`、`Highlight`、`RelativeTime`: [データ](./data.md#people-code-and-keys)
 - `AvatarUpload`、`ImageCrop`、`useImageCrop`: [切り抜きとプロフィール画像](./cropping.md)
@@ -106,4 +107,4 @@
 
 - `Dice`、`rollDice`、`parseDice`: [ダイス](./dice.md)
 
-<!-- translated from: 92abf8580a0b -->
+<!-- translated from: ffcf68ed976b -->
