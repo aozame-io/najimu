@@ -8,7 +8,7 @@ setupDom();
 const { jsx, render } = await import('../../../../tests/preact');
 const ui = await import('../../jsx/index');
 const { SettingsIcon } = await import('../../../icons/src/icons');
-const { placeFor } = await import('../../jsx/lib/popup');
+const { placeFor } = await import('../../jsx/overlays/popup');
 
 // happy-dom has no popovers: this is what the components use of them
 const open = new Set<Element>();

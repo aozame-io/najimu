@@ -8,8 +8,8 @@ import { expect } from 'bun:test';
 import { constantFrom, integer, record, tuple } from 'fast-check';
 
 import { oracle } from '../../../../tests/oracle';
-import { colorHarmony, colorScale, type ColorHarmonyKind } from '../../jsx/lib/colorPalette';
-import { contrastOf } from '../../jsx/lib/colorSpaces';
+import { colorHarmony, colorScale, type ColorHarmonyKind } from '../../jsx/color/colorPalette';
+import { contrastOf } from '../../jsx/color/colorSpaces';
 
 type Rgb = [number, number, number];
 const byte = integer({ min: 0, max: 255 });

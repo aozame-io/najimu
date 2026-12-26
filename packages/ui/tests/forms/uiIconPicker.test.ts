@@ -7,7 +7,7 @@ import { jsx } from '../../../../tests/preact';
 import { all, clear, draw, named, one } from '../../../../tests/stage';
 
 setupDom();
-const real = { ...(await import('../../jsx/lib/iconLoad')) };
+const real = { ...(await import('../../jsx/icons/iconLoad')) };
 /** How many loads fail before one gets through. */
 let failing = 0;
 const orFail =
@@ -17,7 +17,7 @@ const orFail =
     failing -= 1;
     return Promise.reject(new Error('offline'));
   };
-void mock.module('../../jsx/lib/iconLoad', () => ({
+void mock.module('../../jsx/icons/iconLoad', () => ({
   ...real,
   loadIcons: orFail(real.loadIcons),
   loadDrawings: orFail(real.loadDrawings),

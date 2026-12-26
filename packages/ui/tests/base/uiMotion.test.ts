@@ -7,7 +7,7 @@ import { all, clear, draw, named, one } from '../../../../tests/stage';
 
 setupDom();
 const ui = await import('../../jsx/index');
-const { glide, leave, motionMs, slideMark, topsOf } = await import('../../jsx/motion');
+const { glide, leave, motionMs, slideMark, topsOf } = await import('../../jsx/lib/motion');
 
 type Played = { el: Element; frames: Keyframe[]; options: KeyframeAnimationOptions };
 let played: Played[] = [];

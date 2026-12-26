@@ -16,8 +16,8 @@ import { constantFrom, oneof, record, string } from 'fast-check';
 
 import { oracle } from '../../../../tests/oracle';
 import { listIcons } from '../../../icons/list';
-import { iconStyleVars, type IconStyle } from '../../jsx/lib/iconList';
-import { drawnBy, loadDrawings } from '../../jsx/lib/iconLoad';
+import { iconStyleVars, type IconStyle } from '../../jsx/icons/iconList';
+import { drawnBy, loadDrawings } from '../../jsx/icons/iconLoad';
 
 const drawings = await loadDrawings();
 const icons = await listIcons();

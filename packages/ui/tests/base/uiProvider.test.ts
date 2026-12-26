@@ -9,7 +9,7 @@ import { parseBlocks } from '../../../theme/readTokens';
 setupDom();
 const { jsx, render } = await import('../../../../tests/preact');
 const ui = await import('../../jsx/index');
-const { en } = await import('../../jsx/lib/words'),
+const { en } = await import('../../jsx/words/words'),
   { wordsFor } = await import('../../../core/src/words');
 
 afterEach(() => {

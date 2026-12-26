@@ -8,7 +8,7 @@ import { all, clear, draw, one } from '../../../../tests/stage';
 setupDom();
 const ui = await import('../../jsx/index');
 const { ERROR_ART, ERROR_KINDS, errorArtSvg } = await import('../../src/errorArt');
-const { en, ja, zhHans } = await import('../../jsx/lib/words');
+const { en, ja, zhHans } = await import('../../jsx/words/words');
 
 afterEach(clear);
 

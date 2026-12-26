@@ -57,13 +57,8 @@ export default {
     {
       // provider: 端末の設定に合わせるときの、ダークのトークン。purpose.css と同じ行（試験で比べる）。
       // look: 部品 1 つの大きさと色。中で使うトークンを置き換えて効かせる
-      files: ['packages/core/src/provider.module.css', 'packages/ui/src/look.module.css'],
+      files: ['packages/core/src/provider.module.css', 'packages/ui/jsx/lib/look.module.css'],
       rules: { 'najimu/token-values': null, 'najimu/known-tokens': null },
-    },
-    {
-      // グラフの系列の色そのもの。トークンには無い
-      files: ['packages/charts/src/colors.module.css'],
-      rules: { 'najimu/token-values': null },
     },
   ],
 } satisfies Config;

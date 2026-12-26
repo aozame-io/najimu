@@ -14,8 +14,8 @@ const ui = {
   ...(await import('../../packages/ui/jsx/index')),
   ...(await import('../../packages/dashboard/src/index')),
 };
-const { en, ja, zhHans } = await import('../../packages/ui/jsx/lib/words');
-const { loadState } = await import('../../packages/ui/jsx/lib/loadState');
+const { en, ja, zhHans } = await import('../../packages/ui/jsx/words/words');
+const { loadState } = await import('../../packages/ui/jsx/feedback/loadState');
 
 beforeEach(standInForPopovers);
 afterEach(() => render(null, document.body));

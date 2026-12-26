@@ -7,7 +7,7 @@ import { pointer } from './keyboardStage';
 
 setupDom();
 const ui = await import('../../jsx/index');
-const { REPEAT_AFTER, REPEAT_EVERY } = await import('../../jsx/lib/keyPress');
+const { REPEAT_AFTER, REPEAT_EVERY } = await import('../../jsx/keyboard/keyPress');
 
 /** Until Preact has drawn and run the effects. */
 const SETTLED = 60;

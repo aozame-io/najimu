@@ -1,6 +1,6 @@
 /**
  * `Countdown` of Najimu splits what is left until a moment into days, hours, minutes and seconds
- * (`untilParts` in packages/ui/jsx/lib/clockParts.ts).
+ * (`untilParts` in packages/ui/jsx/time/clockParts.ts).
  *
  *   90 061 000 ms before the moment  → 1 day, 1 hour, 1 minute, 1 second
  *   500 ms before                    → 1 second: rounded up, so that zero means it has come
@@ -16,14 +16,14 @@ import { expect } from 'bun:test';
 import { integer, record } from 'fast-check';
 
 import { oracle } from '../../../../tests/oracle';
-import { untilParts } from '../../jsx/lib/clockParts';
+import { untilParts } from '../../jsx/time/clockParts';
 
 type Asked = { now: number; ahead: number };
 
 oracle<Asked>({
   law: 'for every two moments, the parts of a countdown put together are the seconds left, rounded up, and none goes below zero',
   authority:
-    'docs/ui/components/time.md ("Countdown") and the comment on untilParts in packages/ui/jsx/lib/clockParts.ts',
+    'docs/ui/components/time.md ("Countdown") and the comment on untilParts in packages/ui/jsx/time/clockParts.ts',
   inputs: record({
     now: integer({ min: 0, max: 4_000_000_000_000 }),
     ahead: integer({ min: -10_000_000, max: 40_000_000_000 }),

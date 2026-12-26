@@ -6,8 +6,8 @@ import { all, clear, draw, one } from '../../../../tests/stage';
 
 setupDom();
 const ui = await import('../../jsx/index');
-const { distanceOf, nextLook } = await import('../../jsx/lib/relativeParts');
-const { partsOf } = await import('../../jsx/lib/highlightParts');
+const { distanceOf, nextLook } = await import('../../jsx/time/relativeParts');
+const { partsOf } = await import('../../jsx/text/highlightParts');
 
 afterEach(clear);
 
