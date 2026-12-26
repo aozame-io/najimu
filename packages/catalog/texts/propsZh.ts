@@ -2427,4 +2427,8 @@ export const PROPS_ZH: Readonly<Record<string, string>> = {
     '除样式自己标注的提供方之外，还要标注的名称。如果没有标注任何提供方，则显示 `© OpenStreetMap`。',
   'Where a conversation by voice is. `listening`: the person may speak. `thinking`: the answer is being made. `speaking`: the answer is heard.':
     '语音对话当前的状态。`listening`：可以说话；`thinking`：正在生成回答；`speaking`：正在播放回答。',
+  'The `<summary>`, which is the button, and a `MenuBody`.':
+    '作为按钮的 `<summary>` 和一个 `MenuBody`。',
+  'Lays the list over the page, lined up with this side of the button. Left out, the CSS places it.':
+    '让列表覆盖在页面之上，并与按钮的这一侧对齐。省略时由 CSS 决定位置。',
 };

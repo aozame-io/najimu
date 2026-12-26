@@ -7,6 +7,7 @@
 - `Button`、`ButtonLink`、`ButtonGroup`、`IconButton`、`ToggleButton`、`CopyButton`、`useCopy`: [ボタン](./buttons.md)
 - `Menu`（操作の一覧が開くボタン）: [メニュー、ダイアログ、ポップオーバー](./overlays.md#a-list-of-actions)
 - `CommandPalette`（すべての操作を名前で探す）: [メニュー、ダイアログ、ポップオーバー](./overlays.md#all-actions-by-name)
+- `MenuDetails`、`MenuAnchor`、`MenuBody`（自分で作ったものから開くメニュー）: [メニュー、ダイアログ、ポップオーバー](./overlays.md#a-menu-from-something-of-your-own)
 - `Tool`、`ToolButton`、`ToolMenu`、`ToolSelect`、`ToolSeparator`: [ツールバー](./toolbars.md)
 
 ## 入力する {#type-something}
@@ -84,6 +85,7 @@
 - `DeviceFrame`、`DeviceArt`、`TurnPad`、`devices`: [端末の枠](./devices.md)
 - `CodeRunner`、`runCode`: [コードを実行する](./code-runner.md)
 - `LinkCard`、`ShareTags`、`ShareImage`、`shareTags`、`shareTagsHtml`、`shareMarkdown`: [リンクのプレビュー](./links.md)
+- `PanelHeader`、`LogList`、`LogName`、`LogText`: [パネルと記録](./panels.md)
 - `SettingRow`、`UnsavedBar`: [設定画面](../screens/settings.md#a-row-for-each-setting)
 
 ## 再生する {#play-something}
@@ -103,4 +105,4 @@
 
 - `Dice`、`rollDice`、`parseDice`: [ダイス](./dice.md)
 
-<!-- translated from: 5319126a5d11 -->
+<!-- translated from: ce7c24cdbcd1 -->

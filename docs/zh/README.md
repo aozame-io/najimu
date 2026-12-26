@@ -8,6 +8,7 @@ Najimu 是一套用于 React、Preact 和 hono/jsx 的组件，图标在 `@najim
 
 - [安装](./install.md)
 - [Claude 的 Artifact 与无需构建的页面](./artifacts.md)
+- [不使用框架](./without-a-framework.md)
 
 ## 指南
 
@@ -78,10 +79,11 @@ Najimu 是一套用于 React、Preact 和 hono/jsx 的组件，图标在 `@najim
 - [裁剪和头像](./components/cropping.md)
 - [屏幕键盘](./components/keyboard.md)
 - [工具栏](./components/toolbars.md)
+- [面板和记录](./components/panels.md)
 - [播放](./components/playback.md)
 - [音乐](./components/music.md)
 - [时钟与计时器](./components/time.md)
 - [计算器](./components/calculator.md)
 - [骰子](./components/dice.md)
 
-<!-- translated from: 6f13fc2fa7af -->
+<!-- translated from: 2afea93d2560 -->

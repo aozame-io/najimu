@@ -8,6 +8,7 @@ also has a table of the props, made from the source.
 - `Button`, `ButtonLink`, `ButtonGroup`, `IconButton`, `ToggleButton`, `CopyButton`, `useCopy`: [Buttons](./buttons.md)
 - `Menu`, a button with a list of actions: [Menus, dialogs and popovers](./overlays.md#a-list-of-actions)
 - `CommandPalette`, all actions by name: [Menus, dialogs and popovers](./overlays.md#all-actions-by-name)
+- `MenuDetails`, `MenuAnchor`, `MenuBody`, a menu from something of your own: [Menus, dialogs and popovers](./overlays.md#a-menu-from-something-of-your-own)
 - `Tool`, `ToolButton`, `ToolMenu`, `ToolSelect`, `ToolSeparator`: [Toolbars](./toolbars.md)
 
 ## Type something
@@ -86,6 +87,7 @@ also has a table of the props, made from the source.
 - `DeviceFrame`, `DeviceArt`, `TurnPad`, `devices`: [Device frames](./devices.md)
 - `CodeRunner`, `runCode`: [Running code](./code-runner.md)
 - `LinkCard`, `ShareTags`, `ShareImage`, `shareTags`, `shareTagsHtml`, `shareMarkdown`: [Link previews](./links.md)
+- `PanelHeader`, `LogList`, `LogName`, `LogText`: [Panels and logs](./panels.md)
 - `SettingRow`, `UnsavedBar`: [Settings](../screens/settings.md#a-row-for-each-setting)
 
 ## Play something

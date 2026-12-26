@@ -74,6 +74,15 @@ export function toggleClass(el: Element, name: string | undefined, on?: boolean)
 export const hasClass = (el: Element, name: string | undefined): boolean =>
   name !== undefined && el.classList.contains(name);
 
+/** Value of the form control that fired `event`, or '' for anything else. */
+export function valueOf({ target }: Event): string {
+  return target instanceof HTMLInputElement ||
+    target instanceof HTMLSelectElement ||
+    target instanceof HTMLTextAreaElement
+    ? target.value
+    : '';
+}
+
 /** Takes the events of the JSX frameworks too. */
 export function checkedOf(event: { target: EventTarget | null }): boolean {
   return event.target instanceof HTMLInputElement && event.target.checked;

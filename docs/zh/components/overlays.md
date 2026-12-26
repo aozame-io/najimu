@@ -37,6 +37,32 @@ export default function OrderMenu() {
 
 <!-- props: Menu MenuItem -->
 
+## 从自己的元素打开菜单 {#a-menu-from-something-of-your-own}
+
+`Menu` 自带按钮。要从其他元素（例如带图片的名称）打开同样的列表，请把自己的 `<summary>` 和 `MenuBody` 放进 `MenuDetails`。
+键盘操作、Escape 和点击外部都与 `Menu` 相同。
+
+```tsx file=src/OwnMenu.tsx live=240
+import { MenuBody, MenuDetails, MenuItem } from '@najimu/ui/react';
+
+export default function OwnMenu() {
+  return (
+    <MenuDetails floats="start">
+      <summary aria-haspopup="menu">Dana, Admin</summary>
+      <MenuBody aria-label="Account">
+        <MenuItem title="Settings" onClick={() => {}} />
+        <MenuItem title="Sign out" onClick={() => {}} />
+      </MenuBody>
+    </MenuDetails>
+  );
+}
+```
+
+使用 `floats` 时，列表覆盖在页面之上，在可滚动的框中也不会被截断。如果由你自己打开和关闭列表，请把按钮和 `MenuBody` 放进 `MenuAnchor`，列表会出现在按钮下方。
+这时关闭和键盘操作也由你负责：切换 `MenuBody` 的 `hidden`。
+
+<!-- props: MenuDetails -->
+
 ## 右键点击时的同样操作 {#the-same-actions-on-a-right-click}
 
 `ContextMenu` 在请求上下文菜单的位置打开一个 `MenuItem` 列表：右键点击、长按、Shift+F10 或菜单键。
@@ -331,4 +357,4 @@ export default function Commands() {
 
 <!-- props: CommandPalette Command -->
 
-<!-- translated from: b970e1efc539 -->
+<!-- translated from: 4ec5c6b5e066 -->

@@ -7,6 +7,7 @@
 - `Button`、`ButtonLink`、`ButtonGroup`、`IconButton`、`ToggleButton`、`CopyButton`、`useCopy`：[按钮](./buttons.md)
 - `Menu`，打开操作列表的按钮：[菜单、对话框和弹出框](./overlays.md#a-list-of-actions)
 - `CommandPalette`，按名称查找所有操作：[菜单、对话框和弹出框](./overlays.md#all-actions-by-name)
+- `MenuDetails`、`MenuAnchor`、`MenuBody`，从自己的元素打开的菜单：[菜单、对话框和弹出框](./overlays.md#a-menu-from-something-of-your-own)
 - `Tool`、`ToolButton`、`ToolMenu`、`ToolSelect`、`ToolSeparator`：[工具栏](./toolbars.md)
 
 ## 输入 {#type-something}
@@ -83,6 +84,7 @@
 - `DeviceFrame`、`DeviceArt`、`TurnPad`、`devices`：[设备边框](./devices.md)
 - `CodeRunner`、`runCode`：[运行代码](./code-runner.md)
 - `LinkCard`、`ShareTags`、`ShareImage`、`shareTags`、`shareTagsHtml`、`shareMarkdown`：[链接预览](./links.md)
+- `PanelHeader`、`LogList`、`LogName`、`LogText`：[面板和记录](./panels.md)
 - `SettingRow`、`UnsavedBar`：[设置页面](../screens/settings.md#a-row-for-each-setting)
 
 ## 播放 {#play-something}
@@ -102,4 +104,4 @@
 
 - `Dice`、`rollDice`、`parseDice`：[骰子](./dice.md)
 
-<!-- translated from: 5319126a5d11 -->
+<!-- translated from: ce7c24cdbcd1 -->

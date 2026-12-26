@@ -146,6 +146,8 @@ export const GROUPS: Record<string, Planned[]> = {
     { title: 'Table', have: 'Table', aria: 'Table', mantine: 'Table' },
     { title: 'Name of a key', have: 'Kbd', mantine: 'Kbd' },
     { title: 'Toolbar', have: 'Tool', aria: 'Toolbar', mantine: 'Toolbar' },
+    { title: 'Bar of a panel', have: 'PanelHeader' },
+    { title: 'Lines of what happened', have: 'LogList' },
     { title: 'Grid', have: 'Grid', mantine: 'Grid / SimpleGrid' },
     { title: 'Separator', have: 'Separator', aria: 'Separator', mantine: 'Divider' },
     { title: 'Picture or initials of a person', have: 'Avatar', mantine: 'Avatar' },

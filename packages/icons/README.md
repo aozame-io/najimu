@@ -36,6 +36,7 @@ import { StarIcon } from '@najimu/icons/react';
 ```
 
 - An app that is solid everywhere can import from `@najimu/icons/react/solid`: the same names, without the line drawings.
+- `@najimu/icons/drawings` has the drawings as data, for a canvas or a page without a framework.
 - No dependencies, no CSS and no hooks. In React, server components can draw them.
 - They follow your theme: size and color are those of the text, and CSS variables set the line and the style of all icons in an element.
 - Your editor shows each icon next to its name while you type.

@@ -22,6 +22,7 @@
   },
   "type": "module",
   "exports": {
+    "./dom": "./dom/index.ts",
     "./drag": "./drag/index.ts",
     "./hono": "./jsx/index.ts",
     "./preact": "./jsx/index.ts",

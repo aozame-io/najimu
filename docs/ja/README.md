@@ -10,6 +10,7 @@ Najimu は React、Preact、hono/jsx で使う部品のセットです。アイ�
 
 - [インストール](./install.md)
 - [Claude のアーティファクトとビルドしないページ](./artifacts.md)
+- [フレームワークなしで使う](./without-a-framework.md)
 
 ## ガイド
 
@@ -80,10 +81,11 @@ Najimu は React、Preact、hono/jsx で使う部品のセットです。アイ�
 - [切り抜きとプロフィール画像](./components/cropping.md)
 - [画面内キーボード](./components/keyboard.md)
 - [ツールバー](./components/toolbars.md)
+- [パネルと記録](./components/panels.md)
 - [再生](./components/playback.md)
 - [音楽](./components/music.md)
 - [時計とタイマー](./components/time.md)
 - [電卓](./components/calculator.md)
 - [ダイス](./components/dice.md)
 
-<!-- translated from: 6f13fc2fa7af -->
+<!-- translated from: 2afea93d2560 -->

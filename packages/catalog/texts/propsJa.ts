@@ -2520,4 +2520,8 @@ export const PROPS_JA: Readonly<Record<string, string>> = {
     'スタイルが自分で挙げる提供元のほかに出す名前。どこにも名前が無ければ `© OpenStreetMap` が出ます。',
   'Where a conversation by voice is. `listening`: the person may speak. `thinking`: the answer is being made. `speaking`: the answer is heard.':
     '声での会話の今の状態。`listening` は話してよいとき、`thinking` は答えを作っているとき、`speaking` は答えを読み上げているとき。',
+  'The `<summary>`, which is the button, and a `MenuBody`.':
+    'ボタンになる `<summary>` と `MenuBody`。',
+  'Lays the list over the page, lined up with this side of the button. Left out, the CSS places it.':
+    '一覧をページの上に重ね、ボタンのこの側にそろえます。省くと CSS で置きます。',
 };
