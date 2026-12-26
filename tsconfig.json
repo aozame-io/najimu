@@ -5,6 +5,7 @@
   "include": [
     "e2e",
     "packages",
+    "samples",
     "scripts",
     "site",
     // glob は `.` 始まりのフォルダを飛ばすので名指しする
@@ -19,6 +20,10 @@
     "dist",
     // JSX を Preact で見る（packages/catalog/tsconfig.json）
     "packages/catalog",
+    // サンプルアプリ。フレームワークごとの設定で見る（samples/*/tsconfig.json。scripts/typecheck.ts）
+    "samples/hono",
+    "samples/preact",
+    "samples/react",
     // 使う側のアプリ。npm の形にした部品を隣に置いて、試験（packages/ui/tests/pack.test.ts）が自分の設定で見る
     "packages/ui/tests/fixtures/reactApp"
   ]

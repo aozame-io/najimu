@@ -1,0 +1,8 @@
+/* The button stands on the line of the field, below its label */
+.add {
+  display: grid;
+  grid-template-columns: minmax(0, 24rem) auto;
+  gap: var(--najimu-space-m);
+  align-items: end;
+  justify-content: start;
+}

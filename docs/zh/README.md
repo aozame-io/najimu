@@ -32,6 +32,7 @@ Najimu 是一套用于 React、Preact 和 hono/jsx 的组件，图标在 `@najim
 
 ## 可复制的页面
 
+- [示例应用](./samples.md)
 - [可复制的页面](./screens/index.md)
 - [登录](./screens/sign-in.md)
 - [设置页面](./screens/settings.md)
@@ -86,4 +87,4 @@ Najimu 是一套用于 React、Preact 和 hono/jsx 的组件，图标在 `@najim
 - [计算器](./components/calculator.md)
 - [骰子](./components/dice.md)
 
-<!-- translated from: 2afea93d2560 -->
+<!-- translated from: 258321929686 -->

@@ -117,6 +117,7 @@ describe('siteHref', () => {
       'https://aozame-io.github.io/najimu/catalog/?path=/docs/a',
       '/catalog/?path=/docs/a',
     ],
+    ['ja/samples.md', 'https://aozame-io.github.io/najimu/apps/?lang=ja', '/apps/?lang=ja'],
   ])('%s の %s は %s へ', (page, href, to) => {
     expect(siteHref(page, href)).toBe(to);
   });

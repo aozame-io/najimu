@@ -2,6 +2,8 @@
 
 Najimu の色、大きさ、書体は、どれも `--najimu-` で始まる CSS 変数です。変数を変えると、すべての部品が変わります。
 
+[サンプルアプリ](./samples.md)では、6 つのテーマをアプリまるごとで試して、作った見た目のコードをコピーできます。
+
 ## ライトとダーク {#light-and-dark}
 
 何も渡さなければ、テーマはライトです。変えるときは `UiProvider` に `dark` か `system` を渡します。`system` は端末の設定に合わせます。
@@ -263,4 +265,4 @@ export default function OwnButtons() {
 
 部品自身のクラス名（`najimu-button-btn` など）に CSS を書かないでください。内部の都合で付けた名前なので、どのバージョンでも変わることがあります。
 
-<!-- translated from: 75896c4cfcdd -->
+<!-- translated from: fcf21d973b48 -->

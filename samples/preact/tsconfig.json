@@ -1,0 +1,11 @@
+{
+  "extends": "../../tsconfig.json",
+  "compilerOptions": {
+    "customConditions": ["preact"],
+    "jsxImportSource": "preact",
+    // アイコンの元のパッケージの入口には、フレームワークの名前が無い（npm の形にはある）
+    "paths": { "@najimu/icons/preact": ["../../packages/icons/src/icons.ts"] }
+  },
+  "include": [".", "../../types"],
+  "exclude": []
+}

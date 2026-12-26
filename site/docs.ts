@@ -6,7 +6,7 @@ import { readFile } from 'node:fs/promises';
 import { join, posix } from 'node:path';
 
 import { LOCALES, translationOf } from './locales';
-import { CATALOG_DIR, REPO, SITE } from './meta';
+import { APPS_DIR, CATALOG_DIR, REPO, SITE } from './meta';
 
 type SidebarItem = { text: string; link: string };
 export type SidebarSection = { text: string; collapsed: boolean; items: SidebarItem[] };
@@ -56,11 +56,13 @@ export async function readSidebar(docs: string, code?: string): Promise<SidebarS
 /**
  * docs/ のページに書いたリンクの、サイトでの行き先。そのままでよければ undefined。
  * - サイトに無いファイル（../README.md・packages/ など）は GitHub へ
- * - カタログ（絶対 URL で書いてある）は同じサイトの中へ。手元の preview でもそのまま開ける。
+ * - カタログとサンプルアプリ（絶対 URL で書いてある）は同じサイトの中へ。手元の preview でもそのまま開ける。
  *   base（/najimu/）は VitePress が付ける
  */
 export function siteHref(page: string, href: string): string | undefined {
-  if (href.startsWith(`${SITE}${CATALOG_DIR}/`)) return `/${href.slice(SITE.length)}`;
+  if ([CATALOG_DIR, APPS_DIR].some((dir) => href.startsWith(`${SITE}${dir}/`))) {
+    return `/${href.slice(SITE.length)}`;
+  }
   if (/^(?:[a-z]+:|[/#])/iu.test(href)) return undefined;
   const [path = '', hash] = href.split('#');
   const target = posix.join('docs', posix.dirname(page), path);

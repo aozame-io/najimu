@@ -1,5 +1,5 @@
 /**
- * 公開するサイト（ガイドとカタログ）を site/.vitepress/dist に作る（`mise run site:build`）。
+ * 公開するサイト（ガイドとカタログとサンプルアプリ）を site/.vitepress/dist に作る（`mise run site:build`）。
  * main に入ると .github/workflows/site.yml がこれを GitHub Pages に出す。
  *
  * 切れたリンクは VitePress が、見出しの無い `#…` のリンク、目次（docs/README.md）に無いページ、
@@ -8,13 +8,14 @@
  */
 import { join, resolve } from 'node:path';
 
+import { buildSamples } from '../samples/build';
 import { deadCatalogLinks } from '../site/catalogLinks';
 import { currentChannel } from '../site/channels';
 import { deadAnchors, englishPages, readSidebar } from '../site/docs';
 import { linkJapaneseFont, writeJapaneseFont } from '../site/japaneseFont';
 import { LLMS_FILE, llmsPages, llmsText } from '../site/llms';
 import { ENGLISH } from '../site/locales';
-import { BASE, CATALOG_DIR, SITE } from '../site/meta';
+import { APPS_DIR, BASE, CATALOG_DIR, SITE } from '../site/meta';
 import { buildExamples } from '../site/ui/examples';
 import { EXAMPLES_DIR } from '../site/ui/markdown';
 import { headingProblems, inspectTranslations } from './docsTranslations';
@@ -68,11 +69,10 @@ const html = new Map(
 const channel = currentChannel(process.env);
 const base = BASE + channel.path;
 stopOn([...(await headingProblems(translations.current, dist)), ...deadAnchors(html, base)]);
-await buildExamples(
-  docs,
-  join(dist, EXAMPLES_DIR),
-  join(root, 'site/.vitepress/cache/ui-examples'),
-);
+const packed = join(root, 'site/.vitepress/cache/ui-examples');
+await buildExamples(docs, join(dist, EXAMPLES_DIR), packed);
+// 上で npm の形にした部品を、そのまま使う
+await buildSamples(join(dist, APPS_DIR), packed);
 await writeJapaneseFont(root, dist);
 await writeLlms(SITE + channel.path);
 const catalog = join(dist, CATALOG_DIR);

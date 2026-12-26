@@ -34,6 +34,7 @@ Najimu is a set of components for React, Preact and hono/jsx, with `@najimu/icon
 
 ## Screens to copy
 
+- [Sample apps](./samples.md)
 - [Screens to copy](./screens/index.md)
 - [Sign in](./screens/sign-in.md)
 - [Settings](./screens/settings.md)

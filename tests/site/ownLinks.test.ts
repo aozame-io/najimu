@@ -6,8 +6,9 @@ import { expect, test } from 'bun:test';
 import { stat } from 'node:fs/promises';
 import { join } from 'node:path';
 
+import { samplePages } from '../../samples/build';
 import { slugify } from '../../site/docs';
-import { CATALOG_DIR, REPO, SITE } from '../../site/meta';
+import { APPS_DIR, CATALOG_DIR, REPO, SITE } from '../../site/meta';
 
 const ROOT = join(import.meta.dir, '../..');
 
@@ -17,12 +18,20 @@ function pageOf(path: string): string {
   return `docs/${page === '' || page.endsWith('/') ? `${page}index` : page.replace(/\.html$/u, '')}.md`;
 }
 
+/** サンプルアプリのページ。書き出すファイルに無ければ、無いファイルの名前を返す */
+const appOf = (page: string): string =>
+  samplePages().includes(page === '' || page.endsWith('/') ? `${page}index.html` : page)
+    ? 'samples'
+    : `samples/${page}`;
+
 /** リンクの行き先のファイルかフォルダ（リポジトリからのパス）。自分たちのものでなければ undefined */
 function targetOf(url: string): string | undefined {
   const [path = ''] = url.split(/[?#]/u);
   if (path.startsWith(SITE)) {
     const page = path.slice(SITE.length);
-    return page.startsWith(`${CATALOG_DIR}/`) ? 'packages/catalog' : pageOf(page);
+    if (page.startsWith(`${CATALOG_DIR}/`)) return 'packages/catalog';
+    if (page.startsWith(`${APPS_DIR}/`)) return appOf(page.slice(APPS_DIR.length + 1));
+    return pageOf(page);
   }
   return new RegExp(`^${RegExp.escape(REPO)}/(?:blob|tree)/main/(?<file>.+)`, 'u').exec(path)
     ?.groups?.['file'];
@@ -58,6 +67,7 @@ test.each([
   [`${SITE}ui/icons`],
   [`${SITE}ja/no-such-page`],
   [`${SITE}install#no-such-heading`],
+  [`${SITE}apps/no-such-app/`],
   [`${REPO}/blob/main/docs/ui/street-map.md`],
 ])('行き先の無いリンクを挙げる: %s', async (url) => {
   expect(await deadLinks(`See [the guide](${url}), or <${url}>.`)).toEqual([url, url]);
@@ -70,6 +80,9 @@ test.each([
   [`${SITE}main/theming#light-and-dark`],
   [`${SITE}ja/install#nextjs-and-server-components`],
   [`${SITE}catalog/?path=/docs/a`],
+  [`${SITE}apps/`],
+  [`${SITE}apps/cafe/?look=neon&lang=ja`],
+  [`${SITE}apps/library/zh/paper-light.html`],
   [`${REPO}/tree/main/packages/ui#readme`],
   [`${REPO}/releases`],
   ['https://example.com/ui/icons'],
