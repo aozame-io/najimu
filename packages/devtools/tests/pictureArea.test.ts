@@ -243,3 +243,53 @@ test('the page is as it was afterwards', async () => {
   })()`);
   expect(after).toBe(before);
 });
+
+/** Lines of code as highlighters write them: the names in elements, the rest as text in one element. */
+const CODE = (lines: number): string => `
+  const line = (i) => '<b>const</b> value' + i + ' = <b>call</b>(<b>"text ' + i + '"</b>, <b>' + i + '</b>);';
+  const code = document.createElement('code');
+  code.style.cssText = 'display: block; white-space: pre';
+  code.innerHTML = Array.from({ length: ${String(lines)} }, (_, i) => line(i)).join('\\n');
+  document.body.replaceChildren(code)`;
+
+test('each element of a long code is measured once, not once for each of its texts', async () => {
+  const lines = 1000;
+  await view.navigate(server.url.href);
+  const calls = await view.evaluate<number>(`(async () => {
+    const { pictureOf } = await import('/picture.js');
+    ${CODE(lines)};
+    const { getClientRects } = Range.prototype;
+    let calls = 0;
+    Range.prototype.getClientRects = function () {
+      calls += 1;
+      return getClientRects.call(this);
+    };
+    await pictureOf(document.documentElement);
+    return calls;
+  })()`);
+  // Four names in each line, and the code itself
+  expect(calls).toBe(lines * 4 + 1);
+}, 30_000);
+
+test.each([
+  ['png', 65_535],
+  ['webp', 16_383],
+])(
+  'a %s of a very long page has all of it, down to the end',
+  async (format, most) => {
+    const { size, colors } = await take(
+      `{ format: '${format}', scale: 1, area: { x: 0, y: 0, width: 50, height: 80000 } }`,
+      [
+        [2, 5],
+        [2, most - 5],
+      ],
+      {
+        before:
+          'document.body.innerHTML = \'<div id="red" style="height: 79000px; margin: 0"></div><div id="long"></div>\'',
+      },
+    );
+    expect(size[1]).toBe(most);
+    expect(colors).toEqual(['#ff0000', '#00ff00']);
+  },
+  30_000,
+);

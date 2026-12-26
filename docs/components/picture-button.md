@@ -87,4 +87,5 @@ is in that element is shown.
 - What is inside an `<iframe>` is not in the picture
 - A very large picture gets fewer pixels, as an iPhone draws none with more than 4096 × 4096 altogether. `maxPixels` raises that for the
   browsers of computers, which draw more. Where it is too much for the browser, making the picture fails. An SVG has no such limit
+- A WebP is at most 16383 pixels long on each side, so save a long page as a PNG, which stays sharper
 - A dialog that is written inside a box that is scrolled is cut to that box in a PNG and a WebP
