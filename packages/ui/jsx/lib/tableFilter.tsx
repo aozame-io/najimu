@@ -1,20 +1,23 @@
 /** @jsxRuntime automatic */
 /** @jsxImportSource #jsx */
+import { wordsOf } from '#core/internal';
 import { FilterIcon } from '#icons';
 import { useEffect, useId, useRef, useState, type ReactNode } from '#jsx';
 
 import { cx } from '../../src/dom';
 import { Button, IconButton } from '../button';
 import { Choice, Choices, TextField } from '../field';
-import { useWords } from './context';
 import { DateField } from './dateField';
 import { FormField } from './formField';
 import { inputOf, type FieldEvent } from './input';
 import { AUTO, holdPopover } from './popup';
 import { isFiltering, type Filter } from './tableRows';
+import { enCommon } from './wordsCommon';
 
 import m from '../../src/motion.module.css';
 import s from './tableFilter.module.css';
+
+const useWords = /* @__PURE__ */ wordsOf(enCommon);
 
 /** One thing to tick in a filter. `id` is what the `value` of the column gives. */
 export type FilterOption = { id: string; title: string };

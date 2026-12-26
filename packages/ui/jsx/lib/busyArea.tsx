@@ -1,15 +1,18 @@
 /** @jsxRuntime automatic */
 /** @jsxImportSource #jsx */
+import { wordsOf } from '#core/internal';
 import { useEffect, useRef, type ReactNode } from '#jsx';
 
 import { cx } from '../../src/dom';
 import { Button } from '../button';
 import { BLOCKED, keepsWorking } from './busyEvents';
-import { useWords } from './context';
 import { VisuallyHidden } from './layout';
 import { Spinner } from './progress';
+import { enCommon } from './wordsCommon';
 
 import s from './busyArea.module.css';
+
+const useWords = /* @__PURE__ */ wordsOf(enCommon);
 
 export type BusyAreaProps = {
   /** What the user did is under way: nothing in the area can be changed or pressed until it is over. */

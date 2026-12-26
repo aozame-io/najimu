@@ -1,5 +1,6 @@
 /** @jsxRuntime automatic */
 /** @jsxImportSource #jsx */
+import { wordsOf } from '#core/internal';
 import { createContext, useContext, useEffect, useRef, type ReactNode } from '#jsx';
 
 import { cx } from '../../src/dom';
@@ -8,10 +9,13 @@ import { holdFace, stepFor } from './colorDrag';
 import { colorAt, faceOf, isOnRing, pointOf, type Point, type Shape } from './colorShapes';
 import type { Hsva } from './colorSpaces';
 import { useColor, type OwnColor } from './colorState';
-import { useLocale, useWords } from './context';
+import { useLocale } from './context';
 import { inputOf, type FieldEvent, type FieldKeyEvent } from './input';
+import { enCommon } from './wordsCommon';
 
 import s from './colorSurface.module.css';
+
+const useWords = /* @__PURE__ */ wordsOf(enCommon);
 
 export type ColorShapeProps = OwnColor & {
   /** Its name for screen readers, in place of the names of what it changes: `Hue`, `Saturation`. */

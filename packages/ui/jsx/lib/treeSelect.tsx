@@ -1,5 +1,6 @@
 /** @jsxRuntime automatic */
 /** @jsxImportSource #jsx */
+import { wordsOf } from '#core/internal';
 import { ChevronRightIcon } from '#icons';
 import { useEffect, useId, useRef, useState } from '#jsx';
 
@@ -9,7 +10,6 @@ import { Icon } from '../icon';
 import { lookOf, type LookProps } from '../look';
 import { TreeRows } from '../tree';
 import type { TreeItem } from '../treeNav';
-import { useWords } from './context';
 import { FolderNotes } from './folderNotes';
 import { FormValue } from './formValue';
 import { VisuallyHidden } from './layout';
@@ -18,10 +18,13 @@ import { loadState, type LoadProps } from './loadState';
 import { AUTO, holdPopover } from './popup';
 import { useTreeLines } from './treeLines';
 import { findInTree } from './treePath';
+import { enCommon } from './wordsCommon';
 
 import f from '../../src/field.module.css';
 import m from '../../src/motion.module.css';
 import s from './choose.module.css';
+
+const useWords = /* @__PURE__ */ wordsOf(enCommon);
 
 export type TreeSelectProps = LookProps &
   LoadProps & {

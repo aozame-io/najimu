@@ -1,14 +1,17 @@
 /** @jsxRuntime automatic */
 /** @jsxImportSource #jsx */
+import { wordsOf } from '#core/internal';
 import { ChevronLeftIcon, ChevronRightIcon, PauseIcon, PlayIcon } from '#icons';
 import { useEffect, useRef, useState, type ReactNode } from '#jsx';
 import { IconButton } from '#ui';
-import { cx } from '#ui/internal';
+import { enCommon, cx } from '#ui/internal';
 
 import { useSnap } from './snap';
-import { useWords } from './words';
+import { enMedia } from './wordsMedia';
 
 import s from './carousel.module.css';
+
+const useWords = /* @__PURE__ */ wordsOf(enCommon, enMedia);
 
 export type CarouselProps = {
   /** What the slides are, for screen readers: `New products`. */

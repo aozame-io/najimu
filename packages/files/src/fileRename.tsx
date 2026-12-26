@@ -1,11 +1,14 @@
 /** @jsxRuntime automatic */
 /** @jsxImportSource #jsx */
+import { wordsOf } from '#core/internal';
 import { useEffect, useRef } from '#jsx';
 import { TextField } from '#ui';
 import { isComposing, inputOf, type FieldEvent, type FieldKeyEvent } from '#ui/internal';
 
 import { endingAt } from './files';
-import { useWords } from './words';
+import { enFiles } from './wordsFiles';
+
+const useWords = /* @__PURE__ */ wordsOf(enFiles);
 
 export type FileRenameProps = {
   name: string;

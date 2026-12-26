@@ -1,12 +1,15 @@
 /** @jsxRuntime automatic */
 /** @jsxImportSource #jsx */
+import { wordsOf } from '#core/internal';
 import { cx } from '#ui/internal';
 
 import type { Transfer, TransferWords } from './transfer';
 import { TransferList, TransferRow, TransferSaid } from './transferParts';
-import { useWords } from './words';
+import { enDownloads } from './wordsDownloads';
 
 import s from './transfer.module.css';
+
+const useWords = /* @__PURE__ */ wordsOf(enDownloads);
 
 /** What is being downloaded: on its way (`busy`), arrived (`done`), or not arrived (`error`). */
 export type Download = Transfer;

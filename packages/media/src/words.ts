@@ -1,5 +1,4 @@
 /** What the components of this package say themselves, beside the words of `@najimu/ui`. */
-import { wordsOf } from '#core/internal';
 import { en as enUi, type Words as UiWords } from '#ui';
 
 import { enCrop, jaCrop, zhHansCrop, type CropWords } from './wordsCrop';
@@ -19,9 +18,6 @@ export const en: Words = {
   ...enRecorder,
   ...enVideo,
 };
-
-/** In the language of the app. */
-export const useWords = /* @__PURE__ */ wordsOf(en);
 
 /** The words of this package in Japanese: `words={{ ja: [ja, mediaJa] }}` on the provider. */
 export const mediaJa: OwnWords = { ...jaCrop, ...jaMedia, ...jaMusic, ...jaRecorder, ...jaVideo };

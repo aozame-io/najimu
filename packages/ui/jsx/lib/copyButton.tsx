@@ -1,18 +1,20 @@
 /** @jsxRuntime automatic */
 /** @jsxImportSource #jsx */
+import { wordsOf } from '#core/internal';
 import { CheckIcon, CopyIcon } from '#icons';
 import type { ReactNode } from '#jsx';
 
 import { Button } from '../button';
 import { Icon } from '../icon';
 import type { CopyError, CopyImage, CopyText } from './clipboard';
-import { useWords } from './context';
 import { useCopy } from './useCopy';
-import type { Words } from './words';
+import { enActions, type ActionWords } from './wordsActions';
 
 import s from './device.module.css';
 
-const copyWords = (words: Words): Record<CopyError, string> => ({
+const useWords = /* @__PURE__ */ wordsOf(enActions);
+
+const copyWords = (words: ActionWords): Record<CopyError, string> => ({
   denied: words.copyDenied,
   unsupported: words.copyUnsupported,
   failed: words.copyFailed,

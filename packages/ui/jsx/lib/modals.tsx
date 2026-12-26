@@ -1,17 +1,19 @@
 /** @jsxRuntime automatic */
 /** @jsxImportSource #jsx */
-import { linkOf } from '#core/internal';
+import { wordsOf, linkOf } from '#core/internal';
 import { CloseIcon } from '#icons';
 import { useEffect, useRef, useState, type ComponentProps, type ReactNode } from '#jsx';
 
 import { cx } from '../../src/dom';
 import { Button, IconButton } from '../button';
 import { Dialog, DialogActions, type DialogProps } from '../dialog';
-import { useWords } from './context';
 import { isShown } from './moreParts';
 import { aboveKeyboard, pullToClose } from './sheet';
+import { enCommon } from './wordsCommon';
 
 import s from './modals.module.css';
+
+const useWords = /* @__PURE__ */ wordsOf(enCommon);
 
 export type DrawerProps = DialogProps & {
   /**

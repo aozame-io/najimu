@@ -1,16 +1,19 @@
 /** @jsxRuntime automatic */
 /** @jsxImportSource #jsx */
+import { wordsOf } from '#core/internal';
 import type { ComponentProps, ReactNode } from '#jsx';
-import { cx } from '#ui/internal';
+import { enCommon, cx } from '#ui/internal';
 
 import { DeviceArt } from './deviceArt';
 import { type Device, type DeviceId, devices } from './devices';
 import { type DeviceKind, deviceKind, deviceShape, deviceSize, slab } from './deviceShape';
 import { type Angle, type AngleId, ANGLES, FRONT, isFront, tilt } from './deviceTilt';
 import { TurnPad } from './turnPad';
-import { useWords } from './words';
+import { enDevice } from './wordsDevice';
 
 import s from './deviceFrame.module.css';
+
+const useWords = /* @__PURE__ */ wordsOf(enCommon, enDevice);
 
 /** A device that is not in the list. */
 export type OwnDevice = {

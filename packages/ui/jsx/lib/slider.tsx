@@ -1,14 +1,18 @@
 /** @jsxRuntime automatic */
 /** @jsxImportSource #jsx */
+import { wordsOf } from '#core/internal';
 import type { ComponentProps } from '#jsx';
 
 import { cx } from '../../src/dom';
 import { lookOf, type LookProps } from '../look';
-import { useLocale, useWords } from './context';
+import { useLocale } from './context';
 import { inputOf, type FieldEvent } from './input';
 import { percent } from './percent';
+import { enCommon } from './wordsCommon';
 
 import s from './slider.module.css';
+
+const useWords = /* @__PURE__ */ wordsOf(enCommon);
 
 type RangeProps = Omit<
   ComponentProps<'input'>,

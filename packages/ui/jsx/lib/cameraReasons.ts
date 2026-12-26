@@ -1,8 +1,8 @@
 /** What is said when there is no camera. */
 import type { CameraError } from './camera';
-import type { Words } from './words';
+import type { CameraWords } from './wordsCamera';
 
-export const cameraReasons = (words: Words): Record<CameraError, string> => ({
+export const cameraReasons = (words: CameraWords): Record<CameraError, string> => ({
   denied: words.cameraDenied,
   missing: words.cameraMissing,
   busy: words.cameraBusy,

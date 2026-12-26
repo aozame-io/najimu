@@ -2,7 +2,6 @@
 import type { ReactNode } from '#jsx';
 
 import { isShown } from './moreParts';
-import type { Words } from './words';
 
 /** What every component that shows fetched content takes, under the same names. */
 export type LoadProps = {
@@ -31,7 +30,7 @@ export const retryOf = ({ error, onRetry }: LoadProps): (() => void) | undefined
  * What a component does with its `loading` and `error`. An error counts before loading: while a new
  * try is under way, the app takes the error away.
  */
-export function loadState(words: Words, { loading, error }: LoadProps) {
+export function loadState(words: { loading: string }, { loading, error }: LoadProps) {
   const isFailed = isShown(error);
   const isLoading = !isFailed && loading !== undefined && loading !== false;
   const said: ReactNode = isFailed

@@ -1,5 +1,6 @@
 /** @jsxRuntime automatic */
 /** @jsxImportSource #jsx */
+import { wordsOf } from '#core/internal';
 import { useId, useRef, useState, type ReactNode } from '#jsx';
 
 import {
@@ -11,15 +12,17 @@ import {
   type ListKeyEvent,
 } from '../listNav';
 import { createTyped } from '../typed';
-import { useWords } from './context';
 import { FormValue } from './formValue';
 import { VisuallyHidden } from './layout';
 import { LoadLine } from './loadParts';
 import { loadState, type LoadProps } from './loadState';
 import { optionId } from './optionId';
 import { Options } from './options';
+import { enCommon } from './wordsCommon';
 
 import s from './listBox.module.css';
+
+const useWords = /* @__PURE__ */ wordsOf(enCommon);
 
 export type ListBoxProps = LoadProps & {
   /** What is chosen, for screen readers. */

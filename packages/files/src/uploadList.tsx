@@ -1,8 +1,13 @@
 /** @jsxRuntime automatic */
 /** @jsxImportSource #jsx */
+import { wordsOf } from '#core/internal';
+import { enActions } from '#ui/internal';
+
 import type { Transfer } from './transfer';
 import { TransferList } from './transferParts';
-import { useWords } from './words';
+import { enDownloads } from './wordsDownloads';
+
+const useWords = /* @__PURE__ */ wordsOf(enActions, enDownloads);
 
 /** A file in an `UploadList`: only chosen, on its way (`busy`), sent (`done`), or not sent (`error`). */
 export type Upload = Transfer;

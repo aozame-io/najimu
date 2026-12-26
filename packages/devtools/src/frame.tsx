@@ -1,8 +1,9 @@
 /** @jsxRuntime automatic */
 /** @jsxImportSource #jsx */
+import { wordsOf } from '#core/internal';
 import { useEffect, useMemo, useRef, useState, type ReactNode } from '#jsx';
 import type { LookProps } from '#ui';
-import { cx } from '#ui/internal';
+import { enCommon, cx } from '#ui/internal';
 
 import { FrameCover } from './frameCover';
 import type { FrameScript } from './frameInject';
@@ -13,9 +14,10 @@ import { frameStyles } from './frameSize';
 import { useFrameFocus } from './useFrameFocus';
 import { useFrameHeight } from './useFrameHeight';
 import { useFrameInject } from './useFrameInject';
-import { useWords } from './words';
 
 import s from './frame.module.css';
+
+const useWords = /* @__PURE__ */ wordsOf(enCommon);
 
 export type FrameProps = Pick<LookProps, 'className'> & {
   /** What is in the frame, for screen readers: `Map of the office`. */

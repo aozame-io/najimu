@@ -1,5 +1,6 @@
 /** @jsxRuntime automatic */
 /** @jsxImportSource #jsx */
+import { wordsOf } from '#core/internal';
 import { EllipsisIcon } from '#icons';
 import { useRef, type ReactNode } from '#jsx';
 import { IconButton, ProgressCircle, Spinner } from '#ui';
@@ -10,9 +11,11 @@ import { FileRename } from './fileRename';
 import type { FileItem } from './files';
 import { FileThumbnail } from './fileThumbnail';
 import type { PressEvent } from './useFileDrag';
-import { useWords } from './words';
+import { enFiles } from './wordsFiles';
 
 import s from './fileBrowser.module.css';
+
+const useWords = /* @__PURE__ */ wordsOf(enFiles);
 
 export type FileCell = { id: string; end: boolean; content: ReactNode };
 

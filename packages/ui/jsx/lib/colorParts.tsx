@@ -1,16 +1,20 @@
 /** @jsxRuntime automatic */
 /** @jsxImportSource #jsx */
+import { wordsOf } from '#core/internal';
 import type { ReactNode } from '#jsx';
 
 import { lookOf, type LookProps } from '../look';
 import { hexOf } from './color';
 import { codeOf, codeOfHsva, hsvaOf, rgbOf, type Hsva } from './colorSpaces';
 import { ColorContext, useColor, useColorState, type OwnColor } from './colorState';
-import { useLocale, useWords } from './context';
+import { useLocale } from './context';
 import { FormValue } from './formValue';
 import { inputOf, type FieldEvent } from './input';
+import { enCommon } from './wordsCommon';
 
 import s from './colorParts.module.css';
+
+const useWords = /* @__PURE__ */ wordsOf(enCommon);
 
 export type ColorGroupProps = Omit<LookProps, 'size' | 'accent'> & {
   /** What the color is for, for screen readers. */

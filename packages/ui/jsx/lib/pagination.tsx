@@ -1,15 +1,19 @@
 /** @jsxRuntime automatic */
 /** @jsxImportSource #jsx */
+import { wordsOf } from '#core/internal';
 import { ChevronLeftIcon, ChevronRightIcon, type Icon as Drawing } from '#icons';
 
 import { ariaBool } from '../aria';
 import { Icon } from '../icon';
 import { lookOf, type LookProps } from '../look';
-import { useLocale, useWords } from './context';
+import { useLocale } from './context';
 import { pagesToShow } from './pages';
 import { digitsIn } from './typing';
+import { enCommon } from './wordsCommon';
 
 import s from './pagination.module.css';
+
+const useWords = /* @__PURE__ */ wordsOf(enCommon);
 
 export type PaginationProps = LookProps & {
   /** The name of this part of the page: `Pages`. */

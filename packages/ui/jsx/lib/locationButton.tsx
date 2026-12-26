@@ -1,20 +1,22 @@
 /** @jsxRuntime automatic */
 /** @jsxImportSource #jsx */
+import { wordsOf } from '#core/internal';
 import { MapPinIcon } from '#icons';
 import { useState, type ReactNode } from '#jsx';
 
 import { Button, type ButtonTone } from '../button';
 import { Icon } from '../icon';
 import { lookOf, type LookProps } from '../look';
-import { useWords } from './context';
 import { VisuallyHidden } from './layout';
 import type { CurrentLocation, LocationError } from './location';
 import { useCurrentLocation, type CurrentLocationOptions } from './useCurrentLocation';
-import type { Words } from './words';
+import { enActions, type ActionWords } from './wordsActions';
 
 import s from './device.module.css';
 
-const locationWords = (words: Words): Record<LocationError, string> => ({
+const useWords = /* @__PURE__ */ wordsOf(enActions);
+
+const locationWords = (words: ActionWords): Record<LocationError, string> => ({
   denied: words.locationDenied,
   unavailable: words.locationUnavailable,
   timeout: words.locationTimeout,

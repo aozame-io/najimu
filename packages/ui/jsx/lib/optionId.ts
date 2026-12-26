@@ -10,6 +10,10 @@ export function optionId(
   return at === -1 ? undefined : `${list}-${String(at)}`;
 }
 
+/** The same for all of them at once, by the `id` of the item: looking for each would take a long list too long. */
+export const optionIds = (list: string, items: readonly ListItem[]): ReadonlyMap<string, string> =>
+  new Map(items.map(({ id }, at) => [id, `${list}-${String(at)}`]));
+
 /** Items under the name of their group, in the order they come in. */
 export function byGroup<T extends ListItem>(items: readonly T[]): [string | undefined, T[]][] {
   const groups: [string | undefined, T[]][] = [];

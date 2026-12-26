@@ -1,18 +1,21 @@
 /** @jsxRuntime automatic */
 /** @jsxImportSource #jsx */
+import { wordsOf } from '#core/internal';
 import { CloseIcon, MessagesIcon, PlusIcon } from '#icons';
 import { useEffect, useId, useRef, useState, type ReactNode } from '#jsx';
 import { Button, IconButton, Empty, SegmentedControl, VisuallyHidden, ConfirmDialog } from '#ui';
-import { cx, LoadLine, loadState, keepFocus } from '#ui/internal';
+import { enCommon, cx, LoadLine, loadState, keepFocus } from '#ui/internal';
 
 import { CommentCard } from './commentCard';
 import { CommentField } from './commentField';
 import type { CommentEntry, CommentPlace, Comments, CommentThread } from './commentTypes';
 import { useSaving } from './saving';
 import { innerOf, type CommentsState } from './useComments';
-import { useWords } from './words';
+import { enComments } from './wordsComments';
 
 import s from './comments.module.css';
+
+const useWords = /* @__PURE__ */ wordsOf(enCommon, enComments);
 
 export type CommentAreaProps<Place extends CommentPlace = CommentPlace> = {
   /** The comments, as the app gave them to the viewer. Without them only the file is drawn. */

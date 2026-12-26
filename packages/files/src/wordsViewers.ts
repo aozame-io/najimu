@@ -1,7 +1,5 @@
-/** The words of the viewers for tables, JSON and fonts, and of the part that runs code. They are part of `Words` (./words.ts). */
-import { enFont, jaFont, zhHansFont, type FontWords } from './wordsFont';
-
-export type ViewerWords = FontWords & {
+/** The words of the viewers for tables and JSON. They are part of `Words` (./words.ts). */
+export type ViewerWords = {
   /** The field that searches a file, and what it says of an empty one. */
   searchIn: (name: string) => string;
   emptyFile: string;
@@ -32,7 +30,6 @@ const english = (count: number, one: string, many = `${one}s`): string =>
   `${count.toLocaleString('en')} ${count === 1 ? one : many}`;
 
 export const enViewers: ViewerWords = {
-  ...enFont,
   searchIn: (name) => `Search in ${name}`,
   emptyFile: 'This file is empty.',
   chooseCell: 'Choose a cell to see all of it.',
@@ -56,7 +53,6 @@ export const enViewers: ViewerWords = {
 
 const inJa = (count: number): string => count.toLocaleString('ja');
 export const jaViewers: ViewerWords = {
-  ...jaFont,
   searchIn: (name) => `${name}の中を検索`,
   emptyFile: 'このファイルは空です。',
   chooseCell: 'セルを選ぶと、中身が全部出ます。',
@@ -80,7 +76,6 @@ export const jaViewers: ViewerWords = {
 
 const inZh = (count: number): string => count.toLocaleString('zh-Hans');
 export const zhHansViewers: ViewerWords = {
-  ...zhHansFont,
   searchIn: (name) => `在${name}中搜索`,
   emptyFile: '此文件为空。',
   chooseCell: '选择单元格即可查看全部内容。',

@@ -1,15 +1,18 @@
 /** @jsxRuntime automatic */
 /** @jsxImportSource #jsx */
+import { wordsOf } from '#core/internal';
 import { useEffect, useRef, useState } from '#jsx';
 
 import { Button } from '../button';
 import { lookOf, type LookProps } from '../look';
-import { useWords } from './context';
 import { parseDice, rollDice, writeDice, writeSum, type DiceRoll } from './dice';
 import { throwsFor, type Throw } from './diceThrow';
 import { DiceTray } from './diceTray';
+import { enDice } from './wordsDice';
 
 import s from './dice.module.css';
+
+const useWords = /* @__PURE__ */ wordsOf(enDice);
 
 export type DiceProps = LookProps & {
   /** What is rolled, as players write it: `d20`, `2d6 + 3`, `1d8 + 1d4`. Dice have 4, 6, 8, 10, 12, 20 or 100 sides; up to 20 dice. */

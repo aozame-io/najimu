@@ -3,8 +3,10 @@ import { wordsOf } from '#core/internal';
 
 type Words = { loading: string; retry: string };
 
+const en: Words = { loading: 'Loading', retry: 'Try again' };
+
 /** In the language of the app. */
-export const useWords = /* @__PURE__ */ wordsOf<Words>({ loading: 'Loading', retry: 'Try again' });
+export const useWords = /* @__PURE__ */ wordsOf(en);
 
 /** The words of this package in Japanese: `words={{ ja: chartsJa }}` on the provider. */
 export const chartsJa: Words = { loading: '読み込み中', retry: 'やり直す' };

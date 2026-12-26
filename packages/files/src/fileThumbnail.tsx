@@ -1,5 +1,6 @@
 /** @jsxRuntime automatic */
 /** @jsxImportSource #jsx */
+import { wordsOf } from '#core/internal';
 import {
   ArchiveIcon,
   ChartPieIcon,
@@ -19,9 +20,11 @@ import { VisuallyHidden } from '#ui';
 import { cx, Icon, type IconProps } from '#ui/internal';
 
 import { kindOf, type FileItem, type FileKind } from './files';
-import { useWords } from './words';
+import { enFiles } from './wordsFiles';
 
 import s from './fileThumbnail.module.css';
+
+const useWords = /* @__PURE__ */ wordsOf(enFiles);
 
 const SIGNS: Record<FileKind, IconProps['name']> = {
   folder: FolderIcon,

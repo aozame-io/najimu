@@ -1,13 +1,16 @@
 /** @jsxRuntime automatic */
 /** @jsxImportSource #jsx */
+import { wordsOf } from '#core/internal';
 import { StarIcon } from '#icons';
 import { useId } from '#jsx';
 
 import { lookOf, type LookProps } from '../look';
-import { useWords } from './context';
 import { inputOf, type FieldEvent } from './input';
+import { enCommon } from './wordsCommon';
 
 import s from './rating.module.css';
+
+const useWords = /* @__PURE__ */ wordsOf(enCommon);
 
 export type RatingProps = LookProps & {
   /** What is rated, for screen readers: `Your rating`. */

@@ -1,12 +1,15 @@
 /** @jsxRuntime automatic */
 /** @jsxImportSource #jsx */
+import { wordsOf } from '#core/internal';
 import { useEffect, useRef, type ReactNode } from '#jsx';
 import { cx } from '#ui/internal';
 
 import { useMiniWindowStore, useSnapshot } from './miniWindow';
-import { useWords } from './words';
+import { enMedia } from './wordsMedia';
 
 import s from './miniWindow.module.css';
+
+const useWords = /* @__PURE__ */ wordsOf(enMedia);
 
 export type MiniWindowSlotProps = {
   /** The `name` of the content whose place this is. */

@@ -1,5 +1,6 @@
 /** @jsxRuntime automatic */
 /** @jsxImportSource #jsx */
+import { wordsOf } from '#core/internal';
 import type { ReactNode } from '#jsx';
 import { dragItem, dragList, IconButton, Card, VisuallyHidden } from '#ui';
 import { cx } from '#ui/internal';
@@ -7,9 +8,11 @@ import { cx } from '#ui/internal';
 import { sizeOf } from './dashboardPlaces';
 import { Corner, WidgetTools } from './dashboardTools';
 import { useWidgets, type Pointer } from './useWidgets';
-import { useWords } from './words';
+import { enDashboard } from './wordsDashboard';
 
 import s from './dashboard.module.css';
+
+const useWords = /* @__PURE__ */ wordsOf(enDashboard);
 
 export type DashboardItem = {
   id: string;

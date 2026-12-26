@@ -1,11 +1,11 @@
 /** @jsxRuntime automatic */
 /** @jsxImportSource #jsx */
+import { wordsOf } from '#core/internal';
 import { CloseIcon, PanelLeftIcon, PanelRightIcon, PlusIcon } from '#icons';
 import { useLayoutEffect, useRef, useState } from '#jsx';
 
 import { cx } from '../../src/dom';
 import { Button, IconButton } from '../button';
-import { useWords } from './context';
 import {
   draftFor,
   withField,
@@ -21,8 +21,14 @@ import { findTarget } from './guideTarget';
 import { VisuallyHidden } from './layout';
 import { MANUAL } from './popup';
 import { withMoved } from './reorder';
+import { enActions } from './wordsActions';
+import { enCommon } from './wordsCommon';
+import { enDrag } from './wordsDrag';
+import { enGuide } from './wordsGuide';
 
 import s from './guideEditor.module.css';
+
+const useWords = /* @__PURE__ */ wordsOf(enCommon, enActions, enDrag, enGuide);
 
 const FIELDS: readonly string[] = ['title', 'text', 'side', 'action'] satisfies DraftField[];
 const isDraftField = (name: string): name is DraftField => FIELDS.includes(name);

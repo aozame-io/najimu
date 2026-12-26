@@ -52,7 +52,6 @@ export const ja: Words = {
   blue: '青',
   colorFormat: '書き方',
   pickFromScreen: '画面から色を取る',
-  palette: paletteJa,
   close: '閉じる',
   menu: 'メニュー',
   skipToContent: '本文へ移動',
@@ -72,7 +71,6 @@ export const ja: Words = {
   more: (count) => `ほか ${String(count)} 人`,
   levels: (count) => `ほか ${String(count)} 階層`,
   edit: (label) => `${label}を編集`,
-  errors: errorsJa,
   details: '詳細',
   seek: '再生位置',
   timeOf: (time, total) => `${total} のうち ${time}`,
@@ -98,4 +96,6 @@ export const ja: Words = {
   frameFailed: 'ページを読み込めませんでした。',
   frameOpen: '新しいタブで開く',
   frameLoad: (title) => `${title}を読み込む`,
+  palette: paletteJa,
+  errors: errorsJa,
 };

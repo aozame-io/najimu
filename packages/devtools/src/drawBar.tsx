@@ -1,5 +1,6 @@
 /** @jsxRuntime automatic */
 /** @jsxImportSource #jsx */
+import { wordsOf } from '#core/internal';
 import {
   ArrowUpRightIcon,
   CircleIcon,
@@ -16,13 +17,15 @@ import {
   type Icon as Drawing,
 } from '#icons';
 import { Tool, ToolButton, ToolSeparator, type ColorSwatch } from '#ui';
-import { ariaBool, Icon } from '#ui/internal';
+import { enActions, ariaBool, Icon } from '#ui/internal';
 
 import { historyKey, type Act, type Can, type Pen, type Tool as DrawTool } from '../draw/index';
 import { COLORS, WIDTHS } from './drawPens';
-import { useWords } from './words';
+import { enDraw } from './wordsDraw';
 
 import s from './drawArea.module.css';
+
+const useWords = /* @__PURE__ */ wordsOf(enActions, enDraw);
 
 const ICONS: Record<DrawTool, Drawing> = {
   none: PointerIcon,

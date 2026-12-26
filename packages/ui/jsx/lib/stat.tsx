@@ -1,5 +1,6 @@
 /** @jsxRuntime automatic */
 /** @jsxImportSource #jsx */
+import { wordsOf } from '#core/internal';
 import {
   ArrowDownIcon,
   ArrowRightIcon,
@@ -11,10 +12,12 @@ import type { ReactNode } from '#jsx';
 
 import { cx } from '../../src/dom';
 import { Icon } from '../icon';
-import { useWords } from './context';
 import { VisuallyHidden } from './layout';
+import { enActions } from './wordsActions';
 
 import s from './stat.module.css';
+
+const useWords = /* @__PURE__ */ wordsOf(enActions);
 
 export type StatTrend = 'up' | 'down' | 'flat';
 

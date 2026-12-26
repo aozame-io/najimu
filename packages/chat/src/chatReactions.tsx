@@ -1,13 +1,16 @@
 /** @jsxRuntime automatic */
 /** @jsxImportSource #jsx */
+import { wordsOf } from '#core/internal';
 import { SmileIcon } from '#icons';
 import { useEffect, useId, useRef, type ReactNode } from '#jsx';
 import { IconButton, useLocale } from '#ui';
 import { cx, ariaBool, AUTO, holdPopover, motionStyles as m } from '#ui/internal';
 
-import { useWords } from './words';
+import { enMessages } from './wordsMessages';
 
 import s from './chatReactions.module.css';
+
+const useWords = /* @__PURE__ */ wordsOf(enMessages);
 
 export type Reaction = {
   emoji: string;

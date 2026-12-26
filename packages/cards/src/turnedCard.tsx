@@ -1,6 +1,6 @@
 /** @jsxRuntime automatic */
 /** @jsxImportSource #jsx */
-import { inTheme } from '#core/internal';
+import { wordsOf, inTheme } from '#core/internal';
 import { FlipHorizontalIcon } from '#icons';
 import { useLayoutEffect, useRef, useState, type ReactNode } from '#jsx';
 import { Button, type LookProps, type TokenColor } from '#ui';
@@ -9,9 +9,11 @@ import { cx, Icon } from '#ui/internal';
 import { CardLight, type CardFinish } from './cardLight';
 import { lightAt, sideAt, type Side } from './turnAngles';
 import { holdTurning, type Turning } from './turning';
-import { useWords } from './words';
+import { enCards } from './wordsCards';
 
 import s from './tiltCard.module.css';
+
+const useWords = /* @__PURE__ */ wordsOf(enCards);
 
 /** What every card takes, whatever is on it. */
 export type CardLook = Pick<LookProps, 'className' | 'style'> & {

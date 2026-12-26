@@ -1,14 +1,17 @@
 /** @jsxRuntime automatic */
 /** @jsxImportSource #jsx */
+import { wordsOf } from '#core/internal';
 import { PauseIcon, PlayIcon } from '#icons';
 import type { ReactNode } from '#jsx';
 import type { LookProps } from '#ui';
 import { cx, lookOf } from '#ui/internal';
 
 import { Cover } from './cover';
-import { useWords } from './words';
+import { enMusic } from './wordsMusic';
 
 import s from './albumCard.module.css';
+
+const useWords = /* @__PURE__ */ wordsOf(enMusic);
 
 export type AlbumCardProps = LookProps & {
   /** The name of the album, the playlist or the artist. */

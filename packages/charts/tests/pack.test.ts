@@ -203,8 +203,8 @@ test('an app that uses the sparkline alone gets neither the charts with axes nor
   expect(js.length).toBeLessThan(2000);
   // In React the charts are for the browser: they read the provider
   expect(await Bun.file(join(packed(), 'react/barChart.js')).text()).toStartWith("'use client';");
-  expect(await Bun.file(join(packed(), 'react.server.js')).text()).toContain(
-    'from "@najimu/core/react',
+  expect(await Bun.file(join(packed(), 'react.server.js')).text()).toMatch(
+    /from ?"@najimu\/core\/react/u,
   );
 });
 

@@ -1,5 +1,6 @@
 /** @jsxRuntime automatic */
 /** @jsxImportSource #jsx */
+import { wordsOf } from '#core/internal';
 import { GripIcon } from '#icons';
 import { useContext, useRef, useState, type ReactNode } from '#jsx';
 
@@ -7,12 +8,15 @@ import { dragHandle, type DragChoices, type DragOptions, type DragStep } from '.
 import { cx } from '../../src/dom';
 import { Icon } from '../icon';
 import { MenuBody, MenuDetails, MenuItem, MenuSeparator } from '../menu';
-import { useWords } from './context';
 import { VisuallyHidden } from './layout';
 import { DragContext, useDragArea } from './useDragArea';
+import { enActions } from './wordsActions';
+import { enDrag } from './wordsDrag';
 
 import b from '../../src/button.module.css';
 import s from './dragArea.module.css';
+
+const useWords = /* @__PURE__ */ wordsOf(enActions, enDrag);
 
 export type DragAreaProps = {
   /**

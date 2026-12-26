@@ -1,12 +1,15 @@
 /** @jsxRuntime automatic */
 /** @jsxImportSource #jsx */
+import { wordsOf } from '#core/internal';
 import { useEffect, useState } from '#jsx';
 
 import { cx } from '../../src/dom';
-import { useWords } from './context';
 import { VisuallyHidden } from './layout';
+import { enCommon } from './wordsCommon';
 
 import s from './pageProgress.module.css';
+
+const useWords = /* @__PURE__ */ wordsOf(enCommon);
 
 /** As long as the line waits (`--najimu-motion-wait`): what is not seen is not said either. */
 const WAIT_MS = 300;

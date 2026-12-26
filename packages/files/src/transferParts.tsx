@@ -1,13 +1,15 @@
 /** @jsxRuntime automatic */
 /** @jsxImportSource #jsx */
+import { wordsOf } from '#core/internal';
 import { CheckIcon, CloseIcon, FileIcon } from '#icons';
 import { Button, IconButton, useLocale, VisuallyHidden, Progress, Spinner } from '#ui';
-import { cx, Icon, isShown } from '#ui/internal';
+import { enCommon, enActions, cx, Icon, isShown } from '#ui/internal';
 
 import { useEnded, type Transfer, type TransferCalls, type TransferWords } from './transfer';
-import { useWords } from './words';
 
 import s from './transfer.module.css';
+
+const useWords = /* @__PURE__ */ wordsOf(enCommon, enActions);
 
 type Pressed = { currentTarget: unknown };
 

@@ -1,8 +1,11 @@
 /** @jsxRuntime automatic */
 /** @jsxImportSource #jsx */
+import { wordsOf } from '#core/internal';
 import { useEffect, useState, type ReactNode } from '#jsx';
 import { Button, type LookProps } from '#ui';
 import {
+  enCommon,
+  enCamera,
   type CameraError,
   cameraReasons,
   CameraView,
@@ -14,7 +17,8 @@ import {
 
 import { canRead, type ReadOptions, type ScannedCode } from './scan';
 import { useCodeReading } from './useCodeReading';
-import { useWords } from './words';
+
+const useWords = /* @__PURE__ */ wordsOf(enCommon, enCamera);
 
 /** `noReader`: this browser reads no codes, and the app gave no reader, or that one did not load. */
 export type ScanError = CameraError | 'noReader';

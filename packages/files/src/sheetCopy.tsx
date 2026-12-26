@@ -1,9 +1,12 @@
 /** @jsxRuntime automatic */
 /** @jsxImportSource #jsx */
+import { wordsOf } from '#core/internal';
 import { CopyButton } from '#ui';
 
 import { copiedCells, isTooLargeToCopy, type SheetArea } from './sheetNav';
-import { useWords } from './words';
+import { enViewers } from './wordsViewers';
+
+const useWords = /* @__PURE__ */ wordsOf(enViewers);
 
 type SheetCopyProps = {
   /** What is chosen. */

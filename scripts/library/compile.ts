@@ -54,9 +54,20 @@ function onlyUsedHooks(js: string): string {
   });
 }
 
+/**
+ * Without the spaces and with shorter syntax, the scripts are a fifth smaller to install. The names
+ * stay: a component keeps its name in the framework's developer tools and in a stack trace. The app's
+ * own bundler shortens them, and drops what it does not use: that needs the `@__PURE__` comments, which
+ * go away with the spaces unless they are asked for.
+ */
+const SMALLER = {
+  minify: { whitespace: true, syntax: true, identifiers: false },
+  emitDCEAnnotations: true,
+} satisfies Partial<Bun.BuildConfig>;
+
 /** The files of a build: name → text. */
 export async function outputs(config: Bun.BuildConfig): Promise<Map<string, string>> {
-  const { outputs: files } = await Bun.build(config);
+  const { outputs: files } = await Bun.build({ ...SMALLER, ...config });
   if (files.length === 0) throw new Error('nothing was built');
   return new Map(
     await Promise.all(

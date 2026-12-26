@@ -1,5 +1,6 @@
 /** @jsxRuntime automatic */
 /** @jsxImportSource #jsx */
+import { wordsOf } from '#core/internal';
 import { EyedropperIcon, InspectIcon, RulerIcon, type Icon as Drawing } from '#icons';
 import { useLayoutEffect, useRef, useState } from '#jsx';
 import { ToolButton, CopyButton } from '#ui';
@@ -15,9 +16,11 @@ import {
   type PickedColor,
 } from '../page/index';
 import { PageLook } from './pageLook';
-import { useWords } from './words';
+import { enPage } from './wordsPage';
 
 import s from './pageTools.module.css';
+
+const useWords = /* @__PURE__ */ wordsOf(enPage);
 
 export type PageTool = 'measure' | 'inspect' | 'color' | 'look';
 

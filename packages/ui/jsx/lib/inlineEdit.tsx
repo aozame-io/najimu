@@ -1,5 +1,6 @@
 /** @jsxRuntime automatic */
 /** @jsxImportSource #jsx */
+import { wordsOf } from '#core/internal';
 import { PencilIcon } from '#icons';
 import { useEffect, useId, useRef, useState, type ReactNode } from '#jsx';
 
@@ -7,12 +8,14 @@ import { cx } from '../../src/dom';
 import { TextField } from '../field';
 import { Icon } from '../icon';
 import { lookOf, type LookProps } from '../look';
-import { useWords } from './context';
 import { inputOf, type FieldEvent, type FieldKeyEvent } from './input';
 import { isShown } from './moreParts';
 import { Spinner } from './progress';
+import { enCommon } from './wordsCommon';
 
 import s from './inlineEdit.module.css';
+
+const useWords = /* @__PURE__ */ wordsOf(enCommon);
 
 export type InlineEditProps = LookProps & {
   /** What the text is, for screen readers: `Title`. */

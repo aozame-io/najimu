@@ -1,14 +1,17 @@
 /** @jsxRuntime automatic */
 /** @jsxImportSource #jsx */
+import { wordsOf } from '#core/internal';
 import { CloseIcon, CornerDownLeftIcon } from '#icons';
 import type { ReactNode } from '#jsx';
 import { IconButton, type IconLike, AvatarGroup, VisuallyHidden } from '#ui';
-import { Icon } from '#ui/internal';
+import { enActions, Icon } from '#ui/internal';
 
 import type { ChatPerson } from './chatMarks';
-import { useWords } from './words';
+import { enMessages } from './wordsMessages';
 
 import s from './chatQuote.module.css';
+
+const useWords = /* @__PURE__ */ wordsOf(enActions, enMessages);
 
 export type ChatQuoteProps = {
   /** Who wrote the message that is quoted. */

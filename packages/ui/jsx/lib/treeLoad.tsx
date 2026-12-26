@@ -1,15 +1,18 @@
 /** @jsxRuntime automatic */
 /** @jsxImportSource #jsx */
+import { wordsOf } from '#core/internal';
 import type { ReactNode } from '#jsx';
 
 import { TreeRows as Rows, type TreeProps as RowsProps } from '../tree';
 import type { TreeItem } from '../treeNav';
-import { useWords } from './context';
 import { FolderNotes } from './folderNotes';
 import { VisuallyHidden } from './layout';
 import { LoadLine } from './loadParts';
 import { loadState, type LoadProps } from './loadState';
 import { useTreeLines } from './treeLines';
+import { enCommon } from './wordsCommon';
+
+const useWords = /* @__PURE__ */ wordsOf(enCommon);
 
 export type TreeProps<T extends TreeItem = TreeItem> = RowsProps<T> &
   LoadProps & {

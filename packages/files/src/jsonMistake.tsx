@@ -1,11 +1,14 @@
 /** @jsxRuntime automatic */
 /** @jsxImportSource #jsx */
+import { wordsOf } from '#core/internal';
 import { LoadError } from '#ui';
 
 import type { JsonMistake as Mistake } from './json';
-import { useWords } from './words';
+import { enViewers } from './wordsViewers';
 
 import s from './jsonViewer.module.css';
+
+const useWords = /* @__PURE__ */ wordsOf(enViewers);
 
 /** So many lines in front of the mistake, and so many letters around it on its line. */
 const LINES = 2;

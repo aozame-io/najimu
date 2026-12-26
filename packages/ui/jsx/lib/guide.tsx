@@ -1,18 +1,22 @@
 /** @jsxRuntime automatic */
 /** @jsxImportSource #jsx */
+import { wordsOf } from '#core/internal';
 import { CloseIcon } from '#icons';
 import { useId, useLayoutEffect, useRef, useState, type ReactNode } from '#jsx';
 
 import { cx } from '../../src/dom';
 import { Button, IconButton } from '../button';
-import { useWords } from './context';
 import { holdGuide, type GuideHold } from './guideHold';
 import type { GuideSide } from './guidePlace';
 import { stopsIn, unfilled, type GuideTarget } from './guideTarget';
 import { MANUAL } from './popup';
+import { enCommon } from './wordsCommon';
+import { enGuide } from './wordsGuide';
 
 import m from '../../src/motion.module.css';
 import s from './guide.module.css';
+
+const useWords = /* @__PURE__ */ wordsOf(enCommon, enGuide);
 
 export type GuideStep = {
   title: string;

@@ -1,10 +1,14 @@
 /** @jsxRuntime automatic */
 /** @jsxImportSource #jsx */
+import { wordsOf } from '#core/internal';
+
 import { cx } from '../../src/dom';
 import type { SideShape } from './appSides';
-import { useWords } from './context';
+import { enCommon } from './wordsCommon';
 
 import s from './appLayout.module.css';
+
+const useWords = /* @__PURE__ */ wordsOf(enCommon);
 
 type HandleProps = {
   handleRef: { current: HTMLDivElement | null };

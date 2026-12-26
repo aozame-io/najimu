@@ -1,16 +1,21 @@
 /** @jsxRuntime automatic */
 /** @jsxImportSource #jsx */
+import { wordsOf } from '#core/internal';
 import { useState } from '#jsx';
 
 import { Button } from '../button';
 import { lookOf, type LookProps } from '../look';
-import { useLocale, useWords } from './context';
+import { useLocale } from './context';
 import { formatElapsed, type Precision } from './elapsed';
 import { VisuallyHidden } from './layout';
 import { spokenTime } from './mediaTime';
 import { useStopwatch } from './useStopwatch';
+import { enCommon } from './wordsCommon';
+import { enTime } from './wordsTime';
 
 import s from './stopwatch.module.css';
+
+const useWords = /* @__PURE__ */ wordsOf(enCommon, enTime);
 
 export type StopwatchProps = LookProps & {
   /** Its name for screen readers. Left out, `Stopwatch` in the language of the app. */

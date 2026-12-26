@@ -1,6 +1,6 @@
 /** @jsxRuntime automatic */
 /** @jsxImportSource #jsx */
-import { useKeptFocus } from '#core/internal';
+import { wordsOf, useKeptFocus } from '#core/internal';
 import {
   AngleIcon,
   ArrowDownIcon,
@@ -17,13 +17,15 @@ import {
 } from '#icons';
 import { useEffect, useRef, useState } from '#jsx';
 import { Button, IconButton, SegmentedControl, useLocale, VisuallyHidden, Slider } from '#ui';
-import { cx, type KeyEvent, Icon, drawCrop } from '#ui/internal';
+import { enCommon, enActions, enDrag, cx, type KeyEvent, Icon, drawCrop } from '#ui/internal';
 
 import { followFingers } from './cropFingers';
 import type { ImageCropHandle } from './imageCropTypes';
-import { useWords } from './words';
+import { enCrop } from './wordsCrop';
 
 import s from './imageCrop.module.css';
+
+const useWords = /* @__PURE__ */ wordsOf(enCommon, enActions, enCrop, enDrag);
 
 export type ImageCropProps = {
   /** What `useImageCrop` gave for the picture. */

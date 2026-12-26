@@ -52,7 +52,6 @@ export const zhHans: Words = {
   blue: '蓝',
   colorFormat: '格式',
   pickFromScreen: '从屏幕取色',
-  palette: paletteZhHans,
   close: '关闭',
   menu: '菜单',
   skipToContent: '跳到正文',
@@ -72,7 +71,6 @@ export const zhHans: Words = {
   more: (count) => `另外 ${String(count)} 人`,
   levels: (count) => `另外 ${String(count)} 级`,
   edit: (label) => `编辑${label}`,
-  errors: errorsZhHans,
   details: '详情',
   seek: '播放位置',
   timeOf: (time, total) => `${time}，共 ${total}`,
@@ -98,4 +96,6 @@ export const zhHans: Words = {
   frameFailed: '页面未能加载。',
   frameOpen: '在新标签页中打开',
   frameLoad: (title) => `加载${title}`,
+  palette: paletteZhHans,
+  errors: errorsZhHans,
 };

@@ -1,11 +1,14 @@
 /** @jsxRuntime automatic */
 /** @jsxImportSource #jsx */
+import { wordsOf } from '#core/internal';
 import { useMemo } from '#jsx';
 
 import type { TreeItem } from '../treeNav';
-import { useWords } from './context';
 import { loadState } from './loadState';
 import { isBusy, isShown } from './moreParts';
+import { enCommon } from './wordsCommon';
+
+const useWords = /* @__PURE__ */ wordsOf(enCommon);
 
 type Note = { id: string; title: string; item: TreeItem };
 

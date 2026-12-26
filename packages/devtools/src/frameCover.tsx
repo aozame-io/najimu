@@ -1,14 +1,15 @@
 /** @jsxRuntime automatic */
 /** @jsxImportSource #jsx */
-import { useKeptFocus } from '#core/internal';
+import { wordsOf, useKeptFocus } from '#core/internal';
 import type { ReactNode } from '#jsx';
 import { Button, Link, Spinner } from '#ui';
-import { cx } from '#ui/internal';
+import { enCommon, cx } from '#ui/internal';
 
 import { isWeb } from './frameParts';
-import { useWords } from './words';
 
 import s from './frame.module.css';
+
+const useWords = /* @__PURE__ */ wordsOf(enCommon);
 
 /** What lies over a frame while its page is on the way, and when it did not come. */
 export function FrameCover({

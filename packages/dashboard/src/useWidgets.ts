@@ -1,10 +1,13 @@
+import { wordsOf } from '#core/internal';
 import { useEffect, useRef, useState } from '#jsx';
 import { moveItems } from '#ui';
 import { type DragStep, takeKey, type ListKeyEvent, followDrag, useDragArea } from '#ui/internal';
 
 import type { DashboardItem } from './dashboard';
 import { MOST, sizeAfter, sizeOf, stepForArrow, type Size } from './dashboardPlaces';
-import { useWords } from './words';
+import { enDashboard } from './wordsDashboard';
+
+const useWords = /* @__PURE__ */ wordsOf(enDashboard);
 
 export type Pointer = { button: number; clientX: number; clientY: number };
 

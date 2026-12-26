@@ -1,8 +1,10 @@
 /** @jsxRuntime automatic */
 /** @jsxImportSource #jsx */
+import { wordsOf } from '#core/internal';
 import { useEffect, useRef, useState, type ReactNode } from '#jsx';
 import { VisuallyHidden, type LoadProps } from '#ui';
 import {
+  enCommon,
   cx,
   isComposing,
   takeKey,
@@ -13,9 +15,10 @@ import {
 } from '#ui/internal';
 
 import { cellAfter, cellForKey, isTyped, type CellAt } from './gridCells';
-import { useWords } from './words';
 
 import s from './dataGrid.module.css';
+
+const useWords = /* @__PURE__ */ wordsOf(enCommon);
 
 export type GridColumn<Row> = {
   id: string;

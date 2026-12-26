@@ -1,17 +1,21 @@
 /** @jsxRuntime automatic */
 /** @jsxImportSource #jsx */
 /** The two sides of `AppLayout`: the pages at the start and `aside` at the end, with their buttons. */
+import { wordsOf } from '#core/internal';
 import { MenuIcon, PanelRightIcon } from '#icons';
 
 import { cx } from '../../src/dom';
 import { IconButton } from '../button';
 import type { AppLayoutProps } from './appLayout';
 import { ASIDE, PAGES, useSide, useSideDrawer, useSideWidth } from './appSides';
-import { NavCompactContext, useWords } from './context';
+import { NavCompactContext } from './context';
 import { Drawer } from './modals';
 import { SideHandle } from './sideHandle';
+import { enCommon } from './wordsCommon';
 
 import s from './appLayout.module.css';
+
+const useWords = /* @__PURE__ */ wordsOf(enCommon);
 
 type AsideProps = Pick<
   AppLayoutProps,

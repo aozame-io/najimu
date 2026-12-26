@@ -1,5 +1,6 @@
 /** @jsxRuntime automatic */
 /** @jsxImportSource #jsx */
+import { wordsOf } from '#core/internal';
 import { MessageIcon } from '#icons';
 /** The comments of a `CsvViewer`: which cells have one, and what the table and the list need for them. */
 import { useMemo, useState, type ReactNode } from '#jsx';
@@ -14,7 +15,10 @@ import type { CsvSheet } from './csvSheet';
 import type { SheetPlace } from './sheetNav';
 import type { SheetViewProps } from './sheetProps';
 import { useComments } from './useComments';
-import { useWords } from './words';
+import { enComments } from './wordsComments';
+import { enViewers } from './wordsViewers';
+
+const useWords = /* @__PURE__ */ wordsOf(enComments, enViewers);
 
 type Table = {
   sheet: CsvSheet;
