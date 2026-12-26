@@ -3,7 +3,7 @@ import { afterEach, describe, expect, test } from 'bun:test';
 
 import { flush, setupDom, waitFor } from '../../../tests/dom';
 import { all, clear, draw, named, one } from '../../../tests/stage';
-import { laidOut, scrolled, setupRows } from './rows';
+import { halts, laidOut, scrolled, setupRows } from './rows';
 
 setupDom();
 const ui = await import('../src/index');
@@ -114,6 +114,17 @@ describe('a gallery', () => {
     expect(count()).toBe('1 of 3');
     // Other keys are left to the browser
     expect(key('a')).toBe(true);
+  });
+  test('two quick presses are two steps, also where an earlier way had halted', async () => {
+    await opened(1);
+    halts.left = 1;
+    key('ArrowRight');
+    await waitFor(() => count() === '3 of 3');
+    // At once: the row has not come to rest since
+    key('ArrowLeft');
+    halts.left = 1;
+    key('ArrowLeft');
+    await waitFor(() => count() === '1 of 3');
   });
   test('where text runs from the right, the arrow keys are the other way round', async () => {
     await opened(0);
