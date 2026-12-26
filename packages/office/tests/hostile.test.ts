@@ -1,9 +1,10 @@
 /**
- * Small files made to stop the page: each asks for far more work than its size says. The time that a test
- * may take is long for a slow machine, and far below what the same file took before it was held back.
+ * Small files made to stop the page: each asks for far more work than its size says. The work that a test
+ * may take is much for a slow machine, and far below what the same file took before it was held back.
  */
 import { describe, expect, test } from 'bun:test';
 
+import { cpuTime } from '../../../tests/cpuTime';
 import { sampleDocx, sampleXlsx, type SampleBook } from '../../../tests/samples/office/samples';
 import { openDocument, type WordDocument } from '../src/document';
 import { isDrawable } from '../src/pictures';
@@ -14,7 +15,16 @@ import { openWorkbook } from '../src/workbook';
 import { parseXml } from '../src/xml';
 import { p, r } from './wordLines';
 
-const SOON = 10_000;
+/** The most processor time for one file, in milliseconds. */
+const MOST_WORK = 10_000;
+/** On the clock it may be longer: beside the other checks in CI, a test often waits for its turn. */
+const PATIENCE = 60_000;
+
+const withLittleWork = (run: () => Promise<void>) => async (): Promise<void> => {
+  const taken = cpuTime();
+  await run();
+  expect(taken()).toBeLessThan(MOST_WORK);
+};
 
 const each = (count: number, write: (at: number) => string): string =>
   Array.from({ length: count }, (_, at) => write(at)).join('');
@@ -80,7 +90,7 @@ describe('a workbook', () => {
 
   test(
     'thousands of merged cells and as many texts that want their room',
-    async () => {
+    withLittleWork(async () => {
       const text = 'x'.repeat(60);
       const rows = each(
         50_000,
@@ -92,13 +102,13 @@ describe('a workbook', () => {
       // One merged area, and two thousand texts over the cells up to it
       expect(data.merges).toHaveLength(2001);
       expect(data.merges[1]).toEqual({ row: 0, column: 0, rows: 1, columns: 3 });
-    },
-    SOON,
+    }),
+    PATIENCE,
   );
 
   test(
     'one long text in every cell is cut to what Excel keeps, and measured once',
-    async () => {
+    withLittleWork(async () => {
       const data = await sheet(
         `<sheetData>${'<row><c s="1" t="s"><v>0</v></c></row>'.repeat(100_000)}</sheetData>`,
         {
@@ -108,8 +118,8 @@ describe('a workbook', () => {
       );
       expect(String(data.cell(99_999, 0)?.value)).toHaveLength(32_767);
       expect(data.height(99_999)).toBe(data.height(0));
-    },
-    SOON,
+    }),
+    PATIENCE,
   );
 
   test('there are no more tabs than a page can hold', async () => {
@@ -123,7 +133,7 @@ describe('a workbook', () => {
 describe('a document', () => {
   test(
     'tables in tables are drawn to a depth, and it says so',
-    async () => {
+    withLittleWork(async () => {
       const [open, close] = ['<w:tbl><w:tr><w:tc>', '</w:tc></w:tr></w:tbl>'];
       const file = await document(
         `${open.repeat(120)}${p(r('a')).repeat(50_000)}${close.repeat(120)}`,
@@ -133,13 +143,13 @@ describe('a document', () => {
       for (let block: Block | undefined = file.blocks[0]; block?.type === 'table'; depth += 1)
         block = block.rows[0]?.cells[0]?.blocks[0];
       expect([depth, file.isCut]).toEqual([12, true]);
-    },
-    SOON,
+    }),
+    PATIENCE,
   );
 
   test(
     'boxes in boxes too, and what is around text is looked through only once',
-    async () => {
+    withLittleWork(async () => {
       const [open, close] = [
         '<w:p><w:r><w:pict><w:txbxContent>',
         '</w:txbxContent></w:pict></w:r></w:p>',
@@ -153,20 +163,20 @@ describe('a document', () => {
         p(`${'<w:sdt>'.repeat(380)}${looks}${'</w:sdt>'.repeat(380)}`),
       );
       expect(childrenOf(wrapped)).toHaveLength(50_000);
-    },
-    SOON,
+    }),
+    PATIENCE,
   );
 
   test(
     'a hundred thousand notes',
-    async () => {
+    withLittleWork(async () => {
       const signs = each(100_000, (at) => `<w:footnoteReference w:id="${at}"/>`);
       const file = await document(`<w:p><w:r>${signs}</w:r></w:p>`, {
         footnotes: each(100_000, (at) => `<w:footnote w:id="${at}"/>`),
       });
       expect(file.notes).toHaveLength(20_000);
-    },
-    SOON,
+    }),
+    PATIENCE,
   );
 
   test('links and pictures count for more than text, as they take longer to draw', async () => {
@@ -187,7 +197,7 @@ describe('a document', () => {
 
   test(
     'a list has nine levels, a mark a hundred letters, and a start is a whole number',
-    async () => {
+    withLittleWork(async () => {
       const item =
         '<w:p><w:pPr><w:numPr><w:numId w:val="1"/></w:numPr></w:pPr><w:r><w:t>a</w:t></w:r></w:p>';
       const level = `<w:lvl w:ilvl="0"><w:start w:val="1.5"/><w:numFmt w:val="lowerLetter"/><w:lvlText w:val="${'%1'.repeat(100_000)}"/></w:lvl>`;
@@ -201,8 +211,8 @@ describe('a document', () => {
       });
       const [first] = file.blocks;
       expect(first?.type === 'paragraph' ? first.mark : '').toBe('b'.repeat(50));
-    },
-    SOON,
+    }),
+    PATIENCE,
   );
 
   test('a table has no more columns than are drawn', async () => {
@@ -217,12 +227,12 @@ describe('a document', () => {
 
 test(
   'a part that would become millions of elements is too large',
-  async () => {
+  withLittleWork(async () => {
     await expect(parseXml(`<a>${'<b/>'.repeat(3_000_001)}</a>`)).rejects.toMatchObject({
       kind: 'large',
     });
-  },
-  SOON,
+  }),
+  PATIENCE,
 );
 
 test('a picture that names a giant size is not drawn', () => {
