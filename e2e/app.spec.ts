@@ -121,7 +121,8 @@ FRAMEWORKS.forEach((framework) => {
       await menuOf(page, 'Aoi Tanaka').click();
       await page.getByRole('menuitem', { name: 'Copy the name' }).click();
       const toast = page.getByText('Copied.');
-      await toast.hover();
+      // At once: on a slow machine the toast is gone before it stands still, which `hover` waits for
+      await toast.hover({ force: true });
       await page.waitForTimeout(1500); // longer than the second that it has
       await expect(toast).toBeVisible();
       await page.mouse.move(5, 5);
