@@ -1,6 +1,6 @@
 {
   "name": "@najimu/office",
-  "version": "0.1.2",
+  "version": "0.1.3",
   "private": true,
   "description": "Viewers for Excel and Word files (xlsx, docx) for Preact, React and hono/jsx, in the look of Najimu, without another library",
   "keywords": [
