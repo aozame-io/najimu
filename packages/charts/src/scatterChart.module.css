@@ -121,7 +121,8 @@
   transform: translateX(-50%);
 }
 
-@container (max-width: 480px) {
+/* In `em`, as larger numbers need more room: 480px where the app has not changed the size of the text */
+@container (max-width: 40em) {
   .number.is-extra {
     visibility: hidden;
   }
@@ -136,7 +137,7 @@
   transform: translateX(calc(-100% + var(--najimu-space-l)));
 }
 
-@container (max-width: 640px) {
+@container (max-width: 53.333em) {
   .is-time .number.is-extra {
     visibility: hidden;
   }

@@ -143,7 +143,11 @@ export function Heatmap({
             <span
               // oxlint-disable-next-line react/no-array-index-key -- two columns may have the same name
               key={at}
-              className={cx(s['column'], at % everyNarrow !== 0 && s['is-extra'])}
+              className={cx(
+                s['column'],
+                at % everyNarrow !== 0 && s['is-extra'],
+                at % (everyNarrow * 2) !== 0 && s['is-rare'],
+              )}
             >
               {at % every === 0 ? column : ''}
             </span>

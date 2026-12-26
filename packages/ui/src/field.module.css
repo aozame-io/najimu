@@ -278,7 +278,9 @@ select.input:not([multiple]):hover:not(:disabled) {
   appearance: none;
   background: var(--najimu-input-bg);
   border: 1px solid var(--najimu-input-border);
-  border-radius: var(--najimu-radius-s);
+
+  /* stylelint-disable-next-line najimu/token-values -- not rounder than this in an app with round corners: it would look like a radio button */
+  border-radius: min(var(--najimu-radius-s), 4px);
 }
 
 .option input[type="radio"]:not(:checked) {

@@ -1,7 +1,0 @@
-/*
- * A checkbox takes its corners from `--najimu-radius-s`, as buttons do. In a look with round corners it would be a
- * circle and look like a radio button, so ours keeps small ones.
- */
-.box {
-  --najimu-radius-s: min(4px, var(--najimu-radius-input));
-}

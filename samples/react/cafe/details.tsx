@@ -16,8 +16,6 @@ import { useLang, useTexts } from '../shown';
 import { CAFE_TEXTS, type ItemId } from './menu';
 import { itemOf, priceOf, type Line, type Size } from './order';
 
-import checkbox from '../../shared/checkbox.module.css';
-
 /** The id that the buttons of the menu open. */
 export const DETAILS = 'details';
 
@@ -43,7 +41,7 @@ export function Details({ item, onAdd }: DetailsProps) {
               selected={size}
               onSelect={setSize}
             />
-            <Choice type="checkbox" checked={oat} onChange={setOat} className={checkbox['box']}>
+            <Choice type="checkbox" checked={oat} onChange={setOat}>
               {t.oat}
             </Choice>
           </>

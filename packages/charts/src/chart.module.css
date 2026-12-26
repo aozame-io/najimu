@@ -296,8 +296,16 @@
   white-space: nowrap;
 }
 
-@container (max-width: 480px) {
+/* In `em`, as larger names need more room: 480px where the app has not changed the size of the text */
+@container (max-width: 40em) {
   .names > .is-extra {
+    visibility: hidden;
+  }
+}
+
+/* A phone with large text */
+@container (max-width: 20em) {
+  .names > .is-rare {
     visibility: hidden;
   }
 }
