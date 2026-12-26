@@ -22,11 +22,8 @@
 
 ## 在自己的应用中使用 {#use-a-look-in-your-app}
 
-面板下方会显示当前外观的代码，可以复制。代码分为两部分：
+面板下方会显示当前外观的代码，可以复制。它是传给 `UiProvider` 的 `tokens`，包括颜色、圆角、间距、阴影、字体、字号、控件高度和图标。
 
-- 传给 `UiProvider` 的 `tokens`：颜色、圆角、字体、字号、控件高度和图标
-- 应用外层元素上的 CSS 变量：`tokens` 中没有的间距、阴影、大字号和字重
+这些主题都没有针对组件编写 CSS。各个 token 的说明见[主题](./theming.md)。
 
-这些主题都没有针对组件编写 CSS。各个 token 和变量的说明见[主题](./theming.md)。
-
-<!-- translated from: f247a9d22740 -->
+<!-- translated from: dcf65afe2461 -->

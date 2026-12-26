@@ -132,7 +132,7 @@ describe('the color of a country', () => {
     // A kind that is not among the kinds falls back to the number (3, in the third of the four
     // steps from 1 to 5); 99 is no chart color
     expect(paint.shapes.get('IT')?.fill).toBe(
-      'color-mix(in oklab, var(--najimu-chart-1) 73%, var(--najimu-surface))',
+      'color-mix(in oklab, var(--najimu-chart-single, var(--najimu-accent-mark)) 73%, var(--najimu-surface))',
     );
     expect(paint.shapes.get('ES')?.fill).toBe('var(--najimu-chart-4)');
     expect(paint.shapes.get('PT')?.fill).toBe('light-dark(#111, #eee)');

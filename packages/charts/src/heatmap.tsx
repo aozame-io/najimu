@@ -4,7 +4,7 @@ import { useLocale } from '#core';
 
 import { cx, styleOf } from './cx';
 import {
-  colorOf,
+  singleOf,
   namedEvery,
   STEPS,
   stepOf,
@@ -41,7 +41,7 @@ export type HeatmapProps = StateProps & {
   min?: number;
   /** The number with the strongest color. Left out, the largest there is. */
   max?: number;
-  /** One of the eight chart colors by its number, or any CSS color. Left out, the first. */
+  /** One of the eight chart colors by its number, or any CSS color. Left out, the main color of the app. */
   color?: ChartColor;
   /** `false` takes away the link that opens the numbers as a table. Screen readers get the table either way. */
   table?: boolean;
@@ -86,7 +86,7 @@ export function Heatmap({
     className: cx(s['heatmap'], className),
     'aria-label': label,
     'aria-busy': busyOf(own),
-    style: styleOf({ '--mark': colorOf(color, 0), '--columns': String(columns.length) }),
+    style: styleOf({ '--mark': singleOf(color), '--columns': String(columns.length) }),
   };
   if (isNone && (state !== null || isShown(empty)))
     return (

@@ -131,6 +131,11 @@ export default function OwnLook() {
   文字として読める明るさにした `accentText` です。自分で渡せば、そちらを使います。
 - `radius`、`controlHeight`、`fontSize` は px です。1 段小さいものと大きいものも合わせて変わります。
   `iconStyle` は[アイコンのスタイル](./icons.md#styles)で、`'line'`・`'solid'`・`'duotone'` から選びます。`iconCorners: 'sharp'` にするとシャープになります。`iconStroke` は線の太さです。`iconTone` は 2 トーンの塗りの濃さで、0.2 が合わないときに書きます。
+- `space` は部品の間隔です。単位は px で、省くと 8 です。ほかの余白も合わせて変わります。`headingSize` はページの見出しの大きさ、
+  `fontWeight` と `fontWeightBold` は本文と見出しの太さです。
+- `shadow` はメニューやダイアログのように浮いて見えるものの影、`shadowSmall` は小さい影です。どちらにも `box-shadow` の値か `'none'` を書けます。
+- `chartColors: ['accent']` と書くと、[チャート](./charts.md#colors)と地図の 1 つ目の系列が主な色になります。ほかの系列の色も、あと 7 つまで続けて書けます。
+- `track` は進み具合バーの空の部分です。文字の色から作るので、`border` を濃くしても、空のバーが埋まっているようには見えません。
 - 中に置いた `UiProvider` にも引き継がれ、そこで渡したトークンだけが変わります。
 - トークンを変えても、中の部品は描き直しません。オブジェクトは、コンポーネントの外か state に置いてください。
 
@@ -175,6 +180,7 @@ export default function OwnLook() {
   （ダークでは少し明るい）、ポインターの下の行
 - `--najimu-text`、`--najimu-text-muted`: 文字と、補足の文字
 - `--najimu-border`: 線と箱の縁
+- `--najimu-track`: 進み具合バーの空の部分のように、まだ埋まっていない所
 - `--najimu-accent`、`--najimu-accent-soft`、`--najimu-on-accent`、`--najimu-accent-text`: 主な色、文字の後ろに敷く薄い色、主な色の上の文字、
   文字に使う主な色（変えなければ主な色と同じ）
 - `--najimu-accent-mark`、`--najimu-on-accent-mark`: チェックボックスのように色だけが目印になる所の主な色と、その上のもの
@@ -285,4 +291,4 @@ export default function OwnButtons() {
 
 部品自身のクラス名（`najimu-button-btn` など）に CSS を書かないでください。内部の都合で付けた名前なので、どのバージョンでも変わることがあります。
 
-<!-- translated from: c3c2433ab510 -->
+<!-- translated from: af38c897ada1 -->

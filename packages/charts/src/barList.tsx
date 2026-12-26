@@ -4,7 +4,7 @@ import { useLocale } from '#core';
 import type { ReactElement } from '#jsx';
 
 import { cx, styleOf } from './cx';
-import { colorOf, partOf, writerOf, type ChartColor, type ChartFormat } from './data';
+import { singleOf, partOf, writerOf, type ChartColor, type ChartFormat } from './data';
 import { busyOf, isShown, stateOf, type StateProps } from './state';
 
 // The chart colors, which are no class
@@ -28,7 +28,7 @@ export type BarListProps = StateProps & {
   format?: ChartFormat;
   /** The number that fills the whole line, such as 1 for shares. Left out, the largest. */
   max?: number;
-  /** The color of all bars. Left out, the first chart color. */
+  /** The color of all bars. Left out, the main color of the app. */
   color?: ChartColor;
   /** A locale for the numbers, such as `de-DE`. Left out, that of `UiProvider`, then of the page. */
   locale?: string;
@@ -72,7 +72,7 @@ export function BarList({
                   className={s['bar']}
                   style={styleOf({
                     width: `${Number(widthOf(value).toFixed(3))}%`,
-                    '--mark': colorOf(mine ?? color, 0),
+                    '--mark': singleOf(mine ?? color),
                   })}
                 />
               </span>

@@ -31,6 +31,9 @@ export function colorOf(color: MapColor | undefined, index: number): string {
   return typeof color === 'string' ? color : `light-dark(${color.light}, ${color.dark})`;
 }
 
+/** The shading of a map without a color of its own: the main color of the app, as in the charts. */
+const SINGLE = 'var(--najimu-chart-single, var(--najimu-accent-mark))';
+
 const isColor = (value: unknown): value is MapColor =>
   (typeof value === 'number' && Number.isInteger(value) && value >= 1 && value <= COLORS) ||
   (typeof value === 'string' && value !== '') ||
@@ -141,7 +144,7 @@ export function paintOf(props: PaintProps): Paint {
     steps,
   );
   const count = Math.max(1, bounds.length - 1);
-  const base = colorOf(tone, 0);
+  const base = tone === undefined ? SINGLE : colorOf(tone, 0);
   const shapes = new Map<string, Painted>();
   data.forEach((row, at) => {
     const id = textOf(row[country]);

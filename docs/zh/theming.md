@@ -128,6 +128,10 @@ export default function OwnLook() {
 
 - 与颜色配套的颜色会自动得出：它上面的文字（黑或白，取对比度更高的一个）、文字背后的浅色，以及 `accentText`，即调整到可以作为文字阅读的主色。如果你自己传入，则使用你的值。
 - `radius`、`controlHeight` 和 `fontSize` 的单位是 px，更小和更大的一级会随之改变。`iconStyle` 是[图标的样式](./icons.md#styles)：`'line'`、`'solid'` 或 `'duotone'`。`iconCorners: 'sharp'` 让图标变成锐角，`iconStroke` 是线条粗细，`iconTone` 是双色调的填充浓度，在 0.2 不合适时才写。
+- `space` 是组件之间的间距，单位是 px，不写时为 8，其他间距会随之改变。`headingSize` 是页面标题的字号，`fontWeight` 和 `fontWeightBold` 是正文和标题的粗细。
+- `shadow` 是菜单、对话框等浮起内容的阴影，`shadowSmall` 是较小的阴影。两者都可以写任意 `box-shadow` 或 `'none'`。
+- `chartColors: ['accent']` 会用你的主色绘制[图表](./charts.md#colors)和地图的第一个系列。其他系列的颜色可以接着写，最多再写七种。
+- `track` 是进度条的空白部分。它由文字颜色得出，所以加深 `border` 不会让空的进度条看起来像是满的。
 - 内部的 `UiProvider` 会继承它们，只改变你传给它的令牌。
 - 更改令牌不会重新绘制内部的组件。请把对象放在组件之外或 state 中。
 
@@ -168,6 +172,7 @@ export default function OwnLook() {
 - `--najimu-bg`、`--najimu-surface`、`--najimu-surface-raised`、`--najimu-surface-hover`：页面、页面上的面板、更上层的卡片和菜单（深色下稍亮）、指针所在的行
 - `--najimu-text`、`--najimu-text-muted`：文字和辅助文字
 - `--najimu-border`：线条和边框
+- `--najimu-track`：尚未填满的部分，例如进度条的空白部分
 - `--najimu-accent`、`--najimu-accent-soft`、`--najimu-on-accent`、`--najimu-accent-text`：主色、文字背后的浅主色、主色上的文字、用作文字的主色（不修改时与主色相同）
 - `--najimu-accent-mark`、`--najimu-on-accent-mark`：在复选框等只靠颜色表示的地方使用的主色，以及它上面的内容
 - `--najimu-success`、`--najimu-warning`、`--najimu-danger` 以及各自的 `-soft`：表示状态，不要用作装饰。`--najimu-on-danger` 是 `--najimu-danger` 上的文字
@@ -269,4 +274,4 @@ export default function OwnButtons() {
 
 不要针对组件自己的类名（`najimu-button-btn` 等）编写 CSS。它们属于内部细节，任何版本都可能改变。
 
-<!-- translated from: c3c2433ab510 -->
+<!-- translated from: af38c897ada1 -->

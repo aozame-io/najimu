@@ -1,7 +1,7 @@
 /** @jsxRuntime automatic */
 /** @jsxImportSource #jsx */
 import { cx, markOf, styleOf } from './cx';
-import { axisOf, colorOf, fromZero, valuesOf } from './data';
+import { axisOf, colorsOf, fromZero, valuesOf } from './data';
 import { Frame, type ChartProps } from './frame';
 import { areasOf, linesOf, type Point } from './path';
 import { placeOf } from './scale';
@@ -23,6 +23,7 @@ export type LineChartProps = ChartProps & {
 export function LineChart({ area = false, min, max, ...props }: LineChartProps) {
   const { data, series } = props;
   const values = valuesOf(data, series);
+  const colors = colorsOf(series);
   const scale = axisOf(values.map(fromZero), { min, max, marks: props.marks });
   // Each place is the middle of its column, so that the points are above their names
   const pointsOf = (at: number): (Point | null)[] =>
@@ -42,10 +43,10 @@ export function LineChart({ area = false, min, max, ...props }: LineChartProps) 
       mark="line"
       under={
         <svg className={s['lines']} viewBox="0 0 100 100" preserveAspectRatio="none">
-          {series.map(({ key, color, dashed = false }, at) => {
+          {series.map(({ key, dashed = false }, at) => {
             const points = pointsOf(at);
             return (
-              <g key={key} style={markOf(colorOf(color, at), at)}>
+              <g key={key} style={markOf(colors[at] ?? '', at)}>
                 {area ? <path className={s['area']} d={areasOf(points, zero)} /> : null}
                 <path className={cx(s['line'], dashed && s['is-dashed'])} d={linesOf(points)} />
               </g>
@@ -55,7 +56,7 @@ export function LineChart({ area = false, min, max, ...props }: LineChartProps) 
       }
       renderColumn={(row) => (
         <>
-          {series.map(({ key, color }, at) => {
+          {series.map(({ key }, at) => {
             const value = values[row]?.[at] ?? null;
             return value === null ? null : (
               <span
@@ -63,7 +64,7 @@ export function LineChart({ area = false, min, max, ...props }: LineChartProps) 
                 className={cx(s['dot'], isAlone(row, at) && s['is-alone'])}
                 style={styleOf({
                   bottom: `${placeOf(scale, value)}%`,
-                  ...markOf(colorOf(color, at), at),
+                  ...markOf(colors[at] ?? '', at),
                 })}
               />
             );

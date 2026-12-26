@@ -25,7 +25,7 @@ import {
 import { codeOf } from '../shared/apps';
 import { codeFor } from '../shared/code';
 import { LOOK_IDS } from '../shared/looks';
-import { RANGES, type Changes, type Settings } from '../shared/settings';
+import { RANGES, SPACE, type Changes, type Settings } from '../shared/settings';
 import { APP, changeSettings } from '../shared/store';
 import { BAR_TEXTS } from './bar.texts';
 import { LanguageChoice, ThemeChoice } from './choices';
@@ -66,12 +66,12 @@ const PX = (value: number): string => `${String(value)}px`;
 function Numbers() {
   const t = useTexts(BAR_TEXTS);
   const { settings, look } = useShown();
-  const { tokens, space } = look;
+  const { tokens } = look;
   const now = {
     radius: tokens.radius ?? 4,
     height: tokens.controlHeight ?? 28,
     size: tokens.fontSize ?? 14,
-    space,
+    space: (tokens.space ?? SPACE) / SPACE,
   };
   return (
     <>

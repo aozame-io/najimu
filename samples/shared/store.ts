@@ -1,20 +1,18 @@
 /** The settings of the open page. The bar on top changes them, and the app below follows. Both frameworks read it. */
 import { APPS } from './apps';
-import { variablesOf, type LookData, type Theme } from './looks';
+import type { LookData, Theme } from './looks';
 import { changedLook, readSettings, writeSettings, type Settings } from './settings';
 
 export type Shown = {
   settings: Settings;
   look: LookData;
   theme: Theme;
-  /** The CSS variables that go around the app, beside the tokens. */
-  variables: Readonly<Record<string, string>>;
 };
 
 function shownFor(settings: Settings): Shown {
   const look = changedLook(settings);
   document.documentElement.lang = settings.lang;
-  return { settings, look, theme: settings.theme ?? look.theme, variables: variablesOf(look) };
+  return { settings, look, theme: settings.theme ?? look.theme };
 }
 
 /** The app that the page says it is: `<html data-app="cafe">`. The first page is none. */

@@ -673,8 +673,8 @@ export const PROPS_ZH: Readonly<Record<string, string>> = {
     '用文字写出这条线表达的内容，供读屏软件使用：`Orders, last 12 weeks: up from 120 to 176`。除此之外什么都不会被读出。',
   'The numbers in order, the newest last. `null` leaves a gap.':
     '按顺序排列的数值，最新的在最后。`null` 处留出空缺。',
-  'One of the eight chart colors by its number, or any CSS color. Left out, the first.':
-    '用编号指定 8 种图表颜色之一，或任意 CSS 颜色。省略时为第 1 种。',
+  'One of the eight chart colors by its number, or any CSS color. Left out, the main color of the app.':
+    '用编号指定 8 种图表颜色之一，或任意 CSS 颜色。省略时为应用的主色。',
   'A light fill under the line.': '线下方的浅色填充。',
   'The Markdown: CommonMark with the tables, task lists, ~~strikethrough~~ and bare links of GitHub.':
     'Markdown 文本：CommonMark，加上 GitHub 的表格、任务列表、~~删除线~~和不加标记的链接。',
@@ -1281,8 +1281,8 @@ export const PROPS_ZH: Readonly<Record<string, string>> = {
     '类别及其名称和颜色，按图例的顺序。省略时，按 `data` 中出现的顺序。',
   'How many steps the shading has, or where they begin and end (`[0, 10, 100, 1000]`). Left out, 5.':
     '深浅分成几级，或者各级的起止（`[0, 10, 100, 1000]`）。省略时为 5。',
-  'The color of the shading. Left out, the first chart color.':
-    '深浅所用的颜色。省略时为第 1 种图表颜色。',
+  'The color of the shading. Left out, the main color of the app.':
+    '深浅所用的颜色。省略时为应用的主色。',
   'Lines and dots over the colors of the kinds, so that they are told apart without color.':
     '在类别的颜色上叠加线条和圆点，不靠颜色也能区分类别。',
   '`false` takes away the legend.': '设为 `false` 时不显示图例。',
@@ -1477,8 +1477,8 @@ export const PROPS_ZH: Readonly<Record<string, string>> = {
     '数字的写法：`Intl.NumberFormat` 的选项，或一个函数。',
   'The number that fills the whole line, such as 1 for shares. Left out, the largest.':
     '占满整行的数值，例如比例用 1。省略时为最大的数值。',
-  'The color of all bars. Left out, the first chart color.':
-    '所有条形的颜色。省略时为第一种图表颜色。',
+  'The color of all bars. Left out, the main color of the app.':
+    '所有条形的颜色。省略时为应用的主色。',
   'What the chart shows, in a few words: its name for screen readers.':
     '用几个词说明图表显示的内容：屏幕阅读器读出的名称。',
   'The parts, best from the largest to the smallest. Up to about six; put the rest together.':

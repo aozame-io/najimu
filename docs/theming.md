@@ -107,7 +107,7 @@ does not know that one, and says `light` until a theme is chosen with it.
 
 ## Your own colors
 
-Give `UiProvider` your `tokens`: colors, corners, sizes and fonts. A color is one value for both themes, or one for each:
+Give `UiProvider` your `tokens`: colors, corners, spaces, shadows, sizes and fonts. A color is one value for both themes, or one for each:
 
 ```tsx file=src/OwnLook.tsx live
 import { Button, Stack, Switch, UiProvider, type Tokens } from '@najimu/ui/react';
@@ -134,6 +134,12 @@ export default function OwnLook() {
 - What belongs to a color comes with it: the text on it (black or white, whichever has more contrast), the pale one behind text, and
   `accentText`, the accent dark or light enough to be read as text. Give one of them too, and yours is used.
 - `radius`, `controlHeight` and `fontSize` are in px. The smaller and larger ones follow. `iconStyle` is the [style of the icons](./icons.md#styles): `'line'`, `'solid'` or `'duotone'`. `iconCorners: 'sharp'` makes them sharp, `iconStroke` is the width of their line, and `iconTone` is how strongly two-tone icons are filled, where 0.2 is not right.
+- `space` is the space between components in px, 8 unless you set it, and all other spaces grow with it. `headingSize` is the size of page
+  headings, `fontWeight` and `fontWeightBold` are how bold text and headings are.
+- `shadow` is the shadow of what floats, such as menus and dialogs, and `shadowSmall` the small one. Both take any `box-shadow`, or `'none'`.
+- `chartColors: ['accent']` draws the first series of the [charts](./charts.md#colors) and maps in your main color. Add up to seven more colors
+  for the other series.
+- `track` is the empty part of a progress bar. It is made from the color of the text, so a strong `border` does not make an empty bar look full.
 - A `UiProvider` inside keeps them, and changes only the tokens you give it.
 - New tokens draw none of the components inside again. Keep the object outside the component, or in its state.
 
@@ -178,6 +184,7 @@ Colors:
   lies higher, such as cards and menus (a little lighter in dark), and a row under the pointer
 - `--najimu-text`, `--najimu-text-muted`: text, and text that only supports it
 - `--najimu-border`: lines and the edges of boxes
+- `--najimu-track`: what is not filled yet, such as the empty part of a progress bar
 - `--najimu-accent`, `--najimu-accent-soft`, `--najimu-on-accent`, `--najimu-accent-text`: the main color, a pale one behind text, text on
   the main color, and the main color as text, which is the same unless you change it
 - `--najimu-accent-mark`, `--najimu-on-accent-mark`: the main color where it is the only sign, as in a checkbox, and what lies on it

@@ -17,7 +17,7 @@ export const HOME_TEXTS: Texts<HomeText> = {
   en: {
     title: 'Sample apps',
     intro:
-      'Six small apps from the same components. Each has a look of its own, made only from what UiProvider and the CSS variables take.',
+      'Six small apps from the same components. Each has a look of its own, made only from the tokens of UiProvider.',
     apps: {
       cafe: {
         title: 'Order at a café',
@@ -49,7 +49,7 @@ export const HOME_TEXTS: Texts<HomeText> = {
   ja: {
     title: 'サンプルアプリ',
     intro:
-      '同じ部品で作った 6 つの小さなアプリです。見た目は 1 つずつ違い、どれも UiProvider と CSS 変数だけで変えています。',
+      '同じ部品で作った 6 つの小さなアプリです。見た目は 1 つずつ違い、どれも UiProvider の tokens だけで変えています。',
     apps: {
       cafe: { title: 'カフェで注文する', text: 'メニュー、下から出る詳細、横に並ぶ注文' },
       monitor: { title: '工場を見守る', text: '数字、グラフ、表、警報を 1 画面に' },
@@ -68,7 +68,7 @@ export const HOME_TEXTS: Texts<HomeText> = {
   },
   zh: {
     title: '示例应用',
-    intro: '用同一套组件做的六个小应用。每个外观都不同，而且只用了 UiProvider 和 CSS 变量。',
+    intro: '用同一套组件做的六个小应用。每个外观都不同，而且只用了 UiProvider 的 tokens。',
     apps: {
       cafe: { title: '在咖啡馆点单', text: '菜单、从底部弹出的详情、侧边的订单' },
       monitor: { title: '监控工厂', text: '数字、图表、表格和警报在同一屏' },

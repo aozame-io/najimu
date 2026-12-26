@@ -28,6 +28,22 @@ const styles = (selector: string): string[] =>
   all(selector).map((el) => el.getAttribute('style') ?? '');
 const texts = (selector: string): string[] => all(selector).map((el) => el.textContent);
 
+/** A chart with one color has the main color of the app, unless `chartColors` says another. */
+const SINGLE = 'var(--najimu-chart-single, var(--najimu-accent-mark))';
+
+test('only a chart with one color takes the main color of the app', () => {
+  const props = { label: 'Sales', data: [{ month: 'May', a: 1, b: 2 }], x: 'month' } as const;
+  const a = { key: 'a', label: 'A' };
+  const colorOf = (series: readonly { key: string; label: string; color?: 1 }[]) => {
+    draw(charts.BarChart, { ...props, series });
+    return one('figure').getAttribute('style');
+  };
+  expect(colorOf([a])).toContain(`--mark: ${SINGLE}`);
+  expect(colorOf([{ ...a, color: 1 }])).toContain('--mark: var(--najimu-chart-1)');
+  // Beside others it keeps the first of the colors that were chosen to be told apart
+  expect(colorOf([a, { key: 'b', label: 'B' }])).toContain('--mark: var(--najimu-chart-1)');
+});
+
 describe('a bar chart', () => {
   test('is a figure with a name, an axis, a group for each row and a table of all numbers', () => {
     draw(charts.BarChart, { ...bar, xLabel: 'Month' });
@@ -63,7 +79,7 @@ describe('a bar chart', () => {
       'bottom: 0%; height: 50%;',
     ]);
     // The first series has the color of the chart, so that no bar has to say it
-    expect(one('figure').getAttribute('style')).toContain('--mark: var(--najimu-chart-1);');
+    expect(one('figure').getAttribute('style')).toContain(`--mark: ${SINGLE};`);
     expect(all('.najimu-bar').map((el) => el.className)).toEqual([
       'najimu-bar is-up',
       'najimu-bar is-down',
@@ -213,7 +229,7 @@ describe('a sparkline', () => {
     const picture = one('[role="img"]');
     expect(picture.getAttribute('aria-label')).toBe('Orders: up');
     expect(picture.className).toBe('najimu-sparkline wide');
-    expect(picture.getAttribute('style')).toBe('--mark: var(--najimu-chart-1);');
+    expect(picture.getAttribute('style')).toBe(`--mark: ${SINGLE};`);
     expect(one('svg').getAttribute('aria-hidden')).toBe('true');
     expect(all('path').map((path) => path.getAttribute('d'))).toEqual(['M0 100L33.33 0M100 50']);
     expect(one('.najimu-sparkline-end').getAttribute('style')).toBe('left: 100%; bottom: 50%;');

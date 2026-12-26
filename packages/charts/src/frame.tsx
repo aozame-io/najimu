@@ -6,7 +6,7 @@ import type { ReactElement, ReactNode } from '#jsx';
 import { cx, markOf, styleOf } from './cx';
 import {
   axisWriterOf,
-  colorOf,
+  colorsOf,
   knownMarks,
   namedEvery,
   nameOf,
@@ -115,13 +115,14 @@ export function Frame({
   const figureRef = useQuiet(s['is-quiet']);
   const hasRows = data.length > 0;
   const state = stateOf(own, !hasRows);
+  const colors = colorsOf(series);
   const about = {
     className: cx(s['chart'], className),
     'aria-label': label,
     'aria-busy': busyOf(own),
     style: styleOf({
       '--plot-height': `${height}px`,
-      '--mark': colorOf(series[0]?.color, 0),
+      '--mark': colors[0] ?? '',
     }),
   };
   if (!hasRows && (state !== null || isShown(empty)))
@@ -137,7 +138,6 @@ export function Frame({
   const values = valuesOf(data, series);
   const notes = notesOf(data, series);
   const marks = knownMarks(given);
-  const colors = series.map(({ color }, at) => colorOf(color, at));
   const [every, everyNarrow] = [
     namedEvery(names.length, NAMES),
     namedEvery(names.length, NAMES / 2),

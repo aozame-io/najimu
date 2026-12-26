@@ -1,7 +1,12 @@
 /** What the `tokens` of `UiProvider` become: the variables of the design system. */
 import { expect, test } from 'bun:test';
+import { join } from 'node:path';
 
 import { tokenStyle } from '../../../core/src/tokens';
+
+const purpose = await Bun.file(
+  join(import.meta.dir, '../../../theme/src/tokens/purpose.css'),
+).text();
 
 test('one number sets the sizes around it too', () => {
   expect(tokenStyle({ radius: 8, controlHeight: 36, fontSize: 16 })).toEqual({
@@ -59,4 +64,48 @@ test('what belongs to a color comes with it, unless the app gives it', () => {
     '--najimu-icon-solid': '0',
     '--najimu-icon-tone': '0',
   });
+});
+
+test('one space sets all of them, in the steps they have without it', () => {
+  const style = tokenStyle({ space: 10 });
+  expect(style).toMatchObject({
+    '--najimu-space-2xs': '2.5px',
+    '--najimu-space-m': '10px',
+    '--najimu-space-3xl': '40px',
+  });
+  // 8 is what there is without `tokens`
+  Object.entries(tokenStyle({ space: 8 })).forEach(([name, value]) => {
+    expect(purpose).toContain(`${name}: ${value};`);
+  });
+});
+
+test('headings, weights and shadows', () => {
+  expect(
+    tokenStyle({ headingSize: 20, fontWeight: 450, fontWeightBold: 800, shadow: '0 0 4px red' }),
+  ).toEqual({
+    '--najimu-text-xl': '20px',
+    '--najimu-text-2xl': '32px',
+    '--najimu-weight-normal': '450',
+    '--najimu-weight-medium': '800',
+    '--najimu-weight-bold': '800',
+    '--najimu-shadow-m': '0 0 4px red',
+  });
+});
+
+test('no shadow is one that is not seen, as `none` breaks a list of shadows', () => {
+  expect(tokenStyle({ shadow: 'none', shadowSmall: 'none' })).toEqual({
+    '--najimu-shadow-m': '0 0 #0000',
+    '--najimu-shadow-s': '0 0 #0000',
+  });
+});
+
+test('the colors of charts, of which only eight are used', () => {
+  expect(tokenStyle({ chartColors: ['accent', { light: '#000', dark: '#fff' }] })).toEqual({
+    '--najimu-chart-1': 'var(--najimu-accent-mark)',
+    '--najimu-chart-single': 'var(--najimu-accent-mark)',
+    '--najimu-chart-2': 'light-dark(#000, #fff)',
+  });
+  expect(
+    Object.keys(tokenStyle({ chartColors: Array.from({ length: 9 }, () => 'red') })),
+  ).toHaveLength(9); // with that of the charts of one color, which is the first
 });

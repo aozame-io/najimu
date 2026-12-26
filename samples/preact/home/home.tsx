@@ -13,7 +13,7 @@ import {
 
 import { APPS, type App } from '../../shared/apps';
 import { hrefFromHome } from '../../shared/links';
-import { LOOKS, variablesOf } from '../../shared/looks';
+import { LOOKS } from '../../shared/looks';
 import { BAR_TEXTS } from '../bar.texts';
 import { LanguageChoice, ThemeChoice } from '../choices';
 import { useShown, useTexts, useTitle } from '../shown';
@@ -30,7 +30,7 @@ function AppCard({ app }: { app: App }) {
   return (
     <li>
       <UiProvider tokens={look.tokens} theme={settings.theme ?? look.theme}>
-        <div className={s['card']} style={variablesOf(look)}>
+        <div className={s['card']}>
           <Stack>
             <Stack row gap="s">
               <Badge tone="accent">{bar.looks[app.look].title}</Badge>

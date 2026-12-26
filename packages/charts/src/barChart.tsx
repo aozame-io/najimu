@@ -1,7 +1,7 @@
 /** @jsxRuntime automatic */
 /** @jsxImportSource #jsx */
 import { cx, markOf, styleOf } from './cx';
-import { axisOf, colorOf, fromZero, stackOf, valuesOf, type Part } from './data';
+import { axisOf, colorsOf, fromZero, stackOf, valuesOf, type Part } from './data';
 import { Frame, type ChartProps } from './frame';
 import { placeOf, type Scale } from './scale';
 
@@ -55,6 +55,7 @@ export function BarChart({ stacked = false, min, max, ...props }: BarChartProps)
         (isUp ? other.to > part.to : other.to < part.to),
     );
   };
+  const colors = colorsOf(series);
   const bar = (parts: readonly (Part | null)[], at: number) => {
     const part = parts[at];
     if (part === null || part === undefined || part.to === part.from) return null;
@@ -65,7 +66,7 @@ export function BarChart({ stacked = false, min, max, ...props }: BarChartProps)
         className={cx(s['bar'], isEnd(parts, at) && (isUp ? s['is-up'] : s['is-down']))}
         style={styleOf({
           ...boxOf(scale, part, stacked && part.from !== 0),
-          ...markOf(colorOf(series[at]?.color, at), at),
+          ...markOf(colors[at] ?? '', at),
         })}
       />
     );

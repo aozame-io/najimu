@@ -7,6 +7,7 @@ type ColorName =
   | 'surface'
   | 'surfaceHover'
   | 'border'
+  | 'track'
   | 'inputBorder'
   | 'text'
   | 'textMuted'
@@ -43,6 +44,24 @@ export type Tokens = Partial<Record<ColorName, TokenColor>> & {
   controlHeight?: number;
   /** The size of the text in px, else 14. */
   fontSize?: number;
+  /** The size of the headings of pages in px, else 20. */
+  headingSize?: number;
+  /** How bold plain text is, else 400. */
+  fontWeight?: number;
+  /** How bold headings, names and what is selected are, else 600. */
+  fontWeightBold?: number;
+  /** The space between components in px, else 8. The smaller and the larger ones grow with it. */
+  space?: number;
+  /** The shadow of what floats, such as menus and dialogs: any `box-shadow`, or `none`. */
+  shadow?: string;
+  /** The small shadow, such as that of the knob of a switch. */
+  shadowSmall?: string;
+  /**
+   * The colors of charts and maps, up to eight, in the order of their series. `accent` is that of the app:
+   * `['accent']` draws the first series in it. Those left out stay as they are. A chart that has only
+   * one color takes the first of them, and without this the accent.
+   */
+  chartColors?: readonly TokenColor[];
 };
 
 /** The variables by name: `--najimu-accent`. */
@@ -66,6 +85,21 @@ const ACCENT_TEXT =
 /** The accent of what has only its color, such as a slider: 3:1 on every surface. As in look.module.css. */
 const ACCENT_MARK = 'oklch(from var(--najimu-accent) var(--najimu-accent-mark-lightness) c h)';
 
+/** The spaces, as parts of the one between components. As in packages/theme/src/tokens/purpose.css. */
+const SPACES = {
+  '2xs': 0.25,
+  xs: 0.5,
+  s: 0.75,
+  m: 1,
+  l: 1.5,
+  xl: 2,
+  '2xl': 3,
+  '3xl': 4,
+};
+
+/** `none` cannot stand in a list of shadows, and some parts have one of their own beside it. */
+const shadowOf = (shadow: string): string => (shadow.trim() === 'none' ? '0 0 #0000' : shadow);
+
 const px = (length: number): string => `${String(length)}px`;
 
 const softOf = (name: string): string =>
@@ -76,7 +110,9 @@ const variable = (name: string): string =>
 
 /** What belongs to a color comes with it, unless the app gives it too. */
 export function tokenStyle(tokens: Tokens): TokenStyle {
-  const { radius, controlHeight, fontSize, iconCorners, iconStyle, ...given } = tokens;
+  const { radius, controlHeight, fontSize, iconCorners, iconStyle, ...others } = tokens;
+  const { headingSize, fontWeight, fontWeightBold, space, ...rest } = others;
+  const { shadow, shadowSmall, chartColors, ...given } = rest;
   const style: Record<string, string> = {};
   (['accent', 'danger', 'success', 'warning'] as const).forEach((name) => {
     if (given[name] !== undefined) style[`--najimu-${name}-soft`] = softOf(name);
@@ -119,5 +155,26 @@ export function tokenStyle(tokens: Tokens): TokenStyle {
     style['--najimu-text-m'] = px(fontSize);
     style['--najimu-text-l'] = px(fontSize + 2);
   }
+  if (headingSize !== undefined) {
+    style['--najimu-text-xl'] = px(headingSize);
+    style['--najimu-text-2xl'] = px(Math.round(headingSize * 1.6));
+  }
+  if (fontWeight !== undefined) style['--najimu-weight-normal'] = String(fontWeight);
+  if (fontWeightBold !== undefined) {
+    style['--najimu-weight-medium'] = String(fontWeightBold);
+    style['--najimu-weight-bold'] = String(fontWeightBold);
+  }
+  if (space !== undefined) {
+    Object.entries(SPACES).forEach(([name, part]) => {
+      style[`--najimu-space-${name}`] = px(Math.round(space * part * 10) / 10);
+    });
+  }
+  if (shadow !== undefined) style['--najimu-shadow-m'] = shadowOf(shadow);
+  if (shadowSmall !== undefined) style['--najimu-shadow-s'] = shadowOf(shadowSmall);
+  chartColors?.slice(0, 8).forEach((color, at) => {
+    const own = color === 'accent' ? 'var(--najimu-accent-mark)' : inTheme(color);
+    style[`--najimu-chart-${String(at + 1)}`] = own;
+    if (at === 0) style['--najimu-chart-single'] = own;
+  });
   return style;
 }

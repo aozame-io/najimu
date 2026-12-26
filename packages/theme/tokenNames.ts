@@ -10,6 +10,8 @@ export const TOKENS = {
       'What lies on a surface: menus, dialogs, cards. A little lighter than the surface in the dark',
     '--najimu-surface-hover': 'Rows and buttons under the pointer, and quiet fills',
     '--najimu-border': 'Between areas, and around boxes',
+    '--najimu-track':
+      'What is not filled yet: the empty part of a progress bar, and where text or a picture will be',
     '--najimu-text': 'Main text',
     '--najimu-text-muted': 'Secondary text: hints, counts, table headings',
     '--najimu-accent': 'What is selected, on or focused, and links',

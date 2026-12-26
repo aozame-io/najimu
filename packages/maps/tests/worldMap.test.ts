@@ -39,9 +39,11 @@ describe('a map', () => {
     expect(texts('li')).toEqual(['0 – 5,000', '5,000 – 10,000', '10,000 – 15,000']);
     // The name comes from the language, and the number is said with it
     expect(shape('JP').getAttribute('aria-label')).toBe('Japan: 12,900');
-    expect(shape('JP').getAttribute('style')).toBe('fill: var(--najimu-chart-1);');
+    expect(shape('JP').getAttribute('style')).toBe(
+      'fill: var(--najimu-chart-single, var(--najimu-accent-mark));',
+    );
     expect(shape('FR').getAttribute('style')).toBe(
-      'fill: color-mix(in oklab, var(--najimu-chart-1) 60%, var(--najimu-surface));',
+      'fill: color-mix(in oklab, var(--najimu-chart-single, var(--najimu-accent-mark)) 60%, var(--najimu-surface));',
     );
     expect(shape('DE').getAttribute('aria-label')).toBe('Germany: No data');
     expect(shape('DE').hasAttribute('style')).toBe(false);

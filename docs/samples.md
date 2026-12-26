@@ -24,9 +24,7 @@ somebody: [the café in the look of the radio](https://aozame-io.github.io/najim
 
 ## Use a look in your app
 
-The panel shows the code of the look you made, to copy. It has two parts:
+The panel shows the code of the look you made, to copy: the `tokens` for `UiProvider`, with colors, corners, spaces, shadows, fonts, text
+sizes, height of controls and icons.
 
-- `tokens` for `UiProvider`: colors, corners, fonts, text size, height of controls and icons
-- CSS variables on an element around the app: spaces, shadows, large text sizes and weights, which `tokens` does not have
-
-None of the looks writes CSS against the components. See [Theming](./theming.md) for each token and variable.
+None of the looks writes CSS against the components. See [Theming](./theming.md) for each token.

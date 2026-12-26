@@ -6,7 +6,7 @@
 
 .skeleton > span {
   height: var(--najimu-text-m);
-  background: var(--najimu-border);
+  background: var(--najimu-track);
   border-radius: var(--najimu-radius-s);
   animation: najimu-skeleton var(--najimu-motion-loop) ease-in-out infinite alternate;
 }

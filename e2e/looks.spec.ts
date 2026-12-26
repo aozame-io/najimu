@@ -112,3 +112,45 @@ test.describe('the accent as a text', () => {
     });
   });
 });
+
+test('an empty progress bar should not look full where the lines are dark', async ({ page }) => {
+  await open(page, 'quiz/?lang=en');
+  const bar = page.getByRole('progressbar').first();
+  const colors = () =>
+    bar.evaluate((el) => {
+      const probe = document.createElement('i');
+      el.parentElement?.append(probe);
+      probe.style.color = 'var(--najimu-border)';
+      const line = getComputedStyle(probe).color;
+      probe.remove();
+      return { empty: getComputedStyle(el).backgroundColor, line };
+    });
+  const before = await colors();
+  await bar.evaluate((el) => {
+    el.closest<HTMLElement>('[style*="--najimu-border"]')?.style.setProperty(
+      '--najimu-border',
+      '#000',
+    );
+  });
+  const after = await colors();
+  expect(after.line).toBe('rgb(0, 0, 0)');
+  expect(after.empty).toBe(before.empty);
+});
+
+test('the first line of a chart should have the main color of the look', async ({ page }) => {
+  await open(page, 'monitor/?lang=en&accent=%23b0187f&theme=light');
+  const [line, accent] = await page
+    .locator('figure[class*="chart"]')
+    .first()
+    .evaluate((figure) =>
+      ['--mark', '--najimu-accent-mark'].map((name) => {
+        const probe = document.createElement('i');
+        figure.append(probe);
+        probe.style.color = `var(${name})`;
+        const { color } = getComputedStyle(probe);
+        probe.remove();
+        return color;
+      }),
+    );
+  expect(line).toBe(accent);
+});
