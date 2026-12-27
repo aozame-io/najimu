@@ -89,6 +89,8 @@
 - `Dashboard` のウィジェットは、`enlargeable` でページ全体に広げられ、`description` も書けます。`DataGrid` に `onSort` と `onAdd`、`Board` の列に `actions` と `footer`、`Schedule` の予定に
   `place` が付きました
 - `@najimu/icons` に、手、電話を切る、カメラを切る、画面の共有のアイコンが増えました
+- CSS をページの中に持つ使い方では、`@najimu/charts/styles/barChart.css` のように、使うチャートの CSS だけを読めます。[チャート](./charts.md#only-the-styles-of-some-charts)を見てください
+- `StateTimeline`、`Treemap`、`Sankey` でも、Esc で数字の表示が消えます
 - 写真ギャラリーとカルーセルが、急いで続けて押しても途中で止まらなくなりました
 - 長いコードのあるページを画像で保存しても、固まらなくなりました
 - 開いている `Dialog`、`ConfirmDialog`、`Drawer`、`FilePreview` などをアプリが画面から外しても、フォーカスは開く前の場所に戻ります。`onCancel` で外しても同じです
@@ -103,4 +105,4 @@
 - `BarChart` は `rowColor` で 1 本ごとに色を変えられます。`BarList` は `null` と `note` を受け取り、`ScatterChart` には押したときの `onOpen` が付きました。[チャート](./charts.md)を見てください
 - `EventTimeline` は、重ならない `periods` を同じ列にまとめます
 
-<!-- translated from: 4848b8fe8c66 -->
+<!-- translated from: 1d4466e34645 -->
