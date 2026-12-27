@@ -247,8 +247,8 @@
   display: grid;
 }
 
-/* Escape puts the numbers away until the pointer comes back */
-.chart.is-quiet .tip {
+/* Escape puts the numbers away until the pointer comes back, also where the CSS of a chart shows them on hover */
+figure.chart.is-quiet .tip {
   display: none;
 }
 

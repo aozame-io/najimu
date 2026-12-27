@@ -45,6 +45,7 @@ export async function packCharts(outdir: string): Promise<void> {
     repository,
     files: [
       ...FRAMEWORKS.flatMap((f) => [f, `${f}.server.js`, `${f}.d.ts`]),
+      'pieces',
       'styles',
       'styles.css',
       ...TEXTS,
@@ -52,6 +53,7 @@ export async function packCharts(outdir: string): Promise<void> {
     sideEffects: ['*.css'],
     exports: {
       ...Object.fromEntries(FRAMEWORKS.map((f) => [`./${f}`, entry(f)])),
+      './styles/*': './styles/*',
       './styles.css': './styles.css',
       './package.json': './package.json',
     },
@@ -65,6 +67,7 @@ export async function packCharts(outdir: string): Promise<void> {
     write('package.json', manifest),
     // Bun 1.5 keeps every stylesheet when `sideEffects` is a list, so each folder says it
     ...FRAMEWORKS.map((f) => write(`${f}/package.json`, { type: 'module', sideEffects: false })),
+    write('pieces/package.json', { sideEffects: true }),
     write('styles/package.json', { sideEffects: true }),
   ]);
 }

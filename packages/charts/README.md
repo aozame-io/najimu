@@ -56,7 +56,8 @@ export function Orders() {
 
 The styles come with the charts when a bundler builds the app. A page that hono/jsx draws on a
 server without a bundler for CSS puts `<ChartStyles />` on the page once; a page without a build at
-all links `@najimu/charts/styles.css` after `@najimu/core/styles.css`.
+all links `@najimu/charts/styles.css` after `@najimu/core/styles.css`. A page that carries its CSS in
+itself can take only that of its charts: `@najimu/charts/styles/barChart.css` for `BarChart`, and so on.
 
 The guide is in [docs/charts.md](https://github.com/aozame-io/najimu/blob/main/docs/charts.md).
 

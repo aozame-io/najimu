@@ -933,9 +933,32 @@ export default function Profit() {
 
 <!-- props: ChartStylesProps -->
 
+### 使うチャートのスタイルだけを読む {#only-the-styles-of-some-charts}
+
+`styles.css` には、すべてのチャートのスタイルが入っています。1 つの HTML ファイルのレポートのように、CSS をページの中に持つ場合は、
+そのページにあるチャートの分だけを読めます。ファイルはチャートごとにあり、名前は部品の名前の最初の文字を小文字にしたものです。
+`BarChart` は `@najimu/charts/styles/barChart.css`、`TimeSeriesChart` は `@najimu/charts/styles/timeSeriesChart.css` です。
+
+```ts file=src/reportStyles.ts
+import { readFile } from 'node:fs/promises';
+import { fileURLToPath } from 'node:url';
+
+const files = ['core/styles.css', 'charts/styles/barChart.css', 'charts/styles/barList.css'];
+const css = await Promise.all(
+  files.map((file) => readFile(fileURLToPath(import.meta.resolve(`@najimu/${file}`)), 'utf8')),
+);
+export const style = `<style>${css.join('\n')}</style>`;
+```
+
+- **1 つのファイルで、そのチャートに足ります。** 凡例、表、チャートの色のように、ほかのチャートと共通のスタイルも入っています。
+- **いくつ並べても、順番は自由です。** 共通のスタイルは重なって入りますが、チャートの見た目は変わらず、圧縮すれば重なりのほとんどは消えます。
+  1 つのページに多くの種類のチャートを置くなら、`styles.css` のほうが小さいこともあります。大きさを比べてください。
+- `@najimu/core/styles.css` も 1 回入れます。どのチャートも使う `--najimu-` の変数が入っています。
+- **バンドラーでビルドするアプリでは使いません。** チャートが自分のスタイルを持ってくるので、同じスタイルが 2 回入ります。
+
 ## ここに無いもの {#what-is-not-here}
 
 値の軸が 2 本あるチャートはありません。それにはチャートのライブラリを使い、上のチャートの色を渡してください。
 世界地図は [`@najimu/maps`](./maps.md) にあります。
 
-<!-- translated from: 2d35e6ae4aa9 -->
+<!-- translated from: 6e1895c3bb62 -->

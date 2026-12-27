@@ -921,9 +921,32 @@ export default function Profit() {
 
 <!-- props: ChartStylesProps -->
 
+### 只取部分图表的样式 {#only-the-styles-of-some-charts}
+
+`styles.css` 包含所有图表的样式。如果页面把 CSS 写在自身里，例如单个 HTML 文件的报告，可以只取页面上那些图表的样式。
+每种图表有一个文件，文件名是组件名，首字母小写：`BarChart` 对应 `@najimu/charts/styles/barChart.css`，
+`TimeSeriesChart` 对应 `@najimu/charts/styles/timeSeriesChart.css`。
+
+```ts file=src/reportStyles.ts
+import { readFile } from 'node:fs/promises';
+import { fileURLToPath } from 'node:url';
+
+const files = ['core/styles.css', 'charts/styles/barChart.css', 'charts/styles/barList.css'];
+const css = await Promise.all(
+  files.map((file) => readFile(fileURLToPath(import.meta.resolve(`@najimu/${file}`)), 'utf8')),
+);
+export const style = `<style>${css.join('\n')}</style>`;
+```
+
+- **一个文件就足够显示对应的图表。** 图例、表格、图表颜色等与其他图表共用的样式也在其中。
+- **多个文件可以按任意顺序放在一起。** 共用的样式会重复出现，但图表的外观不变，压缩后重复的部分大多会消失。
+  如果一个页面上有很多种图表，`styles.css` 可能反而更小，请比较两者的大小。
+- `@najimu/core/styles.css` 也要放一次，其中有所有图表都使用的 `--najimu-` 变量。
+- **用打包工具构建的应用不要使用这些文件。** 图表会自己带上样式，再加这些文件就会重复。
+
 ## 这里没有的 {#what-is-not-here}
 
 任何有两条数值轴的图表。这类图表请使用图表库，并把上面的图表颜色交给它。
 世界地图在 [`@najimu/maps`](./maps.md) 中。
 
-<!-- translated from: 2d35e6ae4aa9 -->
+<!-- translated from: 6e1895c3bb62 -->

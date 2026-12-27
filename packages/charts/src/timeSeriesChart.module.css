@@ -23,11 +23,15 @@
   overflow: hidden;
 }
 
-.line {
+/*
+ * What changes a part of chart.module.css says its element too. With the stylesheets of several charts in one page,
+ * those parts can come again after this file
+ */
+path.line {
   stroke-width: 1.5;
 }
 
-.is-stacked {
+path.is-stacked {
   opacity: 0.35;
 }
 
@@ -97,7 +101,7 @@
   transform: translate(-50%, 50%);
 }
 
-.tip {
+div.tip {
   max-width: min(320px, 50cqi);
 }
 
@@ -171,7 +175,7 @@
   }
 }
 
-.legend {
+ul.legend {
   gap: 0 var(--najimu-space-m);
 }
 

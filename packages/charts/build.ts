@@ -2,10 +2,11 @@
  * Compiles the charts for each framework, and their CSS once for all:
  * `bun packages/charts/build.ts <folder>` writes
  *
- * - `preact/`, `react/`, `hono/`: a script for each source file, which imports its own CSS from `styles/`
+ * - `preact/`, `react/`, `hono/`: a script for each source file, which imports its own CSS from `pieces/`
  * - `preact.server.js`, `react.server.js`, `hono.server.js`: everything in one file, for what runs it
  *   without a bundler. In hono's, `ChartStyles` draws the CSS
  * - `styles.css`: all the CSS in one file, to link by hand
+ * - `styles/`: the same for one chart, `barChart.css` for `BarChart`, with what it shares with others in it
  *
  * The framework and `@najimu/ui` stay imports: the app brings them, and the charts read the locale from
  * the same provider as the app's other components.
@@ -26,6 +27,7 @@ import {
   type Framework,
 } from '../../scripts/library/compile';
 import { indexOf } from '../../scripts/library/indexFile';
+import { partsOf } from './parts';
 
 /** How the CSS gets to the page: the charts import theirs, `ChartStyles` draws it all, or neither. */
 type Styles = 'import' | 'component' | 'none';
@@ -35,7 +37,7 @@ const SRC = join(import.meta.dir, 'src');
 const compiled = (styles: Styles, allCss: string): BunPlugin => ({
   name: 'compiled-charts',
   setup(build) {
-    build.onResolve({ filter: /^\.\.\/styles\/|^@najimu\/theme\//u }, ({ path }) => ({
+    build.onResolve({ filter: /^\.\.\/pieces\/|^@najimu\/theme\//u }, ({ path }) => ({
       path,
       external: true,
     }));
@@ -45,7 +47,7 @@ const compiled = (styles: Styles, allCss: string): BunPlugin => ({
       return {
         contents: [
           ...(styles === 'import'
-            ? [`import '${TOKENS}';`, `import '../styles/${file}.css';`]
+            ? [`import '${TOKENS}';`, `import '../pieces/${file}.css';`]
             : []),
           `export default ${JSON.stringify(Object.fromEntries(names))};`,
         ].join('\n'),
@@ -99,9 +101,21 @@ export async function buildCharts(outdir: string): Promise<void> {
   const components = new Set(sources.map((path) => `${path.replace(/\.tsx?$/u, '')}.js`));
   const marked = (framework: Framework, name: string, js: string): string =>
     framework === 'react' && components.has(name) ? `'use client';\n${js}` : js;
+  const texts = new Map(css);
+  /** Every framework loads the same CSS, so the scripts of one say what a chart needs. */
+  const writeParts = async (): Promise<unknown> => {
+    const files = await compile('preact', 'import', ...sources);
+    const parts = partsOf(files, indexOf(files, index), [...texts.keys()]);
+    return Promise.all(
+      Array.from(parts, ([chart, needed]) =>
+        write(`styles/${chart}.css`, layer(needed.map((name) => texts.get(name) ?? '').join('\n'))),
+      ),
+    );
+  };
   await Promise.all([
+    writeParts(),
     write('styles.css', allCss),
-    ...css.map(([name, text]) => write(`styles/${name}.css`, layer(text))),
+    ...css.map(([name, text]) => write(`pieces/${name}.css`, layer(text))),
     ...FRAMEWORKS.flatMap((framework) => [
       compile(framework, framework === 'hono' ? 'component' : 'none').then((files) =>
         write(`${framework}.server.js`, files.get('index.js') ?? ''),
