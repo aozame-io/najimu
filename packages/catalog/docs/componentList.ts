@@ -261,6 +261,8 @@ export const GROUPS: Record<string, Planned[]> = {
     { title: 'What each role may do', have: 'PermissionTable' },
     { title: 'Switch of organizations', have: 'OrgSwitcher' },
     { title: 'Teams as a chart', have: 'OrgChart' },
+    { title: 'Editor of departments and people', have: 'OrgEditor' },
+    { title: 'Person, department or title', have: 'OrgSelect' },
     { title: 'Conversation', have: 'Chat' },
     { title: 'Assistant replies', have: 'ChatTool' },
     { title: 'List of conversations', have: 'ConversationList' },

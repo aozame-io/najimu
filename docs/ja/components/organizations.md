@@ -250,10 +250,125 @@ export default function Teams() {
 }
 ```
 
-ドラッグでチームを移す機能はありません。大きな図では、移す先が画面のずっと外にあり、ドラッグできない人もいるからです。チームを選んでから、[`Dialog`](./overlays.md) の中の
-[`TreeSelect`](./choosing.md) で移動先を選んでもらいます。下の見本もこの作りです。
+この図そのものでは何も変えられません。部署を整理できるようにするには [`OrgEditor`](#departments-and-their-people) を使い、そのデータを `orgUnits` で図に渡します。
 
 <!-- props: OrgChart OrgUnit -->
+
+## 部署と所属する人 {#departments-and-their-people}
+
+`OrgEditor` は、組織を整理する部品です。部署を追加し、名前を変え、移し、削除できます。人には部署と役職を付けられます。指でもキーボードでもスマートフォンでも使え、
+ドラッグは要りません。
+
+```tsx file=src/Departments.tsx live=460
+import { OrgEditor, type OrgData } from '@najimu/organization/react';
+import { MenuItem } from '@najimu/ui/react';
+import { useState } from 'react';
+
+const FIRST: OrgData = {
+  units: [
+    { id: 'harbor', name: 'Harbor Coffee' },
+    { id: 'product', name: 'Product', parent: 'harbor' },
+    { id: 'sales', name: 'Sales', parent: 'harbor' },
+  ],
+  members: [
+    { id: 'aoi', name: 'Aoi Tanaka', unit: 'harbor', title: 'Managing director' },
+    { id: 'ben', name: 'Ben Okafor', unit: 'product', title: 'Head of product' },
+    { id: 'chloe', name: 'Chloé Martin', unit: 'sales' },
+    { id: 'dai', name: 'Dai Nguyen' },
+  ],
+};
+
+export default function Departments() {
+  const [org, setOrg] = useState(FIRST);
+  return (
+    <OrgEditor
+      label="Departments"
+      search
+      value={org}
+      onChange={(next, change) => {
+        setOrg(next);
+        console.log('save', change);
+      }}
+      memberActions={({ id }) => (
+        <MenuItem
+          title="Remove"
+          tone="danger"
+          onClick={() => setOrg({ ...org, members: org.members.filter((one) => one.id !== id) })}
+        />
+      )}
+    />
+  );
+}
+```
+
+- データは、データベースと同じような 2 つの一覧です。部署は `parent` に上の部署を、人は `unit` に所属する部署を書きます
+- `onChange` には、今の全部のデータと、変わった分だけの `change` が渡されます。`change` を使えば、変わった分だけ保存できます
+- 削除する前に確認が出ます。削除した部署にいた人と中の部署は 1 つ上に移るので、誰も消えません
+- データの `titles` は、選べる役職です。すでに誰かに付いている役職は自動で候補に入り、新しい役職も書けます
+- 人そのものはアプリが用意します。`memberActions` と `unitActions` に、人を追加、編集、削除する `MenuItem` を置けます
+- `readOnly` を付けると、ボタンの無い同じ画面になります。見るだけの人のためのものです
+- 1 人が所属できる部署は 1 つです。部署の順番は一覧の順番のままで、この部品では変えられません
+
+`orgUnits(org)` は、2 つの一覧から人数の付いたツリーを作ります。`OrgChart` や、[`TreeSelect`](./choosing.md) の `items` に渡せます。
+
+<!-- props: OrgEditor OrgData OrgDepartment OrgMember -->
+
+## 人や部署を選ぶ {#choose-a-person-or-a-department}
+
+`OrgSelect` は、人、部署、役職のどれか 1 つを、文字を打って探す欄です。どれを選ぶかは `kind` で決めます。人は、部署、役職、アドレスでも見つかります。
+
+```tsx file=src/Approver.tsx live=320
+import { OrgSelect, type OrgData, type OrgKind } from '@najimu/organization/react';
+import { Button, FormField, SegmentedControl, Stack } from '@najimu/ui/react';
+import { useState } from 'react';
+
+const ORG: OrgData = {
+  units: [
+    { id: 'harbor', name: 'Harbor Coffee' },
+    { id: 'sales', name: 'Sales', parent: 'harbor' },
+  ],
+  members: [
+    { id: 'aoi', name: 'Aoi Tanaka', unit: 'harbor', title: 'Managing director' },
+    { id: 'chloe', name: 'Chloé Martin', unit: 'sales', title: 'Head of sales' },
+  ],
+};
+
+const KINDS: { id: OrgKind; title: string }[] = [
+  { id: 'person', title: 'Person' },
+  { id: 'unit', title: 'Department' },
+  { id: 'title', title: 'Title' },
+];
+
+export default function Approver() {
+  const [kind, setKind] = useState<OrgKind>('person');
+  return (
+    <form>
+      <Stack>
+        <SegmentedControl
+          label="Approved by"
+          name="kind"
+          items={KINDS}
+          value={kind}
+          onChange={setKind}
+        />
+        <FormField label="Approver" required>
+          {(control) => <OrgSelect {...control} key={kind} org={ORG} kind={kind} name="approver" />}
+        </FormField>
+        <Button type="submit">Save</Button>
+      </Stack>
+    </form>
+  );
+}
+```
+
+- 値は id です。役職では、役職名そのものです。`onChange` には、名前を `title` に持つ項目も渡されます
+- `name` を付けると、アプリが値を持たなくても、フォームが id を送ります
+- 3 つとも選べる所では、上のように先に種類を選んでもらいます。`key` を変えると、種類が変わったときに欄が空になります
+- 組織からいなくなった人も、選ばれたまま残り、欄がそのことを伝えます。サーバーでも確かめてください
+- 何人も選ぶには、`orgItems(org, 'person')` を [`MultiSelect`](./choosing.md) に渡します
+- サーバーに何千人もいるときは、[`ComboBox`](./choosing.md) の `onSearch` を使い、見つかった人から `orgItems` で項目を作ります
+
+<!-- props: OrgSelect -->
 
 ## 組織を切り替える {#switch-between-organizations}
 
@@ -287,6 +402,6 @@ export default function Switcher() {
 
 カタログの
 [Examples / Manage an organization](https://aozame-io.github.io/najimu/catalog/?path=/story/examples-manage-an-organization--people)
-に、組み上げた画面があります。メンバーと招待、役割、移動できるチームの 3 つです。ソースは `packages/catalog/stories/organization` にあります。
+に、組み上げた画面があります。メンバーと招待、役割、部署と所属する人の 3 つです。ソースは `packages/catalog/stories/organization` にあります。
 
-<!-- translated from: 59a908bfe119 -->
+<!-- translated from: 788db22b7f7b -->

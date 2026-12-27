@@ -4,6 +4,7 @@ import type {
   Invitation,
   Member,
   Organization,
+  OrgData,
   OrgUnit,
   Permission,
   PermissionRole,
@@ -117,3 +118,22 @@ export const UNITS: readonly OrgUnit[] = [
     ],
   },
 ];
+
+/** The same teams with the people in them, as two lists. */
+export const ORG: OrgData = {
+  units: [
+    { id: 'harbor', name: 'Harbor Coffee' },
+    { id: 'product', name: 'Product', parent: 'harbor' },
+    { id: 'design', name: 'Design', parent: 'product' },
+    { id: 'development', name: 'Development', parent: 'product' },
+    { id: 'sales', name: 'Sales', parent: 'harbor' },
+    { id: 'finance', name: 'Finance', parent: 'harbor' },
+  ],
+  members: [
+    { id: 'aoi', name: 'Aoi Tanaka', unit: 'harbor', title: 'Managing director', src: FACE },
+    { id: 'ben', name: 'Ben Okafor', unit: 'product', title: 'Head of product' },
+    { id: 'chloe', name: 'Chloé Martin', unit: 'sales', title: 'Head of sales' },
+    { id: 'dai', name: 'Dai Nguyen', unit: 'design' },
+    { id: 'emi', name: 'Emi Sato' },
+  ],
+};

@@ -195,4 +195,15 @@ test('the people of an organization are spoken of in each language', () => {
     '角色：艾达',
   ]);
   expect(ja.lastWithRole('オーナー')).toContain('「オーナー」');
+  expect(en.isInUnit(['Ada', 'Ben'], 'Sales')).toBe('Ada, Ben: Sales');
+  expect([ja.editMember('エイダ'), zhHans.editMember('艾达')]).toEqual([
+    'エイダを編集',
+    '编辑艾达',
+  ]);
+  [en, ja, zhHans].forEach((words) => {
+    expect(words.removeUnitTitle('X')).toContain('X');
+    // It says where the people go, also when that is nowhere
+    expect(words.removeUnitHint('Y')).toContain('Y');
+    expect(words.removeUnitHint(undefined)).not.toContain('undefined');
+  });
 });

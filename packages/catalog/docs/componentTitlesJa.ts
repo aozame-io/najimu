@@ -166,6 +166,8 @@ export const TITLES_JA: Readonly<Record<string, string>> = {
   'What each role may do': '役割ごとにできること',
   'Switch of organizations': '組織の切り替え',
   'Teams as a chart': 'チームの図',
+  'Editor of departments and people': '部署と所属する人の編集',
+  'Person, department or title': '人・部署・役職を選ぶ',
   Schedule: '予定表',
   'List that loads more': '続きを読み込むリスト',
   'Very long list': 'とても長い並び',

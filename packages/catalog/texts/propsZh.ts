@@ -1451,6 +1451,37 @@ export const PROPS_ZH: Readonly<Record<string, string>> = {
   'Buttons before the one that sends: `Cancel`, in a dialog.':
     '发送按钮之前的按钮，例如对话框中的“取消”。',
   'The name of the button that sends: `Send invitations`.': '发送按钮的名称。省略时为“发送邀请”。',
+  'What it is, for screen readers: `Departments`.': '给屏幕阅读器的名称，例如“部门”。',
+  'The departments and the people. Left out, the control keeps them itself.':
+    '部门和人员。省略时由组件自己保存。',
+  'What there is at first, where the app does not keep it.': '应用不保存值时，最初的部门和人员。',
+  'Called with everything as it is now, and with what was changed.':
+    '会得到当前的全部数据，以及更改的内容。',
+  'Shows a field that finds a person and opens their department.':
+    '显示查找人员的输入框。选择找到的人后，会打开其所在部门。',
+  'For people who may look, but not change it.': '用于只能查看、不能更改的人。',
+  'What else can be done with a person, as `MenuItem`s: change their name, take them out.':
+    '以 `MenuItem` 返回可以对人员进行的其他操作，例如修改姓名、移除。',
+  'What else can be done in a department, as `MenuItem`s: add somebody new. Gets `undefined` for the people who are in none.':
+    '以 `MenuItem` 返回可以在部门中进行的其他操作，例如添加新人员。对于没有部门的人员，会得到 `undefined`。',
+  'Makes the id of a new department. Left out, it is a long random one.':
+    '生成新部门的 id。省略时使用一个较长的随机 id。',
+  'Those of one department stand in this order.': '同一部门下的部门按此顺序排列。',
+  'The titles there are, in the order to choose from. Others that members have come after them.':
+    '可以选择的职位，按此顺序排列。成员已有的其他职位排在后面。',
+  'The id of the department it is in. Left out, it is at the top.':
+    '上级部门的 id。省略时位于最上级。',
+  'It tells people of the same name apart, and finds them.': '用于区分同名人员，也可用于查找。',
+  'The id of the department they are in. Left out, they are in none.':
+    '所在部门的 id。省略时不属于任何部门。',
+  'What they are there: `Head of sales`.': '在该部门的职位，例如“销售负责人”。',
+  'The departments and the people to choose from.': '可供选择的部门和人员。',
+  'What is chosen: a `person`, a department (`unit`), or a `title`, whoever has it.':
+    '选择的种类：人员为 `person`，部门为 `unit`，职位为 `title`（不论由谁担任）。',
+  'The id of what is chosen, and for a title the title itself. Left out, the control keeps it itself.':
+    '所选项目的 id；职位则为职位名称本身。省略时由组件自己保存。',
+  'Gets the id, and what is chosen with its name as `title`. Both are `undefined` when the field is emptied.':
+    '会得到 id 和所选的项目，项目的 `title` 是名称。清空输入框时，两者都是 `undefined`。',
   'The teams at the top: most often one, the organization itself.':
     '最上层的团队，通常只有一个，即组织本身。',
   'The ids of the teams whose own teams show. Left out, the chart keeps it itself.':

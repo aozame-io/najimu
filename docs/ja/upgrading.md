@@ -81,6 +81,7 @@
 - Safari で `Gallery` と `Carousel` が動いている途中に続けて押しても、正しい画像で止まります
 - `@najimu/chat` にビデオ通話の画面が入りました。`VideoCall`、`CallLobby`、`IncomingCall` と、カメラとマイクを扱う `useCallMedia` です。[ビデオ通話](./components/calls.md)を見てください
 - 組織を管理する部品のパッケージ `@najimu/organization` が増えました。メンバー、招待、権限、チームを扱えます。[組織](./components/organizations.md)を見てください
+- `@najimu/organization` に、部署と所属する人を整理する `OrgEditor` と、人、部署、役職を選ぶ欄 `OrgSelect` があります。[組織](./components/organizations.md#departments-and-their-people)を見てください
 - `@najimu/charts` に、監視の画面のためのチャートが増えました。`TimeSeriesChart`、`Gauge`、`Histogram`、`StateTimeline`、`HostMap`、`ServiceMap`、`FlameGraph`、`Candlestick`、
   `Treemap`、`Funnel`、`Sankey` です。[チャート](./charts.md#numbers-that-are-watched)を見てください
 - `BarChart` は `stacked="share"` で 100% の内訳を積み上げ、系列の `rowColors` で色の意味を書けます。`BarChart`、`LineChart`、`DonutChart` には、押したときの `onOpen` が付きました
@@ -102,4 +103,4 @@
 - `BarChart` は `rowColor` で 1 本ごとに色を変えられます。`BarList` は `null` と `note` を受け取り、`ScatterChart` には押したときの `onOpen` が付きました。[チャート](./charts.md)を見てください
 - `EventTimeline` は、重ならない `periods` を同じ列にまとめます
 
-<!-- translated from: 0da0eaeffaa9 -->
+<!-- translated from: 4848b8fe8c66 -->

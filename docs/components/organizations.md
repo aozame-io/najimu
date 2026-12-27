@@ -252,11 +252,128 @@ export default function Teams() {
 }
 ```
 
-The chart does not move teams by dragging. In a large chart the place to drop would be far outside the window, and not everybody can
-drag. Let the user choose a team and then its new place, with a [`TreeSelect`](./choosing.md) in a [`Dialog`](./overlays.md). The
-sample below does it that way.
+The chart changes nothing itself. To let people put the departments in order, take an [`OrgEditor`](#departments-and-their-people) and
+hand its data to the chart with `orgUnits`.
 
 <!-- props: OrgChart OrgUnit -->
+
+## Departments and their people
+
+`OrgEditor` puts an organization in order. Departments are added, named, moved and deleted, and people get a department and a title. It
+works with a finger, with the keyboard and on a phone, so nothing has to be dragged.
+
+```tsx file=src/Departments.tsx live=460
+import { OrgEditor, type OrgData } from '@najimu/organization/react';
+import { MenuItem } from '@najimu/ui/react';
+import { useState } from 'react';
+
+const FIRST: OrgData = {
+  units: [
+    { id: 'harbor', name: 'Harbor Coffee' },
+    { id: 'product', name: 'Product', parent: 'harbor' },
+    { id: 'sales', name: 'Sales', parent: 'harbor' },
+  ],
+  members: [
+    { id: 'aoi', name: 'Aoi Tanaka', unit: 'harbor', title: 'Managing director' },
+    { id: 'ben', name: 'Ben Okafor', unit: 'product', title: 'Head of product' },
+    { id: 'chloe', name: 'Chloé Martin', unit: 'sales' },
+    { id: 'dai', name: 'Dai Nguyen' },
+  ],
+};
+
+export default function Departments() {
+  const [org, setOrg] = useState(FIRST);
+  return (
+    <OrgEditor
+      label="Departments"
+      search
+      value={org}
+      onChange={(next, change) => {
+        setOrg(next);
+        console.log('save', change);
+      }}
+      memberActions={({ id }) => (
+        <MenuItem
+          title="Remove"
+          tone="danger"
+          onClick={() => setOrg({ ...org, members: org.members.filter((one) => one.id !== id) })}
+        />
+      )}
+    />
+  );
+}
+```
+
+- The data are two plain lists, as a database has them. A department says in `parent` which one it is in, and a person in `unit`
+- `onChange` gets everything as it is now, and a `change` with only what is new, for a request that saves just that
+- Deleting asks first. The people and the departments in a deleted one move one level up, so nobody gets lost
+- `titles` in the data are the titles to choose from. Those that people have already are there by themselves, and a new one can be typed
+- People come from your app. `memberActions` and `unitActions` are the places for a `MenuItem` that adds, edits or removes them
+- `readOnly` shows the same without buttons, for people who may only look
+- A person is in one department. The order of the departments is that of the list, and the editor does not change it
+
+`orgUnits(org)` makes the tree out of the two lists, with the number of people: for an `OrgChart`, or for the `items` of a
+[`TreeSelect`](./choosing.md).
+
+<!-- props: OrgEditor OrgData OrgDepartment OrgMember -->
+
+## Choose a person or a department
+
+`OrgSelect` is a field that finds one person, one department or one title by typing. `kind` says which of them. People are also found by
+their department, their title and their address.
+
+```tsx file=src/Approver.tsx live=320
+import { OrgSelect, type OrgData, type OrgKind } from '@najimu/organization/react';
+import { Button, FormField, SegmentedControl, Stack } from '@najimu/ui/react';
+import { useState } from 'react';
+
+const ORG: OrgData = {
+  units: [
+    { id: 'harbor', name: 'Harbor Coffee' },
+    { id: 'sales', name: 'Sales', parent: 'harbor' },
+  ],
+  members: [
+    { id: 'aoi', name: 'Aoi Tanaka', unit: 'harbor', title: 'Managing director' },
+    { id: 'chloe', name: 'Chloé Martin', unit: 'sales', title: 'Head of sales' },
+  ],
+};
+
+const KINDS: { id: OrgKind; title: string }[] = [
+  { id: 'person', title: 'Person' },
+  { id: 'unit', title: 'Department' },
+  { id: 'title', title: 'Title' },
+];
+
+export default function Approver() {
+  const [kind, setKind] = useState<OrgKind>('person');
+  return (
+    <form>
+      <Stack>
+        <SegmentedControl
+          label="Approved by"
+          name="kind"
+          items={KINDS}
+          value={kind}
+          onChange={setKind}
+        />
+        <FormField label="Approver" required>
+          {(control) => <OrgSelect {...control} key={kind} org={ORG} kind={kind} name="approver" />}
+        </FormField>
+        <Button type="submit">Save</Button>
+      </Stack>
+    </form>
+  );
+}
+```
+
+- The value is the id, and for a title the title itself. `onChange` also gets the item, with the name as `title`
+- With a `name` a form sends the id, without any state in your app
+- Let the user choose the kind first where all three are possible, as above. A new `key` empties the field when the kind changes
+- Somebody who left the organization stays chosen, and the field says so. Your server should check that too
+- For several at once, give `orgItems(org, 'person')` to a [`MultiSelect`](./choosing.md)
+- With thousands of people on a server, take a [`ComboBox`](./choosing.md) with `onSearch`, and make its items with `orgItems` out of what was found
+
+<!-- props: OrgSelect -->
 
 ## Switch between organizations
 
@@ -292,4 +409,4 @@ of one organization in another.
 
 The catalog has the screens put together, under
 [Examples / Manage an organization](https://aozame-io.github.io/najimu/catalog/?path=/story/examples-manage-an-organization--people):
-members with invitations, roles, and teams that can be moved. The files are in `packages/catalog/stories/organization`.
+members with invitations, roles, and the departments with their people. The files are in `packages/catalog/stories/organization`.
