@@ -37,7 +37,11 @@ export type TreeProps<T extends TreeItem = TreeItem> = {
 };
 
 /** What only the parts around this one give. */
-type Inner = { lines?: TreeLines | undefined };
+type Inner = {
+  lines?: TreeLines | undefined;
+  /** A press on the arrow only opens and closes: where a choice closes the tree, or changes a value. */
+  opensByArrow?: boolean;
+};
 
 const ROW = '[role="treeitem"]';
 const rowOf = (target: unknown): HTMLElement | null =>
@@ -175,7 +179,8 @@ export function TreeRows<T extends TreeItem>(
     }
     setLast({ id, selected });
     if (own !== null && row.contains(own)) return;
-    onSelect?.(id);
+    const isArrow = e.target instanceof Element && e.target.closest('[data-arrow]') !== null;
+    if (!isArrow || props.opensByArrow !== true) onSelect?.(id);
     if (from?.item.children !== undefined) toggle(id);
   };
 

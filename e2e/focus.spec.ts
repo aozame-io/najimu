@@ -4,6 +4,7 @@
  */
 import { expect, test, type Locator, type Page } from '@playwright/test';
 
+import { settled } from './browserParts';
 import { FRAMEWORKS, storyUrl } from './catalogs';
 
 type Case = {
@@ -235,20 +236,3 @@ FRAMEWORKS.forEach((framework) => {
     });
   });
 });
-
-/** The story has played its part: nothing on the page has changed for a while. */
-async function settled(page: Page): Promise<void> {
-  await expect(page.locator('#storybook-root > *').first()).toBeVisible();
-  await page.evaluate(
-    () =>
-      new Promise<void>((resolve) => {
-        let quiet = setTimeout(resolve, 400);
-        new MutationObserver(() => {
-          clearTimeout(quiet);
-          quiet = setTimeout(resolve, 400);
-        }).observe(document, { childList: true, subtree: true, attributes: true });
-        // Some never come to rest, such as a clock
-        setTimeout(resolve, 3000);
-      }),
-  );
-}

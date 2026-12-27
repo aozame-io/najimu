@@ -5,7 +5,7 @@
  * ブラウザーがどう扱うかまでは分からない。browser*.spec.ts で見るのはそこだけで、Chrome・Safari のエンジン・Firefox の
  * どれでも回る。差はブラウザーから来るので、React の見本だけを使う。
  */
-import type { Locator, Page } from '@playwright/test';
+import { expect, type Locator, type Page } from '@playwright/test';
 import { gotoStory } from '@soroe/soroe/playwright';
 
 import { urlOf } from './catalogs';
@@ -37,3 +37,20 @@ export const drag = async (page: Page, from: Point, x: number, y: number): Promi
   await page.mouse.move(from.x + x, from.y + y, { steps: 8 });
   await page.mouse.up();
 };
+
+/** The story has played its part: nothing on the page has changed for a while. */
+export async function settled(page: Page): Promise<void> {
+  await expect(page.locator('#storybook-root > *').first()).toBeVisible();
+  await page.evaluate(
+    () =>
+      new Promise<void>((resolve) => {
+        let quiet = setTimeout(resolve, 400);
+        new MutationObserver(() => {
+          clearTimeout(quiet);
+          quiet = setTimeout(resolve, 400);
+        }).observe(document, { childList: true, subtree: true, attributes: true });
+        // Some never come to rest, such as a clock
+        setTimeout(resolve, 3000);
+      }),
+  );
+}

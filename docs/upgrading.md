@@ -50,6 +50,8 @@ There is **no error** for these.
 - A `SegmentedControl` without `name` is not sent. Before, it was sent under a name nobody had given
 - The reset of a form brings back what a control began with, where the app does not hold the value
 - `MiniWindow` follows its place with the CSS of the browser only, which Chrome 125, Firefox 147 and Safari 26 have
+- `MultiSelect` closes its list after a press on an item, so that nothing lies over the button below it. After Enter it stays open for the next one, as before
+- A press on the arrow of a row in `TreeSelect` only opens and closes that row. Before, it chose the row too
 
 ### What is new
 
