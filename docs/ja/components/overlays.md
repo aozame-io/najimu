@@ -138,6 +138,7 @@ export default function Rename() {
 - ショートカットやサーバーの返事のあとのように、コードから開くときは、`open` を自分の状態で持ち、`onClose` も渡します。このとき `id` は要りません。
   `<Dialog title="Rename the file" open={open} onClose={() => setOpen(false)}>` のように書きます。`onClose` は、
   Escape や `closes` のボタンで、ブラウザーが閉じたときに呼ばれます
+- 開いている間だけ画面に置いても動きます。`{open && <Dialog title="Rename the file" open onClose={() => setOpen(false)}>…</Dialog>}` のように書きます。フォーカスは同じように戻ります
 - 先に進むボタンは、`DialogActions` の最後に置きます
 
 <!-- props: Dialog -->
@@ -409,4 +410,4 @@ export default function Commands() {
 
 <!-- props: CommandPalette Command -->
 
-<!-- translated from: 73b7c6c7d7ab -->
+<!-- translated from: 1aaebdb1c937 -->

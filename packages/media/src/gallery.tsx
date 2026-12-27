@@ -4,7 +4,7 @@ import { wordsOf } from '#core/internal';
 import { ChevronLeftIcon, ChevronRightIcon, CloseIcon, ImageIcon } from '#icons';
 import { useRef, useState, type ReactNode } from '#jsx';
 import { IconButton } from '#ui';
-import { enCommon, cx, Icon, motionStyles as m } from '#ui/internal';
+import { enCommon, cx, Icon, motionStyles as m, useClosedLast } from '#ui/internal';
 
 import type { ImageSource } from './image';
 import { useSnap } from './snap';
@@ -47,6 +47,7 @@ type Key = { key: string; preventDefault: () => void; currentTarget: EventTarget
 export function Gallery({ label, pictures, column = 'm', ratio = 1, className }: GalleryProps) {
   const words = useWords();
   const dialogRef = useRef<HTMLDialogElement>(null);
+  useClosedLast(dialogRef);
   const count = pictures.length;
   const { trackRef, index, go, step } = useSnap(count);
   // The files that failed, not the places: another list gets its own tries

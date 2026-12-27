@@ -83,6 +83,7 @@
 - `@najimu/icons` 新增了手、挂断电话、关闭摄像头和共享屏幕的图标
 - 快速连续按下时，图片库和轮播不再停在中途
 - 把含有很长代码的页面保存为图片时，页面不再卡住
+- 应用把打开着的 `Dialog`、`ConfirmDialog`、`Drawer`、`FilePreview` 等从页面上移除时，焦点也会回到打开之前的位置。在 `onCancel` 中移除也一样
 
 ## 0.1.4 {#new-in-014}
 
@@ -94,4 +95,4 @@
 - `BarChart` 可以用 `rowColor` 为单根柱子指定颜色，`BarList` 接受 `null` 和 `note`，`ScatterChart` 有了按下时调用的 `onOpen`。请看[图表](./charts.md)
 - `EventTimeline` 把不重叠的 `periods` 放在同一列
 
-<!-- translated from: 5a7dd432ddfd -->
+<!-- translated from: 0da0eaeffaa9 -->

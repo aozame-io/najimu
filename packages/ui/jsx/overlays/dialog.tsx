@@ -4,6 +4,7 @@ import { safeProps, type SafeProps } from '#core/internal';
 import { useEffect, useId, useRef, type ReactNode } from '#jsx';
 
 import { cx } from '../../src/dom';
+import { closeQuietly, useClosedLast } from './closeQuietly';
 
 import m from '../../src/motion.module.css';
 import s from './dialog.module.css';
@@ -22,8 +23,6 @@ export type DialogProps = Omit<SafeProps<'dialog'>, 'id' | 'title' | 'open'> & {
   wide?: boolean;
 };
 
-type CloseEvent = Parameters<NonNullable<DialogProps['onClose']>>[0];
-
 /**
  * A modal dialog, closed until a `<Button opens={id}>` is pressed or `open` says so. Escape closes it,
  * and `onClose` tells an app that keeps `open`.
@@ -36,41 +35,26 @@ export function Dialog({
   wide = false,
   className,
   children,
-  onClose,
   ...props
 }: DialogProps) {
   const ownId = useId();
   const id = given ?? ownId;
   const titleId = `${id}-title`;
   const titleRef = useRef<HTMLHeadingElement>(null);
-  /** How many `close` events are still to come from closings that the app itself asked for. */
-  const ownRef = useRef(0);
   // Only when `open` changes. The browser closes it before it tells the app: a draw in between, for
   // anything else that changed, must not open it again
   useEffect(() => {
     const dialog = titleRef.current?.closest('dialog') ?? null;
     if (open === undefined || dialog === null || dialog.open === open) return;
     if (open) dialog.showModal();
-    else {
-      ownRef.current += 1;
-      dialog.close();
-    }
+    else closeQuietly(dialog);
   }, [open]);
+  useClosedLast(titleRef);
   return (
     <dialog
       aria-labelledby={titleId}
       aria-describedby={description === undefined ? undefined : `${id}-description`}
       {...safeProps(props)}
-      {...(onClose === undefined
-        ? {}
-        : {
-            onClose: (e: CloseEvent) => {
-              // The event comes a little after the closing. The app knows of its own, and may already
-              // have opened the dialog again: told now, it would close that one
-              if (ownRef.current === 0) onClose(e);
-              else ownRef.current -= 1;
-            },
-          })}
       id={id}
       className={cx(s['dialog'], m['shows'], wide && s['is-wide'], className)}
     >

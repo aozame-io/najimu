@@ -138,6 +138,7 @@ export default function Rename() {
 - To open it from code, such as from a shortcut or after an answer of the server, keep `open` in your state, with `onClose`. It needs no `id` then:
   `<Dialog title="Rename the file" open={open} onClose={() => setOpen(false)}>`. `onClose` is called when the browser closes it,
   by Escape or by a button with `closes`
+- It may also be on the page only while it is open: `{open && <Dialog title="Rename the file" open onClose={() => setOpen(false)}>…</Dialog>}`. The focus goes back all the same
 - The button that goes on is the last one in `DialogActions`
 
 <!-- props: Dialog -->

@@ -2,6 +2,7 @@
 export { edgeScroll } from '../drag/edges';
 export { type DragStep, dragHandle } from '../drag/index';
 export { ariaBool } from './lib/aria';
+export { useClosedLast } from './overlays/closeQuietly';
 export { command } from './overlays/commandFor';
 export { Icon, type IconProps } from './icons/icon';
 export { accepts } from './lib/accepts';

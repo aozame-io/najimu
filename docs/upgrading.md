@@ -92,6 +92,7 @@ There is **no error** for these.
 - `@najimu/icons` has a hand, a phone that hangs up, a camera that is off, and a shared screen
 - A gallery and a carousel no longer stop halfway when they are pressed quickly
 - Saving a page with long code as a picture no longer freezes it
+- The focus goes back to where it was also when the app takes an open `Dialog`, `ConfirmDialog`, `Drawer` or `FilePreview` off the page, such as in `onCancel`
 
 ## New in 0.1.4
 
