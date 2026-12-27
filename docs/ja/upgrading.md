@@ -2,7 +2,10 @@
 
 新しい版にするとき、アプリで直すところと、増えたものをまとめています。ここに無い版では、直すところはありません。
 
-## 0.1.4 の次 {#after-014}
+## 0.2.0 {#new-in-020}
+
+この版は、アルファ版として出ています。`bun add @najimu/ui@alpha` で入ります。`@alpha` を付けなければ、今までどおり 0.1.4 が入ります。
+版がそろうように、アプリで使う `@najimu` のパッケージ全部に `@alpha` を付けてください。
 
 この版では、props をより安全にし、フォームの部品の props を HTML と同じ名前にそろえました。直すところのほとんどは TypeScript が教えてくれます。
 教えられないものには **エラーなし** と書いています。
@@ -28,6 +31,14 @@
 | `href="javascript:…"`。`action` と `formAction` も同じ                                                 | `Button` の `onClick`                                                                 | 同上。リンクからはアドレスが消える                                                  |
 | `onclick="…"` のような文字のハンドラー                                                                 | `onClick={f}`                                                                         | 同上                                                                                |
 | `html` か自分のページへの `<Frame sandbox={['allow-scripts', 'allow-same-origin']}>`（**エラーなし**） | 信頼できるページなら `sandbox={false}`。そうでなければ `allow-same-origin` を書かない | 両方あると、中のページが sandbox を外せる。`allow-same-origin` を付けないようにした |
+
+### 広がった型 {#types-that-got-wider}
+
+`ColorPickerProps` を受け取る自作の部品のように、型を読んで使うコードだけに関係します。TypeScript が教えてくれます。
+
+- [増えたもの](#what-is-new)に並べた部品では `value` と `onChange` を省けるので、型の上でどちらも `undefined` になりえます。`Progress` の `value` と
+  `max`、`ProgressCircle` と `Meter` の `max` も同じです
+- `Image`、`Gallery`、`Video`、`Frame`、`AspectRatio`、小さいウィンドウの `ratio` は、数か、`'16 / 9'` のような文字です
 
 ### 動きが変わったもの {#what-behaves-in-another-way}
 
@@ -70,6 +81,15 @@
 - Safari で `Gallery` と `Carousel` が動いている途中に続けて押しても、正しい画像で止まります
 - `@najimu/chat` にビデオ通話の画面が入りました。`VideoCall`、`CallLobby`、`IncomingCall` と、カメラとマイクを扱う `useCallMedia` です。[ビデオ通話](./components/calls.md)を見てください
 - 組織を管理する部品のパッケージ `@najimu/organization` が増えました。メンバー、招待、権限、チームを扱えます。[組織](./components/organizations.md)を見てください
+- `@najimu/charts` に、監視の画面のためのチャートが増えました。`TimeSeriesChart`、`Gauge`、`Histogram`、`StateTimeline`、`HostMap`、`ServiceMap`、`FlameGraph`、`Candlestick`、
+  `Treemap`、`Funnel`、`Sankey` です。[チャート](./charts.md#numbers-that-are-watched)を見てください
+- `BarChart` は `stacked="share"` で 100% の内訳を積み上げ、系列の `rowColors` で色の意味を書けます。`BarChart`、`LineChart`、`DonutChart` には、押したときの `onOpen` が付きました
+- `@najimu/dashboard` に、`TimeRangePicker`、`RefreshButton`、`QueryField`、`LogView`、`TraceView`、`AlertList`、`ServiceGoal` が増えました。[ダッシュボード](./components/dashboards.md#the-time-that-all-of-it-shows)を見てください
+- `Dashboard` のウィジェットは、`enlargeable` でページ全体に広げられ、`description` も書けます。`DataGrid` に `onSort` と `onAdd`、`Board` の列に `actions` と `footer`、`Schedule` の予定に
+  `place` が付きました
+- `@najimu/icons` に、手、電話を切る、カメラを切る、画面の共有のアイコンが増えました
+- 写真ギャラリーとカルーセルが、急いで続けて押しても途中で止まらなくなりました
+- 長いコードのあるページを画像で保存しても、固まらなくなりました
 
 ## 0.1.4 {#new-in-014}
 
@@ -81,4 +101,4 @@
 - `BarChart` は `rowColor` で 1 本ごとに色を変えられます。`BarList` は `null` と `note` を受け取り、`ScatterChart` には押したときの `onOpen` が付きました。[チャート](./charts.md)を見てください
 - `EventTimeline` は、重ならない `periods` を同じ列にまとめます
 
-<!-- translated from: b7005d173c18 -->
+<!-- translated from: 5a7dd432ddfd -->

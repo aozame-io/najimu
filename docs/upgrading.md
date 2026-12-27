@@ -2,7 +2,10 @@
 
 What an app has to change when it takes a new version, and what it gets. A version that is not listed needs no change.
 
-## After 0.1.4
+## New in 0.2.0
+
+This version is out as an alpha: `bun add @najimu/ui@alpha`. Without `@alpha` you still get 0.1.4. Put `@alpha` on every `@najimu` package of
+your app, so that they have the same version.
 
 This version makes the props safer and gives every control of a form the names that HTML has. TypeScript shows most of the places to
 change. Those that it cannot show are marked with **no error**.
@@ -28,6 +31,14 @@ They have no effect either when they come past the types, as `{...settings}` out
 | `href="javascript:…"`, also in `action` and `formAction`                                                   | `onClick` of a `Button`                                                                  | The same. A link with such an address has none now                           |
 | `onclick="…"`, a handler as a string                                                                       | `onClick={f}`                                                                            | The same                                                                     |
 | `<Frame sandbox={['allow-scripts', 'allow-same-origin']}>` for `html` or a page of your own (**no error**) | `sandbox={false}` for a page that you trust, or leave `allow-same-origin` out            | With both, the page can take the sandbox off. `allow-same-origin` is dropped |
+
+### Types that got wider
+
+This concerns only code that reads the types, such as a component of your own that takes `ColorPickerProps`. TypeScript shows it.
+
+- `value` and `onChange` can be left out of the controls that are listed in [What is new](#what-is-new), so in their types both can be `undefined`. The
+  same goes for `value` and `max` of `Progress`, and for `max` of `ProgressCircle` and `Meter`
+- `ratio` of `Image`, `Gallery`, `Video`, `Frame`, `AspectRatio` and the small window is a number or a text such as `'16 / 9'`
 
 ### What behaves in another way
 
@@ -71,6 +82,16 @@ There is **no error** for these.
 - `@najimu/chat` has the screens of a video call: `VideoCall`, `CallLobby`, `IncomingCall`, and `useCallMedia` for the camera and the
   microphone. See [Video calls](./components/calls.md)
 - A new package, `@najimu/organization`, has the parts to manage an organization: members, invitations, permissions, teams. See [Organizations](./components/organizations.md)
+- `@najimu/charts` has the charts of a monitoring screen: `TimeSeriesChart`, `Gauge`, `Histogram`, `StateTimeline`, `HostMap`, `ServiceMap`, `FlameGraph`, `Candlestick`, `Treemap`,
+  `Funnel` and `Sankey`. See [Charts](./charts.md#numbers-that-are-watched)
+- `BarChart` stacks shares of 100% with `stacked="share"`, and `rowColors` of a series says what its colors mean. `BarChart`, `LineChart` and `DonutChart` have
+  `onOpen` for a press
+- `@najimu/dashboard` has the parts around them: `TimeRangePicker`, `RefreshButton`, `QueryField`, `LogView`, `TraceView`, `AlertList` and `ServiceGoal`. See [Dashboards](./components/dashboards.md#the-time-that-all-of-it-shows)
+- A widget of a `Dashboard` opens over the whole page with `enlargeable`, and has a `description`. `DataGrid` has `onSort` and `onAdd`, the columns of a `Board`
+  have `actions` and a `footer`, and an event of a `Schedule` has a `place`
+- `@najimu/icons` has a hand, a phone that hangs up, a camera that is off, and a shared screen
+- A gallery and a carousel no longer stop halfway when they are pressed quickly
+- Saving a page with long code as a picture no longer freezes it
 
 ## New in 0.1.4
 
