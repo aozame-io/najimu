@@ -45,7 +45,10 @@ const indent = (level: number): ReactNode => (
 const contentView = ({ item, level, open }: TreeRow): ReactNode => (
   <>
     {indent(level)}
-    <span className={cx(s['arrow'], open && s['is-open'])}>
+    <span
+      className={cx(s['arrow'], open && s['is-open'])}
+      data-arrow={item.children === undefined ? undefined : ''}
+    >
       {item.children === undefined ? null : <Icon name={ChevronRightIcon} size="s" />}
     </span>
     {item.icon === undefined ? null : <Icon name={item.icon} />}

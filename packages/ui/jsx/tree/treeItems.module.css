@@ -51,10 +51,22 @@
   color: var(--najimu-text-muted);
 }
 
-.arrow:dir(rtl) {
+/* A press from the edge of the row up to the title is one on the arrow: a finger is not exact */
+.arrow[data-arrow] {
+  position: relative;
+}
+
+.arrow[data-arrow]::before {
+  position: absolute;
+  inset-block: calc((var(--najimu-icon-s) - var(--row-h, var(--najimu-control-m))) / 2);
+  inset-inline: calc(-1 * var(--najimu-space-2xl)) calc(-1 * var(--najimu-space-s));
+  content: "";
+}
+
+.arrow:dir(rtl) > svg {
   rotate: 180deg;
 }
 
-.arrow.is-open {
+.arrow.is-open > svg {
   rotate: 90deg;
 }

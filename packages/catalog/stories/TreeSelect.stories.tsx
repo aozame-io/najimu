@@ -52,6 +52,16 @@ export const Default: StoryObj<TreeSelectProps> = {
     await userEvent.keyboard('{ArrowDown}{Enter}');
     await waitFor(() => expect(field).toHaveTextContent('Install'));
     await expect(field).toHaveFocus();
+    // The arrow of a row only opens and closes
+    await userEvent.click(field);
+    const docs = await canvas.findByRole('treeitem', { name: 'Docs', expanded: true });
+    const arrow = docs.querySelector('[data-arrow]');
+    if (arrow === null) throw new Error('no arrow');
+    await userEvent.click(arrow);
+    await waitFor(() => expect(docs).toHaveAttribute('aria-expanded', 'false'));
+    await expect(field).toHaveTextContent('Install');
+    await userEvent.click(arrow);
+    await userEvent.click(await canvas.findByRole('treeitem', { name: 'Install' }));
   }),
 };
 /** Nothing is chosen yet, and only the items that hold no others can be. */

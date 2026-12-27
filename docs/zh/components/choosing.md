@@ -286,6 +286,9 @@ export default function Countries() {
 }
 ```
 
+`MultiSelect` 的列表会保持打开，方便继续选择；在焦点离开输入框之前，它会遮住下方的内容。在较小的 [`Dialog`](./overlays.md) 中，请改为在 `SearchField` 下方放一个带 `multiple` 的
+[`ListBox`](#a-list-that-is-always-open)，这样按钮始终可见。
+
 只能选择列表中的内容。焦点离开输入框后，其他文字会消失。要自由输入，请使用 `TextField`；要添加新项目，请使用 [`onCreate`](#words-that-are-not-in-the-list-yet)。
 
 如果列表在服务器上，就在服务器上搜索：每次变化时 `onSearch` 会给出输入的文字，`items` 接受你找到的内容，`loading` 表示仍在查找。请求服务器之前请稍等片刻，并忽略来得太晚的结果。搜索失败时，把给用户看的句子交给 `error`，把重新搜索的方法交给 `onRetry`：列表会显示这两者，按 Enter 也可以重试。详见[反馈](./feedback.md#loading-and-failing-inside-a-component)。
@@ -427,4 +430,4 @@ export default function Review() {
 
 <!-- props: Rating -->
 
-<!-- translated from: 024545f853d7 -->
+<!-- translated from: 67c66bd52e3c -->

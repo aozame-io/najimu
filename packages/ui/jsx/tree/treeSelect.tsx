@@ -153,6 +153,7 @@ export function TreeSelect(props: TreeSelectProps) {
           onSelect={choose}
           aria-busy={state.busy}
           lines={lines}
+          opensByArrow
         />
         <LoadLine state={state} onRetry={props.onRetry} />
         <VisuallyHidden status>
