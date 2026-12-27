@@ -137,14 +137,24 @@ test('every chart has a stylesheet of its own, much smaller than that of all', (
   });
 });
 
+const TOUCHED = ['hover', 'focus', 'focus-visible', 'focus-within'];
+
 describe.each([
-  { what: 'at rest', states: [] },
+  { what: 'at rest', states: [], width: '' },
+  { what: 'in a narrow place', states: [], width: '300px' },
   {
-    what: 'under the pointer and with the focus',
-    states: ['hover', 'focus', 'focus-visible', 'focus-within'],
+    what: 'in a narrow place, under the pointer and with the focus',
+    states: TOUCHED,
+    width: '300px',
   },
-])('$what', ({ states }) => {
-  beforeAll(() => touchAll(states), 60_000);
+  { what: 'under the pointer and with the focus', states: TOUCHED, width: '' },
+])('$what', ({ states, width }) => {
+  beforeAll(async () => {
+    await page.view.evaluate(
+      `document.querySelectorAll('section').forEach((box) => { box.style.width = '${width}'; })`,
+    );
+    await touchAll(states);
+  }, 60_000);
 
   test('a chart looks the same with its own stylesheet alone', async () => {
     // oxlint-disable-next-line no-restricted-syntax -- 1 つのページで、順に比べる
@@ -156,6 +166,10 @@ describe.each([
     }
   }, 60_000);
 
+  /**
+   * This stands for every choice of charts too. The CSS of a chart meets the shared part again after it in one of the
+   * two orders, and that is all another chart can do to it: the rest of its CSS has names of its own.
+   */
   test('the stylesheets of all charts go together in any order', async () => {
     const all = [...alone.values()];
     const inOrder = await compare(all.join('\n'));
