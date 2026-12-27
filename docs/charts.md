@@ -951,6 +951,29 @@ one line:
 
 <!-- props: ChartStylesProps -->
 
+### Only the styles of some charts
+
+`styles.css` has the styles of every chart. A page that carries its CSS in itself, such as a report in one HTML file, can take only those of the
+charts on it. Each chart has a file with the name of the component and a small first letter: `@najimu/charts/styles/barChart.css` for
+`BarChart`, `@najimu/charts/styles/timeSeriesChart.css` for `TimeSeriesChart`.
+
+```ts file=src/reportStyles.ts
+import { readFile } from 'node:fs/promises';
+import { fileURLToPath } from 'node:url';
+
+const files = ['core/styles.css', 'charts/styles/barChart.css', 'charts/styles/barList.css'];
+const css = await Promise.all(
+  files.map((file) => readFile(fileURLToPath(import.meta.resolve(`@najimu/${file}`)), 'utf8')),
+);
+export const style = `<style>${css.join('\n')}</style>`;
+```
+
+- **Each file is enough for its chart.** What it shares with others, such as the legend, the table and the chart colors, is in it.
+- **They go together in any order.** What they share is then there more than once. That changes nothing in how the charts look, and
+  compression takes most of it away again. With many different charts on a page, `styles.css` can be the smaller one: compare the two.
+- `@najimu/core/styles.css` goes along once. It has the `--najimu-` variables that all of them use.
+- **Not in an app that a bundler builds.** There the charts bring their styles themselves, and these files would add them a second time.
+
 ## What is not here
 
 Anything with two value axes. For that, take a chart library and give it
