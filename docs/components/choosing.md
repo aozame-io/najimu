@@ -288,6 +288,9 @@ export default function Countries() {
 }
 ```
 
+The list of a `MultiSelect` stays open for the next choice, and lies over what is below the field until the focus leaves it. In a small
+[`Dialog`](./overlays.md), put a `SearchField` above a [`ListBox`](#a-list-that-is-always-open) with `multiple` instead: the buttons then stay in sight.
+
 Only what is in the list can be chosen. When the focus leaves the field, other words are gone. For free text use a
 `TextField`, and for new items [`onCreate`](#words-that-are-not-in-the-list-yet).
 

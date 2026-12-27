@@ -8,7 +8,8 @@ import {
   ComboBox,
   DialogActions,
   FormField,
-  MultiSelect,
+  ListBox,
+  SearchField,
   Stack,
   TextField,
   TreeSelect,
@@ -19,6 +20,7 @@ import {
   enCommon,
   inputOf,
   isComposing,
+  matching,
   type FieldEvent,
   type FieldKeyEvent,
   type ListItem,
@@ -27,6 +29,8 @@ import {
 import { mapOf, placed, titled, titlesOf, type OrgData, type OrgMember } from './orgData';
 import { orgItems } from './orgItems';
 import { enEditor } from './wordsEditor';
+
+import s from './orgEditor.module.css';
 
 const useWords = /* @__PURE__ */ wordsOf(enCommon, enActions, enEditor);
 
@@ -185,31 +189,63 @@ export function MemberForm(
   );
 }
 
-/** The people to take into a department, out of all who are not in it. */
+/**
+ * The people to take into a department, out of all who are not in it. The list is part of the dialog and
+ * not a popup, as in a `MultiSelect`: that one would lie over the button that adds them.
+ */
 export function PeopleForm(
   props: FormProps & { unit: string; onSave: (members: OrgMember[]) => void },
 ) {
   const { org, unit } = props;
   const words = useWords();
-  const [chosen, setChosen] = useState<readonly ListItem[]>([]);
+  const [text, setText] = useState('');
+  const [chosen, setChosen] = useState<readonly string[]>([]);
   const others = org.members.filter((member) => member.unit !== unit);
-  const save = (): void => {
-    const ids = new Set(chosen.map(({ id }) => id));
-    props.onSave(others.filter(({ id }) => ids.has(id)).map((member) => placed(member, unit)));
-  };
+  const items = orgItems({ ...org, members: others }, 'person');
+  const shown = matching(items, text);
+  const isShown = (id: string): boolean => shown.some((item) => item.id === id);
+  // Those that the search leaves out stay chosen
+  const choose = (ids: readonly string[]): void =>
+    setChosen([...chosen.filter((id) => !isShown(id)), ...ids]);
+  const added = others.filter(({ id }) => chosen.includes(id));
   return (
     <Stack>
-      <FormField label={words.peopleToAdd}>
-        {(control) => (
-          <MultiSelect
-            {...control}
-            items={orgItems({ ...org, members: others }, 'person')}
-            value={chosen}
-            onChange={setChosen}
-          />
-        )}
-      </FormField>
-      <Actions save={words.addToOrg} onSave={save} onCancel={props.onCancel} />
+      <SearchField
+        aria-label={words.findPerson}
+        placeholder={words.findPerson}
+        value={text}
+        onInput={(e: FieldEvent) => setText(inputOf(e)?.value ?? '')}
+        onKeyDown={(e: FieldKeyEvent) => {
+          if (e.key !== 'Enter' || isComposing(e)) return;
+          // Not also a form around the editor
+          e.preventDefault();
+          const [only, another] = shown;
+          if (only === undefined || another !== undefined) return;
+          choose([only.id]);
+          setText('');
+        }}
+      />
+      {/* As high as it was, however few are found: the buttons below stay where they are */}
+      <div className={s['people']}>
+        <ListBox
+          label={words.peopleToAdd}
+          multiple
+          items={shown}
+          value={chosen.filter(isShown)}
+          onChange={choose}
+          empty={words.found(0)}
+        />
+      </div>
+      <p className={s['chosen']} role="status">
+        {added.length === 0
+          ? words.found(shown.length)
+          : `${words.chosen}: ${added.map(({ name }) => name).join(', ')}`}
+      </p>
+      <Actions
+        save={words.addToOrg}
+        onSave={() => props.onSave(added.map((member) => placed(member, unit)))}
+        onCancel={props.onCancel}
+      />
     </Stack>
   );
 }

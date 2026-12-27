@@ -50,7 +50,6 @@
 - `name` の無い `SegmentedControl` は送られません。前は、誰も付けていない名前で送られていました
 - アプリが値を持たない部品は、フォームをリセットすると、はじめの値に戻ります
 - `MiniWindow` は、ブラウザーの CSS だけで置き場所に付いていきます。Chrome 125、Firefox 147、Safari 26 から使えます
-- `MultiSelect` は、項目を押して選ぶと一覧を閉じます。一覧が下のボタンに重ならないようにするためです。Enter で選んだときは、これまでどおり開いたままです
 - `TreeSelect` の行の矢印を押すと、その行が開閉するだけになりました。前は、その行が選ばれていました
 
 ### 増えたもの {#what-is-new}
@@ -107,4 +106,4 @@
 - `BarChart` は `rowColor` で 1 本ごとに色を変えられます。`BarList` は `null` と `note` を受け取り、`ScatterChart` には押したときの `onOpen` が付きました。[チャート](./charts.md)を見てください
 - `EventTimeline` は、重ならない `periods` を同じ列にまとめます
 
-<!-- translated from: 685740562f70 -->
+<!-- translated from: dc59017cedec -->

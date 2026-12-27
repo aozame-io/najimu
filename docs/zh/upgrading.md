@@ -46,7 +46,6 @@
 - 没有 `name` 的 `SegmentedControl` 不会被发送。以前会用一个没人起过的名称发送
 - 应用不保存值的控件，在重置表单时会恢复初始值
 - `MiniWindow` 只用浏览器的 CSS 跟随它的位置，Chrome 125、Firefox 147 和 Safari 26 起支持
-- 在 `MultiSelect` 中按下项目来选择后，列表会关闭，这样就不会遮住下面的按钮。用 Enter 选择时，仍和以前一样保持打开
 - 按下 `TreeSelect` 中某一行的箭头，只会展开或收起该行。以前还会选中该行
 
 ### 新增的 {#what-is-new}
@@ -100,4 +99,4 @@
 - `BarChart` 可以用 `rowColor` 为单根柱子指定颜色，`BarList` 接受 `null` 和 `note`，`ScatterChart` 有了按下时调用的 `onOpen`。请看[图表](./charts.md)
 - `EventTimeline` 把不重叠的 `periods` 放在同一列
 
-<!-- translated from: 685740562f70 -->
+<!-- translated from: dc59017cedec -->

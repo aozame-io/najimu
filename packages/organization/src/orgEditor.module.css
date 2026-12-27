@@ -98,6 +98,19 @@
   overflow-wrap: anywhere;
 }
 
+/* In the dialog that adds people */
+.people {
+  display: grid;
+  height: 260px;
+}
+
+.chosen {
+  margin: 0;
+  font-size: var(--najimu-text-s);
+  color: var(--najimu-text-muted);
+  overflow-wrap: anywhere;
+}
+
 @container (width >= 40rem) {
   .halves {
     grid-template-columns: minmax(12rem, 2fr) minmax(0, 3fr);

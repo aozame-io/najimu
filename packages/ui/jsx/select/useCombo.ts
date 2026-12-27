@@ -31,10 +31,7 @@ type ComboOptions<T extends ListItem> = {
   chosen?: readonly T[];
   /** Enter while nothing is under the arrows: the way to try again without a mouse. */
   onNone?: (() => void) | undefined;
-  /**
-   * Stays open for the next one after Enter. A press closes it: the list lies over what is below the
-   * field, such as the button that goes on, and only the keys get there past it.
-   */
+  /** Stays open for the next one. */
   keepOpen?: boolean;
   onEmptied?: () => void;
   /** Backspace in an empty field. */
@@ -88,10 +85,6 @@ export function useCombo<T extends ListItem>(o: ComboOptions<T>) {
     if (item !== undefined) choose(item);
     else if (canCreate) create();
   };
-  const press = (item: ListItem): void => {
-    chooseListed(item);
-    setOpen(false);
-  };
   /** Enter after the words of a new item, with nothing under the arrows. */
   const takeTyped = (): void => {
     const known = shown.find(isTyped);
@@ -126,7 +119,7 @@ export function useCombo<T extends ListItem>(o: ComboOptions<T>) {
     /** What the line for a new item says, while there is one. */
     createLabel: line?.title,
     toggle: () => (open ? close() : setOpen(true)),
-    list: { id: listId, items: wasOpen ? listed : [], active, onChoose: press },
+    list: { id: listId, items: wasOpen ? listed : [], active, onChoose: chooseListed },
     input: {
       role: 'combobox',
       autoComplete: 'off',

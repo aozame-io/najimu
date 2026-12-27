@@ -60,7 +60,8 @@ export const Default: StoryObj<TreeSelectProps> = {
     await userEvent.click(arrow);
     await waitFor(() => expect(docs).toHaveAttribute('aria-expanded', 'false'));
     await expect(field).toHaveTextContent('Install');
-    await userEvent.keyboard('{Escape}');
+    await userEvent.click(arrow);
+    await userEvent.click(await canvas.findByRole('treeitem', { name: 'Install' }));
   }),
 };
 /** Nothing is chosen yet, and only the items that hold no others can be. */

@@ -117,8 +117,6 @@ export const Several: StoryObj<ComboBoxProps> = {
     await expect(await canvas.findByRole('button', { name: 'Remove Canada' })).toBeVisible();
     await expect(field).toHaveValue('');
     await expect(field).toHaveFocus();
-    // Nothing lies over what is below the field
-    await expect(field).toHaveAttribute('aria-expanded', 'false');
     await userEvent.keyboard('{Backspace}');
     await waitFor(() => expect(canvas.queryByRole('button', { name: 'Remove Canada' })).toBeNull());
   }),

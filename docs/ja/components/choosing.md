@@ -287,6 +287,9 @@ export default function Countries() {
 }
 ```
 
+`MultiSelect` の一覧は、続けて選べるように開いたままです。フォーカスが欄から離れるまで、欄の下にあるものに重なります。小さな [`Dialog`](./overlays.md) の中では、`SearchField` の下に
+`multiple` を付けた [`ListBox`](#a-list-that-is-always-open) を置くと、ボタンがいつも見えます。
+
 選べるのは一覧にあるものだけです。一覧にない言葉は、欄から離れると消えます。自由に書いてもらうなら `TextField`、一覧に足してもらうなら [`onCreate`](#words-that-are-not-in-the-list-yet) を使ってください。
 
 一覧がサーバーにあるなら、サーバーで探します。打った言葉は変わるたびに `onSearch` に来ます。見つかったものを `items` に渡し、探している間は
@@ -431,4 +434,4 @@ export default function Review() {
 
 <!-- props: Rating -->
 
-<!-- translated from: 024545f853d7 -->
+<!-- translated from: 67c66bd52e3c -->

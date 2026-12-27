@@ -1,9 +1,9 @@
-/** The departments with their people: the data, the editor, and the field that chooses out of them. */
+/** The departments with their people: the data, and the editor. */
 import { afterEach, beforeEach, describe, expect, mock, test } from 'bun:test';
 
 import { flush, setupDom } from '../../../tests/dom';
-import { all, clear, draw, named, one } from '../../../tests/stage';
-import type { OrgChange, OrgData, OrgEditorProps, OrgSelectProps } from '../src/index';
+import { all, clear, draw, one } from '../../../tests/stage';
+import type { OrgChange, OrgData, OrgEditorProps } from '../src/index';
 
 setupDom();
 const ui = await import('../src/index');
@@ -208,6 +208,33 @@ describe('the editor', () => {
     });
     expect(all('[role="status"]').map((el) => el.textContent)).toContain('Ada: No department');
   });
+  test('adds people who were chosen in different searches', async () => {
+    const onChange = await show();
+    await press(button('Add people'));
+    const search = one('dialog[open] input[type="search"]');
+    const names = (): (string | undefined)[] =>
+      all('dialog[open] [role="option"]').map(
+        (el) => el.querySelector('span')?.firstChild?.textContent ?? undefined,
+      );
+    // Not Ada, who is in it
+    expect(names()).toEqual(['Ben', 'Cho', 'Dai']);
+    await type(search, 'dai');
+    expect(names()).toEqual(['Dai']);
+    // The only one that is left
+    search.dispatchEvent(new KeyboardEvent('keydown', { key: 'Enter', bubbles: true }));
+    await flush(60);
+    await type(search, 'be');
+    await press(one('dialog[open] [role="option"]'));
+    expect(one('dialog[open] p[role="status"]').textContent).toBe('Chosen: Ben, Dai');
+    await press(button('Add'));
+    expect(onChange.mock.calls[0]?.[1]).toMatchObject({
+      kind: 'members',
+      members: [
+        { id: 'ben', unit: 'top' },
+        { id: 'dai', unit: 'top' },
+      ],
+    });
+  });
   test('says nothing when nothing changed', async () => {
     const onChange = await show();
     await press(button('Edit Ada'));
@@ -223,59 +250,5 @@ describe('the editor', () => {
     expect(all('button')).toHaveLength(0);
     await show({ value: { units: [], members: [] }, readOnly: true });
     expect(one('[role="group"]').textContent).toContain('No departments yet.');
-  });
-});
-
-describe('the field', () => {
-  const show = async (props: Partial<OrgSelectProps> = {}): Promise<HTMLInputElement> => {
-    draw<OrgSelectProps>(ui.OrgSelect, {
-      'aria-label': 'Approver',
-      org: ORG,
-      kind: 'person',
-      ...props,
-    });
-    await flush(60);
-    const el = named('Approver');
-    if (!(el instanceof HTMLInputElement)) throw new Error('no field');
-    return el;
-  };
-  test('finds people by department, and tells the id and the name', async () => {
-    const onChange = mock((_id: unknown, _item: unknown): void => undefined);
-    const el = await show({ onChange, name: 'approver' });
-    await type(el, 'sales');
-    const options = all('[role="option"]');
-    expect(options.map((option) => option.textContent)).toEqual(['BenSales · Head', 'ChoShops']);
-    await press(options[0] ?? el);
-    expect(onChange.mock.calls[0]?.[0]).toBe('ben');
-    expect(onChange.mock.calls[0]?.[1]).toMatchObject({ id: 'ben', title: 'Ben' });
-    expect(el.value).toBe('Ben');
-    expect(one('input[name="approver"]')).toHaveProperty('value', 'ben');
-    await type(el, '');
-    expect(onChange.mock.calls[1]).toEqual([undefined, undefined]);
-  });
-  test('says that somebody left, but not while it is loading, and still sends them', async () => {
-    const gone = { value: 'zoe', name: 'approver' };
-    const el = await show(gone);
-    expect(el.value).toBe('No longer there');
-    expect(one('input[name="approver"]')).toHaveProperty('value', 'zoe');
-    await show({ ...gone, loading: true });
-    expect(el.value).toBe('');
-    await show({ kind: 'title', value: 'Intern' });
-    expect(el.value).toBe('Intern');
-  });
-  test('goes back to the first choice with the form', async () => {
-    const el = await show({ defaultValue: 'ada' });
-    const form = document.createElement('form');
-    const host = el.closest('body > div');
-    host?.before(form);
-    if (host !== null) form.append(host);
-    await type(el, '');
-    expect(el.value).toBe('');
-    el.dispatchEvent(new FocusEvent('focusout', { bubbles: true }));
-    el.dispatchEvent(new FocusEvent('blur'));
-    await flush();
-    form.reset();
-    await flush(60);
-    expect(el.value).toBe('Ada');
   });
 });
