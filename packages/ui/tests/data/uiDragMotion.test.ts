@@ -17,7 +17,13 @@ const { dragArea } = await import('../../drag/index');
 const { comeFrom, restingBox, seenBox } = await import('../../drag/boxes');
 const { edgeScroll } = await import('../../drag/edges');
 
-type Played = { el: HTMLElement; frames: Keyframe[]; animation: EventTarget };
+type Played = {
+  el: HTMLElement;
+  frames: Keyframe[];
+  animation: EventTarget;
+  /** How opaque the first item was when it began: later, a slow machine may be past the end of it. */
+  opacity: string | undefined;
+};
 let played: Played[] = [];
 let undo = (): void => undefined;
 let told: Told | undefined;
@@ -29,7 +35,8 @@ beforeEach(() => {
       const animation = Object.assign(new EventTarget(), {
         cancel: () => animation.dispatchEvent(new Event('cancel')),
       });
-      played.push({ el: this, frames, animation });
+      const first = document.querySelector<HTMLElement>('[data-drag-item="1"]');
+      played.push({ el: this, frames, animation, opacity: first?.style.opacity });
       return animation;
     },
   });
@@ -44,33 +51,32 @@ const ways = (): string[] =>
   played
     .filter(({ el }) => el.dataset['dragItem'] !== undefined)
     .map(({ el, frames }) => `${el.dataset['dragItem'] ?? ''} ${String(frames[0]?.['translate'])}`);
+/** What was let go, on its way to its place. */
+const landing = (): Played | undefined =>
+  played.find(({ el }) => el.dataset['dragLanding'] !== undefined);
 const LIST = listHtml('a', '0,0,100,200', ['1', '2', '3']);
 const slow = { duration: () => 30 };
-/** Long enough to look at what is on its way, also on a busy computer. */
-const slower = { duration: () => 400 };
 
 describe('on the way', () => {
   test('the others glide out of the way, and what is let go flies to its place', async () => {
-    told = areaWith(dragArea, LIST, slower);
+    told = areaWith(dragArea, LIST, slow);
     await point('down', [10, 5]);
     await point('move', [10, 35]);
     expect(ways()).toEqual(['2 0px 20px']);
     await point('up', [10, 35]);
-    const landing = document.querySelector<HTMLElement>('[data-drag-landing]');
-    expect(played.some(({ el }) => el === landing)).toBe(true);
     // Two of it at once would be seen: the item shows when its picture has landed
-    expect(byId('1').style.opacity).toBe('0');
+    expect(landing()?.opacity).toBe('0');
     await waitFor(() => document.querySelector('[data-drag-preview]') === null);
     expect(byId('1').style.opacity).toBe('');
   });
   test('the title of a row fades, and the row is seen at once', async () => {
     const table = listHtml('a', '0,0,100,200', ['1', '2', '3'], 'style="display:table"');
-    told = areaWith(dragArea, table, slower);
+    told = areaWith(dragArea, table, slow);
     await point('down', [10, 5]);
     await point('move', [10, 35]);
     await point('up', [10, 35]);
-    expect(document.querySelector('[data-drag-landing] [data-drag-chip]')).not.toBeNull();
-    expect(byId('1').style.opacity).toBe('');
+    expect(landing()?.el.querySelector('[data-drag-chip]')).toBeInstanceOf(HTMLElement);
+    expect(landing()?.opacity).toBe('');
     await waitFor(() => document.querySelector('[data-drag-preview]') === null);
   });
   test('with the keys all of them glide', async () => {

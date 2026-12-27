@@ -2,7 +2,9 @@
 
 使用新版本时，应用需要修改什么，以及新增了什么。没有列出的版本不需要修改。
 
-## 0.1.4 之后 {#after-014}
+## 0.2.0 {#new-in-020}
+
+这个版本目前是 alpha 版，用 `bun add @najimu/ui@alpha` 安装。不加 `@alpha` 时，安装的仍是 0.1.4。请给应用使用的每个 `@najimu` 软件包都加上 `@alpha`，让它们的版本一致。
 
 这个版本让 props 更安全，并让表单的每个控件都使用与 HTML 相同的名称。需要修改的地方大多会由 TypeScript 指出。它指不出的，标有**不报错**。
 
@@ -27,6 +29,13 @@
 | `href="javascript:…"`，`action` 和 `formAction` 也一样                                            | `Button` 的 `onClick`                                                  | 同上。这样的链接现在没有地址                                     |
 | `onclick="…"`，写成字符串的处理函数                                                               | `onClick={f}`                                                          | 同上                                                             |
 | 对 `html` 或自己的页面写 `<Frame sandbox={['allow-scripts', 'allow-same-origin']}>`（**不报错**） | 信任的页面用 `sandbox={false}`，否则不写 `allow-same-origin`           | 两项都有时，页面可以去掉 sandbox。现在会去掉 `allow-same-origin` |
+
+### 变宽的类型 {#types-that-got-wider}
+
+只与读取类型的代码有关，例如接受 `ColorPickerProps` 的自制组件。TypeScript 会指出这些地方。
+
+- [新增的](#what-is-new)中列出的控件可以省略 `value` 和 `onChange`，所以在类型上两者都可能是 `undefined`。`Progress` 的 `value` 和 `max`，以及 `ProgressCircle` 和 `Meter` 的 `max` 也一样
+- `Image`、`Gallery`、`Video`、`Frame`、`AspectRatio` 和小窗口的 `ratio` 可以是数字，也可以是 `'16 / 9'` 这样的文字
 
 ### 行为有变化的 {#what-behaves-in-another-way}
 
@@ -67,6 +76,13 @@
 - 在 Safari 中，`Gallery` 和 `Carousel` 还在移动时继续操作，也会停在正确的图片上
 - `@najimu/chat` 新增了视频通话的界面：`VideoCall`、`CallLobby`、`IncomingCall`，以及用于摄像头和麦克风的 `useCallMedia`。请参阅[视频通话](./components/calls.md)
 - 新增软件包 `@najimu/organization`，包含管理组织的组件：成员、邀请、权限和团队。请看[组织](./components/organizations.md)
+- `@najimu/charts` 新增了监控画面用的图表：`TimeSeriesChart`、`Gauge`、`Histogram`、`StateTimeline`、`HostMap`、`ServiceMap`、`FlameGraph`、`Candlestick`、`Treemap`、`Funnel` 和 `Sankey`。请看[图表](./charts.md#numbers-that-are-watched)
+- `BarChart` 可用 `stacked="share"` 堆叠 100% 的占比，用系列的 `rowColors` 说明颜色的含义。`BarChart`、`LineChart` 和 `DonutChart` 新增了按下时的 `onOpen`
+- `@najimu/dashboard` 新增 `TimeRangePicker`、`RefreshButton`、`QueryField`、`LogView`、`TraceView`、`AlertList` 和 `ServiceGoal`。请看[仪表板](./components/dashboards.md#the-time-that-all-of-it-shows)
+- `Dashboard` 的小部件可用 `enlargeable` 放大到整个页面，也可以写 `description`。`DataGrid` 新增 `onSort` 和 `onAdd`，`Board` 的列新增 `actions` 和 `footer`，`Schedule` 的日程新增 `place`
+- `@najimu/icons` 新增了手、挂断电话、关闭摄像头和共享屏幕的图标
+- 快速连续按下时，图片库和轮播不再停在中途
+- 把含有很长代码的页面保存为图片时，页面不再卡住
 
 ## 0.1.4 {#new-in-014}
 
@@ -78,4 +94,4 @@
 - `BarChart` 可以用 `rowColor` 为单根柱子指定颜色，`BarList` 接受 `null` 和 `note`，`ScatterChart` 有了按下时调用的 `onOpen`。请看[图表](./charts.md)
 - `EventTimeline` 把不重叠的 `periods` 放在同一列
 
-<!-- translated from: b7005d173c18 -->
+<!-- translated from: 5a7dd432ddfd -->
