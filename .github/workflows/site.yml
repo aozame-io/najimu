@@ -61,7 +61,7 @@ jobs:
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           repository: aozame-io/sodatsu
-          ref: ee342376ca2510632fb9631572358ad2c0e2dd9b
+          ref: 15ad7b9e8cbd2684a69f5c6f1870db528403d3f7
           path: .sodatsu
           persist-credentials: false
       - name: mise（ツール）
