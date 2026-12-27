@@ -91,6 +91,8 @@ There is **no error** for these.
 - A widget of a `Dashboard` opens over the whole page with `enlargeable`, and has a `description`. `DataGrid` has `onSort` and `onAdd`, the columns of a `Board`
   have `actions` and a `footer`, and an event of a `Schedule` has a `place`
 - `@najimu/icons` has a hand, a phone that hangs up, a camera that is off, and a shared screen
+- A page that carries its CSS in itself can take only the styles of the charts on it, such as `@najimu/charts/styles/barChart.css`. See [Charts](./charts.md#only-the-styles-of-some-charts)
+- Escape puts the numbers away in `StateTimeline`, `Treemap` and `Sankey` too
 - A gallery and a carousel no longer stop halfway when they are pressed quickly
 - Saving a page with long code as a picture no longer freezes it
 - The focus goes back to where it was also when the app takes an open `Dialog`, `ConfirmDialog`, `Drawer` or `FilePreview` off the page, such as in `onCancel`

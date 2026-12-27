@@ -82,6 +82,8 @@
 - `@najimu/dashboard` 新增 `TimeRangePicker`、`RefreshButton`、`QueryField`、`LogView`、`TraceView`、`AlertList` 和 `ServiceGoal`。请看[仪表板](./components/dashboards.md#the-time-that-all-of-it-shows)
 - `Dashboard` 的小部件可用 `enlargeable` 放大到整个页面，也可以写 `description`。`DataGrid` 新增 `onSort` 和 `onAdd`，`Board` 的列新增 `actions` 和 `footer`，`Schedule` 的日程新增 `place`
 - `@najimu/icons` 新增了手、挂断电话、关闭摄像头和共享屏幕的图标
+- 把 CSS 放在页面自身里时，可以只读取所用图表的样式，例如 `@najimu/charts/styles/barChart.css`。请看[图表](./charts.md#only-the-styles-of-some-charts)
+- 在 `StateTimeline`、`Treemap` 和 `Sankey` 中，按 Esc 也会收起数字
 - 快速连续按下时，图片库和轮播不再停在中途
 - 把含有很长代码的页面保存为图片时，页面不再卡住
 - 应用把打开着的 `Dialog`、`ConfirmDialog`、`Drawer`、`FilePreview` 等从页面上移除时，焦点也会回到打开之前的位置。在 `onCancel` 中移除也一样
@@ -96,4 +98,4 @@
 - `BarChart` 可以用 `rowColor` 为单根柱子指定颜色，`BarList` 接受 `null` 和 `note`，`ScatterChart` 有了按下时调用的 `onOpen`。请看[图表](./charts.md)
 - `EventTimeline` 把不重叠的 `periods` 放在同一列
 
-<!-- translated from: 4848b8fe8c66 -->
+<!-- translated from: 1d4466e34645 -->
