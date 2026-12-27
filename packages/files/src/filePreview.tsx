@@ -4,7 +4,7 @@ import { wordsOf } from '#core/internal';
 import { ChevronLeftIcon, ChevronRightIcon, CloseIcon } from '#icons';
 import { useEffect, useRef, type ReactNode } from '#jsx';
 import { IconButton, VisuallyHidden } from '#ui';
-import { enCommon, cx, isShown, motionStyles as m } from '#ui/internal';
+import { enCommon, cx, isShown, motionStyles as m, useClosedLast } from '#ui/internal';
 
 import { FileContent } from './fileContent';
 import { viewerFor, type FileSource, type FileViewer } from './fileReading';
@@ -60,6 +60,7 @@ export function FilePreview<T extends FileItem>(props: FilePreviewProps<T>) {
     if (isOpen) dialog.showModal();
     else dialog.close();
   }, [isOpen]);
+  useClosedLast(dialogRef);
   const step = (by: 1 | -1): void => {
     const next = files[at + by];
     if (next !== undefined) onCurrent(next.id);

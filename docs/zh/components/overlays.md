@@ -136,6 +136,7 @@ export default function Rename() {
 - 要从代码中打开，例如用快捷键或在服务器回应之后，请用自己的状态保存 `open`，并传入 `onClose`。这时不需要 `id`：
   `<Dialog title="Rename the file" open={open} onClose={() => setOpen(false)}>`。浏览器关闭它时，例如按 Escape 或带 `closes` 的按钮，
   会调用 `onClose`
+- 也可以只在打开时才放到页面上：`{open && <Dialog title="Rename the file" open onClose={() => setOpen(false)}>…</Dialog>}`。焦点同样会回到原处
 - 继续操作的按钮放在 `DialogActions` 的最后
 
 <!-- props: Dialog -->
@@ -405,4 +406,4 @@ export default function Commands() {
 
 <!-- props: CommandPalette Command -->
 
-<!-- translated from: 73b7c6c7d7ab -->
+<!-- translated from: 1aaebdb1c937 -->

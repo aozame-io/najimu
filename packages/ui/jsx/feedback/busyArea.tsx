@@ -6,6 +6,7 @@ import { useEffect, useRef, type ReactNode } from '#jsx';
 import { cx } from '../../src/dom';
 import { Button } from '../buttons/button';
 import { VisuallyHidden } from '../layout/layout';
+import { useClosedLast } from '../overlays/closeQuietly';
 import { enCommon } from '../words/wordsCommon';
 import { BLOCKED, keepsWorking } from './busyEvents';
 import { Spinner } from './progress';
@@ -110,6 +111,7 @@ export function BusyArea(props: BusyAreaProps) {
       dialog.removeEventListener('close', onClosed);
     };
   }, [busy, page]);
+  useClosedLast(dialogRef);
 
   const sign =
     busy && (label !== undefined || onCancel !== undefined) ? (
