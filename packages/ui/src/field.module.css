@@ -118,48 +118,60 @@ select.input[multiple] {
 
 /*
  * Our own arrow, as on the other fields that open a list, in place of the browser's, which differs
- * from one system to the next. Two short lines, drawn in the color of the theme.
+ * from one system to the next. It is drawn in the color of the theme, as two lines that each cross
+ * half of the same box: there is one place and one size for both, so nothing can move them apart.
  */
 select.input:not([multiple]) {
   --arrow: var(--najimu-text-muted);
+  --arrow-gap: 9px;
+
+  /* A line from the upper corner of the box, at 45 degrees, is sqrt(2) px away from the middle of the box */
+  --arrow-line:
+    transparent calc(50% - 2.11px), var(--arrow) calc(50% - 2.11px),
+    var(--arrow) calc(50% - 0.71px), transparent calc(50% - 0.71px);
 
   padding-inline-end: var(--najimu-control-s);
   appearance: none;
   background-image:
-    linear-gradient(
-      45deg,
-      transparent calc(50% - 0.7px),
-      var(--arrow) calc(50% - 0.7px),
-      var(--arrow) calc(50% + 0.7px),
-      transparent calc(50% + 0.7px)
-    ),
-    linear-gradient(
-      135deg,
-      transparent calc(50% - 0.7px),
-      var(--arrow) calc(50% - 0.7px),
-      var(--arrow) calc(50% + 0.7px),
-      transparent calc(50% + 0.7px)
-    );
+    linear-gradient(45deg, var(--arrow-line)), linear-gradient(-45deg, var(--arrow-line));
   background-repeat: no-repeat;
-  background-position:
-    right 13px center,
-    right 9px center;
-  background-size: 5px 5px;
+  background-position: right var(--arrow-gap) center;
+  background-size: 9px 5px;
 }
 
 select.input:not([multiple]):dir(rtl) {
-  background-position:
-    left 13px center,
-    left 9px center;
+  background-position-x: left var(--arrow-gap);
 }
 
 select.input:not([multiple]):hover:not(:disabled) {
   --arrow: var(--najimu-text);
 }
 
+/* High contrast: the system takes gradients away, and with them the arrow. So its colors are named here */
 @media (forced-colors: active) {
   select.input:not([multiple]) {
-    --arrow: CanvasText;
+    --arrow: FieldText;
+
+    color: FieldText;
+    forced-color-adjust: none;
+    background-color: Field;
+    border-color: ButtonBorder;
+  }
+
+  select.input:not([multiple]):focus {
+    outline-color: Highlight;
+  }
+
+  select.input:not([multiple]):disabled {
+    --arrow: GrayText;
+
+    color: GrayText;
+    border-color: GrayText;
+    opacity: 1;
+  }
+
+  select.input:not([multiple]):hover:not(:disabled) {
+    --arrow: FieldText;
   }
 }
 
@@ -345,5 +357,10 @@ select.input:not([multiple]):hover:not(:disabled) {
 @media (pointer: coarse) {
   .input {
     font-size: var(--najimu-text-l);
+  }
+
+  /* The room for the arrow is wider here, and the arrow stands further from the frame */
+  select.input:not([multiple]) {
+    --arrow-gap: 12px;
   }
 }
