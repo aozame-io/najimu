@@ -76,6 +76,7 @@
 - 在 Safari 中，`Gallery` 和 `Carousel` 还在移动时继续操作，也会停在正确的图片上
 - `@najimu/chat` 新增了视频通话的界面：`VideoCall`、`CallLobby`、`IncomingCall`，以及用于摄像头和麦克风的 `useCallMedia`。请参阅[视频通话](./components/calls.md)
 - 新增软件包 `@najimu/organization`，包含管理组织的组件：成员、邀请、权限和团队。请看[组织](./components/organizations.md)
+- `@najimu/organization` 有用来整理部门和人员的 `OrgEditor`，以及用来选择人员、部门或职位的输入框 `OrgSelect`。参见[组织](./components/organizations.md#departments-and-their-people)
 - `@najimu/charts` 新增了监控画面用的图表：`TimeSeriesChart`、`Gauge`、`Histogram`、`StateTimeline`、`HostMap`、`ServiceMap`、`FlameGraph`、`Candlestick`、`Treemap`、`Funnel` 和 `Sankey`。请看[图表](./charts.md#numbers-that-are-watched)
 - `BarChart` 可用 `stacked="share"` 堆叠 100% 的占比，用系列的 `rowColors` 说明颜色的含义。`BarChart`、`LineChart` 和 `DonutChart` 新增了按下时的 `onOpen`
 - `@najimu/dashboard` 新增 `TimeRangePicker`、`RefreshButton`、`QueryField`、`LogView`、`TraceView`、`AlertList` 和 `ServiceGoal`。请看[仪表板](./components/dashboards.md#the-time-that-all-of-it-shows)
@@ -95,4 +96,4 @@
 - `BarChart` 可以用 `rowColor` 为单根柱子指定颜色，`BarList` 接受 `null` 和 `note`，`ScatterChart` 有了按下时调用的 `onOpen`。请看[图表](./charts.md)
 - `EventTimeline` 把不重叠的 `periods` 放在同一列
 
-<!-- translated from: 0da0eaeffaa9 -->
+<!-- translated from: 4848b8fe8c66 -->

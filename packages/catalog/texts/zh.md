@@ -3837,6 +3837,46 @@ VRM 是人物的文件。通过 `vrm` 传入 `@pixiv/three-vrm` 后，人物会�
 
 在任何宽度下都纵向排列，并展开所有团队。
 
+## components-orgeditor
+
+用来整理组织的部门和其中的人员。
+
+- 可以添加、重命名、移动和删除部门。被删除部门中的内容会移到上一级
+- 可以为人员设置部门和职位。组件不会创建新人员，请把这个操作放在 `unitActions` 中
+- 数据是两个简单的列表。`onChange` 会得到两者以及更改的内容，这样可以只保存更改的部分
+
+## components-orgeditor--moving
+
+人员离开部门时，所在的行会连同按钮一起消失，焦点会留在原来的部门上。
+
+## components-orgeditor--own-actions
+
+`memberActions` 和 `unitActions` 用来放置由应用自己完成的操作。
+
+## components-orgeditor--read-only
+
+用于只能查看的人。
+
+## components-orgeditor--empty
+
+创建第一个部门之前。
+
+## components-orgselect
+
+通过输入文字，从组织中查找一个人、一个部门或一个职位。
+
+- `kind` 决定选择哪一种。人员也可以按部门、职位和邮箱地址查找
+- 值是 id；职位则为职位名称本身。加上 `name` 后，表单会发送它
+- 已离开的人会保持选中，输入框会说明这一点，直到用户选择其他人
+
+## components-orgselect--gone
+
+已经不在组织中的人。
+
+## components-orgselect--approver
+
+流程中的一个步骤：审批者可以是人员、部门或职位，并且可以通知多个人。
+
 ## examples-manage-an-organization
 
 管理组织的页面：成员与邀请、每个角色能做什么，以及团队。请复制 `stories/organization/` 中的文件，并把 `later` 换成自己的请求。谁可以做什么由服务器决定，并且每个请求都必须再次检查。
@@ -3847,4 +3887,4 @@ VRM 是人物的文件。通过 `vrm` 传入 `@pixiv/three-vrm` 后，人物会�
 
 ## examples-manage-an-organization--teams
 
-先在图中选择团队，再决定移动到哪里。
+整理部门和其中的人员。下方的图显示同样的内容。

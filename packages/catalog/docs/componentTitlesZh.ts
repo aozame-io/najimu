@@ -166,6 +166,8 @@ export const TITLES_ZH: Readonly<Record<string, string>> = {
   'What each role may do': '每个角色能做什么',
   'Switch of organizations': '组织切换',
   'Teams as a chart': '团队结构图',
+  'Editor of departments and people': '部门和人员的编辑',
+  'Person, department or title': '选择人员、部门或职位',
   Schedule: '日程表',
   'List that loads more': '加载更多的列表',
   'Very long list': '很长的列表',

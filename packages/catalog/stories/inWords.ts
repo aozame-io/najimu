@@ -28,7 +28,8 @@ function propsInWords(props: Record<string, unknown>, host = false): Record<stri
     if (
       (typeof value === 'string' && TEXTS.test(name)) ||
       LISTS.test(name) ||
-      (isPlain(value) && THINGS.test(name))
+      // An organization, under whatever name
+      (isPlain(value) && (THINGS.test(name) || 'units' in value))
     )
       next[name] = inWords(value);
     // An `<option>` without a value has its text as the value

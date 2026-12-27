@@ -1,0 +1,4 @@
+/* Only there to find the form around the field: the field itself takes the place */
+.org-select {
+  display: contents;
+}

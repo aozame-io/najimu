@@ -1513,6 +1513,40 @@ export const PROPS_JA: Readonly<Record<string, string>> = {
     '送るボタンの前に置くボタン。ダイアログの中の「キャンセル」など。',
   'The name of the button that sends: `Send invitations`.':
     '送るボタンの名前。省くと「招待を送る」です。',
+  'What it is, for screen readers: `Departments`.':
+    '何の部品かを、スクリーンリーダーに伝える名前。「部署」など。',
+  'The departments and the people. Left out, the control keeps them itself.':
+    '部署と人。省くと部品が自分で持ちます。',
+  'What there is at first, where the app does not keep it.':
+    'アプリが値を持たないときの、最初の部署と人。',
+  'Called with everything as it is now, and with what was changed.':
+    '今の全部のデータと、変わったところが渡されます。',
+  'Shows a field that finds a person and opens their department.':
+    '人を探す欄を出します。見つけた人を選ぶと、その人の部署が開きます。',
+  'For people who may look, but not change it.': '見るだけで、変えられない人のためのものです。',
+  'What else can be done with a person, as `MenuItem`s: change their name, take them out.':
+    '人にできるほかの操作を `MenuItem` で返します。名前を変える、外すなど。',
+  'What else can be done in a department, as `MenuItem`s: add somebody new. Gets `undefined` for the people who are in none.':
+    '部署でできるほかの操作を `MenuItem` で返します。新しい人を足すなど。所属の無い人の欄では `undefined` が渡されます。',
+  'Makes the id of a new department. Left out, it is a long random one.':
+    '新しい部署の id を作ります。省くと、長いランダムな id になります。',
+  'Those of one department stand in this order.': '同じ部署の中の部署は、この順に並びます。',
+  'The titles there are, in the order to choose from. Others that members have come after them.':
+    '選べる役職。この順に並びます。メンバーに付いているほかの役職は、この後に続きます。',
+  'The id of the department it is in. Left out, it is at the top.':
+    '上の部署の id。省くと一番上の部署になります。',
+  'It tells people of the same name apart, and finds them.':
+    '同じ名前の人を見分けるためのもので、検索にも使います。',
+  'The id of the department they are in. Left out, they are in none.':
+    '所属する部署の id。省くと、どの部署にも入りません。',
+  'What they are there: `Head of sales`.': 'その部署での役職。「営業責任者」など。',
+  'The departments and the people to choose from.': '選ぶ元になる部署と人。',
+  'What is chosen: a `person`, a department (`unit`), or a `title`, whoever has it.':
+    '何を選ぶか。人は `person`、部署は `unit`、役職は `title`。役職は、誰が就いているかに関係なく選びます。',
+  'The id of what is chosen, and for a title the title itself. Left out, the control keeps it itself.':
+    '選んだものの id。役職では役職名そのもの。省くと部品が自分で持ちます。',
+  'Gets the id, and what is chosen with its name as `title`. Both are `undefined` when the field is emptied.':
+    'id と、選んだ項目が渡されます。項目の `title` が名前です。欄を空にすると、どちらも `undefined` です。',
   'The teams at the top: most often one, the organization itself.':
     '一番上のチーム。たいていは組織そのものの 1 つです。',
   'The ids of the teams whose own teams show. Left out, the chart keeps it itself.':

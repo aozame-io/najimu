@@ -244,9 +244,124 @@ export default function Teams() {
 }
 ```
 
-这个图不能用拖动来移动团队。在大图中，目标位置会远在窗口之外，而且不是每个人都能拖动。请让用户先选择团队，再用 [`Dialog`](./overlays.md) 中的 [`TreeSelect`](./choosing.md) 选择新的位置。下面的示例就是这样做的。
+这个图本身不能更改任何内容。要让用户整理部门，请使用 [`OrgEditor`](#departments-and-their-people)，并用 `orgUnits` 把它的数据交给这个图。
 
 <!-- props: OrgChart OrgUnit -->
+
+## 部门与人员 {#departments-and-their-people}
+
+`OrgEditor` 用来整理组织。可以添加、重命名、移动和删除部门，也可以为人员设置部门和职位。用手指、键盘或手机都能操作，不需要拖动。
+
+```tsx file=src/Departments.tsx live=460
+import { OrgEditor, type OrgData } from '@najimu/organization/react';
+import { MenuItem } from '@najimu/ui/react';
+import { useState } from 'react';
+
+const FIRST: OrgData = {
+  units: [
+    { id: 'harbor', name: 'Harbor Coffee' },
+    { id: 'product', name: 'Product', parent: 'harbor' },
+    { id: 'sales', name: 'Sales', parent: 'harbor' },
+  ],
+  members: [
+    { id: 'aoi', name: 'Aoi Tanaka', unit: 'harbor', title: 'Managing director' },
+    { id: 'ben', name: 'Ben Okafor', unit: 'product', title: 'Head of product' },
+    { id: 'chloe', name: 'Chloé Martin', unit: 'sales' },
+    { id: 'dai', name: 'Dai Nguyen' },
+  ],
+};
+
+export default function Departments() {
+  const [org, setOrg] = useState(FIRST);
+  return (
+    <OrgEditor
+      label="Departments"
+      search
+      value={org}
+      onChange={(next, change) => {
+        setOrg(next);
+        console.log('save', change);
+      }}
+      memberActions={({ id }) => (
+        <MenuItem
+          title="Remove"
+          tone="danger"
+          onClick={() => setOrg({ ...org, members: org.members.filter((one) => one.id !== id) })}
+        />
+      )}
+    />
+  );
+}
+```
+
+- 数据是两个简单的列表，和数据库中的一样。部门用 `parent` 写明上级部门，人员用 `unit` 写明所在部门
+- `onChange` 会得到当前的全部数据，以及只包含更改内容的 `change`，这样可以只保存更改的部分
+- 删除前会先询问。被删除部门中的人员和下级部门会移到上一级，不会有人丢失
+- 数据中的 `titles` 是可以选择的职位。已经有人担任的职位会自动出现，也可以输入新的职位
+- 人员由你的应用提供。可以在 `memberActions` 和 `unitActions` 中放置用于添加、编辑或删除人员的 `MenuItem`
+- `readOnly` 显示同样的内容，但没有按钮，适合只能查看的人
+- 一个人只能属于一个部门。部门的顺序就是列表的顺序，这个组件不会更改它
+
+`orgUnits(org)` 用这两个列表生成带有人数的树，可以交给 `OrgChart`，或作为 [`TreeSelect`](./choosing.md) 的 `items`。
+
+<!-- props: OrgEditor OrgData OrgDepartment OrgMember -->
+
+## 选择人员或部门 {#choose-a-person-or-a-department}
+
+`OrgSelect` 是一个输入框，通过输入文字来查找一个人、一个部门或一个职位。`kind` 决定选择哪一种。人员也可以按部门、职位和邮箱地址查找。
+
+```tsx file=src/Approver.tsx live=320
+import { OrgSelect, type OrgData, type OrgKind } from '@najimu/organization/react';
+import { Button, FormField, SegmentedControl, Stack } from '@najimu/ui/react';
+import { useState } from 'react';
+
+const ORG: OrgData = {
+  units: [
+    { id: 'harbor', name: 'Harbor Coffee' },
+    { id: 'sales', name: 'Sales', parent: 'harbor' },
+  ],
+  members: [
+    { id: 'aoi', name: 'Aoi Tanaka', unit: 'harbor', title: 'Managing director' },
+    { id: 'chloe', name: 'Chloé Martin', unit: 'sales', title: 'Head of sales' },
+  ],
+};
+
+const KINDS: { id: OrgKind; title: string }[] = [
+  { id: 'person', title: 'Person' },
+  { id: 'unit', title: 'Department' },
+  { id: 'title', title: 'Title' },
+];
+
+export default function Approver() {
+  const [kind, setKind] = useState<OrgKind>('person');
+  return (
+    <form>
+      <Stack>
+        <SegmentedControl
+          label="Approved by"
+          name="kind"
+          items={KINDS}
+          value={kind}
+          onChange={setKind}
+        />
+        <FormField label="Approver" required>
+          {(control) => <OrgSelect {...control} key={kind} org={ORG} kind={kind} name="approver" />}
+        </FormField>
+        <Button type="submit">Save</Button>
+      </Stack>
+    </form>
+  );
+}
+```
+
+- 值是 id；选择职位时，值就是职位名称本身。`onChange` 还会得到所选的项目，其 `title` 是名称
+- 加上 `name` 后，即使应用不保存状态，表单也会发送 id
+- 如果三种都可以选择，请像上面那样先让用户选择种类。更换 `key` 可以在种类改变时清空输入框
+- 已离开组织的人仍保持选中，输入框会说明这一点。服务器也应该检查
+- 要选择多个人，请把 `orgItems(org, 'person')` 交给 [`MultiSelect`](./choosing.md)
+- 如果服务器上有数千人，请使用带有 `onSearch` 的 [`ComboBox`](./choosing.md)，并用 `orgItems` 把找到的人变成项目
+
+<!-- props: OrgSelect -->
 
 ## 切换组织 {#switch-between-organizations}
 
@@ -280,6 +395,6 @@ export default function Switcher() {
 
 目录中的
 [Examples / Manage an organization](https://aozame-io.github.io/najimu/catalog/?path=/story/examples-manage-an-organization--people)
-有组合好的页面：成员与邀请、角色，以及可以移动的团队。文件在 `packages/catalog/stories/organization` 中。
+有组合好的页面：成员与邀请、角色，以及部门和其中的人员。文件在 `packages/catalog/stories/organization` 中。
 
-<!-- translated from: 59a908bfe119 -->
+<!-- translated from: 788db22b7f7b -->

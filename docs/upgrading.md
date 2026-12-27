@@ -82,6 +82,7 @@ There is **no error** for these.
 - `@najimu/chat` has the screens of a video call: `VideoCall`, `CallLobby`, `IncomingCall`, and `useCallMedia` for the camera and the
   microphone. See [Video calls](./components/calls.md)
 - A new package, `@najimu/organization`, has the parts to manage an organization: members, invitations, permissions, teams. See [Organizations](./components/organizations.md)
+- `@najimu/organization` has `OrgEditor`, which puts departments and their people in order, and `OrgSelect`, a field for a person, a department or a title. See [Organizations](./components/organizations.md#departments-and-their-people)
 - `@najimu/charts` has the charts of a monitoring screen: `TimeSeriesChart`, `Gauge`, `Histogram`, `StateTimeline`, `HostMap`, `ServiceMap`, `FlameGraph`, `Candlestick`, `Treemap`,
   `Funnel` and `Sankey`. See [Charts](./charts.md#numbers-that-are-watched)
 - `BarChart` stacks shares of 100% with `stacked="share"`, and `rowColors` of a series says what its colors mean. `BarChart`, `LineChart` and `DonutChart` have

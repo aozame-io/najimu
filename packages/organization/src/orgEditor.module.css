@@ -1,0 +1,110 @@
+.editor {
+  display: grid;
+  gap: var(--najimu-space-l);
+  min-width: 0;
+  container-type: inline-size;
+}
+
+.bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--najimu-space-m);
+  align-items: center;
+}
+
+.find {
+  flex: 1 1 14rem;
+}
+
+.halves {
+  display: grid;
+  gap: var(--najimu-space-l);
+}
+
+/* A department is chosen above its people. A long tree scrolls, so that they stay in sight */
+.tree {
+  min-width: 0;
+  max-height: 16rem;
+  overflow: auto;
+  border: 1px solid var(--najimu-border);
+  border-radius: var(--najimu-radius-m);
+}
+
+.panel {
+  min-width: 0;
+}
+
+.panel:focus-visible {
+  outline: 2px solid var(--najimu-accent-text);
+  outline-offset: 4px;
+  border-radius: var(--najimu-radius-s);
+}
+
+/* The rows begin where the name of the department does */
+.panel > div > ul > li {
+  padding-inline: 0;
+}
+
+.head {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--najimu-space-s) var(--najimu-space-m);
+  align-items: center;
+  justify-content: space-between;
+  padding-bottom: var(--najimu-space-m);
+}
+
+.actions {
+  display: flex;
+  gap: var(--najimu-space-s);
+  align-items: center;
+}
+
+.row {
+  display: flex;
+  flex: 1;
+  gap: var(--najimu-space-s);
+  align-items: center;
+  min-width: 0;
+}
+
+.person {
+  display: flex;
+  flex: 1;
+  gap: var(--najimu-space-m);
+  align-items: center;
+  min-width: 0;
+  border-radius: var(--najimu-radius-s);
+}
+
+.person.is-found {
+  background: var(--najimu-accent-soft);
+}
+
+.words {
+  display: grid;
+  flex: 1;
+  min-width: 0;
+}
+
+.name {
+  font-weight: var(--najimu-weight-medium);
+  overflow-wrap: anywhere;
+}
+
+.more {
+  font-size: var(--najimu-text-s);
+  color: var(--najimu-text-muted);
+  overflow-wrap: anywhere;
+}
+
+@container (width >= 40rem) {
+  .halves {
+    grid-template-columns: minmax(12rem, 2fr) minmax(0, 3fr);
+    align-items: start;
+  }
+
+  .tree {
+    max-height: 32rem;
+  }
+}
