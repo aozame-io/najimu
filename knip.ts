@@ -59,6 +59,7 @@ export default {
         ...part.entry,
         'tests/fixtures/*.ts',
         'tests/fixtures/manyPage.tsx',
+        'tests/fixtures/goneDialogs.tsx',
         'tests/fixtures/formsPage.tsx',
         'tests/fixtures/reactApp/main.tsx',
       ],
