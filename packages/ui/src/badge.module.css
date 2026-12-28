@@ -1,7 +1,7 @@
 .badge {
   flex: none;
   padding: var(--najimu-space-2xs) var(--najimu-space-m);
-  font-size: var(--najimu-text-s);
+  font-size: var(--najimu-text-m);
   font-weight: var(--najimu-weight-medium);
   color: var(--najimu-text-muted);
   white-space: nowrap;
