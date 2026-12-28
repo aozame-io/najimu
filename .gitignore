@@ -6,6 +6,9 @@ coverage
 site/.vitepress/cache
 site/.vitepress/dist
 site/.vitepress/channels
+site/.vitepress/preview
+site/.vitepress/previews.json
+site/.vitepress/pages
 docs/.snippets
 catalog-static
 # yomiyasu の検査の記録

@@ -46,11 +46,14 @@ mise run test:e2e   # 部品をブラウザーで人のように操作する試�
 
 mise run dev:samples   # サンプルアプリ（samples/）を開く
 mise run dev:catalog   # カタログ（packages/catalog）を開く
+mise run catalog:compare   # カタログを、分かれる前の main と見くらべられる形で作る。catalog:compare:open で開く
 mise run site:dev      # ガイドのサイト（docs/ と site/）を開く
 mise run site:build    # ガイドとカタログとサンプルアプリを、公開する形にビルドする
 ```
 
 - パッケージの間の依存に輪は作りません。ほかのパッケージの中身は `internal.ts` から読みます。
+- PR を出すと、その PR のカタログを main と見くらべられるページが公開され、リンクが PR のコメントに付きます
+  （[`preview.yml`](.github/workflows/preview.yml)）。フォークからの PR では公開しません。
 - npm の形を作る仕組みは [`scripts/library`](scripts/library)、それを入れて試す仕組みは [`tests/packed.ts`](tests/packed.ts) です。
 - npm への公開の手順は [docs/RELEASE.md](docs/RELEASE.md) にあります。
 - ガイドとカタログは、main に入ると GitHub Pages に出ます（[`site.yml`](.github/workflows/site.yml)）。ガイドの訳の決まりは
