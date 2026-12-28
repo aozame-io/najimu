@@ -46,6 +46,7 @@ mise run test:e2e   # 部品をブラウザーで人のように操作する試�
 
 mise run dev:samples   # サンプルアプリ（samples/）を開く
 mise run dev:catalog   # カタログ（packages/catalog）を開く
+mise run catalog:compare   # カタログを、分かれる前の main と見くらべられる形で作る。catalog:compare:open で開く
 mise run site:dev      # ガイドのサイト（docs/ と site/）を開く
 mise run site:build    # ガイドとカタログとサンプルアプリを、公開する形にビルドする
 ```

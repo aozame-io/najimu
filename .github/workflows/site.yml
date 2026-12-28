@@ -10,6 +10,8 @@
 # 作れなかったときは、レポート抜きでサイトを出す。新しくするために、毎朝にも動く（日本時間の 7 時台が目安）。
 #
 # **最初の 1 回だけ、リポジトリの Settings → Pages → Source を「GitHub Actions」にする。** していないと deploy で落ちる。
+# PR ごとのカタログのプレビュー（preview.yml が作る）は /pr/<番号>/ に置く。previews_only で起動すると、サイトは
+# 前に作ったものを使い、プレビューだけを入れ替える。
 # 鍵は置かない（Pages への認証は OIDC）。
 name: Site
 
@@ -32,18 +34,24 @@ on:
     # 日本時間の 3:10。GitHub の schedule は 3 時間半から 4 時間ほど遅れて動いているので、その分だけ早くしてある
     - cron: '10 18 * * *'
   workflow_dispatch:
+    inputs:
+      previews_only:
+        description: サイトは作り直さず、PR のプレビューだけを入れ替える
+        type: boolean
+        default: false
 
 permissions: {}
 
 concurrency:
   # 出している途中で止めない。続けて入ったら、待っている分は最後の 1 つだけ残る。PR は、古い分を止める
-  group: site-${{ github.event_name == 'pull_request' && github.ref || 'main' }}
+  # プレビューだけの実行は別に数える。待っているサイトの更新を押し出さないため
+  group: site-${{ github.event_name == 'pull_request' && github.ref || inputs.previews_only && 'previews' || 'main' }}
   cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 jobs:
   report:
     name: 開発レポートを作る
-    if: github.event_name != 'pull_request'
+    if: github.event_name != 'pull_request' && !inputs.previews_only
     runs-on: ubuntu-24.04
     timeout-minutes: 15
     permissions:
@@ -108,7 +116,7 @@ jobs:
     name: サイトをビルドする
     needs: report
     # 開発レポートが作れなくても、サイトは出す。PR では作らない
-    if: ${{ !cancelled() }}
+    if: ${{ !cancelled() && !inputs.previews_only }}
     runs-on: ubuntu-24.04
     timeout-minutes: 30
     permissions:
@@ -141,23 +149,64 @@ jobs:
           name: dev-report
           path: site/.vitepress/channels/dev-report
       - if: github.event_name != 'pull_request'
-        uses: actions/upload-pages-artifact@184611a949513b20f61dfa428290541c8711cfdf # v5.0.1
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
+          # 名前は site/previews.ts の CHANNELS と同じ。プレビューだけを入れ替えるときにも使う
+          name: site-channels
           path: site/.vitepress/channels
+          if-no-files-found: error
+          retention-days: 30
 
   deploy:
     name: GitHub Pages に出す
     needs: build
     # build は report の失敗を越えて走るので、ここも build の結果だけを見る
-    if: ${{ !cancelled() && needs.build.result == 'success' && github.event_name != 'pull_request' }}
+    if: >-
+      ${{ !cancelled() && github.event_name != 'pull_request'
+      && (needs.build.result == 'success' || inputs.previews_only) }}
     runs-on: ubuntu-24.04
-    timeout-minutes: 10
+    timeout-minutes: 15
+    # サイトの更新とプレビューの入れ替えを並べない。待っている分が捨てられても、後の実行が最新のものを全部そろえる
+    concurrency:
+      group: pages
+      cancel-in-progress: false
     permissions:
+      contents: read
+      # サイトとプレビューの artifact を読む
+      actions: read
+      # プレビューの場所を PR に書く
+      pull-requests: write
       pages: write
       id-token: write
     environment:
       name: github-pages
       url: ${{ steps.deploy.outputs.page_url }}
     steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: bun（scripts/pages.ts を動かすだけ。依存は入れない）
+        uses: jdx/mise-action@409a78585f16b1cb5a75497118d8054c35839b01 # v5.6.2
+        env:
+          SKIP_DEPS: '1'
+        with:
+          version: 2026.12.13
+          install_args: bun
+          cache: false
+      - name: サイトと PR のプレビューをそろえる
+        run: bun scripts/pages.ts assemble
+        env:
+          GH_TOKEN: ${{ github.token }}
+          # サイトを作った実行の番号。プレビューだけを入れ替えるときは空で、前に作ったサイトを使う
+          SITE_RUN: ${{ !inputs.previews_only && github.run_id || '' }}
+      - uses: actions/upload-pages-artifact@184611a949513b20f61dfa428290541c8711cfdf # v5.0.1
+        with:
+          path: site/.vitepress/pages
       - id: deploy
         uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5.0.1
+      - name: プレビューの場所を PR に書く
+        # サイトはもう出ているので、書けなくても落とさない
+        continue-on-error: true
+        run: bun scripts/pages.ts comment
+        env:
+          GH_TOKEN: ${{ github.token }}

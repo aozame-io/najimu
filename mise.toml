@@ -219,6 +219,17 @@ depends = ["setup"]
 dir = "packages/catalog"
 run = "bunx --bun soroe dev"
 
+[tasks."catalog:compare"]
+description = "カタログを、分かれる前の main と見くらべられる形で site/.vitepress/preview に作る（PR では preview.yml が公開する）"
+depends = ["setup"]
+# 引数は比べる相手のブランチ（例: `mise run catalog:compare -- origin/main`）
+run = "bun scripts/catalogPreview.ts"
+
+[tasks."catalog:compare:open"]
+description = "catalog:compare で作ったカタログを開く。変わった見本の一覧は「Review」から"
+depends = ["setup"]
+run = "bunx --bun soroe preview -o site/.vitepress/preview"
+
 [tasks."docs:check"]
 description = "docs/ のコードを、npm に出す形の部品に当てて型を確かめる"
 depends = ["setup"]

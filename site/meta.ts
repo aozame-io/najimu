@@ -20,3 +20,6 @@ export const CATALOG_DIR = 'catalog';
 
 /** サンプルアプリ（samples/）を置くフォルダ。`<SITE>apps/` で開く */
 export const APPS_DIR = 'apps';
+
+/** PR ごとのカタログ（.github/workflows/preview.yml）を置くフォルダ。`<SITE>pr/<番号>/` で開く */
+export const PREVIEWS_DIR = 'pr';
