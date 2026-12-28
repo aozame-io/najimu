@@ -7,7 +7,7 @@
 # Pages は 1 回のデプロイで全体が入れ替わるので、毎回全チャンネルを作る。
 # main に入ったときと、リリースがタグを打った後（release.yml が起動する）に動く。PR では、ビルドできるかだけを見る（ガイドの見本は ci.yml が動かして確かめる）。
 # 開発レポート（PR・CI・リリースの数字。Sodatsu で作る。設定は sodatsu.config.ts）は /dev-report/ に置く。
-# 作れなかったときは、レポート抜きでサイトを出す。新しくするために、毎朝 7 時台（日本時間）にも動く。
+# 作れなかったときは、レポート抜きでサイトを出す。新しくするために、毎朝にも動く（日本時間の 7 時台が目安）。
 #
 # **最初の 1 回だけ、リポジトリの Settings → Pages → Source を「GitHub Actions」にする。** していないと deploy で落ちる。
 # 鍵は置かない（Pages への認証は OIDC）。
@@ -29,7 +29,8 @@ on:
   pull_request:
     paths: *paths
   schedule:
-    - cron: '10 22 * * *'
+    # 日本時間の 3:10。GitHub の schedule は 3 時間半から 4 時間ほど遅れて動いているので、その分だけ早くしてある
+    - cron: '10 18 * * *'
   workflow_dispatch:
 
 permissions: {}
