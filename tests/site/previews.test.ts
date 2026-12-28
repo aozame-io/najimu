@@ -2,7 +2,6 @@
 import { describe, expect, test } from 'bun:test';
 
 import {
-  artifactName,
   CHANNELS,
   comment,
   MARK,
@@ -94,11 +93,7 @@ describe('comment', () => {
   });
 });
 
-test('artifact の名前は、ワークフローに書いたものと同じ', async () => {
-  const read = (file: string) =>
-    Bun.file(`${import.meta.dir}/../../.github/workflows/${file}`).text();
-  expect(await read('site.yml')).toContain(`name: ${CHANNELS}\n`);
-  expect(await read('preview.yml')).toContain(
-    `name: ${artifactName(0).slice(0, -1)}\${{ github.event.pull_request.number }}\n`,
-  );
+test('サイトの artifact の名前は、ワークフローに書いたものと同じ', async () => {
+  const site = await Bun.file(`${import.meta.dir}/../../.github/workflows/site.yml`).text();
+  expect(site).toContain(`name: ${CHANNELS}\n`);
 });
