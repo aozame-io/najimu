@@ -14,7 +14,7 @@ import { escapeHtml } from '../html';
 const BOXES = ['info', 'tip', 'warning', 'danger', 'details'] as const;
 type Box = (typeof BOXES)[number];
 
-const OPEN = new RegExp(`^(?<mark>:{3,})\\s*(?<box>${BOXES.join('|')})\\b\\s*(?<title>.*)$`, 'u');
+const OPEN = new RegExp(`^(?<mark>:{3,})\\s*(?<box>${BOXES.join('|')})\\b(?<title>.*)$`, 'u');
 
 const FENCE = /^(?:`{3,}|~{3,})/u;
 

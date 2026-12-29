@@ -1,6 +1,6 @@
 /** The script, the CSS and the fonts of the pages. */
 import { mkdir, rm } from 'node:fs/promises';
-import { dirname, join, relative, resolve } from 'node:path';
+import { basename, dirname, join, relative, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 import type { BunPlugin } from 'bun';
@@ -39,7 +39,7 @@ async function writeFonts(out: string): Promise<{ css: string; sans: string | un
     [...css.matchAll(/url\("(?<path>[^"]+)"\)/gu)].map(async ({ 0: written, groups }) => {
       const source = resolve(dirname(file), groups?.['path'] ?? '');
       const content = await Bun.file(source).arrayBuffer();
-      const name = /(?<name>[\w-]+)\.woff2$/u.exec(source)?.groups?.['name'] ?? '';
+      const name = basename(source, '.woff2');
       const path = named(name, content, 'woff2');
       await Bun.write(join(out, path), content);
       return { written, path };

@@ -50,9 +50,10 @@ const textOf = (inline: Token | undefined): string =>
 /** Takes `{#id}` off the end of a heading. Without it the id is that of GitHub. */
 function takeId(inline: Token | undefined): string {
   const last = inline?.children?.at(-1);
-  const written = last?.type === 'text' ? /\s*\{#(?<id>[^\s}]+)\}\s*$/u.exec(last.content) : null;
+  const written =
+    last?.type === 'text' ? /\{#(?<id>[^\s{}]+)\}$/u.exec(last.content.trimEnd()) : null;
   if (last === undefined || written === null) return slugify(textOf(inline));
-  last.content = last.content.slice(0, written.index);
+  last.content = last.content.slice(0, written.index).trimEnd();
   return written.groups?.['id'] ?? '';
 }
 
