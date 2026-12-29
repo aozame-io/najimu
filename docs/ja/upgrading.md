@@ -107,6 +107,8 @@
 - `AppLayout` に `remember` を付けると、両側の幅と開閉を覚えるので、アプリで保存のコードを書かずに済みます。`navOpen` と `onNavOpenChange` も付きました。`navNarrow="side"` を付けると、
   パソコンの狭いウィンドウでもメニューが横に残ります。[レイアウト](./components/layout.md#a-side-panel-at-the-end)を見てください
 - `AppLayout` の両側の端を押しても、ページがスクロールしなくなりました
+- `tokens` に `surfaceRaised`、`buttonBorder`、`lineHeight` が増えました。`Muted` には `size="s"`、`Disclosure` と `Accordion` には `className` が付きました。暗い色を渡すときの
+  書き方は[テーマ](./theming.md#colors-that-are-dark)にあります
 
 ## 0.1.4 {#new-in-014}
 
@@ -118,4 +120,4 @@
 - `BarChart` は `rowColor` で 1 本ごとに色を変えられます。`BarList` は `null` と `note` を受け取り、`ScatterChart` には押したときの `onOpen` が付きました。[チャート](./charts.md)を見てください
 - `EventTimeline` は、重ならない `periods` を同じ列にまとめます
 
-<!-- translated from: 1e4ec7c49efb -->
+<!-- translated from: 1ef2b377dff5 -->

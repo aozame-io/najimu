@@ -34,9 +34,15 @@ export function Empty({ icon, title, children, actions }: EmptyProps) {
   );
 }
 
+export type MutedProps = {
+  /** `s` is one step smaller than plain text: a date, a count, a hint. Else it is as large as the text around it. */
+  size?: 's' | 'm';
+  children?: ReactNode;
+};
+
 /** Text that only supports the text next to it. */
-export function Muted({ children }: { children?: ReactNode }) {
-  return <span className={s['muted']}>{children}</span>;
+export function Muted({ size = 'm', children }: MutedProps) {
+  return <span className={cx(s['muted'], size === 's' && s['is-s'])}>{children}</span>;
 }
 
 export type ErrorBoxProps = {

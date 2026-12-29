@@ -3,7 +3,7 @@
   box-sizing: border-box;
   min-width: 100%;
   padding: var(--najimu-space-2xl);
-  font: var(--najimu-text-m) / 1.45 var(--najimu-font);
+  font: var(--najimu-text-m) / var(--najimu-line-height) var(--najimu-font);
   color: var(--najimu-text);
   background: var(--najimu-surface);
 }

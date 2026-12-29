@@ -109,6 +109,8 @@ There is **no error** for these.
 - `AppLayout` keeps the width of its sides, and whether they are open, with `remember`, so an app needs no code of its own for it. It has `navOpen` and `onNavOpenChange`, and
   `navNarrow="side"` leaves the pages at the side of a narrow window of a computer. See [Layout](./components/layout.md#a-side-panel-at-the-end)
 - Pressing the edge of a side of an `AppLayout` no longer scrolls the page
+- `tokens` takes `surfaceRaised`, `buttonBorder` and `lineHeight`. `Muted` has `size="s"`, and `Disclosure` and `Accordion` take a `className`. A set of colors that is dark
+  goes with `theme="dark"`: [Theming](./theming.md#colors-that-are-dark)
 
 ## New in 0.1.4
 

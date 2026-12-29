@@ -229,13 +229,13 @@ export default function Cover() {
 
 ## 補足の文字 {#supporting-text}
 
-`Muted` は隣の文字を補う文字です。`VisuallyHidden` は、読み上げソフトだけが読み、画面には出ません。目で見れば場所や絵から分かることを、
+`Muted` は隣の文字を補う文字です。`size="s"` で小さくなります。`VisuallyHidden` は、読み上げソフトだけが読み、画面には出ません。目で見れば場所や絵から分かることを、
 言葉にするときに使います。
 
-<!-- props: VisuallyHidden -->
+<!-- props: Muted VisuallyHidden -->
 
 ## アイコン {#icons}
 
 アイコンは別のパッケージ `@najimu/icons` に入っています。一覧と部品での使い方は[アイコン](../icons.md)を見てください。
 
-<!-- translated from: 777d014db4c0 -->
+<!-- translated from: 88895302d49c -->

@@ -96,6 +96,7 @@
 - 新增 `Sidebar`，为应用的页面列表加上名称、搜索和底部内容。`NavList` 增加了小标题（`section`）、文件夹、`collapsible`、`mark` 和 `actions`。参见[导航](./components/navigation.md#a-sidebar)
 - `AppLayout` 加上 `remember` 后会记住两侧的宽度和是否打开，应用无需自己编写保存的代码。还增加了 `navOpen` 和 `onNavOpenChange`；`navNarrow="side"` 让页面列表在电脑的窄窗口中仍留在侧边。参见[布局](./components/layout.md#a-side-panel-at-the-end)
 - 按下 `AppLayout` 两侧的边缘时，页面不再滚动
+- `tokens` 增加了 `surfaceRaised`、`buttonBorder` 和 `lineHeight`。`Muted` 有了 `size="s"`，`Disclosure` 和 `Accordion` 有了 `className`。传入深色的写法见[主题](./theming.md#colors-that-are-dark)
 
 ## 0.1.4 {#new-in-014}
 
@@ -107,4 +108,4 @@
 - `BarChart` 可以用 `rowColor` 为单根柱子指定颜色，`BarList` 接受 `null` 和 `note`，`ScatterChart` 有了按下时调用的 `onOpen`。请看[图表](./charts.md)
 - `EventTimeline` 把不重叠的 `periods` 放在同一列
 
-<!-- translated from: 1e4ec7c49efb -->
+<!-- translated from: 1ef2b377dff5 -->

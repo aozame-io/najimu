@@ -60,6 +60,8 @@ export const USES: { readonly ja: Uses; readonly zh: Uses } = {
     '--najimu-text-l': 'ダイアログと節の見出し',
     '--najimu-text-xl': 'ページの見出し',
     '--najimu-text-2xl': 'docs ページの題',
+    '--najimu-line-height':
+      'ふつうの文字の行の高さ。文字の大きさの何倍か。見出しとコードは別に決まっている',
     '--najimu-weight-normal': '本文',
     '--najimu-weight-medium': 'タブ・名前・選択中のもの',
     '--najimu-weight-bold': '見出しと表の見出し',
@@ -155,6 +157,7 @@ export const USES: { readonly ja: Uses; readonly zh: Uses } = {
     '--najimu-text-l': '对话框和小节的标题',
     '--najimu-text-xl': '页面的标题',
     '--najimu-text-2xl': '文档页面的大标题',
+    '--najimu-line-height': '普通文字的行高，是字号的倍数。标题和代码另有自己的行高',
     '--najimu-weight-normal': '正文',
     '--najimu-weight-medium': '标签页、名称、已选中的内容',
     '--najimu-weight-bold': '标题和表头',

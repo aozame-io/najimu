@@ -441,6 +441,10 @@ iPhone では、ボタンを押すと手順が開く。
 
 明るい色では、上の文字が黒になります。
 
+## examples-change-the-look--own-dark
+
+使う色が 1 組だけで、それが暗い色のアプリは、`theme="dark"` も一緒に渡します。ブラウザーが描くものも暗くなります。
+
 ## examples-manage-a-team
 
 2 ページの小さいアプリです。枠（`AppLayout`）、ページの移動（`navigate`）、表の中のメニュー、ダイアログの中のフォーム、

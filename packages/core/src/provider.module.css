@@ -3,7 +3,7 @@
   display: contents;
 
   /* For the text that is in no component. The app paints the background */
-  font: var(--najimu-text-m) / 1.45 var(--najimu-font);
+  font: var(--najimu-text-m) / var(--najimu-line-height) var(--najimu-font);
   color: var(--najimu-text);
 }
 

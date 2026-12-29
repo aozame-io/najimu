@@ -231,10 +231,10 @@ The size of a `Heading` follows from its `level`. Choose the level by where it i
 
 ## Supporting text
 
-`Muted` is for text that supports the text next to it. `VisuallyHidden` is read by screen readers and not shown. Use it where the eye sees something from the place
+`Muted` is for text that supports the text next to it, and `size="s"` makes it small. `VisuallyHidden` is read by screen readers and not shown. Use it where the eye sees something from the place
 or from a picture.
 
-<!-- props: VisuallyHidden -->
+<!-- props: Muted VisuallyHidden -->
 
 ## Icons
 

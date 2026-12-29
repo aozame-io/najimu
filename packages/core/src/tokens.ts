@@ -5,9 +5,11 @@ import { inTheme, type TokenColor } from './color';
 type ColorName =
   | 'bg'
   | 'surface'
+  | 'surfaceRaised'
   | 'surfaceHover'
   | 'border'
   | 'track'
+  | 'buttonBorder'
   | 'inputBorder'
   | 'text'
   | 'textMuted'
@@ -44,6 +46,8 @@ export type Tokens = Partial<Record<ColorName, TokenColor>> & {
   controlHeight?: number;
   /** The size of the text in px, else 14. */
   fontSize?: number;
+  /** The height of a line of text, as a multiple of its size, else 1.45. Headings and code keep their own. */
+  lineHeight?: number;
   /** The size of the headings of pages in px, else 20. */
   headingSize?: number;
   /** How bold plain text is, else 400. */

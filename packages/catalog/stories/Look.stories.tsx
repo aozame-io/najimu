@@ -1,6 +1,8 @@
 /** @jsxImportSource #jsx */
 import {
   Button,
+  Card,
+  Muted,
   Choice,
   DateField,
   NumberField,
@@ -109,4 +111,39 @@ export const WholeApp: StoryObj<Args> = {
       <Controls />
     </UiProvider>
   ),
+};
+
+const NIGHT: Tokens = {
+  bg: '#14110d',
+  surface: '#1d1913',
+  surfaceRaised: '#2b251c',
+  border: '#4a4030',
+  buttonBorder: '#a08c68',
+  text: '#f3ead9',
+  textMuted: '#cdbfa5',
+  accent: '#e8b44c',
+  lineHeight: 1.8,
+};
+/** An app with one dark set of colors says `theme="dark"` with it, and what the browser draws is dark too. */
+export const OwnDark: StoryObj<Args> = {
+  render: () => (
+    <UiProvider theme="dark" tokens={NIGHT}>
+      <Card>
+        <Stack>
+          <span>The clock turns dark at 22:00</span>
+          <Muted size="s">Changed yesterday</Muted>
+          <Button>Change</Button>
+        </Stack>
+      </Card>
+    </UiProvider>
+  ),
+  play: inEnglish(async ({ canvas }) => {
+    const text = canvas.getByText('The clock turns dark at 22:00');
+    await expect(text).toHaveStyle({ colorScheme: 'dark', lineHeight: '25.2px' });
+    await expect(text.closest('[data-card]')).toHaveStyle({ backgroundColor: 'rgb(43, 37, 28)' });
+    await expect(canvas.getByText('Changed yesterday')).toHaveStyle({ fontSize: '12px' });
+    await expect(canvas.getByRole('button', { name: 'Change' })).toHaveStyle({
+      borderColor: 'rgb(160, 140, 104)',
+    });
+  }),
 };
