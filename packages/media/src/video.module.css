@@ -247,3 +247,14 @@
     display: none;
   }
 }
+
+/* The smallest small window: all of its width is for the one row, and there is no middle left */
+@container (width < 16rem) {
+  .bar {
+    padding-inline: 0;
+  }
+
+  .big {
+    display: none;
+  }
+}
