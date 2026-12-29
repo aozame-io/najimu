@@ -5,14 +5,12 @@ in the [releases on GitHub](https://github.com/aozame-io/najimu/releases).
 
 ```sh
 bun add @najimu/ui         # 0.1.4
-bun add @najimu/ui@alpha   # 0.2.0-alpha.7
+bun add @najimu/ui@alpha   # 0.2.0-alpha.8
 ```
 
 All `@najimu` packages of an app need the same version.
 
-## After 0.2.0-alpha.7
-
-Not on npm yet: the next version has it.
+## 0.2.0-alpha.8
 
 - `colorField`, `colorInput` and `colorSwatches` of `@najimu/ui/dom` take every color of CSS with `format: 'css'`, and give it as it was written. `setColor` shows another color
   later: [Without a framework](./without-a-framework.md#what-there-is)
@@ -22,6 +20,13 @@ Not on npm yet: the next version has it.
   [Config](https://github.com/aozame-io/najimu/tree/main/packages/docs#config)
 - `@najimu/docs` draws the alerts of GitHub (`> [!WARNING]`) as boxes, and the menu for copying a page opens its `llms.txt`. The pages as Markdown say which guide they are in,
   and link to a drawn top page by its address. The menu of pages shows the names as `README.md` writes them, no longer with a capital
+- After a sentence, the search of `@najimu/docs` has the first of the pages with a similar meaning ready for Enter. Before, the choice stayed on the first page with the words
+- The text of a guide of `@najimu/docs` is no longer narrow on an upright tablet: up to a width of 1056px, a button in the bar on top pulls out the outline
+- On a phone, a table with a few columns also fits without scrolling when the font of the phone is a wide one: [Lists and tables](./components/data.md#tables-on-a-phone)
+- Where there is little room, the buttons of a `Notice` and of a toast go below the text, and a `SettingRow` keeps a short button beside it. The button that closes a `Notice` is
+  no longer inside `.najimu-actions`: a test that looks for it there can use `[data-notice] button`
+- `GuideTips` also shows the words for a field that gets the focus right after the page has appeared. Before, they could stay away
+- `Image` of `@najimu/media` with `decode` no longer shows for a moment that the picture could not be loaded
 
 ## 0.2.0-alpha.7
 
