@@ -10,6 +10,13 @@ bun add @najimu/ui@alpha   # 0.2.0-alpha.6
 
 应用中所有 `@najimu` 包都要使用相同的版本。
 
+## 0.2.0-alpha.6 之后 {#after-020-alpha6}
+
+尚未发布到 npm，将包含在下一个版本中。
+
+- 在 `@najimu/docs` 中设置 `search.meaning` 后，用句子搜索时也会显示意思相近的页面。参见[用法（英文）](https://github.com/aozame-io/najimu/tree/main/packages/docs#search-by-meaning)
+- `CommandPalette` 增加了 `ready`：上方稍后再出现内容时，选中的位置不变。参见[菜单、对话框和弹出框](./components/overlays.md#all-actions-by-name)
+
 ## 0.2.0-alpha.6 {#020-alpha6}
 
 按钮的属性有变化，文字和控件也变大了。升级之前请先阅读[升级](./upgrading.md#the-colors-are-ink)。
@@ -113,4 +120,4 @@ bun add @najimu/ui@alpha   # 0.2.0-alpha.6
 - [0.1.1](https://github.com/aozame-io/najimu/releases/tag/v0.1.1)：修正了 `Carousel` 和 `EventTimeline`，`ScatterChart` 可以使用日期和时间，并加入了[检查页面的工具](./components/page-tools.md)
 - [0.1.0](https://github.com/aozame-io/najimu/releases/tag/v0.1.0)：第一个版本
 
-<!-- translated from: 67704e6e369f -->
+<!-- translated from: 265d11cbac98 -->

@@ -10,6 +10,13 @@ bun add @najimu/ui@alpha   # 0.2.0-alpha.6
 
 アプリで使う `@najimu` のパッケージは、全部同じ版にそろえてください。
 
+## 0.2.0-alpha.6 より後 {#after-020-alpha6}
+
+まだ npm にはありません。次の版に入ります。
+
+- `@najimu/docs` に `search.meaning` を書くと、文で検索したときに意味の近いページも出ます。[使い方（英語）](https://github.com/aozame-io/najimu/tree/main/packages/docs#search-by-meaning)を見てください
+- `CommandPalette` に `ready` を渡すと、上に行が後から足されても、選んでいる所が動きません。[メニュー、ダイアログ、ポップオーバー](./components/overlays.md#all-actions-by-name)を見てください
+
 ## 0.2.0-alpha.6 {#020-alpha6}
 
 ボタンの props が変わり、文字と操作する部品が大きくなります。上げる前に[版を上げる](./upgrading.md#the-colors-are-ink)を読んでください。
@@ -123,4 +130,4 @@ bun add @najimu/ui@alpha   # 0.2.0-alpha.6
 - [0.1.1](https://github.com/aozame-io/najimu/releases/tag/v0.1.1): `Carousel` と `EventTimeline` を直し、`ScatterChart` で日付と時刻を使えるようにしました。[ページを調べる道具](./components/page-tools.md)も入りました
 - [0.1.0](https://github.com/aozame-io/najimu/releases/tag/v0.1.0): 最初の版です
 
-<!-- translated from: 67704e6e369f -->
+<!-- translated from: 265d11cbac98 -->
