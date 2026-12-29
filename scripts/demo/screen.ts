@@ -11,10 +11,6 @@ const BAND = 92;
 
 const LOGO = `<svg viewBox="0 0 64 64"><path fill="currentColor" d="${LOGO_PATH}"/></svg>`;
 
-/** 静止画に重ねる、再生の印 */
-const PLAY =
-  '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 104 104"><circle cx="52" cy="52" r="52" fill="white"/><path d="M42 32v40l33-20z" fill="#1f1f1c" stroke="#1f1f1c" stroke-width="5" stroke-linejoin="round"/></svg>';
-
 /** ならべて見せるアプリ。ここの分は、上の「見た目を変える」の帯を隠す */
 const TILES = ['cafe/', 'monitor/', 'trip/', 'radio/', 'quiz/', 'library/ja/paper-light.html'];
 
@@ -133,16 +129,17 @@ export async function prepareScreen(page: Page): Promise<void> {
   await page.evaluate(() => document.fonts.ready.then(() => undefined));
 }
 
-/** 再生する前に見せる静止画。題に再生の印を重ねる */
+/**
+ * 再生する前に見せる静止画。標準のプレイヤーは、真ん中（Safari、Firefox）か下半分（スマホの Chrome）に
+ * ボタンを重ねるので、題を上に寄せる。
+ */
 export async function drawPoster(page: Page): Promise<Buffer> {
-  const mark = await page.addStyleTag({
-    content: `#title::after {
-      content: ""; position: absolute; inset: 512px auto auto 588px; width: 104px; height: 104px;
-      background: url('data:image/svg+xml,${encodeURIComponent(PLAY)}');
-    }`,
+  const apart = await page.addStyleTag({
+    content:
+      '#title { place-content: start center; padding-top: 44px; } #title svg { margin-bottom: 8px; }',
   });
   const picture = await page.screenshot();
-  await mark.evaluate((el: HTMLStyleElement) => {
+  await apart.evaluate((el: HTMLStyleElement) => {
     el.remove();
   });
   return picture;

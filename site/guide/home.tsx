@@ -8,7 +8,7 @@ import { componentNames, saidCount } from '../componentCount';
 import { COUNT, homeTexts, kb, SIZES } from '../homeTexts';
 import { translationOf } from '../locales';
 import { LOGO_WITH_NAME } from '../logo';
-import { REPO } from '../meta';
+import { REPO, VIDEO_DIR } from '../meta';
 import { breakable, withCode } from './phrases';
 
 /** 頭に置く、入れるためのコマンド。コピーのボタンが付く */
@@ -19,6 +19,20 @@ const written = (html: string, className?: string) => (
   // oxlint-disable-next-line react/no-danger -- ビルドのときに、docs/ と部品から作った HTML
   <div class={className} dangerouslySetInnerHTML={{ __html: html }} />
 );
+
+/**
+ * 説明動画を、ブラウザー標準のプレイヤーで。押すまで読み込まず、ひとりでに鳴ることもない。
+ *
+ * パソコンの Chrome は `preload="none"` の動画を、下の再生ボタンを押すまで始めない。始まる前だけ、ボタンの並び
+ * （下の 80px）より上を押しても始める。指のときは何もしない。Android の Chrome が真ん中に出すボタンは、このあとに
+ * 動くので、始めた動画を止めてしまう。Preact は文字で書いた `onclick` を出さないので、HTML で書く。
+ */
+function drawVideo(base: string, { file, title }: { file: string; title: string }): string {
+  const at = `${base}${VIDEO_DIR}/${file}`;
+  const start =
+    "if(event.pointerType==='mouse'&amp;&amp;this.readyState===0&amp;&amp;event.offsetY<this.clientHeight-80)this.play()";
+  return `<video class="g-video" controls playsinline preload="none" src="${at}.mp4" poster="${at}.webp" width="1280" height="720" aria-label="${title}" onclick="${start}"></video>`;
+}
 
 /** 比べた表の場所。ほかのページや動画の説明から指す */
 const COMPARED = 'sizes';
@@ -100,7 +114,7 @@ export async function drawHome(
             {size.text} <Link href={`#${COMPARED}`}>{size.link}</Link>
           </p>
         </header>
-        {video === undefined ? null : written(render('<AboutVideo />'), 'g-wide g-about')}
+        {video === undefined ? null : written(drawVideo(base, video), 'g-wide g-about')}
         <section class="g-wide" aria-labelledby="g-stage-title">
           <h2 class="g-big" id="g-stage-title">
             {breakable(stage.title)}
