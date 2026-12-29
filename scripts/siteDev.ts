@@ -5,11 +5,11 @@
 import { watch } from 'node:fs';
 import { join, resolve } from 'node:path';
 
+import { filesFor, pathIn, searchEntries, serveFrom } from '@najimu/docs';
+
 import { currentChannel } from '../site/channels';
 import { bundleMore, bundleView } from '../site/guide/bundle';
-import { filesFor, pathIn, serveFrom } from '../site/guide/files';
 import { createGuide, searchFile } from '../site/guide/pages';
-import { searchEntries } from '../site/guide/searchEntries';
 import { LOCALES } from '../site/locales';
 import { BASE, EXAMPLES_DIR } from '../site/meta';
 import { buildExamples } from '../site/ui/examples';

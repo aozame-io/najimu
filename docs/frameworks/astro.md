@@ -11,23 +11,6 @@ bun add @najimu/ui
 
 We checked this page with Astro 7.5, with pages made at build time.
 
-## One setting
-
-In `astro.config.mjs`, let Vite read the packages of Najimu:
-
-```js nocheck
-import react from '@astrojs/react';
-import { defineConfig } from 'astro/config';
-
-export default defineConfig({
-  integrations: [react()],
-  vite: { resolve: { noExternal: [/^@najimu\//] } },
-});
-```
-
-**Without it, some styles are missing after `astro build`**, though `astro dev` looks right: Astro leaves the packages to Node.js then, and the styles of the
-components that are in no island get lost.
-
 ## Static parts and islands
 
 A component in an `.astro` file is plain HTML in the page, and needs no JavaScript: a `Heading`, a `Badge`, also a `Dialog` that a button opens. What answers to
@@ -207,7 +190,24 @@ export default function ThemeSwitch() {
 - **Toasts of two islands in one stack.** Each island has its own `Toasts`, so two at the same time can lie on each other. Put what belongs together
   into one island
 
+## Version 0.2.0-alpha.5 and earlier
+
+These versions need one setting. In `astro.config.mjs`, let Vite read the packages of Najimu:
+
+```js nocheck
+import react from '@astrojs/react';
+import { defineConfig } from 'astro/config';
+
+export default defineConfig({
+  integrations: [react()],
+  vite: { resolve: { noExternal: [/^@najimu\//] } },
+});
+```
+
+**Without it, some styles are missing after `astro build`**, though `astro dev` looks right: Astro leaves the packages to Node.js then, and the styles of the
+components that are in no island get lost.
+
 ## With Preact
 
-Use `bun astro add preact`, and `preact()` in place of `react()` in the settings. Import the components from `@najimu/ui/preact`, and the hooks from `preact/hooks`.
+Use `bun astro add preact`. Import the components from `@najimu/ui/preact`, and the hooks from `preact/hooks`.
 A form takes `onSubmit` instead of a function in `action`. The rest of this page stays the same.

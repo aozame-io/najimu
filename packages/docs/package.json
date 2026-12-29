@@ -1,0 +1,33 @@
+{
+  "name": "@najimu/docs",
+  "version": "0.2.0-alpha.5",
+  "private": true,
+  "description": "A documentation site from a folder of Markdown, in the look of Najimu and in your own theme",
+  "keywords": [
+    "documentation",
+    "docs",
+    "markdown",
+    "static-site",
+    "bun",
+    "llms-txt"
+  ],
+  "license": "MIT",
+  "homepage": "https://github.com/aozame-io/najimu/tree/main/packages/docs#readme",
+  "bugs": "https://github.com/aozame-io/najimu/issues",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/aozame-io/najimu.git",
+    "directory": "packages/docs"
+  },
+  "//": "まだ npm に出さない（pack.ts が無い）。Najimu のガイド（site/）だけが使う。ビルドは Bun で動き、search だけがブラウザーでも動く",
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts",
+    "./search": "./src/search.ts"
+  },
+  "dependencies": {
+    "@najimu/core": "workspace:*",
+    "minisearch": "^7.3.0",
+    "shiki": "^4.8.3"
+  }
+}

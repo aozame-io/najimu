@@ -11,22 +11,6 @@ bun add @najimu/ui
 
 本页在 Astro 7.5 上确认过，页面在构建时生成。
 
-## 一项设置 {#one-setting}
-
-在 `astro.config.mjs` 中，让 Vite 读取 Najimu 的包：
-
-```js nocheck
-import react from '@astrojs/react';
-import { defineConfig } from 'astro/config';
-
-export default defineConfig({
-  integrations: [react()],
-  vite: { resolve: { noExternal: [/^@najimu\//] } },
-});
-```
-
-**没有这项设置时，`astro dev` 看起来正常，但 `astro build` 之后会缺少一部分样式。** 因为 Astro 会把这些包交给 Node.js 加载，没有用在岛屿中的组件就会丢失样式。
-
 ## 静态部分与岛屿 {#static-parts-and-islands}
 
 写在 `.astro` 文件里的组件是普通的 HTML，不需要 JavaScript，例如 `Heading`、`Badge`，还有用按钮打开的 `Dialog`。会响应用户操作的内容（例如使用 `useToast` 的表单）要做成岛屿：写一个自己的组件，加上 `client:load`、`client:idle` 或 `client:visible`。
@@ -200,8 +184,24 @@ export default function ThemeSwitch() {
 - **在 `.astro` 文件中传入 `onClick`。** Astro 不会把函数发送到浏览器，也不会报错，按钮按下后没有任何反应
 - **把两个岛屿的消息排在一起。** 每个岛屿有自己的 `Toasts`，同时出现时可能会重叠。请把相关的内容放进同一个岛屿
 
+## 0.2.0-alpha.5 及更早版本 {#version-020-alpha5-and-earlier}
+
+这些版本需要一项设置。请在 `astro.config.mjs` 中让 Vite 读取 Najimu 的包：
+
+```js nocheck
+import react from '@astrojs/react';
+import { defineConfig } from 'astro/config';
+
+export default defineConfig({
+  integrations: [react()],
+  vite: { resolve: { noExternal: [/^@najimu\//] } },
+});
+```
+
+**没有这项设置时，`astro dev` 看起来正常，但 `astro build` 之后会缺少一部分样式。** 因为 Astro 会把这些包交给 Node.js 加载，没有用在岛屿中的组件就会丢失样式。
+
 ## 使用 Preact {#with-preact}
 
-运行 `bun astro add preact`，并把设置中的 `react()` 换成 `preact()`。组件从 `@najimu/ui/preact` 导入，Hook 从 `preact/hooks` 导入。表单使用 `onSubmit`，而不是在 `action` 中传入函数。其余与本页相同。
+请运行 `bun astro add preact`。组件从 `@najimu/ui/preact` 导入，Hook 从 `preact/hooks` 导入。表单使用 `onSubmit`，而不是在 `action` 中传入函数。其余与本页相同。
 
-<!-- translated from: b9321a73de49 -->
+<!-- translated from: ce4d336efeb5 -->

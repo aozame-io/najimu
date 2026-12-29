@@ -11,23 +11,6 @@ bun add @najimu/ui
 
 Astro 7.5 で、ビルドのときにページを作る形で確かめました。
 
-## 設定を 1 つ足す {#one-setting}
-
-`astro.config.mjs` で、Najimu のパッケージを Vite が読むようにします。
-
-```js nocheck
-import react from '@astrojs/react';
-import { defineConfig } from 'astro/config';
-
-export default defineConfig({
-  integrations: [react()],
-  vite: { resolve: { noExternal: [/^@najimu\//] } },
-});
-```
-
-**この設定がないと、`astro dev` では正しく見えていても、`astro build` のあとで一部のスタイルが消えます。** Astro がパッケージの読み込みを Node.js に任せるので、
-アイランドの中で使っていない部品のスタイルが入らないためです。
-
 ## 動かない部分とアイランド {#static-parts-and-islands}
 
 `.astro` ファイルに書いた部品は、ただの HTML になります。`Heading` や `Badge` のほか、ボタンで開く `Dialog` も、JavaScript なしで使えます。`useToast` を使うフォームのように
@@ -207,9 +190,26 @@ export default function ThemeSwitch() {
 - **2 つのアイランドのトーストを、重ならないように並べること。** `Toasts` はアイランドごとにあるので、同時に出すと重なることがあります。関係のあるものは
   1 つのアイランドにまとめてください
 
+## 0.2.0-alpha.5 以前のバージョン {#version-020-alpha5-and-earlier}
+
+0.2.0-alpha.5 以前では、設定が 1 つ要ります。`astro.config.mjs` で、Najimu のパッケージを Vite が読むようにします。
+
+```js nocheck
+import react from '@astrojs/react';
+import { defineConfig } from 'astro/config';
+
+export default defineConfig({
+  integrations: [react()],
+  vite: { resolve: { noExternal: [/^@najimu\//] } },
+});
+```
+
+**この設定がないと、`astro dev` では正しく見えていても、`astro build` のあとで一部のスタイルが消えます。** Astro がパッケージの読み込みを Node.js に任せるので、
+アイランドの中で使っていない部品のスタイルが入らないためです。
+
 ## Preact で使う {#with-preact}
 
-`bun astro add preact` で入れ、設定の `react()` を `preact()` に変えます。部品は `@najimu/ui/preact` から、フックは `preact/hooks` から import してください。
+`bun astro add preact` で入れます。部品は `@najimu/ui/preact` から、フックは `preact/hooks` から import してください。
 フォームは、`action` に関数を渡す代わりに `onSubmit` を使います。ほかはこのページのとおりです。
 
-<!-- translated from: b9321a73de49 -->
+<!-- translated from: ce4d336efeb5 -->

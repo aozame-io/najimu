@@ -1,15 +1,18 @@
-/** llms.txt: サイトのページの一覧を、AI が読む形で出す（site/llms.ts）。 */
+/** llms.txt: サイトのページの一覧を、AI が読む形で出す（packages/docs/src/llms.ts と site/llms.ts）。 */
 import { expect, test } from 'bun:test';
 
-import { sidebarFromReadme } from '../../site/docs';
-import { llmsText, pageMarkdown } from '../../site/llms';
+import { llmsText, pageMarkdown, sidebarFromReadme } from '@najimu/docs';
+
+import docs from '../../site/docs.config';
+import { expandProps } from '../../site/llms';
 
 const sections = sidebarFromReadme(
+  docs,
   '## Start\n- [Install](./install.md)\n## Screens\n- [Sign in](./screens/sign-in.md)',
 );
 
 test('目次の見出しごとに、Markdown のページへの絶対 URL を並べる', () => {
-  expect(llmsText('https://example.com/najimu/alpha/', 'Components.', sections)).toBe(
+  expect(llmsText(docs, 'https://example.com/najimu/alpha/', 'Components.', sections)).toBe(
     [
       '# Najimu',
       '',
@@ -57,12 +60,11 @@ const described = new Map([
 ]);
 /** 頭の `---` から後ろだけを返す */
 function bodyOf(markdown: string, file = 'components/buttons.md', code?: string): string {
-  const text = pageMarkdown({
+  const text = pageMarkdown(docs, {
     file,
-    code,
     title: 'Buttons',
     markdown,
-    described: () => described,
+    expand: expandProps(() => described, code),
     home: HOME,
     url: `${HOME}components/buttons`,
     version: '0.2.0',
@@ -75,14 +77,15 @@ test('頭に、ページの名前と URL と版を書く。まだ出していな
     file: 'forms.md',
     title: 'Forms: "all"',
     markdown: '# Forms\n',
-    described: () => described,
     home: HOME,
     url: `${HOME}forms`,
   };
-  expect(pageMarkdown({ ...page, version: '0.2.0' })).toBe(
+  expect(pageMarkdown(docs, { ...page, version: '0.2.0' })).toBe(
     `---\ntitle: "Forms: \\"all\\""\nurl: ${HOME}forms\nnajimu: 0.2.0\n---\n\n# Forms\n`,
   );
-  expect(pageMarkdown({ ...page, version: undefined })).toContain('najimu: main (not released');
+  expect(pageMarkdown(docs, { ...page, version: undefined })).toContain(
+    'najimu: main (not released',
+  );
 });
 
 test('props の印は、サイトの表と同じ中身の Markdown の表になる', () => {
