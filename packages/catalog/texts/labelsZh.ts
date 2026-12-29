@@ -15,6 +15,7 @@ export const NAMES_ZH: Readonly<Record<string, string>> = {
   'With Icons': '带图标',
   'Before And After': '前后',
   'With Title': '带标题',
+  'Title And Action': '标题和按钮',
   'Right Click': '右键点击',
   Shapes: '形状',
   All: '全部',
