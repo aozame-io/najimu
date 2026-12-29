@@ -1,6 +1,7 @@
 /** 動画の画面。上にアプリか札、下に字幕の帯を置いた 1 枚のページで、アプリは iframe で中に入れる。 */
 import type { FrameLocator, Page } from '@playwright/test';
 
+import { SIZES } from '../../site/homeTexts';
 import { LOGO_PATH } from '../../site/logo';
 import { BASE } from '../../site/meta';
 
@@ -22,13 +23,16 @@ const FRAMEWORKS = [
   { name: 'Hono', path: 'hono' },
 ];
 
-/** 軽さの札。ガイドのトップの表（#sizes）と同じ数字にする */
-const SIZES = [
-  { what: 'ボタンだけ', size: '約 6 KB' },
-  { what: '部品 12 種類', size: '約 16 KB' },
+/** 軽さの札。ガイドのトップの表（#sizes）と同じ数字を使う */
+const [NAJIMU] = SIZES;
+if (NAJIMU?.name !== 'Najimu') throw new Error('site/sizes.json の 1 行目が Najimu でない');
+export const BUTTON = Math.round(NAJIMU.button);
+export const KINDS = Math.round(NAJIMU.kinds);
+const CARDS = [
+  { what: 'ボタンだけ', size: `約 ${String(BUTTON)} KB` },
+  { what: '部品 12 種類', size: `約 ${String(KINDS)} KB` },
 ];
-const SIZES_NOTE =
-  'アプリに増える JS と CSS を gzip した大きさ。0.2.0-alpha.5 を Vite でビルドして計測。React 本体は含まない';
+const CARDS_NOTE = `アプリに増える JS と CSS を gzip した大きさ。${NAJIMU.version} を Vite でビルドして計測。React 本体は含まない`;
 
 const app = (path: string): string => `/apps/${path}${path.endsWith('/') ? '?lang=ja' : ''}`;
 
@@ -44,6 +48,8 @@ const STYLE = `
   .scene[data-shown] { opacity: 1; pointer-events: auto; }
   iframe { border: 0; background: #fff; }
   iframe.scene { width: 100%; height: 100%; }
+  /* 見えないマウスの下の行が、選ばれた色になるのを止める */
+  #parts { pointer-events: none !important; }
   #caption {
     position: fixed; inset: auto 0 0; height: ${String(BAND)}px; display: grid; place-items: center; padding: 0 90px;
     background: #1f1f1c; color: #fff; font-size: 27px; font-weight: 700; line-height: 1.35;
@@ -95,7 +101,7 @@ export const screenPage = (): string => `<!doctype html>
     ({ name, path }) =>
       `<div>${name}<code>import { Button } from '@najimu/ui/<mark>${path}</mark>';</code></div>`,
   ).join('')}</div>
-  <div class="scene" id="size">${SIZES.map(({ what, size }) => `<div>${what}<b>${size}</b></div>`).join('')}<small>${SIZES_NOTE}</small></div>
+  <div class="scene" id="size">${CARDS.map(({ what, size }) => `<div>${what}<b>${size}</b></div>`).join('')}<small>${CARDS_NOTE}</small></div>
   <div class="scene" id="end">${LOGO}<code>bun add @najimu/ui</code><span>aozame-io.github.io/najimu</span></div>
 </div>
 <div id="caption"></div>

@@ -4,6 +4,7 @@
  * `say` の `|` は、次の操作をする所。マウスは話している間に動き、`|` まで読んだときに押す。`|` があれば
  * 読み終わりを待たずに先へ進み、無ければ読み終わるまで待つ。
  */
+import { BUTTON, KINDS } from './screen';
 import type { Stage } from './stage';
 
 /** 題と一緒に読む文 */
@@ -26,7 +27,9 @@ export async function intro({ show, say, app, click, scroll, pause }: Stage): Pr
 
   await show('size');
   await say('3 つ目は、軽さです。使った部品の分だけが、アプリに入ります。');
-  await say('ボタンだけなら約 6 キロバイト、12 種類使っても約 16 キロバイトです。');
+  await say(
+    `ボタンだけなら約 ${String(BUTTON)} キロバイト、12 種類使っても約 ${String(KINDS)} キロバイトです。`,
+  );
 
   await show('cafe');
   const cafe = app('cafe');
