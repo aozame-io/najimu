@@ -140,7 +140,7 @@ export async function writeMeaning(
   { original, out, cache }: Options,
 ): Promise<void> {
   const rows = pages.flatMap((page) => rowsOf(page, original));
-  const model = await readModel(join(cache, 'model'));
+  const { pages: model, questions } = await readModel(join(cache, 'model'));
   const vectors = await embedAll(
     model,
     rows.map(({ text }) => text),
@@ -155,11 +155,11 @@ export async function writeMeaning(
   };
   const languages = [...new Set(pages.flatMap((page) => [...page.keys()]))];
   const [runtime, encoder, words, steps, names, nears, ...lists] = await Promise.all([
-    put('runtime', model.runtime),
-    put('encoder', model.encoder),
-    put('words', model.words),
-    put('steps', new Uint8Array(model.steps.buffer)),
-    put('names', JSON.stringify(model.names)),
+    put('runtime', questions.runtime),
+    put('encoder', questions.encoder),
+    put('words', questions.words),
+    put('steps', new Uint8Array(questions.steps.buffer)),
+    put('names', JSON.stringify(questions.names)),
     put('vectors', pack(vectors)),
     ...languages.map((language) =>
       put(

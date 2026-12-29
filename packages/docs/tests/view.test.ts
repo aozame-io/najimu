@@ -51,6 +51,11 @@ describe('検索', () => {
     expect(search('zzzz')).toEqual([]);
   });
 
+  test('1 文字でも当たる。漢字やかなは、似た別の語には当たらない', () => {
+    expect(search('時').map(({ id }) => id)).toEqual(['ja/dates', 'ja/dates#range']);
+    expect(search('予算')).toEqual([]);
+  });
+
   test('意味の近いものは、ページの名前も付けて 1 つのまとまりにする。もう無い見出しは出ない', () => {
     expect(near(['ja/dates#range', 'ja/gone'], '近い')).toEqual([
       {

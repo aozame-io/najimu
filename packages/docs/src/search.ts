@@ -39,6 +39,28 @@ export function tokenize(text: string): string[] {
   );
 }
 
+const EASTERN = /[\p{sc=Han}\p{sc=Hira}\p{sc=Kana}ー々]/u;
+/** The first of 1,024 characters that no text uses. */
+const PARTS = 0xe0_00;
+
+/**
+ * As the index keeps a word. It looks for each letter among all that can follow, one by one. That takes seconds in Safari
+ * with thousands of Chinese and Japanese characters, so each of them is two parts there.
+ */
+function kept(word: string): string {
+  if (!EASTERN.test(word)) return word.toLowerCase();
+  return Array.from(word, (letter) => {
+    const code = letter.codePointAt(0) ?? 0;
+    return String.fromCodePoint(PARTS + 256 + Math.floor(code / 256), PARTS + (code % 256));
+  }).join('');
+}
+
+/** For a word as it is kept. A pair of characters is too short for a slip of the finger. */
+const slips = (word: string): number | false => {
+  const first = word.codePointAt(0) ?? 0;
+  return first >= PARTS && first < PARTS + 1024 ? false : 0.2;
+};
+
 /** The text around the words that were typed. */
 export function excerpt(text: string, words: string): string {
   const lower = text.toLowerCase();
@@ -52,7 +74,8 @@ export function searchIn(entries: readonly Entry[]): Search {
   const index = new MiniSearch<Entry>({
     fields: ['title', 'page', 'text'],
     tokenize,
-    searchOptions: { fuzzy: 0.2, prefix: true, boost: { title: 4, text: 2, page: 1 } },
+    processTerm: kept,
+    searchOptions: { fuzzy: slips, prefix: true, boost: { title: 4, text: 2, page: 1 } },
   });
   index.addAll(entries);
   const byId = new Map(entries.map((entry) => [entry.id, entry]));
