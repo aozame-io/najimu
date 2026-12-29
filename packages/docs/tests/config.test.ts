@@ -29,11 +29,13 @@ describe('設定', () => {
     expect(a.storage).toEqual({
       language: 'okeru-pwa-docs-language',
       theme: 'okeru-pwa-docs-theme',
+      layout: 'okeru-pwa-docs-layout',
     });
     expect(b.storage.theme).toBe('soroe-docs-theme');
     expect(example({ storage: { theme: 'kept' } }).storage).toEqual({
       language: 'example-docs-language',
       theme: 'kept',
+      layout: 'example-docs-layout',
     });
   });
 
@@ -47,7 +49,7 @@ describe('設定', () => {
     ['languages needs at least one', { languages: {} }],
     ['cannot be the name of a folder', { languages: { en: language, '../ja': language } }],
     ['cannot be the name of a folder', { folders: ['a/b'] }],
-    ['is a language and a folder', { folders: ['ja'] }],
+    ['ja is there twice', { folders: ['ja'] }],
     ['name needs a letter', { name: '--' }],
   ])('間違いは、作り始める前に止まる: %s', (message, own) => {
     expect(() => example(own)).toThrow(message);

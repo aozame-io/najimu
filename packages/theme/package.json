@@ -20,6 +20,7 @@
   },
   "type": "module",
   "exports": {
+    "./styles.css": "./src/tokens.css",
     "./tokens.css": "./src/tokens.css",
     "./chartColors.css": "./src/chartColors.css",
     "./tokens/*.css": "./src/tokens/*.css",
