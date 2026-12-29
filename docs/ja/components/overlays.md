@@ -424,7 +424,7 @@ export default function Commands() {
 }
 ```
 
-`keys` はショートカットを見せるだけなので、キーはアプリで受け取ってください。ここにある操作は、ほかの方法でもできるようにしてください。
+Esc キーか、外側を押すと閉じます。`keys` はショートカットを見せるだけなので、キーはアプリで受け取ってください。ここにある操作は、ほかの方法でもできるようにしてください。
 
 顧客など、サーバーにあるものも探すなら `onSearch` を渡します。言葉が変わるたびに呼ばれます。このとき `commands` は渡したとおりに出るので、アプリの操作の
 絞り込みも自分で行います。探している間は、[`ComboBox`](./choosing.md#find-by-typing) と同じように `loading` で伝えます。
@@ -432,4 +432,4 @@ export default function Commands() {
 
 <!-- props: CommandPalette Command -->
 
-<!-- translated from: 0504a78a8ba6 -->
+<!-- translated from: c1305cdd6aea -->

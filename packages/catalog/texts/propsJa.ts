@@ -127,8 +127,8 @@ export const PROPS_JA: Readonly<Record<string, string>> = {
     '`Button` の `opens` に書く名前。`open` を自分で持つなら要りません。',
   'Whether it is open, where the app keeps that: for a shortcut, such as Ctrl K. As in `Dialog`.':
     '開いているか。アプリが持つときに書きます。Ctrl K などのショートカット用で、`Dialog` と同じです。',
-  'It was closed: by Escape, or by running a command.':
-    'Escape で、またはコマンドを動かして閉じたときに呼ばれます。',
+  'It was closed: by Escape, by a press beside it, or by running a command.':
+    'Escape や、外側を押したとき、コマンドを動かしたときに、閉じると呼ばれます。',
   'What the `opens` and `closes` of a `Button` name. An app that keeps `open` needs none.':
     '`Button` の `opens` と `closes` に書く名前。`open` を自分で持つなら要りません。',
   'Whether it is open, where the app keeps that: to open it from a shortcut or after an answer. The browser closes it too, on Escape: say `onClose={() => setOpen(false)}`. Left out, it is opened by the `opens` of a `Button`.':

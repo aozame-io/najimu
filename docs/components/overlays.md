@@ -426,7 +426,7 @@ export default function Commands() {
 }
 ```
 
-`keys` only shows a shortcut. Listening to it is up to your app. Everything in here should be reachable another way, too.
+Escape and a press beside it close it. `keys` only shows a shortcut. Listening to it is up to your app. Everything in here should be reachable another way, too.
 
 To find things on your server too, such as customers, pass `onSearch`. It gets the words after each change, and the palette then shows
 `commands` as you give them: filter your own actions yourself. Say that you are looking with `loading`, as in [`ComboBox`](./choosing.md#find-by-typing).

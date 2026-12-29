@@ -1,7 +1,7 @@
 /** @jsxRuntime automatic */
 /** @jsxImportSource #jsx */
 import { wordsOf } from '#core/internal';
-import { useEffect, useId, useRef, useState } from '#jsx';
+import { useEffect, useId, useLayoutEffect, useRef, useState } from '#jsx';
 
 import { LoadLine } from '../feedback/loadParts';
 import { loadState, type LoadProps } from '../feedback/loadState';
@@ -11,6 +11,7 @@ import { Options } from '../forms/options';
 import { VisuallyHidden } from '../layout/layout';
 import { closeQuietly } from '../overlays/closeQuietly';
 import { Dialog } from '../overlays/dialog';
+import { onPressBeside } from '../overlays/pressBeside';
 import {
   ARROWS,
   isComposing,
@@ -39,7 +40,7 @@ export type CommandPaletteProps = LoadProps & {
   id?: string;
   /** Whether it is open, where the app keeps that: for a shortcut, such as Ctrl K. As in `Dialog`. */
   open?: boolean | undefined;
-  /** It was closed: by Escape, or by running a command. */
+  /** It was closed: by Escape, by a press beside it, or by running a command. */
   onClose?: (() => void) | undefined;
   /** `Commands` */
   title: string;
@@ -63,7 +64,7 @@ export type CommandPaletteProps = LoadProps & {
 
 const shortcut = ({ keys }: Command) => (keys === undefined ? null : <Kbd>{keys}</Kbd>);
 
-/** Everything the app can do, by name: type some letters, press Enter. */
+/** Everything the app can do, by name: type some letters, press Enter. Escape and a press beside it close it. */
 export function CommandPalette({
   id: given,
   open,
@@ -111,6 +112,25 @@ export function CommandPalette({
     empty();
     onClose?.();
   };
+  const leave = (): void => {
+    // The `close` event of the browser comes a little later. The shortcut can be pressed again by then
+    const dialog = dialogOf();
+    if (dialog !== null) closeQuietly(dialog);
+    closed();
+  };
+  const leaveRef = useRef(leave);
+  useEffect(() => {
+    leaveRef.current = leave;
+  });
+  // A phone has no Escape
+  useLayoutEffect(() => {
+    const dialog = document.querySelector<HTMLDialogElement>(`dialog#${CSS.escape(id)}`);
+    return dialog === null
+      ? undefined
+      : onPressBeside(dialog, () => {
+          leaveRef.current();
+        });
+  }, [id]);
   const onKeyDown = (e: ListKeyEvent): void => {
     if (isComposing(e)) return;
     const move = ARROWS[e.key];
@@ -120,12 +140,8 @@ export function CommandPalette({
       if (command !== undefined) run(command);
       // Nothing to run and an error showing: the way to try again without a mouse
       else if (state.isFailed) load.onRetry?.();
-    } else if (e.key === 'Escape') {
-      // The `close` event of the browser comes a little later. The shortcut can be pressed again by then
-      const dialog = dialogOf();
-      if (dialog !== null) closeQuietly(dialog);
-      closed();
-    } else return;
+    } else if (e.key === 'Escape') leave();
+    else return;
     takeKey(e);
   };
   return (
