@@ -14,7 +14,7 @@ type Known = { id: string; column?: number | undefined; row?: number | undefined
 
 /** From one dot to the next, in px, where the app does not say it. */
 const STEP = 16;
-/** Up to here the room between two widgets is one step. */
+/** Up to here widgets can touch each other: how much room is between them is up to the user. */
 const FINE = 24;
 /** Before the page has said how wide it is, and nothing is on it. */
 const COLUMNS = 60;
@@ -27,24 +27,16 @@ export const cellsOf = (given: WidgetCells | undefined): Size => ({
   width: whole(given?.width ?? STEP, 8, 1000),
   height: whole(given?.height ?? STEP, 8, 1000),
 });
-/**
- * The room that is left after a widget, in px, before the next one can start. It is part of its cells.
- * With small cells it is one of them, so that all sides of a widget are on the lines of the grid.
- */
-export const gapOf = (step: number): number => (step <= FINE ? step : STEP);
-export const isFine = (step: number): boolean => step <= FINE;
+/** The room between two cells, in px. */
+export const gapOf = (step: number): number => (step <= FINE ? 0 : STEP);
+/** How many cells are left free beside a widget that nobody has put where it is. */
+export const padOf = (cell: Size): Size => ({
+  width: cell.width <= FINE ? 1 : 0,
+  height: cell.height <= FINE ? 1 : 0,
+});
 /** How many cells take so many px. */
 export const cellsFor = (px: number, step: number, gap = gapOf(step)): number =>
   Math.ceil((px + gap) / step - 0.01);
-
-/** The least that holds so many px, and still does where the cells get a little narrower. */
-export const leastFor = (
-  side: keyof Size,
-  px: number,
-  step: number,
-  gap: number,
-  before: number,
-): number => Math.min(before, cellsFor(px, step, gap) + (side === 'width' && isFine(step) ? 1 : 0));
 
 export type Limits = { min: Size; max: Size };
 
@@ -81,16 +73,13 @@ export const sizeOf = (
     limitsOf(widget, cell),
   );
 
-const isOver = (a: Cell & Size, b: Cell & Size): boolean =>
+export const isOver = (a: Cell & Size, b: Cell & Size): boolean =>
   a.column < b.column + b.width &&
   b.column < a.column + a.width &&
   a.row < b.row + b.height &&
   b.row < a.row + a.height;
 const inReading = (a: Cell, b: Cell): number => a.row - b.row || a.column - b.column;
-const read = (spots: readonly Spot[]): Spot[] => spots.toSorted(inReading);
-const without = (spots: readonly Spot[], id: string): Spot[] =>
-  spots.filter((one) => one.id !== id);
-
+export const readSpots = (spots: readonly Spot[]): Spot[] => spots.toSorted(inReading);
 const isCell = (value: number | undefined): value is number =>
   value !== undefined && Number.isFinite(value) && value >= 1;
 
@@ -109,37 +98,45 @@ function sunk(one: Spot, others: readonly Spot[]): Spot {
   return blocking.length === 0 ? one : sunk({ ...one, row: rowAfter(blocking) }, others);
 }
 /** `first` stay where they are. The others make way for them, and for each other. */
-function settled(first: readonly Spot[], others: readonly Spot[]): Spot[] {
+export function settled(first: readonly Spot[], others: readonly Spot[]): Spot[] {
   const done = [...first];
-  read(others).forEach((one) => {
+  readSpots(others).forEach((one) => {
     done.push(sunk(one, done));
   });
-  return read(done);
+  return readSpots(done);
 }
 
+const padded = <T extends Size>(one: T, pad: Size): T => ({
+  ...one,
+  width: one.width + pad.width,
+  height: one.height + pad.height,
+});
 /** The first cell with enough room, from `from` on. */
-export function roomFrom(from: Cell, size: Size, others: readonly Spot[], columns: number): Cell {
+export function roomFrom(
+  from: Cell,
+  size: Size,
+  others: readonly Spot[],
+  { columns, pad }: { columns: number; pad: Size },
+): Cell {
   const { row, column } = from;
   const ends = others.map((other) => other.row + other.height).filter((end) => end > row);
   const free = Array.from({ length: Math.max(1, columns + 1 - size.width) }, (_, at) => at + 1)
     .filter((at) => at >= column)
     .find((at) => {
-      const here = { column: at, row, width: size.width, height: size.height };
-      return !others.some((other) => isOver(here, other));
+      const here = padded({ column: at, row, width: size.width, height: size.height }, pad);
+      return !others.some((other) => isOver(here, padded(other, pad)));
     });
   if (free !== undefined) return { column: free, row };
   // From the first column on, there is no more room before one of the others ends
   const next = column > 1 ? row + 1 : Math.min(...ends);
-  return roomFrom(
-    { column: 1, row: Number.isFinite(next) ? next : row + 1 },
-    size,
-    others,
+  return roomFrom({ column: 1, row: Number.isFinite(next) ? next : row + 1 }, size, others, {
     columns,
-  );
+    pad,
+  });
 }
 
 /** Where the widgets are, whatever was saved. One without a place gets the first room that is free. */
-export function arrange(items: readonly Known[], columns: number): Spot[] {
+export function arrange(items: readonly Known[], columns: number, pad: Size): Spot[] {
   const [known, others]: [Spot[], Known[]] = [[], []];
   items.forEach((item) => {
     const { id, column, row, width, height } = item;
@@ -150,9 +147,9 @@ export function arrange(items: readonly Known[], columns: number): Spot[] {
   const spots = settled([], known);
   others.forEach(({ id, width, height }) => {
     const size = { width: Math.min(width, Math.max(columns, extentOf(spots))), height };
-    spots.push({ id, ...roomFrom({ column: 1, row: 1 }, size, spots, columns), ...size });
+    spots.push({ id, ...roomFrom({ column: 1, row: 1 }, size, spots, { columns, pad }), ...size });
   });
-  return read(spots);
+  return readSpots(spots);
 }
 
 /** How many columns there are, and whether what was arranged can be shown as it is. */
@@ -187,40 +184,16 @@ export function shownIn(
 }
 
 /** Where there is no room for the arrangement: one after the other, as they are read in it. */
-export function flowed(spots: readonly Spot[], { columns, how }: Shown): Spot[] {
+export function flowed(spots: readonly Spot[], { columns, how }: Shown, pad: Size): Spot[] {
   if (how === 'whole') return [...spots];
   const done: Spot[] = [];
   let next: Cell = { column: 1, row: 1 };
   spots.forEach(({ id, width, height }) => {
     const size = { width: how === 'stacked' ? columns : Math.min(width, columns), height };
-    next = roomFrom(next, size, done, columns);
+    next = roomFrom(next, size, done, { columns, pad });
     done.push({ id, ...next, ...size });
   });
   return done;
-}
-
-const isAsLarge = (a: Size, b: Size): boolean => a.width === b.width && a.height === b.height;
-
-/**
- * While a widget is over a cell, and after it was let go there or got another size. Those in its way
- * go down. Only one that is as large, and right there, takes the place it came from.
- */
-export function placed(spots: readonly Spot[], moved: Spot): Spot[] {
-  const from = spots.find(({ id }) => id === moved.id);
-  const others = without(spots, moved.id);
-  const [other, ...more] = others.filter((one) => isOver(one, moved));
-  const isRightThere =
-    other !== undefined &&
-    more.length === 0 &&
-    isAsLarge(other, moved) &&
-    other.column === moved.column &&
-    other.row === moved.row;
-  if (from === undefined || !isRightThere) return settled([moved], others);
-  const { column, row } = from;
-  const swapped = { ...other, column, row };
-  return without(others, other.id).some((one) => isOver(one, swapped)) || isOver(moved, swapped)
-    ? settled([moved], others)
-    : read([moved, ...without(others, other.id), swapped]);
 }
 
 /** A name for one more of them that none has yet: `orders`, `orders-2`. */

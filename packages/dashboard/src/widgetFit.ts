@@ -1,13 +1,11 @@
 /** How small a widget can get: until what is in it no longer fits. */
 import { useEffect, useRef } from '#jsx';
 
-import { contentOf, gridOf, pitchOf, widgetOf, type ElementRef } from './gridOnPage';
-import { leastFor, type Size } from './widgetGrid';
+import { contentOf, gridOf, pitchOf, pxOf, widgetOf, type ElementRef } from './gridOnPage';
+import type { Limits, Size } from './widgetGrid';
 
 /** What is a hair too large is no reason to stop: lines and shadows round up. */
 const HAIR = 2;
-/** Where less room makes what is in it show less, a little more room can make it show more again. */
-const TRIES = 12;
 
 type Side = keyof Size;
 
@@ -17,8 +15,6 @@ function overOf(content: HTMLElement): Size {
   const height = content.scrollHeight - content.clientHeight;
   return { width: width > HAIR ? width : 0, height: height > HAIR ? height : 0 };
 }
-const range = (length: number): number[] => Array.from({ length }, (_, at) => at);
-
 /** Makes a frame so large. `undefined` gives it the size of its cells back. */
 export function dressFrame(frame: HTMLElement, size: Size | undefined): void {
   frame.toggleAttribute('data-sized', size !== undefined);
@@ -28,79 +24,84 @@ export function dressFrame(frame: HTMLElement, size: Size | undefined): void {
   });
 }
 
+/** How far to look for a larger size that holds more of it. */
+const FURTHER = 8;
+/** The cells can get this much narrower with the page, and what is in the widget still has to fit. */
+const NARROWEST = 0.9;
+
+export type Fit = {
+  /** The cells that it gets when it should have `asked`. */
+  settle: (asked: Size) => Size;
+  /** The fewest cells of a side with so many of the other. */
+  least: (side: Side, other: number) => number;
+};
+
 /**
- * The size nearest to `asked`, in px, that holds what is in the widget, and leaves the frame like
- * that. It gets larger than asked only on the `sides` that are changed.
+ * Tries sizes on a widget, in cells. With less room what is in it shows less, so it may fit into
+ * 3 rows and not into 4: from there it goes on the way that it was pulled, and never back.
  */
-export function fitFrame(
+export function fitOf(
   frame: HTMLElement,
-  asked: Size,
-  sides: readonly Side[],
-  /** No more than this is needed: it was as large before. */
-  most: Size,
-): Size {
+  from: Size,
+  { min, max }: Limits,
+  px: (cells: Size) => Size,
+): Fit {
   const content = frame.querySelector<HTMLElement>('[data-widget-content]');
-  const now = { ...asked };
-  dressFrame(frame, now);
-  if (content === null) return now;
-  const grow = (side: Side, by: number): void => {
-    now[side] = Math.max(asked[side], Math.min(most[side], now[side] + Math.ceil(by)));
-    dressFrame(frame, now);
+  const known = new Map<string, boolean>();
+  const measure = (cells: Size): boolean => {
+    if (content === null || (cells.width === from.width && cells.height === from.height))
+      return true;
+    const was = (['width', 'height'] as const).map((side) =>
+      Number.parseFloat(frame.style.getPropertyValue(`--sized-${side}`)),
+    );
+    const { width, height } = px(cells);
+    dressFrame(frame, { width: cells.width < from.width ? width * NARROWEST : width, height });
+    const over = overOf(content);
+    const [wide = Number.NaN, high = Number.NaN] = was;
+    dressFrame(frame, Number.isNaN(wide) ? undefined : { width: wide, height: high });
+    return over.width === 0 && over.height === 0;
   };
-  if (sides.includes('width'))
-    range(TRIES).forEach(() => {
-      const { width } = overOf(content);
-      if (width > 0) grow('width', width);
-    });
-  if (sides.includes('height'))
-    range(TRIES).forEach(() => {
-      const { height } = overOf(content);
-      if (height > 0) grow('height', height);
-    });
-  else if (overOf(content).height > 0) {
-    // Narrower, a text needs more lines than there is room for: halfway, until it is known where
-    let [no, yes] = [now.width, Math.max(now.width, most.width)];
-    range(8).forEach(() => {
-      now.width = (no + yes) / 2;
-      dressFrame(frame, now);
-      if (overOf(content).height > 0) no = now.width;
-      else yes = now.width;
-    });
-    now.width = Math.ceil(yes);
-    dressFrame(frame, now);
-  }
-  return now;
+  const fits = (side: Side, count: number, other: number): boolean => {
+    const cells =
+      side === 'width' ? { width: count, height: other } : { width: other, height: count };
+    const key = `${String(cells.width)} ${String(cells.height)}`;
+    const isFitting = known.get(key) ?? measure(cells);
+    known.set(key, isFitting);
+    return isFitting;
+  };
+  /** The first that fits, from one count to another. */
+  const first = (side: Side, start: number, end: number, other: number): number | undefined => {
+    const way = Math.sign(end - start);
+    const counts = Array.from({ length: Math.abs(end - start) + 1 }, (_, at) => start + at * way);
+    return counts.find((count) => fits(side, count, other));
+  };
+  const settleSide = (side: Side, asked: number, other: number): number => {
+    const was = from[side];
+    if (asked > was)
+      return first(side, asked, Math.min(max[side], asked + FURTHER), other) ?? asked;
+    return first(side, asked, min[side], other) ?? first(side, asked, was, other) ?? was;
+  };
+  return {
+    settle: (asked) => {
+      const width = settleSide('width', asked.width, Math.max(from.height, asked.height));
+      return { width, height: settleSide('height', asked.height, width) };
+    },
+    least: (side, other) => first(side, min[side], from[side], other) ?? from[side],
+  };
 }
 
-/** The cells that a widget gets when it should have `asked`: not fewer than what is in it needs. */
-export function fittedCells(
+/** The same for a widget of the page, in one step. */
+export function settled(
   root: HTMLElement | null,
   { id, width, height }: Size & { id: string },
   asked: Size,
-  { columns, cell }: { columns: number; cell: Size },
+  { columns, cell, limits }: { columns: number; cell: Size; limits: Limits },
 ): Size {
-  const from: Size = { width, height };
   const grid = gridOf(root);
   const frame = widgetOf(root, id)?.querySelector<HTMLElement>('[data-widget-frame]');
-  const sides = (['width', 'height'] as const).filter((side) => asked[side] < from[side]);
-  if (!frame || grid === undefined || sides.length === 0) return asked;
-  const pitch = pitchOf(grid, columns, cell);
-  const px = (cells: Size): Size => ({
-    width: cells.width * pitch.width - pitch.gap.width,
-    height: cells.height * pitch.height - pitch.gap.height,
-  });
-  const [now, next] = [px(from), px(asked)];
-  const most = {
-    width: Math.max(now.width, next.width),
-    height: Math.max(now.height, next.height),
-  };
-  const fit = fitFrame(frame, next, sides, most);
-  dressFrame(frame, undefined);
-  const atLeast = (side: Side): number =>
-    fit[side] > next[side]
-      ? Math.max(asked[side], leastFor(side, fit[side], pitch[side], pitch.gap[side], from[side]))
-      : asked[side];
-  return { width: atLeast('width'), height: atLeast('height') };
+  if (!frame || grid === undefined || (asked.width === width && asked.height === height))
+    return asked;
+  return fitOf(frame, { width, height }, limits, pxOf(pitchOf(grid, columns, cell))).settle(asked);
 }
 
 /**

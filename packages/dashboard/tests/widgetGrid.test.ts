@@ -1,6 +1,6 @@
 import { describe, expect, test } from 'bun:test';
 
-import { held } from '../src/useSizing';
+import { stepsOf } from '../src/gridOnPage';
 import {
   arrange,
   cellsOf,
@@ -8,15 +8,17 @@ import {
   flowed,
   limitsOf,
   nameFor,
-  placed,
   shownIn,
   sizeOf,
   type Spot,
 } from '../src/widgetGrid';
+import { grown, limitsAt, placed } from '../src/widgetSwap';
 import type { DashboardWidget } from '../src/widgetTypes';
 
 const CELL = { width: 60, height: 40 };
 const DOTS = { width: 16, height: 16 };
+const NO_PAD = { width: 0, height: 0 };
+const ONE = { width: 1, height: 1 };
 const at = (id: string, column: number, row: number, width = 2, height = 2): Spot => ({
   id,
   column,
@@ -34,7 +36,7 @@ const isOver = (a: Spot, b: Spot): boolean =>
 
 describe('what was saved', () => {
   test('stays where it is, with its gaps, in the order in which it is read', () => {
-    expect(seen(arrange([at('b', 9, 4), at('a', 1, 4), at('c', 5, 9)], 12))).toBe(
+    expect(seen(arrange([at('b', 9, 4), at('a', 1, 4), at('c', 5, 9)], 12, NO_PAD))).toBe(
       'a 1,4 | b 9,4 | c 5,9',
     );
   });
@@ -46,41 +48,91 @@ describe('what was saved', () => {
       { id: 'c', ...none, column: Number.NaN, row: 1 },
       { id: 'd', ...none, column: 0, row: 3 },
     ];
-    expect(seen(arrange(items, 4))).toBe('a 1,1 | b 3,1 | c 1,3 | d 3,3');
+    expect(seen(arrange(items, 4, NO_PAD))).toBe('a 1,1 | b 3,1 | c 1,3 | d 3,3');
   });
   test('is no wider than the dashboard where it has no place, and nothing lies over another', () => {
-    expect(arrange([{ id: 'a', width: 30, height: 2 }], 10)[0]?.width).toBe(10);
-    expect(seen(arrange([at('a', 1, 1), at('b', 2, 2)], 10))).toBe('a 1,1 | b 2,3');
+    expect(arrange([{ id: 'a', width: 30, height: 2 }], 10, NO_PAD)[0]?.width).toBe(10);
+    expect(seen(arrange([at('a', 1, 1), at('b', 2, 2)], 10, NO_PAD))).toBe('a 1,1 | b 2,3');
   });
 });
 
 describe('a move', () => {
-  const FIRST = [at('a', 1, 1), at('b', 3, 1), at('c', 3, 3)];
-  test('sends down what is in the way, and that what is below it', () => {
-    expect(seen(placed(FIRST, at('a', 4, 1)))).toBe('a 4,1 | b 3,3 | c 3,5');
+  const move = (spots: readonly Spot[], to: Spot, by: 'pointer' | 'keys' = 'pointer') =>
+    placed(spots, to, { columns: 20, by });
+  const FIRST = [at('a', 1, 1, 4), at('b', 5, 1, 8), at('c', 1, 3, 12, 4)];
+
+  test('over another one, the two change places, whatever their sizes', () => {
+    expect(seen(move(FIRST, at('a', 7, 1, 4)))).toBe('b 1,1 | a 9,1 | c 1,3');
+    expect(seen(move(FIRST, at('b', 1, 1, 8)))).toBe('b 1,1 | a 9,1 | c 1,3');
+    // Over several, they stay beside each other
+    expect(seen(move(FIRST, at('c', 1, 1, 12, 4)))).toBe('c 1,1 | a 1,5 | b 5,5');
+    // Far from each other they take each other's corner
+    expect(seen(move([at('a', 1, 1), at('b', 9, 9)], at('a', 9, 9)))).toBe('b 1,1 | a 9,9');
   });
-  test('takes the place of one that is as large', () => {
-    expect(seen(placed(FIRST, at('a', 3, 1)))).toBe('b 1,1 | a 3,1 | c 3,3');
+  test('only over the edge of another one, it goes right beside it', () => {
+    const spots = [at('a', 1, 1, 4, 4), at('b', 9, 1, 4, 4)];
+    expect(seen(move(spots, at('a', 6, 1, 4, 4)))).toBe('a 5,1 | b 9,1');
+    expect(seen(move(spots, at('a', 9, 4, 4, 4)))).toBe('b 9,1 | a 9,5');
+  });
+  test('never ends where it began', () => {
+    // It touches the other one: beside that is where it came from
+    expect(seen(move(FIRST, at('a', 2, 1, 4)))).toBe('b 1,1 | a 9,1 | c 1,3');
+    expect(seen(move(FIRST, at('a', 2, 1, 4), 'keys'))).toBe('b 1,1 | a 9,1 | c 1,3');
+  });
+  test('a new one has no place to give: what is in the way goes down', () => {
+    expect(seen(move(FIRST, at('new', 1, 1, 4)))).toBe('new 1,1 | b 5,1 | a 1,3 | c 1,5');
   });
   test('leaves rows empty that the user left empty', () => {
-    expect(seen(placed([at('a', 1, 1)], at('a', 1, 8)))).toBe('a 1,8');
+    expect(seen(move([at('a', 1, 1)], at('a', 1, 8)))).toBe('a 1,8');
   });
-  test('never lets two lie over each other', () => {
+  test('never lets two lie over each other, nor one leave the dashboard', () => {
     const spots = Array.from({ length: 12 }, (_, i) =>
       at(String(i), 1 + ((i * 5) % 11), 1 + ((i * 3) % 7), 1 + (i % 4), 1 + ((i * 2) % 3)),
     );
-    const first = arrange(spots, 16);
+    const first = arrange(spots, 16, NO_PAD);
     first.forEach((one) => {
       [1, 4, 9].forEach((to) => {
-        const next = placed(first, { ...one, column: to, row: to });
-        expect(next).toHaveLength(12);
-        expect(next.find(({ id }) => id === one.id)).toMatchObject({ column: to, row: to });
-        next.forEach((a, i) => {
-          expect(next.slice(i + 1).some((b) => isOver(a, b))).toBe(false);
+        (['pointer', 'keys'] as const).forEach((by) => {
+          const next = placed(first, { ...one, column: to, row: to }, { columns: 16, by });
+          expect(next).toHaveLength(12);
+          next.forEach((a, i) => {
+            expect(a.column >= 1 && a.column + a.width <= 17 && a.row >= 1).toBe(true);
+            expect(next.slice(i + 1).some((b) => isOver(a, b))).toBe(false);
+          });
         });
       });
     });
   });
+});
+
+describe('another size', () => {
+  const FIRST = [at('a', 1, 1), at('b', 3, 1), at('c', 3, 3)];
+  test('sends down what is in the way, and that what is below it', () => {
+    expect(seen(grown(FIRST, at('a', 1, 1, 4)))).toBe('a 1,1 | b 3,3 | c 3,5');
+  });
+  test('ends at the edge of the dashboard, and at the one above', () => {
+    const limits = { min: ONE, max: { width: 200, height: 200 } };
+    const most = (x: number, y: number) =>
+      limitsAt(limits, at('c', 3, 5), { x, y }, { spots: FIRST, columns: 12 }).max;
+    expect(most(1, 1)).toEqual({ width: 10, height: 200 });
+    // Up to column 1, and up to row 5, below the one in rows 3 and 4
+    expect(most(-1, -1)).toEqual({ width: 4, height: 2 });
+    expect(
+      limitsAt(limits, at('d', 8, 5), { x: 0, y: -1 }, { spots: FIRST, columns: 12 }).max.height,
+    ).toBe(6);
+  });
+});
+
+test('what nobody has put anywhere gets a cell of room around it', () => {
+  const none = { width: 2, height: 2 };
+  const items = [
+    { id: 'a', ...none },
+    { id: 'b', ...none },
+    { id: 'c', ...none },
+  ];
+  expect(seen(arrange(items, 6, ONE))).toBe('a 1,1 | b 4,1 | c 1,4');
+  // What was put right beside each other stays so
+  expect(seen(arrange([at('a', 1, 1), at('b', 3, 1)], 6, ONE))).toBe('a 1,1 | b 3,1');
 });
 
 describe('how many columns there are', () => {
@@ -109,21 +161,22 @@ describe('how many columns there are', () => {
       '20 whole',
     ]);
   });
-  test('with small cells, the last dot is at the end of the dashboard', () => {
-    // 0, 16, … 320: 21 lines
-    expect(shownIn(320, 0, DOTS, true).columns).toBe(21);
-    expect(shownIn(335, 0, DOTS, true).columns).toBe(21);
+  test('with small cells there is no room between them', () => {
+    expect(shownIn(320, 0, DOTS, true).columns).toBe(20);
+    expect(shownIn(335, 0, DOTS, true).columns).toBe(20);
   });
   test('is a guess before the page is there', () => {
     expect([show(undefined, 0), show(undefined, 72)]).toEqual(['60 whole', '72 whole']);
   });
   test('they follow each other where there is no room, and nothing of it is changed', () => {
     const spots = [at('a', 1, 1, 6), at('b', 9, 1, 6), at('c', 1, 3, 20)];
-    expect(seen(flowed(spots, { columns: 13, how: 'flowing' }))).toBe('a 1,1 | b 7,1 | c 1,3');
-    const narrow = flowed(spots, { columns: 6, how: 'stacked' });
+    expect(seen(flowed(spots, { columns: 13, how: 'flowing' }, NO_PAD))).toBe(
+      'a 1,1 | b 7,1 | c 1,3',
+    );
+    const narrow = flowed(spots, { columns: 6, how: 'stacked' }, NO_PAD);
     expect(seen(narrow)).toBe('a 1,1 | b 1,3 | c 1,5');
     expect(narrow.map(({ width }) => width)).toEqual([6, 6, 6]);
-    expect(flowed(spots, { columns: 20, how: 'whole' })).toEqual(spots);
+    expect(flowed(spots, { columns: 20, how: 'whole' }, NO_PAD)).toEqual(spots);
     expect(extentOf(spots)).toBe(20);
   });
 });
@@ -135,15 +188,15 @@ describe('the size of a widget', () => {
     ...more,
   });
   test('has room for its title where the app does not say it', () => {
-    expect(limitsOf(widget(), DOTS).min).toEqual({ width: 4, height: 3 });
-    expect(sizeOf(widget(), {}, DOTS)).toEqual({ width: 16, height: 10 });
+    expect(limitsOf(widget(), DOTS).min).toEqual({ width: 3, height: 2 });
+    expect(sizeOf(widget(), {}, DOTS)).toEqual({ width: 15, height: 9 });
     // As large in px, with other cells
     expect(sizeOf(widget(), {}, { width: 250, height: 160 })).toEqual({ width: 1, height: 1 });
   });
   test('is within what the app allows, whatever was saved', () => {
     const one = widget({ minSize: { width: 4 }, maxSize: { width: 8, height: 3 } });
     expect(sizeOf(one, { width: 99, height: 99 }, CELL)).toEqual({ width: 8, height: 3 });
-    expect(sizeOf(one, { width: 1, height: Number.NaN }, DOTS)).toEqual({ width: 4, height: 3 });
+    expect(sizeOf(one, { width: 1, height: Number.NaN }, DOTS)).toEqual({ width: 4, height: 2 });
     // A most that is less than what fits its title
     expect(limitsOf(widget({ maxSize: { width: 1 } }), CELL).min.width).toBe(1);
     expect(limitsOf(widget({ minSize: { width: 6 }, maxSize: { width: 2 } }), CELL).max.width).toBe(
@@ -155,11 +208,9 @@ describe('the size of a widget', () => {
     expect(cellsOf({ width: 100, height: 0 })).toEqual({ width: 100, height: 8 });
     expect(cellsOf({ width: Number.NaN })).toEqual({ width: 8, height: 16 });
   });
-  test('gives way a little beyond its ends', () => {
-    expect(held(150, 100, 200)).toBe(150);
-    expect(held(260, 100, 200)).toBeGreaterThan(200);
-    expect(held(9999, 100, 200)).toBeLessThan(220);
-    expect(held(-9999, 100, 200)).toBeGreaterThan(80);
+  test('a short way is one step and not none: it was meant', () => {
+    expect([0.1, 0.3, 0.9, 1.4, 1.6].map(stepsOf)).toEqual([0, 1, 1, 1, 2]);
+    expect([-0.1, -0.3, -2.4].map(stepsOf)).toEqual([0, -1, -2]);
   });
 });
 

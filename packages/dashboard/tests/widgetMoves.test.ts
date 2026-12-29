@@ -95,9 +95,36 @@ describe('moving', () => {
     expect(await pull(280, 230)).toBe('a 1,1 5x4');
     expect([wide, frame.style.getPropertyValue('--sized-width')]).toEqual(['284px', '']);
     expect(last()[0]).toMatchObject({ width: 5, height: 4 });
-    expect(await pull(400, 400, 'cancel')).toBe('a 1,1 7x8');
+    expect(await pull(400, 400, 'cancel')).toBe('a 1,1 9x9');
     expect(await pull(400, 400, 'up', 2)).toBe('a 1,1 5x4');
     expect(onChange).toHaveBeenCalledTimes(1);
+  });
+
+  test('it can be pulled at each side and each corner, and the other sides stay', async () => {
+    edit([{ id: 'a', widget: 'orders', column: 5, row: 5, width: 4, height: 4 }]);
+    page();
+    const frame = one('[data-widget="a"] [data-widget-frame]');
+    frame.dataset['at'] = '240,260,224,144';
+    const pull = async (name: string, x: number, y: number): Promise<string> => {
+      const by = { clientX: 0, clientY: 0, button: 0 };
+      const event = (kind: string, more: object): Event =>
+        Object.assign(new Event(`pointer${kind}`, { bubbles: true }), by, more);
+      one(`[data-widget="a"] .${name}`).dispatchEvent(event('down', {}));
+      dispatchEvent(event('move', { clientX: x, clientY: y }));
+      await flush();
+      const [now = ''] = cells();
+      dispatchEvent(event('cancel', {}));
+      await flush();
+      return now;
+    };
+    expect(await pull('is-before:not(.is-above, .is-below)', -60, 9)).toBe('a 4,5 5x4');
+    expect(await pull('is-above:not(.is-before, .is-aside)', 9, 40)).toBe('a 5,6 4x3');
+    expect(await pull('is-before.is-above', -60, -40)).toBe('a 4,4 5x5');
+    expect(await pull('is-aside.is-above', 60, -40)).toBe('a 5,4 5x5');
+    expect(await pull('is-before.is-below', -60, 40)).toBe('a 4,5 5x5');
+    // A little is enough for one more, and a hair is not
+    expect(await pull('is-aside:not(.is-above, .is-below)', 15, 0)).toBe('a 5,5 5x4');
+    expect(await pull('is-aside:not(.is-above, .is-below)', 5, 0)).toBe('a 5,5 4x4');
   });
 
   test('let go a little beside the dashboard, it goes to its edge, and not back', async () => {

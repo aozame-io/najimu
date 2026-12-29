@@ -18,11 +18,6 @@
   gap: var(--najimu-space-l);
 }
 
-.has-list-below .parts {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) auto;
-}
-
 .stage {
   flex: 1;
   min-width: 0;
@@ -47,8 +42,9 @@
   list-style: none;
 }
 
-.is-editing .grid {
-  min-width: calc(var(--columns) * 0.9 * var(--step-x));
+/* The list takes no room from a small dashboard: that is scrolled beside it, as wide as without it */
+.is-over.has-list :is(.room, .grid) {
+  min-width: calc(var(--whole) - 2 * var(--najimu-space-xs));
 }
 
 /*
@@ -236,6 +232,14 @@
   height: var(--sized-height);
 }
 
+.frame[data-sized][data-pulled-start] {
+  inset-inline: auto 0;
+}
+
+.frame[data-sized][data-pulled-top] {
+  inset-block: auto 0;
+}
+
 .widget.is-sized .card,
 .dashboard > [data-drag-preview] .card {
   border-color: var(--najimu-accent-mark);
@@ -247,46 +251,57 @@
   border-color: var(--najimu-text-muted);
 }
 
-/* As wide as the gap beside it. A line shows where it can be pulled */
+/* Inside of the widget: another one can be right beside it. The line around it shows that it can be pulled */
 .edge {
   position: absolute;
+  inset: 0;
   touch-action: none;
 }
 
 .edge.is-aside {
-  inset-block: var(--najimu-space-m) var(--najimu-control-s);
-  inset-inline-end: calc(var(--najimu-space-l) / -2);
-  width: var(--najimu-space-l);
+  inset-inline-start: auto;
+  width: var(--najimu-space-m);
+  cursor: ew-resize;
+}
+
+.edge.is-before {
+  inset-inline-end: auto;
+  width: var(--najimu-space-m);
   cursor: ew-resize;
 }
 
 .edge.is-below {
-  inset-block-end: calc(var(--najimu-space-l) / -2);
-  inset-inline: var(--najimu-space-m) var(--najimu-control-s);
-  height: var(--najimu-space-l);
+  inset-block-start: auto;
+  height: var(--najimu-space-m);
   cursor: ns-resize;
 }
 
-.edge::after {
-  position: absolute;
-  inset: 0;
-  width: 3px;
-  margin-inline: auto;
-  content: "";
-  background: var(--najimu-accent-mark);
-  border-radius: var(--najimu-radius-full);
-  opacity: 0;
+.edge.is-above {
+  inset-block-end: auto;
+  height: var(--najimu-space-m);
+  cursor: ns-resize;
 }
 
-.edge.is-below::after {
-  width: auto;
-  height: 3px;
-  margin: auto 0;
+.edge.is-aside.is-above,
+.edge.is-before.is-below {
+  width: var(--najimu-space-l);
+  height: var(--najimu-space-l);
+  cursor: nesw-resize;
 }
 
-.edge:hover::after,
-.edge:active::after {
-  opacity: 1;
+.edge.is-before.is-above {
+  width: var(--najimu-space-l);
+  height: var(--najimu-space-l);
+  cursor: nwse-resize;
+}
+
+.edge.is-before.is-above:dir(rtl) {
+  cursor: nesw-resize;
+}
+
+.edge.is-aside.is-above:dir(rtl),
+.edge.is-before.is-below:dir(rtl) {
+  cursor: nwse-resize;
 }
 
 button.corner {
@@ -303,21 +318,6 @@ button.corner:dir(rtl) {
 
 .corner:dir(rtl) svg {
   transform: scaleX(-1);
-}
-
-/* At a widget that is pulled further than it can go */
-.least {
-  position: absolute;
-  inset-block-start: calc(100% + var(--najimu-space-xs));
-  inset-inline-start: 0;
-  z-index: var(--najimu-layer-raised);
-  width: max-content;
-  padding: var(--najimu-space-2xs) var(--najimu-space-s);
-  font-size: var(--najimu-text-s);
-  color: var(--najimu-bg);
-  pointer-events: none;
-  background: var(--najimu-text);
-  border-radius: var(--najimu-radius-s);
 }
 
 /* Sidebars: as high as the dashboard, with a line towards it. What is in them stays in the window */
@@ -366,32 +366,8 @@ button.corner:dir(rtl) {
   font-weight: var(--najimu-weight-medium);
 }
 
-/* No room at the side for the list: below the dashboard, at the bottom of the window */
-.side.is-below {
-  position: sticky;
-  bottom: 0;
-  z-index: var(--najimu-layer-raised);
-  grid-row: 2;
-  grid-column: 1 / -1;
-  width: auto;
-  min-width: 0;
-  padding: 0;
-  background: var(--najimu-bg);
-  border: 0;
-  border-block-start: 1px solid var(--najimu-border);
-}
-
-.is-below > .side-body {
-  position: static;
-  padding-block: var(--najimu-space-s) max(var(--najimu-space-m), var(--najimu-safe-bottom));
-}
-
-.is-below .side-head {
-  margin-bottom: var(--najimu-space-xs);
-}
-
-/* On a phone the settings are over the dashboard, still at its end */
-.is-narrow .side.is-end {
+/* No room for both: the settings are over the dashboard, still at its end */
+.is-over .side.is-end {
   position: fixed;
   inset-block: 0;
   inset-inline-end: 0;
@@ -416,20 +392,6 @@ button.corner:dir(rtl) {
   list-style: none;
 }
 
-.is-below .hint {
-  display: none;
-}
-
-.is-below .list {
-  display: flex;
-  overflow-x: auto;
-}
-
-.is-below .list > li {
-  flex: none;
-  width: 200px;
-}
-
 .choice {
   position: relative;
   box-sizing: border-box;
@@ -440,6 +402,23 @@ button.corner:dir(rtl) {
   background: var(--najimu-surface);
   border: 1px solid var(--najimu-border);
   border-radius: var(--najimu-radius-m);
+}
+
+/* On a phone the list stays at the side, with less in it: the dashboard needs the room */
+.is-narrow .side.is-start {
+  width: 116px;
+  padding-inline-end: var(--najimu-space-s);
+}
+
+.is-narrow .choice {
+  flex-direction: column;
+  gap: var(--najimu-space-xs);
+  align-items: stretch;
+  padding: var(--najimu-space-s);
+}
+
+.is-narrow :is(.hint, .description) {
+  display: none;
 }
 
 .choice:hover {

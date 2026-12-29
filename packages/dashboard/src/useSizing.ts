@@ -2,37 +2,23 @@
 import { useEffect, useLayoutEffect, useRef, useState } from '#jsx';
 import { followDrag, motionMs } from '#ui/internal';
 
-import { gridOf, isRtl, pitchOf, widgetOf, type ElementRef } from './gridOnPage';
-import { dressFrame, fitFrame } from './widgetFit';
-import { fitting, leastFor, type Limits, type Size } from './widgetGrid';
+import { gridOf, isRtl, pitchOf, pxOf, stepsOf, widgetOf, type ElementRef } from './gridOnPage';
+import { dressFrame, fitOf } from './widgetFit';
+import { fitting, type Limits, type Size, type Spot } from './widgetGrid';
 
 export type Pointer = { button: number; clientX: number; clientY: number };
-/** What is taken: the side at the end, the one below, or the corner between them. */
-export type Edge = 'width' | 'height' | 'both';
-export type Sizing = {
-  id: string;
-  size: Size;
-  /** It cannot get smaller: what is in it would not fit. */
-  isLeast: boolean;
-};
-
-/** How far it gives way beyond the least and the most that it can be, in px. */
-const GIVE = 20;
-/** Past an end, it follows less and less. */
-export function held(value: number, least: number, most: number): number {
-  const over = value < least ? least - value : Math.max(0, value - most);
-  const give = (GIVE * over) / (over + 4 * GIVE);
-  return value < least ? least - give : Math.min(value, most) + give;
-}
+/** What is taken: 1 is the side at the end and the one below, -1 the other two. A corner is both. */
+export type Edge = { x: -1 | 0 | 1; y: -1 | 0 | 1 };
+/** Where its sides will be. */
+export type Sizing = { spot: Spot; edge: Edge };
 
 const isSame = (a: Size, b: Size): boolean => a.width === b.width && a.height === b.height;
 
 export type Sized = {
-  id: string;
   edge: Edge;
-  size: Size;
+  spot: Spot;
   limits: Limits;
-  onSize: (size: Size) => void;
+  onSize: (sizing: Sizing) => void;
 };
 
 export function useSizing(
@@ -46,90 +32,91 @@ export function useSizing(
   useEffect(() => () => stopRef.current?.(), []);
 
   /** Where the pointer let it go: from there it glides to its cells. */
-  const letGoRef = useRef<{ frame: HTMLElement; box: DOMRect } | undefined>(undefined);
+  const letGoRef = useRef<{ frame: HTMLElement; box: DOMRect; isBack: boolean } | undefined>(
+    undefined,
+  );
   useLayoutEffect(() => {
     const letGo = letGoRef.current;
     if (sizing !== undefined || letGo === undefined) return;
     letGoRef.current = undefined;
-    const { frame, box } = letGo;
+    const { frame, box, isBack } = letGo;
     const duration = motionMs(frame, 'slow');
     // `animate` is not in every DOM, whatever the types say
     if (duration <= 0 || !('animate' in document.documentElement)) return;
     const now = frame.getBoundingClientRect();
     frame.animate(
-      [box, now].map(({ width, height }) => ({
+      [box, now].map(({ left, right, top, width, height }) => ({
         width: `${String(width)}px`,
         height: `${String(height)}px`,
+        translate: `${String(isBack ? right - now.right : left - now.left)}px ${String(top - now.top)}px`,
       })),
       { duration, easing: 'ease-out' },
     );
   }, [sizing]);
 
-  const start = (e: Pointer, { id, edge, size: from, limits, onSize }: Sized): void => {
+  const start = (e: Pointer, { edge, spot: from, limits, onSize }: Sized): void => {
     const [root, grid] = [rootRef.current, gridOf(rootRef.current)];
-    const frame = widgetOf(root, id)?.querySelector<HTMLElement>('[data-widget-frame]');
+    const frame = widgetOf(root, from.id)?.querySelector<HTMLElement>('[data-widget-frame]');
     if (e.button !== 0 || grid === undefined || !frame) return;
     const box = frame.getBoundingClientRect();
     const at = grid.getBoundingClientRect();
     const pitch = pitchOf(grid, columns, cell);
     const aside = isRtl(grid) ? -1 : 1;
-    const sides = (['width', 'height'] as const).filter((name) => edge === 'both' || edge === name);
-    const side = (name: keyof Size, way: number): number => {
-      if (!sides.includes(name)) return box[name];
-      const [step, gap] = [pitch[name], pitch.gap[name]];
-      return held(box[name] + way, limits.min[name] * step - gap, limits.max[name] * step - gap);
-    };
-    const cellsAt = (name: keyof Size, asked: number, least: number): number => {
-      if (!sides.includes(name)) return from[name];
-      const [step, gap] = [pitch[name], pitch.gap[name]];
-      return Math.max(
-        Math.round((asked + gap) / step),
-        least > asked ? leastFor(name, least, step, gap, from[name]) : 0,
-      );
-    };
-    /** Shows it as large as the pointer asks, or as small as what is in it lets it be. */
-    const sizeAt = (x: number, y: number): Omit<Sizing, 'id'> => {
+    const px = pxOf(pitch);
+    const [least, most] = [px(limits.min), px(limits.max)];
+    const fit = fitOf(frame, from, limits, px);
+    /** Shows it as large as the pointer asks, and never smaller than what is in it lets it be. */
+    const sizeAt = (x: number, y: number): Size => {
       // The page may have been scrolled since
       const now = grid.getBoundingClientRect();
+      const way = {
+        width: (x - e.clientX - (now.left - at.left)) * aside * edge.x,
+        height: (y - e.clientY - (now.top - at.top)) * edge.y,
+      };
       const asked = {
-        width: side('width', (x - e.clientX - (now.left - at.left)) * aside),
-        height: side('height', y - e.clientY - (now.top - at.top)),
+        width: from.width + stepsOf(way.width / pitch.width),
+        height: from.height + stepsOf(way.height / pitch.height),
       };
-      const fit = fitFrame(frame, asked, sides, {
-        width: Math.max(box.width, asked.width),
-        height: Math.max(box.height, asked.height),
+      const size = fit.settle(fitting(asked, limits));
+      const end = px({
+        width: way.width < 0 ? fit.least('width', Math.max(from.height, size.height)) : 0,
+        height: way.height < 0 ? fit.least('height', size.width) : 0,
       });
-      const isLeast = sides.some(
-        (name) =>
-          fit[name] > asked[name] + 1 ||
-          asked[name] < limits.min[name] * pitch[name] - pitch.gap[name] - 1,
-      );
-      dressFrame(frame, {
-        width: held(asked.width, fit.width, Infinity),
-        height: held(asked.height, fit.height, Infinity),
-      });
-      const size = {
-        width: cellsAt('width', asked.width, fit.width),
-        height: cellsAt('height', asked.height, fit.height),
-      };
-      return { size: fitting(size, limits), isLeast };
+      const shown = (name: keyof Size): number =>
+        way[name] === 0
+          ? box[name]
+          : Math.min(most[name], Math.max(least[name], end[name], box[name] + way[name]));
+      dressFrame(frame, { width: shown('width'), height: shown('height') });
+      return size;
     };
-    let last: Omit<Sizing, 'id'> | undefined;
+    /** The sides that are not pulled stay where they are. */
+    const sizingOf = ({ width, height }: Size): Sizing => ({
+      edge,
+      spot: {
+        id: from.id,
+        column: edge.x < 0 ? from.column + from.width - width : from.column,
+        row: edge.y < 0 ? from.row + from.height - height : from.row,
+        width,
+        height,
+      },
+    });
+    frame.toggleAttribute('data-pulled-start', edge.x < 0);
+    frame.toggleAttribute('data-pulled-top', edge.y < 0);
+    let last: Size | undefined;
     stopRef.current = followDrag(
       e.clientY,
       {
         move: (y, x) => {
           // Past the framework: what is in the widgets need not be drawn again for each pixel
           const next = sizeAt(x, y);
-          if (last !== undefined && isSame(last.size, next.size) && last.isLeast === next.isLeast)
-            return;
+          if (last !== undefined && isSame(last, next)) return;
           last = next;
           before();
-          setSizing({ id, ...next });
+          setSizing(sizingOf(next));
         },
         drop: (y, x) => {
-          const { size } = sizeAt(x, y);
-          if (!isSame(size, from)) onSize(size);
+          const size = sizeAt(x, y);
+          if (!isSame(size, from)) onSize(sizingOf(size));
         },
         stop: () => {
           stopRef.current = undefined;
@@ -137,7 +124,7 @@ export function useSizing(
             dressFrame(frame, undefined);
             return;
           }
-          letGoRef.current = { frame, box: frame.getBoundingClientRect() };
+          letGoRef.current = { frame, box: frame.getBoundingClientRect(), isBack: aside < 0 };
           dressFrame(frame, undefined);
           before();
           setSizing(undefined);

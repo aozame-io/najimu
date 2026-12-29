@@ -2,20 +2,17 @@
 import { useLayoutEffect, useRef, useState } from '#jsx';
 import { comeFrom, motionMs, seenBox, type Box } from '#ui/internal';
 
-import { gapOf, isFine, type Cell, type Size, type Spot } from './widgetGrid';
+import { gapOf, type Cell, type Size, type Spot } from './widgetGrid';
 
 export type ElementRef = { readonly current: HTMLElement | null };
 
 /** A style with properties of its own: the types know only those of CSS. */
 export const varsOf = (style: Record<string, string>): Record<string, string> => style;
 
-const span = (cells: number, step: number): string =>
-  `span ${String(Math.max(1, cells - (isFine(step) ? 1 : 0)))}`;
-/** Its cells. With small ones, the last is the room before the next widget, and is left out. */
-export function styleOf({ column, row, width, height }: Spot, cell: Size): Record<string, string> {
+export function styleOf({ column, row, width, height }: Spot): Record<string, string> {
   return {
-    gridColumn: `${String(column)} / ${span(width, cell.width)}`,
-    gridRow: `${String(row)} / ${span(height, cell.height)}`,
+    gridColumn: `${String(column)} / span ${String(width)}`,
+    gridRow: `${String(row)} / span ${String(height)}`,
   };
 }
 
@@ -43,25 +40,42 @@ export const isRtl = (el: HTMLElement | null | undefined): boolean =>
 export type Pitch = Size & { gap: Size };
 export function pitchOf(grid: HTMLElement, columns: number, cell: Size): Pitch {
   const { width: all } = grid.getBoundingClientRect();
-  const isWhole = isFine(cell.width);
-  const width = isWhole ? all / Math.max(1, columns - 1) : (all + gapOf(cell.width)) / columns;
-  return {
-    width,
-    height: cell.height,
-    gap: { width: isWhole ? width : gapOf(cell.width), height: gapOf(cell.height) },
-  };
+  const gap = { width: gapOf(cell.width), height: gapOf(cell.height) };
+  return { width: (all + gap.width) / columns, height: cell.height, gap };
 }
 
+/** How large a widget with so many cells is, in px. */
+export const pxOf =
+  ({ width, height, gap }: Pitch) =>
+  (cells: Size): Size => ({
+    width: cells.width * width - gap.width,
+    height: cells.height * height - gap.height,
+  });
+
+/** How much of a cell something has to be moved before it goes to the next one. */
+const MEANT = 0.2;
+/** Whole cells for a way of so many. A short one is one cell and not none: it was meant. */
+export const stepsOf = (way: number): number =>
+  Math.abs(way) < MEANT ? 0 : Math.sign(way) * Math.max(1, Math.round(Math.abs(way)));
+
+const line = (way: number, from: number | undefined): number =>
+  from === undefined ? Math.round(way) + 1 : from + stepsOf(way + 1 - from);
 /** The cell whose corner is nearest to a point, for something this large. Beside the grid, it is the nearest one at its edge. */
 export const cellAt = (
   { x, y }: { x: number; y: number },
   size: Size,
   { columns, rows }: { columns: number; rows: number },
   pitch: Size,
-): Cell => ({
-  column: Math.max(1, Math.min(columns + 1 - size.width, Math.round(x / pitch.width) + 1)),
-  row: Math.max(1, Math.min(rows + 1 - size.height, Math.round(y / pitch.height) + 1)),
-});
+  /** Where it was: from there, a short way is one step already. */
+  was: Cell | undefined,
+): Cell => {
+  const column = line(x / pitch.width, was?.column);
+  const row = line(y / pitch.height, was?.row);
+  return {
+    column: Math.max(1, Math.min(columns + 1 - size.width, column)),
+    row: Math.max(1, Math.min(rows + 1 - size.height, row)),
+  };
+};
 
 /** How wide an element is. Undefined until the page has it. */
 export function useWidth(ref: ElementRef): number | undefined {

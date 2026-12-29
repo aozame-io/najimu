@@ -148,8 +148,8 @@ const WIDGETS: Record<string, DashboardWidget> = {
     title: 'Orders',
     description: 'One number',
     titleHidden: true,
-    width: 15,
-    height: 8,
+    width: 14,
+    height: 7,
     fields: [{ type: 'switch', key: 'change', label: 'Compare with last week', initial: true }],
     draw: ({ settings, title }) => (
       <Stat label={title} value="1,204" change={settings['change'] ? '+8%' : undefined} />
@@ -158,8 +158,8 @@ const WIDGETS: Record<string, DashboardWidget> = {
   days: {
     title: 'Orders by day',
     description: 'A line chart',
-    width: 28,
-    height: 14,
+    width: 27,
+    height: 13,
     draw: ({ title }) => (
       <LineChart
         label={title}
@@ -174,8 +174,8 @@ const WIDGETS: Record<string, DashboardWidget> = {
   pages: {
     title: 'Pages by visits',
     description: 'A ranking',
-    width: 22,
-    height: 11,
+    width: 21,
+    height: 10,
     fields: [{ type: 'number', key: 'count', label: 'How many', initial: 3, min: 1, max: 3 }],
     draw: ({ settings, title }) => (
       <BarList label={title} height="fill" items={PAGES.slice(0, Number(settings['count']))} />
@@ -209,12 +209,12 @@ export default function MyDashboard() {
 While `editing`:
 
 - **To add a widget**, drag its card from the list to where it should go, or press the card: it then gets the first room there is. The same widget can be there several times
-- **To move and to resize it**, drag the widget, and its edges or its corner. What is in its way goes down. Let go beside the dashboard, it goes to the nearest edge. <kbd>Esc</kbd> cancels
+- **To move and to resize it**, drag the widget, and any of its edges and corners. Over another widget, the two change places. Widgets can touch each other, and one that gets larger pushes those below it down. Let go beside the dashboard, a widget goes to the nearest edge. <kbd>Esc</kbd> cancels
 - **To change what it shows**, press it. A panel opens with its title, your `fields`, its place and its size
 - **With the keyboard**, the arrow keys on a widget move it, and on its corner they resize it. <kbd>Enter</kbd> opens its panel, and <kbd>Delete</kbd> removes it
 
-The list and the panel can be made wider by their edge, and closed. In a narrow place the list is
-a line below the dashboard. The panel is always at the side. Give `remember` a name, and the browser keeps their width.
+The list and the panel can be made wider by their edge, and closed. They stay at the sides in a narrow place too: the
+list has small cards on a phone, and the panel is over the dashboard. Give `remember` a name, and the browser keeps their width.
 
 ### Your widgets
 
@@ -233,17 +233,17 @@ When a widget gets smaller, what is in it shows less, so that nothing has to be 
 - Charts with `height="fill"` leave out their legend, then the numbers along the axes. A `BarList` shows as many rows as fit
 - Your own components can do the same with CSS: `@container najimu-widget (max-height: 6em)`
 
-When nothing more can go, the widget gets no smaller, and people are told so.
+When nothing more can go, the widget gets no smaller.
 
 ### Dots instead of columns
 
 There is no fixed number of columns. While `editing`, the dashboard has a dot every 16 px, and every side of a widget is on the dots. The wider the
-dashboard, the more of them there are. Places and sizes count in these steps. A widget has at least one step to the next one, which is part of its size.
+dashboard, the more of them there are. Places and sizes count in these steps.
 `cells={{ width: 160, height: 140 }}` makes larger ones: that is quicker to arrange, and gives fewer sizes.
 
 Where the dashboard is too narrow for what was arranged, the widgets follow each other in the order in which they are read, on a phone one below
-the other. That is only shown and not saved, so they come back to their places with the room. While `editing`, the arrangement always stays, and a dashboard that is
-too narrow is scrolled to the side.
+the other. That is only shown and not saved, so they come back to their places with the room. While `editing`, the arrangement always stays, and
+its columns get narrower. Only beside the open list is a small dashboard scrolled to the side.
 
 ### Saving it
 

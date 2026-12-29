@@ -8,7 +8,7 @@ import { ariaBool, cx, enCommon, useSide } from '#ui/internal';
 
 import { handleOf, styleOf, varsOf } from './gridOnPage';
 import { useWidgetGrid } from './useWidgetGrid';
-import { cellsFor, cellsOf, gapOf, isFine, rowAfter } from './widgetGrid';
+import { cellsFor, cellsOf, gapOf, rowAfter } from './widgetGrid';
 import { WidgetList } from './widgetList';
 import { WidgetOnGrid } from './widgetOnGrid';
 import { WidgetSettings } from './widgetSettings';
@@ -21,10 +21,10 @@ import s from './widgetDashboard.module.css';
 
 const useWords = /* @__PURE__ */ wordsOf(enCommon, enDashboard);
 
-/** Narrower than this, in px, the list is below the dashboard. */
-const BELOW = 1000;
-/** And narrower than this, the settings are over it, at the same side. */
-const OVER = 640;
+/** Narrower than this, in px, the list has small cards. */
+const NARROW = 640;
+/** And narrower than this, there is no room for the settings beside the list: they are over the dashboard. */
+const OVER = 1000;
 /** While it is edited, there is always room below the last widget. */
 const [ROOM, LEAST] = [160, 560];
 
@@ -53,8 +53,7 @@ export function WidgetDashboard(props: WidgetDashboardProps) {
     isEditing: editing,
   });
   const { width, shown, seenSpots, dragged, onGrid } = board;
-  const isBelow = width !== undefined && width < BELOW;
-  const isNarrow = width !== undefined && width < OVER;
+  const isNarrow = width !== undefined && width < NARROW;
 
   const {
     isOpen: isListOpen,
@@ -62,6 +61,7 @@ export function WidgetDashboard(props: WidgetDashboardProps) {
     partRef,
     buttonRef,
   } = useSide<HTMLDivElement>(undefined, true);
+  const isOver = width !== undefined && width < (isListOpen ? OVER : NARROW);
   const picked = onGrid.find(({ spot }) => spot.id === board.picked);
   const [largeId, setLargeId] = useState<string | undefined>(undefined);
   const large = editing ? undefined : onGrid.find(({ spot }) => spot.id === largeId);
@@ -86,20 +86,19 @@ export function WidgetDashboard(props: WidgetDashboardProps) {
         s['dashboard'],
         editing && s['is-editing'],
         isNarrow && s['is-narrow'],
-        isBelow && s['has-list-below'],
+        isOver && s['is-over'],
+        editing && isListOpen && s['has-list'],
         shown.how === 'stacked' && s['is-stacked'],
         width === undefined && s['is-unknown'],
       )}
       style={varsOf({
-        '--columns': String(Math.max(1, shown.columns - (isFine(cell.width) ? 1 : 0))),
-        '--rows': String(
-          -(isFine(cell.height) ? 1 : 0) +
-            (editing ? Math.max(lines(LEAST), rows + lines(ROOM)) : rows),
-        ),
+        '--columns': String(shown.columns),
+        '--rows': String(editing ? Math.max(lines(LEAST), rows + lines(ROOM)) : rows),
         '--step-x': `${String(cell.width)}px`,
         '--step-y': `${String(cell.height)}px`,
-        '--gap-x': `${String(isFine(cell.width) ? 0 : gapOf(cell.width))}px`,
-        '--gap-y': `${String(isFine(cell.height) ? 0 : gapOf(cell.height))}px`,
+        '--whole': `${String(width ?? 0)}px`,
+        '--gap-x': `${String(gapOf(cell.width))}px`,
+        '--gap-y': `${String(gapOf(cell.height))}px`,
       })}
       role="group"
       aria-label={label}
@@ -127,13 +126,12 @@ export function WidgetDashboard(props: WidgetDashboardProps) {
             isOpen={isListOpen}
             setOpen={setListOpen}
             remember={remember}
-            isBelow={isBelow}
           >
             <WidgetList widgets={widgets} cell={cell} onAdd={board.add} />
           </WidgetSide>
         ) : null}
         <div className={s['stage']}>
-          <div ref={stageRef} />
+          <div ref={stageRef} className={s['room']} />
           {onGrid.length === 0 && !editing ? empty : null}
           <ul data-widget-grid="" className={s['grid']} {...dropPlace('widgets', label)}>
             {onGrid.map((one) => (
@@ -150,7 +148,11 @@ export function WidgetDashboard(props: WidgetDashboardProps) {
               />
             ))}
             {dragged === undefined || onGrid.some(({ spot }) => spot.id === dragged.id) ? null : (
-              <li className={s['target']} style={styleOf(dragged, cell)} aria-hidden="true" />
+              <li
+                className={s['target']}
+                style={styleOf(seenSpots.find(({ id: one }) => one === dragged.id) ?? dragged)}
+                aria-hidden="true"
+              />
             )}
           </ul>
         </div>

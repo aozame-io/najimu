@@ -42,7 +42,7 @@ test.describe('a dashboard to put together', () => {
     const { height } = await boxOf(frame.locator('figure'));
     expect(height).toBeGreaterThan(plot.height + 40);
     await page.mouse.up();
-    await expect(status(page)).toHaveText(/^Orders by weekday, \d+ wide, 20 high$/u);
+    await expect(status(page)).toHaveText(/^Orders by weekday, \d+ wide, 19 high$/u);
   });
 
   test('should get small enough, and be left as it was with Escape', async ({ page }) => {
@@ -52,8 +52,6 @@ test.describe('a dashboard to put together', () => {
     await page.mouse.down();
     await page.mouse.move(from.x - 900, from.y - 600, { steps: 8 });
     await expect.poll(() => cells(page, 'week')).not.toEqual(was);
-    // As small as what is in it can be, which is said
-    await expect(page.getByText('As small as it gets')).toBeVisible();
     await page.keyboard.press('Escape');
     await page.mouse.up();
     await expect.poll(() => cells(page, 'week')).toEqual(was);
@@ -135,26 +133,52 @@ test.describe('a dashboard to put together', () => {
     await page.mouse.move(middle.x - 100, middle.y + 60, { steps: 5 });
     await page.mouse.move(2, middle.y + 60, { steps: 8 });
     await page.mouse.up();
-    await expect(status(page)).toHaveText(/^Orders by weekday, column 1, row 5$/u);
+    await expect(status(page)).toHaveText(/^Orders by weekday, column 1, row 2$/u);
   });
 
-  test('should have the list below and the settings at the side in a narrow place', async ({
-    page,
-  }) => {
-    await page.setViewportSize({ width: 800, height: 900 });
-    const grid = page.locator('[data-widget-grid]');
+  test('should change places with the one that it is let go over', async ({ page }) => {
+    const [from, to] = [await boxOf(widget(page, 'orders')), await boxOf(widget(page, 'week'))];
+    const middle = await middleOf(button(page, 'Edit Orders today'));
+    await drag(page, middle, to.x - from.x + 100, 0);
     await expect
       .poll(async () => {
-        const [below, above] = [await boxOf(list(page)), await boxOf(grid)];
-        return below.y - above.y;
+        const [orders, week] = [
+          await boxOf(widget(page, 'orders')),
+          await boxOf(widget(page, 'week')),
+        ];
+        return orders.x > week.x && Math.abs(week.x - from.x) < 1;
       })
-      .toBeGreaterThan(100);
+      .toBe(true);
+  });
+
+  test('should not go back when it is moved or pulled only a little', async ({ page }) => {
+    const was = await cells(page, 'week');
+    await drag(page, await middleOf(button(page, 'Edit Orders by weekday')), 0, 7);
+    await expect.poll(() => cells(page, 'week')).not.toEqual(was);
+    const moved = await cells(page, 'week');
+    const { x, y, width } = await boxOf(widget(page, 'week'));
+    await drag(page, { x: x + width - 4, y: y + 100 }, 6, 0);
+    await expect.poll(() => cells(page, 'week')).not.toEqual(moved);
+  });
+
+  test('should have the list and the settings at the sides in a narrow place', async ({ page }) => {
+    await page.setViewportSize({ width: 800, height: 900 });
+    const [side, grid] = [await boxOf(list(page)), await boxOf(page.locator('[data-widget-grid]'))];
+    expect(side.x + side.width).toBeLessThanOrEqual(grid.x + 1);
     await button(page, 'Edit Orders today').click();
     await expect(settings(page)).toBeVisible();
     await expect(list(page)).toBeVisible();
     const { x, width } = await boxOf(settings(page));
-    expect(x).toBeGreaterThan(300);
     expect(Math.abs(x + width - 800)).toBeLessThan(40);
+    // Without the list, all of it is there and nothing is scrolled
+    await settings(page).getByRole('button', { name: 'Close' }).click();
+    await list(page).getByRole('button', { name: 'Close' }).click();
+    const over = await page
+      .locator('[data-widget-grid]')
+      .evaluate(
+        (el) => (el.parentElement?.scrollWidth ?? 0) - (el.parentElement?.clientWidth ?? 0),
+      );
+    expect(over).toBe(0);
   });
 });
 

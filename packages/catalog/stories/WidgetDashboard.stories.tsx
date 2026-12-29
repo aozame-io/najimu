@@ -41,8 +41,8 @@ const WIDGETS: Readonly<Record<string, DashboardWidget>> = {
     title: 'Orders today',
     description: 'One number and how it changed',
     titleHidden: true,
-    width: 15,
-    height: 8,
+    width: 14,
+    height: 7,
     fields: [{ type: 'switch', key: 'change', label: 'Compare with last week', initial: true }],
     draw: ({ settings, title }) => (
       <Stat
@@ -55,8 +55,8 @@ const WIDGETS: Readonly<Record<string, DashboardWidget>> = {
   week: {
     title: 'Orders by weekday',
     description: 'Bars or lines',
-    width: 30,
-    height: 17,
+    width: 29,
+    height: 16,
     fields: [
       {
         type: 'select',
@@ -78,8 +78,8 @@ const WIDGETS: Readonly<Record<string, DashboardWidget>> = {
   sources: {
     title: 'Where orders come from',
     description: 'The parts of a whole',
-    width: 24,
-    height: 14,
+    width: 23,
+    height: 13,
     draw: ({ title }) => (
       <DonutChart
         label={title}
@@ -95,8 +95,8 @@ const WIDGETS: Readonly<Record<string, DashboardWidget>> = {
   products: {
     title: 'Products by sales',
     description: 'What there is most of',
-    width: 22,
-    height: 13,
+    width: 21,
+    height: 12,
     fields: [{ type: 'number', key: 'count', label: 'How many', initial: 3, min: 1, max: 4 }],
     draw: ({ settings, title }) => (
       <BarList label={title} height="fill" items={PRODUCTS.slice(0, Number(settings['count']))} />
@@ -105,8 +105,8 @@ const WIDGETS: Readonly<Record<string, DashboardWidget>> = {
   notes: {
     title: 'Notes',
     description: 'A few words of your own',
-    width: 18,
-    height: 8,
+    width: 17,
+    height: 7,
     fields: [
       {
         type: 'text',
@@ -119,9 +119,9 @@ const WIDGETS: Readonly<Record<string, DashboardWidget>> = {
   },
 };
 const FIRST: readonly WidgetPlace[] = [
-  { id: 'orders', widget: 'orders', column: 1, row: 1, width: 15, height: 8 },
-  { id: 'week', widget: 'week', column: 16, row: 1, width: 32, height: 17 },
-  { id: 'products', widget: 'products', column: 16, row: 18, width: 32, height: 12 },
+  { id: 'orders', widget: 'orders', column: 1, row: 1, width: 14, height: 7 },
+  { id: 'week', widget: 'week', column: 16, row: 1, width: 31, height: 16 },
+  { id: 'products', widget: 'products', column: 16, row: 18, width: 31, height: 11 },
 ];
 
 /**
@@ -213,8 +213,8 @@ export const OwnEditor: StoryObj<WidgetDashboardProps> = {
     widgets: {
       notes: {
         title: 'Notes',
-        width: 18,
-        height: 8,
+        width: 17,
+        height: 7,
         editor: ({ settings, onChange }) => (
           <ColorPicker
             label="Color"

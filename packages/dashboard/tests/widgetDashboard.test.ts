@@ -72,19 +72,17 @@ describe('the list beside it', () => {
     });
     expect(said()).toBe('Orders added');
   });
-  test('is below the dashboard in a narrow place, where all of it is still there', async () => {
+  test('is at its side in every width. On a phone the settings are over the dashboard', async () => {
     const width = spyOn(Element.prototype, 'getBoundingClientRect').mockReturnValue(
-      new DOMRect(0, 0, 700, 400),
+      new DOMRect(0, 0, 390, 400),
     );
     edit();
     await flush();
-    expect(named('Widgets').className).toContain('is-below');
-    expect(named('Widgets').querySelectorAll('[role="separator"]')).toHaveLength(0);
+    expect(named('Widgets').className).toContain('is-start');
     named('Edit Orders').click();
     await flush();
-    // The settings are at the side in every width
     expect(panel()[0]?.className).toContain('is-end');
-    expect(panel()[0]?.className).not.toContain('is-below');
+    expect(named('Shop').className).toContain('is-over');
     width.mockRestore();
   });
   test('closes and opens', async () => {

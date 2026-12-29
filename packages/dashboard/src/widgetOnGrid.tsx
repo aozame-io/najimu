@@ -38,7 +38,24 @@ type WidgetProps = {
   onOpen: (byKey: boolean) => void;
 };
 
-/** Its sides and its corner, to pull at. */
+/** The last corner is a button, for the keyboard too. */
+const SIDES: readonly Edge[] = [
+  { x: 1, y: 0 },
+  { x: -1, y: 0 },
+  { x: 0, y: 1 },
+  { x: 0, y: -1 },
+  { x: -1, y: -1 },
+  { x: 1, y: -1 },
+  { x: -1, y: 1 },
+];
+const classOf = ({ x, y }: Edge): string | undefined =>
+  cx(
+    s['edge'],
+    x !== 0 && s[x > 0 ? 'is-aside' : 'is-before'],
+    y !== 0 && s[y > 0 ? 'is-below' : 'is-above'],
+  );
+
+/** Its sides and its corners, to pull at. */
 function Edges({ one, board }: Pick<WidgetProps, 'one' | 'board'>) {
   const words = useWords();
   const { id } = one.spot;
@@ -66,19 +83,20 @@ function Edges({ one, board }: Pick<WidgetProps, 'one' | 'board'>) {
   };
   return (
     <>
-      {wide ? (
-        <span className={cx(s['edge'], s['is-aside'])} onPointerDown={pull('width')} />
-      ) : null}
-      {high ? (
-        <span className={cx(s['edge'], s['is-below'])} onPointerDown={pull('height')} />
-      ) : null}
+      {SIDES.filter(({ x, y }) => (x === 0 || wide) && (y === 0 || high)).map((edge) => (
+        <span
+          key={`${String(edge.x)} ${String(edge.y)}`}
+          className={classOf(edge)}
+          onPointerDown={pull(edge)}
+        />
+      ))}
       <IconButton
         size="s"
         className={s['corner']}
         icon={<Corner />}
         label={words.resizeWidget(one.title)}
         onKeyDown={onKeyDown}
-        onPointerDown={pull('both')}
+        onPointerDown={pull({ x: wide ? 1 : 0, y: high ? 1 : 0 })}
       />
     </>
   );
@@ -123,10 +141,10 @@ export function WidgetOnGrid(props: WidgetProps) {
       data-widget={spot.id}
       className={cx(
         s['widget'],
-        board.sizing?.id === spot.id && s['is-sized'],
+        board.sizing?.spot.id === spot.id && s['is-sized'],
         isPicked && s['is-picked'],
       )}
-      style={styleOf(spot, board.cell)}
+      style={styleOf(spot)}
     >
       <div className={s['frame']} data-widget-frame="">
         <div className={s['item']} {...(isEditing && dragItem(spot.id, { title }))}>
@@ -152,9 +170,6 @@ export function WidgetOnGrid(props: WidgetProps) {
             />
           ) : null}
         </div>
-        {board.sizing?.id === spot.id && board.sizing.isLeast ? (
-          <span className={s['least']}>{words.smallestSize}</span>
-        ) : null}
         {isEditing ? <Edges one={one} board={board} /> : null}
       </div>
     </li>
