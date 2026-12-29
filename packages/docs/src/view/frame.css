@@ -1,43 +1,14 @@
 /*
- * The sizes, and the frame with a menu from the top of the window to its bottom. The components of Najimu will have
- * them themselves, and then this file goes.
+ * What the guide adds to the frame of `AppLayout`: a higher bar, and the same things at the same place in it on every page.
  */
 
-/* One size larger than the components are, with the controls and the icons */
 :root {
-  --najimu-text-s: 14px;
-  --najimu-text-m: 16px;
-  --najimu-text-l: 18px;
-  --najimu-text-xl: 26px;
-  --najimu-text-2xl: 36px;
-  --najimu-icon-stroke: 1.5;
-  --najimu-icon-s: 16px;
-  --najimu-icon-m: 18px;
-  --najimu-icon-l: 20px;
-  --najimu-control-s: 28px;
-  --najimu-control-m: 36px;
-  --najimu-control-l: 40px;
-  --najimu-control-xl: 44px;
   --g-bar: 60px;
   --g-nav: 264px;
   --g-side: color-mix(in srgb, var(--najimu-bg) 94%, var(--najimu-text));
 }
 
-@media (pointer: coarse) {
-  :root {
-    --najimu-control-s: 36px;
-    --najimu-control-m: 44px;
-    --najimu-control-l: 48px;
-    --najimu-control-xl: 52px;
-  }
-}
-
-/* The bar on top has the color of the text below it, which goes under it */
-#guide header:has(+ [id$="-pages"]),
-#guide aside[id$="-aside"] {
-  background: var(--najimu-bg);
-}
-
+/* A little darker than in the components, so that the menu is a part of its own on the ground of this site */
 #guide header + [id$="-pages"],
 #guide dialog:has([data-sidebar]) {
   background: var(--g-side);
@@ -59,36 +30,7 @@
   }
 }
 
-/* The page that is open: thin ink, as in the components. Solid ink draws the eye more than the text does */
-#guide [data-sidebar] {
-  --najimu-accent-soft: light-dark(
-    color-mix(in srgb, var(--najimu-accent) 18%, transparent),
-    color-mix(in srgb, var(--najimu-accent) 20%, transparent)
-  );
-}
-
 @media (width > 760px) {
-  /* The menu goes from top to bottom, and the bar is only over the text */
-
-  /* Without a row it goes to the end of the page, away from the closed menu */
-  #guide header:has(+ [id$="-pages"]) {
-    grid-row: 1;
-  }
-
-  #guide header + [id$="-pages"] {
-    inset-block-start: 0;
-    grid-row: 1 / 3;
-    height: 100dvh;
-  }
-
-  #guide [id$="-pages"] > div {
-    padding-block-start: var(--najimu-safe-top);
-  }
-
-  #guide header:has(+ [id$="-pages"]):not(:has([aria-controls$="-pages"][aria-expanded="false"])) {
-    grid-column: 2 / -1;
-  }
-
   /* The logo and the version are at the head of the menu. They are in the bar only while the menu is closed */
   #guide
     header:has(+ [id$="-pages"]):not(:has([aria-controls$="-pages"][aria-expanded="false"]))
