@@ -31,7 +31,7 @@ export function Home({ base, code, hero, tiles, install, body }: Props) {
   const { size, facts, stage, gallery } = homeTexts(code);
   return (
     <>
-      <div class="g-hero" data-najimu-theme="dark">
+      <div class="g-hero">
         <header class="g-wide">
           <h1>
             <svg viewBox={LOGO_WITH_NAME.viewBox} role="img" aria-label="Najimu">

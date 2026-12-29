@@ -97,6 +97,43 @@ test('言語を替えると、同じページの訳が開く', async ({ page }) 
   await expect(page.locator('html')).toHaveAttribute('lang', 'ja');
 });
 
+/** いちばん上に見えている面の色が、明るいか */
+const isLight = (page: Page, part: string): Promise<boolean> =>
+  page
+    .locator(part)
+    .first()
+    .evaluate((el) => {
+      const at = [...document.querySelectorAll('*')]
+        .filter((around) => around.contains(el))
+        .findLast((around) => getComputedStyle(around).backgroundColor !== 'rgba(0, 0, 0, 0)');
+      const pen = new OffscreenCanvas(1, 1).getContext('2d');
+      if (at === undefined || pen === null) throw new Error('no color');
+      pen.fillStyle = getComputedStyle(at).backgroundColor;
+      pen.fillRect(0, 0, 1, 1);
+      return (pen.getImageData(0, 0, 1, 1).data[1] ?? 0) > 128;
+    });
+
+(['light', 'dark'] as const).forEach((system) => {
+  test(`トップページは、端末が ${system} でも、選んだ明暗に全部がそろう`, async ({ page }) => {
+    await page.emulateMedia({ colorScheme: system });
+    await open(page, '');
+    const parts = [
+      '.g-hero h1',
+      '.g-install pre',
+      '.g-stage',
+      '.g-band',
+      '.g-tiles',
+      '.g-prose pre',
+    ];
+    const lights = (): Promise<boolean[]> => Promise.all(parts.map((part) => isLight(page, part)));
+    const all = (light: boolean): boolean[] => parts.map(() => light);
+    const other = system === 'light' ? 'dark' : 'light';
+    await expect.poll(lights).toEqual(all(system === 'light'));
+    await page.getByRole('button', { name: new RegExp(`${other} theme`, 'iu') }).click();
+    await expect.poll(lights).toEqual(all(other === 'light'));
+  });
+});
+
 test('トップページで見た目を選ぶと、部品の色が変わる', async ({ page }) => {
   await open(page, '');
   const stage = page.locator('.g-stage');

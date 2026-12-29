@@ -300,7 +300,7 @@ html {
 }
 
 .g-front h1 {
-  width: 100%;
+  width: clamp(220px, 38vw, 540px);
   margin: 0 0 clamp(var(--najimu-space-m), 2vw, var(--najimu-space-2xl));
 }
 
@@ -329,8 +329,6 @@ html {
 
 .g-hero {
   padding-block: clamp(48px, 6vw, 88px) clamp(48px, 7vw, 96px);
-  color: var(--najimu-text);
-  background: #100f0d;
 }
 
 .g-hero > .g-wide,
@@ -372,6 +370,11 @@ html {
   margin: 0;
   font-size: var(--najimu-text-m);
   color: var(--najimu-text-muted);
+}
+
+/* 主役はロゴと名前なので、続く説明は小さく */
+.g-hero > header > .g-big {
+  font-size: clamp(22px, 2.6vw, 36px);
 }
 
 /* 見た目を選べる所 */
