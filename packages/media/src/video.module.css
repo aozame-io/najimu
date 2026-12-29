@@ -1,4 +1,5 @@
 .video {
+  position: relative;
   display: flex;
   flex-direction: column;
   min-width: 0;
@@ -57,6 +58,12 @@
 
 /* Only after a moment, so that a quick start shows none. */
 .waiting {
+  display: grid;
+  gap: var(--najimu-space-s);
+  justify-items: center;
+  padding: var(--najimu-space-l) var(--najimu-space-xl);
+  pointer-events: none;
+  background: color-mix(in srgb, var(--najimu-bg) 72%, transparent);
   opacity: 0;
   animation: najimu-video-shown 0s var(--najimu-motion-wait) forwards;
 }
@@ -65,6 +72,32 @@
   to {
     opacity: 1;
   }
+}
+
+.spinner {
+  width: var(--najimu-control-m);
+  height: var(--najimu-control-m);
+  border-width: 3px;
+}
+
+/* A round button in the middle, wide enough for a thumb. A press goes through it, to the picture */
+.big {
+  z-index: var(--najimu-layer-raised);
+  display: grid;
+  grid-area: 1 / 1;
+  place-items: center;
+  place-self: center;
+  width: calc(var(--najimu-control-xl) * 1.5);
+  height: calc(var(--najimu-control-xl) * 1.5);
+  color: var(--najimu-text);
+  pointer-events: none;
+  background: color-mix(in srgb, var(--najimu-bg) 72%, transparent);
+  border-radius: var(--najimu-radius-full);
+}
+
+.big > svg {
+  width: var(--najimu-space-3xl);
+  height: var(--najimu-space-3xl);
 }
 
 .failed {
@@ -99,11 +132,49 @@
   border-radius: var(--najimu-radius-s);
 }
 
+/* Over the foot of the picture, on a shade that makes it readable on a white one too */
 .bar {
+  position: absolute;
+  inset: auto 0 0;
+  z-index: var(--najimu-layer-raised);
   display: grid;
-  flex: none;
   gap: var(--najimu-space-xs);
-  padding: var(--najimu-space-s) var(--najimu-space-m);
+  padding: var(--najimu-space-2xl) var(--najimu-space-m) var(--najimu-space-s);
+  color: var(--najimu-text);
+  background: linear-gradient(
+    transparent,
+    color-mix(in srgb, var(--najimu-bg) 78%, transparent) var(--najimu-space-2xl)
+  );
+  transition: opacity var(--najimu-motion-slow);
+}
+
+/* A short wait while it plays does not bring it up */
+.bar.is-late {
+  transition-delay: var(--najimu-motion-wait);
+}
+
+/* Unseen, but there for the keyboard, which brings it back */
+.is-quiet .bar {
+  pointer-events: none;
+  opacity: 0;
+}
+
+.is-quiet {
+  cursor: none;
+}
+
+.is-full .bar {
+  padding-block-end: max(var(--najimu-space-s), var(--najimu-safe-bottom));
+  padding-inline: max(var(--najimu-space-m), var(--najimu-safe-start))
+    max(var(--najimu-space-m), var(--najimu-safe-end));
+}
+
+/* It cannot be played: the bar is below what says so, and covers none of it */
+.is-out .bar {
+  position: static;
+  flex: none;
+  padding-block-start: var(--najimu-space-s);
+  background: var(--najimu-surface-raised);
 }
 
 .seek {
@@ -125,13 +196,54 @@
   flex: 1;
 }
 
-/* In a narrow place, as a phone or the small window, the mute button stays and the keys still set the volume. */
+/* The speed in place of an icon */
+.rate {
+  font-size: var(--najimu-text-s);
+  font-weight: var(--najimu-weight-medium);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+/*
+ * In a narrow place, as a phone or the small window: one row of buttons, so that the bar leaves the middle
+ * free. The mute button stays, and the keys still set the volume.
+ */
 @container (width < 30rem) {
+  .bar {
+    row-gap: 0;
+    padding: var(--najimu-space-l) var(--najimu-space-s) var(--najimu-space-2xs);
+  }
+
+  .buttons {
+    gap: 0;
+  }
+
   .volume > :last-child {
     display: none;
   }
 
   .volume {
     flex: none;
+  }
+
+  .big,
+  .waiting {
+    margin-block-end: var(--najimu-space-3xl);
+  }
+
+  .big {
+    width: var(--najimu-control-xl);
+    height: var(--najimu-control-xl);
+  }
+
+  .waiting {
+    padding: var(--najimu-space-s) var(--najimu-space-l);
+  }
+}
+
+/* The line of the time goes back and on too */
+@container (width < 21rem) {
+  .skip {
+    display: none;
   }
 }

@@ -202,8 +202,12 @@ export default function Lesson() {
 }
 ```
 
-- The buttons stay under the picture, so they never cover it and never hide: play, back and forward 10 seconds, the time line, the
-  volume, the speed, full screen
+- The buttons lie over the foot of the picture: play, back and forward 10 seconds, the time line, the volume, the speed, full screen.
+  While it plays they go out of sight after three seconds. The mouse, a tap or the keyboard brings them back, and captions move above them
+- They stay while it is paused, while it loads, while a menu is open, and with sound alone
+- A click plays and pauses. A tap with a finger does not: it shows or hides the buttons, with a large one in the middle to play and pause
+- While there is nothing to show yet, or it stops for want of data, the middle says that it loads. The time line shows in gray how far
+  the file is loaded. A browser does not tell how much is missing before it starts, so no percentage is shown
 - With `tracks` there is a captions menu. The files are WebVTT
 - The button for the browser's own small window (Picture in Picture) is there only where the browser has one. That window stays
   over other tabs and apps. To keep a video in a corner of your own pages, use the small window below

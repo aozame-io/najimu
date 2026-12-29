@@ -48,6 +48,8 @@ as a button of a headset, is seen too.
 
 - `playing`, `time`, `duration`, `buffered`, `volume`, `muted`, `rate`: what the element says. `duration` is 0 until it is known
 - `waiting`: playing was asked for, and there is not yet enough data to go on. Show a `Spinner` with text
+- `loading`: there is nothing to go on with yet, and data is on its way. It opens the file, moves to a time that is not loaded, or is
+  `waiting`
 - `seeking`, `ready`, `ended`: it is moving to another time, there is something to show at this time, it is at its end
 - `error`: `'aborted'`, `'network'`, `'decode'` or `'unsupported'`. Write the message for your users yourself, and offer
   `controls.retry`, which reads the file again and goes on from where it was

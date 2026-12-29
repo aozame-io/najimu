@@ -3,7 +3,7 @@ import { mock } from 'bun:test';
 
 import { one } from '../../../tests/stage';
 
-export type Track = { mode: string };
+export type Track = { mode: string } & Partial<Pick<TextTrack, 'activeCues'>>;
 type Values = {
   currentTime: number;
   duration: number;
@@ -45,6 +45,9 @@ export function faked(values: Partial<Values> = {}, tracks: Track[] = []): Faked
         state[key] = value;
       },
     });
+  });
+  tracks.forEach((track) => {
+    Object.assign(track, { addEventListener: () => {}, removeEventListener: () => {} });
   });
   const list = Object.assign([...tracks], {
     addEventListener: (): void => {},

@@ -46,6 +46,7 @@ export default function Player({ src }: { src: string }) {
 
 - `playing`、`time`、`duration`、`buffered`、`volume`、`muted`、`rate`：元素的值。长度未知时 `duration` 为 0
 - `waiting`：已要求播放，但数据还不够继续。请显示带文字的 `Spinner`
+- `loading`：还没有可以继续的数据，正在加载。包括打开文件时、移动到尚未加载的时间时，以及 `waiting` 时
 - `seeking`、`ready`、`ended`：分别表示正在跳到另一个时间、当前时间有内容可以显示、已到结尾
 - `error`：`'aborted'`、`'network'`、`'decode'` 或 `'unsupported'`。给用户看的文字由应用来写，并提供
   `controls.retry`：它会重新读取文件，并从原来的位置继续

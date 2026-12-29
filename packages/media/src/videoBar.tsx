@@ -13,7 +13,7 @@ import {
   TheaterIcon,
 } from '#icons';
 import { IconButton, MenuItem, useLocale, Menu } from '#ui';
-import { enCommon } from '#ui/internal';
+import { cx, enCommon } from '#ui/internal';
 
 import type { MediaControls, MediaState } from './media';
 import { MediaSeek } from './mediaSeek';
@@ -28,6 +28,9 @@ const useWords = /* @__PURE__ */ wordsOf(enCommon, enVideo);
 type Switch = { can: boolean; on: boolean; toggle: () => void };
 
 type VideoBarProps = {
+  /** Gets the element of the bar. */
+  onBar: (bar: HTMLElement | null) => void;
+  className: string | undefined;
   state: MediaState;
   controls: MediaControls;
   disabled: boolean;
@@ -43,8 +46,10 @@ type VideoBarProps = {
   onTheaterChange: ((theater: boolean) => void) | undefined;
 };
 
-/** The buttons below the picture. They stay there, so that nothing has to be found by hovering. */
+/** The buttons over the foot of the picture, dark as it is in a light app too. */
 export function VideoBar({
+  onBar,
+  className,
   state,
   controls,
   disabled,
@@ -65,7 +70,7 @@ export function VideoBar({
   const times = new Intl.NumberFormat(locale, { maximumFractionDigits: 2 });
   const rate = (value: number): string => `${times.format(value)}×`;
   return (
-    <div className={s['bar']}>
+    <div ref={onBar} className={cx(s['bar'], className)} data-najimu-theme="dark">
       <MediaSeek
         className={s['seek']}
         time={state.time}
@@ -84,6 +89,7 @@ export function VideoBar({
         />
         <IconButton
           size="s"
+          className={s['skip']}
           icon={<RewindIcon />}
           label={words.back(skipSeconds)}
           disabled={disabled}
@@ -91,6 +97,7 @@ export function VideoBar({
         />
         <IconButton
           size="s"
+          className={s['skip']}
           icon={<FastForwardIcon />}
           label={words.ahead(skipSeconds)}
           disabled={disabled}
@@ -107,7 +114,11 @@ export function VideoBar({
           onMutedChange={controls.setMuted}
         />
         <span className={s['gap']} />
-        <Menu label={`${words.speed}: ${rate(state.rate)}`} align="end">
+        <Menu
+          label={`${words.speed}: ${rate(state.rate)}`}
+          icon={<span className={s['rate']}>{rate(state.rate)}</span>}
+          align="end"
+        >
           {rates.map((one) => (
             <MenuItem
               key={one}

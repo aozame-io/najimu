@@ -3,7 +3,7 @@
 import { safeHref, wordsOf, useKeptFocus } from '#core/internal';
 import { DownloadIcon } from '#icons';
 import { useContext, useEffect, useRef, useState, type ReactNode } from '#jsx';
-import { Button, VisuallyHidden } from '#ui';
+import { Button } from '#ui';
 import { enCommon, cx, Icon } from '#ui/internal';
 
 import { useMedia, type MediaErrorKind } from './media';
@@ -11,14 +11,15 @@ import { DockContext } from './miniWindow';
 import { useChange } from './useChange';
 import { VideoBar } from './videoBar';
 import { actionOf, formatOf, placeOf, rateFrom, type VideoAction } from './videoKeys';
+import { VideoMiddle } from './videoMiddle';
+import { isOver, useBarSight, useCaptionsAbove } from './videoQuiet';
 import { useNoSource, type VideoAttach, type VideoSource } from './videoSource';
 import { useCaptions, useFullscreen, usePictureInPicture } from './videoState';
-import { enMusic } from './wordsMusic';
 import { enVideo } from './wordsVideo';
 
 import s from './video.module.css';
 
-const useWords = /* @__PURE__ */ wordsOf(enCommon, enMusic, enVideo);
+const useWords = /* @__PURE__ */ wordsOf(enCommon, enVideo);
 
 export type { VideoAttach, VideoSource } from './videoSource';
 
@@ -122,7 +123,17 @@ export function Video({
   const failed = own ?? (noSource.none ? 'unsupported' : undefined);
   // What the app says counts too: a library that gave up does not tell the video
   const isOut = failed !== undefined || error !== undefined;
-  const waits = state.waiting && !isOut;
+  // A library that took the file over is loaded itself first
+  const waits = (state.loading || (noSource.taken && !state.ready)) && !isOut;
+  const [bar, setBar] = useState<HTMLElement | null>(null);
+  const [big, setBig] = useState<HTMLElement | null>(null);
+  // With sound alone there is nothing that the bar would cover
+  const isSound = state.ready && video?.videoWidth === 0;
+  const { wake, ...sight } = useBarSight(root, bar, state.playing && !isOut && !isSound);
+  const isHidden = sight.hidden && !waits;
+  useCaptionsAbove(video, bar, big, !isHidden && !isOut, tracks.length);
+  const isAtEnd = !state.playing && (state.time === 0 || state.ended);
+  const hasBig = !isOut && !isHidden && (sight.touched || isAtEnd);
 
   useChange(failed, (kind) => onError?.(kind));
   useChange(state.ended || undefined, () => onEnded?.());
@@ -155,6 +166,7 @@ export function Video({
       const action = actionOf(event.key, placeOf(event.target), skipSeconds);
       if (action === undefined) return;
       event.preventDefault();
+      wake();
       actRef.current(action);
     };
     const twice = (event: MouseEvent): void => {
@@ -171,7 +183,7 @@ export function Video({
       root.removeEventListener('keydown', key);
       video.removeEventListener('dblclick', twice);
     };
-  }, [root, video, skipSeconds]);
+  }, [root, video, skipSeconds, wake]);
 
   const first = files[0];
   return (
@@ -179,7 +191,13 @@ export function Video({
       ref={setRoot}
       tabIndex={-1}
       aria-label={title}
-      className={cx(s['video'], full.on && s['is-full'], className)}
+      className={cx(
+        s['video'],
+        full.on && s['is-full'],
+        isOut && s['is-out'],
+        isHidden && s['is-quiet'],
+        className,
+      )}
     >
       <div className={s['stage']} style={full.on ? undefined : { aspectRatio: String(ratio) }}>
         {/* eslint-disable-next-line jsx-a11y/media-has-caption -- the app gives the captions as `tracks` */}
@@ -194,7 +212,11 @@ export function Video({
           muted={muted}
           loop={loop}
           playsInline
-          onClick={controls.toggle}
+          onClick={(event: { clientX: number; clientY: number }) => {
+            // A finger plays and pauses with the large button. Elsewhere it shows and hides the bar
+            if (!sight.isTouch() || isOver(big, event)) controls.toggle();
+            else sight.flip();
+          }}
         >
           {sources?.map((one) => (
             <source key={one.src} src={one.src} type={one.type} />
@@ -210,14 +232,15 @@ export function Video({
             />
           ))}
         </video>
-        <VisuallyHidden status>{waits ? words.buffering : ''}</VisuallyHidden>
-        {waits ? (
-          <p className={s['waiting']} aria-hidden="true">
-            {words.buffering}
-          </p>
-        ) : null}
+        <VideoMiddle
+          key="middle"
+          waits={waits}
+          big={hasBig}
+          playing={state.playing}
+          onBig={setBig}
+        />
         {isOut ? (
-          <div ref={keptRef} className={s['failed']} role="status">
+          <div key="failed" ref={keptRef} className={s['failed']} role="status">
             {fallback ?? (
               <>
                 <p>
@@ -251,6 +274,8 @@ export function Video({
         ) : null}
       </div>
       <VideoBar
+        onBar={setBar}
+        className={waits ? s['is-late'] : undefined}
         state={state}
         controls={controls}
         disabled={isOut}
