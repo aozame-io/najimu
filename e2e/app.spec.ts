@@ -22,6 +22,18 @@ const boxOf = async (el: Locator): Promise<{ x: number; y: number; w: number; h:
 const menuOf = (page: Page, name: string): Locator =>
   page.getByLabel(`Actions for ${name}`).first();
 
+/** Lets the page do what it has put off without a timer: `page.clock` holds only the timers. */
+const nextTurn = (page: Page): Promise<void> =>
+  page.evaluate(
+    () =>
+      new Promise((resolve) => {
+        const { port1, port2 } = new MessageChannel();
+        port1.addEventListener('message', () => resolve(), { once: true });
+        port1.start();
+        port2.postMessage(undefined);
+      }),
+  );
+
 const askToRemove = async (page: Page, name: string): Promise<void> => {
   await menuOf(page, name).click();
   // Fails when something lies over it or cuts it off
@@ -125,6 +137,10 @@ FRAMEWORKS.forEach((framework) => {
       await page.getByRole('menuitem', { name: 'Copy the name' }).click();
       const toast = page.getByText('Copied.');
       await toast.hover();
+      // React draws what the pointer changed, and stops the time of the toast, each in a later turn
+      await nextTurn(page);
+      await nextTurn(page);
+      await nextTurn(page);
       await page.clock.runFor(5000);
       await expect(toast).toBeVisible();
       await page.mouse.move(5, 5);

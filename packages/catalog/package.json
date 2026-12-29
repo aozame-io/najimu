@@ -1,6 +1,6 @@
 {
   "name": "@najimu/catalog",
-  "version": "0.2.0-alpha.3",
+  "version": "0.2.0-alpha.4",
   "private": true,
   "description": "The catalog of Najimu: its stories and docs",
   "//": "npm には出さない（pack.ts を置かない）。サイトの catalog/ に出るカタログで、Preact で描く。カタログを動かす Soroe は npm のもの",
@@ -39,9 +39,9 @@
     "@najimu/theme": "workspace:*",
     "@najimu/ui": "workspace:*",
     "@pixiv/three-vrm": "3.7.0",
-    "@soroe/addon-a11y": "0.1.0-alpha.10",
-    "@soroe/addon-mdx": "0.1.0-alpha.10",
-    "@soroe/soroe": "0.1.0-alpha.10",
+    "@soroe/addon-a11y": "0.1.0-beta.2",
+    "@soroe/addon-mdx": "0.1.0-beta.2",
+    "@soroe/soroe": "0.1.0-beta.2",
     "maplibre-gl": "6.23.1",
     "preact": "11.3.0",
     "react": "19.3.1"
