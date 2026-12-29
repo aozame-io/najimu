@@ -42,7 +42,9 @@
 
 前の色に戻すには、`UiProvider` に前の色を渡します。新しい灰色のままでよければ、`accent` だけで足ります。
 
-```tsx nocheck
+```tsx file=src/ColorsOfBefore.tsx
+import { Button, UiProvider, type Tokens } from '@najimu/ui/react';
+
 const before: Tokens = {
   accent: { light: '#5b5bd6', dark: '#8f8ff0' },
   bg: { light: '#f6f7f9', dark: '#15171b' },
@@ -57,7 +59,13 @@ const before: Tokens = {
   warning: { light: '#724a00', dark: '#f2b26b' },
 };
 
-<UiProvider tokens={before}>…</UiProvider>;
+export default function ColorsOfBefore() {
+  return (
+    <UiProvider tokens={before}>
+      <Button tone="primary">Save</Button>
+    </UiProvider>
+  );
+}
 ```
 
 ### 広がった型 {#types-that-got-wider}
