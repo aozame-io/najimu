@@ -8,13 +8,14 @@ import { join } from 'node:path';
 
 import { samplePages } from '../../samples/build';
 import { slugify } from '../../site/docs';
+import { LLMS_FILE } from '../../site/llms';
 import { APPS_DIR, CATALOG_DIR, REPO, SITE } from '../../site/meta';
 
 const ROOT = join(import.meta.dir, '../..');
 
-/** サイトのパスの元になる docs/ のページ。`main/` はまだ出していない版の置き場所で、ページは同じ */
-function pageOf(path: string): string {
-  const page = path.replace(/^main\//u, '');
+/** サイトのパスの元になる docs/ のページ */
+function pageOf(page: string): string {
+  if (page === LLMS_FILE) return 'site/llms.ts';
   return `docs/${page === '' || page.endsWith('/') ? `${page}index` : page.replace(/\.html$/u, '')}.md`;
 }
 
@@ -28,7 +29,8 @@ const appOf = (page: string): string =>
 function targetOf(url: string): string | undefined {
   const [path = ''] = url.split(/[?#]/u);
   if (path.startsWith(SITE)) {
-    const page = path.slice(SITE.length);
+    // `main/` や `alpha/` はまだ正式に出していない版の置き場所で、中は直下と同じ
+    const page = path.slice(SITE.length).replace(/^(?:main|alpha|beta|rc)\//u, '');
     if (page.startsWith(`${CATALOG_DIR}/`)) return 'packages/catalog';
     if (page.startsWith(`${APPS_DIR}/`)) return appOf(page.slice(APPS_DIR.length + 1));
     return pageOf(page);
@@ -78,6 +80,8 @@ test.each([
   [`${SITE}icons`],
   [`${SITE}ja/components/`],
   [`${SITE}main/theming#light-and-dark`],
+  [`${SITE}alpha/llms.txt`],
+  [`${SITE}alpha/catalog/`],
   [`${SITE}ja/install#nextjs-and-server-components`],
   [`${SITE}catalog/?path=/docs/a`],
   [`${SITE}apps/`],

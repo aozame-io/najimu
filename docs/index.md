@@ -79,15 +79,6 @@ the keyboard, and in the dark theme.
 - **The browser first.** Dialogs, popovers and disclosures are the browser's own. Some of them work before
   the JavaScript of the page has loaded
 
-Najimu grew out of the components made for the screens of [Soroe](https://aozame-io.github.io/soroe/), a component catalog. You can use
-either without the other.
-
-## When something else is a better fit
-
-- You want components without any style, to draw everything yourself. Najimu has a look of its own
-- You support browsers from before 2025; see [Browsers](./install.md#browsers)
-- You need a stable API today. Until 1.0, names and props can still change between versions
-
 ## Next
 
 1. [Install it](./install.md) in your app

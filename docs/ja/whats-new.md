@@ -1,0 +1,116 @@
+# 新着情報
+
+版ごとに増えたものを、新しい順にまとめています。版を上げるときにアプリで直すところは、[版を上げる](./upgrading.md)にあります。変更の全部は
+[GitHub のリリース](https://github.com/aozame-io/najimu/releases)で見られます。
+
+```sh
+bun add @najimu/ui         # 0.1.4
+bun add @najimu/ui@alpha   # 0.2.0-alpha.5
+```
+
+アプリで使う `@najimu` のパッケージは、全部同じ版にそろえてください。
+
+## 0.2.0-alpha.5 より後 {#after-020-alpha5}
+
+まだ npm にはありません。次の版に入ります。
+
+- Najimu のロゴが新しくなり、主な色が墨になりました。ライトテーマではほぼ黒、ダークテーマではほぼ白で、灰色は少し暖かくなっています。自分の `accent` を渡しているアプリでは、その色のままです。
+  前の色に戻すコードは[版を上げる](./upgrading.md#the-colors-are-ink)にあります
+
+## 0.2.0-alpha.5 {#020-alpha5}
+
+今ある `AppLayout` の動きも変わります。[版を上げる](./upgrading.md#what-behaves-in-another-way)を見てください。
+
+- アプリのページの一覧に、名前、検索、一番下の欄を付ける `Sidebar` が入りました。`NavList` には、見出し（`section`）、フォルダ、`collapsible`、`mark`、`actions` が
+  付きました。[ナビゲーション](./components/navigation.md#a-sidebar)を見てください
+- `AppLayout` に `remember` を付けると、両側の幅と開閉を覚えるので、アプリで保存のコードを書かずに済みます。`navOpen` と `onNavOpenChange` も付きました。`navNarrow="side"` を付けると、
+  パソコンの狭いウィンドウでもメニューが横に残ります。[レイアウト](./components/layout.md#a-side-panel-at-the-end)を見てください
+- `AppLayout` の両側の端を押しても、ページがスクロールしなくなりました
+
+## 0.2.0-alpha.4 {#020-alpha4}
+
+- `useDevice` で、ウィンドウの幅に関係なく、スマホ、タブレット、パソコンのどれで見ているかと、その OS が分かります。`deviceOf` は、フレームワークなしでも、サーバーでも使えます。
+  [スマホとタブレット](./phones.md#a-phone-a-tablet-or-a-computer)を見てください
+
+## 0.2.0-alpha.3 {#020-alpha3}
+
+- `TreeSelect` の行の矢印を押すと、その行の開閉だけをします。前は、その行も選ばれていました
+- システムのハイコントラストでも、`Select` の矢印が消えなくなりました
+
+## 0.2.0-alpha.2 {#020-alpha2}
+
+- `@najimu/organization` に、部署と所属する人を整理する `OrgEditor` と、人、部署、役職を選ぶ欄 `OrgSelect` があります。[組織](./components/organizations.md#departments-and-their-people)を見てください
+- CSS をページの中に持つ使い方では、`@najimu/charts/styles/barChart.css` のように、使うチャートの CSS だけを読めます。[チャート](./charts.md#only-the-styles-of-some-charts)を見てください
+- `StateTimeline`、`Treemap`、`Sankey` でも、Esc で数字の表示が消えます
+- 開いている `Dialog`、`ConfirmDialog`、`Drawer`、`FilePreview` などをアプリが画面から外しても、フォーカスは開く前の場所に戻ります。`onCancel` で外しても同じです
+
+## 0.2.0-alpha.1 {#020-alpha1}
+
+0.2.0 の最初のアルファ版です。名前の変わった props があるので、入れる前に[版を上げる](./upgrading.md#new-in-020)を読んでください。
+
+### 新しい部品 {#new-parts}
+
+- 組織を管理する部品のパッケージ `@najimu/organization` が増えました。メンバー、招待、権限、チームを扱えます。[組織](./components/organizations.md)を見てください
+- `@najimu/chat` にビデオ通話の画面が入りました。`VideoCall`、`CallLobby`、`IncomingCall` と、カメラとマイクを扱う `useCallMedia` です。[ビデオ通話](./components/calls.md)を見てください
+- `@najimu/charts` に、監視の画面のためのチャートが増えました。`TimeSeriesChart`、`Gauge`、`Histogram`、`StateTimeline`、`HostMap`、`ServiceMap`、`FlameGraph`、`Candlestick`、
+  `Treemap`、`Funnel`、`Sankey` です。[チャート](./charts.md#numbers-that-are-watched)を見てください
+- `@najimu/dashboard` に、`TimeRangePicker`、`RefreshButton`、`QueryField`、`LogView`、`TraceView`、`AlertList`、`ServiceGoal` が増えました。[ダッシュボード](./components/dashboards.md#the-time-that-all-of-it-shows)を見てください
+- `StageLayout` が増えました。動画や通話の横にチャットなどを並べ、シアター表示にもできます。[画像と動画](./components/media.md#a-video-with-a-chat-beside-it)を見てください
+- どんな一覧も絞り込める `FilterBar` と、候補の出る検索欄の `SearchBox` が入りました。[データ](./components/data.md#searching-and-filtering)へ
+- 日付と時刻をまとめて選ぶ `DateTimePicker` が入りました。カレンダーは `jumps` で遠い月へ移れ、`onMonthChange` で出ている月が分かります。[日付](./components/dates.md#a-day-with-a-time)へ
+
+### フォームと入力欄 {#forms-and-fields}
+
+- `RichSelect`、`TreeSelect`、`ComboBox`、`MultiSelect`、`ListBox`、`Slider`、`RangeSlider`、`DateField`、`TimeField`、`DatePicker`、`DateRangePicker`、`MonthSelect`、`TimeSelect`、
+  `SegmentedControl`、`ColorPicker`、`ColorGroup`、`ColorPopover` では、`value`、`defaultValue`、`onChange` のどれも省けます。`name` を付ければ、状態を持たずに
+  フォームで使えます。[フォーム](./forms.md#values)を見てください
+- `FormField` の `required` は、言葉を書かなくても、ページの言語で「必須」と出ます
+- `FormField` は `limit` で文字数を数え、`TextArea` は `grows` で文に合わせて伸びます。[フォーム](./forms.md#how-long-a-text-may-be)へ
+- `ComboBox` と `MultiSelect` は、`onCreate` で一覧に無いものを足せます。`MultiSelect` には `max` もあります。[選ぶ部品](./components/choosing.md#words-that-are-not-in-the-list-yet)へ
+- `DropZone` に `maxFileSize` と `maxFiles` が付き、`onRefuse` に理由が届きます。[ファイル](./components/text-fields.md#files)へ
+- `SegmentedControl` に `disabled` が付きました
+- `MonthSelect` は、アプリが値を消すと空になります
+
+### ダイアログ、メニュー、お知らせ {#dialogs-menus-and-messages}
+
+- `Dialog`、`ConfirmDialog`、`Drawer`、`CommandPalette` は `open` と `onClose` を受け取ります。このとき `id` は要りません。`ConfirmDialog` には `onCancel` もあります
+- `ToolButton` にも、`Button` と同じ `opens` と `closes` が付きました
+- `MenuItem` に、リンクにする `href`、`tone="danger"`、`disabled` が付きました。[メニュー](./components/overlays.md#a-list-of-actions)を見てください
+- `Popover` の中身を関数で書くと、中から閉じられます
+- `CommandPalette` に、サーバーで探すための `onSearch` が付きました
+- トーストに `id`、`title`、`busy` を渡せます。同じ `id` の次のトーストは、その場で入れ替わります。`Notice` にも `busy` が付きました
+
+### データ、チャート、メディア {#data-charts-and-media}
+
+- `DataTable` に、合計の行（列の `total`）、開く行（`details`）、隠せる列（`hideable`）が付きました。[データ](./components/data.md#totals-details-and-hidden-columns)を見てください
+- `Steps` に `description` と `error` と戻る操作が、`NavList` と `BottomNav` の項目に `count` が付きました。[ナビゲーション](./components/navigation.md#steps)へ
+- `BarChart` は `stacked="share"` で 100% の内訳を積み上げ、系列の `rowColors` で色の意味を書けます。`BarChart`、`LineChart`、`DonutChart` には、押したときの `onOpen` が付きました
+- `Dashboard` のウィジェットは、`enlargeable` でページ全体に広げられ、`description` も書けます。`DataGrid` に `onSort` と `onAdd`、`Board` の列に `actions` と `footer`、`Schedule` の予定に
+  `place` が付きました
+- `value` の無い `Progress` は、進んでいることだけを見せます。`max` は省くと 1 です。`ProgressCircle` と `Meter` も同じです
+- `MiniWindowHost` の小さいウィンドウは、端をドラッグして幅を変えられます。中の `Video` には、隅へ送るボタンが付きます。`useMiniWindow().dock()` でも送れます
+- `ChatMessages` に `compact` が付きました。動画の横の、書き込みの多いチャットのためです
+- `@najimu/icons` に、手、電話を切る、カメラを切る、画面の共有のアイコンが増えました
+
+### 直したところ {#corrections}
+
+- `SearchField` は、アプリの `onKeyDown` も呼びます。前は呼んでいませんでした
+- Safari でも、`DateField`、`TimeField`、日付を選ぶ部品の欄を押すと、中の数字が選ばれます。前は、続けて打った数字が元の数字の間に入っていました
+- Safari で `Gallery` と `Carousel` が動いている途中に続けて押しても、正しい画像で止まります
+- 写真ギャラリーとカルーセルが、急いで続けて押しても途中で止まらなくなりました
+- 長いコードのあるページを画像で保存しても、固まらなくなりました
+
+## 0.1.4 {#014}
+
+- `UiProvider` の `tokens` に `headingSize`、`fontWeight`、`fontWeightBold`、`space`、`shadow`、`shadowSmall`、`chartColors` が増えました。[テーマ](./theming.md)を見てください
+- `BarChart` は `rowColor` で 1 本ごとに色を変えられます。`BarList` は `null` と `note` を受け取り、`ScatterChart` には押したときの `onOpen` が付きました。[チャート](./charts.md)を見てください
+- `EventTimeline` は、重ならない `periods` を同じ列にまとめます
+
+## それより前の版 {#older-versions}
+
+- [0.1.3](https://github.com/aozame-io/najimu/releases/tag/v0.1.3): 長いリスト、表、アコーディオンが速く動くようになり、[サンプルアプリ](./samples.md)が入りました。`EventTimeline` に `open` が付きました
+- [0.1.2](https://github.com/aozame-io/najimu/releases/tag/v0.1.2): [フレームワークなしで使う](./without-a-framework.md)小さな部品が入り、アプリに入るコードが減りました
+- [0.1.1](https://github.com/aozame-io/najimu/releases/tag/v0.1.1): `Carousel` と `EventTimeline` を直し、`ScatterChart` で日付と時刻を使えるようにしました。[ページを調べる道具](./components/page-tools.md)も入りました
+- [0.1.0](https://github.com/aozame-io/najimu/releases/tag/v0.1.0): 最初の版です
+
+<!-- translated from: 4f27a23fe56b -->

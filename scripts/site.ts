@@ -13,11 +13,12 @@ import { deadCatalogLinks } from '../site/catalogLinks';
 import { currentChannel } from '../site/channels';
 import { deadAnchors, englishPages, readSidebar } from '../site/docs';
 import { linkJapaneseFont, writeJapaneseFont } from '../site/japaneseFont';
-import { LLMS_FILE, llmsPages, llmsText } from '../site/llms';
+import { LLMS_FILE, llmsPages, llmsText, withProps } from '../site/llms';
 import { ENGLISH } from '../site/locales';
 import { APPS_DIR, BASE, CATALOG_DIR, SITE } from '../site/meta';
 import { buildExamples } from '../site/ui/examples';
 import { EXAMPLES_DIR } from '../site/ui/markdown';
+import { describeUi } from '../site/ui/props';
 import { headingProblems, inspectTranslations } from './docsTranslations';
 
 const root = resolve(import.meta.dir, '..');
@@ -36,12 +37,16 @@ async function problems(): Promise<string[]> {
     .map((page) => `docs/${page} が目次（docs/README.md）に無い`);
 }
 
-/** llms.txt と、そこから行く Markdown（docs/ のページそのまま）を出力に置く。AI は HTML よりこちらを読む */
+/** llms.txt と、そこから行く Markdown（docs/ のページに props の表を足したもの）を出力に置く。AI は HTML よりこちらを読む */
 async function writeLlms(home: string): Promise<void> {
   const sections = await readSidebar(docs);
   await Bun.write(join(dist, LLMS_FILE), llmsText(home, ENGLISH.description, sections));
+  const described = describeUi();
   await Promise.all(
-    llmsPages(sections).map((page) => Bun.write(join(dist, page), Bun.file(join(docs, page)))),
+    llmsPages(sections).map(async (page) => {
+      const markdown = await Bun.file(join(docs, page)).text();
+      await Bun.write(join(dist, page), withProps(markdown, described));
+    }),
   );
 }
 

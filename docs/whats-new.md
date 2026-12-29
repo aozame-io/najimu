@@ -1,0 +1,116 @@
+# What's new
+
+What each version adds, the newest first. What your app has to change for a new version is in [Upgrading](./upgrading.md). Every change is
+in the [releases on GitHub](https://github.com/aozame-io/najimu/releases).
+
+```sh
+bun add @najimu/ui         # 0.1.4
+bun add @najimu/ui@alpha   # 0.2.0-alpha.5
+```
+
+All `@najimu` packages of an app need the same version.
+
+## After 0.2.0-alpha.5
+
+Not on npm yet: the next version has it.
+
+- Najimu has a new logo, and its colors are ink: near black in the light theme, near white in the dark one, with warmer grays. An app with its own `accent` keeps that.
+  [Upgrading](./upgrading.md#the-colors-are-ink) has the colors of before
+
+## 0.2.0-alpha.5
+
+An `AppLayout` that you have also behaves in another way, see [Upgrading](./upgrading.md#what-behaves-in-another-way).
+
+- `Sidebar` puts a name, a search and a footer around the pages of an app. `NavList` has headings (`section`), folders, `collapsible`, `mark` and `actions`. See
+  [Navigation](./components/navigation.md#a-sidebar)
+- `AppLayout` keeps the width of its sides, and whether they are open, with `remember`, so an app needs no code of its own for it. It has `navOpen` and `onNavOpenChange`, and
+  `navNarrow="side"` leaves the pages at the side of a narrow window of a computer. See [Layout](./components/layout.md#a-side-panel-at-the-end)
+- Pressing the edge of a side of an `AppLayout` no longer scrolls the page
+
+## 0.2.0-alpha.4
+
+- `useDevice` says whether the page is on a phone, a tablet or a computer, and its system, whatever the width of the window. `deviceOf` does the same without a framework and on a
+  server. See [Phones and tablets](./phones.md#a-phone-a-tablet-or-a-computer)
+
+## 0.2.0-alpha.3
+
+- A press on the arrow of a row in `TreeSelect` only opens and closes that row. Before, it chose the row too
+- The arrow of a `Select` no longer disappears in the high contrast mode of the system
+
+## 0.2.0-alpha.2
+
+- `@najimu/organization` has `OrgEditor`, which puts departments and their people in order, and `OrgSelect`, a field for a person, a department or a title. See [Organizations](./components/organizations.md#departments-and-their-people)
+- A page that carries its CSS in itself can take only the styles of the charts on it, such as `@najimu/charts/styles/barChart.css`. See [Charts](./charts.md#only-the-styles-of-some-charts)
+- Escape puts the numbers away in `StateTimeline`, `Treemap` and `Sankey` too
+- The focus goes back to where it was also when the app takes an open `Dialog`, `ConfirmDialog`, `Drawer` or `FilePreview` off the page, such as in `onCancel`
+
+## 0.2.0-alpha.1
+
+The first alpha of 0.2.0. It renames some props, so read [Upgrading](./upgrading.md#new-in-020) before you take it.
+
+### New parts
+
+- A new package, `@najimu/organization`, has the parts to manage an organization: members, invitations, permissions, teams. See [Organizations](./components/organizations.md)
+- `@najimu/chat` has the screens of a video call: `VideoCall`, `CallLobby`, `IncomingCall`, and `useCallMedia` for the camera and the
+  microphone. See [Video calls](./components/calls.md)
+- `@najimu/charts` has the charts of a monitoring screen: `TimeSeriesChart`, `Gauge`, `Histogram`, `StateTimeline`, `HostMap`, `ServiceMap`, `FlameGraph`, `Candlestick`, `Treemap`,
+  `Funnel` and `Sankey`. See [Charts](./charts.md#numbers-that-are-watched)
+- `@najimu/dashboard` has the parts around them: `TimeRangePicker`, `RefreshButton`, `QueryField`, `LogView`, `TraceView`, `AlertList` and `ServiceGoal`. See [Dashboards](./components/dashboards.md#the-time-that-all-of-it-shows)
+- `StageLayout` puts a chat or anything else beside a video or a call, and has a theater view. See [Pictures and video](./components/media.md#a-video-with-a-chat-beside-it)
+- `FilterBar` narrows any list, and `SearchBox` suggests what to search for. See [Data](./components/data.md#searching-and-filtering)
+- `DateTimePicker` is a day with a time. Calendars go far with `jumps`, and tell which month shows with `onMonthChange`. See [Dates](./components/dates.md#a-day-with-a-time)
+
+### Forms and fields
+
+- `value`, `defaultValue` and `onChange` can all be left out of `RichSelect`, `TreeSelect`, `ComboBox`, `MultiSelect`, `ListBox`, `Slider`, `RangeSlider`,
+  `DateField`, `TimeField`, `DatePicker`, `DateRangePicker`, `MonthSelect`, `TimeSelect`, `SegmentedControl`, `ColorPicker`, `ColorGroup` and `ColorPopover`: with a `name` they work
+  in a form without any state. See [Forms](./forms.md#values)
+- `FormField` takes `required` without a word: it is said in the language of the page
+- `FormField` counts the characters with `limit`, and `TextArea` grows with its text (`grows`). See [Forms](./forms.md#how-long-a-text-may-be)
+- `ComboBox` and `MultiSelect` add what is not in the list with `onCreate`, and `MultiSelect` has `max`. See [Choosing](./components/choosing.md#words-that-are-not-in-the-list-yet)
+- `DropZone` has `maxFileSize` and `maxFiles`, and `onRefuse` gets the reasons. See [Files](./components/text-fields.md#files)
+- `SegmentedControl` has `disabled`
+- A `MonthSelect` is empty when the app takes its value away
+
+### Dialogs, menus and messages
+
+- `Dialog`, `ConfirmDialog`, `Drawer` and `CommandPalette` take `open` and `onClose`, and need no `id` then. `ConfirmDialog` has `onCancel`
+- `ToolButton` has `opens` and `closes`, as `Button`
+- `MenuItem` has `href` for a link, `tone="danger"` and `disabled`. See [Menus](./components/overlays.md#a-list-of-actions)
+- The content of a `Popover` can be a function that gets what closes it
+- `CommandPalette` has `onSearch`, to find things on a server
+- A toast can have an `id`, a `title` and `busy`: the next one with the same `id` takes its place. `Notice` has `busy` too
+
+### Data, charts and media
+
+- `DataTable` has a last row (`total` on a column), rows that open (`details`) and columns that can be hidden (`hideable`). See [Data](./components/data.md#totals-details-and-hidden-columns)
+- `Steps` have a `description`, an `error` and a way back, and the items of `NavList` and `BottomNav` a `count`. See [Navigation](./components/navigation.md#steps)
+- `BarChart` stacks shares of 100% with `stacked="share"`, and `rowColors` of a series says what its colors mean. `BarChart`, `LineChart` and `DonutChart` have
+  `onOpen` for a press
+- A widget of a `Dashboard` opens over the whole page with `enlargeable`, and has a `description`. `DataGrid` has `onSort` and `onAdd`, the columns of a `Board`
+  have `actions` and a `footer`, and an event of a `Schedule` has a `place`
+- `Progress` without `value` shows that something goes on. `max` is 1 when it is left out, also in `ProgressCircle` and `Meter`
+- The small window of `MiniWindowHost` can be dragged wider at its edge, and a `Video` in it has a button that sends it to the corner. `useMiniWindow().dock()` does the same
+- `ChatMessages` has `compact`, for a busy chat beside a video
+- `@najimu/icons` has a hand, a phone that hangs up, a camera that is off, and a shared screen
+
+### Corrections
+
+- `SearchField` calls the `onKeyDown` of the app, which it left out before
+- In Safari, pressing a part of `DateField`, `TimeField` or a date picker selects its digits, as in other browsers. Before, what was typed then went between the old digits
+- `Gallery` and `Carousel` stop at the right picture in Safari when they are told to go on while they still move
+- A gallery and a carousel no longer stop halfway when they are pressed quickly
+- Saving a page with long code as a picture no longer freezes it
+
+## 0.1.4
+
+- `UiProvider tokens` takes `headingSize`, `fontWeight`, `fontWeightBold`, `space`, `shadow`, `shadowSmall` and `chartColors`. See [Theming](./theming.md)
+- `BarChart` colors single bars with `rowColor`, `BarList` takes `null` and a `note`, and `ScatterChart` has `onOpen` for a press. See [Charts](./charts.md)
+- `EventTimeline` puts `periods` that do not overlap into one column
+
+## Older versions
+
+- [0.1.3](https://github.com/aozame-io/najimu/releases/tag/v0.1.3): long lists, tables and accordions stay fast, and the [sample apps](./samples.md) are there. `EventTimeline` has `open`
+- [0.1.2](https://github.com/aozame-io/najimu/releases/tag/v0.1.2): the small parts [without a framework](./without-a-framework.md), and less code in your app
+- [0.1.1](https://github.com/aozame-io/najimu/releases/tag/v0.1.1): `Carousel` and `EventTimeline` corrected, days and times in `ScatterChart`, and the parts to [look at a page](./components/page-tools.md)
+- [0.1.0](https://github.com/aozame-io/najimu/releases/tag/v0.1.0): the first version

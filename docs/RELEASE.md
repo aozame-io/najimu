@@ -48,6 +48,12 @@ mise run release:version -- alpha   # 0.1.1 → 0.1.2-alpha.1（beta・rc も同
 
 書き換わった `package.json`（全部）と `bun.lock` を PR にして main に入れる。
 
+同じ PR で、ガイド（英語・日本語・中国語）に書いてある版も直す。直し忘れは `tests/site/versions.test.ts` が落とす。
+
+- `docs/whats-new.md`: 「After …」の節を新しい版の節にする。まだ出していないものを足すときは、一番上に「After <今の版>」の節を作る
+- `docs/artifacts.md`: CDN のアドレスの版
+- `docs/artifacts.md` と `docs/ai.md`: ガイドとカタログのアドレス。プレリリースのあいだは `/alpha/` など、正式版は直下
+
 - 数字が飛んだり戻ったりした版は、検査が落とす（決まりは `scripts/releaseVersion.ts`）。`patch` は、試していたプレリリースがあれば、それを正式版にする
 - 正式版は `latest` に出る。プレリリースは `alpha`・`beta`・`rc` に出て、`latest` は動かない
 

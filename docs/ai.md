@@ -1,0 +1,78 @@
+# Work with an AI assistant
+
+An assistant such as Claude Code knows little of Najimu by itself, and makes up props when nobody tells it where to look. This page has a text for your
+project, the guide in a form that it reads well, and a server that answers its questions.
+
+## Tell it where to look
+
+Put this into the `AGENTS.md` or `CLAUDE.md` of your project, and change the entry if you use Preact or Hono:
+
+```md
+## UI
+
+Build the screens with Najimu: `@najimu/ui` and the other `@najimu` packages.
+
+- Before you use a component, find its page in https://aozame-io.github.io/najimu/alpha/llms.txt and
+  read it. It has examples and a table of the props.
+- Use no prop that is neither there nor in the types of the installed package, such as
+  `node_modules/@najimu/ui/react/types/`.
+- Import from the entry of our framework only: `@najimu/ui/react`.
+- Use the components for everything they cover, layout too (`AppLayout`, `Stack`, `Grid`, `Card`),
+  and write no CSS for them. For what is left, use the `--najimu-` variables.
+- Keep all `@najimu` packages at the same version.
+```
+
+## The guide as text
+
+[llmstxt.org](https://llmstxt.org) describes the file `llms.txt`: a list of all pages, for an assistant to begin with. Its links lead to the pages as
+Markdown, with the tables of the props. They are in English.
+
+| Version                               | Address                                             |
+| ------------------------------------- | --------------------------------------------------- |
+| The released one, `@najimu/ui`        | <https://aozame-io.github.io/najimu/llms.txt>       |
+| The alpha, `@najimu/ui@alpha`         | <https://aozame-io.github.io/najimu/alpha/llms.txt> |
+| The main branch, not all of it on npm | <https://aozame-io.github.io/najimu/main/llms.txt>  |
+
+Give it the one of the version that your app has. Otherwise it reads of props that you do not have.
+
+## Let it ask the catalog
+
+The [catalog](https://aozame-io.github.io/najimu/catalog/) has every component in every state. `soroe mcp` lets an assistant search in it over MCP (Model
+Context Protocol): find a component, read its props, and see the code of an example. For Claude Code:
+
+```sh
+claude mcp add najimu -- npx -y --package @soroe/soroe soroe mcp https://aozame-io.github.io/najimu/alpha/catalog/
+```
+
+For other assistants, in their list of servers:
+
+```json
+{
+  "mcpServers": {
+    "najimu": {
+      "command": "npx",
+      "args": [
+        "-y",
+        "--package",
+        "@soroe/soroe",
+        "soroe",
+        "mcp",
+        "https://aozame-io.github.io/najimu/alpha/catalog/"
+      ]
+    }
+  }
+}
+```
+
+The first start takes a while where Bun is not installed, because it downloads one of about 160 MB. The addresses of the versions are as above:
+`catalog/`, `alpha/catalog/` and `main/catalog/`.
+
+## Check what it made
+
+- Run the type checker. A prop that does not exist is an error there
+- Go through the screen with the Tab key, and look at it in the dark theme and at the width of a phone
+- See [What you do](./accessibility.md#what-you-do) for what the components cannot do by themselves
+
+## Pages in a single file
+
+Claude can also use Najimu in an artifact, without a build step. See [Claude artifacts and pages without a build step](./artifacts.md).

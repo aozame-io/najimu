@@ -156,8 +156,8 @@ Build this page with Najimu (@najimu/ui), in one HTML file without a build step.
 - Start from the page in https://github.com/aozame-io/najimu/blob/main/docs/artifacts.md: the same
   stylesheet links (styles and typeface) and import map, with exact versions, and Preact's `h()`
   instead of JSX.
-- The components and their props, with a comment on each, are in
-  https://cdn.jsdelivr.net/npm/@najimu/ui@0.2.0-alpha.5/preact.d.ts. Read it before using a component, and use
+- Every component has a page with examples and a table of its props. They are listed in
+  https://aozame-io.github.io/najimu/alpha/llms.txt. Read the page before using a component, and use
   no prop that is not in it.
 - Use the components for everything they cover (layout with Stack, Grid and Card; Heading; Button;
   FormField with TextField, Select, Switch; DataTable; Tabs; Dialog; Notice; Stat; Badge) and write
