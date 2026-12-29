@@ -10,6 +10,13 @@ bun add @najimu/ui@alpha   # 0.2.0-alpha.6
 
 All `@najimu` packages of an app need the same version.
 
+## After 0.2.0-alpha.6
+
+Not on npm yet: the next version has it.
+
+- On a phone, the column that names the rows of a table gets narrower than before, so that a table with a few columns fits without scrolling:
+  [Lists and tables](./components/data.md#tables-on-a-phone)
+
 ## 0.2.0-alpha.6
 
 Buttons have other props, and text and controls are larger. Read [Upgrading](./upgrading.md#the-colors-are-ink) before you take it.

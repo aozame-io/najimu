@@ -12,6 +12,7 @@ import {
   ColorPlane,
   ColorPopover,
   ComboBox,
+  DataTable,
   DatePicker,
   IconPickerButton,
   List,
@@ -21,6 +22,7 @@ import {
   Stat,
   Table,
   TreeSelect,
+  type Column,
 } from '../../jsx/index';
 
 type UseState = <T>(first: T) => [T, (next: T) => void];
@@ -52,6 +54,15 @@ const OUTAGES = [
   { id: 'a', label: 'Red', start: '2026-12-25T00:00', end: '2026-12-25T00:20' },
   { id: 'b', label: 'Red', start: '2026-12-25T03:51', end: '2026-12-25T04:02' },
   { id: 'c', label: 'Red', start: '2026-12-25T13:00', end: '2026-12-26T09:08' },
+];
+/** The button that opens a row, a name of several lines, and a value that does not break. */
+const NUMBERS = [
+  { id: 'failed', name: 'main の CI が落ちた割合', value: '12.5% → 10.2%' },
+  { id: 'lines', name: 'PR 1 本の行数（中央値）', value: '1,204 → 980' },
+];
+const NUMBER_COLUMNS: Column<(typeof NUMBERS)[number]>[] = [
+  { id: 'name', title: '数字', cell: ({ name }) => name },
+  { id: 'value', title: 'その前 → 直近', end: true, nowrap: true, cell: ({ value }) => value },
 ];
 /** What scrolls by itself, with more in it than there is room for. */
 const SCROLLERS = {
@@ -184,6 +195,17 @@ export function createNarrowGallery(useState: UseState) {
               <Stat key={label} label={label} before="3.6 hours" value="11.5 hours" />
             ))}
           />
+        </div>
+        {/* In a card on a page of 360px */}
+        <div id="narrow-numbers" style={{ width: '328px', fontFamily: 'sans-serif' }}>
+          <Card title="Numbers">
+            <DataTable
+              label="More numbers"
+              rows={NUMBERS}
+              columns={NUMBER_COLUMNS}
+              details={({ name }) => name}
+            />
+          </Card>
         </div>
         {[false, true].map((newestFirst) => (
           <div key={String(newestFirst)} id={newestFirst ? 'narrow-newest' : 'narrow-oldest'}>

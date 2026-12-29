@@ -116,8 +116,8 @@ export function createDataGallery(useState: UseState) {
             <tbody>
               <tr>
                 <th scope="row">{TASK.name}</th>
-                <td>{TASK.state}</td>
-                <td>{TASK.owner}</td>
+                <td style={{ whiteSpace: 'nowrap' }}>{TASK.state}</td>
+                <td style={{ whiteSpace: 'nowrap' }}>{TASK.owner}</td>
                 <td>
                   <button type="button">{TASK.changed}</button>
                 </td>
