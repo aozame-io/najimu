@@ -2,6 +2,7 @@
 
 export const BUSY_JA: Readonly<Record<string, string>> = {
   'Icon Only Busy': 'アイコンだけ（待っている間）',
+  'Icon Only Pressed': 'アイコンだけ、押したまま',
   'Between Pages': 'ページの間',
   'With Use Downloads': 'useDownloads と一緒に',
   'One In A Narrow Place': '狭い場所に 1 つ',
@@ -12,6 +13,7 @@ export const BUSY_JA: Readonly<Record<string, string>> = {
 
 export const BUSY_ZH: Readonly<Record<string, string>> = {
   'Icon Only Busy': '仅图标（等待中）',
+  'Icon Only Pressed': '仅图标、保持按下',
   'Between Pages': '页面之间',
   'With Use Downloads': '配合 useDownloads',
   'One In A Narrow Place': '狭窄位置中的一项',

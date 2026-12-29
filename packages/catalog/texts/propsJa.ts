@@ -240,6 +240,8 @@ export const PROPS_JA: Readonly<Record<string, string>> = {
     '`aria-pressed` の無い道具を目立たせます。メニューを開く道具で、中のどれかがオンのときなどです。',
   'The accessible name and the tooltip, with the shortcut: `Zoom in [⌥ +]`.':
     'アクセシブルな名前とツールチップ。ショートカットも書きます。例: `Zoom in [⌥ +]`',
+  'On or off, for one that stays pressed. Leave it out for one that only does something.':
+    'オンかオフか。押したままになるボタン用です。押して終わりのボタンでは省きます。',
   'On or off, for a tool that stays pressed. Leave it out for one that only does something.':
     '押したままになる道具の、オンかオフ。何かをするだけの道具では省きます。',
   "An item with the value '' resets the choice.": "値が '' の項目は、選んだものを元に戻します。",

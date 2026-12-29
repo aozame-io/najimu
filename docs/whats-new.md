@@ -22,10 +22,10 @@ Not on npm yet: the next version has it.
   goes with `theme="dark"`: [Theming](./theming.md#colors-that-are-dark)
 - A page with `UiProvider` no longer bounces at its top and bottom, and what opens over a page does not scroll the page behind it:
   [Theming](./theming.md#the-top-and-the-bottom-of-the-page)
-- `@najimu/ui/dom` has tabs, tables, details, a field for a color, one for files and `kbd`: [Without a framework](./without-a-framework.md#what-there-is)
+- `@najimu/ui/dom` has tabs, tables, details, a field for a color, one for files and `kbd`, and `buttonLink`, `iconButton`, `toolLink` and a `size` for the buttons: [Without a framework](./without-a-framework.md#what-there-is)
 - `Table` takes `narrow="stack"`, which puts the cells of a row below each other where there is no room, and `TableSection` names the rows below it:
   [Lists and tables](./components/data.md#tables-on-a-phone)
-- `CommandPalette` takes `ready`, which keeps the choice where it is when more comes above it: [Menus, dialogs and popovers](./components/overlays.md#all-actions-by-name)
+- `IconButton` takes `pressed` for one that stays on, and `ToolLink` is a link in a [toolbar](./components/toolbars.md)
 
 ## 0.2.0-alpha.5
 

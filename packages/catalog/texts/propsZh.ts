@@ -229,6 +229,8 @@ export const PROPS_ZH: Readonly<Record<string, string>> = {
     '突出显示没有 `aria-pressed` 的工具：例如打开菜单的工具，当其中有项目开启时。',
   'The accessible name and the tooltip, with the shortcut: `Zoom in [⌥ +]`.':
     '无障碍名称和工具提示，包括快捷键：`Zoom in [⌥ +]`。',
+  'On or off, for one that stays pressed. Leave it out for one that only does something.':
+    '开或关，用于会保持按下状态的按钮。只执行一次操作的按钮请省略。',
   'On or off, for a tool that stays pressed. Leave it out for one that only does something.':
     '保持按下状态的工具是开还是关。只执行操作的工具请省略。',
   "An item with the value '' resets the choice.": "值为 '' 的项目会重置选择。",
