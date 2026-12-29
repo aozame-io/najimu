@@ -23,7 +23,9 @@ Build the screens with Najimu: `@najimu/ui` and the other `@najimu` packages.
 
 ## 纯文本的指南 {#the-guide-as-text}
 
-`llms.txt` 是给 AI 最先阅读的全部页面列表（[llmstxt.org](https://llmstxt.org)）。其中的链接指向 Markdown 格式的页面，并附有属性表。内容都是英文。
+`llms.txt` 是给 AI 最先阅读的全部页面列表（[llmstxt.org](https://llmstxt.org)）。其中的链接指向 Markdown 格式的页面，并附有属性表。中文版在 `zh/llms.txt`。
+
+只想交给它一个页面时，请按标题上方的“复制页面”。复制的是同样的 Markdown，并附有页面的 URL 和版本。
 
 | 版本                              | 地址                                                |
 | --------------------------------- | --------------------------------------------------- |
@@ -73,4 +75,4 @@ claude mcp add najimu -- npx -y --package @soroe/soroe soroe mcp https://aozame-
 
 Claude 的 Artifact 不需要构建也能使用 Najimu。请看[Claude 的 Artifact 与无需构建的页面](./artifacts.md)。
 
-<!-- translated from: 45e71978571a -->
+<!-- translated from: 674e31e176af -->

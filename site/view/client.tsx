@@ -10,6 +10,7 @@ import { NOT_FOUND, ROOT } from './page';
 
 // 本文に付けるクラス（site/guide/markdown.ts）。トークンと書体は site/guide/bundle.ts が足す
 import '../../packages/markdown/src/markdown.module.css';
+import './frame.css';
 import './guide.css';
 
 const root = document.querySelector<HTMLElement>(`#${ROOT}`);

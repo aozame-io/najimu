@@ -55,6 +55,10 @@ export const THEME_KEY = 'vitepress-theme-appearance';
 export const homeOf = ({ base, code }: { base: string; code?: string | undefined }): string =>
   code === undefined ? base : `${base}${code}/`;
 
+/** ページの Markdown のパス（site/llms.ts）。`ja/components/` → `ja/components/index.md` */
+export const markdownPath = (path: string): string =>
+  `${path === '' || path.endsWith('/') ? `${path}index` : path}.md`;
+
 /** 訳のページのパスから、原文のページのパス */
 export const sourcePath = ({ code, path }: Pick<Page, 'code' | 'path'>): string =>
   code === undefined ? path : path.slice(code.length + 1);

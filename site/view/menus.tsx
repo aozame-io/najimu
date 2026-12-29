@@ -50,7 +50,7 @@ export function VersionMenu({ page: { code, channel } }: { page: Page }) {
   const { label, menu } = channel;
   if (menu.length < 2) return <>{label}</>;
   return (
-    <Menu label={`${wordsIn(code).frame.version}: ${label}`}>
+    <Menu label={`${wordsIn(code).frame.version}: ${label}`} align="end">
       {menu.map(({ text, link }) => (
         <MenuItem key={link} title={text} href={link} />
       ))}

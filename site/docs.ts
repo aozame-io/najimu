@@ -99,15 +99,20 @@ export const slugify = (heading: string): string =>
 /** 本文の外で作るもの（scripts/site.ts、.github/workflows/site.yml）。行き先があるかは、ここでは分からない */
 const ELSEWHERE = [APPS_DIR, CATALOG_DIR].map((dir) => `${dir}/`);
 
-/** サイトのページ（パス → HTML）にある、行き先のページか見出しの無いリンク。`base` はサイトを置くパス */
-export function deadLinks(pages: ReadonlyMap<string, string>, base: string): string[] {
+/** サイトのページ（パス → HTML）にある、行き先のページか見出しの無いリンク。`base` はサイトを置くパス、`files` は HTML でない行き先 */
+export function deadLinks(
+  pages: ReadonlyMap<string, string>,
+  base: string,
+  files: readonly string[] = [],
+): string[] {
+  const others = new Set(files);
   const dead = new Set<string>();
   pages.forEach((html, page) => {
     [...html.matchAll(/<a [^>]*?href="([^"#]*)(?:#([^"]+))?"/gu)].forEach(([, path = '', hash]) => {
       if (/^(?:[a-z][\w+.-]*:|\/\/)/iu.test(path)) return;
       const from = path === '' ? page : posix.join(posix.dirname(page), path);
       const site = (path.startsWith(base) ? path.slice(base.length) : from).replace(/\?.*$/u, '');
-      if (ELSEWHERE.some((dir) => site.startsWith(dir))) return;
+      if (others.has(site) || ELSEWHERE.some((dir) => site.startsWith(dir))) return;
       const file = site.replace(/(?:(^|\/)|\.html)$/u, (_, dir: string | undefined) =>
         dir === undefined ? '' : `${dir}index`,
       );
