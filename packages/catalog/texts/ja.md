@@ -545,7 +545,7 @@ HTML 形式、テキスト形式があり、1 つの中身から書き出しま�
 
 ## components-applayout--nav-collapsible
 
-`navCollapsible` を付けると、メニューのボタンが広い窓にも出て、行き先をしまえます。
+メニューのボタンは広い窓にも出て、行き先をしまえます。`navCollapsible={false}` でこのボタンが無くなります。`remember` を付けると、両側の開閉と幅をブラウザーが覚えます。
 
 ## components-applayout--tabs
 
@@ -2026,6 +2026,37 @@ Web アプリをホーム画面や Dock に追加する手順です。追加の�
 - 中身はラジオボタン。Tab キーで選んだものに行き、矢印で選ぶ
 - 画面を切り替えるのは `Tabs`、5 つより多いときは `Select`、送るまで効かないものは `Choice`
 - 1 つだけの入・切は `ToggleButton`。ラベルは押す前も後も同じにする（「太字」。「太字を切る」にしない）
+
+## components-sidebar
+
+アプリのページの一覧と、その周りに残るものです。上に名前、その下に検索、一番下にアカウントを置けます。スクロールするのはページの一覧だけです。
+
+- 中に `NavList` を置き、`AppLayout` の `nav` に渡す。自分で作った枠の中では、置いた場所と同じ高さになる
+- `search` で、題、`keywords`、上の階層の名前が合うページだけが残る。空にすると、一覧は元の位置に戻る。`searchKey` は検索欄に移るキー
+- `NavList` に `collapsible` を付けると、見出しとフォルダを開閉できる。矢印キーの上下で動き、左右で開閉する
+- 開いているページまでの道は自動で開き、一覧もそこまでスクロールする
+- アイコンだけに畳むと（`navCollapsible="rail"`）、ページだけが残る
+
+## components-sidebar--edge-with-keys
+
+端をキーで動かします。矢印キーで幅を変え、Home でしまい、矢印キーでまた出します。
+
+## components-sidebar--in-an-app
+
+`AppLayout` の中では、横の場所をいっぱいに使います。端をドラッグすると幅が変わり、窓の端まで寄せるとしまえます。窓の端から引くとまた出ます。
+`navNarrow="side"` を付けると、パソコンでは窓を狭くしても横に残ります。
+
+## components-sidebar--keys
+
+矢印キーで行を移ります。左右のキーで開閉し、中に入ったり外に出たりします。
+
+## components-sidebar--nothing-found
+
+言葉に合うページがないとき。Escape で検索欄が空になります。
+
+## components-sidebar--searching
+
+見つかったページは、フォルダが閉じていても、入っているフォルダと一緒に出ます。
 
 ## components-slider
 

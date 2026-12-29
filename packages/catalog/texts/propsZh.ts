@@ -557,10 +557,56 @@ export const PROPS_ZH: Readonly<Record<string, string>> = {
   'How wide `aside` is, in px, where the app keeps that: with `onAsideWidthChange`.':
     '`aside` 的宽度（px）。由应用自己保存时，与 `onAsideWidthChange` 一起使用。',
   'How wide it is at first: 320px.': '最初的宽度。不写时为 320px。',
-  'The button of the menu is in a wide window too, and hides the pages and shows them again. With `rail` they are not hidden but become a narrow row of icons: give every item of the `NavList` an `icon`.':
-    '菜单按钮在宽窗口中也会出现，按下它可以隐藏页面列表，再按一次则恢复。用 `rail` 时不隐藏，而是收成一列只有图标的窄栏：请给 `NavList` 的每一项加上 `icon`。',
-  'The edge of the pages can be dragged, and moved with the arrow keys: from 180px to 480px.':
-    '可以拖动页面列表的边缘，或用方向键移动它，在 180px 到 480px 之间改变宽度。',
+  'The pages, as a `NavList` or a `Sidebar`: at the side, where they stay while the content scrolls, and on a small screen in a `Drawer` behind a button.':
+    '页面列表（`NavList` 或 `Sidebar`）：显示在侧边，内容滚动时仍留在原处；在小屏幕上则收进由按钮打开的 `Drawer`。',
+  'The button of the menu is in a wide window too, and hides the pages and shows them again. `false` takes it away. With `rail` they are not hidden but become a narrow row of icons: give every item of the `NavList` an `icon`. Left out, the button is there as soon as the script of the page runs, and not on a page without one.':
+    '菜单按钮在宽窗口中也会出现，按下它可以隐藏页面列表，再按一次则恢复。写 `false` 会去掉这个按钮。用 `rail` 时不隐藏，而是收成一列只有图标的窄栏：请给 `NavList` 的每一项加上 `icon`。不写时，页面的脚本运行后才出现按钮，没有脚本的页面不会出现。',
+  'Whether the pages are open in a wide window, where the app keeps that: with `onNavOpenChange`.':
+    '页面列表在宽窗口中是否打开。由应用自己保存时，与 `onNavOpenChange` 一起使用。',
+  'Whether they are open at first, where the app does not keep that. Open unless this is `false`.':
+    '应用不自己保存时，最初是否打开。不是 `false` 就是打开的。',
+  'What a narrow window of a computer does with the pages. `drawer` puts them behind a button, as on a phone. With `side` they stay at the side there, and only phones and tablets have the button.':
+    '电脑窗口变窄时页面列表的放置方式。`drawer` 与手机一样收进按钮里。`side` 则留在侧边，只有手机和平板才变成按钮。',
+  'The edge of the pages can be dragged, and moved with the arrow keys: from 180px to 480px. With `navCollapsible` it also closes them, and opens them again from the edge of the window.':
+    '可以拖动页面列表的边缘，或用方向键移动它，在 180px 到 480px 之间改变宽度。有 `navCollapsible` 时，拖到窗口边缘会关闭列表，再从窗口边缘拖出则重新打开。',
+  'A name for this layout, such as that of the app. The browser then keeps under it which sides are open and how wide they are, for the next visit. Another app at the same address needs another name. What the app keeps itself, with `navWidth` or `navOpen`, stays with the app.':
+    '这个布局的名称，例如应用的名称。浏览器会用这个名称记住两侧是否打开以及宽度，下次访问时恢复。同一地址下的其他应用需要用别的名称。用 `navWidth` 或 `navOpen` 由应用自己保存的内容，以应用的值为准。',
+  'At the top, where it stays: the name of the app, a logo that links to the first page.':
+    '固定在最上方的内容：应用的名称、链接到首页的徽标等。',
+  'Beside the title: a `Menu` with the settings, a button.':
+    '放在标题旁边的内容：设置用的 `Menu`、按钮等。',
+  'A field above the pages that leaves only those that fit: in each `NavList` in it, by title and `keywords`.':
+    '在页面上方显示搜索框，其中每个 `NavList` 只留下标题或 `keywords` 相符的页面。',
+  'What the field is called and says while it is empty: `Find a page`.':
+    '搜索框的名称，为空时也显示在框内。例如 `Find a page`。',
+  'A key that brings the focus to the field from anywhere but another field, such as `/`.':
+    '把焦点移到搜索框的按键，例如 `/`。在其他输入框中输入时不起作用。',
+  'Gets the words, to show below the `NavList` what the app itself finds.':
+    '接收搜索词，用来在 `NavList` 下方显示应用自己找到的内容。',
+  'At the bottom, where it stays: the account, the version.': '固定在最下方的内容：账号、版本等。',
+  'One `NavList` or more, and what goes with them. This part scrolls.':
+    '一个或多个 `NavList`，以及与它们一起显示的内容。只有这一部分会滚动。',
+  'Pages with an `href`, folders of pages with an `id` in place of it, and with `section` the pages under a small heading.':
+    '页面写 `href`；归拢页面的文件夹改写 `id`；加上 `section`，页面就排在一个小标题下面。',
+  'What has pages below it can be opened and closed, and the arrow keys go through the list. The way to the page that is shown opens by itself.':
+    '下面有页面的项可以展开和收起，并能用方向键在列表中移动。通往当前页面的各级会自动展开。',
+  'The ids of what is open, where the app keeps that: with `onExpand`. The `href` is the id of a page.':
+    '已展开项的 id。由应用自己保存时，与 `onExpand` 一起使用。页面的 id 就是它的 `href`。',
+  'The ids of what is open at first. Left out, the sections are.':
+    '最初展开的项的 id。不写时只展开各个小标题。',
+  'Gets the ids of all that is open then.': '接收展开或收起之后所有已展开项的 id。',
+  'A name for this list. The browser then keeps under it what was opened and closed, for the next visit. Not with `expanded`, which the app keeps.':
+    '这个列表的名称。浏览器会用它记住展开和收起的状态，下次访问时恢复。传入由应用保存的 `expanded` 时不使用。',
+  'Only the pages that fit these words, and what they are in. The search of a `Sidebar` does it by itself.':
+    '只显示与这些词相符的页面以及它们所在的分组。`Sidebar` 的搜索会自动传入。',
+  'At the end of the row, a part of it: a `Badge`, an icon that says how it went.':
+    '显示在行尾、属于该行的内容：`Badge`、表示结果的图标等。',
+  'Buttons of their own after the row, such as a `Menu`. A mouse sees them on the row it is over.':
+    '放在行后面的独立按钮，例如 `Menu`。使用鼠标时，只在指向的那一行显示。',
+  'Other words that a search finds it by. Also its title, where that is not a text.':
+    '除标题外，搜索时也能找到它的词。标题不是文字时，也在这里写上标题。',
+  'What tells it from the others in `expanded`. Left out, the `href` does.':
+    '在 `expanded` 中与其他项区分的标识。不写时使用 `href`。',
   'How wide the pages are, in px, where the app keeps that: with `onNavWidthChange`.':
     '页面列表的宽度（px）。由应用自己保存时，与 `onNavWidthChange` 一起使用。',
   'How wide they are at first: 220px.': '最初的宽度。不写时为 220px。',
@@ -575,8 +621,6 @@ export const PROPS_ZH: Readonly<Record<string, string>> = {
   'One or two words: it is always shown below the icon.': '一两个词：始终显示在图标下面。',
   'The name of this part of the page: `Main pages`.': '页面这一部分的名称：`Main pages`。',
   'Two to five places: more do not fit a phone.': '两到五个：再多手机上就放不下了。',
-  'The pages, as a `NavList`: at the side, and on a small screen in a `Drawer` behind a button.':
-    '页面列表（`NavList`）：显示在侧边，在小屏幕上则收进由按钮打开的 `Drawer`。',
   'What it does is going on: it turns, and another press does nothing. It keeps the focus, which a `disabled` one loses.':
     '正在执行：显示转动的标记，再次按下不会有任何作用。与 `disabled` 不同，它会保留焦点。',
   'What the form sends along, as hidden fields.': '随表单一起发送的内容，写成隐藏字段。',

@@ -70,6 +70,62 @@ below others are left out. An [`AppLayout`](./layout.md#a-side-panel-at-the-end)
 
 <!-- props: NavList NavItem SkipLink -->
 
+## A sidebar
+
+`Sidebar` holds the pages with what stays around them: the name on top, a search, the account at the bottom. Only the pages scroll. Give it to
+the `nav` of an [`AppLayout`](./layout.md#the-page-around-an-app), or put it in a layout of your own, where it is as high as its place.
+
+```tsx file=src/ShopSidebar.tsx live
+import { FileTextIcon, FolderIcon, HomeIcon } from '@najimu/icons/react';
+import { Badge, NavList, Sidebar } from '@najimu/ui/react';
+
+export default function ShopSidebar() {
+  return (
+    <div style={{ width: 260, height: 400 }}>
+      <Sidebar title="Coffee shop" search searchLabel="Find a page" searchKey="/" footer="Mia">
+        <NavList
+          label="Pages"
+          collapsible
+          remember="coffee-shop"
+          items={[
+            { title: 'Overview', href: '#overview', icon: <HomeIcon />, current: true },
+            {
+              section: true,
+              id: 'office',
+              title: 'Office',
+              items: [
+                {
+                  id: 'reports',
+                  title: 'Reports',
+                  icon: <FolderIcon />,
+                  items: [
+                    {
+                      title: 'Sales',
+                      href: '#sales',
+                      icon: <FileTextIcon />,
+                      mark: <Badge>New</Badge>,
+                    },
+                    { title: 'Taxes', href: '#taxes', icon: <FileTextIcon />, keywords: 'money' },
+                  ],
+                },
+              ],
+            },
+          ]}
+        />
+      </Sidebar>
+    </div>
+  );
+}
+```
+
+- `search` leaves only the pages that fit. The names above a page count too, and so do its `keywords`. Escape empties the field, and the list is where it was
+- With `collapsible` what has pages below it opens and closes. The arrow keys go up and down, and to the side they open and close. The way to the page that is shown opens by itself
+- An item with `section` is a small heading, and is open at first. One with an `id` and no `href` is a folder, and is closed at first
+- `mark` puts something at the end of a row, such as how it went. `actions` puts buttons there, such as a `Menu`, which a mouse sees on the row it is over
+- `remember` keeps in the browser what was opened and closed. To keep it yourself, give `expanded` and `onExpand`
+
+<!-- props: Sidebar -->
+
 ## Where the page is
 
 ```tsx file=src/Crumbs.tsx live

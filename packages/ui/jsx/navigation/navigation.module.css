@@ -13,16 +13,12 @@
   clip-path: inset(50%);
 }
 
-.crumbs,
-.nav {
-  padding: 0;
-  margin: 0;
-  list-style: none;
-}
-
 .crumbs {
   display: flex;
   flex-wrap: wrap;
+  padding: 0;
+  margin: 0;
+  list-style: none;
 }
 
 .crumbs > li + li::before {
@@ -64,60 +60,8 @@
   text-decoration: none;
 }
 
-.nav {
-  display: grid;
-  gap: var(--najimu-space-2xs);
-}
-
-.nav .nav {
-  margin-inline-start: var(--najimu-space-xl);
-}
-
-.nav a {
-  position: relative;
-  display: flex;
-  gap: var(--najimu-space-m);
-  align-items: center;
-  min-height: var(--najimu-control-m);
-  padding: 0 var(--najimu-space-m);
-  color: inherit;
-  text-decoration: none;
-  border-radius: var(--najimu-radius-s);
-}
-
-.nav a:hover {
-  background: var(--najimu-surface-hover);
-}
-
-.nav a[aria-current] {
-  font-weight: var(--najimu-weight-medium);
-  color: var(--najimu-accent-text);
-  background: var(--najimu-accent-soft);
-}
-
-/* Only the icons: as wide as they are high, with the title for screen readers and as a tooltip */
-.nav.is-compact a {
-  justify-content: center;
-  width: var(--najimu-control-m);
-  padding: 0;
-}
-
-.nav-letter {
-  font-weight: var(--najimu-weight-medium);
-}
-
-.nav-title {
-  position: absolute;
-  width: 1px;
-  height: 1px;
-  overflow: hidden;
-  white-space: nowrap;
-  clip-path: inset(50%);
-}
-
 .skip:focus,
-.crumbs a:focus-visible,
-.nav a:focus-visible {
+.crumbs a:focus-visible {
   outline: 2px solid var(--najimu-accent-text);
   border-radius: var(--najimu-radius-s);
 }
@@ -132,12 +76,4 @@
 
 .crumbs .levels a:hover {
   background: var(--najimu-surface-hover);
-}
-
-@media (forced-colors: active) {
-  .nav a[aria-current] {
-    color: HighlightText;
-    forced-color-adjust: none;
-    background: Highlight;
-  }
 }

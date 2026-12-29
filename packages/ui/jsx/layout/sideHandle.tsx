@@ -16,11 +16,21 @@ type HandleProps = {
   /** The id of the side it resizes, and what that side is called. */
   controls: string;
   label: string;
+  /** 0 while the side is closed. */
   width: number;
+  /** It closes the side, too. */
+  closes?: boolean;
 };
 
 /** The edge of a side, to drag and to move with the keys. */
-export function SideHandle({ handleRef, shape, controls, label, width }: HandleProps) {
+export function SideHandle({
+  handleRef,
+  shape,
+  controls,
+  label,
+  width,
+  closes = false,
+}: HandleProps) {
   const words = useWords();
   return (
     <div
@@ -32,7 +42,7 @@ export function SideHandle({ handleRef, shape, controls, label, width }: HandleP
       aria-controls={controls}
       aria-orientation="vertical"
       aria-valuenow={width}
-      aria-valuemin={shape.limits.min}
+      aria-valuemin={closes ? 0 : shape.limits.min}
       aria-valuemax={shape.limits.max}
     />
   );

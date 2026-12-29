@@ -1,0 +1,82 @@
+.sidebar {
+  /* A long name ends with dots (navList.module.css) */
+  --nav-lines: nowrap;
+
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  min-height: 0;
+}
+
+.sidebar-head,
+.sidebar-search,
+.sidebar-foot {
+  flex: none;
+  margin-inline: var(--najimu-space-m);
+}
+
+.sidebar-head {
+  display: flex;
+  gap: var(--najimu-space-s);
+  align-items: center;
+  min-height: 48px;
+  padding-inline-start: var(--najimu-space-m);
+}
+
+.sidebar-title {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  font-weight: var(--najimu-weight-bold);
+  white-space: nowrap;
+}
+
+/* The ring around a link in it is not cut off */
+.sidebar-title:focus-within {
+  overflow: visible;
+}
+
+.sidebar-search {
+  position: relative;
+  margin-block-end: var(--najimu-space-m);
+}
+
+.sidebar-search:first-child {
+  margin-block-start: var(--najimu-space-m);
+}
+
+.sidebar-key {
+  position: absolute;
+  inset-block: 0;
+  inset-inline-end: var(--najimu-space-m);
+  display: grid;
+  align-items: center;
+  pointer-events: none;
+}
+
+/* What is in it scrolls. The rows end where the search does */
+.sidebar-body {
+  flex: 1;
+  min-height: 0;
+  padding: var(--najimu-space-2xs) var(--najimu-space-m) var(--najimu-space-xl);
+  overflow: auto;
+  overscroll-behavior: contain;
+}
+
+.sidebar.is-folded .sidebar-body {
+  padding-block: var(--najimu-space-m);
+}
+
+.sidebar-foot {
+  padding-block: var(--najimu-space-m);
+  border-block-start: 1px solid var(--najimu-border);
+}
+
+/* No keyboard to press it on */
+@media (hover: none) {
+  .sidebar-key {
+    display: none;
+  }
+}

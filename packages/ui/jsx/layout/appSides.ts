@@ -1,6 +1,7 @@
 /** The parts at the sides of an `AppLayout`: open or closed, how wide, and where the focus goes. */
-import { useEffect, useRef, useState } from '#jsx';
+import { useEffect, useLayoutEffect, useRef, useState } from '#jsx';
 
+import { recall, remember } from '../lib/remembered';
 import {
   holdSideWidth,
   widthWithin,
@@ -18,6 +19,15 @@ const dialogOf = (id: string): HTMLDialogElement | undefined => {
   return el instanceof HTMLDialogElement ? el : undefined;
 };
 
+/** Where the browser keeps how a side was left. What the app keeps itself is left to the app. */
+export type SideMemory = {
+  /** What the app calls the memory. Without it nothing is kept. */
+  name: string | undefined;
+  side: 'nav' | 'aside';
+  /** In a narrow window, open means a drawer over the page there, which is not how it was left. */
+  isDrawer?: boolean;
+};
+
 /**
  * A side that a button opens and closes. Kept here where the app does not keep it. When it closes
  * with the focus in it, the focus goes to its button and not to nowhere.
@@ -28,9 +38,18 @@ export function useSide<T extends HTMLElement>(
   tell?: (isOpen: boolean) => void,
   /** Closed, it is still there to be used, as a narrow row of icons: the focus stays in it. */
   staysUsable = false,
+  memory?: SideMemory,
 ) {
   const [isOwnOpen, setIsOwnOpen] = useState(initial);
   const isOpen = given ?? isOwnOpen;
+  const { name, side, isDrawer = false } = memory ?? {};
+  const isKept = given === undefined && side !== undefined;
+  // After what the server drew, and before the page is painted
+  useLayoutEffect(() => {
+    if (!isKept || (isDrawer && isNarrow())) return;
+    const was = recall(name, `${side}-open`);
+    if (typeof was === 'boolean') setIsOwnOpen(was);
+  }, [name, side, isKept, isDrawer]);
   const partRef = useRef<T>(null);
   const buttonRef = useRef<HTMLSpanElement>(null);
   const isInsideRef = useRef(false);
@@ -49,6 +68,7 @@ export function useSide<T extends HTMLElement>(
   }, [isOpen, staysUsable]);
   const setOpen = (next: boolean): void => {
     setIsOwnOpen(next);
+    if (isKept && !(isDrawer && isNarrow())) remember(name, `${side}-open`, next);
     tell?.(next);
   };
   return { isOpen, setOpen, partRef, buttonRef };
@@ -103,30 +123,71 @@ export type SideShape = { side: Side; limits: WidthLimits; width: number };
 export const ASIDE: SideShape = { side: 'end', limits: { min: 240, max: 640 }, width: 320 };
 export const PAGES: SideShape = { side: 'start', limits: { min: 180, max: 480 }, width: 220 };
 
-/** The width of a side, kept here where the app does not keep it, and the handle that changes it. */
+/**
+ * The width of a side, kept here where the app does not keep it, and the handle that changes it. With
+ * `fold` the handle also closes the side and opens it again: closed, it stays at the edge of the window.
+ */
 export function useSideWidth(
   shape: SideShape,
   given: number | undefined,
   initial: number | undefined,
   tell: ((width: number) => void) | undefined,
   isResizable: boolean,
+  fold?: { isOpen: boolean; setOpen: (isOpen: boolean) => void },
+  memory?: SideMemory,
 ) {
   const [ownWidth, setOwnWidth] = useState(initial ?? shape.width);
+  const { name, side } = memory ?? {};
+  const isKept = given === undefined && isResizable && side !== undefined;
+  useLayoutEffect(() => {
+    const was = isKept ? recall(name, `${side}-width`) : undefined;
+    if (typeof was === 'number' && Number.isFinite(was)) setOwnWidth(was);
+  }, [name, side, isKept]);
   const width = widthWithin(given ?? ownWidth, shape.limits);
   const handleRef = useRef<HTMLDivElement>(null);
   // The listeners stay; they read what is drawn last
   const sizeRef = useRef<SideSize & { tell: (width: number) => void }>(undefined);
-  useEffect(() => {
+  /** How wide it was when it was taken hold of. Dragged shut, it opens like that again. */
+  const heldRef = useRef<number>(undefined);
+  // At once: the next key may come before an effect would run
+  useLayoutEffect(() => {
+    const setWidth = (next: number): void => {
+      if (next === width) return;
+      setOwnWidth(next);
+      if (isKept) remember(name, `${side}-width`, next);
+      tell?.(next);
+    };
     sizeRef.current = {
       ...shape.limits,
+      closes: fold !== undefined,
       side: shape.side,
-      width,
+      width: fold?.isOpen === false ? 0 : width,
+      whole: width,
       tell: (next) => {
-        setOwnWidth(next);
-        tell?.(next);
+        setWidth(next === 0 ? (heldRef.current ?? width) : next);
+        if (fold !== undefined && fold.isOpen !== next > 0) fold.setOpen(next > 0);
       },
     };
   });
+  useEffect(() => {
+    const handle = handleRef.current;
+    if (handle === null) return undefined;
+    const hold = (): void => {
+      const { width: now = 0 } = sizeRef.current ?? {};
+      heldRef.current = now === 0 ? undefined : now;
+    };
+    const letGo = (): void => {
+      heldRef.current = undefined;
+    };
+    handle.addEventListener('pointerdown', hold);
+    handle.addEventListener('pointerup', letGo);
+    handle.addEventListener('pointercancel', letGo);
+    return () => {
+      handle.removeEventListener('pointerdown', hold);
+      handle.removeEventListener('pointerup', letGo);
+      handle.removeEventListener('pointercancel', letGo);
+    };
+  }, [isResizable]);
   useEffect(() => {
     const read = (): SideSize =>
       sizeRef.current ?? { ...shape.limits, side: shape.side, width: shape.width };

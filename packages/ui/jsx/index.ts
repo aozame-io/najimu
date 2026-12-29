@@ -114,14 +114,10 @@ export {
   type SearchFieldProps,
 } from './forms/textFields';
 export { Meter, type MeterProps } from './feedback/meter';
-export {
-  Breadcrumbs,
-  NavList,
-  SkipLink,
-  type BreadcrumbsProps,
-  type NavItem,
-  type NavListProps,
-} from './navigation/navigation';
+export { Breadcrumbs, SkipLink, type BreadcrumbsProps } from './navigation/navigation';
+export { NavList, type NavListProps } from './navigation/navList';
+export type { NavEntry, NavFolder, NavItem, NavSection } from './navigation/navEntries';
+export { Sidebar, type SidebarProps } from './navigation/sidebar';
 export { Steps, type Step, type StepsProps } from './navigation/steps';
 export { Pagination, type PaginationProps } from './navigation/pagination';
 export { ChoiceCard, type ChoiceCardProps } from './forms/choiceCard';

@@ -29,7 +29,8 @@ export function holdDrag(handle: HTMLElement, drag: Drag): () => void {
     e.preventDefault();
     dragging = e.pointerId;
     handle.setPointerCapture(e.pointerId);
-    handle.focus();
+    // The page stays where it is, also with a handle that is higher than the window
+    handle.focus({ preventScroll: true });
   };
   const onUp = (e: PointerEvent): void => {
     if (e.pointerId === dragging) dragging = undefined;

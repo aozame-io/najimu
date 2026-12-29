@@ -581,10 +581,58 @@ export const PROPS_JA: Readonly<Record<string, string>> = {
   'How wide `aside` is, in px, where the app keeps that: with `onAsideWidthChange`.':
     '`aside` の幅（px）。アプリの側で持つときに、`onAsideWidthChange` と一緒に渡します。',
   'How wide it is at first: 320px.': '最初の幅。書かなければ 320px。',
-  'The button of the menu is in a wide window too, and hides the pages and shows them again. With `rail` they are not hidden but become a narrow row of icons: give every item of the `NavList` an `icon`.':
-    'メニューのボタンが広い画面にも出ます。押すとページの一覧が隠れ、もう一度押すと戻ります。`rail` にすると、隠れる代わりにアイコンだけの細い列になります。`NavList` のどの項目にも `icon` を付けてください。',
-  'The edge of the pages can be dragged, and moved with the arrow keys: from 180px to 480px.':
-    'ページの一覧の端をドラッグするか矢印キーで動かして、幅を 180px から 480px のあいだで変えられます。',
+  'The pages, as a `NavList` or a `Sidebar`: at the side, where they stay while the content scrolls, and on a small screen in a `Drawer` behind a button.':
+    'ページの一覧（`NavList` か `Sidebar`）。横に出て、中身をスクロールしても残ります。小さい画面では、ボタンで開く `Drawer` に入ります。',
+  'The button of the menu is in a wide window too, and hides the pages and shows them again. `false` takes it away. With `rail` they are not hidden but become a narrow row of icons: give every item of the `NavList` an `icon`. Left out, the button is there as soon as the script of the page runs, and not on a page without one.':
+    'メニューのボタンが広い画面にも出ます。押すとページの一覧が隠れ、もう一度押すと戻ります。`false` にすると、このボタンが無くなります。`rail` にすると、隠れる代わりにアイコンだけの細い列になります。`NavList` のどの項目にも `icon` を付けてください。書かなければ、ページのスクリプトが動いたときにボタンが出ます。スクリプトの無いページには出ません。',
+  'Whether the pages are open in a wide window, where the app keeps that: with `onNavOpenChange`.':
+    '広い画面でページの一覧が開いているかどうか。アプリの側で持つときに、`onNavOpenChange` と一緒に渡します。',
+  'Whether they are open at first, where the app does not keep that. Open unless this is `false`.':
+    'アプリの側で持たないときに、最初に開いているかどうか。`false` でなければ開いています。',
+  'What a narrow window of a computer does with the pages. `drawer` puts them behind a button, as on a phone. With `side` they stay at the side there, and only phones and tablets have the button.':
+    'パソコンの窓を狭くしたときの、ページの一覧の置き方。`drawer` では、スマホと同じようにボタンの中に入ります。`side` では横に残り、ボタンになるのはスマホとタブレットだけです。',
+  'The edge of the pages can be dragged, and moved with the arrow keys: from 180px to 480px. With `navCollapsible` it also closes them, and opens them again from the edge of the window.':
+    'ページの一覧の端をドラッグするか矢印キーで動かして、幅を 180px から 480px のあいだで変えられます。`navCollapsible` のときは、窓の端まで寄せると閉じ、窓の端から引くとまた開きます。',
+  'A name for this layout, such as that of the app. The browser then keeps under it which sides are open and how wide they are, for the next visit. Another app at the same address needs another name. What the app keeps itself, with `navWidth` or `navOpen`, stays with the app.':
+    'この枠の名前。アプリの名前などを書きます。両側の開閉と幅を、ブラウザーがこの名前で覚え、次に開いたときに戻します。同じアドレスに別のアプリがあるなら、別の名前にしてください。`navWidth` や `navOpen` でアプリの側が持つものは、アプリの値が優先されます。',
+  'At the top, where it stays: the name of the app, a logo that links to the first page.':
+    '一番上に固定で出すもの。アプリの名前や、最初のページへ戻るロゴなど。',
+  'Beside the title: a `Menu` with the settings, a button.':
+    '題の横に置くもの。設定の `Menu` やボタンなど。',
+  'A field above the pages that leaves only those that fit: in each `NavList` in it, by title and `keywords`.':
+    'ページの上に検索欄を出します。中の `NavList` に、題か `keywords` が合うページだけが残ります。',
+  'What the field is called and says while it is empty: `Find a page`.':
+    '検索欄の名前。空のあいだ、欄の中にも出ます。例: `Find a page`',
+  'A key that brings the focus to the field from anywhere but another field, such as `/`.':
+    '検索欄に移るキー。`/` など。ほかの入力欄で打っているときは効きません。',
+  'Gets the words, to show below the `NavList` what the app itself finds.':
+    '検索の言葉を受け取ります。アプリが自分で探したものを `NavList` の下に出すときに使います。',
+  'At the bottom, where it stays: the account, the version.':
+    '一番下に固定で出すもの。アカウントや版など。',
+  'One `NavList` or more, and what goes with them. This part scrolls.':
+    '1 つ以上の `NavList` と、一緒に見せるもの。ここだけがスクロールします。',
+  'Pages with an `href`, folders of pages with an `id` in place of it, and with `section` the pages under a small heading.':
+    'ページには `href` を書きます。ページをまとめるフォルダには、代わりに `id` を書きます。`section` を付けると、小さい見出しの下に並びます。',
+  'What has pages below it can be opened and closed, and the arrow keys go through the list. The way to the page that is shown opens by itself.':
+    '下にページのある項目を開閉でき、矢印キーで一覧の中を動けます。開いているページまでの道は自動で開きます。',
+  'The ids of what is open, where the app keeps that: with `onExpand`. The `href` is the id of a page.':
+    '開いているものの id。アプリの側で持つときに、`onExpand` と一緒に渡します。ページの id は `href` です。',
+  'The ids of what is open at first. Left out, the sections are.':
+    '最初に開いているものの id。書かなければ、見出しだけが開いています。',
+  'Gets the ids of all that is open then.':
+    '開閉したあとに開いているもの全部の id を受け取ります。',
+  'A name for this list. The browser then keeps under it what was opened and closed, for the next visit. Not with `expanded`, which the app keeps.':
+    'この一覧の名前。開閉したものを、ブラウザーがこの名前で覚え、次に開いたときに戻します。アプリの側で持つ `expanded` を渡したときは使いません。',
+  'Only the pages that fit these words, and what they are in. The search of a `Sidebar` does it by itself.':
+    'この言葉に合うページと、それを含むまとまりだけを見せます。`Sidebar` の検索では自動で渡ります。',
+  'At the end of the row, a part of it: a `Badge`, an icon that says how it went.':
+    '行の終わりに、行の一部として出すもの。`Badge` や、結果を表すアイコンなど。',
+  'Buttons of their own after the row, such as a `Menu`. A mouse sees them on the row it is over.':
+    '行のあとに置く、別のボタン。`Menu` など。マウスでは、乗せた行にだけ出ます。',
+  'Other words that a search finds it by. Also its title, where that is not a text.':
+    '検索で見つかる、題のほかの言葉。題が文字でないときは、ここに題も書きます。',
+  'What tells it from the others in `expanded`. Left out, the `href` does.':
+    '`expanded` の中でほかと見分ける印。書かなければ `href` を使います。',
   'How wide the pages are, in px, where the app keeps that: with `onNavWidthChange`.':
     'ページの一覧の幅（px）。アプリの側で持つときに、`onNavWidthChange` と一緒に渡します。',
   'How wide they are at first: 220px.': '最初の幅。書かなければ 220px。',
@@ -601,8 +649,6 @@ export const PROPS_JA: Readonly<Record<string, string>> = {
   'The name of this part of the page: `Main pages`.': 'ページのこの部分の名前。例: `Main pages`',
   'Two to five places: more do not fit a phone.':
     '2 つから 5 つ。それより多いとスマホに収まりません。',
-  'The pages, as a `NavList`: at the side, and on a small screen in a `Drawer` behind a button.':
-    'ページの一覧（`NavList`）。横に出ます。小さい画面では、ボタンで開く `Drawer` に入ります。',
   'What it does is going on: it turns, and another press does nothing. It keeps the focus, which a `disabled` one loses.':
     '押したことの途中です。印が回り、もう一度押しても何も起きません。`disabled` と違い、フォーカスは残ります。',
   'What the form sends along, as hidden fields.':

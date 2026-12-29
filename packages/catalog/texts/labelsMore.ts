@@ -11,6 +11,10 @@ export const MORE_JA: Readonly<Record<string, string>> = {
   'New Ones': '一覧に無いものを足す',
   'Totals And Details': '合計と詳細',
   'With Limits': '大きさと数の上限',
+  'In An App': 'アプリの中で',
+  'Edge With Keys': '端をキーで動かす',
+  Keys: 'キー操作',
+  Searching: '検索',
 };
 
 export const MORE_ZH: Readonly<Record<string, string>> = {
@@ -24,4 +28,8 @@ export const MORE_ZH: Readonly<Record<string, string>> = {
   'New Ones': '添加新项目',
   'Totals And Details': '合计与详情',
   'With Limits': '大小与数量限制',
+  'In An App': '在应用中',
+  'Edge With Keys': '用按键移动边缘',
+  Keys: '按键操作',
+  Searching: '搜索',
 };
