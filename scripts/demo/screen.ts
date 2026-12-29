@@ -2,6 +2,7 @@
 import type { FrameLocator, Page } from '@playwright/test';
 
 import { LOGO_PATH } from '../../site/logo';
+import { BASE } from '../../site/meta';
 
 export const SIZE = { width: 1280, height: 720 };
 /** 字幕の帯の高さ（ピクセル）。アプリはその上に置くので、字幕が画面を隠さない */
@@ -20,6 +21,14 @@ const FRAMEWORKS = [
   { name: 'Preact', path: 'preact' },
   { name: 'Hono', path: 'hono' },
 ];
+
+/** 軽さの札。ガイドのトップの表（#sizes）と同じ数字にする */
+const SIZES = [
+  { what: 'ボタンだけ', size: '約 6 KB' },
+  { what: '部品 12 種類', size: '約 16 KB' },
+];
+const SIZES_NOTE =
+  'アプリに増える JS と CSS を gzip した大きさ。0.2.0-alpha.5 を Vite でビルドして計測。React 本体は含まない';
 
 const app = (path: string): string => `/apps/${path}${path.endsWith('/') ? '?lang=ja' : ''}`;
 
@@ -61,6 +70,10 @@ const STYLE = `
   }
   code { font: 500 25px/1.6 "Najimu Mono", "DejaVu Sans Mono", ui-monospace, monospace; }
   #code mark { padding: 3px 5px; border-radius: 6px; background: #1f1f1c; color: #fff; }
+  #size { display: grid; grid-template-columns: 420px 420px; gap: 28px; place-content: center; text-align: center; }
+  #size div { padding: 34px 20px 40px; background: #fff; border: 1px solid #dfdedb; border-radius: 12px; font-size: 27px; }
+  #size b { display: block; font-size: 68px; line-height: 1.3; }
+  #size small { grid-column: 1 / -1; color: #4e4d49; font-size: 20px; }
   #end { display: grid; place-content: center; justify-items: center; gap: 26px; }
   #end svg { width: 92px; }
   #end code { padding: 16px 34px; border-radius: 12px; background: #1f1f1c; color: #fff; font-size: 31px; }
@@ -75,27 +88,30 @@ export const screenPage = (): string => `<!doctype html>
 <body data-still>
 <div id="stage">
   <iframe class="scene" id="watch" src="${app('watch/')}"></iframe>
+  <iframe class="scene" id="parts" src="${BASE}ja/components/"></iframe>
   <iframe class="scene" id="cafe" src="${app('cafe/')}"></iframe>
   <div class="scene" id="tiles">${TILES.map((path) => `<div><iframe src="${app(path)}"></iframe></div>`).join('')}</div>
   <div class="scene" id="code">${FRAMEWORKS.map(
     ({ name, path }) =>
       `<div>${name}<code>import { Button } from '@najimu/ui/<mark>${path}</mark>';</code></div>`,
   ).join('')}</div>
+  <div class="scene" id="size">${SIZES.map(({ what, size }) => `<div>${what}<b>${size}</b></div>`).join('')}<small>${SIZES_NOTE}</small></div>
   <div class="scene" id="end">${LOGO}<code>bun add @najimu/ui</code><span>aozame-io.github.io/najimu</span></div>
 </div>
 <div id="caption"></div>
-<div id="title">${LOGO}<small>Web の画面を作る部品のセット</small>Najimu のご紹介</div>
+<div id="title">${LOGO}<small>軽量 UI ライブラリ</small>Najimu のご紹介</div>
 </body></html>`;
 
-/** 画面に出すもの。アプリ 2 つと、札 3 枚 */
-export type Scene = 'watch' | 'cafe' | 'tiles' | 'code' | 'end';
+/** 画面に出すもの。アプリ 2 つ、ガイドの部品の一覧、札 4 枚 */
+export type Scene = 'watch' | 'parts' | 'cafe' | 'tiles' | 'code' | 'size' | 'end';
 
 /** 中のアプリが描き終わるのを待ち、動画に要らない上の帯を隠す */
 export async function prepareScreen(page: Page): Promise<void> {
   await Promise.all(
     page
-      .frames()
-      .slice(1)
+      .mainFrame()
+      // ガイドの見本の中にも iframe がある。スクリプトの動かないものは待てないので、直に置いたものだけ
+      .childFrames()
       .map(async (frame) => {
         await frame.getByRole('heading', { level: 1 }).waitFor();
         await frame.evaluate(() => document.fonts.ready.then(() => undefined));
@@ -120,3 +136,25 @@ export async function showScene(page: Page, scene: Scene): Promise<void> {
 
 export const appIn = (page: Page, scene: 'watch' | 'cafe'): FrameLocator =>
   page.locator(`#${scene}`).contentFrame();
+
+/** 部品の一覧を、目で追える速さで下へ送り始める。送り終わるのは待たない */
+export async function scrollParts(page: Page, seconds: number): Promise<void> {
+  await page
+    .locator('#parts')
+    .contentFrame()
+    .locator('html')
+    .evaluate((html, length) => {
+      const began = performance.now();
+      // 絵の並びの終わりまで。その下は、部品の名前の一覧
+      const end = html.querySelector('#do-something')?.getBoundingClientRect().top;
+      if (end === undefined) throw new Error('部品の一覧の終わりが見つからない');
+      const to = html.scrollTop + end - html.clientHeight;
+      const step = (now: number): void => {
+        const passed = Math.min(1, (now - began) / (length * 1000));
+        // 出だしと止まり際をゆっくりにする
+        html.scrollTop = (to * (1 - Math.cos(passed * Math.PI))) / 2;
+        if (passed < 1) requestAnimationFrame(step);
+      };
+      requestAnimationFrame(step);
+    }, seconds);
+}

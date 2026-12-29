@@ -1,7 +1,7 @@
 /**
  * Najimu の説明動画（字幕と読み上げつきの MP4）を撮る（`mise run demo:record`）。作りは Soroe のデモにならった。
  *
- * サンプルアプリ（samples/）を npm に出す形の部品で組み立て、見えない Chrome で操作しながら撮る。台本は demo/intro.ts。
+ * サンプルアプリ（samples/）とガイドを今の部品で組み立て、見えない Chrome で操作しながら撮る。台本は demo/intro.ts。
  * 部品や見た目を変えたら、もう一度回せば今の画面で撮り直せる。ffmpeg が要る。
  *
  * 使い方: bun scripts/demo.ts [--voice mio|yamato] [出すファイル（既定は demo-videos/ja/about.mp4）]
@@ -13,7 +13,10 @@ import { parseArgs } from 'node:util';
 import { chromium } from '@playwright/test';
 
 import { buildSamples } from '../samples/build';
+import { currentChannel } from '../site/channels';
+import { buildGuide } from '../site/guide/build';
 import { writeJapaneseFont } from '../site/japaneseFont';
+import { BASE } from '../site/meta';
 import { startFilm } from './demo/film';
 import { drawPointer } from './demo/hand';
 import { intro, OPENING } from './demo/intro';
@@ -35,11 +38,15 @@ const file = resolve(positionals[0] ?? join(root, 'demo-videos/ja/about.mp4'));
 // react が見つかるように、リポジトリの中に置く
 const out = join(root, 'e2e/.out/demo');
 const site = join(out, 'site');
+const guide = join(out, 'guide');
 const packed = join(out, 'packed');
 const [read] = await Promise.all([
   loadVoice(voice),
   packAll(packed).then(() => buildSamples(join(site, 'apps'), packed)),
-  writeJapaneseFont(root, site),
+  // buildGuide は出す先を作り直すので、書体はそのあとに置く
+  buildGuide(join(root, 'docs'), guide, currentChannel({}), join(out, 'previews')).then(() =>
+    writeJapaneseFont(root, guide),
+  ),
   mkdir(dirname(file), { recursive: true }),
 ]);
 
@@ -47,10 +54,17 @@ const server = Bun.serve({
   port: 0,
   hostname: 'localhost',
   async fetch(request) {
-    const path = normalize(new URL(request.url).pathname);
-    if (path === '/')
+    const asked = normalize(new URL(request.url).pathname);
+    if (asked === '/')
       return new Response(screenPage(), { headers: { 'content-type': 'text/html' } });
-    const found = Bun.file(join(site, path.endsWith('/') ? `${path}index.html` : path));
+    // アプリは /apps/ に、ガイドは公開するサイトと同じ BASE に置く。書体はどちらもガイドのものを使う
+    const path = asked.startsWith(BASE) ? asked.slice(BASE.length - 1) : asked;
+    const found = Bun.file(
+      join(
+        path.startsWith('/apps/') ? site : guide,
+        path.endsWith('/') ? `${path}index.html` : path,
+      ),
+    );
     return (await found.exists()) ? new Response(found) : new Response(null, { status: 404 });
   },
 });
