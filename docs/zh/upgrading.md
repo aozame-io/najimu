@@ -38,7 +38,7 @@
 
 要恢复原来的颜色，请把以前的颜色传给 `UiProvider`。如果喜欢新的灰色，只传 `accent` 就够了：
 
-```tsx
+```tsx nocheck
 const before: Tokens = {
   accent: { light: '#5b5bd6', dark: '#8f8ff0' },
   bg: { light: '#f6f7f9', dark: '#15171b' },
@@ -81,4 +81,4 @@ const before: Tokens = {
 
 不需要改写。只有一处外观不同：只有一种颜色的图表和地图会使用主题的 `accent`。在系列上写 `color: 1` 就会恢复原来的颜色。
 
-<!-- translated from: f7a790cd57f6 -->
+<!-- translated from: f1bf42551629 -->

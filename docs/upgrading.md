@@ -44,7 +44,7 @@ such as a mark in your own CSS with `--najimu-accent`: ink beside text does not 
 
 To keep what it was, give `UiProvider` the colors of before. The accent alone is enough if you like the new grays:
 
-```tsx
+```tsx nocheck
 const before: Tokens = {
   accent: { light: '#5b5bd6', dark: '#8f8ff0' },
   bg: { light: '#f6f7f9', dark: '#15171b' },

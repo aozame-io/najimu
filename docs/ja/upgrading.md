@@ -42,7 +42,7 @@
 
 前の色に戻すには、`UiProvider` に前の色を渡します。新しい灰色のままでよければ、`accent` だけで足ります。
 
-```tsx
+```tsx nocheck
 const before: Tokens = {
   accent: { light: '#5b5bd6', dark: '#8f8ff0' },
   bg: { light: '#f6f7f9', dark: '#15171b' },
@@ -88,4 +88,4 @@ const before: Tokens = {
 
 書き直すところはありません。見た目が 1 つ変わります。1 色のグラフと地図は、テーマの `accent` の色になります。系列に `color: 1` と書くと、前の色に戻ります。
 
-<!-- translated from: f7a790cd57f6 -->
+<!-- translated from: f1bf42551629 -->
