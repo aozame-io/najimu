@@ -105,3 +105,35 @@ test('Tab キーで、メニューのボタン、ロゴ、リンク、検索の�
   await page.keyboard.press('Tab');
   await expect(bar.getByRole('button', { name: 'Search' })).toBeFocused();
 });
+
+/** 名前が、バーの中でどう見えるか */
+const nameIn = (page: Page, name: string): Promise<string> =>
+  page
+    .getByRole('banner')
+    .locator('.g-home')
+    .evaluate((home, text) => {
+      const label = home.querySelector('.g-home > :not(.g-logo)');
+      if (label === null) return 'なし';
+      label.replaceChildren(text);
+      if (label.getBoundingClientRect().top >= home.getBoundingClientRect().bottom)
+        return 'ロゴだけ';
+      return label.scrollWidth > label.clientWidth ? '途中まで' : '全部';
+    }, name);
+
+[
+  { width: 390, name: '@okeru/pwa', seen: '全部' },
+  { width: 360, name: '@okeru/pwa', seen: '途中まで' },
+  { width: 390, name: 'Display Board Application', seen: '途中まで' },
+  { width: 360, name: 'Najimu', seen: '全部' },
+  // 1、2文字しか残らない幅では、名前を出さない
+  { width: 320, name: '@okeru/pwa', seen: 'ロゴだけ' },
+  { width: 320, name: 'Najimu', seen: 'ロゴだけ' },
+].forEach(({ width, name, seen }) => {
+  test(`幅 ${String(width)}px のバーで、名前「${name}」の見え方は「${seen}」`, async ({ page }) => {
+    await page.setViewportSize({ width, height: 800 });
+    await open(page, 'components/buttons');
+    await page.evaluate(() => document.fonts.ready);
+    expect(await nameIn(page, name)).toBe(seen);
+    expect(await crowdedIn(page)).toEqual([]);
+  });
+});
