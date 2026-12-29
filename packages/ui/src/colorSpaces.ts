@@ -168,6 +168,9 @@ export function parseColor(text: string): string | undefined {
   return codeOf(rgbOfOklch([share(a, found['au'], 1), share(b, found['bu'], 0.4), c]), o);
 }
 
+/** A short code may be the first half of a long one that is still being typed. */
+export const isHalf = (text: string): boolean => /^#?[\da-f]{3,4}$/iu.test(text.trim());
+
 /** How light a color is to the eye, from 0 (black) to 1 (white): the relative luminance of WCAG. */
 function lightOf(rgb: Rgb): number {
   const [r, g, b] = each(rgb, (c) => toLinear(c / 255));

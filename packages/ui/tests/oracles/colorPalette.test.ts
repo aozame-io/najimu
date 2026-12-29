@@ -9,7 +9,7 @@ import { constantFrom, integer, record, tuple } from 'fast-check';
 
 import { oracle } from '../../../../tests/oracle';
 import { colorHarmony, colorScale, type ColorHarmonyKind } from '../../jsx/color/colorPalette';
-import { contrastOf } from '../../jsx/color/colorSpaces';
+import { contrastOf } from '../../src/colorSpaces';
 
 type Rgb = [number, number, number];
 const byte = integer({ min: 0, max: 255 });

@@ -10,6 +10,9 @@ export const SITE = 'https://aozame-io.github.io/najimu/';
 /** サイトを置くパス（`/najimu/`） */
 export const BASE = new URL(SITE).pathname;
 
+/** 選んだ言語を覚えておく localStorage のキー。値は LOCALES のキー（英語は `root`） */
+export const LANGUAGE_KEY = 'najimu-site-language';
+
 /** 日本語の書体の CSS の場所（site/japaneseFont.ts が作る） */
 export const FONT_CSS = 'fonts/ja.css';
 /** 上に入っていない字の CSS。好きな字を打てるカタログだけが読む */

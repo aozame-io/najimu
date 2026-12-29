@@ -26,12 +26,14 @@ React、Preact 或 hono/jsx 的应用请使用[组件](./components/index.md)。
 
 | 用途       | 函数                                                                                                              |
 | ---------- | ----------------------------------------------------------------------------------------------------------------- |
-| 文字和状态 | `badge`、`dot`、`muted`、`empty`、`errorBox`、`errorArtSvg`                                                       |
+| 文字和状态 | `badge`、`dot`、`muted`、`empty`、`errorBox`、`errorArtSvg`、`disclosure`、`kbd`                                  |
 | 按钮       | `button`                                                                                                          |
-| 输入框     | `textField`、`textArea`、`selectField`、`switchField`、`choice`、`choices`、`setInvalid`                          |
+| 输入框     | `textField`、`textArea`、`selectField`、`switchField`、`choice`、`choices`、`fileField`、`setInvalid`             |
+| 颜色       | `colorField`、`colorInput`、`colorSwatches`、`colorSample`                                                        |
+| 表格       | `table`、`tableSection`                                                                                           |
 | 工具栏     | `tool`、`toolButton`、`toolSelect`、`toolMenu`、`toolSeparator`、`setToolActive`、`toggleSelectList`、`keepFocus` |
 | 菜单       | `menuAnchor`、`menuBody`、`menuCheckbox`、`menuField`、`menuDetails`、`menuItemForKey`                            |
-| 面板和标签 | `panelHeader`、`logList`、`logName`、`logText`、`tabList`                                                         |
+| 面板和标签 | `panelHeader`、`logList`、`logName`、`logText`、`tabList`、`tab`、`selectTab`                                     |
 | 图标       | `icon`、`drawing`                                                                                                 |
 | 辅助       | `h`、`cx`、`toggleClass`、`hasClass`、`valueOf`、`checkedOf`、`deviceOf`                                          |
 
@@ -58,6 +60,35 @@ const field = textField({
 document.body.append(field, message);
 ```
 
+在标签的 `onClick` 中写明要显示的内容。`selectTab` 让它成为这一行中选中的标签，方向键也会按下标签：
+
+```ts file=src/views.ts
+import { selectTab, tab, tabList } from '@najimu/ui/dom';
+
+const view = document.createElement('div');
+view.setAttribute('role', 'tabpanel');
+const texts = { Canvas: 'The page as it is', Docs: 'What it is for' };
+const tabs = Object.entries(texts).map(([title, text]) => {
+  const el = tab(
+    {
+      selected: title === 'Canvas',
+      onClick: () => {
+        selectTab(el);
+        view.textContent = text;
+        view.setAttribute('aria-label', title);
+      },
+    },
+    title,
+  );
+  return el;
+});
+document.body.append(tabList({ 'aria-label': 'Views' }, ...tabs), view);
+tabs[0]?.click();
+```
+
+`colorField` 是选择一种颜色的输入框：打开浏览器取色器的色块、输入代码的输入框，以及几个预设颜色（`swatches`）。
+改变其中一个，其他部分也会随之更新。`colorInput`、`colorSwatches` 和 `colorSample` 是可以单独使用的各个部分。
+
 ## 样式 {#styles}
 
 打包工具只会带上你用到的函数的样式。不经过打包工具的页面请按照[安装](./install.md#pages-without-a-bundler)中的说明链接
@@ -83,4 +114,4 @@ export const notFound = (): string => `<!doctype html>
 </html>`;
 ```
 
-<!-- translated from: 6499aa113ee7 -->
+<!-- translated from: 789ae75288ec -->

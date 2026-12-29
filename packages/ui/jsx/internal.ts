@@ -93,7 +93,7 @@ export { useMainFocus } from './lib/useMainFocus';
 export { cellsIn, usePickerCells } from './lib/usePickerCells';
 export { type ListKeyEvent, isComposing, plain, startingWith, takeKey } from './select/listNav';
 export { lookOf } from './lib/look';
-export { motionMs } from './lib/motion';
+export { motionMs } from '../src/motion';
 export { TreeRows } from './tree/tree';
 export { createTyped } from './select/typed';
 export { type Tone } from '../src/badge';

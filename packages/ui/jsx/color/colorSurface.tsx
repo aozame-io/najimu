@@ -3,14 +3,14 @@
 import { wordsOf } from '#core/internal';
 import { createContext, useContext, useEffect, useRef, type ReactNode } from '#jsx';
 
+import { hexOf } from '../../src/color';
+import type { Hsva } from '../../src/colorSpaces';
 import { cx } from '../../src/dom';
 import { inputOf, type FieldEvent, type FieldKeyEvent } from '../forms/input';
 import { useLocale } from '../lib/context';
 import { enCommon } from '../words/wordsCommon';
-import { hexOf } from './color';
 import { holdFace, stepFor } from './colorDrag';
 import { colorAt, faceOf, isOnRing, pointOf, type Point, type Shape } from './colorShapes';
-import type { Hsva } from './colorSpaces';
 import { useColor, type OwnColor } from './colorState';
 
 import s from './colorSurface.module.css';

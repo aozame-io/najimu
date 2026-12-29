@@ -2,8 +2,8 @@
  * Colors made from one color: its lighter and darker steps, and the colors that go with it by
  * their place on the wheel of hues.
  */
-import { hexOf, hsvOf } from './color';
-import { codeOf, oklchOf, parseCode, rgbOf, rgbOfOklch } from './colorSpaces';
+import { hexOf, hsvOf } from '../../src/color';
+import { codeOf, oklchOf, parseCode, rgbOf, rgbOfOklch } from '../../src/colorSpaces';
 
 export type ColorHarmonyKind =
   | 'complementary'

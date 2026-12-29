@@ -1,6 +1,7 @@
 import { checkedOf, cx, h, toggleClass, type Attrs, type Child } from '../src/dom';
 
 import s from '../src/field.module.css';
+import t from '../src/textFields.module.css';
 
 type FieldAttrs = Attrs & {
   /** Marks a value that cannot be used, for the eye and for screen readers. `setInvalid` changes it later. */
@@ -16,6 +17,10 @@ const fieldAttrs = ({ invalid = false, ...attrs }: FieldAttrs, look?: string): A
 /** One line of text, a number or a date. Give it an `id` with a `<label for>`, or an `aria-label`. */
 export const textField = (attrs: FieldAttrs): HTMLInputElement =>
   h('input', { type: 'text', ...fieldAttrs(attrs) });
+
+/** Files to send, with the browser's own words on its button. `accept` and `multiple` as in HTML. */
+export const fileField = (attrs: FieldAttrs): HTMLInputElement =>
+  textField({ ...attrs, type: 'file', class: cx(t['file'], attrs['class']) });
 
 /** Several lines of text. `code` is for JSON and the like: a fixed-width font. */
 export const textArea = ({

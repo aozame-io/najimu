@@ -4,16 +4,15 @@ import { mkdir, mkdtemp, rm } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { join, resolve } from 'node:path';
 
+import { escapeHtml, filesFor, pathIn, serveFrom, sitemapOf, textOfHtml } from '@najimu/docs';
 import { h } from 'preact';
 import { renderToString } from 'preact-render-to-string';
 
+import docs from '../../site/docs.config';
 import { documentOf } from '../../site/guide/document';
-import { escapeHtml, textOfHtml } from '../../site/guide/escape';
-import { filesFor, pathIn, serveFrom } from '../../site/guide/files';
 import { createRender, linkOf, pathOf } from '../../site/guide/markdown';
 import { breakable, withCode } from '../../site/guide/phrases';
 import { drawPreviews } from '../../site/guide/previews';
-import { sitemapOf } from '../../site/guide/sitemap';
 import { allTiles, componentSections } from '../../site/guide/tiles';
 import { SITE } from '../../site/meta';
 import { homeOf, sourcePath } from '../../site/view/page';
@@ -146,7 +145,7 @@ describe('アドレス', () => {
   });
 
   test('sitemap は、3 つの言語の同じページを並べる', () => {
-    const xml = sitemapOf([{ code: 'ja', path: 'ja/forms', updated: '2026-12-29' }]);
+    const xml = sitemapOf(docs, [{ code: 'ja', path: 'ja/forms', updated: '2026-12-29' }]);
     expect(xml).toContain(`<loc>${SITE}ja/forms</loc><lastmod>2026-12-29</lastmod>`);
     expect(xml).toContain(`hreflang="en" href="${SITE}forms"`);
     expect(xml.match(/hreflang/gu)).toHaveLength(3);
