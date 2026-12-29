@@ -49,8 +49,8 @@ export default function PictureTools() {
 Tab 键会停在每个工具上。工具很多时，对使用键盘的人来说路程会很长。
 
 ```tsx file=src/ViewTools.tsx live=240
-import { SettingsIcon } from '@najimu/icons/react';
-import { MenuField, Select, Stack, Tool, ToolMenu } from '@najimu/ui/react';
+import { ExternalLinkIcon, SettingsIcon } from '@najimu/icons/react';
+import { MenuField, Select, Stack, Tool, ToolLink, ToolMenu } from '@najimu/ui/react';
 import { useState } from 'react';
 
 export default function ViewTools() {
@@ -73,12 +73,13 @@ export default function ViewTools() {
           </Select>
         </MenuField>
       </ToolMenu>
+      <ToolLink icon={<ExternalLinkIcon />} label="Open the file" href="#file" />
     </Stack>
   );
 }
 ```
 
-<!-- props: ToolButton ToolMenu MenuField Tool -->
+<!-- props: ToolButton ToolLink ToolMenu MenuField Tool -->
 
 ## 在工具栏中选一个值 {#one-value-in-a-bar}
 
@@ -105,4 +106,4 @@ export default function ZoomTool() {
 
 <!-- props: ToolSelect -->
 
-<!-- translated from: 30969bb03f31 -->
+<!-- translated from: 1fc7ab0ab7ed -->

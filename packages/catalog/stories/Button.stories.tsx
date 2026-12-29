@@ -69,6 +69,21 @@ export const IconOnly: StoryObj<ButtonProps> = {
     <IconButton icon={<ResetIcon />} label="Reset all controls" onClick={onClick} />
   ),
 };
+/** `pressed` is for one that stays on, such as a filter that is in use. */
+export const IconOnlyPressed: StoryObj<ButtonProps> = {
+  render: ({ onClick }) => (
+    <>
+      <IconButton icon={<ResetIcon />} label="Follow the page" pressed onClick={onClick} />
+      <IconButton icon={<ResetIcon />} label="Repeat" pressed={false} onClick={onClick} />
+    </>
+  ),
+  play: inEnglish(async ({ canvas }) => {
+    await expect(
+      canvas.getByRole('button', { name: 'Follow the page', pressed: true }),
+    ).toBeVisible();
+    await expect(canvas.getByRole('button', { name: 'Repeat', pressed: false })).toBeVisible();
+  }),
+};
 export const IconOnlyBusy: StoryObj<ButtonProps> = {
   render: ({ onClick }) => (
     <IconButton icon={<ResetIcon />} label="Reset all controls" busy onClick={onClick} />

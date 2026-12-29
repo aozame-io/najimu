@@ -50,8 +50,8 @@ export default function PictureTools() {
 The Tab key goes to each tool. A bar with many of them makes a long way for people who use the keyboard.
 
 ```tsx file=src/ViewTools.tsx live=240
-import { SettingsIcon } from '@najimu/icons/react';
-import { MenuField, Select, Stack, Tool, ToolMenu } from '@najimu/ui/react';
+import { ExternalLinkIcon, SettingsIcon } from '@najimu/icons/react';
+import { MenuField, Select, Stack, Tool, ToolLink, ToolMenu } from '@najimu/ui/react';
 import { useState } from 'react';
 
 export default function ViewTools() {
@@ -74,12 +74,13 @@ export default function ViewTools() {
           </Select>
         </MenuField>
       </ToolMenu>
+      <ToolLink icon={<ExternalLinkIcon />} label="Open the file" href="#file" />
     </Stack>
   );
 }
 ```
 
-<!-- props: ToolButton ToolMenu MenuField Tool -->
+<!-- props: ToolButton ToolLink ToolMenu MenuField Tool -->
 
 ## One value in a bar
 
