@@ -1,11 +1,11 @@
 /** The script, the CSS and the fonts of the pages. */
 import { mkdir, rm } from 'node:fs/promises';
-import { basename, dirname, join, relative, resolve } from 'node:path';
+import { basename, dirname, extname, join, relative, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 import type { BunPlugin } from 'bun';
 
-import type { Docs } from '../config';
+import { localized, type Docs } from '../config';
 import { runtimeFile } from '../meaning/model';
 import { pageIsland } from '../view/island';
 import type { Site } from '../view/site';
@@ -16,6 +16,8 @@ export type Assets = {
   styles: string;
   /** Loaded before the text shows, so that its letters do not change. */
   font: string | undefined;
+  /** The picture for links to the site, by the key of the language. A whole address where the config has one. */
+  images: Readonly<Record<string, string>>;
   /** The CSS that only some pages have. */
   more: readonly { path: string; isFor: (page: string) => boolean }[];
 };
@@ -54,6 +56,26 @@ async function writeFonts(out: string): Promise<{ css: string; sans: string | un
     ),
     sans: fonts.map(({ path }) => path).find((path) => path.includes('/najimu-sans-')),
   };
+}
+
+/** What the services that show it can read. SVG is not among it. */
+const PICTURE = /^\.(?:png|jpe?g|webp)$/u;
+
+async function writeImages({ image, code, translations }: Docs, root: string, out: string) {
+  if (image === undefined) return {};
+  const all = [code, ...Object.keys(translations)].map(async (key) => {
+    const file = localized(image, key, code);
+    if (/^https?:/u.test(file)) return [key, file] as const;
+    const type = extname(file).toLowerCase();
+    if (!PICTURE.test(type)) throw new Error(`image: ${file} must be a .png, .jpg or .webp`);
+    const source = Bun.file(resolve(root, file));
+    if (!(await source.exists())) throw new Error(`image: there is no ${file}`);
+    const content = await source.arrayBuffer();
+    const path = named(basename(file, extname(file)), content, type.slice(1));
+    await Bun.write(join(out, path), content);
+    return [key, path] as const;
+  });
+  return Object.fromEntries(await Promise.all(all));
 }
 
 /** A value as code. What ends a script or a line in a string is written as an escape. */
@@ -128,7 +150,7 @@ export async function bundle(docs: Docs, site: Site, options: Options): Promise<
   const meaning = options.meaning === true ? await writeWorker(out) : undefined;
   await Bun.write(entry, clientOf(docs, site, { root, meaning }));
   const known = new Set<string>();
-  const [{ outputs }, fonts] = await Promise.all([
+  const [{ outputs }, fonts, images] = await Promise.all([
     Bun.build({
       entrypoints: [entry],
       root,
@@ -140,6 +162,7 @@ export async function bundle(docs: Docs, site: Site, options: Options): Promise<
       plugins: [cssPlugin(known, false)],
     }),
     writeFonts(out),
+    writeImages(docs, root, out),
   ]);
   const paths = outputs.map((output) => ({ kind: output.kind, path: relative(out, output.path) }));
   const script = paths.find(({ kind }) => kind === 'entry-point')?.path;
@@ -156,7 +179,7 @@ export async function bundle(docs: Docs, site: Site, options: Options): Promise<
       pages === undefined ? [] : [bundleMore(resolve(root, file), pages, { root, out, known })],
     ),
   );
-  return { script, styles, font: fonts.sans, more };
+  return { script, styles, font: fonts.sans, images, more };
 }
 
 /** CSS for some pages, without what every page has. */

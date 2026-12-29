@@ -28,7 +28,7 @@ import { ARTICLE, sourcePath, type Heading, type Page } from './page';
 import { PageCopy } from './pageCopy';
 import { placesOf } from './places';
 import { SearchDialog } from './search';
-import { aboutOf, languageOf, useLanguage, useSite } from './site';
+import { aboutOf, installOf, languageOf, useLanguage, useSite } from './site';
 import { useTheme } from './theme';
 import { useReadHeading } from './useReadHeading';
 import { useSearchKeys } from './useSearchKeys';
@@ -49,7 +49,7 @@ function Notices({ page }: { page: Page }) {
           {about.package === undefined ? null : (
             <>
               {' '}
-              <code>{`bun add ${about.package}@${notice.tag}`}</code>
+              <code>{installOf(site, about.package, notice.tag)}</code>
             </>
           )}
         </Notice>

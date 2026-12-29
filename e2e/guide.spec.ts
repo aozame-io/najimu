@@ -230,6 +230,18 @@ test('無いページは、そのページの言語で案内する', async ({ pa
   await expect(page.locator('main a')).toHaveAttribute('href', /\/najimu\/ja\/$/u);
 });
 
+test('検索を開き直してすぐに打っても、文字が抜けない', async ({ page }) => {
+  await open(page, 'introduction');
+  const field = page.getByRole('dialog').getByRole('combobox');
+  await page.keyboard.press('/');
+  await page.keyboard.type('abc');
+  await expect(field).toHaveValue('abc');
+  await page.keyboard.press('Escape');
+  await page.keyboard.press('/');
+  await page.keyboard.type('buttons');
+  await expect(field).toHaveValue('buttons');
+});
+
 test.describe('スクリプトが無いとき', () => {
   test.use({ javaScriptEnabled: false });
 

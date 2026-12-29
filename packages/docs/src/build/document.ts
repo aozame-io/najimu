@@ -11,6 +11,8 @@ export type PageAssets = {
   script: string;
   styles: readonly string[];
   font: string | undefined;
+  /** The picture for links, by the key of the language. */
+  images: Readonly<Record<string, string>>;
   /** An address of its own. */
   icon: string | undefined;
 };
@@ -27,9 +29,13 @@ const tag = (name: string, attributes: Attributes): string =>
 /** Text inside of a `<script>`, which must not end it. */
 const inScript = (json: string): string => json.replaceAll('<', String.raw`\u003c`);
 
+/** The address of something on the site from everywhere. A whole one stays. */
+const from = (docs: Docs, base: string, path: string): string =>
+  URL.canParse(path) ? path : docs.url + base.slice(docs.base.length) + path;
+
 /** The one address of a page. */
 function addresses(docs: Docs, page: Page): string[] {
-  const href = docs.url + page.base.slice(docs.base.length) + page.path;
+  const href = from(docs, page.base, page.path);
   return [
     tag('link', { rel: 'canonical', href }),
     tag('meta', { property: 'og:url', content: href }),
@@ -57,6 +63,11 @@ export function documentOf(
       : localized(guide.description, code ?? docs.code, docs.code);
   const theme = themeCss(docs);
   const info: PageInfo = { base, path: isPage ? page.path : '', language: code ?? docs.code };
+  // What the project writes itself takes the place of what is made here
+  const own = docs.head(info);
+  const has = (what: string): boolean => own.some((html) => html.includes(what));
+  const image = has('og:image') ? undefined : assets.images[info.language];
+  const hasImage = image !== undefined || has('og:image');
   const sheet = (path: string): string => tag('link', { rel: 'stylesheet', href: base + path });
   const head = [
     '<meta charset="utf-8">',
@@ -92,9 +103,19 @@ export function documentOf(
     tag('meta', { property: 'og:type', content: 'website' }),
     tag('meta', { property: 'og:site_name', content: docs.name }),
     tag('meta', { property: 'og:title', content: title }),
-    tag('meta', { name: 'twitter:card', content: 'summary' }),
+    ...(image === undefined
+      ? []
+      : [tag('meta', { property: 'og:image', content: from(docs, base, image) })]),
+    ...(has('twitter:card')
+      ? []
+      : [
+          tag('meta', {
+            name: 'twitter:card',
+            content: hasImage ? 'summary_large_image' : 'summary',
+          }),
+        ]),
     ...(isPage ? addresses(docs, page) : []),
-    ...docs.head(info),
+    ...own,
   ];
   const data = isPage
     ? `<script type="application/json" id="${DATA}">${inScript(JSON.stringify(page))}</script>`
