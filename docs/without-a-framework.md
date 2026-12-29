@@ -96,7 +96,7 @@ such as `tomato`, `transparent`, `var(--brand)` or `color-mix(…)`, and gives t
 pattern for a color that it cannot work out: `var()`, `currentColor` and `color-mix()`.
 
 What is no color, such as `inherit`, is marked, and the color from before comes back. For a value that may also be something else, such as the name of a
-token, `format: 'text'` takes any text and marks nothing. It gives a word that is no color when the field is left.
+token, `format: 'text'` takes any text and marks nothing. It gives a word that is no color with Enter, or when the field is left.
 
 ```ts file=src/background.ts
 import { button, colorField, setColor } from '@najimu/ui/dom';
