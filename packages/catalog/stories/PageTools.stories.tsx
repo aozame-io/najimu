@@ -31,7 +31,8 @@ const SHOP = `.shop { --leaf: #1d7a46; --paper: #f6f1e4; --ink: #2b2a26; max-wid
  *   as someone color blind sees it
  */
 const meta: Meta<PageToolsProps> = {
-  title: 'Components/PageTools',
+  title: 'Developer tools/PageTools',
+  id: 'components-pagetools',
   component: PageTools,
   render: (args) => (
     <Stack>

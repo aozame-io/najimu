@@ -17,7 +17,8 @@ import { inEnglish } from './language';
  * - Stars alone say little: write the number or the count of ratings beside them
  */
 const meta: Meta<RatingProps> = {
-  title: 'Components/Rating',
+  title: 'Input/Rating',
+  id: 'components-rating',
   component: Rating,
   args: {
     label: 'Your rating',

@@ -58,7 +58,9 @@ export function catalogPage({ hasAxe = true, parts = PARTS.length } = {}): Catal
     };
     stories = Object.values(index.entries)
       .filter(({ type }) => type === 'story')
-      .map(({ id }) => id);
+      .map(({ id }) => id)
+      // Not as in the sidebar, where all that film and record are together: the pages would draw them at once
+      .toSorted();
     server = Bun.serve({
       port: 0,
       fetch: (request) => new Response(Bun.file(join(dir, new URL(request.url).pathname))),

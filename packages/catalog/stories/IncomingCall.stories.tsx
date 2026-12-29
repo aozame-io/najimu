@@ -15,7 +15,8 @@ import { inEnglish } from './language';
  * - The app rings, puts it over the page, and takes it away
  */
 const meta: Meta<IncomingCallProps> = {
-  title: 'Components/IncomingCall',
+  title: 'Chat and calls/IncomingCall',
+  id: 'components-incomingcall',
   component: IncomingCall,
   args: { name: 'Ada', detail: 'Design team' },
   argTypes: {

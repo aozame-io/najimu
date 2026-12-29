@@ -16,7 +16,8 @@ import { COMMENT, GUIDE, TABLE } from './markdownTexts';
  * - It comes from `@najimu/markdown`, a package of its own beside `@najimu/ui`
  */
 const meta: Meta<MarkdownProps> = {
-  title: 'Markdown/Markdown',
+  title: 'Files and documents/Markdown',
+  id: 'markdown-markdown',
   component: Markdown,
   args: { text: GUIDE },
 };

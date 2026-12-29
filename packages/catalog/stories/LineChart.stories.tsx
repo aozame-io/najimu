@@ -15,7 +15,8 @@ import { inEnglish } from './language';
  * - Two measures of different size, such as visits and a rate, are two charts: there is one value axis
  */
 const meta: Meta<LineChartProps> = {
-  title: 'Charts/LineChart',
+  title: 'Data/Charts/LineChart',
+  id: 'charts-linechart',
   component: LineChart,
   args: {
     label: 'Orders and returns by month',

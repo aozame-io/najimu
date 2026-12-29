@@ -10,7 +10,8 @@ import { INVITATIONS, NOW, ROLES } from './organization/data';
  * again. Taking one back has to make the link in its mail useless: that is up to your server.
  */
 const meta: Meta<InvitationListProps> = {
-  title: 'Components/InvitationList',
+  title: 'Data/Organizations/InvitationList',
+  id: 'components-invitationlist',
   component: InvitationList,
   args: {
     label: 'Invitations',

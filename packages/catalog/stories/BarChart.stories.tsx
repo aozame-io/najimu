@@ -16,7 +16,8 @@ import { inEnglish } from './language';
  * - It comes from `@najimu/charts`, a package of its own beside `@najimu/ui`
  */
 const meta: Meta<BarChartProps> = {
-  title: 'Charts/BarChart',
+  title: 'Data/Charts/BarChart',
+  id: 'charts-barchart',
   component: BarChart,
   args: {
     label: 'Orders by month',

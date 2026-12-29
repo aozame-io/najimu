@@ -20,7 +20,8 @@ const LINES = linesOf(60);
  *   load older ones with `onLoadMore`
  */
 const meta: Meta<LogViewProps> = {
-  title: 'Components/LogView',
+  title: 'Data/Dashboards/LogView',
+  id: 'components-logview',
   component: LogView,
   args: { label: 'Logs of the shop', lines: LINES, onFind: fn() },
 };

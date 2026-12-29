@@ -17,7 +17,8 @@ const quiet = { quiet: true, size: 's' } as const;
  * - Two or three actions as quiet buttons, the others in a `Menu`
  */
 const meta: Meta<SelectionBarProps> = {
-  title: 'Components/SelectionBar',
+  title: 'Files and documents/SelectionBar',
+  id: 'components-selectionbar',
   component: SelectionBar,
   args: {
     count: 3,

@@ -19,7 +19,8 @@ const LINES: Line[] = Array.from({ length: 10_000 }, (_, i) => ({ id: `Line ${St
  * - Screen readers hear which item of how many it is
  */
 const meta: Meta<VirtualListProps<Line>> = {
-  title: 'Components/VirtualList',
+  title: 'Data/VirtualList',
+  id: 'components-virtuallist',
   component: VirtualList,
   args: { label: 'Lines', items: LINES, itemHeight: 32, height: 200, children: ({ id }) => id },
   argTypes: { items: { control: false } },

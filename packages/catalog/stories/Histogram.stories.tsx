@@ -14,7 +14,8 @@ import { TIMES } from './monitorData';
  * - `percentiles` draws lines: 95% of all are not above p95
  */
 const meta: Meta<HistogramProps> = {
-  title: 'Charts/Histogram',
+  title: 'Data/Charts/Histogram',
+  id: 'charts-histogram',
   component: Histogram,
   args: {
     label: 'Response time',

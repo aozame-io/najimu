@@ -15,7 +15,8 @@ import { inEnglish } from './language';
  * - `barcodeSvg` and `codeImage` make the same code as a file
  */
 const meta: Meta<BarcodeProps> = {
-  title: 'Components/Barcode',
+  title: 'Data/Barcode',
+  id: 'components-barcode',
   component: Barcode,
   args: { value: '4901234567894', kind: 'ean_13' },
   argTypes: {

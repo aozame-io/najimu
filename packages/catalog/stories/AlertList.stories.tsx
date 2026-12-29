@@ -13,7 +13,8 @@ import { inEnglish } from './language';
  * - `detail` says the number and its limit, and `actions` are buttons to do something about it
  */
 const meta: Meta<AlertListProps> = {
-  title: 'Components/AlertList',
+  title: 'Data/Dashboards/AlertList',
+  id: 'components-alertlist',
   component: AlertList,
   args: {
     label: 'Alerts of the shop',

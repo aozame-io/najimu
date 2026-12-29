@@ -24,7 +24,8 @@ import { inEnglish } from './language';
  * - Put items one below the other in a `Stack`
  */
 const meta: Meta<FormFieldProps> = {
-  title: 'Components/FormField',
+  title: 'Input/FormField',
+  id: 'components-formfield',
   component: FormField,
   subcomponents: { Select, TextArea },
   args: {

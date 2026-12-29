@@ -49,6 +49,18 @@ describe('the provider', () => {
     expect(theme()).toBeUndefined();
   });
 
+  test('the outermost one has the page, unless it is for a few parts only', async () => {
+    const hasPage = (): boolean[] =>
+      Array.from(document.querySelectorAll('.najimu-provider'), ({ classList }) =>
+        classList.contains('is-page'),
+      );
+    await draw(jsx(ui.UiProvider, { children: jsx(ui.UiProvider, {}) }));
+    expect(hasPage()).toEqual([true, false]);
+    await draw(null);
+    await draw(jsx(ui.UiProvider, { page: false }));
+    expect(hasPage()).toEqual([false]);
+  });
+
   test('a choice made inside lasts until the app gives another one', async () => {
     const onChange = mock();
     const app = (props: { locale: string; theme: 'light' | 'dark' | 'system' }) =>

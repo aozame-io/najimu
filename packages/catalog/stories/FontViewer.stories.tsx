@@ -22,7 +22,8 @@ import { useKept } from './sampleComments';
  * - Chrome does not unpack a WOFF2 for a page. There it shows the sample only, unless you give `unpack`
  */
 const meta: Meta<FontViewerProps> = {
-  title: 'Components/FontViewer',
+  title: 'Files and documents/FontViewer',
+  id: 'components-fontviewer',
   component: FontViewer,
   args: { src: 'fonts/geist.woff' },
   argTypes: { src: { control: false }, unpack: { control: false } },

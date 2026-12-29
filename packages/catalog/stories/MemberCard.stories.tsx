@@ -13,7 +13,8 @@ import { FACE } from './pictures';
  * - `appears` lets it come in with a turn, right after somebody joined
  */
 const meta: Meta<MemberCardProps> = {
-  title: 'Components/MemberCard',
+  title: 'Data/MemberCard',
+  id: 'components-membercard',
   component: MemberCard,
   args: {
     organization: 'Harbor Climbing',

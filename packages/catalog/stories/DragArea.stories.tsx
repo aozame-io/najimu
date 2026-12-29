@@ -20,7 +20,8 @@ import { inEnglish } from './language';
  * menu that a press on the handle opens. Screen readers hear where it went.
  */
 const meta: Meta = {
-  title: 'Components/DragArea',
+  title: 'Input/DragArea',
+  id: 'components-dragarea',
   component: DragArea,
   subcomponents: { DragHandle },
 };

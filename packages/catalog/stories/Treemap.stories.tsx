@@ -13,7 +13,8 @@ import { inEnglish } from './language';
  * - A field that is too small for its words says them on hover. Screen readers read all of them
  */
 const meta: Meta<TreemapProps> = {
-  title: 'Charts/Treemap',
+  title: 'Data/Charts/Treemap',
+  id: 'charts-treemap',
   component: Treemap,
   args: {
     label: 'Disk in use',

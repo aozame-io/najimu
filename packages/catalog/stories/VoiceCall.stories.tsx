@@ -32,7 +32,8 @@ import s from './layout.module.css';
  * The stories hear and say nothing: a script moves the state.
  */
 const meta: Meta<VoiceCallProps> = {
-  title: 'Components/VoiceCall',
+  title: 'Chat and calls/VoiceCall',
+  id: 'components-voicecall',
   component: VoiceCall,
   subcomponents: { VoiceOrb },
   args: { label: 'Conversation with Najimu', state: 'listening', level: 0.4 },

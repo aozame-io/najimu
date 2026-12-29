@@ -19,7 +19,8 @@ import { inEnglish } from './language';
  * - `rollDice` gives the numbers alone, on a server too, and `roll` shows a roll made elsewhere
  */
 const meta: Meta<DiceProps> = {
-  title: 'Components/Dice',
+  title: 'Clocks, calculator and dice/Dice',
+  id: 'components-dice',
   component: Dice,
   args: { dice: '2d6' },
   argTypes: {

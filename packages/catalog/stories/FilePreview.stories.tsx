@@ -46,7 +46,8 @@ function Shown({ current, onCurrent, ...props }: Props) {
  *   and says when it is on its way, did not come or is too large
  */
 const meta: Meta<Props> = {
-  title: 'Components/FilePreview',
+  title: 'Files and documents/FilePreview',
+  id: 'components-filepreview',
   component: FilePreview,
   render: (args) => <Shown {...args} />,
   args: {

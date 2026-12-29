@@ -24,7 +24,8 @@ const PICTURES = [
  *   it, and does not start for people who asked their device for less motion
  */
 const meta: Meta<CarouselProps> = {
-  title: 'Components/Carousel',
+  title: 'Pictures, video and sound/Carousel',
+  id: 'components-carousel',
   component: Carousel,
   args: {
     label: 'Places',

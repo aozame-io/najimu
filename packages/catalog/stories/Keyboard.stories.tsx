@@ -31,7 +31,8 @@ import { inEnglish } from './language';
  * - With a real keyboard, Tab reaches the keys and the arrow keys go from key to key
  */
 const meta: Meta<KeyboardProps> = {
-  title: 'Components/Keyboard',
+  title: 'Input/Keyboard',
+  id: 'components-keyboard',
   component: Keyboard,
   args: {
     layout: latinKeys,

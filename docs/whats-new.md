@@ -18,6 +18,8 @@ Not on npm yet: the next version has it.
   [Upgrading](./upgrading.md#the-colors-are-ink) has the colors of before
 - `tokens` takes `surfaceRaised`, `buttonBorder` and `lineHeight`. `Muted` has `size="s"`, and `Disclosure` and `Accordion` take a `className`. A set of colors that is dark
   goes with `theme="dark"`: [Theming](./theming.md#colors-that-are-dark)
+- A page with `UiProvider` no longer bounces at its top and bottom, and what opens over a page does not scroll the page behind it:
+  [Theming](./theming.md#the-top-and-the-bottom-of-the-page)
 
 ## 0.2.0-alpha.5
 

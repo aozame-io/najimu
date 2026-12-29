@@ -53,6 +53,7 @@ button.reaction:hover {
   padding: var(--najimu-space-s);
   margin: 0;
   overflow-y: auto;
+  overscroll-behavior: contain;
   color: var(--najimu-text);
   background: var(--najimu-surface-raised);
   border: 1px solid var(--najimu-border);

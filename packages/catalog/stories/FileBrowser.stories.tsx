@@ -70,7 +70,8 @@ function Folder({ items: first, selected: chosen, ...props }: Props) {
  * - It keeps no files and sends nothing. Your app does, and gives the new `items`
  */
 const meta: Meta<Props> = {
-  title: 'Components/FileBrowser',
+  title: 'Files and documents/FileBrowser',
+  id: 'components-filebrowser',
   component: FileBrowser,
   render: (args) => <Folder {...args} />,
   args: { label: 'My files', items: TOP, onOpen: fn(), onMove: fn(), onFiles: fn() },
@@ -96,6 +97,8 @@ export const Default: Story = {
     );
     await userEvent.keyboard('{F2}');
     const field = await canvas.findByRole('textbox');
+    // The field takes the name and the focus after it is drawn: what is typed before that is lost
+    await waitFor(() => expect(field).toHaveFocus());
     await userEvent.clear(field);
     await userEvent.type(field, 'Song.mp3{Enter}');
     await waitFor(() => expect(canvas.getByRole('row', { name: /Song\.mp3/u })).toHaveFocus());

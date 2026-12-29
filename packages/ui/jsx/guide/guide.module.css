@@ -34,6 +34,7 @@
   padding: var(--najimu-space-xl);
   margin: 0;
   overflow-y: auto;
+  overscroll-behavior: contain;
   font-family: var(--najimu-font);
   font-size: var(--najimu-text-m);
   color: var(--najimu-text);

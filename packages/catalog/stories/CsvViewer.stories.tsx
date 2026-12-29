@@ -27,7 +27,8 @@ type Props = CsvViewerProps;
  * - Only what is in sight is drawn, so hundreds of thousands of rows are fine
  */
 const meta: Meta<Props> = {
-  title: 'Components/CsvViewer',
+  title: 'Files and documents/CsvViewer',
+  id: 'components-csvviewer',
   component: CsvViewer,
   args: { label: 'Stock', text: STOCK_CSV },
 };

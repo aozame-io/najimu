@@ -1,5 +1,6 @@
 import { defineConfig } from '@soroe/soroe';
 
+import { ORDER } from './order';
 import { staticDirs } from './staticDirs';
 
 /**
@@ -23,20 +24,5 @@ export default defineConfig({
   staticDirs: staticDirs('../..'),
   // The stories paint their own background, light or dark as the UI is
   features: { backgrounds: false },
-  storySort: {
-    order: [
-      'Welcome',
-      'Icons',
-      'Design system',
-      ['All components', 'Tokens'],
-      'Examples',
-      'Components',
-      'Charts',
-      'Maps',
-      'Markdown',
-      'PDF',
-      '3D',
-      'Office',
-    ],
-  },
+  storySort: { order: ORDER },
 });
