@@ -288,6 +288,11 @@ export const PROPS_JA: Readonly<Record<string, string>> = {
   'The space between: tokens.': '間隔。トークンの大きさです。',
   'In a row: where what is in it goes. `between` pushes the first and the last to the edges.':
     '横に並べたときの中身の寄せ方。`between` は最初と最後を両端に寄せます。',
+  'Where there is no room for the columns: `scroll` moves the table sideways, `stack` puts the cells of a row below each other. For `stack`, write the name of the column on each `<td>` as `data-label`.':
+    '列を並べる幅が無いとき。`scroll` は表を横に動かし、`stack` は行のセルを縦に積みます。`stack` では、それぞれの `<td>` に列の名前を `data-label` で書きます。',
+  'How many columns the table has.': '表の列の数。',
+  'For a part of a section.': '区切りの中の、さらに小さい区切り。',
+  'The name of the rows below it.': '下に続く行の名前。',
   'What the rows are, for screen readers.': '何の行か。読み上げソフト用です。',
   '`<thead>` and `<tbody>`. The first cell of a row is a `<th scope="row">` when it names the row.':
     '`<thead>` と `<tbody>`。行の名前になる最初のセルは `<th scope="row">` にします。',

@@ -276,6 +276,11 @@ export const PROPS_ZH: Readonly<Record<string, string>> = {
   'The space between: tokens.': '间距，取自令牌。',
   'In a row: where what is in it goes. `between` pushes the first and the last to the edges.':
     '横向排列时内容的对齐方式。`between` 会把第一个和最后一个推到两端。',
+  'Where there is no room for the columns: `scroll` moves the table sideways, `stack` puts the cells of a row below each other. For `stack`, write the name of the column on each `<td>` as `data-label`.':
+    '放不下所有列时：`scroll` 让表格横向滚动，`stack` 把一行的单元格上下排列。使用 `stack` 时，请在每个 `<td>` 上用 `data-label` 写出列名。',
+  'How many columns the table has.': '表格的列数。',
+  'For a part of a section.': '用于分区中更小的部分。',
+  'The name of the rows below it.': '下面这些行的名称。',
   'What the rows are, for screen readers.': '这些行是什么，供屏幕阅读器使用。',
   '`<thead>` and `<tbody>`. The first cell of a row is a `<th scope="row">` when it names the row.':
     '`<thead>` 和 `<tbody>`。当一行的第一个单元格是该行的名称时，使用 `<th scope="row">`。',

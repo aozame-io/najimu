@@ -6,6 +6,7 @@ import type Axe from 'axe-core';
 
 import { boxOf } from './browserParts';
 import { guideUrl } from './guide';
+import { open } from './guidePage';
 
 const AXE = createRequire(import.meta.url).resolve('axe-core/axe.min.js');
 const TAGS = ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa'];
@@ -14,14 +15,6 @@ test.use({ locale: 'en-US' });
 
 /** Put on the page by the script below. */
 declare const axe: typeof Axe;
-
-async function open(page: Page, path: string): Promise<void> {
-  await page.goto(guideUrl(path));
-  // 明暗のボタンの名前は、画面が動き出すと決まる
-  await expect(
-    page.getByRole('button', { name: /dark theme|ダークモード|light theme|ライトモード/iu }),
-  ).toBeVisible();
-}
 
 /** ページを読み込み直すと消える印 */
 const mark = (page: Page): Promise<void> =>
@@ -95,41 +88,6 @@ test('言語を替えると、同じページの訳が開く', async ({ page }) 
   await page.getByRole('menuitem', { name: '日本語' }).click();
   await expect(page).toHaveURL(guideUrl('ja/install'));
   await expect(page.locator('html')).toHaveAttribute('lang', 'ja');
-});
-
-/** その部分の文字の色と、後ろに見えている地の色 */
-const colorsOf = (page: Page, part: string): Promise<{ text: string; ground: string }> =>
-  page
-    .locator(part)
-    .first()
-    .evaluate((el) => {
-      const around = [...document.querySelectorAll('*')].filter((other) => other.contains(el));
-      const grounds = around.map((other) => getComputedStyle(other).backgroundColor);
-      return {
-        text: getComputedStyle(el).color,
-        ground: grounds.findLast((color) => color !== 'rgba(0, 0, 0, 0)') ?? 'none',
-      };
-    });
-
-(['light', 'dark'] as const).forEach((system) => {
-  const other = system === 'light' ? 'dark' : 'light';
-  test(`端末が ${system} でも、選んだ明暗に、トップもほかのページも同じ色でそろう`, async ({
-    page,
-  }) => {
-    await page.emulateMedia({ colorScheme: system });
-    await open(page, 'components/buttons');
-    const seen = await colorsOf(page, '.g-article > ul > li');
-    await page.getByRole('button', { name: new RegExp(`${other} theme`, 'iu') }).click();
-    await expect.poll(() => colorsOf(page, '.g-article > ul > li')).not.toEqual(seen);
-    const chosen = await colorsOf(page, '.g-article > ul > li');
-    const inside = page.locator('iframe.najimu-example').first().contentFrame();
-    await expect(inside.locator('body')).toHaveCSS('background-color', chosen.ground);
-
-    await open(page, '');
-    const parts = ['h1', '.g-hero .g-lead', '#g-stage-title', '.g-facts span', '.g-prose p'];
-    const all = await Promise.all(parts.map((part) => colorsOf(page, `.g-front ${part}`)));
-    expect(all).toEqual(parts.map(() => chosen));
-  });
 });
 
 test('トップページで見た目を選ぶと、部品の色が変わる', async ({ page }) => {

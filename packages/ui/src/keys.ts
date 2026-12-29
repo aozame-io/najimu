@@ -46,6 +46,34 @@ export function onTabKey(e: KeyEvent): void {
   next.click();
 }
 
+const RADIO_STEPS: Partial<Record<string, 1 | -1>> = {
+  ArrowRight: 1,
+  ArrowDown: 1,
+  ArrowLeft: -1,
+  ArrowUp: -1,
+};
+
+/**
+ * On a radio button that is not the browser's: an arrow goes to the next one or the one before, and
+ * round at the ends. Returns the place of the one that has the focus now, which the caller chooses.
+ */
+export function radioForKey(e: KeyEvent): number | undefined {
+  const by = RADIO_STEPS[e.key];
+  if (by === undefined || isShortcut(e) || !(e.currentTarget instanceof HTMLElement))
+    return undefined;
+  const radios = [...(e.currentTarget.parentElement?.children ?? [])];
+  // Not also a scroll of the page
+  e.preventDefault();
+  const isTurned =
+    getComputedStyle(e.currentTarget).direction === 'rtl' && /Left|Right/u.test(e.key);
+  const next =
+    (radios.indexOf(e.currentTarget) + (isTurned ? -by : by) + radios.length) % radios.length;
+  const to = radios[next];
+  // At once: an effect would come after the next key
+  if (to instanceof HTMLElement) to.focus();
+  return next;
+}
+
 const MENU_ITEMS = '[role^="menuitem"]:not(:disabled)';
 const MENU_MOVES: Partial<Record<string, 'next' | 'previous' | 'first' | 'last'>> = {
   ArrowDown: 'next',

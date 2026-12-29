@@ -27,12 +27,14 @@ again when something changes.
 
 | For             | Functions                                                                                                         |
 | --------------- | ----------------------------------------------------------------------------------------------------------------- |
-| Text and states | `badge`, `dot`, `muted`, `empty`, `errorBox`, `errorArtSvg`                                                       |
+| Text and states | `badge`, `dot`, `muted`, `empty`, `errorBox`, `errorArtSvg`, `disclosure`, `kbd`                                  |
 | Buttons         | `button`                                                                                                          |
-| Fields          | `textField`, `textArea`, `selectField`, `switchField`, `choice`, `choices`, `setInvalid`                          |
+| Fields          | `textField`, `textArea`, `selectField`, `switchField`, `choice`, `choices`, `fileField`, `setInvalid`             |
+| Colors          | `colorField`, `colorInput`, `colorSwatches`, `colorSample`                                                        |
+| Tables          | `table`, `tableSection`                                                                                           |
 | Toolbars        | `tool`, `toolButton`, `toolSelect`, `toolMenu`, `toolSeparator`, `setToolActive`, `toggleSelectList`, `keepFocus` |
 | Menus           | `menuAnchor`, `menuBody`, `menuCheckbox`, `menuField`, `menuDetails`, `menuItemForKey`                            |
-| Panels, tabs    | `panelHeader`, `logList`, `logName`, `logText`, `tabList`                                                         |
+| Panels, tabs    | `panelHeader`, `logList`, `logName`, `logText`, `tabList`, `tab`, `selectTab`                                     |
 | Icons           | `icon`, `drawing`                                                                                                 |
 | Helpers         | `h`, `cx`, `toggleClass`, `hasClass`, `valueOf`, `checkedOf`, `deviceOf`                                          |
 
@@ -59,6 +61,35 @@ const field = textField({
 });
 document.body.append(field, message);
 ```
+
+A tab says in `onClick` what it shows. `selectTab` makes it the selected one of its row, and the arrow keys press the tabs too:
+
+```ts file=src/views.ts
+import { selectTab, tab, tabList } from '@najimu/ui/dom';
+
+const view = document.createElement('div');
+view.setAttribute('role', 'tabpanel');
+const texts = { Canvas: 'The page as it is', Docs: 'What it is for' };
+const tabs = Object.entries(texts).map(([title, text]) => {
+  const el = tab(
+    {
+      selected: title === 'Canvas',
+      onClick: () => {
+        selectTab(el);
+        view.textContent = text;
+        view.setAttribute('aria-label', title);
+      },
+    },
+    title,
+  );
+  return el;
+});
+document.body.append(tabList({ 'aria-label': 'Views' }, ...tabs), view);
+tabs[0]?.click();
+```
+
+`colorField` is one field for a color: a patch that opens the picker of the browser, the code to type, and a few colors to take (`swatches`). A change in one shows
+in the others. `colorInput`, `colorSwatches` and `colorSample` are its parts by themselves.
 
 ## Styles
 

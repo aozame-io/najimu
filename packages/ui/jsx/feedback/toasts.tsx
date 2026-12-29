@@ -2,8 +2,8 @@
 /** @jsxImportSource #jsx */
 import { useMemo, useRef, useState, type ReactNode } from '#jsx';
 
+import { leave } from '../../src/motion';
 import { Button } from '../buttons/button';
-import { leave } from '../lib/motion';
 import { useGlide } from '../lists/useGlide';
 import { AREA } from './noticeArea';
 import { giveFocusBack } from './noticeFocus';

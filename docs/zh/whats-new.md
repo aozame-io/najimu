@@ -17,6 +17,8 @@ bun add @najimu/ui@alpha   # 0.2.0-alpha.5
 - Najimu 有了新标志，主色变为墨色：浅色主题中接近黑色，深色主题中接近白色。传入自己 `accent` 的应用保留原来的主色。恢复以前颜色的代码见[升级](./upgrading.md#the-colors-are-ink)
 - `tokens` 增加了 `surfaceRaised`、`buttonBorder` 和 `lineHeight`。`Muted` 有了 `size="s"`，`Disclosure` 和 `Accordion` 有了 `className`。传入深色的写法见[主题](./theming.md#colors-that-are-dark)
 - 使用 `UiProvider` 的页面在顶部和底部不再回弹。滚动页面上方打开的内容时，后面的页面不会移动。参见[主题](./theming.md#the-top-and-the-bottom-of-the-page)
+- `@najimu/ui/dom` 新增了标签、表格、折叠内容、颜色输入框、文件输入框和 `kbd`。参见[不使用框架](./without-a-framework.md#what-there-is)
+- `Table` 设置 `narrow="stack"` 后，宽度不够时一行的单元格会上下排列。`TableSection` 是下面这些行的标题。参见[列表和表格](./components/data.md#tables-on-a-phone)
 
 ## 0.2.0-alpha.5 {#020-alpha5}
 
@@ -108,4 +110,4 @@ bun add @najimu/ui@alpha   # 0.2.0-alpha.5
 - [0.1.1](https://github.com/aozame-io/najimu/releases/tag/v0.1.1)：修正了 `Carousel` 和 `EventTimeline`，`ScatterChart` 可以使用日期和时间，并加入了[检查页面的工具](./components/page-tools.md)
 - [0.1.0](https://github.com/aozame-io/najimu/releases/tag/v0.1.0)：第一个版本
 
-<!-- translated from: 37f0f765cb8e -->
+<!-- translated from: 0e53d847a768 -->

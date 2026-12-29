@@ -29,8 +29,8 @@ import {
   type Sort,
 } from './tableRows';
 
+import t from '../../src/table.module.css';
 import s from './dataTable.module.css';
-import t from './table.module.css';
 
 export type { Column, DataTableProps } from './dataTableProps';
 

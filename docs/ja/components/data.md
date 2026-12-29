@@ -249,7 +249,11 @@ export default function Invoices() {
 - `Table` では、セルが `<th scope="row">` になっている最初の列が対象です。セルを結合した表（`rowSpan`、`colSpan`）では、幅は同じですが、スクロールすると一緒に動きます
 - 注文番号のように短い名前だけなら、`DataTable` と `DataGrid` の列は名前に要る幅で足ります。`Table` では短くても 10 文字分になるので、狭くするには `<th>` に `style={{ minWidth: 0 }}` を付けてください
 
-<!-- props: DataTable Column Sort Table -->
+- `Table` に `narrow="stack"` を付けると、横には動きません。表の幅が 640px を切ると、行のセルが縦に積まれます。それぞれの `<td>` に列の名前を `data-label` で書くと、値の前に出ます
+
+`TableSection` は、下に続く行をまとめる見出しです。区切りごとに `<tbody>` を分け、その最初の行に置きます。
+
+<!-- props: DataTable Column Sort Table TableSection -->
 
 ## 編集できる表 {#a-table-to-edit}
 
@@ -992,4 +996,4 @@ export default function Results() {
 
 <!-- props: Highlight -->
 
-<!-- translated from: 54ef090ae4d9 -->
+<!-- translated from: a1246d2b61f6 -->

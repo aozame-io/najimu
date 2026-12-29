@@ -1,0 +1,69 @@
+.row {
+  display: flex;
+  flex: 1 1 0;
+  gap: var(--najimu-space-xs);
+  align-items: center;
+  min-width: 0;
+}
+
+.row .format {
+  flex: none;
+  width: auto;
+}
+
+.row .text {
+  flex: 1;
+  width: auto;
+  min-width: 6em;
+  font-family: var(--najimu-font-mono);
+}
+
+/* `colorField` of `@najimu/ui/dom`: the color, its code and a few colors to take, on as many lines as it needs */
+.field {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--najimu-space-s);
+  align-items: center;
+}
+
+.field .row {
+  flex: 0 1 12em;
+}
+
+.picker {
+  flex: none;
+  width: var(--najimu-control-m);
+  height: var(--najimu-control-m);
+  padding: 0;
+  overflow: hidden;
+  appearance: none;
+  cursor: pointer;
+  forced-color-adjust: none;
+  background: none;
+  border: 1px solid var(--najimu-input-border);
+  border-radius: var(--najimu-radius-s);
+}
+
+.picker::-webkit-color-swatch-wrapper {
+  padding: 0;
+}
+
+.picker::-webkit-color-swatch {
+  border: 0;
+  border-radius: 0;
+}
+
+.picker::-moz-color-swatch {
+  border: 0;
+  border-radius: 0;
+}
+
+.picker:focus-visible {
+  outline: 2px solid var(--najimu-accent-text);
+  outline-offset: 1px;
+}
+
+.picker:disabled {
+  cursor: default;
+  opacity: 0.5;
+}

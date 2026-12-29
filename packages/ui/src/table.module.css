@@ -129,3 +129,65 @@
     opacity: 0;
   }
 }
+
+/* The rows below it belong together: their name, across all columns */
+.table .section > th {
+  font-size: var(--najimu-text-s);
+  font-weight: var(--najimu-weight-bold);
+}
+
+.table .section.is-nested > th {
+  color: var(--najimu-text-muted);
+}
+
+/*
+ * `narrow="stack"`: where the table itself has no room, also in a narrow panel of a wide window, each
+ * cell gets a line of its own with the name of its column (`data-label`) before it.
+ */
+.scroll.stacks {
+  container-type: inline-size;
+}
+
+@container (width <= 640px) {
+  .stacks > .table,
+  .stacks > .table > tbody,
+  .stacks > .table > tbody > tr,
+  .stacks > .table > tbody > tr > :is(th, td) {
+    display: block;
+  }
+
+  /* Not `display: none`: a screen reader still says the name of the column */
+  .stacks > .table > thead {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+
+  .stacks > .table > tbody > tr {
+    padding: var(--najimu-space-m) var(--najimu-space-l);
+    border-bottom: 1px solid var(--najimu-border);
+  }
+
+  .stacks > .table > tbody > tr > :is(th, td) {
+    position: static;
+    min-width: 0;
+    padding: var(--najimu-space-2xs) 0;
+    overflow-wrap: anywhere;
+    background: none;
+    border: 0;
+    animation: none;
+  }
+
+  .stacks > .table > tbody > tr > th::after {
+    display: none;
+  }
+
+  .stacks > .table > tbody > tr > [data-label]::before {
+    color: var(--najimu-text-muted);
+
+    /* Nothing after the `/`: a screen reader has the name from the head of the table */
+    content: attr(data-label) ": " / "";
+  }
+}

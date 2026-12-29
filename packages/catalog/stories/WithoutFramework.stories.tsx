@@ -15,19 +15,24 @@ import {
   button,
   choice,
   choices,
+  disclosure,
   dot,
   drawing,
   empty,
   errorBox,
   h,
   icon,
+  kbd,
   logList,
   logName,
   logText,
   muted,
   panelHeader,
   selectField,
+  selectTab,
   switchField,
+  tab,
+  tabList,
   textArea,
   textField,
   toolButton,
@@ -40,6 +45,7 @@ import {
 import type { Meta, StoryObj } from '@soroe/soroe';
 import { expect, fn, screen } from '@soroe/soroe/test';
 
+import { settings } from './domSettings';
 import { inEnglish } from './language';
 
 import s from './layout.module.css';
@@ -179,6 +185,71 @@ export const Panel: StoryObj<Args> = {
         logList(h('li', null, logName('onClick'), logText('{"type":"click"}'))),
       ),
     ),
+};
+
+export const Tabs: StoryObj<Args> = {
+  render: ({ onChange }) => {
+    const view = h('div', { id: 'dom-tabs-view', role: 'tabpanel' }, 'The story as it is.');
+    const TEXTS = {
+      Canvas: 'The story as it is.',
+      Docs: 'What it is for.',
+      Code: 'How it is made.',
+    };
+    const tabs = Object.entries(TEXTS).map(([title, text], at) =>
+      tab(
+        {
+          selected: at === 0,
+          id: `dom-tab-${title}`,
+          'aria-controls': view.id,
+          onClick: (e) => {
+            if (!(e.currentTarget instanceof HTMLElement)) return;
+            selectTab(e.currentTarget);
+            view.textContent = text;
+            view.setAttribute('aria-labelledby', e.currentTarget.id);
+            onChange(title);
+          },
+        },
+        title,
+      ),
+    );
+    view.setAttribute('aria-labelledby', 'dom-tab-Canvas');
+    return show(h('div', null, tabList({ 'aria-label': 'Views' }, ...tabs), view));
+  },
+  play: inEnglish(async ({ canvas, userEvent, args }) => {
+    await userEvent.click(canvas.getByRole('tab', { name: 'Docs' }));
+    await expect(canvas.getByRole('tabpanel', { name: 'Docs' })).toHaveTextContent(
+      'What it is for.',
+    );
+    await userEvent.keyboard('{ArrowRight}');
+    await expect(canvas.getByRole('tab', { name: 'Code' })).toHaveFocus();
+    await expect(args.onChange).toHaveBeenLastCalledWith('Code');
+  }),
+};
+
+export const Details: StoryObj<Args> = {
+  render: () =>
+    show(
+      h(
+        'div',
+        null,
+        disclosure({ title: 'Shortcuts', open: true }, 'Search: ', kbd('Ctrl K')),
+        disclosure({ title: 'Older versions', level: 3 }, '0.1.4 and before'),
+      ),
+    ),
+  play: inEnglish(async ({ canvas, userEvent }) => {
+    await userEvent.click(canvas.getByText('Older versions'));
+    await expect(canvas.getByText('0.1.4 and before')).toBeVisible();
+  }),
+};
+
+/** A table of settings: a section names the rows below it, and without room the cells go below each other. */
+export const Settings: StoryObj<Args> = {
+  render: ({ onChange }) => show(settings(onChange)),
+  play: inEnglish(async ({ canvas, userEvent, args }) => {
+    await userEvent.click(canvas.getByRole('radio', { name: 'Red' }));
+    await expect(args.onChange).toHaveBeenLastCalledWith('#991e3b');
+    await expect(canvas.getByRole('textbox', { name: 'color' })).toHaveValue('#991e3b');
+  }),
 };
 
 export const Icons: StoryObj<Args> = {

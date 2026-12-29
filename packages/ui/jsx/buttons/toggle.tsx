@@ -3,9 +3,9 @@
 import { useId, useLayoutEffect, type ReactNode } from '#jsx';
 
 import { cx } from '../../src/dom';
+import { slideMark } from '../../src/motion';
 import { ariaBool } from '../lib/aria';
 import { lookOf, type LookProps } from '../lib/look';
-import { slideMark } from '../lib/motion';
 import { useOwn } from '../lib/useOwn';
 import { Button, type ButtonProps } from './button';
 
