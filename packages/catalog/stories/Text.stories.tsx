@@ -1,5 +1,6 @@
 /** @jsxImportSource #jsx */
 import {
+  Button,
   Disclosure,
   Highlight,
   Link,
@@ -8,7 +9,9 @@ import {
   type DisclosureProps,
 } from '@najimu/ui/preact';
 import type { Meta, StoryObj } from '@soroe/soroe';
-import { expect } from '@soroe/soroe/test';
+import { expect, fn, waitFor } from '@soroe/soroe/test';
+
+import { useState } from '#jsx';
 
 import { inEnglish } from './language';
 
@@ -23,15 +26,49 @@ const meta: Meta<DisclosureProps> = {
   title: 'Components/Text',
   component: Disclosure,
   subcomponents: { Link, Highlight, RelativeTime },
-  args: { title: 'Details', open: false, children: 'It ran on Chrome 141.' },
+  args: { title: 'Details', open: false, onToggle: fn(), children: 'It ran on Chrome 141.' },
 };
 export default meta;
 
 export const Details: StoryObj<DisclosureProps> = {
-  play: inEnglish(async ({ canvas, userEvent }) => {
+  play: inEnglish(async ({ canvas, userEvent, args }) => {
     await expect(canvas.getByText('It ran on Chrome 141.')).not.toBeVisible();
     await userEvent.click(canvas.getByText('Details'));
     await expect(canvas.getByText('It ran on Chrome 141.')).toBeVisible();
+    await waitFor(() => expect(args.onToggle).toHaveBeenCalledExactlyOnceWith(true));
+  }),
+};
+/** `open` of the app opens it too. `onToggle` is only for what the reader does. */
+export const OpenedByTheApp: StoryObj<DisclosureProps> = {
+  render: function OpenedByTheApp({ onToggle, ...args }) {
+    const [open, setOpen] = useState(false);
+    return (
+      <Stack gap="s">
+        <Button onClick={() => setOpen(!open)}>Show the details</Button>
+        <Disclosure
+          {...args}
+          open={open}
+          onToggle={(next) => {
+            setOpen(next);
+            onToggle?.(next);
+          }}
+        />
+      </Stack>
+    );
+  },
+  play: inEnglish(async ({ canvas, canvasElement, userEvent, args }) => {
+    const told = async (): Promise<void> => {
+      await new Promise((resolve) => {
+        canvasElement.querySelector('details')?.addEventListener('toggle', resolve, { once: true });
+      });
+    };
+    const opened = told();
+    await userEvent.click(canvas.getByRole('button', { name: 'Show the details' }));
+    await opened;
+    await expect(canvas.getByText('It ran on Chrome 141.')).toBeVisible();
+    await expect(args.onToggle).not.toHaveBeenCalled();
+    await userEvent.click(canvas.getByText('Details'));
+    await waitFor(() => expect(args.onToggle).toHaveBeenCalledExactlyOnceWith(false));
   }),
 };
 export const InAText: StoryObj<DisclosureProps> = {

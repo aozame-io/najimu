@@ -1,30 +1,22 @@
 /** A color to read, type and pick. The parts can stand alone; `colorField` has all of them in one row. */
-import { formatColor, inkOn, isHalf, parseColor, type ColorFormat } from '../src/colorSpaces';
-import { h } from '../src/dom';
+import {
+  formatColor,
+  inkOn,
+  isHalf,
+  parseCode,
+  parseColor,
+  type ColorFormat,
+} from '../src/colorSpaces';
+import { codeOfCss, isCssColor } from '../src/cssColor';
+import { h, toggleClass } from '../src/dom';
 import { CHECK, drawIcon } from '../src/icons';
 import { radioForKey } from '../src/keys';
+import { codeOf, kept, type Change, type Part } from './colorShared';
 import { setInvalid, textField } from './field';
 
 import i from '../src/colorInput.module.css';
 import p from '../src/colorParts.module.css';
 import w from '../src/colorSwatches.module.css';
-
-/** An element, and how it goes on to another color without `onChange`. */
-type Part<El extends HTMLElement = HTMLElement> = {
-  el: El;
-  show: (value: string | undefined) => void;
-};
-
-/** What a color is known by: its code, or the text as it is where that is no color we can read. */
-const codeOf = (value: string | undefined): string | undefined =>
-  value === undefined ? undefined : (parseColor(value) ?? value);
-
-type Change = {
-  /** `#5b5bd6`, or `#5b5bd680` where the last two digits say how much shows. Left out, none is chosen yet. */
-  value?: string | undefined;
-  /** Gets the code of the color, whichever way it was typed. */
-  onChange: (value: string) => void;
-};
 
 type InputProps = Change & {
   id?: string | undefined;
@@ -35,16 +27,28 @@ type InputProps = Change & {
 
   /** Its name for screen readers: `Color code`. */
   label: string;
-  /** How the color is written: `#5b5bd6`, `rgb(91 91 214)`, `hsl(240 60% 59.8%)`, `oklch(…)`. */
-  format?: ColorFormat;
+  /**
+   * How the color is written: `#5b5bd6`, `rgb(91 91 214)`, `hsl(240 60% 59.8%)`, `oklch(…)`. `css` takes
+   * all that CSS takes for a color, such as `tomato`, `var(--brand)` and `color-mix(…)`, and none (`''`),
+   * and leaves it as it was typed.
+   */
+  format?: ColorFormat | 'css';
 };
 
+/** What was typed as the value it stands for, or nothing where it is no color. */
+function readTyped(text: string, format: ColorFormat | 'css'): string | undefined {
+  if (format !== 'css') return parseColor(text);
+  return text.trim() === '' || isCssColor(text) ? text.trim() : parseCode(text);
+}
+
 function inputPart({ label, format = 'hex', value, onChange, ...attrs }: InputProps): Part {
-  let now = codeOf(value);
+  const valueFor = (next: string | undefined): string | undefined =>
+    format === 'css' ? (next ?? '') : codeOf(next);
+  let now = valueFor(value);
   let isTyping = false;
   const write = (): void => {
-    const isColor = now !== undefined && parseColor(now) !== undefined;
-    field.value = isColor ? formatColor(now ?? '', format) : (now ?? '');
+    const isCode = format !== 'css' && now !== undefined && parseColor(now) !== undefined;
+    field.value = isCode ? formatColor(now ?? '', format) : (now ?? '');
     setInvalid(field, false);
   };
   const take = (next: string): void => {
@@ -60,13 +64,14 @@ function inputPart({ label, format = 'hex', value, onChange, ...attrs }: InputPr
     class: i['text'],
   });
   field.addEventListener('input', () => {
-    const next = parseColor(field.value);
+    const next = readTyped(field.value, format);
     isTyping = true;
     setInvalid(field, next === undefined);
-    if (next !== undefined && !isHalf(field.value)) take(next);
+    // An empty field may be the start of another color
+    if (next !== undefined && next !== '' && !isHalf(field.value)) take(next);
   });
   field.addEventListener('blur', () => {
-    const next = isTyping ? parseColor(field.value) : undefined;
+    const next = isTyping ? readTyped(field.value, format) : undefined;
     isTyping = false;
     if (next !== undefined) take(next);
     write();
@@ -74,8 +79,11 @@ function inputPart({ label, format = 'hex', value, onChange, ...attrs }: InputPr
   write();
   return {
     el: h('span', { class: i['row'] }, field),
-    show: (next) => {
-      now = codeOf(next);
+    show: (given) => {
+      const next = valueFor(given);
+      // An app that gives back what it was told does not change the text under the hands of who types
+      if (isTyping && next === now) return;
+      now = next;
       isTyping = false;
       write();
     },
@@ -87,7 +95,7 @@ function inputPart({ label, format = 'hex', value, onChange, ...attrs }: InputPr
  * is marked, and the color from before comes back when the field is left. Other attributes go to the
  * `<input>`.
  */
-export const colorInput = (props: InputProps): HTMLElement => inputPart(props).el;
+export const colorInput = (props: InputProps): HTMLElement => kept(inputPart(props));
 
 /** A color with a name that is said and shown on hover: `{ value: '#0f7b4d', title: 'Green' }`. */
 export type ColorSwatch = { value: string; title: string };
@@ -95,9 +103,11 @@ type SwatchesProps = Change & {
   /** What the colors are for, or what they are: `Brand colors`. */
   label: string;
   swatches: readonly ColorSwatch[];
+  /** `css` tells a color as it is written in `swatches`, in place of its code. */
+  format?: 'hex' | 'css';
 };
 
-function swatchesPart({ label, swatches, value, onChange }: SwatchesProps): Part {
+function swatchesPart({ label, swatches, value, format = 'hex', onChange }: SwatchesProps): Part {
   let now = codeOf(value);
   const show = (next: string | undefined): void => {
     now = codeOf(next);
@@ -112,12 +122,12 @@ function swatchesPart({ label, swatches, value, onChange }: SwatchesProps): Part
     const code = codeOf(next);
     if (code === undefined || code === now) return;
     show(code);
-    onChange(code);
+    onChange(format === 'css' && next !== undefined ? next : code);
   };
   const buttons = swatches.map((swatch) => {
     const color = h('span', { class: w['color'] });
     color.style.background = swatch.value;
-    color.style.color = inkOn(parseColor(swatch.value) ?? '#ffffff');
+    color.style.color = inkOn(codeOfCss(swatch.value) ?? '#ffffff');
     const button = h(
       'button',
       {
@@ -145,9 +155,9 @@ function swatchesPart({ label, swatches, value, onChange }: SwatchesProps): Part
 
 /**
  * A few colors to take with one press. The one that is chosen has a check mark. The Tab key comes to it
- * once, the arrow keys go through the colors.
+ * once, the arrow keys go through the colors. Later, `setColor` chooses another.
  */
-export const colorSwatches = (props: SwatchesProps): HTMLElement => swatchesPart(props).el;
+export const colorSwatches = (props: SwatchesProps): HTMLElement => kept(swatchesPart(props));
 
 function patch(color: string): HTMLElement {
   const el = h('span', { class: p['patch'] });
@@ -176,26 +186,35 @@ export function colorSample({
   );
 }
 
+type PickerProps = Change & { label: string; isCss: boolean };
+
 /** The browser's own color picker as a patch. It knows only opaque colors: how much shows stays. */
-function pickerPart({ label, value, onChange }: Change & { label: string }): Part {
-  let now = codeOf(value);
-  const plain = (): string => (parseColor(now ?? '') ?? '#000000').slice(0, 7);
+function pickerPart({ label, value, isCss, onChange }: PickerProps): Part {
+  let now = value;
+  const code = (): string | undefined => (isCss ? codeOfCss : parseColor)(now ?? '');
   const el = h('input', {
     type: 'color',
     class: i['picker'],
     'aria-label': label,
     title: label,
-    value: plain(),
     onInput: () => {
-      now = codeOf(`${el.value}${(parseColor(now ?? '') ?? '').slice(7)}`);
-      if (now !== undefined) onChange(now);
+      const shows = (code() ?? '').slice(7);
+      // After `transparent`, a color that is picked would not be seen
+      now = codeOf(`${el.value}${isCss && shows === '00' ? '' : shows}`) ?? el.value;
+      write();
+      onChange(now);
     },
   });
+  const write = (): void => {
+    el.value = (code() ?? '#000000').slice(0, 7);
+    toggleClass(el, i['is-unknown'], isCss && code() === undefined);
+  };
+  write();
   return {
     el,
     show: (next) => {
-      now = codeOf(next);
-      el.value = plain();
+      now = next;
+      write();
     },
   };
 }
@@ -203,7 +222,7 @@ function pickerPart({ label, value, onChange }: Change & { label: string }): Par
 /**
  * A color of a form or a settings table: a patch that opens the browser's picker, the code to type, and
  * a few colors to take. A change in one shows in the others. Other attributes go to the field with the
- * code, such as an `id` for a `<label for>`.
+ * code, such as an `id` for a `<label for>`. Later, `setColor` shows another color.
  */
 export function colorField({
   label,
@@ -211,6 +230,7 @@ export function colorField({
   swatches = [],
   swatchesLabel = label,
   value,
+  format = 'hex',
   onChange,
   ...attrs
 }: InputProps & {
@@ -223,21 +243,31 @@ export function colorField({
   const changed =
     (from: number) =>
     (next: string): void => {
-      parts.forEach((part, at) => {
+      each.forEach((part, at) => {
         if (at !== from) part.show(next);
       });
       onChange(next);
     };
-  const parts = [
-    pickerPart({ label: pickerLabel, value, onChange: changed(0) }),
-    inputPart({ ...attrs, label, value, onChange: changed(1) }),
+  const isCss = format === 'css';
+  const each: Part[] = [
+    pickerPart({ label: pickerLabel, value, isCss, onChange: changed(0) }),
+    inputPart({ ...attrs, label, value, format, onChange: changed(1) }),
     ...(swatches.length > 0
-      ? [swatchesPart({ label: swatchesLabel, swatches, value, onChange: changed(2) })]
+      ? [
+          swatchesPart({
+            label: swatchesLabel,
+            swatches,
+            value,
+            format: isCss ? 'css' : 'hex',
+            onChange: changed(2),
+          }),
+        ]
       : []),
   ];
-  return h(
+  const el = h(
     'div',
     { class: i['field'], role: 'group', 'aria-label': label },
-    ...parts.map((part) => part.el),
+    ...each.map((part) => part.el),
   );
+  return kept({ el, show: (next) => each.forEach((part) => part.show(next)) });
 }

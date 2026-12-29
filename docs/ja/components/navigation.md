@@ -289,7 +289,7 @@ export default function OwnTabs() {
 
 ## 開閉 {#open-and-close}
 
-`Disclosure` は、読みたい人だけが読む詳しい説明を隠します。`Accordion` は `Disclosure` を並べます。`name` を同じにすると、開くのは 1 つだけになります。
+`Disclosure` は、読みたい人だけが読む詳しい説明を隠します。`Accordion` は `Disclosure` を並べます。`name` を同じにすると、開くのは 1 つだけになります。読む人が開け閉めすると `onToggle` が呼ばれます。
 どちらも JavaScript が無くても動きます。
 
 ```tsx file=src/Questions.tsx live
@@ -311,4 +311,4 @@ export default function Questions() {
 
 <!-- props: Disclosure Accordion -->
 
-<!-- translated from: 650aaa3f6ae0 -->
+<!-- translated from: 03073cd09917 -->

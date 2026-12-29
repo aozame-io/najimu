@@ -14,6 +14,9 @@ bun add @najimu/ui@alpha   # 0.2.0-alpha.7
 
 まだ npm にはありません。次の版に入ります。
 
+- `@najimu/ui/dom` の `colorField`、`colorInput`、`colorSwatches` に `format: 'css'` を付けると、CSS の色なら何でも受け取り、書いたまま渡します。あとから色を変える `setColor` も入りました。
+  [フレームワークなしで使う](./without-a-framework.md#what-there-is)を見てください
+- `Disclosure` に `onToggle` が入りました。`@najimu/ui/dom` の `disclosure` の `title` に要素を渡しても、TypeScript のエラーになりません
 - ショートカットで `Dialog` や `CommandPalette` を開いてすぐに打っても、最初の文字が抜けなくなりました
 - `@najimu/docs` で、サイトのリンクに大きい絵を付けられます。`image` に書くか、`head` に `og:image` を書いてください。プレリリースのページに出す入れ方のコマンドは、`install` で変えられます。[設定（英語）](https://github.com/aozame-io/najimu/tree/main/packages/docs#config)を見てください
 - `@najimu/docs` で、GitHub の注意書き（`> [!WARNING]`）が箱になります。ページをコピーするメニューから `llms.txt` を開けます。Markdown のページには、どのガイドのものかを書き、
@@ -142,4 +145,4 @@ bun add @najimu/ui@alpha   # 0.2.0-alpha.7
 - [0.1.1](https://github.com/aozame-io/najimu/releases/tag/v0.1.1): `Carousel` と `EventTimeline` を直し、`ScatterChart` で日付と時刻を使えるようにしました。[ページを調べる道具](./components/page-tools.md)も入りました
 - [0.1.0](https://github.com/aozame-io/najimu/releases/tag/v0.1.0): 最初の版です
 
-<!-- translated from: 57e89edda020 -->
+<!-- translated from: 65853501e5e4 -->

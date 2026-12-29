@@ -1,7 +1,7 @@
 import { cx, h, type Attrs, type Child } from '../src/dom';
 import { hrefOf } from '../src/href';
 import { sizeClass, type Size } from '../src/look';
-import { iconIn, type IconAttrs, type IconSource } from './icon';
+import { iconIn, type PartAttrs, type IconSource } from './icon';
 
 import s from '../src/button.module.css';
 
@@ -47,7 +47,7 @@ export function iconButton({
   pressed,
   size,
   ...attrs
-}: IconAttrs & {
+}: PartAttrs & {
   icon: IconSource;
   /** The accessible name and the tooltip. */
   label: string;

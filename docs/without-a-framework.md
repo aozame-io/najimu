@@ -30,7 +30,7 @@ again when something changes.
 | Text and states | `badge`, `dot`, `muted`, `empty`, `errorBox`, `errorArtSvg`, `disclosure`, `kbd`                                              |
 | Buttons         | `button`, `buttonLink`, `iconButton`                                                                                          |
 | Fields          | `textField`, `textArea`, `selectField`, `switchField`, `choice`, `choices`, `fileField`, `setInvalid`                         |
-| Colors          | `colorField`, `colorInput`, `colorSwatches`, `colorSample`                                                                    |
+| Colors          | `colorField`, `colorInput`, `colorSwatches`, `colorSample`, `setColor`                                                        |
 | Tables          | `table`, `tableSection`                                                                                                       |
 | Toolbars        | `tool`, `toolButton`, `toolLink`, `toolSelect`, `toolMenu`, `toolSeparator`, `setToolActive`, `toggleSelectList`, `keepFocus` |
 | Menus           | `menuAnchor`, `menuBody`, `menuCheckbox`, `menuField`, `menuDetails`, `menuItemForKey`                                        |
@@ -89,7 +89,27 @@ tabs[0]?.click();
 ```
 
 `colorField` is one field for a color: a patch that opens the picker of the browser, the code to type, and a few colors to take (`swatches`). A change in one shows
-in the others. `colorInput`, `colorSwatches` and `colorSample` are its parts by themselves.
+in the others. `colorInput`, `colorSwatches` and `colorSample` are its parts by themselves. `setColor` shows another color later, without a call of `onChange`.
+
+`onChange` gets the code of the color, such as `#ff6347`, whichever way it was typed. With `format: 'css'` the field takes everything that CSS takes for a color,
+such as `tomato`, `transparent`, `var(--brand)` or `color-mix(…)`, and gives the text as it was typed. An empty field gives `''`. The patch shows a
+pattern for a color that it cannot work out: `var()`, `currentColor` and `color-mix()`.
+
+```ts file=src/background.ts
+import { button, colorField, setColor } from '@najimu/ui/dom';
+
+const field = colorField({
+  label: 'Background',
+  pickerLabel: 'Pick the background',
+  format: 'css',
+  value: 'var(--brand)',
+  onChange: (color) => {
+    document.body.style.backgroundColor = color;
+  },
+});
+const reset = button({ onClick: () => setColor(field, 'tomato') }, 'Reset');
+document.body.append(field, reset);
+```
 
 ## Styles
 

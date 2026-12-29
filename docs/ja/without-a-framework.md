@@ -29,7 +29,7 @@ React、Preact、hono/jsx のアプリでは[部品](./components/index.md)を�
 | 文字と状態   | `badge`、`dot`、`muted`、`empty`、`errorBox`、`errorArtSvg`、`disclosure`、`kbd`                                              |
 | ボタン       | `button`、`buttonLink`、`iconButton`                                                                                          |
 | 入力欄       | `textField`、`textArea`、`selectField`、`switchField`、`choice`、`choices`、`fileField`、`setInvalid`                         |
-| 色           | `colorField`、`colorInput`、`colorSwatches`、`colorSample`                                                                    |
+| 色           | `colorField`、`colorInput`、`colorSwatches`、`colorSample`、`setColor`                                                        |
 | 表           | `table`、`tableSection`                                                                                                       |
 | ツールバー   | `tool`、`toolButton`、`toolLink`、`toolSelect`、`toolMenu`、`toolSeparator`、`setToolActive`、`toggleSelectList`、`keepFocus` |
 | メニュー     | `menuAnchor`、`menuBody`、`menuCheckbox`、`menuField`、`menuDetails`、`menuItemForKey`                                        |
@@ -89,6 +89,26 @@ tabs[0]?.click();
 
 `colorField` は、色を 1 つ選ぶ欄です。ブラウザーの色の選択を開く色見本、コードを入れる欄、決めた色のボタン（`swatches`）が並びます。
 どれか 1 つで変えると、ほかにも反映されます。`colorInput`、`colorSwatches`、`colorSample` は、その部品を 1 つずつ使うためのものです。
+あとから別の色にするときは `setColor` を使います。このとき `onChange` は呼ばれません。
+
+`onChange` には、どの書き方で入れても `#ff6347` のようなコードが渡ります。`format: 'css'` を付けると、`tomato`、`transparent`、`var(--brand)`、`color-mix(…)` など、
+CSS の色なら何でも受け取り、書いたままの文字を渡します。空にすると `''` が渡ります。`var()`、`currentColor`、`color-mix()` は、色見本では何色か分からないので、模様を出します。
+
+```ts file=src/background.ts
+import { button, colorField, setColor } from '@najimu/ui/dom';
+
+const field = colorField({
+  label: 'Background',
+  pickerLabel: 'Pick the background',
+  format: 'css',
+  value: 'var(--brand)',
+  onChange: (color) => {
+    document.body.style.backgroundColor = color;
+  },
+});
+const reset = button({ onClick: () => setColor(field, 'tomato') }, 'Reset');
+document.body.append(field, reset);
+```
 
 ## スタイル {#styles}
 
@@ -116,4 +136,4 @@ export const notFound = (): string => `<!doctype html>
 </html>`;
 ```
 
-<!-- translated from: a58b730ff41b -->
+<!-- translated from: 3ee41c1d5d02 -->

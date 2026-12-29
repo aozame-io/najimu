@@ -58,6 +58,17 @@
   border-radius: 0;
 }
 
+/* A color that only the place it is used in can tell, such as `var()`: the pattern of a see-through color */
+.picker.is-unknown::-webkit-color-swatch {
+  background: repeating-conic-gradient(var(--najimu-border) 0 25%, var(--najimu-surface) 0 50%) 0
+    0 / var(--najimu-space-m) var(--najimu-space-m) !important;
+}
+
+.picker.is-unknown::-moz-color-swatch {
+  background: repeating-conic-gradient(var(--najimu-border) 0 25%, var(--najimu-surface) 0 50%) 0
+    0 / var(--najimu-space-m) var(--najimu-space-m) !important;
+}
+
 .picker:focus-visible {
   outline: 2px solid var(--najimu-accent-text);
   outline-offset: 1px;

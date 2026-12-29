@@ -302,6 +302,8 @@ export const PROPS_JA: Readonly<Record<string, string>> = {
     '`<thead>` と `<tbody>`。行の名前になる最初のセルは `<th scope="row">` にします。',
   'Makes the title a heading, so that screen readers can go from one to the next.':
     '題を見出しにします。読み上げソフトで見出しから見出しへ移れます。',
+  'Told when the reader opens or closes it, not when `open` does.':
+    '読む人が開いたり閉じたりしたときに呼ばれます。`open` で変えたときは呼ばれません。',
   'Of those with the same name, the browser keeps one open.':
     '同じ名前のものは、ブラウザーが 1 つだけ開いておきます。',
   'Whether it starts open. The browser opens and closes it.':

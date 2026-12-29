@@ -48,7 +48,7 @@ import {
 import type { Meta, StoryObj } from '@soroe/soroe';
 import { expect, fn, screen } from '@soroe/soroe/test';
 
-import { settings } from './domSettings';
+import { anyColor, settings } from './domSettings';
 import { inEnglish } from './language';
 
 import s from './layout.module.css';
@@ -258,6 +258,35 @@ export const Settings: StoryObj<Args> = {
     await userEvent.click(canvas.getByRole('radio', { name: 'Red' }));
     await expect(args.onChange).toHaveBeenLastCalledWith('#991e3b');
     await expect(canvas.getByRole('textbox', { name: 'color' })).toHaveValue('#991e3b');
+  }),
+};
+
+/** With `format: 'css'` a field takes every color of CSS and leaves it as it was typed. */
+export const AnyColor: StoryObj<Args> = {
+  render: ({ onChange }) => show(anyColor(onChange)),
+  play: inEnglish(async ({ canvas, userEvent, args }) => {
+    const field = canvas.getByRole('textbox', { name: 'Background' });
+    const picker = canvas.getByLabelText('Pick the background');
+    await expect(picker).toHaveValue('#ff6347');
+    const colors = ['var(--brand)', 'color-mix(in oklab, red, blue 30%)', 'currentColor', 'navy'];
+    await colors.reduce(async (before, color) => {
+      await before;
+      await userEvent.clear(field);
+      await userEvent.type(field, color);
+      await expect(args.onChange).toHaveBeenLastCalledWith(color);
+    }, Promise.resolve());
+    await expect(picker).toHaveValue('#000080');
+    await userEvent.clear(field);
+    await userEvent.type(field, 'inherit');
+    await expect(field).toBeInvalid();
+    await userEvent.clear(field);
+    await userEvent.tab();
+    await expect(args.onChange).toHaveBeenLastCalledWith('');
+    await userEvent.click(canvas.getByRole('radio', { name: 'Red' }));
+    await expect(args.onChange).toHaveBeenLastCalledWith('#f00');
+    await userEvent.click(canvas.getByRole('button', { name: 'Reset' }));
+    await expect(field).toHaveValue('tomato');
+    await expect(args.onChange).toHaveBeenLastCalledWith('#f00');
   }),
 };
 

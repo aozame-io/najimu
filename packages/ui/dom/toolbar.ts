@@ -1,6 +1,6 @@
 import { cx, h, toggleClass, type Attrs, type Child } from '../src/dom';
 import { hrefOf } from '../src/href';
-import { iconIn, type IconAttrs, type IconSource } from './icon';
+import { iconIn, type PartAttrs, type IconSource } from './icon';
 import { menuBody, menuCheckbox, menuDetails } from './menu';
 
 import s from '../src/toolbar.module.css';
@@ -60,7 +60,7 @@ export const toolLink = ({
   label,
   href,
   ...attrs
-}: IconAttrs & {
+}: PartAttrs & {
   icon: IconSource;
   /** The accessible name and the tooltip. */
   label: string;

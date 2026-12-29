@@ -292,7 +292,7 @@ export default function OwnTabs() {
 ## Open and close
 
 `Disclosure` hides details that only some readers want. `Accordion` puts several of them together. With the same
-`name`, the browser keeps only one of them open. Both work without JavaScript.
+`name`, the browser keeps only one of them open. Both work without JavaScript. `onToggle` says when the reader opens or closes one.
 
 ```tsx file=src/Questions.tsx live
 import { Accordion, Disclosure } from '@najimu/ui/react';

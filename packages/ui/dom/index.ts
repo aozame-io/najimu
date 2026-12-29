@@ -23,6 +23,7 @@ export { keepFocus, toggleSelectList, toolSelect, type SelectItem } from '../src
 export { badge, dot, TONES } from './badge';
 export { button, buttonLink, iconButton } from './button';
 export { colorField, colorInput, colorSample, colorSwatches, type ColorSwatch } from './color';
+export { setColor } from './colorShared';
 export { empty, errorBox, muted } from './feedback';
 export {
   choice,
