@@ -38,7 +38,9 @@
 
 要恢复原来的颜色，请把以前的颜色传给 `UiProvider`。如果喜欢新的灰色，只传 `accent` 就够了：
 
-```tsx
+```tsx file=src/ColorsOfBefore.tsx
+import { Button, UiProvider, type Tokens } from '@najimu/ui/react';
+
 const before: Tokens = {
   accent: { light: '#5b5bd6', dark: '#8f8ff0' },
   bg: { light: '#f6f7f9', dark: '#15171b' },
@@ -53,7 +55,13 @@ const before: Tokens = {
   warning: { light: '#724a00', dark: '#f2b26b' },
 };
 
-<UiProvider tokens={before}>…</UiProvider>;
+export default function ColorsOfBefore() {
+  return (
+    <UiProvider tokens={before}>
+      <Button tone="primary">Save</Button>
+    </UiProvider>
+  );
+}
 ```
 
 ### 变宽的类型 {#types-that-got-wider}
@@ -133,4 +141,4 @@ const before: Tokens = {
 - `BarChart` 可以用 `rowColor` 为单根柱子指定颜色，`BarList` 接受 `null` 和 `note`，`ScatterChart` 有了按下时调用的 `onOpen`。请看[图表](./charts.md)
 - `EventTimeline` 把不重叠的 `periods` 放在同一列
 
-<!-- translated from: a1367420c6fa -->
+<!-- translated from: 37f491e18e16 -->
