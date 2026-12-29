@@ -3,8 +3,8 @@ layout: home
 title: React、Preact、hono/jsx の UI 部品
 hero:
   name: Najimu
-  text: React、Preact、<wbr>hono/jsx の UI 部品
-  tagline: web アプリでよく使う 80 個を超える部品が、はじめからアクセシブルです。CSS の読み込みも、バンドラーの設定も要りません。
+  text: 軽量 UI ライブラリ
+  tagline: React、Preact、hono/jsx で使えます。80 個を超える部品が、はじめからアクセシブルです。
   actions:
     - theme: brand
       text: インストール
@@ -87,4 +87,4 @@ export default function Invite() {
 [Najimu のカタログ](https://aozame-io.github.io/najimu/catalog/)では、すべての部品をすべての状態で見られます。
 アプリまるごとの例は、[サンプルアプリ](./samples.md)で見られます。見た目は 1 つずつ違います。
 
-<!-- translated from: ef5d0e6630f4 -->
+<!-- translated from: 27aa44b8c695 -->

@@ -97,6 +97,41 @@ test('言語を替えると、同じページの訳が開く', async ({ page }) 
   await expect(page.locator('html')).toHaveAttribute('lang', 'ja');
 });
 
+/** その部分の文字の色と、後ろに見えている地の色 */
+const colorsOf = (page: Page, part: string): Promise<{ text: string; ground: string }> =>
+  page
+    .locator(part)
+    .first()
+    .evaluate((el) => {
+      const around = [...document.querySelectorAll('*')].filter((other) => other.contains(el));
+      const grounds = around.map((other) => getComputedStyle(other).backgroundColor);
+      return {
+        text: getComputedStyle(el).color,
+        ground: grounds.findLast((color) => color !== 'rgba(0, 0, 0, 0)') ?? 'none',
+      };
+    });
+
+(['light', 'dark'] as const).forEach((system) => {
+  const other = system === 'light' ? 'dark' : 'light';
+  test(`端末が ${system} でも、選んだ明暗に、トップもほかのページも同じ色でそろう`, async ({
+    page,
+  }) => {
+    await page.emulateMedia({ colorScheme: system });
+    await open(page, 'components/buttons');
+    const seen = await colorsOf(page, '.g-article > ul > li');
+    await page.getByRole('button', { name: new RegExp(`${other} theme`, 'iu') }).click();
+    await expect.poll(() => colorsOf(page, '.g-article > ul > li')).not.toEqual(seen);
+    const chosen = await colorsOf(page, '.g-article > ul > li');
+    const inside = page.locator('iframe.najimu-example').first().contentFrame();
+    await expect(inside.locator('body')).toHaveCSS('background-color', chosen.ground);
+
+    await open(page, '');
+    const parts = ['h1', '.g-hero .g-lead', '#g-stage-title', '.g-facts span', '.g-prose p'];
+    const all = await Promise.all(parts.map((part) => colorsOf(page, `.g-front ${part}`)));
+    expect(all).toEqual(parts.map(() => chosen));
+  });
+});
+
 test('トップページで見た目を選ぶと、部品の色が変わる', async ({ page }) => {
   await open(page, '');
   const stage = page.locator('.g-stage');
@@ -122,6 +157,30 @@ test('動く見本は、ページの明暗に合わせて動き、中身の高�
     (el: HTMLIFrameElement) => el.clientHeight - (el.contentDocument?.body.offsetHeight ?? 0),
   );
   expect(Math.abs(spare)).toBeLessThanOrEqual(2);
+});
+
+test('文字は本文も横のメニューもヘッダーも 16px から。小さいものも 14px より小さくしない', async ({
+  page,
+}) => {
+  await open(page, 'forms');
+  const sizes = (within: string): Promise<number[]> =>
+    page
+      .locator(within)
+      .evaluateAll((all) =>
+        all
+          .filter((el) => el.checkVisibility() && el.textContent.trim() !== '')
+          .map((el) => Number.parseFloat(getComputedStyle(el).fontSize)),
+      );
+  const [body, links, every] = await Promise.all([
+    sizes('.g-article > p, .g-article > ul > li'),
+    sizes('.g-places a, .g-search, [data-sidebar] li li a, .g-code pre'),
+    sizes('#guide *'),
+  ]);
+  expect(body.length).toBeGreaterThan(3);
+  expect(links.length).toBeGreaterThan(10);
+  expect(Math.min(...body)).toBeGreaterThanOrEqual(16);
+  expect(Math.min(...links)).toBeGreaterThanOrEqual(16);
+  expect(Math.min(...every)).toBeGreaterThanOrEqual(14);
 });
 
 test('スマホでは、メニューを引き出して移る', async ({ page }) => {

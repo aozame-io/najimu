@@ -7,6 +7,7 @@ import { mkdir, mkdtemp, rm } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 
+import { SIZES } from '../site/homeTexts';
 import { install, PACK_TIME } from './packed';
 
 let app: string;
@@ -17,8 +18,8 @@ beforeAll(async () => {
 }, PACK_TIME);
 afterAll(() => rm(app, { recursive: true, force: true }));
 
-/** The script of an app that uses `names` and nothing else, without the framework. */
-async function script(from: string, names: readonly string[]): Promise<string> {
+/** An app that uses `names` and nothing else, without the framework. */
+async function build(from: string, names: readonly string[]): Promise<Bun.BuildArtifact[]> {
   const entry = join(app, `${names[0] ?? ''}.ts`);
   const all = names.join(', ');
   await Bun.write(entry, `import { ${all} } from '@najimu/${from}/react';\nconsole.log(${all});\n`);
@@ -29,6 +30,10 @@ async function script(from: string, names: readonly string[]): Promise<string> {
     target: 'browser',
     define: { 'process.env.NODE_ENV': '"production"' },
   });
+  return outputs;
+}
+async function script(from: string, names: readonly string[]): Promise<string> {
+  const outputs = await build(from, names);
   return (await outputs.find(({ kind }) => kind === 'entry-point')?.text()) ?? '';
 }
 const zipped = (js: string): number => Bun.gzipSync(js, { level: 9 }).length;
@@ -61,6 +66,18 @@ describe('gzipped, in bytes', () => {
     expect(size).toBeGreaterThan(200);
     expect(size).toBeLessThan(limit);
   });
+});
+
+// トップページの「軽量」の裏付け。離れたら site/homeTexts.ts の数字を直す
+test.each([
+  { what: 'a button', names: ['Button'], said: SIZES.button },
+  { what: '20 kinds of components', names: [...FORM, ...PAGE, ...OVER], said: SIZES.app },
+])('the front page of the guide says how large $what is', async ({ names, said }) => {
+  const outputs = await build('ui', names);
+  const files = await Promise.all(outputs.map((file) => file.text()));
+  const size = files.reduce((sum, text) => sum + zipped(text), 0) / 1000;
+  expect(files).toHaveLength(2);
+  expect(Math.abs(size - said) / said).toBeLessThan(0.1);
 });
 
 test('a component brings the English that it says, and not that of the others', async () => {
