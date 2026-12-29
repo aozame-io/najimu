@@ -3,7 +3,7 @@
  *
  * - 相手は、カタログ（packages/catalog）の見本を Preact と React で描いてビルドしたもの。
  *   samples.spec.ts と samplesA11y.spec.ts の相手は、サイトに出すサンプルアプリ（samples/）。
- *   guide.spec.ts の相手は、ガイドのサイト（`mise run site:dev` と同じもの）。
+ *   guide.spec.ts と guideColors.spec.ts の相手は、ガイドのサイト（`mise run site:dev` と同じもの）。
  * - ブラウザーは Chrome（パソコンに入っているもの）。`E2E_BROWSER=webkit`（`mise run test:e2e:webkit`）で Safari のエンジンに、
  *   `E2E_BROWSER=firefox`（`mise run test:e2e:firefox`）で Firefox に替わる。
  *   別の Chromium を使うときは BUN_CHROME_PATH（bun test と同じ変数）にパスを入れる。
