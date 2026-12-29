@@ -57,6 +57,8 @@ type Question = {
   text: string;
   /** Those that the words were found in. Undefined while they are loading. */
   headings: readonly string[] | undefined;
+  /** The pages of those, the best first. */
+  worded: readonly string[];
   /** The guide that is open, where a site has several: `ja/pwa/`. */
   here: string | undefined;
   /** Whether the search is open. */
@@ -96,7 +98,7 @@ function useTouched(isOpen: boolean) {
  * Asks for a sentence, and where the words find little. While more is typed the last answer stays until the next one is
  * there, so that the rows do not jump with every letter.
  */
-export function useMeaning(page: Page, { text, headings, here, open }: Question): Near {
+export function useMeaning(page: Page, { text, headings, worded, here, open }: Question): Near {
   const { site, slots } = useSite();
   const { key: language, hasMeaning } = useLanguage(page.code);
   const workerRef = useRef<Worker | undefined>(undefined);
@@ -122,7 +124,7 @@ export function useMeaning(page: Page, { text, headings, here, open }: Question)
   const script = hasMeaning ? slots.meaning : undefined;
 
   const send = useCallback(
-    (question: string): void => {
+    (question: string, pages: readonly string[] = []): void => {
       if (script === undefined) return;
       workerRef.current ??= startWorker(new URL(base + script, location.href), {
         onAnswer: (answer) => {
@@ -144,6 +146,7 @@ export function useMeaning(page: Page, { text, headings, here, open }: Question)
         text: question,
         language,
         here,
+        worded: pages,
         home: new URL(base + FOLDER, location.href).href,
         cache,
       };
@@ -168,6 +171,11 @@ export function useMeaning(page: Page, { text, headings, here, open }: Question)
   }, [open, script, cache, send]);
 
   const isAsking = isWanted && script !== undefined;
+  // Of the same text as `typed`
+  const wordedRef = useRef(worded);
+  useEffect(() => {
+    wordedRef.current = worded;
+  }, [worded]);
   useEffect(() => {
     // An answer that is still on its way is for something else
     askedRef.current = { id: askedRef.current.id + 1, text: typed, since: performance.now() };
@@ -177,7 +185,7 @@ export function useMeaning(page: Page, { text, headings, here, open }: Question)
       return undefined;
     }
     const timer = setTimeout(() => {
-      send(typed);
+      send(typed, wordedRef.current);
     }, PAUSE);
     return () => {
       clearTimeout(timer);

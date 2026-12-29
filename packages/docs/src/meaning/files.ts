@@ -26,6 +26,8 @@ export type Ask = {
   language: string;
   /** The guide that is open, where a site has several: `ja/pwa/`. */
   here: string | undefined;
+  /** The pages that the words were found in, the best first. */
+  worded: readonly string[];
   /** The whole address of `FOLDER`. */
   home: string;
   /** What the files are kept under in the browser. */
