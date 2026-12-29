@@ -20,11 +20,18 @@ export const button = (page: Page, name: string): Locator =>
 type Point = { x: number; y: number };
 type Box = Point & { width: number; height: number };
 
-export const boxOf = async (el: Locator): Promise<Box> => {
-  const box = await el.boundingBox();
-  if (box === null) throw new Error('not on the page');
+/** A list that draws only what is seen changes its elements while it scrolls: it takes the next one then. */
+export async function boxOf(el: Locator): Promise<Box> {
+  const found: Box[] = [];
+  await expect(async () => {
+    const box = await el.boundingBox();
+    if (box === null) throw new Error('not on the page');
+    found.push(box);
+  }).toPass({ timeout: 5000 });
+  const [box] = found;
+  if (box === undefined) throw new Error('not on the page');
   return box;
-};
+}
 export const middleOf = async (el: Locator): Promise<Point> => {
   const { x, y, width, height } = await boxOf(el);
   return { x: x + width / 2, y: y + height / 2 };
