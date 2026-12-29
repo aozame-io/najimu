@@ -26,6 +26,7 @@ Najimu - UI components for React, Preact, and Hono
 | [`@najimu/cards`](packages/cards)               | 会員証・支払いカード・チケット                                        |
 | [`@najimu/barcode`](packages/barcode)           | QR コードとバーコードの表示と読み取り                                 |
 | [`@najimu/devtools`](packages/devtools)         | 画面の枠・色の確認・スクリーンショットなど、開発の道具の部品          |
+| [`@najimu/docs`](packages/docs)                 | Markdown のフォルダと設定 1 つから作る、ドキュメントのサイト          |
 | [`@najimu/core`](packages/core)                 | 言語・明暗・見た目を伝える `UiProvider`。ほかのパッケージが連れてくる |
 | [`@najimu/theme`](packages/theme)               | 色・余白・文字の値（CSS だけ）。ほかのパッケージが連れてくる          |
 
