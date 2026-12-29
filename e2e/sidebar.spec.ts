@@ -7,6 +7,7 @@ const STORY = 'components-sidebar--in-an-app';
 
 const edgeOf = (page: Page): Locator => page.getByRole('separator', { name: 'Resize Menu' });
 const listOf = (page: Page): Locator => page.getByRole('navigation', { name: 'Pages' });
+/** Drawn a moment after the pointer moved: after a drag, wait for it with `expect.poll`. */
 const widthOf = async (page: Page): Promise<number> =>
   Number(await edgeOf(page).getAttribute('aria-valuenow'));
 /** The page gets longer than the window. */
@@ -25,7 +26,7 @@ test.describe('the sidebar of an app', () => {
   test('should change its width where its edge is dragged', async ({ page }) => {
     const before = await widthOf(page);
     await drag(page, await middleOf(edgeOf(page)), 60, 0);
-    expect(Math.abs((await widthOf(page)) - before - 60)).toBeLessThan(8);
+    await expect.poll(async () => Math.abs((await widthOf(page)) - before - 60)).toBeLessThan(8);
   });
 
   test('should close at the edge of the window, and come back as wide as it was', async ({
@@ -34,13 +35,13 @@ test.describe('the sidebar of an app', () => {
     const before = await widthOf(page);
     await drag(page, await middleOf(edgeOf(page)), -before, 0);
     await expect(listOf(page)).toBeHidden();
-    expect(await widthOf(page)).toBe(0);
+    await expect.poll(() => widthOf(page)).toBe(0);
     await page.reload();
     await expect(page.getByRole('main')).toBeVisible();
     await expect(listOf(page)).toBeHidden();
     await page.getByRole('button', { name: 'Menu', expanded: false }).click();
     await expect(listOf(page)).toBeVisible();
-    expect(await widthOf(page)).toBe(before);
+    await expect.poll(() => widthOf(page)).toBe(before);
   });
 
   test('should come back when it is dragged out of the edge', async ({ page }) => {
@@ -48,7 +49,7 @@ test.describe('the sidebar of an app', () => {
     await expect(listOf(page)).toBeHidden();
     await drag(page, await middleOf(edgeOf(page)), 300, 0);
     await expect(listOf(page)).toBeVisible();
-    expect(await widthOf(page)).toBeGreaterThan(250);
+    await expect.poll(() => widthOf(page)).toBeGreaterThan(250);
   });
 
   test('should not move the page when its edge is pressed', async ({ page }) => {
