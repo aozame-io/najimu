@@ -180,7 +180,7 @@ test('ページの Markdown を、読んでいる言語でコピーする', asyn
   const text = await clip();
   expect(text).toContain('/ja/components/buttons\n');
   expect(text).toContain('# ボタン');
-  expect(text).toContain('<Button tone="primary">');
+  expect(text).toContain('<Button emphasis="strong">');
   expect(text).toContain('| `tone` |');
 
   const more = page.locator('.g-page-copy summary');

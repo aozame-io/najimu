@@ -1,6 +1,6 @@
 /*
- * A filled badge, softer than solid ink, which is for the button to press. Far from the pale ink of the
- * chosen page: two grays that are nearly the same look like a mistake
+ * Filled with the very gray of the chosen page: a color of its own would be one more gray in the list. On the
+ * chosen page it would not be seen, so the page gives it the ground of the content (navList.module.css)
  */
 .count {
   position: relative;
@@ -13,11 +13,11 @@
   padding: 0 var(--najimu-space-xs);
   margin-inline-start: auto;
   font-size: var(--najimu-text-s);
-  font-weight: var(--najimu-weight-bold);
+  font-weight: var(--najimu-weight-normal);
   font-variant-numeric: tabular-nums;
   line-height: 1;
-  color: var(--najimu-on-accent-mark);
-  background: color-mix(in srgb, var(--najimu-accent-mark) 20%, var(--najimu-accent-hover-tint));
+  color: var(--najimu-accent-text);
+  background: var(--count-ground, var(--najimu-accent-soft));
   border-radius: calc(var(--najimu-radius-s) * 2 / 3);
 }
 
@@ -30,6 +30,7 @@
   inset-block-start: 0;
   inset-inline-start: calc(50% + var(--najimu-space-xs));
   margin: 0;
+  color: var(--najimu-on-accent-mark);
   background: var(--najimu-accent-mark);
 }
 

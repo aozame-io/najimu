@@ -19,6 +19,8 @@
 }
 
 .item:has(> [aria-current]) {
+  --count-ground: var(--najimu-bg);
+
   background: var(--najimu-accent-soft);
 }
 
@@ -121,18 +123,17 @@
   min-width: 1.7em;
   padding: 0 var(--najimu-space-xs);
   font-size: var(--najimu-text-s);
-  font-weight: var(--najimu-weight-bold);
+  font-weight: var(--najimu-weight-normal);
   font-variant-numeric: tabular-nums;
   line-height: 1.6;
-  color: var(--najimu-on-accent-mark);
+  color: var(--najimu-accent-text);
   text-align: center;
-  background: color-mix(in srgb, var(--najimu-accent-mark) 20%, var(--najimu-accent-hover-tint));
+  background: var(--count-ground, var(--najimu-accent-soft));
   border-radius: calc(var(--najimu-radius-s) * 2 / 3);
 }
 
 .count.is-muted {
-  color: var(--najimu-text);
-  background: var(--najimu-surface-hover);
+  color: var(--najimu-text-muted);
 }
 
 .actions {

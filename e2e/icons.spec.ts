@@ -54,7 +54,7 @@ test('should draw each icon as one drawing in every style: line, solid, two-tone
   expect(seen(line).every((bits) => bits.startsWith('1'))).toBe(true);
 
   // Solid: a heavier line, every shape filled, and of an icon with two drawings the other one is seen
-  expect(solid?.map((icon) => icon.line)).toEqual(four(() => '1.6px'));
+  expect(solid?.map((icon) => icon.line)).toEqual(four(() => '1.8px'));
   expect(
     new Set(
       filled(solid)

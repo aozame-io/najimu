@@ -31,7 +31,9 @@
   gap: var(--najimu-space-m);
   align-items: center;
   min-width: 0;
-  min-height: calc(var(--najimu-control-m) - var(--najimu-space-xs));
+
+  /* Not under what a finger or a shaky hand can hit (WCAG 2.5.8), in a dense look too */
+  min-height: max(24px, calc(var(--najimu-control-m) - var(--najimu-space-xs)));
   padding: 0 var(--najimu-space-m);
   font: inherit;
   color: inherit;
@@ -65,12 +67,14 @@ button.nav-link {
 }
 
 /*
- * The page that is shown lies on thinned ink, the only gray in the list. A solid block of it, as wide as the sidebar and there all the
+ * The page that is shown lies on thinned ink, the only gray in the list with the counts. A solid block of it, as wide as the sidebar and there all the
  * time, would draw the eye away from the content
  */
 .nav-row:has(> a[aria-current]),
 .is-compact a[aria-current],
 .is-compact a[aria-current]:hover {
+  --count-ground: var(--najimu-bg);
+
   background: var(--najimu-accent-soft);
   border-radius: var(--najimu-radius-s);
 }

@@ -157,9 +157,13 @@ export function usePages(props: PagesProps) {
       ) : null}
     </>
   );
+  // The title and the handle are outside of the list of the pages, and a reader finds them by the landmark
+  const isPart = props.title !== undefined || navResizable;
   const part = (
     <div
       id={id}
+      role={isPart ? 'complementary' : undefined}
+      aria-label={isPart ? words.menu : undefined}
       className={cx(s['side'], isRail && s['is-rail'], !isWhole && !isRail && s['is-closed'])}
       style={navResizable && isWhole ? { width: `${String(width)}px` } : undefined}
     >
