@@ -1,82 +1,78 @@
 /** @jsxImportSource preact */
 /** トップページ。文と行き先は docs/index.md のフロントマター、ほかの言葉は site/homeTexts.ts にある。 */
+import type { Hero, SiteTools, StaticPageProps } from '@najimu/docs';
 import { ButtonLink, Link, Table } from '@najimu/ui/preact';
 import { renderToString } from 'preact-render-to-string';
 
+import { componentNames, saidCount } from '../componentCount';
 import { COUNT, homeTexts, kb, SIZES } from '../homeTexts';
+import { translationOf } from '../locales';
 import { LOGO_WITH_NAME } from '../logo';
 import { REPO } from '../meta';
-import { homeOf, STAGE } from '../view/page';
-import { draw } from '../view/stageIsland';
-import type { Hero } from './markdown';
 import { breakable, withCode } from './phrases';
 
-type Props = {
-  base: string;
-  code: string | undefined;
-  hero: Hero;
-  /** 部品が何種類を超えるか */
-  count: number;
-  /** 部品の絵（site/guide/tiles.tsx） */
-  tiles: string;
-  /** コピーのボタンの付いた、入れるためのコマンド */
-  install: string;
-  body: string;
-};
+/** 頭に置く、入れるためのコマンド。コピーのボタンが付く */
+const INSTALL = '```sh\nbun add @najimu/ui\n```\n';
 
 /** 自分たちで作った HTML を、そのまま置く */
-function Written({ html, ...props }: { html: string; class?: string; id?: string }) {
+const written = (html: string, className?: string) => (
   // oxlint-disable-next-line react/no-danger -- ビルドのときに、docs/ と部品から作った HTML
-  return <div {...props} dangerouslySetInnerHTML={{ __html: html }} />;
-}
+  <div class={className} dangerouslySetInnerHTML={{ __html: html }} />
+);
 
 /** 比べた表の場所。ほかのページや動画の説明から指す */
 const COMPARED = 'sizes';
 
-function Sizes({ code }: Pick<Props, 'code'>) {
-  const { sizes } = homeTexts(code);
-  return (
-    <section class="g-wide g-part" aria-labelledby={COMPARED}>
-      <h2 class="g-big" id={COMPARED}>
-        {sizes.title}
-      </h2>
-      <p class="g-lead">{sizes.text}</p>
-      <Table label={sizes.title}>
-        <thead>
-          <tr>
-            <th scope="col">{sizes.library}</th>
-            <th scope="col">{sizes.button}</th>
-            <th scope="col">{sizes.kinds}</th>
+const drawSizes = ({ sizes }: ReturnType<typeof homeTexts>) => (
+  <section class="g-wide g-part" aria-labelledby={COMPARED}>
+    <h2 class="g-big" id={COMPARED}>
+      {sizes.title}
+    </h2>
+    <p class="g-lead">{sizes.text}</p>
+    <Table label={sizes.title}>
+      <thead>
+        <tr>
+          <th scope="col">{sizes.library}</th>
+          <th scope="col">{sizes.button}</th>
+          <th scope="col">{sizes.kinds}</th>
+        </tr>
+      </thead>
+      <tbody>
+        {SIZES.map(({ name, version, button, kinds }) => (
+          <tr key={name}>
+            <th scope="row">
+              {name} <small>{version}</small>
+            </th>
+            <td>{kb(button)}</td>
+            <td>{kb(kinds)}</td>
           </tr>
-        </thead>
-        <tbody>
-          {SIZES.map(({ name, version, button, kinds }) => (
-            <tr key={name}>
-              <th scope="row">
-                {name} <small>{version}</small>
-              </th>
-              <td>{kb(button)}</td>
-              <td>{kb(kinds)}</td>
-            </tr>
-          ))}
-        </tbody>
-      </Table>
-      <ul class="g-notes">
-        {sizes.notes.map((note) => (
-          <li key={note}>{withCode(note)}</li>
         ))}
-        <li>
-          <Link href={`${REPO}/blob/main/scripts/compareSizes.ts`}>{sizes.how}</Link>
-        </li>
-      </ul>
-    </section>
-  );
-}
+      </tbody>
+    </Table>
+    <ul class="g-notes">
+      {sizes.notes.map((note) => (
+        <li key={note}>{withCode(note)}</li>
+      ))}
+      <li>
+        <Link href={`${REPO}/blob/main/scripts/compareSizes.ts`}>{sizes.how}</Link>
+      </li>
+    </ul>
+  </section>
+);
 
-export function Home({ base, code, hero, count, tiles, install, body }: Props) {
-  const { size, facts, stage, gallery } = homeTexts(code);
-  const counted = (text: string): string => text.replace(COUNT, String(count));
-  return (
+export async function drawHome(
+  { base, path, language, data, body }: StaticPageProps,
+  { render }: SiteTools,
+): Promise<string> {
+  const texts = homeTexts(language);
+  const { size, facts, stage, gallery } = texts;
+  const names = await componentNames();
+  const count = String(saidCount(names.length));
+  // oxlint-disable-next-line typescript/no-unsafe-type-assertion -- docs/index.md に自分たちで書いた
+  const { text, tagline = '', actions = [] } = data['hero'] as Hero;
+  const code = translationOf(path)?.code;
+  const home = code === undefined ? base : `${base}${code}/`;
+  return renderToString(
     <>
       <div class="g-hero">
         <header class="g-wide">
@@ -85,21 +81,21 @@ export function Home({ base, code, hero, count, tiles, install, body }: Props) {
               <path d={LOGO_WITH_NAME.path} />
             </svg>
           </h1>
-          <p class="g-big">{breakable(hero.text)}</p>
-          <p class="g-lead">{counted(hero.tagline)}</p>
+          <p class="g-big">{breakable(text)}</p>
+          <p class="g-lead">{tagline.replace(COUNT, count)}</p>
           <div class="g-actions">
-            {hero.actions.map(({ theme, text, link }) => (
+            {actions.map(({ theme, text: label, link }) => (
               <ButtonLink
                 key={link}
                 size="l"
-                tone={theme === 'brand' ? 'primary' : 'neutral'}
+                emphasis={theme === 'brand' ? 'strong' : 'normal'}
                 href={base + link.slice(1)}
               >
-                {text}
+                {label}
               </ButtonLink>
             ))}
           </div>
-          <Written class="g-install" html={install} />
+          {written(render(INSTALL), 'g-install')}
           <p class="g-size">
             {size.text} <Link href={`#${COMPARED}`}>{size.link}</Link>
           </p>
@@ -109,33 +105,33 @@ export function Home({ base, code, hero, count, tiles, install, body }: Props) {
             {breakable(stage.title)}
           </h2>
           <p class="g-lead">{withCode(stage.text)}</p>
-          <Written id={STAGE} html={renderToString(draw(code))} />
+          {written(render('<Stage />'))}
         </section>
       </div>
       <section class="g-band">
         <ul class="g-wide g-facts">
-          {facts.map(({ value, text }) => (
+          {facts.map(({ value, text: fact }) => (
             <li key={value}>
-              <strong>{value === COUNT ? `${String(count)}+` : value}</strong>
-              <span>{text}</span>
+              <strong>{value === COUNT ? `${count}+` : value}</strong>
+              <span>{fact}</span>
             </li>
           ))}
         </ul>
       </section>
-      <Sizes code={code} />
+      {drawSizes(texts)}
       <section class="g-wide g-part" aria-labelledby="g-gallery-title">
         <h2 class="g-big" id="g-gallery-title">
           {gallery.title}
         </h2>
         <p class="g-lead">{gallery.text}</p>
-        <Written html={tiles} />
+        {written(render('<ComponentTiles only="home" />'))}
         <p>
-          <ButtonLink size="l" href={`${homeOf({ base, code })}components/`}>
+          <ButtonLink size="l" href={`${home}components/`}>
             {gallery.all}
           </ButtonLink>
         </p>
       </section>
-      <Written class="g-article g-wide g-prose" html={body} />
-    </>
+      {written(body, 'g-article g-wide g-prose')}
+    </>,
   );
 }

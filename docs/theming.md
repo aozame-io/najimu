@@ -72,7 +72,7 @@ export default function DarkPart() {
           <Heading level={2}>Always dark</Heading>
           <Switch defaultChecked>Notifications</Switch>
           <Stack row>
-            <Button tone="primary">Save</Button>
+            <Button emphasis="strong">Save</Button>
             <Button>Cancel</Button>
           </Stack>
         </Stack>
@@ -136,7 +136,7 @@ export default function OwnLook() {
   return (
     <UiProvider tokens={tokens}>
       <Stack row>
-        <Button tone="primary">Save</Button>
+        <Button emphasis="strong">Save</Button>
         <Button>Cancel</Button>
         <Switch defaultChecked>Notifications</Switch>
       </Stack>
@@ -151,7 +151,7 @@ export default function OwnLook() {
 - `space` is the space between components in px, 8 unless you set it, and all other spaces grow with it. `headingSize` is the size of page
   headings, `fontWeight` and `fontWeightBold` are how bold text and headings are.
 - `lineHeight` is the height of a line of plain text, as a multiple of its size, 1.45 unless you set it. Headings, code and long texts keep their own.
-- `surfaceRaised` is behind cards, menus, dialogs and buttons. Without it, it is made from your `surface`. `buttonBorder` is the frame of buttons, else `border`.
+- `surfaceRaised` is behind cards, menus, dialogs and buttons. Without it, it is made from your `surface`. `buttonBorder` is the frame of buttons. Without it, it is made from your `text` and `surfaceRaised`.
 - `shadow` is the shadow of what floats, such as menus and dialogs, and `shadowSmall` the small one. Both take any `box-shadow`, or `'none'`.
 - `chartColors: ['accent']` draws the first series of the [charts](./charts.md#colors) and maps in your main color. Add up to seven more colors
   for the other series.
@@ -245,11 +245,11 @@ Colors:
 Sizes and type, the same in both themes:
 
 - `--najimu-space-2xs` to `--najimu-space-3xl`: 2, 4, 6, 8, 12, 16, 24 and 32px
-- `--najimu-text-s` to `--najimu-text-2xl`: 12, 14, 16, 20 and 32px
+- `--najimu-text-s` to `--najimu-text-2xl`: 14, 16, 18, 26 and 36px
 - `--najimu-line-height`: the height of a line of plain text, 1.45 times its size
 - `--najimu-weight-normal`, `--najimu-weight-medium`, `--najimu-weight-bold`: 400, 600 and 600
 - `--najimu-radius-s`, `--najimu-radius-m`, `--najimu-radius-input`, `--najimu-radius-full`: corners
-- `--najimu-control-s`, `--najimu-control-m`, `--najimu-control-l`, `--najimu-control-xl`: the heights of controls, 24, 28, 32 and 40px
+- `--najimu-control-s`, `--najimu-control-m`, `--najimu-control-l`, `--najimu-control-xl`: the heights of controls, 28, 36, 40 and 44px
 - `--najimu-shadow-s`, `--najimu-shadow-m`: shadows
 - `--najimu-motion-fast`, `--najimu-motion-slow`, `--najimu-motion-loop`: how long things move. All are 0 for
   people who ask their system for less motion
@@ -324,10 +324,10 @@ export default function OwnButtons() {
       <Stack row>
         <Button size="s">Small</Button>
         <Button>Medium</Button>
-        <Button size="l" tone="primary">
+        <Button size="l" emphasis="strong">
           Large
         </Button>
-        <Button tone="primary" accent={{ light: '#b3261e', dark: '#ffb4ab' }}>
+        <Button emphasis="strong" accent={{ light: '#b3261e', dark: '#ffb4ab' }}>
           Another color
         </Button>
       </Stack>

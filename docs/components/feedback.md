@@ -312,7 +312,7 @@ export default function Missing() {
       kind="notFound"
       code="404"
       actions={
-        <ButtonLink href="/" tone="primary">
+        <ButtonLink href="/" emphasis="strong">
           Back to the start
         </ButtonLink>
       }
@@ -497,7 +497,7 @@ export default function ProfileForm() {
           <FormField label="Name">
             {(control) => <TextField {...control} defaultValue="Aoki" />}
           </FormField>
-          <Button tone="primary" busy={state === 'saving'} onClick={save}>
+          <Button emphasis="strong" busy={state === 'saving'} onClick={save}>
             Save
           </Button>
         </Stack>

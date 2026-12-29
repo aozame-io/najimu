@@ -1,0 +1,5 @@
+.name {
+  display: flex;
+  gap: var(--najimu-space-m);
+  align-items: center;
+}

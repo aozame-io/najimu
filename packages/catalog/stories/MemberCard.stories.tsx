@@ -15,6 +15,7 @@ import { FACE } from './pictures';
 const meta: Meta<MemberCardProps> = {
   title: 'Data/MemberCard',
   id: 'components-membercard',
+  parameters: { place: 352 },
   component: MemberCard,
   args: {
     organization: 'Harbor Climbing',

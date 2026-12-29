@@ -34,7 +34,7 @@
   --row: var(--najimu-control-l);
 
   display: flex;
-  contain-intrinsic-height: auto 33px;
+  contain-intrinsic-height: auto calc(var(--najimu-control-l) + 1px);
   content-visibility: auto;
 
   /* A band reaches over the edge to the next row, else a thin line can be seen between them */

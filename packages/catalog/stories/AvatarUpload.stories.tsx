@@ -48,6 +48,7 @@ async function photo(): Promise<File> {
 const meta: Meta<AvatarUploadProps> = {
   title: 'Pictures, video and sound/AvatarUpload',
   id: 'components-avatarupload',
+  parameters: { place: 'center' },
   component: AvatarUpload,
   args: {
     name: 'Aiko Tanaka',

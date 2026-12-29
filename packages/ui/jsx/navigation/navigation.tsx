@@ -54,7 +54,7 @@ function Folded({ items, label }: { items: readonly Crumb[]; label: string }) {
   const opener: Record<string, string> = { command: 'toggle-popover', commandfor: id };
   return (
     <li className={s['folded']}>
-      <IconButton {...opener} icon={<EllipsisIcon />} label={label} />
+      <IconButton size="s" {...opener} icon={<EllipsisIcon />} label={label} />
       <ul {...AUTO} ref={ref} id={id} className={cx(s['levels'], m['pops'])} aria-label={label}>
         {items.map((item) => (
           <li key={item.href}>

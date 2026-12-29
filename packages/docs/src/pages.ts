@@ -20,6 +20,12 @@ export function translationOf(
     : undefined;
 }
 
+/** The guide that a page of the original is in. */
+export const guideOf = ({ guides }: Pick<Docs, 'guides'>, source: string): string | undefined => {
+  const [folder = ''] = source.split('/', 1);
+  return source.includes('/') && Object.hasOwn(guides, folder) ? folder : undefined;
+};
+
 /** The pages of the original that are on the site, as paths in `folder`. */
 export async function originalPages(docs: Docs, folder: string): Promise<string[]> {
   const pages = await Array.fromAsync(new Bun.Glob('**/*.md').scan({ cwd: folder }));
@@ -29,14 +35,20 @@ export async function originalPages(docs: Docs, folder: string): Promise<string[
 }
 
 /** The `##` headings with the links below them. With only a few of them, all start open. */
-export function sidebarFromReadme(docs: Docs, readme: string, code?: string): SidebarSection[] {
-  const base = code === undefined ? '/' : `/${code}/`;
+export function sidebarFromReadme(
+  docs: Docs,
+  readme: string,
+  code?: string,
+  guide?: string,
+): SidebarSection[] {
+  const within = guide === undefined ? '' : `${guide}/`;
+  const base = `${code === undefined ? '/' : `/${code}/`}${within}`;
   const sections = readme.split(/^## /mu).slice(1);
   return sections.flatMap((section, index) => {
     const heading = section.slice(0, section.indexOf('\n')).trim();
     const items = [...section.matchAll(/\[([^[\]]+)\]\(\.\/([^()#]+)\)/gu)].flatMap(
       ([, text = '', path = '']) =>
-        !path.endsWith('.md') || docs.isExcluded(path)
+        !path.endsWith('.md') || docs.isExcluded(within + path)
           ? []
           : [{ text: text.replace(/^\w/u, (c) => c.toUpperCase()), link: `${base}${path}` }],
     );
@@ -50,9 +62,25 @@ export async function readSidebar(
   docs: Docs,
   folder: string,
   code?: string,
+  guide?: string,
 ): Promise<SidebarSection[]> {
-  const readme = await Bun.file(join(folder, code ?? '', 'README.md')).text();
-  return sidebarFromReadme(docs, readme, code);
+  const [own, original] = [code ?? '', ''].map((language) =>
+    Bun.file(join(folder, language, guide ?? '', 'README.md')),
+  );
+  // A language can start without a table of contents of its own
+  const file = (await own?.exists()) === true ? own : original;
+  const isThere = await file?.exists();
+  if (
+    file !== undefined &&
+    (isThere === true || Object.keys(docs.guides).length === 0 || guide !== undefined)
+  )
+    return sidebarFromReadme(docs, await file.text(), code, guide);
+  // Outside of the guides there may be no more than the page that leads to them
+  const guides = Object.entries(docs.guides).map(async ([key, { name }]) => {
+    const sections = await readSidebar(docs, folder, code, key);
+    return { text: name, collapsed: true, items: sections.flatMap(({ items }) => items) };
+  });
+  return Promise.all(guides);
 }
 
 /**

@@ -7,7 +7,6 @@
   padding: 0 var(--najimu-space-m);
   overflow: auto hidden; /* `hidden`: no scrollbar next to a row of tabs */
   overscroll-behavior-x: contain;
-  background: var(--najimu-bar-bg);
   border-bottom: 1px solid var(--najimu-border);
 }
 
@@ -56,7 +55,7 @@
   position: absolute;
   inset-inline: 0;
   bottom: 0;
-  height: 2px;
+  height: 3px;
   pointer-events: none;
   content: "";
   background: var(--najimu-bar-selected);

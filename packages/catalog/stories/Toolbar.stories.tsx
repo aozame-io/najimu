@@ -1,6 +1,7 @@
 /** @jsxImportSource #jsx */
 import {
   GridIcon,
+  HelpIcon,
   LanguageIcon,
   PaletteIcon,
   PointerIcon,
@@ -13,6 +14,7 @@ import {
   Select as SelectField,
   Tool,
   ToolButton,
+  ToolLink,
   ToolMenu,
   ToolSelect,
   ToolSeparator,
@@ -37,7 +39,8 @@ type Args = { onClick: () => void; onChange: (value: string) => void };
  */
 const meta: Meta<Args> = {
   title: 'Components/Toolbar',
-  subcomponents: { ToolButton, ToolMenu, ToolSelect, ToolSeparator, MenuField },
+  parameters: { place: 'center' },
+  subcomponents: { ToolButton, ToolLink, ToolMenu, ToolSelect, ToolSeparator, MenuField },
   args: { onClick: fn(), onChange: fn() },
 };
 export default meta;
@@ -52,6 +55,7 @@ export const Buttons: StoryObj<Args> = {
       <Tool title="Reset" aria-label="Reset" aria-keyshortcuts="R" onClick={onClick}>
         <ResetIcon />
       </Tool>
+      <ToolLink icon={<HelpIcon />} label="Help" href="#help" />
     </div>
   ),
   play: inEnglish(async ({ canvas, userEvent, args }) => {

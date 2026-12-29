@@ -4,12 +4,13 @@ import { Button, ButtonGroup, ButtonLink, IconButton, type ButtonProps } from '@
 import type { Meta, StoryObj } from '@soroe/soroe';
 import { expect, fn } from '@soroe/soroe/test';
 
+import { Dense, Heights, InUse, Kinds } from './buttons/kinds';
 import { inEnglish } from './language';
 
 /**
  * A button for an action. Its label is a verb that says what will happen.
  *
- * - `tone="primary"` is for the one action that matters most in a view. `danger` is for what cannot
+ * - `emphasis="strong"` is for the one action that matters most in a view. `danger` is for what cannot
  *   be undone
  * - `quiet` is for bars and rows: no frame until it is pointed at. In a narrow row, add `size="s"`
  * - A button that sends a form needs `type="submit"`. Without it, it is a `button`
@@ -23,20 +24,22 @@ import { inEnglish } from './language';
  */
 const meta: Meta<ButtonProps> = {
   title: 'Components/Button',
+  parameters: { place: 'center' },
   component: Button,
   subcomponents: { ButtonLink, IconButton, ButtonGroup },
   args: {
     children: 'Save',
+    emphasis: 'normal',
     tone: 'neutral',
-    quiet: false,
     size: 'm',
     disabled: false,
     busy: false,
     onClick: fn(),
   },
   argTypes: {
-    tone: { options: ['neutral', 'primary', 'danger'], control: 'inline-radio' },
-    size: { options: ['s', 'm'], control: 'inline-radio' },
+    emphasis: { options: ['strong', 'normal', 'quiet'], control: 'inline-radio' },
+    tone: { options: ['neutral', 'danger'], control: 'inline-radio' },
+    size: { options: ['s', 'm', 'l'], control: 'inline-radio' },
   },
 };
 export default meta;
@@ -47,13 +50,13 @@ export const Default: StoryObj<ButtonProps> = {
     await expect(args.onClick).toHaveBeenCalledOnce();
   }),
 };
-export const Primary: StoryObj<ButtonProps> = { args: { tone: 'primary' } };
+export const Primary: StoryObj<ButtonProps> = { args: { emphasis: 'strong' } };
 export const Danger: StoryObj<ButtonProps> = { args: { tone: 'danger', children: 'Delete' } };
-export const Quiet: StoryObj<ButtonProps> = { args: { quiet: true, children: 'Run tests' } };
+export const Quiet: StoryObj<ButtonProps> = { args: { emphasis: 'quiet', children: 'Run tests' } };
 export const Small: StoryObj<ButtonProps> = { args: { size: 's', children: 'Exclude' } };
 export const Disabled: StoryObj<ButtonProps> = { args: { disabled: true } };
 export const Busy: StoryObj<ButtonProps> = {
-  args: { busy: true, tone: 'primary' },
+  args: { busy: true, emphasis: 'strong' },
   play: inEnglish(async ({ canvas, userEvent, args }) => {
     const button = canvas.getByRole('button', { name: 'Save' });
     await userEvent.click(button);
@@ -65,6 +68,21 @@ export const IconOnly: StoryObj<ButtonProps> = {
   render: ({ onClick }) => (
     <IconButton icon={<ResetIcon />} label="Reset all controls" onClick={onClick} />
   ),
+};
+/** `pressed` is for one that stays on, such as a filter that is in use. */
+export const IconOnlyPressed: StoryObj<ButtonProps> = {
+  render: ({ onClick }) => (
+    <>
+      <IconButton icon={<ResetIcon />} label="Follow the page" pressed onClick={onClick} />
+      <IconButton icon={<ResetIcon />} label="Repeat" pressed={false} onClick={onClick} />
+    </>
+  ),
+  play: inEnglish(async ({ canvas }) => {
+    await expect(
+      canvas.getByRole('button', { name: 'Follow the page', pressed: true }),
+    ).toBeVisible();
+    await expect(canvas.getByRole('button', { name: 'Repeat', pressed: false })).toBeVisible();
+  }),
 };
 export const IconOnlyBusy: StoryObj<ButtonProps> = {
   render: ({ onClick }) => (
@@ -92,4 +110,33 @@ export const Group: StoryObj<ButtonProps> = {
     const group = canvas.getByRole('group', { name: 'History' });
     await expect(group.querySelectorAll('button')).toHaveLength(3);
   }),
+};
+
+/** Three steps of emphasis, each of them neutral or for what takes something away. */
+export const AllKinds: StoryObj<ButtonProps> = { render: () => <Kinds /> };
+
+/** In each size, everything that can stand in one row is as high as the button. */
+export const InARow: StoryObj<ButtonProps> = {
+  parameters: { place: 'none' },
+  render: () => <Heights />,
+  play: ({ canvasElement }) => {
+    canvasElement.querySelectorAll('[data-row]').forEach((row) => {
+      const heights = [...row.children].map((el) => Math.round(el.getBoundingClientRect().height));
+      void expect(new Set(heights).size, heights.join(' ')).toBe(1);
+    });
+  },
+};
+
+/**
+ * Only the last button, which deletes, is solid red. The one that leads there is red in its words alone.
+ */
+export const OnAScreen: StoryObj<ButtonProps> = {
+  parameters: { place: 'none' },
+  render: () => <InUse />,
+};
+
+/** For an app that shows much at once: `tokens={{ controlHeight: 28, fontSize: 14, space: 6 }}`. */
+export const Close: StoryObj<ButtonProps> = {
+  parameters: { place: 'none' },
+  render: () => <Dense />,
 };

@@ -63,7 +63,7 @@ Najimu は 1 枚の HTML ファイルでも動きます。バンドラーも、�
           h(
             Stack,
             { row: true },
-            h(Button, { tone: 'primary', onClick: () => setSaved(true) }, h(CheckIcon), ' Save'),
+            h(Button, { emphasis: 'strong', onClick: () => setSaved(true) }, h(CheckIcon), ' Save'),
           ),
           saved ? h(Notice, { tone: 'success' }, 'Everything is saved.') : null,
         );
@@ -85,8 +85,8 @@ Najimu は 1 枚の HTML ファイルでも動きます。バンドラーも、�
 - **バージョンは最後まで書きます。** `@najimu/ui` や `@latest` ではなく、`@najimu/ui@0.2.0-alpha.5` と書きます。1.0 まではバージョンによって props が変わることがあり、
   ビルドし直さないページは動き続けなければならないからです。いちばん新しいバージョンは [npm](https://www.npmjs.com/package/@najimu/ui) で確かめられます。
   `@najimu` のパッケージのバージョンは、どれも同じです
-- **JSX の代わりに `h()` を使います。** JSX にはビルドが要ります。`<Button tone="primary">Save</Button>` は、ビルドすると
-  `h(Button, { tone: 'primary' }, 'Save')` になります。子として関数を受け取る部品にも同じ書き方で関数を渡します。
+- **JSX の代わりに `h()` を使います。** JSX にはビルドが要ります。`<Button emphasis="strong">Save</Button>` は、ビルドすると
+  `h(Button, { emphasis: 'strong' }, 'Save')` になります。子として関数を受け取る部品にも同じ書き方で関数を渡します。
   `h(FormField, { label: 'Name' }, (control) => h(TextField, { ...control, name: 'name' }))`
 - **すべての部品が一度に届きます。** 通信の量はスクリプトが約 140 KB、スタイルが約 21 KB で、Preact がさらに 5 KB です。
   ページが自分でアイコンを描かないなら、インポートマップから `@najimu/icons` を外してください
@@ -172,4 +172,4 @@ Build this page with Najimu (@najimu/ui), in one HTML file without a build step.
 - **オフライン。** ページは開くたびに CDN を必要とします
 - **型。** 書いた props は何にも検査されません。間違った prop はエラーにならずに無視されます
 
-<!-- translated from: f67f6adf872f -->
+<!-- translated from: d5c67d233bc4 -->

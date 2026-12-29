@@ -5,26 +5,26 @@ import { logoWithName } from '../../../site/logo';
 /** The catalog around the components wears the same colors: those of packages/theme/src/tokens. */
 const COLORS = {
   light: {
-    ground: '#f7f7f5',
-    surface: '#ffffff',
-    hover: '#efeeec',
-    border: '#dfdedb',
-    line: '#84837f',
+    ground: '#f7f7f6',
+    surface: '#fefefd',
+    hover: '#e5e5e2',
+    border: '#dededb',
+    line: '#7f7f7f',
     text: '#201f1b',
-    muted: '#4e4d49',
+    muted: '#464643',
     accent: '#1f1f1c',
     onAccent: '#ffffff',
   },
   dark: {
-    ground: '#171613',
-    surface: '#21201d',
-    hover: '#2f2e2a',
-    border: '#41403c',
-    line: '#84837f',
-    text: '#ecebe9',
-    muted: '#bfbeb9',
-    accent: '#e9e7e1',
-    onAccent: '#100f0d',
+    ground: '#0f1012',
+    surface: '#1a1b1e',
+    hover: '#292a2e',
+    border: '#3b3d42',
+    line: '#7f7f7f',
+    text: '#ebecee',
+    muted: '#bbbdc2',
+    accent: '#e7e8eb',
+    onAccent: '#0c0d0f',
   },
 };
 
@@ -32,6 +32,8 @@ const look = (base: 'light' | 'dark'): ThemeVars => {
   const c = COLORS[base];
   return create({
     base,
+    // As large as the text of the components
+    fontSize: 16,
     brandTitle: 'Najimu',
     brandImage: logoWithName(c.accent),
     colorPrimary: c.accent,

@@ -14,6 +14,7 @@ import { inEnglish } from './language';
 const meta: Meta<TimeRangePickerProps> = {
   title: 'Data/Dashboards/TimeRangePicker',
   id: 'components-timerangepicker',
+  parameters: { place: 'center' },
   component: TimeRangePicker,
 };
 export default meta;

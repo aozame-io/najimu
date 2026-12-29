@@ -15,6 +15,7 @@ import { NIGHT } from './pictures';
 const meta: Meta<TicketProps> = {
   title: 'Data/Ticket',
   id: 'components-ticket',
+  parameters: { place: 352 },
   component: Ticket,
   args: {
     kind: 'Admit one',

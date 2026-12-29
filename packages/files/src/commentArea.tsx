@@ -111,10 +111,17 @@ function CommentPanel<Place extends CommentPlace>(props: PanelProps<Place>) {
         <span className={s['title']}>{words.comments}</span>
         {onAdd === undefined ? null : (
           <span onMouseDown={keepFocus} role="none">
-            <IconButton icon={<PlusIcon />} label={words.commentAdd} data-new="" onClick={onNew} />
+            <IconButton
+              size="s"
+              icon={<PlusIcon />}
+              label={words.commentAdd}
+              data-new=""
+              onClick={onNew}
+            />
           </span>
         )}
         <IconButton
+          size="s"
           icon={<CloseIcon />}
           label={words.close}
           onClick={() => {
@@ -260,7 +267,7 @@ export function CommentArea<Place extends CommentPlace>(props: CommentAreaProps<
                   {whole.label}
                 </Button>
               )}
-              <Button size="s" quiet onClick={() => pick(false)}>
+              <Button size="s" emphasis="quiet" onClick={() => pick(false)}>
                 {words.cancel}
               </Button>
             </div>

@@ -84,7 +84,7 @@ function NewTask({ onAdd }: { onAdd: (title: string, kind: string) => void }) {
           )}
         </FormField>
         <Stack row>
-          <Button tone="primary" onClick={add}>
+          <Button emphasis="strong" onClick={add}>
             Add
           </Button>
         </Stack>
@@ -165,7 +165,7 @@ export function TaskApp() {
       <Dialog id="clear" title="Delete the done tasks?" description="You cannot get them back.">
         <DialogActions>
           <Button closes="clear">Cancel</Button>
-          <Button closes="clear" tone="danger" onClick={clear}>
+          <Button closes="clear" emphasis="strong" tone="danger" onClick={clear}>
             Delete
           </Button>
         </DialogActions>

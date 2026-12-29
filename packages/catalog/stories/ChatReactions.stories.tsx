@@ -43,6 +43,7 @@ import s from './layout.module.css';
 const meta: Meta<ChatReactionsProps> = {
   title: 'Chat and calls/ChatReactions',
   id: 'components-chatreactions',
+  parameters: { place: 'center' },
   component: ChatReactions,
   subcomponents: {
     ReactionButton,

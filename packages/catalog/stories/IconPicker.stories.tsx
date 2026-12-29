@@ -32,6 +32,7 @@ import { inEnglish } from './language';
 const meta: Meta<IconPickerProps> = {
   title: 'Input/IconPicker',
   id: 'components-iconpicker',
+  parameters: { place: 'center' },
   component: IconPicker,
   subcomponents: { IconPickerButton, PickedIcon },
   args: { onChange: fn(), onPick: fn() },

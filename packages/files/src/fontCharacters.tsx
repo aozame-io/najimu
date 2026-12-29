@@ -139,6 +139,7 @@ export function FontCharacters({ family, characters, locale, noted }: Props) {
         {pages === 1 ? null : (
           <span className={s['pages']}>
             <IconButton
+              size="s"
               icon={<ChevronLeftIcon />}
               label={words.previousPage}
               aria-disabled={page === 0 ? 'true' : undefined}
@@ -146,6 +147,7 @@ export function FontCharacters({ family, characters, locale, noted }: Props) {
             />
             <span role="status">{words.fontPage(page + 1, pages)}</span>
             <IconButton
+              size="s"
               icon={<ChevronRightIcon />}
               label={words.nextPage}
               aria-disabled={page === pages - 1 ? 'true' : undefined}

@@ -70,7 +70,7 @@ export default function DarkPart() {
           <Heading level={2}>Always dark</Heading>
           <Switch defaultChecked>Notifications</Switch>
           <Stack row>
-            <Button tone="primary">Save</Button>
+            <Button emphasis="strong">Save</Button>
             <Button>Cancel</Button>
           </Stack>
         </Stack>
@@ -129,7 +129,7 @@ export default function OwnLook() {
   return (
     <UiProvider tokens={tokens}>
       <Stack row>
-        <Button tone="primary">Save</Button>
+        <Button emphasis="strong">Save</Button>
         <Button>Cancel</Button>
         <Switch defaultChecked>Notifications</Switch>
       </Stack>
@@ -142,7 +142,7 @@ export default function OwnLook() {
 - `radius`、`controlHeight` 和 `fontSize` 的单位是 px，更小和更大的一级会随之改变。`iconStyle` 是[图标的样式](./icons.md#styles)：`'line'`、`'solid'` 或 `'duotone'`。`iconCorners: 'sharp'` 让图标变成锐角，`iconStroke` 是线条粗细，`iconTone` 是双色调的填充浓度，在 0.2 不合适时才写。
 - `space` 是组件之间的间距，单位是 px，不写时为 8，其他间距会随之改变。`headingSize` 是页面标题的字号，`fontWeight` 和 `fontWeightBold` 是正文和标题的粗细。
 - `lineHeight` 是普通文字的行高，写成字号的倍数，不写时为 1.45。标题、代码和长文章保持自己的行高。
-- `surfaceRaised` 是卡片、菜单、对话框和按钮的背景，不写时由 `surface` 得出。`buttonBorder` 是按钮的边框，不写时与 `border` 相同。
+- `surfaceRaised` 是卡片、菜单、对话框和按钮的背景，不写时由 `surface` 得出。`buttonBorder` 是按钮的边框，不写时由 `text` 和 `surfaceRaised` 得出。
 - `shadow` 是菜单、对话框等浮起内容的阴影，`shadowSmall` 是较小的阴影。两者都可以写任意 `box-shadow` 或 `'none'`。
 - `chartColors: ['accent']` 会用你的主色绘制[图表](./charts.md#colors)和地图的第一个系列。其他系列的颜色可以接着写，最多再写七种。
 - `track` 是进度条的空白部分。它由文字颜色得出，所以加深 `border` 不会让空的进度条看起来像是满的。
@@ -226,11 +226,11 @@ export default function Night() {
 尺寸和文字，两套主题相同：
 
 - `--najimu-space-2xs` 到 `--najimu-space-3xl`：2、4、6、8、12、16、24、32px
-- `--najimu-text-s` 到 `--najimu-text-2xl`：12、14、16、20、32px
+- `--najimu-text-s` 到 `--najimu-text-2xl`：14、16、18、26、36px
 - `--najimu-line-height`：普通文字的行高，是字号的 1.45 倍
 - `--najimu-weight-normal`、`--najimu-weight-medium`、`--najimu-weight-bold`：400、600、600
 - `--najimu-radius-s`、`--najimu-radius-m`、`--najimu-radius-input`、`--najimu-radius-full`：圆角
-- `--najimu-control-s`、`--najimu-control-m`、`--najimu-control-l`、`--najimu-control-xl`：控件高度，24、28、32、40px
+- `--najimu-control-s`、`--najimu-control-m`、`--najimu-control-l`、`--najimu-control-xl`：控件高度，28、36、40、44px
 - `--najimu-shadow-s`、`--najimu-shadow-m`：阴影
 - `--najimu-motion-fast`、`--najimu-motion-slow`、`--najimu-motion-loop`：动画时长。对于在系统中选择减少动态效果的用户，全部为 0
 - `--najimu-motion-wait`：显示“加载中”之前等待的时长，0.3 秒。对于选择减少动态效果的用户也保持不变
@@ -301,10 +301,10 @@ export default function OwnButtons() {
       <Stack row>
         <Button size="s">Small</Button>
         <Button>Medium</Button>
-        <Button size="l" tone="primary">
+        <Button size="l" emphasis="strong">
           Large
         </Button>
-        <Button tone="primary" accent={{ light: '#b3261e', dark: '#ffb4ab' }}>
+        <Button emphasis="strong" accent={{ light: '#b3261e', dark: '#ffb4ab' }}>
           Another color
         </Button>
       </Stack>
@@ -320,4 +320,4 @@ export default function OwnButtons() {
 
 不要针对组件自己的类名（`najimu-button-btn` 等）编写 CSS。它们属于内部细节，任何版本都可能改变。
 
-<!-- translated from: e6a25a022906 -->
+<!-- translated from: f102ce52a287 -->

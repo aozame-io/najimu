@@ -32,7 +32,9 @@ const arrowOf = async (page: Page, select: Locator, end: 'left' | 'right'): Prom
       const edge = Math.ceil(3 * scale);
       const ground = light(edge, Math.floor(height / 2));
       const columns = Array.from({ length: Math.floor(24 * scale) - edge }, (_, i) => i + edge);
-      const rows = Array.from({ length: height - 2 * edge }, (_, i) => i + edge);
+      // Without the rows at the round corners, where the frame itself comes in from the end
+      const corner = Math.ceil(10 * scale);
+      const rows = Array.from({ length: height - 2 * corner }, (_, i) => i + corner);
       const marked = columns.map((x) => rows.filter((y) => Math.abs(light(x, y) - ground) > 90));
       const seen = marked.flatMap((ys, i) => (ys.length === 0 ? [] : [i]));
       const first = seen[0] ?? 0;

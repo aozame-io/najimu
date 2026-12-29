@@ -122,7 +122,7 @@ export default function Rename() {
           </FormField>
           <DialogActions>
             <Button closes="rename">Cancel</Button>
-            <Button type="submit" tone="primary">
+            <Button type="submit" emphasis="strong">
               Rename
             </Button>
           </DialogActions>
@@ -410,4 +410,4 @@ export default function Commands() {
 
 <!-- props: CommandPalette Command -->
 
-<!-- translated from: 1aaebdb1c937 -->
+<!-- translated from: 7ebc6d4dd921 -->

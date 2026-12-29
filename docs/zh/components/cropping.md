@@ -80,7 +80,7 @@ export default function CoverCrop() {
     <Stack gap="m" style={{ maxWidth: 420 }}>
       <ImageCrop crop={crop} label="Cover picture" />
       <Stack row gap="m">
-        <Button tone="primary" disabled={crop.state.status !== 'ready'} onClick={save}>
+        <Button emphasis="strong" disabled={crop.state.status !== 'ready'} onClick={save}>
           Use this part
         </Button>
         <span>{size}</span>
@@ -141,4 +141,4 @@ export default function Photo({ save }: { save: (picture: Blob) => Promise<void>
 
 <!-- props: ImageCrop -->
 
-<!-- translated from: e432bff29e37 -->
+<!-- translated from: b0063a673719 -->

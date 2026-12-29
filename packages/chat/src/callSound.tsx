@@ -86,7 +86,7 @@ export function CallSound({ streams, speaker }: CallSoundProps) {
         <div ref={keep} className={s['held']} role="alert">
           {words.callSoundHeld}
           <Button
-            tone="primary"
+            emphasis="strong"
             onClick={() => {
               setIsHeld(false);
               setTries((was) => was + 1);

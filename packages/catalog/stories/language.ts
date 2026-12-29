@@ -1,6 +1,8 @@
 /** The language chosen in the toolbar, for the text of the stories (../translated.ts). */
 import { jaAuth } from './auth/wordsJa';
 import { zhAuth } from './auth/wordsZh';
+import { jaButtons } from './buttons/wordsJa';
+import { zhButtons } from './buttons/wordsZh';
 import { jaCards } from './cards/wordsJa';
 import { zhCards } from './cards/wordsZh';
 import { jaCodes } from './codes/wordsJa';
@@ -11,6 +13,8 @@ import { jaEmails } from './emails/wordsViewJa';
 import { zhEmails } from './emails/wordsViewZh';
 import { jaFiles } from './files/wordsJa';
 import { zhFiles } from './files/wordsZh';
+import { jaInk } from './ink/wordsJa';
+import { zhInk } from './ink/wordsZh';
 import { jaOrganization } from './organization/wordsJa';
 import { zhOrganization } from './organization/wordsZh';
 import { jaSettings } from './settings/wordsJa';
@@ -68,6 +72,8 @@ const WORDS: Readonly<Record<string, Readonly<Record<string, string>>>> = {
     ...jaGuide,
     ...jaShare,
     ...jaMonitor,
+    ...jaButtons,
+    ...jaInk,
   },
   zh: {
     ...zhAuth,
@@ -92,6 +98,8 @@ const WORDS: Readonly<Record<string, Readonly<Record<string, string>>>> = {
     ...zhGuide,
     ...zhShare,
     ...zhMonitor,
+    ...zhButtons,
+    ...zhInk,
   },
 };
 

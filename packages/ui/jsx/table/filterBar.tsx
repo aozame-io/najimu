@@ -123,7 +123,7 @@ export function FilterBar(props: FilterBarProps) {
                 }}
               />
               <Button
-                quiet
+                emphasis="quiet"
                 size="s"
                 onClick={() => {
                   focusBar();
@@ -149,10 +149,10 @@ export function FilterBar(props: FilterBarProps) {
         ) : null}
         <div className={s['end']}>
           <DialogActions>
-            <Button quiet onClick={clear}>
+            <Button emphasis="quiet" onClick={clear}>
               {words.clearFilters}
             </Button>
-            <Button tone="primary" onClick={() => setIsOpen(false)}>
+            <Button emphasis="strong" onClick={() => setIsOpen(false)}>
               {count === undefined ? words.done : words.showFound(count)}
             </Button>
           </DialogActions>

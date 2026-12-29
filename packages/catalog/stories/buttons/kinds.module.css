@@ -1,0 +1,36 @@
+.row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--najimu-space-m);
+  align-items: center;
+}
+
+.row > input,
+.row > select,
+.row > :last-child {
+  width: 144px;
+}
+
+.head {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--najimu-space-m);
+  align-items: center;
+}
+
+.head > h2,
+.gap {
+  flex: 1;
+}
+
+.end {
+  text-align: end;
+  white-space: nowrap;
+}
+
+.screens {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--najimu-space-xl);
+  max-width: 720px;
+}

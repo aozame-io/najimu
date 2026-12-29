@@ -4,10 +4,8 @@
  * 名前・役割・状態が付いていることは axe と部品の試験が見ている。ここで見るのは、それが**声になるか**:
  * フォーカスが移ったとき、状態が変わったとき、画面に知らせが出たときに、読み上げソフトが何を読むか。
  */
-import { storyUrl } from '../catalogs';
 import { expect, test } from './heard';
-
-const story = (id: string): string => storyUrl('preact', id);
+import { open } from './open';
 
 test.describe('Najimu with a screen reader', () => {
   test.beforeEach(({ screenReader }, testInfo) => {
@@ -26,7 +24,7 @@ test.describe('Najimu with a screen reader', () => {
     screenReader,
     heard,
   }) => {
-    await page.goto(story('examples-manage-a-team--default'));
+    await open(page, 'components-applayout--whole-app');
     await expect(page.getByRole('heading', { name: 'Members' })).toBeVisible();
     await screenReader.navigateToWebContent();
 
@@ -47,7 +45,7 @@ test.describe('Najimu with a screen reader', () => {
     screenReader,
     heard,
   }) => {
-    await page.goto(story('examples-manage-a-team--default'));
+    await open(page, 'components-applayout--whole-app');
     await expect(page.getByRole('heading', { name: 'Members' })).toBeVisible();
     await screenReader.navigateToWebContent();
 
@@ -67,7 +65,7 @@ test.describe('Najimu with a screen reader', () => {
   });
 
   test('should say a toast that a menu item shows', async ({ page, screenReader, heard }) => {
-    await page.goto(story('examples-manage-a-team--default'));
+    await open(page, 'components-applayout--whole-app');
     await expect(page.getByRole('heading', { name: 'Members' })).toBeVisible();
     await screenReader.navigateToWebContent();
 
@@ -82,11 +80,10 @@ test.describe('Najimu with a screen reader', () => {
     screenReader,
     heard,
   }) => {
-    await page.goto(story('components-switch--on'));
+    await open(page, 'components-switch--on');
     const field = page.getByRole('switch', { name: 'Dark mode' });
     await expect(field).toBeVisible();
 
-    // The switch is all there is on the page, so going to the content may already read it
     await heard.after(
       async () => {
         await screenReader.navigateToWebContent();
@@ -104,7 +101,7 @@ test.describe('Najimu with a screen reader', () => {
     screenReader,
     heard,
   }) => {
-    await page.goto(story('examples-manage-a-team--default'));
+    await open(page, 'components-applayout--whole-app');
     await expect(page.getByRole('heading', { name: 'Members' })).toBeVisible();
     await screenReader.navigateToWebContent();
 

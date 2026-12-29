@@ -12,7 +12,7 @@ const open = () => console.log('open');
 
 document.body.append(
   toolButton({ icon: drawing(search, searchSolid), label: 'Search', onClick: open }),
-  button({ tone: 'primary', onClick: open }, 'Open'),
+  button({ emphasis: 'strong', onClick: open }, 'Open'),
   h('p', null, badge({ tone: 'success' }, 'Paid'), ' Order 12'),
 );
 ```
@@ -24,18 +24,18 @@ React、Preact、hono/jsx のアプリでは[部品](./components/index.md)を�
 
 ## 入っているもの {#what-there-is}
 
-| 使いみち     | 関数                                                                                                              |
-| ------------ | ----------------------------------------------------------------------------------------------------------------- |
-| 文字と状態   | `badge`、`dot`、`muted`、`empty`、`errorBox`、`errorArtSvg`、`disclosure`、`kbd`                                  |
-| ボタン       | `button`                                                                                                          |
-| 入力欄       | `textField`、`textArea`、`selectField`、`switchField`、`choice`、`choices`、`fileField`、`setInvalid`             |
-| 色           | `colorField`、`colorInput`、`colorSwatches`、`colorSample`                                                        |
-| 表           | `table`、`tableSection`                                                                                           |
-| ツールバー   | `tool`、`toolButton`、`toolSelect`、`toolMenu`、`toolSeparator`、`setToolActive`、`toggleSelectList`、`keepFocus` |
-| メニュー     | `menuAnchor`、`menuBody`、`menuCheckbox`、`menuField`、`menuDetails`、`menuItemForKey`                            |
-| パネルとタブ | `panelHeader`、`logList`、`logName`、`logText`、`tabList`、`tab`、`selectTab`                                     |
-| アイコン     | `icon`、`drawing`                                                                                                 |
-| 補助         | `h`、`cx`、`toggleClass`、`hasClass`、`valueOf`、`checkedOf`、`deviceOf`                                          |
+| 使いみち     | 関数                                                                                                                          |
+| ------------ | ----------------------------------------------------------------------------------------------------------------------------- |
+| 文字と状態   | `badge`、`dot`、`muted`、`empty`、`errorBox`、`errorArtSvg`、`disclosure`、`kbd`                                              |
+| ボタン       | `button`、`buttonLink`、`iconButton`                                                                                          |
+| 入力欄       | `textField`、`textArea`、`selectField`、`switchField`、`choice`、`choices`、`fileField`、`setInvalid`                         |
+| 色           | `colorField`、`colorInput`、`colorSwatches`、`colorSample`                                                                    |
+| 表           | `table`、`tableSection`                                                                                                       |
+| ツールバー   | `tool`、`toolButton`、`toolLink`、`toolSelect`、`toolMenu`、`toolSeparator`、`setToolActive`、`toggleSelectList`、`keepFocus` |
+| メニュー     | `menuAnchor`、`menuBody`、`menuCheckbox`、`menuField`、`menuDetails`、`menuItemForKey`                                        |
+| パネルとタブ | `panelHeader`、`logList`、`logName`、`logText`、`tabList`、`tab`、`selectTab`                                                 |
+| アイコン     | `icon`、`drawing`                                                                                                             |
+| 補助         | `h`、`cx`、`toggleClass`、`hasClass`、`valueOf`、`checkedOf`、`deviceOf`                                                      |
 
 `Select` と `Switch` は `selectField` と `switchField` です。`switch` が JavaScript の予約語だからです。
 
@@ -116,4 +116,4 @@ export const notFound = (): string => `<!doctype html>
 </html>`;
 ```
 
-<!-- translated from: 789ae75288ec -->
+<!-- translated from: a58b730ff41b -->

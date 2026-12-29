@@ -3,6 +3,7 @@
  * docs/icons.md の `<IconList />`。言葉で探せて、押すと import の 1 行をコピーする。
  * 絵と探し方は、Najimu のカタログの一覧（packages/catalog/stories/iconList.tsx）と同じものを使う。
  */
+import type { BlockProps } from '@najimu/docs';
 import {
   Empty,
   Heading,
@@ -56,7 +57,7 @@ function Drawing({ d, solid, style }: { d: string; solid: string; style: Style }
   );
 }
 
-export function IconList({ code }: { code: string | undefined }) {
+export default function IconList({ language: code }: BlockProps) {
   const text = wordsIn(code).icons;
   const groups: Record<string, string> = text.groups;
   const styles = styleWords(code);

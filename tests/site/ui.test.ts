@@ -4,9 +4,6 @@ import { describe, expect, test } from 'bun:test';
 import { exampleKey, withUi } from '../../site/ui/markdown';
 import { describeUi, type Described } from '../../site/ui/props';
 
-const token = (type: string, info: string, content = '') => ({ type, info, content });
-const html = (content: string) => token('html_block', '', content);
-
 const BUTTON: Described = {
   name: 'Button',
   element: 'button',
@@ -23,31 +20,26 @@ const BUTTON: Described = {
 const described = () => new Map([['Button', BUTTON]]);
 
 describe('動く見本', () => {
+  const live = '```tsx file=src/Save.tsx live=320\na\n```';
+  const plain = '```tsx file=src/Other.tsx\n<!-- b -->\n```';
+
   test('live の付いたコードの上にだけ出し、コードは残す', () => {
-    const live = token('fence', 'tsx file=src/Save.tsx live=320');
-    const plain = token('fence', 'tsx file=src/Other.tsx');
-    expect(withUi('forms.md', [live, plain], described, html)).toEqual([
-      html(
-        '<iframe class="najimu-example" title="Live example: Save" data-show="forms-Save" loading="lazy" style="min-height:322px"></iframe>\n',
-      ),
-      live,
-      plain,
-    ]);
+    expect(withUi('forms.md', `# A\n\n${live}\n\n${plain}\n`, described)).toBe(
+      `# A\n\n<LiveExample show="forms-Save" height="320" />\n\n${live}\n\n${plain}\n`,
+    );
   });
 
   test('訳のページは、原文のページの見本を出す', () => {
-    const live = token('fence', 'tsx file=src/Save.tsx live');
-    const [example] = withUi('ja/forms.md', [live], described, html);
-    expect(example?.content).toContain('title="動く見本: Save"');
-    expect(example?.content).toContain(`data-show="${exampleKey('forms.md', 'src/Save.tsx')}"`);
+    const shown = withUi('ja/forms.md', live.replace('=320', ''), described);
+    expect(shown).toStartWith(
+      `<LiveExample show="${exampleKey('forms.md', 'src/Save.tsx')}" height="0" />`,
+    );
   });
 });
 
 describe('props の表', () => {
   const table = (page: string, names: string) =>
-    withUi(page, [html(`<!-- props: ${names} -->\n`)], described, html)
-      .map(({ content }) => content)
-      .join('');
+    withUi(page, `<!-- props: ${names} -->\n`, described);
 
   test('型と説明の記号を HTML として読ませない', () => {
     const shown = table('index.md', 'Button');
@@ -65,8 +57,8 @@ describe('props の表', () => {
   });
 
   test('ふつうのコメントはそのまま', () => {
-    const comment = html('<!-- props are great -->\n');
-    expect(withUi('index.md', [comment], described, html)).toEqual([comment]);
+    const comment = '<!-- props are great -->\n';
+    expect(withUi('index.md', comment, described)).toBe(comment);
   });
 });
 
@@ -77,7 +69,7 @@ test('部品のソースから、型・必須・既定値・説明を読む', ()
   expect(heading).toMatchObject({ required: true });
   expect(heading?.description).not.toBe('');
   const tone = found.get('Button')?.props.find(({ name }) => name === 'tone');
-  expect(tone?.type).toContain("'primary'");
+  expect(tone?.type).toContain("'danger'");
   expect(tone?.fallback).toBeDefined();
 });
 

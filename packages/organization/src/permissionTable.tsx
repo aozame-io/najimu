@@ -123,7 +123,7 @@ export function PermissionTable(props: PermissionTableProps) {
     );
   };
   return (
-    <div ref={ref}>
+    <div ref={ref} className={s['permissions']}>
       <Table label={label}>
         <thead>
           <tr>

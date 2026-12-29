@@ -120,7 +120,7 @@ await send({ to: user.email, subject: mail.subject, html: mail.html, text: mail.
 ## 检查过的内容 {#what-was-checked}
 
 - 在 Chromium 中：全部 15 封邮件、三种语言，宽度 320px、375px 和 700px，浅色和深色，并在去掉 `<style>` 后再检查一次。
-  没有比窗口更宽的内容，也没有小于 12px 的文字
+  没有比窗口更宽的内容，也没有小于 14px 的文字
 - 通过测试：来自外部的每个值和每个链接（见上文）、颜色与设计令牌一致、每段文字的对比度达到 4.5 比 1、
   HTML 与纯文本内容相同、三种语言的部分相同
 
@@ -128,4 +128,4 @@ await send({ to: user.email, subject: mail.subject, html: mail.html, text: mail.
 也没有查看客户端为深色模式自行改变颜色时的效果。上文关于它们的说明来自它们的文档，以及公开的支持情况表。
 在发给别人之前，请先发给自己，并在你的用户阅读邮件的地方查看。中文尚未经过母语者审阅。
 
-<!-- translated from: ac2fb78f01f0 -->
+<!-- translated from: 8dec3b65391a -->

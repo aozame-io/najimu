@@ -88,6 +88,7 @@ export function TransferRow<T extends Transfer>(props: RowProps<T>) {
       ) : null}
       {end === undefined ? null : (
         <IconButton
+          size="s"
           icon={<CloseIcon />}
           label={(busy ? words.stop : own.remove)(name)}
           onClick={(e: Pressed) => {

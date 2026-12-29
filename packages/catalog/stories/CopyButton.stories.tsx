@@ -16,6 +16,7 @@ import { HILLS } from './pictures';
  */
 const meta: Meta<CopyButtonProps> = {
   title: 'Components/CopyButton',
+  parameters: { place: 'center' },
   component: CopyButton,
   argTypes: {
     image: { control: false },

@@ -157,7 +157,7 @@ export function ChatEdit({
           {cancelLabel ?? words.cancel}
         </Button>
         <Button
-          tone="primary"
+          emphasis="strong"
           size="s"
           aria-disabled={text.trim() === '' ? 'true' : undefined}
           onClick={save}

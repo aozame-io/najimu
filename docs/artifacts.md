@@ -63,7 +63,7 @@ For an app of your own, [install the package](./install.md) instead. A bundler t
           h(
             Stack,
             { row: true },
-            h(Button, { tone: 'primary', onClick: () => setSaved(true) }, h(CheckIcon), ' Save'),
+            h(Button, { emphasis: 'strong', onClick: () => setSaved(true) }, h(CheckIcon), ' Save'),
           ),
           saved ? h(Notice, { tone: 'success' }, 'Everything is saved.') : null,
         );
@@ -85,8 +85,8 @@ What differs from an app with a bundler:
 - **Write the versions out.** `@najimu/ui@0.2.0-alpha.5`, not `@najimu/ui` or `@latest`: until 1.0, props can change between versions, and
   a page nobody builds again should keep working. The newest version is on [npm](https://www.npmjs.com/package/@najimu/ui).
   All `@najimu` packages have the same version numbers
-- **`h()` instead of JSX.** JSX needs a build step. `h(Button, { tone: 'primary' }, 'Save')` is what
-  `<Button tone="primary">Save</Button>` becomes. A component that takes a function as its child gets one the same way:
+- **`h()` instead of JSX.** JSX needs a build step. `h(Button, { emphasis: 'strong' }, 'Save')` is what
+  `<Button emphasis="strong">Save</Button>` becomes. A component that takes a function as its child gets one the same way:
   `h(FormField, { label: 'Name' }, (control) => h(TextField, { ...control, name: 'name' }))`
 - **All components come at once**, about 140 KB of script and 21 KB of styles over the network, and Preact with 5 KB more.
   Leave `@najimu/icons` out of the import map when the page draws no icons of its own

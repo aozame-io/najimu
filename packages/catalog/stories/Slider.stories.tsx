@@ -18,6 +18,7 @@ import { inEnglish } from './language';
 const meta: Meta<SliderProps> = {
   title: 'Input/Slider',
   id: 'components-slider',
+  parameters: { place: 420 },
   component: Slider,
   subcomponents: { RangeSlider },
   args: { value: 40, format: (value) => `${String(value)}%` },

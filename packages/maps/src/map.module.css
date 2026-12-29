@@ -1,5 +1,6 @@
 .map {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: var(--najimu-space-m);
   min-width: 0;
   margin: 0;

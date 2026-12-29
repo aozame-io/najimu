@@ -127,7 +127,7 @@ export default function RightToLeft() {
           items={[{ title: 'الرئيسية', href: '#home' }, { title: 'الطلبات' }]}
         />
         <Stack row>
-          <Button tone="primary">حفظ</Button>
+          <Button emphasis="strong">حفظ</Button>
           <Button>إلغاء</Button>
         </Stack>
       </Stack>
@@ -138,4 +138,4 @@ export default function RightToLeft() {
 
 在自己的 CSS 中，请写 `margin-inline-start` 而不是 `margin-left`，这样你的部分也会一起反转。
 
-<!-- translated from: 1c70b8274aba -->
+<!-- translated from: 0b8c433a1dd2 -->

@@ -74,7 +74,7 @@ export function FileActions({ files, isTrash, ...doing }: ActionsProps) {
   );
 }
 
-const quiet = { quiet: true, size: 's' } as const;
+const quiet = { emphasis: 'quiet', size: 's' } as const;
 
 /** The buttons of the bar that shows while files are chosen. */
 export function ChosenActions({ files, isTrash, ...doing }: ActionsProps) {

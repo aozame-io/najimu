@@ -108,7 +108,7 @@ function NewKey({ shown, onMade }: { shown: boolean; onMade: (name: string) => v
           </Choice>
           {keptError === '' ? null : <ErrorBox alert>{keptError}</ErrorBox>}
           <DialogActions>
-            <Button tone="primary" onClick={done}>
+            <Button emphasis="strong" onClick={done}>
               All done
             </Button>
           </DialogActions>
@@ -152,7 +152,7 @@ function NewKey({ shown, onMade }: { shown: boolean; onMade: (name: string) => v
             </FormField>
             <DialogActions>
               <Button closes="new-key">Cancel</Button>
-              <Button type="submit" tone="primary" busy={isBusy}>
+              <Button type="submit" emphasis="strong" busy={isBusy}>
                 Make the key
               </Button>
             </DialogActions>
@@ -209,7 +209,7 @@ export function Keys({ shown = false }: { shown?: boolean | undefined }) {
       <Apps />
       <Stack row align="between">
         <Heading level={2}>API keys</Heading>
-        <Button tone="primary" opens="new-key">
+        <Button emphasis="strong" opens="new-key">
           New key…
         </Button>
       </Stack>

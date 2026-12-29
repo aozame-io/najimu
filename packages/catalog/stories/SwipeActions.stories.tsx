@@ -18,6 +18,7 @@ import { inEnglish } from './language';
  */
 const meta: Meta<SwipeActionsProps> = {
   title: 'Components/SwipeActions',
+  parameters: { place: 420 },
   component: SwipeActions,
   argTypes: { actions: { control: false }, children: { control: false } },
 };

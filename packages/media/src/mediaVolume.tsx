@@ -49,6 +49,7 @@ export function MediaVolume({
     <span {...lookOf(s['volume'], look)}>
       {onMutedChange === undefined ? null : (
         <IconButton
+          size="s"
           icon={level === 0 ? <VolumeOffIcon /> : <VolumeIcon />}
           label={words.mute}
           aria-pressed={muted ? 'true' : 'false'}

@@ -65,7 +65,7 @@ export function PlaceList(props: PlaceListProps) {
         })}
       </ul>
       {left > 0 ? (
-        <Button quiet onClick={() => setShown(shown + STEP)}>
+        <Button emphasis="quiet" onClick={() => setShown(shown + STEP)}>
           {words.more(Math.min(STEP, left))}
         </Button>
       ) : null}

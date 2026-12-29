@@ -72,7 +72,7 @@ function OrderForm({ onSend }: { onSend: (sent: Sent) => void }) {
         <FormField label={t.name} required={t.required} error={error}>
           {(control) => <TextField {...control} name="name" autoComplete="nickname" />}
         </FormField>
-        <Button type="submit" tone="primary">
+        <Button type="submit" emphasis="strong">
           {t.send}
         </Button>
       </Stack>

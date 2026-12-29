@@ -72,7 +72,7 @@ export function Drawer(all: DrawerProps) {
       {/* Only for a finger or the mouse: the button beside it closes the sheet for everyone */}
       {isSheet ? <span ref={handleRef} className={s['handle']} aria-hidden="true" /> : null}
       <span ref={closeRef} className={s['close']}>
-        <IconButton icon={<CloseIcon />} label={closeLabel ?? words.close} closes={id} />
+        <IconButton size="s" icon={<CloseIcon />} label={closeLabel ?? words.close} closes={id} />
       </span>
       {children}
     </Dialog>
@@ -106,7 +106,8 @@ export type ConfirmDialogProps = {
   action?: ComponentProps<'form'>['action'];
   /** What the form sends along, as hidden fields. */
   children?: ReactNode;
-  tone?: 'primary' | 'danger';
+  /** `danger`, unless it is given: most of what is asked about takes something away. */
+  tone?: 'neutral' | 'danger';
   /**
    * What was confirmed is under way: the dialog stays, and nothing in it can be pressed. Once it is
    * over the dialog closes by itself, or stays when there is an `error`. Say it in `onConfirm`, before
@@ -202,6 +203,7 @@ export function ConfirmDialog(props: ConfirmDialogProps) {
         {cancelLabel}
       </Button>
       <Button
+        emphasis="strong"
         tone={tone}
         busy={busy}
         // With nothing to tell the app the browser closes it, without client JavaScript too

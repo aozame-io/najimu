@@ -7,7 +7,7 @@ import { Button, IconButton, Stack } from '@najimu/ui/react';
 export default function Buttons() {
   return (
     <Stack row>
-      <Button tone="primary">Save</Button>
+      <Button emphasis="strong">Save</Button>
       <Button>Cancel</Button>
       <Button tone="danger">Delete…</Button>
       <Button disabled>Publish</Button>
@@ -18,8 +18,9 @@ export default function Buttons() {
 }
 ```
 
-- `primary` は、その画面でいちばんしてほしいこと 1 つに使います。2 つあると、どちらも目立ちません
-- `danger` は、元に戻せないことに使います。実行する前に [`ConfirmDialog`](./overlays.md#ask-before-you-delete) で確かめてください
+- `emphasis="strong"` は、その画面でいちばんしてほしいこと 1 つに使います。2 つあると、どちらも目立ちません。`emphasis="quiet"` には線がなく、バーや行の中、もっと大事なボタンの横で使います
+- `tone="danger"` は、何かを消すことに使います。実行する前に [`ConfirmDialog`](./overlays.md#ask-before-you-delete) で確かめてください。赤のベタ塗りになるのは、本当に消す最後のボタンだけです
+- `size` は `s`、`m`、`l` です。同じ大きさなら、ボタン、入力欄、`SegmentedControl` の高さがそろいます
 - ラベルには何が起きるかを書きます。「OK」ではなく「レポートを削除」です。先にダイアログが開くなら、最後に `…` を付けます
 - 押せないボタンでは、押せない理由が伝わりません。押せるままにして、押したあとに足りないものを伝えるほうがよいことも多いです
 - `busy` は押したあとに待つ間に使います。フォーカスはボタンに残り、もう一度押しても何も起きません
@@ -37,7 +38,7 @@ import { ButtonLink } from '@najimu/ui/react';
 
 export default function GetStarted() {
   return (
-    <ButtonLink href="https://aozame-io.github.io/najimu/install" target="_blank" tone="primary">
+    <ButtonLink href="https://aozame-io.github.io/najimu/install" target="_blank" emphasis="strong">
       Get started
     </ButtonLink>
   );
@@ -153,4 +154,4 @@ export default function History() {
 
 <!-- props: ButtonGroup -->
 
-<!-- translated from: d20a4e16eb34 -->
+<!-- translated from: 469fe1286925 -->

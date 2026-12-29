@@ -5,8 +5,8 @@ your page has to do.
 
 ## What the components do
 
-- **Larger to press**: where the finger is the pointer (`pointer: coarse`), buttons, fields and rows are 36px high,
-  not 28px. A tablet with a mouse keeps the small ones
+- **Larger to press**: where the finger is the pointer (`pointer: coarse`), buttons, fields and rows are 40px high,
+  not 36px. A tablet with a mouse keeps the small ones
 - **No zoom into fields**: Safari on a phone zooms the page when a field with text under 16px gets the focus, and stays
   there. On touch, the text in fields is 16px
 - **Narrow windows**: nothing is wider than a window of 320px. `AppLayout` folds its menu into a `Drawer` under 760px

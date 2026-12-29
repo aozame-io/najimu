@@ -111,7 +111,7 @@ export default function Hello() {
   return (
     <Stack>
       <Stack row>
-        <Button tone="primary" onClick={() => setSaved(true)}>
+        <Button emphasis="strong" onClick={() => setSaved(true)}>
           Save
         </Button>
       </Stack>
@@ -175,7 +175,7 @@ export function Hello() {
   const [saved, setSaved] = useState(false);
   return (
     <Stack>
-      <Button tone="primary" onClick={() => setSaved(true)}>
+      <Button emphasis="strong" onClick={() => setSaved(true)}>
         Save
       </Button>
       {saved ? <Notice tone="success">Everything is saved.</Notice> : null}
@@ -261,4 +261,4 @@ Najimu は最新の Chrome、Edge、Firefox、Safari に向けて作っていま
 `Button` を 1 つ描いてみてください。ブラウザーの素のボタンに見えるなら、スタイルが入っていません。Hono なら `UiProvider` があるか、
 ほかのフレームワークなら、パッケージが読み込む CSS をバンドラーが扱えるかを見てください。ダークテーマでページが白いままなら、`body` の指定がありません。
 
-<!-- translated from: e31f52db9cf5 -->
+<!-- translated from: 56889e8ac06c -->

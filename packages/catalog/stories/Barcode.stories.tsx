@@ -17,6 +17,7 @@ import { inEnglish } from './language';
 const meta: Meta<BarcodeProps> = {
   title: 'Data/Barcode',
   id: 'components-barcode',
+  parameters: { place: 'center' },
   component: Barcode,
   args: { value: '4901234567894', kind: 'ean_13' },
   argTypes: {

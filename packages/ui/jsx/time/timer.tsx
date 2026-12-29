@@ -64,7 +64,7 @@ export function Timer({ duration, label, extendBy = 60, onDone, ...look }: Timer
         {running ? (
           <Button onClick={timer.pause}>{words.pause}</Button>
         ) : (
-          <Button tone="primary" disabled={total === 0} onClick={timer.start}>
+          <Button emphasis="strong" disabled={total === 0} onClick={timer.start}>
             {begun && !done ? words.resume : words.start}
           </Button>
         )}
@@ -76,7 +76,7 @@ export function Timer({ duration, label, extendBy = 60, onDone, ...look }: Timer
           </Button>
         ) : null}
         <Button
-          quiet
+          emphasis="quiet"
           disabled={fresh}
           onClick={(e: { currentTarget: unknown }) => {
             focusFirst(e.currentTarget);

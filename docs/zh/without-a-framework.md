@@ -12,7 +12,7 @@ const open = () => console.log('open');
 
 document.body.append(
   toolButton({ icon: drawing(search, searchSolid), label: 'Search', onClick: open }),
-  button({ tone: 'primary', onClick: open }, 'Open'),
+  button({ emphasis: 'strong', onClick: open }, 'Open'),
   h('p', null, badge({ tone: 'success' }, 'Paid'), ' Order 12'),
 );
 ```
@@ -24,18 +24,18 @@ React、Preact 或 hono/jsx 的应用请使用[组件](./components/index.md)。
 
 ## 包含的内容 {#what-there-is}
 
-| 用途       | 函数                                                                                                              |
-| ---------- | ----------------------------------------------------------------------------------------------------------------- |
-| 文字和状态 | `badge`、`dot`、`muted`、`empty`、`errorBox`、`errorArtSvg`、`disclosure`、`kbd`                                  |
-| 按钮       | `button`                                                                                                          |
-| 输入框     | `textField`、`textArea`、`selectField`、`switchField`、`choice`、`choices`、`fileField`、`setInvalid`             |
-| 颜色       | `colorField`、`colorInput`、`colorSwatches`、`colorSample`                                                        |
-| 表格       | `table`、`tableSection`                                                                                           |
-| 工具栏     | `tool`、`toolButton`、`toolSelect`、`toolMenu`、`toolSeparator`、`setToolActive`、`toggleSelectList`、`keepFocus` |
-| 菜单       | `menuAnchor`、`menuBody`、`menuCheckbox`、`menuField`、`menuDetails`、`menuItemForKey`                            |
-| 面板和标签 | `panelHeader`、`logList`、`logName`、`logText`、`tabList`、`tab`、`selectTab`                                     |
-| 图标       | `icon`、`drawing`                                                                                                 |
-| 辅助       | `h`、`cx`、`toggleClass`、`hasClass`、`valueOf`、`checkedOf`、`deviceOf`                                          |
+| 用途       | 函数                                                                                                                          |
+| ---------- | ----------------------------------------------------------------------------------------------------------------------------- |
+| 文字和状态 | `badge`、`dot`、`muted`、`empty`、`errorBox`、`errorArtSvg`、`disclosure`、`kbd`                                              |
+| 按钮       | `button`、`buttonLink`、`iconButton`                                                                                          |
+| 输入框     | `textField`、`textArea`、`selectField`、`switchField`、`choice`、`choices`、`fileField`、`setInvalid`                         |
+| 颜色       | `colorField`、`colorInput`、`colorSwatches`、`colorSample`                                                                    |
+| 表格       | `table`、`tableSection`                                                                                                       |
+| 工具栏     | `tool`、`toolButton`、`toolLink`、`toolSelect`、`toolMenu`、`toolSeparator`、`setToolActive`、`toggleSelectList`、`keepFocus` |
+| 菜单       | `menuAnchor`、`menuBody`、`menuCheckbox`、`menuField`、`menuDetails`、`menuItemForKey`                                        |
+| 面板和标签 | `panelHeader`、`logList`、`logName`、`logText`、`tabList`、`tab`、`selectTab`                                                 |
+| 图标       | `icon`、`drawing`                                                                                                             |
+| 辅助       | `h`、`cx`、`toggleClass`、`hasClass`、`valueOf`、`checkedOf`、`deviceOf`                                                      |
 
 `Select` 和 `Switch` 对应 `selectField` 和 `switchField`，因为 `switch` 是 JavaScript 的保留字。
 
@@ -114,4 +114,4 @@ export const notFound = (): string => `<!doctype html>
 </html>`;
 ```
 
-<!-- translated from: 789ae75288ec -->
+<!-- translated from: a58b730ff41b -->

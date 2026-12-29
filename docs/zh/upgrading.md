@@ -32,7 +32,7 @@
 
 ### 颜色变为墨色 {#the-colors-are-ink}
 
-这一项**不报错**。没有传入 `accent` 的应用，主色从靛蓝变为墨色：浅色主题中接近黑色，深色主题中接近白色。主要按钮、链接、已选内容、开关、焦点线，以及单色的图表和地图都会随之改变。灰色略微偏暖，成功、注意、失败的颜色更沉稳。有多个系列的图表的八种颜色不变。
+这一项**不报错**。没有传入 `accent` 的应用，主色从靛蓝变为墨色：浅色主题中接近黑色，深色主题中接近白色。主要按钮、链接、已选内容、开关、焦点线，以及单色的图表和地图都会随之改变。灰色也略有变化，成功、注意、失败的颜色更沉稳。有多个系列的图表的八种颜色不变。
 
 传入了 `accent` 的应用保留自己的主色，只有灰色和状态颜色会改变。如果应用只靠主色来表示某些内容，例如在自己的 CSS 中用 `--najimu-accent` 做标记，请检查一遍：墨色在文字旁边并不醒目。
 
@@ -58,7 +58,55 @@ const before: Tokens = {
 export default function ColorsOfBefore() {
   return (
     <UiProvider tokens={before}>
-      <Button tone="primary">Save</Button>
+      <Button emphasis="strong">Save</Button>
+    </UiProvider>
+  );
+}
+```
+
+### 按钮的强弱用 `emphasis` 表示 {#buttons-say-how-strong-they-are}
+
+以前由 `tone` 和 `quiet` 两个 prop 决定外观，现在分开了：`emphasis` 表示按钮有多醒目，`tone` 只表示含义。TypeScript 会指出需要修改的地方，只有第三行**不报错**。
+
+| 以前                             | 现在                                                   | 原因                                             |
+| -------------------------------- | ------------------------------------------------------ | ------------------------------------------------ |
+| `<Button tone="primary">`        | `<Button emphasis="strong">`                           | 实心墨色，用于最希望用户按下的按钮               |
+| `<Button quiet>`                 | `<Button emphasis="quiet">`                            | 指针移上去之前没有底框                           |
+| `<Button tone="danger">`         | 保持不变；最终执行删除的按钮再加上 `emphasis="strong"` | 只写 `danger` 时，从实心红色变为红色的边框和文字 |
+| `ButtonTone`                     | `ButtonEmphasis`                                       | prop 的类型名                                    |
+| `<Notice tone="info">`           | `<Notice tone="neutral">`                              | 与 `Badge` 的名称一致                            |
+| `<ConfirmDialog tone="primary">` | `<ConfirmDialog tone="neutral">`                       | 同上                                             |
+| `<KeyButton tone="accent">`      | `<KeyButton emphasis="strong">`                        | 结束输入的键                                     |
+| `<KeyButton tone="strong">`      | `<KeyButton emphasis="quiet">`                         | 执行操作的键，例如删除                           |
+
+大部分可以用 [scripts/rewriteLooks.ts](https://github.com/aozame-io/najimu/blob/main/scripts/rewriteLooks.ts) 改写。把这一个文件保存到应用中，用 Bun 运行。它不会改写按键的部分：
+
+```bash
+bun rewriteLooks.ts src          # says what it would do
+bun rewriteLooks.ts src --write  # writes it
+```
+
+之后会列出需要由人来决定的行，例如每一处 `tone="danger"`。
+
+### 文字变大，页面列表通到顶部 {#larger-text-and-pages-up-to-the-top}
+
+这一项也**不报错**。
+
+- **文字和控件变大了**：正文从 14px 变为 16px，小字从 12px 变为 14px，按钮和输入框的高度从 28px 变为 36px。原本高度刚好的行可能需要更多空间。可以像下面这样用 `tokens` 恢复原来的大小
+- **底色变为浅灰色**，卡片不再有边框，直接以面的形式放在底色上。已选内容的底下是淡墨，实心的墨色只留给最希望用户按下的按钮
+- **`AppLayout` 的页面列表一直通到窗口顶部**，顶部栏只在内容的上方。`title` 显示在页面列表的上方。放入带有 `title` 的 `Sidebar` 时，那里显示 `Sidebar` 的标题，`AppLayout` 的 `title` 留在顶部栏。没有恢复原来排列的 prop：传给 `nav` 和 `title` 的内容可以照常使用
+- **不加 `navResizable` 也可以拖动页面列表的边缘**。传入 `navResizable={false}` 则固定不动
+- **在电脑上，窗口变窄时页面列表也留在侧边**，只有窄于 480px 时才收进按钮。传入 `navNarrow="drawer"` 则与以前相同
+- **`Badge` 和 `Tag` 的 `accent`** 不再填充，而是文字周围的墨色细线
+- **带有 `collapsible` 的 `NavList` 的箭头**从名称后面移到了前面
+
+```tsx file=src/SizesOfBefore.tsx
+import { Button, UiProvider } from '@najimu/ui/react';
+
+export default function SizesOfBefore() {
+  return (
+    <UiProvider tokens={{ fontSize: 14, controlHeight: 28 }}>
+      <Button emphasis="strong">Save</Button>
     </UiProvider>
   );
 }
@@ -90,4 +138,4 @@ export default function ColorsOfBefore() {
 
 不需要改写。只有一处外观不同：只有一种颜色的图表和地图会使用主题的 `accent`。在系列上写 `color: 1` 就会恢复原来的颜色。
 
-<!-- translated from: 190fc1f03292 -->
+<!-- translated from: b13894a79e05 -->

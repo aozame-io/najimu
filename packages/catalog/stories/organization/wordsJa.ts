@@ -39,4 +39,5 @@ export const jaOrganization: Readonly<Record<string, string>> = {
   'Farid Haddad': 'ファリド・ハダド',
   'The department is deleted.': '部署を削除しました。',
   'Job title': '役職',
+  'An invitation has expired.': '招待の期限が切れました。',
 };

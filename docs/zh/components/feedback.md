@@ -301,7 +301,7 @@ export default function Missing() {
       kind="notFound"
       code="404"
       actions={
-        <ButtonLink href="/" tone="primary">
+        <ButtonLink href="/" emphasis="strong">
           Back to the start
         </ButtonLink>
       }
@@ -474,7 +474,7 @@ export default function ProfileForm() {
           <FormField label="Name">
             {(control) => <TextField {...control} defaultValue="Aoki" />}
           </FormField>
-          <Button tone="primary" busy={state === 'saving'} onClick={save}>
+          <Button emphasis="strong" busy={state === 'saving'} onClick={save}>
             Save
           </Button>
         </Stack>
@@ -523,4 +523,4 @@ await Bun.write('public/offline.html', `<!doctype html>${page.toString()}`);
 加上 `fill` 后，页面和窗口一样高，并且会绘制背景。`theme="system"` 不需要 JavaScript 就能跟随设备的浅色或深色设置。这个文件包含所有组件的样式，
 大约 100 KB。出现 500 时让服务器发送它，并让 Service Worker 保存它，以便设备离线时使用。
 
-<!-- translated from: ee5027c9cef3 -->
+<!-- translated from: 463e11475b99 -->

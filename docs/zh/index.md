@@ -53,7 +53,7 @@ export default function Invite() {
               {(control) => <TextField {...control} name="name" />}
             </FormField>
             <Stack row>
-              <Button type="submit" tone="primary">
+              <Button type="submit" emphasis="strong">
                 Invite
               </Button>
             </Stack>
@@ -83,4 +83,4 @@ export default function Invite() {
 在 [Najimu 目录](https://aozame-io.github.io/najimu/catalog/)中可以看到每个组件的每种状态。
 想看完整的应用，请打开[示例应用](./samples.md)，每个外观都不同。
 
-<!-- translated from: aec072feb021 -->
+<!-- translated from: 45de6f9ac51f -->

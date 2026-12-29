@@ -74,9 +74,9 @@ export default function Orders() {
 - 狭い画面では、パネルは同じボタンで開く `Drawer` に入ります
 - 行を押したときなど、アプリの側から開くには、`asideOpen` を自分で持ち、`onAsideOpenChange` で変えます。狭い画面では同じ値で `Drawer` が開きます。幅も `asideWidth` と `onAsideWidthChange` で同じように持てるので、次に開いたときのために保存できます
 - メニューのボタンは広い画面にも出ます。押すと横のメニューが隠れ、もう一度押すと戻ります。`navCollapsible={false}` にすると、このボタンが無くなります。`navCollapsible="rail"` にすると、隠れる代わりにアイコンだけの細い列になります。`NavList` のどの項目にも `icon` を付けてください。題はアイコンの名前とツールチップになります
-- `navResizable` を付けると、横のメニューの端も同じようにドラッグして、幅を 180px から 480px のあいだで変えられます。ウィンドウの端まで寄せると閉じ、そこから引くとまた開きます
+- 横のメニューの端も、`navResizable={false}` を渡さないかぎり同じようにドラッグして、幅を 180px から 480px のあいだで変えられます。ウィンドウの端まで寄せると閉じ、そこから引くとまた開きます
 - `remember="coffee-shop"` を付けると、両側の幅と開閉をブラウザーが覚え、次に開いたときに戻します。名前は自分で決めます。1 つの GitHub Pages のサイトのように、同じアドレスに複数のアプリがあるなら、アプリごとに変えてください。自分で持つには、`navWidth` と `onNavWidthChange`、`navOpen` と `onNavOpenChange` を渡します。このときはアプリの値が優先されます
-- `navNarrow="side"` を付けると、パソコンではウィンドウを狭くしても横に残ります。スマホとタブレットでは、今までどおりボタンの中に入ります
+- パソコンでは、ウィンドウを狭くしても横に残ります。スマホとタブレットでは、ボタンの中に入ります。`navNarrow="drawer"` を付けると、パソコンでもボタンの中に入ります
 - スクリプトが無いとボタンは働かないので、スクリプトが動いたときに出ます。`navCollapsible` と書いておくと、サーバーの HTML にも入り、バーの中が動きません。覚えた幅と開閉も、スクリプトが動いたときに戻ります。最初の表示から合わせたいときは、値を Cookie に入れ、`navWidth` と `navOpen` で渡してください
 - 広い画面での開け閉めにはブラウザーで動く JavaScript が要ります。hono でサーバーだけで描くときは、`asideOpen` をサーバーで決めます。たとえば URL から決められます
 
@@ -96,7 +96,7 @@ export default function PageHead() {
         <Heading level={1}>Orders</Heading>
         <Muted>24 since Monday</Muted>
       </Stack>
-      <Button tone="primary">New order</Button>
+      <Button emphasis="strong">New order</Button>
     </Stack>
   );
 }
@@ -238,4 +238,4 @@ export default function Cover() {
 
 アイコンは別のパッケージ `@najimu/icons` に入っています。一覧と部品での使い方は[アイコン](../icons.md)を見てください。
 
-<!-- translated from: 88895302d49c -->
+<!-- translated from: e40e355277fb -->

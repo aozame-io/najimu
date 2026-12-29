@@ -51,7 +51,7 @@ function Actions(props: { save: string; onSave: () => void; onCancel: () => void
   return (
     <DialogActions>
       <Button onClick={props.onCancel}>{words.cancel}</Button>
-      <Button tone="primary" onClick={props.onSave}>
+      <Button emphasis="strong" onClick={props.onSave}>
         {props.save}
       </Button>
     </DialogActions>

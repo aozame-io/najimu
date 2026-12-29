@@ -3,7 +3,13 @@
  * the same as the tokens.
  */
 export const SHARE_COLORS = {
-  light: { bg: '#f7f7f5', surface: '#fff', border: '#dfdedb', text: '#201f1b', muted: '#4e4d49' },
-  dark: { bg: '#171613', surface: '#21201d', border: '#41403c', text: '#ecebe9', muted: '#bfbeb9' },
+  light: {
+    bg: '#f7f7f6',
+    surface: '#fefefd',
+    border: '#dededb',
+    text: '#201f1b',
+    muted: '#464643',
+  },
+  dark: { bg: '#0f1012', surface: '#1a1b1e', border: '#3b3d42', text: '#ebecee', muted: '#bbbdc2' },
 } as const;
-export const SHARE_ACCENTS = { light: '#1f1f1c', dark: '#e9e7e1' } as const;
+export const SHARE_ACCENTS = { light: '#1f1f1c', dark: '#e7e8eb' } as const;

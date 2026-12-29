@@ -76,10 +76,48 @@ const pairs: Record<string, () => [ComponentChildren, Element][]> = {
   buttons: () => [
     [jsx(ui.Button, { children }), dom.button({}, children)],
     [
-      jsx(ui.Button, { tone: 'danger', quiet: true, type: 'submit', className: 'own', children }),
-      dom.button({ tone: 'danger', quiet: true, type: 'submit', class: 'own' }, children),
+      jsx(ui.Button, {
+        tone: 'danger',
+        emphasis: 'quiet',
+        type: 'submit',
+        className: 'own',
+        children,
+      }),
+      dom.button({ tone: 'danger', emphasis: 'quiet', type: 'submit', class: 'own' }, children),
     ],
   ],
+  smallButtons: () => [
+    [jsx(ui.Button, { size: 's', children }), dom.button({ size: 's' }, children)],
+    [
+      jsx(ui.ButtonLink, { href: '/a', emphasis: 'strong', size: 'l', className: 'own', children }),
+      dom.buttonLink({ href: '/a', emphasis: 'strong', size: 'l', class: 'own' }, children),
+    ],
+    ...[undefined, true, false].map((pressed): [ComponentChildren, Element] => [
+      jsx(ui.IconButton, { icon: picture(), label, pressed, size: 's', className: 'own' }),
+      dom.iconButton({ icon: svg(), label, pressed, size: 's', class: 'own' }),
+    ]),
+    [
+      jsx(ui.ToolLink, { icon: picture(), label, href: '/a', target: '_blank' }),
+      dom.toolLink({ icon: svg(), label, href: '/a', target: '_blank' }),
+    ],
+  ],
+  addresses: () =>
+    [
+      'https://example.com/?a=javascript:b',
+      '#javascript:',
+      'mailto:a@example.com',
+      ' javascript:alert(1)',
+      // oxlint-disable-next-line no-script-url -- what a link must not take
+      'JavaScript:alert(1)',
+      'java\nscript:alert(1)',
+      '\u0001javascript:alert(1)',
+    ].flatMap((href): [ComponentChildren, Element][] => [
+      [jsx(ui.ButtonLink, { href, children }), dom.buttonLink({ href }, children)],
+      [
+        jsx(ui.ToolLink, { icon: picture(), label, href }),
+        dom.toolLink({ icon: svg(), label, href }),
+      ],
+    ]),
   feedback: () => [
     [jsx(ui.Empty, { children }), dom.empty({}, children)],
     [

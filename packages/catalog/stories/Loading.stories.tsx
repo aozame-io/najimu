@@ -37,6 +37,7 @@ import { inEnglish } from './language';
  */
 const meta: Meta<LoadingProps> = {
   title: 'Components/Loading',
+  parameters: { place: 'center' },
   component: Loading,
   subcomponents: { LoadError },
   args: { now: true },

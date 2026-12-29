@@ -23,6 +23,7 @@ import type { Meta, StoryObj } from '@soroe/soroe';
 import { expect } from '@soroe/soroe/test';
 
 import { inEnglish } from './language';
+import { TeamApp } from './teamApp';
 
 /**
  * The page around an app. One of it in `UiProvider` gives the background, the text, the bar at the top
@@ -41,6 +42,7 @@ import { inEnglish } from './language';
  */
 const meta: Meta<AppLayoutProps> = {
   title: 'Components/AppLayout',
+  parameters: { place: 'page' },
   component: AppLayout,
   subcomponents: { BottomNav },
   args: {
@@ -81,8 +83,15 @@ const meta: Meta<AppLayoutProps> = {
 };
 export default meta;
 
+/** Content that fits leaves nothing to scroll, in a wide window and on a phone. */
+async function fitsTheWindow(): Promise<void> {
+  await expect(document.documentElement.scrollHeight).toBeLessThanOrEqual(innerHeight);
+  await expect(document.documentElement.scrollWidth).toBeLessThanOrEqual(innerWidth);
+}
+
 export const Default: StoryObj<AppLayoutProps> = {
   play: inEnglish(async ({ canvas, userEvent }) => {
+    await fitsTheWindow();
     await userEvent.tab();
     const skip = canvas.getByRole('link', { name: 'Skip to the content' });
     await expect(skip).toHaveFocus();
@@ -93,6 +102,7 @@ export const Default: StoryObj<AppLayoutProps> = {
 /** As wide as a phone. The pages are behind a button. */
 export const Narrow: StoryObj<AppLayoutProps> = {
   globals: { viewport: { value: 'mobile1' } },
+  play: fitsTheWindow,
 };
 /** In a narrow window the sides are in drawers, and the buttons of a wide window are not there. */
 const isNarrow = (): boolean => matchMedia('(width <= 760px)').matches;
@@ -234,9 +244,14 @@ export const SignIn: StoryObj<AppLayoutProps> = {
       <Stack>
         <Heading level={1}>Sign in</Heading>
         <FormField label="Email">{(control) => <TextField {...control} type="email" />}</FormField>
-        <Button tone="primary">Sign in</Button>
+        <Button emphasis="strong">Sign in</Button>
       </Stack>
     </AppLayout>
   ),
   args: { width: 's', center: true },
 };
+/**
+ * A small app of two pages, without any CSS: going from page to page (`navigate`), a menu in a table, a form in
+ * a dialog and toasts. `e2e/app.spec.ts` tries the keys and the pointer in real browsers.
+ */
+export const WholeApp: StoryObj<AppLayoutProps> = { render: () => <TeamApp /> };

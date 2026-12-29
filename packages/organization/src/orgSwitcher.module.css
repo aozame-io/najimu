@@ -5,7 +5,7 @@
   gap: var(--najimu-space-m);
   align-items: center;
   width: 100%;
-  min-height: var(--najimu-control-l);
+  min-height: var(--najimu-control-m);
   padding: var(--najimu-space-2xs) var(--najimu-space-s);
   font: inherit;
   line-height: 1.25;

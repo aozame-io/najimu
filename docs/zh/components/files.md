@@ -109,7 +109,7 @@ export default function ChosenFiles() {
         onClear={() => setSelected([])}
         idle={<span>Choose files to download them together.</span>}
       >
-        <Button quiet size="s">
+        <Button emphasis="quiet" size="s">
           Download
         </Button>
       </SelectionBar>
@@ -150,7 +150,7 @@ export default function Preview({ files, open, onOpen, addressOf }: Props) {
       current={open}
       onCurrent={onOpen}
       actions={(file) => (
-        <Button quiet onClick={() => location.assign(addressOf(file))}>
+        <Button emphasis="quiet" onClick={() => location.assign(addressOf(file))}>
           Download
         </Button>
       )}
@@ -225,4 +225,4 @@ export default function PreviewWithViewers({ files, open, onOpen }: Props) {
 
 组件目录里有一个用这些组件搭建的示例：带有上级链接的文件夹、上传、共享、移动、回收站和预览。[复制它的文件](https://github.com/aozame-io/najimu/tree/main/packages/catalog/stories/files)，并把你的请求写进 `useStorage.ts`。
 
-<!-- translated from: 375452891ea1 -->
+<!-- translated from: 5db1c9fdd3ed -->

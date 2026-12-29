@@ -22,6 +22,7 @@
   "type": "module",
   "exports": {
     ".": "./src/icons.ts",
+    "./preact": "./src/icons.ts",
     "./solid": "./src/icons.solid.ts",
     "./svg": "./src/svg.ts",
     "./drawings/solid": "./src/drawings.solid.ts",

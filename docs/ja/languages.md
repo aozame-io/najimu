@@ -135,7 +135,7 @@ export default function RightToLeft() {
           items={[{ title: 'الرئيسية', href: '#home' }, { title: 'الطلبات' }]}
         />
         <Stack row>
-          <Button tone="primary">حفظ</Button>
+          <Button emphasis="strong">حفظ</Button>
           <Button>إلغاء</Button>
         </Stack>
       </Stack>
@@ -146,4 +146,4 @@ export default function RightToLeft() {
 
 自分の CSS では `margin-left` の代わりに `margin-inline-start` を使うと、一緒に向きが変わります。
 
-<!-- translated from: 1c70b8274aba -->
+<!-- translated from: 0b8c433a1dd2 -->

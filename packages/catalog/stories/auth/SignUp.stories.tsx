@@ -18,6 +18,7 @@ import { CodeStep } from './twoSteps';
  */
 const meta: Meta<SignUpProps> = {
   title: 'Examples/Sign in/Sign up',
+  parameters: { place: 'page' },
   component: SignUp,
   args: { onSubmit: nothing },
 };

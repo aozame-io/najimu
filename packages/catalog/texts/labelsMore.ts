@@ -1,6 +1,9 @@
 /** What the sidebar says for the stories of what parts can do besides, in Japanese and Chinese. */
 
 export const MORE_JA: Readonly<Record<string, string>> = {
+  'All Parts': '部品を並べて',
+  'Light And Dark': '明るい・暗い',
+  Orders: '注文の画面',
   'With Time': '時刻も一緒に',
   'Far Away': '遠い日へ',
   'With Counts': '件数付き',
@@ -18,6 +21,9 @@ export const MORE_JA: Readonly<Record<string, string>> = {
 };
 
 export const MORE_ZH: Readonly<Record<string, string>> = {
+  'All Parts': '全部组件',
+  'Light And Dark': '明与暗',
+  Orders: '订单画面',
   'With Time': '连同时间',
   'Far Away': '跳到较远的日期',
   'With Counts': '带数量',

@@ -161,18 +161,18 @@ export function Bar() {
   const { settings } = useShown();
   return (
     <nav className={s['bar']} aria-label={t.samples}>
-      <ButtonLink quiet href={`../?lang=${settings.lang}`}>
+      <ButtonLink emphasis="quiet" href={`../?lang=${settings.lang}`}>
         <ChevronLeftIcon />
         {t.back}
       </ButtonLink>
       <span className={s['end']}>
         {APP === undefined ? null : (
-          <ButtonLink quiet href={codeOf(APP)} aria-label={t.code}>
+          <ButtonLink emphasis="quiet" href={codeOf(APP)} aria-label={t.code}>
             <CodeIcon />
             <span className={s['wide']}>{t.code}</span>
           </ButtonLink>
         )}
-        <Button tone="primary" opens={PANEL}>
+        <Button emphasis="strong" opens={PANEL}>
           <PaletteIcon />
           {t.change}
         </Button>

@@ -4,7 +4,7 @@
  */
 import type { ReactNode } from '#jsx';
 
-import type { KeyTone } from './keyButton';
+import type { KeyEmphasis } from './keyButton';
 
 export type KeyboardKeyParts = {
   /** What it types. */
@@ -27,7 +27,7 @@ export type KeyboardKeyParts = {
   name?: string;
   /** How many columns wide. */
   span?: number;
-  tone?: KeyTone;
+  emphasis?: KeyEmphasis;
 };
 
 /** A character to type, or a key in parts. `''` and a key that does nothing leave a gap. */
@@ -86,7 +86,7 @@ const wide = (keys: KeyboardKey[], shift: KeyboardKey): KeyboardKey[] => [
   { ...BACK, span: 1.5 },
 ];
 const lastRow = (to: string, label: string, name: string): KeyboardKey[] => [
-  { to, label, name, span: 2, tone: 'strong' },
+  { to, label, name, span: 2, emphasis: 'quiet' },
   ...signs(','),
   { type: ' ', label: 'space', span: 4 },
   ...signs('.'),

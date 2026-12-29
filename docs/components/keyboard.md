@@ -123,18 +123,18 @@ export default function HexKeys() {
 
 What a key can have:
 
-| Part      | What it does                                                                                       |
-| --------- | -------------------------------------------------------------------------------------------------- |
-| `type`    | The text it types. `'a'` is short for `{ type: 'a' }`                                              |
-| `act`     | `'backspace'` deletes, `'enter'` ends the entry                                                    |
-| `change`  | Changes the character before the caret: `{ か: 'が', が: 'か' }`                                   |
-| `to`      | Shows another plane. With `once`, the plane before comes back after one character                  |
-| `shift`   | With `to`: drawn and named as the key for capitals                                                 |
-| `pressed` | For a key that is on                                                                               |
-| `label`   | What stands on it, where that is not what it types                                                 |
-| `name`    | What a screen reader says, where the label is a sign or an icon. Keep the words of the label in it |
-| `span`    | How many columns wide it is. `1.5` is fine                                                         |
-| `tone`    | `'strong'` for a key that does something, `'accent'` for the one that ends the entry               |
+| Part       | What it does                                                                                       |
+| ---------- | -------------------------------------------------------------------------------------------------- |
+| `type`     | The text it types. `'a'` is short for `{ type: 'a' }`                                              |
+| `act`      | `'backspace'` deletes, `'enter'` ends the entry                                                    |
+| `change`   | Changes the character before the caret: `{ か: 'が', が: 'か' }`                                   |
+| `to`       | Shows another plane. With `once`, the plane before comes back after one character                  |
+| `shift`    | With `to`: drawn and named as the key for capitals                                                 |
+| `pressed`  | For a key that is on                                                                               |
+| `label`    | What stands on it, where that is not what it types                                                 |
+| `name`     | What a screen reader says, where the label is a sign or an icon. Keep the words of the label in it |
+| `span`     | How many columns wide it is. `1.5` is fine                                                         |
+| `emphasis` | `'quiet'` for a key that does something, `'strong'` for the one that ends the entry                |
 
 `''`, or an object with only a `span`, leaves a gap. A row with fewer columns than the widest one stands in the middle. `lang` on the
 layout says which language the keys are in.

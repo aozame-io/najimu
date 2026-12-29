@@ -6,7 +6,7 @@ export {
   IconButton,
   type ButtonLinkProps,
   type ButtonProps,
-  type ButtonTone,
+  type ButtonEmphasis,
   type IconButtonProps,
 } from './buttons/button';
 export { Dialog, DialogActions, type DialogProps } from './overlays/dialog';
@@ -67,9 +67,11 @@ export {
 export {
   Tool,
   ToolButton,
+  ToolLink,
   ToolMenu,
   ToolSeparator,
   type ToolButtonProps,
+  type ToolLinkProps,
   type ToolMenuProps,
   type ToolProps,
 } from './buttons/toolbar';

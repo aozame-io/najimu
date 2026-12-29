@@ -23,6 +23,7 @@ import { inEnglish } from './language';
  */
 const meta: Meta<TooltipProps> = {
   title: 'Components/Tooltip',
+  parameters: { place: 'center' },
   component: Tooltip,
   subcomponents: { HoverCard },
   args: {
