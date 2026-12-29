@@ -242,10 +242,10 @@ export default function Invoices() {
 
 ### 手机上的表格 {#tables-on-a-phone}
 
-在宽度不超过 760px 的窗口中，作为行名称的列不会窄于 10 个字（`10em`），其他列横向滚动时，这一列始终可见。`Table`、`DataTable` 和 `DataGrid` 都会自动这样做。
+在宽度不超过 760px 的窗口中，作为行名称的列至少保留窗口宽度的约四分之一（5 到 10 个字，即 `5em` 到 `10em`），较长的名称会换行。其他列横向滚动时，这一列始终可见。`Table`、`DataTable` 和 `DataGrid` 都会自动这样做。
 
 - 在 `Table` 中，对象是单元格为 `<th scope="row">` 的第一列。有合并单元格（`rowSpan`、`colSpan`）的表格中，宽度相同，但这一列会随着滚动
-- 如果名称都很短（例如订单号），`DataTable` 和 `DataGrid` 的这一列只需名称所需的宽度。`Table` 的这一列仍有 10 个字宽：要变窄，请给 `<th>` 加上 `style={{ minWidth: 0 }}`
+- 如果名称都很短（例如订单号），`DataTable` 和 `DataGrid` 的这一列只需名称所需的宽度。`Table` 的这一列仍保持上述宽度：要变窄，请给 `<th>` 加上 `style={{ minWidth: 0 }}`
 
 - `Table` 设置 `narrow="stack"` 后不会横向滚动：表格自身的宽度小于 640px 时，一行的单元格会上下排列。在每个 `<td>` 上用 `data-label` 写出列名，它会显示在值的前面
 
@@ -987,4 +987,4 @@ export default function Results() {
 
 <!-- props: Highlight -->
 
-<!-- translated from: a1246d2b61f6 -->
+<!-- translated from: c395c548e66d -->
