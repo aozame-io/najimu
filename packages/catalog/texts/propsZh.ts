@@ -559,8 +559,8 @@ export const PROPS_ZH: Readonly<Record<string, string>> = {
   "The names of the two fields in a form that is sent: `['from', 'to']`.":
     "发送表单时两个字段的名称：`['from', 'to']`。",
   'The page itself.': '页面的内容。',
-  'Beside the content, at the end: the details of what is chosen, settings, the headings of the page, a chat. A button in the bar closes and opens it. On a small screen it is in a `Drawer`.':
-    '显示在内容旁边的末端一侧：所选项的详情、设置、页面的标题列表、聊天等。栏里的按钮可以关闭和打开它。在小屏幕上它放进 `Drawer`。',
+  'Beside the content, at the end: the details of what is chosen, settings, the headings of the page, a chat. A button in the bar closes and opens it. On a small screen it is in a `Drawer`: up to 760px, and with `nav` up to 1056px, so that a tablet held upright has room for the content.':
+    '显示在内容旁边的末端一侧：所选项的详情、设置、页面的标题列表、聊天等。栏里的按钮可以关闭和打开它。在小屏幕上它放进 `Drawer`：宽度不超过 760px 时；同时有 `nav` 时不超过 1056px，让竖着拿的平板也有地方放内容。',
   'What `aside` is, for its button, for screen readers and for the drawer: `Details`.':
     '`aside` 的名称，供它的按钮、屏幕阅读器和 `Drawer` 的标题使用。例如 `Details`。',
   'Whether `aside` is open, where the app keeps that: with `onAsideOpenChange`.':

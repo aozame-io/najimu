@@ -583,8 +583,8 @@ export const PROPS_JA: Readonly<Record<string, string>> = {
   "The names of the two fields in a form that is sent: `['from', 'to']`.":
     "フォームで送るときの、2 つの欄の名前。例: `['from', 'to']`。",
   'The page itself.': 'ページの中身。',
-  'Beside the content, at the end: the details of what is chosen, settings, the headings of the page, a chat. A button in the bar closes and opens it. On a small screen it is in a `Drawer`.':
-    '中身の横、終わりの側に出すもの。選んだものの詳細、設定、ページの見出しの一覧、チャットなど。バーのボタンで閉じたり開いたりできます。小さい画面では `Drawer` に入ります。',
+  'Beside the content, at the end: the details of what is chosen, settings, the headings of the page, a chat. A button in the bar closes and opens it. On a small screen it is in a `Drawer`: up to 760px, and with `nav` up to 1056px, so that a tablet held upright has room for the content.':
+    '中身の横、終わりの側に出すもの。選んだものの詳細、設定、ページの見出しの一覧、チャットなど。バーのボタンで閉じたり開いたりできます。小さい画面では `Drawer` に入ります。境は 760px で、`nav` もあるときは、縦向きのタブレットでも中身を読めるように 1056px です。',
   'What `aside` is, for its button, for screen readers and for the drawer: `Details`.':
     '`aside` の名前。そのボタン、読み上げソフト、`Drawer` の題が使います。例: `Details`。',
   'Whether `aside` is open, where the app keeps that: with `onAsideOpenChange`.':

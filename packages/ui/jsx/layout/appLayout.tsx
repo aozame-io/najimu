@@ -11,7 +11,7 @@ import { SkipLink } from '../navigation/navigation';
 import { Drawer } from '../overlays/modals';
 import { enCommon } from '../words/wordsCommon';
 import { useAside, usePages } from './appLayoutSides';
-import { useDrawerClosedWhenWide } from './appSides';
+import { NARROW, useDrawerClosedWhenWide } from './appSides';
 
 import s from './appLayout.module.css';
 
@@ -61,7 +61,8 @@ export type AppLayoutProps = {
   onNavWidthChange?: (width: number) => void;
   /**
    * Beside the content, at the end: the details of what is chosen, settings, the headings of the
-   * page, a chat. A button in the bar closes and opens it. On a small screen it is in a `Drawer`.
+   * page, a chat. A button in the bar closes and opens it. On a small screen it is in a `Drawer`: up to
+   * 760px, and with `nav` up to 1056px, so that a tablet held upright has room for the content.
    */
   aside?: ReactNode;
   /** What `aside` is, for its button, for screen readers and for the drawer: `Details`. */
@@ -117,7 +118,7 @@ export function AppLayout(props: AppLayoutProps) {
   const hasAside = props.aside !== undefined;
   const pages = usePages({ ...props, navCollapsible, id: `${id}-pages`, menu });
   const end = useAside({ ...props, id: `${id}-aside`, label: props.asideLabel ?? words.sidePanel });
-  useDrawerClosedWhenWide(hasNav ? menu : undefined);
+  useDrawerClosedWhenWide(hasNav ? menu : undefined, NARROW);
   const { type, os } = useDevice();
   // A server does not know the device. There it is as for a phone, which works without a script too
   const staysAtSide =
@@ -134,6 +135,7 @@ export function AppLayout(props: AppLayoutProps) {
         s['app-layout'],
         hasNav && pages.isShown && s['has-nav'],
         hasAside && s['has-aside'],
+        hasNav && hasAside && s['has-both'],
         staysAtSide && s['is-nav-kept'],
       )}
     >

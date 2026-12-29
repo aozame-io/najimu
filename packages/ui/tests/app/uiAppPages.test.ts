@@ -283,6 +283,9 @@ describe('`remember`', () => {
     expect(one('.najimu-side').style.width).toBe('236px');
   });
   test('keeps the part at the end too', async () => {
+    // With pages, the part at the end is in a drawer in a window of up to 1056px, and a drawer is not kept
+    const wide = { matches: false, addEventListener: mock(), removeEventListener: mock() };
+    globalThis.matchMedia = () => wide as unknown as MediaQueryList;
     const props = { aside: 'Total', asideResizable: true, remember: 'shop' };
     await again(props);
     press(named('Resize Side panel'), 'ArrowLeft');
