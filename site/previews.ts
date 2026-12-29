@@ -65,28 +65,34 @@ export const previewed = (open: readonly PullRequest[], repository: string): num
     .slice(0, MOST);
 
 /** Soroe が書く review.json のうち、使う所だけ */
-export type Review = { new: string[]; modified: string[]; affected: string[] };
+export type Review = {
+  new: string[];
+  modified: string[];
+  affected: string[];
+  /** 変わったガイドのページ。0.1.0-beta.1 までの Soroe で作ったものには無い */
+  docs?: unknown[];
+};
 
 /** 自分のコメントを見分ける印 */
 export const MARK = '<!-- najimu:catalog-preview -->';
 
-const count = ({ new: added, modified, affected }: Review): string =>
-  `新しい見本 ${added.length}、変わったかもしれない見本 ${modified.length}、それを使う見本 ${affected.length}`;
+const count = ({ new: added, modified, affected, docs = [] }: Review): string =>
+  `新しい見本 ${added.length}、変わったかもしれない見本 ${modified.length}、それを使う見本 ${affected.length}、ページ ${docs.length}`;
 
 /** PR に書くコメント。同じ commit なら同じ文になるので、書き直しが要るかもこれで分かる */
 export function comment({ pr, sha }: Preview, review: Review): string {
   const url = `${SITE}${PREVIEWS_DIR}/${pr}/`;
-  const listed = review.new.length + review.modified.length + review.affected.length;
+  const listed = [review.new, review.modified, review.affected, review.docs ?? []].flat().length;
   return [
     MARK,
     '### カタログの見くらべ',
     '',
     listed === 0
-      ? `一覧に出る見本はありません。[この PR のカタログ](${url})`
+      ? `一覧に出る見本もページもありません。[この PR のカタログ](${url})`
       : `**[変わった見本を見くらべる](${url}?path=/review/)**（${count(review)}）`,
     '',
     `- [この PR のカタログ](${url}) / [分かれる前のカタログ](${url}before/)`,
-    '- 一覧は、変わったファイルを読み込む見本を並べたもの。見た目が同じものも入ります。',
+    '- 一覧は、変わったコードを使う見本を並べたもの。見た目が同じものも入ります。',
     '',
     `${sha} の時点。push すると更新され、PR を閉じると次にサイトを出すときに消えます。`,
   ].join('\n');
