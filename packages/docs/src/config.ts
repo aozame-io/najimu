@@ -85,12 +85,19 @@ export type DocsConfig = {
   logo?: string;
   /** The icon of the tab: the same, or an address. Else the logo. */
   icon?: string;
+  /**
+   * The picture that chats and social networks show large with a link to the site: a PNG, JPEG or WebP file, or a whole
+   * address. 1200 by 630 fits everywhere. For one that is not the same on every page, write `og:image` in `head`.
+   */
+  image?: Localized;
   /** The main places of the site, in the bar on top. */
   nav?: readonly NavItem[];
   /** Links below the menu of pages, beside those to the `repository` and to the `package` on npm. */
   links?: readonly { text: string; href: string }[];
   /** The name on npm. The pages of a prerelease show how to install it. */
   package?: string;
+  /** How to install it there, else `bun add {package}@{tag}`: `bun add --dev {package}@{tag}`. */
+  install?: string;
   /**
    * Several guides on one site, by the name of their folder: `docs/pwa/` is `pwa`. Each has a table of contents of its own
    * (`docs/pwa/README.md`), a top page (`docs/pwa/index.md`) and an `llms.txt`. The search shows its pages first.
@@ -171,9 +178,11 @@ export type Docs = Readonly<{
   theme: Tokens | undefined;
   logo: string | undefined;
   icon: string | undefined;
+  image: Localized | undefined;
   nav: readonly NavItem[];
   links: readonly { text: string; href: string }[];
   package: string | undefined;
+  install: string;
   guides: Readonly<Record<string, FullGuide>>;
   footer: Localized | undefined;
   styles: readonly { file: string; pages: readonly string[] | undefined }[];

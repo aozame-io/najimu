@@ -34,6 +34,8 @@ export type About = {
 export type Site = About & {
   /** The logo as it is in the page: `<svg …>` or `<img …>`. */
   logo: string;
+  /** The command for a prerelease, with `{package}` and `{tag}` in it. */
+  install: string;
   guides: Readonly<Record<string, About>>;
   storage: { language: string; theme: string; layout: string };
   /** The original first. */
@@ -66,6 +68,9 @@ export function languageOf(site: Site, code: string | undefined): SiteLanguage {
 
 export const aboutOf = (site: Site, { guide }: { guide?: string | undefined }): About =>
   (guide === undefined ? undefined : site.guides[guide]) ?? site;
+
+export const installOf = ({ install }: Site, name: string, tag: string): string =>
+  install.replaceAll('{package}', name).replaceAll('{tag}', tag);
 
 export const useLanguage = (code: string | undefined): SiteLanguage =>
   languageOf(useSite().site, code);

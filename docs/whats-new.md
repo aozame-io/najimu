@@ -17,6 +17,9 @@ Not on npm yet: the next version has it.
 - `colorField`, `colorInput` and `colorSwatches` of `@najimu/ui/dom` take every color of CSS with `format: 'css'`, and give it as it was written. `setColor` shows another color
   later: [Without a framework](./without-a-framework.md#what-there-is)
 - `Disclosure` takes `onToggle`, and the `title` of `disclosure` in `@najimu/ui/dom` may be elements for TypeScript too
+- What is typed right after a shortcut has opened a `Dialog` or a `CommandPalette` is all in its field. Before, the first letters could get lost
+- `@najimu/docs` shows a large picture for a link to the site, with `image` or an `og:image` in `head`, and `install` changes the command on the pages of a prerelease:
+  [Config](https://github.com/aozame-io/najimu/tree/main/packages/docs#config)
 
 ## 0.2.0-alpha.7
 

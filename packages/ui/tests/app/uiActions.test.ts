@@ -92,6 +92,26 @@ describe('a palette whose commands are found elsewhere', () => {
     expect(onSearch).toHaveBeenCalledTimes(2);
   });
 
+  test('is closed for the app as soon as Escape is pressed, and only once', async () => {
+    const onClose = mock();
+    const onSearch = mock();
+    draw(ui.CommandPalette, {
+      title: 'Go to',
+      searchLabel: 'Find',
+      commands: COMMANDS,
+      onSearch,
+      onClose,
+      open: true,
+    });
+    await type('ada');
+    const pressed = press(one('input'), 'Escape');
+    expect(onClose).toHaveBeenCalledTimes(1);
+    await pressed;
+    await flush(60);
+    expect(onClose).toHaveBeenCalledTimes(1);
+    expect(onSearch.mock.calls).toEqual([['ada'], ['']]);
+  });
+
   test('keeps the choice on `ready` when others come above it, until the arrows are used', async () => {
     const run = mock<(id: string) => void>();
     const show = (ids: readonly string[], ready?: string) =>
