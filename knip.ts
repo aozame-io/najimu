@@ -53,6 +53,7 @@ export default {
         'e2e/screenReader/{install,run,playwright.config}.ts',
       ],
     },
+    'packages/docs': { project: ['**/*.ts'] },
     'packages/theme': { entry: ['pack.ts'] },
     'packages/icons': { entry: ['src/all.ts', 'cut.ts'], project: ['**/*.{ts,tsx}'] },
     'packages/ui': {

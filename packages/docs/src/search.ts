@@ -1,29 +1,28 @@
 /**
- * 検索の索引。ビルドは見出しごとの文だけを書き（site/guide/searchEntries.ts）、索引はブラウザーで作る。
- * 索引を配るより小さく済み、見つかった所の前後の文も出せる。
+ * The search, for the browser. The build writes only the text below each heading, and the index is made here: that is
+ * less to download than an index, and the words around a hit can be shown.
  */
 import MiniSearch from 'minisearch';
 
-/** 見出し 1 つと、その下の文 */
+/** A heading and the text below it. */
 export type Entry = {
-  /** `ja/forms#labels`。base より後ろ */
+  /** After the base of the site: `ja/forms#labels`. */
   id: string;
   title: string;
-  /** ページの題名。ページの頭の文には無い */
+  /** The title of the page. Not there for the text on top of it. */
   page?: string;
   text: string;
 };
 
-/** Najimu の一覧（ListItem）の形 */
 export type Found = { id: string; title: string; description: string; group: string };
 export type Search = (words: string) => Found[];
 
-/** 並べる数。多いほど、目当てを目で探すことになる */
+/** The longer the list, the more a person has to look for it again. */
 const MOST = 30;
 
 /**
- * 文を単語に分ける。空白と記号で切るだけだと、日本語・中国語は 1 文がまるごと 1 語になって、途中の語で
- * 当たらない。漢字・かなの続きは 2 文字ずつに分ける。
+ * Cuts text into words. Chinese and Japanese have no spaces, so a sentence would be one word that nothing inside it
+ * finds: they are cut into pairs of characters.
  */
 export function tokenize(text: string): string[] {
   return text.split(/[\n\r\p{Z}\p{P}]+/u).flatMap((word) =>
@@ -35,7 +34,7 @@ export function tokenize(text: string): string[] {
   );
 }
 
-/** 打った言葉のあたりの文 */
+/** The text around the words that were typed. */
 export function excerpt(text: string, words: string): string {
   const lower = text.toLowerCase();
   const typed = words.toLowerCase().trim().split(/\s+/u);
@@ -53,7 +52,7 @@ export function searchIn(entries: readonly Entry[]): Search {
   index.addAll(entries);
   const byId = new Map(entries.map((entry) => [entry.id, entry]));
   return (words) => {
-    // 打った言葉が全部ある所だけ。無ければ、どれかがある所
+    // Where all the words are, and only without any such place where one of them is
     const both = index.search(words, { combineWith: 'AND' });
     const hits = both.length === 0 ? index.search(words) : both;
     const found = hits.slice(0, MOST).flatMap(({ id }) => {
@@ -62,7 +61,7 @@ export function searchIn(entries: readonly Entry[]): Search {
       const { title, page = title, text } = entry;
       return [{ id: entry.id, title, group: page, description: excerpt(text, words) }];
     });
-    // 同じページの見つかった所を並べる。ページの順は、いちばん当たった所で決まる
+    // The hits of a page stay together, at the place of its best one
     return [...Map.groupBy(found, ({ group }) => group).values()].flat();
   };
 }
@@ -70,6 +69,6 @@ export function searchIn(entries: readonly Entry[]): Search {
 export async function loadSearch(url: string): Promise<Search> {
   const response = await fetch(url);
   if (!response.ok) throw new Error(`${url}: ${String(response.status)}`);
-  // oxlint-disable-next-line typescript/no-unsafe-type-assertion -- 同じビルドが書いたファイル
+  // oxlint-disable-next-line typescript/no-unsafe-type-assertion -- the same build wrote the file
   return searchIn((await response.json()) as Entry[]);
 }

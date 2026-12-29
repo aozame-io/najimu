@@ -1,6 +1,7 @@
 /** For the other packages of Najimu, which are of the same version. It may change in any release. */
 export { NEW_TAB, textAddress, wholeAddress } from './address';
 export { inTheme } from './color';
+export { tokenStyle } from './tokens';
 export { localeTag, useGivenLocale } from './context';
 export { directionOf } from './direction';
 export { dateFormat, numberFormat, relativeFormat } from './intl';
