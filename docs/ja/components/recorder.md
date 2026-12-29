@@ -24,6 +24,28 @@ export default function VoiceMessage() {
 - `maxSeconds` を渡すとその秒数でひとりでに止まり、時間の横に上限が出ます
 - 読み上げソフトには、録音が始まったことと、終わったときの長さが伝わります。フォーカスは押したボタンの場所に出たボタンへ移ります
 
+試してみてください。録音したものは、このページの外に出ません。
+
+```tsx file=src/TryRecorder.tsx live=140
+import { Recorder } from '@najimu/media/react';
+import { useState } from 'react';
+
+export default function TryRecorder() {
+  const [said, setSaid] = useState('');
+  return (
+    <>
+      <Recorder
+        label="Voice message"
+        maxSeconds={30}
+        onRecord={({ seconds, type }) => setSaid(`${Math.round(seconds)} seconds of ${type}`)}
+        onDiscard={() => setSaid('')}
+      />
+      <p role="status">{said}</p>
+    </>
+  );
+}
+```
+
 <!-- props: Recorder -->
 
 ## アプリに渡るもの {#what-the-app-gets}
@@ -68,13 +90,13 @@ export default function WithOwnWords({ onVoice }: { onVoice: (voice: Blob) => vo
 
 `Waveform` は音の大きさを棒で描きます。送ったあとのボイスメッセージを、持っておいた `levels` で見せるときに使います。`progress` を渡すと、再生した所までに色が付きます。棒は見せるだけなので、再生のボタンは横に置きます。
 
-```tsx file=src/SentVoice.tsx
+```tsx file=src/SentVoice.tsx live
 import { Waveform } from '@najimu/media/react';
 
-type Props = { levels: number[]; length: string; played: number };
+const LEVELS = Array.from({ length: 48 }, (_, i) => 0.2 + 0.7 * Math.abs(Math.sin(i * 0.7)));
 
-export default function SentVoice({ levels, length, played }: Props) {
-  return <Waveform label={`Voice message, ${length}`} levels={levels} progress={played} />;
+export default function SentVoice() {
+  return <Waveform label="Voice message, 0:12" levels={LEVELS} progress={0.4} />;
 }
 ```
 
@@ -103,4 +125,4 @@ export default function HoldToTalk({ onVoice }: { onVoice: (voice: Blob) => void
 - `onStream` には、録音が始まったときに `MediaStream` が渡ります。話している間に音を送るときや、音声認識に渡すときに使います
 - `capture` を渡すと、マイクの代わりに別のものから録音します。テストや、別の形式で書き出す自分の録音に使います
 
-<!-- translated from: a13b88c6c6d2 -->
+<!-- translated from: 0e7a48506582 -->

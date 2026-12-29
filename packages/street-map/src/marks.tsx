@@ -11,7 +11,7 @@ import { worldOf } from './point';
 import type { StageState } from './stageTypes';
 import { distanceOf, type MapWords } from './words';
 
-import s from './map.module.css';
+import s from './streetMap.module.css';
 
 type PinMarkProps = {
   pin: MapPin;

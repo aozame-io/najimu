@@ -2,29 +2,33 @@
 
 `LocationButton` は端末の現在地を調べます。近くの店を探すときや、住所を入れるときに使います。位置はアプリに渡すだけで、どこにも送りません。
 
-```tsx file=src/Nearby.tsx
-import { LocationButton, TextField, type CurrentLocation } from '@najimu/ui/react';
+```tsx file=src/Nearby.tsx live=180
+import { LocationButton, Stack, TextField, type CurrentLocation } from '@najimu/ui/react';
 import { useState } from 'react';
 
-export default function Nearby({ onSearch }: { onSearch: (query: string) => void }) {
+export default function Nearby() {
   const [address, setAddress] = useState('');
+  const [query, setQuery] = useState('');
   const near = ({ latitude, longitude }: CurrentLocation) => {
     setAddress('');
-    onSearch(`${latitude.toFixed(3)},${longitude.toFixed(3)}`);
+    setQuery(`${latitude.toFixed(3)},${longitude.toFixed(3)}`);
   };
   return (
     <form
       onSubmit={(e) => {
         e.preventDefault();
-        onSearch(address);
+        setQuery(address);
       }}
     >
-      <TextField
-        aria-label="Address"
-        value={address}
-        onChange={(e) => setAddress(e.currentTarget.value)}
-      />
-      <LocationButton onLocate={near} errors={{ denied: 'Type an address instead.' }} />
+      <Stack>
+        <TextField
+          aria-label="Address"
+          value={address}
+          onChange={(e) => setAddress(e.currentTarget.value)}
+        />
+        <LocationButton onLocate={near} errors={{ denied: 'Type an address instead.' }} />
+        <span>{query && `Here the app looks for shops near ${query}`}</span>
+      </Stack>
     </form>
   );
 }
@@ -83,4 +87,4 @@ export default function WhereAmI() {
 
 `source` を渡すと、ブラウザーの代わりに別の方法で現在地を調べます。テストで決まった場所を返すときや、アプリを動かしている枠の位置情報を使うときに渡します。
 
-<!-- translated from: e858e2bef20c -->
+<!-- translated from: eef0830f7066 -->

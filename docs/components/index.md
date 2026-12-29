@@ -62,7 +62,7 @@ also has a table of the props, made from the source.
 ## Go somewhere
 
 - `Link`, `NavList`, `Breadcrumbs`, `Pagination`, `Steps`, `SkipLink`: [Navigation](./navigation.md)
-- `Tabs`, `Disclosure`, `Accordion`: [Navigation](./navigation.md#views-of-one-page)
+- `Tabs`, `TabList`, `Tab`, `Disclosure`, `Accordion`: [Navigation](./navigation.md#views-of-one-page)
 
 ## Show data
 

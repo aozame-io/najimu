@@ -65,6 +65,26 @@ export default function MainMenu() {
 
 `count` 在页面旁显示数量，例如未读消息；`countLabel` 是供屏幕阅读器读出的文字：`3 unread messages`。`BottomNav` 的项目也可以这样使用。
 
+点一下这个示例，再按 Tab 键就能看到它：
+
+```tsx file=src/Skip.tsx live=140
+import { Link, SkipLink } from '@najimu/ui/react';
+
+export default function Skip() {
+  return (
+    <>
+      <SkipLink to="content">Skip to content</SkipLink>
+      <nav aria-label="Pages">
+        <Link href="#orders">Orders</Link> <Link href="#members">Members</Link>
+      </nav>
+      <main id="content">
+        <p>The content of the page.</p>
+      </main>
+    </>
+  );
+}
+```
+
 <!-- props: NavList NavItem SkipLink -->
 
 ## 侧边栏 {#a-sidebar}
@@ -230,6 +250,41 @@ export default function OrderTabs() {
 
 <!-- props: Tabs TabPanel -->
 
+`TabList` 和 `Tab` 是标签栏和单个标签，用于 `Tabs` 的 props 做不到的情况，例如在标签中放自定义内容。选中哪一个以及面板由应用自己处理：
+
+```tsx file=src/OwnTabs.tsx live
+import { Badge, Stack, Tab, TabList } from '@najimu/ui/react';
+import { useState } from 'react';
+
+const COUNTS = { open: 7, closed: 24 };
+
+export default function OwnTabs() {
+  const [view, setView] = useState<'open' | 'closed'>('open');
+  return (
+    <Stack>
+      <TabList aria-label="Orders">
+        {(['open', 'closed'] as const).map((id) => (
+          <Tab
+            key={id}
+            id={`orders-${id}`}
+            aria-controls="orders-panel"
+            selected={view === id}
+            onClick={() => setView(id)}
+          >
+            {id === 'open' ? 'Open' : 'Closed'} <Badge>{COUNTS[id]}</Badge>
+          </Tab>
+        ))}
+      </TabList>
+      <div id="orders-panel" role="tabpanel" aria-labelledby={`orders-${view}`}>
+        {COUNTS[view]} {view} orders
+      </div>
+    </Stack>
+  );
+}
+```
+
+<!-- props: TabList Tab -->
+
 ## 展开和收起 {#open-and-close}
 
 `Disclosure` 隐藏只有部分读者需要的细节。`Accordion` 把几个放在一起。使用相同的 `name` 时，浏览器只让其中一个保持打开。两者都不需要 JavaScript。
@@ -253,4 +308,4 @@ export default function Questions() {
 
 <!-- props: Disclosure Accordion -->
 
-<!-- translated from: 868dd480f4c1 -->
+<!-- translated from: 1b3c34302834 -->

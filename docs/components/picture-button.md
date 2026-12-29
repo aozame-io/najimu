@@ -9,11 +9,11 @@ the browser, and nothing is sent.
 
 ```tsx file=src/Report.tsx live=300
 import { PictureButton } from '@najimu/devtools/react';
-import { Card, Heading } from '@najimu/ui/react';
+import { Card, Heading, Stack } from '@najimu/ui/react';
 
 export default function Report() {
   return (
-    <>
+    <Stack>
       <div id="report">
         <Card>
           <Heading level={2}>Seats sold this week</Heading>
@@ -21,7 +21,7 @@ export default function Report() {
         </Card>
       </div>
       <PictureButton target="#report" name="seats" margin={16} />
-    </>
+    </Stack>
   );
 }
 ```

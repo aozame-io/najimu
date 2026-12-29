@@ -58,6 +58,46 @@ export default function TalkToAssistant({ state, answer, caption, onStart, onEnd
 While it goes on, `onMuteChange` gives a button that mutes the microphone, and `onEnd` one that ends
 the conversation. More buttons go in `actions`.
 
+This one only plays the states one after the other. It opens no microphone:
+
+```tsx file=src/Practice.tsx live=380
+import { VoiceCall, type VoiceState } from '@najimu/chat/react';
+import { useEffect, useState } from 'react';
+
+const NEXT: Record<VoiceState, VoiceState> = {
+  idle: 'idle',
+  connecting: 'listening',
+  listening: 'thinking',
+  thinking: 'speaking',
+  speaking: 'listening',
+};
+const CAPTIONS: Partial<Record<VoiceState, string>> = {
+  listening: 'Which tea comes first?',
+  speaking: 'Start with the lightest one, the sencha.',
+};
+
+export default function Practice() {
+  const [state, setState] = useState<VoiceState>('idle');
+  const [muted, setMuted] = useState(false);
+  useEffect(() => {
+    const timer = setTimeout(() => setState(NEXT[state]), 3000);
+    return () => clearTimeout(timer);
+  }, [state]);
+  return (
+    <VoiceCall
+      label="Conversation with the assistant"
+      state={state}
+      level={0.6}
+      caption={CAPTIONS[state]}
+      muted={muted}
+      onMuteChange={setMuted}
+      onStart={() => setState('connecting')}
+      onEnd={() => setState('idle')}
+    />
+  );
+}
+```
+
 <!-- props: VoiceCall -->
 
 ## What is heard, and what is read
@@ -126,6 +166,21 @@ import { VoiceOrb, useVoiceLevel } from '@najimu/chat/react';
 export default function Speaker({ name, voice }: { name: string; voice: MediaStream | undefined }) {
   const level = useVoiceLevel(voice);
   return <VoiceOrb state="speaking" level={level} label={`${name} is speaking`} />;
+}
+```
+
+```tsx file=src/Orbs.tsx live
+import { VoiceOrb } from '@najimu/chat/react';
+import { Stack } from '@najimu/ui/react';
+
+export default function Orbs() {
+  return (
+    <Stack row gap="xl">
+      <VoiceOrb state="listening" level={0.5} label="Listening" />
+      <VoiceOrb state="thinking" label="Thinking" />
+      <VoiceOrb state="speaking" level={0.8} label="Speaking" />
+    </Stack>
+  );
 }
 ```
 

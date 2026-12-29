@@ -41,6 +41,7 @@
   display: flex;
   gap: var(--najimu-space-s);
   align-items: center;
+  min-width: 0; /* a flex box would keep the input as wide as the browser makes it, out of a narrow form */
   padding-block: 0;
   cursor: text;
 }

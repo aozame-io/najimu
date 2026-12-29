@@ -35,6 +35,30 @@ export default function Shops() {
 }
 ```
 
+This town is made up, so that this page asks no map service for anything. It is a [map with a style](#a-map-with-a-style):
+
+```tsx file=src/Town.tsx live=480
+import { StreetMap } from '@najimu/street-map/react';
+
+const pins = [
+  { id: 'station', title: 'Station', text: 'Every ten minutes', latitude: 30.0003, longitude: 160 },
+  { id: 'bakery', title: 'Bakery', text: 'Until 7 pm', latitude: 30.0023, longitude: 160.0034 },
+  { id: 'cafe', title: 'Cafe', text: 'Until 9 pm', latitude: 29.9983, longitude: 159.9978 },
+];
+
+export default function Town() {
+  return (
+    <StreetMap
+      label="Shops in the town"
+      map={{ style: '/map/town.json' }}
+      darkMap={{ style: '/map/town-dark.json' }}
+      worker="/maplibre/maplibre-gl-worker.mjs"
+      pins={pins}
+    />
+  );
+}
+```
+
 The map is drawn by [MapLibre GL JS](https://maplibre.org/) (`maplibre-gl`, BSD-3-Clause). It is not inside
 `@najimu/street-map`: you install it beside it and update it when you like. It is loaded when the first map appears,
 not with the app.
@@ -297,6 +321,26 @@ export default function Meet() {
 
 `onChange` gives the place, or `null` when it was taken away. With `name`, a form sends it as
 `35.6812, 139.7671`, with at most six decimals (about 10 cm).
+
+```tsx file=src/MeetInTown.tsx live=560
+import { PlaceField, type GeoPoint } from '@najimu/street-map/react';
+import { useState } from 'react';
+
+export default function MeetInTown() {
+  const [place, setPlace] = useState<GeoPoint | null>({ latitude: 30.0003, longitude: 160 });
+  return (
+    <PlaceField
+      label="Meeting point"
+      map={{ style: '/map/town.json' }}
+      darkMap={{ style: '/map/town-dark.json' }}
+      worker="/maplibre/maplibre-gl-worker.mjs"
+      zoom={15}
+      value={place}
+      onChange={setPlace}
+    />
+  );
+}
+```
 
 ### Finding a place by its address
 

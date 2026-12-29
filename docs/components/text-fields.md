@@ -167,6 +167,26 @@ The browser goes by the name of the file, so look at the content on the server.
 />
 ```
 
+```tsx file=src/Resume.tsx live
+import { FileField, FormField } from '@najimu/ui/react';
+import { useState } from 'react';
+
+export default function Resume() {
+  const [name, setName] = useState('');
+  return (
+    <FormField label="Resume" hint={name === '' ? 'A PDF' : `You chose ${name}`}>
+      {(control) => (
+        <FileField
+          {...control}
+          accept=".pdf"
+          onChange={(e) => setName(e.currentTarget.files?.[0]?.name ?? '')}
+        />
+      )}
+    </FormField>
+  );
+}
+```
+
 <!-- props: DropZone FileField RefusedFile -->
 
 ### Files on their way

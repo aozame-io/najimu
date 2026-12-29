@@ -183,6 +183,23 @@ export default function Appointment() {
 
 カレンダーの幅は、日の並びに合わせて決まります。スマートフォンなどで置いた場所の幅いっぱいに広げるときは、`fill` を渡します。
 
+```tsx file=src/Stay.tsx live
+import { RangeCalendar, Stack, type DateRange } from '@najimu/ui/react';
+import { useState } from 'react';
+
+export default function Stay() {
+  const [stay, setStay] = useState<DateRange>({ start: '2026-12-23', end: '2026-12-26' });
+  return (
+    <Stack>
+      <RangeCalendar today="2026-12-22" value={stay} onChange={setStay} />
+      <span>
+        {stay.start} to {stay.end}
+      </span>
+    </Stack>
+  );
+}
+```
+
 <!-- props: Calendar RangeCalendar -->
 
 ## 遠くの月 {#a-month-far-away}
@@ -323,4 +340,4 @@ export default function MovableSchedule() {
 
 <!-- props: Schedule ScheduleEvent -->
 
-<!-- translated from: fc39f97420a9 -->
+<!-- translated from: 85ebd620d627 -->

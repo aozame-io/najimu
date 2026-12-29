@@ -105,6 +105,20 @@ export default function Image() {
 - `picture` 在右侧放置照片或页面的画面。`logo`、`accent` 和 `theme` 让图片符合您的风格
 - 各网站会保留已加载的图片。更换图片时请使用新的地址，例如 `/beans.2.png`
 
+缩小到四分之一后是这样的：
+
+```tsx file=src/SharePicture.tsx live
+import { ShareImage } from '@najimu/ui/react';
+
+export default function SharePicture() {
+  return (
+    <div style={{ zoom: 1 / 4 }}>
+      <ShareImage title="Coffee beans, roasted this morning" siteName="Example Shop" />
+    </div>
+  );
+}
+```
+
 <!-- props: ShareImage -->
 
 ## 应用中的卡片 {#the-card-in-your-app}
@@ -151,4 +165,4 @@ export default function Attached() {
 
 <!-- props: LinkCard -->
 
-<!-- translated from: b8ed3334d824 -->
+<!-- translated from: 6384c8f83e8b -->

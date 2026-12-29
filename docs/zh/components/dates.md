@@ -182,6 +182,23 @@ export default function Appointment() {
 
 日历的宽度与日期的排列一致。在手机上，`fill` 让它占满所在位置的宽度。
 
+```tsx file=src/Stay.tsx live
+import { RangeCalendar, Stack, type DateRange } from '@najimu/ui/react';
+import { useState } from 'react';
+
+export default function Stay() {
+  const [stay, setStay] = useState<DateRange>({ start: '2026-12-23', end: '2026-12-26' });
+  return (
+    <Stack>
+      <RangeCalendar today="2026-12-22" value={stay} onChange={setStay} />
+      <span>
+        {stay.start} to {stay.end}
+      </span>
+    </Stack>
+  );
+}
+```
+
 <!-- props: Calendar RangeCalendar -->
 
 ## 较远的月份 {#a-month-far-away}
@@ -322,4 +339,4 @@ export default function MovableSchedule() {
 
 <!-- props: Schedule ScheduleEvent -->
 
-<!-- translated from: fc39f97420a9 -->
+<!-- translated from: 85ebd620d627 -->

@@ -66,6 +66,27 @@ export default function OwnMenu() {
 With `floats`, the list lies over the page and is not cut off in a box that scrolls. If you open and close the list yourself, put your button and a `MenuBody` in a `MenuAnchor`,
 which places the list below the button. Closing it and the keys are then yours: set `hidden` on the `MenuBody`.
 
+```tsx file=src/SortMenu.tsx live=180
+import { Button, MenuAnchor, MenuBody, MenuItem } from '@najimu/ui/react';
+import { useState } from 'react';
+
+export default function SortMenu() {
+  const [isOpen, setIsOpen] = useState(false);
+  const close = () => setIsOpen(false);
+  return (
+    <MenuAnchor onKeyDown={({ key }) => key === 'Escape' && close()}>
+      <Button aria-haspopup="menu" aria-expanded={isOpen} onClick={() => setIsOpen(!isOpen)}>
+        Sort by
+      </Button>
+      <MenuBody aria-label="Sort by" hidden={!isOpen}>
+        <MenuItem title="Name" onClick={close} />
+        <MenuItem title="Last changed" onClick={close} />
+      </MenuBody>
+    </MenuAnchor>
+  );
+}
+```
+
 <!-- props: MenuDetails -->
 
 ## The same actions on a right click

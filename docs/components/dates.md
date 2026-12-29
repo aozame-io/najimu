@@ -183,6 +183,23 @@ user, because the server may be in another time zone: `today={todayIn('Asia/Toky
 
 A calendar is as wide as its days. On a phone, `fill` makes it as wide as the place it is in.
 
+```tsx file=src/Stay.tsx live
+import { RangeCalendar, Stack, type DateRange } from '@najimu/ui/react';
+import { useState } from 'react';
+
+export default function Stay() {
+  const [stay, setStay] = useState<DateRange>({ start: '2026-12-23', end: '2026-12-26' });
+  return (
+    <Stack>
+      <RangeCalendar today="2026-12-22" value={stay} onChange={setStay} />
+      <span>
+        {stay.start} to {stay.end}
+      </span>
+    </Stack>
+  );
+}
+```
+
 <!-- props: Calendar RangeCalendar -->
 
 ## A month far away

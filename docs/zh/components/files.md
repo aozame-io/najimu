@@ -169,6 +169,33 @@ export default function Preview({ files, open, onOpen, addressOf }: Props) {
 
 别人上传的文件里可能含有脚本。不要把他们的 HTML 或 SVG 原样放进页面；请从另一个域名提供，或在带沙箱的 [`Frame`](./frames.md) 中显示。
 
+按下按钮就能看到：
+
+```tsx file=src/LookInside.tsx live=420
+import { FilePreview, type FileItem } from '@najimu/files/react';
+import { Image } from '@najimu/media/react';
+import { Button } from '@najimu/ui/react';
+import { useState } from 'react';
+
+const FILES: FileItem[] = [
+  { id: 'boats', name: 'Paper boats.svg', kind: 'image', src: '/covers/1.svg' },
+  { id: 'train', name: 'Slow train.svg', kind: 'image', src: '/covers/2.svg' },
+  { id: 'plan', name: 'Floor plan.zip', size: 920_000 },
+];
+
+export default function LookInside() {
+  const [open, setOpen] = useState<string>();
+  return (
+    <>
+      <Button onClick={() => setOpen('boats')}>Open the files</Button>
+      <FilePreview items={FILES} current={open} onCurrent={setOpen}>
+        {({ src, name }) => src !== undefined && <Image src={src} alt={name} />}
+      </FilePreview>
+    </>
+  );
+}
+```
+
 <!-- props: FilePreview -->
 
 ### 使用查看器 {#with-viewers}
@@ -211,6 +238,26 @@ export default function PreviewWithViewers({ files, open, onOpen }: Props) {
 
 `FileContent` 用查看器在页面中显示一个文件，例如放在详细信息旁边。
 
+```tsx file=src/Details.tsx live
+import { FileContent, type FileViewer } from '@najimu/files/react';
+
+const textFiles: FileViewer = {
+  endings: ['txt'],
+  read: 'text',
+  view: (text) => <pre style={{ margin: 0, whiteSpace: 'pre-wrap' }}>{text}</pre>,
+};
+// Or its address: '/files/notes.txt'
+const NOTES = new Blob(['Order the paper bags.\nCall the printer about the labels.\n']);
+
+export default function Details() {
+  return (
+    <div style={{ height: 80 }}>
+      <FileContent file={{ id: 'notes', name: 'notes.txt' }} source={NOTES} viewer={textFiles} />
+    </div>
+  );
+}
+```
+
 <!-- props: FileContent -->
 
 ## 大小 {#sizes}
@@ -219,10 +266,28 @@ export default function PreviewWithViewers({ files, open, onOpen }: Props) {
 
 `FileThumbnail` 只有图片或图标，用于你自己的列表。
 
+```tsx file=src/Signs.tsx live
+import { FileThumbnail } from '@najimu/files/react';
+import { Stack } from '@najimu/ui/react';
+
+export default function Signs() {
+  return (
+    <Stack>
+      {['Photos', 'Report.pdf', 'Budget.xlsx', 'Harbor.mp4'].map((name) => (
+        <Stack key={name} row gap="s">
+          <FileThumbnail name={name} {...(name === 'Photos' && { kind: 'folder' })} />
+          {name}
+        </Stack>
+      ))}
+    </Stack>
+  );
+}
+```
+
 <!-- props: FileThumbnail -->
 
 ## 完整的界面 {#a-whole-screen}
 
 组件目录里有一个用这些组件搭建的示例：带有上级链接的文件夹、上传、共享、移动、回收站和预览。[复制它的文件](https://github.com/aozame-io/najimu/tree/main/packages/catalog/stories/files)，并把你的请求写进 `useStorage.ts`。
 
-<!-- translated from: 5db1c9fdd3ed -->
+<!-- translated from: 511991a8ffe9 -->

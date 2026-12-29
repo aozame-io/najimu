@@ -99,6 +99,28 @@ export default function Inbox() {
 
 同じ人が続けて書いたメッセージには `joined` を付けます。前のメッセージとの間が詰まり、名前とアバターが出なくなります。メッセージの間には、日付の変わり目を示す `ChatDivider` を置けます。`unread` を付けると、新しいメッセージの始まりを示します。`ChatEvent` は、誰かが参加した、メッセージが削除されたなど、起きたことを伝えます。
 
+```tsx file=src/Day.tsx live=280
+import { ChatDivider, ChatEvent, ChatMessage, ChatMessages } from '@najimu/chat/react';
+import { UserPlusIcon } from '@najimu/icons/react';
+
+export default function Day() {
+  return (
+    <ChatMessages label="Design team">
+      <ChatDivider>Today</ChatDivider>
+      <ChatEvent icon={<UserPlusIcon />} time="9:30">
+        Grace joined
+      </ChatEvent>
+      <ChatMessage name="Grace" named time="9:31">
+        Good morning!
+      </ChatMessage>
+      <ChatMessage name="Grace" joined>
+        Where are the new icons?
+      </ChatMessage>
+    </ChatMessages>
+  );
+}
+```
+
 <!-- props: ChatDivider ChatEvent -->
 
 ## リアクション {#reactions}
@@ -113,18 +135,20 @@ export default function Inbox() {
 
 `ChatQuote` は、ほかのメッセージを短く見せます。返信のメッセージでは、本文の先頭に置きます。メッセージと入力欄の間に `onRemove` を付けて置くと、どのメッセージに返信しているかを示します。
 
-```tsx file=src/Reply.tsx
+```tsx file=src/Reply.tsx live=400
 import { Chat, ChatInput, ChatMessage, ChatMessages, ChatQuote } from '@najimu/chat/react';
+import { Button } from '@najimu/ui/react';
 import { useState } from 'react';
 
-type Message = { id: string; name: string; text: string; replyTo?: Message };
+type Message = { id: string; name: string; text: string; replyTo?: Message | undefined };
 
-type Props = {
-  messages: Message[];
-  onSend: (text: string, replyTo: Message | undefined) => void;
-};
+const LUNCH: Message = { id: '1', name: 'Ada', text: 'Lunch at noon?' };
 
-export default function Reply({ messages, onSend }: Props) {
+export default function Reply() {
+  const [messages, setMessages] = useState<Message[]>([
+    LUNCH,
+    { id: '2', name: 'Grace', text: 'Yes, at the corner cafe.', replyTo: LUNCH },
+  ]);
   const [replyTo, setReplyTo] = useState<Message>();
   return (
     <Chat style={{ height: 380 }}>
@@ -133,7 +157,13 @@ export default function Reply({ messages, onSend }: Props) {
           <ChatMessage
             key={message.id}
             name={message.name}
-            actions={<button onClick={() => setReplyTo(message)}>Reply</button>}
+            named
+            mine={message.name === 'You'}
+            actions={
+              <Button emphasis="quiet" size="s" onClick={() => setReplyTo(message)}>
+                Reply
+              </Button>
+            }
           >
             {message.replyTo && (
               <ChatQuote name={message.replyTo.name}>{message.replyTo.text}</ChatQuote>
@@ -150,7 +180,7 @@ export default function Reply({ messages, onSend }: Props) {
       <ChatInput
         label="Message"
         onSend={(text) => {
-          onSend(text, replyTo);
+          setMessages([...messages, { id: crypto.randomUUID(), name: 'You', text, replyTo }]);
           setReplyTo(undefined);
         }}
       />
@@ -163,6 +193,31 @@ export default function Reply({ messages, onSend }: Props) {
 
 返信を会話とは別の場所にまとめるときは、`ChatReplies` を使います。返信の数を見せ、押すと返信を開きます。
 
+```tsx file=src/Replies.tsx live
+import { ChatMessage, ChatReplies } from '@najimu/chat/react';
+import { useState } from 'react';
+
+export default function Replies() {
+  const [isOpen, setIsOpen] = useState(false);
+  return (
+    <ChatMessage
+      name="Ada"
+      named
+      actions={
+        <ChatReplies
+          count={2}
+          people={[{ name: 'Grace' }, { name: 'Ben' }]}
+          time="10:42"
+          onOpen={() => setIsOpen(true)}
+        />
+      }
+    >
+      Which icon is better? {isOpen && '(Here the app opens the replies.)'}
+    </ChatMessage>
+  );
+}
+```
+
 <!-- props: ChatQuote ChatReplies -->
 
 ## 既読と入力中 {#read-and-writing}
@@ -170,6 +225,25 @@ export default function Reply({ messages, onSend }: Props) {
 `ChatReceipt` は、自分のメッセージがどこまで届いたかを `sent`、`delivered`、`read` で示します。グループでは、読んだ人の数（`count`）か、読んだ人（`people`）を渡します。最後のメッセージの下に 1 つあれば足ります。
 
 `ChatTyping` は、書いている人を伝えます。誰も書いていない間も、メッセージと入力欄の間に置いたままにします。行の高さが変わらないので、画面は動きません。読み上げソフトには、誰かが書き始めたときに伝わります。途中で人が増えても、もう一度は読みません。
+
+```tsx file=src/Typing.tsx live
+import { ChatTyping } from '@najimu/chat/react';
+import { Button, Stack } from '@najimu/ui/react';
+import { useState } from 'react';
+
+export default function Typing() {
+  const [names, setNames] = useState(['Ada', 'Grace']);
+  return (
+    <Stack>
+      <ChatTyping names={names} />
+      <Stack row>
+        <Button onClick={() => setNames(['Ada', 'Grace'])}>Two people write</Button>
+        <Button onClick={() => setNames([])}>Nobody writes</Button>
+      </Stack>
+    </Stack>
+  );
+}
+```
 
 <!-- props: ChatReceipt ChatTyping -->
 
@@ -224,4 +298,4 @@ export default function Mentions() {
 
 <!-- props: ChatMentions ChatText -->
 
-<!-- translated from: a0c48702ab00 -->
+<!-- translated from: f3409521b261 -->

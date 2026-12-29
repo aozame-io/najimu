@@ -66,6 +66,27 @@ export default function OwnMenu() {
 `floats` を付けると、一覧はページの上に重なり、スクロールする枠の中でも切れません。一覧を自分で開け閉めするなら、自分のボタンと `MenuBody` を `MenuAnchor` に入れます。
 一覧はボタンの下に出ます。このときは、閉じる動きとキー操作も自分で作り、`MenuBody` の `hidden` を切り替えます。
 
+```tsx file=src/SortMenu.tsx live=180
+import { Button, MenuAnchor, MenuBody, MenuItem } from '@najimu/ui/react';
+import { useState } from 'react';
+
+export default function SortMenu() {
+  const [isOpen, setIsOpen] = useState(false);
+  const close = () => setIsOpen(false);
+  return (
+    <MenuAnchor onKeyDown={({ key }) => key === 'Escape' && close()}>
+      <Button aria-haspopup="menu" aria-expanded={isOpen} onClick={() => setIsOpen(!isOpen)}>
+        Sort by
+      </Button>
+      <MenuBody aria-label="Sort by" hidden={!isOpen}>
+        <MenuItem title="Name" onClick={close} />
+        <MenuItem title="Last changed" onClick={close} />
+      </MenuBody>
+    </MenuAnchor>
+  );
+}
+```
+
 <!-- props: MenuDetails -->
 
 ## 同じ操作を右クリックで {#the-same-actions-on-a-right-click}
@@ -410,4 +431,4 @@ export default function Commands() {
 
 <!-- props: CommandPalette Command -->
 
-<!-- translated from: 7ebc6d4dd921 -->
+<!-- translated from: 491c5eafa24b -->
