@@ -54,17 +54,17 @@
 }
 
 .btn:hover:not(:disabled) {
-  background: color-mix(in srgb, var(--najimu-button-bg) 95%, var(--najimu-text));
+  background: color-mix(in srgb, var(--najimu-button-bg) 90%, var(--najimu-text));
   border-color: color-mix(in srgb, var(--najimu-button-border) 60%, var(--najimu-text));
 }
 
 .btn:active:not(:disabled) {
-  background: color-mix(in srgb, var(--najimu-button-bg) 88%, var(--najimu-text));
+  background: color-mix(in srgb, var(--najimu-button-bg) 82%, var(--najimu-text));
 }
 
 .icon-btn:hover:not(:disabled) {
   color: var(--najimu-accent-text);
-  background: var(--najimu-surface-hover);
+  background: var(--hover, var(--najimu-surface-hover));
 }
 
 .icon-btn:active:not(:disabled) {

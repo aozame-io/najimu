@@ -29,10 +29,10 @@ export type EmailColors = {
 export const LIGHT: EmailColors = {
   bg: '#f7f7f6',
   surface: '#fefefd',
-  box: '#ebebe9',
+  box: '#e5e5e2',
   border: '#dededb',
   text: '#201f1b',
-  muted: '#4a4a47',
+  muted: '#464643',
   accent: '#1f1f1c',
   onAccent: '#ffffff',
   warning: '#6c470e',

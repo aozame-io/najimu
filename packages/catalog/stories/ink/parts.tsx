@@ -49,7 +49,9 @@ function Rules() {
       </svg>
       <dl>
         <dt>A block of ink</dt>
-        <dd>What is chosen, and the one thing to do.</dd>
+        <dd>The one thing to do, and what is switched on.</dd>
+        <dt>Thinned ink</dt>
+        <dd>Under what is chosen and stays there.</dd>
         <dt>A thin line</dt>
         <dd>What can be pressed.</dd>
         <dt>A darker line</dt>

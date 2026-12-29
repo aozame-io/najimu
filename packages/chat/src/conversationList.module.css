@@ -118,21 +118,21 @@
 .count {
   box-sizing: border-box;
   flex: none;
-  min-width: 1.6em;
+  min-width: 1.7em;
   padding: 0 var(--najimu-space-xs);
   font-size: var(--najimu-text-s);
-  font-weight: var(--najimu-weight-medium);
+  font-weight: var(--najimu-weight-bold);
   font-variant-numeric: tabular-nums;
   line-height: 1.6;
-  color: var(--najimu-on-accent);
+  color: var(--najimu-on-accent-mark);
   text-align: center;
-  background: var(--najimu-accent);
-  border-radius: var(--najimu-radius-full);
+  background: color-mix(in srgb, var(--najimu-accent-mark) 20%, var(--najimu-accent-hover-tint));
+  border-radius: calc(var(--najimu-radius-s) * 2 / 3);
 }
 
 .count.is-muted {
   color: var(--najimu-text);
-  background: var(--najimu-border);
+  background: var(--najimu-surface-hover);
 }
 
 .actions {

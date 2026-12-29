@@ -593,8 +593,8 @@ export const PROPS_JA: Readonly<Record<string, string>> = {
     '広い画面でページの一覧が開いているかどうか。アプリの側で持つときに、`onNavOpenChange` と一緒に渡します。',
   'Whether they are open at first, where the app does not keep that. Open unless this is `false`.':
     'アプリの側で持たないときに、最初に開いているかどうか。`false` でなければ開いています。',
-  'What a narrow window of a computer does with the pages. `drawer` puts them behind a button, as on a phone. With `side` they stay at the side there, and only phones and tablets have the button.':
-    'パソコンの窓を狭くしたときの、ページの一覧の置き方。`drawer` では、スマホと同じようにボタンの中に入ります。`side` では横に残り、ボタンになるのはスマホとタブレットだけです。',
+  'What a narrow window of a computer does with the pages. They stay at the side there, and only phones, tablets and what is as narrow as a phone (480px) have a button for them. With `drawer` a computer has the button too.':
+    'パソコンの窓を狭くしたときの、ページの一覧の置き方。横に残り、ボタンの中に入るのは、スマホとタブレットと、スマホくらい狭い所（480px）だけです。`drawer` では、パソコンでもボタンの中に入ります。',
   'The edge of the pages can be dragged, and moved with the arrow keys: from 180px to 480px. With `navCollapsible` it also closes them, and opens them again from the edge of the window. On unless it is `false`.':
     'ページの一覧の端をドラッグするか矢印キーで動かして、幅を 180px から 480px のあいだで変えられます。`navCollapsible` のときは、窓の端まで寄せると閉じ、窓の端から引くとまた開きます。`false` にしないかぎり有効です。',
   'A name for this layout, such as that of the app. The browser then keeps under it which sides are open and how wide they are, for the next visit. Another app at the same address needs another name. What the app keeps itself, with `navWidth` or `navOpen`, stays with the app.':

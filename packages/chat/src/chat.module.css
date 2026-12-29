@@ -163,8 +163,7 @@
 }
 
 .is-mine .bubble {
-  color: var(--najimu-on-accent);
-  background: var(--najimu-accent);
+  background: var(--najimu-accent-soft);
 }
 
 /* The bubble, and the buttons on its inner side */

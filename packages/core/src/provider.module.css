@@ -26,7 +26,7 @@
     --najimu-text: var(--najimu-base-gray-150);
     --najimu-text-muted: var(--najimu-base-gray-400);
     --najimu-accent: var(--najimu-base-ink-100);
-    --najimu-accent-soft: color-mix(in srgb, var(--najimu-accent) 14%, transparent);
+    --najimu-accent-soft: color-mix(in srgb, var(--najimu-accent) 20%, transparent);
     --najimu-on-accent: var(--najimu-base-gray-1000);
     --najimu-accent-hover-tint: var(--najimu-base-gray-550);
     --najimu-accent-lightness: max(l, 0.72);

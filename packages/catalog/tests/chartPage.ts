@@ -100,7 +100,9 @@ export async function openCharts(): Promise<ChartPage> {
       .toSorted()
       .map(async (file) => [file, await Bun.file(join(STORIES, file)).text()] as const),
   );
-  const files = texts.filter(([, text]) => /title: 'Charts\//u.test(text)).map(([file]) => file);
+  const files = texts
+    .filter(([, text]) => /title: 'Data\/Charts\//u.test(text))
+    .map(([file]) => file);
   const js = await bundle(
     dir,
     files.map((file) => join(STORIES, file)),

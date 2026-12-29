@@ -43,8 +43,9 @@ export type AppLayoutProps = {
   defaultNavOpen?: boolean;
   onNavOpenChange?: (open: boolean) => void;
   /**
-   * What a narrow window of a computer does with the pages. `drawer` puts them behind a button, as on a
-   * phone. With `side` they stay at the side there, and only phones and tablets have the button.
+   * What a narrow window of a computer does with the pages. They stay at the side there, and only phones,
+   * tablets and what is as narrow as a phone (480px) have a button for them. With `drawer` a computer has
+   * the button too.
    */
   navNarrow?: 'drawer' | 'side';
   /**
@@ -119,7 +120,8 @@ export function AppLayout(props: AppLayoutProps) {
   useDrawerClosedWhenWide(hasNav ? menu : undefined);
   const { type, os } = useDevice();
   // A server does not know the device. There it is as for a phone, which works without a script too
-  const staysAtSide = hasNav && props.navNarrow === 'side' && type === 'desktop' && os !== 'other';
+  const staysAtSide =
+    hasNav && props.navNarrow !== 'drawer' && type === 'desktop' && os !== 'other';
   const isMenuOnly =
     title === undefined &&
     actions === undefined &&

@@ -25,7 +25,7 @@ bun add @najimu/ui@alpha   # 0.2.0-alpha.5
 
 - アプリのページの一覧に、名前、検索、一番下の欄を付ける `Sidebar` が入りました。`NavList` には、見出し（`section`）、フォルダ、`collapsible`、`mark`、`actions` が
   付きました。[ナビゲーション](./components/navigation.md#a-sidebar)を見てください
-- `AppLayout` に `remember` を付けると、両側の幅と開閉を覚えるので、アプリで保存のコードを書かずに済みます。`navOpen` と `onNavOpenChange` も付きました。`navNarrow="side"` を付けると、
+- `AppLayout` に `remember` を付けると、両側の幅と開閉を覚えるので、アプリで保存のコードを書かずに済みます。`navOpen` と `onNavOpenChange` も付きました。
   パソコンの狭いウィンドウでもメニューが横に残ります。[レイアウト](./components/layout.md#a-side-panel-at-the-end)を見てください
 - `AppLayout` の両側の端を押しても、ページがスクロールしなくなりました
 

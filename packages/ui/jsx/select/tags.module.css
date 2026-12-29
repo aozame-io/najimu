@@ -31,9 +31,9 @@
 
 /* The colors of a `Badge`, with a line of the same color around */
 .tag.is-accent {
-  color: var(--najimu-on-accent-mark);
-  background: var(--najimu-accent-mark);
-  border-color: transparent;
+  color: var(--najimu-accent-text);
+  background: none;
+  border-color: var(--najimu-accent-mark);
 }
 
 .tag.is-success {

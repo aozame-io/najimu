@@ -569,8 +569,8 @@ export const PROPS_ZH: Readonly<Record<string, string>> = {
     '页面列表在宽窗口中是否打开。由应用自己保存时，与 `onNavOpenChange` 一起使用。',
   'Whether they are open at first, where the app does not keep that. Open unless this is `false`.':
     '应用不自己保存时，最初是否打开。不是 `false` 就是打开的。',
-  'What a narrow window of a computer does with the pages. `drawer` puts them behind a button, as on a phone. With `side` they stay at the side there, and only phones and tablets have the button.':
-    '电脑窗口变窄时页面列表的放置方式。`drawer` 与手机一样收进按钮里。`side` 则留在侧边，只有手机和平板才变成按钮。',
+  'What a narrow window of a computer does with the pages. They stay at the side there, and only phones, tablets and what is as narrow as a phone (480px) have a button for them. With `drawer` a computer has the button too.':
+    '电脑窗口变窄时页面列表的放置方式。列表留在侧边，只有手机、平板和与手机一样窄的地方（480px）才收进按钮。`drawer` 则在电脑上也收进按钮。',
   'The edge of the pages can be dragged, and moved with the arrow keys: from 180px to 480px. With `navCollapsible` it also closes them, and opens them again from the edge of the window. On unless it is `false`.':
     '可以拖动页面列表的边缘，或用方向键移动它，在 180px 到 480px 之间改变宽度。有 `navCollapsible` 时，拖到窗口边缘会关闭列表，再从窗口边缘拖出则重新打开。除非设为 `false`，否则一直有效。',
   'A name for this layout, such as that of the app. The browser then keeps under it which sides are open and how wide they are, for the next visit. Another app at the same address needs another name. What the app keeps itself, with `navWidth` or `navOpen`, stays with the app.':

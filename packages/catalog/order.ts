@@ -11,7 +11,7 @@ import type { StorySortOrder } from '@soroe/soroe';
 export const ORDER: StorySortOrder = [
   'Welcome',
   'Design system',
-  ['Ink', 'All components', 'Tokens', 'Icons', 'Accessibility'],
+  ['Ink and gaps', 'All components', 'Tokens', 'Icons', 'Accessibility'],
   'Examples',
   [
     'Shop overview',

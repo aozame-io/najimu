@@ -22,10 +22,11 @@
   height: var(--najimu-icon-s);
 }
 
-/* The one to notice first. Solid: in ink a soft one looks the same as one that says nothing */
+/* The one to notice first. With a line: in ink a soft one looks the same as one that says nothing */
 .badge.is-accent {
-  color: var(--najimu-on-accent-mark);
-  background: var(--najimu-accent-mark);
+  color: var(--najimu-accent-text);
+  background: none;
+  box-shadow: inset 0 0 0 1px var(--najimu-accent-mark);
 }
 
 .badge.is-success {

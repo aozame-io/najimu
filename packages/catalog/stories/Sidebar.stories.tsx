@@ -174,7 +174,7 @@ export const NothingFound: Story = {
 /**
  * In an `AppLayout` it takes the whole side. The edge changes the width, and dragged to the edge of the
  * window it puts the pages away. From there it brings them back. On a computer they stay at the side
- * however narrow the window is, with `navNarrow="side"`.
+ * of a narrow window too.
  */
 export const InAnApp: Story = {
   parameters: { place: 'page' },
@@ -185,7 +185,6 @@ export const InAnApp: Story = {
       remember="najimu-story-shop"
       navResizable
       defaultNavWidth={280}
-      navNarrow="side"
     >
       <Stack>
         <Heading level={1}>Orders</Heading>

@@ -26,7 +26,7 @@ An `AppLayout` that you have also behaves in another way, see [Upgrading](./upgr
 - `Sidebar` puts a name, a search and a footer around the pages of an app. `NavList` has headings (`section`), folders, `collapsible`, `mark` and `actions`. See
   [Navigation](./components/navigation.md#a-sidebar)
 - `AppLayout` keeps the width of its sides, and whether they are open, with `remember`, so an app needs no code of its own for it. It has `navOpen` and `onNavOpenChange`, and
-  `navNarrow="side"` leaves the pages at the side of a narrow window of a computer. See [Layout](./components/layout.md#a-side-panel-at-the-end)
+  the pages stay at the side of a narrow window of a computer. See [Layout](./components/layout.md#a-side-panel-at-the-end)
 - Pressing the edge of a side of an `AppLayout` no longer scrolls the page
 
 ## 0.2.0-alpha.4

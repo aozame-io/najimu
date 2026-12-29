@@ -4,7 +4,7 @@
  */
 .notice {
   --tone: var(--najimu-accent-mark);
-  --wash: var(--najimu-accent-soft);
+  --wash: color-mix(in srgb, var(--najimu-accent-soft) 45%, transparent);
 
   display: flex;
   gap: var(--najimu-space-m);

@@ -16,11 +16,6 @@
   display: grid;
   flex: none;
   place-items: center;
-  width: 28px;
-  height: 28px;
-  color: var(--najimu-on-accent-mark);
-  background: var(--najimu-accent-mark);
-  border-radius: var(--najimu-radius-s);
 }
 
 .pack {
@@ -121,6 +116,7 @@
   font-weight: var(--najimu-weight-bold);
   font-variant-numeric: tabular-nums;
   line-height: 1.1;
+  white-space: nowrap;
 }
 
 .when > h2.is-late {

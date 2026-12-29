@@ -76,7 +76,8 @@ There is **no error** for this either.
 
 - **Text and controls are larger**: text is 16px instead of 14px, small text 14px instead of 12px, and buttons and fields are 36px high instead of 28px.
   Rows that were just high enough may need more room. The sizes of before come back with `tokens`, as below
-- **The ground is a light gray**, and cards lie on it without a line around them. What is chosen is a block of ink
+- **The ground is a light gray**, and cards lie on it without a line around them. What is chosen lies on thinned ink, and
+  solid ink is left to the button to press
 - **The pages of an `AppLayout` reach the top of the window**, and the bar is over the content alone. `title` stands over the pages. A `Sidebar`
   with a `title` has its own there, and the one of the `AppLayout` stays in the bar. There is no prop for the order of before: what is in
   `nav` and `title` works as it is

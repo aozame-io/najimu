@@ -4,11 +4,24 @@ import { ORDER } from './order';
 import { staticDirs } from './staticDirs';
 
 /**
+ * The page that is shown lies on thin ink, as in our `Sidebar`. The theme has only the accent for it, and
+ * solid ink there draws the eye away from the components.
+ */
+const SELECTED = `<style>
+  :root [class*='leaf_'][class*='is-selected_'] {
+    font-weight: 700;
+    color: var(--soroe-text);
+    background: color-mix(in srgb, var(--soroe-text) 18%, transparent);
+  }
+</style>`;
+
+/**
  * The JSX components of the design system, drawn with Preact (`mise run dev:catalog`). The site
  * publishes this catalog as `catalog/`.
  */
 export default defineConfig({
   title: 'Najimu',
+  managerHead: SELECTED,
   renderer: 'preact',
   stories: ['stories/**/*.stories.tsx'],
   // Not docs/ja/ and docs/zh/: the English pages show those

@@ -40,8 +40,9 @@ button.toggle[aria-pressed="true"] {
   border-radius: var(--najimu-radius-s);
 }
 
+/* A sheet with a dark line on the darker track. Not solid ink: the choice is there all the time */
 .segment input:checked + .title {
-  color: var(--najimu-on-accent-mark);
+  color: var(--najimu-accent-text);
 }
 
 /* The box around the chosen one, below the words: it comes from the one that was chosen before */
@@ -50,7 +51,8 @@ button.toggle[aria-pressed="true"] {
   inset: -1px;
   z-index: calc(0 - var(--najimu-layer-raised));
   content: "";
-  background: var(--najimu-accent-mark);
+  background: var(--najimu-surface-raised);
+  border: 1px solid var(--najimu-accent-mark);
   border-radius: var(--najimu-radius-s);
 }
 

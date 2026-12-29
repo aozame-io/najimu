@@ -1,28 +1,36 @@
+/*
+ * A filled badge, softer than solid ink, which is for the button to press. Far from the pale ink of the
+ * chosen page: two grays that are nearly the same look like a mistake
+ */
 .count {
   position: relative;
   box-sizing: border-box;
   display: inline-grid;
   flex: none;
   place-items: center;
-  min-width: calc(var(--najimu-text-s) * 1.6);
-  height: calc(var(--najimu-text-s) * 1.6);
+  min-width: calc(var(--najimu-text-s) * 1.7);
+  height: calc(var(--najimu-text-s) * 1.7);
   padding: 0 var(--najimu-space-xs);
   margin-inline-start: auto;
   font-size: var(--najimu-text-s);
-  font-weight: var(--najimu-weight-medium);
+  font-weight: var(--najimu-weight-bold);
   font-variant-numeric: tabular-nums;
   line-height: 1;
-  color: var(--count-text, var(--najimu-on-accent-mark));
-  background: var(--count-bg, var(--najimu-accent-mark));
+  color: var(--najimu-on-accent-mark);
+  background: color-mix(in srgb, var(--najimu-accent-mark) 20%, var(--najimu-accent-hover-tint));
   border-radius: calc(var(--najimu-radius-s) * 2 / 3);
 }
 
-/* The item around it is `position: relative`, and has the icon in its middle */
+/*
+ * The item around it is `position: relative`, and has the icon in its middle. Solid: it covers a part of the
+ * icon, and without a title it has to be seen by itself
+ */
 .count.is-on-icon {
   position: absolute;
   inset-block-start: 0;
   inset-inline-start: calc(50% + var(--najimu-space-xs));
   margin: 0;
+  background: var(--najimu-accent-mark);
 }
 
 @media (forced-colors: active) {

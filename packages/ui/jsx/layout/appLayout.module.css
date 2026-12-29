@@ -58,17 +58,12 @@ body:has(.app-layout) {
   grid-column: 2 / -1;
 }
 
-/* What is open has its button pressed, and a line parts the buttons of the sides from the rest */
+/* A line parts the buttons of the sides from the rest */
 .nav-button,
 .aside-button {
   flex: none;
   gap: var(--najimu-space-m);
   align-items: center;
-}
-
-.nav-button button[aria-expanded="true"],
-.aside-button button[aria-expanded="true"] {
-  background: var(--najimu-accent-soft);
 }
 
 .nav-button::after,
@@ -83,6 +78,14 @@ body:has(.app-layout) {
   flex: 1;
   min-width: 0;
   font-weight: var(--najimu-weight-bold);
+}
+
+/* A name alone stays on one line. What an app puts there itself, such as a menu, must not be cut off */
+.title > span:not(:has(*)) {
+  display: block;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
 }
 
 /* Without a button before it, the title starts where the content does */
@@ -112,6 +115,9 @@ body:has(.app-layout) {
 }
 
 .side {
+  /* The ground is darker here, so what is under the pointer is mixed from the ink: as clear as on the page */
+  --hover: color-mix(in srgb, var(--najimu-text) 10%, transparent);
+
   position: sticky;
   top: 0;
   box-sizing: border-box;
@@ -404,8 +410,11 @@ body:has(.app-layout) {
   }
 }
 
-/* `navNarrow="side"` on a computer: the pages stay at the side of a narrow window too */
-@media (width <= 760px) {
+/*
+ * On a computer the pages stay at the side of a narrow window too. No browser window gets narrower than
+ * this: below it is a page that was enlarged to 400%, which needs its whole width
+ */
+@media (480px <= width <= 760px) {
   .app-layout.is-nav-kept.has-nav {
     grid-template-columns: auto minmax(0, 1fr);
   }

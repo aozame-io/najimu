@@ -56,32 +56,28 @@ button.nav-link {
 }
 
 .nav-row:has(> a:hover, > button:hover) {
-  background: var(--najimu-surface-hover);
+  background: var(--hover, var(--najimu-surface-hover));
 }
 
 .nav a[aria-current] {
-  font-weight: var(--najimu-weight-medium);
-  color: var(--najimu-on-accent-mark);
+  font-weight: var(--najimu-weight-bold);
+  color: var(--najimu-accent-text);
 }
 
-/* The page that is shown is a block of ink, as whatever is chosen. A count in it is turned round */
+/*
+ * The page that is shown lies on thinned ink, the only gray in the list. A solid block of it, as wide as the sidebar and there all the
+ * time, would draw the eye away from the content
+ */
 .nav-row:has(> a[aria-current]),
-.is-compact a[aria-current] {
-  --count-bg: var(--najimu-on-accent-mark);
-  --count-text: var(--najimu-accent-mark);
-
-  background: var(--najimu-accent-mark);
+.is-compact a[aria-current],
+.is-compact a[aria-current]:hover {
+  background: var(--najimu-accent-soft);
   border-radius: var(--najimu-radius-s);
 }
 
 .nav-link:focus-visible {
   outline: 2px solid var(--najimu-accent-text);
   outline-offset: -2px;
-}
-
-.nav a[aria-current]:focus-visible {
-  outline-color: var(--najimu-on-accent-mark);
-  outline-offset: -4px;
 }
 
 .nav-mark,
@@ -120,11 +116,6 @@ button.nav-link {
 
 .nav-arrow:not(.is-open):dir(rtl) {
   rotate: 90deg;
-}
-
-.nav-row:has(> a[aria-current]) button:not(:hover, [aria-expanded="true"]),
-.nav-row:has(> a[aria-current]) > button:not(:hover) .nav-arrow {
-  color: var(--najimu-on-accent-mark);
 }
 
 /* A mouse sees the buttons on the row it is over. They take no room before that */
@@ -166,7 +157,7 @@ button.nav-link {
 }
 
 .is-compact a:hover {
-  background: var(--najimu-surface-hover);
+  background: var(--hover, var(--najimu-surface-hover));
 }
 
 .nav-letter {

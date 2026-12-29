@@ -8,7 +8,7 @@ export const SHARE_COLORS = {
     surface: '#fefefd',
     border: '#dededb',
     text: '#201f1b',
-    muted: '#4a4a47',
+    muted: '#464643',
   },
   dark: { bg: '#171613', surface: '#21201d', border: '#41403c', text: '#ecebe9', muted: '#bfbeb9' },
 } as const;

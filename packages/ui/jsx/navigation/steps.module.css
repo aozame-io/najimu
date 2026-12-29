@@ -34,8 +34,9 @@
 }
 
 .steps li[aria-current] .number {
-  color: var(--najimu-on-accent-mark);
-  background: var(--najimu-accent-mark);
+  font-weight: var(--najimu-weight-bold);
+  color: var(--najimu-accent-text);
+  background: var(--najimu-accent-soft);
   border-color: transparent;
   border-radius: calc(var(--najimu-radius-s) * 2 / 3);
 }
