@@ -35,6 +35,9 @@ body:has(.app-layout) {
   top: 0;
   z-index: var(--najimu-layer-sticky);
   display: flex;
+
+  /* Said, since the pages reach over this row: closed they still have their handle in it */
+  grid-row: 1;
   grid-column: 1 / -1;
   gap: var(--najimu-space-m);
   align-items: center;
@@ -136,7 +139,14 @@ body:has(.app-layout) {
   padding-inline: calc(var(--najimu-space-xl) + var(--najimu-safe-start)) var(--najimu-space-xl);
   font-size: var(--najimu-text-l);
   font-weight: var(--najimu-weight-bold);
-  overflow-wrap: anywhere;
+}
+
+/* On one line, also where the pages are drawn narrow */
+.side-name {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
 }
 
 /* Folded to icons, and with a `Sidebar` that has a title itself: the name of the app is in the bar */
@@ -176,6 +186,7 @@ body:has(.app-layout) {
   border: 0;
 }
 
+.side.is-closed > .side-title,
 .side.is-closed > .side-body,
 .side.is-closed:not(:has(> .handle)),
 .aside.is-closed {

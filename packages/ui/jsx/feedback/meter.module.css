@@ -1,6 +1,7 @@
 .meter {
   display: flex;
-  gap: var(--najimu-space-l);
+  flex-wrap: wrap;
+  gap: var(--najimu-space-2xs) var(--najimu-space-l);
   align-items: center;
 }
 

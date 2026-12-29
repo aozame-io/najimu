@@ -163,7 +163,11 @@ export function usePages(props: PagesProps) {
       className={cx(s['side'], isRail && s['is-rail'], !isWhole && !isRail && s['is-closed'])}
       style={navResizable && isWhole ? { width: `${String(width)}px` } : undefined}
     >
-      {props.title === undefined ? null : <div className={s['side-title']}>{props.title}</div>}
+      {props.title === undefined ? null : (
+        <div className={s['side-title']}>
+          <div className={s['side-name']}>{props.title}</div>
+        </div>
+      )}
       {/* What is in it scrolls, and the handle stays. The focus on the handle is not in the pages */}
       <div {...SCROLLS} ref={partRef} className={s['side-body']}>
         <NavCompactContext.Provider value={isRail}>{nav}</NavCompactContext.Provider>
