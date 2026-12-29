@@ -4,19 +4,19 @@ import { wordsOf } from '#core/internal';
 import { GripIcon } from '#icons';
 import { useContext, useRef, useState, type ReactNode } from '#jsx';
 
-import { dragHandle, type DragChoices, type DragOptions, type DragStep } from '../../drag/index';
+import { dragHandle, type DragOptions, type DragTransfer } from '../../drag/index';
 import { cx } from '../../src/dom';
 import { Icon } from '../icons/icon';
 import { VisuallyHidden } from '../layout/layout';
-import { MenuBody, MenuDetails, MenuItem, MenuSeparator } from '../overlays/menu';
-import { enActions } from '../words/wordsActions';
-import { DragContext, useDragArea } from './useDragArea';
+import { MenuBody, MenuDetails } from '../overlays/menu';
+import { DragMenu } from './dragMenu';
+import { DragContext, NOWHERE, useDragArea } from './useDragArea';
 import { enDrag } from './wordsDrag';
 
 import b from '../../src/button.module.css';
 import s from './dragArea.module.css';
 
-const useWords = /* @__PURE__ */ wordsOf(enActions, enDrag);
+const useWords = /* @__PURE__ */ wordsOf(enDrag);
 
 export type DragAreaProps = {
   /**
@@ -40,6 +40,11 @@ export type DragAreaProps = {
    * `line`: nothing moves until it is let go, for long texts. A table always has the line.
    */
   look?: 'room' | 'line';
+  /**
+   * Lets items go to other windows of your app, and come from them. The mouse then drags in the way of
+   * the browser.
+   */
+  transfer?: DragTransfer;
   className?: string | undefined;
 };
 
@@ -67,8 +72,6 @@ export type DragHandleProps = {
   label?: string;
 };
 
-const NOWHERE: DragChoices = { previous: false, next: false, inRows: false, others: [] };
-
 /**
  * The button an item is dragged by. The arrow keys on it move the item too, and a press opens a menu
  * with all places it can go to, for those who can neither drag nor type.
@@ -82,14 +85,7 @@ export function DragHandle({ title, label }: DragHandleProps) {
     ref.current?.closest<HTMLElement>('[data-drag-item]')?.dataset['dragItem'] ?? '';
   // Asked before the menu opens: only the page knows what is beside the item now
   const ask = (): void => setChoices(area.choices(idNow()));
-  const go = (step: DragStep) => () => {
-    area.move(idNow(), step);
-  };
   const name = label ?? words.move(title);
-  const { previous, next, inRows, others } = choices;
-  const [earlier, later] = inRows
-    ? [words.moveEarlier, words.moveLater]
-    : [words.moveUp, words.moveDown];
   return (
     <MenuDetails floats="start">
       <summary
@@ -106,12 +102,7 @@ export function DragHandle({ title, label }: DragHandleProps) {
         <Icon name={GripIcon} />
       </summary>
       <MenuBody aria-label={name}>
-        {previous ? <MenuItem title={earlier} onClick={go('previous')} /> : null}
-        {next ? <MenuItem title={later} onClick={go('next')} /> : null}
-        {(previous || next) && others.length > 0 ? <MenuSeparator /> : null}
-        {others.map(({ id, label: to }) => (
-          <MenuItem key={id} title={words.moveTo(to)} onClick={go({ to: id })} />
-        ))}
+        <DragMenu choices={choices} go={(step) => void area.move(idNow(), step)} />
       </MenuBody>
     </MenuDetails>
   );

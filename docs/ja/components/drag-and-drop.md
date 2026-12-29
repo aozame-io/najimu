@@ -192,6 +192,34 @@ export default function Pages() {
 
 <!-- props: DragHandle -->
 
+## ほかのウィンドウ {#other-windows}
+
+`transfer` を渡すと、同じアプリのほかのウィンドウとの間で項目を動かせます。`DragArea` と `DocumentTabs` で使えます。マウスのドラッグは、ほかのウィンドウにも届くブラウザー標準のドラッグに変わります。
+
+```tsx nocheck
+<DocumentTabs
+  {...tabs}
+  transfer={{
+    type: 'application/x-myapp-tab',
+    data: (ids) => JSON.stringify({ window: windowId, ids }),
+    onReceive: ({ data, to }) => {
+      const { window, ids } = JSON.parse(data);
+      open(ids, to);
+      channel.postMessage({ window, taken: ids });
+    },
+    onEnd: (event, ids) => openWindowIfOutside(event, ids),
+    onNewWindow: (ids) => openWindow(ids),
+  }}
+/>
+```
+
+- `type` には、アプリで決めた名前を付けます。同じ名前のものだけを受け取ります。文字としては渡さないので、ほかのアプリに文字が入ることはありません
+- 届いたものと場所は `onReceive` で受け取ります。一覧に入ったときは `to`、`dropPlace` に入ったときは `onto` と `at` です。その前に、`canDrop` が空の `ids` で呼ばれます
+- 元のウィンドウから項目を消すのは、受け取ったウィンドウから知らせが来てからにしてください。上の例では `BroadcastChannel` で知らせています。ブラウザーの結果だけでは確かめられません。Linux の Chrome は、何もない所で放しても `move` と伝えます
+- `onEnd` は、この中のどこにも入らずにドラッグが終わると、すぐに呼ばれます。外で放したとき、ほかのウィンドウに入ったとき、<kbd>Esc</kbd> でやめたときです。ブラウザーの `dragend` をそのまま受け取れます。それまでは、動かしている要素をページに残してください
+- `onNewWindow` を渡すと、ドラッグしない人のために、メニューに「新しいウィンドウへ移動」が出ます。ウィンドウはアプリが開きます
+- 指、キーボード、`DragHandle` のようなボタンの持ち手で動かせるのは、今のウィンドウの中だけです
+
 ## 見た目 {#how-it-looks}
 
 項目はポインターに付いて動き、ほかの項目は場所を空けます。表と、`look="line"` を付けたときは、離すまで何も動かず、入る場所に線が出ます。長い文章が並ぶ画面では、このほうが落ち着いて見えます。動きを減らす設定にしている人には、途中の動きを見せず、すぐに新しい場所へ移します。
@@ -238,7 +266,7 @@ area.stop();
 ## できないこと {#what-it-does-not-do}
 
 - `VirtualList` のように描かれていない行がある一覧では、描かれていない行を越えて動かせません。描いてある行なら、10,000 行でも問題なく動きます
-- 別のウィンドウや、ほかのアプリとのあいだでは動かせません。端末からのファイルは [`DropZone`](./files.md) で受け取ります
+- ほかのアプリとのあいだでは動かせません。端末からのファイルは [`DropZone`](./files.md) で受け取ります
 - ドラッグしているあいだ、動きを縦か横だけに絞ることや、格子に合わせることはできません
 
-<!-- translated from: 3c461842fc3e -->
+<!-- translated from: 16a3697e1aea -->

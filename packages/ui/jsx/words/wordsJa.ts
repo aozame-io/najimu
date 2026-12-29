@@ -8,6 +8,7 @@ import { jaGuide } from '../guide/wordsGuide';
 import { jaIcons } from '../icons/wordsIcons';
 import { jaKeyboard } from '../keyboard/wordsKeyboard';
 import { jaDrag } from '../lists/wordsDrag';
+import { jaTabs } from '../navigation/wordsTabs';
 import { jaTime } from '../time/wordsTime';
 /** The words of the components in Japanese: `words={{ ja }}` on the provider. */
 import type { Words } from './words';
@@ -25,6 +26,7 @@ export const ja: Words = {
   ...jaInstall,
   ...jaDice,
   ...jaDrag,
+  ...jaTabs,
   ...jaKeyboard,
   ...jaTime,
   ...jaCalc,

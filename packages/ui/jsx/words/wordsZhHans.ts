@@ -8,6 +8,7 @@ import { zhHansGuide } from '../guide/wordsGuide';
 import { zhHansIcons } from '../icons/wordsIcons';
 import { zhHansKeyboard } from '../keyboard/wordsKeyboard';
 import { zhHansDrag } from '../lists/wordsDrag';
+import { zhHansTabs } from '../navigation/wordsTabs';
 import { zhHansTime } from '../time/wordsTime';
 /** The words of the components in Simplified Chinese: `words={{ 'zh-Hans': zhHans }}` on the provider. */
 import type { Words } from './words';
@@ -25,6 +26,7 @@ export const zhHans: Words = {
   ...zhHansInstall,
   ...zhHansDice,
   ...zhHansDrag,
+  ...zhHansTabs,
   ...zhHansKeyboard,
   ...zhHansTime,
   ...zhHansCalc,

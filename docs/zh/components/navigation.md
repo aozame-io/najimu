@@ -285,6 +285,83 @@ export default function OwnTabs() {
 
 <!-- props: TabList Tab -->
 
+## 已打开的文件 {#files-that-are-open}
+
+`DocumentTabs` 用标签页列出用户打开的内容，例如编辑器中的文件、笔记本中的页面。每个标签页都可以关闭，也可以调整顺序。
+
+```tsx file=src/OpenFiles.tsx live
+import { DocumentTabs, Stack, TabPanel } from '@najimu/ui/react';
+import { useState } from 'react';
+
+const FILES = [
+  { id: 'main', title: 'main.ts' },
+  { id: 'style', title: 'style.css', unsaved: true },
+  { id: 'notes', title: 'notes.md' },
+];
+
+export default function OpenFiles() {
+  const [files, setFiles] = useState(FILES);
+  const [open, setOpen] = useState<string | undefined>('main');
+  return (
+    <Stack>
+      <DocumentTabs
+        id="files"
+        label="Open files"
+        items={files}
+        selected={open}
+        onSelect={setOpen}
+        onOrder={setFiles}
+        onClose={(id, next) => {
+          setFiles(files.filter((file) => file.id !== id));
+          setOpen(next);
+        }}
+      />
+      {open === undefined ? (
+        'No file is open'
+      ) : (
+        <TabPanel tabs="files" selected={open}>
+          {files.find(({ id }) => id === open)?.title}
+        </TabPanel>
+      )}
+    </Stack>
+  );
+}
+```
+
+- 带有 `unsaved` 的标签页会显示一个圆点。`onClose` 本身不会关闭标签页：如有未保存的内容，请在这里先询问用户
+- `onClose` 的 `next` 是关闭之后应选中的标签页
+- 宽度不够时，这一行可以横向滚动
+
+| 操作方式   | 选择     | 移动                        | 关闭              |
+| ---------- | -------- | --------------------------- | ----------------- |
+| 鼠标       | 点击     | 拖动                        | 叉号、滚轮按键    |
+| 手指       | 点按     | 长按标签页后拖动            | 叉号              |
+| 键盘       | 左右箭头 | <kbd>Shift</kbd> 加左右箭头 | <kbd>Delete</kbd> |
+| 末尾的菜单 |          | 前移、后移、移到其他位置    | 关闭              |
+
+如果有多行标签页，例如编辑器分栏时，请不要传入 `onOrder`，而是把它们全部放进同一个 `DragArea`。标签页在本行内移动，或移到另一行时，都会调用 `onMove`。移到另一行时，`from.list` 与 `to.list` 不同。给 `dropPlace` 使用与该行相同的 `id`，在标签页下方的内容上松开时，也会放入该行。像下面这样传入 `canDrop`，同一行的标签页在下方松开时仍留在行内。
+
+```tsx nocheck
+<DragArea
+  onMove={({ ids, to }) => setPanes(moveBetween(panes, { ids, to }))}
+  onDrop={({ ids, onto }) =>
+    setPanes(moveBetween(panes, { ids, to: { list: onto, index: Infinity } }))
+  }
+  canDrop={(ids, to) => !panes[to]?.some(({ id }) => ids.includes(id))}
+>
+  <section {...dropPlace('left', 'Left')}>
+    <DocumentTabs id="left" label="Left" items={panes.left} {...left} />
+  </section>
+  <section {...dropPlace('right', 'Right')}>
+    <DocumentTabs id="right" label="Right" items={panes.right} {...right} />
+  </section>
+</DragArea>
+```
+
+标签页也可以移到其他窗口，参见[拖放](./drag-and-drop.md#other-windows)。
+
+<!-- props: DocumentTabs DocumentTab -->
+
 ## 展开和收起 {#open-and-close}
 
 `Disclosure` 隐藏只有部分读者需要的细节。`Accordion` 把几个放在一起。使用相同的 `name` 时，浏览器只让其中一个保持打开。两者都不需要 JavaScript。读者打开或关闭时会调用 `onToggle`。
@@ -308,4 +385,4 @@ export default function Questions() {
 
 <!-- props: Disclosure Accordion -->
 
-<!-- translated from: 03073cd09917 -->
+<!-- translated from: 627f8d705f75 -->

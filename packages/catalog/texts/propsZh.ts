@@ -221,8 +221,20 @@ export const PROPS_ZH: Readonly<Record<string, string>> = {
   'For JSON and the like: a fixed-width font.': '用于 JSON 等：等宽字体。',
   'Makes it a toggle, with a check mark while it is on.': '让它成为开关，打开时显示对勾。',
   'The shortcut, already formatted for the platform.': '快捷键，已按所在平台的写法。',
-  'The `id` of the `Tabs`.': '`Tabs` 的 `id`。',
+  'The `id` of the `Tabs` or the `DocumentTabs`.': '`Tabs` 或 `DocumentTabs` 的 `id`。',
   'The selected tab, which names the view.': '选中的标签页，它是视图的名称。',
+  'Ties the tabs to their `TabPanel`: the same `id` there as `tabs`. In a `DragArea` also the id of the list.':
+    '把标签页与 `TabPanel` 关联起来：与那里的 `tabs` 使用同一个 `id`。在 `DragArea` 中，它也是列表的 id。',
+  'What is open in it, for screen readers: `Open files`.':
+    '其中打开的是什么，供屏幕阅读器使用，例如 `Open files`。',
+  'Called when a tab should close: ask first when it is `unsaved`. `next` is the tab to select then, and undefined after the last one. Left out, the tabs cannot be closed.':
+    '要关闭标签页时调用。如果是 `unsaved`，请先询问用户。`next` 是接下来应选中的标签页，关闭最后一个之后为 undefined。省略时不能关闭标签页。',
+  'Called with all of them, in the new order. For tabs that also go to other rows, leave it out, and put all rows in one `DragArea`.':
+    '收到新顺序的全部标签页。如果标签页还要移到其他行，请省略它，并把所有行放进同一个 `DragArea`。',
+  'Lets tabs go to other windows of your app, and come from them. In a `DragArea`, give it to that.':
+    '让标签页可以在应用的不同窗口之间移动。在 `DragArea` 中时，请传给 `DragArea`。',
+  'Lets items go to other windows of your app, and come from them. The mouse then drags in the way of the browser.':
+    '让项目可以在应用的不同窗口之间移动。使用鼠标时，会采用浏览器自带的拖放。',
   'What the tabs switch, for screen readers.': '标签页切换的是什么，供屏幕阅读器使用。',
   'Ties the tabs to their `TabPanel`: the same `id` there as `tabs`.':
     '把标签页与 `TabPanel` 关联起来：与那里的 `tabs` 使用同一个 `id`。',

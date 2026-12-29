@@ -1,9 +1,8 @@
 /** Makes an element a drag area: what is marked in it (names.ts) can be moved, in every way. */
 import { restingBox } from './boxes';
-import { carry } from './carry';
 import { whenDrawn } from './changes';
 import { heldIn } from './focus';
-import { afterHold } from './follow';
+import { takeGuests } from './guest';
 import type { DragPlace } from './move';
 import { ITEM, PLACE } from './names';
 import {
@@ -22,6 +21,7 @@ import {
   takenAt,
   titleOf,
 } from './page';
+import { takePresses } from './press';
 import { english, sayOnPage, type DragWords } from './say';
 import { glideFrom, placesOf, type Places } from './show';
 import type { DragArea, DragChoices, DragOptions, DragStep, Shared } from './types';
@@ -138,9 +138,19 @@ export function dragArea(root: HTMLElement, options: () => DragOptions): DragAre
   };
   const shared: Shared = { root, options, idsWith, listsFor, allows, duration, commit };
 
+  /** The other lists and the places. A place with the id of a list is around that list: named once. */
+  const othersFor = (item: HTMLElement, ids: string[]): HTMLElement[] => {
+    const lists = listsFor(item, ids);
+    const known = new Set([...lists, listOf(item)].map((el) => attribute(el, 'drag-list')));
+    return [
+      ...lists.filter((el) => el !== listOf(item)),
+      ...placesFor(ids).filter((el) => !known.has(idOf(el))),
+    ];
+  };
   const choices = (id: string): DragChoices => {
     const named = itemWith(root, id);
-    if (named === undefined) return { previous: false, next: false, inRows: false, others: [] };
+    if (named === undefined)
+      return { previous: false, next: false, inRows: false, others: [], newWindow: false };
     const item = leadOf(named);
     const own = listOf(item);
     const ids = idsWith(item);
@@ -150,9 +160,8 @@ export function dragArea(root: HTMLElement, options: () => DragOptions): DragAre
       previous: own ? index > 0 : false,
       next: own ? index < rest : false,
       inRows: own ? isInRows(own) : false,
-      others: [...listsFor(item, ids), ...placesFor(ids)]
-        .filter((el) => el !== own)
-        .map((el) => ({ id: idOf(el), label: labelOf(el) })),
+      others: othersFor(item, ids).map((el) => ({ id: idOf(el), label: labelOf(el) })),
+      newWindow: options().transfer?.onNewWindow !== undefined,
     };
   };
   const move = (id: string, step: DragStep): boolean => {
@@ -160,6 +169,15 @@ export function dragArea(root: HTMLElement, options: () => DragOptions): DragAre
     if (named === undefined || named.dataset['dragLocked'] !== undefined) return false;
     const item = leadOf(named);
     const ids = idsWith(item);
+    if (step === 'newWindow') {
+      const { transfer } = options();
+      if (transfer?.onNewWindow === undefined) return false;
+      const title = ids.length > 1 ? words().several(ids.length) : titleOf(item);
+      settle(item, new Map());
+      transfer.onNewWindow(ids);
+      say(words().movedOnto(title, words().newWindow ?? english.newWindow));
+      return true;
+    }
     const from = placeNow(item, ids);
     const lists = listsFor(item, ids);
     const list = lists.find(
@@ -220,6 +238,7 @@ export function dragArea(root: HTMLElement, options: () => DragOptions): DragAre
     const taken = takenAt(root, e.target);
     // An item without a handle has the keys only while it has the focus itself
     if (taken === undefined || (!taken.byHandle && e.target !== taken.item)) return;
+    if (taken.withShift === true && !e.shiftKey) return;
     const item = leadOf(taken.item);
     e.preventDefault();
     e.stopPropagation();
@@ -232,46 +251,18 @@ export function dragArea(root: HTMLElement, options: () => DragOptions): DragAre
     });
   };
 
-  let end: (() => void) | undefined;
-  /** Whether a finger moves an item now, and scrolls nothing. */
-  let isHeldByFinger = false;
-  const onDown = (e: PointerEvent): void => {
-    const taken = e.button === 0 ? takenAt(root, e.target) : undefined;
-    if (taken === undefined) return;
-    end?.();
-    const { byHandle } = taken;
-    const item = leadOf(taken.item);
-    const press = { x: e.clientX, y: e.clientY, id: e.pointerId };
-    const isTouch = e.pointerType === 'touch';
-    const start = (lifted: boolean): void => {
-      isHeldByFinger = isTouch;
-      end = carry(shared, item, press, lifted, () => {
-        isHeldByFinger = false;
-        end = undefined;
-      });
-    };
-    if (!isTouch || byHandle) start(false);
-    else end = afterHold(press, () => start(true));
-  };
-  const keep = (e: Event): void => {
-    if (isHeldByFinger && e.cancelable) e.preventDefault();
-  };
-  root.addEventListener('pointerdown', onDown);
+  const presses = takePresses(shared, leadOf);
+  const stopGuests = takeGuests(shared, presses.isNative);
   root.addEventListener('keydown', onKey, true);
-  // Listened to before the finger is down: Safari asks no listener that comes later
-  root.addEventListener('touchmove', keep, { passive: false });
-  root.addEventListener('contextmenu', keep);
   return {
     choices,
     move,
     stop: () => {
-      end?.();
+      presses.stop();
+      stopGuests();
       forget?.();
       delete root.dataset['dragArea'];
-      root.removeEventListener('pointerdown', onDown);
       root.removeEventListener('keydown', onKey, true);
-      root.removeEventListener('touchmove', keep);
-      root.removeEventListener('contextmenu', keep);
     },
   };
 }

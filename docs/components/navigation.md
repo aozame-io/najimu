@@ -289,6 +289,85 @@ export default function OwnTabs() {
 
 <!-- props: TabList Tab -->
 
+## Files that are open
+
+`DocumentTabs` has what the user opened: the files of an editor, the pages of a notebook. Each tab can be closed and put in another place.
+
+```tsx file=src/OpenFiles.tsx live
+import { DocumentTabs, Stack, TabPanel } from '@najimu/ui/react';
+import { useState } from 'react';
+
+const FILES = [
+  { id: 'main', title: 'main.ts' },
+  { id: 'style', title: 'style.css', unsaved: true },
+  { id: 'notes', title: 'notes.md' },
+];
+
+export default function OpenFiles() {
+  const [files, setFiles] = useState(FILES);
+  const [open, setOpen] = useState<string | undefined>('main');
+  return (
+    <Stack>
+      <DocumentTabs
+        id="files"
+        label="Open files"
+        items={files}
+        selected={open}
+        onSelect={setOpen}
+        onOrder={setFiles}
+        onClose={(id, next) => {
+          setFiles(files.filter((file) => file.id !== id));
+          setOpen(next);
+        }}
+      />
+      {open === undefined ? (
+        'No file is open'
+      ) : (
+        <TabPanel tabs="files" selected={open}>
+          {files.find(({ id }) => id === open)?.title}
+        </TabPanel>
+      )}
+    </Stack>
+  );
+}
+```
+
+- `unsaved` marks a tab with a dot. `onClose` closes nothing by itself: ask there before something is lost
+- `next` in `onClose` is the tab to select then
+- Without room, the row scrolls
+
+| With                | Select      | Move                         | Close                       |
+| ------------------- | ----------- | ---------------------------- | --------------------------- |
+| A mouse             | Press       | Drag                         | The cross, the wheel button |
+| A finger            | Tap         | Rest on the tab, then drag   | The cross                   |
+| The keys            | Left, right | <kbd>Shift</kbd> and those   | <kbd>Delete</kbd>           |
+| The menu at the end |             | Earlier, later, other places | Close                       |
+
+For several rows, as in an editor that is split, leave out `onOrder` and put them in one `DragArea`. `onMove` then hears of a tab that
+moves in its row, and of one that comes to another: `from.list` and `to.list` differ. A `dropPlace` with the `id` of the row takes
+tabs that are let go on the view below it. With `canDrop` as here, one from the same row stays in the row:
+
+```tsx nocheck
+<DragArea
+  onMove={({ ids, to }) => setPanes(moveBetween(panes, { ids, to }))}
+  onDrop={({ ids, onto }) =>
+    setPanes(moveBetween(panes, { ids, to: { list: onto, index: Infinity } }))
+  }
+  canDrop={(ids, to) => !panes[to]?.some(({ id }) => ids.includes(id))}
+>
+  <section {...dropPlace('left', 'Left')}>
+    <DocumentTabs id="left" label="Left" items={panes.left} {...left} />
+  </section>
+  <section {...dropPlace('right', 'Right')}>
+    <DocumentTabs id="right" label="Right" items={panes.right} {...right} />
+  </section>
+</DragArea>
+```
+
+Tabs can also go to other windows: see [Drag and drop](./drag-and-drop.md#other-windows).
+
+<!-- props: DocumentTabs DocumentTab -->
+
 ## Open and close
 
 `Disclosure` hides details that only some readers want. `Accordion` puts several of them together. With the same

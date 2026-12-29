@@ -8,6 +8,7 @@ import { onTabKey } from '../../src/keys';
 import { slideMark } from '../../src/motion';
 import { ariaBool } from '../lib/aria';
 import { lookOf, type Look } from '../lib/look';
+import { panelId, tabId } from './tabIds';
 
 import s from '../../src/tabs.module.css';
 
@@ -59,9 +60,6 @@ export type TabsProps<Id extends string = string> = Pick<Look, 'accent'> & {
   className?: string | undefined;
 };
 
-const tabId = (tabs: string, tab: string): string => `${tabs}-tab-${tab}`;
-const panelId = (tabs: string): string => `${tabs}-panel`;
-
 /** A row of tabs. Put the view of the selected one in a `TabPanel`. */
 export function Tabs<Id extends string>({
   id: own,
@@ -96,7 +94,7 @@ export function Tabs<Id extends string>({
 }
 
 export type TabPanelProps = {
-  /** The `id` of the `Tabs`. */
+  /** The `id` of the `Tabs` or the `DocumentTabs`. */
   tabs: string;
   /** The selected tab, which names the view. */
   selected: string;

@@ -106,6 +106,7 @@ export const GROUPS: Record<string, Planned[]> = {
     { title: 'What a page says when its link is shared', have: 'ShareTags' },
     { title: 'Picture for a shared link', have: 'ShareImage' },
     { title: 'Tabs', have: 'Tabs', aria: 'Tabs', mantine: 'Tabs' },
+    { title: 'Tabs of open files', have: 'DocumentTabs', aria: 'Tabs' },
     {
       title: 'Part that opens',
       have: 'Disclosure',

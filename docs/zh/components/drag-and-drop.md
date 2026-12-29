@@ -192,6 +192,34 @@ export default function Pages() {
 
 <!-- props: DragHandle -->
 
+## 其他窗口 {#other-windows}
+
+传入 `transfer` 后，项目可以在同一应用的不同窗口之间移动。`DragArea` 和 `DocumentTabs` 都支持。此时鼠标使用浏览器自带的拖放，因此可以到达其他窗口。
+
+```tsx nocheck
+<DocumentTabs
+  {...tabs}
+  transfer={{
+    type: 'application/x-myapp-tab',
+    data: (ids) => JSON.stringify({ window: windowId, ids }),
+    onReceive: ({ data, to }) => {
+      const { window, ids } = JSON.parse(data);
+      open(ids, to);
+      channel.postMessage({ window, taken: ids });
+    },
+    onEnd: (event, ids) => openWindowIfOutside(event, ids),
+    onNewWindow: (ids) => openWindow(ids),
+  }}
+/>
+```
+
+- `type` 是您自己起的名称，只接收名称相同的内容。不会附带纯文本，因此其他应用不会把它当作文字粘贴
+- `onReceive` 会收到传来的内容和位置：放入列表时为 `to`，放到 `dropPlace` 上时为 `onto` 和 `at`。在此之前，会以空的 `ids` 调用 `canDrop`
+- 请在接收方窗口通知已收到之后，再从原窗口移除项目。上例使用 `BroadcastChannel` 通知。浏览器给出的结果并不可靠：在 Linux 的 Chrome 中，即使在空白处松开，也会得到 `move`
+- 拖动结束而没有放入本区域时，会立即调用 `onEnd`：在外面松开、放入其他窗口，或按 <kbd>Esc</kbd> 取消。它会收到浏览器原本的 `dragend` 事件。在此之前，请把正在拖动的元素保留在页面上
+- 传入 `onNewWindow` 后，菜单中会出现“移到新窗口”，供不使用拖动的人使用。窗口由您的应用打开
+- 用手指、键盘，或 `DragHandle` 这类按钮形式的手柄时，只能在当前窗口内移动
+
 ## 外观 {#how-it-looks}
 
 项目跟随指针，其他项目为它让出位置。在表格中，以及使用 `look="line"` 时，松开之前什么都不移动，只用一条线显示它会去哪里：对于长文本，这样更平稳。对于要求减少动画的人，东西会立即出现在新的位置。
@@ -238,7 +266,7 @@ area.stop();
 ## 它不做的事 {#what-it-does-not-do}
 
 - 没有绘制的行（例如 `VirtualList` 中的行）不能越过。已绘制的 10,000 行没有问题
-- 不能在两个窗口之间移动，也不能移到其他应用。来自设备的文件请用 [`DropZone`](./files.md)
+- 不能移到其他应用。来自设备的文件请用 [`DropZone`](./files.md)
 - 拖动时不能限制在一个方向上，也不能对齐网格
 
-<!-- translated from: 3c461842fc3e -->
+<!-- translated from: 16a3697e1aea -->

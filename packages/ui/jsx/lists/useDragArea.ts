@@ -1,7 +1,7 @@
 import { wordsOf } from '#core/internal';
 import { createContext, useLayoutEffect, useMemo, useRef, useState } from '#jsx';
 
-import { dragArea, type DragArea, type DragOptions } from '../../drag/index';
+import { dragArea, type DragArea, type DragChoices, type DragOptions } from '../../drag/index';
 import { motionMs } from '../../src/motion';
 import { enDrag } from './wordsDrag';
 
@@ -14,8 +14,16 @@ export type DragAreaOptions = Omit<DragOptions, 'say' | 'duration' | 'words'> & 
 /** What a handle can ask of the area that it is in. */
 export type DragActions = Pick<DragArea, 'choices' | 'move'>;
 
-const NOTHING: DragActions = {
-  choices: () => ({ previous: false, next: false, inRows: false, others: [] }),
+/** Of something that is in no area. */
+export const NOWHERE: DragChoices = {
+  previous: false,
+  next: false,
+  inRows: false,
+  others: [],
+  newWindow: false,
+};
+export const NOTHING: DragActions = {
+  choices: () => NOWHERE,
   move: () => false,
 };
 export const DragContext = /* @__PURE__ */ createContext<DragActions>(NOTHING);
