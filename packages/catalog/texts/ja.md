@@ -441,9 +441,9 @@ iPhone では、ボタンを押すと手順が開く。
 
 明るい色では、上の文字が黒になります。
 
-## examples-change-the-look--own-dark
+## examples-change-the-look--own-parts
 
-使う色が 1 組だけで、それが暗い色のアプリは、`theme="dark"` も一緒に渡します。ブラウザーが描くものも暗くなります。
+1 種類の部品だけの色です。面の上に重なるものと、ボタンの枠を変えています。文字の行も高くしています。
 
 ## examples-manage-a-team
 

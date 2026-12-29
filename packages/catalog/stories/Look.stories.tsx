@@ -113,21 +113,15 @@ export const WholeApp: StoryObj<Args> = {
   ),
 };
 
-const NIGHT: Tokens = {
-  bg: '#14110d',
-  surface: '#1d1913',
-  surfaceRaised: '#2b251c',
-  border: '#4a4030',
-  buttonBorder: '#a08c68',
-  text: '#f3ead9',
-  textMuted: '#cdbfa5',
-  accent: '#e8b44c',
+const CLOCK: Tokens = {
+  surfaceRaised: { light: '#fff8e7', dark: '#2b251c' },
+  buttonBorder: '#8a7448',
   lineHeight: 1.8,
 };
-/** An app with one dark set of colors says `theme="dark"` with it, and what the browser draws is dark too. */
-export const OwnDark: StoryObj<Args> = {
+/** Colors of one kind of part: what lies on a surface, and the frame of the buttons. The lines of the text are higher too. */
+export const OwnParts: StoryObj<Args> = {
   render: () => (
-    <UiProvider theme="dark" tokens={NIGHT}>
+    <UiProvider tokens={CLOCK}>
       <Card>
         <Stack>
           <span>The clock turns dark at 22:00</span>
@@ -139,11 +133,16 @@ export const OwnDark: StoryObj<Args> = {
   ),
   play: inEnglish(async ({ canvas }) => {
     const text = canvas.getByText('The clock turns dark at 22:00');
-    await expect(text).toHaveStyle({ colorScheme: 'dark', lineHeight: '25.2px' });
-    await expect(text.closest('[data-card]')).toHaveStyle({ backgroundColor: 'rgb(43, 37, 28)' });
+    await expect(text).toHaveStyle({ lineHeight: '25.2px' });
     await expect(canvas.getByText('Changed yesterday')).toHaveStyle({ fontSize: '12px' });
+    // In high contrast the colors are those of the system, whatever the app gives
+    if (matchMedia('(forced-colors: active)').matches) return;
+    const isDark = getComputedStyle(text).colorScheme === 'dark';
+    await expect(text.closest('[data-card]')).toHaveStyle({
+      backgroundColor: isDark ? 'rgb(43, 37, 28)' : 'rgb(255, 248, 231)',
+    });
     await expect(canvas.getByRole('button', { name: 'Change' })).toHaveStyle({
-      borderColor: 'rgb(160, 140, 104)',
+      borderColor: 'rgb(138, 116, 72)',
     });
   }),
 };
