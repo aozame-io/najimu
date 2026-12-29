@@ -97,6 +97,8 @@ export const Default: Story = {
     );
     await userEvent.keyboard('{F2}');
     const field = await canvas.findByRole('textbox');
+    // The field takes the name and the focus after it is drawn: what is typed before that is lost
+    await waitFor(() => expect(field).toHaveFocus());
     await userEvent.clear(field);
     await userEvent.type(field, 'Song.mp3{Enter}');
     await waitFor(() => expect(canvas.getByRole('row', { name: /Song\.mp3/u })).toHaveFocus());
