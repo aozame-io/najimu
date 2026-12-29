@@ -24,6 +24,7 @@ bun add @najimu/ui@alpha   # 0.2.0-alpha.8
 - スマホで、文字の幅が広い書体でも、列の少ない表が横にスクロールせずに収まるようにしました。[一覧と表](./components/data.md#tables-on-a-phone)を見てください
 - 狭い所で、`Notice` とトーストのボタンが文字の下に回るようになりました。`SettingRow` の短いボタンは、文字の右に残ります。`Notice` の閉じるボタンは `.najimu-actions` の外に出たので、
   そこを探しているテストは `[data-notice] button` にしてください
+- `GuideTips` は、画面が出た直後にフォーカスが入った欄にも説明を出すようになりました。これまでは、出ないことがありました
 - `@najimu/media` の `Image` に `decode` を渡したとき、読み込めなかったという表示が一瞬出ることが無くなりました
 
 ## 0.2.0-alpha.7 {#020-alpha7}
@@ -149,4 +150,4 @@ bun add @najimu/ui@alpha   # 0.2.0-alpha.8
 - [0.1.1](https://github.com/aozame-io/najimu/releases/tag/v0.1.1): `Carousel` と `EventTimeline` を直し、`ScatterChart` で日付と時刻を使えるようにしました。[ページを調べる道具](./components/page-tools.md)も入りました
 - [0.1.0](https://github.com/aozame-io/najimu/releases/tag/v0.1.0): 最初の版です
 
-<!-- translated from: 9dde7a94f313 -->
+<!-- translated from: 46634479516d -->

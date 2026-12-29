@@ -21,6 +21,7 @@ bun add @najimu/ui@alpha   # 0.2.0-alpha.8
 - 在竖向的平板电脑上，`@najimu/docs` 指南的正文不再过窄。宽度不超过 1056px 时，用顶部栏的按钮拉出目录
 - 在手机上，即使字体较宽，列数较少的表格也无需横向滚动就能完整显示。参见[列表和表格](./components/data.md#tables-on-a-phone)
 - 空间较窄时，`Notice` 和轻提示的按钮会移到文字下方，`SettingRow` 的短按钮则留在文字右侧。`Notice` 的关闭按钮已移到 `.najimu-actions` 之外，在其中查找该按钮的测试请改用 `[data-notice] button`
+- 页面刚显示后就获得焦点的输入框，`GuideTips` 现在也会显示说明。以前有时不显示
 - `@najimu/media` 的 `Image` 使用 `decode` 时，不再短暂显示图片加载失败
 
 ## 0.2.0-alpha.7 {#020-alpha7}
@@ -136,4 +137,4 @@ bun add @najimu/ui@alpha   # 0.2.0-alpha.8
 - [0.1.1](https://github.com/aozame-io/najimu/releases/tag/v0.1.1)：修正了 `Carousel` 和 `EventTimeline`，`ScatterChart` 可以使用日期和时间，并加入了[检查页面的工具](./components/page-tools.md)
 - [0.1.0](https://github.com/aozame-io/najimu/releases/tag/v0.1.0)：第一个版本
 
-<!-- translated from: 9dde7a94f313 -->
+<!-- translated from: 46634479516d -->

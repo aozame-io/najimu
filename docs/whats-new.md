@@ -25,6 +25,7 @@ All `@najimu` packages of an app need the same version.
 - On a phone, a table with a few columns also fits without scrolling when the font of the phone is a wide one: [Lists and tables](./components/data.md#tables-on-a-phone)
 - Where there is little room, the buttons of a `Notice` and of a toast go below the text, and a `SettingRow` keeps a short button beside it. The button that closes a `Notice` is
   no longer inside `.najimu-actions`: a test that looks for it there can use `[data-notice] button`
+- `GuideTips` also shows the words for a field that gets the focus right after the page has appeared. Before, they could stay away
 - `Image` of `@najimu/media` with `decode` no longer shows for a moment that the picture could not be loaded
 
 ## 0.2.0-alpha.7
