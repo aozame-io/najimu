@@ -106,6 +106,7 @@ export async function pick() {
 ```
 
 - `createInspector`、`createRulers` 和 `createHoverOverlay` 返回的对象用 `enable` 打开，用 `disable` 关闭。`label` 决定元素旁边显示的文字，`elementAt` 查找某一点上的元素，包括 shadow root 里面的
+- 使用 `createInspector({ labelDelay: 500 })` 时，元素的边框立即显示，样式说明在 0.5 秒后显示。设为 `'off'` 时只显示边框，适合在自己的面板中显示样式的页面。运行期间用 `setLabelDelay` 更改。`createHoverOverlay` 也有这两项
 - `pickPixel` 只打开浏览器的取色器，`pointAtColor` 只读取元素的颜色，`pickColor` 则两者都用。外层页面替 `<iframe>` 里的页面打开取色器时，需要分开使用
 - `sameColor` 比较两种颜色是否相同，`contrastWith` 给出一种颜色在另一种颜色上的对比度
 - `canvasScale` 返回在缩小显示的框架中，页面的一个像素在屏幕上有多大
@@ -130,4 +131,4 @@ export const seeAs = (el: HTMLElement, vision: Vision) => {
 - 浏览器不允许页面读取其他来源的样式表，因此其中的变量和媒体查询不在范围内
 - 不检查 `<iframe>` 里面的内容
 
-<!-- translated from: 3b6d3d36c698 -->
+<!-- translated from: 8cff98aeb774 -->

@@ -111,6 +111,8 @@ export async function pick() {
 
 - `createInspector`, `createRulers` and `createHoverOverlay` give something to `enable` and `disable`. `label` says what stands beside the
   element, and `elementAt` finds the element at a point, also inside shadow roots
+- `createInspector({ labelDelay: 500 })` shows the boxes of an element at once, and its styles after half a second. With `'off'` there are only
+  the boxes, for a page that shows the styles in a panel of its own. `setLabelDelay` changes it while the inspector is on. `createHoverOverlay` has both too
 - `pickPixel` only opens the eyedropper of the browser, and `pointAtColor` only reads the color of an element. `pickColor` is both. A page
   that opens the eyedropper for another one in an `<iframe>` needs them apart
 - `sameColor` compares two colors, and `contrastWith` tells how well one is read on the other
