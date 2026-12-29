@@ -17,6 +17,7 @@ export {
   type BoxSides,
   type HoverOverlay,
   type HoverOverlayOptions,
+  type LabelDelay,
   type Sides,
 } from './overlay';
 export { pickColor, pointAtColor, type PickedColor, type PickOptions } from './pick';

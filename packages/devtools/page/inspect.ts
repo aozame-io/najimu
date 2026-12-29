@@ -3,7 +3,14 @@ import { contrastOf } from './contrast';
  * Inspect: hovering an element shows the styles a designer or reviewer asks about (font, colors,
  * contrast, spacing, the CSS variables in use), like the tooltip of the DevTools element picker.
  */
-import { type BoxSides, createHoverOverlay, formatSides, type HoverOverlay, px } from './overlay';
+import {
+  type BoxSides,
+  createHoverOverlay,
+  formatSides,
+  type HoverOverlay,
+  type LabelDelay,
+  px,
+} from './overlay';
 import { sayWith, type PageToolOptions, type Say } from './say';
 import { variablesOf } from './variables';
 
@@ -101,6 +108,11 @@ export type InspectorOptions = PageToolOptions & {
    * before `emulatePage`, which changes that of the page.
    */
   matchMedia?: ((query: string) => MediaQueryList) | undefined;
+  /**
+   * How many milliseconds the pointer or the focus is on an element before its styles are told, or
+   * `'off'` to show only its boxes. Left out, they are told at once. `setLabelDelay` changes it later.
+   */
+  labelDelay?: LabelDelay | undefined;
 };
 
 /**
@@ -110,9 +122,10 @@ export type InspectorOptions = PageToolOptions & {
 export function createInspector({
   words,
   matchMedia = (query) => globalThis.matchMedia(query),
+  labelDelay,
 }: InspectorOptions = {}): HoverOverlay {
   const label = labelOf(matchMedia, sayWith(words));
-  const overlay = createHoverOverlay({ name: 'najimuInspect', label });
+  const overlay = createHoverOverlay({ name: 'najimuInspect', label, labelDelay });
   return {
     ...overlay,
     disable: () => {
