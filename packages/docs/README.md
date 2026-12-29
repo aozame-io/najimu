@@ -128,7 +128,7 @@ The addresses of the pages stay the same: `docs/pwa/offline.md` is at `/pwa/offl
 | `themeConfig.socialLinks`                    | `repository`, `package`, `links`                                                   |
 | `themeConfig.footer`                         | `footer`                                                                           |
 | `themeConfig.search`                         | Nothing to write. It finds Japanese and Chinese words too                          |
-| `head`, `transformHead`                      | `head`. The canonical address, `og:title` and the links to the languages are there |
+| `head`, `transformHead`                      | `head`. The canonical address and the tags for links in chats are there       |
 | CSS variables of `style.css`                 | `theme`                                                                            |
 | Components of Vue in the theme, or in a page | Components of Preact in `blocks` and `pages`                                       |
 | A plugin of `markdown-it`                    | `expand`, which changes the Markdown before it is read                             |
