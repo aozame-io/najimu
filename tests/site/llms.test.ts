@@ -72,7 +72,7 @@ function bodyOf(markdown: string, file = 'components/buttons.md', code?: string)
   return text.slice(text.indexOf('---\n\n') + 5);
 }
 
-test('頭に、ページの名前と URL と版を書く。まだ出していなければ、そう書く', () => {
+test('頭に、ページの名前と URL と版を書く。版が分からなければ、その行は無い', () => {
   const page = {
     file: 'forms.md',
     title: 'Forms: "all"',
@@ -83,9 +83,7 @@ test('頭に、ページの名前と URL と版を書く。まだ出していな
   expect(pageMarkdown(docs, { ...page, version: '0.2.0' })).toBe(
     `---\ntitle: "Forms: \\"all\\""\nurl: ${HOME}forms\nnajimu: 0.2.0\n---\n\n# Forms\n`,
   );
-  expect(pageMarkdown(docs, { ...page, version: undefined })).toContain(
-    'najimu: main (not released',
-  );
+  expect(pageMarkdown(docs, { ...page, version: undefined })).not.toContain('najimu:');
 });
 
 test('props の印は、サイトの表と同じ中身の Markdown の表になる', () => {
