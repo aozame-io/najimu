@@ -31,6 +31,7 @@ export const NAMES_JA: Readonly<Record<string, string>> = {
   Default: '基本',
   Grouped: '横に並べる',
   Stacked: '積み上げ',
+  'Low Rows': '行を詰める',
   Styles: 'スタイル',
   'Below Zero': '0 より下',
   'Many Rows': '行が多い',

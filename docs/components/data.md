@@ -252,6 +252,8 @@ In a window of up to 760px, the column that names the rows keeps at least a fift
 
 - With `narrow="stack"`, a `Table` does not scroll: where it has less than 640px for itself, the cells of a row go below each other. Write the name of the column on each `<td>` as `data-label`, and it stands before the value there
 
+For a panel with little room, `compact` makes the rows of a `Table` less high. On a touch screen they stay as high as others, so that a link in a row can be hit.
+
 A `TableSection` names the rows below it. Give each section a `<tbody>` of its own, with the `TableSection` as its first row.
 
 ```tsx file=src/Sections.tsx live

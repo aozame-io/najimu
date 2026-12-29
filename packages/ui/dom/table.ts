@@ -10,6 +10,7 @@ export function table(
   {
     label,
     narrow = 'scroll',
+    compact = false,
     ...attrs
   }: Attrs & {
     /** What the rows are, for screen readers. */
@@ -19,6 +20,8 @@ export function table(
      * a row below each other. For `stack`, write the name of the column on each `<td>` as `data-label`.
      */
     narrow?: 'scroll' | 'stack';
+    /** Rows that are less high, for a panel with little room. On a touch screen they stay as high as others. */
+    compact?: boolean;
   },
   ...children: Child[]
 ): HTMLElement {
@@ -29,7 +32,12 @@ export function table(
       'aria-label': label,
       tabindex: '0',
       ...attrs,
-      class: cx(s['scroll'], narrow === 'stack' && s['stacks'], attrs['class']),
+      class: cx(
+        s['scroll'],
+        narrow === 'stack' && s['stacks'],
+        compact && s['is-compact'],
+        attrs['class'],
+      ),
     },
     h('table', { class: s['table'] }, ...children),
   );

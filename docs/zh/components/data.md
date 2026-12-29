@@ -249,6 +249,8 @@ export default function Invoices() {
 
 - `Table` 设置 `narrow="stack"` 后不会横向滚动：表格自身的宽度小于 640px 时，一行的单元格会上下排列。在每个 `<td>` 上用 `data-label` 写出列名，它会显示在值的前面
 
+在空间较小的面板中，给 `Table` 加上 `compact` 可以降低行高。在触摸屏上仍与其他表格的行高相同，方便点按行中的链接。
+
 `TableSection` 是下面这些行的标题。每个分区使用单独的 `<tbody>`，并把 `TableSection` 作为第一行。
 
 ```tsx file=src/Sections.tsx live
@@ -1022,4 +1024,4 @@ export default function Results() {
 
 <!-- props: Highlight -->
 
-<!-- translated from: 9cf88ae29152 -->
+<!-- translated from: 64f8c3d73f60 -->
