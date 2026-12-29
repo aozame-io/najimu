@@ -294,6 +294,8 @@ export const PROPS_JA: Readonly<Record<string, string>> = {
     '横に並べたときの中身の寄せ方。`between` は最初と最後を両端に寄せます。',
   'Where there is no room for the columns: `scroll` moves the table sideways, `stack` puts the cells of a row below each other. For `stack`, write the name of the column on each `<td>` as `data-label`.':
     '列を並べる幅が無いとき。`scroll` は表を横に動かし、`stack` は行のセルを縦に積みます。`stack` では、それぞれの `<td>` に列の名前を `data-label` で書きます。',
+  'Rows that are less high, for a panel with little room. On a touch screen they stay as high as others.':
+    '行を低くします。場所の少ないパネルに置く表のためのものです。タッチの画面では、ほかの表と同じ高さです。',
   'How many columns the table has.': '表の列の数。',
   'For a part of a section.': '区切りの中の、さらに小さい区切り。',
   'The name of the rows below it.': '下に続く行の名前。',
