@@ -1,6 +1,7 @@
 # Upgrading
 
-What an app has to change when it takes a new version, and what it gets. A version that is not listed needs no change.
+What an app has to change when it takes a new version. A version that is not listed needs no change. What a version adds is in
+[What's new](./whats-new.md).
 
 ## New in 0.2.0
 
@@ -36,7 +37,7 @@ They have no effect either when they come past the types, as `{...settings}` out
 
 This concerns only code that reads the types, such as a component of your own that takes `ColorPickerProps`. TypeScript shows it.
 
-- `value` and `onChange` can be left out of the controls that are listed in [What is new](#what-is-new), so in their types both can be `undefined`. The
+- `value` and `onChange` can be left out of the controls that are listed in [What's new](./whats-new.md#forms-and-fields), so in their types both can be `undefined`. The
   same goes for `value` and `max` of `Progress`, and for `max` of `ProgressCircle` and `Meter`
 - `ratio` of `Image`, `Gallery`, `Video`, `Frame`, `AspectRatio` and the small window is a number or a text such as `'16 / 9'`
 
@@ -56,66 +57,6 @@ There is **no error** for these.
 - `MiniWindow` follows its place with the CSS of the browser only, which Chrome 125, Firefox 147 and Safari 26 have
 - A press on the arrow of a row in `TreeSelect` only opens and closes that row. Before, it chose the row too
 
-### What is new
-
-- `value`, `defaultValue` and `onChange` can all be left out of `RichSelect`, `TreeSelect`, `ComboBox`, `MultiSelect`, `ListBox`, `Slider`, `RangeSlider`,
-  `DateField`, `TimeField`, `DatePicker`, `DateRangePicker`, `MonthSelect`, `TimeSelect`, `SegmentedControl`, `ColorPicker`, `ColorGroup` and `ColorPopover`: with a `name` they work
-  in a form without any state. See [Forms](./forms.md#values)
-- `Dialog`, `ConfirmDialog`, `Drawer` and `CommandPalette` take `open` and `onClose`, and need no `id` then. `ConfirmDialog` has `onCancel`
-- `ToolButton` has `opens` and `closes`, as `Button`
-- `FormField` takes `required` without a word: it is said in the language of the page
-- `Progress` without `value` shows that something goes on. `max` is 1 when it is left out, also in `ProgressCircle` and `Meter`
-- `SegmentedControl` has `disabled`
-- `StageLayout` puts a chat or anything else beside a video or a call, and has a theater view. See [Pictures and video](./components/media.md#a-video-with-a-chat-beside-it)
-- `ChatMessages` has `compact`, for a busy chat beside a video
-- The small window of `MiniWindowHost` can be dragged wider at its edge, and a `Video` in it has a button that sends it to the corner. `useMiniWindow().dock()` does the same
-- `SearchField` calls the `onKeyDown` of the app, which it left out before
-- `MenuItem` has `href` for a link, `tone="danger"` and `disabled`. See [Menus](./components/overlays.md#a-list-of-actions)
-- The content of a `Popover` can be a function that gets what closes it
-- `CommandPalette` has `onSearch`, to find things on a server
-- A toast can have an `id`, a `title` and `busy`: the next one with the same `id` takes its place. `Notice` has `busy` too
-- `DataTable` has a last row (`total` on a column), rows that open (`details`) and columns that can be hidden (`hideable`). See [Data](./components/data.md#totals-details-and-hidden-columns)
-- `FormField` counts the characters with `limit`, and `TextArea` grows with its text (`grows`). See [Forms](./forms.md#how-long-a-text-may-be)
-- `ComboBox` and `MultiSelect` add what is not in the list with `onCreate`, and `MultiSelect` has `max`. See [Choosing](./components/choosing.md#words-that-are-not-in-the-list-yet)
-- `DropZone` has `maxFileSize` and `maxFiles`, and `onRefuse` gets the reasons. See [Files](./components/text-fields.md#files)
-- `FilterBar` narrows any list, and `SearchBox` suggests what to search for. See [Data](./components/data.md#searching-and-filtering)
-- `DateTimePicker` is a day with a time. Calendars go far with `jumps`, and tell which month shows with `onMonthChange`. See [Dates](./components/dates.md#a-day-with-a-time)
-- `Steps` have a `description`, an `error` and a way back, and the items of `NavList` and `BottomNav` a `count`. See [Navigation](./components/navigation.md#steps)
-- A `MonthSelect` is empty when the app takes its value away
-- In Safari, pressing a part of `DateField`, `TimeField` or a date picker selects its digits, as in other browsers. Before, what was typed then went between the old digits
-- `Gallery` and `Carousel` stop at the right picture in Safari when they are told to go on while they still move
-- `@najimu/chat` has the screens of a video call: `VideoCall`, `CallLobby`, `IncomingCall`, and `useCallMedia` for the camera and the
-  microphone. See [Video calls](./components/calls.md)
-- A new package, `@najimu/organization`, has the parts to manage an organization: members, invitations, permissions, teams. See [Organizations](./components/organizations.md)
-- `@najimu/organization` has `OrgEditor`, which puts departments and their people in order, and `OrgSelect`, a field for a person, a department or a title. See [Organizations](./components/organizations.md#departments-and-their-people)
-- `@najimu/charts` has the charts of a monitoring screen: `TimeSeriesChart`, `Gauge`, `Histogram`, `StateTimeline`, `HostMap`, `ServiceMap`, `FlameGraph`, `Candlestick`, `Treemap`,
-  `Funnel` and `Sankey`. See [Charts](./charts.md#numbers-that-are-watched)
-- `BarChart` stacks shares of 100% with `stacked="share"`, and `rowColors` of a series says what its colors mean. `BarChart`, `LineChart` and `DonutChart` have
-  `onOpen` for a press
-- `@najimu/dashboard` has the parts around them: `TimeRangePicker`, `RefreshButton`, `QueryField`, `LogView`, `TraceView`, `AlertList` and `ServiceGoal`. See [Dashboards](./components/dashboards.md#the-time-that-all-of-it-shows)
-- A widget of a `Dashboard` opens over the whole page with `enlargeable`, and has a `description`. `DataGrid` has `onSort` and `onAdd`, the columns of a `Board`
-  have `actions` and a `footer`, and an event of a `Schedule` has a `place`
-- `@najimu/icons` has a hand, a phone that hangs up, a camera that is off, and a shared screen
-- A page that carries its CSS in itself can take only the styles of the charts on it, such as `@najimu/charts/styles/barChart.css`. See [Charts](./charts.md#only-the-styles-of-some-charts)
-- Escape puts the numbers away in `StateTimeline`, `Treemap` and `Sankey` too
-- The arrow of a `Select` no longer disappears in the high contrast mode of the system
-- A gallery and a carousel no longer stop halfway when they are pressed quickly
-- Saving a page with long code as a picture no longer freezes it
-- The focus goes back to where it was also when the app takes an open `Dialog`, `ConfirmDialog`, `Drawer` or `FilePreview` off the page, such as in `onCancel`
-- `useDevice` says whether the page is on a phone, a tablet or a computer, and its system, whatever the width of the window. `deviceOf` does the same without a framework and on a
-  server. See [Phones and tablets](./phones.md#a-phone-a-tablet-or-a-computer)
-- `Sidebar` puts a name, a search and a footer around the pages of an app. `NavList` has headings (`section`), folders, `collapsible`, `mark` and `actions`. See
-  [Navigation](./components/navigation.md#a-sidebar)
-- `AppLayout` keeps the width of its sides, and whether they are open, with `remember`, so an app needs no code of its own for it. It has `navOpen` and `onNavOpenChange`, and
-  `navNarrow="side"` leaves the pages at the side of a narrow window of a computer. See [Layout](./components/layout.md#a-side-panel-at-the-end)
-- Pressing the edge of a side of an `AppLayout` no longer scrolls the page
-
 ## New in 0.1.4
 
 Nothing to rewrite. One thing looks different: a chart or a map with one color takes the `accent` of your theme. `color: 1` on the series brings the old one back.
-
-What is new:
-
-- `UiProvider tokens` takes `headingSize`, `fontWeight`, `fontWeightBold`, `space`, `shadow`, `shadowSmall` and `chartColors`. See [Theming](./theming.md)
-- `BarChart` colors single bars with `rowColor`, `BarList` takes `null` and a `note`, and `ScatterChart` has `onOpen` for a press. See [Charts](./charts.md)
-- `EventTimeline` puts `periods` that do not overlap into one column

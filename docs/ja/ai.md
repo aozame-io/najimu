@@ -1,0 +1,80 @@
+# AI に使わせる
+
+Claude Code のような AI のアシスタントは、Najimu のことをほとんど知りません。どこを見ればよいかを伝えないと、無い props を書くことがあります。このページには、
+プロジェクトに置く指示、AI が読みやすい形のガイド、質問に答えるサーバーをまとめています。
+
+## 見る場所を伝える {#tell-it-where-to-look}
+
+プロジェクトの `AGENTS.md` か `CLAUDE.md` に、次の文を入れてください。Preact や Hono を使うなら、読み込み元を書き換えます。
+
+```md
+## UI
+
+Build the screens with Najimu: `@najimu/ui` and the other `@najimu` packages.
+
+- Before you use a component, find its page in https://aozame-io.github.io/najimu/alpha/llms.txt and
+  read it. It has examples and a table of the props.
+- Use no prop that is neither there nor in the types of the installed package, such as
+  `node_modules/@najimu/ui/react/types/`.
+- Import from the entry of our framework only: `@najimu/ui/react`.
+- Use the components for everything they cover, layout too (`AppLayout`, `Stack`, `Grid`, `Card`),
+  and write no CSS for them. For what is left, use the `--najimu-` variables.
+- Keep all `@najimu` packages at the same version.
+```
+
+## 文字だけのガイド {#the-guide-as-text}
+
+`llms.txt` は、AI が最初に読むための、全ページの一覧です（[llmstxt.org](https://llmstxt.org)）。リンクの先は Markdown のページで、props の表も付いています。
+どれも英語です。
+
+| 版                                    | アドレス                                            |
+| ------------------------------------- | --------------------------------------------------- |
+| 正式版（`@najimu/ui`）                | <https://aozame-io.github.io/najimu/llms.txt>       |
+| アルファ版（`@najimu/ui@alpha`）      | <https://aozame-io.github.io/najimu/alpha/llms.txt> |
+| main ブランチ（npm にまだ無いものも） | <https://aozame-io.github.io/najimu/main/llms.txt>  |
+
+アプリに入っている版のものを渡してください。違う版を読ませると、アプリに無い props を書いてしまいます。
+
+## カタログに質問させる {#let-it-ask-the-catalog}
+
+[カタログ](https://aozame-io.github.io/najimu/catalog/)には、すべての部品のすべての状態があります。`soroe mcp` を使うと、AI が MCP（Model Context Protocol）で
+カタログの中を探せます。部品を見つけ、props を読み、見本のコードを見られます。Claude Code では次のように足します。
+
+```sh
+claude mcp add najimu -- npx -y --package @soroe/soroe soroe mcp https://aozame-io.github.io/najimu/alpha/catalog/
+```
+
+ほかのアシスタントでは、サーバーの一覧に次のように書きます。
+
+```json
+{
+  "mcpServers": {
+    "najimu": {
+      "command": "npx",
+      "args": [
+        "-y",
+        "--package",
+        "@soroe/soroe",
+        "soroe",
+        "mcp",
+        "https://aozame-io.github.io/najimu/alpha/catalog/"
+      ]
+    }
+  }
+}
+```
+
+Bun が入っていないパソコンでは、最初に約 160 MB の Bun をダウンロードするので、始まるまで時間がかかります。版ごとのアドレスは上と同じ分け方で、
+`catalog/`、`alpha/catalog/`、`main/catalog/` です。
+
+## できたものを確かめる {#check-what-it-made}
+
+- 型の検査を実行する。無い props はここでエラーになります
+- Tab キーだけで画面を操作し、ダークテーマとスマホの幅でも見る
+- 部品だけではできないことを、[アプリがすること](./accessibility.md#what-you-do)で確かめる
+
+## 1 つのファイルのページ {#pages-in-a-single-file}
+
+Claude のアーティファクトでも、ビルドせずに Najimu を使えます。[Claude のアーティファクトとビルドしないページ](./artifacts.md)を見てください。
+
+<!-- translated from: 45e71978571a -->

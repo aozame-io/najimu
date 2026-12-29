@@ -42,7 +42,7 @@ const nav = ({ nav: text }: Pick<Locale, 'nav'>, code?: string): DefaultTheme.Na
   return [
     {
       text: text.guide,
-      link: `${base}install`,
+      link: `${base}introduction`,
       activeMatch: `^${base}(?!components/|screens/|icons|$)`,
     },
     { text: text.components, link: `${base}components/`, activeMatch: `^${base}components/` },
