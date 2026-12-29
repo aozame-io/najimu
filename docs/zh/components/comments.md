@@ -214,6 +214,21 @@ export const found = place.quote && findQuote(newer, place.quote); // [32, 35]
 
 ## CommentOffer 的 props {#props-of-commentoffer}
 
+```tsx file=src/Offer.tsx live=120
+import { CommentOffer } from '@najimu/files/react';
+import { useState } from 'react';
+
+export default function Offer() {
+  const [isPressed, setIsPressed] = useState(false);
+  return (
+    <div style={{ position: 'relative', height: 96 }}>
+      The door is <mark>90 cm wide</mark>. {isPressed && 'Here the app starts a comment.'}
+      <CommentOffer at={{ left: '96px', top: '32px' }} onPress={() => setIsPressed(true)} />
+    </div>
+  );
+}
+```
+
 <!-- props: CommentOffer -->
 
-<!-- translated from: 42c250cecf46 -->
+<!-- translated from: fc75ed6a3fc0 -->

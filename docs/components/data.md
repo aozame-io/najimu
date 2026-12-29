@@ -254,6 +254,41 @@ In a window of up to 760px, the column that names the rows does not get narrower
 
 A `TableSection` names the rows below it. Give each section a `<tbody>` of its own, with the `TableSection` as its first row.
 
+```tsx file=src/Sections.tsx live
+import { Table, TableSection } from '@najimu/ui/react';
+
+export default function Sections() {
+  return (
+    <Table label="Prices">
+      <thead>
+        <tr>
+          <th scope="col">Item</th>
+          <th scope="col">Price</th>
+        </tr>
+      </thead>
+      <tbody>
+        <TableSection columns={2}>Coffee</TableSection>
+        <tr>
+          <th scope="row">Espresso</th>
+          <td>$3</td>
+        </tr>
+        <tr>
+          <th scope="row">Latte</th>
+          <td>$4</td>
+        </tr>
+      </tbody>
+      <tbody>
+        <TableSection columns={2}>Cake</TableSection>
+        <tr>
+          <th scope="row">Lemon cake</th>
+          <td>$5</td>
+        </tr>
+      </tbody>
+    </Table>
+  );
+}
+```
+
 <!-- props: DataTable Column Sort Table TableSection -->
 
 ## A table to edit

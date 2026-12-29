@@ -111,6 +111,21 @@ export default function InvitePeople() {
 
 输入地址的是 `EmailsField`。它也可以单独放在 [`FormField`](../forms.md) 中使用；加上 `name`，不保存任何状态就能在表单中使用。
 
+```tsx file=src/Emails.tsx live
+import { EmailsField } from '@najimu/organization/react';
+import { FormField } from '@najimu/ui/react';
+import { useState } from 'react';
+
+export default function Emails() {
+  const [emails, setEmails] = useState<string[]>(['ada@example.com']);
+  return (
+    <FormField label="Send the report to">
+      {(control) => <EmailsField {...control} value={emails} onChange={setEmails} />}
+    </FormField>
+  );
+}
+```
+
 <!-- props: InviteForm Invite EmailsField -->
 
 ## 待回复的邀请 {#open-invitations}
@@ -397,4 +412,4 @@ export default function Switcher() {
 [Examples / Manage an organization](https://aozame-io.github.io/najimu/catalog/?path=/story/examples-manage-an-organization--people)
 有组合好的页面：成员与邀请、角色，以及部门和其中的人员。文件在 `packages/catalog/stories/organization` 中。
 
-<!-- translated from: 788db22b7f7b -->
+<!-- translated from: 993078aca681 -->

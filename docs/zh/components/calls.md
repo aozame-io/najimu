@@ -92,6 +92,43 @@ export default function Meeting({ others, send, onLeave }: Props) {
 - `caption` 是正在说的内容的文字，供听不到的人阅读。它在画面下方单独占一行。两句话之间请传入 `''`，这样画面大小不会变化
 - 浏览器可能会在用户按下某处之前阻止声音，这时会出现打开声音的按钮
 
+下面的示例没有连接，也不使用摄像头，所以画面的位置显示姓名的首字母：
+
+```tsx file=src/TryCall.tsx live=480
+import { VideoCall } from '@najimu/chat/react';
+import { useState } from 'react';
+
+export default function TryCall() {
+  const [muted, setMuted] = useState(false);
+  const [cameraOff, setCameraOff] = useState(true);
+  const [handRaised, setHandRaised] = useState(false);
+  const [state, setState] = useState<'on' | 'ended'>('on');
+  return (
+    <div style={{ height: 440 }}>
+      <VideoCall
+        label="Weekly meeting"
+        title="Weekly meeting"
+        state={state}
+        people={[
+          { id: 'ada', name: 'Ada', speaking: true },
+          { id: 'ben', name: 'Ben', muted: true },
+          { id: 'chika', name: 'Chika', connection: 'weak' },
+          { id: 'me', name: 'Sora', mine: true, muted, cameraOff, handRaised },
+        ]}
+        muted={muted}
+        onMuteChange={setMuted}
+        cameraOff={cameraOff}
+        onCameraOffChange={setCameraOff}
+        handRaised={handRaised}
+        onHandRaisedChange={setHandRaised}
+        caption="Shall we start with the icons?"
+        onEnd={() => setState('ended')}
+      />
+    </div>
+  );
+}
+```
+
 <!-- props: VideoCall -->
 
 ## 参加的人 {#the-people}
@@ -109,24 +146,48 @@ export default function Meeting({ others, send, onLeave }: Props) {
 
 `CallGrid` 就是去掉外框和按钮后的这些内容。
 
+```tsx file=src/Pictures.tsx live=360
+import { CallGrid } from '@najimu/chat/react';
+
+export default function Pictures() {
+  return (
+    <div style={{ height: 320 }}>
+      <CallGrid
+        people={[
+          { id: 'ada', name: 'Ada', speaking: true },
+          { id: 'ben', name: 'Ben', muted: true },
+          { id: 'chika', name: 'Chika', handRaised: true },
+          { id: 'me', name: 'Sora', mine: true },
+        ]}
+      />
+    </div>
+  );
+}
+```
+
 <!-- props: CallGrid -->
 
 `CallTile` 是一个人的画面，用于自己排版。它不播放声音，这样画面消失时声音不会中断：请在旁边放一个 `CallSound`。
 
-```tsx file=src/OwnLayout.tsx
+```tsx file=src/OwnLayout.tsx live
 import { CallSound, CallTile, type CallPerson } from '@najimu/chat/react';
+import { Grid } from '@najimu/ui/react';
 
-export default function OwnLayout({
-  speaker,
-  listeners,
-}: {
-  speaker: CallPerson;
-  listeners: CallPerson[];
-}) {
+// The app adds the `stream` of each person
+const PEOPLE: CallPerson[] = [
+  { id: 'ada', name: 'Ada', speaking: true },
+  { id: 'ben', name: 'Ben', muted: true },
+];
+
+export default function OwnLayout() {
   return (
     <>
-      <CallTile name={speaker.name} stream={speaker.stream} speaking />
-      <CallSound streams={[speaker, ...listeners].map(({ stream }) => stream)} />
+      <Grid column="m">
+        {PEOPLE.map(({ id, ...person }) => (
+          <CallTile key={id} {...person} style={{ aspectRatio: '16 / 9' }} />
+        ))}
+      </Grid>
+      <CallSound streams={PEOPLE.map(({ stream }) => stream)} />
     </>
   );
 }
@@ -135,6 +196,33 @@ export default function OwnLayout({
 <!-- props: CallTile -->
 
 <!-- props: CallSound -->
+
+`CallControls` 只有那一排按钮，同样用于自己的布局：
+
+```tsx file=src/OwnButtons.tsx live
+import { CallControls } from '@najimu/chat/react';
+import { useState } from 'react';
+
+export default function OwnButtons() {
+  const [muted, setMuted] = useState(false);
+  const [cameraOff, setCameraOff] = useState(false);
+  const [sharing, setSharing] = useState(false);
+  return (
+    <CallControls
+      label="Weekly meeting"
+      muted={muted}
+      onMuteChange={setMuted}
+      cameraOff={cameraOff}
+      onCameraOffChange={setCameraOff}
+      sharing={sharing}
+      onSharingChange={setSharing}
+      onEnd={() => {}}
+    />
+  );
+}
+```
+
+<!-- props: CallControls -->
 
 ## 在旁边放聊天 {#with-a-chat-beside-it}
 
@@ -181,12 +269,14 @@ export default function CallWithChat({ call, messages, onSend }: Props) {
 
 `CallLobby` 让用户在别人看到之前，先看看自己的样子，并确认麦克风能否听到声音。
 
-```tsx file=src/Lobby.tsx
-import { CallDevices, CallLobby, type CallMediaState } from '@najimu/chat/react';
+```tsx file=src/Lobby.tsx live=460
+import { CallDevices, CallLobby, useCallMedia } from '@najimu/chat/react';
+import { Button, Stack } from '@najimu/ui/react';
+import { useState } from 'react';
 
-type Props = { media: CallMediaState; isJoining: boolean; onJoin: () => void };
-
-export default function Lobby({ media, isJoining, onJoin }: Props) {
+export default function Lobby() {
+  const media = useCallMedia();
+  const [isJoining, setIsJoining] = useState(false);
   return (
     <CallLobby
       label="Weekly meeting"
@@ -200,14 +290,22 @@ export default function Lobby({ media, isJoining, onJoin }: Props) {
       microphoneError={media.microphoneError}
       cameraError={media.cameraError}
       busy={isJoining}
-      onJoin={onJoin}
+      onJoin={() => setIsJoining(true)}
     >
-      <CallDevices
-        microphone={media.microphoneId}
-        onMicrophoneChange={media.setMicrophoneId}
-        camera={media.cameraId}
-        onCameraChange={media.setCameraId}
-      />
+      {media.state === 'on' ? (
+        <CallDevices
+          microphone={media.microphoneId}
+          onMicrophoneChange={media.setMicrophoneId}
+          camera={media.cameraId}
+          onCameraChange={media.setCameraId}
+        />
+      ) : (
+        <Stack row>
+          <Button busy={media.state === 'asking'} onClick={media.start}>
+            Try the camera and the microphone
+          </Button>
+        </Stack>
+      )}
     </CallLobby>
   );
 }
@@ -225,19 +323,21 @@ export default function Lobby({ media, isJoining, onJoin }: Props) {
 
 `IncomingCall` 显示是谁来电。它出现时会被朗读，焦点仍留在用户正在操作的地方。播放铃声、放在页面上方、对方放弃时移除它，都由应用来做。
 
-```tsx file=src/Ringing.tsx
+```tsx file=src/Ringing.tsx live
 import { IncomingCall } from '@najimu/chat/react';
+import { Button } from '@najimu/ui/react';
+import { useState } from 'react';
 
-type Props = { onAnswer: (camera: boolean) => void; onDecline: () => void };
-
-export default function Ringing({ onAnswer, onDecline }: Props) {
+export default function Ringing() {
+  const [isRinging, setIsRinging] = useState(true);
+  if (!isRinging) return <Button onClick={() => setIsRinging(true)}>Ring again</Button>;
   return (
     <IncomingCall
       name="Ada"
       detail="Design team"
-      onAnswer={() => onAnswer(true)}
-      onAnswerWithoutCamera={() => onAnswer(false)}
-      onDecline={onDecline}
+      onAnswer={() => setIsRinging(false)}
+      onAnswerWithoutCamera={() => setIsRinging(false)}
+      onDecline={() => setIsRinging(false)}
     />
   );
 }
@@ -260,4 +360,4 @@ export default function Ringing({ onAnswer, onDecline }: Props) {
 
 `useCallDevices` 返回设备列表，用于自己制作的界面。
 
-<!-- translated from: 4bc4f6932536 -->
+<!-- translated from: 59363cfab2c2 -->

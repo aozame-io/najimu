@@ -8,17 +8,17 @@
 
 ```tsx file=src/Preview.tsx live=300
 import { PageTools } from '@najimu/devtools/react';
-import { Card, Heading } from '@najimu/ui/react';
+import { Card, Heading, Stack } from '@najimu/ui/react';
 
 export default function Preview() {
   return (
-    <>
+    <Stack>
       <PageTools />
       <Card>
         <Heading level={2}>Your order is on its way</Heading>
         <p>It arrives on Friday between nine and twelve.</p>
       </Card>
-    </>
+    </Stack>
   );
 }
 ```
@@ -130,4 +130,4 @@ export const seeAs = (el: HTMLElement, vision: Vision) => {
 - 浏览器不允许页面读取其他来源的样式表，因此其中的变量和媒体查询不在范围内
 - 不检查 `<iframe>` 里面的内容
 
-<!-- translated from: 2949996279b5 -->
+<!-- translated from: 3b6d3d36c698 -->

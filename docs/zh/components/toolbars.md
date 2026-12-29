@@ -48,6 +48,36 @@ export default function PictureTools() {
 
 Tab 键会停在每个工具上。工具很多时，对使用键盘的人来说路程会很长。
 
+```tsx file=src/ViewTools.tsx live=240
+import { SettingsIcon } from '@najimu/icons/react';
+import { MenuField, Select, Stack, Tool, ToolMenu } from '@najimu/ui/react';
+import { useState } from 'react';
+
+export default function ViewTools() {
+  const [rulers, setRulers] = useState(true);
+  const [unit, setUnit] = useState('cm');
+  const [zoom, setZoom] = useState(100);
+  return (
+    <Stack row gap="s" role="group" aria-label="View">
+      <Tool onClick={() => setZoom(zoom === 100 ? 200 : 100)}>{zoom}%</Tool>
+      <ToolMenu
+        icon={<SettingsIcon />}
+        label="Rulers"
+        items={[{ id: 'rulers', title: 'Show rulers', checked: rulers }]}
+        onToggle={(_, on) => setRulers(on)}
+      >
+        <MenuField label="Unit">
+          <Select value={unit} onChange={(e) => setUnit(e.currentTarget.value)}>
+            <option value="cm">cm</option>
+            <option value="in">in</option>
+          </Select>
+        </MenuField>
+      </ToolMenu>
+    </Stack>
+  );
+}
+```
+
 <!-- props: ToolButton ToolMenu MenuField Tool -->
 
 ## 在工具栏中选一个值 {#one-value-in-a-bar}
@@ -75,4 +105,4 @@ export default function ZoomTool() {
 
 <!-- props: ToolSelect -->
 
-<!-- translated from: fde15f2fcacc -->
+<!-- translated from: 30969bb03f31 -->

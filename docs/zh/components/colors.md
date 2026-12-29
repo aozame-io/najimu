@@ -85,6 +85,23 @@ export default function DiscColor() {
 改变第二个值，按住 Shift 时一次走十步。对屏幕阅读器来说，一个形状是两条带有名称和数值的滑块
 （`Saturation`、`80%, Brightness 100%`）。只靠形状很难对准，所以在需要精确颜色的地方，请在组里再放一个 `ColorInput`。
 
+```tsx file=src/TriangleColor.tsx live=420
+import { ColorGroup, ColorInput, ColorTriangle, ColorWheel } from '@najimu/ui/react';
+import { useState } from 'react';
+
+export default function TriangleColor() {
+  const [color, setColor] = useState('#c2410c');
+  return (
+    <ColorGroup label="Sale color" value={color} onChange={setColor}>
+      <ColorWheel>
+        <ColorTriangle />
+      </ColorWheel>
+      <ColorInput />
+    </ColorGroup>
+  );
+}
+```
+
 <!-- props: ColorPlane -->
 
 <!-- props: ColorWheel -->
@@ -299,4 +316,4 @@ export default function ThemeColor() {
 - 如果要在颜色上放文字，请确认文字清晰可读：`ColorContrast` 会告诉你。`ColorSwatches` 对自己的对勾是这样做的
 - 如果只是在几个带颜色、有名称的选项中选择，`Choices` 或 `ListBox` 表达得更清楚
 
-<!-- translated from: 62387d440fbb -->
+<!-- translated from: 2111e3964259 -->

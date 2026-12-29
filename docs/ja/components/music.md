@@ -8,7 +8,7 @@
 
 `<audio>` 1 つとバーを、アプリの根元のページの外に置きます。こうすると、ページが替わっても音が続きます。
 
-```tsx file=src/App.tsx
+```tsx file=src/App.tsx live=260
 import { PlayerBar, TrackList, usePlayer, type Track } from '@najimu/media/react';
 import { useRef, type ReactNode } from 'react';
 
@@ -17,17 +17,17 @@ const tracks: Track[] = [
     id: '1',
     title: 'Paper Boats',
     artist: 'Mio and the Tide',
-    artwork: '/covers/1.jpg',
-    duration: 187,
-    src: '/sound/1.mp3',
+    artwork: '/covers/1.svg',
+    duration: 12,
+    src: '/sound/1.wav',
   },
   {
     id: '2',
     title: 'Slow Train North',
     artist: 'Mio and the Tide',
-    artwork: '/covers/2.jpg',
-    duration: 204,
-    src: '/sound/2.mp3',
+    artwork: '/covers/2.svg',
+    duration: 8,
+    src: '/sound/2.wav',
   },
 ];
 
@@ -138,15 +138,34 @@ export default function Covers() {
 
 `NowPlaying` はバーから開く画面です。ジャケット、曲名、再生位置の線、すべてのボタンが並び、その横に歌詞と次に再生する曲が出ます。幅が狭い所では 1 列になります。何も再生していない間は、ジャケットが少し小さくなります。
 
-```tsx file=src/Listening.tsx
-import { NowPlaying, parseLyrics, useCoverBackdrop, type Player } from '@najimu/media/react';
+```tsx file=src/Listening.tsx live=560
+import {
+  NowPlaying,
+  parseLyrics,
+  useCoverBackdrop,
+  usePlayer,
+  type Track,
+} from '@najimu/media/react';
+import { useRef } from 'react';
 
-const lyrics = parseLyrics(`[00:05.00]Paper boats on a morning tide
-[00:09.50]Fold the map and let it ride`);
+const tracks: Track[] = [
+  { id: '1', title: 'Paper Boats', artwork: '/covers/1.svg', duration: 12, src: '/sound/1.wav' },
+  { id: '2', title: 'Slow Train North', duration: 8, src: '/sound/2.wav' },
+];
+const lyrics = parseLyrics(`[00:00.00]Paper boats on a morning tide
+[00:04.00]Fold the map and let it ride`);
 
-export default function Listening({ player, onClose }: { player: Player; onClose: () => void }) {
+export default function Listening() {
+  // In an app, the bar and this view share one player
+  const audioRef = useRef<HTMLAudioElement>(null);
+  const player = usePlayer(audioRef, { tracks, startAt: '1' });
   const backdrop = useCoverBackdrop(player.track?.artwork);
-  return <NowPlaying player={player} lyrics={lyrics} backdrop={backdrop} onClose={onClose} />;
+  return (
+    <>
+      <audio ref={audioRef} preload="metadata" />
+      <NowPlaying player={player} lyrics={lyrics} backdrop={backdrop} />
+    </>
+  );
 }
 ```
 
@@ -223,4 +242,4 @@ export default function Albums() {
 - 曲と曲の間には、次のファイルを読む分の短い間が空きます。切れ目なく再生することと、曲を重ねながら次へ移ることは、まだできません
 - `Lyrics` は行ごとに進みます。1 語ずつは追いません
 
-<!-- translated from: 9879e574c89e -->
+<!-- translated from: 442fea078cd4 -->

@@ -9,15 +9,16 @@ own, so an app without such files carries none of it.
 bun add @najimu/office @najimu/ui
 ```
 
-```tsx file=src/Files.tsx
+```tsx file=src/Files.tsx live=660
 import { DocxViewer, XlsxViewer } from '@najimu/office/react';
+import { Stack } from '@najimu/ui/react';
 
 export default function Files() {
   return (
-    <>
+    <Stack>
       <XlsxViewer src="/files/sales.xlsx" label="Sales by shop" download />
       <DocxViewer src="/files/report.docx" label="Report" download />
-    </>
+    </Stack>
   );
 }
 ```

@@ -60,7 +60,7 @@
 ## 移動する {#go-somewhere}
 
 - `Link`、`NavList`、`Breadcrumbs`、`Pagination`、`Steps`、`SkipLink`: [ナビゲーション](./navigation.md)
-- `Tabs`、`Disclosure`、`Accordion`: [ナビゲーション](./navigation.md#views-of-one-page)
+- `Tabs`、`TabList`、`Tab`、`Disclosure`、`Accordion`: [ナビゲーション](./navigation.md#views-of-one-page)
 
 ## データを見せる {#show-data}
 
@@ -110,4 +110,4 @@
 
 - `Dice`、`rollDice`、`parseDice`: [ダイス](./dice.md)
 
-<!-- translated from: 86096923e6f8 -->
+<!-- translated from: 5fd41ec49215 -->

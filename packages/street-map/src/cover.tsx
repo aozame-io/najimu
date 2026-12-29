@@ -8,7 +8,7 @@ import type { MapCredit } from './engine';
 import type { StageState } from './stageTypes';
 import type { MapWords } from './words';
 
-import s from './map.module.css';
+import s from './streetMap.module.css';
 
 type SaidProps = { state: StageState; words: MapWords; onRetry: () => void };
 

@@ -64,6 +64,27 @@ export default function OwnMenu() {
 使用 `floats` 时，列表覆盖在页面之上，在可滚动的框中也不会被截断。如果由你自己打开和关闭列表，请把按钮和 `MenuBody` 放进 `MenuAnchor`，列表会出现在按钮下方。
 这时关闭和键盘操作也由你负责：切换 `MenuBody` 的 `hidden`。
 
+```tsx file=src/SortMenu.tsx live=180
+import { Button, MenuAnchor, MenuBody, MenuItem } from '@najimu/ui/react';
+import { useState } from 'react';
+
+export default function SortMenu() {
+  const [isOpen, setIsOpen] = useState(false);
+  const close = () => setIsOpen(false);
+  return (
+    <MenuAnchor onKeyDown={({ key }) => key === 'Escape' && close()}>
+      <Button aria-haspopup="menu" aria-expanded={isOpen} onClick={() => setIsOpen(!isOpen)}>
+        Sort by
+      </Button>
+      <MenuBody aria-label="Sort by" hidden={!isOpen}>
+        <MenuItem title="Name" onClick={close} />
+        <MenuItem title="Last changed" onClick={close} />
+      </MenuBody>
+    </MenuAnchor>
+  );
+}
+```
+
 <!-- props: MenuDetails -->
 
 ## 右键点击时的同样操作 {#the-same-actions-on-a-right-click}
@@ -406,4 +427,4 @@ export default function Commands() {
 
 <!-- props: CommandPalette Command -->
 
-<!-- translated from: 7ebc6d4dd921 -->
+<!-- translated from: 491c5eafa24b -->

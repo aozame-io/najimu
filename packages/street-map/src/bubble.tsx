@@ -11,7 +11,7 @@ import type { WorldPoint } from './point';
 import type { StageState } from './stageTypes';
 import type { MapWords } from './words';
 
-import s from './map.module.css';
+import s from './streetMap.module.css';
 
 /** What is said about a pin under its name. */
 export function Details({

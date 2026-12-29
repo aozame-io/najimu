@@ -68,6 +68,26 @@ below others are left out. An [`AppLayout`](./layout.md#a-side-panel-at-the-end)
 `count` puts a number beside a page, such as unread messages, and `countLabel` says it in words to screen readers: `3 unread messages`. The items of a
 `BottomNav` have both too.
 
+Click into this one and press Tab to see it:
+
+```tsx file=src/Skip.tsx live=140
+import { Link, SkipLink } from '@najimu/ui/react';
+
+export default function Skip() {
+  return (
+    <>
+      <SkipLink to="content">Skip to content</SkipLink>
+      <nav aria-label="Pages">
+        <Link href="#orders">Orders</Link> <Link href="#members">Members</Link>
+      </nav>
+      <main id="content">
+        <p>The content of the page.</p>
+      </main>
+    </>
+  );
+}
+```
+
 <!-- props: NavList NavItem SkipLink -->
 
 ## A sidebar
@@ -233,6 +253,41 @@ If each view should have an address of its own, they are pages: use a `NavList`.
 An item with `disabled: true` stays in the row, but cannot be chosen, and the arrow keys pass it.
 
 <!-- props: Tabs TabPanel -->
+
+`TabList` and `Tab` are the row and one tab, for what `Tabs` has no prop for, such as something of your own in a tab. Which one is selected, and the panel, are then yours:
+
+```tsx file=src/OwnTabs.tsx live
+import { Badge, Stack, Tab, TabList } from '@najimu/ui/react';
+import { useState } from 'react';
+
+const COUNTS = { open: 7, closed: 24 };
+
+export default function OwnTabs() {
+  const [view, setView] = useState<'open' | 'closed'>('open');
+  return (
+    <Stack>
+      <TabList aria-label="Orders">
+        {(['open', 'closed'] as const).map((id) => (
+          <Tab
+            key={id}
+            id={`orders-${id}`}
+            aria-controls="orders-panel"
+            selected={view === id}
+            onClick={() => setView(id)}
+          >
+            {id === 'open' ? 'Open' : 'Closed'} <Badge>{COUNTS[id]}</Badge>
+          </Tab>
+        ))}
+      </TabList>
+      <div id="orders-panel" role="tabpanel" aria-labelledby={`orders-${view}`}>
+        {COUNTS[view]} {view} orders
+      </div>
+    </Stack>
+  );
+}
+```
+
+<!-- props: TabList Tab -->
 
 ## Open and close
 

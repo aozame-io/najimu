@@ -8,11 +8,11 @@
 bun add @najimu/model @najimu/ui three
 ```
 
-```tsx file=src/Chair.tsx
+```tsx file=src/Chair.tsx live=500
 import { ModelViewer } from '@najimu/model/react';
 
-export default function Chair() {
-  return <ModelViewer src="/models/chair.glb" label="A wooden chair" />;
+export default function Windmill() {
+  return <ModelViewer src="/models/windmill.glb" label="A windmill" />;
 }
 ```
 
@@ -228,4 +228,4 @@ export default function Files({ files, open, onOpen }: Props) {
 
 <!-- props: ModelViewerProps -->
 
-<!-- translated from: 1aa1a0bc82b5 -->
+<!-- translated from: 28333cf93ef7 -->

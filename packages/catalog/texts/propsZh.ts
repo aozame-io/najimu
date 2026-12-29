@@ -3086,4 +3086,6 @@ export const PROPS_ZH: Readonly<Record<string, string>> = {
     '地点，在按小时显示时位于标题下方：`2 号会议室`。',
   '`s` is one step smaller than plain text: a date, a count, a hint. Else it is as large as the text around it.':
     '`s` 比普通文字小一级，用于日期、数量、说明。不写时与周围的文字一样大',
+  'What they are for, for screen readers: the name of the call.':
+    '这些按钮用于什么。供屏幕阅读器使用：通话的名称。',
 };

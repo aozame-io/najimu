@@ -9,11 +9,11 @@ keyboard or with buttons. It is a package of its own, so an app without 3D carri
 bun add @najimu/model @najimu/ui three
 ```
 
-```tsx file=src/Chair.tsx
+```tsx file=src/Chair.tsx live=500
 import { ModelViewer } from '@najimu/model/react';
 
-export default function Chair() {
-  return <ModelViewer src="/models/chair.glb" label="A wooden chair" />;
+export default function Windmill() {
+  return <ModelViewer src="/models/windmill.glb" label="A windmill" />;
 }
 ```
 

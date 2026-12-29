@@ -3,29 +3,33 @@
 `LocationButton` asks where the device is: to find shops nearby, or to fill in an address. It hands the location to the
 app and sends nothing anywhere.
 
-```tsx file=src/Nearby.tsx
-import { LocationButton, TextField, type CurrentLocation } from '@najimu/ui/react';
+```tsx file=src/Nearby.tsx live=180
+import { LocationButton, Stack, TextField, type CurrentLocation } from '@najimu/ui/react';
 import { useState } from 'react';
 
-export default function Nearby({ onSearch }: { onSearch: (query: string) => void }) {
+export default function Nearby() {
   const [address, setAddress] = useState('');
+  const [query, setQuery] = useState('');
   const near = ({ latitude, longitude }: CurrentLocation) => {
     setAddress('');
-    onSearch(`${latitude.toFixed(3)},${longitude.toFixed(3)}`);
+    setQuery(`${latitude.toFixed(3)},${longitude.toFixed(3)}`);
   };
   return (
     <form
       onSubmit={(e) => {
         e.preventDefault();
-        onSearch(address);
+        setQuery(address);
       }}
     >
-      <TextField
-        aria-label="Address"
-        value={address}
-        onChange={(e) => setAddress(e.currentTarget.value)}
-      />
-      <LocationButton onLocate={near} errors={{ denied: 'Type an address instead.' }} />
+      <Stack>
+        <TextField
+          aria-label="Address"
+          value={address}
+          onChange={(e) => setAddress(e.currentTarget.value)}
+        />
+        <LocationButton onLocate={near} errors={{ denied: 'Type an address instead.' }} />
+        <span>{query && `Here the app looks for shops near ${query}`}</span>
+      </Stack>
     </form>
   );
 }

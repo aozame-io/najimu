@@ -5,7 +5,7 @@ import type { ReactNode } from '#jsx';
 
 import { useWords } from './words';
 
-import s from './loadParts.module.css';
+import s from './chartLoad.module.css';
 
 type PartProps = {
   children?: ReactNode;

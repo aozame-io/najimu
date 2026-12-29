@@ -11,7 +11,7 @@ They stand on
 
 Put one `<audio>` and the bar at the root of the app, outside the pages. The sound then goes on while the pages change:
 
-```tsx file=src/App.tsx
+```tsx file=src/App.tsx live=260
 import { PlayerBar, TrackList, usePlayer, type Track } from '@najimu/media/react';
 import { useRef, type ReactNode } from 'react';
 
@@ -20,17 +20,17 @@ const tracks: Track[] = [
     id: '1',
     title: 'Paper Boats',
     artist: 'Mio and the Tide',
-    artwork: '/covers/1.jpg',
-    duration: 187,
-    src: '/sound/1.mp3',
+    artwork: '/covers/1.svg',
+    duration: 12,
+    src: '/sound/1.wav',
   },
   {
     id: '2',
     title: 'Slow Train North',
     artist: 'Mio and the Tide',
-    artwork: '/covers/2.jpg',
-    duration: 204,
-    src: '/sound/2.mp3',
+    artwork: '/covers/2.svg',
+    duration: 8,
+    src: '/sound/2.wav',
   },
 ];
 
@@ -151,15 +151,34 @@ export default function Covers() {
 `NowPlaying` is what the bar opens: the cover, the title, the line of the track and all buttons, and beside them the words of the
 song and what plays next. Where it is narrow, it is one column. The cover is a little smaller while nothing plays.
 
-```tsx file=src/Listening.tsx
-import { NowPlaying, parseLyrics, useCoverBackdrop, type Player } from '@najimu/media/react';
+```tsx file=src/Listening.tsx live=560
+import {
+  NowPlaying,
+  parseLyrics,
+  useCoverBackdrop,
+  usePlayer,
+  type Track,
+} from '@najimu/media/react';
+import { useRef } from 'react';
 
-const lyrics = parseLyrics(`[00:05.00]Paper boats on a morning tide
-[00:09.50]Fold the map and let it ride`);
+const tracks: Track[] = [
+  { id: '1', title: 'Paper Boats', artwork: '/covers/1.svg', duration: 12, src: '/sound/1.wav' },
+  { id: '2', title: 'Slow Train North', duration: 8, src: '/sound/2.wav' },
+];
+const lyrics = parseLyrics(`[00:00.00]Paper boats on a morning tide
+[00:04.00]Fold the map and let it ride`);
 
-export default function Listening({ player, onClose }: { player: Player; onClose: () => void }) {
+export default function Listening() {
+  // In an app, the bar and this view share one player
+  const audioRef = useRef<HTMLAudioElement>(null);
+  const player = usePlayer(audioRef, { tracks, startAt: '1' });
   const backdrop = useCoverBackdrop(player.track?.artwork);
-  return <NowPlaying player={player} lyrics={lyrics} backdrop={backdrop} onClose={onClose} />;
+  return (
+    <>
+      <audio ref={audioRef} preload="metadata" />
+      <NowPlaying player={player} lyrics={lyrics} backdrop={backdrop} />
+    </>
+  );
 }
 ```
 
