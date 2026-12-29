@@ -5,9 +5,9 @@ import { useLayoutEffect, useRef, type ReactNode } from '#jsx';
 
 import { cx } from '../../src/dom';
 import { onTabKey } from '../../src/keys';
+import { slideMark } from '../../src/motion';
 import { ariaBool } from '../lib/aria';
 import { lookOf, type Look } from '../lib/look';
-import { slideMark } from '../lib/motion';
 
 import s from '../../src/tabs.module.css';
 

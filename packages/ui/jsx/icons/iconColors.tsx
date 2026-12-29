@@ -4,10 +4,10 @@ import { wordsOf } from '#core/internal';
 import { PaletteIcon } from '#icons';
 import { useId } from '#jsx';
 
+import { parseCode } from '../../src/colorSpaces';
 import { cx } from '../../src/dom';
 import { ColorInput } from '../color/colorInput';
 import { ColorGroup, ColorSlider } from '../color/colorParts';
-import { parseCode } from '../color/colorSpaces';
 import { ColorPlane } from '../color/colorSurface';
 import type { ColorSwatch } from '../color/colorSwatches';
 import { AUTO } from '../overlays/popup';

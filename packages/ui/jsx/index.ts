@@ -103,7 +103,7 @@ export {
   type SpinnerProps,
 } from './feedback/progress';
 export { Stack, type StackProps } from './layout/stack';
-export { Table, type TableProps } from './table/table';
+export { Table, TableSection, type TableProps, type TableSectionProps } from './table/table';
 export { Accordion, Disclosure, type AccordionProps, type DisclosureProps } from './text/text';
 export { Fieldset, type FieldsetProps } from './forms/fieldset';
 export { RangeSlider, Slider, type RangeSliderProps, type SliderProps } from './forms/slider';
@@ -237,7 +237,7 @@ export {
   type ColorInputProps,
 } from './color/colorInput';
 export { ColorPopover, type ColorPopoverProps } from './color/colorPopover';
-export { contrastOf, formatColor, parseColor, type ColorFormat } from './color/colorSpaces';
+export { contrastOf, formatColor, parseColor, type ColorFormat } from '../src/colorSpaces';
 export { colorHarmony, colorScale, type ColorHarmonyKind } from './color/colorPalette';
 export {
   ColorContrast,

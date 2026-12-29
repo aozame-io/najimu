@@ -250,7 +250,11 @@ In a window of up to 760px, the column that names the rows does not get narrower
 - In `Table`, the column is the first one, when its cells are `<th scope="row">`. In a table with merged cells (`rowSpan`, `colSpan`) it is as wide, but does not stay
 - When all names are short, such as numbers of orders, the column of a `DataTable` or a `DataGrid` is only as wide as they need. That of a `Table` keeps the 10 characters: to make it narrower, give its `<th>` `style={{ minWidth: 0 }}`
 
-<!-- props: DataTable Column Sort Table -->
+- With `narrow="stack"`, a `Table` does not scroll: where it has less than 640px for itself, the cells of a row go below each other. Write the name of the column on each `<td>` as `data-label`, and it stands before the value there
+
+A `TableSection` names the rows below it. Give each section a `<tbody>` of its own, with the `TableSection` as its first row.
+
+<!-- props: DataTable Column Sort Table TableSection -->
 
 ## A table to edit
 
