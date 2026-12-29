@@ -323,7 +323,7 @@ html {
 .g-lead {
   max-width: 40em;
   margin: 0;
-  font-size: clamp(16px, 1.6vw, 20px);
+  font-size: clamp(var(--najimu-text-l), 1.6vw, 22px);
   line-height: 1.75;
   color: var(--najimu-text-muted);
 }
