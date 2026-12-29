@@ -36,7 +36,7 @@ if (!isVoice(voice)) throw new Error('--voice は mio | yamato');
 const file = resolve(positionals[0] ?? join(root, 'demo-videos/ja/about.mp4'));
 
 // react が見つかるように、リポジトリの中に置く
-const out = join(root, 'e2e/.out/demo');
+const out = join(root, 'site/.build/cache/demo');
 const site = join(out, 'site');
 const guide = join(out, 'guide');
 const packed = join(out, 'packed');
