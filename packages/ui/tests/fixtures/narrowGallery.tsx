@@ -55,14 +55,23 @@ const OUTAGES = [
   { id: 'b', label: 'Red', start: '2026-12-25T03:51', end: '2026-12-25T04:02' },
   { id: 'c', label: 'Red', start: '2026-12-25T13:00', end: '2026-12-26T09:08' },
 ];
-/** The button that opens a row, a name of several lines, and a value that does not break. */
+/**
+ * The button that opens a row, a name of several lines, and a value that does not break. Its column is as wide
+ * as in Inter, a wide font, whatever fonts the computer has.
+ */
 const NUMBERS = [
   { id: 'failed', name: 'main の CI が落ちた割合', value: '12.5% → 10.2%' },
   { id: 'lines', name: 'PR 1 本の行数（中央値）', value: '1,204 → 980' },
 ];
 const NUMBER_COLUMNS: Column<(typeof NUMBERS)[number]>[] = [
   { id: 'name', title: '数字', cell: ({ name }) => name },
-  { id: 'value', title: 'その前 → 直近', end: true, nowrap: true, cell: ({ value }) => value },
+  {
+    id: 'value',
+    title: '直近',
+    end: true,
+    nowrap: true,
+    cell: ({ value }) => <span style={{ display: 'inline-block', width: '126px' }}>{value}</span>,
+  },
 ];
 /** What scrolls by itself, with more in it than there is room for. */
 const SCROLLERS = {
@@ -197,7 +206,7 @@ export function createNarrowGallery(useState: UseState) {
           />
         </div>
         {/* In a card on a page of 360px */}
-        <div id="narrow-numbers" style={{ width: '328px', fontFamily: 'sans-serif' }}>
+        <div id="narrow-numbers" style={{ width: '328px' }}>
           <Card title="Numbers">
             <DataTable
               label="More numbers"

@@ -10,6 +10,13 @@ bun add @najimu/ui@alpha   # 0.2.0-alpha.7
 
 All `@najimu` packages of an app need the same version.
 
+## After 0.2.0-alpha.7
+
+Not on npm yet: the next version has it.
+
+- On a phone, a table with a few columns also fits without scrolling when the font of the phone is a wide one:
+  [Lists and tables](./components/data.md#tables-on-a-phone)
+
 ## 0.2.0-alpha.7
 
 - The search of `@najimu/docs` finds pages by what a sentence means, with `search.meaning`:
