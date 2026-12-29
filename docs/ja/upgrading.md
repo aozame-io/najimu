@@ -96,7 +96,7 @@
 - 写真ギャラリーとカルーセルが、急いで続けて押しても途中で止まらなくなりました
 - 長いコードのあるページを画像で保存しても、固まらなくなりました
 - 開いている `Dialog`、`ConfirmDialog`、`Drawer`、`FilePreview` などをアプリが画面から外しても、フォーカスは開く前の場所に戻ります。`onCancel` で外しても同じです
-- `useDevice` で、ウィンドウの幅に関係なく、スマホ、タブレット、パソコンのどれで見ているかが分かります。`deviceOf` は、フレームワークなしでも、サーバーでも使えます。
+- `useDevice` で、ウィンドウの幅に関係なく、スマホ、タブレット、パソコンのどれで見ているかと、その OS が分かります。`deviceOf` は、フレームワークなしでも、サーバーでも使えます。
   [スマホとタブレット](./phones.md#a-phone-a-tablet-or-a-computer)を見てください
 
 ## 0.1.4 {#new-in-014}
@@ -109,4 +109,4 @@
 - `BarChart` は `rowColor` で 1 本ごとに色を変えられます。`BarList` は `null` と `note` を受け取り、`ScatterChart` には押したときの `onOpen` が付きました。[チャート](./charts.md)を見てください
 - `EventTimeline` は、重ならない `periods` を同じ列にまとめます
 
-<!-- translated from: 3f0eb4ae6781 -->
+<!-- translated from: 39f952bec2a7 -->

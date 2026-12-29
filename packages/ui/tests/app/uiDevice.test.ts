@@ -19,81 +19,114 @@ const WINDOWS = `Mozilla/5.0 (Windows NT 10.0; Win64; x64) ${CHROME} Safari/537.
 const ANDROID = `Mozilla/5.0 (Linux; Android 10; K) ${CHROME}`;
 
 const KNOWN: [name: string, userAgent: string, maxTouchPoints: number, device: Device][] = [
-  ['iPhone, Safari', IPHONE, 5, 'phone'],
-  ['Android phone, Chrome', `${ANDROID} Mobile Safari/537.36`, 5, 'phone'],
+  ['iPhone, Safari', IPHONE, 5, { type: 'phone', os: 'ios' }],
+  ['Android phone, Chrome', `${ANDROID} Mobile Safari/537.36`, 5, { type: 'phone', os: 'android' }],
   [
     'Android phone, Firefox',
     'Mozilla/5.0 (Android 15; Mobile; rv:150.0) Gecko/150.0 Firefox/150.0',
     5,
-    'phone',
+    { type: 'phone', os: 'android' },
   ],
-  ['iPad, Safari as it comes', MAC_SAFARI, 5, 'tablet'],
+  ['iPad, Safari as it comes', MAC_SAFARI, 5, { type: 'tablet', os: 'ipados' }],
   [
     'iPad, the site for phones',
     `Mozilla/5.0 (iPad; CPU OS 18_6 like Mac OS X) ${SAFARI} Mobile/15E148 Safari/604.1`,
     5,
-    'tablet',
+    { type: 'tablet', os: 'ipados' },
   ],
-  ['Android tablet, Chrome', `${ANDROID} Safari/537.36`, 5, 'tablet'],
+  ['Android tablet, Chrome', `${ANDROID} Safari/537.36`, 5, { type: 'tablet', os: 'android' }],
   [
     'Android tablet, Firefox',
     'Mozilla/5.0 (Android 15; Tablet; rv:150.0) Gecko/150.0 Firefox/150.0',
     5,
-    'tablet',
+    { type: 'tablet', os: 'android' },
   ],
-  ['Mac, Safari', MAC_SAFARI, 0, 'desktop'],
-  ['Windows', WINDOWS, 0, 'desktop'],
-  ['Windows with a touch screen', WINDOWS, 10, 'desktop'],
+  ['Mac, Safari', MAC_SAFARI, 0, { type: 'desktop', os: 'macos' }],
+  ['Windows', WINDOWS, 0, { type: 'desktop', os: 'windows' }],
+  ['Windows with a touch screen', WINDOWS, 10, { type: 'desktop', os: 'windows' }],
   [
     'Chromebook with a touch screen',
     `Mozilla/5.0 (X11; CrOS x86_64 14541.0.0) ${CHROME}`,
     10,
-    'desktop',
+    { type: 'desktop', os: 'chromeos' },
   ],
-  ['Linux', 'Mozilla/5.0 (X11; Linux x86_64; rv:150.0) Gecko/20100101 Firefox/150.0', 0, 'desktop'],
-  ['nothing said', '', 0, 'desktop'],
+  [
+    'Linux',
+    'Mozilla/5.0 (X11; Linux x86_64; rv:150.0) Gecko/20100101 Firefox/150.0',
+    0,
+    { type: 'desktop', os: 'linux' },
+  ],
+  [
+    'a phone with another system',
+    'Mozilla/5.0 (Mobile; rv:48.0) Gecko/48.0 KAIOS/3.0',
+    5,
+    { type: 'phone', os: 'other' },
+  ],
+  ['nothing said', '', 0, { type: 'desktop', os: 'other' }],
 ];
 
 describe('deviceOf', () => {
   test.each(KNOWN)('%s', (_, userAgent, maxTouchPoints, device) => {
-    expect(deviceOf({ userAgent, maxTouchPoints })).toBe(device);
+    expect(deviceOf({ userAgent, maxTouchPoints })).toEqual(device);
   });
   test('a server has only the user agent, where an iPad is a Mac', () => {
-    expect(deviceOf({ userAgent: IPHONE })).toBe('phone');
-    expect(deviceOf({ userAgent: MAC_SAFARI })).toBe('desktop');
+    expect(deviceOf({ userAgent: IPHONE })).toEqual({ type: 'phone', os: 'ios' });
+    expect(deviceOf({ userAgent: MAC_SAFARI })).toEqual({ type: 'desktop', os: 'macos' });
+  });
+  test('the same device is the same object', () => {
+    KNOWN.forEach(([, userAgent, maxTouchPoints]) => {
+      const source = { userAgent, maxTouchPoints };
+      expect(deviceOf(source)).toBe(deviceOf({ ...source }));
+    });
   });
 });
 
 type Given = { initial?: Device };
 
 describe('useDevice', () => {
-  const shown = { userAgent: navigator.userAgent, maxTouchPoints: navigator.maxTouchPoints };
+  const real = { userAgent: navigator.userAgent, maxTouchPoints: navigator.maxTouchPoints };
   const pretend = (userAgent: string, maxTouchPoints: number): void => {
-    Object.defineProperty(navigator, 'userAgent', { configurable: true, value: userAgent });
-    Object.defineProperty(navigator, 'maxTouchPoints', {
-      configurable: true,
-      value: maxTouchPoints,
+    Object.entries({ userAgent, maxTouchPoints }).forEach(([name, value]) => {
+      Object.defineProperty(navigator, name, { configurable: true, value });
     });
   };
   afterEach(() => {
     clear();
-    pretend(shown.userAgent, shown.maxTouchPoints);
+    pretend(real.userAgent, real.maxTouchPoints);
   });
-  const Shown = ({ initial }: Given): VNode => h('output', null, ui.useDevice(initial));
+  const drawn: Device[] = [];
+  const Shown = ({ initial }: Given): VNode => {
+    const device = ui.useDevice(initial);
+    drawn.push(device);
+    return h('output', null, `${device.type} ${device.os}`);
+  };
 
   test('says the device of the browser, whatever the server took it for', async () => {
     pretend(IPHONE, 5);
     draw<Given>(Shown, {});
     await flush();
-    expect(one('output').textContent).toBe('phone');
+    expect(one('output').textContent).toBe('phone ios');
     clear();
     pretend(MAC_SAFARI, 5);
-    draw<Given>(Shown, { initial: 'desktop' });
+    draw<Given>(Shown, { initial: { type: 'desktop', os: 'macos' } });
     await flush();
-    expect(one('output').textContent).toBe('tablet');
+    expect(one('output').textContent).toBe('tablet ipados');
   });
-  test('a server draws `initial`, and a desktop without it', () => {
-    expect(renderToString(h<Given>(Shown, {}))).toBe('<output>desktop</output>');
-    expect(renderToString(h<Given>(Shown, { initial: 'phone' }))).toBe('<output>phone</output>');
+  test('stays the same object when the component is drawn again', async () => {
+    pretend(IPHONE, 5);
+    draw<Given>(Shown, {});
+    await flush();
+    const before = drawn.at(-1);
+    const count = drawn.length;
+    draw<Given>(Shown, {});
+    await flush();
+    expect(drawn.length).toBe(count + 1);
+    expect(drawn.at(-1)).toBe(before);
+  });
+  test('a server draws `initial`, and an unknown desktop without it', () => {
+    expect(renderToString(h<Given>(Shown, {}))).toBe('<output>desktop other</output>');
+    expect(renderToString(h<Given>(Shown, { initial: { type: 'phone', os: 'ios' } }))).toBe(
+      '<output>phone ios</output>',
+    );
   });
 });

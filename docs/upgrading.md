@@ -98,7 +98,7 @@ There is **no error** for these.
 - A gallery and a carousel no longer stop halfway when they are pressed quickly
 - Saving a page with long code as a picture no longer freezes it
 - The focus goes back to where it was also when the app takes an open `Dialog`, `ConfirmDialog`, `Drawer` or `FilePreview` off the page, such as in `onCancel`
-- `useDevice` says whether the page is on a phone, a tablet or a computer, whatever the width of the window. `deviceOf` does the same without a framework and on a
+- `useDevice` says whether the page is on a phone, a tablet or a computer, and its system, whatever the width of the window. `deviceOf` does the same without a framework and on a
   server. See [Phones and tablets](./phones.md#a-phone-a-tablet-or-a-computer)
 
 ## New in 0.1.4
