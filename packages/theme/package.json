@@ -1,6 +1,6 @@
 {
   "name": "@najimu/theme",
-  "version": "0.2.0-alpha.5",
+  "version": "0.2.0-alpha.6",
   "private": true,
   "description": "The colors, sizes, spacing and typeface of Najimu, as CSS variables for a light and a dark theme",
   "keywords": [
@@ -20,6 +20,7 @@
   },
   "type": "module",
   "exports": {
+    "./styles.css": "./src/tokens.css",
     "./tokens.css": "./src/tokens.css",
     "./chartColors.css": "./src/chartColors.css",
     "./tokens/*.css": "./src/tokens/*.css",

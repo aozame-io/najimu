@@ -1,6 +1,6 @@
 {
   "name": "@najimu/cards",
-  "version": "0.2.0-alpha.5",
+  "version": "0.2.0-alpha.6",
   "private": true,
   "description": "Payment cards, member cards and tickets for React, Preact and hono/jsx",
   "keywords": [
@@ -11,7 +11,8 @@
     "react",
     "preact",
     "hono",
-    "ui"
+    "ui",
+    "astro"
   ],
   "license": "MIT",
   "homepage": "https://github.com/aozame-io/najimu/tree/main/packages/cards#readme",

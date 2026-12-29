@@ -3,15 +3,14 @@
  * 絵を別に作らないので、見本を直せば絵も変わり、ページを足せば絵も増える。
  */
 import { rm } from 'node:fs/promises';
-import { join, resolve } from 'node:path';
+import { join, relative, resolve } from 'node:path';
 
 import { h, type ComponentType } from 'preact';
 import { renderToString } from 'preact-render-to-string';
 
+import { ownIds } from '../../packages/docs/src/view/ownIds';
 import { parseBlocks } from '../ui/blocks';
 import { exampleKey } from '../ui/markdown';
-import { ownIds } from '../view/ownIds';
-import { pathOf } from './markdown';
 
 /** ページのパス（`components/buttons`）→ 絵の HTML */
 export type Previews = ReadonlyMap<string, string>;
@@ -54,7 +53,7 @@ async function drawExample(path: string, number: number): Promise<string | undef
   }
 }
 
-/** `css` は、絵の中の部品の CSS を読むためのファイル（site/guide/bundle.ts が束ねる） */
+/** `css` は、絵の中の部品の CSS を読むためのファイル（packages/docs が束ねる） */
 export async function drawPreviews(
   docs: string,
   pages: readonly string[],
@@ -78,5 +77,30 @@ export async function drawPreviews(
       .map((path) => `import ${JSON.stringify(path)};`)
       .join('\n'),
   );
-  return { previews: new Map(found.map(({ page, html }) => [pathOf(page), html])), css };
+  return {
+    previews: new Map(found.map(({ page, html }) => [page.replace(/\.md$/u, ''), html])),
+    css,
+  };
+}
+
+const ROOT = resolve(import.meta.dir, '../..');
+const TEMP = join(ROOT, 'site/.build/cache/previews');
+/** 絵の中の部品の CSS。リポジトリの頭から（site/docs.config.ts） */
+export const PREVIEW_STYLES = `./${relative(ROOT, join(TEMP, 'styles.ts'))}`;
+
+let drawn: Promise<{ previews: Previews; css: string }> | undefined;
+
+/** 部品のページの絵。1 回だけ描く。途中のファイルは、部品が見つかるようにリポジトリの中に置く */
+export async function previews(): Promise<Previews> {
+  drawn ??= (async () => {
+    const docs = join(ROOT, 'docs');
+    const found = await Promise.all(
+      ['*.md', 'components/*.md'].map((pages) =>
+        Array.fromAsync(new Bun.Glob(pages).scan({ cwd: docs })),
+      ),
+    );
+    return drawPreviews(docs, found.flat().toSorted(), TEMP);
+  })();
+  const { previews: all } = await drawn;
+  return all;
 }

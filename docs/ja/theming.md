@@ -146,7 +146,7 @@ export default function OwnLook() {
 - `space` は部品の間隔です。単位は px で、省くと 8 です。ほかの余白も合わせて変わります。`headingSize` はページの見出しの大きさ、
   `fontWeight` と `fontWeightBold` は本文と見出しの太さです。
 - `lineHeight` はふつうの文字の行の高さです。文字の大きさの何倍かを数で書き、省くと 1.45 です。見出し、コード、長い文章の行の高さは変わりません。
-- `surfaceRaised` はカード、メニュー、ダイアログ、ボタンの背景です。省くと `surface` から作ります。`buttonBorder` はボタンの枠で、省くと `border` と同じ色です。
+- `surfaceRaised` はカード、メニュー、ダイアログ、ボタンの背景です。省くと `surface` から作ります。`buttonBorder` はボタンの枠で、省くと `text` と `surfaceRaised` から作ります。
 - `shadow` はメニューやダイアログのように浮いて見えるものの影、`shadowSmall` は小さい影です。どちらにも `box-shadow` の値か `'none'` を書けます。
 - `chartColors: ['accent']` と書くと、[チャート](./charts.md#colors)と地図の 1 つ目の系列が主な色になります。ほかの系列の色も、あと 7 つまで続けて書けます。
 - `track` は進み具合バーの空の部分です。文字の色から作るので、`border` を濃くしても、空のバーが埋まっているようには見えません。
@@ -339,4 +339,4 @@ export default function OwnButtons() {
 
 部品自身のクラス名（`najimu-button-btn` など）に CSS を書かないでください。内部の都合で付けた名前なので、どのバージョンでも変わることがあります。
 
-<!-- translated from: 9a60b50b8047 -->
+<!-- translated from: f102ce52a287 -->

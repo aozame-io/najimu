@@ -1,6 +1,6 @@
 {
   "name": "@najimu/pdf",
-  "version": "0.2.0-alpha.5",
+  "version": "0.2.0-alpha.6",
   "private": true,
   "description": "A PDF viewer for Preact, React and hono/jsx, in the look of Najimu: pages, zoom, text to select and copy, and a download, on top of pdf.js",
   "keywords": [
@@ -10,7 +10,8 @@
     "accessibility",
     "react",
     "preact",
-    "hono"
+    "hono",
+    "astro"
   ],
   "license": "MIT",
   "homepage": "https://github.com/aozame-io/najimu/tree/main/packages/pdf#readme",

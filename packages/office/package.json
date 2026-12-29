@@ -1,6 +1,6 @@
 {
   "name": "@najimu/office",
-  "version": "0.2.0-alpha.5",
+  "version": "0.2.0-alpha.6",
   "private": true,
   "description": "Viewers for Excel and Word files (xlsx, docx) for Preact, React and hono/jsx, in the look of Najimu, without another library",
   "keywords": [
@@ -11,7 +11,8 @@
     "accessibility",
     "react",
     "preact",
-    "hono"
+    "hono",
+    "astro"
   ],
   "license": "MIT",
   "homepage": "https://github.com/aozame-io/najimu/tree/main/packages/office#readme",

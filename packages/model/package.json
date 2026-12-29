@@ -1,6 +1,6 @@
 {
   "name": "@najimu/model",
-  "version": "0.2.0-alpha.5",
+  "version": "0.2.0-alpha.6",
   "private": true,
   "description": "A viewer for 3D models (glTF, GLB, STL, OBJ, PLY, 3MF) for Preact, React and hono/jsx, in the look of Najimu, on top of three.js",
   "keywords": [
@@ -13,7 +13,8 @@
     "accessibility",
     "react",
     "preact",
-    "hono"
+    "hono",
+    "astro"
   ],
   "license": "MIT",
   "homepage": "https://github.com/aozame-io/najimu/tree/main/packages/model#readme",

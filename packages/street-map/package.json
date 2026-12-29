@@ -1,6 +1,6 @@
 {
   "name": "@najimu/street-map",
-  "version": "0.2.0-alpha.5",
+  "version": "0.2.0-alpha.6",
   "private": true,
   "description": "A street map for Preact, React and hono/jsx, in the look of Najimu: pins, groups of pins, where you are, and a field to choose a place, on OpenStreetMap or any other tiles, on top of MapLibre",
   "keywords": [
@@ -11,7 +11,8 @@
     "accessibility",
     "react",
     "preact",
-    "hono"
+    "hono",
+    "astro"
   ],
   "license": "MIT",
   "homepage": "https://github.com/aozame-io/najimu/tree/main/packages/street-map#readme",

@@ -1,0 +1,489 @@
+/*
+ * The look of the pages. That of the components is theirs: here is only where things are, and the size of the text.
+ * All colors and sizes are the tokens of Najimu, so the theme of a project changes them everywhere.
+ */
+body {
+  margin: 0;
+  background: var(--najimu-bg);
+}
+
+html {
+  /* No bouncing at the ends. Not sideways, where a swipe goes back */
+  overscroll-behavior-y: none;
+
+  /* Not under the bar on top */
+  scroll-padding-block-start: calc(var(--g-bar) + var(--najimu-safe-top) + var(--najimu-space-xl));
+}
+
+/* The bar on top */
+.g-home {
+  display: flex;
+  gap: var(--najimu-space-m);
+  align-items: center;
+  font-size: var(--najimu-text-l);
+  color: inherit;
+  text-decoration: none;
+}
+
+.g-head {
+  display: flex;
+  gap: var(--najimu-space-m);
+  align-items: center;
+  font-weight: var(--najimu-weight-normal);
+}
+
+.g-head .g-home {
+  flex: 1;
+  font-weight: var(--najimu-weight-bold);
+}
+
+.g-head > :not(.g-home) {
+  font-weight: var(--najimu-weight-normal);
+}
+
+.g-logo :is(svg, img) {
+  display: block;
+  width: 26px;
+  height: 26px;
+}
+
+.g-places,
+.g-tools,
+.g-links {
+  display: flex;
+  gap: var(--najimu-space-m);
+  align-items: center;
+}
+
+.g-places {
+  gap: 0;
+}
+
+.g-places [aria-current] {
+  color: var(--najimu-accent-text);
+}
+
+/* What there is no room for is at the head of the menu */
+@media (width <= 1000px) {
+  .g-places {
+    display: none;
+  }
+}
+
+@media (width > 1000px) {
+  .g-narrow {
+    display: none;
+  }
+}
+
+@media (width <= 760px) {
+  .g-search :is(span, kbd) {
+    /* Only its icon is seen, but it keeps its name */
+    position: absolute;
+    clip-path: inset(50%);
+  }
+}
+
+.g-narrow {
+  padding-block-end: var(--najimu-space-m);
+  margin-block-end: var(--najimu-space-m);
+  border-block-end: 1px solid var(--najimu-border);
+}
+
+/* A heading of the third level */
+.g-deeper {
+  display: block;
+  padding-inline-start: var(--najimu-space-l);
+}
+
+/* The text. It is read for long, so it is one size larger than that of the components */
+.g-article {
+  display: flow-root;
+  font-size: var(--najimu-text-l);
+  line-height: 1.75;
+  overflow-wrap: anywhere;
+}
+
+.g-notices:has(> *) + :is(.g-above, .g-article) {
+  margin-block-start: var(--najimu-space-2xl);
+}
+
+.g-article > * {
+  margin-block: 0;
+}
+
+.g-article > * + * {
+  margin-block-start: var(--najimu-space-xl);
+}
+
+.g-article > * + h2 {
+  margin-block-start: calc(2 * var(--najimu-space-3xl));
+}
+
+.g-article > * + :is(h3, h4) {
+  margin-block-start: var(--najimu-space-3xl);
+}
+
+/* Above the title: the section of the menu, and the button that copies the page */
+.g-above {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--najimu-space-s) var(--najimu-space-m);
+  align-items: center;
+  margin-block-end: var(--najimu-space-m);
+}
+
+.g-page-copy {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--najimu-space-s) var(--najimu-space-m);
+  align-items: center;
+  justify-content: end;
+  margin-inline-start: auto;
+}
+
+/* A button with only an icon has no border. This one looks like a part of the one beside it */
+.g-page-copy summary {
+  box-sizing: border-box;
+  width: var(--najimu-control-m);
+  height: 100%;
+  background: var(--najimu-button-bg);
+  border: 1px solid var(--najimu-button-border);
+  border-start-start-radius: 0;
+  border-end-start-radius: 0;
+}
+
+.g-page-copy > [role="status"] {
+  font-size: var(--najimu-text-s);
+  color: var(--najimu-text-muted);
+}
+
+.g-section {
+  margin: 0;
+  font-size: var(--najimu-text-m);
+  color: var(--najimu-text-muted);
+}
+
+.g-article :is(h1, h2, h3, h4):focus {
+  outline: none;
+}
+
+/* No line break inside a Japanese word of a title, in the browsers with auto-phrase */
+:is(h1, h2, h3, .g-lead):lang(ja) {
+  line-break: strict;
+  word-break: auto-phrase;
+}
+
+/* A heading is a link to itself */
+.g-self {
+  color: inherit;
+  text-decoration: none;
+}
+
+.g-self:hover {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+.g-self:hover::after {
+  color: var(--najimu-text-muted);
+  content: " #";
+}
+
+/* `<div class="github-only">`: for those who read the Markdown on GitHub. A project may put its name before it */
+[class$="github-only"] {
+  display: none;
+}
+
+/* Code */
+.g-code {
+  position: relative;
+}
+
+.g-code pre {
+  margin: 0;
+  font-size: var(--najimu-text-m);
+}
+
+.g-article :not(pre) > code {
+  font-size: 0.875em;
+}
+
+.g-file {
+  /* As high as the copy button on it, which would else cover the line below */
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  min-height: calc(var(--najimu-control-m) + 2 * var(--najimu-space-xs));
+  padding: var(--najimu-space-s) var(--najimu-space-l);
+  font-family: var(--najimu-font-mono);
+  font-size: var(--najimu-text-s);
+  color: var(--najimu-text-muted);
+  background: var(--najimu-surface);
+  border: 1px solid var(--najimu-border);
+  border-block-end: 0;
+  border-start-start-radius: var(--najimu-radius-m);
+  border-start-end-radius: var(--najimu-radius-m);
+}
+
+.g-file + pre {
+  border-start-start-radius: 0;
+  border-start-end-radius: 0;
+}
+
+.c-comment {
+  color: var(--najimu-code-comment);
+}
+
+.c-string {
+  color: var(--najimu-code-string);
+}
+
+.c-keyword {
+  color: var(--najimu-code-keyword);
+}
+
+.c-number {
+  color: var(--najimu-code-number);
+}
+
+.c-attr {
+  color: var(--najimu-code-attr);
+}
+
+.g-copy {
+  position: absolute;
+  inset-block-start: var(--najimu-space-xs);
+  inset-inline-end: var(--najimu-space-xs);
+  background: var(--najimu-surface);
+  border-radius: var(--najimu-radius-s);
+}
+
+.g-copy button:not([data-copied]) svg + svg,
+.g-copy button[data-copied] svg:first-child {
+  display: none;
+}
+
+/* `::: info` and the like */
+.g-box {
+  padding: var(--najimu-space-l) var(--najimu-space-xl);
+  background: var(--najimu-accent-soft);
+  border-radius: var(--najimu-radius-m);
+}
+
+.g-box.is-tip {
+  background: var(--najimu-success-soft);
+}
+
+.g-box.is-warning {
+  background: var(--najimu-warning-soft);
+}
+
+.g-box.is-danger {
+  background: var(--najimu-danger-soft);
+}
+
+.g-box.is-details {
+  background: var(--najimu-surface);
+}
+
+.g-box > * {
+  margin-block: 0;
+}
+
+.g-box > * + * {
+  margin-block-start: var(--najimu-space-l);
+}
+
+.g-box > :is(.g-box-title, summary) {
+  font-weight: var(--najimu-weight-bold);
+}
+
+/* The top page. It has the whole window, and .g-wide keeps what is in it to one width */
+#guide main:has(.g-front) {
+  padding: 0;
+}
+
+.g-front {
+  overflow-x: clip;
+}
+
+.g-wide {
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 1200px;
+  padding-inline: clamp(var(--najimu-space-xl), 4vw, var(--najimu-space-3xl));
+  margin-inline: auto;
+}
+
+/* As far from the bar as on the other pages */
+.g-notices.g-wide:has(> *) {
+  padding-block-start: var(--najimu-space-2xl);
+}
+
+@media (width <= 760px) {
+  .g-notices.g-wide:has(> *) {
+    padding-block-start: var(--najimu-space-xl);
+  }
+}
+
+.g-front h1 {
+  margin: 0 0 clamp(var(--najimu-space-m), 2vw, var(--najimu-space-2xl));
+}
+
+.g-big {
+  margin: 0;
+  font-size: clamp(30px, 4.4vw, 52px);
+  font-weight: var(--najimu-weight-bold);
+  line-height: 1.12;
+  letter-spacing: -0.035em;
+}
+
+.g-lead {
+  max-width: 40em;
+  margin: 0;
+  font-size: clamp(var(--najimu-text-l), 1.6vw, 22px);
+  line-height: 1.75;
+}
+
+.g-hero {
+  padding-block: clamp(48px, 6vw, 88px) clamp(48px, 7vw, 96px);
+}
+
+.g-hero > .g-wide,
+.g-part {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--najimu-space-2xl);
+  justify-items: start;
+}
+
+.g-hero > .g-wide + .g-wide {
+  margin-block-start: clamp(72px, 11vw, 160px);
+}
+
+.g-part {
+  padding-block: clamp(64px, 9vw, 120px);
+}
+
+.g-part > div {
+  width: 100%;
+}
+
+.g-part > p {
+  margin: 0;
+}
+
+.g-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--najimu-space-m);
+}
+
+.g-install {
+  width: min(100%, 340px);
+}
+
+.g-name {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35em;
+  align-items: center;
+  font-size: clamp(40px, 6vw, 76px);
+  line-height: 1.1;
+  letter-spacing: -0.035em;
+}
+
+.g-name .g-logo :is(svg, img) {
+  width: 0.95em;
+  height: 0.95em;
+}
+
+.g-features {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr));
+  gap: var(--najimu-space-3xl);
+  padding-block-end: clamp(48px, 7vw, 96px);
+  margin-block: 0;
+  list-style: none;
+}
+
+.g-features :is(h2, p) {
+  margin: 0;
+}
+
+.g-features h2 {
+  margin-block-end: var(--najimu-space-m);
+  font-size: var(--najimu-text-xl);
+  line-height: 1.35;
+}
+
+.g-features a {
+  color: inherit;
+  text-underline-offset: 4px;
+}
+
+.g-below {
+  max-width: 760px;
+  padding-block-end: var(--najimu-space-3xl);
+}
+
+.g-features p {
+  font-size: var(--najimu-text-l);
+  line-height: 1.7;
+}
+
+/* The name is what counts, so the line below it is small */
+.g-hero > header > .g-big {
+  font-size: clamp(22px, 2.6vw, 36px);
+}
+
+.g-prose {
+  max-width: 840px;
+  padding-block-end: var(--najimu-space-3xl);
+}
+
+/* The headings of the text. After those of the top page, which are not as strong */
+#guide .g-article > h1 {
+  font-size: clamp(32px, 5vw, 44px);
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+}
+
+#guide .g-article > h2 {
+  font-size: 26px;
+  line-height: 1.35;
+  letter-spacing: -0.01em;
+}
+
+/* What needs a script */
+@media (scripting: none) {
+  .g-script {
+    display: none;
+  }
+}
+
+/* The end of a page */
+.g-foot {
+  padding-block-start: var(--najimu-space-2xl);
+  margin-block-start: calc(2 * var(--najimu-space-3xl));
+  color: var(--najimu-text-muted);
+  border-block-start: 1px solid var(--najimu-border);
+}
+
+.g-foot > p {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--najimu-space-m) var(--najimu-space-2xl);
+  margin-block: var(--najimu-space-2xl) 0;
+}
+
+.g-turn {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--najimu-space-m);
+}
+
+.g-next {
+  margin-inline-start: auto;
+}

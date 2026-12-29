@@ -13,6 +13,7 @@ import { search as searchSolid, trash as trashSolid } from '@najimu/icons/drawin
 import {
   badge,
   button,
+  buttonLink,
   choice,
   choices,
   disclosure,
@@ -22,6 +23,7 @@ import {
   errorBox,
   h,
   icon,
+  iconButton,
   kbd,
   logList,
   logName,
@@ -36,6 +38,7 @@ import {
   textArea,
   textField,
   toolButton,
+  toolLink,
   toolMenu,
   TONES,
   toolSelect,
@@ -80,6 +83,10 @@ export const Buttons: StoryObj<Args> = {
       button({ onClick }, icon(drawing(trash, trashSolid)), 'Clear'),
       button({ emphasis: 'quiet', onClick }, 'Cancel'),
       button({ disabled: true, onClick }, 'Send'),
+      button({ size: 's', onClick }, 'Add'),
+      buttonLink({ href: '#docs' }, 'Read the guide'),
+      iconButton({ icon: drawing(reload), label: 'Load again', onClick }),
+      iconButton({ icon: drawing(grid), label: 'Show the grid', pressed: true, onClick }),
     ),
   play: inEnglish(async ({ canvas, userEvent, args }) => {
     await userEvent.click(canvas.getByRole('button', { name: 'Save' }));
@@ -141,6 +148,7 @@ export const Tools: StoryObj<Args> = {
       toolButton({ icon: drawing(reload), label: 'Reload', onClick }),
       toolButton({ icon: drawing(grid), label: 'Grid', pressed: true, onClick }),
       toolButton({ icon: drawing(ruler), label: 'Measure', disabled: true, onClick }),
+      toolLink({ icon: drawing(clipboard), label: 'Changes', href: '#changes' }),
       toolSeparator(),
       toolSelect({
         label: 'Theme',

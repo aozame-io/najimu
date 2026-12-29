@@ -1,0 +1,79 @@
+/*
+ * What the guide adds to the frame of `AppLayout`: a higher bar, and the same things at the same place in it on every page.
+ */
+
+:root {
+  --g-bar: 60px;
+  --g-nav: 264px;
+  --g-side: color-mix(in srgb, var(--najimu-bg) 94%, var(--najimu-text));
+}
+
+/* A little darker than in the components, so that the menu is a part of its own on the ground of this site */
+#guide header + [id$="-pages"],
+#guide dialog:has([data-sidebar]) {
+  background: var(--g-side);
+}
+
+/* The bar on top and the head of the menu: some room around the larger controls */
+#guide header:has(+ [id$="-pages"]),
+#guide [data-sidebar] > :first-child {
+  min-height: var(--g-bar);
+}
+
+#guide aside[id$="-aside"] {
+  inset-block-start: calc(var(--g-bar) + var(--najimu-safe-top));
+}
+
+@media (width > 760px) {
+  #guide aside[id$="-aside"] {
+    height: calc(100dvh - var(--g-bar) - var(--najimu-safe-top));
+  }
+}
+
+@media (width > 760px) {
+  /* The logo and the version are at the head of the menu. They are in the bar only while the menu is closed */
+  #guide
+    header:has(+ [id$="-pages"]):not(:has([aria-controls$="-pages"][aria-expanded="false"]))
+    .g-head {
+    display: none;
+  }
+
+  /* At the same place as with the menu open, so that the bar stays still from the top page to the others */
+  #guide header:has([aria-controls$="-pages"][aria-expanded="false"]) {
+    & > div:has(.g-head) {
+      --g-head-end: calc(var(--najimu-space-m) + 1px);
+
+      flex: none;
+      order: -1;
+      width: calc(var(--g-nav) - var(--najimu-space-xl) - var(--g-head-end));
+      margin-inline: var(--najimu-space-m) var(--g-head-end);
+    }
+
+    & > span:has(> [aria-controls$="-pages"]) {
+      margin-inline-end: auto;
+    }
+  }
+}
+
+/* In a narrow window the version is only at the head of the menu */
+@media (width <= 760px) {
+  .g-head > :not(.g-home) {
+    display: none;
+  }
+}
+
+/* Some pages have no outline. Its button goes before the places, so that the end of the bar stays still */
+#guide header > :is(.g-places, .g-tools, details) {
+  order: 1;
+}
+
+/* In a narrow window the logo is always in the bar */
+#guide dialog [data-sidebar] div:has(> .g-home) {
+  display: none;
+}
+
+/* The lines beside the buttons part them from a title. This bar has none */
+#guide header:has(+ [id$="-pages"]) > span:has(> [aria-controls])::before,
+#guide header:has(+ [id$="-pages"]) > span:has(> [aria-controls])::after {
+  display: none;
+}

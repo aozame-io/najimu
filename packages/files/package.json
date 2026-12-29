@@ -1,6 +1,6 @@
 {
   "name": "@najimu/files",
-  "version": "0.2.0-alpha.5",
+  "version": "0.2.0-alpha.6",
   "private": true,
   "description": "File lists, uploads, previews of tables, JSON and fonts, and comments on them, for React, Preact and hono/jsx",
   "keywords": [
@@ -12,7 +12,8 @@
     "react",
     "preact",
     "hono",
-    "ui"
+    "ui",
+    "astro"
   ],
   "license": "MIT",
   "homepage": "https://github.com/aozame-io/najimu/tree/main/packages/files#readme",
