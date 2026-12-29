@@ -14,11 +14,10 @@ import { currentChannel } from '../site/channels';
 import { deadLinks, englishPages, readSidebar } from '../site/docs';
 import { buildGuide } from '../site/guide/build';
 import { linkJapaneseFont, writeJapaneseFont } from '../site/japaneseFont';
-import { LLMS_FILE, llmsPages, llmsText, withProps } from '../site/llms';
-import { ENGLISH } from '../site/locales';
+import { LLMS_FILE, llmsText } from '../site/llms';
+import { LOCALES, wordsIn } from '../site/locales';
 import { APPS_DIR, BASE, CATALOG_DIR, EXAMPLES_DIR, SITE } from '../site/meta';
 import { buildExamples } from '../site/ui/examples';
-import { describeUi } from '../site/ui/props';
 import { headingProblems, inspectTranslations } from './docsTranslations';
 
 const root = resolve(import.meta.dir, '..');
@@ -37,15 +36,12 @@ async function problems(): Promise<string[]> {
     .map((page) => `docs/${page} が目次（docs/README.md）に無い`);
 }
 
-/** llms.txt と、そこから行く Markdown（docs/ のページに props の表を足したもの）を出力に置く。AI は HTML よりこちらを読む */
+/** AI が最初に読む一覧を、言語ごとに置く。リンク先の Markdown は buildGuide が書いてある */
 async function writeLlms(home: string): Promise<void> {
-  const sections = await readSidebar(docs);
-  await Bun.write(join(dist, LLMS_FILE), llmsText(home, ENGLISH.description, sections));
-  const described = describeUi();
   await Promise.all(
-    llmsPages(sections).map(async (page) => {
-      const markdown = await Bun.file(join(docs, page)).text();
-      await Bun.write(join(dist, page), withProps(markdown, described));
+    [undefined, ...Object.keys(LOCALES)].map(async (code) => {
+      const text = llmsText(home, wordsIn(code).description, await readSidebar(docs, code));
+      await Bun.write(join(dist, code ?? '', LLMS_FILE), text);
     }),
   );
 }
@@ -66,13 +62,17 @@ const channel = currentChannel(process.env);
 // dist を作り直すので、カタログは後から入れる
 await buildGuide(docs, dist, channel, join(root, 'site/.build/cache/previews'));
 const files = await Array.fromAsync(new Bun.Glob('**/*.html').scan({ cwd: dist }));
+const markdown = await Array.fromAsync(new Bun.Glob('**/*.md').scan({ cwd: dist }));
 const html = new Map(
   await Promise.all(
     files.map(async (file) => [file, await Bun.file(join(dist, file)).text()] as const),
   ),
 );
 const base = BASE + channel.path;
-stopOn([...(await headingProblems(translations.current, dist)), ...deadLinks(html, base)]);
+stopOn([
+  ...(await headingProblems(translations.current, dist)),
+  ...deadLinks(html, base, markdown),
+]);
 const packed = join(root, 'site/.build/cache/ui-examples');
 await buildExamples(docs, join(dist, EXAMPLES_DIR), packed);
 // 上で npm の形にした部品を、そのまま使う

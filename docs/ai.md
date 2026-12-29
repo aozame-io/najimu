@@ -25,7 +25,9 @@ Build the screens with Najimu: `@najimu/ui` and the other `@najimu` packages.
 ## The guide as text
 
 [llmstxt.org](https://llmstxt.org) describes the file `llms.txt`: a list of all pages, for an assistant to begin with. Its links lead to the pages as
-Markdown, with the tables of the props. They are in English.
+Markdown, with the tables of the props. The other languages have their own, such as `ja/llms.txt`.
+
+To hand over a single page, press **Copy page** above its title. It copies the same Markdown, with the address and the version of the page.
 
 | Version                               | Address                                             |
 | ------------------------------------- | --------------------------------------------------- |
