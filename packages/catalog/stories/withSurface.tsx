@@ -67,10 +67,11 @@ export const withSurface: Decorator = (Story, { globals, parameters }) => {
       words={WORDS}
       locale={typeof locale === 'string' && locale !== '' ? locale : 'en-US'}
     >
-      <div className={look.filter(Boolean).join(' ')}>
+      <div className={look.filter(Boolean).join(' ')} data-place={isMiddle ? undefined : ''}>
         {isMiddle ? (
           <div
             className={s['middle']}
+            data-place=""
             style={typeof place === 'number' ? { width: `${place}px` } : {}}
           >
             <Story />

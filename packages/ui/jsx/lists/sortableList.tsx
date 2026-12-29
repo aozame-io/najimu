@@ -68,6 +68,7 @@ export function SortableList<T extends { id: string; title: string }>(props: Sor
           return (
             <li key={id} className={s['row']} {...dragItem(id, { title })}>
               <IconButton
+                size="s"
                 className={s['handle']}
                 icon={<GripIcon />}
                 label={moveLabel(title)}
@@ -80,12 +81,14 @@ export function SortableList<T extends { id: string; title: string }>(props: Sor
               {picked === id ? (
                 <span className={s['buttons']}>
                   <IconButton
+                    size="s"
                     icon={<ChevronUpIcon />}
                     label={upLabel}
                     aria-disabled={at === 0 ? 'true' : undefined}
                     onClick={() => void area.move(id, 'previous')}
                   />
                   <IconButton
+                    size="s"
                     icon={<ChevronDownIcon />}
                     label={downLabel}
                     aria-disabled={isLast ? 'true' : undefined}

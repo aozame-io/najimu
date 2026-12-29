@@ -119,9 +119,6 @@ export const TOKENS = {
     '--najimu-radius-s': 'Buttons and rows',
     '--najimu-radius-m': 'Boxes, menus, dialogs',
     '--najimu-radius-input': 'Fields',
-    '--najimu-radius-solid':
-      'What is filled with ink: the main button, what is chosen. The corners of the n in the logo',
-    '--najimu-radius-solid-s': 'The same on something small: a checked box, a count',
     '--najimu-radius-full': 'Round ends and dots',
   },
   shadow: {

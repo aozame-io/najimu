@@ -54,7 +54,7 @@ const meta: Meta<Props> = {
     items: SOME,
     onCurrent: fn(),
     children: ({ src, name }) => (src === undefined ? undefined : <Image src={src} alt={name} />),
-    actions: () => <Button quiet>Download</Button>,
+    actions: () => <Button emphasis="quiet">Download</Button>,
   },
   argTypes: {
     items: { control: false },

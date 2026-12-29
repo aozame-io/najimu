@@ -152,12 +152,12 @@ export function VoiceCall({
         ) : null}
         {isOn ? actions : null}
         {isOn && onEnd !== undefined ? (
-          <Button tone="danger" onClick={onEnd}>
+          <Button emphasis="strong" tone="danger" onClick={onEnd}>
             {endLabel ?? words.voiceEnd}
           </Button>
         ) : null}
         {!isOn && onStart !== undefined ? (
-          <Button tone="primary" onClick={onStart}>
+          <Button emphasis="strong" onClick={onStart}>
             <Icon name={MicIcon} />
             {startLabel ?? words.voiceStart}
           </Button>

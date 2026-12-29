@@ -97,7 +97,11 @@ function Saving(props: Props) {
   return (
     <Stack gap="l">
       <ImageCrop crop={crop} label={props.label} />
-      <Button tone="primary" disabled={crop.state.status !== 'ready'} onClick={() => void save()}>
+      <Button
+        emphasis="strong"
+        disabled={crop.state.status !== 'ready'}
+        onClick={() => void save()}
+      >
         Save
       </Button>
       {made === undefined ? null : (

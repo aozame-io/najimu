@@ -62,7 +62,7 @@ const before: Tokens = {
 export default function ColorsOfBefore() {
   return (
     <UiProvider tokens={before}>
-      <Button tone="primary">Save</Button>
+      <Button emphasis="strong">Save</Button>
     </UiProvider>
   );
 }
@@ -74,8 +74,7 @@ export default function ColorsOfBefore() {
 
 - **文字と操作する部品が大きくなりました**: 本文は 14px から 16px、小さい文字は 12px から 14px、ボタンと入力欄の高さは 28px から 36px です。高さがぎりぎりだった行は、
   余裕が要るかもしれません。前の大きさには、下のように `tokens` で戻せます
-- **地の色が明るい灰色になりました**。カードは囲む線がなくなり、地の上に面だけで載ります。ボタンも線がなくなり、うすい墨の面になりました。選んだものと主なボタンは、ロゴと同じ角の
-  墨のベタ塗りです
+- **地の色が明るい灰色になりました**。カードは囲む線がなくなり、地の上に面だけで載ります。選んだものは、墨のベタ塗りです
 - **`AppLayout` のページの一覧が、ウィンドウの一番上まで通りました**。バーは中身の上だけにあります。`title` はページの一覧の上に出ます。`title` のある `Sidebar` を入れたときは
   `Sidebar` の題名がそこに出て、`AppLayout` の `title` はバーに残ります。前の並びに戻す props はありません。`nav` と `title` に渡しているものは、そのまま動きます
 - **ページの一覧の端は、`navResizable` を付けなくてもドラッグできます**。動かないようにするには `navResizable={false}` を渡します
@@ -87,7 +86,7 @@ import { Button, UiProvider } from '@najimu/ui/react';
 export default function SizesOfBefore() {
   return (
     <UiProvider tokens={{ fontSize: 14, controlHeight: 28 }}>
-      <Button tone="primary">Save</Button>
+      <Button emphasis="strong">Save</Button>
     </UiProvider>
   );
 }
@@ -121,4 +120,4 @@ export default function SizesOfBefore() {
 
 書き直すところはありません。見た目が 1 つ変わります。1 色のグラフと地図は、テーマの `accent` の色になります。系列に `color: 1` と書くと、前の色に戻ります。
 
-<!-- translated from: 881cfff418d8 -->
+<!-- translated from: e0c59e53e2c0 -->

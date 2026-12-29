@@ -55,7 +55,7 @@ export function GuideEditorForm({
             {words.guideChoose}
           </Button>
           {target === undefined ? null : (
-            <Button size="s" quiet {...does('noPlace')}>
+            <Button size="s" emphasis="quiet" {...does('noPlace')}>
               {words.guideRemovePlace}
             </Button>
           )}
@@ -88,18 +88,20 @@ export function GuideEditorForm({
       <div className={s['row']}>
         {/* Not `disabled`: that would take the focus away after the last move */}
         <IconButton
+          size="s"
           icon={<ChevronUpIcon />}
           label={words.moveUp}
           aria-disabled={isFirst ? 'true' : undefined}
           {...does('up')}
         />
         <IconButton
+          size="s"
           icon={<ChevronDownIcon />}
           label={words.moveDown}
           aria-disabled={isLast ? 'true' : undefined}
           {...does('down')}
         />
-        <IconButton icon={<TrashIcon />} label={words.guideRemove} {...does('remove')} />
+        <IconButton size="s" icon={<TrashIcon />} label={words.guideRemove} {...does('remove')} />
       </div>
     </div>
   );

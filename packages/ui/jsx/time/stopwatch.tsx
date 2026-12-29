@@ -63,7 +63,7 @@ export function Stopwatch({
         {running ? (
           <Button onClick={watch.pause}>{words.pause}</Button>
         ) : (
-          <Button tone="primary" onClick={watch.start}>
+          <Button emphasis="strong" onClick={watch.start}>
             {fresh ? words.start : words.resume}
           </Button>
         )}
@@ -73,7 +73,7 @@ export function Stopwatch({
           </Button>
         )}
         <Button
-          quiet
+          emphasis="quiet"
           disabled={fresh}
           onClick={(e: { currentTarget: unknown }) => {
             focusFirst(e.currentTarget);

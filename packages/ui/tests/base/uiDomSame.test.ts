@@ -67,8 +67,14 @@ const pairs: Record<string, () => [ComponentChildren, Element][]> = {
   buttons: () => [
     [jsx(ui.Button, { children }), dom.button({}, children)],
     [
-      jsx(ui.Button, { tone: 'danger', quiet: true, type: 'submit', className: 'own', children }),
-      dom.button({ tone: 'danger', quiet: true, type: 'submit', class: 'own' }, children),
+      jsx(ui.Button, {
+        tone: 'danger',
+        emphasis: 'quiet',
+        type: 'submit',
+        className: 'own',
+        children,
+      }),
+      dom.button({ tone: 'danger', emphasis: 'quiet', type: 'submit', class: 'own' }, children),
     ],
   ],
   feedback: () => [

@@ -97,7 +97,7 @@ export default function PageHead() {
         <Heading level={1}>Orders</Heading>
         <Muted>24 since Monday</Muted>
       </Stack>
-      <Button tone="primary">New order</Button>
+      <Button emphasis="strong">New order</Button>
     </Stack>
   );
 }

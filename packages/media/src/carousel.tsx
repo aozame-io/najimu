@@ -114,6 +114,7 @@ export function Carousel({
         {/* First, so that it is found before what moves */}
         {autoplay === undefined ? null : (
           <IconButton
+            size="s"
             icon={isMoving ? <PauseIcon /> : <PlayIcon />}
             label={isMoving ? words.stopSlides : words.startSlides}
             onClick={() => setIsMoving(!isMoving)}
@@ -121,6 +122,7 @@ export function Carousel({
         )}
         <span className={s['count']}>{words.outOf(index + 1, count)}</span>
         <IconButton
+          size="s"
           icon={<ChevronLeftIcon />}
           className={s['arrow']}
           label={words.previous}
@@ -128,6 +130,7 @@ export function Carousel({
           onClick={() => step(-1)}
         />
         <IconButton
+          size="s"
           icon={<ChevronRightIcon />}
           className={s['arrow']}
           label={words.next}

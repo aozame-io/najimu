@@ -101,7 +101,7 @@ export function Billing() {
           <Meter label="Members" value={4} max={50} text="4 of 50 members" />
           {chosen === plan ? null : (
             <Stack row>
-              <Button tone="primary" opens="change-plan">
+              <Button emphasis="strong" opens="change-plan">
                 Change the plan…
               </Button>
               <Button onClick={() => setChosen(plan)}>Keep the plan</Button>
@@ -123,7 +123,7 @@ export function Billing() {
         title="Change the plan?"
         description="The new price applies from the next invoice. Until then you pay or get back the difference for the days that are left."
         confirmLabel="Change the plan"
-        tone="primary"
+        tone="neutral"
         onConfirm={() => {
           setPlan(chosen);
           toast('The plan is changed.', { tone: 'success' });

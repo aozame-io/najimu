@@ -122,6 +122,7 @@ export function ColorEyeDropper({ label, ...given }: ColorEyeDropperProps) {
   };
   return (
     <IconButton
+      size="s"
       icon={<EyedropperIcon />}
       label={label ?? words.pickFromScreen}
       onClick={() => void pick()}

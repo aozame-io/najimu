@@ -9,17 +9,24 @@ import { command } from '../overlays/commandFor';
 
 import s from '../../src/button.module.css';
 
-/** `primary`: the one thing to do here, at most once in a view. `danger`: it cannot be undone. */
-export type ButtonTone = 'neutral' | 'primary' | 'danger';
+/** How much it stands out: a block of ink, a thin line around it, or its words alone. */
+export type ButtonEmphasis = 'strong' | 'normal' | 'quiet';
 
 type ButtonLook = Look & {
-  tone?: ButtonTone;
-  /** No line around it until it is pointed at: for a bar, a row, or beside a more important one. */
-  quiet?: boolean;
+  /**
+   * `strong`: the one thing to do here, at most once in a view. `quiet`: for a bar, a row, or beside a
+   * more important one.
+   */
+  emphasis?: ButtonEmphasis | undefined;
+  /**
+   * `danger`: it takes something away. The button that asks first is `normal` or `quiet`, only the
+   * last one, which does it, is `strong`.
+   */
+  tone?: 'neutral' | 'danger' | undefined;
 };
 
-const baseClass = (tone: ButtonTone, quiet: boolean): string | undefined =>
-  cx(s['btn'], tone !== 'neutral' && s[`is-${tone}`], quiet && s['is-quiet']);
+const baseClass = ({ emphasis = 'normal', tone = 'neutral' }: ButtonLook): string | undefined =>
+  cx(s['btn'], emphasis !== 'normal' && s[`is-${emphasis}`], tone === 'danger' && s['is-danger']);
 
 export type ButtonProps = SafeProps<'button'> &
   ButtonLook & {
@@ -42,8 +49,8 @@ const BUSY = { 'aria-busy': 'true', 'aria-disabled': 'true', onClick: ignore } a
 
 /** A button with a label. In a form that it should send, give it `type="submit"`. */
 export function Button({
-  tone = 'neutral',
-  quiet = false,
+  emphasis,
+  tone,
   size,
   accent,
   className,
@@ -53,7 +60,7 @@ export function Button({
   busy = false,
   ...props
 }: ButtonProps) {
-  const base = cx(baseClass(tone, quiet), busy && s['is-busy']);
+  const base = cx(baseClass({ emphasis, tone }), busy && s['is-busy']);
   return (
     <button
       type="button"
@@ -69,8 +76,8 @@ export type ButtonLinkProps = SafeProps<'a'> & ButtonLook & { href: string };
 
 /** A link that looks like a button: it leads somewhere, where a `Button` does something. */
 export function ButtonLink({
-  tone = 'neutral',
-  quiet = false,
+  emphasis,
+  tone,
   size,
   accent,
   className,
@@ -81,7 +88,7 @@ export function ButtonLink({
   return (
     <a
       {...safeProps(props)}
-      {...lookOf(baseClass(tone, quiet), { size, accent, className, style })}
+      {...lookOf(baseClass({ emphasis, tone }), { size, accent, className, style })}
     >
       {children}
     </a>

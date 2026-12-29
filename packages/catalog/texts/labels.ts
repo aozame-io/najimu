@@ -4,6 +4,7 @@
  */
 import { ASSISTANT_JA, ASSISTANT_ZH } from './labelsAssistant';
 import { BUSY_JA, BUSY_ZH } from './labelsBusy';
+import { BUTTON_JA, BUTTON_ZH } from './labelsButton';
 import { CALCULATOR_JA, CALCULATOR_ZH } from './labelsCalculator';
 import { CARDS_JA, CARDS_ZH } from './labelsCards';
 import { CODE_JA, CODE_ZH } from './labelsCode';
@@ -118,6 +119,7 @@ export const NAMES: Readonly<Record<string, Words>> = {
     ...MESSAGES_JA,
     ...DASHBOARD_JA,
     ...DEVICE_JA,
+    ...BUTTON_JA,
     ...DOM_JA,
     ...DICE_JA,
     ...MONITOR_JA,
@@ -148,6 +150,7 @@ export const NAMES: Readonly<Record<string, Words>> = {
     ...MESSAGES_ZH,
     ...DASHBOARD_ZH,
     ...DEVICE_ZH,
+    ...BUTTON_ZH,
     ...DOM_ZH,
     ...DICE_ZH,
     ...MONITOR_ZH,

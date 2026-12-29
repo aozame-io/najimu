@@ -116,7 +116,7 @@ export default function SignUp() {
           </Choice>
         </Fieldset>
         <Stack row>
-          <Button type="submit" tone="primary">
+          <Button type="submit" emphasis="strong">
             Create account
           </Button>
         </Stack>
@@ -199,4 +199,4 @@ export default function Delivery() {
 値、エラー、変更の通知を扱えるライブラリなら、どれとも組み合わせられます。エラーを `FormField` に、値とハンドラーを入力欄に
 渡してください。部品は、ライブラリが知らないと困るような状態を持ちません。
 
-<!-- translated from: 9fac1e205ecb -->
+<!-- translated from: 44b58d9ff41f -->

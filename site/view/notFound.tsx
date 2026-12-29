@@ -16,7 +16,7 @@ export function NotFound({ base, code }: { base: string; code: string | undefine
           kind="notFound"
           code="404"
           actions={
-            <ButtonLink tone="primary" href={home}>
+            <ButtonLink emphasis="strong" href={home}>
               {wordsIn(code).frame.home}
             </ButtonLink>
           }

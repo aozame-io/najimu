@@ -12,7 +12,7 @@ const open = () => console.log('open');
 
 document.body.append(
   toolButton({ icon: drawing(search, searchSolid), label: 'Search', onClick: open }),
-  button({ tone: 'primary', onClick: open }, 'Open'),
+  button({ emphasis: 'strong', onClick: open }, 'Open'),
   h('p', null, badge({ tone: 'success' }, 'Paid'), ' Order 12'),
 );
 ```
@@ -83,4 +83,4 @@ export const notFound = (): string => `<!doctype html>
 </html>`;
 ```
 
-<!-- translated from: 6499aa113ee7 -->
+<!-- translated from: dbefe38f1c40 -->

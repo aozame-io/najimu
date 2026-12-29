@@ -47,6 +47,7 @@ export function Tags<Id extends string>({
           <span className={s['title']}>{title}</span>
           {onRemove === undefined ? null : (
             <IconButton
+              size="s"
               icon={<CloseIcon />}
               label={(removeLabel ?? words.remove)(title)}
               onClick={(e: { currentTarget: unknown }) => {

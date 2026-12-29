@@ -240,7 +240,7 @@ export function OrdersApp({ paper = 'middle' }: { paper?: Paper }) {
               </Heading>
               <Muted>Next is the parcel pickup at 14:00, in 1 h 20 min</Muted>
             </div>
-            <Button tone="primary">
+            <Button emphasis="strong">
               <PlusIcon />
               Add an order
             </Button>
@@ -260,7 +260,7 @@ export function OrdersApp({ paper = 'middle' }: { paper?: Paper }) {
                   {pickup.left === '' ? null : <Muted>{pickup.left}</Muted>}
                   {isReady ? (
                     <Button
-                      tone="primary"
+                      emphasis="strong"
                       onClick={() => setGone(new Set([...gone, pickup.id]))}
                       aria-label={`Hand over: ${pickup.what}`}
                     >

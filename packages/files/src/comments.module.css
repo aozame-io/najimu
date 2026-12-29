@@ -361,6 +361,12 @@ button.place:focus-visible {
   box-shadow: var(--najimu-shadow-s);
 }
 
+/* In the cell of a sheet it is smaller than its icon is elsewhere */
+.pin > svg {
+  max-width: 100%;
+  max-height: 100%;
+}
+
 /* A drop whose tip is at the place */
 .pin.is-placed {
   position: absolute;

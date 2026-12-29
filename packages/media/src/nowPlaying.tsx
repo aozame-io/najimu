@@ -84,6 +84,7 @@ export function NowPlaying({
         <div className={s['main']}>
           {onClose === undefined ? null : (
             <IconButton
+              size="s"
               icon={<ChevronDownIcon />}
               label={words.close}
               className={s['close']}

@@ -243,7 +243,7 @@ export const SignIn: StoryObj<AppLayoutProps> = {
       <Stack>
         <Heading level={1}>Sign in</Heading>
         <FormField label="Email">{(control) => <TextField {...control} type="email" />}</FormField>
-        <Button tone="primary">Sign in</Button>
+        <Button emphasis="strong">Sign in</Button>
       </Stack>
     </AppLayout>
   ),

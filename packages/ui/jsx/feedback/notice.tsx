@@ -83,6 +83,7 @@ export function Notice({
             // No tooltip: NVDA reads a `title` after the name when a notice appears, so it said the
             // name twice ("Close Close")
             <IconButton
+              size="s"
               icon={<CloseIcon />}
               label={closeLabel ?? words.close}
               title={undefined}

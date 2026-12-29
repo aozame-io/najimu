@@ -64,7 +64,7 @@ export function ResetAsk({
               />
             )}
           </FormField>
-          <Button type="submit" tone="primary" busy={busy}>
+          <Button type="submit" emphasis="strong" busy={busy}>
             Send the link
           </Button>
         </AuthForm>
@@ -137,7 +137,7 @@ export function NewPassword({ email, onSubmit, busy = false, error, mistakes }: 
             />
           )}
         </FormField>
-        <Button type="submit" tone="primary" busy={busy}>
+        <Button type="submit" emphasis="strong" busy={busy}>
           Save the password
         </Button>
       </AuthForm>
@@ -151,7 +151,7 @@ export function ResetDone() {
     <AuthFrame title="Your password is changed">
       <Stack>
         <div>You are signed out on all other devices. Sign in with the new password.</div>
-        <ButtonLink href="#sign-in" tone="primary">
+        <ButtonLink href="#sign-in" emphasis="strong">
           Sign in
         </ButtonLink>
       </Stack>

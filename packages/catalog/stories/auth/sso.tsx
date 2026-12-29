@@ -51,7 +51,7 @@ export function SsoAsk({ onSubmit, busy = false, error, mistakes }: SsoAskProps)
             />
           )}
         </FormField>
-        <Button type="submit" tone="primary" busy={busy}>
+        <Button type="submit" emphasis="strong" busy={busy}>
           <BuildingIcon />
           Continue
         </Button>
@@ -79,7 +79,7 @@ export function SsoRequired({ company, href }: SsoRequiredProps) {
           {company} asks its people to sign in through its own page. A password does not work for
           this address.
         </Notice>
-        <ButtonLink href={href} tone="primary">
+        <ButtonLink href={href} emphasis="strong">
           <BuildingIcon />
           Continue to the company sign-in
         </ButtonLink>
@@ -124,7 +124,7 @@ export function SsoFailed({ children, code, href }: SsoFailedProps) {
         <Notice tone="danger" title="Your company's page did not sign you in" alert>
           {children}
         </Notice>
-        <ButtonLink href={href} tone="primary">
+        <ButtonLink href={href} emphasis="strong">
           Try again
         </ButtonLink>
         {code === undefined ? null : (

@@ -65,7 +65,7 @@ export function People() {
   return (
     <Stack gap="xl">
       <Stack row align="end">
-        <Button tone="primary" onClick={() => setIsInviting(true)}>
+        <Button emphasis="strong" onClick={() => setIsInviting(true)}>
           Invite…
         </Button>
       </Stack>

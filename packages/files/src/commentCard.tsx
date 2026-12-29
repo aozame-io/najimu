@@ -142,6 +142,7 @@ export function CommentCard<Place extends CommentPlace>(props: CommentCardProps<
         </button>
         {onResolve === undefined ? null : (
           <IconButton
+            size="s"
             icon={resolved ? <UndoIcon /> : <CheckIcon />}
             label={resolved ? words.commentReopen : words.commentResolve}
             busy={saving.isBusy}

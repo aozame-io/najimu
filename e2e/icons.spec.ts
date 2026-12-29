@@ -44,7 +44,7 @@ test('should draw each icon as one drawing in every style: line, solid, two-tone
   // Bell, settings, heart and info, four times. Info has a drawing of its own for solid
   const [line, solid, duotone, sharp] = [0, 4, 8, 12].map((from) => looks.slice(from, from + 4));
 
-  expect(line?.map((icon) => [icon.line, icon.cap])).toEqual(four(() => ['1.3px', 'round']));
+  expect(line?.map((icon) => [icon.line, icon.cap])).toEqual(four(() => ['1.5px', 'round']));
   // No shape is filled, and nothing of the drawings for solid is seen
   expect(
     filled(line)
@@ -73,6 +73,6 @@ test('should draw each icon as one drawing in every style: line, solid, two-tone
       .flat()
       .filter((fill) => fill !== 'none'),
   ).toEqual(four(() => '0.2'));
-  expect(sharp?.map((icon) => [icon.line, icon.cap])).toEqual(four(() => ['1.3px', 'square']));
+  expect(sharp?.map((icon) => [icon.line, icon.cap])).toEqual(four(() => ['1.5px', 'square']));
   expect(seen(sharp)).toEqual(seen(line));
 });

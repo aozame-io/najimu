@@ -103,7 +103,7 @@ function OwnRange({ range, onApply }: { range: FixedRange; onApply: (range: Fixe
           />
         )}
       </FormField>
-      <Button type="submit" tone="primary">
+      <Button type="submit" emphasis="strong">
         {words.rangeApply}
       </Button>
     </form>
@@ -142,6 +142,7 @@ export function TimeRangePicker(props: TimeRangePickerProps) {
       aria-label={words.rangeTitle}
     >
       <IconButton
+        size="s"
         icon={<ChevronLeftIcon />}
         label={words.rangeBack}
         onClick={() => change(besideRange(nowIn(), -1))}
@@ -165,7 +166,7 @@ export function TimeRangePicker(props: TimeRangePickerProps) {
                 {lasts.map((last) => (
                   <Button
                     key={last}
-                    quiet
+                    emphasis="quiet"
                     className={s['last']}
                     aria-pressed={ariaBool(value.last === last)}
                     onClick={() => choose({ last })}
@@ -183,6 +184,7 @@ export function TimeRangePicker(props: TimeRangePickerProps) {
         </div>
       </span>
       <IconButton
+        size="s"
         icon={<ChevronRightIcon />}
         label={words.rangeForward}
         // The last while ends now: nothing is after it
@@ -190,6 +192,7 @@ export function TimeRangePicker(props: TimeRangePickerProps) {
         onClick={() => change(besideRange(nowIn(), 1))}
       />
       <IconButton
+        size="s"
         icon={<ZoomOutIcon />}
         label={words.rangeWider}
         onClick={() => change(widerRange(nowIn(), wallTime(new Date(), timeZone)))}

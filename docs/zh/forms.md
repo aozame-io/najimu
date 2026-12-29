@@ -114,7 +114,7 @@ export default function SignUp() {
           </Choice>
         </Fieldset>
         <Stack row>
-          <Button type="submit" tone="primary">
+          <Button type="submit" emphasis="strong">
             Create account
           </Button>
         </Stack>
@@ -193,4 +193,4 @@ export default function Delivery() {
 
 只要能提供值、错误和通知变化的方法，任何库都可以使用。把错误传给 `FormField`，把值和处理函数传给控件。组件不会保存表单库必须知道的状态。
 
-<!-- translated from: 9fac1e205ecb -->
+<!-- translated from: 44b58d9ff41f -->

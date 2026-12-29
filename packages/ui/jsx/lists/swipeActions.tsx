@@ -5,7 +5,7 @@ import { EllipsisIcon } from '#icons';
 import { useEffect, useId, useRef, useState, type ReactNode } from '#jsx';
 
 import { cx } from '../../src/dom';
-import { Button, IconButton, type ButtonTone } from '../buttons/button';
+import { Button, IconButton } from '../buttons/button';
 import { Icon, type IconLike } from '../icons/icon';
 import { swipeToShow } from './swipe';
 
@@ -16,7 +16,7 @@ export type SwipeAction = {
   label: string;
   icon?: IconLike;
   /** `danger` for what takes something away. */
-  tone?: ButtonTone;
+  tone?: 'neutral' | 'danger';
   onPress: () => void;
 };
 
@@ -76,6 +76,7 @@ export function SwipeActions({ label, actions, children }: SwipeActionsProps) {
       <div ref={contentRef} className={s['swipe-content']}>
         <div className={s['swipe-body']}>{children}</div>
         <IconButton
+          size="s"
           icon={<EllipsisIcon />}
           label={label}
           aria-expanded={isOpen ? 'true' : 'false'}
@@ -88,6 +89,7 @@ export function SwipeActions({ label, actions, children }: SwipeActionsProps) {
           <Button
             key={name}
             tone={tone}
+            emphasis={tone === 'danger' ? 'strong' : 'normal'}
             onClick={() => {
               onPress();
               close();

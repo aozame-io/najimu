@@ -183,7 +183,7 @@ export function Calculator({
         ))}
       </KeyPad>
       {onUse === undefined ? null : (
-        <Button tone="primary" disabled={state.error !== undefined} onClick={use}>
+        <Button emphasis="strong" disabled={state.error !== undefined} onClick={use}>
           {useLabel ?? words.useResult}
         </Button>
       )}

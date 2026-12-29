@@ -175,7 +175,7 @@ function Browser({ page, onPage, storage, ...first }: BrowserProps) {
                   <FolderPlusIcon />
                   New folder
                 </Button>
-                <Button tone="primary" onClick={() => inputRef.current?.click()}>
+                <Button emphasis="strong" onClick={() => inputRef.current?.click()}>
                   <UploadIcon />
                   Upload
                 </Button>

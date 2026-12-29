@@ -7,7 +7,7 @@ export const small = (
 import { Button, UiProvider } from '@najimu/ui/${framework}';
 export const page = (nonce?: string, styles = true) => (
   <html lang="en"><head><title>t</title></head><body>
-    <UiProvider {...(nonce === undefined ? {} : { nonce })} styles={styles}><Button tone="primary">Go</Button></UiProvider>
+    <UiProvider {...(nonce === undefined ? {} : { nonce })} styles={styles}><Button emphasis="strong">Go</Button></UiProvider>
   </body></html>
 );
 `;

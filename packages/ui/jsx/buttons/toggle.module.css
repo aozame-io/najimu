@@ -1,8 +1,8 @@
+/* Not a solid block: that is the one button of a page to press, and this one is pressed already */
 button.toggle[aria-pressed="true"] {
-  color: var(--najimu-on-accent-mark);
-  background: var(--najimu-accent-mark);
-  border-color: transparent;
-  border-radius: var(--najimu-radius-solid);
+  color: var(--najimu-accent-text);
+  background: color-mix(in srgb, var(--najimu-button-bg) 88%, var(--najimu-accent-mark));
+  border-color: var(--najimu-accent-mark);
 }
 
 .segments {
@@ -10,7 +10,7 @@ button.toggle[aria-pressed="true"] {
   flex-wrap: wrap;
   gap: var(--najimu-space-2xs);
   padding: var(--najimu-space-2xs);
-  background: var(--najimu-button-bg);
+  background: color-mix(in srgb, transparent 91%, var(--najimu-text));
   border-radius: calc(var(--najimu-radius-s) + var(--najimu-space-2xs));
   isolation: isolate;
 }
@@ -28,11 +28,14 @@ button.toggle[aria-pressed="true"] {
 
 .title {
   position: relative;
+  box-sizing: border-box;
   display: inline-flex;
   gap: var(--najimu-space-s);
   align-items: center;
-  min-height: var(--najimu-control-s);
-  padding: 0 var(--najimu-space-l);
+
+  /* As high as a button beside it, with the room around the pieces */
+  min-height: calc(var(--najimu-control-m) - 2 * var(--najimu-space-2xs));
+  padding: 0 calc(var(--najimu-control-m) * 0.35);
   border: 1px solid transparent;
   border-radius: var(--najimu-radius-s);
 }
@@ -48,7 +51,7 @@ button.toggle[aria-pressed="true"] {
   z-index: calc(0 - var(--najimu-layer-raised));
   content: "";
   background: var(--najimu-accent-mark);
-  border-radius: var(--najimu-radius-solid);
+  border-radius: var(--najimu-radius-s);
 }
 
 .segment input:focus-visible + .title {

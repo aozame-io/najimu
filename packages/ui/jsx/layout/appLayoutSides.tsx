@@ -59,14 +59,14 @@ export function useAside(props: AsideProps) {
         <IconButton
           icon={<PanelRightIcon />}
           label={label}
-          size="l"
+          size="m"
           aria-expanded={isOpen ? 'true' : 'false'}
           aria-controls={id}
           onClick={() => setOpen(!isOpen)}
         />
       </span>
       <span className={cx(s['narrow-only'], s['aside-button'])}>
-        <IconButton icon={<PanelRightIcon />} label={label} opens={drawer} size="l" />
+        <IconButton icon={<PanelRightIcon />} label={label} opens={drawer} size="m" />
       </span>
     </>
   );
@@ -141,14 +141,14 @@ export function usePages(props: PagesProps) {
   const buttons = (
     <>
       <span className={s['opener']}>
-        <IconButton icon={<MenuIcon />} label={words.menu} opens={menu} size="l" />
+        <IconButton icon={<MenuIcon />} label={words.menu} opens={menu} size="m" />
       </span>
       {canClose ? (
         <span ref={buttonRef} className={cx(s['wide-only'], s['nav-button'])}>
           <IconButton
             icon={<PanelRightIcon />}
             label={words.menu}
-            size="l"
+            size="m"
             aria-expanded={isWhole ? 'true' : 'false'}
             aria-controls={id}
             onClick={() => setOpen(!isWhole)}

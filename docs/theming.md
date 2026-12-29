@@ -72,7 +72,7 @@ export default function DarkPart() {
           <Heading level={2}>Always dark</Heading>
           <Switch defaultChecked>Notifications</Switch>
           <Stack row>
-            <Button tone="primary">Save</Button>
+            <Button emphasis="strong">Save</Button>
             <Button>Cancel</Button>
           </Stack>
         </Stack>
@@ -122,7 +122,7 @@ export default function OwnLook() {
   return (
     <UiProvider tokens={tokens}>
       <Stack row>
-        <Button tone="primary">Save</Button>
+        <Button emphasis="strong">Save</Button>
         <Button>Cancel</Button>
         <Switch defaultChecked>Notifications</Switch>
       </Stack>
@@ -310,10 +310,10 @@ export default function OwnButtons() {
       <Stack row>
         <Button size="s">Small</Button>
         <Button>Medium</Button>
-        <Button size="l" tone="primary">
+        <Button size="l" emphasis="strong">
           Large
         </Button>
-        <Button tone="primary" accent={{ light: '#b3261e', dark: '#ffb4ab' }}>
+        <Button emphasis="strong" accent={{ light: '#b3261e', dark: '#ffb4ab' }}>
           Another color
         </Button>
       </Stack>

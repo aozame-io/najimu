@@ -62,7 +62,7 @@ export function Bubble(props: BubbleProps) {
       >
         <div className={s['head']}>
           <strong className={s['title']}>{title}</strong>
-          <IconButton icon={<CloseIcon />} label={words.close} onClick={onClose} />
+          <IconButton size="s" icon={<CloseIcon />} label={words.close} onClick={onClose} />
         </div>
         {children}
       </div>

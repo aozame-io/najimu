@@ -101,7 +101,7 @@ export const Adding: StoryObj<Args> = {
     const add = (column: string): void =>
       setItems((now) => [...now, { id: String(now.length), title: 'New task', column }]);
     const footer = ({ id }: { id: string }) => (
-      <Button quiet onClick={() => add(id)}>
+      <Button emphasis="quiet" onClick={() => add(id)}>
         Add a task
       </Button>
     );

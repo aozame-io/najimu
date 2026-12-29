@@ -71,7 +71,7 @@ button.nav-link {
   --count-text: var(--najimu-accent-mark);
 
   background: var(--najimu-accent-mark);
-  border-radius: var(--najimu-radius-solid);
+  border-radius: var(--najimu-radius-s);
 }
 
 .nav-link:focus-visible {

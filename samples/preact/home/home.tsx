@@ -39,7 +39,7 @@ function AppCard({ app }: { app: App }) {
             <Heading level={2}>{title}</Heading>
             <Muted>{text}</Muted>
             <ButtonLink
-              tone="primary"
+              emphasis="strong"
               href={hrefFromHome(app.id, app.look, settings)}
               aria-label={t.openOf(title)}
             >

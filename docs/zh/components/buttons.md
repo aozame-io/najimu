@@ -7,7 +7,7 @@ import { Button, IconButton, Stack } from '@najimu/ui/react';
 export default function Buttons() {
   return (
     <Stack row>
-      <Button tone="primary">Save</Button>
+      <Button emphasis="strong">Save</Button>
       <Button>Cancel</Button>
       <Button tone="danger">Delete…</Button>
       <Button disabled>Publish</Button>
@@ -18,8 +18,9 @@ export default function Buttons() {
 }
 ```
 
-- `primary` 用于一个界面中最重要的那件事。如果有两个，就都不突出了
-- `danger` 用于无法撤销的操作。执行之前请用 [`ConfirmDialog`](./overlays.md#ask-before-you-delete) 确认
+- `emphasis="strong"` 用于一个界面中最重要的那件事。如果有两个，就都不突出了。`emphasis="quiet"` 没有线，用在工具栏、行内，或更重要的按钮旁边
+- `tone="danger"` 用于会删除内容的操作。执行之前请用 [`ConfirmDialog`](./overlays.md#ask-before-you-delete) 确认。只有真正执行删除的最后一个按钮是红色实心
+- `size` 是 `s`、`m`、`l`。大小相同时，按钮、输入框和 `SegmentedControl` 一样高
 - 写明会发生什么：“删除报告”，而不是“确定”。如果会先打开对话框，请以 `…` 结尾
 - 禁用的按钮不会说明原因。往往更好的做法是保持可用，在按下后说明缺少什么
 - `busy` 用于按下之后的等待。按钮保留焦点，再次按下不会有任何作用
@@ -37,7 +38,7 @@ import { ButtonLink } from '@najimu/ui/react';
 
 export default function GetStarted() {
   return (
-    <ButtonLink href="https://aozame-io.github.io/najimu/install" target="_blank" tone="primary">
+    <ButtonLink href="https://aozame-io.github.io/najimu/install" target="_blank" emphasis="strong">
       Get started
     </ButtonLink>
   );
@@ -152,4 +153,4 @@ export default function History() {
 
 <!-- props: ButtonGroup -->
 
-<!-- translated from: d20a4e16eb34 -->
+<!-- translated from: 469fe1286925 -->

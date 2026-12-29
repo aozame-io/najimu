@@ -194,8 +194,11 @@ export const PROPS_ZH: Readonly<Record<string, string>> = {
     '颜色表达的意思。`neutral` 不表达任何意思，例如数量、标签。',
   'What a color says. `neutral` says nothing: a count, a tag.':
     '颜色表达的意思。`neutral` 不表达任何意思，例如数量、标签。',
-  '`primary`: the one thing to do here, at most once in a view. `danger`: it cannot be undone.':
-    '`primary`：这里最重要的那件事，每个界面最多一个。`danger`：无法撤销。',
+  '`strong`: the one thing to do here, at most once in a view. `quiet`: for a bar, a row, or beside a more important one.':
+    '`strong`：这里最重要的那件事，每个界面最多一个。`quiet`：用在工具条、行里，或更重要的按钮旁边。',
+  '`danger`: it takes something away. The button that asks first is `normal` or `quiet`, only the last one, which does it, is `strong`.':
+    '`danger`：会删除某些内容。确认之前的按钮用 `normal` 或 `quiet`，只有真正执行的最后一个用 `strong`。',
+  'As in `Button`, while it is not pressed.': '未按下时的样子，与 `Button` 相同。',
   'The id of a `Dialog` to open. The browser does it, so it works without client JavaScript.':
     '要打开的 `Dialog` 的 id。由浏览器完成，所以不需要客户端 JavaScript。',
   'The id of a `Dialog` to close, in the same way.': '要关闭的 `Dialog` 的 id，方式相同。',
@@ -472,8 +475,8 @@ export const PROPS_ZH: Readonly<Record<string, string>> = {
     '用于数字：靠末端对齐，让各位数字上下对齐。',
   'What is in it, for screen readers.': '里面是什么，供屏幕阅读器使用。',
   'The ids of the items that are open.': '已展开项目的 id。',
-  'No line around it until it is pointed at: for a bar, a row, or beside a more important one.':
-    '指向它之前不显示边框。用在工具条、行里，或更重要的按钮旁边。',
+  '`danger`, unless it is given: most of what is asked about takes something away.':
+    '不传时为 `danger`：需要确认的操作大多会删除内容。',
   'Gets what is open then, and the item that was opened or closed. Without it, all stays as it is.':
     '接收操作后展开的项目，以及被展开或关闭的项目。省略时无法展开或关闭。',
   'Whether a letter leads to the next item that starts with it. Not where letters are shortcuts.':

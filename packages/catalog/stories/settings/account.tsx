@@ -69,7 +69,7 @@ function ChangeEmail({ onAsked }: { onAsked: (email: string) => void }) {
             </FormField>
             <DialogActions>
               <Button closes="change-email">Cancel</Button>
-              <Button type="submit" tone="primary" busy={isBusy}>
+              <Button type="submit" emphasis="strong" busy={isBusy}>
                 Send the link
               </Button>
             </DialogActions>
@@ -200,7 +200,7 @@ function DeleteAccount() {
           </FormField>
           <DialogActions>
             <Button closes="delete-account">Cancel</Button>
-            <Button type="submit" tone="danger">
+            <Button type="submit" emphasis="strong" tone="danger">
               Delete the account
             </Button>
           </DialogActions>

@@ -79,7 +79,7 @@ function Ask({ question, first, last, onNext }: AskProps) {
         ) : null}
       </div>
       <Button
-        tone="primary"
+        emphasis="strong"
         size="l"
         onClick={() => {
           if (checked) onNext(isRight);
@@ -101,7 +101,7 @@ function Result({ right, onAgain }: { right: number; onAgain: () => void }) {
         <FocusedHeading skip={false}>{t.done}</FocusedHeading>
         <Rating label={t.stars} value={right} max={RIGHT.length} readOnly size="l" />
         <p>{right === RIGHT.length ? t.perfect : t.score(right, RIGHT.length)}</p>
-        <Button tone="primary" size="l" onClick={onAgain}>
+        <Button emphasis="strong" size="l" onClick={onAgain}>
           {t.again}
         </Button>
       </Stack>

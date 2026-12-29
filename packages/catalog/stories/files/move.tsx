@@ -53,7 +53,7 @@ export function MoveDialog({ id, files, moving, onMove }: MoveProps) {
         <DialogActions>
           <Button closes={id}>Cancel</Button>
           <Button
-            tone="primary"
+            emphasis="strong"
             closes={id}
             disabled={to === undefined || to === now}
             onClick={() => {

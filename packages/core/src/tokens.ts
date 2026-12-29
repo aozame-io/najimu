@@ -149,10 +149,10 @@ export function tokenStyle(tokens: Tokens): TokenStyle {
   }
   if (controlHeight !== undefined) {
     // Not under 24px, to be hit (WCAG 2.5.8)
-    style['--najimu-control-s'] = px(Math.max(24, controlHeight - 4));
+    style['--najimu-control-s'] = px(Math.max(24, controlHeight - 8));
     style['--najimu-control-m'] = px(controlHeight);
     style['--najimu-control-l'] = px(controlHeight + 4);
-    style['--najimu-control-xl'] = px(controlHeight + 12);
+    style['--najimu-control-xl'] = px(controlHeight + 8);
   }
   if (fontSize !== undefined) {
     style['--najimu-text-s'] = px(Math.max(12, fontSize - 2));

@@ -27,18 +27,18 @@ const nothing = (): void => undefined;
 const children = 'text';
 
 describe('how a part looks', () => {
-  test('a button says with its tone how much it matters', () => {
+  test('a button says with its emphasis how much it matters', () => {
     const { Button, ButtonLink } = ui;
     expect(
       looks(
         jsx(Button, { children }),
         jsx(Button, { tone: 'neutral', children }),
-        jsx(Button, { tone: 'primary', children }),
+        jsx(Button, { emphasis: 'strong', children }),
         jsx(Button, { tone: 'danger', className: 'mine', children }),
         jsx(ButtonLink, { href: '/', children }),
-        jsx(ButtonLink, { href: '/', tone: 'primary', children }),
+        jsx(ButtonLink, { href: '/', emphasis: 'strong', children }),
       ),
-    ).toEqual(['btn', 'btn', 'btn is-primary', 'btn is-danger mine', 'btn', 'btn is-primary']);
+    ).toEqual(['btn', 'btn', 'btn is-strong', 'btn is-danger mine', 'btn', 'btn is-strong']);
   });
 
   test('a badge, a dot and a notice show only a tone that says something', () => {

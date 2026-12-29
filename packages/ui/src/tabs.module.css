@@ -59,7 +59,6 @@
   pointer-events: none;
   content: "";
   background: var(--najimu-bar-selected);
-  border-radius: calc(var(--najimu-radius-s) / 2) calc(var(--najimu-radius-s) / 2) 0 0;
 }
 
 /* High contrast: backgrounds are not drawn */

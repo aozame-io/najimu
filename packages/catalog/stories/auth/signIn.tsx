@@ -71,7 +71,7 @@ export function SignIn({ onSubmit, busy = false, error, mistakes, email, ...ways
             </Choice>
             <Link href="#forgot">Forgot your password?</Link>
           </Stack>
-          <Button type="submit" tone="primary" busy={busy}>
+          <Button type="submit" emphasis="strong" busy={busy}>
             Sign in
           </Button>
         </AuthForm>
@@ -119,7 +119,7 @@ export function EmailFirst({ onSubmit, busy = false, error, mistakes, ...ways }:
               />
             )}
           </FormField>
-          <Button type="submit" tone="primary" busy={busy}>
+          <Button type="submit" emphasis="strong" busy={busy}>
             Continue
           </Button>
         </AuthForm>

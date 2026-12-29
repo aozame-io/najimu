@@ -12,7 +12,6 @@
   padding: var(--najimu-space-m) var(--najimu-space-l);
   background: linear-gradient(var(--wash), var(--wash)), var(--najimu-surface-raised);
   border: 1px solid color-mix(in srgb, var(--tone) 45%, var(--najimu-surface-raised));
-  border-inline-start: 3px solid var(--tone);
   border-radius: var(--najimu-radius-m);
 }
 

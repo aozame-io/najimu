@@ -63,7 +63,7 @@ export function Cafe() {
                 <Heading level={2}>{t.items[id].name}</Heading>
                 <Muted>{t.items[id].about}</Muted>
                 <Button
-                  tone="primary"
+                  emphasis="strong"
                   opens={DETAILS}
                   aria-label={`${t.choose(t.items[id].name)}, ${yen(price, lang)}`}
                   onClick={() => setChosen(id)}

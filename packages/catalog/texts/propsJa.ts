@@ -203,8 +203,11 @@ export const PROPS_JA: Readonly<Record<string, string>> = {
     '色が伝えること。`neutral` は何も伝えません（件数やタグなど）。',
   'What a color says. `neutral` says nothing: a count, a tag.':
     '色が伝えること。`neutral` は何も伝えません（件数やタグなど）。',
-  '`primary`: the one thing to do here, at most once in a view. `danger`: it cannot be undone.':
-    '`primary` は、ここでいちばんしてほしいこと。1 つの画面に 1 つまで。`danger` は、元に戻せないこと。',
+  '`strong`: the one thing to do here, at most once in a view. `quiet`: for a bar, a row, or beside a more important one.':
+    '`strong` は、ここでいちばんしてほしいこと。1 つの画面に 1 つまで。`quiet` は、バーや行の中、またはもっと大事なボタンの横で使います。',
+  '`danger`: it takes something away. The button that asks first is `normal` or `quiet`, only the last one, which does it, is `strong`.':
+    '`danger` は、何かを消すもの。確かめる前のボタンは `normal` か `quiet` にして、本当に消す最後のボタンだけを `strong` にします。',
+  'As in `Button`, while it is not pressed.': '押していないときの見え方。`Button` と同じです。',
   'The id of a `Dialog` to open. The browser does it, so it works without client JavaScript.':
     '開く `Dialog` の id。ブラウザーが開くので、クライアントの JavaScript が無くても動きます。',
   'The id of a `Dialog` to close, in the same way.': '閉じる `Dialog` の id。仕組みは同じです。',
@@ -493,8 +496,8 @@ export const PROPS_JA: Readonly<Record<string, string>> = {
     '数の列のため。桁がそろうように、端に寄せます。',
   'What is in it, for screen readers.': '何が入っているか。読み上げソフト用です。',
   'The ids of the items that are open.': '開いている項目の id。',
-  'No line around it until it is pointed at: for a bar, a row, or beside a more important one.':
-    '指すまで枠を出しません。バーや行の中、またはもっと大事なボタンの横で使います。',
+  '`danger`, unless it is given: most of what is asked about takes something away.':
+    '渡さなければ `danger` です。確かめることの多くは、何かを消すためです。',
   'Gets what is open then, and the item that was opened or closed. Without it, all stays as it is.':
     'そのあと開いている項目と、開いた（閉じた）項目を受け取ります。省くと、開け閉めできなくなります。',
   'Whether a letter leads to the next item that starts with it. Not where letters are shortcuts.':

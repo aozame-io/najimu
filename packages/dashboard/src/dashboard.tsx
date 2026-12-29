@@ -105,6 +105,7 @@ export function Dashboard<T extends DashboardItem>(props: DashboardProps<T>) {
           {own}
           {enlargeable ? (
             <IconButton
+              size="s"
               icon={<ExpandIcon />}
               label={words.enlargeWidget(title)}
               aria-haspopup="dialog"
@@ -146,6 +147,7 @@ export function Dashboard<T extends DashboardItem>(props: DashboardProps<T>) {
               </Card>
               {editing ? (
                 <IconButton
+                  size="s"
                   className={s['corner']}
                   icon={<Corner />}
                   label={words.resizeWidget(title)}

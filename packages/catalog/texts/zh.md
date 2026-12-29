@@ -303,7 +303,7 @@
 
 - 放在 `FileBrowser` 或 `DataTable` 上方，选择 0 个时也保留：高度不变，下面的内容不会跳动。这时显示 `idle`
 - 所选数量变化时，屏幕阅读器会读出
-- 两三个操作用 `quiet` 按钮，其余放进 `Menu`
+- 两三个操作用 `emphasis="quiet"` 按钮，其余放进 `Menu`
 
 ## components-selectionbar--nothing-chosen
 
@@ -403,11 +403,11 @@
 
 ## examples-ink
 
-组件的形状取自标志的 n，颜色取自墨。
+组件的颜色取自标志的墨色，组件之间的间隙取自 n。
 
-- **墨块**是已选中的内容和最主要的操作。它的角与 n 相同：上方末端圆而宽，底部小
-- **淡墨**是可以按的内容，周围没有线
-- **细线**只围住可以书写的地方
+- **墨块**是已选中的内容和最主要的操作
+- **细线**围住可以按的内容
+- **较深的线**围住可以书写的地方
 - **间隙**把两样东西分开。背景从中露出来，就像 n 的两条腿之间
 
 ## examples-ink--orders
@@ -638,8 +638,8 @@
 
 执行操作的按钮。用动词写明"会发生什么"。
 
-- `tone="primary"` 用于当前界面中最重要的操作，只放一个。无法撤销的操作用 `danger`
-- 工具栏和行内用 `quiet`（指向之前不显示边框）。行很窄时再加上 `size="s"`
+- `emphasis="strong"` 用于当前界面中最重要的操作，只放一个。工具栏和行内用 `quiet`（没有边框，只有文字）。行很窄时再加上 `size="s"`
+- 会删除内容的操作用 `tone="danger"`。只有真正执行删除的最后一个按钮才同时用 `strong`，`ConfirmDialog` 默认如此
 - 提交表单的按钮要写 `type="submit"`（不写则是 `button`）
 - 打开或关闭对话框时，不用 `onClick`，而是把对话框的 `id` 传给 `opens` / `closes`
 - 按下后需要等待时用 `busy`。焦点保持不动，再按一次也不会发生任何事
@@ -649,6 +649,22 @@
 ## components-button--group
 
 连成一个形状，两个按钮之间只有一条线。`label` 只会被读一次。
+
+## components-button--all-kinds
+
+突出程度有三级，每一级都有普通的和用于删除的两种。
+
+## components-button--in-a-row
+
+大小相同时，能排在一行里的组件都与按钮一样高。
+
+## components-button--on-a-screen
+
+只有真正执行删除的最后一个按钮是红色实心。通向它的按钮只有文字是红色。
+
+## components-button--close
+
+用于一次显示很多内容的应用。传入了 `tokens={{ controlHeight: 28, fontSize: 14, space: 6 }}`。
 
 ## components-calendar
 

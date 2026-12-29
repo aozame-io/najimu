@@ -73,7 +73,7 @@ table td.box {
   border-radius: var(--najimu-radius-s);
 }
 
-/* Chosen: a block of ink, with the corners of the n in the logo */
+/* Chosen: a block of ink */
 .box > input:is(:checked, :indeterminate) {
   position: relative;
   box-sizing: border-box;
@@ -81,7 +81,7 @@ table td.box {
   height: var(--najimu-icon-l);
   appearance: none;
   background: var(--najimu-accent-mark);
-  border-radius: var(--najimu-radius-solid-s);
+  border-radius: calc(var(--najimu-radius-s) * 2 / 3);
 }
 
 .box > input:is(:checked, :indeterminate)::before {

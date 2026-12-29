@@ -88,7 +88,7 @@ export default function SignIn() {
                 />
               )}
             </FormField>
-            <Button type="submit" tone="primary" busy={busy}>
+            <Button type="submit" emphasis="strong" busy={busy}>
               Sign in
             </Button>
             <Separator>or</Separator>
@@ -153,7 +153,7 @@ export default function Code() {
             <Choice type="checkbox" name="trust" value="yes">
               Do not ask again on this device for 30 days
             </Choice>
-            <Button type="submit" tone="primary">
+            <Button type="submit" emphasis="strong">
               Verify
             </Button>
           </Stack>
@@ -234,4 +234,4 @@ export default function NewPassword() {
 通过公司自己的页面登录时，先询问公司邮箱。公司不允许其他方式时，不显示密码框；公司的页面没有让用户登录就把用户送回来时，
 说明该问谁，并为那个人保留该页面的回答。
 
-<!-- translated from: e312708102fd -->
+<!-- translated from: 118f409c6bbb -->

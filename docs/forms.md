@@ -117,7 +117,7 @@ export default function SignUp() {
           </Choice>
         </Fieldset>
         <Stack row>
-          <Button type="submit" tone="primary">
+          <Button type="submit" emphasis="strong">
             Create account
           </Button>
         </Stack>

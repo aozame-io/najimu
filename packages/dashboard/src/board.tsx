@@ -122,6 +122,7 @@ export function Board<T extends { id: string; title: string; column: string }>(
       className?: string,
     ): ReactNode => (
       <IconButton
+        size="s"
         className={className}
         icon={icon}
         label={text}
@@ -137,6 +138,7 @@ export function Board<T extends { id: string; title: string; column: string }>(
     return (
       <li key={id} className={s['card']} {...dragItem(id, { title })}>
         <IconButton
+          size="s"
           className={s['handle']}
           icon={<GripIcon />}
           label={moveLabel(title)}

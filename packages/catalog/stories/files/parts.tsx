@@ -90,7 +90,7 @@ export function DownloadOne({ file, of }: { file: Stored; of: DownloadsState }) 
         onRemove={of.remove}
       />
       {item === undefined ? (
-        <Button quiet onClick={() => of.start(sourceOf([file]), file.name)}>
+        <Button emphasis="quiet" onClick={() => of.start(sourceOf([file]), file.name)}>
           Download
         </Button>
       ) : null}

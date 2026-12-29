@@ -104,7 +104,7 @@ export default function Hello() {
   return (
     <Stack>
       <Stack row>
-        <Button tone="primary" onClick={() => setSaved(true)}>
+        <Button emphasis="strong" onClick={() => setSaved(true)}>
           Save
         </Button>
       </Stack>
@@ -165,7 +165,7 @@ export function Hello() {
   const [saved, setSaved] = useState(false);
   return (
     <Stack>
-      <Button tone="primary" onClick={() => setSaved(true)}>
+      <Button emphasis="strong" onClick={() => setSaved(true)}>
         Save
       </Button>
       {saved ? <Notice tone="success">Everything is saved.</Notice> : null}
@@ -245,4 +245,4 @@ Najimu 面向最新的 Chrome、Edge、Firefox 和 Safari。对于更早的浏�
 
 渲染一个 `Button`。如果它看起来是浏览器的原生按钮，说明缺少样式：使用 Hono 时请检查 `UiProvider`，其他情况请检查打包工具能否处理包所导入的 CSS。如果深色主题下页面仍是白色，说明缺少 `body` 的规则。
 
-<!-- translated from: e31f52db9cf5 -->
+<!-- translated from: 56889e8ac06c -->

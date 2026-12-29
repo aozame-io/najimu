@@ -122,7 +122,7 @@ export default function Rename() {
           </FormField>
           <DialogActions>
             <Button closes="rename">Cancel</Button>
-            <Button type="submit" tone="primary">
+            <Button type="submit" emphasis="strong">
               Rename
             </Button>
           </DialogActions>

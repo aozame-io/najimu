@@ -96,7 +96,7 @@ export default function PageHead() {
         <Heading level={1}>Orders</Heading>
         <Muted>24 since Monday</Muted>
       </Stack>
-      <Button tone="primary">New order</Button>
+      <Button emphasis="strong">New order</Button>
     </Stack>
   );
 }
@@ -238,4 +238,4 @@ export default function Cover() {
 
 アイコンは別のパッケージ `@najimu/icons` に入っています。一覧と部品での使い方は[アイコン](../icons.md)を見てください。
 
-<!-- translated from: a62644975c65 -->
+<!-- translated from: 73d5d79d0c7c -->

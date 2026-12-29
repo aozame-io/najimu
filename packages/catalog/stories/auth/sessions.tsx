@@ -69,7 +69,7 @@ export function SignInAgain({
               />
             )}
           </FormField>
-          <Button type="submit" tone="primary" busy={busy}>
+          <Button type="submit" emphasis="strong" busy={busy}>
             Sign in
           </Button>
           <Link href="#forgot">Forgot your password?</Link>
@@ -85,7 +85,7 @@ export function SignedOut() {
     <AuthFrame title="You are signed out">
       <Stack>
         <div>On a shared computer, close this window too.</div>
-        <ButtonLink href="#sign-in" tone="primary">
+        <ButtonLink href="#sign-in" emphasis="strong">
           Sign in again
         </ButtonLink>
       </Stack>
@@ -110,7 +110,7 @@ export function Suspended({ children, help, onSignOut }: SuspendedProps) {
     <AuthFrame title="Your account is on hold">
       <Stack>
         <Notice tone="warning">{children}</Notice>
-        <ButtonLink href={help} tone="primary">
+        <ButtonLink href={help} emphasis="strong">
           Contact support
         </ButtonLink>
         <Button onClick={onSignOut}>Sign out</Button>

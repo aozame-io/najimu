@@ -78,6 +78,7 @@ export function StageLayout({
                 <span className={s['label']}>{label}</span>
                 <span ref={closeRef}>
                   <IconButton
+                    size="s"
                     icon={<CloseIcon />}
                     label={words.close}
                     onClick={() => setOpen(false)}

@@ -110,7 +110,7 @@ export function SignUp({ onSubmit, busy = false, error, mistakes, ...ways }: Sig
               I agree to both
             </Choice>
           </Fieldset>
-          <Button type="submit" tone="primary" busy={busy}>
+          <Button type="submit" emphasis="strong" busy={busy}>
             Create the account
           </Button>
         </AuthForm>
@@ -194,7 +194,7 @@ export function Invitation(props: InvitationProps) {
           {(control) => <TextField {...control} name="name" autoComplete="name" readOnly={busy} />}
         </FormField>
         <NewPasswordField busy={busy} error={mistakes?.['password']} />
-        <Button type="submit" tone="primary" busy={busy}>
+        <Button type="submit" emphasis="strong" busy={busy}>
           Join
         </Button>
       </AuthForm>

@@ -106,7 +106,10 @@ function Overview({ isEditing: isFirstEditing }: { isEditing: boolean }) {
           />
           {isEditing && left.length > 0 ? add : null}
           {isEditing ? <Button onClick={() => setWidgets(FIRST)}>Start over</Button> : null}
-          <Button tone={isEditing ? 'primary' : 'neutral'} onClick={() => setIsEditing(!isEditing)}>
+          <Button
+            emphasis={isEditing ? 'strong' : 'normal'}
+            onClick={() => setIsEditing(!isEditing)}
+          >
             {isEditing ? null : <PencilIcon />}
             {isEditing ? 'Done' : 'Arrange'}
           </Button>

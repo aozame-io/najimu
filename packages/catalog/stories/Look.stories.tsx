@@ -59,7 +59,7 @@ function Controls({ size, accent }: Look) {
   return (
     <Stack>
       <Stack row>
-        <Button {...look} tone="primary">
+        <Button {...look} emphasis="strong">
           Save
         </Button>
         <Button {...look}>Cancel</Button>

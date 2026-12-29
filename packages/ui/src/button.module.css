@@ -4,9 +4,13 @@
   align-items: center;
   justify-content: center;
   min-height: var(--najimu-control-m);
-  padding: var(--najimu-space-2xs) calc(var(--najimu-space-m) * 1.5);
+
+  /* The same shape at every height, in a dense app and under a finger too */
+  padding: var(--najimu-space-2xs) calc(var(--najimu-control-m) * 0.4);
   font: inherit;
-  color: inherit;
+  font-weight: var(--najimu-weight-medium);
+  vertical-align: middle;
+  color: var(--najimu-text);
   text-decoration: none;
   cursor: pointer;
   background: var(--najimu-button-bg);
@@ -17,9 +21,10 @@
 .icon-btn {
   display: inline-grid;
   place-items: center;
-  width: var(--najimu-control-s);
-  height: var(--najimu-control-s);
+  width: var(--najimu-control-m);
+  height: var(--najimu-control-m);
   padding: 0;
+  vertical-align: middle;
   color: var(--najimu-text-muted);
   cursor: pointer;
   background: none;
@@ -47,11 +52,12 @@
 }
 
 .btn:hover:not(:disabled) {
-  background: color-mix(in srgb, var(--najimu-button-bg) 93%, var(--najimu-text));
+  background: color-mix(in srgb, var(--najimu-button-bg) 95%, var(--najimu-text));
+  border-color: color-mix(in srgb, var(--najimu-button-border) 60%, var(--najimu-text));
 }
 
 .btn:active:not(:disabled) {
-  background: color-mix(in srgb, var(--najimu-button-bg) 86%, var(--najimu-text));
+  background: color-mix(in srgb, var(--najimu-button-bg) 88%, var(--najimu-text));
 }
 
 .icon-btn:hover:not(:disabled) {
@@ -59,45 +65,67 @@
   background: var(--najimu-surface-hover);
 }
 
+.icon-btn:active:not(:disabled) {
+  background: color-mix(in srgb, var(--najimu-surface-hover) 92%, var(--najimu-text));
+}
+
+/* It takes something away */
+.btn.is-danger {
+  color: var(--najimu-danger);
+  border-color: color-mix(in srgb, var(--najimu-danger) 45%, var(--najimu-button-bg));
+}
+
+.btn.is-danger:hover:not(:disabled) {
+  background: color-mix(in srgb, var(--najimu-button-bg) 92%, var(--najimu-danger));
+  border-color: var(--najimu-danger);
+}
+
+.btn.is-danger:active:not(:disabled) {
+  background: color-mix(in srgb, var(--najimu-button-bg) 84%, var(--najimu-danger));
+}
+
 /* Among others in a bar or a row, where a line around each would be too much */
 .btn.is-quiet {
+  padding-inline: calc(var(--najimu-control-m) * 0.3);
   background: none;
   border-color: transparent;
 }
 
 .btn.is-quiet:hover:not(:disabled) {
-  background: var(--najimu-surface-hover);
+  background: color-mix(in srgb, transparent 93%, currentcolor);
   border-color: transparent;
+}
+
+.btn.is-quiet:active:not(:disabled) {
+  background: color-mix(in srgb, transparent 86%, currentcolor);
 }
 
 /* The one thing to do on a page or in a dialog */
-.btn.is-primary {
-  font-weight: var(--najimu-weight-medium);
-  color: var(--najimu-on-accent);
-  background: var(--najimu-accent);
-  border-color: transparent;
-  border-radius: var(--najimu-radius-solid);
-}
+.btn.is-strong {
+  --solid: var(--najimu-accent);
+  --on-solid: var(--najimu-on-accent);
+  --solid-hover: color-mix(in srgb, var(--najimu-accent) 78%, var(--najimu-accent-hover-tint));
 
-/* What cannot be undone */
-.btn.is-danger {
-  font-weight: var(--najimu-weight-medium);
-  color: var(--najimu-on-danger);
-  background: var(--najimu-danger);
-  border-color: transparent;
-  border-radius: var(--najimu-radius-solid);
-}
-
-.btn.is-primary:hover:not(:disabled) {
-  color: var(--najimu-on-accent);
-  background: color-mix(in srgb, var(--najimu-accent) 78%, var(--najimu-accent-hover-tint));
+  color: var(--on-solid);
+  background: var(--solid);
   border-color: transparent;
 }
 
-.btn.is-danger:hover:not(:disabled) {
-  color: var(--najimu-on-danger);
-  background: color-mix(in srgb, var(--najimu-danger) 88%, var(--najimu-text));
+/* What cannot be undone, where it is done */
+.btn.is-strong.is-danger {
+  --solid: var(--najimu-danger);
+  --on-solid: var(--najimu-on-danger);
+  --solid-hover: color-mix(in srgb, var(--najimu-danger) 88%, var(--najimu-text));
+}
+
+.btn.is-strong:hover:not(:disabled) {
+  color: var(--on-solid);
+  background: var(--solid-hover);
   border-color: transparent;
+}
+
+.btn.is-strong:active:not(:disabled) {
+  background: var(--solid);
 }
 
 /* The label stays, so that the button keeps its size and its name, but cannot be seen */
@@ -123,13 +151,8 @@
   animation: najimu-busy var(--najimu-motion-loop) linear infinite;
 }
 
-.btn.is-busy.is-primary::after {
-  border-color: var(--najimu-on-accent);
-  border-top-color: transparent;
-}
-
-.btn.is-busy.is-danger::after {
-  border-color: var(--najimu-on-danger);
+.btn.is-busy.is-strong::after {
+  border-color: var(--on-solid);
   border-top-color: transparent;
 }
 

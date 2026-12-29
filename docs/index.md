@@ -53,7 +53,7 @@ export default function Invite() {
               {(control) => <TextField {...control} name="name" />}
             </FormField>
             <Stack row>
-              <Button type="submit" tone="primary">
+              <Button type="submit" emphasis="strong">
                 Invite
               </Button>
             </Stack>

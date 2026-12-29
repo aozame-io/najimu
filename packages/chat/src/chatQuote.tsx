@@ -67,6 +67,7 @@ export function ChatQuote(props: ChatQuoteProps) {
       )}
       {onRemove === undefined ? null : (
         <IconButton
+          size="s"
           icon={<CloseIcon />}
           label={removeLabel ?? words.dropReply}
           onClick={onRemove}

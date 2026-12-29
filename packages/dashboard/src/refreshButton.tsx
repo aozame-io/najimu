@@ -73,6 +73,7 @@ export function RefreshButton(props: RefreshButtonProps) {
   return (
     <div ref={ref} className={cx(s['refresh'], className)}>
       <IconButton
+        size="s"
         icon={<ReloadIcon />}
         label={words.refresh}
         busy={loading}

@@ -1,24 +1,23 @@
 .button-group {
   display: inline-flex;
-  gap: var(--najimu-space-2xs);
   max-width: 100%;
   vertical-align: middle;
 }
 
-/* Pieces of one block, with a gap between them, as between the legs of the n in the logo */
+/* Joined: one line between two of them, and round corners at both ends alone */
 .button-group > * {
   position: relative;
-  border-radius: calc(var(--najimu-radius-s) / 3);
 }
 
-.button-group > :first-child {
-  border-start-start-radius: var(--najimu-radius-s);
-  border-end-start-radius: var(--najimu-radius-s);
+.button-group > :not(:first-child) {
+  margin-inline-start: -1px;
+  border-start-start-radius: 0;
+  border-end-start-radius: 0;
 }
 
-.button-group > :last-child {
-  border-start-end-radius: var(--najimu-radius-s);
-  border-end-end-radius: var(--najimu-radius-s);
+.button-group > :not(:last-child) {
+  border-start-end-radius: 0;
+  border-end-end-radius: 0;
 }
 
 /* The whole line of the one that is pointed at or has the focus, over its neighbors */

@@ -192,7 +192,7 @@ describe('what holds other things', () => {
     const props = { id: 'c', onConfirm: mock(), ...words };
     draw(ui.ConfirmDialog, props);
     expect(all('button').map((el) => el.classList.contains('is-danger'))).toEqual([false, true]);
-    draw(ui.ConfirmDialog, { ...props, tone: 'primary' as const });
+    draw(ui.ConfirmDialog, { ...props, tone: 'neutral' as const });
     expect(all('.is-danger')).toEqual([]);
   });
   test('fields are off only when it is said, and have no empty hint', () => {

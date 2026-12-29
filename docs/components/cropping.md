@@ -91,7 +91,7 @@ export default function CoverCrop() {
     <Stack gap="m" style={{ maxWidth: 420 }}>
       <ImageCrop crop={crop} label="Cover picture" />
       <Stack row gap="m">
-        <Button tone="primary" disabled={crop.state.status !== 'ready'} onClick={save}>
+        <Button emphasis="strong" disabled={crop.state.status !== 'ready'} onClick={save}>
           Use this part
         </Button>
         <span>{size}</span>

@@ -133,6 +133,7 @@ function Entry({ entry, id, folding }: { entry: NavEntry; id: string; folding: F
       <div className={s['nav-row']}>
         {canFold && href !== undefined ? (
           <IconButton
+            size="s"
             {...fold}
             className={s['nav-fold']}
             icon={arrow(isOpen)}

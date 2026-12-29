@@ -190,7 +190,7 @@ export function TurnedCard(props: TurnedCardProps) {
       </div>
       {hasBack && !still && !withoutButton ? (
         <div className={s['tools']}>
-          <Button quiet onClick={() => turn(shown === 'front' ? 'back' : 'front')}>
+          <Button emphasis="quiet" onClick={() => turn(shown === 'front' ? 'back' : 'front')}>
             <Icon name={FlipHorizontalIcon} />
             {shown === 'front' ? words.showBack : words.showFront}
           </Button>

@@ -91,7 +91,7 @@ export default function SignIn() {
                 />
               )}
             </FormField>
-            <Button type="submit" tone="primary" busy={busy}>
+            <Button type="submit" emphasis="strong" busy={busy}>
               Sign in
             </Button>
             <Separator>or</Separator>
@@ -160,7 +160,7 @@ export default function Code() {
             <Choice type="checkbox" name="trust" value="yes">
               Do not ask again on this device for 30 days
             </Choice>
-            <Button type="submit" tone="primary">
+            <Button type="submit" emphasis="strong">
               Verify
             </Button>
           </Stack>

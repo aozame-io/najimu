@@ -95,7 +95,7 @@ export default function PageHead() {
         <Heading level={1}>Orders</Heading>
         <Muted>24 since Monday</Muted>
       </Stack>
-      <Button tone="primary">New order</Button>
+      <Button emphasis="strong">New order</Button>
     </Stack>
   );
 }
@@ -235,4 +235,4 @@ export default function Cover() {
 
 图标在单独的包 `@najimu/icons` 中。列表以及在组件中的用法请看[图标](../icons.md)。
 
-<!-- translated from: a62644975c65 -->
+<!-- translated from: 73d5d79d0c7c -->

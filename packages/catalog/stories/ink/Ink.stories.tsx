@@ -8,12 +8,11 @@ import type { Paper } from './papers';
 import { BothThemes, Parts } from './parts';
 
 /**
- * The parts take their shape from the n of the logo and their color from ink.
+ * The parts take their color from the ink of the logo, and the gaps between them from its n.
  *
- * - **A block of ink** is what is chosen, and the one thing to do. It has the corners of the n: a wide
- *   shoulder at the end of its top, and small feet
- * - **A wash of ink** is what can be pressed. It has no line around it
- * - **A thin line** goes only around what can be written in
+ * - **A block of ink** is what is chosen, and the one thing to do.
+ * - **A thin line** is around what can be pressed
+ * - **A darker line** is around what can be written in
  * - **A gap** parts two things: the ground shows through it, as between the legs of the n
  */
 const meta: Meta = { title: 'Examples/Ink', component: Parts };

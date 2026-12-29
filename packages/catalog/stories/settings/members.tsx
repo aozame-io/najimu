@@ -100,7 +100,7 @@ function Invite({ onInvite }: { onInvite: (emails: string[], role: Role) => void
           </FormField>
           <DialogActions>
             <Button closes="invite">Cancel</Button>
-            <Button type="submit" tone="primary">
+            <Button type="submit" emphasis="strong">
               Send the invitations
             </Button>
           </DialogActions>
@@ -130,7 +130,7 @@ export function Members() {
     <Stack gap="xl">
       <Stack row align="between">
         <Heading level={1}>Members</Heading>
-        <Button tone="primary" opens="invite">
+        <Button emphasis="strong" opens="invite">
           Invite…
         </Button>
       </Stack>

@@ -63,7 +63,7 @@ function JoinDialog({ id, options }: { id: EventId; options: PageOptions }) {
           <Muted>{t.note}</Muted>
           <DialogActions>
             <Button closes={`join-${id}`}>{t.cancel}</Button>
-            <Button type="submit" tone="primary">
+            <Button type="submit" emphasis="strong">
               {t.send}
             </Button>
           </DialogActions>
@@ -168,7 +168,7 @@ export function ThanksPage({ options: { lang, look, theme } }: { options: PageOp
     <Stack gap="xl">
       <Heading level={1}>{t.thanks}</Heading>
       <p class="sample-text">{t.thanksText}</p>
-      <ButtonLink tone="primary" href={`${look}-${theme}.html`}>
+      <ButtonLink emphasis="strong" href={`${look}-${theme}.html`}>
         {t.toEvents}
       </ButtonLink>
     </Stack>

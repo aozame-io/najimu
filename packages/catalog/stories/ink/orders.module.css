@@ -1,4 +1,4 @@
-/* The name of the shop with its sign, in the corners of the n */
+/* The name of the shop with its sign */
 .shop {
   display: flex;
   gap: var(--najimu-space-m);
@@ -20,7 +20,7 @@
   height: 28px;
   color: var(--najimu-on-accent-mark);
   background: var(--najimu-accent-mark);
-  border-radius: var(--najimu-radius-solid);
+  border-radius: var(--najimu-radius-s);
 }
 
 .pack {
@@ -90,7 +90,7 @@
   content: "";
   background: var(--najimu-bg);
   border: 3px solid var(--najimu-accent-mark);
-  border-radius: var(--najimu-radius-solid-s);
+  border-radius: calc(var(--najimu-radius-s) * 2 / 3);
 }
 
 .stop.is-gone::before {
@@ -212,11 +212,8 @@
   color: var(--najimu-text-muted);
 }
 
-@media (width <= 760px) {
-  .search {
-    display: none;
-  }
-
+/* Beside the pages of the shop there is less room than the window has */
+@media (width <= 1080px) {
   .group {
     grid-template-columns: minmax(0, 1fr);
     gap: var(--najimu-space-xl);
@@ -231,6 +228,12 @@
     grid-column: 2;
     align-self: center;
     margin: 0;
+  }
+}
+
+@media (width <= 760px) {
+  .search {
+    display: none;
   }
 
   .row {

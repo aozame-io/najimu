@@ -146,7 +146,7 @@ export function AppLayout(props: AppLayoutProps) {
                 href={back.href}
                 aria-label={back.label}
                 title={back.label}
-                quiet
+                emphasis="quiet"
               >
                 <ChevronLeftIcon />
               </ButtonLink>

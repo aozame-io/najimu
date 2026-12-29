@@ -37,7 +37,7 @@
   --najimu-control-s: 28px;
   --najimu-control-m: 36px;
   --najimu-control-l: 40px;
-  --najimu-control-xl: 48px;
+  --najimu-control-xl: 44px;
   --najimu-radius-s: 6px;
   --najimu-radius-m: 10px;
   --najimu-radius-full: 999px;
@@ -152,17 +152,8 @@
   --najimu-bar-text: var(--najimu-text-muted);
   --najimu-bar-hover: var(--najimu-text);
   --najimu-bar-selected: var(--najimu-accent-text);
-  --najimu-button-bg: color-mix(in srgb, var(--najimu-surface-raised) 87%, var(--najimu-text));
-  --najimu-button-border: transparent;
-
-  /*
-   * What is filled with ink has the corners of the n in the logo: 12 at its start, 26 on its shoulder and
-   * 6 at its feet, on a box of 56. From the corners of the theme, so that square corners stay square.
-   */
-  --najimu-radius-solid: calc(var(--najimu-radius-s) * 1.2) calc(var(--najimu-radius-s) * 2.6)
-    calc(var(--najimu-radius-s) * 0.6) calc(var(--najimu-radius-s) * 0.6);
-  --najimu-radius-solid-s: calc(var(--najimu-radius-s) * 0.7) calc(var(--najimu-radius-s) * 1.4)
-    calc(var(--najimu-radius-s) * 0.35) calc(var(--najimu-radius-s) * 0.35);
+  --najimu-button-bg: var(--najimu-surface-raised);
+  --najimu-button-border: color-mix(in srgb, var(--najimu-surface-raised) 72%, var(--najimu-text));
   --najimu-switch-off: var(--najimu-base-gray-500);
   --najimu-switch-on: var(--najimu-accent-mark);
   --najimu-switch-knob: var(--najimu-on-accent);

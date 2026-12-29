@@ -49,11 +49,11 @@ function Rules() {
       </svg>
       <dl>
         <dt>A block of ink</dt>
-        <dd>What is chosen, and the one thing to do. Its corners are those of the n.</dd>
-        <dt>A wash of ink</dt>
-        <dd>What can be pressed. It has no line around it.</dd>
+        <dd>What is chosen, and the one thing to do.</dd>
         <dt>A thin line</dt>
-        <dd>Only around what can be written in.</dd>
+        <dd>What can be pressed.</dd>
+        <dt>A darker line</dt>
+        <dd>What can be written in.</dd>
         <dt>A gap</dt>
         <dd>Between two things. The ground shows through it.</dd>
       </dl>
@@ -68,9 +68,9 @@ function Buttons() {
     <Card title="Buttons" level={2}>
       <Stack>
         <Stack row>
-          <Button tone="primary">Save</Button>
+          <Button emphasis="strong">Save</Button>
           <Button>Cancel</Button>
-          <Button quiet>Later</Button>
+          <Button emphasis="quiet">Later</Button>
           <Button tone="danger">Delete</Button>
           <Button disabled>Undo</Button>
         </Stack>
@@ -219,7 +219,7 @@ function Floating() {
         >
           <DialogActions>
             <Button onClick={close}>Not yet</Button>
-            <Button tone="primary" onClick={close}>
+            <Button emphasis="strong" onClick={close}>
               Close it
             </Button>
           </DialogActions>
@@ -229,7 +229,7 @@ function Floating() {
   );
 }
 
-/** The parts side by side: they are of one family with the n of the logo. */
+/** The parts side by side: in the ink of the logo. */
 export function Parts({ theme }: { theme?: 'light' | 'dark' }) {
   const parts = (
     <div className={s['ground']}>

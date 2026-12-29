@@ -83,6 +83,7 @@ export function CameraView(props: CameraViewProps) {
           {children}
           {still || light === undefined ? null : (
             <IconButton
+              size="s"
               icon={<ZapIcon />}
               label={words.cameraLight}
               aria-pressed={ariaBool(light)}
@@ -91,7 +92,7 @@ export function CameraView(props: CameraViewProps) {
             />
           )}
           {still || !canFlip ? null : (
-            <IconButton icon={<SyncIcon />} label={words.switchCamera} onClick={flip} />
+            <IconButton size="s" icon={<SyncIcon />} label={words.switchCamera} onClick={flip} />
           )}
         </div>
       ) : null}

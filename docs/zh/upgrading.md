@@ -58,7 +58,7 @@ const before: Tokens = {
 export default function ColorsOfBefore() {
   return (
     <UiProvider tokens={before}>
-      <Button tone="primary">Save</Button>
+      <Button emphasis="strong">Save</Button>
     </UiProvider>
   );
 }
@@ -69,7 +69,7 @@ export default function ColorsOfBefore() {
 这一项也**不报错**。
 
 - **文字和控件变大了**：正文从 14px 变为 16px，小字从 12px 变为 14px，按钮和输入框的高度从 28px 变为 36px。原本高度刚好的行可能需要更多空间。可以像下面这样用 `tokens` 恢复原来的大小
-- **底色变为浅灰色**，卡片不再有边框，直接以面的形式放在底色上。按钮也没有边框，变为淡墨色的面。已选内容和主要按钮是墨色的实心块，圆角与标志相同
+- **底色变为浅灰色**，卡片不再有边框，直接以面的形式放在底色上。已选内容是墨色的实心块
 - **`AppLayout` 的页面列表一直通到窗口顶部**，顶部栏只在内容的上方。`title` 显示在页面列表的上方。放入带有 `title` 的 `Sidebar` 时，那里显示 `Sidebar` 的标题，`AppLayout` 的 `title` 留在顶部栏。没有恢复原来排列的 prop：传给 `nav` 和 `title` 的内容可以照常使用
 - **不加 `navResizable` 也可以拖动页面列表的边缘**。传入 `navResizable={false}` 则固定不动
 - **带有 `collapsible` 的 `NavList` 的箭头**从名称后面移到了前面
@@ -80,7 +80,7 @@ import { Button, UiProvider } from '@najimu/ui/react';
 export default function SizesOfBefore() {
   return (
     <UiProvider tokens={{ fontSize: 14, controlHeight: 28 }}>
-      <Button tone="primary">Save</Button>
+      <Button emphasis="strong">Save</Button>
     </UiProvider>
   );
 }
@@ -111,4 +111,4 @@ export default function SizesOfBefore() {
 
 不需要改写。只有一处外观不同：只有一种颜色的图表和地图会使用主题的 `accent`。在系列上写 `color: 1` 就会恢复原来的颜色。
 
-<!-- translated from: 881cfff418d8 -->
+<!-- translated from: e0c59e53e2c0 -->

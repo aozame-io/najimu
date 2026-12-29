@@ -88,7 +88,7 @@ export default function SignIn() {
                 />
               )}
             </FormField>
-            <Button type="submit" tone="primary" busy={busy}>
+            <Button type="submit" emphasis="strong" busy={busy}>
               Sign in
             </Button>
             <Separator>or</Separator>
@@ -154,7 +154,7 @@ export default function Code() {
             <Choice type="checkbox" name="trust" value="yes">
               Do not ask again on this device for 30 days
             </Choice>
-            <Button type="submit" tone="primary">
+            <Button type="submit" emphasis="strong">
               Verify
             </Button>
           </Stack>
@@ -238,4 +238,4 @@ export default function NewPassword() {
 パスワードの欄を出しません。会社のページがログインさせずに利用者を戻したときは、誰に聞けばよいかを伝え、
 会社のページの答えをその人のために残します。
 
-<!-- translated from: e312708102fd -->
+<!-- translated from: 118f409c6bbb -->
