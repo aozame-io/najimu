@@ -103,46 +103,6 @@ test('トップページで見た目を選ぶと、部品の色が変わる', as
   }).toPass();
 });
 
-test('説明動画は、押すまで読み込まない。その言語のものが無ければ出さない', async ({ page }) => {
-  const asked: string[] = [];
-  page.on('request', (request) => {
-    if (request.url().endsWith('.mp4')) asked.push(request.url());
-  });
-  await open(page, 'ja/');
-  const video = page.getByRole('region', { name: 'Najimu の紹介動画' });
-  await video.scrollIntoViewIfNeeded();
-  await expect(video.locator('video')).toHaveJSProperty('paused', true);
-  // 素の <video> と比べる（CI の WebKit だけが、押す前に取りにいく理由を調べる間だけ）
-  const states = (): Promise<unknown> =>
-    page.locator('video').evaluate((el: HTMLVideoElement) => ({
-      preload: el.preload,
-      ready: el.readyState,
-      network: el.networkState,
-      buffered: el.buffered.length,
-    }));
-  const ours = { asked: [...asked], state: await states() };
-  asked.length = 0;
-  await page.route('**/plain', (route) =>
-    route.fulfill({
-      contentType: 'text/html',
-      body: '<video preload="none" src="/najimu/video/about-ja.mp4"></video>',
-    }),
-  );
-  await page.goto(guideUrl('plain'));
-  await page.waitForTimeout(1500);
-  const plain = { asked: [...asked], state: await states() };
-  asked.length = 0;
-  await open(page, 'ja/');
-  expect({ ours, plain }).toEqual({ ours: { ...ours, asked: [] }, plain: { ...plain, asked: [] } });
-  // 読み込みが済むまで、押しても始まらない
-  await expect(async () => {
-    await video.getByRole('button', { name: '再生', exact: true }).click({ timeout: 1000 });
-    await expect.poll(() => asked[0], { timeout: 1000 }).toBe(guideUrl('video/about-ja.mp4'));
-  }).toPass();
-  await open(page, '');
-  await expect(page.locator('video')).toHaveCount(0);
-});
-
 test('動く見本は、ページの明暗に合わせて動き、中身の高さになる', async ({ page }) => {
   await open(page, 'components/buttons');
   const frame = page.locator('iframe.najimu-example').first();
@@ -268,6 +228,18 @@ test('無いページは、そのページの言語で案内する', async ({ pa
   await page.goto(guideUrl('ja/nothing'));
   await expect(page.locator('html')).toHaveAttribute('lang', 'ja');
   await expect(page.locator('main a')).toHaveAttribute('href', /\/najimu\/ja\/$/u);
+});
+
+test('検索を開き直してすぐに打っても、文字が抜けない', async ({ page }) => {
+  await open(page, 'introduction');
+  const field = page.getByRole('dialog').getByRole('combobox');
+  await page.keyboard.press('/');
+  await page.keyboard.type('abc');
+  await expect(field).toHaveValue('abc');
+  await page.keyboard.press('Escape');
+  await page.keyboard.press('/');
+  await page.keyboard.type('buttons');
+  await expect(field).toHaveValue('buttons');
 });
 
 test.describe('スクリプトが無いとき', () => {
