@@ -19,6 +19,8 @@ export const TOKENS = {
       'Text in the accent color, and the focus line. Darker when the app chose a light color',
     '--najimu-accent-soft': 'Behind what is on, and the ring of a focused field',
     '--najimu-on-accent': 'Text and icons on the accent color',
+    '--najimu-accent-hover-tint':
+      'What is mixed into a filled button under the pointer: a gray, on which black and white text both have 4.5:1. For the components only',
     '--najimu-accent-lightness':
       "How light the app's own accent is as text. For the components only",
     '--najimu-accent-mark':

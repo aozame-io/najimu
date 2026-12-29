@@ -32,6 +32,34 @@
 | `onclick="…"` のような文字のハンドラー                                                                 | `onClick={f}`                                                                         | 同上                                                                                |
 | `html` か自分のページへの `<Frame sandbox={['allow-scripts', 'allow-same-origin']}>`（**エラーなし**） | 信頼できるページなら `sandbox={false}`。そうでなければ `allow-same-origin` を書かない | 両方あると、中のページが sandbox を外せる。`allow-same-origin` を付けないようにした |
 
+### 色が墨になった {#the-colors-are-ink}
+
+**エラーなし** です。`accent` を渡していないアプリでは、主な色が藍から墨に変わります。ライトテーマではほぼ黒、ダークテーマではほぼ白です。主なボタン、リンク、選んだもの、
+スイッチ、フォーカスの線、1 色のチャートと地図が変わります。灰色は少し暖かく、成功、注意、失敗の色は少し落ち着いた色になりました。系列がいくつもあるチャートの 8 色は、前のままです。
+
+`accent` を渡しているアプリでは、その色はそのままで、灰色と状態の色だけが変わります。自分の CSS で `--najimu-accent` を目印に使っている所など、主な色だけで何かを伝えている所は、
+一度見てください。墨は文字の横では目立ちません。
+
+前の色に戻すには、`UiProvider` に前の色を渡します。新しい灰色のままでよければ、`accent` だけで足ります。
+
+```tsx
+const before: Tokens = {
+  accent: { light: '#5b5bd6', dark: '#8f8ff0' },
+  bg: { light: '#f6f7f9', dark: '#15171b' },
+  surface: { light: '#ffffff', dark: '#1c1f24' },
+  surfaceHover: { light: '#f0f2f5', dark: '#2c2f35' },
+  border: { light: '#e3e6ea', dark: '#3a3f48' },
+  inputBorder: '#7f8691',
+  text: { light: '#1d2330', dark: '#e6e8eb' },
+  textMuted: { light: '#4c525b', dark: '#bbc0c8' },
+  danger: { light: '#991e3b', dark: '#ff93a9' },
+  success: { light: '#075d36', dark: '#7fd4a0' },
+  warning: { light: '#724a00', dark: '#f2b26b' },
+};
+
+<UiProvider tokens={before}>…</UiProvider>;
+```
+
 ### 広がった型 {#types-that-got-wider}
 
 `ColorPickerProps` を受け取る自作の部品のように、型を読んで使うコードだけに関係します。TypeScript が教えてくれます。
@@ -118,4 +146,4 @@
 - `BarChart` は `rowColor` で 1 本ごとに色を変えられます。`BarList` は `null` と `note` を受け取り、`ScatterChart` には押したときの `onOpen` が付きました。[チャート](./charts.md)を見てください
 - `EventTimeline` は、重ならない `periods` を同じ列にまとめます
 
-<!-- translated from: 1e4ec7c49efb -->
+<!-- translated from: a1367420c6fa -->

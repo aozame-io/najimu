@@ -8,6 +8,7 @@ import { currentChannel } from '../channels';
 import { EXCLUDED, joinCjkLines, readSidebar, siteHref, slugify } from '../docs';
 import { firstLanguageScript } from '../firstLanguage';
 import { ENGLISH, LOCALES, translationOf, type Locale } from '../locales';
+import { FAVICON } from '../logo';
 import { APPS_DIR, BASE, CATALOG_DIR, FONT_CSS, REPO, SITE } from '../meta';
 import { isCurrent } from '../translations';
 import { examplesInDev } from '../ui/examples';
@@ -20,8 +21,6 @@ const channel = currentChannel(process.env);
 let described: ReadonlyMap<string, Described> | undefined;
 /** このビルドを置く URL */
 const home = SITE + channel.path;
-const icon =
-  "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' rx='4' fill='%235b5bd6'/%3E%3Cpath d='M8 3 13 8 8 13 3 8Z' fill='white'/%3E%3C/svg%3E";
 
 /** 既定のテーマの設定に、ページの上の断り書き（theme/index.ts が出す）を足したもの */
 export type ThemeConfig = DefaultTheme.Config & {
@@ -99,7 +98,7 @@ export default defineConfig<ThemeConfig>({
   // 検索には直下だけを出す（同じページがチャンネルの数だけ並ばないように）
   ...(channel.path === '' ? { sitemap: { hostname: SITE } } : {}),
   head: [
-    ['link', { rel: 'icon', href: icon }],
+    ['link', { rel: 'icon', href: FAVICON }],
     // 日本語の書体。scripts/site.ts がビルドの最後に作る（site:dev には無く、端末のフォントになる）
     ['link', { rel: 'stylesheet', href: `${BASE}${channel.path}${FONT_CSS}` }],
     ['meta', { property: 'og:type', content: 'website' }],

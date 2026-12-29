@@ -101,7 +101,7 @@
 }
 
 .key.is-accent:active:not(:disabled) {
-  background: color-mix(in srgb, var(--najimu-accent) 82%, var(--najimu-text));
+  background: color-mix(in srgb, var(--najimu-accent) 70%, var(--najimu-accent-hover-tint));
 }
 
 @media (prefers-reduced-motion: no-preference) {

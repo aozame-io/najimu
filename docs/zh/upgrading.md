@@ -30,6 +30,32 @@
 | `onclick="…"`，写成字符串的处理函数                                                               | `onClick={f}`                                                          | 同上                                                             |
 | 对 `html` 或自己的页面写 `<Frame sandbox={['allow-scripts', 'allow-same-origin']}>`（**不报错**） | 信任的页面用 `sandbox={false}`，否则不写 `allow-same-origin`           | 两项都有时，页面可以去掉 sandbox。现在会去掉 `allow-same-origin` |
 
+### 颜色变为墨色 {#the-colors-are-ink}
+
+这一项**不报错**。没有传入 `accent` 的应用，主色从靛蓝变为墨色：浅色主题中接近黑色，深色主题中接近白色。主要按钮、链接、已选内容、开关、焦点线，以及单色的图表和地图都会随之改变。灰色略微偏暖，成功、注意、失败的颜色更沉稳。有多个系列的图表的八种颜色不变。
+
+传入了 `accent` 的应用保留自己的主色，只有灰色和状态颜色会改变。如果应用只靠主色来表示某些内容，例如在自己的 CSS 中用 `--najimu-accent` 做标记，请检查一遍：墨色在文字旁边并不醒目。
+
+要恢复原来的颜色，请把以前的颜色传给 `UiProvider`。如果喜欢新的灰色，只传 `accent` 就够了：
+
+```tsx
+const before: Tokens = {
+  accent: { light: '#5b5bd6', dark: '#8f8ff0' },
+  bg: { light: '#f6f7f9', dark: '#15171b' },
+  surface: { light: '#ffffff', dark: '#1c1f24' },
+  surfaceHover: { light: '#f0f2f5', dark: '#2c2f35' },
+  border: { light: '#e3e6ea', dark: '#3a3f48' },
+  inputBorder: '#7f8691',
+  text: { light: '#1d2330', dark: '#e6e8eb' },
+  textMuted: { light: '#4c525b', dark: '#bbc0c8' },
+  danger: { light: '#991e3b', dark: '#ff93a9' },
+  success: { light: '#075d36', dark: '#7fd4a0' },
+  warning: { light: '#724a00', dark: '#f2b26b' },
+};
+
+<UiProvider tokens={before}>…</UiProvider>;
+```
+
 ### 变宽的类型 {#types-that-got-wider}
 
 只与读取类型的代码有关，例如接受 `ColorPickerProps` 的自制组件。TypeScript 会指出这些地方。
@@ -107,4 +133,4 @@
 - `BarChart` 可以用 `rowColor` 为单根柱子指定颜色，`BarList` 接受 `null` 和 `note`，`ScatterChart` 有了按下时调用的 `onOpen`。请看[图表](./charts.md)
 - `EventTimeline` 把不重叠的 `periods` 放在同一列
 
-<!-- translated from: 1e4ec7c49efb -->
+<!-- translated from: a1367420c6fa -->

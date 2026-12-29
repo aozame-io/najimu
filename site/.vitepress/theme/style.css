@@ -11,17 +11,17 @@
 
 /* 色はカタログの画面の --najimu-accent に合わせる */
 :root {
-  --vp-c-brand-1: #4a4ac4;
-  --vp-c-brand-2: #5b5bd6;
-  --vp-c-brand-3: #5b5bd6;
-  --vp-c-brand-soft: rgb(91 91 214 / 14%);
+  --vp-c-brand-1: #1f1f1c;
+  --vp-c-brand-2: #4e4d49;
+  --vp-c-brand-3: #1f1f1c;
+  --vp-c-brand-soft: rgb(31 31 28 / 10%);
 }
 
 .dark {
-  --vp-c-brand-1: #a9a9f5;
-  --vp-c-brand-2: #8f8ff0;
-  --vp-c-brand-3: #5b5bd6;
-  --vp-c-brand-soft: rgb(143 143 240 / 18%);
+  --vp-c-brand-1: #e9e7e1;
+  --vp-c-brand-2: #bfbeb9;
+  --vp-c-brand-3: #4e4d49;
+  --vp-c-brand-soft: rgb(233 231 225 / 16%);
 }
 
 .najimu-outdated {

@@ -1,7 +1,6 @@
 /*
  * The colors of charts and maps, in a fixed order: neighbors stay apart for people who see colors
- * differently, and each is clear enough on the surface of its theme (3:1). The first is the accent of
- * Najimu. An app without a chart has no use for them, so they are not in tokens.css: @najimu/charts and
+ * differently, and each is clear enough on the surface of its theme (3:1). An app without a chart has no use for them, so they are not in tokens.css: @najimu/charts and
  * @najimu/maps each bring them.
  */
 :root,

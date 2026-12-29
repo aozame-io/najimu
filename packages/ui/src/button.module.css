@@ -83,7 +83,7 @@
 
 .btn.is-primary:hover:not(:disabled) {
   color: var(--najimu-on-accent);
-  background: color-mix(in srgb, var(--najimu-accent) 88%, var(--najimu-text));
+  background: color-mix(in srgb, var(--najimu-accent) 78%, var(--najimu-accent-hover-tint));
   border-color: transparent;
 }
 
