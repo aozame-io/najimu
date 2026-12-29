@@ -62,7 +62,7 @@
   min-height: 0;
   padding: var(--najimu-space-2xs) var(--najimu-space-m) var(--najimu-space-xl);
   overflow: auto;
-  overscroll-behavior: contain;
+  overscroll-behavior-y: none;
 }
 
 .sidebar.is-folded .sidebar-body {
