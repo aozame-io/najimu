@@ -398,6 +398,9 @@ button.place:focus-visible {
   inset-inline-end: 0;
   min-width: 14px;
   padding: 0 var(--najimu-space-2xs);
+
+  /* It stands in a button, which has the font of the browser */
+  font-family: var(--najimu-font);
   font-size: var(--najimu-text-s);
   font-weight: var(--najimu-weight-bold);
   font-variant-numeric: tabular-nums;

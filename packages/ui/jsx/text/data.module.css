@@ -43,6 +43,11 @@
   border-radius: var(--najimu-radius-m);
 }
 
+/* Else a `<code>` has the font of the browser */
+.block > code {
+  font-family: inherit;
+}
+
 .block:focus-visible {
   outline: 2px solid var(--najimu-accent-text);
 }
