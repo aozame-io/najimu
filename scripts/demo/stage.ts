@@ -3,7 +3,7 @@ import type { FrameLocator, Page } from '@playwright/test';
 
 import type { Film } from './film';
 import { createHand, type Hand } from './hand';
-import { appIn, showScene, SIZE, type Scene } from './screen';
+import { appIn, scrollParts, showScene, SIZE, type Scene } from './screen';
 import { secondsOf } from './sound';
 import type { Speech } from './voice';
 
@@ -14,6 +14,8 @@ export type Stage = Pick<Hand, 'click' | 'pause'> & {
   say: (text: string) => Promise<void>;
   /** 出しているアプリの中 */
   app: (scene: 'watch' | 'cafe') => FrameLocator;
+  /** 部品の一覧を、話している間に下へ送る */
+  scroll: (seconds: number) => Promise<void>;
   /** 話し終わるのを待つ */
   quiet: () => Promise<void>;
 };
@@ -39,6 +41,7 @@ export function createStage(page: Page, film: Film, read: (text: string) => Spee
     pause: hand.pause,
     quiet,
     app: (scene) => appIn(page, scene),
+    scroll: (seconds) => scrollParts(page, seconds),
     async show(scene) {
       await quiet();
       await showScene(page, scene);
