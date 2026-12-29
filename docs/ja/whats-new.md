@@ -12,13 +12,12 @@ bun add @najimu/ui@alpha   # 0.2.0-alpha.5
 
 ## 0.2.0-alpha.5 より後 {#after-020-alpha5}
 
-main ブランチに入っていて、npm にはまだありません。
+まだ npm にはありません。次の版に入ります。
 
-- 主な色が、藍から墨に変わりました。ライトテーマではほぼ黒、ダークテーマではほぼ白です。`accent` を渡しているアプリの色はそのままです。前の色に戻す書き方は
-  [版を上げる](./upgrading.md#the-colors-are-ink)にあります
+- Najimu のロゴが新しくなり、主な色が墨になりました。ライトテーマではほぼ黒、ダークテーマではほぼ白で、灰色は少し暖かくなっています。自分の `accent` を渡しているアプリでは、その色のままです。
+  前の色に戻すコードは[版を上げる](./upgrading.md#the-colors-are-ink)にあります
 - `tokens` に `surfaceRaised`、`buttonBorder`、`lineHeight` が増えました。`Muted` には `size="s"`、`Disclosure` と `Accordion` には `className` が付きました。暗い色を渡すときの
   書き方は[テーマ](./theming.md#colors-that-are-dark)にあります
-- Najimu のロゴができました
 
 ## 0.2.0-alpha.5 {#020-alpha5}
 
@@ -116,4 +115,4 @@ main ブランチに入っていて、npm にはまだありません。
 - [0.1.1](https://github.com/aozame-io/najimu/releases/tag/v0.1.1): `Carousel` と `EventTimeline` を直し、`ScatterChart` で日付と時刻を使えるようにしました。[ページを調べる道具](./components/page-tools.md)も入りました
 - [0.1.0](https://github.com/aozame-io/najimu/releases/tag/v0.1.0): 最初の版です
 
-<!-- translated from: 2ecf8604cafa -->
+<!-- translated from: fc46de9e45d7 -->

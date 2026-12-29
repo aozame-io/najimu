@@ -12,11 +12,10 @@ bun add @najimu/ui@alpha   # 0.2.0-alpha.5
 
 ## 0.2.0-alpha.5 之后 {#after-020-alpha5}
 
-已进入 main 分支，还没有发布到 npm。
+尚未发布到 npm，将包含在下一个版本中。
 
-- 主色从靛蓝变成了墨色：浅色主题中接近黑色，深色主题中接近白色。传了 `accent` 的应用颜色不变。恢复以前颜色的写法见[升级](./upgrading.md#the-colors-are-ink)
+- Najimu 有了新标志，主色变为墨色：浅色主题中接近黑色，深色主题中接近白色，灰色略微偏暖。传入自己 `accent` 的应用保留原来的主色。恢复以前颜色的代码见[升级](./upgrading.md#the-colors-are-ink)
 - `tokens` 增加了 `surfaceRaised`、`buttonBorder` 和 `lineHeight`。`Muted` 有了 `size="s"`，`Disclosure` 和 `Accordion` 有了 `className`。传入深色的写法见[主题](./theming.md#colors-that-are-dark)
-- Najimu 有了标志
 
 ## 0.2.0-alpha.5 {#020-alpha5}
 
@@ -108,4 +107,4 @@ bun add @najimu/ui@alpha   # 0.2.0-alpha.5
 - [0.1.1](https://github.com/aozame-io/najimu/releases/tag/v0.1.1)：修正了 `Carousel` 和 `EventTimeline`，`ScatterChart` 可以使用日期和时间，并加入了[检查页面的工具](./components/page-tools.md)
 - [0.1.0](https://github.com/aozame-io/najimu/releases/tag/v0.1.0)：第一个版本
 
-<!-- translated from: 2ecf8604cafa -->
+<!-- translated from: fc46de9e45d7 -->
