@@ -48,7 +48,7 @@ export default function PictureTools() {
 
 Tab 键会停在每个工具上。工具很多时，对使用键盘的人来说路程会很长。
 
-<!-- props: ToolButton ToolMenu MenuField Tool -->
+<!-- props: ToolButton ToolLink ToolMenu MenuField Tool -->
 
 ## 在工具栏中选一个值 {#one-value-in-a-bar}
 
@@ -75,4 +75,4 @@ export default function ZoomTool() {
 
 <!-- props: ToolSelect -->
 
-<!-- translated from: fde15f2fcacc -->
+<!-- translated from: 02e999fc8086 -->

@@ -25,18 +25,18 @@ again when something changes.
 
 ## What there is
 
-| For             | Functions                                                                                                         |
-| --------------- | ----------------------------------------------------------------------------------------------------------------- |
-| Text and states | `badge`, `dot`, `muted`, `empty`, `errorBox`, `errorArtSvg`, `disclosure`, `kbd`                                  |
-| Buttons         | `button`                                                                                                          |
-| Fields          | `textField`, `textArea`, `selectField`, `switchField`, `choice`, `choices`, `fileField`, `setInvalid`             |
-| Colors          | `colorField`, `colorInput`, `colorSwatches`, `colorSample`                                                        |
-| Tables          | `table`, `tableSection`                                                                                           |
-| Toolbars        | `tool`, `toolButton`, `toolSelect`, `toolMenu`, `toolSeparator`, `setToolActive`, `toggleSelectList`, `keepFocus` |
-| Menus           | `menuAnchor`, `menuBody`, `menuCheckbox`, `menuField`, `menuDetails`, `menuItemForKey`                            |
-| Panels, tabs    | `panelHeader`, `logList`, `logName`, `logText`, `tabList`, `tab`, `selectTab`                                     |
-| Icons           | `icon`, `drawing`                                                                                                 |
-| Helpers         | `h`, `cx`, `toggleClass`, `hasClass`, `valueOf`, `checkedOf`, `deviceOf`                                          |
+| For             | Functions                                                                                                                     |
+| --------------- | ----------------------------------------------------------------------------------------------------------------------------- |
+| Text and states | `badge`, `dot`, `muted`, `empty`, `errorBox`, `errorArtSvg`, `disclosure`, `kbd`                                              |
+| Buttons         | `button`, `buttonLink`, `iconButton`                                                                                          |
+| Fields          | `textField`, `textArea`, `selectField`, `switchField`, `choice`, `choices`, `fileField`, `setInvalid`                         |
+| Colors          | `colorField`, `colorInput`, `colorSwatches`, `colorSample`                                                                    |
+| Tables          | `table`, `tableSection`                                                                                                       |
+| Toolbars        | `tool`, `toolButton`, `toolLink`, `toolSelect`, `toolMenu`, `toolSeparator`, `setToolActive`, `toggleSelectList`, `keepFocus` |
+| Menus           | `menuAnchor`, `menuBody`, `menuCheckbox`, `menuField`, `menuDetails`, `menuItemForKey`                                        |
+| Panels, tabs    | `panelHeader`, `logList`, `logName`, `logText`, `tabList`, `tab`, `selectTab`                                                 |
+| Icons           | `icon`, `drawing`                                                                                                             |
+| Helpers         | `h`, `cx`, `toggleClass`, `hasClass`, `valueOf`, `checkedOf`, `deviceOf`                                                      |
 
 `Select` and `Switch` are `selectField` and `switchField`, because `switch` is a word of JavaScript.
 

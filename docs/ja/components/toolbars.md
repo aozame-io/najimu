@@ -49,7 +49,7 @@ export default function PictureTools() {
 
 Tab キーはツールごとに止まります。ツールが多いと、キーボードで操作する人は何度も Tab キーを押すことになります。
 
-<!-- props: ToolButton ToolMenu MenuField Tool -->
+<!-- props: ToolButton ToolLink ToolMenu MenuField Tool -->
 
 ## バーの中で値を 1 つ選ぶ {#one-value-in-a-bar}
 
@@ -76,4 +76,4 @@ export default function ZoomTool() {
 
 <!-- props: ToolSelect -->
 
-<!-- translated from: fde15f2fcacc -->
+<!-- translated from: 02e999fc8086 -->

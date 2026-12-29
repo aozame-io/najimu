@@ -29,6 +29,7 @@ bun add @najimu/ui
 | `@najimu/cards`        | 会员卡、支付卡、票券                               |
 | `@najimu/barcode`      | 二维码和条形码的显示与读取                         |
 | `@najimu/devtools`     | 运行代码、框架、设备外框、页面工具                 |
+| `@najimu/docs`         | 用 Markdown 生成的文档网站                         |
 | `@najimu/charts`       | 图表                                               |
 | `@najimu/maps`         | 世界和国家地图                                     |
 | `@najimu/street-map`   | 可看到街道的地图                                   |
@@ -157,4 +158,4 @@ Najimu 面向最新的 Chrome、Edge、Firefox 和 Safari。对于更早的浏�
 
 渲染一个 `Button`。如果它看起来是浏览器的原生按钮，说明缺少样式：使用 Hono 时请检查 `UiProvider`，其他情况请检查打包工具能否处理包所导入的 CSS。如果深色主题下页面仍是白色，说明缺少 `body` 的规则。
 
-<!-- translated from: 045474b00050 -->
+<!-- translated from: ddc176c4ed85 -->

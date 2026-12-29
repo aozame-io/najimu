@@ -1,13 +1,14 @@
-/** What every control takes for its own look. It is done in CSS (./look.module.css): nothing is read or drawn for it. */
+/** What every control takes for its own look. It is done in CSS (../../src/look.module.css): nothing is read or drawn for it. */
 import type { TokenColor } from '#core';
 import { inTheme } from '#core/internal';
 import type { ComponentProps } from '#jsx';
 
 import { cx } from '../../src/dom';
+import { sizeClass, type Size } from '../../src/look';
 
-import s from './look.module.css';
+import s from '../../src/look.module.css';
 
-export type Size = 's' | 'm' | 'l';
+export type { Size } from '../../src/look';
 
 export type Look = {
   /** `s` for rows and narrow bars, `l` for the main thing on a page and for fingers. */
@@ -24,9 +25,6 @@ export type LookProps = Look & {
   className?: string | undefined;
   style?: Style;
 };
-
-const sizeClass = (size: Size | undefined): string | undefined =>
-  size === undefined || size === 'm' ? undefined : cx(s['look'], s[`is-${size}`]);
 
 /** The class and the style of the outer element of a component. */
 export function lookOf<Own>(

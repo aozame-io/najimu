@@ -29,6 +29,7 @@ There is one entry per framework. Import only from yours:
 | `@najimu/cards`        | Cards of members, payment cards, tickets                         |
 | `@najimu/barcode`      | QR codes and barcodes, to show and to read                       |
 | `@najimu/devtools`     | Running code, frames, devices, tools for a page                  |
+| `@najimu/docs`         | Sites of documentation, from Markdown                            |
 | `@najimu/charts`       | Charts                                                           |
 | `@najimu/maps`         | Maps of the world and of countries                               |
 | `@najimu/street-map`   | A map down to the streets                                        |

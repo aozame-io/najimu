@@ -29,6 +29,7 @@ npm、pnpm、Yarn でも入ります（例: `npm install @najimu/ui`）。
 | `@najimu/cards`        | 会員証、支払いカード、チケット                                            |
 | `@najimu/barcode`      | QR コードとバーコードの表示と読み取り                                     |
 | `@najimu/devtools`     | コードの実行、フレーム、端末の枠、ページを調べるツール                    |
+| `@najimu/docs`         | Markdown から作るドキュメントのサイト                                     |
 | `@najimu/charts`       | グラフ                                                                    |
 | `@najimu/maps`         | 世界と国の地図                                                            |
 | `@najimu/street-map`   | 道まで見られる地図                                                        |
@@ -170,4 +171,4 @@ Najimu は最新の Chrome、Edge、Firefox、Safari に向けて作っていま
 `Button` を 1 つ描いてみてください。ブラウザーの素のボタンに見えるなら、スタイルが入っていません。Hono なら `UiProvider` があるか、
 ほかのフレームワークなら、パッケージが読み込む CSS をバンドラーが扱えるかを見てください。ダークテーマでページが白いままなら、`body` の指定がありません。
 
-<!-- translated from: 045474b00050 -->
+<!-- translated from: ddc176c4ed85 -->

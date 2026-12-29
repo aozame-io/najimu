@@ -618,6 +618,10 @@
 
 突出程度有三级，每一级都有普通的和用于删除的两种。
 
+## components-button--icon-only-pressed
+
+`pressed` 用于会保持按下状态的按钮，例如正在使用的筛选。
+
 ## components-button--in-a-row
 
 大小相同时，能排在一行里的组件都与按钮一样高。

@@ -49,7 +49,7 @@ export default function PictureTools() {
 
 The Tab key goes to each tool. A bar with many of them makes a long way for people who use the keyboard.
 
-<!-- props: ToolButton ToolMenu MenuField Tool -->
+<!-- props: ToolButton ToolLink ToolMenu MenuField Tool -->
 
 ## One value in a bar
 
