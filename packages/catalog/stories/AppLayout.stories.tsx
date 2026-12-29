@@ -146,7 +146,10 @@ export const AsideNarrow: StoryObj<AppLayoutProps> = {
   args: { aside: details, asideLabel: 'Details' },
   globals: { viewport: { value: 'mobile1' } },
 };
-/** With `navCollapsible` the button of the menu is in a wide window too, and puts the pages away. */
+/**
+ * The button of the menu is in a wide window too, and puts the pages away. `navCollapsible={false}` takes it
+ * away. With `remember` the browser keeps how the sides were left.
+ */
 export const NavCollapsible: StoryObj<AppLayoutProps> = {
   args: { navCollapsible: true },
   play: inEnglish(async ({ canvas, userEvent }) => {

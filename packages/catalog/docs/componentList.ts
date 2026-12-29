@@ -117,6 +117,7 @@ export const GROUPS: Record<string, Planned[]> = {
     { title: 'Pagination', have: 'Pagination', mantine: 'Pagination' },
     { title: 'Steps', have: 'Steps', aria: 'Wizard', mantine: 'Stepper' },
     { title: 'List of places to go', have: 'NavList', aria: 'NavigationTree', mantine: 'NavLink' },
+    { title: 'Side of an app, with a search', have: 'Sidebar' },
     { title: 'Bar of main pages at the bottom', have: 'BottomNav' },
     { title: 'Link to the main content', have: 'SkipLink' },
   ],

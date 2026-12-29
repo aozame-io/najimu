@@ -41,6 +41,9 @@
 
 这些都**不报错**。
 
+- `AppLayout` 侧边的页面列表不用任何设置就能收起：菜单按钮在宽窗口中也会出现。只传入 `nav` 的 `AppLayout` 会为按钮多出一条栏。写 `navCollapsible={false}` 可恢复原样。没有脚本的页面外观不变
+- `AppLayout` 侧边的页面列表在内容滚动时留在窗口中，并单独滚动
+- 有 `navResizable` 时，边缘也能关闭页面列表：按 Home 会变为 0，而不是 180px。收成图标（`rail`）时也有边缘。写 `navCollapsible={false}` 则与以前相同
 - 没有正在进行的事时，即使写了 `busy={false}`，`ConfirmDialog` 也会在按下按钮时关闭。请在 `onConfirm` 中、开始等待之前把 `busy` 设为 `true`。以前只要写了 `busy` 就会保持打开
 - 带有 `required` 的 `RichSelect` 和 `TreeSelect` 在没有选择时会阻止表单发送，与其他控件相同
 - 没有 `name` 的 `SegmentedControl` 不会被发送。以前会用一个没人起过的名称发送
@@ -90,6 +93,9 @@
 - 把含有很长代码的页面保存为图片时，页面不再卡住
 - 应用把打开着的 `Dialog`、`ConfirmDialog`、`Drawer`、`FilePreview` 等从页面上移除时，焦点也会回到打开之前的位置。在 `onCancel` 中移除也一样
 - 新增 `useDevice`：无论窗口多宽，都能知道页面是在手机、平板还是电脑上，以及它的系统。`deviceOf` 可以在没有框架时和服务器上使用。参见[手机和平板](./phones.md#a-phone-a-tablet-or-a-computer)
+- 新增 `Sidebar`，为应用的页面列表加上名称、搜索和底部内容。`NavList` 增加了小标题（`section`）、文件夹、`collapsible`、`mark` 和 `actions`。参见[导航](./components/navigation.md#a-sidebar)
+- `AppLayout` 加上 `remember` 后会记住两侧的宽度和是否打开，应用无需自己编写保存的代码。还增加了 `navOpen` 和 `onNavOpenChange`；`navNarrow="side"` 让页面列表在电脑的窄窗口中仍留在侧边。参见[布局](./components/layout.md#a-side-panel-at-the-end)
+- 按下 `AppLayout` 两侧的边缘时，页面不再滚动
 
 ## 0.1.4 {#new-in-014}
 
@@ -101,4 +107,4 @@
 - `BarChart` 可以用 `rowColor` 为单根柱子指定颜色，`BarList` 接受 `null` 和 `note`，`ScatterChart` 有了按下时调用的 `onOpen`。请看[图表](./charts.md)
 - `EventTimeline` 把不重叠的 `periods` 放在同一列
 
-<!-- translated from: 39f952bec2a7 -->
+<!-- translated from: 1e4ec7c49efb -->

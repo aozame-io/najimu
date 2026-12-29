@@ -67,6 +67,62 @@ export default function MainMenu() {
 
 <!-- props: NavList NavItem SkipLink -->
 
+## 侧边栏 {#a-sidebar}
+
+`Sidebar` 把页面列表与始终留在它周围的内容放在一起：上方是名称和搜索，最下方是账号，只有页面列表会滚动。请把它传给
+[`AppLayout`](./layout.md#the-page-around-an-app) 的 `nav`，或放在自己的布局中，这时高度与所在的位置相同。
+
+```tsx file=src/ShopSidebar.tsx live
+import { FileTextIcon, FolderIcon, HomeIcon } from '@najimu/icons/react';
+import { Badge, NavList, Sidebar } from '@najimu/ui/react';
+
+export default function ShopSidebar() {
+  return (
+    <div style={{ width: 260, height: 400 }}>
+      <Sidebar title="Coffee shop" search searchLabel="Find a page" searchKey="/" footer="Mia">
+        <NavList
+          label="Pages"
+          collapsible
+          remember="coffee-shop"
+          items={[
+            { title: 'Overview', href: '#overview', icon: <HomeIcon />, current: true },
+            {
+              section: true,
+              id: 'office',
+              title: 'Office',
+              items: [
+                {
+                  id: 'reports',
+                  title: 'Reports',
+                  icon: <FolderIcon />,
+                  items: [
+                    {
+                      title: 'Sales',
+                      href: '#sales',
+                      icon: <FileTextIcon />,
+                      mark: <Badge>New</Badge>,
+                    },
+                    { title: 'Taxes', href: '#taxes', icon: <FileTextIcon />, keywords: 'money' },
+                  ],
+                },
+              ],
+            },
+          ]}
+        />
+      </Sidebar>
+    </div>
+  );
+}
+```
+
+- 加上 `search`，只留下与搜索词相符的页面。上级名称和 `keywords` 也会参与搜索。按 Escape 清空搜索框，列表回到原来的位置
+- 加上 `collapsible`，下面有页面的项就能展开和收起。上下方向键移动，左右方向键展开和收起。通往当前页面的各级会自动展开
+- 带有 `section` 的项是小标题，最初是展开的。有 `id` 而没有 `href` 的项是文件夹，最初是收起的
+- `mark` 在行尾显示内容，例如结果图标。`actions` 放置 `Menu` 等按钮，使用鼠标时只在指向的那一行显示
+- 加上 `remember`，浏览器会记住展开和收起的状态。要自己保存时，请传入 `expanded` 和 `onExpand`
+
+<!-- props: Sidebar -->
+
 ## 当前位置 {#where-the-page-is}
 
 ```tsx file=src/Crumbs.tsx live
@@ -197,4 +253,4 @@ export default function Questions() {
 
 <!-- props: Disclosure -->
 
-<!-- translated from: cfca58789dde -->
+<!-- translated from: d6dc6f8e12e0 -->

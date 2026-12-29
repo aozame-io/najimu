@@ -39,7 +39,7 @@ const IN_PLACES = `(async () => {
  * surface, which reaches over its edge.
  */
 const WIDE =
-  /^(?:components-applayout--|examples-|components-deviceframe--|components-picturebutton--|components-dragarea--board-of-columns|components-colorgroup--plane-and-hue)/u;
+  /^(?:components-applayout--|components-sidebar--(?:in-an-app|edge)|examples-|components-deviceframe--|components-picturebutton--|components-dragarea--board-of-columns|components-colorgroup--plane-and-hue)/u;
 
 test('in a block, a grid and a row of 360px, in a window of 800px', async () => {
   const wrong = await onEachStory(async (page, id) =>

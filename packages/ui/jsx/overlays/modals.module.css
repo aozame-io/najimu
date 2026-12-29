@@ -84,6 +84,17 @@ dialog.drawer.is-bottom {
   inset-inline-end: calc(var(--najimu-space-l) + var(--najimu-safe-end));
 }
 
+/* A `Sidebar` fills it, and only its pages scroll */
+dialog.drawer:open:has(> [data-sidebar]) {
+  display: flex;
+  flex-direction: column;
+}
+
+.drawer > [data-sidebar] {
+  flex: 1;
+  margin-inline: calc(-1 * var(--najimu-space-l));
+}
+
 /* The end of a drawer at the start is not an edge of the window */
 .is-start .close {
   inset-inline-end: var(--najimu-space-l);

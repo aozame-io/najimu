@@ -73,8 +73,11 @@ export default function Orders() {
 - `asideResizable` を付けると、パネルの端をドラッグして幅を 240px から 640px のあいだで変えられます。キーでは Tab で端に移り、矢印キー、Home、End を押します
 - 狭い画面では、パネルは同じボタンで開く `Drawer` に入ります
 - 行を押したときなど、アプリの側から開くには、`asideOpen` を自分で持ち、`onAsideOpenChange` で変えます。狭い画面では同じ値で `Drawer` が開きます。幅も `asideWidth` と `onAsideWidthChange` で同じように持てるので、次に開いたときのために保存できます
-- `navCollapsible` を付けると、メニューのボタンが広い画面にも出ます。押すと横のメニューが隠れ、もう一度押すと戻ります。`navCollapsible="rail"` にすると、隠れる代わりにアイコンだけの細い列になります。`NavList` のどの項目にも `icon` を付けてください。題はアイコンの名前とツールチップになります
-- `navResizable` を付けると、横のメニューの端も同じようにドラッグして、幅を 180px から 480px のあいだで変えられます。幅を持つには `navWidth` と `onNavWidthChange` を使います
+- メニューのボタンは広い画面にも出ます。押すと横のメニューが隠れ、もう一度押すと戻ります。`navCollapsible={false}` にすると、このボタンが無くなります。`navCollapsible="rail"` にすると、隠れる代わりにアイコンだけの細い列になります。`NavList` のどの項目にも `icon` を付けてください。題はアイコンの名前とツールチップになります
+- `navResizable` を付けると、横のメニューの端も同じようにドラッグして、幅を 180px から 480px のあいだで変えられます。ウィンドウの端まで寄せると閉じ、そこから引くとまた開きます
+- `remember="coffee-shop"` を付けると、両側の幅と開閉をブラウザーが覚え、次に開いたときに戻します。名前は自分で決めます。1 つの GitHub Pages のサイトのように、同じアドレスに複数のアプリがあるなら、アプリごとに変えてください。自分で持つには、`navWidth` と `onNavWidthChange`、`navOpen` と `onNavOpenChange` を渡します。このときはアプリの値が優先されます
+- `navNarrow="side"` を付けると、パソコンではウィンドウを狭くしても横に残ります。スマホとタブレットでは、今までどおりボタンの中に入ります
+- スクリプトが無いとボタンは働かないので、スクリプトが動いたときに出ます。`navCollapsible` と書いておくと、サーバーの HTML にも入り、バーの中が動きません。覚えた幅と開閉も、スクリプトが動いたときに戻ります。最初の表示から合わせたいときは、値を Cookie に入れ、`navWidth` と `navOpen` で渡してください
 - 広い画面での開け閉めにはブラウザーで動く JavaScript が要ります。hono でサーバーだけで描くときは、`asideOpen` をサーバーで決めます。たとえば URL から決められます
 
 <!-- props: AppLayout -->
@@ -235,4 +238,4 @@ export default function Cover() {
 
 アイコンは別のパッケージ `@najimu/icons` に入っています。一覧と部品での使い方は[アイコン](../icons.md)を見てください。
 
-<!-- translated from: c825a357a6bc -->
+<!-- translated from: 777d014db4c0 -->

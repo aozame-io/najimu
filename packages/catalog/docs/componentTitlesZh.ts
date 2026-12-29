@@ -48,6 +48,7 @@ export const TITLES_ZH: Readonly<Record<string, string>> = {
   Pagination: '分页',
   Steps: '步骤',
   'List of places to go': '导航列表',
+  'Side of an app, with a search': '带搜索的侧边栏',
   'Bar of main pages at the bottom': '底部的主要页面栏',
   'Link to the main content': '跳到正文的链接',
   Dialog: '对话框',

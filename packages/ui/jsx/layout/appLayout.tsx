@@ -2,10 +2,11 @@
 /** @jsxImportSource #jsx */
 import { wordsOf } from '#core/internal';
 import { ChevronLeftIcon } from '#icons';
-import { useId, type ReactNode } from '#jsx';
+import { useId, useLayoutEffect, useState, type ReactNode } from '#jsx';
 
 import { cx } from '../../src/dom';
 import { ButtonLink } from '../buttons/button';
+import { useDevice } from '../device/useDevice';
 import { SkipLink } from '../navigation/navigation';
 import { Drawer } from '../overlays/modals';
 import { enCommon } from '../words/wordsCommon';
@@ -21,15 +22,32 @@ export type AppLayoutProps = {
   title?: ReactNode;
   /** At the end of the bar: a theme switch, a menu of the account. */
   actions?: ReactNode;
-  /** The pages, as a `NavList`: at the side, and on a small screen in a `Drawer` behind a button. */
+  /**
+   * The pages, as a `NavList` or a `Sidebar`: at the side, where they stay while the content scrolls, and
+   * on a small screen in a `Drawer` behind a button.
+   */
   nav?: ReactNode;
   /**
-   * The button of the menu is in a wide window too, and hides the pages and shows them again. With
-   * `rail` they are not hidden but become a narrow row of icons: give every item of the `NavList` an
-   * `icon`.
+   * The button of the menu is in a wide window too, and hides the pages and shows them again. `false`
+   * takes it away. With `rail` they are not hidden but become a narrow row of icons: give every item of
+   * the `NavList` an `icon`. Left out, the button is there as soon as the script of the page runs, and
+   * not on a page without one.
    */
   navCollapsible?: boolean | 'rail';
-  /** The edge of the pages can be dragged, and moved with the arrow keys: from 180px to 480px. */
+  /** Whether the pages are open in a wide window, where the app keeps that: with `onNavOpenChange`. */
+  navOpen?: boolean;
+  /** Whether they are open at first, where the app does not keep that. Open unless this is `false`. */
+  defaultNavOpen?: boolean;
+  onNavOpenChange?: (open: boolean) => void;
+  /**
+   * What a narrow window of a computer does with the pages. `drawer` puts them behind a button, as on a
+   * phone. With `side` they stay at the side there, and only phones and tablets have the button.
+   */
+  navNarrow?: 'drawer' | 'side';
+  /**
+   * The edge of the pages can be dragged, and moved with the arrow keys: from 180px to 480px. With
+   * `navCollapsible` it also closes them, and opens them again from the edge of the window.
+   */
   navResizable?: boolean;
   /** How wide the pages are, in px, where the app keeps that: with `onNavWidthChange`. */
   navWidth?: number;
@@ -60,6 +78,12 @@ export type AppLayoutProps = {
    * it. A wide window does not show it, so the same pages belong in `nav` too.
    */
   tabs?: ReactNode;
+  /**
+   * A name for this layout, such as that of the app. The browser then keeps under it which sides are
+   * open and how wide they are, for the next visit. Another app at the same address needs another name.
+   * What the app keeps itself, with `navWidth` or `navOpen`, stays with the app.
+   */
+  remember?: string;
   /** A link at the start of the bar that goes one level up: `{ href: '/orders', label: 'Orders' }`. */
   back?: { href: string; label: string };
   /** How wide the content gets: 400px for a sign-in, 720px for a form or a text, 1100px, or all there is. */
@@ -75,16 +99,23 @@ export type AppLayoutProps = {
  * pages at the side, and the content as `<main>`. Once, inside `UiProvider`.
  */
 export function AppLayout(props: AppLayoutProps) {
-  const { title, actions, nav, navCollapsible = false, width = 'l', center = false } = props;
+  const { title, actions, nav, width = 'l', center = false } = props;
   const { tabs, back } = props;
   const words = useWords();
+  // Without a script the button could do nothing
+  const [hasScript, setHasScript] = useState(false);
+  useLayoutEffect(() => setHasScript(true), []);
+  const navCollapsible = props.navCollapsible ?? hasScript;
   const id = useId();
   const [content, menu] = [`${id}-content`, `${id}-menu`];
   const hasNav = nav !== undefined;
   const hasAside = props.aside !== undefined;
-  const pages = usePages({ ...props, id: `${id}-pages`, menu });
+  const pages = usePages({ ...props, navCollapsible, id: `${id}-pages`, menu });
   const end = useAside({ ...props, id: `${id}-aside`, label: props.asideLabel ?? words.sidePanel });
   useDrawerClosedWhenWide(hasNav ? menu : undefined);
+  const { type, os } = useDevice();
+  // A server does not know the device. There it is as for a phone, which works without a script too
+  const staysAtSide = hasNav && props.navNarrow === 'side' && type === 'desktop' && os !== 'other';
   const isMenuOnly =
     title === undefined &&
     actions === undefined &&
@@ -97,6 +128,7 @@ export function AppLayout(props: AppLayoutProps) {
         s['app-layout'],
         hasNav && pages.isShown && s['has-nav'],
         hasAside && s['has-aside'],
+        staysAtSide && s['is-nav-kept'],
       )}
     >
       {hasNav || hasAside || !isMenuOnly ? (

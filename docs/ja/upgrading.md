@@ -44,6 +44,10 @@
 
 どれも **エラーなし** です。
 
+- `AppLayout` の横のメニューは、何も書かなくてもしまえます。メニューのボタンが広い画面にも出ます。`nav` だけを渡した `AppLayout` には、ボタンのためのバーが出ます。
+  前の見た目に戻すには `navCollapsible={false}` と書きます。スクリプトの無いページの見た目は変わりません
+- `AppLayout` の横のメニューは、中身をスクロールしてもウィンドウに残り、メニューだけでスクロールします
+- `navResizable` の端で、メニューを閉じられるようになりました。Home キーを押すと、180px ではなく 0 になります。アイコンだけに畳んだとき（`rail`）にも端があります。`navCollapsible={false}` なら前と同じです
 - `ConfirmDialog` は、何も進んでいなければ、`busy={false}` と書いてあってもボタンを押したときに閉じます。`onConfirm` の中で、何かを待ち始める前に `busy` を
   `true` にしてください。前は、`busy` を書くだけで開いたままになりました
 - `required` を付けた `RichSelect` と `TreeSelect` は、何も選ばれていないと、ほかの欄と同じようにフォームの送信を止めます
@@ -98,6 +102,11 @@
 - 開いている `Dialog`、`ConfirmDialog`、`Drawer`、`FilePreview` などをアプリが画面から外しても、フォーカスは開く前の場所に戻ります。`onCancel` で外しても同じです
 - `useDevice` で、ウィンドウの幅に関係なく、スマホ、タブレット、パソコンのどれで見ているかと、その OS が分かります。`deviceOf` は、フレームワークなしでも、サーバーでも使えます。
   [スマホとタブレット](./phones.md#a-phone-a-tablet-or-a-computer)を見てください
+- アプリのページの一覧に、名前、検索、一番下の欄を付ける `Sidebar` が入りました。`NavList` には、見出し（`section`）、フォルダ、`collapsible`、`mark`、`actions` が
+  付きました。[ナビゲーション](./components/navigation.md#a-sidebar)を見てください
+- `AppLayout` に `remember` を付けると、両側の幅と開閉を覚えるので、アプリで保存のコードを書かずに済みます。`navOpen` と `onNavOpenChange` も付きました。`navNarrow="side"` を付けると、
+  パソコンの狭いウィンドウでもメニューが横に残ります。[レイアウト](./components/layout.md#a-side-panel-at-the-end)を見てください
+- `AppLayout` の両側の端を押しても、ページがスクロールしなくなりました
 
 ## 0.1.4 {#new-in-014}
 
@@ -109,4 +118,4 @@
 - `BarChart` は `rowColor` で 1 本ごとに色を変えられます。`BarList` は `null` と `note` を受け取り、`ScatterChart` には押したときの `onOpen` が付きました。[チャート](./charts.md)を見てください
 - `EventTimeline` は、重ならない `periods` を同じ列にまとめます
 
-<!-- translated from: 39f952bec2a7 -->
+<!-- translated from: 1e4ec7c49efb -->

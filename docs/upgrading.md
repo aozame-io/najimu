@@ -44,6 +44,10 @@ This concerns only code that reads the types, such as a component of your own th
 
 There is **no error** for these.
 
+- The pages at the side of an `AppLayout` can be put away without asking for it: the button of the menu is in a wide window too. An `AppLayout` with only `nav`
+  gets a bar for it. `navCollapsible={false}` brings back what it was. Pages without a script look the same as before
+- The pages at the side of an `AppLayout` stay in the window while the content scrolls, and scroll by themselves
+- With `navResizable` the edge also closes the pages: Home goes to 0 and not to 180px. Folded to icons (`rail`) they have the edge too. With `navCollapsible={false}` it is as before
 - `ConfirmDialog` closes at the press when nothing is under way, also when `busy={false}` is written. Set `busy` to `true` in `onConfirm`, before
   you wait for anything. Before, writing `busy` at all kept it open
 - `RichSelect` and `TreeSelect` with `required` and nothing chosen stop the form, as all others do
@@ -100,6 +104,11 @@ There is **no error** for these.
 - The focus goes back to where it was also when the app takes an open `Dialog`, `ConfirmDialog`, `Drawer` or `FilePreview` off the page, such as in `onCancel`
 - `useDevice` says whether the page is on a phone, a tablet or a computer, and its system, whatever the width of the window. `deviceOf` does the same without a framework and on a
   server. See [Phones and tablets](./phones.md#a-phone-a-tablet-or-a-computer)
+- `Sidebar` puts a name, a search and a footer around the pages of an app. `NavList` has headings (`section`), folders, `collapsible`, `mark` and `actions`. See
+  [Navigation](./components/navigation.md#a-sidebar)
+- `AppLayout` keeps the width of its sides, and whether they are open, with `remember`, so an app needs no code of its own for it. It has `navOpen` and `onNavOpenChange`, and
+  `navNarrow="side"` leaves the pages at the side of a narrow window of a computer. See [Layout](./components/layout.md#a-side-panel-at-the-end)
+- Pressing the edge of a side of an `AppLayout` no longer scrolls the page
 
 ## New in 0.1.4
 

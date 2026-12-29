@@ -73,24 +73,59 @@ body:has(.app-layout) {
 }
 
 .side {
-  position: relative;
+  position: sticky;
+  top: calc(48px + var(--najimu-safe-top));
   box-sizing: border-box;
   grid-row: 2;
+  grid-column: 1;
+  align-self: start;
   width: 220px;
   max-width: 60vw;
-  padding: var(--najimu-space-xl);
-  padding-block-end: calc(var(--najimu-space-xl) + var(--najimu-safe-bottom));
-  padding-inline-start: calc(var(--najimu-space-xl) + var(--najimu-safe-start));
+  height: calc(100dvh - 48px - var(--najimu-safe-top));
   background: var(--najimu-surface);
   border-inline-end: 1px solid var(--najimu-border);
 }
 
-.side.is-closed,
+/* In a wide window there is no bar above it then */
+.bar.is-menu-only ~ .side {
+  top: 0;
+  height: 100dvh;
+}
+
+.side-body {
+  /* `relative`, as in `.aside-body` */
+  position: relative;
+  box-sizing: border-box;
+  height: 100%;
+  padding: var(--najimu-space-xl);
+  padding-block-end: calc(var(--najimu-space-xl) + var(--najimu-safe-bottom));
+  padding-inline-start: calc(var(--najimu-space-xl) + var(--najimu-safe-start));
+  overflow: auto;
+  overscroll-behavior: contain;
+}
+
+/* A `Sidebar` has its own room around it, and scrolls by itself */
+.side-body:has(> [data-sidebar]) {
+  padding: 0;
+  padding-block-end: var(--najimu-safe-bottom);
+  padding-inline-start: var(--najimu-safe-start);
+  overflow: hidden;
+}
+
+/* Only its handle is left, at the edge of the window over the content: it opens the pages again */
+.side.is-closed {
+  z-index: var(--najimu-layer-raised);
+  width: 0;
+  border: 0;
+}
+
+.side.is-closed > .side-body,
+.side.is-closed:not(:has(> .handle)),
 .aside.is-closed {
   display: none;
 }
 
-/* Stays in the window while the content is scrolled, below the bar, and scrolls by itself */
+/* As the pages: it stays in the window while the content is scrolled, below the bar, and scrolls by itself */
 .aside {
   position: sticky;
   top: calc(48px + var(--najimu-safe-top));
@@ -120,7 +155,14 @@ body:has(.app-layout) {
 /* Folded to a row of icons */
 .side.is-rail {
   width: auto;
-  padding: var(--najimu-space-xl) var(--najimu-space-m);
+}
+
+.side.is-rail > .side-body {
+  padding-inline: var(--najimu-space-m);
+}
+
+.side.is-rail > .side-body:has(> [data-sidebar]) {
+  padding-inline: 0;
 }
 
 /* On the line at the inner edge of a side, with more room around it to take hold of */
@@ -138,6 +180,16 @@ body:has(.app-layout) {
   inset-inline: auto 0;
 }
 
+/* A finger does not catch a line of a few pixels */
+@media (pointer: coarse) {
+  .handle::before {
+    position: absolute;
+    inset-block: 0;
+    inset-inline: calc(-1 * var(--najimu-space-m));
+    content: "";
+  }
+}
+
 .handle:hover,
 .handle:active {
   border-inline-start: 2px solid var(--najimu-accent-mark);
@@ -153,6 +205,10 @@ body:has(.app-layout) {
   outline: 2px solid var(--najimu-accent-text);
   outline-offset: -2px;
   border-radius: var(--najimu-radius-s);
+}
+
+.side.is-closed > .handle {
+  inset-inline: 0 auto;
 }
 
 /* The picture shows the part at the right: turned where it is at the left */
@@ -240,5 +296,34 @@ body:has(.app-layout) {
   /* The bar at the bottom already keeps clear of the bar to swipe home */
   .app-layout:has(> .tabs) > .content {
     padding-block-end: var(--najimu-space-xl);
+  }
+}
+
+/* `navNarrow="side"` on a computer: the pages stay at the side of a narrow window too */
+@media (width <= 760px) {
+  .app-layout.is-nav-kept.has-nav {
+    grid-template-columns: auto minmax(0, 1fr);
+  }
+
+  .is-nav-kept > .side {
+    display: block;
+
+    /* What is beside them can still be used */
+    max-width: min(60vw, 100vw - 164px);
+  }
+
+  .is-nav-kept > .side.is-closed:not(:has(> .handle)),
+  .is-nav-kept > .tabs,
+  .is-nav-kept > .bar.is-menu-only,
+  .is-nav-kept > .bar .opener {
+    display: none;
+  }
+
+  .is-nav-kept > .bar .nav-button {
+    display: inline;
+  }
+
+  .is-nav-kept.has-aside > .content {
+    grid-column: -2 / -1;
   }
 }

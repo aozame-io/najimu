@@ -69,6 +69,62 @@ export default function MainMenu() {
 
 <!-- props: NavList NavItem SkipLink -->
 
+## サイドバー {#a-sidebar}
+
+`Sidebar` は、ページの一覧と、その周りに残るものをまとめます。上に名前と検索、一番下にアカウントを置けて、スクロールするのはページの一覧だけです。
+[`AppLayout`](./layout.md#the-page-around-an-app) の `nav` に渡します。自分で作った枠の中に置くと、その場所と同じ高さになります。
+
+```tsx file=src/ShopSidebar.tsx live
+import { FileTextIcon, FolderIcon, HomeIcon } from '@najimu/icons/react';
+import { Badge, NavList, Sidebar } from '@najimu/ui/react';
+
+export default function ShopSidebar() {
+  return (
+    <div style={{ width: 260, height: 400 }}>
+      <Sidebar title="Coffee shop" search searchLabel="Find a page" searchKey="/" footer="Mia">
+        <NavList
+          label="Pages"
+          collapsible
+          remember="coffee-shop"
+          items={[
+            { title: 'Overview', href: '#overview', icon: <HomeIcon />, current: true },
+            {
+              section: true,
+              id: 'office',
+              title: 'Office',
+              items: [
+                {
+                  id: 'reports',
+                  title: 'Reports',
+                  icon: <FolderIcon />,
+                  items: [
+                    {
+                      title: 'Sales',
+                      href: '#sales',
+                      icon: <FileTextIcon />,
+                      mark: <Badge>New</Badge>,
+                    },
+                    { title: 'Taxes', href: '#taxes', icon: <FileTextIcon />, keywords: 'money' },
+                  ],
+                },
+              ],
+            },
+          ]}
+        />
+      </Sidebar>
+    </div>
+  );
+}
+```
+
+- `search` を付けると、言葉に合うページだけが残ります。上の階層の名前と `keywords` も探します。Escape で欄が空になり、一覧は元の位置に戻ります
+- `collapsible` を付けると、下にページのある項目を開閉できます。矢印キーの上下で動き、左右で開閉します。開いているページまでの道は自動で開きます
+- `section` の付いた項目は小さい見出しで、最初は開いています。`href` が無く `id` のある項目はフォルダで、最初は閉じています
+- `mark` で、結果のアイコンなどを行の終わりに出せます。`actions` には `Menu` などのボタンを置けます。マウスでは、乗せた行にだけ出ます
+- `remember` を付けると、開閉をブラウザーが覚えます。自分で持つなら、`expanded` と `onExpand` を渡します
+
+<!-- props: Sidebar -->
+
 ## 今いる場所 {#where-the-page-is}
 
 ```tsx file=src/Crumbs.tsx live
@@ -200,4 +256,4 @@ export default function Questions() {
 
 <!-- props: Disclosure -->
 
-<!-- translated from: cfca58789dde -->
+<!-- translated from: d6dc6f8e12e0 -->

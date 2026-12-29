@@ -1,0 +1,160 @@
+.nav {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--najimu-space-2xs);
+  padding: 0;
+  margin: 0;
+  list-style: none;
+}
+
+.nav .nav {
+  margin-block-start: var(--najimu-space-2xs);
+  margin-inline-start: var(--najimu-space-xl);
+}
+
+/* The color is on the whole row, with the buttons after the link */
+.nav-row {
+  position: relative;
+  display: flex;
+  align-items: center;
+  border-radius: var(--najimu-radius-s);
+}
+
+.nav-link {
+  position: relative;
+  box-sizing: border-box;
+  display: flex;
+  flex: 1;
+  gap: var(--najimu-space-m);
+  align-items: center;
+  min-width: 0;
+  min-height: var(--najimu-control-m);
+  padding: 0 var(--najimu-space-m);
+  font: inherit;
+  color: inherit;
+  text-align: start;
+  text-decoration: none;
+  background: none;
+  border: 0;
+  border-radius: var(--najimu-radius-s);
+}
+
+button.nav-link {
+  cursor: pointer;
+}
+
+/* In a `Sidebar` a long name ends with dots, elsewhere it goes on in the next line */
+.nav-text {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: var(--nav-lines, normal);
+}
+
+.nav-row:has(> a:hover, > button:hover) {
+  background: var(--najimu-surface-hover);
+}
+
+.nav a[aria-current] {
+  font-weight: var(--najimu-weight-medium);
+  color: var(--najimu-accent-text);
+}
+
+.nav-row:has(> a[aria-current]),
+.is-compact a[aria-current] {
+  background: var(--najimu-accent-soft);
+}
+
+.nav-link:focus-visible {
+  outline: 2px solid var(--najimu-accent-text);
+  outline-offset: -2px;
+}
+
+.nav-mark,
+.nav-actions,
+.nav-arrow {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+}
+
+.nav-arrow {
+  color: var(--najimu-text-muted);
+  transition: rotate var(--najimu-motion-fast);
+}
+
+.nav-arrow > svg {
+  display: block;
+}
+
+.nav-arrow:not(.is-open) {
+  rotate: -90deg;
+}
+
+.nav-arrow:not(.is-open):dir(rtl) {
+  rotate: 90deg;
+}
+
+/* A mouse sees the buttons on the row it is over. They take no room before that */
+@media (hover: hover) {
+  .nav-row:not(:hover, :focus-within, :has([open], [aria-expanded="true"])) > .nav-actions {
+    position: absolute;
+    inset-inline-end: 0;
+    pointer-events: none;
+    opacity: 0;
+  }
+}
+
+/* A small heading over its pages, which are not indented */
+.nav > .nav-section:not(:first-child) {
+  margin-block-start: var(--najimu-space-l);
+}
+
+.nav-section > .nav {
+  margin-inline-start: 0;
+}
+
+.nav-section > .nav-row > .nav-link {
+  font-size: var(--najimu-text-s);
+  font-weight: var(--najimu-weight-bold);
+  color: var(--najimu-text-muted);
+}
+
+.nav-none {
+  padding: var(--najimu-space-m);
+  margin: 0;
+  color: var(--najimu-text-muted);
+}
+
+/* Only the icons: as wide as they are high, with the title for screen readers and as a tooltip */
+.nav.is-compact a {
+  justify-content: center;
+  width: var(--najimu-control-m);
+  padding: 0;
+}
+
+.is-compact a:hover {
+  background: var(--najimu-surface-hover);
+}
+
+.nav-letter {
+  font-weight: var(--najimu-weight-medium);
+}
+
+.nav-title {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  white-space: nowrap;
+  clip-path: inset(50%);
+}
+
+@media (forced-colors: active) {
+  .nav a[aria-current] {
+    color: HighlightText;
+    forced-color-adjust: none;
+    background: Highlight;
+  }
+}

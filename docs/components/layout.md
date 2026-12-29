@@ -73,8 +73,11 @@ export default function Orders() {
 - With `asideResizable` the edge of the panel can be dragged, from 240px to 640px. With the keys: Tab to the edge, then the arrow keys, Home and End
 - In a narrow window the panel is in a `Drawer` that the same button opens
 - To open it from the app, for a row that was pressed, keep `asideOpen` yourself and change it in `onAsideOpenChange`. In a narrow window the same value opens the drawer. `asideWidth` and `onAsideWidthChange` do the same for the width, to keep it for the next visit
-- `navCollapsible` puts the button of the menu in a wide window too. It hides the pages and shows them again. With `navCollapsible="rail"` it folds them to a row of icons instead: give every item of the `NavList` an `icon`, and its title becomes the name and the tooltip of the icon
-- `navResizable` lets the edge of the pages be dragged in the same way, from 180px to 480px, with `navWidth` and `onNavWidthChange` to keep the width
+- The button of the menu is in a wide window too. It hides the pages and shows them again. `navCollapsible={false}` takes the button away. With `navCollapsible="rail"` it folds them to a row of icons instead: give every item of the `NavList` an `icon`, and its title becomes the name and the tooltip of the icon
+- `navResizable` lets the edge of the pages be dragged in the same way, from 180px to 480px. Dragged to the edge of the window it closes them, and from there it brings them back
+- `remember="coffee-shop"` keeps in the browser how wide both sides are and whether they are open, for the next visit. The name is yours: apps at the same address, such as those of one GitHub Pages site, need different names. To keep it yourself, give `navWidth` and `onNavWidthChange`, `navOpen` and `onNavOpenChange`. Your value comes first then
+- `navNarrow="side"` leaves the pages at the side in a narrow window of a computer. Phones and tablets still have the button
+- Without a script the button could do nothing, so it comes when the script runs. With `navCollapsible` written out, it is in the HTML of the server too, and nothing in the bar moves. The browser puts back what it remembers when the script runs: where the first picture has to be right, keep the values in a cookie and give them as `navWidth` and `navOpen`
 - Closing and opening in a wide window needs JavaScript in the browser. Where hono draws on the server alone, decide `asideOpen` there, for example from the address
 
 <!-- props: AppLayout -->

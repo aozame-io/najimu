@@ -7,6 +7,7 @@ import { MenuIcon, PanelRightIcon } from '#icons';
 import { cx } from '../../src/dom';
 import { IconButton } from '../buttons/button';
 import { NavCompactContext } from '../lib/context';
+import { SCROLLS } from '../navigation/navScroll';
 import { Drawer } from '../overlays/modals';
 import { enCommon } from '../words/wordsCommon';
 import type { AppLayoutProps } from './appLayout';
@@ -19,6 +20,7 @@ const useWords = /* @__PURE__ */ wordsOf(enCommon);
 
 type AsideProps = Pick<
   AppLayoutProps,
+  | 'remember'
   | 'aside'
   | 'asideOpen'
   | 'defaultAsideOpen'
@@ -33,10 +35,13 @@ type AsideProps = Pick<
 export function useAside(props: AsideProps) {
   const { id, label, aside, asideResizable = false } = props;
   const drawer = `${id}-drawer`;
+  const memory = { name: props.remember, side: 'aside', isDrawer: true } as const;
   const { isOpen, setOpen, partRef, buttonRef } = useSide<HTMLElement>(
     props.asideOpen,
     props.defaultAsideOpen ?? true,
     props.onAsideOpenChange,
+    false,
+    memory,
   );
   const { width, handleRef } = useSideWidth(
     ASIDE,
@@ -44,6 +49,8 @@ export function useAside(props: AsideProps) {
     props.defaultAsideWidth,
     props.onAsideWidthChange,
     asideResizable,
+    undefined,
+    memory,
   );
   useSideDrawer(drawer, isOpen, setOpen);
   const buttons = (
@@ -93,7 +100,16 @@ export function useAside(props: AsideProps) {
 
 type PagesProps = Pick<
   AppLayoutProps,
-  'nav' | 'navCollapsible' | 'navResizable' | 'navWidth' | 'defaultNavWidth' | 'onNavWidthChange'
+  | 'remember'
+  | 'nav'
+  | 'navCollapsible'
+  | 'navOpen'
+  | 'defaultNavOpen'
+  | 'onNavOpenChange'
+  | 'navResizable'
+  | 'navWidth'
+  | 'defaultNavWidth'
+  | 'onNavWidthChange'
 > & { id: string; menu: string };
 
 /** The pages at the start: their button in a wide window, and they themselves, whole or as icons. */
@@ -101,30 +117,33 @@ export function usePages(props: PagesProps) {
   const { id, menu, nav, navCollapsible = false, navResizable = false } = props;
   const words = useWords();
   const isRailKind = navCollapsible === 'rail';
+  const canClose = navCollapsible !== false;
+  const memory = { name: props.remember, side: 'nav' } as const;
   const { isOpen, setOpen, partRef, buttonRef } = useSide<HTMLDivElement>(
-    undefined,
-    true,
-    undefined,
+    props.navOpen,
+    props.defaultNavOpen ?? true,
+    props.onNavOpenChange,
     isRailKind,
+    memory,
   );
-  const isWhole = isOpen || navCollapsible === false;
+  const isWhole = isOpen || !canClose;
   const isRail = !isWhole && isRailKind;
-  // Folded, the handle is gone, and the one that comes back has to be listened to again
-  const hasHandle = navResizable && isWhole;
   const { width, handleRef } = useSideWidth(
     PAGES,
     props.navWidth,
     props.defaultNavWidth,
     props.onNavWidthChange,
-    hasHandle,
+    navResizable,
+    canClose ? { isOpen, setOpen } : undefined,
+    memory,
   );
   const buttons = (
     <>
       <span className={s['opener']}>
         <IconButton icon={<MenuIcon />} label={words.menu} opens={menu} size="l" />
       </span>
-      {navCollapsible === false ? null : (
-        <span ref={buttonRef} className={s['wide-only']}>
+      {canClose ? (
+        <span ref={buttonRef} className={cx(s['wide-only'], s['nav-button'])}>
           <IconButton
             icon={<MenuIcon />}
             label={words.menu}
@@ -134,24 +153,27 @@ export function usePages(props: PagesProps) {
             onClick={() => setOpen(!isWhole)}
           />
         </span>
-      )}
+      ) : null}
     </>
   );
   const part = (
     <div
-      ref={partRef}
       id={id}
       className={cx(s['side'], isRail && s['is-rail'], !isWhole && !isRail && s['is-closed'])}
-      style={hasHandle ? { width: `${String(width)}px` } : undefined}
+      style={navResizable && isWhole ? { width: `${String(width)}px` } : undefined}
     >
-      <NavCompactContext.Provider value={isRail}>{nav}</NavCompactContext.Provider>
-      {hasHandle ? (
+      {/* What is in it scrolls, and the handle stays. The focus on the handle is not in the pages */}
+      <div {...SCROLLS} ref={partRef} className={s['side-body']}>
+        <NavCompactContext.Provider value={isRail}>{nav}</NavCompactContext.Provider>
+      </div>
+      {navResizable ? (
         <SideHandle
           handleRef={handleRef}
           shape={PAGES}
           controls={id}
           label={words.menu}
-          width={width}
+          width={isWhole ? width : 0}
+          closes={canClose}
         />
       ) : null}
     </div>
