@@ -116,7 +116,7 @@ describe('1 つのサイトに 2 つのガイド', () => {
   });
 
   test('検索は、開いているガイドのページを先に出す', async () => {
-    const search = searchIn(JSON.parse(await read('search/en.json')) as Entry[]);
+    const { withWords: search } = searchIn(JSON.parse(await read('search/en.json')) as Entry[]);
     expect(search('install', 'web/')[0]?.id).toBe('web/install');
     expect(search('install', 'window/')[0]?.id).toBe('window/install');
     expect(search('install', 'window/')).toHaveLength(search('install').length);

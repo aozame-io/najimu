@@ -17,6 +17,8 @@ export type SiteLanguage = {
   lang: string;
   words: DocsWords;
   places: readonly Place[];
+  /** Whether the search finds pages by their meaning, where the site has that. */
+  hasMeaning: boolean;
   /** The places in each guide. */
   guides: Readonly<Record<string, readonly Place[]>>;
   footer: string;
@@ -43,6 +45,8 @@ export type Slots = {
   // oxlint-disable-next-line typescript/no-explicit-any -- each has props of its own, which the build writes
   islands: Readonly<Record<string, () => Promise<{ default: ComponentType<any> }>>>;
   more?: (() => Promise<{ default: SearchMore }>) | undefined;
+  /** The script that finds pages by their meaning, from the path of the build. */
+  meaning?: string | undefined;
 };
 
 const SiteContext = createContext<{ site: Site; slots: Slots } | undefined>(undefined);

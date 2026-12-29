@@ -1,6 +1,6 @@
 {
   "name": "@najimu/docs",
-  "version": "0.2.0-alpha.6",
+  "version": "0.2.0-alpha.7",
   "private": true,
   "description": "A documentation site from a folder of Markdown, in the look of Najimu and in your own theme",
   "keywords": [
@@ -23,7 +23,9 @@
   "type": "module",
   "exports": {
     ".": "./src/index.ts",
-    "./view": "./src/view/client.tsx"
+    "./view": "./src/view/client.tsx",
+    "./embed": "./src/meaning/embed.ts",
+    "./meaning": "./src/meaning/worker.ts"
   },
   "dependencies": {
     "@najimu/core": "workspace:*",
@@ -36,6 +38,7 @@
     "shiki": "^4.8.3"
   },
   "devDependencies": {
+    "onnxruntime-web": "1.31.1",
     "preact": "11.3.0"
   },
   "bin": {

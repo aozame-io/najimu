@@ -51,6 +51,11 @@ export type CommandPaletteProps = LoadProps & {
    * none when it closes.
    */
   onSearch?: ((text: string) => void) | undefined;
+  /**
+   * The id of the command that Enter runs until the arrows are used, else the first. For commands that come late above the
+   * others: with the one that was first here, the choice stays where it is.
+   */
+  ready?: string | undefined;
   /** What is said, and shown when there is none. */
   countText?: (count: number) => string;
 };
@@ -66,6 +71,7 @@ export function CommandPalette({
   searchLabel,
   commands,
   onSearch,
+  ready,
   countText,
   ...load
 }: CommandPaletteProps) {
@@ -79,7 +85,8 @@ export function CommandPalette({
   const [active, setActive] = useState<string | undefined>(undefined);
   const shown = onSearch === undefined ? matching(commands, text) : commands;
   // The best one is ready for Enter
-  const at = active ?? moved(shown, undefined, 'first');
+  const best = shown.some(({ id: each }) => each === ready) ? ready : undefined;
+  const at = active ?? best ?? moved(shown, undefined, 'first');
   const empty = (): void => {
     if (text !== '') onSearch?.('');
     setText('');
