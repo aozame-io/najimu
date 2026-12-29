@@ -1,7 +1,7 @@
 /** @jsxRuntime automatic */
 /** @jsxImportSource #jsx */
 import { safeProps, type SafeProps } from '#core/internal';
-import { useEffect, useId, useRef, type ReactNode } from '#jsx';
+import { useId, useLayoutEffect, useRef, type ReactNode } from '#jsx';
 
 import { cx } from '../../src/dom';
 import { closeQuietly, useClosedLast } from './closeQuietly';
@@ -42,8 +42,9 @@ export function Dialog({
   const titleId = `${id}-title`;
   const titleRef = useRef<HTMLHeadingElement>(null);
   // Only when `open` changes. The browser closes it before it tells the app: a draw in between, for
-  // anything else that changed, must not open it again
-  useEffect(() => {
+  // anything else that changed, must not open it again. Before the next key, not after the next
+  // frame: what is typed right after a shortcut belongs in its field
+  useLayoutEffect(() => {
     const dialog = titleRef.current?.closest('dialog') ?? null;
     if (open === undefined || dialog === null || dialog.open === open) return;
     if (open) dialog.showModal();
