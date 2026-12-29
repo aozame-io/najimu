@@ -209,7 +209,7 @@ function Tools({ page, onSearch }: { page: Page; onSearch: () => void }) {
   );
 }
 
-/** The head of the bar. With the menu closed it is where it was at the head of the menu. */
+/** The start of the bar, after the button of the menu. */
 function Head({ page }: { page: Page }) {
   return (
     <div class="g-head">
