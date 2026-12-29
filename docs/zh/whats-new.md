@@ -5,18 +5,20 @@
 
 ```sh
 bun add @najimu/ui         # 0.1.4
-bun add @najimu/ui@alpha   # 0.2.0-alpha.6
+bun add @najimu/ui@alpha   # 0.2.0-alpha.7
 ```
 
 应用中所有 `@najimu` 包都要使用相同的版本。
 
-## 0.2.0-alpha.6 之后 {#after-020-alpha6}
-
-尚未发布到 npm，将包含在下一个版本中。
+## 0.2.0-alpha.7 {#020-alpha7}
 
 - 在 `@najimu/docs` 中设置 `search.meaning` 后，用句子搜索时也会显示意思相近的页面。参见[用法（英文）](https://github.com/aozame-io/najimu/tree/main/packages/docs#search-by-meaning)
 - `CommandPalette` 增加了 `ready`：上方稍后再出现内容时，选中的位置不变。参见[菜单、对话框和弹出框](./components/overlays.md#all-actions-by-name)
 - 在手机上，表格中作为行名称的列可以比以前更窄，因此列数较少的表格无需横向滚动就能完整显示。参见[列表和表格](./components/data.md#tables-on-a-phone)
+- 在同一个应用中同时使用 `@najimu/maps` 和 `@najimu/street-map` 时，地图和按钮的外观不再互相影响
+- 带有 `before` 或 `after` 的 `TextField` 不再超出较窄的表单
+- 执行 `astro build` 后，岛屿之外的组件不再丢失样式。为 Najimu 设置的 `vite.resolve.noExternal` 可以删除。参见 [Astro](./frameworks/astro.md)
+- 指南新增了 [React](./frameworks/react.md)、[Next.js](./frameworks/nextjs.md)、[Astro](./frameworks/astro.md)、[Preact](./frameworks/preact.md) 和 [Hono](./frameworks/hono.md) 的页面
 
 ## 0.2.0-alpha.6 {#020-alpha6}
 
@@ -121,4 +123,4 @@ bun add @najimu/ui@alpha   # 0.2.0-alpha.6
 - [0.1.1](https://github.com/aozame-io/najimu/releases/tag/v0.1.1)：修正了 `Carousel` 和 `EventTimeline`，`ScatterChart` 可以使用日期和时间，并加入了[检查页面的工具](./components/page-tools.md)
 - [0.1.0](https://github.com/aozame-io/najimu/releases/tag/v0.1.0)：第一个版本
 
-<!-- translated from: 265d11cbac98 -->
+<!-- translated from: e4b047b50f77 -->
