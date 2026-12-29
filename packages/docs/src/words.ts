@@ -24,6 +24,8 @@ export type DocsWords = {
   morePage: string;
   openMarkdown: string;
   copyMarkdownLink: string;
+  /** The `llms.txt` of the guide, or of the site. */
+  openList: string;
   pageRefused: string;
   home: string;
   /** On top of the pages of a prerelease, with `{version}` in it. The command comes after it. */
@@ -40,6 +42,8 @@ export type DocsWords = {
   /** The titles of the boxes `::: info` and the like, where they have none of their own. */
   info: string;
   tip: string;
+  /** For `> [!IMPORTANT]`. */
+  important: string;
   warning: string;
   danger: string;
   details: string;
@@ -67,6 +71,7 @@ const en: DocsWords = {
   morePage: 'This page as Markdown',
   openMarkdown: 'Open as Markdown',
   copyMarkdownLink: 'Copy the link to the Markdown',
+  openList: 'Open the list of pages (llms.txt)',
   pageRefused: 'It could not be copied. Open the page as Markdown and copy it there.',
   home: 'Back to the top page',
   prerelease: 'These pages describe {version}, a prerelease.',
@@ -79,6 +84,7 @@ const en: DocsWords = {
   outdatedLink: 'Read the original',
   info: 'Info',
   tip: 'Tip',
+  important: 'Important',
   warning: 'Warning',
   danger: 'Danger',
   details: 'Details',
@@ -106,6 +112,7 @@ const ja: DocsWords = {
   morePage: 'このページの Markdown',
   openMarkdown: 'Markdown で開く',
   copyMarkdownLink: 'Markdown の URL をコピー',
+  openList: 'ページの一覧を開く（llms.txt）',
   pageRefused: 'コピーできませんでした。Markdown で開いて、そこからコピーしてください。',
   home: 'トップページへ戻る',
   prerelease: 'プレリリース {version} のドキュメントです。',
@@ -117,6 +124,7 @@ const ja: DocsWords = {
   outdatedLink: '原文を読む',
   info: '情報',
   tip: 'ヒント',
+  important: '重要',
   warning: '注意',
   danger: '危険',
   details: 'くわしく',
@@ -144,6 +152,7 @@ const zh: DocsWords = {
   morePage: '本页的 Markdown',
   openMarkdown: '以 Markdown 打开',
   copyMarkdownLink: '复制 Markdown 的链接',
+  openList: '打开页面列表（llms.txt）',
   pageRefused: '无法复制。请以 Markdown 打开本页，再从那里复制。',
   home: '返回首页',
   prerelease: '本文档对应预发布版本 {version}。',
@@ -154,6 +163,7 @@ const zh: DocsWords = {
   outdatedLink: '阅读原文',
   info: '信息',
   tip: '提示',
+  important: '重要',
   warning: '注意',
   danger: '危险',
   details: '详细信息',

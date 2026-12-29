@@ -8,9 +8,9 @@ import { posix } from 'node:path';
 
 import type { Docs } from './config';
 import { siteHref, type SidebarSection } from './pages';
+import { pathOf } from './paths';
 
-/** The name of the file. A translated one is in the folder of its language. */
-export const LLMS_FILE = 'llms.txt';
+export { LLMS_FILE } from './view/page';
 
 export type LlmsGuide = { name: string; summary: string; href: string };
 
@@ -67,15 +67,22 @@ export type MarkdownSource = {
   url: string;
   /** Undefined where the site does not say. */
   version: string | undefined;
+  /** The name of its guide, on a site with several. */
+  guide?: string | undefined;
+  /** The pages it links to that have no Markdown, as files like `file`. */
+  fronts?: ReadonlySet<string>;
   /** Changes the text that is not code before anything else, such as marks of the project's own. */
   expand?: (text: string) => string;
 };
 
 /** Opens from wherever it is pasted. A page of the site stays Markdown there. */
-function absolute(docs: Docs, href: string, { file, home }: MarkdownSource): string {
+function absolute(docs: Docs, href: string, { file, home, fronts }: MarkdownSource): string {
   const to = siteHref(docs, file, href) ?? href;
   if (/^(?:[a-z][\w+.-]*:|[#/])/iu.test(to)) return to.startsWith('/') ? href : to;
-  return home + posix.join(posix.dirname(file), to);
+  const [path = '', hash] = to.split('#');
+  const target = posix.join(posix.dirname(file), path);
+  const place = fronts?.has(target) === true ? pathOf(target) : target;
+  return `${home}${place}${hash === undefined ? '' : `#${hash}`}`;
 }
 
 /** Without what is only for the site or only for GitHub */
@@ -91,14 +98,20 @@ const proseOf = (docs: Docs, text: string, source: MarkdownSource): string =>
       (_, href: string) => `](${absolute(docs, href, source)})`,
     );
 
-/** A page as Markdown. Its head says which page of which version it is. */
-export function pageMarkdown(docs: Docs, source: MarkdownSource): string {
-  const { title, url, version, markdown } = source;
-  // Every second part is code
-  const parts = markdown.split(/^(?<fence>(?<mark>`{3,})[^\n]*\n[\s\S]*?^\k<mark>)$/gmu);
-  const body = parts
+/** Every second part is code. */
+const partsOf = (markdown: string): string[] =>
+  markdown
+    .split(/^(?<fence>(?<mark>`{3,})[^\n]*\n[\s\S]*?^\k<mark>)$/gmu)
     // The named mark comes after each code as a part of its own
-    .filter((_, i) => i % 3 !== 2)
+    .filter((_, i) => i % 3 !== 2);
+
+export const outsideCode = (markdown: string): string[] =>
+  partsOf(markdown).filter((_, i) => i % 2 === 0);
+
+/** A page as Markdown. Its head says which page of which guide and version it is. */
+export function pageMarkdown(docs: Docs, source: MarkdownSource): string {
+  const { title, url, version, guide, markdown } = source;
+  const body = partsOf(markdown)
     .map((part, i) => (i % 2 === 1 ? part : proseOf(docs, part, source)))
     .join('')
     .replaceAll(/\n{3,}/gu, '\n\n')
@@ -107,6 +120,7 @@ export function pageMarkdown(docs: Docs, source: MarkdownSource): string {
     '---',
     `title: ${JSON.stringify(title)}`,
     `url: ${url}`,
+    ...(guide === undefined ? [] : [`guide: ${JSON.stringify(guide)}`]),
     ...(version === undefined ? [] : [`${docs.key}: ${version}`]),
     '---',
     '',

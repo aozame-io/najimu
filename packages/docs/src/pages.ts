@@ -50,7 +50,7 @@ export function sidebarFromReadme(
       ([, text = '', path = '']) =>
         !path.endsWith('.md') || docs.isExcluded(within + path)
           ? []
-          : [{ text: text.replace(/^\w/u, (c) => c.toUpperCase()), link: `${base}${path}` }],
+          : [{ text, link: `${base}${path}` }],
     );
     return items.length === 0
       ? []
