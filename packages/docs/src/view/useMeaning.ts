@@ -40,7 +40,7 @@ type Question = {
  */
 export function useMeaning(page: Page, { text, headings, here }: Question): Near {
   const { site, slots } = useSite();
-  const { key: language } = useLanguage(page.code);
+  const { key: language, hasMeaning } = useLanguage(page.code);
   const workerRef = useRef<Worker | undefined>(undefined);
   const countRef = useRef(0);
   const [found, setFound] = useState<readonly string[]>([]);
@@ -56,7 +56,11 @@ export function useMeaning(page: Page, { text, headings, here }: Question): Near
   const typed = text.trim();
   const isBelow = isEnough(typed, (headings ?? []).slice(0, FEW));
   const isWanted =
-    !failed && typed !== '' && headings !== undefined && (!isBelow || headings.length < FEW);
+    hasMeaning &&
+    !failed &&
+    typed !== '' &&
+    headings !== undefined &&
+    (!isBelow || headings.length < FEW);
   const { base } = page;
   const { layout } = site.storage;
   const script = isWanted ? slots.meaning : undefined;

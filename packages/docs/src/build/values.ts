@@ -65,6 +65,7 @@ export async function siteOf(docs: Docs, root: string): Promise<Site> {
     lang: language.lang,
     words: language.words,
     places: placesOf(docs, docs.nav, { code, key }),
+    hasMeaning: docs.meaningIn.includes(key),
     guides: Object.fromEntries(
       Object.entries(docs.guides).map(([guide, { nav }]) => [
         guide,

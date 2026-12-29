@@ -83,6 +83,14 @@ test('コードの例は、ほかに文が無い見出しでだけ読む', () =>
   expect(proseEntries('p', 'P', html).map(({ text }) => text)).toEqual(['Words', 'code b']);
 });
 
+test('languages に書いた言語の人だけに出る。知らない言語は、作り始める前に止まる', () => {
+  expect(example({ search: { meaning: true } }).meaningIn).toEqual(['en', 'ja', 'zh']);
+  expect(example({ search: { meaning: { languages: ['ja'] } } }).meaningIn).toEqual(['ja']);
+  expect(() => example({ search: { meaning: { languages: ['jp'] } } })).toThrow(
+    'jp is not in languages',
+  );
+});
+
 test('書かなければ動かず、トップページと exclude のページは、どの設定でも出ない', () => {
   expect(example().hasMeaning).toBeUndefined();
   expect(example({ search: { meaning: false } }).hasMeaning).toBeUndefined();

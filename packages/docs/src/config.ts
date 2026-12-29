@@ -140,6 +140,8 @@ export type DocsConfig = {
 export type MeaningOptions = {
   /** Pages that it does not show, such as news: globs from the folder of the pages. The top page never is. */
   exclude?: readonly string[];
+  /** Only for readers of these languages, by their keys. Else for all of them. */
+  languages?: readonly string[];
 };
 
 export type ExpandedPage = {
@@ -182,6 +184,8 @@ export type Docs = Readonly<{
   searchMore: string | undefined;
   /** Whether a page can be found by its meaning. Not there where that is off. */
   hasMeaning: ((page: string) => boolean) | undefined;
+  /** The keys of the languages whose readers can find it so. */
+  meaningIn: readonly string[];
   expand: (markdown: string, page: ExpandedPage) => string;
   isOutdated: ((original: string, translated: string) => boolean) | undefined;
   codeLanguages: readonly string[];

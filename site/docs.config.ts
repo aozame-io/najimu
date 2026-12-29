@@ -80,7 +80,8 @@ export default defineDocs({
   },
   wide: ['components/index.md'],
   // 友だちに聞くような文でも見つかる。知らせのページは、どの文にも少しずつ近いので出さない
-  search: { meaning: { exclude: ['whats-new.md', 'upgrading.md'] } },
+  // 中国語は、言葉の検索のほうが当たるので入れない
+  search: { meaning: { exclude: ['whats-new.md', 'upgrading.md'], languages: ['en', 'ja'] } },
   expand: (markdown, page) =>
     page.for === 'ai'
       ? expandProps(describe, translationOf(page.file)?.code)(markdown)

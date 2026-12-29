@@ -83,6 +83,11 @@ export function defineDocs(config: DocsConfig): Docs {
     .replaceAll(/[^\p{L}\p{N}]+/gu, '-')
     .replaceAll(/^-|-$/gu, '');
   if (key === '') return stop('name needs a letter');
+  const meaning = config.search?.meaning;
+  const codes = Object.keys(languages);
+  const meaningIn = (typeof meaning === 'object' ? meaning.languages : undefined) ?? codes;
+  const unknown = meaningIn.find((one) => !codes.includes(one));
+  if (unknown !== undefined) return stop(`search.meaning: ${unknown} is not in languages`);
   const { blocks = {}, head = [], pages = {}, styles = [], nav = [] } = config;
   const unnamed = Object.keys(blocks).find((one) => !BLOCK.test(one));
   if (unnamed !== undefined)
@@ -132,7 +137,8 @@ export function defineDocs(config: DocsConfig): Docs {
     blocks,
     isWide: matcher(config.wide ?? []),
     searchMore: config.search?.more,
-    hasMeaning: meaningOf(config.search?.meaning, Object.keys(guides)),
+    hasMeaning: meaningOf(meaning, Object.keys(guides)),
+    meaningIn,
     expand: config.expand ?? ((markdown) => markdown),
     isOutdated: config.isOutdated,
     codeLanguages: config.codeLanguages ?? [],

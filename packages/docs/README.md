@@ -147,6 +147,7 @@ defineDocs({
 
 - Up to three pages come above the others when the reader types a sentence. A few words, and words that are in a heading,
   bring the same as before.
+- `languages: ['en', 'ja']` has it only for readers of those, such as where it finds no more than the words do.
 - It all happens in the reader's browser, and nothing they type is sent. The first question that needs it loads about
   17 MB in the background, once. A browser that saves data, or has a very slow line, does not load it.
 - `exclude` keeps out pages that are a little near to everything, such as news.

@@ -17,6 +17,8 @@ export type SiteLanguage = {
   lang: string;
   words: DocsWords;
   places: readonly Place[];
+  /** Whether the search finds pages by their meaning, where the site has that. */
+  hasMeaning: boolean;
   /** The places in each guide. */
   guides: Readonly<Record<string, readonly Place[]>>;
   footer: string;
