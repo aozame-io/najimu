@@ -10,6 +10,12 @@ bun add @najimu/ui@alpha   # 0.2.0-alpha.6
 
 アプリで使う `@najimu` のパッケージは、全部同じ版にそろえてください。
 
+## 0.2.0-alpha.6 より後 {#after-020-alpha6}
+
+まだ npm にはありません。次の版に入ります。
+
+- スマホで、表の行の名前の列が前より狭くなるようにしました。列の少ない表なら、横にスクロールせずに収まります。[一覧と表](./components/data.md#tables-on-a-phone)を見てください
+
 ## 0.2.0-alpha.6 {#020-alpha6}
 
 ボタンの props が変わり、文字と操作する部品が大きくなります。上げる前に[版を上げる](./upgrading.md#the-colors-are-ink)を読んでください。
@@ -123,4 +129,4 @@ bun add @najimu/ui@alpha   # 0.2.0-alpha.6
 - [0.1.1](https://github.com/aozame-io/najimu/releases/tag/v0.1.1): `Carousel` と `EventTimeline` を直し、`ScatterChart` で日付と時刻を使えるようにしました。[ページを調べる道具](./components/page-tools.md)も入りました
 - [0.1.0](https://github.com/aozame-io/najimu/releases/tag/v0.1.0): 最初の版です
 
-<!-- translated from: 67704e6e369f -->
+<!-- translated from: 887208455b08 -->
