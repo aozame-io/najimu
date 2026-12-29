@@ -6,6 +6,7 @@ import { h } from 'preact';
 import { renderToString } from 'preact-render-to-string';
 
 import type { currentChannel } from '../channels';
+import { componentNames, saidCount } from '../componentCount';
 import config from '../docs.config';
 import { expandProps } from '../llms';
 import { LOCALES, translationOf } from '../locales';
@@ -100,6 +101,8 @@ export async function createGuide(docs: string, channel: Channel, temp: string):
     shown.map(({ path }) => `${path}.md`),
     temp,
   );
+  const names = await componentNames();
+  const count = saidCount(names.length);
   const read = (page: string): Promise<string> => Bun.file(join(docs, page)).text();
 
   async function build(file: string): Promise<Built> {
@@ -120,6 +123,7 @@ export async function createGuide(docs: string, channel: Channel, temp: string):
               base,
               code,
               hero,
+              count,
               tiles: homeTiles(own),
               install: render(file, INSTALL).html,
               body,

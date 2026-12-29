@@ -273,6 +273,42 @@ html {
   border-radius: var(--najimu-radius-m);
 }
 
+/* 表の中の版と、測り方の注意 */
+.g-part td,
+.g-part thead th:not(:first-child) {
+  font-variant-numeric: tabular-nums;
+  text-align: end;
+}
+
+.g-part th small,
+.g-notes {
+  font-size: var(--najimu-text-s);
+  font-weight: var(--najimu-weight-normal);
+  color: var(--najimu-text-muted);
+}
+
+/* 3 列なので、狭い画面でも横に送らずに全部見せる */
+@media (width <= 760px) {
+  .g-part :has(> table) {
+    --table-name-width: 0;
+  }
+
+  .g-part :is(th, td) {
+    padding-inline: var(--najimu-space-s);
+  }
+
+  .g-part th small {
+    display: block;
+  }
+}
+
+.g-notes {
+  max-width: 64em;
+  padding-inline-start: 1.25em;
+  margin: 0;
+  line-height: 1.75;
+}
+
 /* props の表 */
 .najimu-props table {
   font-size: var(--najimu-text-m);
