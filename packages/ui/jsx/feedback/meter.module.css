@@ -27,6 +27,10 @@
   scale: -1 1;
 }
 
+.is-success .bar {
+  fill: var(--najimu-success);
+}
+
 .is-warning .bar {
   fill: var(--najimu-warning);
 }

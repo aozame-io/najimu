@@ -317,7 +317,8 @@ export const PROPS_JA: Readonly<Record<string, string>> = {
   'What is measured, for screen readers.': '何の量か。読み上げソフト用です。',
   'The value in words: `3 of 5 GB`. Say there, too, what the color says.':
     '言葉での値。例: `3 of 5 GB`。色が伝えていることも、ここに書きます。',
-  'Whether it is getting too much, or too little.': '多すぎる、または少なすぎるか。',
+  'Whether it is enough, getting too much, or too little.':
+    '足りているか、多すぎるか、少なすぎるか。',
   'The name of this part of the page: `Breadcrumbs`.': 'ページのこの部分の名前。例: `Breadcrumbs`',
   'From the top to the page itself, which needs no `href`.':
     '一番上から今のページまで。今のページには `href` は要りません。',
@@ -726,8 +727,8 @@ export const PROPS_JA: Readonly<Record<string, string>> = {
     'どう変わったか。向きが言葉で分かるように書きます。例: `12% more than last week`',
   'An arrow in front of `change`. It is not read: the words say it.':
     '`change` の前の矢印。読み上げません。向きは言葉で伝えます。',
-  'Whether the change is good or bad. Up is not always good, so it is yours to say.':
-    '変化が良いか悪いか。増えるのがいつも良いとは限らないので、使う側が決めます。',
+  'Whether the change is good, to be watched, or bad. Up is not always good, so it is yours to say.':
+    '変化が良いか、気をつけるか、悪いか。増えるのがいつも良いとは限らないので、使う側が決めます。',
   'Small, below everything: where the number comes from, or when.':
     'いちばん下に小さく出すもの。数字の出どころや、いつの数字かなど。',
   'What the list is of, for screen readers: `History of the order`.':

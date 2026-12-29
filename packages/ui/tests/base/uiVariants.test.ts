@@ -50,7 +50,7 @@ describe('how a part looks', () => {
         jsx(Dot, { tone: 'neutral' }),
         jsx(Dot, { tone: 'success' }),
         jsx(Notice, { children }),
-        jsx(Notice, { tone: 'info', children }),
+        jsx(Notice, { tone: 'neutral', children }),
         jsx(Notice, { tone: 'warning', children }),
       ),
     ).toEqual([

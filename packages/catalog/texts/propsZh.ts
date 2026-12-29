@@ -303,7 +303,7 @@ export const PROPS_ZH: Readonly<Record<string, string>> = {
   'What is measured, for screen readers.': '度量的是什么，供屏幕阅读器使用。',
   'The value in words: `3 of 5 GB`. Say there, too, what the color says.':
     '用文字表示的值：`3 of 5 GB`。颜色表达的意思也请写在这里。',
-  'Whether it is getting too much, or too little.': '是否过多或过少。',
+  'Whether it is enough, getting too much, or too little.': '是否足够、过多或过少。',
   'The name of this part of the page: `Breadcrumbs`.': '页面这一部分的名称：`Breadcrumbs`。',
   'From the top to the page itself, which needs no `href`.':
     '从最上层到当前页面。当前页面不需要 `href`。',
@@ -695,8 +695,8 @@ export const PROPS_ZH: Readonly<Record<string, string>> = {
     '变化情况，文字本身要说明方向，例如 `12% more than last week`。',
   'An arrow in front of `change`. It is not read: the words say it.':
     '`change` 前面的箭头。不会被读出：方向由文字说明。',
-  'Whether the change is good or bad. Up is not always good, so it is yours to say.':
-    '变化是好是坏。上升不一定是好事，所以由你来决定。',
+  'Whether the change is good, to be watched, or bad. Up is not always good, so it is yours to say.':
+    '变化是好、需要留意还是不好。上升不一定是好事，所以由你来决定。',
   'Small, below everything: where the number comes from, or when.':
     '显示在最下方的小字：数字的来源或时间。',
   'What the list is of, for screen readers: `History of the order`.':

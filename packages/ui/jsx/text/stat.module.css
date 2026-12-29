@@ -63,6 +63,10 @@
   color: var(--najimu-success);
 }
 
+.change.is-warning {
+  color: var(--najimu-warning);
+}
+
 .change.is-danger {
   color: var(--najimu-danger);
 }

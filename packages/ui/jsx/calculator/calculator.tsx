@@ -6,7 +6,7 @@ import { useRef, useState, type ReactNode } from '#jsx';
 
 import { cx } from '../../src/dom';
 import { Button } from '../buttons/button';
-import { KeyButton, KeyPad, KeyRow, type KeyTone } from '../keyboard/keyButton';
+import { KeyButton, KeyPad, KeyRow, type KeyEmphasis } from '../keyboard/keyButton';
 import { VisuallyHidden } from '../layout/layout';
 import { useLocale } from '../lib/context';
 import { lookOf, type LookProps } from '../lib/look';
@@ -50,7 +50,7 @@ const ROWS: readonly (readonly CalcKey[])[] = [
   ['negate', '0', 'point', 'equals'],
 ];
 
-type Face = { label: ReactNode; name: string; tone?: KeyTone };
+type Face = { label: ReactNode; name: string; emphasis?: KeyEmphasis };
 
 /** A sign on a key. Screen readers hear the name of the key in place of it. */
 const sign = (text: string): ReactNode => <span aria-hidden="true">{text}</span>;
@@ -66,11 +66,11 @@ function facesOf(
     percent: { label: sign('%'), name: words.calcPercent },
     negate: { label: sign('±'), name: words.calcNegate },
     point: { label: sign(formatNumber('0.', locale).slice(-1)), name: words.calcPoint },
-    divide: { label: sign(OPERATOR_SIGNS.divide), name: words.calcDivide, tone: 'strong' },
-    multiply: { label: sign(OPERATOR_SIGNS.multiply), name: words.calcMultiply, tone: 'strong' },
-    subtract: { label: sign(OPERATOR_SIGNS.subtract), name: words.calcSubtract, tone: 'strong' },
-    add: { label: sign(OPERATOR_SIGNS.add), name: words.calcAdd, tone: 'strong' },
-    equals: { label: sign('='), name: words.calcEquals, tone: 'accent' },
+    divide: { label: sign(OPERATOR_SIGNS.divide), name: words.calcDivide, emphasis: 'quiet' },
+    multiply: { label: sign(OPERATOR_SIGNS.multiply), name: words.calcMultiply, emphasis: 'quiet' },
+    subtract: { label: sign(OPERATOR_SIGNS.subtract), name: words.calcSubtract, emphasis: 'quiet' },
+    add: { label: sign(OPERATOR_SIGNS.add), name: words.calcAdd, emphasis: 'quiet' },
+    equals: { label: sign('='), name: words.calcEquals, emphasis: 'strong' },
   };
 }
 
@@ -171,7 +171,7 @@ export function Calculator({
                 key={key}
                 label={faces[key]?.label ?? key}
                 name={faces[key]?.name}
-                tone={faces[key]?.tone}
+                emphasis={faces[key]?.emphasis}
                 repeat={key === 'erase'}
                 onPress={() => {
                   focusDisplay(displayRef.current);

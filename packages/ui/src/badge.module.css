@@ -22,10 +22,10 @@
   height: var(--najimu-icon-s);
 }
 
-/* A step nearer to the text: on a card in the dark theme the accent alone does not reach 4.5:1 */
+/* The one to notice first. Solid: in ink a soft one looks the same as one that says nothing */
 .badge.is-accent {
-  color: color-mix(in srgb, var(--najimu-accent-text) 85%, var(--najimu-text));
-  background: var(--najimu-accent-soft);
+  color: var(--najimu-on-accent-mark);
+  background: var(--najimu-accent-mark);
 }
 
 .badge.is-success {
@@ -44,12 +44,19 @@
 }
 
 .dot {
+  box-sizing: border-box;
   display: inline-block;
   flex: none;
   width: 8px;
   height: 8px;
-  background: var(--najimu-text-muted);
+
+  /* Empty while it says nothing, so that it is told from the others without their color */
+  border: 2px solid var(--najimu-text-muted);
   border-radius: var(--najimu-radius-full);
+}
+
+.dot:is(.is-accent, .is-success, .is-warning, .is-danger) {
+  border: 0;
 }
 
 .dot.is-accent {
@@ -76,6 +83,10 @@
 
   .dot {
     forced-color-adjust: none;
+    border-color: CanvasText;
+  }
+
+  .dot:is(.is-accent, .is-success, .is-warning, .is-danger) {
     background: CanvasText;
   }
 }

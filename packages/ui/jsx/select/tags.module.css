@@ -31,9 +31,9 @@
 
 /* The colors of a `Badge`, with a line of the same color around */
 .tag.is-accent {
-  color: var(--najimu-accent-text);
-  background: var(--najimu-accent-soft);
-  border-color: color-mix(in srgb, currentcolor 30%, transparent);
+  color: var(--najimu-on-accent-mark);
+  background: var(--najimu-accent-mark);
+  border-color: transparent;
 }
 
 .tag.is-success {
@@ -52,4 +52,14 @@
   color: var(--najimu-danger);
   background: var(--najimu-danger-soft);
   border-color: color-mix(in srgb, currentcolor 30%, transparent);
+}
+
+/* The button that takes it away is on the ink */
+.tag.is-accent button,
+.tag.is-accent button:hover {
+  color: inherit;
+}
+
+.tag.is-accent button:hover {
+  background: color-mix(in srgb, currentcolor 20%, transparent);
 }

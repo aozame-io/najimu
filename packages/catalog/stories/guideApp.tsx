@@ -37,7 +37,7 @@ export function Expenses({ guide }: { guide?: Partial<GuideProps> }) {
         </Button>
       </Stack>
       <div id="expenses">
-        <Notice tone={sent > 0 ? 'success' : 'info'}>
+        <Notice tone={sent > 0 ? 'success' : 'neutral'}>
           {sent > 0 ? 'Waiting for your manager.' : 'No expenses yet.'}
         </Notice>
       </div>

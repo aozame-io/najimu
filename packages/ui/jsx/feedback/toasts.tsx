@@ -100,7 +100,7 @@ export function Toasts({ children }: { children?: ReactNode }) {
     <ToastContext.Provider value={show}>
       {children}
       <div {...AREA} ref={areaRef}>
-        {state.shown.map(({ id, text, tone = 'info', title, busy, action, seconds, turn }) => (
+        {state.shown.map(({ id, text, tone = 'neutral', title, busy, action, seconds, turn }) => (
           <TimedToast
             key={id}
             tone={tone}
