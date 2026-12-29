@@ -10,7 +10,7 @@ import {
 import { codeOfCss, isCssColor } from '../src/cssColor';
 import { h, toggleClass } from '../src/dom';
 import { CHECK, drawIcon } from '../src/icons';
-import { radioForKey } from '../src/keys';
+import { isComposing, radioForKey } from '../src/keys';
 import { codeOf, kept, type Change, type Part } from './colorShared';
 import { setInvalid, textField } from './field';
 
@@ -39,14 +39,6 @@ type InputProps = Change & {
 type InputFormat = ColorFormat | 'css' | 'text';
 /** Whether a color stays as it was typed. */
 const isAsTyped = (format: InputFormat): boolean => format === 'css' || format === 'text';
-
-/**
- * Whether the Enter takes a word of an input method (Japanese, Chinese, Korean). Safari no longer says
- * `isComposing` for it, but still gives it the key code of a conversion.
- */
-const isConverting = (e: KeyboardEvent): boolean =>
-  // oxlint-disable-next-line typescript/no-deprecated -- the only sign Safari gives for that Enter
-  e.isComposing || e.keyCode === 229;
 
 /** What was typed as the value it stands for, or nothing where it is no color. */
 function readTyped(text: string, format: InputFormat): string | undefined {
@@ -97,7 +89,7 @@ function inputPart({ label, format = 'hex', value, onChange, ...attrs }: InputPr
   const read = (): string | undefined => (isTyping ? readTyped(field.value, format) : undefined);
   field.addEventListener('blur', () => settle(read()));
   field.addEventListener('keydown', (e) => {
-    if (e.key !== 'Enter' || isConverting(e)) return;
+    if (e.key !== 'Enter' || isComposing(e)) return;
     // A form is sent only after this. What is no color stays, to be corrected
     const next = read();
     if (next !== undefined) settle(next);

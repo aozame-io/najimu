@@ -9,6 +9,21 @@ export type KeyEvent = Pick<
   'altKey' | 'ctrlKey' | 'currentTarget' | 'key' | 'metaKey' | 'preventDefault' | 'stopPropagation'
 >;
 
+/**
+ * Whether a key belongs to a conversion (Japanese, Chinese, Korean), and not to the field. Safari has
+ * ended it already when it tells of the Enter that takes the word: then only the key code says so.
+ */
+export const isInConversion = (e: Pick<KeyboardEvent, 'isComposing' | 'keyCode'>): boolean =>
+  // oxlint-disable-next-line typescript/no-deprecated -- the only sign Safari gives for that Enter
+  e.isComposing || e.keyCode === 229;
+
+/** The same for the key event of any framework. Each field that acts on Enter or Escape asks this first. */
+export function isComposing(e: object): boolean {
+  // React keeps the event of the browser here
+  const event = 'nativeEvent' in e ? e.nativeEvent : e;
+  return event instanceof KeyboardEvent && isInConversion(event);
+}
+
 const isShortcut = (e: KeyEvent): boolean => e.altKey || e.ctrlKey || e.metaKey;
 
 /** Takes the key: the page neither scrolls nor runs a shortcut for it. */

@@ -3,6 +3,7 @@
 import { ChevronDownIcon, ChevronUpIcon, CloseIcon } from '#icons';
 import { useEffect, useRef } from '#jsx';
 import { ToolButton } from '#ui';
+import { isComposing } from '#ui/internal';
 
 import type { Found } from './finder';
 import type { PdfWords } from './words';
@@ -53,6 +54,7 @@ export function FindBar({ words, found, onFind, onStep, onClose }: FindBarProps)
     }, PAUSE);
   };
   const key = (event: KeyEvent): void => {
+    if (isComposing(event)) return;
     if (event.key === 'Escape') onClose();
     else if (event.key === 'Enter') onStep(event.shiftKey ? -1 : 1);
     else return;

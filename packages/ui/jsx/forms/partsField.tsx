@@ -4,6 +4,7 @@ import { directionOf } from '#core/internal';
 import { NativeSelect, useEffect, useId, useRef, useState } from '#jsx';
 
 import { cx } from '../../src/dom';
+import { isComposing } from '../../src/keys';
 import { lookOf, type LookProps } from '../lib/look';
 import { takeKey, type ListKeyEvent } from '../select/listNav';
 import { FormValue } from './formValue';
@@ -168,7 +169,7 @@ export function PartsField(props: OwnProps) {
   };
   const onKeyDown = (e: ListKeyEvent & FieldEvent): void => {
     const input = controlOf(e);
-    if (input === undefined || e.altKey || e.ctrlKey || e.metaKey) return;
+    if (input === undefined || isComposing(e) || e.altKey || e.ctrlKey || e.metaKey) return;
     const limits = typing.limits[partOf(input)];
     if (limits === undefined) return;
     if (e.key === 'Backspace' && input.value === '') go(input, -1);

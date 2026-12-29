@@ -5,6 +5,7 @@ import { CloseIcon, EyeIcon, EyeOffIcon, MinusIcon, PlusIcon, SearchIcon } from 
 import { useState } from '#jsx';
 
 import { cx } from '../../src/dom';
+import { isComposing } from '../../src/keys';
 import { IconButton } from '../buttons/button';
 import { Icon } from '../icons/icon';
 import { ariaBool } from '../lib/aria';
@@ -64,7 +65,13 @@ export function SearchField({
         onKeyDown={(e: SearchKeyEvent) => {
           onKeyDown?.(e);
           // The app may keep a key for itself
-          if (e.defaultPrevented || e.key !== 'Escape' || (inputOf(e)?.value ?? '') === '') return;
+          if (
+            e.defaultPrevented ||
+            isComposing(e) ||
+            e.key !== 'Escape' ||
+            (inputOf(e)?.value ?? '') === ''
+          )
+            return;
           // Not also the dialog around it
           e.preventDefault();
           e.stopPropagation();

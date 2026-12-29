@@ -57,3 +57,7 @@ export async function waitFor(ready: () => boolean, ms = 5000): Promise<void> {
     await Bun.sleep(10);
   }
 }
+
+/** How Safari tells of the Enter that takes a Japanese word: `isComposing` is already false. */
+// oxlint-disable-next-line typescript/no-deprecated -- what Safari does
+export const IN_CONVERSION: KeyboardEventInit = { keyCode: 229 };

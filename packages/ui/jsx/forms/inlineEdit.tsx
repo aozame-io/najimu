@@ -5,6 +5,7 @@ import { PencilIcon } from '#icons';
 import { useEffect, useId, useRef, useState, type ReactNode } from '#jsx';
 
 import { cx } from '../../src/dom';
+import { isComposing } from '../../src/keys';
 import { Spinner } from '../feedback/progress';
 import { Icon } from '../icons/icon';
 import { lookOf, type LookProps } from '../lib/look';
@@ -100,7 +101,7 @@ export function InlineEdit({
           invalid={hasError}
           className={s['field']}
           onKeyDown={(e: FieldKeyEvent & FieldEvent) => {
-            if (e.key !== 'Enter' && e.key !== 'Escape') return;
+            if (isComposing(e) || (e.key !== 'Enter' && e.key !== 'Escape')) return;
             // Not also the form or the dialog around it
             e.preventDefault();
             e.stopPropagation();
