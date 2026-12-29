@@ -1,7 +1,7 @@
 /** What is around the cells of a data grid: titles to sort by, and a button that adds a row. */
 import { afterEach, expect, mock, test } from 'bun:test';
 
-import { flush, setupDom } from '../../../tests/dom';
+import { flush, setupDom, waitFor } from '../../../tests/dom';
 import { all, clear, draw, one } from '../../../tests/stage';
 import type { Sort } from '../../ui/jsx/index';
 import type { DataGridProps } from '../src/index';
@@ -92,7 +92,7 @@ test('has a button that adds a row, which gets the focus wherever it is', async 
   expect(button.textContent.trim()).toBe('Add a row');
   button.focus();
   button.click();
-  await flush(80);
+  await waitFor(() => document.activeElement?.closest('tbody tr') instanceof HTMLElement);
   // The first column that can be edited, not the total before it
   expect(document.activeElement?.closest('tr')?.lastElementChild?.textContent).toBe('Tea');
   expect(document.activeElement?.textContent).toBe('1');

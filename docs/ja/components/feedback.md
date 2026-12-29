@@ -112,6 +112,33 @@ export default function SendReport() {
 }
 ```
 
+```tsx file=src/OwnMessages.tsx live=200
+import { Button, NoticeArea, Stack, Toast } from '@najimu/ui/react';
+import { useState } from 'react';
+
+export default function OwnMessages() {
+  const [messages, setMessages] = useState([1]);
+  return (
+    <Stack>
+      <Stack row>
+        <Button onClick={() => setMessages([...messages, Date.now()])}>Save</Button>
+      </Stack>
+      <NoticeArea>
+        {messages.map((id) => (
+          <Toast
+            key={id}
+            tone="success"
+            onClose={() => setMessages((all) => all.filter((other) => other !== id))}
+          >
+            The order is saved.
+          </Toast>
+        ))}
+      </NoticeArea>
+    </Stack>
+  );
+}
+```
+
 <!-- props: ToastOptions Toast NoticeArea -->
 
 ## 待っているとき {#waiting}
@@ -191,6 +218,25 @@ export default function Layout({ busy, children }: { busy: boolean; children: Re
 0.3 秒たってから出るので、すぐに開くページでは何も出ません。どこまで進んだかは分からないため、割合は見せません。次のページが届くまで、前のページを
 残しておきます。
 
+```tsx file=src/GoOn.tsx live
+import { Button, PageProgress } from '@najimu/ui/react';
+import { useState } from 'react';
+
+export default function GoOn() {
+  const [busy, setBusy] = useState(false);
+  const go = () => {
+    setBusy(true);
+    setTimeout(() => setBusy(false), 3000);
+  };
+  return (
+    <>
+      <PageProgress busy={busy} label="Loading the page" />
+      <Button onClick={go}>Go to the next page</Button>
+    </>
+  );
+}
+```
+
 <!-- props: PageProgress -->
 
 ## ダウンロード {#downloads}
@@ -198,7 +244,7 @@ export default function Layout({ busy, children }: { busy: boolean; children: Re
 `useDownloads` はファイルを取ってきてブラウザーに保存させ、それぞれの進み具合を持ちます。`DownloadList` はその一覧で、止める、やり直す、
 一覧から外すためのボタンが付きます。
 
-```tsx file=src/Report.tsx
+```tsx file=src/Report.tsx live=150
 import { DownloadList, useDownloads } from '@najimu/files/react';
 import { Button, Stack } from '@najimu/ui/react';
 
@@ -206,7 +252,9 @@ export default function Report() {
   const { items, start, cancel, retry, remove } = useDownloads();
   return (
     <Stack gap="l">
-      <Button onClick={() => start('/reports/2026.pdf', 'Report 2026.pdf')}>Download</Button>
+      <Stack row>
+        <Button onClick={() => start('/files/report.pdf', 'Report 2026.pdf')}>Download</Button>
+      </Stack>
       <DownloadList
         label="Downloads"
         items={items}
@@ -228,6 +276,33 @@ export default function Report() {
 `DownloadStatus` はボタンの並びのような狭い場所に 1 つだけ見せる部品です。アプリが自分で取ってくるなら、`readFile` が `Response` を読みながら届いた量を
 伝え、`saveFile` が保存します。部品に自分の `items` を渡しても構いません。大きさが分からない間は `progress` を省きます。
 届いたら `done` を渡すと、チェックが付きます。
+
+```tsx file=src/OneDownload.tsx live
+import { DownloadList, DownloadStatus, type Download } from '@najimu/files/react';
+import { Stack } from '@najimu/ui/react';
+
+const VIDEO: Download = { id: '1', name: 'Harbor.mp4', busy: true, progress: 0.4 };
+const DOWNLOADS: Download[] = [
+  VIDEO,
+  { id: '2', name: 'Report 2026.pdf', detail: '1.8 MB', done: true },
+  { id: '3', name: 'Photos.zip', error: 'The connection was lost.' },
+];
+
+export default function OneDownload() {
+  return (
+    <Stack gap="l">
+      <DownloadStatus item={VIDEO} onCancel={() => {}} />
+      <DownloadList
+        label="Downloads"
+        items={DOWNLOADS}
+        onCancel={() => {}}
+        onRetry={() => {}}
+        onRemove={() => {}}
+      />
+    </Stack>
+  );
+}
+```
 
 <!-- props: DownloadList DownloadStatus Download -->
 
@@ -358,6 +433,19 @@ export default function OrdersFailed() {
 
 `ErrorArt` は絵だけの部品で、自分で組むレイアウトに使います（`<ErrorArt kind="offline" />`）。読み上げソフトには何も伝えないので、横に文を
 置いてください。
+
+```tsx file=src/Offline.tsx live
+import { ErrorArt, Stack } from '@najimu/ui/react';
+
+export default function Offline() {
+  return (
+    <Stack row gap="l">
+      <ErrorArt kind="offline" />
+      <span>You are offline. What you write is kept on this device.</span>
+    </Stack>
+  );
+}
+```
 
 <!-- props: ErrorArt -->
 
@@ -544,4 +632,4 @@ await Bun.write('public/offline.html', `<!doctype html>${page.toString()}`);
 従います。ファイルは全部の部品のスタイルを含むので、100 KB ほどになります。500 のときはサーバーがこのファイルを送り、オフラインのときのためには
 サービスワーカーに持たせておきます。
 
-<!-- translated from: 0f01ed5b56f3 -->
+<!-- translated from: d03888f9a97f -->

@@ -40,7 +40,7 @@ test('a file has the shared parts of its chart, and nothing of the others', asyn
     ['barChart', 'scatterChart', 'sparkline'].map(read),
   );
   expect(bars).toContain('.najimu-chart-legend');
-  expect(bars).toContain('.najimu-loadParts-spinner');
+  expect(bars).toContain('.najimu-chartLoad-spinner');
   expect(bars).not.toContain('.najimu-scatterChart-');
   expect(points).toContain('.najimu-chart-legend');
   expect(points).toContain('.najimu-scatterChart-picker');

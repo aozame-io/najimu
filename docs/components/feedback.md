@@ -113,6 +113,33 @@ export default function SendReport() {
 }
 ```
 
+```tsx file=src/OwnMessages.tsx live=200
+import { Button, NoticeArea, Stack, Toast } from '@najimu/ui/react';
+import { useState } from 'react';
+
+export default function OwnMessages() {
+  const [messages, setMessages] = useState([1]);
+  return (
+    <Stack>
+      <Stack row>
+        <Button onClick={() => setMessages([...messages, Date.now()])}>Save</Button>
+      </Stack>
+      <NoticeArea>
+        {messages.map((id) => (
+          <Toast
+            key={id}
+            tone="success"
+            onClose={() => setMessages((all) => all.filter((other) => other !== id))}
+          >
+            The order is saved.
+          </Toast>
+        ))}
+      </NoticeArea>
+    </Stack>
+  );
+}
+```
+
 <!-- props: ToastOptions Toast NoticeArea -->
 
 ## Waiting
@@ -192,6 +219,25 @@ export default function Layout({ busy, children }: { busy: boolean; children: Re
 It shows after 0.3 seconds, so a page that opens quickly shows nothing. It does not say how far it is, because nobody knows. Keep the page before on the
 screen until the next one is there.
 
+```tsx file=src/GoOn.tsx live
+import { Button, PageProgress } from '@najimu/ui/react';
+import { useState } from 'react';
+
+export default function GoOn() {
+  const [busy, setBusy] = useState(false);
+  const go = () => {
+    setBusy(true);
+    setTimeout(() => setBusy(false), 3000);
+  };
+  return (
+    <>
+      <PageProgress busy={busy} label="Loading the page" />
+      <Button onClick={go}>Go to the next page</Button>
+    </>
+  );
+}
+```
+
 <!-- props: PageProgress -->
 
 ## Downloads
@@ -199,7 +245,7 @@ screen until the next one is there.
 `useDownloads` fetches files, lets the browser save them, and keeps how far each one is. `DownloadList` shows them, with buttons to stop,
 to try again and to take away.
 
-```tsx file=src/Report.tsx
+```tsx file=src/Report.tsx live=150
 import { DownloadList, useDownloads } from '@najimu/files/react';
 import { Button, Stack } from '@najimu/ui/react';
 
@@ -207,7 +253,9 @@ export default function Report() {
   const { items, start, cancel, retry, remove } = useDownloads();
   return (
     <Stack gap="l">
-      <Button onClick={() => start('/reports/2026.pdf', 'Report 2026.pdf')}>Download</Button>
+      <Stack row>
+        <Button onClick={() => start('/files/report.pdf', 'Report 2026.pdf')}>Download</Button>
+      </Stack>
       <DownloadList
         label="Downloads"
         items={items}
@@ -232,6 +280,33 @@ export default function Report() {
 `DownloadStatus` shows one download, in a narrow place such as a bar of buttons. If your app fetches in its own way, `readFile` reads the `Response` and
 tells how much has come, and `saveFile` saves the result. Or give the components your own `items`, and leave out `progress` while the size is not known.
 `done` puts a check on a file that arrived.
+
+```tsx file=src/OneDownload.tsx live
+import { DownloadList, DownloadStatus, type Download } from '@najimu/files/react';
+import { Stack } from '@najimu/ui/react';
+
+const VIDEO: Download = { id: '1', name: 'Harbor.mp4', busy: true, progress: 0.4 };
+const DOWNLOADS: Download[] = [
+  VIDEO,
+  { id: '2', name: 'Report 2026.pdf', detail: '1.8 MB', done: true },
+  { id: '3', name: 'Photos.zip', error: 'The connection was lost.' },
+];
+
+export default function OneDownload() {
+  return (
+    <Stack gap="l">
+      <DownloadStatus item={VIDEO} onCancel={() => {}} />
+      <DownloadList
+        label="Downloads"
+        items={DOWNLOADS}
+        onCancel={() => {}}
+        onRetry={() => {}}
+        onRemove={() => {}}
+      />
+    </Stack>
+  );
+}
+```
 
 <!-- props: DownloadList DownloadStatus Download -->
 
@@ -362,6 +437,19 @@ export default function OrdersFailed() {
 
 `ErrorArt` is the drawing alone, for a layout of your own: `<ErrorArt kind="offline" />`. It says nothing to screen readers, so put the words
 beside it.
+
+```tsx file=src/Offline.tsx live
+import { ErrorArt, Stack } from '@najimu/ui/react';
+
+export default function Offline() {
+  return (
+    <Stack row gap="l">
+      <ErrorArt kind="offline" />
+      <span>You are offline. What you write is kept on this device.</span>
+    </Stack>
+  );
+}
+```
 
 <!-- props: ErrorArt -->
 

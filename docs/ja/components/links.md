@@ -105,6 +105,20 @@ export default function Image() {
 - `picture` で写真やページの画面を右側に置けます。`logo`、`accent`、`theme` で自分のサイトの見た目に合わせます
 - 各サイトは一度読んだ画像を保存しています。画像を替えたら、`/beans.2.png` のようにアドレスも変えてください
 
+4 分の 1 の大きさで描くと、次のようになります。
+
+```tsx file=src/SharePicture.tsx live
+import { ShareImage } from '@najimu/ui/react';
+
+export default function SharePicture() {
+  return (
+    <div style={{ zoom: 1 / 4 }}>
+      <ShareImage title="Coffee beans, roasted this morning" siteName="Example Shop" />
+    </div>
+  );
+}
+```
+
 <!-- props: ShareImage -->
 
 ## アプリの中のカード {#the-card-in-your-app}
@@ -151,4 +165,4 @@ export default function Attached() {
 
 <!-- props: LinkCard -->
 
-<!-- translated from: b8ed3334d824 -->
+<!-- translated from: 6384c8f83e8b -->

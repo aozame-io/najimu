@@ -5,7 +5,7 @@ Beside `@najimu/ui`, the code on this page needs `@najimu/files`; see [Packages]
 `FontViewer` is a look into the file of a font: a text to write over in several sizes, every character the font has, and what
 it says of itself, such as its license.
 
-```tsx file=src/OurFont.tsx
+```tsx file=src/OurFont.tsx live=460
 import { FontViewer } from '@najimu/files/react';
 
 export default function OurFont() {

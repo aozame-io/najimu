@@ -162,12 +162,55 @@ export default function WithFiles() {
 发送文件期间，给 `ChatAttachment` 传入 `busy`；知道进度时，再传入 0 到 1 的 `progress`。`error` 说明没有发送成功的原因，
 传入 `onRetry` 后会显示重试按钮。
 
+```tsx file=src/Attached.tsx live
+import { ChatAttachment } from '@najimu/chat/react';
+import { Stack } from '@najimu/ui/react';
+import { useState } from 'react';
+
+export default function Attached() {
+  const [isThere, setIsThere] = useState(true);
+  return (
+    <Stack>
+      {isThere && (
+        <ChatAttachment
+          name="Tasting notes.pdf"
+          detail="84 KB"
+          onRemove={() => setIsThere(false)}
+        />
+      )}
+      <ChatAttachment name="Beans.jpg" detail="1.2 MB" busy progress={0.6} />
+      <ChatAttachment name="Roasting.mp4" error="The connection was lost." onRetry={() => {}} />
+    </Stack>
+  );
+}
+```
+
 <!-- props: ChatAttachment -->
 
 ## 建议 {#suggestions}
 
 `ChatSuggestions` 用按钮显示用户可以说的话：用在对话开始时，或一次回答之后。`onChoose` 会收到被按下的那一条。可以立即发送，也可以通过 `value` 填入输入框。
 
+```tsx file=src/Suggestions.tsx live
+import { ChatSuggestions } from '@najimu/chat/react';
+import { Stack } from '@najimu/ui/react';
+import { useState } from 'react';
+
+export default function Suggestions() {
+  const [asked, setAsked] = useState('nothing yet');
+  return (
+    <Stack>
+      <ChatSuggestions
+        label="Suggestions"
+        items={['Plan a tea tasting', 'Which tea comes first?', 'Write an invitation']}
+        onChoose={setAsked}
+      />
+      <span>You asked: {asked}</span>
+    </Stack>
+  );
+}
+```
+
 <!-- props: ChatSuggestions -->
 
-<!-- translated from: fa30f3016534 -->
+<!-- translated from: 0c6ae4f7abf7 -->

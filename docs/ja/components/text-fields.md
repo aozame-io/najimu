@@ -166,6 +166,26 @@ export default function Pictures() {
 />
 ```
 
+```tsx file=src/Resume.tsx live
+import { FileField, FormField } from '@najimu/ui/react';
+import { useState } from 'react';
+
+export default function Resume() {
+  const [name, setName] = useState('');
+  return (
+    <FormField label="Resume" hint={name === '' ? 'A PDF' : `You chose ${name}`}>
+      {(control) => (
+        <FileField
+          {...control}
+          accept=".pdf"
+          onChange={(e) => setName(e.currentTarget.files?.[0]?.name ?? '')}
+        />
+      )}
+    </FormField>
+  );
+}
+```
+
 <!-- props: DropZone FileField RefusedFile -->
 
 ### 送っている途中のファイル {#files-on-their-way}
@@ -222,4 +242,4 @@ export default function Attachments() {
 
 <!-- props: UploadList Upload -->
 
-<!-- translated from: cd3eb3280a5c -->
+<!-- translated from: 2801795f8b22 -->

@@ -53,6 +53,46 @@ export default function TalkToAssistant({ state, answer, caption, onStart, onEnd
 
 会話が続いている間は、`onMuteChange` を渡すとマイクをミュートするボタンが、`onEnd` を渡すと会話を終えるボタンが出ます。ほかのボタンは `actions` に渡します。
 
+次の見本は、状態を順に見せるだけです。マイクは使いません。
+
+```tsx file=src/Practice.tsx live=380
+import { VoiceCall, type VoiceState } from '@najimu/chat/react';
+import { useEffect, useState } from 'react';
+
+const NEXT: Record<VoiceState, VoiceState> = {
+  idle: 'idle',
+  connecting: 'listening',
+  listening: 'thinking',
+  thinking: 'speaking',
+  speaking: 'listening',
+};
+const CAPTIONS: Partial<Record<VoiceState, string>> = {
+  listening: 'Which tea comes first?',
+  speaking: 'Start with the lightest one, the sencha.',
+};
+
+export default function Practice() {
+  const [state, setState] = useState<VoiceState>('idle');
+  const [muted, setMuted] = useState(false);
+  useEffect(() => {
+    const timer = setTimeout(() => setState(NEXT[state]), 3000);
+    return () => clearTimeout(timer);
+  }, [state]);
+  return (
+    <VoiceCall
+      label="Conversation with the assistant"
+      state={state}
+      level={0.6}
+      caption={CAPTIONS[state]}
+      muted={muted}
+      onMuteChange={setMuted}
+      onStart={() => setState('connecting')}
+      onEnd={() => setState('idle')}
+    />
+  );
+}
+```
+
 <!-- props: VoiceCall -->
 
 ## 聞こえるものと読めるもの {#what-is-heard-and-what-is-read}
@@ -114,6 +154,21 @@ export default function Speaker({ name, voice }: { name: string; voice: MediaStr
 }
 ```
 
+```tsx file=src/Orbs.tsx live
+import { VoiceOrb } from '@najimu/chat/react';
+import { Stack } from '@najimu/ui/react';
+
+export default function Orbs() {
+  return (
+    <Stack row gap="xl">
+      <VoiceOrb state="listening" level={0.5} label="Listening" />
+      <VoiceOrb state="thinking" label="Thinking" />
+      <VoiceOrb state="speaking" level={0.8} label="Speaking" />
+    </Stack>
+  );
+}
+```
+
 <!-- props: VoiceOrb -->
 
-<!-- translated from: f5f0930179b9 -->
+<!-- translated from: 57e48aed2502 -->

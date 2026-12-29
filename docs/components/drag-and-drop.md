@@ -12,6 +12,9 @@ come from the device go into a [`DropZone`](./files.md).
 import { DragArea, DragHandle, dragItem, dragList, moveItems } from '@najimu/ui/react';
 import { useState } from 'react';
 
+const LIST = { listStyle: 'none', margin: 0, padding: 0 };
+const ROW = { display: 'flex', alignItems: 'center', gap: '0.5rem' };
+
 export default function Songs() {
   const [songs, setSongs] = useState([
     { id: 'a', title: 'Morning' },
@@ -20,10 +23,11 @@ export default function Songs() {
   ]);
   return (
     <DragArea onMove={(move) => setSongs(moveItems(songs, move))}>
-      <ul {...dragList('songs', 'Songs')}>
+      <ul {...dragList('songs', 'Songs')} style={LIST}>
         {songs.map(({ id, title }) => (
-          <li key={id} {...dragItem(id)}>
-            <DragHandle title={title} /> {title}
+          <li key={id} {...dragItem(id)} style={ROW}>
+            <DragHandle title={title} />
+            {title}
           </li>
         ))}
       </ul>
@@ -49,9 +53,12 @@ Whether the items stand below each other, side by side or in a grid is read from
 
 `moveBetween` takes the lists by their ids. Items go to any other list in the same `DragArea`, also to an empty one.
 
-```tsx file=src/Seats.tsx live=280
-import { DragArea, DragHandle, dragItem, dragList, moveBetween } from '@najimu/ui/react';
+```tsx file=src/Seats.tsx live=320
+import { DragArea, DragHandle, dragItem, dragList, Heading, moveBetween } from '@najimu/ui/react';
 import { useState } from 'react';
+
+const LIST = { listStyle: 'none', margin: 0, padding: 0, minHeight: '2rem' };
+const ROW = { display: 'flex', alignItems: 'center', gap: '0.5rem' };
 
 export default function Seats() {
   const [teams, setTeams] = useState({
@@ -65,11 +72,12 @@ export default function Seats() {
     <DragArea onMove={(move) => setTeams(moveBetween(teams, move))}>
       {(['red', 'blue'] as const).map((team) => (
         <section key={team}>
-          <h3>{team}</h3>
-          <ul {...dragList(team, team)} style={{ minHeight: '2rem' }}>
+          <Heading level={3}>{team}</Heading>
+          <ul {...dragList(team, team)} style={LIST}>
             {teams[team].map(({ id, title }) => (
-              <li key={id} {...dragItem(id)}>
-                <DragHandle title={title} /> {title}
+              <li key={id} {...dragItem(id)} style={ROW}>
+                <DragHandle title={title} />
+                {title}
               </li>
             ))}
           </ul>
@@ -92,6 +100,10 @@ A `dropPlace` takes items without asking for an order. `onDrop` hears of it.
 import { DragArea, dragItem, dragList, dropPlace, moveItems } from '@najimu/ui/react';
 import { useState } from 'react';
 
+const LIST = { listStyle: 'none', margin: 0, padding: 0 };
+const MAIL = { padding: '0.5rem' };
+const BIN = { padding: '1rem', border: '1px dashed', borderRadius: '0.5rem' };
+
 export default function Inbox() {
   const [mails, setMails] = useState([
     { id: 'a', title: 'Invoice', pinned: true },
@@ -104,14 +116,16 @@ export default function Inbox() {
       onDrop={({ ids }) => setMails(mails.filter(({ id }) => !ids.includes(id)))}
       canDrop={(ids, to) => to !== 'bin' || !mails.some((m) => m.pinned && ids.includes(m.id))}
     >
-      <ul {...dragList('mails', 'Mails')}>
+      <ul {...dragList('mails', 'Mails')} style={LIST}>
         {mails.map(({ id, title, pinned }) => (
-          <li key={id} tabIndex={0} {...dragItem(id, { title })}>
+          <li key={id} tabIndex={0} {...dragItem(id, { title })} style={MAIL}>
             {title} {pinned ? '(pinned)' : ''}
           </li>
         ))}
       </ul>
-      <p {...dropPlace('bin', 'Bin')}>Bin</p>
+      <p {...dropPlace('bin', 'Bin')} style={BIN}>
+        Drop a mail here to delete it
+      </p>
     </DragArea>
   );
 }
@@ -137,12 +151,18 @@ import { useState } from 'react';
 
 type Page = { id: string; title: string; children: Page[] };
 
+const LIST = { listStyle: 'none', margin: 0, minHeight: '0.5rem', paddingInlineStart: '1.5rem' };
+const ROW = { display: 'flex', alignItems: 'center', gap: '0.5rem' };
+
 function Branch({ id, label, pages }: { id: string; label: string; pages: Page[] }) {
   return (
-    <ul {...dragList(id, label)} style={{ minHeight: '0.5rem' }}>
+    <ul {...dragList(id, label)} style={LIST}>
       {pages.map((page) => (
         <li key={page.id} {...dragItem(page.id)}>
-          <DragHandle title={page.title} /> {page.title}
+          <span style={ROW}>
+            <DragHandle title={page.title} />
+            {page.title}
+          </span>
           <Branch id={page.id} label={page.title} pages={page.children} />
         </li>
       ))}

@@ -13,6 +13,7 @@ import { basename, join, relative, resolve } from 'node:path';
 
 import { translationOf } from '../site/locales';
 import { parseBlocks, type Snippet } from '../site/ui/blocks';
+import { writeExampleFiles } from '../site/ui/exampleFiles';
 import { EXAMPLE_PAGE } from '../site/ui/examples';
 import { packAll } from './packAll';
 
@@ -51,6 +52,7 @@ export default defineConfig({
   renderer: 'react',
   stories: ['**/*.live.stories.tsx'],
   addons: ['@soroe/addon-a11y'],
+  staticDirs: [{ from: '.soroe/files', to: '/' }],
 });
 `;
 
@@ -119,6 +121,7 @@ await Bun.write(
   join(OUT, '.soroe/preview.ts'),
   previewOf(styles.toSorted((a, b) => Number(b.startsWith('ui/')) - Number(a.startsWith('ui/')))),
 );
+await writeExampleFiles(join(OUT, '.soroe/files'));
 await Bun.write(join(OUT, 'soroe.config.ts'), SOROE_CONFIG);
 await Promise.all([...written, ...stories].map(([path, body]) => Bun.write(join(OUT, path), body)));
 await Bun.write(

@@ -10,6 +10,7 @@ import { join } from 'node:path';
 import { packAll } from '../../scripts/packAll';
 import { translationOf } from '../locales';
 import { parseBlocks } from './blocks';
+import { withFilesBeside, writeExampleFiles } from './exampleFiles';
 import { exampleKey } from './markdown';
 
 /** 書き出すコードに置く文字列。`<` などは、コードの中でも HTML の中でも文字列のままに読まれる形にする */
@@ -19,8 +20,13 @@ const literal = (value: string): string =>
     (char) => `\\u${(char.codePointAt(0) ?? 0).toString(16).padStart(4, '0')}`,
   );
 
-/** ガイドと同じ色。見本の地だけが、ページの中で浮かないように */
-const COLORS = await Bun.file(join(import.meta.dir, '../view/colors.css')).text();
+/**
+ * ガイドと同じ色。見本だけが、ページの中で浮かないように。
+ * `UiProvider` が内側で部品のふつうの色に戻すので、そこにも当てる。地だけがガイドの色だと、薄いグレーの部品
+ * （チャットの吹き出しや、名前の頭文字の丸）が地に溶けて見えない
+ */
+const siteColors = await Bun.file(join(import.meta.dir, '../view/colors.css')).text();
+const COLORS = siteColors.replace(':root[data-najimu-theme]', '[data-najimu-theme]');
 
 /** 見本を出すページの見た目。見本の検査（scripts/docsSnippets.ts）も、同じ背景と字の色で見る */
 export const EXAMPLE_PAGE = `${COLORS}body {
@@ -81,7 +87,7 @@ export async function buildExamples(docs: string, outdir: string, temp: string):
   });
   // 同じ page に同じ file が 2 つあれば、後ろのほうを書く
   const bodies = new Map(files.map(({ path, body }) => [path, body]));
-  await Promise.all([...bodies].map(([path, body]) => Bun.write(path, body)));
+  await Promise.all([...bodies].map(([path, body]) => Bun.write(path, withFilesBeside(body))));
   const imports = [...shown].map(
     ([key, path]) => `${literal(key)}: () => import(${literal(path)}),`,
   );
@@ -137,5 +143,6 @@ if (Example !== undefined && container !== null) {
   );
   await Bun.write(join(outdir, 'styles.css'), styles.join('\n'));
   await Bun.write(join(outdir, 'index.html'), PAGE);
+  await writeExampleFiles(outdir);
   return [...shown.keys()];
 }

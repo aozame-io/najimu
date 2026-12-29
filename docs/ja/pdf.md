@@ -7,7 +7,7 @@ Najimu とは別のパッケージなので、PDF を使わないアプリには
 bun add @najimu/pdf @najimu/ui pdfjs-dist
 ```
 
-```tsx file=src/Report.tsx
+```tsx file=src/Report.tsx live=660
 import { PdfViewer } from '@najimu/pdf/react';
 
 export default function Report() {
@@ -210,4 +210,4 @@ Web のアドレスとメールのアドレス（`http`、`https`、`mailto`）�
 
 <!-- props: PdfViewerProps -->
 
-<!-- translated from: c9559ca8df6a -->
+<!-- translated from: d9a4006b452c -->

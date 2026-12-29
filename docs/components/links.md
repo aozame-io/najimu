@@ -118,6 +118,20 @@ export default function Image() {
 - `picture` puts a photo or a view of the page on the right. `logo`, `accent` and `theme` make it yours
 - Sites keep the picture they have loaded. Give a new picture a new address, such as `/beans.2.png`
 
+Here it is at a quarter of its size:
+
+```tsx file=src/SharePicture.tsx live
+import { ShareImage } from '@najimu/ui/react';
+
+export default function SharePicture() {
+  return (
+    <div style={{ zoom: 1 / 4 }}>
+      <ShareImage title="Coffee beans, roasted this morning" siteName="Example Shop" />
+    </div>
+  );
+}
+```
+
 <!-- props: ShareImage -->
 
 ## The card in your app

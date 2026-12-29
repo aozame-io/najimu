@@ -10,7 +10,8 @@
     "react",
     "preact",
     "hono",
-    "ui"
+    "ui",
+    "astro"
   ],
   "license": "MIT",
   "homepage": "https://github.com/aozame-io/najimu/tree/main/packages/barcode#readme",

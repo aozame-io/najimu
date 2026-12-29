@@ -115,13 +115,13 @@ export default function Reply() {
 
 修改用户的消息时，`ChatEdit` 放在这条消息的位置。焦点从输入框开始。按住 Ctrl 或 ⌘ 再按 Enter 发送，按 Escape 则保持原样。在 `onSave` 里，应用通常会删掉这条消息之后的内容，再向模型提问。
 
-```tsx file=src/Question.tsx
+```tsx file=src/Question.tsx live=160
 import { ChatEdit, ChatMessage } from '@najimu/chat/react';
 import { PencilIcon } from '@najimu/icons/react';
 import { IconButton } from '@najimu/ui/react';
 import { useState } from 'react';
 
-export default function Question({ ask }: { ask: (text: string) => void }) {
+export default function Question() {
   const [text, setText] = useState('Plan a tea tasting');
   const [isEdited, setIsEdited] = useState(false);
   if (!isEdited) {
@@ -147,9 +147,9 @@ export default function Question({ ask }: { ask: (text: string) => void }) {
       value={text}
       onCancel={() => setIsEdited(false)}
       onSave={(next) => {
+        // Here the app also asks its model again
         setText(next);
         setIsEdited(false);
-        ask(next);
       }}
     />
   );
@@ -210,4 +210,4 @@ export default function Parts({ parts, onAnswer }: Props) {
 
 文字到达期间，给外面的 `ChatMessage` 加上 `streaming`。这样屏幕阅读器会在回复结束时一次读到完整的回复。
 
-<!-- translated from: a5a2e7462a95 -->
+<!-- translated from: a50cf2d5b322 -->

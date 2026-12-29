@@ -2,29 +2,33 @@
 
 `LocationButton` 获取设备的当前位置：用来查找附近的店铺，或填写地址。它只把位置交给应用，不会发送到任何地方。
 
-```tsx file=src/Nearby.tsx
-import { LocationButton, TextField, type CurrentLocation } from '@najimu/ui/react';
+```tsx file=src/Nearby.tsx live=180
+import { LocationButton, Stack, TextField, type CurrentLocation } from '@najimu/ui/react';
 import { useState } from 'react';
 
-export default function Nearby({ onSearch }: { onSearch: (query: string) => void }) {
+export default function Nearby() {
   const [address, setAddress] = useState('');
+  const [query, setQuery] = useState('');
   const near = ({ latitude, longitude }: CurrentLocation) => {
     setAddress('');
-    onSearch(`${latitude.toFixed(3)},${longitude.toFixed(3)}`);
+    setQuery(`${latitude.toFixed(3)},${longitude.toFixed(3)}`);
   };
   return (
     <form
       onSubmit={(e) => {
         e.preventDefault();
-        onSearch(address);
+        setQuery(address);
       }}
     >
-      <TextField
-        aria-label="Address"
-        value={address}
-        onChange={(e) => setAddress(e.currentTarget.value)}
-      />
-      <LocationButton onLocate={near} errors={{ denied: 'Type an address instead.' }} />
+      <Stack>
+        <TextField
+          aria-label="Address"
+          value={address}
+          onChange={(e) => setAddress(e.currentTarget.value)}
+        />
+        <LocationButton onLocate={near} errors={{ denied: 'Type an address instead.' }} />
+        <span>{query && `Here the app looks for shops near ${query}`}</span>
+      </Stack>
     </form>
   );
 }
@@ -83,4 +87,4 @@ export default function WhereAmI() {
 
 `source` 可以用别的方式代替浏览器来获取位置：测试中的固定地点，或应用所在外壳提供的位置。
 
-<!-- translated from: e858e2bef20c -->
+<!-- translated from: eef0830f7066 -->

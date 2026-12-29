@@ -8,11 +8,11 @@
 
 ```tsx file=src/Report.tsx live=300
 import { PictureButton } from '@najimu/devtools/react';
-import { Card, Heading } from '@najimu/ui/react';
+import { Card, Heading, Stack } from '@najimu/ui/react';
 
 export default function Report() {
   return (
-    <>
+    <Stack>
       <div id="report">
         <Card>
           <Heading level={2}>Seats sold this week</Heading>
@@ -20,7 +20,7 @@ export default function Report() {
         </Card>
       </div>
       <PictureButton target="#report" name="seats" margin={16} />
-    </>
+    </Stack>
   );
 }
 ```
@@ -82,4 +82,4 @@ const { blob } = await pictureOf(page, { area });
 - WebP の縦と横は、それぞれ 16383 ピクセルまでです。長いページは、PNG で保存するほうが細かく残ります
 - スクロールする枠の中に書いたダイアログは、枠をスクロールしていると、PNG と WebP では枠の形に切り取られます
 
-<!-- translated from: a4a0519ee5e7 -->
+<!-- translated from: ddab966c3e26 -->

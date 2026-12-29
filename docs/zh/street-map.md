@@ -32,6 +32,30 @@ export default function Shops() {
 }
 ```
 
+下面的城镇是虚构的，所以本页不会向任何地图服务请求数据。它是一张[带样式的地图](#a-map-with-a-style)：
+
+```tsx file=src/Town.tsx live=480
+import { StreetMap } from '@najimu/street-map/react';
+
+const pins = [
+  { id: 'station', title: 'Station', text: 'Every ten minutes', latitude: 30.0003, longitude: 160 },
+  { id: 'bakery', title: 'Bakery', text: 'Until 7 pm', latitude: 30.0023, longitude: 160.0034 },
+  { id: 'cafe', title: 'Cafe', text: 'Until 9 pm', latitude: 29.9983, longitude: 159.9978 },
+];
+
+export default function Town() {
+  return (
+    <StreetMap
+      label="Shops in the town"
+      map={{ style: '/map/town.json' }}
+      darkMap={{ style: '/map/town-dark.json' }}
+      worker="/maplibre/maplibre-gl-worker.mjs"
+      pins={pins}
+    />
+  );
+}
+```
+
 地图由 [MapLibre GL JS](https://maplibre.org/)（`maplibre-gl`，BSD-3-Clause）绘制。它不在 `@najimu/street-map` 里面：你把它装在旁边，想更新时就更新。它在第一张地图出现时才加载，而不是随应用一起加载。
 
 [组件目录](https://aozame-io.github.io/najimu/catalog/)用一个虚构的小镇展示这个地图。
@@ -258,6 +282,26 @@ export default function Meet() {
 
 `onChange` 传入选中的地点，地点被移除时传入 `null`。有 `name` 时，表单以 `35.6812, 139.7671` 的形式发送它，最多六位小数（约 10 厘米）。
 
+```tsx file=src/MeetInTown.tsx live=560
+import { PlaceField, type GeoPoint } from '@najimu/street-map/react';
+import { useState } from 'react';
+
+export default function MeetInTown() {
+  const [place, setPlace] = useState<GeoPoint | null>({ latitude: 30.0003, longitude: 160 });
+  return (
+    <PlaceField
+      label="Meeting point"
+      map={{ style: '/map/town.json' }}
+      darkMap={{ style: '/map/town-dark.json' }}
+      worker="/maplibre/maplibre-gl-worker.mjs"
+      zoom={15}
+      value={place}
+      onChange={setPlace}
+    />
+  );
+}
+```
+
 ### 按地址查找地点 {#finding-a-place-by-its-address}
 
 本包不含任何地址，也不向任何服务查询。`search` 是你的应用中进行查询的函数：
@@ -342,4 +386,4 @@ export default function Find() {
 
 <!-- props: PlaceFieldProps -->
 
-<!-- translated from: 93e980149fde -->
+<!-- translated from: 50ee3ab5908b -->
