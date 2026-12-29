@@ -401,7 +401,7 @@
 
 ドラッグしなくても、メニューかバーから移動できます。
 
-## examples-ink
+## design-system-ink
 
 部品の色はロゴの墨から、部品どうしのすきまは n から取っています。
 
@@ -410,46 +410,9 @@
 - **濃い線**は、書き込める所を囲みます
 - **すきま**は、物と物を分けます。n の足のあいだのように、後ろの地が見えます
 
-## examples-ink--orders
+## examples-shop-overview--orders
 
-画面まるごとの見本です。きょう店から出すものが、集荷の順に並びます。
-
-## examples-ink--light-paper
-
-同じ画面を、うすい紙で。
-
-## examples-ink--strong-paper
-
-同じ画面を、濃い紙で。
-
-## examples-installable-app
-
-インストールできてオフラインでも動く Web アプリが、使う人に見せる案内の見本です。`Notice`、`Dialog`、`InstallSteps` で作ってあり、そのまま写して使えます。コードは `packages/catalog/stories/appHints.tsx` にあります。
-
-- アプリの状態は props で受け取る。見本の中では、ブラウザーの機能も Service Worker も呼ばない
-- インストールは役に立つ場面で 1 回だけ勧め、断った人にはもう出さない
-- ページを勝手に読み込み直さない。入力の途中で保存していないものが消える
-- オフラインであることはページの中で伝え、ページはそのまま残す。ページをまったく表示できないときは、`kind="offline"` の `ErrorPage` を使う
-
-## examples-installable-app--install
-
-Chrome と Edge では、ボタンを押すとブラウザーが確認の画面を出す。
-
-## examples-installable-app--install-from-menu
-
-iPhone では、ボタンを押すと手順が開く。
-
-## examples-installable-app--new-version
-
-ボタンが押されるまで残る。数秒で消えると、押すのが間に合わない人がいる。
-
-## examples-installable-app--offline
-
-つながっていない間、内容の上に出し続ける。
-
-## examples-small-app
-
-部品だけで組んだ小さい Web アプリです。画面のための CSS は 1 行も書いていません。
+同じアプリの別のページです。きょう店から出すものが、集荷の順に並びます。
 
 ## examples-change-the-look
 
@@ -1559,7 +1522,7 @@ Web アプリをホーム画面や Dock に追加する手順です。追加の�
 - メッセージアプリなど、ほかのアプリの中で開いたページは、たいていインストールできない。`browser` で、ブラウザーで開き直す手順を出す
 - Chrome と Edge は、アプリから呼ぶとブラウザーが確認の画面を出す。そこでは `Button` だけで足りる
 - メニューの名前は端末の表示に合わせてあり、`UiProvider` の言語で出る
-- ボタンで開く `Dialog` に入れる。案内と組み合わせた例は「見本 / インストールできるアプリ」にある
+- ボタンで開く `Dialog` に入れる。案内と組み合わせた例はガイドにある
 
 ## components-installsteps--inside-another-app
 
@@ -3296,7 +3259,7 @@ Excel のものではないファイルです。もう一度試しても同じ�
 
 ## examples-shop-overview
 
-小さい店のアプリの最初のページです。コピーして使えます。ワンタッチで選べる期間（`DateRangePicker`）、変化の付いた数字（`Stat`）、`@najimu/charts` のチャート、人ごとに並べ替えられるウィジェット（`Dashboard`）を、CSS を書かずに組み合わせています。
+コピーして使える、小さい店のアプリです。ダッシュボードと、その日の注文の画面があります。横のページは上から下まで通り、バーは中身の上だけにあります。ダッシュボードは、ワンタッチで選べる期間（`DateRangePicker`）、変化の付いた数字（`Stat`）、`@najimu/charts` のチャート、人ごとに並べ替えられるウィジェット（`Dashboard`）を、CSS を書かずに組み合わせています。
 
 - 上の期間は全部のウィジェットに効き、それぞれが前の期間と比べる
 - 「並べ替える」で編集に入る。外したウィジェットは「元に戻す」かメニューから戻せる

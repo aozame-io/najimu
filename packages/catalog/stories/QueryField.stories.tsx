@@ -13,7 +13,8 @@ import { QUERY_KEYS } from './watchData';
  * - Enter calls `onSubmit`. What the text means is up to the app: `parseQuery` takes it apart
  */
 const meta: Meta<QueryFieldProps> = {
-  title: 'Components/QueryField',
+  title: 'Data/Dashboards/QueryField',
+  id: 'components-queryfield',
   parameters: { place: 420 },
   component: QueryField,
   args: {

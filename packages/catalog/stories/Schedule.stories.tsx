@@ -60,7 +60,8 @@ const EVENTS: ScheduleEvent[] = [
  *   arrow key change it
  */
 const meta: Meta<Args> = {
-  title: 'Components/Schedule',
+  title: 'Data/Schedule',
+  id: 'components-schedule',
   component: Schedule,
   args: {
     label: 'My schedule',

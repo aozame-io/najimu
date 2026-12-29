@@ -15,7 +15,8 @@ import { inEnglish } from './language';
  * - `ChoiceCard` is the same as a card, for a few choices that need a line of explanation each
  */
 const meta: Meta<ChoicesProps> = {
-  title: 'Components/Choice',
+  title: 'Input/Choice',
+  id: 'components-choice',
   parameters: { place: 'center' },
   component: Choices,
   subcomponents: { Choice, ChoiceCard },

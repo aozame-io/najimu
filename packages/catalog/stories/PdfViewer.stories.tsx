@@ -43,7 +43,8 @@ const WAITING: PdfEngine = {
  * - Scripts inside a PDF never run, and its forms cannot be filled in
  */
 const meta: Meta<PdfViewerProps> = {
-  title: 'PDF/PdfViewer',
+  title: 'Files and documents/PdfViewer',
+  id: 'pdf-pdfviewer',
   component: PdfViewer,
   args: {
     src: FILES.report,

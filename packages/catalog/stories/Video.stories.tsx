@@ -18,7 +18,8 @@ import { SAMPLE_CAPTIONS, SAMPLE_MP4, SAMPLE_WEBM } from './sampleVideo';
  *   player says which formats they were and offers the file to download
  */
 const meta: Meta<VideoProps> = {
-  title: 'Components/Video',
+  title: 'Pictures, video and sound/Video',
+  id: 'components-video',
   parameters: { place: 560 },
   component: Video,
   args: {

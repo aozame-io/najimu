@@ -25,7 +25,8 @@ import { inEnglish } from './language';
  * - For a short list, `Select` is faster
  */
 const meta: Meta<ComboBoxProps> = {
-  title: 'Components/ComboBox',
+  title: 'Input/ComboBox',
+  id: 'components-combobox',
   parameters: { place: 420 },
   component: ComboBox,
   subcomponents: { MultiSelect },

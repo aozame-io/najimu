@@ -18,7 +18,8 @@ import { NOTE, TABLE } from './markdownTexts';
  * - It is on its own path, `@najimu/markdown/react/rich`: only a page that edits loads the engine
  */
 const meta: Meta<RichTextEditorProps> = {
-  title: 'Markdown/RichTextEditor',
+  title: 'Files and documents/RichTextEditor',
+  id: 'markdown-richtexteditor',
   component: RichTextEditor,
   args: { 'aria-label': 'Note', defaultValue: NOTE, onChange: fn() },
   // The first text is no prop the catalog translates by itself: it is not always for people

@@ -15,7 +15,8 @@ import { inEnglish } from './language';
  * - For the steps of a task that somebody is doing now, use `Steps`
  */
 const meta: Meta<TimelineProps> = {
-  title: 'Components/Timeline',
+  title: 'Data/Timeline',
+  id: 'components-timeline',
   component: Timeline,
   subcomponents: { TimelineItem },
   args: { label: 'History of the order' },

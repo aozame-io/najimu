@@ -42,7 +42,8 @@ import { inEnglish } from './language';
  *   the settings of the user, and phones show their own picker
  */
 const meta: Meta<DatePickerProps> = {
-  title: 'Components/DatePicker',
+  title: 'Input/DatePicker',
+  id: 'components-datepicker',
   parameters: { place: 'center' },
   component: DatePicker,
   subcomponents: { DateField, DateRangePicker, DateTimePicker, TimeField },

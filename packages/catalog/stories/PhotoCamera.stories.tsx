@@ -22,7 +22,8 @@ import { landscapeCamera, refusedCamera } from './standInCamera';
  * The stories do not use your camera: a drawing stands in for it.
  */
 const meta: Meta<PhotoCameraProps> = {
-  title: 'Components/PhotoCamera',
+  title: 'Pictures, video and sound/PhotoCamera',
+  id: 'components-photocamera',
   parameters: { place: 480 },
   component: PhotoCamera,
   args: { label: 'Receipt', source: landscapeCamera },

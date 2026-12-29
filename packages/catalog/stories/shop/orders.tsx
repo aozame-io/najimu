@@ -1,40 +1,10 @@
 /** @jsxImportSource #jsx */
-import {
-  BagIcon,
-  CalendarIcon,
-  ChartBarIcon,
-  CheckIcon,
-  HomeIcon,
-  PlusIcon,
-  PrinterIcon,
-  ReceiptIcon,
-  ReloadIcon,
-  SettingsIcon,
-  UserIcon,
-} from '@najimu/icons';
-import {
-  AppLayout,
-  Avatar,
-  Button,
-  Card,
-  Empty,
-  Heading,
-  IconButton,
-  Muted,
-  NavList,
-  type NavEntry,
-  Sidebar,
-  Stack,
-  ToggleButton,
-  ToolButton,
-  ToolSeparator,
-  UiProvider,
-} from '@najimu/ui/preact';
+import { CheckIcon, PlusIcon, PrinterIcon } from '@najimu/icons';
+import { Button, Card, Empty, Heading, Muted, Stack, ToggleButton } from '@najimu/ui/preact';
 
 import { useState } from '#jsx';
 
 import { GOODS, type Good } from './goods';
-import { PAPERS, type Paper } from './papers';
 import { Picture } from './picture';
 
 import s from './orders.module.css';
@@ -97,37 +67,6 @@ const ORDERS: Readonly<Record<string, readonly Order[]>> = {
   ],
 };
 
-const PAGES: readonly NavEntry[] = [
-  { title: 'Today', href: '#today', icon: <HomeIcon /> },
-  {
-    id: 'shop',
-    title: 'Shop',
-    section: true,
-    items: [
-      { title: 'Orders', href: '#orders', icon: <ReceiptIcon />, count: 7, current: true },
-      {
-        id: 'products',
-        title: 'Products',
-        icon: <BagIcon />,
-        items: [
-          { title: 'Coffee beans', href: '#beans' },
-          { title: 'Cups and tools', href: '#tools' },
-        ],
-      },
-      { title: 'Customers', href: '#customers', icon: <UserIcon /> },
-    ],
-  },
-  {
-    id: 'numbers',
-    title: 'Numbers',
-    section: true,
-    items: [
-      { title: 'Sales', href: '#sales', icon: <ChartBarIcon /> },
-      { title: 'Calendar', href: '#calendar', icon: <CalendarIcon /> },
-    ],
-  },
-];
-
 function Row({ order, packed, onPack }: { order: Order; packed: boolean; onPack: () => void }) {
   return (
     <li className={packed ? `${s['row']} ${s['is-packed']}` : s['row']}>
@@ -189,7 +128,7 @@ function Day({ gone }: { gone: ReadonlySet<string> }) {
 }
 
 /** What has to leave the shop today, in the order in which it is picked up. */
-export function OrdersApp({ paper = 'middle' }: { paper?: Paper }) {
+export function Orders() {
   const [packed, setPacked] = useState<ReadonlySet<string>>(new Set(['A-2036']));
   const [gone, setGone] = useState<ReadonlySet<string>>(new Set());
   const toggle = (id: string): void => {
@@ -201,93 +140,58 @@ export function OrdersApp({ paper = 'middle' }: { paper?: Paper }) {
   const waiting = open.flatMap((pickup) => ORDERS[pickup.id] ?? []);
   const left = waiting.filter((order) => !packed.has(order.id)).length;
   return (
-    <UiProvider page={false} tokens={PAPERS[paper]}>
-      <AppLayout
-        title="Orders"
-        defaultNavWidth={270}
-        width="l"
-        actions={
-          <>
-            <ToolButton icon={<PrinterIcon />} label="Print the list" />
-            <ToolButton icon={<ReloadIcon />} label="Load again" />
-            <ToolSeparator />
-            <Avatar name="Yu Komachi" />
-          </>
-        }
-        nav={
-          <Sidebar
-            search
-            searchKey="/"
-            title={
-              <span className={s['shop']}>
-                <span className={s['sign']}>
-                  <BagIcon />
-                </span>
-                Komachi Coffee
-              </span>
-            }
-            actions={<IconButton icon={<SettingsIcon />} label="Settings" />}
-          >
-            <NavList label="Pages" collapsible items={PAGES} />
-          </Sidebar>
-        }
-      >
-        <Stack gap="l">
-          <Stack row align="between">
-            <div className={s['top']}>
-              <Heading level={1}>
-                <span>Still to pack today:</span> {left}
-              </Heading>
-              <Muted>Next is the parcel pickup at 14:00, in 1 h 20 min</Muted>
+    <Stack gap="l">
+      <Stack row align="between">
+        <div className={s['top']}>
+          <Heading level={1}>
+            <span>Still to pack today:</span> {left}
+          </Heading>
+          <Muted>Next is the parcel pickup at 14:00, in 1 h 20 min</Muted>
+        </div>
+        <Button emphasis="strong">
+          <PlusIcon />
+          Add an order
+        </Button>
+      </Stack>
+      <Day gone={gone} />
+      {open.length === 0 ? <Empty>Everything has left the shop.</Empty> : null}
+      {open.map((pickup) => {
+        const orders = ORDERS[pickup.id] ?? [];
+        const isReady = orders.every((order) => packed.has(order.id));
+        return (
+          <Card key={pickup.id} className={s['group']}>
+            <div className={s['when']}>
+              <h2 className={pickup.isLate === true ? s['is-late'] : undefined}>{pickup.time}</h2>
+              <p>{pickup.what}</p>
+              {pickup.left === '' ? null : <Muted>{pickup.left}</Muted>}
+              {isReady ? (
+                <Button
+                  emphasis="strong"
+                  onClick={() => setGone(new Set([...gone, pickup.id]))}
+                  aria-label={`Hand over: ${pickup.what}`}
+                >
+                  Hand over
+                </Button>
+              ) : (
+                <Button aria-label={`Print the labels: ${pickup.what}`}>
+                  <PrinterIcon />
+                  <span>Print the labels</span>
+                </Button>
+              )}
             </div>
-            <Button emphasis="strong">
-              <PlusIcon />
-              Add an order
-            </Button>
-          </Stack>
-          <Day gone={gone} />
-          {open.length === 0 ? <Empty>Everything has left the shop.</Empty> : null}
-          {open.map((pickup) => {
-            const orders = ORDERS[pickup.id] ?? [];
-            const isReady = orders.every((order) => packed.has(order.id));
-            return (
-              <Card key={pickup.id} className={s['group']}>
-                <div className={s['when']}>
-                  <h2 className={pickup.isLate === true ? s['is-late'] : undefined}>
-                    {pickup.time}
-                  </h2>
-                  <p>{pickup.what}</p>
-                  {pickup.left === '' ? null : <Muted>{pickup.left}</Muted>}
-                  {isReady ? (
-                    <Button
-                      emphasis="strong"
-                      onClick={() => setGone(new Set([...gone, pickup.id]))}
-                      aria-label={`Hand over: ${pickup.what}`}
-                    >
-                      Hand over
-                    </Button>
-                  ) : (
-                    <Button aria-label={`Print the labels: ${pickup.what}`}>
-                      <PrinterIcon />
-                      <span>Print the labels</span>
-                    </Button>
-                  )}
-                </div>
-                <ul className={s['rows']}>
-                  {orders.map((order) => (
-                    <Row
-                      key={order.id}
-                      order={order}
-                      packed={packed.has(order.id)}
-                      onPack={() => toggle(order.id)}
-                    />
-                  ))}
-                </ul>
-              </Card>
-            );
-          })}
-        </Stack>
-      </AppLayout>
-    </UiProvider>
+            <ul className={s['rows']}>
+              {orders.map((order) => (
+                <Row
+                  key={order.id}
+                  order={order}
+                  packed={packed.has(order.id)}
+                  onPack={() => toggle(order.id)}
+                />
+              ))}
+            </ul>
+          </Card>
+        );
+      })}
+    </Stack>
   );
 }

@@ -21,7 +21,8 @@ import s from './layout.module.css';
  * - `ShareTags` is the other end: what your own pages say when their link is pasted elsewhere
  */
 const meta: Meta<LinkCardProps> = {
-  title: 'Components/LinkCard',
+  title: 'Data/LinkCard',
+  id: 'components-linkcard',
   parameters: { place: 640 },
   component: LinkCard,
   args: {

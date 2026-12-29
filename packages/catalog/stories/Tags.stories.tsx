@@ -16,7 +16,8 @@ import { inEnglish } from './language';
  * - For a single short word, use `Badge`
  */
 const meta: Meta<TagsProps> = {
-  title: 'Components/Tags',
+  title: 'Data/Tags',
+  id: 'components-tags',
   parameters: { place: 'center' },
   component: Tags,
   args: {

@@ -21,7 +21,8 @@ import { inEnglish } from './language';
  * - `FileField` is for files. Its button and words are the browser's, in the language of the user
  */
 const meta: Meta<FieldsetProps> = {
-  title: 'Components/Fieldset',
+  title: 'Input/Fieldset',
+  id: 'components-fieldset',
   parameters: { place: 420 },
   component: Fieldset,
   subcomponents: { FileField },

@@ -14,7 +14,8 @@ import { inEnglish } from './language';
  * - With the keyboard, the arrows go through the tree, Enter zooms in and Escape goes back
  */
 const meta: Meta<FlameGraphProps> = {
-  title: 'Charts/FlameGraph',
+  title: 'Data/Charts/FlameGraph',
+  id: 'charts-flamegraph',
   component: FlameGraph,
   args: {
     label: 'One request',

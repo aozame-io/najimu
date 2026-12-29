@@ -18,7 +18,8 @@ import { NOTE } from './markdownTexts';
  * - The row of buttons is one stop for the Tab key: the arrows, Home and End go from button to button
  */
 const meta: Meta<MarkdownEditorProps> = {
-  title: 'Markdown/MarkdownEditor',
+  title: 'Files and documents/MarkdownEditor',
+  id: 'markdown-markdowneditor',
   component: MarkdownEditor,
   args: { 'aria-label': 'Note', defaultValue: NOTE, onChange: fn() },
   // The first text is no prop the catalog translates by itself: it is not always for people

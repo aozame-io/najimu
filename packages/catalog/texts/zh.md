@@ -401,7 +401,7 @@
 
 不用拖动也能移动：从菜单或上方的栏里操作。
 
-## examples-ink
+## design-system-ink
 
 组件的颜色取自标志的墨色，组件之间的间隙取自 n。
 
@@ -410,46 +410,9 @@
 - **较深的线**围住可以书写的地方
 - **间隙**把两样东西分开。背景从中露出来，就像 n 的两条腿之间
 
-## examples-ink--orders
+## examples-shop-overview--orders
 
-一个完整的画面：今天要从店里寄出的东西，按取件的顺序排列。
-
-## examples-ink--light-paper
-
-同一个画面，用更淡的纸。
-
-## examples-ink--strong-paper
-
-同一个画面，用更深的纸。
-
-## examples-installable-app
-
-可以安装、离线也能用的网页应用给用户看的提示，由 `Notice`、`Dialog` 和 `InstallSteps` 组成，可以整个复制。代码在 `packages/catalog/stories/appHints.tsx`。
-
-- 应用知道的状态通过 props 传入。示例本身不调用浏览器的功能，也不调用 Service Worker
-- 只在有用的时候建议安装一次，对已经拒绝的人不再提示
-- 不要自行重新加载页面：正在输入而没有保存的内容会丢失
-- 在页面里说明处于离线状态，页面保持原样。页面完全无法显示时，使用 `kind="offline"` 的 `ErrorPage`
-
-## examples-installable-app--install
-
-在 Chrome 和 Edge 中，按下按钮后由浏览器询问。
-
-## examples-installable-app--install-from-menu
-
-在 iPhone 上，按钮会打开步骤。
-
-## examples-installable-app--new-version
-
-一直显示到按下按钮为止：没有人能保证在几秒内按到它。
-
-## examples-installable-app--offline
-
-没有网络连接时，一直显示在内容上方。
-
-## examples-small-app
-
-只用这些组件搭建的小型 Web 应用。没有为界面写过一行 CSS。
+同一应用的另一个页面：今天要从店里寄出的东西，按取件的顺序排列。
 
 ## examples-change-the-look
 
@@ -1558,7 +1521,7 @@
 - 在消息应用等其他应用里打开的页面，通常无法安装：`browser` 说明如何在浏览器中重新打开
 - Chrome 和 Edge 在应用调用时会自己询问用户，那里只要一个 `Button`
 - 菜单的名称与设备上显示的一致，语言跟随 `UiProvider`
-- 放进由按钮打开的 `Dialog`。“示例 / 可安装的应用”里有和提示搭配的例子
+- 放进由按钮打开的 `Dialog`。指南里有和提示搭配的例子
 
 ## components-installsteps--inside-another-app
 
@@ -3292,7 +3255,7 @@ VRM 是人物的文件。通过 `vrm` 传入 `@pixiv/three-vrm` 后，人物会�
 
 ## examples-shop-overview
 
-一个小商店应用的首页，可以直接复制使用。它把带快捷选项的时间段（`DateRangePicker`）、带变化的数字（`Stat`）、`@najimu/charts` 的图表和每个人可自行排列的小组件（`Dashboard`）组合在一起，没有写任何 CSS。
+一个小商店的应用，可以直接复制使用，有仪表板和当天订单两个画面。侧栏从上到下贯通，顶栏只在内容上方。仪表板把带快捷选项的时间段（`DateRangePicker`）、带变化的数字（`Stat`）、`@najimu/charts` 的图表和每个人可自行排列的小组件（`Dashboard`）组合在一起，没有写任何 CSS。
 
 - 顶部的时间段对所有小组件生效，每个小组件都会与上一期比较
 - “排列”进入编辑。被移除的小组件可以用“撤销”或从菜单中找回

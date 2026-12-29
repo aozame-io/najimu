@@ -15,7 +15,8 @@ import { LEVELS } from './monitorData';
  * - For screen readers it is a meter with its number and its level
  */
 const meta: Meta<GaugeProps> = {
-  title: 'Charts/Gauge',
+  title: 'Data/Charts/Gauge',
+  id: 'charts-gauge',
   parameters: { place: 'center' },
   component: Gauge,
   args: {

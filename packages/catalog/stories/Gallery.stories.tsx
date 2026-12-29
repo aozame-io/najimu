@@ -15,7 +15,8 @@ import { CACTUS, CUP, HILLS, HOUSES, LIGHTHOUSE, SAILS } from './pictures';
  * - `thumb` names a smaller file for the grid, so that the large ones load only when they are asked for
  */
 const meta: Meta<GalleryProps> = {
-  title: 'Components/Gallery',
+  title: 'Pictures, video and sound/Gallery',
+  id: 'components-gallery',
   parameters: { place: 480 },
   component: Gallery,
   args: {

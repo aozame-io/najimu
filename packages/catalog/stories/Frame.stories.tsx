@@ -23,7 +23,8 @@ import s from './frame.module.css';
  * - `useFrameLink` and `connectParent` let the two pages call each other's functions
  */
 const meta: Meta<FrameProps> = {
-  title: 'Components/Frame',
+  title: 'Developer tools/Frame',
+  id: 'components-frame',
   component: Frame,
   args: { title: 'A letter', height: 120 },
   argTypes: {

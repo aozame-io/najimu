@@ -15,7 +15,8 @@ import { inEnglish } from './language';
  *   screen readers read
  */
 const meta: Meta<DonutChartProps> = {
-  title: 'Charts/DonutChart',
+  title: 'Data/Charts/DonutChart',
+  id: 'charts-donutchart',
   parameters: { place: 504 },
   component: DonutChart,
   args: { label: 'Orders by where they came from', items: SOURCES, totalLabel: 'orders' },

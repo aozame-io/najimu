@@ -16,7 +16,8 @@ import { UNITS } from './organization/data';
  * - To move a team, put a `TreeSelect` into a dialog. It is quicker than dragging through a large chart
  */
 const meta: Meta<OrgChartProps> = {
-  title: 'Components/OrgChart',
+  title: 'Data/Organizations/OrgChart',
+  id: 'components-orgchart',
   component: OrgChart,
   args: { label: 'Teams', units: UNITS },
 };

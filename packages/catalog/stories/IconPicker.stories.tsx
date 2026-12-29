@@ -30,7 +30,8 @@ import { inEnglish } from './language';
  * - `IconPickerButton` opens the picker beside a button that shows the chosen icon
  */
 const meta: Meta<IconPickerProps> = {
-  title: 'Components/IconPicker',
+  title: 'Input/IconPicker',
+  id: 'components-iconpicker',
   parameters: { place: 'center' },
   component: IconPicker,
   subcomponents: { IconPickerButton, PickedIcon },

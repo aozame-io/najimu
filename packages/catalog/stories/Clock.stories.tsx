@@ -18,7 +18,8 @@ import { useMemo } from '#jsx';
  * - The hands jump and do not sweep, so there is nothing to turn off for people who asked for less motion
  */
 const meta: Meta<ClockProps> = {
-  title: 'Components/Clock',
+  title: 'Clocks, calculator and dice/Clock',
+  id: 'components-clock',
   parameters: { place: 'center' },
   component: Clock,
   subcomponents: { Countdown },

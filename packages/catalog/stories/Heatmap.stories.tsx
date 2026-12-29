@@ -15,7 +15,8 @@ import { inEnglish } from './language';
  * - The numbers are also in the table under "Data table", which is what screen readers read
  */
 const meta: Meta<HeatmapProps> = {
-  title: 'Charts/Heatmap',
+  title: 'Data/Charts/Heatmap',
+  id: 'charts-heatmap',
   component: Heatmap,
   args: { label: 'Orders by day and hour', columns: HOURS, rows: BUSY, rowLabel: 'Weekday' },
 };

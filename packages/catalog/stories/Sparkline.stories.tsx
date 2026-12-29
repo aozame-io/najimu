@@ -16,7 +16,8 @@ import { inEnglish } from './language';
  * - It comes from `@najimu/charts`, a package of its own beside `@najimu/ui`
  */
 const meta: Meta<SparklineProps> = {
-  title: 'Charts/Sparkline',
+  title: 'Data/Charts/Sparkline',
+  id: 'charts-sparkline',
   parameters: { place: 'center' },
   component: Sparkline,
   args: {

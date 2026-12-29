@@ -14,7 +14,8 @@ import { inEnglish } from './language';
  * - If about right is good enough, use `Slider`
  */
 const meta: Meta<NumberFieldProps> = {
-  title: 'Components/NumberField',
+  title: 'Input/NumberField',
+  id: 'components-numberfield',
   parameters: { place: 'center' },
   component: NumberField,
   args: { min: 0, max: 5, defaultValue: 4 },

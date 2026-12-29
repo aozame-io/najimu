@@ -87,4 +87,9 @@ export const jaInk = {
   Customers: 'お客さん',
   Products: '品物',
   Orders: '注文',
+  'Next pickup at 14:00': '次の集荷は 14:00',
+  'How the shop is doing': '店の調子',
+  'See the orders': '注文を見る',
+  'This page is not in the sample': 'このページは見本にはありません',
+  'Overview and Orders have a screen of their own.': '「概要」と「注文」に画面があります。',
 };

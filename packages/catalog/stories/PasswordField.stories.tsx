@@ -26,7 +26,8 @@ import { inEnglish } from './language';
  *   The app works out the score
  */
 const meta: Meta<PasswordFieldProps> = {
-  title: 'Components/PasswordField',
+  title: 'Input/PasswordField',
+  id: 'components-passwordfield',
   parameters: { place: 'center' },
   component: PasswordField,
   subcomponents: { CodeField, PasswordStrength },

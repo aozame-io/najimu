@@ -14,7 +14,8 @@ import { inEnglish } from './language';
  * - Every number is written, so nothing has to be pointed at
  */
 const meta: Meta<BarListProps> = {
-  title: 'Charts/BarList',
+  title: 'Data/Charts/BarList',
+  id: 'charts-barlist',
   component: BarList,
   args: {
     label: 'Products by sales',

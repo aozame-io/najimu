@@ -13,7 +13,8 @@ import { NIGHT } from './pictures';
  * - With something on the back it can be turned over; without, it only leans
  */
 const meta: Meta<TicketProps> = {
-  title: 'Components/Ticket',
+  title: 'Data/Ticket',
+  id: 'components-ticket',
   parameters: { place: 352 },
   component: Ticket,
   args: {

@@ -22,7 +22,8 @@ import { ORG } from './organization/data';
  * - The data are two plain lists. `onChange` gets both, and what was changed, to save only that
  */
 const meta: Meta<OrgEditorProps> = {
-  title: 'Components/OrgEditor',
+  title: 'Data/Organizations/OrgEditor',
+  id: 'components-orgeditor',
   component: OrgEditor,
   args: { label: 'Departments', defaultValue: ORG },
 };

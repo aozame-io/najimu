@@ -24,7 +24,8 @@ const LATENCY = [
  * - A gap in a line is a time when nothing was measured
  */
 const meta: Meta<TimeSeriesChartProps> = {
-  title: 'Charts/TimeSeriesChart',
+  title: 'Data/Charts/TimeSeriesChart',
+  id: 'charts-timeserieschart',
   component: TimeSeriesChart,
   args: {
     label: 'Response time',

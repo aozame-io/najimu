@@ -18,7 +18,8 @@ import { inEnglish } from './language';
  *   bold off"
  */
 const meta: Meta<SegmentedControlProps> = {
-  title: 'Components/SegmentedControl',
+  title: 'Input/SegmentedControl',
+  id: 'components-segmentedcontrol',
   parameters: { place: 'center' },
   component: SegmentedControl,
   subcomponents: { ToggleButton },

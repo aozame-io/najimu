@@ -86,4 +86,9 @@ export const zhInk = {
   Customers: '顾客',
   Products: '商品',
   Orders: '订单',
+  'Next pickup at 14:00': '下次取件 14:00',
+  'How the shop is doing': '店铺近况',
+  'See the orders': '查看订单',
+  'This page is not in the sample': '示例中没有这个页面',
+  'Overview and Orders have a screen of their own.': '“概览”和“订单”有各自的画面。',
 };

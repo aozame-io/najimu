@@ -24,7 +24,8 @@ import { inEnglish } from './language';
  * - `useStopwatch` gives the same as values, for a layout of your own
  */
 const meta: Meta<StopwatchProps> = {
-  title: 'Components/Stopwatch',
+  title: 'Clocks, calculator and dice/Stopwatch',
+  id: 'components-stopwatch',
   parameters: { place: 'center' },
   component: Stopwatch,
   args: { precision: 'centisecond', noLaps: false },

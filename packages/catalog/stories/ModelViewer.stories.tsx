@@ -47,7 +47,8 @@ const WAITING: ModelEngine = {
  *   pause button is pressed, and stands still for those who asked for less motion
  */
 const meta: Meta<ModelViewerProps> = {
-  title: '3D/ModelViewer',
+  title: 'Files and documents/ModelViewer',
+  id: '3d-modelviewer',
   component: ModelViewer,
   args: { src: FILES.windmill, label: 'A windmill' },
   argTypes: {

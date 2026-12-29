@@ -17,7 +17,8 @@ import { inEnglish } from './language';
  * - If text goes on the color, check that it can be read
  */
 const meta: Meta<ColorPickerProps> = {
-  title: 'Components/ColorPicker',
+  title: 'Input/ColorPicker',
+  id: 'components-colorpicker',
   parameters: { place: 'center' },
   component: ColorPicker,
   args: {

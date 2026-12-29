@@ -1,4 +1,6 @@
 .btn {
+  /* As a link or as the button of a menu it would be higher than as a `<button>` */
+  box-sizing: border-box;
   display: inline-flex;
   gap: var(--najimu-space-s);
   align-items: center;

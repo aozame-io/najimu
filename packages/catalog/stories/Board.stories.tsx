@@ -37,7 +37,8 @@ const TASKS: Task[] = [
  * back the whole list.
  */
 const meta: Meta<Args> = {
-  title: 'Components/Board',
+  title: 'Data/Board',
+  id: 'components-board',
   component: Board,
   args: { label: 'Tasks', columns: COLUMNS, items: TASKS },
 };

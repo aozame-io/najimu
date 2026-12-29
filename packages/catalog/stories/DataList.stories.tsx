@@ -29,7 +29,8 @@ import { inEnglish } from './language';
  * - `Grid`: columns of equal width, as many as fit
  */
 const meta: Meta<DataListProps> = {
-  title: 'Components/DataList',
+  title: 'Data/DataList',
+  id: 'components-datalist',
   component: DataList,
   subcomponents: {
     Avatar,

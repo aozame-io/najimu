@@ -49,7 +49,8 @@ const ITEMS: readonly Conversation[] = [
  * - `loading` and `error` stand in place of the rows, or below those that are already there
  */
 const meta: Meta<ConversationListProps> = {
-  title: 'Components/ConversationList',
+  title: 'Chat and calls/ConversationList',
+  id: 'components-conversationlist',
   parameters: { place: 'center' },
   component: ConversationList,
   args: { label: 'Conversations', items: ITEMS, selected: 'chloe', onSelect: fn() },

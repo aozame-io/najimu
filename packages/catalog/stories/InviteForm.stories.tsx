@@ -14,7 +14,8 @@ import { ROLES } from './organization/data';
  * - `busy` while the invitations are sent. With an `error` what was typed stays, else the form is empty again
  */
 const meta: Meta<InviteFormProps> = {
-  title: 'Components/InviteForm',
+  title: 'Data/Organizations/InviteForm',
+  id: 'components-inviteform',
   component: InviteForm,
   args: { roles: ROLES, onInvite: () => undefined },
 };

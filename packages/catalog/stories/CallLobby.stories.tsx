@@ -17,7 +17,8 @@ import { useStandIns } from './standInCall';
  * - It is a form: Enter in a field joins too
  */
 const meta: Meta<CallLobbyProps> = {
-  title: 'Components/CallLobby',
+  title: 'Chat and calls/CallLobby',
+  id: 'components-calllobby',
   parameters: { place: 480 },
   component: CallLobby,
   subcomponents: { CallDevices },

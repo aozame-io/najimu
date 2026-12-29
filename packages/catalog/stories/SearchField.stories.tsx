@@ -13,7 +13,8 @@ import { inEnglish } from './language';
  * - Without a visible label, write an `aria-label`. A `placeholder` is not a name
  */
 const meta: Meta<SearchFieldProps> = {
-  title: 'Components/SearchField',
+  title: 'Input/SearchField',
+  id: 'components-searchfield',
   parameters: { place: 420 },
   component: SearchField,
   args: { 'aria-label': 'Search', placeholder: 'Find components' },

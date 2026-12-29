@@ -17,7 +17,8 @@ import { inEnglish } from './language';
  * - `useTimer` gives the same as values, for a layout of your own
  */
 const meta: Meta<TimerProps> = {
-  title: 'Components/Timer',
+  title: 'Clocks, calculator and dice/Timer',
+  id: 'components-timer',
   parameters: { place: 'center' },
   component: Timer,
   args: { duration: 300, extendBy: 60 },

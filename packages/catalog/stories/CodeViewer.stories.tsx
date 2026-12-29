@@ -22,7 +22,8 @@ import { useKept } from './sampleComments';
  * - Numbers of lines are not copied with the code
  */
 const meta: Meta<CodeViewerProps> = {
-  title: 'Code/CodeViewer',
+  title: 'Files and documents/CodeViewer',
+  id: 'code-codeviewer',
   component: CodeViewer,
   args: { text: BUTTON, name: 'src/SaveButton.tsx' },
   argTypes: { text: { control: false }, gutter: { control: false }, actions: { control: false } },

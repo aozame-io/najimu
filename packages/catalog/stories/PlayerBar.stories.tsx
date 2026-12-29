@@ -31,7 +31,8 @@ import { sampleTracks } from './sampleTracks';
  * - `Cover` is the square of a track or an album. Without a picture it draws a note
  */
 const meta: Meta<PlayerBarProps> = {
-  title: 'Components/PlayerBar',
+  title: 'Pictures, video and sound/PlayerBar',
+  id: 'components-playerbar',
   component: PlayerBar,
   subcomponents: { Cover },
   parameters: { layout: 'fullscreen' },

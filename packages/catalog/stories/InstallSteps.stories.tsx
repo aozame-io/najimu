@@ -12,7 +12,7 @@ import { inEnglish } from './language';
  * - A page that opened inside another app, such as a messenger, usually cannot be installed: `browser` says how to open it in the browser
  * - Chrome and Edge ask by themselves when the app calls them: there a `Button` is enough
  * - The steps name the menus as the device does, in the language of the `UiProvider`
- * - Put it in a `Dialog` that a button opens. "Examples / Installable app" shows it with a hint
+ * - Put it in a `Dialog` that a button opens. The guide has a hint that opens it
  */
 const meta: Meta<InstallStepsProps> = {
   title: 'Components/InstallSteps',

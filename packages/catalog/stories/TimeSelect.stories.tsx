@@ -17,7 +17,8 @@ import { inEnglish } from './language';
  * - The values are `09:30` and `2026-03` in every language. The words in the lists follow the `locale`
  */
 const meta: Meta<TimeSelectProps> = {
-  title: 'Components/TimeSelect',
+  title: 'Input/TimeSelect',
+  id: 'components-timeselect',
   parameters: { place: 'center' },
   component: TimeSelect,
   subcomponents: { MonthSelect },

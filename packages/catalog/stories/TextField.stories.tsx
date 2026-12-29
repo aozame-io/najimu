@@ -12,7 +12,8 @@ import { inEnglish } from './language';
  * Set `invalid` when the value cannot be used, and say why in words near the field.
  */
 const meta: Meta<TextFieldProps> = {
-  title: 'Components/TextField',
+  title: 'Input/TextField',
+  id: 'components-textfield',
   parameters: { place: 420 },
   component: TextField,
   args: { 'aria-label': 'Name', placeholder: 'Name', invalid: false, disabled: false },

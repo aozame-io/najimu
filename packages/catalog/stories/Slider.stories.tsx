@@ -16,7 +16,8 @@ import { inEnglish } from './language';
  * - `RangeSlider` chooses what is between two values. One end does not pass the other
  */
 const meta: Meta<SliderProps> = {
-  title: 'Components/Slider',
+  title: 'Input/Slider',
+  id: 'components-slider',
   parameters: { place: 420 },
   component: Slider,
   subcomponents: { RangeSlider },

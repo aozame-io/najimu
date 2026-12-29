@@ -1,17 +1,18 @@
 /** @jsxImportSource #jsx */
 import { Dashboard } from '@najimu/dashboard/preact';
-import { PencilIcon } from '@najimu/icons';
+import { PencilIcon, PrinterIcon, ReloadIcon } from '@najimu/icons';
 import {
-  AppLayout,
   Button,
+  ButtonLink,
   DateRangePicker,
   Empty,
   Heading,
   Menu,
   MenuItem,
-  NavList,
+  Notice,
   Stack,
   Toasts,
+  ToolButton,
   UiProvider,
   useToast,
   type DateRange,
@@ -20,7 +21,10 @@ import {
 import { useState } from '#jsx';
 
 import { translated } from '../language';
+import { Orders } from './orders';
+import { ShopFrame } from './shopFrame';
 import { lastDays, lengthOf, thisMonth, TODAY, type Period } from './shopNumbers';
+import { isShopPage, TITLES, type ShopPage } from './shopPages';
 import { WIDGETS } from './widgetList';
 
 /** What the app keeps for a person: which widgets, in which order, how large. Never their titles. */
@@ -61,6 +65,8 @@ function usePeriod(first: Period) {
   return { typed, period, change };
 }
 
+export type ShopAppProps = { page?: ShopPage; editing?: boolean };
+
 function Overview({ isEditing: isFirstEditing }: { isEditing: boolean }) {
   const toast = useToast();
   const { typed, period, change } = usePeriod(lastDays(30));
@@ -95,7 +101,7 @@ function Overview({ isEditing: isFirstEditing }: { isEditing: boolean }) {
   return (
     <Stack gap="xl">
       <Stack row align="between">
-        <Heading level={1}>Overview</Heading>
+        <Heading level={1}>How the shop is doing</Heading>
         <Stack row>
           <DateRangePicker
             value={typed}
@@ -115,6 +121,9 @@ function Overview({ isEditing: isFirstEditing }: { isEditing: boolean }) {
           </Button>
         </Stack>
       </Stack>
+      <Notice tone="danger" actions={<ButtonLink href="/orders">See the orders</ButtonLink>}>
+        One order is late.
+      </Notice>
       <Dashboard
         label={translated('Overview')}
         items={items}
@@ -128,28 +137,33 @@ function Overview({ isEditing: isFirstEditing }: { isEditing: boolean }) {
   );
 }
 
-/** The dashboard of a small shop: a period on top, and widgets that each person arranges. */
-export function ShopDashboard({ editing = false }: { editing?: boolean }) {
+/** The app of a small shop: a dashboard that each person arranges, and the orders of the day. */
+export function ShopApp({ page: first = '/', editing = false }: ShopAppProps) {
+  const [page, setPage] = useState<ShopPage>(first);
+  const go = (href: string): void => {
+    if (isShopPage(href)) setPage(href);
+  };
+  const tools = (
+    <>
+      <ToolButton icon={<PrinterIcon />} label="Print the list" />
+      <ToolButton icon={<ReloadIcon />} label="Load again" />
+    </>
+  );
   return (
-    <UiProvider>
+    <UiProvider navigate={go}>
       <Toasts>
-        <AppLayout
-          title="Our shop"
-          width="full"
-          nav={
-            <NavList
-              label="Pages"
-              items={[
-                { title: 'Overview', href: '#overview', current: true },
-                { title: 'Orders', href: '#orders' },
-                { title: 'Products', href: '#products' },
-                { title: 'Customers', href: '#customers' },
-              ]}
-            />
-          }
-        >
-          <Overview isEditing={editing} />
-        </AppLayout>
+        <ShopFrame page={page} onPage={setPage} tools={page === '/orders' ? tools : undefined}>
+          {page === '/' ? <Overview isEditing={editing} /> : null}
+          {page === '/orders' ? <Orders /> : null}
+          {page === '/' || page === '/orders' ? null : (
+            <Stack>
+              <Heading level={1}>{TITLES[page]}</Heading>
+              <Empty title="This page is not in the sample">
+                Overview and Orders have a screen of their own.
+              </Empty>
+            </Stack>
+          )}
+        </ShopFrame>
       </Toasts>
     </UiProvider>
   );

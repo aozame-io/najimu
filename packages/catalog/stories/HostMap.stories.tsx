@@ -14,7 +14,8 @@ import { LEVELS, REGIONS } from './monitorData';
  * - With `href`, a field is a link to the page of its host, and the focus shows its number too
  */
 const meta: Meta<HostMapProps> = {
-  title: 'Charts/HostMap',
+  title: 'Data/Charts/HostMap',
+  id: 'charts-hostmap',
   component: HostMap,
   args: {
     label: 'Processor in use by host',

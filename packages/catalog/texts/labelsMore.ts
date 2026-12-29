@@ -3,9 +3,7 @@
 export const MORE_JA: Readonly<Record<string, string>> = {
   'All Parts': '部品を並べて',
   'Light And Dark': '明るい・暗い',
-  'Light Paper': 'うすい紙',
   Orders: '注文の画面',
-  'Strong Paper': '濃い紙',
   'With Time': '時刻も一緒に',
   'Far Away': '遠い日へ',
   'With Counts': '件数付き',
@@ -25,9 +23,7 @@ export const MORE_JA: Readonly<Record<string, string>> = {
 export const MORE_ZH: Readonly<Record<string, string>> = {
   'All Parts': '全部组件',
   'Light And Dark': '明与暗',
-  'Light Paper': '淡纸',
   Orders: '订单画面',
-  'Strong Paper': '深纸',
   'With Time': '连同时间',
   'Far Away': '跳到较远的日期',
   'With Counts': '带数量',

@@ -33,7 +33,8 @@ function Cropper({ src, ratio, ...props }: Props) {
  * - For the picture of a person or a team, `AvatarUpload` has all the steps
  */
 const meta: Meta<Props> = {
-  title: 'Components/ImageCrop',
+  title: 'Pictures, video and sound/ImageCrop',
+  id: 'components-imagecrop',
   parameters: { place: 420 },
   component: ImageCrop,
   render: (args) => <Cropper {...args} />,

@@ -18,7 +18,8 @@ import { inEnglish } from './language';
  * - What arrived and what failed is said to screen readers once. It sends nothing: the app does
  */
 const meta: Meta<UploadListProps> = {
-  title: 'Components/UploadList',
+  title: 'Input/UploadList',
+  id: 'components-uploadlist',
   component: UploadList,
   args: { label: 'Attachments' },
 };

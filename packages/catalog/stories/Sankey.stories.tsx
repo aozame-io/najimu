@@ -15,7 +15,8 @@ import { inEnglish } from './language';
  * - A flow only goes on. One that leads back to where it came from is an error
  */
 const meta: Meta<SankeyProps> = {
-  title: 'Charts/Sankey',
+  title: 'Data/Charts/Sankey',
+  id: 'charts-sankey',
   component: Sankey,
   args: { label: 'Visits to the shop', flows: VISITS },
 };

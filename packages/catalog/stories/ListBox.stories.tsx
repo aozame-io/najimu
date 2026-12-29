@@ -43,7 +43,8 @@ const PLACES: ListItem[] = [
  * - In both, arrow keys, Home, End and the first letters of a title move
  */
 const meta: Meta<ListBoxProps> = {
-  title: 'Components/ListBox',
+  title: 'Input/ListBox',
+  id: 'components-listbox',
   parameters: { place: 420 },
   component: ListBox,
   subcomponents: { RichSelect },

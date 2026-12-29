@@ -15,7 +15,8 @@ import { ORGANIZATIONS } from './organization/data';
  * bar of an `AppLayout`, or above its pages. The keys are those of a `Menu`: arrows, Home, End and letters.
  */
 const meta: Meta<OrgSwitcherProps> = {
-  title: 'Components/OrgSwitcher',
+  title: 'Data/Organizations/OrgSwitcher',
+  id: 'components-orgswitcher',
   parameters: { place: 320 },
   component: OrgSwitcher,
   args: { organizations: ORGANIZATIONS, selected: 'harbor' },

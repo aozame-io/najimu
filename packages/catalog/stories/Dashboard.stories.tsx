@@ -38,7 +38,8 @@ const content = ({ id, title }: DashboardItem) =>
  * widgets are a list in the state of the app: `onChange` hands back the whole list, ready to be saved.
  */
 const meta: Meta<Args> = {
-  title: 'Components/Dashboard',
+  title: 'Data/Dashboards/Dashboard',
+  id: 'components-dashboard',
   component: Dashboard,
   args: { label: 'Overview', items: ITEMS, children: content },
 };

@@ -49,8 +49,8 @@ const BUSY = { 'aria-busy': 'true', 'aria-disabled': 'true', onClick: ignore } a
 
 /** A button with a label. In a form that it should send, give it `type="submit"`. */
 export function Button({
-  emphasis,
-  tone,
+  emphasis = 'normal',
+  tone = 'neutral',
   size,
   accent,
   className,
@@ -76,8 +76,8 @@ export type ButtonLinkProps = SafeProps<'a'> & ButtonLook & { href: string };
 
 /** A link that looks like a button: it leads somewhere, where a `Button` does something. */
 export function ButtonLink({
-  emphasis,
-  tone,
+  emphasis = 'normal',
+  tone = 'neutral',
   size,
   accent,
   className,

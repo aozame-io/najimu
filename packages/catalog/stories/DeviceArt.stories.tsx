@@ -28,7 +28,8 @@ const PHONE = deviceShape('punch', { width: 412, height: 924 });
  * - `deviceTilt` is the CSS that shows it from another side, and `TurnPad` lets the user turn it
  */
 const meta: Meta<DeviceArtProps> = {
-  title: 'Components/DeviceArt',
+  title: 'Developer tools/DeviceArt',
+  id: 'components-deviceart',
   parameters: { place: 'center' },
   component: DeviceArt,
   subcomponents: { TurnPad },

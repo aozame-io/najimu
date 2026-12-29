@@ -12,7 +12,8 @@ import { inEnglish } from './language';
  * - A last while is a duration of ISO 8601, such as `PT15M`. `timeRangeOf` gives both of its ends
  */
 const meta: Meta<TimeRangePickerProps> = {
-  title: 'Components/TimeRangePicker',
+  title: 'Data/Dashboards/TimeRangePicker',
+  id: 'components-timerangepicker',
   parameters: { place: 'center' },
   component: TimeRangePicker,
 };

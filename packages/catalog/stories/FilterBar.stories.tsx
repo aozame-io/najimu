@@ -52,7 +52,8 @@ const COLUMNS = [
  * - A `SearchField` or a `SearchBox` goes in it as its content
  */
 const meta: Meta<FilterBarProps> = {
-  title: 'Components/FilterBar',
+  title: 'Data/FilterBar',
+  id: 'components-filterbar',
   component: FilterBar,
   args: { fields: FIELDS },
   argTypes: { fields: { control: false }, children: { control: false } },

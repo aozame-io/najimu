@@ -37,3 +37,10 @@
   width: var(--najimu-icon-l);
   height: var(--najimu-icon-l);
 }
+
+/* An `Avatar` in place of an icon, as on the button of an account: as large as it is */
+.given:has(> :is(span, img)) {
+  display: inline-grid;
+  width: auto;
+  height: auto;
+}

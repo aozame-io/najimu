@@ -32,7 +32,8 @@ import s from './layout.module.css';
  * - `EmojiButton` opens the picker beside a button. `insertAtCaret` types the emoji into a field
  */
 const meta: Meta<EmojiPickerProps> = {
-  title: 'Components/EmojiPicker',
+  title: 'Input/EmojiPicker',
+  id: 'components-emojipicker',
   parameters: { place: 'center' },
   component: EmojiPicker,
   subcomponents: { EmojiButton },
