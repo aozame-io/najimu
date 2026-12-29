@@ -88,7 +88,7 @@ const STYLE = `
   #end svg { width: 92px; }
   #end code { padding: 16px 34px; border-radius: 12px; background: #1f1f1c; color: #fff; font-size: 31px; }
   #end span { color: #4e4d49; }
-  [data-still] #demo-pointer { display: none; }
+  [data-still] #film-pointer { display: none; }
 `;
 
 /** `/` で配るページ。中のアプリは、始まるときに全部読み込んでおく */
@@ -132,6 +132,12 @@ export async function prepareScreen(page: Page): Promise<void> {
   );
   await page.evaluate(() => document.fonts.ready.then(() => undefined));
 }
+
+/** 字幕の帯に出す */
+export const writeCaption = (page: Page, words: string): Promise<void> =>
+  page.locator('#caption').evaluate((caption, shown) => {
+    caption.textContent = shown;
+  }, words);
 
 /** 再生する前に見せる静止画。題に再生の印を重ねる */
 export async function drawPoster(page: Page): Promise<Buffer> {
