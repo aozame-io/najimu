@@ -10,7 +10,8 @@
     "gfm",
     "react",
     "preact",
-    "hono"
+    "hono",
+    "astro"
   ],
   "license": "MIT",
   "homepage": "https://github.com/aozame-io/najimu/tree/main/packages/markdown#readme",
