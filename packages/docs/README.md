@@ -146,22 +146,23 @@ one they are. `buildDocs(docs, { channel })` builds one of them from a script. W
 
 The addresses of the pages stay the same: `docs/pwa/offline.md` is at `/pwa/offline`.
 
-| VitePress                                    | Here                                                                               |
-| -------------------------------------------- | ---------------------------------------------------------------------------------- |
-| `title`, `description`, `lang`               | `name`, and `description` and `lang` of each of the `languages`                    |
-| `base`, `sitemap.hostname`                   | `url`                                                                              |
-| `srcDir`, `srcExclude`, `outDir`             | `docs`, `exclude`, `out`                                                           |
-| `locales`, and the words of `themeConfig`    | `languages`, with `words`                                                          |
-| `themeConfig.nav`                            | `nav`                                                                              |
-| `themeConfig.sidebar`                        | The headings and links of `docs/README.md`                                         |
-| `themeConfig.socialLinks`                    | `repository`, `package`, `links`                                                   |
-| `themeConfig.footer`                         | `footer`                                                                           |
-| `themeConfig.search`                         | Nothing to write. It finds Japanese and Chinese words too                          |
-| `head`, `transformHead`                      | `head`. The canonical address and the tags for links in chats are there       |
-| CSS variables of `style.css`                 | `theme`                                                                            |
-| Components of Vue in the theme, or in a page | Components of Preact in `blocks` and `pages`                                       |
-| A plugin of `markdown-it`                    | `expand`, which changes the Markdown before it is read                             |
-| `rewrites`, `ignoreDeadLinks`                | `resolveLink`                                                                      |
+| VitePress                                    | Here                                                                    |
+| -------------------------------------------- | ----------------------------------------------------------------------- |
+| `title`, `description`, `lang`               | `name`, and `description` and `lang` of each of the `languages`         |
+| `base`, `sitemap.hostname`                   | `url`                                                                   |
+| `srcDir`, `srcExclude`, `outDir`             | `docs`, `exclude`, `out`                                                |
+| `locales`, and the words of `themeConfig`    | `languages`, with `words`                                               |
+| `themeConfig.nav`                            | `nav`                                                                   |
+| `themeConfig.sidebar`                        | The headings and links of `docs/README.md`                              |
+| A `sidebar` or `nav` for each folder         | `guides`                                                                |
+| `themeConfig.socialLinks`                    | `repository`, `package`, `links`                                        |
+| `themeConfig.footer`                         | `footer`                                                                |
+| `themeConfig.search`                         | Nothing to write. It finds Japanese and Chinese words too               |
+| `head`, `transformHead`                      | `head`. The canonical address and the tags for links in chats are there |
+| CSS variables of `style.css`                 | `theme`                                                                 |
+| Components of Vue in the theme, or in a page | Components of Preact in `blocks` and `pages`                            |
+| A plugin of `markdown-it`                    | `expand`, which changes the Markdown before it is read                  |
+| `rewrites`, `ignoreDeadLinks`                | `resolveLink`                                                           |
 
 What is not here: `<script setup>` and `{{ }}` in a page, code groups, line highlights in code, and pages that a script makes up (`[name].md`).
 

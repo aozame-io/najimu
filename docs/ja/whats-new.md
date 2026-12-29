@@ -24,7 +24,7 @@ bun add @najimu/ui@alpha   # 0.2.0-alpha.6
 - `@najimu/ui/dom` に、タブ、表、折りたたみ、色の欄、ファイルの欄、`kbd` が入りました。[フレームワークなしで使う](./without-a-framework.md#what-there-is)を見てください
 - `Table` に `narrow="stack"` を付けると、幅が足りないときに行のセルが縦に積まれます。`TableSection` は、下に続く行をまとめる見出しです。[一覧と表](./components/data.md#tables-on-a-phone)を見てください
 - 新しいパッケージ `@najimu/docs` で、Markdown のフォルダと設定ファイル 1 つから、このサイトのようなドキュメントのサイトを作れます。色やロゴはプロジェクトのものにできます。
-  [README](https://github.com/aozame-io/najimu/tree/main/packages/docs#readme)（英語）を見てください
+  パッケージごとのガイドを 1 つのサイトに置くこともできます。[README](https://github.com/aozame-io/najimu/tree/main/packages/docs#readme)（英語）を見てください
 
 ## 0.2.0-alpha.5 {#020-alpha5}
 

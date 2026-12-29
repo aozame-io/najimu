@@ -25,8 +25,8 @@ Buttons have other props, and text and controls are larger. Read [Upgrading](./u
 - `@najimu/ui/dom` has tabs, tables, details, a field for a color, one for files and `kbd`: [Without a framework](./without-a-framework.md#what-there-is)
 - `Table` takes `narrow="stack"`, which puts the cells of a row below each other where there is no room, and `TableSection` names the rows below it:
   [Lists and tables](./components/data.md#tables-on-a-phone)
-- A new package, `@najimu/docs`, makes a site like this one from a folder of Markdown and one config file, in the theme of your project. See
-  [its README](https://github.com/aozame-io/najimu/tree/main/packages/docs#readme)
+- A new package, `@najimu/docs`, makes a site like this one from a folder of Markdown and one config file, in the theme of your project.
+  A repository with several packages can have a guide for each. See [its README](https://github.com/aozame-io/najimu/tree/main/packages/docs#readme)
 
 ## 0.2.0-alpha.5
 
