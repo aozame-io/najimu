@@ -4,6 +4,7 @@ import { createRequire } from 'node:module';
 import { expect, test, type Page } from '@playwright/test';
 import type Axe from 'axe-core';
 
+import { boxOf } from './browserParts';
 import { guideUrl } from './guide';
 
 const AXE = createRequire(import.meta.url).resolve('axe-core/axe.min.js');
@@ -131,6 +132,29 @@ test('スマホでは、メニューを引き出して移る', async ({ page }) 
   await drawer.locator('a', { hasText: 'Install' }).first().click();
   await expect(page).toHaveURL(guideUrl('install'));
   await expect(drawer).toHaveCount(0);
+});
+
+test('横のメニューは画面の上から下まで通り、ロゴはその頭にある。閉じると上のバーに移る', async ({
+  page,
+}) => {
+  await open(page, 'introduction');
+  const side = page.locator('[id$="-pages"]');
+  const bar = page.locator('#guide header');
+  const button = bar.getByRole('button', { name: 'Menu', exact: true });
+  await expect(side.getByRole('link', { name: 'Najimu', exact: true })).toBeVisible();
+  await expect(bar.getByRole('link', { name: 'Najimu', exact: true })).toBeHidden();
+  const [menu, top] = [await boxOf(side), await boxOf(bar)];
+  expect(menu).toMatchObject({ x: 0, y: 0, height: page.viewportSize()?.height });
+  expect(top.y).toBe(0);
+  expect(Math.abs(top.x - menu.width)).toBeLessThanOrEqual(1);
+  // 送っても、どちらも残る
+  await page.evaluate(() => scrollTo(0, 600));
+  expect(await boxOf(side)).toMatchObject({ y: 0 });
+  expect(await boxOf(bar)).toMatchObject({ y: 0 });
+  await button.click();
+  await expect(bar.getByRole('link', { name: 'Najimu', exact: true })).toBeVisible();
+  await expect(side.getByRole('link', { name: 'Najimu', exact: true })).toBeHidden();
+  expect(await boxOf(bar)).toMatchObject({ x: 0, y: 0 });
 });
 
 test('無いページは、そのページの言語で案内する', async ({ page }) => {

@@ -2,11 +2,6 @@
  * ガイドだけの見た目。部品の見た目は Najimu のもので、ここでは並べ方と、読む文の大きさだけを決める。
  * 色と大きさはどれも Najimu のトークンなので、トークンを替えればサイト全体が変わる。
  */
-:root[data-najimu-theme] {
-  /* 本文も、上のバーも、横のメニューも、1 枚の紙の上に置く */
-  --najimu-bg: var(--najimu-surface);
-}
-
 body {
   margin: 0;
   background: var(--najimu-bg);
