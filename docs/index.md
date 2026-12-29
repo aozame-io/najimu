@@ -3,8 +3,8 @@ layout: home
 title: Components for React, Preact and hono/jsx
 hero:
   name: Najimu
-  text: A lightweight UI library
-  tagline: For React, Preact and hono/jsx. More than 80 components, accessible from the start.
+  text: A lightweight UI library <wbr>for React, Preact and Hono
+  tagline: 'More than {count} kinds of components, accessible from the start.'
   actions:
     - theme: brand
       text: Install

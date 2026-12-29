@@ -61,6 +61,10 @@ FRAMEWORKS.forEach((framework) => {
       const person = (name: RegExp): Locator => dialog.getByRole('option', { name });
       await dialog.getByRole('searchbox').click();
       await page.keyboard.type('Dai');
+      // ダイアログの開く動きの途中で測ると、位置が 1px に満たないだけずれる
+      await dialog.evaluate((el) =>
+        Promise.all(el.getAnimations({ subtree: true }).map(({ finished }) => finished)),
+      );
       const before = await add.boundingBox();
       await person(/^Dai Nguyen/u).click();
       expect(await add.boundingBox()).toEqual(before);

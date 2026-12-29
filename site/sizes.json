@@ -1,0 +1,37 @@
+{
+  "date": "2026-12-29",
+  "vite": "8.4.6",
+  "rows": [
+    {
+      "name": "Najimu",
+      "version": "0.2.0-alpha.5",
+      "button": 5.8,
+      "kinds": 15.6
+    },
+    {
+      "name": "Mantine",
+      "version": "9.9.2",
+      "button": 20.6,
+      "kinds": 73.9
+    },
+    {
+      "name": "MUI",
+      "version": "9.6.0",
+      "button": 35.3,
+      "kinds": 78.5
+    },
+    {
+      "name": "Chakra UI",
+      "version": "3.38.0",
+      "button": 31.9,
+      "kinds": 89.1
+    },
+    {
+      "name": "Ant Design",
+      "version": "6.7.5",
+      "button": 51.9,
+      "kinds": 141.8
+    }
+  ],
+  "esbuildCss": 21.5
+}
