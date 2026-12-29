@@ -5,14 +5,14 @@
 
 ```sh
 bun add @najimu/ui         # 0.1.4
-bun add @najimu/ui@alpha   # 0.2.0-alpha.5
+bun add @najimu/ui@alpha   # 0.2.0-alpha.6
 ```
 
 アプリで使う `@najimu` のパッケージは、全部同じ版にそろえてください。
 
-## 0.2.0-alpha.5 より後 {#after-020-alpha5}
+## 0.2.0-alpha.6 {#020-alpha6}
 
-まだ npm にはありません。次の版に入ります。
+ボタンの props が変わり、文字と操作する部品が大きくなります。上げる前に[版を上げる](./upgrading.md#the-colors-are-ink)を読んでください。
 
 - Najimu のロゴが新しくなり、主な色が墨になりました。ライトテーマではほぼ黒、ダークテーマではほぼ白です。自分の `accent` を渡しているアプリでは、その色のままです。
   前の色に戻すコードは[版を上げる](./upgrading.md#the-colors-are-ink)にあります
@@ -24,6 +24,8 @@ bun add @najimu/ui@alpha   # 0.2.0-alpha.5
 - `@najimu/ui/dom` に、タブ、表、折りたたみ、色の欄、ファイルの欄、`kbd`、`buttonLink`、`iconButton`、`toolLink`、ボタンの `size` が入りました。[フレームワークなしで使う](./without-a-framework.md#what-there-is)を見てください
 - `Table` に `narrow="stack"` を付けると、幅が足りないときに行のセルが縦に積まれます。`TableSection` は、下に続く行をまとめる見出しです。[一覧と表](./components/data.md#tables-on-a-phone)を見てください
 - `IconButton` に、押したままにする `pressed` が付きました。[ツールバー](./components/toolbars.md)に置くリンクは `ToolLink` です
+- 新しいパッケージ `@najimu/docs` で、Markdown のフォルダと設定ファイル 1 つから、このサイトのようなドキュメントのサイトを作れます。色やロゴはプロジェクトのものにできます。
+  パッケージごとのガイドを 1 つのサイトに置くこともできます。[README](https://github.com/aozame-io/najimu/tree/main/packages/docs#readme)（英語）を見てください
 
 ## 0.2.0-alpha.5 {#020-alpha5}
 
@@ -121,4 +123,4 @@ bun add @najimu/ui@alpha   # 0.2.0-alpha.5
 - [0.1.1](https://github.com/aozame-io/najimu/releases/tag/v0.1.1): `Carousel` と `EventTimeline` を直し、`ScatterChart` で日付と時刻を使えるようにしました。[ページを調べる道具](./components/page-tools.md)も入りました
 - [0.1.0](https://github.com/aozame-io/najimu/releases/tag/v0.1.0): 最初の版です
 
-<!-- translated from: 731b4e92adf2 -->
+<!-- translated from: 67704e6e369f -->
