@@ -3,6 +3,7 @@
 import { SearchIcon } from '#icons';
 import { useEffect, useId, useMemo, useRef, useState, type ReactNode } from '#jsx';
 import { Button, TextField, useLocale } from '#ui';
+import { isComposing } from '#ui/internal';
 
 import { readPoint, writePoint } from './coordinates';
 import { MapCore } from './mapCore';
@@ -72,15 +73,6 @@ type SearchKey = {
 
 const textOf = ({ currentTarget }: FieldEvent): string =>
   currentTarget instanceof HTMLInputElement ? currentTarget.value : '';
-
-/** The Enter that ends the choice of Japanese or Chinese characters does not start the search. */
-const isComposing = (event: SearchKey): boolean => {
-  const own = event.nativeEvent ?? event;
-  if (!(own instanceof KeyboardEvent)) return false;
-  // Safari has ended the choice already when it tells of this Enter: only the number says so there
-  const key: { isComposing: boolean; keyCode: number } = own;
-  return key.isComposing || key.keyCode === 229;
-};
 
 /**
  * Asks for a place: press the map, search for an address, or write the latitude and the longitude. Each

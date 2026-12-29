@@ -1,11 +1,11 @@
 import { useId, useState } from '#jsx';
 
+import { isComposing } from '../../src/keys';
 import { inputOf, type FieldEvent } from '../forms/input';
 import { ariaBool } from '../lib/aria';
 import { useOpened } from '../overlays/useOpened';
 import {
   ARROWS,
-  isComposing,
   matching,
   moved,
   plain,

@@ -4,6 +4,7 @@ import { wordsOf } from '#core/internal';
 import { useEffect, useRef } from '#jsx';
 
 import { cx } from '../../src/dom';
+import { isComposing } from '../../src/keys';
 import { LoadLine } from '../feedback/loadParts';
 import { loadState, retryOf, type LoadProps } from '../feedback/loadState';
 import { inputOf, type FieldEvent } from '../forms/input';
@@ -13,7 +14,7 @@ import { VisuallyHidden } from '../layout/layout';
 import { lookOf, type LookProps } from '../lib/look';
 import { useOwn } from '../lib/useOwn';
 import { keepFocus, MANUAL, showBeside } from '../overlays/popup';
-import { isComposing, type ListItem, type ListKeyEvent } from '../select/listNav';
+import type { ListItem, ListKeyEvent } from '../select/listNav';
 import { useCombo } from '../select/useCombo';
 import { enCommon } from '../words/wordsCommon';
 
