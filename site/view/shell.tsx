@@ -129,7 +129,8 @@ function Pages({ page }: { page: Page }) {
   const { base, path, toc } = page;
   return (
     <Sidebar
-      title={<VersionMenu page={page} />}
+      title={<Logo page={page} />}
+      actions={<VersionMenu page={page} />}
       footer={
         <span class="g-links">
           <Link href={REPO}>GitHub</Link>
