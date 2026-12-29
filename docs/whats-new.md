@@ -10,6 +10,13 @@ bun add @najimu/ui@alpha   # 0.2.0-alpha.8
 
 All `@najimu` packages of an app need the same version.
 
+## After 0.2.0-alpha.8
+
+Not on npm yet: the next version has it.
+
+- An `AppLayout` with both `nav` and `aside` has room for the content on an upright tablet: up to a width of 1056px, the button in the bar pulls out `aside`:
+  [Layout](./components/layout.md#a-side-panel-at-the-end)
+
 ## 0.2.0-alpha.8
 
 - `colorField`, `colorInput` and `colorSwatches` of `@najimu/ui/dom` take every color of CSS with `format: 'css'`, and give it as it was written. `setColor` shows another color

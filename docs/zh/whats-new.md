@@ -10,6 +10,12 @@ bun add @najimu/ui@alpha   # 0.2.0-alpha.8
 
 应用中所有 `@najimu` 包都要使用相同的版本。
 
+## 0.2.0-alpha.8 之后 {#after-020-alpha8}
+
+尚未发布到 npm，将包含在下一个版本中。
+
+- 同时有 `nav` 和 `aside` 的 `AppLayout`，在竖向的平板电脑上内容不再过窄。宽度不超过 1056px 时，用顶部栏的按钮拉出 `aside`。参见[布局](./components/layout.md)
+
 ## 0.2.0-alpha.8 {#020-alpha8}
 
 - `@najimu/ui/dom` 的 `colorField`、`colorInput` 和 `colorSwatches` 使用 `format: 'css'` 时，接受 CSS 的所有颜色，并原样传出。之后可以用 `setColor` 换成别的颜色。参见[不使用框架](./without-a-framework.md#what-there-is)
@@ -137,4 +143,4 @@ bun add @najimu/ui@alpha   # 0.2.0-alpha.8
 - [0.1.1](https://github.com/aozame-io/najimu/releases/tag/v0.1.1)：修正了 `Carousel` 和 `EventTimeline`，`ScatterChart` 可以使用日期和时间，并加入了[检查页面的工具](./components/page-tools.md)
 - [0.1.0](https://github.com/aozame-io/najimu/releases/tag/v0.1.0)：第一个版本
 
-<!-- translated from: 46634479516d -->
+<!-- translated from: 944ca59c26e7 -->

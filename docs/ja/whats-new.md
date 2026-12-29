@@ -10,6 +10,13 @@ bun add @najimu/ui@alpha   # 0.2.0-alpha.8
 
 アプリで使う `@najimu` のパッケージは、全部同じ版にそろえてください。
 
+## 0.2.0-alpha.8 より後 {#after-020-alpha8}
+
+まだ npm にはありません。次の版に入ります。
+
+- `nav` と `aside` の両方がある `AppLayout` で、縦向きのタブレットの中身が狭くならなくなりました。幅 1056px までは、`aside` を上のバーのボタンで引き出します。
+  [レイアウト](./components/layout.md)を見てください
+
 ## 0.2.0-alpha.8 {#020-alpha8}
 
 - `@najimu/ui/dom` の `colorField`、`colorInput`、`colorSwatches` に `format: 'css'` を付けると、CSS の色なら何でも受け取り、書いたまま渡します。あとから色を変える `setColor` も入りました。
@@ -150,4 +157,4 @@ bun add @najimu/ui@alpha   # 0.2.0-alpha.8
 - [0.1.1](https://github.com/aozame-io/najimu/releases/tag/v0.1.1): `Carousel` と `EventTimeline` を直し、`ScatterChart` で日付と時刻を使えるようにしました。[ページを調べる道具](./components/page-tools.md)も入りました
 - [0.1.0](https://github.com/aozame-io/najimu/releases/tag/v0.1.0): 最初の版です
 
-<!-- translated from: 46634479516d -->
+<!-- translated from: 944ca59c26e7 -->
