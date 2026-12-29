@@ -3,7 +3,6 @@ import { describe, expect, test } from 'bun:test';
 
 import { englishNames, FILE } from '../../../../scripts/iconNames';
 import { listIcons } from '../../../icons/list';
-import { contrastOf } from '../../jsx/color/colorSpaces';
 import { NAMES as EN } from '../../jsx/icons/iconData/en';
 import { NAMES as JA } from '../../jsx/icons/iconData/ja';
 import { NAMES as ZH } from '../../jsx/icons/iconData/zh';
@@ -17,6 +16,7 @@ import {
 } from '../../jsx/icons/iconList';
 import { loadIcons } from '../../jsx/icons/iconLoad';
 import { en } from '../../jsx/words/words';
+import { contrastOf } from '../../src/colorSpaces';
 
 const listed = await listIcons();
 const names = (text: string): string[] =>

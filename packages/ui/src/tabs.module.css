@@ -51,7 +51,7 @@
   color: var(--najimu-bar-selected);
 }
 
-/* The line below the chosen one, which comes from the tab that was chosen before (jsx/chosenMark.ts) */
+/* The line below the chosen one, which comes from the tab that was chosen before (motion.ts) */
 .tab.is-active::after {
   position: absolute;
   inset-inline: 0;

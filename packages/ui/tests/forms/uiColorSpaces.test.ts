@@ -6,7 +6,7 @@ import { setupDom } from '../../../../tests/dom';
 setupDom();
 const { holdFace, stepFor } = await import('../../jsx/color/colorDrag');
 const { faceOf, isOnRing } = await import('../../jsx/color/colorShapes');
-const { inkOn, parseColor, formatColor } = await import('../../jsx/color/colorSpaces');
+const { inkOn, parseColor, formatColor } = await import('../../src/colorSpaces');
 
 describe('the written forms of a color', () => {
   test('are read whichever way they are written', () => {

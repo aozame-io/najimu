@@ -4,14 +4,21 @@ import { wordsOf } from '#core/internal';
 import { EyedropperIcon } from '#icons';
 import { useEffect, useState } from '#jsx';
 
+import {
+  formatColor,
+  hsvaOf,
+  isHalf,
+  parseCode,
+  parseColor,
+  type ColorFormat,
+} from '../../src/colorSpaces';
 import { IconButton } from '../buttons/button';
 import { Select, TextField } from '../forms/field';
 import { inputOf, type FieldEvent } from '../forms/input';
 import { enCommon } from '../words/wordsCommon';
-import { formatColor, hsvaOf, parseCode, parseColor, type ColorFormat } from './colorSpaces';
 import { useColor, type OwnColor } from './colorState';
 
-import s from './colorInput.module.css';
+import s from '../../src/colorInput.module.css';
 
 const useWords = /* @__PURE__ */ wordsOf(enCommon);
 
@@ -25,8 +32,6 @@ export type ColorInputProps = OwnColor & {
 };
 
 const ONE: readonly ColorFormat[] = [];
-/** A short code may be the first half of a long one. */
-const isHalf = (text: string): boolean => /^#?[\da-f]{3,4}$/iu.test(text.trim());
 
 /**
  * The color as text, to read, copy and type. It takes every format, whichever it shows, so that a

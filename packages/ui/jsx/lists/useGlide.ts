@@ -1,6 +1,6 @@
 import { useLayoutEffect, useMemo, useRef } from '#jsx';
 
-import { glide, topsOf, type Tops } from '../lib/motion';
+import { glide, topsOf, type Tops } from '../../src/motion';
 
 /**
  * The children of a list go to their new places when `order` changes, for who calls what this returns

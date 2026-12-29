@@ -4,6 +4,7 @@
  */
 export { type Tone } from '../src/badge';
 export { deviceOf, type Device, type DeviceSource } from '../src/deviceOf';
+export { type ColorFormat } from '../src/colorSpaces';
 export {
   checkedOf,
   cx,
@@ -20,10 +21,12 @@ export { menuItemForKey } from '../src/keys';
 export { keepFocus, toggleSelectList, toolSelect, type SelectItem } from '../src/toolSelect';
 export { badge, dot, TONES } from './badge';
 export { button } from './button';
+export { colorField, colorInput, colorSample, colorSwatches, type ColorSwatch } from './color';
 export { empty, errorBox, muted } from './feedback';
 export {
   choice,
   choices,
+  fileField,
   selectField,
   setInvalid,
   switchField,
@@ -33,5 +36,7 @@ export {
 export { drawing, icon, type IconDrawing, type IconSource } from './icon';
 export { menuAnchor, menuBody, menuCheckbox, menuDetails, menuField } from './menu';
 export { logList, logName, logText, panelHeader } from './panel';
-export { tabList } from './tabs';
+export { table, tableSection } from './table';
+export { selectTab, tab, tabList } from './tabs';
+export { disclosure, kbd } from './text';
 export { setToolActive, tool, toolButton, toolMenu, toolSeparator } from './toolbar';

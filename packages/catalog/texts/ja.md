@@ -2188,6 +2188,10 @@ Web アプリをホーム画面や Dock に追加する手順です。追加の�
 
 スマホでは、最初の列が読める幅を保ち、ほかの列を横に動かしている間も見えたまま残ります。
 
+## components-table--stacked
+
+`narrow="stack"` を付けると、表に幅が無いとき、行のセルが縦に積まれます。`TableSection` は、下に続く行をまとめる見出しです。
+
 ## components-tabs
 
 同じ場所で表示を切り替えます。いつも 1 つだけ選ばれています。
@@ -2487,6 +2491,10 @@ Web アプリをホーム画面や Dock に追加する手順です。追加の�
 - 先に props、続けて中身を渡す（`button({ tone: 'primary' }, 'Save')`）
 - 関数は 1 度だけ描く。値が変わったら、要素を変えるか置き換える
 - React、Preact、hono/jsx のアプリでは、部品を使う
+
+## components-without-a-framework--settings
+
+設定の表です。区切りの行が下に続く行の名前になり、幅が足りないとセルが縦に積まれます。
 
 ## charts-barchart
 
