@@ -1,6 +1,5 @@
 import { addons } from '@soroe/soroe/manager';
 
-import { FAVICON } from '../../../site/logo';
 import { languageOf } from '../stories/language';
 import { NAMES, TITLES } from '../texts/labels';
 import { browserLanguage } from '../texts/locales';
@@ -39,8 +38,6 @@ function language(): string {
   }
   return known;
 }
-
-document.querySelector('link[rel~="icon"]')?.setAttribute('href', FAVICON);
 
 addons.setConfig({
   // A first visit shows the components in the reader's language: the samples are translated too

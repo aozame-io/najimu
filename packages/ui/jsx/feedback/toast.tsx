@@ -2,7 +2,7 @@
 /** @jsxImportSource #jsx */
 import { useEffect, useRef, useState } from '#jsx';
 
-import { leave } from '../lib/motion';
+import { leave } from '../../src/motion';
 import { Notice, type NoticeProps } from './notice';
 
 export type ToastProps = NoticeProps & {

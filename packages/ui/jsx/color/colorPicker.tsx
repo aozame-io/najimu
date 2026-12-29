@@ -3,6 +3,7 @@
 import { wordsOf } from '#core/internal';
 import { useId, useState } from '#jsx';
 
+import { hexOf, hsvOf, parseHex, type Hsv } from '../../src/color';
 import { TextField } from '../forms/field';
 import { FormValue } from '../forms/formValue';
 import { inputOf, type FieldEvent } from '../forms/input';
@@ -10,7 +11,6 @@ import { ariaBool } from '../lib/aria';
 import { useLocale } from '../lib/context';
 import { useOwn } from '../lib/useOwn';
 import { enCommon } from '../words/wordsCommon';
-import { hexOf, hsvOf, parseHex, type Hsv } from './color';
 
 import s from './colorPicker.module.css';
 

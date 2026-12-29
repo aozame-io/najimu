@@ -2185,6 +2185,10 @@
 
 在手机上，第一列保持可读的宽度，其他列横向滚动时始终可见。
 
+## components-table--stacked
+
+设置 `narrow="stack"` 后，表格放不下时，一行的单元格会上下排列。`TableSection` 是下面这些行的标题。
+
 ## components-tabs
 
 在同一个位置切换显示的内容。始终有一个处于选中状态。
@@ -2484,6 +2488,10 @@
 - 先传入 props，再传入内容：`button({ tone: 'primary' }, 'Save')`
 - 函数只绘制一次。内容改变时，修改元素或替换它
 - 在 React、Preact 或 hono/jsx 的应用中，请使用组件
+
+## components-without-a-framework--settings
+
+一个设置表格。分区行是下面这些行的名称，宽度不够时单元格上下排列。
 
 ## charts-barchart
 

@@ -247,7 +247,11 @@ export default function Invoices() {
 - 在 `Table` 中，对象是单元格为 `<th scope="row">` 的第一列。有合并单元格（`rowSpan`、`colSpan`）的表格中，宽度相同，但这一列会随着滚动
 - 如果名称都很短（例如订单号），`DataTable` 和 `DataGrid` 的这一列只需名称所需的宽度。`Table` 的这一列仍有 10 个字宽：要变窄，请给 `<th>` 加上 `style={{ minWidth: 0 }}`
 
-<!-- props: DataTable Column Sort Table -->
+- `Table` 设置 `narrow="stack"` 后不会横向滚动：表格自身的宽度小于 640px 时，一行的单元格会上下排列。在每个 `<td>` 上用 `data-label` 写出列名，它会显示在值的前面
+
+`TableSection` 是下面这些行的标题。每个分区使用单独的 `<tbody>`，并把 `TableSection` 作为第一行。
+
+<!-- props: DataTable Column Sort Table TableSection -->
 
 ## 可以编辑的表格 {#a-table-to-edit}
 
@@ -983,4 +987,4 @@ export default function Results() {
 
 <!-- props: Highlight -->
 
-<!-- translated from: 54ef090ae4d9 -->
+<!-- translated from: a1246d2b61f6 -->

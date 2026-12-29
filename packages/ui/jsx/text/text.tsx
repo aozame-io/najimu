@@ -6,7 +6,7 @@ import { useEffect, useRef, type ReactNode } from '#jsx';
 import { cx } from '../../src/dom';
 import { Icon } from '../icons/icon';
 
-import s from './text.module.css';
+import s from '../../src/text.module.css';
 
 export type DisclosureProps = {
   title: ReactNode;

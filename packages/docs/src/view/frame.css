@@ -58,12 +58,12 @@
   }
 }
 
-/* The page that is open: filled, as the ground of the menu has a color of its own */
-@media (forced-colors: none) {
-  #guide [data-sidebar] a[aria-current="page"] {
-    color: var(--najimu-on-accent-mark);
-    background: var(--najimu-accent-mark);
-  }
+/* The page that is open: thin ink, as in the components. Solid ink draws the eye more than the text does */
+#guide [data-sidebar] {
+  --najimu-accent-soft: light-dark(
+    color-mix(in srgb, var(--najimu-accent) 18%, transparent),
+    color-mix(in srgb, var(--najimu-accent) 20%, transparent)
+  );
 }
 
 @media (width > 760px) {

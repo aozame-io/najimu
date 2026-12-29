@@ -8,7 +8,9 @@
 import { cp, rm } from 'node:fs/promises';
 import { join, resolve } from 'node:path';
 
+import { withNajimuIcon } from '../site/catalogIcon';
 import { channelEnv, channels } from '../site/channels';
+import { CATALOG_DIR } from '../site/meta';
 import { withTrees } from './worktree';
 
 const root = resolve(import.meta.dir, '..');
@@ -52,5 +54,9 @@ await withTrees(async ({ at, env }) => {
     const dist = await firstBuilt(DISTS.map((path) => join(dir, path)));
     if (dist === undefined) throw new Error(`${dir}: サイトの出力が無い`);
     await cp(dist, join(out, channel.path), { recursive: true });
+    if (channel.version !== undefined) {
+      const catalog = Bun.file(join(out, channel.path, CATALOG_DIR, 'index.html'));
+      await Bun.write(catalog, withNajimuIcon(await catalog.text()));
+    }
   }
 });

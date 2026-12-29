@@ -2,12 +2,12 @@
 /** @jsxImportSource #jsx */
 import { useId } from '#jsx';
 
+import { parseCode } from '../../src/colorSpaces';
 import { cx } from '../../src/dom';
 import { useOwn } from '../lib/useOwn';
 import { AUTO } from '../overlays/popup';
 import { usePopover } from '../overlays/usePopover';
 import { ColorGroup, type ColorGroupProps } from './colorParts';
-import { parseCode } from './colorSpaces';
 
 import m from '../../src/motion.module.css';
 import s from './colorPopover.module.css';

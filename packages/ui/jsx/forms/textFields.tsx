@@ -13,7 +13,7 @@ import { enCommon } from '../words/wordsCommon';
 import { TextField, type TextFieldProps } from './field';
 import { inputOf, tellChange, typeValue, type FieldEvent, type FieldKeyEvent } from './input';
 
-import s from './textFields.module.css';
+import s from '../../src/textFields.module.css';
 
 const useWords = /* @__PURE__ */ wordsOf(enCommon);
 
