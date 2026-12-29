@@ -17,6 +17,8 @@ Not on npm yet: the next version has it.
 - The search of `@najimu/docs` finds pages by what a sentence means, with `search.meaning`:
   [Search by meaning](https://github.com/aozame-io/najimu/tree/main/packages/docs#search-by-meaning)
 - `CommandPalette` takes `ready`, which keeps the choice where it is when more comes above it: [Menus, dialogs and popovers](./components/overlays.md#all-actions-by-name)
+- On a phone, the column that names the rows of a table gets narrower than before, so that a table with a few columns fits without scrolling:
+  [Lists and tables](./components/data.md#tables-on-a-phone)
 
 ## 0.2.0-alpha.6
 

@@ -16,6 +16,7 @@ bun add @najimu/ui@alpha   # 0.2.0-alpha.6
 
 - `@najimu/docs` に `search.meaning` を書くと、文で検索したときに意味の近いページも出ます。[使い方（英語）](https://github.com/aozame-io/najimu/tree/main/packages/docs#search-by-meaning)を見てください
 - `CommandPalette` に `ready` を渡すと、上に行が後から足されても、選んでいる所が動きません。[メニュー、ダイアログ、ポップオーバー](./components/overlays.md#all-actions-by-name)を見てください
+- スマホで、表の行の名前の列が前より狭くなるようにしました。列の少ない表なら、横にスクロールせずに収まります。[一覧と表](./components/data.md#tables-on-a-phone)を見てください
 
 ## 0.2.0-alpha.6 {#020-alpha6}
 

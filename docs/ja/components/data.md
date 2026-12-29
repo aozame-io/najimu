@@ -244,10 +244,10 @@ export default function Invoices() {
 
 ### スマホで見る表 {#tables-on-a-phone}
 
-幅が 760px 以下のウィンドウでは、行の名前の列は 10 文字分（`10em`）より狭くならず、ほかの列を横にスクロールしている間もその列は見えたままです。`Table`、`DataTable`、`DataGrid` のどれも、設定しなくてもこう動きます。
+幅が 760px 以下のウィンドウでは、行の名前の列に、少なくともウィンドウの幅の約 4 分の 1（5〜10 文字分、`5em`〜`10em`）を残します。長い名前は折り返します。ほかの列を横にスクロールしている間も、この列は見えたままです。`Table`、`DataTable`、`DataGrid` のどれも、設定しなくてもこう動きます。
 
 - `Table` では、セルが `<th scope="row">` になっている最初の列が対象です。セルを結合した表（`rowSpan`、`colSpan`）では、幅は同じですが、スクロールすると一緒に動きます
-- 注文番号のように短い名前だけなら、`DataTable` と `DataGrid` の列は名前に要る幅で足ります。`Table` では短くても 10 文字分になるので、狭くするには `<th>` に `style={{ minWidth: 0 }}` を付けてください
+- 注文番号のように短い名前だけなら、`DataTable` と `DataGrid` の列は名前に要る幅で足ります。`Table` では短くてもこの幅になるので、狭くするには `<th>` に `style={{ minWidth: 0 }}` を付けてください
 
 - `Table` に `narrow="stack"` を付けると、横には動きません。表の幅が 640px を切ると、行のセルが縦に積まれます。それぞれの `<td>` に列の名前を `data-label` で書くと、値の前に出ます
 
@@ -1031,4 +1031,4 @@ export default function Results() {
 
 <!-- props: Highlight -->
 
-<!-- translated from: cb93ae943e7b -->
+<!-- translated from: 6b5a2921a03b -->

@@ -16,6 +16,7 @@ bun add @najimu/ui@alpha   # 0.2.0-alpha.6
 
 - 在 `@najimu/docs` 中设置 `search.meaning` 后，用句子搜索时也会显示意思相近的页面。参见[用法（英文）](https://github.com/aozame-io/najimu/tree/main/packages/docs#search-by-meaning)
 - `CommandPalette` 增加了 `ready`：上方稍后再出现内容时，选中的位置不变。参见[菜单、对话框和弹出框](./components/overlays.md#all-actions-by-name)
+- 在手机上，表格中作为行名称的列可以比以前更窄，因此列数较少的表格无需横向滚动就能完整显示。参见[列表和表格](./components/data.md#tables-on-a-phone)
 
 ## 0.2.0-alpha.6 {#020-alpha6}
 
