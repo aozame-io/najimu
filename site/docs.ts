@@ -12,7 +12,7 @@ type SidebarItem = { text: string; link: string };
 export type SidebarSection = { text: string; collapsed: boolean; items: SidebarItem[] };
 
 /** サイトに載せない、目次と、開発者向けのページ（日本語）。リンクは GitHub に向ける */
-export const EXCLUDED = [
+const EXCLUDED = [
   ...['', ...Object.keys(LOCALES).map((code) => `${code}/`)].map(
     (language) => `${language}README.md`,
   ),
@@ -57,7 +57,7 @@ export async function readSidebar(docs: string, code?: string): Promise<SidebarS
  * docs/ のページに書いたリンクの、サイトでの行き先。そのままでよければ undefined。
  * - サイトに無いファイル（../README.md・packages/ など）は GitHub へ
  * - カタログとサンプルアプリ（絶対 URL で書いてある）は同じサイトの中へ。手元の preview でもそのまま開ける。
- *   base（/najimu/）は VitePress が付ける
+ *   base（/najimu/）は site/guide/markdown.ts が付ける
  */
 export function siteHref(page: string, href: string): string | undefined {
   if ([CATALOG_DIR, APPS_DIR].some((dir) => href.startsWith(`${SITE}${dir}/`))) {
@@ -96,19 +96,26 @@ export const slugify = (heading: string): string =>
     .replaceAll(/[^\p{L}\p{M}\p{N}\p{Pc} -]/gu, '')
     .replaceAll(' ', '-');
 
-/** サイトのページ（パス → HTML）にある、行き先の見出しが無い `#…` のリンク。`base` はサイトを置くパス */
-export function deadAnchors(pages: ReadonlyMap<string, string>, base: string): string[] {
-  const dead: string[] = [];
+/** 本文の外で作るもの（scripts/site.ts、.github/workflows/site.yml）。行き先があるかは、ここでは分からない */
+const ELSEWHERE = [APPS_DIR, CATALOG_DIR].map((dir) => `${dir}/`);
+
+/** サイトのページ（パス → HTML）にある、行き先のページか見出しの無いリンク。`base` はサイトを置くパス */
+export function deadLinks(pages: ReadonlyMap<string, string>, base: string): string[] {
+  const dead = new Set<string>();
   pages.forEach((html, page) => {
-    [...html.matchAll(/<a [^>]*?href="([^"#]*)#([^"]+)"/gu)].forEach(([, path = '', hash = '']) => {
-      if (/^[a-z]+:/iu.test(path)) return;
+    [...html.matchAll(/<a [^>]*?href="([^"#]*)(?:#([^"]+))?"/gu)].forEach(([, path = '', hash]) => {
+      if (/^(?:[a-z][\w+.-]*:|\/\/)/iu.test(path)) return;
       const from = path === '' ? page : posix.join(posix.dirname(page), path);
-      const site = path.startsWith(base) ? path.slice(base.length) : from;
-      const target = `${site.replace(/(?:(^|\/)|\.html)$/u, (_, dir) => (dir === undefined ? '' : `${dir}index`))}.html`;
-      if (pages.get(target)?.includes(`id="${decodeURIComponent(hash)}"`) !== true) {
-        dead.push(`${page} の ${path}#${hash} の行き先が無い`);
-      }
+      const site = (path.startsWith(base) ? path.slice(base.length) : from).replace(/\?.*$/u, '');
+      if (ELSEWHERE.some((dir) => site.startsWith(dir))) return;
+      const file = site.replace(/(?:(^|\/)|\.html)$/u, (_, dir: string | undefined) =>
+        dir === undefined ? '' : `${dir}index`,
+      );
+      const target = pages.get(`${file}.html`);
+      const isThere = hash === undefined || target?.includes(`id="${decodeURIComponent(hash)}"`);
+      if (target !== undefined && isThere === true) return;
+      dead.add(`${page} の ${path}${hash === undefined ? '' : `#${hash}`} の行き先が無い`);
     });
   });
-  return [...new Set(dead)];
+  return [...dead];
 }

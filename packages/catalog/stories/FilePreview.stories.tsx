@@ -47,6 +47,7 @@ function Shown({ current, onCurrent, ...props }: Props) {
  */
 const meta: Meta<Props> = {
   title: 'Components/FilePreview',
+  parameters: { place: 'center' },
   component: FilePreview,
   render: (args) => <Shown {...args} />,
   args: {

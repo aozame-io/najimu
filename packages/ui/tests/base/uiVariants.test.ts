@@ -65,6 +65,18 @@ describe('how a part looks', () => {
     expect(attributes(draw(jsx(Notice, { children })), 'role')).toEqual([null]);
   });
 
+  test('a supporting text can be small, and what opens has a class for its place', () => {
+    const { Accordion, Disclosure, Muted } = ui;
+    expect(
+      looks(
+        jsx(Muted, { children }),
+        jsx(Muted, { size: 's', children }),
+        jsx(Disclosure, { title: 'More', className: 'mine', children }),
+        jsx(Accordion, { className: 'mine', children }),
+      ),
+    ).toEqual(['muted', 'muted is-s', 'disclosure mine', 'accordion mine']);
+  });
+
   test('fields: one line, several, code, wrong', () => {
     const { TextField, TextArea, Select } = ui;
     expect(

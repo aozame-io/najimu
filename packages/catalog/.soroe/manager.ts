@@ -1,6 +1,6 @@
 import { addons } from '@soroe/soroe/manager';
-import { create } from '@soroe/soroe/theming';
 
+import { FAVICON } from '../../../site/logo';
 import { languageOf } from '../stories/language';
 import { NAMES, TITLES } from '../texts/labels';
 import { browserLanguage } from '../texts/locales';
@@ -40,34 +40,9 @@ function language(): string {
   return known;
 }
 
-/** The catalog around the components: the paper and the ink of Najimu, and text as large as theirs. */
-const theme = {
-  light: create({
-    base: 'light',
-    fontSize: 16,
-    appBg: '#ece9e2',
-    appContentBg: '#f9f7f3',
-    appPreviewBg: '#ece9e2',
-    appHoverBg: '#e2dfd7',
-    appBorderColor: '#d3d0c7',
-    barBg: '#f9f7f3',
-    textMutedColor: '#454440',
-    colorSecondary: '#1f1f1c',
-    barSelectedColor: '#1f1f1c',
-    booleanSelectedBg: '#1f1f1c',
-  }),
-  dark: create({
-    base: 'dark',
-    fontSize: 16,
-    colorSecondary: '#e9e7e1',
-    textInverseColor: '#100f0d',
-    barSelectedColor: '#e9e7e1',
-    booleanSelectedBg: '#e9e7e1',
-  }),
-};
+document.querySelector('link[rel~="icon"]')?.setAttribute('href', FAVICON);
 
 addons.setConfig({
-  theme,
   // A first visit shows the components in the reader's language: the samples are translated too
   componentLocale: 'browser',
   sidebar: {

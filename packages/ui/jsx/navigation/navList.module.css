@@ -84,11 +84,6 @@ button.nav-link {
   outline-offset: -4px;
 }
 
-.nav-row:has(> a[aria-current]) button:not(:hover, [aria-expanded="true"]),
-.nav-row:has(> a[aria-current]) > button:not(:hover) .nav-arrow {
-  color: var(--najimu-on-accent-mark);
-}
-
 .nav-mark,
 .nav-actions,
 .nav-arrow {
@@ -125,6 +120,11 @@ button.nav-link {
 
 .nav-arrow:not(.is-open):dir(rtl) {
   rotate: 90deg;
+}
+
+.nav-row:has(> a[aria-current]) button:not(:hover, [aria-expanded="true"]),
+.nav-row:has(> a[aria-current]) > button:not(:hover) .nav-arrow {
+  color: var(--najimu-on-accent-mark);
 }
 
 /* A mouse sees the buttons on the row it is over. They take no room before that */

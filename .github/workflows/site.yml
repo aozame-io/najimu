@@ -96,7 +96,7 @@ jobs:
           restore-keys: sodatsu-
       - name: レポートを作る（GitHub の API を読む）
         # people（人と AI のどちらがマージしたか）は外す。AI も人のアカウントでマージするので、正しく数えられない
-        run: bun .sodatsu/src/cli.ts build --clone . --out site/.vitepress/dev-report --cache .sodatsu-cache --without people
+        run: bun .sodatsu/src/cli.ts build --clone . --out site/.build/dev-report --cache .sodatsu-cache --without people
         env:
           GH_TOKEN: ${{ github.token }}
       - name: 控えを残す（上限で止まっても、読めた分は次に使う）
@@ -108,7 +108,7 @@ jobs:
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: dev-report
-          path: site/.vitepress/dev-report
+          path: site/.build/dev-report
           if-no-files-found: error
           retention-days: 1
 
@@ -147,13 +147,13 @@ jobs:
         uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
         with:
           name: dev-report
-          path: site/.vitepress/channels/dev-report
+          path: site/.build/channels/dev-report
       - if: github.event_name != 'pull_request'
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           # 名前は site/previews.ts の CHANNELS と同じ。プレビューだけを入れ替えるときにも使う
           name: site-channels
-          path: site/.vitepress/channels
+          path: site/.build/channels
           if-no-files-found: error
           retention-days: 30
 
@@ -201,7 +201,7 @@ jobs:
           SITE_RUN: ${{ !inputs.previews_only && github.run_id || '' }}
       - uses: actions/upload-pages-artifact@184611a949513b20f61dfa428290541c8711cfdf # v5.0.1
         with:
-          path: site/.vitepress/pages
+          path: site/.build/pages
       - id: deploy
         uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5.0.1
       - name: プレビューの場所を PR に書く

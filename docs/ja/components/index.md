@@ -1,6 +1,8 @@
 # 部品の一覧（Components）
 
-したいことから探して、ページを開いてください。各ページに見本があり、サイトではソースから作った props の表も出ます。
+絵か、その下の[したいこと](#do-something)から探して、ページを開いてください。各ページに見本があり、サイトではソースから作った props の表も出ます。
+
+<ComponentTiles />
 
 ## 何かをする {#do-something}
 
@@ -108,4 +110,4 @@
 
 - `Dice`、`rollDice`、`parseDice`: [ダイス](./dice.md)
 
-<!-- translated from: 66142aef66c4 -->
+<!-- translated from: 86096923e6f8 -->

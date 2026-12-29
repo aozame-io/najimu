@@ -133,6 +133,8 @@ export default function OwnLook() {
   `iconStyle` は[アイコンのスタイル](./icons.md#styles)で、`'line'`・`'solid'`・`'duotone'` から選びます。`iconCorners: 'sharp'` にするとシャープになります。`iconStroke` は線の太さです。`iconTone` は 2 トーンの塗りの濃さで、0.2 が合わないときに書きます。
 - `space` は部品の間隔です。単位は px で、省くと 8 です。ほかの余白も合わせて変わります。`headingSize` はページの見出しの大きさ、
   `fontWeight` と `fontWeightBold` は本文と見出しの太さです。
+- `lineHeight` はふつうの文字の行の高さです。文字の大きさの何倍かを数で書き、省くと 1.45 です。見出し、コード、長い文章の行の高さは変わりません。
+- `surfaceRaised` はカード、メニュー、ダイアログ、ボタンの背景です。省くと `surface` から作ります。`buttonBorder` はボタンの枠で、省くと `border` と同じ色です。
 - `shadow` はメニューやダイアログのように浮いて見えるものの影、`shadowSmall` は小さい影です。どちらにも `box-shadow` の値か `'none'` を書けます。
 - `chartColors: ['accent']` と書くと、[チャート](./charts.md#colors)と地図の 1 つ目の系列が主な色になります。ほかの系列の色も、あと 7 つまで続けて書けます。
 - `track` は進み具合バーの空の部分です。文字の色から作るので、`border` を濃くしても、空のバーが埋まっているようには見えません。
@@ -143,6 +145,39 @@ export default function OwnLook() {
 部品では少し暗くして使います。ダークテーマでは、暗い色を少し明るくします。ボタンは渡した色のままです。
 
 トークンは `style` 属性に書き出されます。Content-Security-Policy で禁止しているときは、CSS で書いてください。
+
+### 暗い色を渡す {#colors-that-are-dark}
+
+アプリが一度に使う色が 1 組だけで、それが暗い色のときは、`theme="dark"` も一緒に渡してください。
+
+```tsx file=src/Night.tsx live
+import { Button, Card, Muted, Stack, UiProvider, type Tokens } from '@najimu/ui/react';
+
+const night: Tokens = {
+  surfaceRaised: '#2b251c',
+  buttonBorder: '#a08c68',
+  text: '#f3ead9',
+  textMuted: '#cdbfa5',
+  accent: '#e8b44c',
+};
+
+export default function Night() {
+  return (
+    <UiProvider theme="dark" tokens={night}>
+      <Card>
+        <Stack>
+          <Muted size="s">Changed yesterday</Muted>
+          <Button>Change the clock</Button>
+        </Stack>
+      </Card>
+    </UiProvider>
+  );
+}
+```
+
+ライトテーマのまま暗い色を渡すと、一部しか合いません。渡していない色、文字にするアクセント色の明るさ、影は、テーマで決まります。
+スクロールバーや `<select>` の一覧のようにブラウザーが描くものの明暗（`color-scheme`）も同じです。`<html>` にテーマが無いページは `color-scheme: light` になります。
+サーバーで描くページと `page={false}` のページでは、[`<html>`](#pages-drawn-on-a-server) に `data-najimu-theme="dark"` を書いてください。
 
 ### CSS で書く {#in-css}
 
@@ -193,6 +228,7 @@ export default function OwnLook() {
 
 - `--najimu-space-2xs` から `--najimu-space-3xl`: 2、4、6、8、12、16、24、32px
 - `--najimu-text-s` から `--najimu-text-2xl`: 12、14、16、20、32px
+- `--najimu-line-height`: ふつうの文字の行の高さ。文字の大きさの 1.45 倍
 - `--najimu-weight-normal`、`--najimu-weight-medium`、`--najimu-weight-bold`: 400、600、600
 - `--najimu-radius-s`、`--najimu-radius-m`、`--najimu-radius-input`、`--najimu-radius-full`: 角丸
 - `--najimu-control-s`、`--najimu-control-m`、`--najimu-control-l`、`--najimu-control-xl`: 部品の高さ。24、28、32、40px
@@ -291,4 +327,4 @@ export default function OwnButtons() {
 
 部品自身のクラス名（`najimu-button-btn` など）に CSS を書かないでください。内部の都合で付けた名前なので、どのバージョンでも変わることがあります。
 
-<!-- translated from: 7ab81b18cf40 -->
+<!-- translated from: 880a132dbd11 -->

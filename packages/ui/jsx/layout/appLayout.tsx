@@ -125,7 +125,7 @@ export function AppLayout(props: AppLayoutProps) {
     actions === undefined &&
     back === undefined &&
     !hasAside &&
-    navCollapsible === false;
+    (!hasNav || navCollapsible === false);
   return (
     <div
       className={cx(

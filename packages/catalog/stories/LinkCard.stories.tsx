@@ -22,6 +22,7 @@ import s from './layout.module.css';
  */
 const meta: Meta<LinkCardProps> = {
   title: 'Components/LinkCard',
+  parameters: { place: 640 },
   component: LinkCard,
   args: {
     href: 'https://www.example.com/beans',

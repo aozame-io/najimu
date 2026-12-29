@@ -78,14 +78,6 @@ export default function Invite() {
   アプリの CSS は、いつも部品の CSS より優先されます
 - **ブラウザーの機能を使う。** ダイアログ、ポップオーバー、開閉にはブラウザーの機能を使っています。ページの JavaScript が読み込まれる前から動くものもあります
 
-Najimu は、コンポーネントカタログ [Soroe](https://aozame-io.github.io/soroe/) の画面のために作った部品から生まれました。どちらも、もう一方が無くても使えます。
-
-## ほかの選択肢のほうがよいとき {#when-something-else-is-a-better-fit}
-
-- 見た目を全部自分で作るために、スタイルの無い部品がほしい。Najimu には決まった見た目があります
-- 2025 年より前のブラウザーに対応する。[ブラウザー](./install.md#browsers)を見てください
-- 変わらない API が今すぐ要る。1.0 までは、名前や props がバージョンの間で変わることがあります
-
 ## 次に読むもの {#next}
 
 1. アプリに[インストール](./install.md)する
@@ -95,4 +87,4 @@ Najimu は、コンポーネントカタログ [Soroe](https://aozame-io.github.
 [Najimu のカタログ](https://aozame-io.github.io/najimu/catalog/)では、すべての部品をすべての状態で見られます。
 アプリまるごとの例は、[サンプルアプリ](./samples.md)で見られます。見た目は 1 つずつ違います。
 
-<!-- translated from: 8486d172229d -->
+<!-- translated from: 212c46fda4f8 -->

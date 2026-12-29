@@ -30,6 +30,7 @@ const standIn = (): Promise<CurrentLocation> =>
  */
 const meta: Meta<LocationButtonProps> = {
   title: 'Components/LocationButton',
+  parameters: { place: 'center' },
   component: LocationButton,
   args: { source: standIn },
   argTypes: {

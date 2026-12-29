@@ -66,6 +66,10 @@ export const TOKENS = {
     '--najimu-text-xl': 'Headings of pages',
     '--najimu-text-2xl': 'Title of a docs page',
   },
+  line: {
+    '--najimu-line-height':
+      'Height of a line of plain text, as a multiple of its size. Headings and code have their own',
+  },
   weight: {
     '--najimu-weight-normal': 'Main text',
     '--najimu-weight-medium': 'Tabs, names, what is selected',

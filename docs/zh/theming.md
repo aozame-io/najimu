@@ -129,6 +129,8 @@ export default function OwnLook() {
 - 与颜色配套的颜色会自动得出：它上面的文字（黑或白，取对比度更高的一个）、文字背后的浅色，以及 `accentText`，即调整到可以作为文字阅读的主色。如果你自己传入，则使用你的值。
 - `radius`、`controlHeight` 和 `fontSize` 的单位是 px，更小和更大的一级会随之改变。`iconStyle` 是[图标的样式](./icons.md#styles)：`'line'`、`'solid'` 或 `'duotone'`。`iconCorners: 'sharp'` 让图标变成锐角，`iconStroke` 是线条粗细，`iconTone` 是双色调的填充浓度，在 0.2 不合适时才写。
 - `space` 是组件之间的间距，单位是 px，不写时为 8，其他间距会随之改变。`headingSize` 是页面标题的字号，`fontWeight` 和 `fontWeightBold` 是正文和标题的粗细。
+- `lineHeight` 是普通文字的行高，写成字号的倍数，不写时为 1.45。标题、代码和长文章保持自己的行高。
+- `surfaceRaised` 是卡片、菜单、对话框和按钮的背景，不写时由 `surface` 得出。`buttonBorder` 是按钮的边框，不写时与 `border` 相同。
 - `shadow` 是菜单、对话框等浮起内容的阴影，`shadowSmall` 是较小的阴影。两者都可以写任意 `box-shadow` 或 `'none'`。
 - `chartColors: ['accent']` 会用你的主色绘制[图表](./charts.md#colors)和地图的第一个系列。其他系列的颜色可以接着写，最多再写七种。
 - `track` 是进度条的空白部分。它由文字颜色得出，所以加深 `border` 不会让空的进度条看起来像是满的。
@@ -138,6 +140,37 @@ export default function OwnLook() {
 在开关、滑块等只靠颜色表示状态的地方，颜色与页面背景的对比度需要达到 3:1。浅黄色在浅色主题中达不到，所以这些组件会使用更深的色调；在深色主题中，深色则会变亮。按钮保持你传入的颜色。
 
 令牌会写入 `style` 属性。如果你的 Content-Security-Policy 禁止它，请使用 CSS。
+
+### 传入深色 {#colors-that-are-dark}
+
+如果你的应用一次只用一组颜色，而这组颜色是深色，请同时传入 `theme="dark"`：
+
+```tsx file=src/Night.tsx live
+import { Button, Card, Muted, Stack, UiProvider, type Tokens } from '@najimu/ui/react';
+
+const night: Tokens = {
+  surfaceRaised: '#2b251c',
+  buttonBorder: '#a08c68',
+  text: '#f3ead9',
+  textMuted: '#cdbfa5',
+  accent: '#e8b44c',
+};
+
+export default function Night() {
+  return (
+    <UiProvider theme="dark" tokens={night}>
+      <Card>
+        <Stack>
+          <Muted size="s">Changed yesterday</Muted>
+          <Button>Change the clock</Button>
+        </Stack>
+      </Card>
+    </UiProvider>
+  );
+}
+```
+
+在浅色主题中传入深色，只有一部分会协调。你没有传入的颜色、主色作为文字时的亮度、阴影，都由主题决定。滚动条和 `<select>` 的列表等由浏览器绘制的内容（`color-scheme`）也一样。`<html>` 上没有主题时，页面是 `color-scheme: light`。在服务器上绘制的页面和使用 `page={false}` 的页面，请在 [`<html>`](#pages-drawn-on-a-server) 上写 `data-najimu-theme="dark"`。
 
 ### 在 CSS 中设置 {#in-css}
 
@@ -182,6 +215,7 @@ export default function OwnLook() {
 
 - `--najimu-space-2xs` 到 `--najimu-space-3xl`：2、4、6、8、12、16、24、32px
 - `--najimu-text-s` 到 `--najimu-text-2xl`：12、14、16、20、32px
+- `--najimu-line-height`：普通文字的行高，是字号的 1.45 倍
 - `--najimu-weight-normal`、`--najimu-weight-medium`、`--najimu-weight-bold`：400、600、600
 - `--najimu-radius-s`、`--najimu-radius-m`、`--najimu-radius-input`、`--najimu-radius-full`：圆角
 - `--najimu-control-s`、`--najimu-control-m`、`--najimu-control-l`、`--najimu-control-xl`：控件高度，24、28、32、40px
@@ -274,4 +308,4 @@ export default function OwnButtons() {
 
 不要针对组件自己的类名（`najimu-button-btn` 等）编写 CSS。它们属于内部细节，任何版本都可能改变。
 
-<!-- translated from: 7ab81b18cf40 -->
+<!-- translated from: 880a132dbd11 -->

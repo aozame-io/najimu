@@ -8,9 +8,6 @@
     "samples",
     "scripts",
     "site",
-    // glob は `.` 始まりのフォルダを飛ばすので名指しする
-    "site/.vitepress/config.ts",
-    "site/.vitepress/theme",
     "tests",
     "types",
     "*.ts",

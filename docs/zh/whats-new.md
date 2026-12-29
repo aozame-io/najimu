@@ -1,0 +1,110 @@
+# 新增内容
+
+按从新到旧的顺序列出每个版本新增的内容。升级时应用需要改动的地方，请看[升级](./upgrading.md)。全部改动见
+[GitHub 上的发布页](https://github.com/aozame-io/najimu/releases)。
+
+```sh
+bun add @najimu/ui         # 0.1.4
+bun add @najimu/ui@alpha   # 0.2.0-alpha.5
+```
+
+应用中所有 `@najimu` 包都要使用相同的版本。
+
+## 0.2.0-alpha.5 之后 {#after-020-alpha5}
+
+尚未发布到 npm，将包含在下一个版本中。
+
+- Najimu 有了新标志，主色变为墨色：浅色主题中接近黑色，深色主题中接近白色，灰色略微偏暖。传入自己 `accent` 的应用保留原来的主色。恢复以前颜色的代码见[升级](./upgrading.md#the-colors-are-ink)
+- `tokens` 增加了 `surfaceRaised`、`buttonBorder` 和 `lineHeight`。`Muted` 有了 `size="s"`，`Disclosure` 和 `Accordion` 有了 `className`。传入深色的写法见[主题](./theming.md#colors-that-are-dark)
+
+## 0.2.0-alpha.5 {#020-alpha5}
+
+现有 `AppLayout` 的行为也有变化，请看[升级](./upgrading.md#what-behaves-in-another-way)。
+
+- 新增 `Sidebar`，为应用的页面列表加上名称、搜索和底部内容。`NavList` 增加了小标题（`section`）、文件夹、`collapsible`、`mark` 和 `actions`。参见[导航](./components/navigation.md#a-sidebar)
+- `AppLayout` 加上 `remember` 后会记住两侧的宽度和是否打开，应用无需自己编写保存的代码。还增加了 `navOpen` 和 `onNavOpenChange`；`navNarrow="side"` 让页面列表在电脑的窄窗口中仍留在侧边。参见[布局](./components/layout.md#a-side-panel-at-the-end)
+- 按下 `AppLayout` 两侧的边缘时，页面不再滚动
+
+## 0.2.0-alpha.4 {#020-alpha4}
+
+- 新增 `useDevice`：无论窗口多宽，都能知道页面是在手机、平板还是电脑上，以及它的系统。`deviceOf` 可以在没有框架时和服务器上使用。参见[手机和平板](./phones.md#a-phone-a-tablet-or-a-computer)
+
+## 0.2.0-alpha.3 {#020-alpha3}
+
+- 按下 `TreeSelect` 中某一行的箭头，只会展开或收起该行。以前还会选中该行
+- 在系统的高对比度模式下，`Select` 的箭头不再消失
+
+## 0.2.0-alpha.2 {#020-alpha2}
+
+- `@najimu/organization` 有用来整理部门和人员的 `OrgEditor`，以及用来选择人员、部门或职位的输入框 `OrgSelect`。参见[组织](./components/organizations.md#departments-and-their-people)
+- 把 CSS 放在页面自身里时，可以只读取所用图表的样式，例如 `@najimu/charts/styles/barChart.css`。请看[图表](./charts.md#only-the-styles-of-some-charts)
+- 在 `StateTimeline`、`Treemap` 和 `Sankey` 中，按 Esc 也会收起数字
+- 应用把打开着的 `Dialog`、`ConfirmDialog`、`Drawer`、`FilePreview` 等从页面上移除时，焦点也会回到打开之前的位置。在 `onCancel` 中移除也一样
+
+## 0.2.0-alpha.1 {#020-alpha1}
+
+0.2.0 的第一个 alpha 版本。有些属性改了名称，安装前请先看[升级](./upgrading.md#new-in-020)。
+
+### 新组件 {#new-parts}
+
+- 新增软件包 `@najimu/organization`，包含管理组织的组件：成员、邀请、权限和团队。请看[组织](./components/organizations.md)
+- `@najimu/chat` 新增了视频通话的界面：`VideoCall`、`CallLobby`、`IncomingCall`，以及用于摄像头和麦克风的 `useCallMedia`。请参阅[视频通话](./components/calls.md)
+- `@najimu/charts` 新增了监控画面用的图表：`TimeSeriesChart`、`Gauge`、`Histogram`、`StateTimeline`、`HostMap`、`ServiceMap`、`FlameGraph`、`Candlestick`、`Treemap`、`Funnel` 和 `Sankey`。请看[图表](./charts.md#numbers-that-are-watched)
+- `@najimu/dashboard` 新增 `TimeRangePicker`、`RefreshButton`、`QueryField`、`LogView`、`TraceView`、`AlertList` 和 `ServiceGoal`。请看[仪表板](./components/dashboards.md#the-time-that-all-of-it-shows)
+- 新增 `StageLayout`：在视频或通话旁边放置聊天等内容，并带有影院模式。见[图片和视频](./components/media.md#a-video-with-a-chat-beside-it)
+- 新增可筛选任何列表的 `FilterBar`，以及给出建议的搜索框 `SearchBox`。参见[数据](./components/data.md#searching-and-filtering)
+- 新增同时选择日期和时间的 `DateTimePicker`。日历可用 `jumps` 跳到较远的月份，用 `onMonthChange` 得知显示的月份。参见[日期](./components/dates.md#a-day-with-a-time)
+
+### 表单和输入框 {#forms-and-fields}
+
+- `RichSelect`、`TreeSelect`、`ComboBox`、`MultiSelect`、`ListBox`、`Slider`、`RangeSlider`、`DateField`、`TimeField`、`DatePicker`、`DateRangePicker`、`MonthSelect`、`TimeSelect`、
+  `SegmentedControl`、`ColorPicker`、`ColorGroup` 和 `ColorPopover` 都可以省略 `value`、`defaultValue` 和 `onChange`。加上 `name`，不保存任何状态就能在表单中使用。请看[表单](./forms.md#values)
+- `FormField` 的 `required` 不写文字时，会用页面的语言显示“必填”
+- `FormField` 用 `limit` 统计字符数，`TextArea` 用 `grows` 随文字变高。参见[表单](./forms.md#how-long-a-text-may-be)
+- `ComboBox` 和 `MultiSelect` 可用 `onCreate` 添加列表中没有的内容，`MultiSelect` 还有 `max`。参见[选择](./components/choosing.md#words-that-are-not-in-the-list-yet)
+- `DropZone` 有 `maxFileSize` 和 `maxFiles`，`onRefuse` 会收到原因。参见[文件](./components/text-fields.md#files)
+- `SegmentedControl` 有了 `disabled`
+- 应用清除值后，`MonthSelect` 会变为空
+
+### 对话框、菜单和提示 {#dialogs-menus-and-messages}
+
+- `Dialog`、`ConfirmDialog`、`Drawer` 和 `CommandPalette` 接受 `open` 和 `onClose`，这时不需要 `id`。`ConfirmDialog` 还有 `onCancel`
+- `ToolButton` 与 `Button` 一样有 `opens` 和 `closes`
+- `MenuItem` 新增用于链接的 `href`、`tone="danger"` 和 `disabled`。参见[菜单](./components/overlays.md#a-list-of-actions)
+- `Popover` 的内容可以写成函数，从内部关闭它
+- `CommandPalette` 新增 `onSearch`，可以在服务器上查找
+- 提示可以带 `id`、`title` 和 `busy`：相同 `id` 的下一条会在原处替换它。`Notice` 也新增了 `busy`
+
+### 数据、图表和媒体 {#data-charts-and-media}
+
+- `DataTable` 新增合计行（列的 `total`）、可展开的行（`details`）和可隐藏的列（`hideable`）。参见[数据](./components/data.md#totals-details-and-hidden-columns)
+- `Steps` 新增 `description`、`error` 和返回操作，`NavList` 和 `BottomNav` 的项目新增 `count`。参见[导航](./components/navigation.md#steps)
+- `BarChart` 可用 `stacked="share"` 堆叠 100% 的占比，用系列的 `rowColors` 说明颜色的含义。`BarChart`、`LineChart` 和 `DonutChart` 新增了按下时的 `onOpen`
+- `Dashboard` 的小部件可用 `enlargeable` 放大到整个页面，也可以写 `description`。`DataGrid` 新增 `onSort` 和 `onAdd`，`Board` 的列新增 `actions` 和 `footer`，`Schedule` 的日程新增 `place`
+- 没有 `value` 的 `Progress` 只表明正在进行。省略 `max` 时为 1，`ProgressCircle` 和 `Meter` 也一样
+- `MiniWindowHost` 的小窗口可以拖动边缘来改变宽度，其中的 `Video` 多了一个把它送到角落的按钮。`useMiniWindow().dock()` 的作用相同
+- `ChatMessages` 新增 `compact`，用于视频旁边消息很多的聊天
+- `@najimu/icons` 新增了手、挂断电话、关闭摄像头和共享屏幕的图标
+
+### 修正 {#corrections}
+
+- `SearchField` 也会调用应用的 `onKeyDown`，以前不会
+- 在 Safari 中点按 `DateField`、`TimeField` 或日期选择器的某一栏时，也会选中其中的数字。以前接着输入的数字会插到原有数字之间
+- 在 Safari 中，`Gallery` 和 `Carousel` 还在移动时继续操作，也会停在正确的图片上
+- 快速连续按下时，图片库和轮播不再停在中途
+- 把含有很长代码的页面保存为图片时，页面不再卡住
+
+## 0.1.4 {#014}
+
+- `UiProvider` 的 `tokens` 增加了 `headingSize`、`fontWeight`、`fontWeightBold`、`space`、`shadow`、`shadowSmall` 和 `chartColors`。请看[主题](./theming.md)
+- `BarChart` 可以用 `rowColor` 为单根柱子指定颜色，`BarList` 接受 `null` 和 `note`，`ScatterChart` 有了按下时调用的 `onOpen`。请看[图表](./charts.md)
+- `EventTimeline` 把不重叠的 `periods` 放在同一列
+
+## 更早的版本 {#older-versions}
+
+- [0.1.3](https://github.com/aozame-io/najimu/releases/tag/v0.1.3)：很长的列表、表格和折叠面板也能快速运行，并加入了[示例应用](./samples.md)。`EventTimeline` 新增 `open`
+- [0.1.2](https://github.com/aozame-io/najimu/releases/tag/v0.1.2)：加入了[不使用框架](./without-a-framework.md)的小组件，并减少了进入应用的代码
+- [0.1.1](https://github.com/aozame-io/najimu/releases/tag/v0.1.1)：修正了 `Carousel` 和 `EventTimeline`，`ScatterChart` 可以使用日期和时间，并加入了[检查页面的工具](./components/page-tools.md)
+- [0.1.0](https://github.com/aozame-io/najimu/releases/tag/v0.1.0)：第一个版本
+
+<!-- translated from: fc46de9e45d7 -->

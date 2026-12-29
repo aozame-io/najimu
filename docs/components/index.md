@@ -1,7 +1,9 @@
 # Components
 
-Look for what you want to do, and open the page for examples and props. On the website, each page
+Look through the pictures, or [the list of what you want to do](#do-something) below them, and open the page for examples and props. On the website, each page
 also has a table of the props, made from the source.
+
+<ComponentTiles />
 
 ## Do something
 

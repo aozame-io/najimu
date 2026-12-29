@@ -16,6 +16,7 @@ import { CACTUS, CUP, HILLS, HOUSES, LIGHTHOUSE, SAILS } from './pictures';
  */
 const meta: Meta<GalleryProps> = {
   title: 'Components/Gallery',
+  parameters: { place: 480 },
   component: Gallery,
   args: {
     label: 'Photos of the trip',

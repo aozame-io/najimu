@@ -1,6 +1,8 @@
 /** @jsxImportSource #jsx */
 import {
   Button,
+  Card,
+  Muted,
   Choice,
   DateField,
   NumberField,
@@ -109,4 +111,38 @@ export const WholeApp: StoryObj<Args> = {
       <Controls />
     </UiProvider>
   ),
+};
+
+const CLOCK: Tokens = {
+  surfaceRaised: { light: '#fff8e7', dark: '#2b251c' },
+  buttonBorder: '#8a7448',
+  lineHeight: 1.8,
+};
+/** Colors of one kind of part: what lies on a surface, and the frame of the buttons. The lines of the text are higher too. */
+export const OwnParts: StoryObj<Args> = {
+  render: () => (
+    <UiProvider tokens={CLOCK}>
+      <Card>
+        <Stack>
+          <span>The clock turns dark at 22:00</span>
+          <Muted size="s">Changed yesterday</Muted>
+          <Button>Change</Button>
+        </Stack>
+      </Card>
+    </UiProvider>
+  ),
+  play: inEnglish(async ({ canvas }) => {
+    const text = canvas.getByText('The clock turns dark at 22:00');
+    await expect(text).toHaveStyle({ lineHeight: '25.2px' });
+    await expect(canvas.getByText('Changed yesterday')).toHaveStyle({ fontSize: '12px' });
+    // In high contrast the colors are those of the system, whatever the app gives
+    if (matchMedia('(forced-colors: active)').matches) return;
+    const isDark = getComputedStyle(text).colorScheme === 'dark';
+    await expect(text.closest('[data-card]')).toHaveStyle({
+      backgroundColor: isDark ? 'rgb(43, 37, 28)' : 'rgb(255, 248, 231)',
+    });
+    await expect(canvas.getByRole('button', { name: 'Change' })).toHaveStyle({
+      borderColor: 'rgb(138, 116, 72)',
+    });
+  }),
 };

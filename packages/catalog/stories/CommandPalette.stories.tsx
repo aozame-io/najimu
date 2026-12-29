@@ -17,6 +17,7 @@ type Args = CommandPaletteProps & { id: string; onRun: () => void };
  */
 const meta: Meta<Args> = {
   title: 'Components/CommandPalette',
+  parameters: { place: 'center' },
   component: CommandPalette,
   args: {
     id: 'commands',

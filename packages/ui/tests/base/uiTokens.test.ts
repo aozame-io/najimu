@@ -92,6 +92,20 @@ test('headings, weights and shadows', () => {
   });
 });
 
+test('the colors of one part, and the height of a line', () => {
+  expect(
+    tokenStyle({
+      surfaceRaised: '#222',
+      buttonBorder: { light: '#666', dark: '#999' },
+      lineHeight: 1.6,
+    }),
+  ).toEqual({
+    '--najimu-surface-raised': '#222',
+    '--najimu-button-border': 'light-dark(#666, #999)',
+    '--najimu-line-height': '1.6',
+  });
+});
+
 test('no shadow is one that is not seen, as `none` breaks a list of shadows', () => {
   expect(tokenStyle({ shadow: 'none', shadowSmall: 'none' })).toEqual({
     '--najimu-shadow-m': '0 0 #0000',

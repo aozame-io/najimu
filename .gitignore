@@ -3,12 +3,7 @@ node_modules
 coverage
 *.log
 .DS_Store
-site/.vitepress/cache
-site/.vitepress/dist
-site/.vitepress/channels
-site/.vitepress/preview
-site/.vitepress/previews.json
-site/.vitepress/pages
+site/.build
 docs/.snippets
 catalog-static
 # yomiyasu の検査の記録
@@ -19,10 +14,9 @@ e2e/.out/
 playwright-report/
 test-results/
 
-# 開発レポート（site.yml が Sodatsu で作る）の道具、控え、出力
+# 開発レポート（site.yml が Sodatsu で作る）の道具と控え
 .sodatsu
 .sodatsu-cache
-site/.vitepress/dev-report
 
 # scripts/demo.ts が撮る説明動画
 /demo-videos

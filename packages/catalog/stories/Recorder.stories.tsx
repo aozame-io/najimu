@@ -56,12 +56,13 @@ export const Default: StoryObj<RecorderProps> = {
     await userEvent.click(canvas.getByRole('button', { name: 'Record' }));
     const stop = await canvas.findByRole('button', { name: 'Stop' });
     await waitFor(() => expect(stop).toHaveFocus());
-    await expect(canvas.getByRole('status')).toHaveTextContent('Recording');
+    // The words come one drawing after the button
+    await waitFor(() => expect(canvas.getByRole('status')).toHaveTextContent('Recording'));
     await userEvent.click(stop);
     // What was recorded is handed to the app, and can be heard
     await waitFor(() => expect(canvas.getByRole('button', { name: 'Play' })).toHaveFocus());
     await expect(canvas.getByText('recording.wav')).toBeVisible();
-    await expect(canvas.getByRole('status')).toHaveTextContent(/^Recorded, 0:0\d$/u);
+    await waitFor(() => expect(canvas.getByRole('status')).toHaveTextContent(/^Recorded, 0:0\d$/u));
     await userEvent.click(canvas.getByRole('button', { name: 'Delete the recording' }));
     await waitFor(() => expect(canvas.getByRole('button', { name: 'Record' })).toHaveFocus());
   }),

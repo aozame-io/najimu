@@ -1,14 +1,17 @@
 {
   "name": "@najimu/site",
   "private": true,
-  "description": "The documentation site: docs/ rendered with VitePress, plus the catalog",
+  "description": "The documentation site: docs/ drawn with the components of Najimu, plus the catalog",
   "type": "module",
   "devDependencies": {
     "@fontsource-variable/noto-sans-jp": "5.3.2",
+    "markdown-it": "15.2.2",
+    "minisearch": "7.3.0",
     "oxc-parser": "0.162.0",
     "oxc-resolver": "11.25.0",
-    "subset-font": "2.10.0",
-    "vitepress": "2.0.0-alpha.21",
-    "vue": "3.5.48"
+    "preact": "11.3.0",
+    "preact-render-to-string": "6.8.4",
+    "shiki": "4.8.3",
+    "subset-font": "2.10.0"
   }
 }

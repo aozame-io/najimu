@@ -62,6 +62,7 @@ const show = (...children: Child[]) => {
  */
 const meta: Meta<Args> = {
   title: 'Components/Without a framework',
+  parameters: { place: 'center' },
   args: { onClick: fn(), onChange: fn() },
 };
 export default meta;

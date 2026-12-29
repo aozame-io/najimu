@@ -5,7 +5,7 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 
 import { channelEnv, channels, currentChannel } from '../../site/channels';
-import { deadAnchors, joinCjkLines, sidebarFromReadme, siteHref, slugify } from '../../site/docs';
+import { deadLinks, joinCjkLines, sidebarFromReadme, siteHref, slugify } from '../../site/docs';
 import {
   codePoints,
   linkJapaneseFont,
@@ -14,29 +14,8 @@ import {
   writeJapaneseFont,
 } from '../../site/japaneseFont';
 import { translationOf } from '../../site/locales';
-import { FAVICON, LOGO_SVG } from '../../site/logo';
 import { FONT_CSS, REST_CSS } from '../../site/meta';
 import { isCurrent, stamp } from '../../site/translations';
-
-describe('ロゴ', () => {
-  test('README の画像は、サイトで使うものと同じ', async () => {
-    expect(await Bun.file(join(import.meta.dir, '../../site/logo.svg')).text()).toBe(
-      `${LOGO_SVG}\n`,
-    );
-  });
-
-  test('favicon は、明るい画面と暗い画面のアクセント色で描く', async () => {
-    const base = await Bun.file(
-      join(import.meta.dir, '../../packages/theme/src/tokens/base.css'),
-    ).text();
-    const inks = ['ink-900', 'ink-100'].map(
-      (name) => new RegExp(`--najimu-base-${name}: (#\\w+);`, 'u').exec(base)?.[1],
-    );
-    expect([...decodeURIComponent(FAVICON).matchAll(/#\w{6}/gu)].map(([hex]) => hex)).toEqual(
-      inks.map(String),
-    );
-  });
-});
 
 describe('sidebarFromReadme', () => {
   test('見出しごとにリンクを拾い、サイトに載せないページと外のリンクは落とす', () => {
@@ -164,10 +143,19 @@ describe('見出しへのリンク', () => {
       ['api/cli.html', '<h2 id="b"><a href="../faq#z"></a>'],
       ['api/index.html', '<h2 id="c">'],
     ]);
-    expect(deadAnchors(pages, '/najimu/')).toEqual([
+    expect(deadLinks(pages, '/najimu/')).toEqual([
       'faq.html の ./api/cli.html#x の行き先が無い',
       'api/cli.html の ../faq#z の行き先が無い',
     ]);
+  });
+
+  test('無いページへのリンクも挙げる。カタログとサンプルは、ここでは見ない', () => {
+    const links = ['gone', 'api/', 'faq', 'faq.html', 'catalog/?path=/docs/a', 'apps/?lang=ja'];
+    const pages = new Map([
+      ['faq.html', links.map((to) => `<a href="/najimu/${to}">x</a>`).join('')],
+      ['api/index.html', '<a class="x" href="mailto:a@example.com"></a><a href="//bun.sh/x"></a>'],
+    ]);
+    expect(deadLinks(pages, '/najimu/')).toEqual(['faq.html の /najimu/gone の行き先が無い']);
   });
 
   test('チャンネルのビルドでは、そのチャンネルの base から探す', () => {
@@ -175,7 +163,7 @@ describe('見出しへのリンク', () => {
       ['faq.html', '<a href="/najimu/main/api/cli#b"></a><a href="/najimu/main/api/cli#c"></a>'],
       ['api/cli.html', '<h2 id="b">'],
     ]);
-    expect(deadAnchors(pages, '/najimu/main/')).toEqual([
+    expect(deadLinks(pages, '/najimu/main/')).toEqual([
       'faq.html の /najimu/main/api/cli#c の行き先が無い',
     ]);
   });

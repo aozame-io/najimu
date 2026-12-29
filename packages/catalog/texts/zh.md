@@ -441,6 +441,10 @@
 
 在浅色上，文字会变成黑色。
 
+## examples-change-the-look--own-parts
+
+只改变某一种部分的颜色：叠在表面之上的内容和按钮的边框。文字的行高也更大。
+
 ## examples-manage-a-team
 
 一个有两个页面的小型应用。它把外框（`AppLayout`）、页面跳转（`navigate`）、表格中的菜单、对话框中的表单和轻提示组合在一起，

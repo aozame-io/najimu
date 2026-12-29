@@ -1,4 +1,4 @@
-/** アイコンの一覧（.vitepress/theme/IconList.ts）でスタイルを選ぶ所の言葉。キーは locales.ts の LOCALES と同じ */
+/** アイコンの一覧（site/view/iconList.tsx）でスタイルを選ぶ所の言葉。キーは locales.ts の LOCALES と同じ */
 import type { Style } from '../packages/icons/search';
 
 type Words = { label: string } & Record<Style, string>;

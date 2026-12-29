@@ -204,6 +204,7 @@ export function OrdersApp({ paper = 'middle' }: { paper?: Paper }) {
     <UiProvider page={false} tokens={PAPERS[paper]}>
       <AppLayout
         title="Orders"
+        defaultNavWidth={270}
         width="l"
         actions={
           <>

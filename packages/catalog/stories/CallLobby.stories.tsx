@@ -18,6 +18,7 @@ import { useStandIns } from './standInCall';
  */
 const meta: Meta<CallLobbyProps> = {
   title: 'Components/CallLobby',
+  parameters: { place: 480 },
   component: CallLobby,
   subcomponents: { CallDevices },
   args: { label: 'Weekly meeting', name: 'Chika' },

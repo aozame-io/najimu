@@ -1,5 +1,5 @@
 /**
- * 公開するサイトの全チャンネル（site/channels.ts）を site/.vitepress/channels に作る（`mise run site:channels`）。
+ * 公開するサイトの全チャンネル（site/channels.ts）を site/.build/channels に作る（`mise run site:channels`）。
  * GitHub Pages は 1 回のデプロイでサイト全体を置き換えるので、毎回全部をそろえる。
  *
  * 版のチャンネルは、そのタグの作業ツリーを別に作り、そのタグの scripts/site.ts でビルドする
@@ -12,8 +12,9 @@ import { channelEnv, channels } from '../site/channels';
 import { withTrees } from './worktree';
 
 const root = resolve(import.meta.dir, '..');
-const out = join(root, 'site/.vitepress/channels');
-const DIST = 'site/.vitepress/dist';
+const out = join(root, 'site/.build/channels');
+/** ビルドの出力。0.2.0-alpha.4 までのタグは、サイトを VitePress で作っていた */
+const DISTS = ['site/.build/dist', 'site/.vitepress/dist'];
 
 const git = Bun.$.cwd(root);
 
@@ -35,6 +36,12 @@ async function buildableVersions(): Promise<string[]> {
 const plan = channels(await buildableVersions());
 
 await rm(out, { recursive: true, force: true });
+/** `index.html` のある、最初のもの */
+async function firstBuilt(paths: readonly string[]): Promise<string | undefined> {
+  const built = await Promise.all(paths.map((path) => Bun.file(join(path, 'index.html')).exists()));
+  return paths.find((_, i) => built[i] === true);
+}
+
 await withTrees(async ({ at, env }) => {
   /* oxlint-disable no-await-in-loop -- 1 つずつ。どのビルドも同じ dist に書く */
   // oxlint-disable-next-line no-restricted-syntax -- 1 つずつ。どのビルドも同じ dist に書く
@@ -42,6 +49,8 @@ await withTrees(async ({ at, env }) => {
     console.log(`\n■ /${channel.path} ← ${channel.version ?? 'main'}`);
     const dir = channel.version === undefined ? root : await at(`v${channel.version}`);
     await Bun.$`bun scripts/site.ts`.cwd(dir).env({ ...env, ...channelEnv(channel, plan) });
-    await cp(join(dir, DIST), join(out, channel.path), { recursive: true });
+    const dist = await firstBuilt(DISTS.map((path) => join(dir, path)));
+    if (dist === undefined) throw new Error(`${dir}: サイトの出力が無い`);
+    await cp(dist, join(out, channel.path), { recursive: true });
   }
 });

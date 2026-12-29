@@ -5,8 +5,16 @@
   align-items: center;
 }
 
+/* Where the times come close to one another, they stand alone */
+@media (width <= 1240px) {
+  .stop > span {
+    display: none;
+  }
+}
+
 .sign {
   display: grid;
+  flex: none;
   place-items: center;
   width: 28px;
   height: 28px;

@@ -12,7 +12,7 @@ body:has(.app-layout) {
   grid-template-rows: auto 1fr auto;
   grid-template-columns: minmax(0, 1fr);
   min-height: 100dvh;
-  font: var(--najimu-text-m) / 1.45 var(--najimu-font);
+  font: var(--najimu-text-m) / var(--najimu-line-height) var(--najimu-font);
   color: var(--najimu-text);
   background: var(--najimu-bg);
 }
@@ -55,22 +55,12 @@ body:has(.app-layout) {
   grid-column: 2 / -1;
 }
 
-/* Without a button before it, the title starts where the content does */
-.bar > .title:first-child {
-  padding-inline-start: var(--najimu-space-m);
-}
-
 /* What is open has its button pressed, and a line parts the buttons of the sides from the rest */
 .nav-button,
 .aside-button {
   flex: none;
   gap: var(--najimu-space-m);
   align-items: center;
-}
-
-.nav-button.wide-only,
-.aside-button.wide-only {
-  display: inline-flex;
 }
 
 .nav-button button[aria-expanded="true"],
@@ -90,6 +80,11 @@ body:has(.app-layout) {
   flex: 1;
   min-width: 0;
   font-weight: var(--najimu-weight-bold);
+}
+
+/* Without a button before it, the title starts where the content does */
+.bar > .title:first-child {
+  padding-inline-start: var(--najimu-space-m);
 }
 
 /* An arrow that points back, also where lines go from right to left */
@@ -134,18 +129,14 @@ body:has(.app-layout) {
 
 /* The name of the app, over the pages. It ends where the bar beside it does */
 .side-title {
-  flex: none;
   display: flex;
+  flex: none;
   align-items: center;
   min-height: var(--bar-height);
   padding-inline: calc(var(--najimu-space-xl) + var(--najimu-safe-start)) var(--najimu-space-xl);
-  overflow-wrap: anywhere;
   font-size: var(--najimu-text-l);
   font-weight: var(--najimu-weight-bold);
-}
-
-.side-title + .side-body {
-  padding-block-start: var(--najimu-space-s);
+  overflow-wrap: anywhere;
 }
 
 /* Folded to icons, and with a `Sidebar` that has a title itself: the name of the app is in the bar */
@@ -164,6 +155,10 @@ body:has(.app-layout) {
   padding-inline-start: calc(var(--najimu-space-xl) + var(--najimu-safe-start));
   overflow: auto;
   overscroll-behavior: contain;
+}
+
+.side-title + .side-body {
+  padding-block-start: var(--najimu-space-s);
 }
 
 /* A `Sidebar` has its own room around it, and scrolls by itself */
@@ -337,8 +332,16 @@ body:has(.app-layout) {
 }
 
 @media (width > 760px) {
+  .nav-button,
+  .aside-button.wide-only {
+    display: inline-flex;
+  }
+
   /* It stands over the pages */
-  .has-nav:has(> .side:not(.is-rail)):not(:has(> .side [data-sidebar="titled"])) > .bar > .title > * {
+  .has-nav:has(> .side:not(.is-rail)):not(:has(> .side [data-sidebar="titled"]))
+    > .bar
+    > .title
+    > * {
     visibility: hidden;
   }
 

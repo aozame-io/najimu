@@ -154,6 +154,7 @@ export const NAMES_JA: Readonly<Record<string, string>> = {
   Scripts: 'スクリプトを動かす',
   Themed: 'テーマを渡す',
   'Own Fallback': '代わりに出すもの',
+  'Own Parts': '1 種類の部品の色',
   'Own Shape': '元の形',
   Zoom: '拡大',
   Filtered: '絞り込み',

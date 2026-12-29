@@ -24,6 +24,7 @@ import { inEnglish } from './language';
  */
 const meta: Meta<DeviceFrameProps> = {
   title: 'Components/DeviceFrame',
+  parameters: { place: 'center' },
   component: DeviceFrame,
   args: { device: 'iphone18pro', width: 260, children: <ShopScreen /> },
   argTypes: { children: { control: false }, onAngle: { control: false } },
