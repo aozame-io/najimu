@@ -33,6 +33,35 @@ They have no effect either when they come past the types, as `{...settings}` out
 | `onclick="…"`, a handler as a string                                                                       | `onClick={f}`                                                                            | The same                                                                     |
 | `<Frame sandbox={['allow-scripts', 'allow-same-origin']}>` for `html` or a page of your own (**no error**) | `sandbox={false}` for a page that you trust, or leave `allow-same-origin` out            | With both, the page can take the sandbox off. `allow-same-origin` is dropped |
 
+### The colors are ink {#the-colors-are-ink}
+
+There is **no error** for this. Where your app sets no `accent`, the main color is ink instead of indigo: near black in the light theme, near white in
+the dark one. Primary buttons, links, what is selected, switches, the focus line, and charts and maps with one color change with it. The grays are a little
+warmer, and the colors of success, warning and failure are calmer. The eight colors of charts with several series stay as they were.
+
+An app that sets an `accent` keeps it, and only its grays and its status colors change. Look once at where your app shows something by the main color alone,
+such as a mark in your own CSS with `--najimu-accent`: ink beside text does not stand out.
+
+To keep what it was, give `UiProvider` the colors of before. The accent alone is enough if you like the new grays:
+
+```tsx
+const before: Tokens = {
+  accent: { light: '#5b5bd6', dark: '#8f8ff0' },
+  bg: { light: '#f6f7f9', dark: '#15171b' },
+  surface: { light: '#ffffff', dark: '#1c1f24' },
+  surfaceHover: { light: '#f0f2f5', dark: '#2c2f35' },
+  border: { light: '#e3e6ea', dark: '#3a3f48' },
+  inputBorder: '#7f8691',
+  text: { light: '#1d2330', dark: '#e6e8eb' },
+  textMuted: { light: '#4c525b', dark: '#bbc0c8' },
+  danger: { light: '#991e3b', dark: '#ff93a9' },
+  success: { light: '#075d36', dark: '#7fd4a0' },
+  warning: { light: '#724a00', dark: '#f2b26b' },
+};
+
+<UiProvider tokens={before}>…</UiProvider>;
+```
+
 ### Types that got wider
 
 This concerns only code that reads the types, such as a component of your own that takes `ColorPickerProps`. TypeScript shows it.

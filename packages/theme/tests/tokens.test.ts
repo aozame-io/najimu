@@ -122,7 +122,7 @@ const READ: [string, string][] = [
   ['--najimu-bar-hover', '--najimu-bar-bg'],
   ['--najimu-input-text', '--najimu-input-bg'],
 ];
-/** Labels in the accent color, which is Najimu's own: links, the selected tab, the main button. AA */
+/** Labels in the accent color: links, the selected tab, the main button. AAA too, as the accent is ink */
 const ACCENT: [string, string][] = [
   ...ON_SURFACES.map((bg): [string, string] => ['--najimu-accent', bg]),
   ['--najimu-accent', '--najimu-accent-soft'],
@@ -144,7 +144,7 @@ const PARTS: [string, string][] = [
 describe.each(THEMES)('contrast in the %s theme', (theme) => {
   test.each([
     ['text', 7, READ],
-    ['the accent color', 4.5, ACCENT],
+    ['the accent color', 7, ACCENT],
     ['parts of controls', 3, PARTS],
   ] as const)('%s: %d:1', (_, least, pairs) => {
     const low = pairs
@@ -166,7 +166,7 @@ test.each(THEMES)(
         ratio: contrast(theme, fg, `${fg}-soft`, on),
       })),
     )
-      .filter(({ fg, ratio }) => ratio < (fg === '--najimu-accent' ? 4.5 : 7))
+      .filter(({ ratio }) => ratio < 7)
       .map(({ fg, on, ratio }) => `${fg} on its fill on ${on}: ${ratio.toFixed(2)}`);
     expect(low).toEqual([]);
   },

@@ -27,30 +27,30 @@ export type EmailColors = {
 };
 
 export const LIGHT: EmailColors = {
-  bg: '#f6f7f9',
+  bg: '#f7f7f5',
   surface: '#ffffff',
-  box: '#f0f2f5',
-  border: '#e3e6ea',
-  text: '#1d2330',
-  muted: '#4c525b',
-  accent: '#5b5bd6',
+  box: '#efeeec',
+  border: '#dfdedb',
+  text: '#201f1b',
+  muted: '#4e4d49',
+  accent: '#1f1f1c',
   onAccent: '#ffffff',
-  warning: '#724a00',
-  warningSoft: '#fff3d6',
+  warning: '#6c470e',
+  warningSoft: '#fcecd9',
 };
 
 /** For mail programs that follow `prefers-color-scheme`. The others keep the light colors or turn them around by themselves. */
 export const DARK: EmailColors = {
-  bg: '#15171b',
-  surface: '#1c1f24',
-  box: '#2c2f35',
-  border: '#3a3f48',
-  text: '#e6e8eb',
-  muted: '#bbc0c8',
-  accent: '#8f8ff0',
-  onAccent: '#0f1012',
-  warning: '#f2b26b',
-  warningSoft: '#3a2e14',
+  bg: '#171613',
+  surface: '#21201d',
+  box: '#2f2e2a',
+  border: '#41403c',
+  text: '#ecebe9',
+  muted: '#bfbeb9',
+  accent: '#e9e7e1',
+  onAccent: '#100f0d',
+  warning: '#e0be94',
+  warningSoft: '#402f1b',
 };
 
 /** `--najimu-text-*`, `--najimu-space-*` and `--najimu-radius-m`, in px. */

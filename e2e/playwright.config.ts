@@ -3,6 +3,7 @@
  *
  * - 相手は、カタログ（packages/catalog）の見本を Preact と React で描いてビルドしたもの。
  *   samples.spec.ts と samplesA11y.spec.ts の相手は、サイトに出すサンプルアプリ（samples/）。
+ *   guide.spec.ts の相手は、ガイドのサイト（`mise run site:dev` と同じもの）。
  * - ブラウザーは Chrome（パソコンに入っているもの）。`E2E_BROWSER=webkit`（`mise run test:e2e:webkit`）で Safari のエンジンに、
  *   `E2E_BROWSER=firefox`（`mise run test:e2e:firefox`）で Firefox に替わる。
  *   別の Chromium を使うときは BUN_CHROME_PATH（bun test と同じ変数）にパスを入れる。
@@ -12,6 +13,7 @@
 import { defineConfig, devices, type PlaywrightTestConfig } from '@playwright/test';
 
 import { FRAMEWORKS, urlOf } from './catalogs';
+import { GUIDE_PORT, GUIDE_URL } from './guide';
 import { SAMPLES_PORT, SAMPLES_URL } from './samples';
 
 const ci = process.env['CI'] !== undefined;
@@ -75,6 +77,16 @@ export default defineConfig({
       stdout: 'ignore' as const,
       stderr: 'pipe' as const,
     })),
+    {
+      command: 'bun scripts/siteDev.ts',
+      cwd: '..',
+      env: { PORT: String(GUIDE_PORT) },
+      url: GUIDE_URL,
+      reuseExistingServer: !ci,
+      timeout: 60_000,
+      stdout: 'ignore' as const,
+      stderr: 'pipe' as const,
+    },
     ...(hasSamples
       ? [
           {

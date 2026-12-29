@@ -23,21 +23,22 @@
   border-radius: calc(var(--najimu-radius-s) / 4);
 }
 
+/* Low enough for 7:1 under the name, also where the accent is as light as the text */
 .is-1 {
-  --strength: 22%;
+  --strength: 14%;
 }
 
 .is-2 {
-  --strength: 30%;
+  --strength: 18%;
 }
 
 .is-3 {
-  --strength: 38%;
+  --strength: 22%;
 }
 
 .is-above,
 .is-other {
-  --strength: 9%;
+  --strength: 6%;
 }
 
 .is-found {

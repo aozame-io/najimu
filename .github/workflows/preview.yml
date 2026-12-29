@@ -52,7 +52,7 @@ jobs:
         with:
           # 名前は site/previews.ts の artifactName と同じ
           name: catalog-preview-${{ github.event.pull_request.number }}
-          path: site/.vitepress/preview
+          path: site/.build/preview
           if-no-files-found: error
           retention-days: 30
 

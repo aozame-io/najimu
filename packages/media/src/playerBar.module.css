@@ -136,7 +136,7 @@ button.track:hover .title {
 }
 
 .play:hover:not(:disabled) {
-  background: color-mix(in srgb, var(--najimu-accent) 88%, var(--najimu-text));
+  background: color-mix(in srgb, var(--najimu-accent) 78%, var(--najimu-accent-hover-tint));
 }
 
 /* Waiting for data: a ring that turns inside its edge (outside, it would count as cut off content), only after a moment, so that a quick start shows none */

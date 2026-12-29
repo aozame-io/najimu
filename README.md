@@ -1,5 +1,7 @@
 # najimu
 
+<img src="site/logo.svg" width="64" height="64" alt="">
+
 Najimu - UI components for React, Preact, and Hono
 
 使うものだけを入れます。部品は 1 つのソースから 3 つのフレームワーク用に作るので、props も見た目も同じです。

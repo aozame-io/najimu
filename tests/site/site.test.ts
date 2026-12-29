@@ -5,7 +5,7 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 
 import { channelEnv, channels, currentChannel } from '../../site/channels';
-import { deadAnchors, joinCjkLines, sidebarFromReadme, siteHref, slugify } from '../../site/docs';
+import { deadLinks, joinCjkLines, sidebarFromReadme, siteHref, slugify } from '../../site/docs';
 import {
   codePoints,
   linkJapaneseFont,
@@ -143,10 +143,19 @@ describe('見出しへのリンク', () => {
       ['api/cli.html', '<h2 id="b"><a href="../faq#z"></a>'],
       ['api/index.html', '<h2 id="c">'],
     ]);
-    expect(deadAnchors(pages, '/najimu/')).toEqual([
+    expect(deadLinks(pages, '/najimu/')).toEqual([
       'faq.html の ./api/cli.html#x の行き先が無い',
       'api/cli.html の ../faq#z の行き先が無い',
     ]);
+  });
+
+  test('無いページへのリンクも挙げる。カタログとサンプルは、ここでは見ない', () => {
+    const links = ['gone', 'api/', 'faq', 'faq.html', 'catalog/?path=/docs/a', 'apps/?lang=ja'];
+    const pages = new Map([
+      ['faq.html', links.map((to) => `<a href="/najimu/${to}">x</a>`).join('')],
+      ['api/index.html', '<a class="x" href="mailto:a@example.com"></a><a href="//bun.sh/x"></a>'],
+    ]);
+    expect(deadLinks(pages, '/najimu/')).toEqual(['faq.html の /najimu/gone の行き先が無い']);
   });
 
   test('チャンネルのビルドでは、そのチャンネルの base から探す', () => {
@@ -154,7 +163,7 @@ describe('見出しへのリンク', () => {
       ['faq.html', '<a href="/najimu/main/api/cli#b"></a><a href="/najimu/main/api/cli#c"></a>'],
       ['api/cli.html', '<h2 id="b">'],
     ]);
-    expect(deadAnchors(pages, '/najimu/main/')).toEqual([
+    expect(deadLinks(pages, '/najimu/main/')).toEqual([
       'faq.html の /najimu/main/api/cli#c の行き先が無い',
     ]);
   });

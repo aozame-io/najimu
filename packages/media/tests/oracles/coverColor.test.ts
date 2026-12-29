@@ -5,7 +5,7 @@
  *   backdropOf([10, 0, 30])    → [10, 0, 30]: dark enough as it is
  *
  * Whatever the color of the cover is, the text of the dark theme can be read on its backdrop: the
- * text (#e6e8eb) has a contrast of at least 7 (WCAG 1.4.6) and the muted text (#bbc0c8) of at least
+ * text (#ecebe9) has a contrast of at least 7 (WCAG 1.4.6) and the muted text (#bfbeb9) of at least
  * 4.5 (WCAG 1.4.3), the backdrop is never lighter than the color it was made from, and the channel
  * that was the largest is still the largest, so that the hue does not turn into another one.
  *
@@ -33,8 +33,8 @@ const ratio = (a: Rgb, b: Rgb): number =>
   (Math.max(light(a), light(b)) + 0.05) / (Math.min(light(a), light(b)) + 0.05);
 
 /** `--najimu-text` and `--najimu-text-muted` of the dark theme (gray-150 and gray-400 in base.css). */
-const TEXT: Rgb = [0xe6, 0xe8, 0xeb];
-const MUTED: Rgb = [0xbb, 0xc0, 0xc8];
+const TEXT: Rgb = [0xec, 0xeb, 0xe9];
+const MUTED: Rgb = [0xbf, 0xbe, 0xb9];
 
 oracle<Rgb>({
   law: 'for every color of a cover, the text of the dark theme is readable on its backdrop, which is no lighter than the color and keeps its strongest channel',

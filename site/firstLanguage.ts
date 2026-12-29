@@ -1,12 +1,12 @@
 /**
- * 初めて来た人に、ブラウザの言語のページを出す。英語のページの <head> に入れる（config.ts）。
+ * 初めて来た人に、ブラウザの言語のページを出す。英語のページの <head> に入れる（site/guide/document.ts）。
  *
- * - 言語のメニューで選んだ人には、選んだ言語を出し続ける（theme/index.ts が覚える）
+ * - 言語のメニューで選んだ人には、選んだ言語を出し続ける（site/view/menus.tsx が覚える）
  * - `/ja/` のように言語の決まったページは、そのまま開く（このスクリプトを入れない）
  * - 言語の選び方は、カタログの画面（src/client/i18n.ts の pickLocale）と同じ
  */
 
-/** 選んだ言語を覚えておく localStorage のキー。値は VitePress の locales のキー（英語は `root`） */
+/** 選んだ言語を覚えておく localStorage のキー。値は LOCALES のキー（英語は `root`） */
 export const LANGUAGE_KEY = 'najimu-site-language';
 
 type Page = {

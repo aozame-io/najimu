@@ -23,6 +23,8 @@ export const USES: { readonly ja: Uses; readonly zh: Uses } = {
       'アクセント色の文字と、フォーカスの線。明るい色を選んだアプリでは暗くなる',
     '--najimu-accent-soft': '有効なものの背景、入力欄のフォーカスの輪',
     '--najimu-on-accent': 'アクセント色の上の文字とアイコン',
+    '--najimu-accent-hover-tint':
+      'ポインターの下の塗りのボタンに混ぜる灰色。黒の文字も白の文字も 4.5:1 になる。部品だけが使う',
     '--najimu-accent-lightness': '自分のアクセント色を文字にするときの明るさ。部品だけが使う',
     '--najimu-accent-mark':
       'アクセント色だけで見せるもの（スイッチ・スライダー・進み具合）。薄い色を選んだアプリでは濃くなる',
@@ -119,6 +121,8 @@ export const USES: { readonly ja: Uses; readonly zh: Uses } = {
     '--najimu-accent-text': '强调色的文字和焦点线。应用选用浅色时会变深',
     '--najimu-accent-soft': '已启用内容的背景，输入框的焦点环',
     '--najimu-on-accent': '强调色之上的文字和图标',
+    '--najimu-accent-hover-tint':
+      '指针下的实心按钮混入的灰色，黑字和白字在它上面都有 4.5:1。仅供组件使用',
     '--najimu-accent-lightness': '把自定义强调色用作文字时的亮度。仅供组件使用',
     '--najimu-accent-mark': '只靠强调色来显示的部分（开关、滑块、进度）。应用选了浅色时会变深',
     '--najimu-on-accent-mark': '它上面的文字和图标',

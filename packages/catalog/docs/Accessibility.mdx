@@ -11,8 +11,8 @@ export const translations = { ja: Ja, zh: Zh };
 
 The goal is **all of WCAG 2.2 AA**, and these four of AAA:
 
-- **1.4.6 Contrast**: text to read has 7:1 or more. Only links, selected tabs and primary buttons in the purple
-  (`--najimu-accent`) have the 4.5:1 of AA, so that the color can stay as it is
+- **1.4.6 Contrast**: text to read has 7:1 or more, links, selected tabs and primary buttons too. In a color of your own
+  (`accent`) those have the 4.5:1 of AA
 - **2.1.3 Keyboard**: every action works with the keyboard, without exception
 - **2.4.13 Focus appearance**: a line of 2px or more goes around what has the focus, with 3:1 or more to what is around it
 - **2.3.3 Animation from interactions**: nothing moves for people who asked for less motion
@@ -44,7 +44,7 @@ of AAA, because the screens of a tool put many things in one view.
 
 - **axe**: every story, with the 24px targets … **mise run test:stories**
 - **Keys**: the `play` of each component's stories … **mise run test:stories**
-- **Contrast**: text 7:1, purple text 4.5:1, frames, switches and the focus line 3:1, in light and dark … **tokens.test.ts**
+- **Contrast**: text 7:1, frames, switches and the focus line 3:1, in light and dark … **tokens.test.ts**
 - **Dark and high contrast**: the Tab key goes through every story, looking for the 2px line … **a11y.test.ts, a11yContrast.test.ts**
 - **A width of 320px and wide letter spacing**: no text is cut off, nothing sticks out … **a11yNarrow.test.ts**
 - **Three frameworks**: keys and focus of menus, tabs and forms … **jsx.test.ts**

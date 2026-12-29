@@ -2,10 +2,8 @@
  * サイトの言語。英語（docs/ の直下）が原文で、ほかの言語は docs/<キー>/ に同じ形で置く。
  * 言語を足すときは、ここに 1 つ足して docs/<キー>/ に全ページの訳を置く（手順は docs/_translations.md）。
  *
- * 設定（Bun）と画面（ブラウザ）の両方が読むので、ここには値だけを書く。
+ * ビルド（Bun）と画面（ブラウザ）の両方が読むので、ここには値だけを書く。
  */
-import type { DefaultTheme } from 'vitepress';
-
 export type Locale = {
   /** 言語メニューに出す名前 */
   label: string;
@@ -41,8 +39,28 @@ export type Locale = {
   };
   /** 原文が変わったのに訳が追いついていないページの上に出す */
   outdated: { text: string; link: string };
-  theme: DefaultTheme.Config;
-  search: NonNullable<DefaultTheme.LocalSearchOptions['translations']>;
+  /** ページの枠（site/view/）の言葉。部品そのものの言葉は Najimu が持っている */
+  frame: {
+    outline: string;
+    previous: string;
+    next: string;
+    updated: string;
+    license: string;
+    /** 一覧の名前。読み上げに使う */
+    pages: string;
+    sites: string;
+    language: string;
+    version: string;
+    light: string;
+    dark: string;
+    search: string;
+    searchPlaceholder: string;
+    searchFailed: string;
+    copy: string;
+    copied: string;
+    refused: string;
+    home: string;
+  };
 };
 
 export const ENGLISH = {
@@ -82,7 +100,27 @@ export const ENGLISH = {
     empty: 'No icon has these words.',
     groups: {},
   },
-} satisfies Partial<Locale>;
+  frame: {
+    outline: 'On this page',
+    previous: 'Previous page',
+    next: 'Next page',
+    updated: 'Last updated',
+    license: 'Released under the MIT License.',
+    pages: 'Pages',
+    sites: 'Parts of the site',
+    language: 'Change language',
+    version: 'Version',
+    light: 'Switch to light theme',
+    dark: 'Switch to dark theme',
+    search: 'Search',
+    searchPlaceholder: 'Search the documentation',
+    searchFailed: 'The search could not be loaded.',
+    copy: 'Copy the code',
+    copied: 'Copied',
+    refused: 'The browser did not allow it. Select the code and copy it.',
+    home: 'Back to the top page',
+  },
+} satisfies Omit<Locale, 'outdated'>;
 
 export const LOCALES: Record<string, Locale> = {
   ja: {
@@ -137,36 +175,25 @@ export const LOCALES: Record<string, Locale> = {
       text: 'このページの訳は、英語版の最近の変更にまだ追いついていません。',
       link: '英語版を読む',
     },
-    theme: {
-      outline: { level: [2, 3], label: 'このページの内容' },
-      docFooter: { prev: '前のページ', next: '次のページ' },
-      lastUpdated: { text: '最終更新' },
-      footer: {
-        message: 'MIT ライセンスで公開しています。',
-      },
-      langMenuLabel: '言語を変える',
-      returnToTopLabel: 'ページの先頭へ戻る',
-      sidebarMenuLabel: 'メニュー',
-      darkModeSwitchLabel: '外観',
-      lightModeSwitchTitle: 'ライトモードにする',
-      darkModeSwitchTitle: 'ダークモードにする',
-      skipToContentLabel: '本文へ移動',
-      notFound: {
-        title: 'ページが見つかりません',
-        quote: 'URL が変わったか、ページが無くなった可能性があります。',
-        linkLabel: 'トップページへ',
-        linkText: 'トップページへ戻る',
-      },
-    },
-    search: {
-      button: { buttonText: '検索', buttonAriaLabel: 'ドキュメントを検索' },
-      modal: {
-        displayDetails: '詳細を表示',
-        resetButtonTitle: '検索をリセット',
-        backButtonTitle: '検索を閉じる',
-        noResultsText: '見つかりませんでした:',
-        footer: { selectText: '開く', navigateText: '移動', closeText: '閉じる' },
-      },
+    frame: {
+      outline: 'このページの内容',
+      previous: '前のページ',
+      next: '次のページ',
+      updated: '最終更新',
+      license: 'MIT ライセンスで公開しています。',
+      pages: 'ページ',
+      sites: 'サイトの中',
+      language: '言語を変える',
+      version: '版',
+      light: 'ライトモードにする',
+      dark: 'ダークモードにする',
+      search: '検索',
+      searchPlaceholder: 'ドキュメントを検索',
+      searchFailed: '検索を読み込めませんでした。',
+      copy: 'コードをコピー',
+      copied: 'コピーしました',
+      refused: 'ブラウザーがコピーを許可しませんでした。コードを選んでコピーしてください。',
+      home: 'トップページへ戻る',
     },
   },
   zh: {
@@ -213,36 +240,25 @@ export const LOCALES: Record<string, Locale> = {
       text: '本页译文尚未跟上英文版的最新改动。',
       link: '阅读英文版',
     },
-    theme: {
-      outline: { level: [2, 3], label: '本页内容' },
-      docFooter: { prev: '上一页', next: '下一页' },
-      lastUpdated: { text: '最后更新' },
-      footer: {
-        message: '基于 MIT 许可证发布。',
-      },
-      langMenuLabel: '切换语言',
-      returnToTopLabel: '回到顶部',
-      sidebarMenuLabel: '菜单',
-      darkModeSwitchLabel: '外观',
-      lightModeSwitchTitle: '切换到浅色模式',
-      darkModeSwitchTitle: '切换到深色模式',
-      skipToContentLabel: '跳到正文',
-      notFound: {
-        title: '页面未找到',
-        quote: '链接可能已更改，或者页面已被移除。',
-        linkLabel: '前往首页',
-        linkText: '返回首页',
-      },
-    },
-    search: {
-      button: { buttonText: '搜索', buttonAriaLabel: '搜索文档' },
-      modal: {
-        displayDetails: '显示详情',
-        resetButtonTitle: '清除搜索',
-        backButtonTitle: '关闭搜索',
-        noResultsText: '没有找到结果：',
-        footer: { selectText: '打开', navigateText: '移动', closeText: '关闭' },
-      },
+    frame: {
+      outline: '本页内容',
+      previous: '上一页',
+      next: '下一页',
+      updated: '最后更新',
+      license: '基于 MIT 许可证发布。',
+      pages: '页面',
+      sites: '站点导航',
+      language: '切换语言',
+      version: '版本',
+      light: '切换到浅色模式',
+      dark: '切换到深色模式',
+      search: '搜索',
+      searchPlaceholder: '搜索文档',
+      searchFailed: '无法加载搜索。',
+      copy: '复制代码',
+      copied: '已复制',
+      refused: '浏览器不允许复制，请选中代码后手动复制。',
+      home: '返回首页',
     },
   },
 };
@@ -252,3 +268,7 @@ export function translationOf(page: string): { code: string; source: string } | 
   const code = page.split('/', 1)[0] ?? '';
   return Object.hasOwn(LOCALES, code) ? { code, source: page.slice(code.length + 1) } : undefined;
 }
+
+/** ページの言葉。英語は `code` が undefined */
+export const wordsIn = (code: string | undefined): Omit<Locale, 'outdated'> =>
+  LOCALES[code ?? ''] ?? ENGLISH;

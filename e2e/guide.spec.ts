@@ -1,0 +1,152 @@
+/** ガイドのサイトを、読む人と同じように動かす。中身の文（docs/）ではなく、枠と、画面の移り変わりを見る。 */
+import { createRequire } from 'node:module';
+
+import { expect, test, type Page } from '@playwright/test';
+import type Axe from 'axe-core';
+
+import { guideUrl } from './guide';
+
+const AXE = createRequire(import.meta.url).resolve('axe-core/axe.min.js');
+const TAGS = ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa'];
+/** 言語はアドレスで決まる。来た人の言語で移る仕組みに、試験が巻き込まれないようにする */
+test.use({ locale: 'en-US' });
+
+/** Put on the page by the script below. */
+declare const axe: typeof Axe;
+
+async function open(page: Page, path: string): Promise<void> {
+  await page.goto(guideUrl(path));
+  // 明暗のボタンの名前は、画面が動き出すと決まる
+  await expect(
+    page.getByRole('button', { name: /dark theme|ダークモード|light theme|ライトモード/iu }),
+  ).toBeVisible();
+}
+
+/** ページを読み込み直すと消える印 */
+const mark = (page: Page): Promise<void> =>
+  page.evaluate(() => {
+    document.body.dataset['same'] = '';
+  });
+const isSame = (page: Page): Promise<boolean> =>
+  page.evaluate(() => document.body.dataset['same'] === '');
+
+const repeatedIds = (page: Page): Promise<string[]> =>
+  page.evaluate(() => {
+    const ids = Array.from(document.querySelectorAll('[id]'), ({ id }) => id);
+    return ids.filter((id, i) => ids.indexOf(id) !== i);
+  });
+
+async function problems(page: Page): Promise<string[]> {
+  await page.addScriptTag({ path: AXE });
+  return page.evaluate(async (tags) => {
+    const { violations } = await axe.run(
+      // 動く見本は test:docs が見る
+      { exclude: ['iframe'] },
+      { runOnly: { type: 'tag', values: tags } },
+    );
+    return violations.flatMap(({ id, nodes }) =>
+      nodes.map(
+        ({ html, failureSummary }) => `${id}: ${html.slice(0, 200)} ${failureSummary ?? ''}`,
+      ),
+    );
+  }, TAGS);
+}
+
+test('ほかのページへ移っても、枠は読み込み直さない。戻れる', async ({ page, browserName }) => {
+  await open(page, 'introduction');
+  await mark(page);
+  await page.getByRole('navigation').getByRole('link', { name: 'Install', exact: true }).click();
+  await expect(page).toHaveURL(guideUrl('install'));
+  await expect(page.getByRole('heading', { level: 1 })).toHaveText('Install Najimu');
+  await expect(page).toHaveTitle('Install Najimu | Najimu');
+  // Navigation API の無いブラウザーでは、ふつうに開く
+  const isKept = await page.evaluate(() => 'navigation' in globalThis);
+  if (browserName === 'chromium') expect(isKept).toBe(true);
+  expect(await isSame(page)).toBe(isKept);
+  await page.goBack();
+  await expect(page.getByRole('heading', { level: 1 })).toHaveText('What is Najimu');
+  await expect(page).toHaveURL(guideUrl('introduction'));
+});
+
+test('検索で、日本語の途中の語から見つけて開く', async ({ page }) => {
+  await open(page, 'ja/introduction');
+  await page.keyboard.press('/');
+  await page.keyboard.type('時刻');
+  const found = page.getByRole('option').filter({ hasText: '日付と時刻' }).first();
+  await expect(found).toBeVisible({ timeout: 15_000 });
+  await found.click();
+  await expect(page).toHaveURL(/\/ja\/components\/dates/u);
+  await expect(page.getByRole('dialog')).toBeHidden();
+});
+
+test('明暗を選ぶと、次に開いたときも同じ', async ({ page }) => {
+  await open(page, 'install');
+  const html = page.locator('html');
+  await page.getByRole('button', { name: /dark theme/iu }).click();
+  await expect(html).toHaveAttribute('data-najimu-theme', 'dark');
+  await page.goto(guideUrl('forms'));
+  await expect(html).toHaveAttribute('data-najimu-theme', 'dark');
+});
+
+test('言語を替えると、同じページの訳が開く', async ({ page }) => {
+  await open(page, 'install');
+  await page.locator('header summary').click();
+  await page.getByRole('menuitem', { name: '日本語' }).click();
+  await expect(page).toHaveURL(guideUrl('ja/install'));
+  await expect(page.locator('html')).toHaveAttribute('lang', 'ja');
+});
+
+test('トップページで見た目を選ぶと、部品の色が変わる', async ({ page }) => {
+  await open(page, '');
+  const stage = page.locator('.g-stage');
+  const colorOf = (): Promise<string> =>
+    stage.evaluate((el) => getComputedStyle(el).backgroundColor);
+  const before = await colorOf();
+  // 読み込みが済むまで、押しても変わらない
+  await expect(async () => {
+    await page.getByText('Café', { exact: true }).click();
+    expect(await colorOf()).not.toBe(before);
+  }).toPass();
+});
+
+test('スマホでは、メニューを引き出して移る', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 800 });
+  await open(page, 'introduction');
+  await page.getByRole('button', { name: 'Menu', exact: true }).click();
+  const drawer = page.locator('dialog[open]');
+  await drawer.locator('a', { hasText: 'Install' }).first().click();
+  await expect(page).toHaveURL(guideUrl('install'));
+  await expect(drawer).toHaveCount(0);
+});
+
+test('無いページは、そのページの言語で案内する', async ({ page }) => {
+  await page.goto(guideUrl('ja/nothing'));
+  await expect(page.locator('html')).toHaveAttribute('lang', 'ja');
+  await expect(page.locator('main a')).toHaveAttribute('href', /\/najimu\/ja\/$/u);
+});
+
+test.describe('スクリプトが無いとき', () => {
+  test.use({ javaScriptEnabled: false });
+
+  test('文と目次が読めて、動かないボタンは出ない', async ({ page }) => {
+    await page.goto(guideUrl('ja/components/buttons'));
+    await expect(page.getByRole('heading', { level: 1 })).toBeVisible();
+    await expect(page.locator('nav a[aria-current="page"]').first()).toBeVisible();
+    await expect(page.locator('.g-copy').first()).toBeHidden();
+  });
+});
+
+['', 'ja/', 'components/', 'install', 'icons'].forEach((path) => {
+  test(`/${path} は axe を通り、id が重ならず、320px に収まる`, async ({ page }) => {
+    await page.emulateMedia({ reducedMotion: 'reduce' });
+    await open(page, path);
+    expect(await problems(page), 'light').toEqual([]);
+    await page.emulateMedia({ reducedMotion: 'reduce', colorScheme: 'dark' });
+    expect(await problems(page), 'dark').toEqual([]);
+    expect(await repeatedIds(page)).toEqual([]);
+    await page.setViewportSize({ width: 320, height: 640 });
+    expect(
+      await page.evaluate(() => document.documentElement.scrollWidth - innerWidth),
+    ).toBeLessThanOrEqual(0);
+  });
+});

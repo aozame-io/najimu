@@ -1,9 +1,9 @@
 /**
- * 公開するサイト（ガイドとカタログとサンプルアプリ）を site/.vitepress/dist に作る（`mise run site:build`）。
+ * 公開するサイト（ガイドとカタログとサンプルアプリ）を site/.build/dist に作る（`mise run site:build`）。
  * main に入ると .github/workflows/site.yml がこれを GitHub Pages に出す。
  *
- * 切れたリンクは VitePress が、見出しの無い `#…` のリンク、目次（docs/README.md）に無いページ、
- * 訳（docs/ja・docs/zh）と原文の食い違い、カタログに無い見本へのリンクはこのスクリプトが落とす。
+ * 切れたリンク、見出しの無い `#…` のリンク、目次（docs/README.md）に無いページ、訳（docs/ja・docs/zh）と
+ * 原文の食い違い、カタログに無い見本へのリンクで落ちる。
  * よそのサイトへのリンクは見ない。向こうの都合で落ちると、直す所の無い PR まで止まる。
  */
 import { join, resolve } from 'node:path';
@@ -11,19 +11,19 @@ import { join, resolve } from 'node:path';
 import { buildSamples } from '../samples/build';
 import { deadCatalogLinks } from '../site/catalogLinks';
 import { currentChannel } from '../site/channels';
-import { deadAnchors, englishPages, readSidebar } from '../site/docs';
+import { deadLinks, englishPages, readSidebar } from '../site/docs';
+import { buildGuide } from '../site/guide/build';
 import { linkJapaneseFont, writeJapaneseFont } from '../site/japaneseFont';
 import { LLMS_FILE, llmsPages, llmsText, withProps } from '../site/llms';
 import { ENGLISH } from '../site/locales';
-import { APPS_DIR, BASE, CATALOG_DIR, SITE } from '../site/meta';
+import { APPS_DIR, BASE, CATALOG_DIR, EXAMPLES_DIR, SITE } from '../site/meta';
 import { buildExamples } from '../site/ui/examples';
-import { EXAMPLES_DIR } from '../site/ui/markdown';
 import { describeUi } from '../site/ui/props';
 import { headingProblems, inspectTranslations } from './docsTranslations';
 
 const root = resolve(import.meta.dir, '..');
 const docs = join(root, 'docs');
-const dist = join(root, 'site/.vitepress/dist');
+const dist = join(root, 'site/.build/dist');
 
 /** 目次に出さないページ。トップページだけ */
 const UNLISTED = new Set(['index.md']);
@@ -62,19 +62,18 @@ translations.notices.forEach((notice) => {
   console.warn(notice);
 });
 
-// VitePress が dist を作り直すので、カタログは後から入れる
-const built = await Bun.$`bunx --bun vitepress build site`.cwd(root).nothrow();
-if (built.exitCode !== 0) process.exit(built.exitCode);
+const channel = currentChannel(process.env);
+// dist を作り直すので、カタログは後から入れる
+await buildGuide(docs, dist, channel, join(root, 'site/.build/cache/previews'));
 const files = await Array.fromAsync(new Bun.Glob('**/*.html').scan({ cwd: dist }));
 const html = new Map(
   await Promise.all(
     files.map(async (file) => [file, await Bun.file(join(dist, file)).text()] as const),
   ),
 );
-const channel = currentChannel(process.env);
 const base = BASE + channel.path;
-stopOn([...(await headingProblems(translations.current, dist)), ...deadAnchors(html, base)]);
-const packed = join(root, 'site/.vitepress/cache/ui-examples');
+stopOn([...(await headingProblems(translations.current, dist)), ...deadLinks(html, base)]);
+const packed = join(root, 'site/.build/cache/ui-examples');
 await buildExamples(docs, join(dist, EXAMPLES_DIR), packed);
 // 上で npm の形にした部品を、そのまま使う
 await buildSamples(join(dist, APPS_DIR), packed);

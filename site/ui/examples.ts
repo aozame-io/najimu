@@ -5,12 +5,12 @@
  * サイトの CSS と混ざらないように iframe で出す。1 枚の HTML（`?show=<ページ>-<名前>`）を全部の見本で使う。
  */
 import { rm } from 'node:fs/promises';
-import { basename, extname, join } from 'node:path';
+import { join } from 'node:path';
 
 import { packAll } from '../../scripts/packAll';
 import { translationOf } from '../locales';
 import { parseBlocks } from './blocks';
-import { exampleKey, EXAMPLES_DIR } from './markdown';
+import { exampleKey } from './markdown';
 
 /** 書き出すコードに置く文字列。`<` などは、コードの中でも HTML の中でも文字列のままに読まれる形にする */
 const literal = (value: string): string =>
@@ -136,47 +136,3 @@ if (Example !== undefined && container !== null) {
   await Bun.write(join(outdir, 'index.html'), PAGE);
   return [...shown.keys()];
 }
-
-type Response = {
-  setHeader: (name: string, value: string) => void;
-  end: (body: Uint8Array) => void;
-};
-
-async function send(path: string, response: Response, next: () => void): Promise<void> {
-  const file = Bun.file(path);
-  if (!(await file.exists())) {
-    next();
-    return;
-  }
-  response.setHeader('Content-Type', file.type);
-  response.end(await file.bytes());
-}
-
-/** `mise run site:dev` で見本を出す Vite のプラグイン。見本を直したら、サーバーを起こし直す */
-export const examplesInDev = (docs: string, cache: string) => ({
-  name: 'najimu-examples',
-  apply: 'serve' as const,
-  async configureServer(server: {
-    middlewares: {
-      use: (
-        handler: (
-          request: { url?: string | undefined },
-          response: Response,
-          next: () => void,
-        ) => void,
-      ) => void;
-    };
-  }) {
-    const outdir = join(cache, 'ui-examples');
-    await buildExamples(docs, outdir, join(cache, 'ui-examples-source'));
-    server.middlewares.use((request, response, next) => {
-      const { pathname } = new URL(request.url ?? '/', 'http://localhost');
-      if (!pathname.includes(`/${EXAMPLES_DIR}/`)) {
-        next();
-        return;
-      }
-      const name = extname(pathname) === '' ? 'index.html' : basename(pathname);
-      void send(join(outdir, name), response, next);
-    });
-  },
-});
