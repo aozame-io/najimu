@@ -49,7 +49,7 @@ describe('設定', () => {
     ['languages needs at least one', { languages: {} }],
     ['cannot be the name of a folder', { languages: { en: language, '../ja': language } }],
     ['cannot be the name of a folder', { folders: ['a/b'] }],
-    ['is a language and a folder', { folders: ['ja'] }],
+    ['ja is there twice', { folders: ['ja'] }],
     ['name needs a letter', { name: '--' }],
   ])('間違いは、作り始める前に止まる: %s', (message, own) => {
     expect(() => example(own)).toThrow(message);

@@ -8,18 +8,19 @@ export {
   type ChannelNotice,
   type CurrentChannel,
 } from './channels';
-export {
-  defineDocs,
-  type Docs,
-  type DocsConfig,
-  type ExpandedPage,
-  type Language,
-  type Localized,
-  type MeaningOptions,
-  type NavItem,
-  type PageInfo,
-  type StyleFile,
+export type {
+  Docs,
+  DocsConfig,
+  ExpandedPage,
+  Guide,
+  Language,
+  Localized,
+  MeaningOptions,
+  NavItem,
+  PageInfo,
+  StyleFile,
 } from './config';
+export { defineDocs } from './defineDocs';
 export { filesFor, pathIn, serveFrom } from './files';
 export { firstLanguageScript } from './firstLanguage';
 export { createHighlight } from './highlight';

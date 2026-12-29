@@ -15,6 +15,8 @@ export type Page = {
   base: string;
   /** After the base. The top page is `''`, the page of a folder `ja/components/`. */
   path: string;
+  /** The key of the guide it is in, on a site with several. */
+  guide?: string | undefined;
   /** Not there for the original. */
   code?: string | undefined;
   title: string;
@@ -42,6 +44,13 @@ export const NOT_FOUND = 'notFound';
 
 export const homeOf = ({ base, code }: { base: string; code?: string | undefined }): string =>
   code === undefined ? base : `${base}${code}/`;
+
+/** The top page of the guide, or of the site. */
+export const topOf = (page: {
+  base: string;
+  code?: string | undefined;
+  guide?: string | undefined;
+}) => `${homeOf(page)}${page.guide === undefined ? '' : `${page.guide}/`}`;
 
 /** The page as Markdown: `ja/components/` → `ja/components/index.md` */
 export const markdownPath = (path: string): string =>

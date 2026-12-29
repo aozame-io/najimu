@@ -34,7 +34,7 @@ describe('検索', () => {
     expect(tokenize('色')).toEqual(['色']);
   });
 
-  const { find: search, near } = searchIn([
+  const { withWords: search, near } = searchIn([
     { id: 'ja/dates', title: '日付と時刻', text: '予約の画面で使います' },
     { id: 'ja/colors', title: '色', text: '色を選ぶ DatePicker ではない' },
     { id: 'ja/dates#range', title: '期間', page: '日付と時刻', text: 'はじめと終わり' },

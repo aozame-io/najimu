@@ -6,10 +6,10 @@ import { renderToString } from 'preact-render-to-string';
 
 import type { CurrentChannel } from '../channels';
 import type { Docs, PageInfo } from '../config';
-import { createHighlight } from '../highlight';
+import { codeLanguagesIn, createHighlight } from '../highlight';
 import { escapeHtml } from '../html';
 import { pageMarkdown } from '../llms';
-import { originalPages, readSidebar, translationOf } from '../pages';
+import { guideOf, originalPages, readSidebar, translationOf } from '../pages';
 import type { BlockProps, SiteTools, StaticPageProps } from '../slots';
 import { isBehind } from '../translations';
 import { drawIsland, pageIsland } from '../view/island';
@@ -29,6 +29,8 @@ export type Built = {
   page: Page;
   /** The text for the search, without the blocks. */
   text: string;
+  /** The pictures and videos of the folder that it shows. */
+  files: readonly string[];
   /** For an AI. A page that the project draws has none. */
   markdown: () => string | undefined;
   /** The whole HTML. It takes longer than the rest, so it is drawn when it is needed. */
@@ -60,8 +62,13 @@ async function changedDays(folder: string): Promise<Map<string, string>> {
 export const searchFile = (docs: Docs, code: string | undefined): string =>
   `search/${code ?? docs.code}.json`;
 
-async function tocOf(docs: Docs, folder: string, code?: string): Promise<Section[]> {
-  const sections = await readSidebar(docs, folder, code);
+async function tocOf(
+  docs: Docs,
+  folder: string,
+  code?: string,
+  guide?: string,
+): Promise<Section[]> {
+  const sections = await readSidebar(docs, folder, code, guide);
   return sections.map(({ text, collapsed, items }) => ({
     text,
     collapsed,
@@ -80,6 +87,10 @@ async function componentIn(root: string, file: string): Promise<ComponentType<Pa
   return found;
 }
 
+/** For the head of a page as Markdown. A site without channels says nothing of its version, unless its guide does. */
+const versionOf = ({ version, notice }: CurrentChannel, own?: string): string | undefined =>
+  version ?? own ?? (notice === undefined ? undefined : 'main (not released on npm yet)');
+
 export type Pages = {
   /** The pages on the site, as files in the folder. */
   list: () => Promise<string[]>;
@@ -95,7 +106,14 @@ export async function createPages(docs: Docs, options: PagesOptions): Promise<Pa
   const base = docs.base + channel.path;
   const home = docs.url + channel.path;
   const { label, menu, notice } = channel;
-  const render = createRender(docs, { base, highlight: await createHighlight(docs.codeLanguages) });
+  const files = await Array.fromAsync(
+    new Bun.Glob('**/*.md').scan({ cwd: folder, absolute: true }),
+  );
+  const languages = await Promise.all(
+    files.map(async (file) => codeLanguagesIn(await Bun.file(file).text())),
+  );
+  const highlight = await createHighlight([...docs.codeLanguages, ...languages.flat()]);
+  const render = createRender(docs, { base, highlight });
   const [days, icon] = await Promise.all([changedDays(folder), iconOf(docs, root)]);
   const slots = { islands: {} };
   const read = async (file: string): Promise<string | undefined> => {
@@ -116,10 +134,11 @@ export async function createPages(docs: Docs, options: PagesOptions): Promise<Pa
   async function build(file: string): Promise<Built> {
     const { code, source } = translationOf(docs, file) ?? { source: file };
     const language = code ?? docs.code;
+    const guide = guideOf(docs, source);
     const [own, original = '', toc] = await Promise.all([
       read(file),
       read(source),
-      tocOf(docs, folder, code),
+      tocOf(docs, folder, code, guide),
     ]);
     // A page that is not translated yet is there as the original, so that no link to it is dead
     const [text, from] = own === undefined ? [original, source] : [own, file];
@@ -135,9 +154,13 @@ export async function createPages(docs: Docs, options: PagesOptions): Promise<Pa
 
     /** The blocks of the text and of what is drawn with `render`. */
     const uses: BlockUse[] = [];
+    const shown = new Set<string>();
     const written = (markdown: string) => {
       const expanded = docs.expand(markdown, { file, language, for: 'page' });
       const rendered = render(from, expanded, code);
+      rendered.files.forEach((path) => {
+        shown.add(path);
+      });
       const renamed = rendered.blocks.reduce((html, { hole, ...block }) => {
         const place = `<!--block-of-page-${String(uses.length)}-->`;
         uses.push({ ...block, hole: place });
@@ -170,25 +193,28 @@ export async function createPages(docs: Docs, options: PagesOptions): Promise<Pa
     const { html: body, title, headings, data } = written(text);
     const { [source.replace(/\.md$/u, '')]: given } = docs.pages;
     const { hero, description } = data;
+    const about = guide === undefined ? undefined : docs.guides[guide];
+    const { name: called } = about ?? docs;
     const drawPage = async (): Promise<string> => {
-      const props: StaticPageProps = { ...info, title, data, body };
-      if (typeof given === 'function') return given(props, tools);
+      const whole: StaticPageProps = { ...info, title, data, body };
+      if (typeof given === 'function') return given(whole, tools);
       if (typeof given === 'string') {
-        const shown = { ...info, title, data };
+        const props = { ...info, title, data };
         const name = pageIsland(source.replace(/\.md$/u, ''));
-        const top = await island(name, given, shown);
+        const top = await island(name, given, props);
         return body.trim() === ''
           ? top
           : `${top}<div class="g-article g-wide g-prose">${body}</div>`;
       }
-      return isHero(hero) ? drawHome({ ...props, hero, logo: site.logo }) : body;
+      return isHero(hero) ? drawHome({ ...whole, hero, logo: site.logo }) : body;
     };
     const html = await filled(await drawPage());
     const page: Page = {
       base,
       path: info.path,
+      guide,
       code,
-      title: title === '' ? docs.name : title,
+      title: title === '' ? called : title,
       headings,
       toc,
       updated: days.get(file),
@@ -202,6 +228,7 @@ export async function createPages(docs: Docs, options: PagesOptions): Promise<Pa
     return {
       file: file.replace(/\.md$/u, '.html'),
       page,
+      files: [...shown],
       text: body.replaceAll(/<!--block-of-page-\d+-->/gu, ''),
       markdown: () =>
         page.isFront
@@ -213,7 +240,7 @@ export async function createPages(docs: Docs, options: PagesOptions): Promise<Pa
               expand: (markdown) => docs.expand(markdown, { file, language, for: 'ai' }),
               home,
               url: home + page.path,
-              version: channel.version,
+              version: versionOf(channel, about?.version),
             }),
       draw: (assets) =>
         documentOf(

@@ -27,15 +27,18 @@ export type Near = {
   isAbove: boolean;
 };
 
+type Question = {
+  text: string;
+  /** Those that the words were found in. Undefined while they are loading. */
+  headings: readonly string[] | undefined;
+  /** The guide that is open, where a site has several: `ja/pwa/`. */
+  here: string | undefined;
+};
+
 /**
- * Asks for a sentence, and where the words find little: `headings` are those that they were found in, and undefined while
- * they are loading. The last answer stays until the next one is there, so that the rows do not jump with every letter.
+ * Asks for a sentence, and where the words find little. The last answer stays until the next one is there, so that the rows do not jump with every letter.
  */
-export function useMeaning(
-  page: Page,
-  text: string,
-  headings: readonly string[] | undefined,
-): Near {
+export function useMeaning(page: Page, { text, headings, here }: Question): Near {
   const { site, slots } = useSite();
   const { key: language } = useLanguage(page.code);
   const workerRef = useRef<Worker | undefined>(undefined);
@@ -82,6 +85,7 @@ export function useMeaning(
         id: countRef.current,
         text: typed,
         language,
+        here,
         home: new URL(base + FOLDER, location.href).href,
         cache: `${layout}-search`,
       };
@@ -91,7 +95,7 @@ export function useMeaning(
     return () => {
       clearTimeout(timer);
     };
-  }, [script, typed, base, language, layout]);
+  }, [script, typed, base, language, here, layout]);
   return { ids: isWanted ? found : [], isAbove: !isBelow };
 }
 

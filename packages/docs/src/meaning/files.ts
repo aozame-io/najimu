@@ -21,6 +21,8 @@ export type Ask = {
   text: string;
   /** The key of the language. */
   language: string;
+  /** The guide that is open, where a site has several: `ja/pwa/`. */
+  here: string | undefined;
   /** The whole address of `FOLDER`. */
   home: string;
   /** What the files are kept under in the browser. */

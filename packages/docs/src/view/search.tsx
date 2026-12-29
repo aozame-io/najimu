@@ -82,15 +82,25 @@ export function SearchDialog({ page, open, onClose }: Props) {
   const [text, setText] = useState('');
   const more = useMore(page, text);
   const isEmpty = text.trim() === '';
-  const hits = useMemo(() => search?.find(text), [search, text]);
+
+  const go = (path: string) => () =>
+    location.assign(new URL(path, new URL(page.base, location.href)));
+  const { code, guide } = page;
+  const { guides } = useSite().site;
+  const folder = code === undefined ? '' : `${code}/`;
+  const here = guide === undefined ? undefined : `${folder}${guide}/`;
+  const hits = useMemo(() => search?.withWords(text, here), [search, text, here]);
   const headings = useMemo(() => hits?.map(({ group, title }) => `${group} > ${title}`), [hits]);
-  const { ids, isAbove } = useMeaning(page, text, headings);
+  const { ids, isAbove } = useMeaning(page, { text, headings, here });
   const near = search?.near(ids, words.searchNear) ?? [];
   const hasAbove = isAbove && near.length > 0;
   const ready = useSteady({ text, hasAbove, first: hits?.[0]?.id });
 
-  const go = (path: string) => () =>
-    location.assign(new URL(path, new URL(page.base, location.href)));
+  /** Two guides can have pages with the same title. */
+  const inGuide = (path: string, group: string): string => {
+    const found = Object.entries(guides).find(([key]) => path.startsWith(`${folder}${key}/`));
+    return found === undefined || found[0] === guide ? group : `${group} – ${found[1].name}`;
+  };
   const pages = (): Command[] =>
     page.toc.flatMap((section) =>
       section.items.map((item) => ({
@@ -102,10 +112,18 @@ export function SearchDialog({ page, open, onClose }: Props) {
     );
   // The same heading can be among the others too
   const similar = (): Command[] =>
-    near.map((one) => Object.assign(one, { id: `near ${one.id}`, onRun: go(one.id) }));
+    near.map((one) =>
+      Object.assign(one, {
+        id: `near ${one.id}`,
+        title: inGuide(one.id, one.title),
+        onRun: go(one.id),
+      }),
+    );
   const found = (): Command[] => [
     ...(isAbove ? similar() : []),
-    ...(hits ?? []).map((one) => Object.assign(one, { onRun: go(one.id) })),
+    ...(hits ?? []).map(({ group, ...one }) =>
+      Object.assign(one, { group: inGuide(one.id, group), onRun: go(one.id) }),
+    ),
     ...(isAbove ? [] : similar()),
     ...more.map(({ href, ...row }, i) =>
       Object.assign(row, { id: `more ${String(i)}`, onRun: go(href) }),

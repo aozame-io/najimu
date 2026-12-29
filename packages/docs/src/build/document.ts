@@ -1,5 +1,5 @@
 /** The HTML of a page: its `<head>`, what was drawn, and the values the browser reads. */
-import type { Docs, PageInfo } from '../config';
+import { localized, type Docs, type PageInfo } from '../config';
 import { firstLanguageScript } from '../firstLanguage';
 import { escapeHtml } from '../html';
 import { themeCss } from '../theme';
@@ -49,6 +49,12 @@ export function documentOf(
   const language = (code === undefined ? undefined : docs.translations[code]) ?? docs.original;
   // Only the root is for search engines: the other channels have the same pages
   const isHidden = !isPage || base !== docs.base;
+  const guide = isPage && page.guide !== undefined ? docs.guides[page.guide] : undefined;
+  const { name } = guide ?? docs;
+  const summary =
+    guide === undefined
+      ? language.description
+      : localized(guide.description, code ?? docs.code, docs.code);
   const theme = themeCss(docs);
   const info: PageInfo = { base, path: isPage ? page.path : '', language: code ?? docs.code };
   const sheet = (path: string): string => tag('link', { rel: 'stylesheet', href: base + path });
@@ -59,8 +65,8 @@ export function documentOf(
       name: 'viewport',
       content: 'width=device-width, initial-scale=1, viewport-fit=cover',
     }),
-    `<title>${escapeHtml(title === docs.name ? title : `${title} | ${docs.name}`)}</title>`,
-    tag('meta', { name: 'description', content: description ?? language.description }),
+    `<title>${escapeHtml(title === name ? title : `${title} | ${name}`)}</title>`,
+    tag('meta', { name: 'description', content: description ?? summary }),
     // Before anything is drawn: the chosen theme, and the language of a new reader
     `<script>${themeScript(docs.storage.theme)}</script>`,
     ...(isPage && code === undefined && Object.keys(docs.translations).length > 0

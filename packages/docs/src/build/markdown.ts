@@ -26,6 +26,8 @@ type Rendered = {
   /** What is between the `---` at the top. */
   data: Record<string, unknown>;
   blocks: BlockUse[];
+  /** The pictures and videos it shows, as paths in the folder of the pages. */
+  files: string[];
 };
 
 /** `components/index.md` → `components/`, `forms.md` → `forms`, `index.md` → `''`: an address has no `.html`. */
@@ -93,6 +95,31 @@ function dress(token: Token): void {
   const name = CLASSES[token.type];
   if (name !== undefined) token.attrJoin('class', name);
   token.children?.forEach(dress);
+}
+
+const SHOWN =
+  /(?<=<(?:img|video|audio|source)\b[^<>]*\s)(?<name>src|srcset|poster)="(?<href>[^" ]+)"/gu;
+
+/** A picture beside the pages goes by its whole path, as a page can be at another address than its file is. */
+function takeFiles(page: string, base: string, tokens: readonly Token[]): string[] {
+  const files: string[] = [];
+  const shown = (href: string): string => {
+    if (/^(?:[a-z][\w+.-]*:|[/#])/iu.test(href)) return href;
+    const path = posix.join(posix.dirname(page), decodeURI(href));
+    files.push(path);
+    return base + encodeURI(path);
+  };
+  const take = (token: Token): void => {
+    if (token.type === 'image') token.attrSet('src', shown(String(token.attrGet('src'))));
+    if (token.type === 'html_block' || token.type === 'html_inline')
+      token.content = token.content.replaceAll(
+        SHOWN,
+        (_, name: string, href: string) => `${name}="${shown(href)}"`,
+      );
+    token.children?.forEach(take);
+  };
+  tokens.forEach(take);
+  return files;
 }
 
 /** The names of the columns, which name the table too where it is scrolled. As @najimu/markdown does. */
@@ -221,8 +248,16 @@ export function createRender(
         token.attrSet('target', '_blank');
         token.attrSet('rel', 'noreferrer');
       });
+    const files = takeFiles(page, base, tokens);
     tokens.forEach(dress);
 
-    return { html: md.renderer.render(tokens, md.options, env), title, headings, data, blocks };
+    return {
+      html: md.renderer.render(tokens, md.options, env),
+      title,
+      headings,
+      data,
+      blocks,
+      files,
+    };
   };
 }

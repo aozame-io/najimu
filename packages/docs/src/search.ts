@@ -2,7 +2,7 @@
  * The search, for the browser. The build writes only the text below each heading, and the index is made here: that is
  * less to download than an index, and the words around a hit can be shown.
  */
-import MiniSearch from 'minisearch';
+import MiniSearch, { type SearchOptions } from 'minisearch';
 
 /** A heading and the text below it. */
 export type Entry = {
@@ -16,8 +16,8 @@ export type Entry = {
 
 type Found = { id: string; title: string; description: string; group: string };
 export type Search = {
-  /** The headings with the words. */
-  find: (words: string) => Found[];
+  /** The headings with the words. The pages below `here` come first, such as `ja/pwa/`. */
+  withWords: (words: string, here?: string) => Found[];
   /** Those with these ids, in one group. */
   near: (ids: readonly string[], group: string) => Found[];
 };
@@ -56,10 +56,12 @@ export function searchIn(entries: readonly Entry[]): Search {
   });
   index.addAll(entries);
   const byId = new Map(entries.map((entry) => [entry.id, entry]));
-  const find = (words: string): Found[] => {
+  const withWords = (words: string, here?: string): Found[] => {
+    const boost: SearchOptions =
+      here === undefined ? {} : { boostDocument: (id) => (String(id).startsWith(here) ? 10 : 1) };
     // Where all the words are, and only without any such place where one of them is
-    const both = index.search(words, { combineWith: 'AND' });
-    const hits = both.length === 0 ? index.search(words) : both;
+    const both = index.search(words, { ...boost, combineWith: 'AND' });
+    const hits = both.length === 0 ? index.search(words, boost) : both;
     const found = hits.slice(0, MOST).flatMap(({ id }) => {
       const entry = byId.get(String(id));
       if (entry === undefined) return [];
@@ -77,7 +79,7 @@ export function searchIn(entries: readonly Entry[]): Search {
       const whole = page === undefined ? title : `${page} › ${title}`;
       return [{ id, title: whole, group, description: excerpt(text, '') }];
     });
-  return { find, near };
+  return { withWords, near };
 }
 
 export async function loadSearch(url: string): Promise<Search> {

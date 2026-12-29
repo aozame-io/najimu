@@ -31,10 +31,18 @@ describe('言葉の結果だけで足りるか', () => {
   });
 });
 
+test('開いているガイドのページは、少しだけ先に来る', () => {
+  const rows = ['ja/pwa/a', 'ja/web/a', 'ja/web/b'];
+  const first = (...near: number[]) =>
+    nearest(new Float32Array([1]), new Int8Array(near), rows, { count: 1, here: 'ja/web/' });
+  expect(first(100, 95, 10)).toEqual(['ja/web/a']);
+  expect(first(100, 50, 10)).toEqual(['ja/pwa/a']);
+});
+
 test('nearest は、近い順に 1 ページ 1 つずつ選ぶ', () => {
   const vectors = new Int8Array([1, 0, 9, 0, 5, 0, 0, 9]);
   const rows = ['a#1', 'a#2', 'b#1', 'c'];
-  expect(nearest(new Float32Array([1, 0]), vectors, rows, 2)).toEqual(['a#2', 'b#1']);
+  expect(nearest(new Float32Array([1, 0]), vectors, rows, { count: 2 })).toEqual(['a#2', 'b#1']);
   expect(DIMENSIONS).toBe(384);
 });
 

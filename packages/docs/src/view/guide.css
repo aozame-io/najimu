@@ -29,10 +29,12 @@ html {
   display: flex;
   gap: var(--najimu-space-m);
   align-items: center;
+  font-weight: var(--najimu-weight-normal);
 }
 
 .g-head .g-home {
   flex: 1;
+  font-weight: var(--najimu-weight-bold);
 }
 
 .g-head > :not(.g-home) {

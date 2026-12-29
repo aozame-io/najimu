@@ -1,12 +1,12 @@
 /** Writes the whole site, and stops when something in it leads nowhere. */
-import { readdir, rm } from 'node:fs/promises';
-import { join, resolve } from 'node:path';
+import { mkdir, readdir, rm } from 'node:fs/promises';
+import { join, posix, resolve } from 'node:path';
 
 import { currentChannel, type CurrentChannel } from '../channels';
-import type { Docs } from '../config';
+import { localized, type Docs } from '../config';
 import { LLMS_FILE, llmsText } from '../llms';
 import { writeMeaning, type PageEntries } from '../meaning/write';
-import { deadLinks, originalPages, readSidebar, translationOf } from '../pages';
+import { deadLinks, guideOf, originalPages, readSidebar, translationOf } from '../pages';
 import { proseEntries, searchEntries } from '../searchEntries';
 import { sitemapOf } from '../sitemap';
 import { markdownPath } from '../view/page';
@@ -34,12 +34,22 @@ export const cacheOf = (root: string): string => join(root, 'node_modules/.cache
 
 /** The pages that no one can get to, as the menu does not have them. The top page has the logo. */
 async function unlisted(docs: Docs, folder: string): Promise<string[]> {
-  const sections = await readSidebar(docs, folder);
+  const guides = Object.keys(docs.guides);
+  const [pages, ...tables] = await Promise.all([
+    originalPages(docs, folder),
+    readSidebar(docs, folder),
+    ...guides.map((guide) => readSidebar(docs, folder, undefined, guide)),
+  ]);
+  const sections = tables.flat();
   const listed = new Set(sections.flatMap(({ items }) => items.map(({ link }) => link.slice(1))));
-  const pages = await originalPages(docs, folder);
+  const tops = new Set(['index.md', ...guides.map((guide) => `${guide}/index.md`)]);
   return pages
-    .filter((page) => page !== 'index.md' && !listed.has(page))
-    .map((page) => `${docs.folder}/${page} is not in ${docs.folder}/README.md`);
+    .filter((page) => !tops.has(page) && !listed.has(page))
+    .map((page) => {
+      const guide = guideOf(docs, page);
+      const contents = `${docs.folder}/${guide === undefined ? '' : `${guide}/`}README.md`;
+      return `${docs.folder}/${page} is not in ${contents}`;
+    });
 }
 
 /** Only a folder that a build made is emptied: `out` could be anything. */
@@ -48,8 +58,30 @@ async function empty(out: string): Promise<void> {
   if (files.length > 0 && !files.includes('404.html'))
     throw new Error(`${out} has other files in it. Empty it, or set another folder as \`out\``);
   await rm(out, { recursive: true, force: true });
-  // First, so that the folder is known again after a build that stopped
+  await mkdir(out, { recursive: true });
+  // Marks the folder, for the build after one that stopped on the way
   await Bun.write(join(out, '404.html'), '');
+}
+
+/** The pictures and videos of the pages, at the same place as beside them. */
+async function copyFiles(
+  docs: Docs,
+  folder: string,
+  out: string,
+  built: readonly Built[],
+): Promise<void> {
+  const users = new Map(built.flatMap(({ file, files }) => files.map((path) => [path, file])));
+  const lost = await Promise.all(
+    Array.from(users, async ([path, page]) => {
+      const from = Bun.file(join(folder, path));
+      if (docs.folders.some((dir) => path.startsWith(`${dir}/`))) return [];
+      if (path.startsWith('../') || !(await from.exists()))
+        return [`${page}: there is no ${docs.folder}/${path}`];
+      await Bun.write(join(out, path), from);
+      return [];
+    }),
+  );
+  if (lost.flat().length > 0) throw new Error(lost.flat().join('\n'));
 }
 
 /** The lists for an AI, one for each language. */
@@ -57,9 +89,27 @@ const writeLlms = (docs: Docs, folder: string, out: string, home: string): Promi
   Promise.all(
     [undefined, ...Object.keys(docs.translations)].map(async (code) => {
       const language = code === undefined ? docs.original : docs.translations[code];
-      const sections = await readSidebar(docs, folder, code);
-      const text = llmsText(docs, home, language?.description ?? '', sections);
-      await Bun.write(join(out, code ?? '', LLMS_FILE), text);
+      const guides = Object.entries(docs.guides).map(([key, { name, description }]) => ({
+        key,
+        name,
+        summary: localized(description, code ?? docs.code, docs.code),
+        href: `${home}${posix.join(code ?? '', key, LLMS_FILE)}`,
+      }));
+      const table = await Bun.file(join(folder, 'README.md')).exists();
+      const sections = table || guides.length === 0 ? await readSidebar(docs, folder, code) : [];
+      await Promise.all([
+        Bun.write(
+          join(out, code ?? '', LLMS_FILE),
+          llmsText(docs, home, language?.description ?? '', sections, guides),
+        ),
+        ...guides.map(async ({ key, name, summary }) => {
+          const own = await readSidebar(docs, folder, code, key);
+          await Bun.write(
+            join(out, code ?? '', key, LLMS_FILE),
+            llmsText({ name }, home, summary, own),
+          );
+        }),
+      ]);
     }),
   );
 
@@ -122,6 +172,7 @@ export async function buildDocs(docs: Docs, options: BuildOptions = {}): Promise
       Bun.write(join(out, searchFile(docs, code)), searchIn(code, built)),
     ),
     writeLlms(docs, folder, out, docs.url + channel.path),
+    copyFiles(docs, folder, out, built),
     ...(docs.hasMeaning === undefined
       ? []
       : [
