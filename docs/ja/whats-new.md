@@ -5,14 +5,12 @@
 
 ```sh
 bun add @najimu/ui         # 0.1.4
-bun add @najimu/ui@alpha   # 0.2.0-alpha.7
+bun add @najimu/ui@alpha   # 0.2.0-alpha.8
 ```
 
 アプリで使う `@najimu` のパッケージは、全部同じ版にそろえてください。
 
-## 0.2.0-alpha.7 より後 {#after-020-alpha7}
-
-まだ npm にはありません。次の版に入ります。
+## 0.2.0-alpha.8 {#020-alpha8}
 
 - `@najimu/ui/dom` の `colorField`、`colorInput`、`colorSwatches` に `format: 'css'` を付けると、CSS の色なら何でも受け取り、書いたまま渡します。あとから色を変える `setColor` も入りました。
   [フレームワークなしで使う](./without-a-framework.md#what-there-is)を見てください
@@ -21,6 +19,12 @@ bun add @najimu/ui@alpha   # 0.2.0-alpha.7
 - `@najimu/docs` で、サイトのリンクに大きい絵を付けられます。`image` に書くか、`head` に `og:image` を書いてください。プレリリースのページに出す入れ方のコマンドは、`install` で変えられます。[設定（英語）](https://github.com/aozame-io/najimu/tree/main/packages/docs#config)を見てください
 - `@najimu/docs` で、GitHub の注意書き（`> [!WARNING]`）が箱になります。ページをコピーするメニューから `llms.txt` を開けます。Markdown のページには、どのガイドのものかを書き、
   絵で作ったトップへは画面の URL でつなぎます。目次の名前は `README.md` に書いたとおりに出て、最初の文字を大文字に変えません
+- `@najimu/docs` の検索で、文で聞いたときに、意味の近いページのいちばん上が選ばれるようになりました。これまでは、言葉で見つかったページが選ばれたままでした
+- `@najimu/docs` のガイドで、縦向きのタブレットの本文が狭くならなくなりました。幅 1056px までは、目次を上のバーのボタンで引き出します
+- スマホで、文字の幅が広い書体でも、列の少ない表が横にスクロールせずに収まるようにしました。[一覧と表](./components/data.md#tables-on-a-phone)を見てください
+- 狭い所で、`Notice` とトーストのボタンが文字の下に回るようになりました。`SettingRow` の短いボタンは、文字の右に残ります。`Notice` の閉じるボタンは `.najimu-actions` の外に出たので、
+  そこを探しているテストは `[data-notice] button` にしてください
+- `@najimu/media` の `Image` に `decode` を渡したとき、読み込めなかったという表示が一瞬出ることが無くなりました
 
 ## 0.2.0-alpha.7 {#020-alpha7}
 
@@ -145,4 +149,4 @@ bun add @najimu/ui@alpha   # 0.2.0-alpha.7
 - [0.1.1](https://github.com/aozame-io/najimu/releases/tag/v0.1.1): `Carousel` と `EventTimeline` を直し、`ScatterChart` で日付と時刻を使えるようにしました。[ページを調べる道具](./components/page-tools.md)も入りました
 - [0.1.0](https://github.com/aozame-io/najimu/releases/tag/v0.1.0): 最初の版です
 
-<!-- translated from: 65853501e5e4 -->
+<!-- translated from: 9dde7a94f313 -->

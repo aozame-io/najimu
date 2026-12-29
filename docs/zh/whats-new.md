@@ -5,20 +5,23 @@
 
 ```sh
 bun add @najimu/ui         # 0.1.4
-bun add @najimu/ui@alpha   # 0.2.0-alpha.7
+bun add @najimu/ui@alpha   # 0.2.0-alpha.8
 ```
 
 应用中所有 `@najimu` 包都要使用相同的版本。
 
-## 0.2.0-alpha.7 之后 {#after-020-alpha7}
-
-尚未发布到 npm，将包含在下一个版本中。
+## 0.2.0-alpha.8 {#020-alpha8}
 
 - `@najimu/ui/dom` 的 `colorField`、`colorInput` 和 `colorSwatches` 使用 `format: 'css'` 时，接受 CSS 的所有颜色，并原样传出。之后可以用 `setColor` 换成别的颜色。参见[不使用框架](./without-a-framework.md#what-there-is)
 - `Disclosure` 增加了 `onToggle`。向 `@najimu/ui/dom` 的 `disclosure` 的 `title` 传入元素时，TypeScript 不再报错
 - 用快捷键打开 `Dialog` 或 `CommandPalette` 后立即输入时，开头的文字不再丢失
 - `@najimu/docs` 可以为网站链接显示大图：设置 `image`，或在 `head` 中写入 `og:image`。预发布版本页面上的安装命令可以用 `install` 更改。参见[配置（英文）](https://github.com/aozame-io/najimu/tree/main/packages/docs#config)
 - `@najimu/docs` 会把 GitHub 的提示（`> [!WARNING]`）显示为提示框，复制页面的菜单中可以打开 `llms.txt`。Markdown 页面会写明属于哪个指南，指向图形首页的链接使用页面地址。目录中的名称与 `README.md` 中的写法一致，不再把首字母改为大写
+- 在 `@najimu/docs` 的搜索中输入句子时，现在会选中意思相近的页面中的第一个。以前选中的仍是按词语找到的页面
+- 在竖向的平板电脑上，`@najimu/docs` 指南的正文不再过窄。宽度不超过 1056px 时，用顶部栏的按钮拉出目录
+- 在手机上，即使字体较宽，列数较少的表格也无需横向滚动就能完整显示。参见[列表和表格](./components/data.md#tables-on-a-phone)
+- 空间较窄时，`Notice` 和轻提示的按钮会移到文字下方，`SettingRow` 的短按钮则留在文字右侧。`Notice` 的关闭按钮已移到 `.najimu-actions` 之外，在其中查找该按钮的测试请改用 `[data-notice] button`
+- `@najimu/media` 的 `Image` 使用 `decode` 时，不再短暂显示图片加载失败
 
 ## 0.2.0-alpha.7 {#020-alpha7}
 
@@ -133,4 +136,4 @@ bun add @najimu/ui@alpha   # 0.2.0-alpha.7
 - [0.1.1](https://github.com/aozame-io/najimu/releases/tag/v0.1.1)：修正了 `Carousel` 和 `EventTimeline`，`ScatterChart` 可以使用日期和时间，并加入了[检查页面的工具](./components/page-tools.md)
 - [0.1.0](https://github.com/aozame-io/najimu/releases/tag/v0.1.0)：第一个版本
 
-<!-- translated from: 65853501e5e4 -->
+<!-- translated from: 9dde7a94f313 -->
