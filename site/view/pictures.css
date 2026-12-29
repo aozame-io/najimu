@@ -220,20 +220,20 @@
   border-radius: 50%;
 }
 
-.g-code {
+.g-runner {
   width: 250px;
   background: var(--najimu-surface);
   border: 1px solid var(--najimu-border);
   border-radius: var(--najimu-radius-m);
 }
 
-.g-code > code {
+.g-runner > code {
   display: block;
   padding: var(--najimu-space-m);
   white-space: pre;
 }
 
-.g-code-out {
+.g-runner-out {
   display: flex;
   gap: var(--najimu-space-m);
   align-items: center;
