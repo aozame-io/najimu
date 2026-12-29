@@ -6,8 +6,9 @@ import { renderToString } from 'preact-render-to-string';
 
 import type { currentChannel } from '../channels';
 import { englishPages, readSidebar } from '../docs';
+import { pageMarkdown } from '../llms';
 import { LOCALES, translationOf } from '../locales';
-import { BASE } from '../meta';
+import { BASE, SITE } from '../meta';
 import { isCurrent } from '../translations';
 import { describeUi, type Described } from '../ui/props';
 import { draw as drawIcons } from '../view/iconIsland';
@@ -27,6 +28,8 @@ type Built = {
   page: Page;
   /** 本文。検索が読む。一覧の絵のような、文でないものは入らない */
   text: string;
+  /** AI が読む Markdown。トップページには無い */
+  markdown: () => string | undefined;
   /** 1 枚の HTML にする。ほかと違って遅いので、要るときに描く */
   draw: (assets: Assets) => string;
 };
@@ -84,10 +87,12 @@ export async function createGuide(docs: string, channel: Channel, temp: string):
   const { label, menu, notice } = channel;
   // 型を読むのに 1 秒ほどかかるので、表のあるページまで待つ
   let described: ReadonlyMap<string, Described> | undefined;
+  const describe = (): ReadonlyMap<string, Described> => (described ??= describeUi());
+  const home = SITE + channel.path;
   const render = createRender({
     base,
     highlight: await createHighlight(),
-    described: () => (described ??= describeUi()),
+    described: describe,
   });
   const days = await changedDays(docs);
   const shown = componentSections(await tocOf(docs)).flatMap(({ items }) => items);
@@ -139,6 +144,19 @@ export async function createGuide(docs: string, channel: Channel, temp: string):
       file: file.replace(/\.md$/u, '.html'),
       page,
       text: written,
+      markdown: () =>
+        page.isHome
+          ? undefined
+          : pageMarkdown({
+              file,
+              code,
+              title,
+              markdown: text,
+              described: describe,
+              home,
+              url: home + page.path,
+              version: channel.version,
+            }),
       draw: ({ more: extra, ...assets }) => {
         const hasTiles = page.isHome || page.isGallery;
         return documentOf(

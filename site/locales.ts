@@ -22,6 +22,8 @@ export type Locale = {
     required: string;
     /** `{element}` に HTML の要素の名前が入る */
     element: string;
+    /** Markdown の表の前に置く。`{name}` に部品の名前が入る */
+    propsOf: string;
     example: string;
   };
   /** Najimu のガイドのアイコンの一覧（docs/icons.md） */
@@ -59,6 +61,12 @@ export type Locale = {
     copy: string;
     copied: string;
     refused: string;
+    copyPage: string;
+    /** 「ページをコピー」の横のメニュー */
+    morePage: string;
+    openMarkdown: string;
+    copyMarkdownLink: string;
+    pageRefused: string;
     home: string;
   };
 };
@@ -89,6 +97,7 @@ export const ENGLISH = {
     description: 'Description',
     required: 'required',
     element: 'It also takes the attributes of `<{element}>`.',
+    propsOf: 'Props of {name}:',
     example: 'Live example: {name}',
   },
   icons: {
@@ -118,6 +127,11 @@ export const ENGLISH = {
     copy: 'Copy the code',
     copied: 'Copied',
     refused: 'The browser did not allow it. Select the code and copy it.',
+    copyPage: 'Copy page',
+    morePage: 'This page as Markdown',
+    openMarkdown: 'Open as Markdown',
+    copyMarkdownLink: 'Copy the link to the Markdown',
+    pageRefused: 'It could not be copied. Open the page as Markdown and copy it there.',
     home: 'Back to the top page',
   },
 } satisfies Omit<Locale, 'outdated'>;
@@ -149,6 +163,7 @@ export const LOCALES: Record<string, Locale> = {
       description: '説明',
       required: '必須',
       element: 'ほかに、`<{element}>` の属性も受け取ります。',
+      propsOf: '{name} のプロップ:',
       example: '動く見本: {name}',
     },
     icons: {
@@ -193,6 +208,11 @@ export const LOCALES: Record<string, Locale> = {
       copy: 'コードをコピー',
       copied: 'コピーしました',
       refused: 'ブラウザーがコピーを許可しませんでした。コードを選んでコピーしてください。',
+      copyPage: 'ページをコピー',
+      morePage: 'このページの Markdown',
+      openMarkdown: 'Markdown で開く',
+      copyMarkdownLink: 'Markdown の URL をコピー',
+      pageRefused: 'コピーできませんでした。Markdown で開いて、そこからコピーしてください。',
       home: 'トップページへ戻る',
     },
   },
@@ -214,6 +234,7 @@ export const LOCALES: Record<string, Locale> = {
       description: '说明',
       required: '必填',
       element: '此外还接受 `<{element}>` 的属性。',
+      propsOf: '{name} 的属性：',
       example: '实时示例：{name}',
     },
     icons: {
@@ -258,6 +279,11 @@ export const LOCALES: Record<string, Locale> = {
       copy: '复制代码',
       copied: '已复制',
       refused: '浏览器不允许复制，请选中代码后手动复制。',
+      copyPage: '复制页面',
+      morePage: '本页的 Markdown',
+      openMarkdown: '以 Markdown 打开',
+      copyMarkdownLink: '复制 Markdown 的链接',
+      pageRefused: '无法复制。请以 Markdown 打开本页，再从那里复制。',
       home: '返回首页',
     },
   },

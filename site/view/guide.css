@@ -104,9 +104,42 @@ html {
   margin-block-start: var(--najimu-space-3xl);
 }
 
-/* 題名の上の、目次の見出し */
+/* 題名の上。目次の見出しと、右の端に「ページをコピー」 */
+.g-above {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--najimu-space-s) var(--najimu-space-m);
+  align-items: center;
+  margin-block-end: var(--najimu-space-m);
+}
+
+.g-page-copy {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--najimu-space-s) var(--najimu-space-m);
+  align-items: center;
+  justify-content: end;
+  margin-inline-start: auto;
+}
+
+/* 絵だけのボタンには枠が無い。隣とひとつながりに見せる */
+.g-page-copy summary {
+  box-sizing: border-box;
+  width: var(--najimu-control-m);
+  height: 100%;
+  background: var(--najimu-button-bg);
+  border: 1px solid var(--najimu-button-border);
+  border-start-start-radius: 0;
+  border-end-start-radius: 0;
+}
+
+.g-page-copy > [role="status"] {
+  font-size: var(--najimu-text-s);
+  color: var(--najimu-text-muted);
+}
+
 .g-section {
-  margin-block: var(--najimu-space-xl) var(--najimu-space-s);
+  margin: 0;
   font-size: var(--najimu-text-m);
   color: var(--najimu-text-muted);
 }

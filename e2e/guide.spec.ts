@@ -157,6 +157,54 @@ test('横のメニューは画面の上から下まで通り、ロゴはその�
   expect(await boxOf(bar)).toMatchObject({ x: 0, y: 0 });
 });
 
+test('ページの Markdown を、読んでいる言語でコピーする', async ({ page }) => {
+  // 書き込んだものを、ページの中で受け取る。クリップボードを読ませてくれないブラウザーがある
+  await page.addInitScript(() => {
+    navigator.clipboard.write = async ([item]) => {
+      const blob = await item?.getType('text/plain');
+      document.body.dataset['clip'] = (await blob?.text()) ?? '';
+    };
+    navigator.clipboard.writeText = (text) => {
+      document.body.dataset['clip'] = text;
+      return Promise.resolve();
+    };
+  });
+  await open(page, 'ja/components/buttons');
+  const clip = (): Promise<string | undefined> =>
+    page.evaluate(() => document.body.dataset['clip']);
+  await page.getByRole('button', { name: 'ページをコピー' }).click();
+  const said = page.locator('.g-page-copy [role="status"]');
+  await expect(said).toHaveText('コピーしました');
+  const text = await clip();
+  expect(text).toContain('/ja/components/buttons\n');
+  expect(text).toContain('# ボタン');
+  expect(text).toContain('<Button tone="primary">');
+  expect(text).toContain('| `tone` |');
+
+  const more = page.locator('.g-page-copy summary');
+  await more.click();
+  await page.getByRole('menuitem', { name: 'Markdown の URL をコピー' }).click();
+  const address = guideUrl('ja/components/buttons.md');
+  await expect.poll(clip).toBe(address);
+  await expect(said).toHaveText('コピーしました');
+  await more.click();
+  await expect(page.getByRole('menuitem', { name: 'Markdown で開く' })).toHaveAttribute(
+    'href',
+    new URL(address).pathname,
+  );
+  const response = await page.request.get(address);
+  expect(response.headers()['content-type']).toContain('text/markdown');
+});
+
+test('ページをコピーできなかったら、代わりの方法を言う', async ({ page }) => {
+  await open(page, 'install');
+  await page.route('**/install.md', (route) => route.abort());
+  await page.getByRole('button', { name: 'Copy page' }).click();
+  await expect(page.locator('.g-page-copy [role="status"]')).toContainText(
+    'Open the page as Markdown',
+  );
+});
+
 test('無いページは、そのページの言語で案内する', async ({ page }) => {
   await page.goto(guideUrl('ja/nothing'));
   await expect(page.locator('html')).toHaveAttribute('lang', 'ja');

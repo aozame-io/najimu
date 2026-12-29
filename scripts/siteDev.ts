@@ -81,8 +81,16 @@ const server = Bun.serve({
       const found = await serveFrom(outdir, path.slice(EXAMPLES_DIR.length + 1), url);
       return found ?? new Response(null, { status: 404 });
     }
-    const wanted = new Set(filesFor(path).map((file) => file.replace(/\.html$/u, '.md')));
     const names = await guide.list();
+    if (path.endsWith('.md')) {
+      const built = names.includes(path) ? await guide.build(path) : undefined;
+      const text = built?.markdown();
+      return new Response(text ?? null, {
+        status: text === undefined ? 404 : 200,
+        headers: { 'Content-Type': 'text/markdown; charset=utf-8' },
+      });
+    }
+    const wanted = new Set(filesFor(path).map((file) => file.replace(/\.html$/u, '.md')));
     const name = names.find((one) => wanted.has(one));
     if (name !== undefined) {
       const { draw } = await guide.build(name);

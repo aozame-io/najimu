@@ -4,6 +4,7 @@ import { join } from 'node:path';
 
 import type { currentChannel } from '../channels';
 import { LOCALES } from '../locales';
+import { markdownPath } from '../view/page';
 import { bundleMore, bundleView } from './bundle';
 import { createGuide, searchFile } from './pages';
 import { searchEntries } from './searchEntries';
@@ -20,7 +21,15 @@ export async function buildGuide(
   const assets = { ...view, more: await bundleMore(dist, guide.more) };
   const names = await guide.list();
   const pages = await Promise.all(names.map(guide.build));
-  await Promise.all(pages.map(({ file, draw }) => Bun.write(join(dist, file), draw(assets))));
+  await Promise.all(
+    pages.flatMap(({ file, page, draw, markdown }) => {
+      const text = markdown();
+      return [
+        Bun.write(join(dist, file), draw(assets)),
+        ...(text === undefined ? [] : [Bun.write(join(dist, markdownPath(page.path)), text)]),
+      ];
+    }),
+  );
   await Bun.write(join(dist, '404.html'), guide.missing(assets));
   await Promise.all(
     [undefined, ...Object.keys(LOCALES)].map((code) => {

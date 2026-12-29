@@ -25,7 +25,10 @@ Build the screens with Najimu: `@najimu/ui` and the other `@najimu` packages.
 ## 文字だけのガイド {#the-guide-as-text}
 
 `llms.txt` は、AI が最初に読むための、全ページの一覧です（[llmstxt.org](https://llmstxt.org)）。リンクの先は Markdown のページで、props の表も付いています。
-どれも英語です。
+日本語のものは
+`ja/llms.txt` にあります。
+
+1 ページだけ渡したいときは、題名の上の「ページをコピー」を押してください。同じ Markdown が、ページの URL と版を付けてコピーされます。
 
 | 版                                    | アドレス                                            |
 | ------------------------------------- | --------------------------------------------------- |
@@ -77,4 +80,4 @@ Bun が入っていないパソコンでは、最初に約 160 MB の Bun をダ
 
 Claude のアーティファクトでも、ビルドせずに Najimu を使えます。[Claude のアーティファクトとビルドしないページ](./artifacts.md)を見てください。
 
-<!-- translated from: 45e71978571a -->
+<!-- translated from: 674e31e176af -->

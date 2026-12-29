@@ -21,6 +21,7 @@ import { liven } from './article';
 import { Logo } from './logo';
 import { LanguageMenu, VersionMenu } from './menus';
 import { ARTICLE, sourcePath, type Heading, type Page } from './page';
+import { PageCopy } from './pageCopy';
 import { placesOf } from './places';
 import { SearchDialog } from './search';
 import { useTheme } from './theme';
@@ -234,7 +235,12 @@ export function Shell({ page, html }: ShellProps) {
           : { aside: <NavList label={words.frame.outline} items={outline(headings, at)} /> })}
       >
         <Notices page={page} />
-        {section === undefined || isHome ? null : <p class="g-section">{section.text}</p>}
+        {isHome ? null : (
+          <div class="g-above">
+            <p class="g-section">{section?.text}</p>
+            <PageCopy key={path} page={page} />
+          </div>
+        )}
         <article
           ref={articleRef}
           id={ARTICLE}
