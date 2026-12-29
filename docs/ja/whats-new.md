@@ -16,6 +16,8 @@ bun add @najimu/ui@alpha   # 0.2.0-alpha.9
   組み立てで取るモデルは 25 MB です。日本語と中国語では、ふつうの検索の準備も速くなりました
 - `@najimu/docs` の検索で、意味の近いページが少し遅れて出たときも（3秒まで）、いちばん上が選ばれるようになりました。マウスを動かしたり、スクロールしたり、矢印キーを使ったりしたあとは、
   選んでいる行は動きません
+- `@najimu/docs` の上の帯の並びが変わりました。一番左がサイドバーのボタンで、ロゴ、名前、短くした版（`alpha.9` など）が続きます。サイドバーを開け閉めしても動きません。
+  リンクは検索のすぐ左、目次のボタンは右端です。幅 1100px までは、リンクがメニューの中に入ります。サイドバーは 264px より細くできなくなりました
 - `CommandPalette` と `@najimu/docs` の検索は、外側を押すと閉じるようになりました。スマホには Escape が無く、閉じ方がありませんでした
 - `@najimu/ui/dom` の `colorField` と `colorInput` に `format: 'text'` を付けると、色でない言葉も受け取ります。[フレームワークなしで使う](./without-a-framework.md#what-there-is)を見てください。
   狭い所の `colorField` は、色のボタンを次の行に送る前に、文字の欄を縮めます
@@ -163,4 +165,4 @@ bun add @najimu/ui@alpha   # 0.2.0-alpha.9
 - [0.1.1](https://github.com/aozame-io/najimu/releases/tag/v0.1.1): `Carousel` と `EventTimeline` を直し、`ScatterChart` で日付と時刻を使えるようにしました。[ページを調べる道具](./components/page-tools.md)も入りました
 - [0.1.0](https://github.com/aozame-io/najimu/releases/tag/v0.1.0): 最初の版です
 
-<!-- translated from: 26f308181ef0 -->
+<!-- translated from: 85145167a58e -->

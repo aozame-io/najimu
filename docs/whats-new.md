@@ -16,6 +16,8 @@ All `@najimu` packages of an app need the same version.
   and the build gets a model of 25 MB. The usual search is also ready sooner in Japanese and Chinese
 - In the search of `@najimu/docs`, a page with a similar meaning that comes up to three seconds late is now chosen for Enter too, unless the reader has moved the pointer, scrolled
   or used the arrow keys
+- The bar on top of `@najimu/docs` has the button of the pages first, then the logo, the name and the version in short, as `alpha.9`: none of them moves when the pages open or
+  close. The links are beside the search, and the button of the outline is last. Up to a width of 1100px the links are in the menu, and the pages can no longer be narrower than 264px
 - `CommandPalette`, and with it the search of `@najimu/docs`, closes with a press beside it. A phone has no Escape, and there was no other way
 - `colorField` and `colorInput` of `@najimu/ui/dom` take also what is no color with `format: 'text'`: [Without a framework](./without-a-framework.md#what-there-is). Where there is
   little room, the text of `colorField` gets narrower before its buttons go to the next line

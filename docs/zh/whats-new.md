@@ -14,6 +14,7 @@ bun add @najimu/ui@alpha   # 0.2.0-alpha.9
 
 - `@najimu/docs` 的语义搜索用日常说法也更容易找到页面，日语和中文的提升最明显。读者的浏览器约加载 18 MB，比以前多 1 MB；构建时下载的模型为 25 MB。日语和中文的普通搜索也能更快就绪
 - 在 `@najimu/docs` 的搜索中，意思相近的页面稍晚出现时（3 秒以内），现在也会选中最上面的一项。如果读者已经移动鼠标、滚动或使用方向键，选中的行不会改变
+- `@najimu/docs` 顶部栏的顺序有变化：最左边是侧边栏按钮，接着是标志、名称和缩短的版本（如 `alpha.9`），打开或关闭侧边栏时都不会移动。链接紧靠搜索的左侧，目录按钮在最右边。宽度不超过 1100px 时，链接收进菜单。侧边栏不能再窄于 264px
 - `CommandPalette` 以及 `@najimu/docs` 的搜索，点按外侧即可关闭。手机上没有 Escape 键，以前无法关闭
 - `@najimu/ui/dom` 的 `colorField` 和 `colorInput` 使用 `format: 'text'` 时，也接受不是颜色的词。参见[不使用框架](./without-a-framework.md#what-there-is)。空间较窄时，`colorField` 会先缩小文字输入框，再把颜色按钮移到下一行
 - `CodeBlock`、`Markdown` 和 `LogText` 中的代码，以及打开评论的按钮上的数字，现在使用主题的字体。以前使用的是浏览器的字体
@@ -146,4 +147,4 @@ bun add @najimu/ui@alpha   # 0.2.0-alpha.9
 - [0.1.1](https://github.com/aozame-io/najimu/releases/tag/v0.1.1)：修正了 `Carousel` 和 `EventTimeline`，`ScatterChart` 可以使用日期和时间，并加入了[检查页面的工具](./components/page-tools.md)
 - [0.1.0](https://github.com/aozame-io/najimu/releases/tag/v0.1.0)：第一个版本
 
-<!-- translated from: 26f308181ef0 -->
+<!-- translated from: 85145167a58e -->
