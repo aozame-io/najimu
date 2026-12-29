@@ -2509,6 +2509,10 @@ Web アプリをホーム画面や Dock に追加する手順です。追加の�
 
 `format: 'css'` を付けると、CSS の色なら何でも受け取り、書いたままの文字を残します。
 
+## components-without-a-framework--narrow-color
+
+場所が狭いときは、次の行に折り返す前に、色の文字の欄が短くなります。
+
 ## components-without-a-framework--settings
 
 設定の表です。区切りの行が下に続く行の名前になり、幅が足りないとセルが縦に積まれます。

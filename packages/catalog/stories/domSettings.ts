@@ -45,7 +45,7 @@ export const settings = (onChange: (value: unknown) => void): HTMLElement =>
   );
 
 /** A field that takes every color of CSS, and a button that sets it from outside. */
-export function anyColor(onChange: (value: unknown) => void): HTMLElement {
+export function anyColor(onChange: (value: unknown) => void, width = 'auto'): HTMLElement {
   const field = colorField({
     label: 'Background',
     pickerLabel: 'Pick the background',
@@ -61,8 +61,15 @@ export function anyColor(onChange: (value: unknown) => void): HTMLElement {
   });
   return h(
     'div',
-    { style: 'display: grid; gap: 8px; justify-items: start' },
+    { style: `display: grid; gap: 8px; justify-items: start; width: ${width}` },
     field,
     button({ onClick: () => setColor(field, 'tomato') }, 'Reset'),
   );
+}
+
+/** Whether the parts of the color field in `box` are on one line, if it has the 300px that they need. */
+export function isOnOneLine(box: HTMLElement): boolean {
+  const field = box.querySelector('[role="group"]');
+  const tops = [...(field?.children ?? [])].map((el) => Math.round(el.getBoundingClientRect().top));
+  return field !== null && (field.clientWidth < 300 || new Set(tops).size === 1);
 }

@@ -33,18 +33,30 @@ html {
 }
 
 .g-head .g-home {
-  flex: 1;
+  min-width: 0;
   font-weight: var(--najimu-weight-bold);
 }
 
-.g-head > :not(.g-home) {
-  font-weight: var(--najimu-weight-normal);
+.g-home > :not(.g-logo) {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.g-version {
+  flex: none;
 }
 
 .g-logo :is(svg, img) {
   display: block;
-  width: 26px;
-  height: 26px;
+  width: var(--g-logo);
+  height: var(--g-logo);
+}
+
+.g-places,
+.g-tools {
+  flex: none;
 }
 
 .g-places,
@@ -64,13 +76,13 @@ html {
 }
 
 /* What there is no room for is at the head of the menu */
-@media (width <= 1000px) {
+@media (width <= 1100px) {
   .g-places {
     display: none;
   }
 }
 
-@media (width > 1000px) {
+@media (width > 1100px) {
   .g-narrow {
     display: none;
   }
