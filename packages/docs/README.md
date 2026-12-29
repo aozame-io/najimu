@@ -7,7 +7,7 @@ languages, a copy of every page as Markdown and `llms.txt` are part of it.
 It runs on [Bun](https://bun.sh) 1.5 or later.
 
 ```sh
-bun add --dev @najimu/docs preact
+bun add --dev @najimu/docs@alpha preact
 ```
 
 ```ts
