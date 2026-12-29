@@ -18,7 +18,8 @@ import { BUILDS, pullRequests, PULLS } from './scatterData';
  * - All the numbers are also in the table under "Data table"
  */
 const meta: Meta<ScatterChartProps> = {
-  title: 'Charts/ScatterChart',
+  title: 'Data/Charts/ScatterChart',
+  id: 'charts-scatterchart',
   component: ScatterChart,
   args: {
     label: 'Pull requests by size and time to merge',

@@ -14,7 +14,8 @@ import { inEnglish } from './language';
  * - The value axis does not start at zero, as small changes are what matters here
  */
 const meta: Meta<CandlestickProps> = {
-  title: 'Charts/Candlestick',
+  title: 'Data/Charts/Candlestick',
+  id: 'charts-candlestick',
   component: Candlestick,
   args: { label: 'Price of the share', data: PRICES, xLabel: 'Day' },
 };

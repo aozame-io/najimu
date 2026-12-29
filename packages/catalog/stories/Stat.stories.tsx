@@ -15,7 +15,8 @@ import { inEnglish } from './language';
  * - `before` puts the earlier number in front of it, and `size="l"` is for the one number of a page
  */
 const meta: Meta<StatProps> = {
-  title: 'Components/Stat',
+  title: 'Data/Stat',
+  id: 'components-stat',
   component: Stat,
   args: {
     label: 'Orders today',

@@ -70,7 +70,8 @@ function Folder({ items: first, selected: chosen, ...props }: Props) {
  * - It keeps no files and sends nothing. Your app does, and gives the new `items`
  */
 const meta: Meta<Props> = {
-  title: 'Components/FileBrowser',
+  title: 'Files and documents/FileBrowser',
+  id: 'components-filebrowser',
   component: FileBrowser,
   render: (args) => <Folder {...args} />,
   args: { label: 'My files', items: TOP, onOpen: fn(), onMove: fn(), onFiles: fn() },

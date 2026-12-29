@@ -21,7 +21,8 @@ import { LEVELS, refusedMic, standInMic } from './standInMic';
  * The stories record no real sound: a stand-in gives levels in place of the microphone.
  */
 const meta: Meta<RecorderProps> = {
-  title: 'Components/Recorder',
+  title: 'Pictures, video and sound/Recorder',
+  id: 'components-recorder',
   component: Recorder,
   subcomponents: { Waveform },
   args: { label: 'Voice message', capture: standInMic },

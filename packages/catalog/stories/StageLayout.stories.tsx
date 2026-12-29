@@ -89,7 +89,8 @@ function Watch(props: StageLayoutProps) {
  * - `wide` is the theater view. The button is in the player: `onTheaterChange` of the `Video` sets it
  */
 const meta: Meta<StageLayoutProps> = {
-  title: 'Components/StageLayout',
+  title: 'Pictures, video and sound/StageLayout',
+  id: 'components-stagelayout',
   component: StageLayout,
   args: { asideLabel: 'Chat' },
   argTypes: {

@@ -126,7 +126,8 @@ function Kept({ threads }: { threads: readonly CommentThread<Point>[] }) {
  * - Without `onAdd`, `onReply` and the rest, the comments can only be read
  */
 const meta: Meta<Args> = {
-  title: 'Components/Comments',
+  title: 'Files and documents/Comments',
+  id: 'components-comments',
   component: CommentArea,
   subcomponents: { CommentPin, CommentToggle, CommentOffer },
   argTypes: { comments: { control: false } },

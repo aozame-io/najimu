@@ -25,7 +25,8 @@ import s from './layout.module.css';
  * - Screen readers skip it. Give it a `label` when the icon alone has a meaning
  */
 const meta: Meta = {
-  title: 'Icons',
+  title: 'Design system/Icons',
+  id: 'icons',
   component: IconList,
 };
 export default meta;

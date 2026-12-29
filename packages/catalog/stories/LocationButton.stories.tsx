@@ -29,7 +29,8 @@ const standIn = (): Promise<CurrentLocation> =>
  * The stories do not ask where you are: a stand-in answers with Tokyo Station.
  */
 const meta: Meta<LocationButtonProps> = {
-  title: 'Components/LocationButton',
+  title: 'Input/LocationButton',
+  id: 'components-locationbutton',
   component: LocationButton,
   args: { source: standIn },
   argTypes: {

@@ -22,7 +22,8 @@ const ITEMS: ListItem[] = [
  * - A suggestion that is chosen is searched for. With `onChoose` you decide, such as to open its page
  */
 const meta: Meta<SearchBoxProps> = {
-  title: 'Components/SearchBox',
+  title: 'Input/SearchBox',
+  id: 'components-searchbox',
   component: SearchBox,
   args: {
     'aria-label': 'Search the shop',

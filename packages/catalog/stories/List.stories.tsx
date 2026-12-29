@@ -24,7 +24,8 @@ type Args = ListProps<Order>;
  * - Screen readers hear that more is loading, and how many came
  */
 const meta: Meta<Args> = {
-  title: 'Components/List',
+  title: 'Data/List',
+  id: 'components-list',
   component: List,
   args: { label: 'Orders', items: orders(0, 5), children: ({ id }) => id },
   argTypes: { items: { control: false } },

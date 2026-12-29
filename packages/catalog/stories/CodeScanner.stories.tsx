@@ -21,7 +21,8 @@ import { standInReader, TEXT, ticketCamera } from './standInCamera';
  * The stories do not use your camera: a drawing of a ticket stands in for it.
  */
 const meta: Meta<CodeScannerProps> = {
-  title: 'Components/CodeScanner',
+  title: 'Pictures, video and sound/CodeScanner',
+  id: 'components-codescanner',
   component: CodeScanner,
   args: {
     label: 'Ticket',

@@ -16,7 +16,8 @@ import { inEnglish } from './language';
  * - Without room for it, use `FileField`. Files can be dropped there too
  */
 const meta: Meta<DropZoneProps> = {
-  title: 'Components/DropZone',
+  title: 'Input/DropZone',
+  id: 'components-dropzone',
   component: DropZone,
   args: {
     title: 'Drop pictures here, or choose them',

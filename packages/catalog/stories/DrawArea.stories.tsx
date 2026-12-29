@@ -66,7 +66,8 @@ const photoThere = async (canvasElement: HTMLElement): Promise<void> => {
  * - `drawingSvg` makes a picture of the drawing
  */
 const meta: Meta<DrawAreaProps> = {
-  title: 'Components/DrawArea',
+  title: 'Pictures, video and sound/DrawArea',
+  id: 'components-drawarea',
   component: DrawArea,
   args: {
     label: 'Photo of the hills',

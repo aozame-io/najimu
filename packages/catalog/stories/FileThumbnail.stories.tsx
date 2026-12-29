@@ -13,7 +13,8 @@ import { HILLS } from './pictures';
  * - Screen readers hear the kind. Write the name beside it
  */
 const meta: Meta<FileThumbnailProps> = {
-  title: 'Components/FileThumbnail',
+  title: 'Files and documents/FileThumbnail',
+  id: 'components-filethumbnail',
   component: FileThumbnail,
   args: { name: 'Quarterly report.pdf' },
   argTypes: { size: { options: ['s', 'm', 'l'], control: 'inline-radio' } },

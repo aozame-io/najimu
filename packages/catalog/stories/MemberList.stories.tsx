@@ -17,7 +17,8 @@ import { MEMBERS, ROLES } from './organization/data';
  * - `search` finds members in the list. For thousands, `onSearch` and `onLoadMore` leave that to your server
  */
 const meta: Meta<MemberListProps> = {
-  title: 'Components/MemberList',
+  title: 'Data/Organizations/MemberList',
+  id: 'components-memberlist',
   component: MemberList,
   args: { label: 'Members', members: MEMBERS, roles: ROLES, you: 'aoi', keepOne: 'owner' },
 };

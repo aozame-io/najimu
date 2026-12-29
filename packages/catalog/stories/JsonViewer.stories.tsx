@@ -25,7 +25,8 @@ type Props = JsonViewerProps;
  * - A list of more than 100 values comes in groups, so a large file is fine
  */
 const meta: Meta<Props> = {
-  title: 'Components/JsonViewer',
+  title: 'Files and documents/JsonViewer',
+  id: 'components-jsonviewer',
   component: JsonViewer,
   args: { label: 'Order', text: ORDER_JSON },
 };

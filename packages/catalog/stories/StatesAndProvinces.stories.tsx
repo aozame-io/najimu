@@ -28,7 +28,8 @@ import { inEnglish } from './language';
  * - The outlines are Natural Earth's (public domain), with fewer corners
  */
 const meta: Meta<WorldMapProps> = {
-  title: 'Maps/States and provinces',
+  title: 'Data/Maps/States and provinces',
+  id: 'maps-states-and-provinces',
   component: WorldMap,
   args: {
     label: 'Customers by state',

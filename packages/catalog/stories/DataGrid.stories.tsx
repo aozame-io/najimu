@@ -76,7 +76,8 @@ const ITEMS: Item[] = [
  * - The values are texts. `onEdit` gets the new one: the app checks it and puts it into its rows
  */
 const meta: Meta<Args> = {
-  title: 'Components/DataGrid',
+  title: 'Data/DataGrid',
+  id: 'components-datagrid',
   component: DataGrid,
   args: { label: 'Stock', columns: COLUMNS, rows: ITEMS },
 };

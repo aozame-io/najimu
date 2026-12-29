@@ -10,7 +10,8 @@ import type { Meta, StoryObj } from '@soroe/soroe';
  * - Without room, only the table scrolls sideways. On a phone the names of the rows stay in sight
  */
 const meta: Meta<TableProps> = {
-  title: 'Components/Table',
+  title: 'Data/Table',
+  id: 'components-table',
   component: Table,
   args: { label: 'Files' },
   argTypes: { children: { control: false } },

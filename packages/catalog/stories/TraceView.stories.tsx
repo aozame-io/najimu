@@ -17,7 +17,8 @@ import { SPANS } from './watchData';
  * - With the keyboard, the arrows go through the tree, open and close, and Enter selects
  */
 const meta: Meta<TraceViewProps> = {
-  title: 'Components/TraceView',
+  title: 'Data/Dashboards/TraceView',
+  id: 'components-traceview',
   component: TraceView,
   args: { label: 'POST /checkout', spans: SPANS },
   render: function Selecting(args) {

@@ -12,7 +12,8 @@ import { inEnglish } from './language';
  * - A page that nobody sees asks for nothing. Seen again, it refreshes at once if it is time
  */
 const meta: Meta<RefreshButtonProps> = {
-  title: 'Components/RefreshButton',
+  title: 'Data/Dashboards/RefreshButton',
+  id: 'components-refreshbutton',
   component: RefreshButton,
   args: { onRefresh: fn() },
 };

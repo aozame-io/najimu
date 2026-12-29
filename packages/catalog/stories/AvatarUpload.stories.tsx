@@ -46,7 +46,8 @@ async function photo(): Promise<File> {
  * - Check on the server too: what arrives there is whatever a client sends
  */
 const meta: Meta<AvatarUploadProps> = {
-  title: 'Components/AvatarUpload',
+  title: 'Pictures, video and sound/AvatarUpload',
+  id: 'components-avatarupload',
   component: AvatarUpload,
   args: {
     name: 'Aiko Tanaka',

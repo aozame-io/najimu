@@ -33,7 +33,8 @@ import s from './layout.module.css';
  * - None of them talks to a model: the app gives them what its model sent, whichever service it is
  */
 const meta: Meta<ChatToolProps> = {
-  title: 'Components/ChatAssistant',
+  title: 'Chat and calls/ChatAssistant',
+  id: 'components-chatassistant',
   component: ChatTool,
   subcomponents: { ChatReasoning, ChatSources, ChatBranch, ChatFeedback, ChatEdit },
   args: { name: 'Search the web', detail: 'tea tasting order', state: 'done' },

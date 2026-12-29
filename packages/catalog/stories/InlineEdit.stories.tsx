@@ -15,7 +15,8 @@ import { inEnglish } from './language';
  * - In a form that is sent as a whole, use a `TextField`
  */
 const meta: Meta<InlineEditProps> = {
-  title: 'Components/InlineEdit',
+  title: 'Input/InlineEdit',
+  id: 'components-inlineedit',
   component: InlineEdit,
   args: { label: 'Title', value: 'Quarterly report', placeholder: 'Add a title' },
   argTypes: { onSave: { control: false }, editLabel: { control: false } },

@@ -20,7 +20,8 @@ import { AFTER, PATCH } from './sampleDiffs';
  *   Screen readers hear “Added” and “Removed” before the lines
  */
 const meta: Meta<DiffViewerProps> = {
-  title: 'Code/DiffViewer',
+  title: 'Files and documents/DiffViewer',
+  id: 'code-diffviewer',
   component: DiffViewer,
   args: { before: BUTTON, after: AFTER, name: 'src/SaveButton.tsx' },
   argTypes: {

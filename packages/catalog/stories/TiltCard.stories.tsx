@@ -24,7 +24,8 @@ const FINISHES: readonly { finish: CardFinish; name: string; color: string }[] =
  * - A finger that goes up or down still scrolls the page
  */
 const meta: Meta<TiltCardProps> = {
-  title: 'Components/TiltCard',
+  title: 'Data/TiltCard',
+  id: 'components-tiltcard',
   component: TiltCard,
   args: {
     label: 'Library card',

@@ -20,7 +20,8 @@ const MENU = 'https://example.com/menu';
  * - `qrCodeSvg` and `codeImage` make the same code as a file
  */
 const meta: Meta<QrCodeProps> = {
-  title: 'Components/QrCode',
+  title: 'Data/QrCode',
+  id: 'components-qrcode',
   component: QrCode,
   args: { value: MENU, label: 'Code for the menu' },
   argTypes: {

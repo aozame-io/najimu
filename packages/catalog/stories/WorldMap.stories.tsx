@@ -36,7 +36,8 @@ import {
  * - It comes from `@najimu/maps`, a package of its own beside `@najimu/ui`
  */
 const meta: Meta<WorldMapProps> = {
-  title: 'Maps/WorldMap',
+  title: 'Data/Maps/WorldMap',
+  id: 'maps-worldmap',
   component: WorldMap,
   args: {
     label: 'Users by country',

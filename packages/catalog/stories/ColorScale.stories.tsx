@@ -27,7 +27,8 @@ import { inEnglish } from './language';
  * - Check text on a color with `ColorContrast` before the color goes into a theme
  */
 const meta: Meta<ColorScaleProps> = {
-  title: 'Components/ColorScale',
+  title: 'Input/ColorScale',
+  id: 'components-colorscale',
   component: ColorScale,
   subcomponents: { ColorHarmony, ColorContrast },
   args: { label: 'Shades of the accent color', value: '#5b5bd6' },

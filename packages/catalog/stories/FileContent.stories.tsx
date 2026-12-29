@@ -16,7 +16,8 @@ const NOTES = 'The shelves come on Monday.\nWe open on March 6.';
  * - `viewer` shows it. The packages with a viewer export one, and it takes a few lines to write your own
  */
 const meta: Meta<FileContentProps> = {
-  title: 'Components/FileContent',
+  title: 'Files and documents/FileContent',
+  id: 'components-filecontent',
   component: FileContent,
   args: {
     file: { id: 'notes', name: 'Meeting notes.md' },

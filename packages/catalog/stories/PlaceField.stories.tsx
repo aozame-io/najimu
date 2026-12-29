@@ -34,7 +34,8 @@ const search: PlaceFieldProps['search'] = async (query) => {
  * - It comes from `@najimu/street-map`, as `StreetMap` does, and takes the same `map`
  */
 const meta: Meta<PlaceFieldProps> = {
-  title: 'Maps/PlaceField',
+  title: 'Data/Maps/PlaceField',
+  id: 'maps-placefield',
   component: PlaceField,
   args: {
     label: 'Meeting point',

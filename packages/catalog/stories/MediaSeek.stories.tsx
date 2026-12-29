@@ -22,7 +22,8 @@ import { sampleSound } from './sampleSound';
  * - `buffered` draws how far the file is loaded
  */
 const meta: Meta<MediaSeekProps> = {
-  title: 'Components/MediaSeek',
+  title: 'Pictures, video and sound/MediaSeek',
+  id: 'components-mediaseek',
   component: MediaSeek,
   subcomponents: { MediaVolume },
   args: { time: 65, duration: 200, buffered: 120, step: 5, times: 'total', disabled: false },

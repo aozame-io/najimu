@@ -38,7 +38,8 @@ const ME: CallPerson = { id: 'me', name: 'Sora', mine: true };
  * The people of the stories are drawings, and your camera and microphone stay off.
  */
 const meta: Meta<VideoCallProps> = {
-  title: 'Components/VideoCall',
+  title: 'Chat and calls/VideoCall',
+  id: 'components-videocall',
   component: VideoCall,
   subcomponents: { CallGrid, CallTile, CallControls, CallSound },
   args: { label: 'Weekly meeting', people: [ADA, ME] },
