@@ -1,5 +1,7 @@
 /** トップページの、docs/index.md に無い言葉。キーは locales.ts の LOCALES と同じ */
 type Texts = {
+  /** どのくらい軽いか。数字は SIZES */
+  size: string;
   /** 大きな数字と、その説明 */
   facts: readonly { value: string; text: string }[];
   stage: {
@@ -33,7 +35,16 @@ type Texts = {
 export const LOOK_NAMES = ['najimu', 'latte', 'sea', 'paper', 'console', 'neon', 'pop'] as const;
 export type LookName = (typeof LOOK_NAMES)[number];
 
+/**
+ * 使う部品ごとの、アプリに増える大きさ。JS と CSS を gzip した合計で、単位は KB、フレームワークは入れない。
+ * tests/sizes.test.ts が、測ったものと離れていないかを見る。
+ */
+export const SIZES = { button: 3.5, app: 38 };
+const BUTTON = `${String(SIZES.button)}\u00A0KB`;
+const APP = `${String(SIZES.app)}\u00A0KB`;
+
 const ENGLISH: Texts = {
+  size: `About ${BUTTON} for a button alone, and ${APP} for 20 kinds of components (JS and CSS, gzipped, without the framework).`,
   facts: [
     { value: '80+', text: 'components, for forms, data, files, chat and calls' },
     { value: '3', text: 'frameworks with the same props: React, Preact and hono/jsx' },
@@ -82,6 +93,7 @@ const ENGLISH: Texts = {
 
 const TRANSLATED: Record<string, Texts> = {
   ja: {
+    size: `ボタンだけなら約 ${BUTTON}、部品を 20 種類使っても約 ${APP} です（JS と CSS、gzip 後、フレームワークは別）。`,
     facts: [
       { value: '80+', text: '個の部品。フォーム、データ、ファイル、チャット、通話まで' },
       { value: '3', text: 'つのフレームワークで同じ props。React、Preact、hono/jsx' },
@@ -128,6 +140,7 @@ const TRANSLATED: Record<string, Texts> = {
     },
   },
   zh: {
+    size: `只用按钮约 ${BUTTON}，用 20 种组件也只有约 ${APP}（JS 和 CSS，gzip 后，不含框架）。`,
     facts: [
       { value: '80+', text: '个组件，涵盖表单、数据、文件、聊天和通话' },
       { value: '3', text: '个框架使用相同的 props：React、Preact 和 hono/jsx' },

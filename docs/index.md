@@ -3,8 +3,8 @@ layout: home
 title: Components for React, Preact and hono/jsx
 hero:
   name: Najimu
-  text: Components for React, Preact and hono/jsx
-  tagline: More than 80 accessible components for everyday web apps. No CSS to import, nothing to set up in your bundler.
+  text: A lightweight UI library
+  tagline: For React, Preact and hono/jsx. More than 80 components, accessible from the start.
   actions:
     - theme: brand
       text: Install
