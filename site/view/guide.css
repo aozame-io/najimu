@@ -299,21 +299,24 @@ html {
   margin-inline: auto;
 }
 
-.g-front h1,
+.g-front h1 {
+  width: 100%;
+  margin: 0 0 clamp(var(--najimu-space-m), 2vw, var(--najimu-space-2xl));
+}
+
+/* ロゴと名前は線なので、書体が届く前から同じ形で出る */
+.g-front h1 svg {
+  display: block;
+  width: 100%;
+  fill: currentcolor;
+}
+
 .g-big {
   margin: 0;
+  font-size: clamp(30px, 4.4vw, 52px);
   font-weight: var(--najimu-weight-bold);
   line-height: 1.12;
   letter-spacing: -0.035em;
-}
-
-.g-front h1 {
-  max-width: 13em;
-  font-size: clamp(38px, 7vw, 84px);
-}
-
-.g-big {
-  font-size: clamp(30px, 4.4vw, 52px);
 }
 
 .g-lead {
@@ -325,7 +328,7 @@ html {
 }
 
 .g-hero {
-  padding-block: clamp(64px, 9vw, 128px) clamp(48px, 7vw, 96px);
+  padding-block: clamp(48px, 6vw, 88px) clamp(48px, 7vw, 96px);
   color: var(--najimu-text);
   background: #100f0d;
 }
@@ -363,6 +366,12 @@ html {
 
 .g-install {
   width: min(100%, 340px);
+}
+
+.g-size {
+  margin: 0;
+  font-size: var(--najimu-text-m);
+  color: var(--najimu-text-muted);
 }
 
 /* 見た目を選べる所 */
