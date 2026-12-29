@@ -83,8 +83,14 @@ describe('comment', () => {
     expect(body.startsWith(MARK)).toBe(true);
     expect(body).toContain('https://aozame-io.github.io/najimu/pr/80/?path=/review/');
     expect(body).toContain('https://aozame-io.github.io/najimu/pr/80/before/');
-    expect(body).toContain('新しい見本 1、変わったかもしれない見本 2、それを使う見本 0');
+    expect(body).toContain('新しい見本 1、変わったかもしれない見本 2、それを使う見本 0、ページ 0');
     expect(body).toContain('abc123');
+  });
+
+  test('変わったのがページだけでも、一覧へつなぐ', () => {
+    const body = comment(preview, { new: [], modified: [], affected: [], docs: [{}] });
+    expect(body).toContain('/pr/80/?path=/review/');
+    expect(body).toContain('ページ 1');
   });
 
   test('変わった見本が無ければ、一覧へはつながない', () => {
