@@ -4,11 +4,11 @@ import { GlobeIcon } from '@najimu/icons';
 import { Menu, MenuItem } from '@najimu/ui/preact';
 import { useEffect, useState } from 'preact/hooks';
 
-import { LANGUAGE_KEY } from '../firstLanguage';
 import { ENGLISH, LOCALES, wordsIn } from '../locales';
+import { LANGUAGE_KEY } from '../meta';
 import { sourcePath, type Page } from './page';
 
-/** 選んだ言語を覚えて、次に来たときもその言語で開く（site/firstLanguage.ts） */
+/** 選んだ言語を覚えて、次に来たときもその言語で開く（packages/docs/src/firstLanguage.ts） */
 function keepLanguage(code: string): void {
   try {
     localStorage.setItem(LANGUAGE_KEY, code);

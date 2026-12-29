@@ -1,11 +1,11 @@
 /** @jsxImportSource preact */
 /** 全文検索。言葉を集めたファイルは、検索を初めて開いたときに読む。 */
+import type { Found, Search } from '@najimu/docs/search';
 import { CommandPalette } from '@najimu/ui/preact';
 import { useEffect, useState } from 'preact/hooks';
 
 import { wordsIn } from '../locales';
 import type { Page } from './page';
-import type { Found, Search } from './searchIndex';
 
 type State = Search | 'failed' | undefined;
 
@@ -20,7 +20,7 @@ function useSearch(url: string, open: boolean) {
     const load = async (): Promise<void> => {
       let next: State;
       try {
-        const { loadSearch } = await import('./searchIndex');
+        const { loadSearch } = await import('@najimu/docs/search');
         next = await loadSearch(url);
       } catch {
         next = 'failed';

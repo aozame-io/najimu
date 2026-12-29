@@ -2,13 +2,14 @@
 import { rm } from 'node:fs/promises';
 import { join } from 'node:path';
 
+import { searchEntries, sitemapOf } from '@najimu/docs';
+
 import type { currentChannel } from '../channels';
+import docsConfig from '../docs.config';
 import { LOCALES } from '../locales';
 import { markdownPath } from '../view/page';
 import { bundleMore, bundleView } from './bundle';
 import { createGuide, searchFile } from './pages';
-import { searchEntries } from './searchEntries';
-import { sitemapOf } from './sitemap';
 
 export async function buildGuide(
   docs: string,
@@ -41,5 +42,11 @@ export async function buildGuide(
   );
   // 検索エンジンには直下だけを出す（同じページがチャンネルの数だけ並ばないように）
   if (channel.path !== '') return;
-  await Bun.write(join(dist, 'sitemap.xml'), sitemapOf(pages.map(({ page }) => page)));
+  await Bun.write(
+    join(dist, 'sitemap.xml'),
+    sitemapOf(
+      docsConfig,
+      pages.map(({ page }) => page),
+    ),
+  );
 }
