@@ -12,7 +12,7 @@
     "site"
   ],
   "devDependencies": {
-    "@aozame/dev-tools": "0.1.5",
+    "@aozame/dev-tools": "0.1.7",
     "@eslint/markdown": "9.1.0",
     "@guidepup/guidepup": "0.41.1",
     "@guidepup/playwright": "0.22.0",
