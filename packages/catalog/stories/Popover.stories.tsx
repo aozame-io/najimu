@@ -41,7 +41,8 @@ export const Default: StoryObj<PopoverProps> = {
     const panel = await canvas.findByRole('dialog', { name: 'Size' });
     await waitFor(() => {
       const gap = panel.getBoundingClientRect().top - button.getBoundingClientRect().bottom;
-      return expect(gap).toBeCloseTo(6, 0);
+      // In a window of an odd height the button is at half a pixel, and the browser puts the panel at a whole one
+      return expect(Math.abs(gap - 6)).toBeLessThan(1);
     });
     await userEvent.click(button);
     await expect(panel).not.toBeVisible();
