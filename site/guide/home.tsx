@@ -4,6 +4,7 @@ import { ButtonLink } from '@najimu/ui/preact';
 import { renderToString } from 'preact-render-to-string';
 
 import { homeTexts } from '../homeTexts';
+import { LOGO_WITH_NAME } from '../logo';
 import { homeOf, STAGE } from '../view/page';
 import { draw } from '../view/stageIsland';
 import type { Hero } from './markdown';
@@ -27,12 +28,17 @@ function Written({ html, ...props }: { html: string; class?: string; id?: string
 }
 
 export function Home({ base, code, hero, tiles, install, body }: Props) {
-  const { facts, stage, gallery } = homeTexts(code);
+  const { size, facts, stage, gallery } = homeTexts(code);
   return (
     <>
-      <div class="g-hero" data-najimu-theme="dark">
+      <div class="g-hero">
         <header class="g-wide">
-          <h1>{breakable(hero.text)}</h1>
+          <h1>
+            <svg class="g-wordmark" viewBox={LOGO_WITH_NAME.viewBox} role="img" aria-label="Najimu">
+              <path d={LOGO_WITH_NAME.path} />
+            </svg>
+          </h1>
+          <p class="g-big">{breakable(hero.text)}</p>
           <p class="g-lead">{hero.tagline}</p>
           <div class="g-actions">
             {hero.actions.map(({ theme, text, link }) => (
@@ -47,6 +53,7 @@ export function Home({ base, code, hero, tiles, install, body }: Props) {
             ))}
           </div>
           <Written class="g-install" html={install} />
+          <p class="g-size">{size}</p>
         </header>
         <section class="g-wide" aria-labelledby="g-stage-title">
           <h2 class="g-big" id="g-stage-title">

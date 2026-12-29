@@ -1,17 +1,7 @@
 /*
- * サイトだけで先に決めている、面の色と、文字と操作の大きさと、サイドバーを上まで通す枠。
- * どちらも Najimu の部品のデザインを直したら、部品の側に入る。入ったら、このファイルごと消す。
+ * サイトだけで先に決めている、文字と操作の大きさと、サイドバーを上まで通す枠。
+ * Najimu の部品のデザインを直したら、部品の側に入る。入ったら、colors.css と一緒にファイルごと消す。
  */
-
-/* 真っ白は使わない。中身は明るいグレー、横のメニューはそれより少し濃い */
-:root[data-najimu-theme] {
-  --najimu-bg: light-dark(#f7f7f6, #171613);
-  --najimu-surface: light-dark(#fefefd, #21201d);
-  --najimu-surface-hover: light-dark(#ebebe9, #2f2e2a);
-  --najimu-border: light-dark(#dededb, #41403c);
-  --najimu-text-muted: light-dark(#4a4a47, #bfbeb9);
-  --g-side: color-mix(in srgb, var(--najimu-bg) 96%, var(--najimu-text));
-}
 
 /* 文字を一段大きく。行と操作の高さ、アイコンも合わせる */
 :root {
@@ -29,6 +19,7 @@
   --najimu-control-l: 40px;
   --najimu-control-xl: 44px;
   --g-bar: 60px;
+  --g-side: color-mix(in srgb, var(--najimu-bg) 94%, var(--najimu-text));
 }
 
 @media (pointer: coarse) {
