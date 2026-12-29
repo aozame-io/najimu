@@ -68,16 +68,19 @@ describe('gzipped, in bytes', () => {
   });
 });
 
-// トップページの「軽量」の裏付け。離れたら site/homeTexts.ts の数字を直す
+// トップページの「軽量」の裏付け。離れたら `bun scripts/compareSizes.ts` で測り直す。束ねる道具が違う分は大きめに見る
+const [NAJIMU] = SIZES;
+const TWELVE =
+  'Button Choice Switch Dialog DialogActions Tabs TabList Tab TabPanel FormField TextField Badge Card Accordion Disclosure Avatar Progress Tooltip';
 test.each([
-  { what: 'a button', names: ['Button'], said: SIZES.button },
-  { what: '20 kinds of components', names: [...FORM, ...PAGE, ...OVER], said: SIZES.app },
+  { what: 'a button', names: 'Button', said: NAJIMU?.button ?? 0 },
+  { what: '12 kinds of components', names: TWELVE, said: NAJIMU?.kinds ?? 0 },
 ])('the front page of the guide says how large $what is', async ({ names, said }) => {
-  const outputs = await build('ui', names);
+  const outputs = await build('ui', [...names.split(' '), 'UiProvider']);
   const files = await Promise.all(outputs.map((file) => file.text()));
   const size = files.reduce((sum, text) => sum + zipped(text), 0) / 1000;
   expect(files).toHaveLength(2);
-  expect(Math.abs(size - said) / said).toBeLessThan(0.1);
+  expect(Math.abs(size - said) / said).toBeLessThan(0.15);
 });
 
 test('a component brings the English that it says, and not that of the others', async () => {
