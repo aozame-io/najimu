@@ -187,7 +187,12 @@ function Tools({ page, onSearch }: { page: Page; onSearch: () => void }) {
       {places.length === 0 ? null : (
         <nav class="g-places" aria-label={words.sites}>
           {places.map(({ title, href, current }) => (
-            <ButtonLink key={href} quiet href={href} aria-current={current ? 'true' : undefined}>
+            <ButtonLink
+              key={href}
+              emphasis="quiet"
+              href={href}
+              aria-current={current ? 'true' : undefined}
+            >
               {title}
             </ButtonLink>
           ))}

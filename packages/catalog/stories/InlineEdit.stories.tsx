@@ -17,6 +17,7 @@ import { inEnglish } from './language';
 const meta: Meta<InlineEditProps> = {
   title: 'Input/InlineEdit',
   id: 'components-inlineedit',
+  parameters: { place: 'center' },
   component: InlineEdit,
   args: { label: 'Title', value: 'Quarterly report', placeholder: 'Add a title' },
   argTypes: { onSave: { control: false }, editLabel: { control: false } },

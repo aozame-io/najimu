@@ -23,6 +23,7 @@ import { inEnglish } from './language';
 const meta: Meta<FieldsetProps> = {
   title: 'Input/Fieldset',
   id: 'components-fieldset',
+  parameters: { place: 420 },
   component: Fieldset,
   subcomponents: { FileField },
   args: {

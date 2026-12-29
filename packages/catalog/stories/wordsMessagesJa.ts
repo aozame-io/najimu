@@ -22,8 +22,6 @@ export const jaMessages: Readonly<Record<string, string>> = {
   'Search conversations': '会話を検索',
   'No conversation has this name': 'この名前の会話はありません',
   'No conversations yet': 'まだ会話がありません',
-  'Choose a conversation': '会話を選んでください',
-  'All conversations': '会話の一覧へ',
   'New messages': 'ここから未読',
   Reply: '返信',
   Pin: 'ピン留めする',
@@ -52,4 +50,5 @@ export const jaMessages: Readonly<Record<string, string>> = {
   Answered: '出ました',
   'Answered without the camera': 'カメラなしで出ました',
   Declined: '断りました',
+  'Dana Kim wrote to you.': 'Dana Kim からメッセージがあります。',
 };

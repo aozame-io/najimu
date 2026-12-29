@@ -18,6 +18,7 @@ import { inEnglish } from './language';
 const meta: Meta<TagsProps> = {
   title: 'Data/Tags',
   id: 'components-tags',
+  parameters: { place: 'center' },
   component: Tags,
   args: {
     label: 'Filters',

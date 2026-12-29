@@ -16,6 +16,7 @@ import { inEnglish } from './language';
  */
 const meta: Meta<PaginationProps> = {
   title: 'Components/Pagination',
+  parameters: { place: 'center' },
   component: Pagination,
   args: {
     label: 'Pages',

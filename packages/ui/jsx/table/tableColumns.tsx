@@ -35,7 +35,7 @@ export function ColumnChoice({ columns, hidden, onHide }: ColumnChoiceProps): Re
   const opener: Record<string, string> = { command: 'toggle-popover', commandfor: id };
   return (
     <span className={s['anchor']}>
-      <IconButton {...opener} icon={<ColumnsIcon />} label={words.columns} />
+      <IconButton size="s" {...opener} icon={<ColumnsIcon />} label={words.columns} />
       <div
         {...AUTO}
         ref={ref}

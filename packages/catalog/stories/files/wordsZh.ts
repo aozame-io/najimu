@@ -71,4 +71,5 @@ export const zhFiles = {
     '货架星期一送到。招牌的事由本去问印刷厂。',
   'We open on March 6.': '我们 3 月 6 日开业。',
   'Open the first file': '打开第一个文件',
+  'Ben Okafor shared “New shop”.': 'Ben Okafor 共享了“新店”。',
 };

@@ -216,7 +216,7 @@ export function ChatTool({
           {question === undefined ? null : <p className={s['question']}>{question}</p>}
           <div className={s['answers']}>
             {onAllow === undefined ? null : (
-              <Button tone="primary" size="s" onClick={answer(onAllow)}>
+              <Button emphasis="strong" size="s" onClick={answer(onAllow)}>
                 {allowLabel ?? words.allow}
               </Button>
             )}

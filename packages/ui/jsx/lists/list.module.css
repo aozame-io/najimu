@@ -9,8 +9,8 @@
   display: flex;
   gap: var(--najimu-space-m);
   align-items: center;
-  min-height: var(--najimu-control-l);
-  padding: var(--najimu-space-m) var(--najimu-space-l);
+  min-height: var(--najimu-control-m);
+  padding: var(--najimu-space-s) var(--najimu-space-l);
   border-bottom: 1px solid var(--najimu-border);
 }
 

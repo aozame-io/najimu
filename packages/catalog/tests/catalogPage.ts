@@ -13,7 +13,7 @@ export type Result = { status: string; error?: string };
  * The stories are gone through in parts, each a test with a time limit of its own: one test for all
  * of them comes nearer to its limit with every story that is added.
  */
-export const PARTS = [1, 2, 3, 4, 5, 6, 7, 8];
+export const PARTS = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12];
 
 export type CatalogPage = {
   view: () => Bun.WebView;

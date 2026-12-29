@@ -28,6 +28,7 @@ import { inEnglish } from './language';
 const meta: Meta<PasswordFieldProps> = {
   title: 'Input/PasswordField',
   id: 'components-passwordfield',
+  parameters: { place: 'center' },
   component: PasswordField,
   subcomponents: { CodeField, PasswordStrength },
   args: { autoComplete: 'current-password' },

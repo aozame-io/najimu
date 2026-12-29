@@ -37,7 +37,7 @@ const chance = (day: number, of: number): number => {
 /** Slowly more, more at the weekend, and a little by chance. */
 const ordersOn = (day: number): number =>
   Math.round(42 + (day - 20_700) * 0.11 + ((day + 4) % 7 > 4 ? 18 : 0) + chance(day, 1) * 16);
-const salesOn = (day: number): number => Math.round(ordersOn(day) * (26 + chance(day, 2) * 7));
+const salesOn = (day: number): number => ordersOn(day) * Math.round(260 + chance(day, 2) * 70) * 10;
 const visitsOn = (day: number): number => Math.round(ordersOn(day) * (21 + chance(day, 3) * 8));
 const returnsOn = (day: number): number => Math.round(ordersOn(day) * chance(day, 4) * 0.09);
 

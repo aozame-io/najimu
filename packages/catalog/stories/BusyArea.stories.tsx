@@ -74,7 +74,7 @@ function Profile({ fails = false, time = 1500, ...area }: FormProps) {
           </FormField>
           <Switch defaultChecked>Show my name to the team</Switch>
           <div>
-            <Button tone="primary" busy={isBusy} onClick={save}>
+            <Button emphasis="strong" busy={isBusy} onClick={save}>
               Save
             </Button>
           </div>
@@ -139,7 +139,7 @@ function Paying({ hasCancel = true, time = 3000 }: { hasCancel?: boolean; time?:
   return (
     <>
       <Button
-        tone="primary"
+        emphasis="strong"
         onClick={() => {
           setIsBusy(true);
           timerRef.current = setTimeout(() => setIsBusy(false), time);

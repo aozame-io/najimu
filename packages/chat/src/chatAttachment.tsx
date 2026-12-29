@@ -71,7 +71,7 @@ export function ChatAttachment(props: ChatAttachmentProps) {
       {hasError && onRetry !== undefined ? (
         <Button
           size="s"
-          quiet
+          emphasis="quiet"
           aria-label={`${words.retry}, ${name}`}
           onClick={(e: { currentTarget: unknown }) => {
             // This button goes away: on to the one that stays
@@ -86,6 +86,7 @@ export function ChatAttachment(props: ChatAttachmentProps) {
       ) : null}
       {onRemove === undefined ? null : (
         <IconButton
+          size="s"
           icon={<CloseIcon />}
           label={(busy ? words.cancelUpload : words.remove)(name)}
           onClick={onRemove}

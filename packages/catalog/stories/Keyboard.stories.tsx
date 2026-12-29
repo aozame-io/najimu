@@ -33,6 +33,7 @@ import { inEnglish } from './language';
 const meta: Meta<KeyboardProps> = {
   title: 'Input/Keyboard',
   id: 'components-keyboard',
+  parameters: { place: 'center' },
   component: Keyboard,
   args: {
     layout: latinKeys,

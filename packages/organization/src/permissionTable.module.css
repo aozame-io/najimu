@@ -1,3 +1,8 @@
+/* No wider than its place: the table scrolls in it */
+.permissions {
+  min-width: 0;
+}
+
 /* Wins over the padding of the table: the whole cell can be pressed */
 td.cell {
   padding: 0;

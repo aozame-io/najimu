@@ -70,7 +70,7 @@ export default function DarkPart() {
           <Heading level={2}>Always dark</Heading>
           <Switch defaultChecked>Notifications</Switch>
           <Stack row>
-            <Button tone="primary">Save</Button>
+            <Button emphasis="strong">Save</Button>
             <Button>Cancel</Button>
           </Stack>
         </Stack>
@@ -129,7 +129,7 @@ export default function OwnLook() {
   return (
     <UiProvider tokens={tokens}>
       <Stack row>
-        <Button tone="primary">Save</Button>
+        <Button emphasis="strong">Save</Button>
         <Button>Cancel</Button>
         <Switch defaultChecked>Notifications</Switch>
       </Stack>
@@ -226,11 +226,11 @@ export default function Night() {
 尺寸和文字，两套主题相同：
 
 - `--najimu-space-2xs` 到 `--najimu-space-3xl`：2、4、6、8、12、16、24、32px
-- `--najimu-text-s` 到 `--najimu-text-2xl`：12、14、16、20、32px
+- `--najimu-text-s` 到 `--najimu-text-2xl`：14、16、18、26、36px
 - `--najimu-line-height`：普通文字的行高，是字号的 1.45 倍
 - `--najimu-weight-normal`、`--najimu-weight-medium`、`--najimu-weight-bold`：400、600、600
 - `--najimu-radius-s`、`--najimu-radius-m`、`--najimu-radius-input`、`--najimu-radius-full`：圆角
-- `--najimu-control-s`、`--najimu-control-m`、`--najimu-control-l`、`--najimu-control-xl`：控件高度，24、28、32、40px
+- `--najimu-control-s`、`--najimu-control-m`、`--najimu-control-l`、`--najimu-control-xl`：控件高度，28、36、40、44px
 - `--najimu-shadow-s`、`--najimu-shadow-m`：阴影
 - `--najimu-motion-fast`、`--najimu-motion-slow`、`--najimu-motion-loop`：动画时长。对于在系统中选择减少动态效果的用户，全部为 0
 - `--najimu-motion-wait`：显示“加载中”之前等待的时长，0.3 秒。对于选择减少动态效果的用户也保持不变
@@ -301,10 +301,10 @@ export default function OwnButtons() {
       <Stack row>
         <Button size="s">Small</Button>
         <Button>Medium</Button>
-        <Button size="l" tone="primary">
+        <Button size="l" emphasis="strong">
           Large
         </Button>
-        <Button tone="primary" accent={{ light: '#b3261e', dark: '#ffb4ab' }}>
+        <Button emphasis="strong" accent={{ light: '#b3261e', dark: '#ffb4ab' }}>
           Another color
         </Button>
       </Stack>
@@ -320,4 +320,4 @@ export default function OwnButtons() {
 
 不要针对组件自己的类名（`najimu-button-btn` 等）编写 CSS。它们属于内部细节，任何版本都可能改变。
 
-<!-- translated from: e6a25a022906 -->
+<!-- translated from: 9a60b50b8047 -->

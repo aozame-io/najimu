@@ -203,8 +203,11 @@ export const PROPS_JA: Readonly<Record<string, string>> = {
     '色が伝えること。`neutral` は何も伝えません（件数やタグなど）。',
   'What a color says. `neutral` says nothing: a count, a tag.':
     '色が伝えること。`neutral` は何も伝えません（件数やタグなど）。',
-  '`primary`: the one thing to do here, at most once in a view. `danger`: it cannot be undone.':
-    '`primary` は、ここでいちばんしてほしいこと。1 つの画面に 1 つまで。`danger` は、元に戻せないこと。',
+  '`strong`: the one thing to do here, at most once in a view. `quiet`: for a bar, a row, or beside a more important one.':
+    '`strong` は、ここでいちばんしてほしいこと。1 つの画面に 1 つまで。`quiet` は、バーや行の中、またはもっと大事なボタンの横で使います。',
+  '`danger`: it takes something away. The button that asks first is `normal` or `quiet`, only the last one, which does it, is `strong`.':
+    '`danger` は、何かを消すもの。確かめる前のボタンは `normal` か `quiet` にして、本当に消す最後のボタンだけを `strong` にします。',
+  'As in `Button`, while it is not pressed.': '押していないときの見え方。`Button` と同じです。',
   'The id of a `Dialog` to open. The browser does it, so it works without client JavaScript.':
     '開く `Dialog` の id。ブラウザーが開くので、クライアントの JavaScript が無くても動きます。',
   'The id of a `Dialog` to close, in the same way.': '閉じる `Dialog` の id。仕組みは同じです。',
@@ -319,7 +322,8 @@ export const PROPS_JA: Readonly<Record<string, string>> = {
   'What is measured, for screen readers.': '何の量か。読み上げソフト用です。',
   'The value in words: `3 of 5 GB`. Say there, too, what the color says.':
     '言葉での値。例: `3 of 5 GB`。色が伝えていることも、ここに書きます。',
-  'Whether it is getting too much, or too little.': '多すぎる、または少なすぎるか。',
+  'Whether it is enough, getting too much, or too little.':
+    '足りているか、多すぎるか、少なすぎるか。',
   'The name of this part of the page: `Breadcrumbs`.': 'ページのこの部分の名前。例: `Breadcrumbs`',
   'From the top to the page itself, which needs no `href`.':
     '一番上から今のページまで。今のページには `href` は要りません。',
@@ -498,8 +502,8 @@ export const PROPS_JA: Readonly<Record<string, string>> = {
     '数の列のため。桁がそろうように、端に寄せます。',
   'What is in it, for screen readers.': '何が入っているか。読み上げソフト用です。',
   'The ids of the items that are open.': '開いている項目の id。',
-  'No line around it until it is pointed at: for a bar, a row, or beside a more important one.':
-    '指すまで枠を出しません。バーや行の中、またはもっと大事なボタンの横で使います。',
+  '`danger`, unless it is given: most of what is asked about takes something away.':
+    '渡さなければ `danger` です。確かめることの多くは、何かを消すためです。',
   'Gets what is open then, and the item that was opened or closed. Without it, all stays as it is.':
     'そのあと開いている項目と、開いた（閉じた）項目を受け取ります。省くと、開け閉めできなくなります。',
   'Whether a letter leads to the next item that starts with it. Not where letters are shortcuts.':
@@ -568,8 +572,8 @@ export const PROPS_JA: Readonly<Record<string, string>> = {
     '開く `Dialog` か `Drawer` の id。`Button` と同じです。',
   'The id of a `Dialog` to open, as in `Button`.': '開く `Dialog` の id。`Button` と同じです。',
   'The id of one to close.': '閉じるものの id。',
-  'The name of the app, at the start of the bar on top.':
-    'アプリの名前。上のバーの始まりに出ます。',
+  'The name of the app: over the pages, which reach the top of the window, else at the start of the bar. With a `Sidebar` that has a `title` itself it stays in the bar, where the name of the page fits too.':
+    'アプリの名前。ページの一覧があれば、窓の一番上まで通ったその列の頭に、なければバーの先頭に出ます。`title` のある `Sidebar` を入れたときはバーに残るので、ページの名前にも使えます。',
   "The names of the two fields in a form that is sent: `['from', 'to']`.":
     "フォームで送るときの、2 つの欄の名前。例: `['from', 'to']`。",
   'The page itself.': 'ページの中身。',
@@ -594,10 +598,10 @@ export const PROPS_JA: Readonly<Record<string, string>> = {
     '広い画面でページの一覧が開いているかどうか。アプリの側で持つときに、`onNavOpenChange` と一緒に渡します。',
   'Whether they are open at first, where the app does not keep that. Open unless this is `false`.':
     'アプリの側で持たないときに、最初に開いているかどうか。`false` でなければ開いています。',
-  'What a narrow window of a computer does with the pages. `drawer` puts them behind a button, as on a phone. With `side` they stay at the side there, and only phones and tablets have the button.':
-    'パソコンの窓を狭くしたときの、ページの一覧の置き方。`drawer` では、スマホと同じようにボタンの中に入ります。`side` では横に残り、ボタンになるのはスマホとタブレットだけです。',
-  'The edge of the pages can be dragged, and moved with the arrow keys: from 180px to 480px. With `navCollapsible` it also closes them, and opens them again from the edge of the window.':
-    'ページの一覧の端をドラッグするか矢印キーで動かして、幅を 180px から 480px のあいだで変えられます。`navCollapsible` のときは、窓の端まで寄せると閉じ、窓の端から引くとまた開きます。',
+  'What a narrow window of a computer does with the pages. They stay at the side there, and only phones, tablets and what is as narrow as a phone (480px) have a button for them. With `drawer` a computer has the button too.':
+    'パソコンの窓を狭くしたときの、ページの一覧の置き方。横に残り、ボタンの中に入るのは、スマホとタブレットと、スマホくらい狭い所（480px）だけです。`drawer` では、パソコンでもボタンの中に入ります。',
+  'The edge of the pages can be dragged, and moved with the arrow keys: from 180px to 480px. With `navCollapsible` it also closes them, and opens them again from the edge of the window. On unless it is `false`.':
+    'ページの一覧の端をドラッグするか矢印キーで動かして、幅を 180px から 480px のあいだで変えられます。`navCollapsible` のときは、窓の端まで寄せると閉じ、窓の端から引くとまた開きます。`false` にしないかぎり有効です。',
   'A name for this layout, such as that of the app. The browser then keeps under it which sides are open and how wide they are, for the next visit. Another app at the same address needs another name. What the app keeps itself, with `navWidth` or `navOpen`, stays with the app.':
     'この枠の名前。アプリの名前などを書きます。両側の開閉と幅を、ブラウザーがこの名前で覚え、次に開いたときに戻します。同じアドレスに別のアプリがあるなら、別の名前にしてください。`navWidth` や `navOpen` でアプリの側が持つものは、アプリの値が優先されます。',
   'At the top, where it stays: the name of the app, a logo that links to the first page.':
@@ -728,8 +732,8 @@ export const PROPS_JA: Readonly<Record<string, string>> = {
     'どう変わったか。向きが言葉で分かるように書きます。例: `12% more than last week`',
   'An arrow in front of `change`. It is not read: the words say it.':
     '`change` の前の矢印。読み上げません。向きは言葉で伝えます。',
-  'Whether the change is good or bad. Up is not always good, so it is yours to say.':
-    '変化が良いか悪いか。増えるのがいつも良いとは限らないので、使う側が決めます。',
+  'Whether the change is good, to be watched, or bad. Up is not always good, so it is yours to say.':
+    '変化が良いか、気をつけるか、悪いか。増えるのがいつも良いとは限らないので、使う側が決めます。',
   'Small, below everything: where the number comes from, or when.':
     'いちばん下に小さく出すもの。数字の出どころや、いつの数字かなど。',
   'What the list is of, for screen readers: `History of the order`.':

@@ -70,7 +70,7 @@ function Visit({ code }: { code: string | undefined }) {
           {text.reminder}
         </Switch>
         <Stack row>
-          <Button tone="primary">{text.save}</Button>
+          <Button emphasis="strong">{text.save}</Button>
           <Button>{text.cancel}</Button>
         </Stack>
       </Stack>

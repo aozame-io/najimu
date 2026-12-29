@@ -91,7 +91,7 @@ function Invite({ id, onInvite }: { id: string; onInvite: (member: Member) => vo
           </FormField>
           <DialogActions>
             <Button closes={id}>Cancel</Button>
-            <Button type="submit" tone="primary">
+            <Button type="submit" emphasis="strong">
               Invite
             </Button>
           </DialogActions>
@@ -153,7 +153,7 @@ function Members() {
     <Stack gap="xl">
       <Stack row align="between">
         <Heading level={1}>Members</Heading>
-        <Button tone="primary" opens="invite-member">
+        <Button emphasis="strong" opens="invite-member">
           Invite…
         </Button>
       </Stack>

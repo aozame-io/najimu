@@ -111,7 +111,7 @@ export default function Hello() {
   return (
     <Stack>
       <Stack row>
-        <Button tone="primary" onClick={() => setSaved(true)}>
+        <Button emphasis="strong" onClick={() => setSaved(true)}>
           Save
         </Button>
       </Stack>
@@ -176,7 +176,7 @@ export function Hello() {
   const [saved, setSaved] = useState(false);
   return (
     <Stack>
-      <Button tone="primary" onClick={() => setSaved(true)}>
+      <Button emphasis="strong" onClick={() => setSaved(true)}>
         Save
       </Button>
       {saved ? <Notice tone="success">Everything is saved.</Notice> : null}

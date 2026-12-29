@@ -14,6 +14,7 @@ import { inEnglish } from './language';
 const meta: Meta<RefreshButtonProps> = {
   title: 'Data/Dashboards/RefreshButton',
   id: 'components-refreshbutton',
+  parameters: { place: 'center' },
   component: RefreshButton,
   args: { onRefresh: fn() },
 };

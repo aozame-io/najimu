@@ -179,6 +179,7 @@ export function FileRow<T extends FileItem>(props: FileRowProps<T>) {
       {props.hasMenu ? (
         <div role="gridcell" className={s['more']}>
           <IconButton
+            size="s"
             icon={<EllipsisIcon />}
             label={words.fileActions(name)}
             data-more=""

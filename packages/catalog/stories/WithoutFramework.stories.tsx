@@ -62,12 +62,13 @@ const show = (...children: Child[]) => {
  * `@najimu/ui/dom` has the small parts as functions that return an element. They look like the
  * components of the same name, and need no framework.
  *
- * - The props come first, then what is in it: `button({ tone: 'primary' }, 'Save')`
+ * - The props come first, then what is in it: `button({ emphasis: 'strong' }, 'Save')`
  * - A function draws once. When something changes, change the element or replace it
  * - In an app with React, Preact or hono/jsx, use the components
  */
 const meta: Meta<Args> = {
   title: 'Components/Without a framework',
+  parameters: { place: 'center' },
   args: { onClick: fn(), onChange: fn() },
 };
 export default meta;
@@ -75,9 +76,9 @@ export default meta;
 export const Buttons: StoryObj<Args> = {
   render: ({ onClick }) =>
     show(
-      button({ tone: 'primary', onClick }, 'Save'),
+      button({ emphasis: 'strong', onClick }, 'Save'),
       button({ onClick }, icon(drawing(trash, trashSolid)), 'Clear'),
-      button({ quiet: true, onClick }, 'Cancel'),
+      button({ emphasis: 'quiet', onClick }, 'Cancel'),
       button({ disabled: true, onClick }, 'Send'),
     ),
   play: inEnglish(async ({ canvas, userEvent, args }) => {

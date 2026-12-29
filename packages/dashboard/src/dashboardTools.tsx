@@ -59,6 +59,7 @@ export function WidgetTools<T extends DashboardItem>({
     <>
       <div className={s['head']}>
         <IconButton
+          size="s"
           className={s['handle']}
           icon={<GripIcon />}
           label={words.move(item.title)}
@@ -69,6 +70,7 @@ export function WidgetTools<T extends DashboardItem>({
         />
         {children}
         <IconButton
+          size="s"
           className={s['actions']}
           icon={<CloseIcon />}
           label={words.remove(item.title)}
@@ -94,6 +96,7 @@ function Step({
 }) {
   return (
     <IconButton
+      size="s"
       className={step === 'earlier' || step === 'later' ? s['aside'] : s['size']}
       icon={icon}
       label={label}

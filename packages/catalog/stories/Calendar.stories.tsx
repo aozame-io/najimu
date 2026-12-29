@@ -37,6 +37,7 @@ import { inEnglish } from './language';
 const meta: Meta<CalendarProps> = {
   title: 'Input/Calendar',
   id: 'components-calendar',
+  parameters: { place: 'center' },
   component: Calendar,
   subcomponents: { RangeCalendar },
   args: {

@@ -163,7 +163,7 @@ export function DiffBody(props: DiffBodyProps) {
           {actions}
           {notes?.toggle}
           {isSplit ? null : (
-            <ToggleButton quiet size="s" pressed={isWrapped} onChange={setIsWrapped}>
+            <ToggleButton emphasis="quiet" size="s" pressed={isWrapped} onChange={setIsWrapped}>
               {words.wrap}
             </ToggleButton>
           )}

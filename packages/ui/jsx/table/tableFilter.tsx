@@ -249,6 +249,7 @@ export function ColumnFilter(props: ColumnFilterProps): ReactNode {
         </Button>
       ) : (
         <IconButton
+          size="s"
           {...opener}
           className={cx(s['open'], isOn && s['is-on'])}
           icon={<FilterIcon />}
@@ -267,7 +268,7 @@ export function ColumnFilter(props: ColumnFilterProps): ReactNode {
           <>
             <FilterFields {...props} name={name} />
             <div className={s['actions']}>
-              <Button quiet onClick={() => onFilter(undefined)}>
+              <Button emphasis="quiet" onClick={() => onFilter(undefined)}>
                 {words.clear}
               </Button>
             </div>

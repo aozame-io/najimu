@@ -53,7 +53,7 @@ export default function Invite() {
               {(control) => <TextField {...control} name="name" />}
             </FormField>
             <Stack row>
-              <Button type="submit" tone="primary">
+              <Button type="submit" emphasis="strong">
                 Invite
               </Button>
             </Stack>
@@ -87,4 +87,4 @@ export default function Invite() {
 [Najimu のカタログ](https://aozame-io.github.io/najimu/catalog/)では、すべての部品をすべての状態で見られます。
 アプリまるごとの例は、[サンプルアプリ](./samples.md)で見られます。見た目は 1 つずつ違います。
 
-<!-- translated from: aec072feb021 -->
+<!-- translated from: 45de6f9ac51f -->

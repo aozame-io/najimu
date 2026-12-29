@@ -34,6 +34,7 @@ import s from './layout.module.css';
 const meta: Meta<VoiceCallProps> = {
   title: 'Chat and calls/VoiceCall',
   id: 'components-voicecall',
+  parameters: { place: 'center' },
   component: VoiceCall,
   subcomponents: { VoiceOrb },
   args: { label: 'Conversation with Najimu', state: 'listening', level: 0.4 },

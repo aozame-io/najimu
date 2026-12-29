@@ -127,7 +127,7 @@ export function ShareDialog({ id, file, onPeople }: ShareProps) {
             label="Copy the link"
             text={`https://files.example.com/f/${file?.id ?? ''}`}
           />
-          <Button closes={id} tone="primary">
+          <Button closes={id} emphasis="strong">
             Done
           </Button>
         </DialogActions>

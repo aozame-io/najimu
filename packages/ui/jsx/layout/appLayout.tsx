@@ -18,7 +18,10 @@ import s from './appLayout.module.css';
 const useWords = /* @__PURE__ */ wordsOf(enCommon);
 
 export type AppLayoutProps = {
-  /** The name of the app, at the start of the bar on top. */
+  /**
+   * The name of the app: over the pages, which reach the top of the window, else at the start of the bar.
+   * With a `Sidebar` that has a `title` itself it stays in the bar, where the name of the page fits too.
+   */
   title?: ReactNode;
   /** At the end of the bar: a theme switch, a menu of the account. */
   actions?: ReactNode;
@@ -40,13 +43,15 @@ export type AppLayoutProps = {
   defaultNavOpen?: boolean;
   onNavOpenChange?: (open: boolean) => void;
   /**
-   * What a narrow window of a computer does with the pages. `drawer` puts them behind a button, as on a
-   * phone. With `side` they stay at the side there, and only phones and tablets have the button.
+   * What a narrow window of a computer does with the pages. They stay at the side there, and only phones,
+   * tablets and what is as narrow as a phone (480px) have a button for them. With `drawer` a computer has
+   * the button too.
    */
   navNarrow?: 'drawer' | 'side';
   /**
    * The edge of the pages can be dragged, and moved with the arrow keys: from 180px to 480px. With
-   * `navCollapsible` it also closes them, and opens them again from the edge of the window.
+   * `navCollapsible` it also closes them, and opens them again from the edge of the window. On unless it
+   * is `false`.
    */
   navResizable?: boolean;
   /** How wide the pages are, in px, where the app keeps that: with `onNavWidthChange`. */
@@ -115,13 +120,14 @@ export function AppLayout(props: AppLayoutProps) {
   useDrawerClosedWhenWide(hasNav ? menu : undefined);
   const { type, os } = useDevice();
   // A server does not know the device. There it is as for a phone, which works without a script too
-  const staysAtSide = hasNav && props.navNarrow === 'side' && type === 'desktop' && os !== 'other';
+  const staysAtSide =
+    hasNav && props.navNarrow !== 'drawer' && type === 'desktop' && os !== 'other';
   const isMenuOnly =
     title === undefined &&
     actions === undefined &&
     back === undefined &&
     !hasAside &&
-    navCollapsible === false;
+    (!hasNav || navCollapsible === false);
   return (
     <div
       className={cx(
@@ -142,12 +148,14 @@ export function AppLayout(props: AppLayoutProps) {
                 href={back.href}
                 aria-label={back.label}
                 title={back.label}
-                quiet
+                emphasis="quiet"
               >
                 <ChevronLeftIcon />
               </ButtonLink>
             )}
-            <div className={s['title']}>{title}</div>
+            <div className={s['title']}>
+              <span>{title}</span>
+            </div>
             {actions}
             {hasAside ? end.buttons : null}
           </header>

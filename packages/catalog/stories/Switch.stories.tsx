@@ -11,6 +11,7 @@ import { inEnglish } from './language';
 const meta: Meta<SwitchProps> = {
   title: 'Input/Switch',
   id: 'components-switch',
+  parameters: { place: 'center' },
   component: Switch,
   args: { children: 'Dark mode', disabled: false, onChange: fn() },
 };

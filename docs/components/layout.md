@@ -74,9 +74,10 @@ export default function Orders() {
 - In a narrow window the panel is in a `Drawer` that the same button opens
 - To open it from the app, for a row that was pressed, keep `asideOpen` yourself and change it in `onAsideOpenChange`. In a narrow window the same value opens the drawer. `asideWidth` and `onAsideWidthChange` do the same for the width, to keep it for the next visit
 - The button of the menu is in a wide window too. It hides the pages and shows them again. `navCollapsible={false}` takes the button away. With `navCollapsible="rail"` it folds them to a row of icons instead: give every item of the `NavList` an `icon`, and its title becomes the name and the tooltip of the icon
-- `navResizable` lets the edge of the pages be dragged in the same way, from 180px to 480px. Dragged to the edge of the window it closes them, and from there it brings them back
+- The edge of the pages can be dragged in the same way, unless `navResizable` is `false`, from 180px to 480px. Dragged to the edge of the window it closes them, and from there it brings them back
 - `remember="coffee-shop"` keeps in the browser how wide both sides are and whether they are open, for the next visit. The name is yours: apps at the same address, such as those of one GitHub Pages site, need different names. To keep it yourself, give `navWidth` and `onNavWidthChange`, `navOpen` and `onNavOpenChange`. Your value comes first then
-- `navNarrow="side"` leaves the pages at the side in a narrow window of a computer. Phones and tablets still have the button
+- On a computer the pages stay at the side of a narrow window too. Phones and tablets have the button. `navNarrow="drawer"` puts them behind the button on
+  a computer as well
 - Without a script the button could do nothing, so it comes when the script runs. With `navCollapsible` written out, it is in the HTML of the server too, and nothing in the bar moves. The browser puts back what it remembers when the script runs: where the first picture has to be right, keep the values in a cookie and give them as `navWidth` and `navOpen`
 - Closing and opening in a wide window needs JavaScript in the browser. Where hono draws on the server alone, decide `asideOpen` there, for example from the address
 
@@ -97,7 +98,7 @@ export default function PageHead() {
         <Heading level={1}>Orders</Heading>
         <Muted>24 since Monday</Muted>
       </Stack>
-      <Button tone="primary">New order</Button>
+      <Button emphasis="strong">New order</Button>
     </Stack>
   );
 }

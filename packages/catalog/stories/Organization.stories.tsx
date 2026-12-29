@@ -12,6 +12,7 @@ import { OrganizationApp } from './organization/organizationApp';
  */
 const meta: Meta<typeof OrganizationApp> = {
   title: 'Examples/Manage an organization',
+  parameters: { place: 'page' },
   component: OrganizationApp,
 };
 export default meta;
@@ -31,7 +32,5 @@ export const Teams: Story = {
     await userEvent.click(await canvas.findByRole('menuitem', { name: 'Delete department' }));
     await userEvent.click(await canvas.findByRole('button', { name: 'Delete' }));
     await expect(await canvas.findByRole('button', { name: 'Teams in Product: 1' })).toBeVisible();
-    // On a small screen the clicks scrolled the tabs half below the bar, where axe finds them too small
-    globalThis.scrollTo(0, 0);
   }),
 };

@@ -2,8 +2,8 @@
   display: inline-grid;
   flex: none;
   place-items: center;
-  width: var(--najimu-control-l);
-  height: var(--najimu-control-l);
+  width: var(--najimu-control-m);
+  height: var(--najimu-control-m);
   padding: 0;
   color: var(--najimu-bar-text);
   cursor: pointer;

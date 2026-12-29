@@ -70,7 +70,13 @@ function WithCalendar({
     <span ref={outer} {...lookOf(s['picker'], look)}>
       <span className={s['fields']}>
         {children}
-        <IconButton {...opener} icon={<CalendarIcon />} label={openLabel} disabled={disabled} />
+        <IconButton
+          size="s"
+          {...opener}
+          icon={<CalendarIcon />}
+          label={openLabel}
+          disabled={disabled}
+        />
       </span>
       <div
         {...AUTO}

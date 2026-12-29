@@ -72,6 +72,7 @@ export function SearchField({
         }}
       />
       <IconButton
+        size="s"
         icon={<CloseIcon />}
         label={clearLabel ?? words.clear}
         disabled={props.disabled}
@@ -114,6 +115,7 @@ export function PasswordField({
         className={s['password']}
       />
       <IconButton
+        size="s"
         icon={shown ? <EyeOffIcon /> : <EyeIcon />}
         label={showLabel ?? words.showPassword}
         aria-pressed={ariaBool(shown)}
@@ -180,6 +182,7 @@ export function NumberField({
     <span {...lookOf(s['number'], { size, accent, className, style })}>
       <TextField {...props} type="number" className={s['number-input']} />
       <IconButton
+        size="s"
         {...button}
         icon={<MinusIcon />}
         label={decreaseLabel ?? words.decrease}
@@ -187,6 +190,7 @@ export function NumberField({
         onClick={(e: FieldEvent) => stepBy(e, 'down')}
       />
       <IconButton
+        size="s"
         {...button}
         icon={<PlusIcon />}
         label={increaseLabel ?? words.increase}

@@ -4,7 +4,7 @@ import { wordsOf } from '#core/internal';
 import { MapPinIcon } from '#icons';
 import { useState, type ReactNode } from '#jsx';
 
-import { Button, type ButtonTone } from '../buttons/button';
+import { Button, type ButtonEmphasis } from '../buttons/button';
 import { Icon } from '../icons/icon';
 import { VisuallyHidden } from '../layout/layout';
 import { lookOf, type LookProps } from '../lib/look';
@@ -36,12 +36,12 @@ export type LocationButtonProps = LookProps &
     /** Said to screen readers once it is found: `Location found`. */
     foundLabel?: string;
     /** As in `Button`. */
-    tone?: ButtonTone;
+    emphasis?: ButtonEmphasis;
   };
 
 /** Asks for the location of the device when it is pressed, and says why when there is none. */
 export function LocationButton(props: LocationButtonProps) {
-  const { onLocate, onError, errors, label, foundLabel, tone = 'neutral', ...rest } = props;
+  const { onLocate, onError, errors, label, foundLabel, emphasis = 'normal', ...rest } = props;
   const { accurate, maxAge, source, timeout, ...look } = rest;
   const words = useWords();
   const [isFound, setIsFound] = useState(false);
@@ -59,7 +59,7 @@ export function LocationButton(props: LocationButtonProps) {
   return (
     <span {...lookOf(s['device'], look)}>
       <Button
-        tone={tone}
+        emphasis={emphasis}
         busy={state === 'locating'}
         onClick={() => {
           // Empty first, so that it is said again

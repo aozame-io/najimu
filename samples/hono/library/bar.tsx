@@ -22,18 +22,18 @@ export function Bar({ options }: { options: PageOptions }) {
   };
   return (
     <nav class="sample-bar" aria-label={t.samples}>
-      <ButtonLink quiet href={`../../?lang=${lang}`}>
+      <ButtonLink emphasis="quiet" href={`../../?lang=${lang}`}>
         <ChevronLeftIcon />
         {t.back}
       </ButtonLink>
       <span>
         {app === undefined ? null : (
-          <ButtonLink quiet href={codeOf(app)} aria-label={t.code}>
+          <ButtonLink emphasis="quiet" href={codeOf(app)} aria-label={t.code}>
             <CodeIcon />
             <span class="sample-wide">{t.code}</span>
           </ButtonLink>
         )}
-        <Button tone="primary" opens={PANEL}>
+        <Button emphasis="strong" opens={PANEL}>
           <PaletteIcon />
           {t.look}
         </Button>

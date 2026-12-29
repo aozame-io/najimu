@@ -32,11 +32,12 @@
 }
 
 .lap {
+  box-sizing: border-box;
   display: grid;
   grid-template-columns: minmax(0, 1fr) auto auto;
   gap: var(--najimu-space-xl);
   align-items: center;
-  min-height: var(--najimu-control-l);
+  min-height: var(--najimu-control-m);
   padding-inline: var(--najimu-space-l);
   font-variant-numeric: tabular-nums;
 }

@@ -111,12 +111,12 @@ button.number:hover {
 
 .number.is-today {
   font-weight: var(--najimu-weight-bold);
-  color: var(--najimu-on-accent);
-  background: var(--najimu-accent);
+  color: var(--najimu-accent-text);
+  background: var(--najimu-accent-soft);
 }
 
 button.number.is-today:hover {
-  background: var(--najimu-accent);
+  background: var(--najimu-accent-soft);
 }
 
 /* The button to add shows when the day is pointed at, or the keyboard is in it */

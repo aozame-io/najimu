@@ -42,13 +42,13 @@ export type Tokens = Partial<Record<ColorName, TokenColor>> & {
   iconTone?: number;
   /** `sharp` gives the icons square ends and pointed corners. */
   iconCorners?: 'round' | 'sharp';
-  /** The height of buttons and fields in px, else 28. Those with another `size` go by it. */
+  /** The height of buttons and fields in px, else 36. Those with another `size` go by it. */
   controlHeight?: number;
-  /** The size of the text in px, else 14. */
+  /** The size of the text in px, else 16. */
   fontSize?: number;
   /** The height of a line of text, as a multiple of its size, else 1.45. Headings and code keep their own. */
   lineHeight?: number;
-  /** The size of the headings of pages in px, else 20. */
+  /** The size of the headings of pages in px, else 26. */
   headingSize?: number;
   /** How bold plain text is, else 400. */
   fontWeight?: number;
@@ -149,10 +149,10 @@ export function tokenStyle(tokens: Tokens): TokenStyle {
   }
   if (controlHeight !== undefined) {
     // Not under 24px, to be hit (WCAG 2.5.8)
-    style['--najimu-control-s'] = px(Math.max(24, controlHeight - 4));
+    style['--najimu-control-s'] = px(Math.max(24, controlHeight - 8));
     style['--najimu-control-m'] = px(controlHeight);
     style['--najimu-control-l'] = px(controlHeight + 4);
-    style['--najimu-control-xl'] = px(controlHeight + 12);
+    style['--najimu-control-xl'] = px(controlHeight + 8);
   }
   if (fontSize !== undefined) {
     style['--najimu-text-s'] = px(Math.max(12, fontSize - 2));

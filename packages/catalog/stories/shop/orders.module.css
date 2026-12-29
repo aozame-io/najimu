@@ -1,0 +1,240 @@
+/* Where the times come close to one another, they stand alone */
+@media (width <= 1240px) {
+  .stop > span {
+    display: none;
+  }
+}
+
+.pack {
+  min-width: 84px;
+}
+
+.top {
+  display: grid;
+  gap: var(--najimu-space-2xs);
+}
+
+/* The day, from 9:00 to 18:00. As thick as the n is heavy: it is what the page is about */
+.day {
+  position: relative;
+  height: 84px;
+  padding: 0;
+  margin: var(--najimu-space-xl) 0 0;
+  list-style: none;
+}
+
+.day::before,
+.day::after {
+  position: absolute;
+  inset-inline: 0;
+  top: 24px;
+  height: 6px;
+  content: "";
+  background: var(--najimu-track);
+  border-radius: var(--najimu-radius-full);
+}
+
+.day::after {
+  inset-inline-end: 59.3%;
+  background: var(--najimu-accent-mark);
+}
+
+.now,
+.stop {
+  position: absolute;
+  display: grid;
+  line-height: 1.35;
+  white-space: nowrap;
+}
+
+.now {
+  top: 0;
+  font-size: var(--najimu-text-s);
+  font-weight: var(--najimu-weight-bold);
+  translate: -50%;
+}
+
+.now:dir(rtl) {
+  translate: 50%;
+}
+
+.stop {
+  top: 18px;
+  padding-top: var(--najimu-space-2xl);
+}
+
+.stop::before {
+  position: absolute;
+  top: 0;
+  box-sizing: border-box;
+  width: 18px;
+  height: 18px;
+  content: "";
+  background: var(--najimu-bg);
+  border: 3px solid var(--najimu-accent-mark);
+  border-radius: calc(var(--najimu-radius-s) * 2 / 3);
+}
+
+.stop.is-gone::before {
+  background: var(--najimu-accent-mark);
+}
+
+.stop > span {
+  font-size: var(--najimu-text-s);
+  color: var(--najimu-text-muted);
+}
+
+.group {
+  display: grid;
+  grid-template-columns: 176px minmax(0, 1fr);
+  gap: var(--najimu-space-2xl);
+}
+
+.when {
+  display: grid;
+  gap: var(--najimu-space-2xs);
+  align-content: start;
+  justify-items: start;
+}
+
+.when > h2 {
+  margin: 0;
+  font-size: var(--najimu-text-2xl);
+  font-weight: var(--najimu-weight-bold);
+  font-variant-numeric: tabular-nums;
+  line-height: 1.1;
+  white-space: nowrap;
+}
+
+.when > h2.is-late {
+  color: var(--najimu-danger);
+}
+
+.when > p {
+  margin: var(--najimu-space-xs) 0 0;
+}
+
+.when > button {
+  margin-top: var(--najimu-space-l);
+}
+
+.rows,
+.lines {
+  padding: 0;
+  margin: 0;
+  list-style: none;
+}
+
+.row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto 84px auto;
+  gap: var(--najimu-space-xl);
+  align-items: center;
+  padding-block: var(--najimu-space-l);
+  border-top: 1px solid var(--najimu-border);
+}
+
+.row:first-child {
+  padding-top: 0;
+  border-top: 0;
+}
+
+.row:last-child {
+  padding-bottom: 0;
+}
+
+.who {
+  font-size: var(--najimu-text-l);
+  font-weight: var(--najimu-weight-bold);
+}
+
+.lines {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 var(--najimu-space-l);
+}
+
+.lines span,
+.note {
+  color: var(--najimu-text-muted);
+}
+
+.lines b {
+  font-weight: var(--najimu-weight-normal);
+}
+
+.note {
+  margin: var(--najimu-space-2xs) 0 0;
+  font-size: var(--najimu-text-s);
+}
+
+.pictures {
+  display: flex;
+  gap: var(--najimu-space-2xs);
+}
+
+.picture {
+  display: block;
+  width: 44px;
+  height: 44px;
+  border-radius: var(--najimu-radius-s);
+}
+
+.sum {
+  display: grid;
+  font-variant-numeric: tabular-nums;
+  text-align: end;
+}
+
+.is-packed .picture {
+  opacity: 0.45;
+}
+
+.is-packed .who {
+  font-weight: var(--najimu-weight-normal);
+  color: var(--najimu-text-muted);
+}
+
+/* Beside the pages of the shop there is less room than the window has */
+@media (width <= 1080px) {
+  .group {
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--najimu-space-xl);
+  }
+
+  .when {
+    grid-template-columns: minmax(0, 1fr) auto;
+  }
+
+  .when > button {
+    grid-row: 1 / span 3;
+    grid-column: 2;
+    align-self: center;
+    margin: 0;
+  }
+}
+
+@media (width <= 760px) {
+  .search {
+    display: none;
+  }
+
+  .row {
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: var(--najimu-space-m);
+  }
+
+  .row > button {
+    grid-column: 1 / -1;
+  }
+
+  .pictures {
+    grid-row: 2;
+    grid-column: 1;
+  }
+
+  /* The times stand over each group: there is no room for them on one line */
+  .day {
+    display: none;
+  }
+}

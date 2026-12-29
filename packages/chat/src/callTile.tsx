@@ -177,6 +177,7 @@ export function CallTile(props: CallTileProps) {
         {onPinnedChange === undefined ? null : (
           <span className={s['pin']}>
             <IconButton
+              size="s"
               icon={<PinIcon />}
               label={words.callPin(title)}
               aria-pressed={ariaBool(pinned)}

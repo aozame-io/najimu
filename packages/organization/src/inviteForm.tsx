@@ -103,7 +103,7 @@ export function InviteForm(props: InviteFormProps) {
         </div>
         <DialogActions>
           {actions}
-          <Button type="submit" tone="primary" busy={busy}>
+          <Button type="submit" emphasis="strong" busy={busy}>
             {props.sendLabel ?? words.sendInvitations}
           </Button>
         </DialogActions>

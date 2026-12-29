@@ -349,6 +349,7 @@ button.place:focus-visible {
 /* The mark in the file. The color of the accent, with an edge that shows on any picture */
 .pin {
   display: inline-grid;
+  grid-template: minmax(0, 1fr) / minmax(0, 1fr);
   place-items: center;
   width: var(--najimu-control-s);
   height: var(--najimu-control-s);
@@ -359,6 +360,12 @@ button.place:focus-visible {
   border: 2px solid var(--najimu-on-accent);
   border-radius: var(--najimu-radius-full);
   box-shadow: var(--najimu-shadow-s);
+}
+
+/* In the cell of a sheet it is smaller than its icon is elsewhere */
+.pin > svg {
+  max-width: 100%;
+  max-height: 100%;
 }
 
 /* A drop whose tip is at the place */

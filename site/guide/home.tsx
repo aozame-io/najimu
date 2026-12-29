@@ -88,7 +88,7 @@ export async function drawHome(
               <ButtonLink
                 key={link}
                 size="l"
-                tone={theme === 'brand' ? 'primary' : 'neutral'}
+                emphasis={theme === 'brand' ? 'strong' : 'normal'}
                 href={base + link.slice(1)}
               >
                 {label}

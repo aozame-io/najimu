@@ -18,6 +18,7 @@ type Args = DialogProps & { id: string };
  */
 const meta: Meta<Args> = {
   title: 'Components/Dialog',
+  parameters: { place: 'center' },
   component: Dialog,
   subcomponents: { DialogActions },
   args: {

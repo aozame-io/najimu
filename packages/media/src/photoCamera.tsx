@@ -123,18 +123,24 @@ export function PhotoCamera(props: PhotoCameraProps) {
     >
       {taken === undefined ? (
         <>
-          <Button key="take" data-main="" tone="primary" onClick={() => void shoot()}>
+          <Button key="take" data-main="" emphasis="strong" onClick={() => void shoot()}>
             <Icon name={CameraIcon} />
             {words.takePhoto}
           </Button>
-          <IconButton key="close" icon={<CloseIcon />} label={words.close} onClick={close} />
+          <IconButton
+            size="s"
+            key="close"
+            icon={<CloseIcon />}
+            label={words.close}
+            onClick={close}
+          />
         </>
       ) : (
         <>
           <Button
             key="use"
             data-main=""
-            tone="primary"
+            emphasis="strong"
             onClick={() => {
               const { blob, width: wide, height: high } = taken;
               close();

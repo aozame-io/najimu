@@ -24,6 +24,7 @@ import { ORG } from './organization/data';
 const meta: Meta<OrgSelectProps> = {
   title: 'Data/Organizations/OrgSelect',
   id: 'components-orgselect',
+  parameters: { place: 420 },
   component: OrgSelect,
   args: { 'aria-label': 'Approver', org: ORG, kind: 'person' },
 };

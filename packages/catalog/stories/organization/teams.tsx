@@ -1,6 +1,6 @@
 /** @jsxImportSource #jsx */
 import { OrgChart, OrgEditor, orgUnits, type OrgChange } from '@najimu/organization/preact';
-import { Card, Stack, Toasts, useToast } from '@najimu/ui/preact';
+import { Card, Heading, Stack, Toasts, useToast } from '@najimu/ui/preact';
 
 import { useState } from '#jsx';
 
@@ -19,6 +19,7 @@ function Editor() {
   };
   return (
     <Stack gap="xl">
+      <Heading level={1}>Teams</Heading>
       <Card>
         <OrgEditor
           label="Departments"

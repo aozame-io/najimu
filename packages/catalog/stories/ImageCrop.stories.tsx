@@ -35,6 +35,7 @@ function Cropper({ src, ratio, ...props }: Props) {
 const meta: Meta<Props> = {
   title: 'Pictures, video and sound/ImageCrop',
   id: 'components-imagecrop',
+  parameters: { place: 420 },
   component: ImageCrop,
   render: (args) => <Cropper {...args} />,
   args: { src: HILLS, ratio: 1, label: 'Cover picture' },
@@ -97,7 +98,11 @@ function Saving(props: Props) {
   return (
     <Stack gap="l">
       <ImageCrop crop={crop} label={props.label} />
-      <Button tone="primary" disabled={crop.state.status !== 'ready'} onClick={() => void save()}>
+      <Button
+        emphasis="strong"
+        disabled={crop.state.status !== 'ready'}
+        onClick={() => void save()}
+      >
         Save
       </Button>
       {made === undefined ? null : (

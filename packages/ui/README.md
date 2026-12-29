@@ -19,7 +19,7 @@ export function Invite() {
   return (
     <form>
       <FormField label="Name">{(control) => <TextField {...control} name="name" />}</FormField>
-      <Button type="submit" tone="primary">
+      <Button type="submit" emphasis="strong">
         Invite
       </Button>
     </form>

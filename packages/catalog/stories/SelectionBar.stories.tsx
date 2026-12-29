@@ -6,7 +6,7 @@ import { expect, fn } from '@soroe/soroe/test';
 
 import { inEnglish } from './language';
 
-const quiet = { quiet: true, size: 's' } as const;
+const quiet = { emphasis: 'quiet', size: 's' } as const;
 
 /**
  * How many rows or files are chosen, and what can be done with them.
@@ -19,6 +19,7 @@ const quiet = { quiet: true, size: 's' } as const;
 const meta: Meta<SelectionBarProps> = {
   title: 'Files and documents/SelectionBar',
   id: 'components-selectionbar',
+  parameters: { place: 420 },
   component: SelectionBar,
   args: {
     count: 3,

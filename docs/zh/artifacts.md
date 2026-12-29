@@ -62,7 +62,7 @@ Claude 作为 Artifact 编写的正是这种页面：一份报告、一个仪表
           h(
             Stack,
             { row: true },
-            h(Button, { tone: 'primary', onClick: () => setSaved(true) }, h(CheckIcon), ' Save'),
+            h(Button, { emphasis: 'strong', onClick: () => setSaved(true) }, h(CheckIcon), ' Save'),
           ),
           saved ? h(Notice, { tone: 'success' }, 'Everything is saved.') : null,
         );
@@ -82,8 +82,8 @@ Claude 作为 Artifact 编写的正是这种页面：一份报告、一个仪表
 - **样式表需要你自己链接。** `styles.css` 包含所有组件的样式和 `--najimu-` 变量。不链接它，组件看起来就是普通的 HTML
 - **写出完整的版本号。** 写 `@najimu/ui@0.2.0-alpha.5`，而不是 `@najimu/ui` 或 `@latest`：在 1.0 之前，props 可能随版本变化，而一个不再重新构建的页面
   应当一直能用。最新版本可以在 [npm](https://www.npmjs.com/package/@najimu/ui) 上查看。所有 `@najimu` 包的版本号都相同
-- **用 `h()` 代替 JSX。** JSX 需要构建步骤。`<Button tone="primary">Save</Button>` 构建后就是
-  `h(Button, { tone: 'primary' }, 'Save')`。以函数作为子元素的组件也用同样的方式传入函数：
+- **用 `h()` 代替 JSX。** JSX 需要构建步骤。`<Button emphasis="strong">Save</Button>` 构建后就是
+  `h(Button, { emphasis: 'strong' }, 'Save')`。以函数作为子元素的组件也用同样的方式传入函数：
   `h(FormField, { label: 'Name' }, (control) => h(TextField, { ...control, name: 'name' }))`
 - **所有组件一次加载**，通过网络传输的脚本约 140 KB，样式约 21 KB，Preact 另有 5 KB。
   页面自己不绘制图标时，请从导入映射中去掉 `@najimu/icons`
@@ -167,4 +167,4 @@ Build this page with Najimu (@najimu/ui), in one HTML file without a build step.
 - **离线。** 页面每次打开都需要 CDN
 - **类型。** 没有任何东西检查你写的 props。写错的 prop 会被忽略，不会报错
 
-<!-- translated from: f67f6adf872f -->
+<!-- translated from: d5c67d233bc4 -->

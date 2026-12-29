@@ -105,7 +105,7 @@ export const TOKENS = {
   control: {
     '--najimu-control-s': 'Height of components in a row',
     '--najimu-control-m': 'Height of buttons, fields and rows',
-    '--najimu-control-l': 'Height of toolbar buttons',
+    '--najimu-control-l': 'Height of table rows and header bars',
     '--najimu-control-xl': 'Height of buttons and fields with `size="l"`',
   },
   safe: {

@@ -211,7 +211,7 @@ export function AvatarUpload(props: AvatarUploadProps) {
           ) : null}
           {onRemove !== undefined && picture !== undefined ? (
             <Button
-              quiet
+              emphasis="quiet"
               disabled={disabled}
               busy={busy === 'remove'}
               onClick={() => void remove()}
@@ -279,12 +279,12 @@ export function AvatarUpload(props: AvatarUploadProps) {
             {words.cancel}
           </Button>
           {step === 'camera' ? (
-            <Button tone="primary" disabled={shutter === undefined} onClick={() => void shoot()}>
+            <Button emphasis="strong" disabled={shutter === undefined} onClick={() => void shoot()}>
               {words.takePhoto}
             </Button>
           ) : (
             <Button
-              tone="primary"
+              emphasis="strong"
               disabled={crop.state.status !== 'ready'}
               busy={busy === 'save'}
               onClick={() => void save()}

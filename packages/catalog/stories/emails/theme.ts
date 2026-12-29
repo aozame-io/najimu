@@ -27,12 +27,12 @@ export type EmailColors = {
 };
 
 export const LIGHT: EmailColors = {
-  bg: '#f7f7f5',
-  surface: '#ffffff',
-  box: '#efeeec',
-  border: '#dfdedb',
+  bg: '#f7f7f6',
+  surface: '#fefefd',
+  box: '#e5e5e2',
+  border: '#dededb',
   text: '#201f1b',
-  muted: '#4e4d49',
+  muted: '#464643',
   accent: '#1f1f1c',
   onAccent: '#ffffff',
   warning: '#6c470e',
@@ -41,33 +41,33 @@ export const LIGHT: EmailColors = {
 
 /** For mail programs that follow `prefers-color-scheme`. The others keep the light colors or turn them around by themselves. */
 export const DARK: EmailColors = {
-  bg: '#171613',
-  surface: '#21201d',
-  box: '#2f2e2a',
-  border: '#41403c',
-  text: '#ecebe9',
-  muted: '#bfbeb9',
-  accent: '#e9e7e1',
-  onAccent: '#100f0d',
+  bg: '#0f1012',
+  surface: '#1a1b1e',
+  box: '#292a2e',
+  border: '#3b3d42',
+  text: '#ebecee',
+  muted: '#bbbdc2',
+  accent: '#e7e8eb',
+  onAccent: '#0c0d0f',
   warning: '#e0be94',
   warningSoft: '#402f1b',
 };
 
 /** `--najimu-text-*`, `--najimu-space-*` and `--najimu-radius-m`, in px. */
 export const SIZES = {
-  textS: 12,
-  textM: 14,
-  textL: 16,
-  textXl: 20,
+  textS: 14,
+  textM: 16,
+  textL: 18,
+  textXl: 26,
   spaceM: 8,
   spaceL: 12,
   spaceXl: 16,
   space2xl: 24,
   space3xl: 32,
   /** All corners. A program that draws no round corners shows the same boxes with square ones. */
-  radius: 6,
+  radius: 10,
   /** The card around the mail: twice that, as it holds boxes with round corners itself. */
-  radiusCard: 12,
+  radiusCard: 20,
   /** The widest the card gets. Narrower windows get all of their width. */
   width: 560,
 } as const;

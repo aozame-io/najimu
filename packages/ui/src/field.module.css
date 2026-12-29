@@ -303,8 +303,8 @@ select.input:not([multiple]):hover:not(:disabled) {
 .option input[type="checkbox"]:not(:checked, :indeterminate),
 .option input[type="radio"]:not(:checked) {
   box-sizing: border-box;
-  width: 13px;
-  height: 13px;
+  width: var(--najimu-icon-l);
+  height: var(--najimu-icon-l);
   appearance: none;
   background: var(--najimu-input-bg);
   border: 1px solid var(--najimu-input-border);
@@ -314,6 +314,52 @@ select.input:not([multiple]):hover:not(:disabled) {
 }
 
 .option input[type="radio"]:not(:checked) {
+  border-radius: var(--najimu-radius-full);
+}
+
+/* Chosen: a block of ink */
+.option input[type="checkbox"]:is(:checked, :indeterminate) {
+  position: relative;
+  box-sizing: border-box;
+  width: var(--najimu-icon-l);
+  height: var(--najimu-icon-l);
+  appearance: none;
+  background: var(--najimu-accent-mark);
+
+  /* stylelint-disable-next-line najimu/token-values -- as the empty one above */
+  border-radius: min(var(--najimu-radius-s), 4px);
+}
+
+.option input[type="checkbox"]:is(:checked, :indeterminate)::before {
+  position: absolute;
+  inset: 0;
+  width: 28%;
+  height: 56%;
+  margin: auto;
+  content: "";
+  border-color: var(--najimu-on-accent-mark);
+  border-style: solid;
+  /* stylelint-disable-next-line najimu/both-directions -- a check mark is the same from right to left */
+  border-width: 0 2px 2px 0;
+  rotate: 45deg;
+  translate: 0 -8%;
+}
+
+.option input[type="checkbox"]:indeterminate::before {
+  width: 50%;
+  height: 0;
+  border-width: 0 0 2px;
+  rotate: none;
+  translate: none;
+}
+
+.option input[type="radio"]:checked {
+  box-sizing: border-box;
+  width: var(--najimu-icon-l);
+  height: var(--najimu-icon-l);
+  appearance: none;
+  background: var(--najimu-on-accent-mark);
+  border: 5px solid var(--najimu-accent-mark);
   border-radius: var(--najimu-radius-full);
 }
 
@@ -331,6 +377,20 @@ select.input:not([multiple]):hover:not(:disabled) {
 
 /* High contrast: the system takes the backgrounds away, and with them the switch */
 @media (forced-colors: active) {
+  .option input:is(:checked, :indeterminate) {
+    forced-color-adjust: none;
+    background: Highlight;
+    border-color: Highlight;
+  }
+
+  .option input[type="radio"]:checked {
+    background: HighlightText;
+  }
+
+  .option input[type="checkbox"]:is(:checked, :indeterminate)::before {
+    border-color: HighlightText;
+  }
+
   .switch-track {
     outline: 1px solid ButtonText;
   }

@@ -76,18 +76,21 @@ export function VideoBar({
       />
       <div className={s['buttons']}>
         <IconButton
+          size="s"
           icon={state.playing ? <PauseIcon /> : <PlayIcon />}
           label={state.playing ? words.pause : words.play}
           disabled={disabled}
           onClick={controls.toggle}
         />
         <IconButton
+          size="s"
           icon={<RewindIcon />}
           label={words.back(skipSeconds)}
           disabled={disabled}
           onClick={() => controls.skip(-skipSeconds)}
         />
         <IconButton
+          size="s"
           icon={<FastForwardIcon />}
           label={words.ahead(skipSeconds)}
           disabled={disabled}
@@ -134,6 +137,7 @@ export function VideoBar({
         {/* They come when the video is there. Without a key, hono/jsx makes one of the button after it, and the focus is on another one */}
         {pip.can ? (
           <IconButton
+            size="s"
             key="picture"
             icon={<PictureInPictureIcon />}
             label={words.pictureInPicture}
@@ -143,6 +147,7 @@ export function VideoBar({
         ) : null}
         {onDock === undefined ? null : (
           <IconButton
+            size="s"
             key="dock"
             ref={dockRef}
             icon={<ShrinkIcon />}
@@ -152,6 +157,7 @@ export function VideoBar({
         )}
         {theater === undefined ? null : (
           <IconButton
+            size="s"
             key="theater"
             icon={<TheaterIcon />}
             label={words.theater}
@@ -161,6 +167,7 @@ export function VideoBar({
         )}
         {full.can ? (
           <IconButton
+            size="s"
             key="full"
             icon={full.on ? <ShrinkIcon /> : <ExpandIcon />}
             label={full.on ? words.exitFullScreen : words.fullScreen}

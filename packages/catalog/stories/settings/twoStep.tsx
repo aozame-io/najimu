@@ -62,7 +62,7 @@ function BackupCodes({ onDone }: { onDone: () => void }) {
       {error === '' ? null : <ErrorBox alert>{error}</ErrorBox>}
       <DialogActions>
         <Button
-          tone="primary"
+          emphasis="strong"
           onClick={() => {
             if (isKept) onDone();
             else setError('Keep the codes first, then tick the box.');
@@ -120,7 +120,7 @@ export function TwoStepSetup({ first = 'scan', onDone }: Props) {
             </Stack>
             <DialogActions>
               <Button closes="two-step">Cancel</Button>
-              <Button tone="primary" onClick={() => setStep('check')}>
+              <Button emphasis="strong" onClick={() => setStep('check')}>
                 Next
               </Button>
             </DialogActions>
@@ -146,7 +146,7 @@ export function TwoStepSetup({ first = 'scan', onDone }: Props) {
               </FormField>
               <DialogActions>
                 <Button onClick={() => setStep('scan')}>Back</Button>
-                <Button type="submit" tone="primary" busy={isBusy}>
+                <Button type="submit" emphasis="strong" busy={isBusy}>
                   Check the code
                 </Button>
               </DialogActions>

@@ -55,7 +55,7 @@ export function drawHome({ base, hero, data, body, logo }: Props): string {
                 <ButtonLink
                   key={link}
                   size="l"
-                  tone={theme === 'brand' ? 'primary' : 'neutral'}
+                  emphasis={theme === 'brand' ? 'strong' : 'normal'}
                   href={hrefOf(base, link)}
                 >
                   {text}

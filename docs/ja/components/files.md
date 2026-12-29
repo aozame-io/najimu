@@ -109,7 +109,7 @@ export default function ChosenFiles() {
         onClear={() => setSelected([])}
         idle={<span>Choose files to download them together.</span>}
       >
-        <Button quiet size="s">
+        <Button emphasis="quiet" size="s">
           Download
         </Button>
       </SelectionBar>
@@ -150,7 +150,7 @@ export default function Preview({ files, open, onOpen, addressOf }: Props) {
       current={open}
       onCurrent={onOpen}
       actions={(file) => (
-        <Button quiet onClick={() => location.assign(addressOf(file))}>
+        <Button emphasis="quiet" onClick={() => location.assign(addressOf(file))}>
           Download
         </Button>
       )}
@@ -225,4 +225,4 @@ export default function PreviewWithViewers({ files, open, onOpen }: Props) {
 
 カタログに、ここの部品で作った見本の画面があります。上のフォルダへのリンク、アップロード、共有、移動、ゴミ箱、プレビューがそろっています。[ファイルをコピーし](https://github.com/aozame-io/najimu/tree/main/packages/catalog/stories/files)、サーバーへのリクエストを `useStorage.ts` に書きます。
 
-<!-- translated from: 375452891ea1 -->
+<!-- translated from: 5db1c9fdd3ed -->

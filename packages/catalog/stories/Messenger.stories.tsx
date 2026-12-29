@@ -6,10 +6,13 @@ import { inEnglish } from './language';
 import { Messenger } from './messenger/Messenger';
 
 /**
- * The screen of a messaging app, to copy: the list of conversations beside the one that is open. On
- * a phone it is one of the two. The answers come from a timer, and nothing leaves the page.
+ * The screen of a messaging app, to copy: the conversations at the side, and the one that is open. The answers come from a timer, and nothing leaves the page.
  */
-const meta: Meta = { title: 'Examples/Messaging app', component: Messenger };
+const meta: Meta = {
+  title: 'Examples/Messaging app',
+  parameters: { place: 'page' },
+  component: Messenger,
+};
 export default meta;
 
 export const Default: StoryObj = {

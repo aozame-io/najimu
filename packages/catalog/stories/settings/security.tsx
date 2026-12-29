@@ -151,7 +151,7 @@ export function Security({ setup }: { setup?: 'scan' | 'keep' | undefined }) {
           {isOn ? (
             <Button opens="two-step-off">Turn off…</Button>
           ) : (
-            <Button tone="primary" opens="two-step">
+            <Button emphasis="strong" opens="two-step">
               Turn on…
             </Button>
           )}

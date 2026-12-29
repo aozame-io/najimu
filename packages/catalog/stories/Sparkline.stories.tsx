@@ -18,6 +18,7 @@ import { inEnglish } from './language';
 const meta: Meta<SparklineProps> = {
   title: 'Data/Charts/Sparkline',
   id: 'charts-sparkline',
+  parameters: { place: 'center' },
   component: Sparkline,
   args: {
     label: 'Orders in the last 12 weeks: up from 120 to 176',

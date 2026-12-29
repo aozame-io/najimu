@@ -14,6 +14,7 @@ const TONES = ['neutral', 'accent', 'success', 'warning', 'danger'] as const;
  */
 const meta: Meta<BadgeProps> = {
   title: 'Components/Badge',
+  parameters: { place: 'center' },
   component: Badge,
   subcomponents: { Dot },
   args: { children: 'Pass', tone: 'success' },

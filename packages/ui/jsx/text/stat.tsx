@@ -40,8 +40,8 @@ export type StatProps = {
   change?: ReactNode;
   /** An arrow in front of `change`. It is not read: the words say it. */
   trend?: StatTrend;
-  /** Whether the change is good or bad. Up is not always good, so it is yours to say. */
-  tone?: 'neutral' | 'success' | 'danger';
+  /** Whether the change is good, to be watched, or bad. Up is not always good, so it is yours to say. */
+  tone?: 'neutral' | 'success' | 'warning' | 'danger';
   /** Small, below everything: where the number comes from, or when. */
   hint?: ReactNode;
   /** For its place on the page. */

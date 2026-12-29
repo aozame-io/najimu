@@ -15,7 +15,6 @@ import {
   ReactionButton,
 } from '@najimu/chat/preact';
 import {
-  ArrowLeftIcon,
   CopyIcon,
   CornerDownLeftIcon,
   EllipsisIcon,
@@ -23,7 +22,7 @@ import {
   TrashIcon,
   UserPlusIcon,
 } from '@najimu/icons';
-import { Avatar, IconButton, Menu, MenuItem } from '@najimu/ui/preact';
+import { Avatar, Menu, MenuItem } from '@najimu/ui/preact';
 
 import { useState, type ReactNode } from '#jsx';
 
@@ -47,12 +46,10 @@ export type ConversationProps = {
   onSend: (text: string, replyTo?: string) => void;
   onReact: (id: string, emoji: string) => void;
   onRemove: (id: string) => void;
-  /** On a narrow screen: back to the list. */
-  onBack: () => void;
 };
 
-/** One conversation: who it is with, the messages and the field. Give it `key={talk.id}`. */
-export function Conversation({ talk, onSend, onReact, onRemove, onBack }: ConversationProps) {
+/** One conversation: the messages and the field. Give it `key={talk.id}`. */
+export function Conversation({ talk, onSend, onReact, onRemove }: ConversationProps) {
   const [replyTo, setReplyTo] = useState<Message | undefined>(undefined);
   const { messages, members } = talk;
   const byId = (id: string | undefined) => messages.find((message) => message.id === id);
@@ -126,24 +123,15 @@ export function Conversation({ talk, onSend, onReact, onRemove, onBack }: Conver
 
   return (
     <section className={s['conversation']} aria-label={talk.name}>
-      <header className={s['head']}>
-        <span className={s['back']}>
-          <IconButton icon={<ArrowLeftIcon />} label="All conversations" onClick={onBack} />
-        </span>
-        <Avatar name={talk.name} square={talk.group === true} isNamed />
-        <h2 className={s['title']}>{talk.name}</h2>
-      </header>
       {pinned === undefined ? null : (
-        <div className={s['pinned']}>
-          <ChatQuote
-            name={pinned.name}
-            label="Pinned"
-            icon={<PinIcon />}
-            onOpen={() => goTo(pinned.id)}
-          >
-            {pinned.text}
-          </ChatQuote>
-        </div>
+        <ChatQuote
+          name={pinned.name}
+          label="Pinned"
+          icon={<PinIcon />}
+          onOpen={() => goTo(pinned.id)}
+        >
+          {pinned.text}
+        </ChatQuote>
       )}
       <Chat className={s['chat']}>
         <ChatMessages label="Messages">{messages.map(draw)}</ChatMessages>

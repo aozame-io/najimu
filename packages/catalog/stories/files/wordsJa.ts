@@ -74,4 +74,5 @@ export const jaFiles = {
     '棚は月曜日に届きます。看板のことは、ベンが印刷所に聞きます。',
   'We open on March 6.': '3 月 6 日に開店します。',
   'Open the first file': '最初のファイルを開く',
+  'Ben Okafor shared “New shop”.': 'ベン・オカフォーが「新しい店」を共有しました。',
 };
