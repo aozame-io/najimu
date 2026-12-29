@@ -43,17 +43,27 @@ export function LanguageMenu({ page }: { page: Page }) {
   );
 }
 
-/** The other versions. A build that is not of a channel has none. */
+/** `alpha.8` of `v0.2.0-alpha.8`: beside the name there is no room for more. The menu has it whole. */
+const short = (label: string): string => label.replace(/^v[\d.]+-/u, '');
+
+/** The version, with a menu of the others. A build that is not of a channel has none. */
 export function VersionMenu({ page: { code, channel } }: { page: Page }) {
   const { words } = useLanguage(code);
   const { label, menu, notice } = channel;
+  const isAlone = menu.length < 2;
   // A build on one's own computer, or of a project without versions
-  if (menu.length < 2) return notice === undefined && label === 'main' ? null : <>{label}</>;
+  if (isAlone && notice === undefined && label === 'main') return null;
   return (
-    <Menu label={`${words.version}: ${label}`} align="end">
-      {menu.map(({ text, link }) => (
-        <MenuItem key={link} title={text} href={link} />
-      ))}
-    </Menu>
+    <span class="g-version" role="group" aria-label={words.version}>
+      {isAlone ? (
+        short(label)
+      ) : (
+        <Menu label={short(label)}>
+          {menu.map(({ text, link }) => (
+            <MenuItem key={link} title={text} href={link} />
+          ))}
+        </Menu>
+      )}
+    </span>
   );
 }

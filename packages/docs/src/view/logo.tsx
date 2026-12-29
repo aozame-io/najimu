@@ -14,7 +14,7 @@ export function Logo({ page }: { page: Pick<Page, 'base' | 'code' | 'guide'> }) 
         // oxlint-disable-next-line react/no-danger -- the file of the project's own logo, read while building
         <span class="g-logo" aria-hidden="true" dangerouslySetInnerHTML={{ __html: logo }} />
       )}
-      {aboutOf(site, page).name}
+      <span>{aboutOf(site, page).name}</span>
     </a>
   );
 }
