@@ -105,6 +105,20 @@ export default function Meeting() {
 Without a `theme`, the parts have the one around them: that of the `data-najimu-theme` on your page, or light if there is none. `useUi`
 does not know that one, and says `light` until a theme is chosen with it.
 
+### The top and the bottom of the page
+
+A page inside the outermost `UiProvider` stops at its top and bottom. It does not bounce there, as pages do on a Mac and an iPhone, so nobody sees what lies
+behind your app. Swiping sideways to the page before still works, and so does scrolling on from a page in an `<iframe>`. `page={false}` leaves the page
+as it is.
+
+On a phone, pulling the page down to load it again goes away with it. If your app needs that, bring both back in your CSS:
+
+```css
+html {
+  overscroll-behavior-y: auto;
+}
+```
+
 ## Your own colors
 
 Give `UiProvider` your `tokens`: colors, corners, spaces, shadows, sizes and fonts. A color is one value for both themes, or one for each:

@@ -101,6 +101,18 @@ export default function Meeting() {
 
 `theme` を省くと、部品は周りのテーマに合わせます。ページに `data-najimu-theme` があればそのテーマ、無ければライトです。`useUi` は周りのテーマを知らないので、`useUi` でテーマを選ぶまでは `light` を返します。
 
+### ページの上と下の端 {#the-top-and-the-bottom-of-the-page}
+
+いちばん外側の `UiProvider` が入ったページは、上と下の端で止まります。Mac や iPhone のページのように端で跳ね返らないので、アプリの背後は見えません。横へのスワイプで前のページに戻る操作と、`<iframe>` の中から外のページへ続けてスクロールする操作は、そのまま使えます。`page={false}` を渡すと、ページの動きは変わりません。
+
+スマホでは、ページを下に引いて読み込み直す操作も使えなくなります。アプリに必要なら、CSS で両方を元に戻せます。
+
+```css
+html {
+  overscroll-behavior-y: auto;
+}
+```
+
 ## 自分の色を使う {#your-own-colors}
 
 `UiProvider` に `tokens` を渡します。色、角丸、大きさ、書体を決められます。色は、両方のテーマで同じ 1 つの値か、テーマごとの値で書きます。
@@ -327,4 +339,4 @@ export default function OwnButtons() {
 
 部品自身のクラス名（`najimu-button-btn` など）に CSS を書かないでください。内部の都合で付けた名前なので、どのバージョンでも変わることがあります。
 
-<!-- translated from: 880a132dbd11 -->
+<!-- translated from: e6a25a022906 -->

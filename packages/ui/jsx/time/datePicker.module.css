@@ -19,6 +19,7 @@
   padding: var(--najimu-space-m);
   margin: 0;
   overflow: auto;
+  overscroll-behavior: contain;
   color: var(--najimu-text);
   background: var(--najimu-surface-raised);
   border: 1px solid var(--najimu-border);

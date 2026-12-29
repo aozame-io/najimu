@@ -101,7 +101,7 @@ body:has(.app-layout) {
   padding-block-end: calc(var(--najimu-space-xl) + var(--najimu-safe-bottom));
   padding-inline-start: calc(var(--najimu-space-xl) + var(--najimu-safe-start));
   overflow: auto;
-  overscroll-behavior: contain;
+  overscroll-behavior-y: none;
 }
 
 /* A `Sidebar` has its own room around it, and scrolls by itself */
@@ -150,6 +150,7 @@ body:has(.app-layout) {
   padding-block-end: calc(var(--najimu-space-xl) + var(--najimu-safe-bottom));
   padding-inline-end: calc(var(--najimu-space-xl) + var(--najimu-safe-end));
   overflow: auto;
+  overscroll-behavior-y: none;
 }
 
 /* Folded to a row of icons */

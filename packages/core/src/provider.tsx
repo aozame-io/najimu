@@ -42,8 +42,8 @@ export type UiProviderProps = {
   words?: WordsByLanguage | undefined;
   /**
    * `false` writes nothing outside of it, for a few parts in a page with a theme of its own. Else the
-   * outermost provider gives its theme and its tokens to `<html>` too. Without a `theme`, the parts then
-   * have the one that is around them.
+   * outermost provider gives its theme and its tokens to `<html>` too, and the page does not bounce at its
+   * top and bottom. Without a `theme`, the parts then have the one that is around them.
    */
   page?: boolean;
   /** Called when the app changed one with `useUi`, to keep it for the next visit. */
@@ -152,6 +152,11 @@ export function UiProvider({
   const allWords = useMemo(() => addWords(outerAll, words), [outerAll, words]);
   const ownWords = wordsFor(locale, allWords);
   const css = isOutermost && styles ? givenStyles() : '';
+  // A page shown in another one hands its scrolling on: else the wheel would stop over it
+  const [isFramed, setIsFramed] = useState(false);
+  useEffect(() => {
+    setIsFramed(globalThis.parent !== globalThis.self);
+  }, []);
   return (
     <UiContext.Provider value={ui}>
       <LocaleContext.Provider value={locale}>
@@ -160,7 +165,7 @@ export function UiProvider({
             <TokensContext.Provider value={style}>
               <PageThemeContext.Provider value={isPageTheme}>
                 <div
-                  className={s['provider']}
+                  className={`${s['provider'] ?? ''}${writesPage && !isFramed ? ` ${s['is-page'] ?? ''}` : ''}`}
                   lang={locale}
                   dir={dir ?? (locale === undefined ? undefined : directionOf(locale))}
                   data-najimu-theme={isPageTheme ? around : theme}
