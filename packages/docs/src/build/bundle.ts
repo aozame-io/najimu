@@ -54,20 +54,27 @@ async function writeFonts(out: string): Promise<{ css: string; sans: string | un
   };
 }
 
+/** A value as code. What ends a script or a line in a string is written as an escape. */
+const literal = (value: unknown): string =>
+  JSON.stringify(value).replaceAll(
+    /[<>\u2028\u2029]/gu,
+    (sign) => `\\u${(sign.codePointAt(0) ?? 0).toString(16).padStart(4, '0')}`,
+  );
+
 /** The script that starts the pages, with the config and the files of the project in it. */
 function clientOf(docs: Docs, site: Site, root: string): string {
-  const load = (file: string): string => `() => import(${JSON.stringify(resolve(root, file))})`;
+  const load = (file: string): string => `() => import(${literal(resolve(root, file))})`;
   const islands = [
     ...Object.entries(docs.blocks),
     ...Object.entries(docs.pages).map(([page, given]) => [pageIsland(page), given] as const),
   ].flatMap(([name, given]) =>
-    typeof given === 'string' ? [`${JSON.stringify(name)}: ${load(given)},`] : [],
+    typeof given === 'string' ? [`${literal(name)}: ${load(given)},`] : [],
   );
   const styles = docs.styles.filter(({ pages }) => pages === undefined);
   return [
-    `import { start } from ${JSON.stringify(VIEW)};`,
-    ...styles.map(({ file }) => `import ${JSON.stringify(resolve(root, file))};`),
-    `start(${JSON.stringify(site)}, {`,
+    `import { start } from ${literal(VIEW)};`,
+    ...styles.map(({ file }) => `import ${literal(resolve(root, file))};`),
+    `start(${literal(site)}, {`,
     `islands: {\n${islands.join('\n')}\n},`,
     ...(docs.searchMore === undefined ? [] : [`more: ${load(docs.searchMore)},`]),
     '});',

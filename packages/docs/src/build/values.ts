@@ -26,8 +26,9 @@ async function logoOf(root: string, file: string | undefined): Promise<string> {
   if (!isWritten && extname(file) !== '.svg')
     return `<img src="${escapeHtml(await dataUrl(root, file))}" alt="">`;
   const text = isWritten ? file : await Bun.file(resolve(root, file)).text();
-  const [svg] = /<svg[\s\S]*<\/svg>/u.exec(text) ?? [];
-  if (svg === undefined) throw new Error(`${file} is not an SVG`);
+  const [first, last] = [text.indexOf('<svg'), text.lastIndexOf('</svg>')];
+  if (first === -1 || last < first) throw new Error(`${file} is not an SVG`);
+  const svg = text.slice(first, last + '</svg>'.length);
   return /<style|\sid=/u.test(svg) ? `<img src="${escapeHtml(svgUrl(svg))}" alt="">` : svg;
 }
 
