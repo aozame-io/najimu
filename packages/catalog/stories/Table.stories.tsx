@@ -102,7 +102,14 @@ const FIELDS = [
 /** `narrow="stack"` puts the cells of a row below each other where the table has no room. Each `TableSection` names the rows below it. */
 export const Stacked: StoryObj<TableProps> = {
   args: { label: 'Props', narrow: 'stack' },
-  globals: { viewport: { value: 'mobile1' } },
+  // As in a panel at the side: what counts is the room of the table, not the window
+  decorators: [
+    (Story) => (
+      <div style={{ maxWidth: '360px' }}>
+        <Story />
+      </div>
+    ),
+  ],
   render: ({ label, narrow = 'scroll' }) => (
     <Table label={label} narrow={narrow}>
       <thead>
