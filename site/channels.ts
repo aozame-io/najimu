@@ -7,11 +7,12 @@
  */
 import { channelEnv as envOf, currentChannel as channelIn, type Channel } from '@najimu/docs';
 
-import docs from './docs.config';
+import { SITE } from './meta';
 
 export { channels } from '@najimu/docs';
 
 export const channelEnv = (channel: Channel, all: Channel[]): Record<string, string> =>
-  envOf(docs, channel, all);
+  envOf({ url: SITE }, channel, all);
 
-export const currentChannel = (env: Record<string, string | undefined>) => channelIn(docs, env);
+export const currentChannel = (env: Record<string, string | undefined>) =>
+  channelIn({ url: SITE }, env);

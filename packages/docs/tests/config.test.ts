@@ -29,11 +29,13 @@ describe('設定', () => {
     expect(a.storage).toEqual({
       language: 'okeru-pwa-docs-language',
       theme: 'okeru-pwa-docs-theme',
+      layout: 'okeru-pwa-docs-layout',
     });
     expect(b.storage.theme).toBe('soroe-docs-theme');
     expect(example({ storage: { theme: 'kept' } }).storage).toEqual({
       language: 'example-docs-language',
       theme: 'kept',
+      layout: 'example-docs-layout',
     });
   });
 

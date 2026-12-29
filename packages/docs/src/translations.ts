@@ -12,6 +12,10 @@ const sourceHash = (source: string): string =>
 export const isCurrent = (source: string, translation: string): boolean =>
   MARK.exec(translation)?.[1] === sourceHash(source);
 
+/** The same for a project that may not use the mark: a page without it says nothing of how old it is. */
+export const isBehind = (source: string, translation: string): boolean =>
+  MARK.test(translation) && !isCurrent(source, translation);
+
 /** Marks a page as translated from the original as it is now. */
 export const stamp = (source: string, translation: string): string =>
   `${translation.replace(MARK, '').trimEnd()}\n\n<!-- translated from: ${sourceHash(source)} -->\n`;

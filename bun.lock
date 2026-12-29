@@ -188,10 +188,21 @@
     "packages/docs": {
       "name": "@najimu/docs",
       "version": "0.2.0-alpha.5",
+      "bin": {
+        "najimu-docs": "./src/cli.ts",
+      },
       "dependencies": {
         "@najimu/core": "workspace:*",
+        "@najimu/icons": "workspace:*",
+        "@najimu/theme": "workspace:*",
+        "@najimu/ui": "workspace:*",
+        "markdown-it": "^15.2.2",
         "minisearch": "^7.3.0",
+        "preact-render-to-string": "^6.8.4",
         "shiki": "^4.8.3",
+      },
+      "devDependencies": {
+        "preact": "11.3.0",
       },
     },
     "packages/files": {
@@ -393,7 +404,6 @@
       "devDependencies": {
         "@fontsource-variable/noto-sans-jp": "5.3.2",
         "@najimu/docs": "workspace:*",
-        "markdown-it": "15.2.2",
         "oxc-parser": "0.162.0",
         "oxc-resolver": "11.25.0",
         "preact": "11.3.0",

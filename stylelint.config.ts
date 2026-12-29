@@ -55,6 +55,16 @@ export default {
       },
     },
     {
+      // ガイドの画面。部品ではなくページで、束ねるのは利用者のガイドを作るとき（決まった名前のクラスを、使う側の CSS も指せる）。
+      // 大きさは部品のものより 1 つ大きく、置き換えるのは frame.css だけ
+      files: ['packages/docs/**/*.css'],
+      rules: {
+        'najimu/token-values': null,
+        'najimu/known-tokens': null,
+        'najimu/modules-only': null,
+      },
+    },
+    {
       // provider: 端末の設定に合わせるときの、ダークのトークン。purpose.css と同じ行（試験で比べる）。
       // look: 部品 1 つの大きさと色。中で使うトークンを置き換えて効かせる
       files: ['packages/core/src/provider.module.css', 'packages/ui/jsx/lib/look.module.css'],

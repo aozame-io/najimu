@@ -19,15 +19,26 @@
     "url": "git+https://github.com/aozame-io/najimu.git",
     "directory": "packages/docs"
   },
-  "//": "まだ npm に出さない（pack.ts が無い）。Najimu のガイド（site/）だけが使う。ビルドは Bun で動き、search だけがブラウザーでも動く",
+  "//": "npm に出すのは pack.ts が書き出したもの。ここは元のファイルで、このリポジトリのガイド（site/）と試験が読む",
   "type": "module",
   "exports": {
     ".": "./src/index.ts",
-    "./search": "./src/search.ts"
+    "./view": "./src/view/client.tsx"
   },
   "dependencies": {
     "@najimu/core": "workspace:*",
+    "@najimu/icons": "workspace:*",
+    "@najimu/theme": "workspace:*",
+    "@najimu/ui": "workspace:*",
+    "markdown-it": "^15.2.2",
     "minisearch": "^7.3.0",
+    "preact-render-to-string": "^6.8.4",
     "shiki": "^4.8.3"
+  },
+  "devDependencies": {
+    "preact": "11.3.0"
+  },
+  "bin": {
+    "najimu-docs": "./src/cli.ts"
   }
 }

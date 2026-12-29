@@ -53,7 +53,11 @@ export default {
         'e2e/screenReader/{install,run,playwright.config}.ts',
       ],
     },
-    'packages/docs': { project: ['**/*.ts'] },
+    // tests/fixtures は、試験が利用者のプロジェクトとして組み立てる
+    'packages/docs': {
+      entry: ['pack.ts', 'tests/fixtures/site/{docs.config.ts,parts/*.tsx}'],
+      project: ['**/*.{ts,tsx}'],
+    },
     'packages/theme': { entry: ['pack.ts'] },
     'packages/icons': { entry: ['src/all.ts', 'cut.ts'], project: ['**/*.{ts,tsx}'] },
     'packages/ui': {
@@ -68,8 +72,8 @@ export default {
       ],
       project: part.project,
     },
-    // サイト。scripts/site.ts から読む。client.tsx は site/guide/bundle.ts がパスで束ねる
-    site: { entry: ['view/client.tsx'], project: ['**/*.{ts,tsx}'] },
+    // サイト。scripts/site.ts から読む。view/ の部品は、docs.config.ts がファイルの名前で渡す
+    site: { entry: ['view/*.tsx'], project: ['**/*.{ts,tsx}'] },
     // サンプルアプリ。入口は build.ts が名前で束ねる。hono のアプリは、写してから読む
     samples: {
       entry: ['{react,preact,hono}/*/main.tsx', 'preact/barMain.tsx'],

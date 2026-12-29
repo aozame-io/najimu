@@ -1,3 +1,5 @@
+export { buildDocs, type BuildOptions, type BuiltSite } from './build/build';
+export { previewDocs, serveDocs, type ServeOptions } from './build/serve';
 export {
   channelEnv,
   channels,
@@ -6,7 +8,17 @@ export {
   type ChannelNotice,
   type CurrentChannel,
 } from './channels';
-export { defineDocs, type Docs, type DocsConfig, type Language } from './config';
+export {
+  defineDocs,
+  type Docs,
+  type DocsConfig,
+  type ExpandedPage,
+  type Language,
+  type Localized,
+  type NavItem,
+  type PageInfo,
+  type StyleFile,
+} from './config';
 export { filesFor, pathIn, serveFrom } from './files';
 export { firstLanguageScript } from './firstLanguage';
 export { createHighlight } from './highlight';
@@ -26,5 +38,17 @@ export {
 } from './pages';
 export { searchEntries } from './searchEntries';
 export { sitemapOf, type SitemapPage } from './sitemap';
+export type {
+  BlockProps,
+  Hero,
+  PageProps,
+  SearchMore,
+  SearchRow,
+  SiteTools,
+  StaticBlock,
+  StaticPage,
+  StaticPageProps,
+} from './slots';
 export { themeCss } from './theme';
 export { isCurrent, stamp } from './translations';
+export type { DocsWords } from './words';

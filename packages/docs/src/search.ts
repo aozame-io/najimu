@@ -14,7 +14,7 @@ export type Entry = {
   text: string;
 };
 
-export type Found = { id: string; title: string; description: string; group: string };
+type Found = { id: string; title: string; description: string; group: string };
 export type Search = (words: string) => Found[];
 
 /** The longer the list, the more a person has to look for it again. */

@@ -1,0 +1,121 @@
+/** Writes the whole site, and stops when something in it leads nowhere. */
+import { mkdir, readdir, rm } from 'node:fs/promises';
+import { join, resolve } from 'node:path';
+
+import { currentChannel, type CurrentChannel } from '../channels';
+import type { Docs } from '../config';
+import { LLMS_FILE, llmsText } from '../llms';
+import { deadLinks, originalPages, readSidebar } from '../pages';
+import { searchEntries } from '../searchEntries';
+import { sitemapOf } from '../sitemap';
+import { markdownPath } from '../view/page';
+import { bundle } from './bundle';
+import { createPages, searchFile, type Built } from './pages';
+import { siteOf } from './values';
+
+export type BuildOptions = {
+  /** The root of the project, where the paths of the config start. Else the folder it runs in. */
+  root?: string;
+  /** Which version this is. Else what `channelEnv` put into the environment. */
+  channel?: CurrentChannel;
+};
+
+export type BuiltSite = {
+  /** The folder with the finished site. Other files can be added to it. */
+  out: string;
+  channel: CurrentChannel;
+  /** The files with their HTML: `ja/forms.html`. */
+  pages: ReadonlyMap<string, string>;
+};
+
+/** For files on the way, in the project so that they find its packages. */
+export const cacheOf = (root: string): string => join(root, 'node_modules/.cache/najimu-docs');
+
+/** The pages that no one can get to, as the menu does not have them. The top page has the logo. */
+async function unlisted(docs: Docs, folder: string): Promise<string[]> {
+  const sections = await readSidebar(docs, folder);
+  const listed = new Set(sections.flatMap(({ items }) => items.map(({ link }) => link.slice(1))));
+  const pages = await originalPages(docs, folder);
+  return pages
+    .filter((page) => page !== 'index.md' && !listed.has(page))
+    .map((page) => `${docs.folder}/${page} is not in ${docs.folder}/README.md`);
+}
+
+/** Only a folder that a build made is emptied: `out` could be anything. */
+async function empty(out: string): Promise<void> {
+  const files = await readdir(out).catch((): string[] => []);
+  if (files.length > 0 && !files.includes('404.html'))
+    throw new Error(`${out} has other files in it. Empty it, or set another folder as \`out\``);
+  await rm(out, { recursive: true, force: true });
+  await mkdir(out, { recursive: true });
+}
+
+/** The lists for an AI, one for each language. */
+const writeLlms = (docs: Docs, folder: string, out: string, home: string): Promise<unknown> =>
+  Promise.all(
+    [undefined, ...Object.keys(docs.translations)].map(async (code) => {
+      const language = code === undefined ? docs.original : docs.translations[code];
+      const sections = await readSidebar(docs, folder, code);
+      const text = llmsText(docs, home, language?.description ?? '', sections);
+      await Bun.write(join(out, code ?? '', LLMS_FILE), text);
+    }),
+  );
+
+/** The file for the search in one language. */
+const searchIn = (code: string | undefined, all: readonly Built[]): string =>
+  JSON.stringify(
+    all
+      .filter(({ page }) => page.code === code)
+      .flatMap(({ page, text }) => searchEntries(page.path, page.title, text)),
+  );
+
+export async function buildDocs(docs: Docs, options: BuildOptions = {}): Promise<BuiltSite> {
+  const { root = process.cwd(), channel = currentChannel(docs, process.env) } = options;
+  const out = resolve(root, docs.out);
+  const folder = resolve(root, docs.folder);
+  const lost = await unlisted(docs, folder);
+  if (lost.length > 0) throw new Error(lost.join('\n'));
+  await empty(out);
+  const site = await siteOf(docs, root);
+  const [assets, pages] = await Promise.all([
+    bundle(docs, site, { root, out, cache: cacheOf(root) }),
+    createPages(docs, { root, channel, site }),
+  ]);
+  const files = await pages.list();
+  const built = await Promise.all(files.map(pages.build));
+  const drawn = new Map(built.map(({ file, draw }) => [file, draw(assets)] as const));
+  const texts = built.flatMap(({ page, markdown }) => {
+    const text = markdown();
+    return text === undefined ? [] : [[markdownPath(page.path), text] as const];
+  });
+  await Promise.all([
+    ...[...drawn, ...texts, ['404.html', pages.missing(assets)] as const].map(([file, text]) =>
+      Bun.write(join(out, file), text),
+    ),
+    ...[undefined, ...Object.keys(docs.translations)].map((code) =>
+      Bun.write(join(out, searchFile(docs, code)), searchIn(code, built)),
+    ),
+    writeLlms(docs, folder, out, docs.url + channel.path),
+    // Only the root is for search engines: the other channels have the same pages
+    ...(channel.path === ''
+      ? [
+          Bun.write(
+            join(out, 'sitemap.xml'),
+            sitemapOf(
+              docs,
+              built.map(({ page }) => page),
+            ),
+          ),
+        ]
+      : []),
+  ]);
+  const dead = deadLinks(
+    docs,
+    drawn,
+    docs.base + channel.path,
+    texts.map(([file]) => file),
+  );
+  if (dead.length > 0)
+    throw new Error(dead.map(({ page, href }) => `${page}: ${href} leads nowhere`).join('\n'));
+  return { out, channel, pages: drawn };
+}

@@ -1,6 +1,7 @@
 /** @jsxImportSource preact */
 /** トップページの、見た目を選べる部品の並び。変わるのは UiProvider のトークンだけ。 */
-import { LineChart } from '@najimu/charts/preact';
+import { chartsJa, chartsZhHans, LineChart } from '@najimu/charts/preact';
+import type { BlockProps } from '@najimu/docs';
 import {
   Avatar,
   Badge,
@@ -94,7 +95,7 @@ function Shop({ code }: { code: string | undefined }) {
   );
 }
 
-export function Stage({ code }: { code: string | undefined }) {
+export default function Stage({ language: code }: BlockProps) {
   const text = homeTexts(code).stage;
   const [name, setName] = useState<LookName>('najimu');
   const [day, setDay] = useState<string | undefined>(DAY);
@@ -109,7 +110,7 @@ export function Stage({ code }: { code: string | undefined }) {
           onChange={setName}
         />
       </div>
-      <UiProvider page={false} {...look}>
+      <UiProvider page={false} words={{ ja: chartsJa, zh: chartsZhHans }} {...look}>
         <div class="g-stage">
           <Card>
             <Stat label={text.today} value="84" change={text.change} trend="up" tone="success" />
