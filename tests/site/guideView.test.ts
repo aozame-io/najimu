@@ -1,15 +1,15 @@
 /** ガイドの画面（site/view/）のうち、計算だけの所。動きは e2e/guide.spec.ts */
 import { afterEach, describe, expect, test } from 'bun:test';
 
+import { searchEntries } from '@najimu/docs';
+import { excerpt, searchIn, tokenize } from '@najimu/docs/search';
 import { h } from 'preact';
 import { renderToString } from 'preact-render-to-string';
 import { useId } from 'preact/hooks';
 
-import { searchEntries } from '../../site/guide/searchEntries';
 import { isNear } from '../../site/view/navigation';
 import { ownIds } from '../../site/view/ownIds';
 import type { Page } from '../../site/view/page';
-import { excerpt, searchIn, tokenize } from '../../site/view/searchIndex';
 import { applyTheme } from '../../site/view/theme';
 import { BASE, PAGE } from './guidePage';
 

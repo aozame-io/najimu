@@ -1,7 +1,6 @@
 /**
- * 訳のページが、どの原文から訳したものかの印。ページの最後のコメントに、原文の中身のハッシュを書いておく。
- * 原文だけが変わると印が合わなくなり、サイトがそのページの上に「訳が追いついていない」と出す
- * （原文を直す PR を、訳が無いからと止めない）。
+ * Which original a translated page was made from: a comment at its end has the hash of that text. Once only the
+ * original changes, they no longer match, and the site says so on top of the page.
  */
 import { createHash } from 'node:crypto';
 
@@ -13,6 +12,6 @@ const sourceHash = (source: string): string =>
 export const isCurrent = (source: string, translation: string): boolean =>
   MARK.exec(translation)?.[1] === sourceHash(source);
 
-/** 今の原文から訳した、という印を付け直す */
+/** Marks a page as translated from the original as it is now. */
 export const stamp = (source: string, translation: string): string =>
   `${translation.replace(MARK, '').trimEnd()}\n\n<!-- translated from: ${sourceHash(source)} -->\n`;

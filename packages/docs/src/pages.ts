@@ -1,0 +1,133 @@
+/**
+ * Reads the Markdown of the folder as it is written for GitHub. The menu comes from the table of contents (`README.md`,
+ * one for every language), so a new page needs only a line there.
+ */
+import { join, posix } from 'node:path';
+
+import type { Docs } from './config';
+
+type SidebarItem = { text: string; link: string };
+export type SidebarSection = { text: string; collapsed: boolean; items: SidebarItem[] };
+
+/** `ja/faq.md` is `faq.md` in the language `ja`. Undefined for a page of the original. */
+export function translationOf(
+  { translations }: Pick<Docs, 'translations'>,
+  page: string,
+): { code: string; source: string } | undefined {
+  const code = page.split('/', 1)[0] ?? '';
+  return Object.hasOwn(translations, code)
+    ? { code, source: page.slice(code.length + 1) }
+    : undefined;
+}
+
+/** The pages of the original that are on the site, as paths in `folder`. */
+export async function originalPages(docs: Docs, folder: string): Promise<string[]> {
+  const pages = await Array.fromAsync(new Bun.Glob('**/*.md').scan({ cwd: folder }));
+  return pages
+    .filter((page) => !docs.isExcluded(page) && translationOf(docs, page) === undefined)
+    .toSorted();
+}
+
+/** The `##` headings with the links below them. With only a few of them, all start open. */
+export function sidebarFromReadme(docs: Docs, readme: string, code?: string): SidebarSection[] {
+  const base = code === undefined ? '/' : `/${code}/`;
+  const sections = readme.split(/^## /mu).slice(1);
+  return sections.flatMap((section, index) => {
+    const heading = section.slice(0, section.indexOf('\n')).trim();
+    const items = [...section.matchAll(/\[([^[\]]+)\]\(\.\/([^()#]+)\)/gu)].flatMap(
+      ([, text = '', path = '']) =>
+        !path.endsWith('.md') || docs.isExcluded(path)
+          ? []
+          : [{ text: text.replace(/^\w/u, (c) => c.toUpperCase()), link: `${base}${path}` }],
+    );
+    return items.length === 0
+      ? []
+      : [{ text: heading, collapsed: sections.length > 3 && index > 1, items }];
+  });
+}
+
+export async function readSidebar(
+  docs: Docs,
+  folder: string,
+  code?: string,
+): Promise<SidebarSection[]> {
+  const readme = await Bun.file(join(folder, code ?? '', 'README.md')).text();
+  return sidebarFromReadme(docs, readme, code);
+}
+
+/**
+ * Where a link of a page goes on the site, or undefined where it stays as it is written. A file that is not on the
+ * site is in the repository. The base of the site is not in it.
+ */
+export function siteHref(docs: Docs, page: string, href: string): string | undefined {
+  const own = docs.resolveLink(page, href);
+  if (own !== undefined) return own;
+  if (/^(?:[a-z]+:|[/#])/iu.test(href)) return undefined;
+  const { folder, repository } = docs;
+  const [path = '', hash] = href.split('#');
+  const target = posix.join(folder, posix.dirname(page), path);
+  const isOnSite =
+    target.startsWith(`${folder}/`) && !docs.isExcluded(target.slice(folder.length + 1));
+  if (isOnSite || repository === undefined) return undefined;
+  return `${repository}/blob/main/${target}${hash === undefined ? '' : `#${hash}`}`;
+}
+
+/** A line break between two Chinese or Japanese characters, or beside a full-width mark */
+const BETWEEN_CJK =
+  /[\p{sc=Han}\p{sc=Hira}\p{sc=Kana}\u3000-\u303F\u30FC\uFF00-\uFFEF“”]\n[\p{sc=Han}\p{sc=Hira}\p{sc=Kana}\u3000-\u303F\u30FC\uFF00-\uFFEF“”]|[、。，；：（）「」]\n|\n[、。，；：（）「」]/u;
+
+/**
+ * Takes the line breaks out of Chinese and Japanese text, which would show as spaces. `tokens` are those inside a block
+ * of markdown-it; what is not text, such as the start of a link, is passed over.
+ */
+export function joinCjkLines(tokens: { type: string; content: string }[]): void {
+  const inline = tokens.filter(({ type, content }) => content !== '' || type === 'softbreak');
+  inline.forEach((token, i) => {
+    const before = inline[i - 1]?.content.slice(-1) ?? '';
+    const after = inline[i + 1]?.content.slice(0, 1) ?? '';
+    if (token.type === 'softbreak' && BETWEEN_CJK.test(`${before}\n${after}`)) token.type = 'text';
+  });
+}
+
+/** The id of a heading, as GitHub makes it: the links in the Markdown have to work there too. */
+export const slugify = (heading: string): string =>
+  heading
+    .trim()
+    .toLowerCase()
+    .replaceAll(/[^\p{L}\p{M}\p{N}\p{Pc} -]/gu, '')
+    .replaceAll(' ', '-');
+
+export type DeadLink = { page: string; href: string };
+
+/**
+ * The links that go to no page, or to no heading of it. `pages` are the paths of the built files with their HTML,
+ * `base` is the path of this build, and `files` are other files that are there.
+ */
+export function deadLinks(
+  { folders }: Pick<Docs, 'folders'>,
+  pages: ReadonlyMap<string, string>,
+  base: string,
+  files: readonly string[] = [],
+): DeadLink[] {
+  const others = new Set(files);
+  const dead = new Map<string, DeadLink>();
+  pages.forEach((html, page) => {
+    [...html.matchAll(/<a [^<>]*?href="([^"#]*)(?:#([^"]+))?"/gu)].forEach(
+      ([, path = '', hash]) => {
+        if (/^(?:[a-z][\w+.-]*:|\/\/)/iu.test(path)) return;
+        const from = path === '' ? page : posix.join(posix.dirname(page), path);
+        const [site = ''] = (path.startsWith(base) ? path.slice(base.length) : from).split('?', 1);
+        if (others.has(site) || folders.some((dir) => site.startsWith(`${dir}/`))) return;
+        const file = site.replace(/(?:(^|\/)|\.html)$/u, (_, dir: string | undefined) =>
+          dir === undefined ? '' : `${dir}index`,
+        );
+        const target = pages.get(`${file}.html`);
+        const isThere = hash === undefined || target?.includes(`id="${decodeURIComponent(hash)}"`);
+        if (target !== undefined && isThere === true) return;
+        const href = `${path}${hash === undefined ? '' : `#${hash}`}`;
+        dead.set(`${page} ${href}`, { page, href });
+      },
+    );
+  });
+  return [...dead.values()];
+}

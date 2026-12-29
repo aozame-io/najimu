@@ -1,8 +1,8 @@
-/** 検索が読むファイルの中身。出来上がった本文を、見出しごとに分ける。 */
-import type { Entry } from '../view/searchIndex';
-import { textOfHtml } from './escape';
+/** What the search reads: the finished page, cut at its headings. */
+import { textOfHtml } from './html';
+import type { Entry } from './search';
 
-/** `<h2 id="…">` の前で分ける。props の表や見本のコードも、見出しの下の文として探せる */
+/** Tables and code can be found too, as the text below their heading. The id has to be the first attribute. */
 export function searchEntries(path: string, title: string, html: string): Entry[] {
   return html.split(/(?=<h[1-6] id=")/u).flatMap((part) => {
     const head = /^<h(?<level>\d) id="(?<id>[^"]+)"[^>]*>(?<text>[\s\S]*?)<\/h\d>/u.exec(part);

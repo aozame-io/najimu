@@ -4,15 +4,15 @@ import { posix } from 'node:path';
  * docs/ の 1 ページを HTML にする。見た目は Najimu の Markdown の部品（@najimu/markdown）のクラスを使う。
  * 部品そのもので描かないのは、見出しの `{#id}` や、動く見本のような HTML を、部品が（安全のために）通さないため。
  */
+import { escapeHtml, joinCjkLines, siteHref, slugify } from '@najimu/docs';
 import MarkdownIt, { type Token } from 'markdown-it';
 
-import { joinCjkLines, siteHref, slugify } from '../docs';
+import docs from '../docs.config';
 import { translationOf } from '../locales';
 import { withUi } from '../ui/markdown';
 import type { Described } from '../ui/props';
 import { ICONS, type Heading } from '../view/page';
 import { copyButton } from './copyButton';
-import { escapeHtml } from './escape';
 
 import s from '../../packages/markdown/src/markdown.module.css';
 
@@ -36,7 +36,7 @@ export const pathOf = (page: string): string => page.replace(/(?:(^|\/)index)?\.
 
 /** 本文のリンクの行き先。`base` はこのビルドを置くパス */
 export function linkOf(page: string, href: string, base: string): string {
-  const to = siteHref(page, href) ?? href;
+  const to = siteHref(docs, page, href) ?? href;
   if (to.startsWith('/')) return base + to.slice(1);
   if (/^(?:[a-z][\w+.-]*:|#)/iu.test(to)) return to;
   const [path = '', hash] = to.split('#');
