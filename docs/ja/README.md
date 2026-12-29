@@ -12,6 +12,14 @@ Najimu は React、Preact、hono/jsx で使う部品のセットです。アイ�
 - [インストール](./install.md)
 - [新着情報](./whats-new.md)
 - [版を上げる](./upgrading.md)
+
+## フレームワークごとの使い方
+
+- [React](./frameworks/react.md)
+- [Next.js](./frameworks/nextjs.md)
+- [Astro](./frameworks/astro.md)
+- [Preact](./frameworks/preact.md)
+- [Hono](./frameworks/hono.md)
 - [フレームワークなしで使う](./without-a-framework.md)
 
 ## AI
@@ -123,4 +131,4 @@ Najimu は React、Preact、hono/jsx で使う部品のセットです。アイ�
 
 - [よくある質問](./faq.md)
 
-<!-- translated from: a0cc1b392a0e -->
+<!-- translated from: dfe76dd30ee9 -->

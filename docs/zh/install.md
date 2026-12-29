@@ -94,7 +94,7 @@ body {
 
 来自包的重置样式，可以用 `@import url('…') layer(najimu.reset);` 放进同一层。
 
-## React {#react}
+## 第一个组件 {#a-first-component}
 
 ```tsx file=src/Hello.tsx live
 import { Button, Notice, Stack } from '@najimu/ui/react';
@@ -115,116 +115,28 @@ export default function Hello() {
 }
 ```
 
-### Next.js 和服务器组件 {#nextjs-and-server-components}
+## 各框架的用法 {#your-framework}
 
-React 组件带有 `'use client'`，所以服务器组件可以直接渲染这些组件。不过，函数不能从服务器组件传给客户端组件，`onClick` 以及 `FormField` 和 `Tooltip` 作为子元素接收的函数也是如此。请把它们放到以 `'use client'` 开头的你自己的文件里。
+每个页面都从空文件夹讲到第一个画面，并说明该框架需要注意的地方：
 
-所以 `UiProvider` 也放在自己的文件 `app/providers.tsx` 中。传入 `navigate` 后，组件中的链接切换页面时不会重新加载：
+- [React](./frameworks/react.md)（Vite）
+- [Next.js](./frameworks/nextjs.md)（服务器组件）
+- [Astro](./frameworks/astro.md)（岛屿）
+- [Preact](./frameworks/preact.md)（Vite）
+- [Hono](./frameworks/hono.md)（在 Cloudflare Workers 等服务器上使用 hono/jsx）
 
-```tsx nocheck
-'use client';
+不使用这些框架的页面，可以使用[无需框架的小部件](./without-a-framework.md)。
 
-import { Toasts, UiProvider } from '@najimu/ui/react';
-import { useRouter } from 'next/navigation';
+## 与 Tailwind CSS 一起使用 {#with-tailwind-css}
 
-export function Providers({ children }: { children: React.ReactNode }) {
-  const router = useRouter();
-  return (
-    <UiProvider navigate={router.push}>
-      <Toasts>{children}</Toasts>
-    </UiProvider>
-  );
-}
+如果 Tailwind 的重置样式排在组件之后，按钮会失去边框和内边距。相反，如果 `rounded-full` 等 Tailwind 的类排在组件之前，写在组件上也不会生效。在 CSS 的开头加一行，就能把顺序全部排好：
+
+```css
+@layer theme, base, najimu, components, utilities;
+@import 'tailwindcss';
 ```
 
-请把它放在根布局 `app/layout.tsx` 中：
-
-```tsx nocheck
-import './app.css';
-import { Providers } from './providers';
-
-export default function RootLayout({ children }: { children: React.ReactNode }) {
-  return (
-    <html lang="en">
-      <body>
-        <Providers>{children}</Providers>
-      </body>
-    </html>
-  );
-}
-```
-
-## Preact {#preact}
-
-组件和属性完全相同，只是入口不同：
-
-```tsx nocheck
-import { Button, Notice, Stack } from '@najimu/ui/preact';
-import { useState } from 'preact/hooks';
-
-export function Hello() {
-  const [saved, setSaved] = useState(false);
-  return (
-    <Stack>
-      <Button emphasis="strong" onClick={() => setSaved(true)}>
-        Save
-      </Button>
-      {saved ? <Notice tone="success">Everything is saved.</Notice> : null}
-    </Stack>
-  );
-}
-```
-
-不需要 `preact/compat`。请用 `onInput` 监听输入：在 Preact 中，`onChange` 要等用户离开输入框才会触发。
-
-## hono/jsx {#honojsx}
-
-在服务器上，Hono 把组件变成 HTML，`UiProvider` 则加上它们的样式：
-
-```tsx nocheck
-/** @jsxImportSource hono/jsx */
-import { Button, Dialog, DialogActions, Heading, UiProvider } from '@najimu/ui/hono';
-import { Hono } from 'hono';
-
-const app = new Hono();
-
-app.get('/', (c) =>
-  c.html(
-    <html lang="en">
-      <head>
-        <title>Report</title>
-      </head>
-      <body>
-        <UiProvider>
-          <Heading level={1}>Report</Heading>
-          <Button opens="delete">Delete…</Button>
-          <Dialog id="delete" title="Delete the report?">
-            <form method="post" action="/delete">
-              <DialogActions>
-                <Button closes="delete">Cancel</Button>
-                <Button type="submit" tone="danger">
-                  Delete
-                </Button>
-              </DialogActions>
-            </form>
-          </Dialog>
-        </UiProvider>
-      </body>
-    </html>,
-  ),
-);
-
-export default app;
-```
-
-如果 Content-Security-Policy 较严格，请传入 `style-src` 的 nonce：`<UiProvider nonce={nonce}>`。
-
-这个页面没有客户端 JavaScript，但对话框仍然可以打开和关闭，因为这由浏览器完成。`Disclosure`、`Accordion`、链接和普通的表单控件也一样。`ComboBox`、`Calendar`、`DatePicker` 等有状态的组件则需要在浏览器中使用 `hono/jsx/dom`。
-
-与其他框架有两点不同：
-
-- hono/jsx 的 `hydrateRoot` 会重新绘制服务器发送的内容，在那之前打开的对话框或输入的文字会丢失。请把可交互的部分拆小，各自使用一个根节点
-- `Select` 在直接写在其中的 `<option>` 里查找与 `value` 或 `defaultValue` 对应的选项。由你自己的组件绘制的 `<option>`，请写上 `selected`
+请在导入 Najimu 的任何内容**之前**导入这个 CSS 文件，放在 `src/main.tsx` 或根布局的第一行。层的顺序由最先写出层名的文件决定，所以在组件之后导入时，这一行不起作用。
 
 ## 不经过打包工具的页面 {#pages-without-a-bundler}
 
@@ -246,4 +158,4 @@ Najimu 面向最新的 Chrome、Edge、Firefox 和 Safari。对于更早的浏�
 
 渲染一个 `Button`。如果它看起来是浏览器的原生按钮，说明缺少样式：使用 Hono 时请检查 `UiProvider`，其他情况请检查打包工具能否处理包所导入的 CSS。如果深色主题下页面仍是白色，说明缺少 `body` 的规则。
 
-<!-- translated from: 042faf888881 -->
+<!-- translated from: ddc176c4ed85 -->
