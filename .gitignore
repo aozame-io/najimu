@@ -17,3 +17,6 @@ test-results/
 # 開発レポート（site.yml が Sodatsu で作る）の道具と控え
 .sodatsu
 .sodatsu-cache
+
+# scripts/demo.ts が撮る説明動画
+/demo-videos
