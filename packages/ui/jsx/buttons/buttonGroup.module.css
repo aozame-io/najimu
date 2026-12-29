@@ -1,17 +1,14 @@
 .button-group {
   display: inline-flex;
+  gap: var(--najimu-space-2xs);
   max-width: 100%;
   vertical-align: middle;
 }
 
-/* One line between two buttons, not two */
+/* Pieces of one block, with a gap between them, as between the legs of the n in the logo */
 .button-group > * {
   position: relative;
-  border-radius: 0;
-}
-
-.button-group > :not(:first-child) {
-  margin-inline-start: -1px;
+  border-radius: calc(var(--najimu-radius-s) / 3);
 }
 
 .button-group > :first-child {

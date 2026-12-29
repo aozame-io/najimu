@@ -23,6 +23,7 @@ import { landscapeCamera, refusedCamera } from './standInCamera';
  */
 const meta: Meta<PhotoCameraProps> = {
   title: 'Components/PhotoCamera',
+  parameters: { place: 480 },
   component: PhotoCamera,
   args: { label: 'Receipt', source: landscapeCamera },
   argTypes: {

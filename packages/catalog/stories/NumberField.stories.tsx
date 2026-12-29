@@ -15,6 +15,7 @@ import { inEnglish } from './language';
  */
 const meta: Meta<NumberFieldProps> = {
   title: 'Components/NumberField',
+  parameters: { place: 'center' },
   component: NumberField,
   args: { min: 0, max: 5, defaultValue: 4 },
   render: (args) => (

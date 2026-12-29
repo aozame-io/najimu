@@ -35,8 +35,9 @@
 
 .page[aria-current] {
   font-weight: var(--najimu-weight-medium);
-  color: var(--najimu-accent-text);
-  border-color: var(--najimu-accent-text);
+  color: var(--najimu-on-accent-mark);
+  background: var(--najimu-accent-mark);
+  border-radius: var(--najimu-radius-solid);
 }
 
 .page[aria-disabled] {

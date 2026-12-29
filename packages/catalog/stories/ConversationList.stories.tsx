@@ -50,6 +50,7 @@ const ITEMS: readonly Conversation[] = [
  */
 const meta: Meta<ConversationListProps> = {
   title: 'Components/ConversationList',
+  parameters: { place: 'center' },
   component: ConversationList,
   args: { label: 'Conversations', items: ITEMS, selected: 'chloe', onSelect: fn() },
   argTypes: { actions: { control: false }, empty: { control: false } },

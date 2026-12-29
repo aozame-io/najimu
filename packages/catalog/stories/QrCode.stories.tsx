@@ -21,6 +21,7 @@ const MENU = 'https://example.com/menu';
  */
 const meta: Meta<QrCodeProps> = {
   title: 'Components/QrCode',
+  parameters: { place: 'center' },
   component: QrCode,
   args: { value: MENU, label: 'Code for the menu' },
   argTypes: {

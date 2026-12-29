@@ -18,6 +18,7 @@ import { inEnglish } from './language';
  */
 const meta: Meta<TimerProps> = {
   title: 'Components/Timer',
+  parameters: { place: 'center' },
   component: Timer,
   args: { duration: 300, extendBy: 60 },
   argTypes: { size: { options: ['s', 'm', 'l'], control: 'inline-radio' } },

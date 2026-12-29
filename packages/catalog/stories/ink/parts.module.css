@@ -1,0 +1,64 @@
+.ground {
+  box-sizing: border-box;
+  height: 100%;
+  padding: var(--najimu-space-2xl);
+  container-type: inline-size;
+  color: var(--najimu-text);
+  background: var(--najimu-bg);
+}
+
+.rules {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--najimu-space-2xl) var(--najimu-space-3xl);
+  align-items: center;
+  margin-bottom: var(--najimu-space-3xl);
+}
+
+.rules > svg {
+  flex: none;
+  width: 128px;
+  color: var(--najimu-accent);
+}
+
+.rules > dl {
+  display: grid;
+  flex: 1 1 320px;
+  grid-template-columns: max-content minmax(0, 1fr);
+  gap: var(--najimu-space-s) var(--najimu-space-xl);
+  margin: 0;
+}
+
+.rules dt {
+  font-weight: var(--najimu-weight-bold);
+}
+
+.rules dd {
+  margin: 0;
+  color: var(--najimu-text-muted);
+}
+
+.parts {
+  columns: 340px;
+  column-gap: var(--najimu-space-l);
+}
+
+.parts > * {
+  margin-bottom: var(--najimu-space-l);
+  break-inside: avoid;
+}
+
+.both {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(480px, 100%), 1fr));
+}
+
+@container (width < 480px) {
+  .rules > dl {
+    display: block;
+  }
+
+  .rules dt {
+    margin-top: var(--najimu-space-s);
+  }
+}

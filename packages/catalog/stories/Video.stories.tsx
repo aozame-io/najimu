@@ -19,6 +19,7 @@ import { SAMPLE_CAPTIONS, SAMPLE_MP4, SAMPLE_WEBM } from './sampleVideo';
  */
 const meta: Meta<VideoProps> = {
   title: 'Components/Video',
+  parameters: { place: 560 },
   component: Video,
   args: {
     title: 'A square on its way',

@@ -16,6 +16,7 @@ import { inEnglish } from './language';
  */
 const meta: Meta<PopoverProps> = {
   title: 'Components/Popover',
+  parameters: { place: 'center' },
   component: Popover,
   args: {
     label: 'Size…',

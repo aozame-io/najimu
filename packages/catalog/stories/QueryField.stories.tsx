@@ -14,6 +14,7 @@ import { QUERY_KEYS } from './watchData';
  */
 const meta: Meta<QueryFieldProps> = {
   title: 'Components/QueryField',
+  parameters: { place: 420 },
   component: QueryField,
   args: {
     'aria-label': 'Search the logs',

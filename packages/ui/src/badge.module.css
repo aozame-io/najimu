@@ -6,7 +6,7 @@
   color: var(--najimu-text-muted);
   white-space: nowrap;
   background: var(--najimu-surface-hover);
-  border-radius: var(--najimu-radius-full);
+  border-radius: calc(var(--najimu-radius-s) * 0.7);
 }
 
 .badge.has-icon {

@@ -28,6 +28,7 @@ import { inEnglish } from './language';
  */
 const meta: Meta<CalculatorProps> = {
   title: 'Components/Calculator',
+  parameters: { place: 'center' },
   component: Calculator,
   argTypes: { size: { options: ['s', 'm', 'l'], control: 'inline-radio' } },
 };

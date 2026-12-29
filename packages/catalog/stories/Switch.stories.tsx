@@ -10,6 +10,7 @@ import { inEnglish } from './language';
 /** On or off, with an effect at once. In a form that is sent later, use a checkbox. */
 const meta: Meta<SwitchProps> = {
   title: 'Components/Switch',
+  parameters: { place: 'center' },
   component: Switch,
   args: { children: 'Dark mode', disabled: false, onChange: fn() },
 };

@@ -18,7 +18,10 @@ import s from './appLayout.module.css';
 const useWords = /* @__PURE__ */ wordsOf(enCommon);
 
 export type AppLayoutProps = {
-  /** The name of the app, at the start of the bar on top. */
+  /**
+   * The name of the app: over the pages, which reach the top of the window, else at the start of the bar.
+   * With a `Sidebar` that has a `title` itself it stays in the bar, where the name of the page fits too.
+   */
   title?: ReactNode;
   /** At the end of the bar: a theme switch, a menu of the account. */
   actions?: ReactNode;
@@ -46,7 +49,8 @@ export type AppLayoutProps = {
   navNarrow?: 'drawer' | 'side';
   /**
    * The edge of the pages can be dragged, and moved with the arrow keys: from 180px to 480px. With
-   * `navCollapsible` it also closes them, and opens them again from the edge of the window.
+   * `navCollapsible` it also closes them, and opens them again from the edge of the window. On unless it
+   * is `false`.
    */
   navResizable?: boolean;
   /** How wide the pages are, in px, where the app keeps that: with `onNavWidthChange`. */
@@ -147,7 +151,9 @@ export function AppLayout(props: AppLayoutProps) {
                 <ChevronLeftIcon />
               </ButtonLink>
             )}
-            <div className={s['title']}>{title}</div>
+            <div className={s['title']}>
+              <span>{title}</span>
+            </div>
             {actions}
             {hasAside ? end.buttons : null}
           </header>

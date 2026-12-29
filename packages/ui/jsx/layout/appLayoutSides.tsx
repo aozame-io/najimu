@@ -100,6 +100,7 @@ export function useAside(props: AsideProps) {
 
 type PagesProps = Pick<
   AppLayoutProps,
+  | 'title'
   | 'remember'
   | 'nav'
   | 'navCollapsible'
@@ -114,7 +115,7 @@ type PagesProps = Pick<
 
 /** The pages at the start: their button in a wide window, and they themselves, whole or as icons. */
 export function usePages(props: PagesProps) {
-  const { id, menu, nav, navCollapsible = false, navResizable = false } = props;
+  const { id, menu, nav, navCollapsible = false, navResizable = true } = props;
   const words = useWords();
   const isRailKind = navCollapsible === 'rail';
   const canClose = navCollapsible !== false;
@@ -145,7 +146,7 @@ export function usePages(props: PagesProps) {
       {canClose ? (
         <span ref={buttonRef} className={cx(s['wide-only'], s['nav-button'])}>
           <IconButton
-            icon={<MenuIcon />}
+            icon={<PanelRightIcon />}
             label={words.menu}
             size="l"
             aria-expanded={isWhole ? 'true' : 'false'}
@@ -162,6 +163,7 @@ export function usePages(props: PagesProps) {
       className={cx(s['side'], isRail && s['is-rail'], !isWhole && !isRail && s['is-closed'])}
       style={navResizable && isWhole ? { width: `${String(width)}px` } : undefined}
     >
+      {props.title === undefined ? null : <div className={s['side-title']}>{props.title}</div>}
       {/* What is in it scrolls, and the handle stays. The focus on the handle is not in the pages */}
       <div {...SCROLLS} ref={partRef} className={s['side-body']}>
         <NavCompactContext.Provider value={isRail}>{nav}</NavCompactContext.Provider>

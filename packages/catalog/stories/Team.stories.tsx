@@ -8,7 +8,11 @@ import { TeamApp } from './teamApp';
  * page (`navigate`), a menu in a table, a form in a dialog and toasts, without any CSS.
  * `e2e/uiApp.spec.ts` tries the keys and the pointer in real browsers.
  */
-const meta: Meta = { title: 'Examples/Manage a team', component: TeamApp };
+const meta: Meta = {
+  title: 'Examples/Manage a team',
+  parameters: { place: 'page' },
+  component: TeamApp,
+};
 export default meta;
 
 export const Default: StoryObj = {};

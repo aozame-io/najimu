@@ -21,6 +21,7 @@ import { CUP, HILLS, LIGHTHOUSE, MISSING, UNKNOWN_FORMAT } from './pictures';
  */
 const meta: Meta<ImageProps> = {
   title: 'Components/Image',
+  parameters: { place: 'center' },
   component: Image,
   args: { src: HILLS, alt: 'Green hills under a pale sun', ratio: 16 / 9 },
   argTypes: {

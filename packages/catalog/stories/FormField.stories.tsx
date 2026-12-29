@@ -25,6 +25,7 @@ import { inEnglish } from './language';
  */
 const meta: Meta<FormFieldProps> = {
   title: 'Components/FormField',
+  parameters: { place: 420 },
   component: FormField,
   subcomponents: { Select, TextArea },
   args: {

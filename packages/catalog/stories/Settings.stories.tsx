@@ -11,7 +11,11 @@ import { Settings } from './settings/settingsApp';
  * side; a phone starts with their list. Settings that work at once and settings that are saved with
  * a button are on different pages.
  */
-const meta: Meta<typeof Settings> = { title: 'Examples/Account settings', component: Settings };
+const meta: Meta<typeof Settings> = {
+  title: 'Examples/Account settings',
+  parameters: { place: 'page' },
+  component: Settings,
+};
 export default meta;
 
 type Story = StoryObj<typeof Settings>;

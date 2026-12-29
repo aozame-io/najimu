@@ -43,18 +43,41 @@ const WORDS = {
   ],
 };
 
+/**
+ * Where a story stands, in `parameters.place`. `page` is a whole app, without room around it. `center` is
+ * something small, as wide as it is, in the middle. A number is for what takes the width it gets, such as
+ * a field: that many pixels, in the middle. Left out, a story has the whole width, with room around it.
+ */
+export type Place = 'page' | 'center' | number;
+
+const isPlace = (value: unknown): value is Place =>
+  value === 'page' || value === 'center' || typeof value === 'number';
+
 /** Puts each story on the UI's background, light or dark as the UI is, in the language chosen in the toolbar. */
-export const withSurface: Decorator = (Story, { globals }) => {
+export const withSurface: Decorator = (Story, { globals, parameters }) => {
   speak(globals);
   const { locale } = globals;
+  const given: unknown = parameters['place'];
+  const place = isPlace(given) ? given : undefined;
+  const isMiddle = place === 'center' || typeof place === 'number';
+  const look = [s['surface'], place === 'page' && s['is-page'], isMiddle && s['is-middle']];
   return (
     <UiProvider
       theme={themeOf(globals)}
       words={WORDS}
       locale={typeof locale === 'string' && locale !== '' ? locale : 'en-US'}
     >
-      <div className={s['surface']}>
-        <Story />
+      <div className={look.filter(Boolean).join(' ')}>
+        {isMiddle ? (
+          <div
+            className={s['middle']}
+            style={typeof place === 'number' ? { width: `${place}px` } : {}}
+          >
+            <Story />
+          </div>
+        ) : (
+          <Story />
+        )}
       </div>
     </UiProvider>
   );

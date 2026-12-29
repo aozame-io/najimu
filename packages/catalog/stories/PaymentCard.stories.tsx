@@ -16,6 +16,7 @@ import { inEnglish } from './language';
  */
 const meta: Meta<PaymentCardProps> = {
   title: 'Components/PaymentCard',
+  parameters: { place: 'center' },
   component: PaymentCard,
   args: {
     issuer: 'Northlight Bank',

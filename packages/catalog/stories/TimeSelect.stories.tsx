@@ -18,6 +18,7 @@ import { inEnglish } from './language';
  */
 const meta: Meta<TimeSelectProps> = {
   title: 'Components/TimeSelect',
+  parameters: { place: 'center' },
   component: TimeSelect,
   subcomponents: { MonthSelect },
   args: {

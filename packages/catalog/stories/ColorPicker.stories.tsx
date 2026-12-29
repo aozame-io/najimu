@@ -18,6 +18,7 @@ import { inEnglish } from './language';
  */
 const meta: Meta<ColorPickerProps> = {
   title: 'Components/ColorPicker',
+  parameters: { place: 'center' },
   component: ColorPicker,
   args: {
     label: 'Accent color',

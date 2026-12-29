@@ -40,11 +40,11 @@ export type Tokens = Partial<Record<ColorName, TokenColor>> & {
   iconTone?: number;
   /** `sharp` gives the icons square ends and pointed corners. */
   iconCorners?: 'round' | 'sharp';
-  /** The height of buttons and fields in px, else 28. Those with another `size` go by it. */
+  /** The height of buttons and fields in px, else 36. Those with another `size` go by it. */
   controlHeight?: number;
-  /** The size of the text in px, else 14. */
+  /** The size of the text in px, else 16. */
   fontSize?: number;
-  /** The size of the headings of pages in px, else 20. */
+  /** The size of the headings of pages in px, else 26. */
   headingSize?: number;
   /** How bold plain text is, else 400. */
   fontWeight?: number;

@@ -4,10 +4,10 @@
  */
 @media (pointer: coarse) {
   :root {
-    --najimu-control-s: 32px;
-    --najimu-control-m: 36px;
-    --najimu-control-l: 40px;
-    --najimu-control-xl: 48px;
+    --najimu-control-s: 36px;
+    --najimu-control-m: 40px;
+    --najimu-control-l: 44px;
+    --najimu-control-xl: 52px;
   }
 }
 

@@ -177,6 +177,7 @@ export const NothingFound: Story = {
  * however narrow the window is, with `navNarrow="side"`.
  */
 export const InAnApp: Story = {
+  parameters: { place: 'page' },
   render: (args) => (
     <AppLayout
       title="Orders"
@@ -196,6 +197,7 @@ export const InAnApp: Story = {
 
 /** The edge with the keys: the arrows change the width, Home puts the pages away, and an arrow brings them back. */
 export const EdgeWithKeys: Story = {
+  parameters: { place: 'page' },
   render: (args) => (
     <AppLayout title="Orders" nav={<Sidebar {...args} />} navResizable>
       <Heading level={1}>Orders</Heading>

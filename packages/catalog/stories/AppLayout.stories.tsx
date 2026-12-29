@@ -41,6 +41,7 @@ import { inEnglish } from './language';
  */
 const meta: Meta<AppLayoutProps> = {
   title: 'Components/AppLayout',
+  parameters: { place: 'page' },
   component: AppLayout,
   subcomponents: { BottomNav },
   args: {

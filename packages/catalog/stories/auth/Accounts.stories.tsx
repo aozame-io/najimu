@@ -26,6 +26,7 @@ import { SignedOut, SignInAgain, Suspended } from './sessions';
  */
 const meta: Meta<ChooseAccountProps> = {
   title: 'Examples/Sign in/Accounts and sessions',
+  parameters: { place: 'page' },
   component: ChooseAccount,
   args: { accounts: ACCOUNTS, onChoose: nothing, onOther: nothing, onEdit: nothing },
 };

@@ -23,6 +23,7 @@ const ITEMS: ListItem[] = [
  */
 const meta: Meta<SearchBoxProps> = {
   title: 'Components/SearchBox',
+  parameters: { place: 420 },
   component: SearchBox,
   args: {
     'aria-label': 'Search the shop',

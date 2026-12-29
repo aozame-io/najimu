@@ -32,6 +32,7 @@
   font-weight: var(--najimu-weight-bold);
   color: var(--najimu-text-muted);
   white-space: nowrap;
+  border-bottom-color: var(--najimu-text);
 }
 
 .table tbody th {

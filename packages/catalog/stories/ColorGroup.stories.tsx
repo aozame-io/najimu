@@ -34,6 +34,7 @@ import { inEnglish } from './language';
  */
 const meta: Meta<ColorGroupProps> = {
   title: 'Components/ColorGroup',
+  parameters: { place: 'center' },
   component: ColorGroup,
   subcomponents: {
     ColorWheel,

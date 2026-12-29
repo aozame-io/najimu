@@ -26,6 +26,7 @@ import { inEnglish } from './language';
  */
 const meta: Meta<ComboBoxProps> = {
   title: 'Components/ComboBox',
+  parameters: { place: 420 },
   component: ComboBox,
   subcomponents: { MultiSelect },
   args: { items: COUNTRIES, placeholder: 'Type to find' },

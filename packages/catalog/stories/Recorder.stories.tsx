@@ -22,6 +22,7 @@ import { LEVELS, refusedMic, standInMic } from './standInMic';
  */
 const meta: Meta<RecorderProps> = {
   title: 'Components/Recorder',
+  parameters: { place: 'center' },
   component: Recorder,
   subcomponents: { Waveform },
   args: { label: 'Voice message', capture: standInMic },

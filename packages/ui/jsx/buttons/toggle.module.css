@@ -1,7 +1,8 @@
 button.toggle[aria-pressed="true"] {
-  color: var(--najimu-accent-text);
-  background: var(--najimu-accent-soft);
-  border-color: var(--najimu-accent-text);
+  color: var(--najimu-on-accent-mark);
+  background: var(--najimu-accent-mark);
+  border-color: transparent;
+  border-radius: var(--najimu-radius-solid);
 }
 
 .segments {
@@ -9,8 +10,8 @@ button.toggle[aria-pressed="true"] {
   flex-wrap: wrap;
   gap: var(--najimu-space-2xs);
   padding: var(--najimu-space-2xs);
-  background: var(--najimu-surface-hover);
-  border-radius: var(--najimu-radius-m);
+  background: var(--najimu-button-bg);
+  border-radius: calc(var(--najimu-radius-s) + var(--najimu-space-2xs));
   isolation: isolate;
 }
 
@@ -37,7 +38,7 @@ button.toggle[aria-pressed="true"] {
 }
 
 .segment input:checked + .title {
-  color: var(--najimu-accent-text);
+  color: var(--najimu-on-accent-mark);
 }
 
 /* The box around the chosen one, below the words: it comes from the one that was chosen before */
@@ -46,14 +47,13 @@ button.toggle[aria-pressed="true"] {
   inset: -1px;
   z-index: calc(0 - var(--najimu-layer-raised));
   content: "";
-  background: var(--najimu-surface-raised);
-  border: 1px solid var(--najimu-accent-text);
-  border-radius: inherit;
+  background: var(--najimu-accent-mark);
+  border-radius: var(--najimu-radius-solid);
 }
 
 .segment input:focus-visible + .title {
   outline: 2px solid var(--najimu-accent-text);
-  outline-offset: 1px;
+  outline-offset: 2px;
 }
 
 .segment input:disabled + .title {

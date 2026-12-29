@@ -31,6 +31,7 @@ const FOLDERS = [
  */
 const meta: Meta<TreeSelectProps> = {
   title: 'Components/TreeSelect',
+  parameters: { place: 420 },
   component: TreeSelect,
   args: { 'aria-label': 'Move to', placeholder: 'Choose a folder', items: FOLDERS, value: 'guide' },
   argTypes: { items: { control: false }, onChange: { control: false } },

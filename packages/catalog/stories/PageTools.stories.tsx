@@ -32,6 +32,7 @@ const SHOP = `.shop { --leaf: #1d7a46; --paper: #f6f1e4; --ink: #2b2a26; max-wid
  */
 const meta: Meta<PageToolsProps> = {
   title: 'Components/PageTools',
+  parameters: { place: 560 },
   component: PageTools,
   render: (args) => (
     <Stack>

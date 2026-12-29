@@ -29,6 +29,7 @@ const PHONE = deviceShape('punch', { width: 412, height: 924 });
  */
 const meta: Meta<DeviceArtProps> = {
   title: 'Components/DeviceArt',
+  parameters: { place: 'center' },
   component: DeviceArt,
   subcomponents: { TurnPad },
   args: { shape: PHONE, scale: 0.5 },

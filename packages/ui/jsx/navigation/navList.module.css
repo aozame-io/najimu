@@ -1,15 +1,18 @@
 .nav {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
-  gap: var(--najimu-space-2xs);
   padding: 0;
   margin: 0;
   list-style: none;
 }
 
 .nav .nav {
-  margin-block-start: var(--najimu-space-2xs);
   margin-inline-start: var(--najimu-space-xl);
+}
+
+/* Under the name, past the arrow */
+.nav-row:has(.nav-arrow) + .nav {
+  margin-inline-start: calc(var(--najimu-icon-s) + var(--najimu-space-m));
 }
 
 /* The color is on the whole row, with the buttons after the link */
@@ -28,7 +31,7 @@
   gap: var(--najimu-space-m);
   align-items: center;
   min-width: 0;
-  min-height: var(--najimu-control-m);
+  min-height: calc(var(--najimu-control-m) - var(--najimu-space-xs));
   padding: 0 var(--najimu-space-m);
   font: inherit;
   color: inherit;
@@ -58,17 +61,32 @@ button.nav-link {
 
 .nav a[aria-current] {
   font-weight: var(--najimu-weight-medium);
-  color: var(--najimu-accent-text);
+  color: var(--najimu-on-accent-mark);
 }
 
+/* The page that is shown is a block of ink, as whatever is chosen. A count in it is turned round */
 .nav-row:has(> a[aria-current]),
 .is-compact a[aria-current] {
-  background: var(--najimu-accent-soft);
+  --count-bg: var(--najimu-on-accent-mark);
+  --count-text: var(--najimu-accent-mark);
+
+  background: var(--najimu-accent-mark);
+  border-radius: var(--najimu-radius-solid);
 }
 
 .nav-link:focus-visible {
   outline: 2px solid var(--najimu-accent-text);
   outline-offset: -2px;
+}
+
+.nav a[aria-current]:focus-visible {
+  outline-color: var(--najimu-on-accent-mark);
+  outline-offset: -4px;
+}
+
+.nav-row:has(> a[aria-current]) button:not(:hover, [aria-expanded="true"]),
+.nav-row:has(> a[aria-current]) > button:not(:hover) .nav-arrow {
+  color: var(--najimu-on-accent-mark);
 }
 
 .nav-mark,
@@ -86,6 +104,19 @@ button.nav-link {
 
 .nav-arrow > svg {
   display: block;
+  width: var(--najimu-icon-s);
+  height: var(--najimu-icon-s);
+}
+
+/* The arrow of a page that is a link too: a button of its own, in the same place */
+.nav-row > .nav-fold {
+  width: calc(var(--najimu-icon-s) + 2 * var(--najimu-space-m));
+  min-width: 0;
+  padding: 0;
+}
+
+.nav-fold + .nav-link {
+  padding-inline-start: 0;
 }
 
 .nav-arrow:not(.is-open) {
@@ -111,7 +142,7 @@ button.nav-link {
   margin-block-start: var(--najimu-space-l);
 }
 
-.nav-section > .nav {
+.nav-section > .nav-row + .nav {
   margin-inline-start: 0;
 }
 

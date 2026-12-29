@@ -13,6 +13,7 @@ import { inEnglish } from './language';
  */
 const meta: Meta<RefreshButtonProps> = {
   title: 'Components/RefreshButton',
+  parameters: { place: 'center' },
   component: RefreshButton,
   args: { onRefresh: fn() },
 };

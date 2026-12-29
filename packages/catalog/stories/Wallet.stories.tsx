@@ -9,7 +9,11 @@ import { inEnglish } from './language';
  * Cards in a pocket: press one, and it comes out to be turned in the hand. Made with `PaymentCard`,
  * `MemberCard` and `Ticket`: `still` in the pocket, `appears` outside of it.
  */
-const meta: Meta = { title: 'Examples/Card wallet', component: Wallet };
+const meta: Meta = {
+  title: 'Examples/Card wallet',
+  parameters: { place: 'center' },
+  component: Wallet,
+};
 export default meta;
 
 export const Default: StoryObj = {};

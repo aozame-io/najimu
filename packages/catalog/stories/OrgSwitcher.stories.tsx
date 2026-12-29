@@ -16,6 +16,7 @@ import { ORGANIZATIONS } from './organization/data';
  */
 const meta: Meta<OrgSwitcherProps> = {
   title: 'Components/OrgSwitcher',
+  parameters: { place: 320 },
   component: OrgSwitcher,
   args: { organizations: ORGANIZATIONS, selected: 'harbor' },
 };

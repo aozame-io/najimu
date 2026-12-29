@@ -20,7 +20,7 @@
   display: flex;
   gap: var(--najimu-space-s);
   align-items: center;
-  min-height: 48px;
+  min-height: calc(var(--najimu-control-l) + var(--najimu-space-m));
   padding-inline-start: var(--najimu-space-m);
 }
 
@@ -29,6 +29,7 @@
   min-width: 0;
   overflow: hidden;
   text-overflow: ellipsis;
+  font-size: var(--najimu-text-l);
   font-weight: var(--najimu-weight-bold);
   white-space: nowrap;
 }
@@ -60,7 +61,7 @@
 .sidebar-body {
   flex: 1;
   min-height: 0;
-  padding: var(--najimu-space-2xs) var(--najimu-space-m) var(--najimu-space-xl);
+  padding: var(--najimu-space-2xs) var(--najimu-space-s) var(--najimu-space-xl);
   overflow: auto;
   overscroll-behavior: contain;
 }

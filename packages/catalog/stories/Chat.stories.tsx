@@ -33,6 +33,7 @@ import s from './layout.module.css';
  */
 const meta: Meta<ChatInputProps> = {
   title: 'Components/Chat',
+  parameters: { place: 'center' },
   component: ChatInput,
   subcomponents: { Chat, ChatMessages, ChatMessage, ChatSuggestions, ChatAttachment },
   args: { label: 'Message', placeholder: 'Ask anything', sendOn: 'enter', disabled: false },

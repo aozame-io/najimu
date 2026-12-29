@@ -13,6 +13,7 @@ import { inEnglish } from './language';
  */
 const meta: Meta<TextFieldProps> = {
   title: 'Components/TextField',
+  parameters: { place: 420 },
   component: TextField,
   args: { 'aria-label': 'Name', placeholder: 'Name', invalid: false, disabled: false },
 };

@@ -5,14 +5,15 @@
  */
 :root {
   --najimu-base-gray-0: #fff;
-  --najimu-base-gray-50: #f7f7f5;
-  --najimu-base-gray-100: #efeeec;
+  --najimu-base-gray-25: #f9f7f3;
+  --najimu-base-gray-50: #ece9e2;
+  --najimu-base-gray-100: #e2dfd7;
   --najimu-base-gray-150: #ecebe9;
-  --najimu-base-gray-200: #dfdedb;
+  --najimu-base-gray-200: #d3d0c7;
   --najimu-base-gray-400: #bfbeb9;
   --najimu-base-gray-500: #84837f;
   --najimu-base-gray-550: #767676;
-  --najimu-base-gray-600: #4e4d49;
+  --najimu-base-gray-600: #454440;
   --najimu-base-gray-750: #41403c;
   --najimu-base-gray-800: #2f2e2a;
   --najimu-base-gray-850: #21201d;

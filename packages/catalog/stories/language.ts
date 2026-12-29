@@ -11,6 +11,8 @@ import { jaEmails } from './emails/wordsViewJa';
 import { zhEmails } from './emails/wordsViewZh';
 import { jaFiles } from './files/wordsJa';
 import { zhFiles } from './files/wordsZh';
+import { jaInk } from './ink/wordsJa';
+import { zhInk } from './ink/wordsZh';
 import { jaOrganization } from './organization/wordsJa';
 import { zhOrganization } from './organization/wordsZh';
 import { jaSettings } from './settings/wordsJa';
@@ -68,6 +70,7 @@ const WORDS: Readonly<Record<string, Readonly<Record<string, string>>>> = {
     ...jaGuide,
     ...jaShare,
     ...jaMonitor,
+    ...jaInk,
   },
   zh: {
     ...zhAuth,
@@ -92,6 +95,7 @@ const WORDS: Readonly<Record<string, Readonly<Record<string, string>>>> = {
     ...zhGuide,
     ...zhShare,
     ...zhMonitor,
+    ...zhInk,
   },
 };
 

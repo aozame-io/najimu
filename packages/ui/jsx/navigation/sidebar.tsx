@@ -112,7 +112,7 @@ export function Sidebar(props: SidebarProps) {
       ref={boxRef}
       className={cx(s['sidebar'], isFolded && s['is-folded'])}
       // For the styles of what it is in: an `AppLayout`, a `Drawer`
-      data-sidebar=""
+      data-sidebar={isFolded || title === undefined ? '' : 'titled'}
     >
       {isFolded || (title === undefined && actions === undefined) ? null : (
         <div className={s['sidebar-head']}>

@@ -12,9 +12,9 @@
   font-weight: var(--najimu-weight-medium);
   font-variant-numeric: tabular-nums;
   line-height: 1;
-  color: var(--najimu-on-accent-mark);
-  background: var(--najimu-accent-mark);
-  border-radius: var(--najimu-radius-full);
+  color: var(--count-text, var(--najimu-on-accent-mark));
+  background: var(--count-bg, var(--najimu-accent-mark));
+  border-radius: var(--najimu-radius-solid-s);
 }
 
 /* The item around it is `position: relative`, and has the icon in its middle */

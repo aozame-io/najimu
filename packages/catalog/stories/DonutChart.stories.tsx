@@ -16,6 +16,7 @@ import { inEnglish } from './language';
  */
 const meta: Meta<DonutChartProps> = {
   title: 'Charts/DonutChart',
+  parameters: { place: 504 },
   component: DonutChart,
   args: { label: 'Orders by where they came from', items: SOURCES, totalLabel: 'orders' },
 };

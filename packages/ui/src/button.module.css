@@ -4,7 +4,7 @@
   align-items: center;
   justify-content: center;
   min-height: var(--najimu-control-m);
-  padding: var(--najimu-space-2xs) var(--najimu-space-m);
+  padding: var(--najimu-space-2xs) calc(var(--najimu-space-m) * 1.5);
   font: inherit;
   color: inherit;
   text-decoration: none;
@@ -37,7 +37,7 @@
 .btn:focus-visible,
 .icon-btn:focus-visible {
   outline: 2px solid var(--najimu-accent-text);
-  outline-offset: 1px;
+  outline-offset: 2px;
 }
 
 .btn:disabled,
@@ -47,8 +47,11 @@
 }
 
 .btn:hover:not(:disabled) {
-  color: var(--najimu-accent-text);
-  border-color: var(--najimu-accent-text);
+  background: color-mix(in srgb, var(--najimu-button-bg) 93%, var(--najimu-text));
+}
+
+.btn:active:not(:disabled) {
+  background: color-mix(in srgb, var(--najimu-button-bg) 86%, var(--najimu-text));
 }
 
 .icon-btn:hover:not(:disabled) {
@@ -69,16 +72,20 @@
 
 /* The one thing to do on a page or in a dialog */
 .btn.is-primary {
+  font-weight: var(--najimu-weight-medium);
   color: var(--najimu-on-accent);
   background: var(--najimu-accent);
   border-color: transparent;
+  border-radius: var(--najimu-radius-solid);
 }
 
 /* What cannot be undone */
 .btn.is-danger {
+  font-weight: var(--najimu-weight-medium);
   color: var(--najimu-on-danger);
   background: var(--najimu-danger);
   border-color: transparent;
+  border-radius: var(--najimu-radius-solid);
 }
 
 .btn.is-primary:hover:not(:disabled) {

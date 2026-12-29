@@ -81,9 +81,9 @@ describe.each(FRAMEWORKS)('%s', (framework) => {
       await look(selector, 'borderRadius'),
     ];
     const [white, black] = ['color(srgb-linear 1 1 1)', 'color(srgb-linear 0 0 0)'];
-    expect(await seen('#own')).toEqual(['rgb(15, 123, 77)', white, '10px']);
-    expect(await seen('#own-dark')).toEqual(['rgb(255, 228, 94)', black, '10px']);
-    expect(await seen('#own-danger')).toEqual(['rgb(255, 208, 208)', black, '10px']);
+    expect(await seen('#own')).toEqual(['rgb(15, 123, 77)', white, '12px 26px 6px 6px']);
+    expect(await seen('#own-dark')).toEqual(['rgb(255, 228, 94)', black, '12px 26px 6px 6px']);
+    expect(await seen('#own-danger')).toEqual(['rgb(255, 208, 208)', black, '12px 26px 6px 6px']);
     // The yellow is light enough in the dark, so the switch has it as it is
     expect(await look('#provider [role="switch"] + span', 'backgroundColor')).toStartWith(
       'oklch(0.916',

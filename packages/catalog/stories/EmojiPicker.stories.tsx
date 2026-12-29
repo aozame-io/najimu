@@ -33,6 +33,7 @@ import s from './layout.module.css';
  */
 const meta: Meta<EmojiPickerProps> = {
   title: 'Components/EmojiPicker',
+  parameters: { place: 'center' },
   component: EmojiPicker,
   subcomponents: { EmojiButton },
   args: { onSelect: fn(), onRecentChange: fn(), onToneChange: fn() },

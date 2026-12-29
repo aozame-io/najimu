@@ -16,6 +16,7 @@ import { inEnglish } from './language';
  */
 const meta: Meta<ChoicesProps> = {
   title: 'Components/Choice',
+  parameters: { place: 'center' },
   component: Choices,
   subcomponents: { Choice, ChoiceCard },
   args: { inline: false },

@@ -13,6 +13,7 @@ import { inEnglish } from './language';
  */
 const meta: Meta<TimeRangePickerProps> = {
   title: 'Components/TimeRangePicker',
+  parameters: { place: 'center' },
   component: TimeRangePicker,
 };
 export default meta;

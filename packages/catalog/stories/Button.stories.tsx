@@ -23,6 +23,7 @@ import { inEnglish } from './language';
  */
 const meta: Meta<ButtonProps> = {
   title: 'Components/Button',
+  parameters: { place: 'center' },
   component: Button,
   subcomponents: { ButtonLink, IconButton, ButtonGroup },
   args: {

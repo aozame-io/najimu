@@ -34,6 +34,7 @@ function Cropper({ src, ratio, ...props }: Props) {
  */
 const meta: Meta<Props> = {
   title: 'Components/ImageCrop',
+  parameters: { place: 420 },
   component: ImageCrop,
   render: (args) => <Cropper {...args} />,
   args: { src: HILLS, ratio: 1, label: 'Cover picture' },

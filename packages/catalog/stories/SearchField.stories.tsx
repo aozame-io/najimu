@@ -14,6 +14,7 @@ import { inEnglish } from './language';
  */
 const meta: Meta<SearchFieldProps> = {
   title: 'Components/SearchField',
+  parameters: { place: 420 },
   component: SearchField,
   args: { 'aria-label': 'Search', placeholder: 'Find components' },
 };

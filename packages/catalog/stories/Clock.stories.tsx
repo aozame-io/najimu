@@ -19,6 +19,7 @@ import { useMemo } from '#jsx';
  */
 const meta: Meta<ClockProps> = {
   title: 'Components/Clock',
+  parameters: { place: 'center' },
   component: Clock,
   subcomponents: { Countdown },
   args: {

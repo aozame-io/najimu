@@ -16,6 +16,7 @@ import { ShopDashboard } from './shop/shopDashboard';
  */
 const meta: Meta<{ editing?: boolean }> = {
   title: 'Examples/Shop overview',
+  parameters: { place: 'page' },
   component: ShopDashboard,
 };
 export default meta;

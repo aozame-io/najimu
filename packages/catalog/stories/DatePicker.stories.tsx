@@ -43,6 +43,7 @@ import { inEnglish } from './language';
  */
 const meta: Meta<DatePickerProps> = {
   title: 'Components/DatePicker',
+  parameters: { place: 'center' },
   component: DatePicker,
   subcomponents: { DateField, DateRangePicker, DateTimePicker, TimeField },
   args: {

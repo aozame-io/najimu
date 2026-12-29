@@ -12,6 +12,7 @@ import { OrganizationApp } from './organization/organizationApp';
  */
 const meta: Meta<typeof OrganizationApp> = {
   title: 'Examples/Manage an organization',
+  parameters: { place: 'page' },
   component: OrganizationApp,
 };
 export default meta;

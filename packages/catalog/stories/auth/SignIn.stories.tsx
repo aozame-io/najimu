@@ -21,6 +21,7 @@ import { SignIn, type SignInProps } from './signIn';
  */
 const meta: Meta<SignInProps> = {
   title: 'Examples/Sign in/Sign in',
+  parameters: { place: 'page' },
   component: SignIn,
   args: { onSubmit: nothing },
 };

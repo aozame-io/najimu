@@ -90,7 +90,7 @@ export const Large: StoryObj<Args> = {
   ...OneComponent,
   args: { size: 'l' },
   play: inEnglish(async ({ canvas }) => {
-    await expect(canvas.getByRole('button', { name: 'Save' })).toHaveStyle({ minHeight: '40px' });
+    await expect(canvas.getByRole('button', { name: 'Save' })).toHaveStyle({ minHeight: '44px' });
   }),
 };
 

@@ -20,6 +20,7 @@ import { inEnglish } from './language';
  */
 const meta: Meta<DiceProps> = {
   title: 'Components/Dice',
+  parameters: { place: 'center' },
   component: Dice,
   args: { dice: '2d6' },
   argTypes: {

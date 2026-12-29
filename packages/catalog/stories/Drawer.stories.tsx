@@ -21,6 +21,7 @@ type Args = ConfirmDialogProps & { id: string };
  */
 const meta: Meta<Args> = {
   title: 'Components/Drawer',
+  parameters: { place: 'center' },
   component: ConfirmDialog,
   subcomponents: { Drawer },
   args: {

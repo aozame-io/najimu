@@ -15,6 +15,7 @@ import { inEnglish } from './language';
  */
 const meta: Meta<EmailsFieldProps> = {
   title: 'Components/EmailsField',
+  parameters: { place: 420 },
   component: EmailsField,
   args: {
     'aria-label': 'Email addresses',

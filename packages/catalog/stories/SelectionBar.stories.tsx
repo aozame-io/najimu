@@ -18,6 +18,7 @@ const quiet = { quiet: true, size: 's' } as const;
  */
 const meta: Meta<SelectionBarProps> = {
   title: 'Components/SelectionBar',
+  parameters: { place: 420 },
   component: SelectionBar,
   args: {
     count: 3,
