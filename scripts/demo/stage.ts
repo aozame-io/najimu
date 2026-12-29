@@ -26,7 +26,10 @@ export type Stage = Pick<Hand, 'click' | 'pause'> & {
 };
 
 export function createStage(page: Page, play: Recording['play'], read: Voice): Stage {
-  /** 次に読む音。createNarrator は字幕を出してから音を作るので、任せると声が字幕より 0.2 秒ほど遅れる */
+  /**
+   * 次に読む音。声を作る間（0.2〜0.4 秒）は録画も止まる。createNarrator に任せると、押したあとの画面が動いている途中で
+   * 作り始めて、動きが固まって写る。話し終わって画面が止まってから作る
+   */
   let next: Speech | undefined;
   const { say, quiet, beat } = createNarrator({
     page,
