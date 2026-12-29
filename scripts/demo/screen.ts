@@ -1,13 +1,13 @@
 /** 動画の画面。上にアプリか札、下に字幕の帯を置いた 1 枚のページで、アプリは iframe で中に入れる。 */
 import type { FrameLocator, Page } from '@playwright/test';
 
+import { LOGO_PATH } from '../../site/logo';
+
 export const SIZE = { width: 1280, height: 720 };
 /** 字幕の帯の高さ（ピクセル）。アプリはその上に置くので、字幕が画面を隠さない */
 const BAND = 92;
 
-/** ロゴ（すきまの n） */
-const LOGO =
-  '<svg viewBox="0 0 64 64"><path fill="currentColor" d="M4 16A12 12 0 0 1 16 4H34A26 26 0 0 1 60 30V54A6 6 0 0 1 54 60H46A6 6 0 0 1 40 54V34A8 8 0 0 0 24 34V54A6 6 0 0 1 18 60H10A6 6 0 0 1 4 54Z"/></svg>';
+const LOGO = `<svg viewBox="0 0 64 64"><path fill="currentColor" d="${LOGO_PATH}"/></svg>`;
 
 /** ならべて見せるアプリ。ここの分は、上の「見た目を変える」の帯を隠す */
 const TILES = ['cafe/', 'monitor/', 'trip/', 'radio/', 'quiz/', 'library/ja/paper-light.html'];
