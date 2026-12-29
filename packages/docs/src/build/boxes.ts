@@ -5,14 +5,55 @@
  *     Any Markdown.
  *     :::
  *
- * One box can be in another when the outer one has more colons.
+ * One box can be in another when the outer one has more colons. The alerts of GitHub are the same boxes:
+ *
+ *     > [!WARNING]
+ *     > Any Markdown.
  */
-import type { MarkdownIt } from 'markdown-it';
+import type { MarkdownIt, Token } from 'markdown-it';
 
 import { escapeHtml } from '../html';
 
 const BOXES = ['info', 'tip', 'warning', 'danger', 'details'] as const;
 type Box = (typeof BOXES)[number];
+/** What names a box without a title of its own. */
+type Title = Box | 'important';
+
+const ALERTS: Readonly<Record<string, { box: Box; name: Title }>> = {
+  NOTE: { box: 'info', name: 'info' },
+  TIP: { box: 'tip', name: 'tip' },
+  IMPORTANT: { box: 'info', name: 'important' },
+  WARNING: { box: 'warning', name: 'warning' },
+  CAUTION: { box: 'danger', name: 'danger' },
+};
+const ALERT = /^\[!(?<kind>\w+)\][ \t]*(?:\n|$)/u;
+
+/** Makes boxes of the quotes that start with `[!NOTE]` and the like. As on GitHub, not of one in a list or a quote. */
+function alerts(tokens: readonly Token[]): Token[] {
+  const empty = new Set<Token | undefined>();
+  let open: Token | undefined;
+  tokens.forEach((token, i) => {
+    if (token.level !== 0) return;
+    if (token.type === 'blockquote_close' && open !== undefined) {
+      token.type = 'box_close';
+      token.meta = open.meta;
+      open = undefined;
+    }
+    const [paragraph, inline, end] = tokens.slice(i + 1, i + 4);
+    const kind = ALERT.exec(inline?.content ?? '')?.groups?.['kind']?.toUpperCase() ?? '';
+    if (token.type !== 'blockquote_open' || paragraph?.type !== 'paragraph_open') return;
+    if (inline === undefined || !Object.hasOwn(ALERTS, kind)) return;
+    open = token;
+    token.type = 'box_open';
+    token.meta = { ...ALERTS[kind], title: '' };
+    inline.content = inline.content.replace(ALERT, '');
+    // The paragraph had only the mark
+    if (inline.content === '') {
+      empty.add(paragraph).add(inline).add(end);
+    }
+  });
+  return tokens.filter((token) => !empty.has(token));
+}
 
 const OPEN = new RegExp(`^(?<mark>:{3,})\\s*(?<box>${BOXES.join('|')})\\b(?<title>.*)$`, 'u');
 
@@ -30,7 +71,7 @@ const endOf = (lines: readonly string[], mark: string): number => {
 };
 
 /** `titleOf` gives the title of a box without its own, in the language of `env`. */
-export function addBoxes(md: MarkdownIt, titleOf: (box: Box, env: unknown) => string): void {
+export function addBoxes(md: MarkdownIt, titleOf: (box: Title, env: unknown) => string): void {
   md.block.ruler.before(
     'fence',
     'box',
@@ -49,7 +90,7 @@ export function addBoxes(md: MarkdownIt, titleOf: (box: Box, env: unknown) => st
       if (end === first) throw new Error(`the box "${lineAt(first)}" has no ${mark} at its end`);
       const { lineMax, parentType } = state;
       const open = state.push('box_open', 'div', 1);
-      open.meta = { box, title: title.trim() };
+      open.meta = { box, name: box, title: title.trim() };
       open.map = [first, end];
       open.block = true;
       state.lineMax = end;
@@ -62,13 +103,16 @@ export function addBoxes(md: MarkdownIt, titleOf: (box: Box, env: unknown) => st
     },
     { alt: ['paragraph', 'blockquote', 'list'] },
   );
-  type Meta = { box: Box; title: string };
+  md.core.ruler.after('block', 'alerts', (state) => {
+    state.tokens = alerts(state.tokens);
+  });
+  type Meta = { box: Box; name: Title; title: string };
   const metaOf = (meta: unknown): Meta =>
     // oxlint-disable-next-line typescript/no-unsafe-type-assertion -- set above
     meta as Meta;
   md.renderer.rules['box_open'] = (tokens, i, _, env) => {
-    const { box, title: given } = metaOf(tokens[i]?.meta);
-    const title = md.renderInline(given === '' ? escapeHtml(titleOf(box, env)) : given, env);
+    const { box, name, title: given } = metaOf(tokens[i]?.meta);
+    const title = md.renderInline(given === '' ? escapeHtml(titleOf(name, env)) : given, env);
     return box === 'details'
       ? `<details class="g-box is-details"><summary>${title}</summary>\n`
       : `<div class="g-box is-${box}" role="note"><p class="g-box-title">${title}</p>\n`;

@@ -46,7 +46,7 @@ contents, stops the build.
 - The table of contents comes from `docs/README.md`: every `##` heading is a section, and every link below it a page.
 - `docs/index.md` is the top page. `hero` and `features` between its `---` are drawn as in VitePress.
 - A page without a translation shows the original and says so.
-- `::: info`, `tip`, `warning`, `danger` and `details` make boxes. `## Heading {#id}` sets an id.
+- `::: info`, `tip`, `warning`, `danger` and `details` make boxes. The alerts of GitHub (`> [!WARNING]`) are boxes too. `## Heading {#id}` sets an id.
 - A picture or a video goes by its path beside the page (`![A window](../images/window.png)`). Only the ones in use are copied.
 - What only GitHub should show goes into an element whose class ends in `github-only`.
 

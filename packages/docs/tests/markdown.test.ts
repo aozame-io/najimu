@@ -1,8 +1,9 @@
 /** Markdown の 1 ページを HTML にする所（src/build/markdown.ts、src/build/boxes.ts） */
 import { describe, expect, test } from 'bun:test';
 
-import { createRender, linkOf, pathOf } from '../src/build/markdown';
+import { createRender, linkOf } from '../src/build/markdown';
 import { escapeHtml, textOfHtml } from '../src/html';
+import { pathOf } from '../src/paths';
 import { BASE, example } from './example';
 
 describe('Markdown から HTML', () => {
@@ -25,6 +26,28 @@ describe('Markdown から HTML', () => {
       { id: 'hints', text: 'Hints', level: 3 },
     ]);
   });
+
+  test('GitHub の注意書きも箱になる。題はページの言語で付く', () => {
+    const html = htmlOf('> [!WARNING]\n> Before **you** start\n>\n> - a\n\nb');
+    expect(html).toContain(
+      '<div class="g-box is-warning" role="note"><p class="g-box-title">Warning</p>\n<p>Before <strong>you</strong> start</p>',
+    );
+    expect(html).toEndWith('</div>\n<p>b</p>\n');
+    expect(html).not.toContain('blockquote');
+    expect(htmlOf('> [!IMPORTANT]\n> a', 'ja/forms.md')).toContain(
+      'is-info" role="note"><p class="g-box-title">重要<',
+    );
+    expect(htmlOf('> [!note]\n>\n> a')).toContain('Info</p>\n<p>a</p>\n</div>');
+    expect(htmlOf('> [!TIP]\n> a\n\n> b')).toMatch(/<\/div>\n<blockquote[^>]*>\n<p>b<\/p>/u);
+  });
+
+  test.each(['> [!OTHER]\n> a', '> see [!NOTE]\n> a', '> [!NOTE] a', '- > [!NOTE]\n  > a', '> a'])(
+    'ふつうの引用はそのまま: %j',
+    (quote) => {
+      expect(htmlOf(quote)).toContain('<blockquote');
+      expect(htmlOf(quote)).not.toContain('g-box');
+    },
+  );
 
   test('見出しの id は {#…} が先で、同じ名前には番号が付く', () => {
     const { headings, html } = render('ja/forms.md', '## 名前 {#labels}\n\n## A `b`\n\n## A `b`\n');

@@ -4,6 +4,7 @@ import { mkdtemp, readdir, rm } from 'node:fs/promises';
 import { join } from 'node:path';
 
 import { buildDocs } from '../src/build/build';
+import { deadMarkdown } from '../src/build/fronts';
 import type { DocsConfig } from '../src/config';
 import { searchIn, type Entry } from '../src/search';
 import { example } from './example';
@@ -20,7 +21,7 @@ const FILES: Readonly<Record<string, string | Buffer>> = {
   'docs/web/README.md': '# Web\n\n## Start\n\n- [Install](./install.md)\n- [API](./api/index.md)\n',
   'docs/web/index.md': '---\nhero:\n  text: For the web\n---\n',
   'docs/web/install.md':
-    '# Install\n\n![One](../images/a%20b.png)\n\n<picture><source srcset="../images/dark.png"><img src="https://example.com/x.png" alt=""></picture>\n\nSee [the window](../window/install.md).\n\n```toml\na = 1\n```\n',
+    '# Install\n\n![One](../images/a%20b.png)\n\n<picture><source srcset="../images/dark.png"><img src="https://example.com/x.png" alt=""></picture>\n\nSee [the window](../window/install.md), [its top](../web/index.md) and [another](../window/index.md).\n\n```toml\na = 1\n```\n',
   'docs/web/api/index.md': '# API\n\nOptions.\n',
   'docs/window/README.md': '# Window\n\n## Begin\n\n- [Install](./install.md)\n',
   'docs/window/index.md': '# Window\n',
@@ -111,8 +112,21 @@ describe('1 つのサイトに 2 つのガイド', () => {
     expect(own).toStartWith('# @example/web\n\n> For the web.\n');
     expect(own).toContain('- [Install](https://example.com/tools/web/install.md)');
     expect(own).not.toContain('window');
-    expect(await read('web/install.md')).toContain('example: 1.2.0');
+    expect(await read('web/install.md')).toContain('guide: "@example/web"\nexample: 1.2.0');
     expect(await read('window/install.md')).not.toContain('example:');
+  });
+
+  test('Markdown の中では、絵で描くトップは画面のアドレスへ、ほかは Markdown へつなぐ', async () => {
+    const text = await read('web/install.md');
+    expect(text).toContain('[its top](https://example.com/tools/web/)');
+    expect(text).toContain('[another](https://example.com/tools/window/index.md)');
+    expect(await Bun.file(join(root, 'dist/window/index.md')).exists()).toBe(true);
+    expect(await Bun.file(join(root, 'dist/web/index.md')).exists()).toBe(false);
+  });
+
+  test('コピーのメニューから、開いているガイドの llms.txt を開ける', async () => {
+    expect(await read('web/install.html')).toContain('href="/tools/web/llms.txt"');
+    expect(await read('ja/window/install.html')).toContain('href="/tools/ja/window/llms.txt"');
   });
 
   test('検索は、開いているガイドのページを先に出す', async () => {
@@ -153,6 +167,16 @@ describe('ページのそばの絵', () => {
     const { pages } = await build();
     expect(pages.size).toBe(12);
   }, 60_000);
+});
+
+test('Markdown だけにあるリンク切れも見つける。コードの中は見ない', () => {
+  const home = 'https://example.com/tools/';
+  const code = `\`\`\`md\n[a](${home}none.md)\n\`\`\`\n`;
+  const texts = new Map([
+    ['a.md', `[b](${home}b.md#x) [c](${home}c.md) [d](https://x.com/c.md)\n\n${code}`],
+    ['b.md', ''],
+  ]);
+  expect(deadMarkdown(texts, home)).toEqual([{ page: 'a.md', href: `${home}c.md` }]);
 });
 
 test('コードの言語は、書いてあるものを探して使う', async () => {

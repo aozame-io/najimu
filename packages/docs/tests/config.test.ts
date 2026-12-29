@@ -129,7 +129,7 @@ describe('ページとリンク', () => {
     const docs = example({ exclude: ['notes/**'] });
     expect(await originalPages(docs, folder)).toEqual(['index.md', 'install.md']);
     expect(await readSidebar(docs, folder)).toEqual([
-      { text: 'Start', collapsed: false, items: [{ text: 'Install', link: '/install.md' }] },
+      { text: 'Start', collapsed: false, items: [{ text: 'install', link: '/install.md' }] },
     ]);
     const [translated] = await readSidebar(docs, folder, 'ja');
     expect(translated?.items).toEqual([{ text: '入れ方', link: '/ja/install.md' }]);
