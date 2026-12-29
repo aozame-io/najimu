@@ -46,6 +46,10 @@
   color: var(--najimu-text-muted);
 }
 
+.muted.is-s {
+  font-size: var(--najimu-text-s);
+}
+
 .error {
   padding: var(--najimu-space-m) var(--najimu-space-l);
   margin: 0;

@@ -154,6 +154,7 @@ export const NAMES_ZH: Readonly<Record<string, string>> = {
   Scripts: '运行脚本',
   Themed: '传入主题',
   'Own Fallback': '自定义替代内容',
+  'Own Dark': '只有深色的应用',
   'Own Shape': '原始形状',
   Zoom: '放大',
   Filtered: '已筛选',

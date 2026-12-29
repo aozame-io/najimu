@@ -89,4 +89,4 @@ export default function ColorsOfBefore() {
 
 不需要改写。只有一处外观不同：只有一种颜色的图表和地图会使用主题的 `accent`。在系列上写 `color: 1` 就会恢复原来的颜色。
 
-<!-- translated from: f1bf42551629 -->
+<!-- translated from: 84f56f08f83d -->

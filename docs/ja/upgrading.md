@@ -96,4 +96,4 @@ export default function ColorsOfBefore() {
 
 書き直すところはありません。見た目が 1 つ変わります。1 色のグラフと地図は、テーマの `accent` の色になります。系列に `color: 1` と書くと、前の色に戻ります。
 
-<!-- translated from: f1bf42551629 -->
+<!-- translated from: 84f56f08f83d -->

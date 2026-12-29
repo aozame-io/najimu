@@ -3075,4 +3075,6 @@ export const PROPS_ZH: Readonly<Record<string, string>> = {
   'Its title becomes a button that calls `onSort`.': '标题变成按钮，按下会调用 `onSort`。',
   'Where it is, below its title among the hours: `Room 2`.':
     '地点，在按小时显示时位于标题下方：`2 号会议室`。',
+  '`s` is one step smaller than plain text: a date, a count, a hint. Else it is as large as the text around it.':
+    '`s` 比普通文字小一级，用于日期、数量、说明。不写时与周围的文字一样大',
 };

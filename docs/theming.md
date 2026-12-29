@@ -136,6 +136,8 @@ export default function OwnLook() {
 - `radius`, `controlHeight` and `fontSize` are in px. The smaller and larger ones follow. `iconStyle` is the [style of the icons](./icons.md#styles): `'line'`, `'solid'` or `'duotone'`. `iconCorners: 'sharp'` makes them sharp, `iconStroke` is the width of their line, and `iconTone` is how strongly two-tone icons are filled, where 0.2 is not right.
 - `space` is the space between components in px, 8 unless you set it, and all other spaces grow with it. `headingSize` is the size of page
   headings, `fontWeight` and `fontWeightBold` are how bold text and headings are.
+- `lineHeight` is the height of a line of plain text, as a multiple of its size, 1.45 unless you set it. Headings, code and long texts keep their own.
+- `surfaceRaised` is behind cards, menus, dialogs and buttons. Without it, it is made from your `surface`. `buttonBorder` is the frame of buttons, else `border`.
 - `shadow` is the shadow of what floats, such as menus and dialogs, and `shadowSmall` the small one. Both take any `box-shadow`, or `'none'`.
 - `chartColors: ['accent']` draws the first series of the [charts](./charts.md#colors) and maps in your main color. Add up to seven more colors
   for the other series.
@@ -147,6 +149,39 @@ Where a color is the only sign, as in a switch or a slider, it has to stand out 
 these parts use a darker shade of it, and in the dark theme a lighter one of a dark color. Buttons keep the color you gave.
 
 The tokens are written in `style` attributes. If your Content-Security-Policy forbids them, use CSS.
+
+### Colors that are dark
+
+If your app has one set of colors at a time, and it is a dark one, give `theme="dark"` with it:
+
+```tsx file=src/Night.tsx live
+import { Button, Card, Muted, Stack, UiProvider, type Tokens } from '@najimu/ui/react';
+
+const night: Tokens = {
+  surfaceRaised: '#2b251c',
+  buttonBorder: '#a08c68',
+  text: '#f3ead9',
+  textMuted: '#cdbfa5',
+  accent: '#e8b44c',
+};
+
+export default function Night() {
+  return (
+    <UiProvider theme="dark" tokens={night}>
+      <Card>
+        <Stack>
+          <Muted size="s">Changed yesterday</Muted>
+          <Button>Change the clock</Button>
+        </Stack>
+      </Card>
+    </UiProvider>
+  );
+}
+```
+
+With the light theme, dark colors look right only in part. The theme also decides the colors you did not give, how light the accent is as text, the
+shadows, and `color-scheme`, which is what the browser draws itself: scrollbars and the lists of a `<select>`. Without a theme on `<html>`, the page has
+`color-scheme: light`. A page drawn on a server needs `data-najimu-theme="dark"` on [its `<html>`](#pages-drawn-on-a-server) for that, and so does one with `page={false}`.
 
 ### In CSS
 
@@ -197,6 +232,7 @@ Sizes and type, the same in both themes:
 
 - `--najimu-space-2xs` to `--najimu-space-3xl`: 2, 4, 6, 8, 12, 16, 24 and 32px
 - `--najimu-text-s` to `--najimu-text-2xl`: 12, 14, 16, 20 and 32px
+- `--najimu-line-height`: the height of a line of plain text, 1.45 times its size
 - `--najimu-weight-normal`, `--najimu-weight-medium`, `--najimu-weight-bold`: 400, 600 and 600
 - `--najimu-radius-s`, `--najimu-radius-m`, `--najimu-radius-input`, `--najimu-radius-full`: corners
 - `--najimu-control-s`, `--najimu-control-m`, `--najimu-control-l`, `--najimu-control-xl`: the heights of controls, 24, 28, 32 and 40px

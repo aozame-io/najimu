@@ -9,7 +9,7 @@ body:has(.app-layout) {
   grid-template-rows: auto 1fr auto;
   grid-template-columns: minmax(0, 1fr);
   min-height: 100dvh;
-  font: var(--najimu-text-m) / 1.45 var(--najimu-font);
+  font: var(--najimu-text-m) / var(--najimu-line-height) var(--najimu-font);
   color: var(--najimu-text);
   background: var(--najimu-bg);
 }

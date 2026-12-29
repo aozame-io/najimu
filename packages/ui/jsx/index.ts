@@ -10,7 +10,14 @@ export {
   type IconButtonProps,
 } from './buttons/button';
 export { Dialog, DialogActions, type DialogProps } from './overlays/dialog';
-export { Empty, ErrorBox, Muted, type EmptyProps, type ErrorBoxProps } from './feedback/feedback';
+export {
+  Empty,
+  ErrorBox,
+  Muted,
+  type EmptyProps,
+  type ErrorBoxProps,
+  type MutedProps,
+} from './feedback/feedback';
 export {
   Choice,
   Choices,
@@ -97,7 +104,7 @@ export {
 } from './feedback/progress';
 export { Stack, type StackProps } from './layout/stack';
 export { Table, type TableProps } from './table/table';
-export { Accordion, Disclosure, type DisclosureProps } from './text/text';
+export { Accordion, Disclosure, type AccordionProps, type DisclosureProps } from './text/text';
 export { Fieldset, type FieldsetProps } from './forms/fieldset';
 export { RangeSlider, Slider, type RangeSliderProps, type SliderProps } from './forms/slider';
 export { PasswordStrength, type PasswordStrengthProps } from './forms/passwordStrength';

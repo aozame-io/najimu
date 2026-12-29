@@ -10,6 +10,16 @@ bun add @najimu/ui@alpha   # 0.2.0-alpha.5
 
 All `@najimu` packages of an app need the same version.
 
+## After 0.2.0-alpha.5
+
+On the main branch, and not on npm yet.
+
+- The main color is ink instead of indigo: almost black in the light theme, almost white in the dark one. An app that sets an `accent` keeps it. How to keep the colors of before is in
+  [Upgrading](./upgrading.md#the-colors-are-ink)
+- `tokens` takes `surfaceRaised`, `buttonBorder` and `lineHeight`. `Muted` has `size="s"`, and `Disclosure` and `Accordion` take a `className`. A set of colors that is dark
+  goes with `theme="dark"`: [Theming](./theming.md#colors-that-are-dark)
+- Najimu has a logo
+
 ## 0.2.0-alpha.5
 
 An `AppLayout` that you have also behaves in another way, see [Upgrading](./upgrading.md#what-behaves-in-another-way).

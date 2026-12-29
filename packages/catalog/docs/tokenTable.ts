@@ -20,6 +20,7 @@ const box = (style: string): Node => h('span', { class: s['box'], style });
 /** A sample with one variable. Colors have a table of their own; layers and motion have nothing to see. */
 const SAMPLES: Partial<Record<TokenGroup, (value: string) => Node>> = {
   text: (value) => text(`font-size:${value}`),
+  line: (value) => text(`display:inline-block;line-height:${value}`),
   weight: (value) => text(`font-weight:${value}`),
   font: (value) => text(`font-family:${value}`),
   space: bar,

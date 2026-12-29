@@ -441,6 +441,10 @@
 
 在浅色上，文字会变成黑色。
 
+## examples-change-the-look--own-dark
+
+如果应用只有一组颜色，而且是深色，请同时传入 `theme="dark"`。浏览器绘制的内容也会变暗。
+
 ## examples-manage-a-team
 
 一个有两个页面的小型应用。它把外框（`AppLayout`）、页面跳转（`navigate`）、表格中的菜单、对话框中的表单和轻提示组合在一起，
