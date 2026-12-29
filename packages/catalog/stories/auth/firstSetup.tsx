@@ -60,10 +60,10 @@ export function FirstSetup({ step, onSubmit, onSkip, busy = false, mistakes }: F
             </FormField>
           )}
           <Stack row align="end">
-            <Button quiet onClick={onSkip}>
+            <Button emphasis="quiet" onClick={onSkip}>
               Skip for now
             </Button>
-            <Button type="submit" tone="primary" busy={busy}>
+            <Button type="submit" emphasis="strong" busy={busy}>
               Continue
             </Button>
           </Stack>

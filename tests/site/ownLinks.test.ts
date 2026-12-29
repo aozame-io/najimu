@@ -6,9 +6,9 @@ import { expect, test } from 'bun:test';
 import { stat } from 'node:fs/promises';
 import { join } from 'node:path';
 
+import { LLMS_FILE, slugify } from '@najimu/docs';
+
 import { samplePages } from '../../samples/build';
-import { slugify } from '../../site/docs';
-import { LLMS_FILE } from '../../site/llms';
 import { APPS_DIR, CATALOG_DIR, REPO, SITE } from '../../site/meta';
 
 const ROOT = join(import.meta.dir, '../..');

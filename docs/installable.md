@@ -4,8 +4,7 @@ A web app can be put on the home screen or in the Dock, and open without a conne
 user: that it can be installed, that a new version has arrived, and that there is no connection. This page shows how to say
 them with the components.
 
-The components only show it. Your app finds out the state and passes it in, so the samples take it as props. The
-[catalog](https://aozame-io.github.io/najimu/catalog/) has them under "Examples / Installable app".
+The components only show it. Your app finds out the state and passes it in, so the samples take it as props.
 
 ## Offer to install
 

@@ -308,7 +308,7 @@ export default function Missing() {
       kind="notFound"
       code="404"
       actions={
-        <ButtonLink href="/" tone="primary">
+        <ButtonLink href="/" emphasis="strong">
           Back to the start
         </ButtonLink>
       }
@@ -492,7 +492,7 @@ export default function ProfileForm() {
           <FormField label="Name">
             {(control) => <TextField {...control} defaultValue="Aoki" />}
           </FormField>
-          <Button tone="primary" busy={state === 'saving'} onClick={save}>
+          <Button emphasis="strong" busy={state === 'saving'} onClick={save}>
             Save
           </Button>
         </Stack>
@@ -544,4 +544,4 @@ await Bun.write('public/offline.html', `<!doctype html>${page.toString()}`);
 従います。ファイルは全部の部品のスタイルを含むので、100 KB ほどになります。500 のときはサーバーがこのファイルを送り、オフラインのときのためには
 サービスワーカーに持たせておきます。
 
-<!-- translated from: ee5027c9cef3 -->
+<!-- translated from: 463e11475b99 -->

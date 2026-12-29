@@ -110,6 +110,7 @@ function Field<T extends ListItem>(
           value={value}
         />
         <IconButton
+          size="s"
           className={s['toggle']}
           icon={<ChevronDownIcon />}
           label={openLabel}

@@ -8,15 +8,15 @@ import { newHold, pressing, stopHold } from './keyPress';
 
 import s from './keyButton.module.css';
 
-/** `strong`: a key that does something, such as deleting. `accent`: the one that ends the entry. */
-export type KeyTone = 'plain' | 'strong' | 'accent';
+/** `quiet`: a key that does something, such as deleting. `strong`: the one that ends the entry. */
+export type KeyEmphasis = 'strong' | 'normal' | 'quiet';
 
 export type KeyButtonProps = {
   /** What stands on the key: a character, a word or an icon. */
   label: ReactNode;
   /** What a screen reader says. Needed where the label is an icon or says too little. */
   name?: string | undefined;
-  tone?: KeyTone | undefined;
+  emphasis?: KeyEmphasis | undefined;
   /** How many columns wide it is. Halves are fine. */
   span?: number | undefined;
   /** Acts at once, and again and again while it is held. */
@@ -46,7 +46,7 @@ const pressedText = (pressed: boolean | undefined): 'true' | 'false' | undefined
 export function KeyButton({
   label,
   name,
-  tone = 'plain',
+  emphasis = 'normal',
   span = 1,
   repeat = false,
   pressed,
@@ -66,7 +66,7 @@ export function KeyButton({
   return (
     <button
       type="button"
-      className={cx(s['key'], tone !== 'plain' && s[`is-${tone}`])}
+      className={cx(s['key'], emphasis !== 'normal' && s[`is-${emphasis}`])}
       style={vars({ '--key-span': String(span) })}
       aria-label={name}
       aria-pressed={pressedText(pressed)}

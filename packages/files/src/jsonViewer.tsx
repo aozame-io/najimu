@@ -175,12 +175,14 @@ export function JsonViewer(props: JsonViewerProps) {
           {looked.length === 0 ? null : (
             <span className={v['hits']}>
               <IconButton
+                size="s"
                 icon={<ChevronUpIcon />}
                 label={words.previousHit}
                 disabled={hits.length < 2}
                 onClick={() => showHit(hits, hit - 1)}
               />
               <IconButton
+                size="s"
                 icon={<ChevronDownIcon />}
                 label={words.nextHit}
                 disabled={hits.length < 2}
@@ -198,13 +200,13 @@ export function JsonViewer(props: JsonViewerProps) {
           </span>
           <span className={v['end']}>
             <Button
-              quiet
+              emphasis="quiet"
               size="s"
               onClick={() => change({ expanded: openedTo(items, Infinity, MOST_ROWS) })}
             >
               {words.openAll}
             </Button>
-            <Button quiet size="s" onClick={() => change({ expanded: [] })}>
+            <Button emphasis="quiet" size="s" onClick={() => change({ expanded: [] })}>
               {words.closeAll}
             </Button>
             {comments === undefined ? null : (

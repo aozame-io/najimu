@@ -1,28 +1,37 @@
+/*
+ * Filled with the very gray of the chosen page: a color of its own would be one more gray in the list. On the
+ * chosen page it would not be seen, so the page gives it the ground of the content (navList.module.css)
+ */
 .count {
   position: relative;
   box-sizing: border-box;
   display: inline-grid;
   flex: none;
   place-items: center;
-  min-width: calc(var(--najimu-text-s) * 1.6);
-  height: calc(var(--najimu-text-s) * 1.6);
+  min-width: calc(var(--najimu-text-s) * 1.7);
+  height: calc(var(--najimu-text-s) * 1.7);
   padding: 0 var(--najimu-space-xs);
   margin-inline-start: auto;
   font-size: var(--najimu-text-s);
-  font-weight: var(--najimu-weight-medium);
+  font-weight: var(--najimu-weight-normal);
   font-variant-numeric: tabular-nums;
   line-height: 1;
-  color: var(--najimu-on-accent-mark);
-  background: var(--najimu-accent-mark);
-  border-radius: var(--najimu-radius-full);
+  color: var(--najimu-accent-text);
+  background: var(--count-ground, var(--najimu-accent-soft));
+  border-radius: calc(var(--najimu-radius-s) * 2 / 3);
 }
 
-/* The item around it is `position: relative`, and has the icon in its middle */
+/*
+ * The item around it is `position: relative`, and has the icon in its middle. Solid: it covers a part of the
+ * icon, and without a title it has to be seen by itself
+ */
 .count.is-on-icon {
   position: absolute;
   inset-block-start: 0;
   inset-inline-start: calc(50% + var(--najimu-space-xs));
   margin: 0;
+  color: var(--najimu-on-accent-mark);
+  background: var(--najimu-accent-mark);
 }
 
 @media (forced-colors: active) {

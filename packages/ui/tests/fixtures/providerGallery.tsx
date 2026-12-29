@@ -57,14 +57,14 @@ export function ProviderGallery() {
         </UiProvider>
       </UiProvider>
       <UiProvider tokens={{ accent: { light: '#0f7b4d', dark: '#ffe45e' }, radius: 10 }}>
-        <Button id="own" tone="primary">
+        <Button id="own" emphasis="strong">
           Own
         </Button>
         <UiProvider theme="dark" tokens={{ danger: '#ffd0d0' }}>
-          <Button id="own-dark" tone="primary">
+          <Button id="own-dark" emphasis="strong">
             Own, dark
           </Button>
-          <Button id="own-danger" tone="danger">
+          <Button id="own-danger" emphasis="strong" tone="danger">
             Own danger
           </Button>
           <Switch checked onChange={nothing}>

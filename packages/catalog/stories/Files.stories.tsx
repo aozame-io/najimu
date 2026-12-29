@@ -13,6 +13,7 @@ import { inEnglish } from './language';
  */
 const meta: Meta<FilesProps> = {
   title: 'Examples/File storage',
+  parameters: { place: 'page' },
   component: FilesApp,
   argTypes: { files: { control: false } },
 };

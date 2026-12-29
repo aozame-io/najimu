@@ -93,7 +93,7 @@ export function ChooseAccount({ accounts, onChoose, onOther, onEdit }: ChooseAcc
           <UserPlusIcon />
           Use another account
         </Button>
-        <Button quiet onClick={onEdit}>
+        <Button emphasis="quiet" onClick={onEdit}>
           Remove an account from this device
         </Button>
       </Stack>
@@ -127,7 +127,7 @@ export function RemoveAccounts({ accounts, onRemove, onDone }: RemoveAccountsPro
             />
           )}
         </List>
-        <Button tone="primary" onClick={onDone}>
+        <Button emphasis="strong" onClick={onDone}>
           Done
         </Button>
       </Stack>

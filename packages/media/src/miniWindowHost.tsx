@@ -154,19 +154,22 @@ function Window({ store, first }: { store: MiniWindowStore; first: MiniWindowCor
       >
         <span className={s['title']}>{shown.title}</span>
         {slot === undefined && shown.onReturn === undefined ? null : (
-          <IconButton icon={<UndoIcon />} label={words.backToPlace} onClick={back} />
+          <IconButton size="s" icon={<UndoIcon />} label={words.backToPlace} onClick={back} />
         )}
         <IconButton
+          size="s"
           icon={<MoveIcon />}
           label={words.moveCorner}
           onClick={() => setCorner(nextCorner)}
         />
         <IconButton
+          size="s"
           icon={isLarge ? <ShrinkIcon /> : <ExpandIcon />}
           label={isLarge ? words.smaller : words.larger}
           onClick={() => setWidth(isLarge ? SMALL : LARGE)}
         />
         <IconButton
+          size="s"
           icon={<CloseIcon />}
           label={words.close}
           onClick={() => {

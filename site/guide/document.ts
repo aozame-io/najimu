@@ -1,11 +1,12 @@
 /** ページの HTML。<head> の中身と、描いた本文と、画面が読む値を 1 枚にする。 */
-import { firstLanguageScript } from '../firstLanguage';
-import { LOCALES, wordsIn } from '../locales';
+import { escapeHtml, firstLanguageScript, themeCss } from '@najimu/docs';
+
+import docs from '../docs.config';
+import { wordsIn } from '../locales';
 import { FAVICON } from '../logo';
 import { BASE, FONT_CSS, SITE } from '../meta';
 import { DATA, NOT_FOUND, ROOT, type Page } from '../view/page';
 import { themeScript } from '../view/theme';
-import { escapeHtml } from './escape';
 
 /** 束ねた画面のファイル（サイトを置くパスから） */
 export type Assets = {
@@ -18,6 +19,9 @@ export type Assets = {
 
 /** 無いページ。`page` の代わりに渡す */
 export type Missing = { base: string; title: string };
+
+/** 部品の CSS より後ろに置く */
+const THEME = themeCss(docs);
 
 type Attributes = Record<string, string>;
 const tag = (name: string, attributes: Attributes): string =>
@@ -56,12 +60,13 @@ export function documentOf(page: Page | Missing, body: string, assets: Assets): 
     // 画面が描かれる前に: 選んである明暗と、来た人の言語
     `<script>${themeScript}</script>`,
     ...(isPage && code === undefined
-      ? [`<script>${firstLanguageScript(base, Object.keys(LOCALES))}</script>`]
+      ? [`<script>${firstLanguageScript(docs, base)}</script>`]
       : []),
     tag('link', { rel: 'stylesheet', href: base + assets.styles }),
     ...(assets.more === undefined
       ? []
       : [tag('link', { rel: 'stylesheet', href: base + assets.more })]),
+    ...(THEME === '' ? [] : [`<style>${THEME}</style>`]),
     // 日本語の書体。scripts/site.ts がビルドの最後に作る（site:dev には無く、端末のフォントになる）
     tag('link', { rel: 'stylesheet', href: base + FONT_CSS }),
     ...(assets.font === undefined

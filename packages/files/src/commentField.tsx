@@ -112,7 +112,7 @@ export function CommentField(props: CommentFieldProps) {
             </Button>
           )}
           <Button
-            tone="primary"
+            emphasis="strong"
             size="s"
             busy={saving.isBusy}
             aria-disabled={isEmpty ? 'true' : undefined}

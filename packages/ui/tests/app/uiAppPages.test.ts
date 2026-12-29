@@ -102,10 +102,10 @@ describe('pages with an edge to drag', () => {
     expect(onNavWidthChange.mock.calls).toEqual([[236]]);
   });
   test('without it the pages have the width of the styles; the app may keep the width', () => {
-    draw(ui.AppLayout, { ...page, nav: 'Pages' });
+    draw(ui.AppLayout, { ...page, nav: 'Pages', navResizable: false });
     expect([one('.najimu-side').style.width, all('[role="separator"]')]).toEqual(['', []]);
     clear();
-    draw(ui.AppLayout, { ...page, nav: 'Pages', navResizable: true, navWidth: 900 });
+    draw(ui.AppLayout, { ...page, nav: 'Pages', navWidth: 900 });
     expect(one('.najimu-side').style.width).toBe('480px');
   });
   test('without a button to close them, the handle does not close them either', async () => {

@@ -60,7 +60,7 @@ export function Details({ item, onAdd }: DetailsProps) {
           )}
         </FormField>
         <DialogActions>
-          <Button tone="primary" closes={DETAILS} onClick={() => onAdd(line)}>
+          <Button emphasis="strong" closes={DETAILS} onClick={() => onAdd(line)}>
             {t.add} · {yen(priceOf(line), lang)}
           </Button>
         </DialogActions>

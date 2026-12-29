@@ -38,7 +38,7 @@ export default function FirstExpense() {
             {(control) => <TextField {...control} inputMode="numeric" />}
           </FormField>
           <DialogActions>
-            <Button id="send" type="submit" tone="primary">
+            <Button id="send" type="submit" emphasis="strong">
               Send
             </Button>
           </DialogActions>

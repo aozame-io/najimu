@@ -9,7 +9,13 @@ import { Figure, Hours, Latest, Products, Sales, Sources } from './shopWidgets';
 
 type Widget = Omit<DashboardItem, 'id'> & { draw: (period: Period) => ReactNode };
 
-const MONEY = { style: 'currency', currency: 'USD', maximumFractionDigits: 0 } as const;
+/** Short: `¥5.8M`, or `¥579.1万` in Japanese. */
+const MONEY = {
+  style: 'currency',
+  currency: 'JPY',
+  notation: 'compact',
+  maximumFractionDigits: 1,
+} as const;
 
 export const WIDGETS: Readonly<Record<string, Widget>> = {
   revenue: {

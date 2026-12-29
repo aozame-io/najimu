@@ -87,8 +87,8 @@ export const USES: { readonly ja: Uses; readonly zh: Uses } = {
     '--najimu-icon-m': '単独、または行の中',
     '--najimu-icon-l': '大きな部品の中',
     '--najimu-control-s': '行の中に置く部品の高さ',
-    '--najimu-control-m': 'ボタン・入力欄・行の高さ',
-    '--najimu-control-l': 'ツールバーのボタンの高さ',
+    '--najimu-control-m': 'ボタン・入力欄・ツールバー・一覧の行の高さ',
+    '--najimu-control-l': '表の行と、見出しの帯の高さ',
     '--najimu-control-xl': '`size="l"` のボタンと入力欄の高さ',
     '--najimu-safe-top':
       'スマホが上の端で隠す幅（ノッチ）。ページのビューポートに `viewport-fit=cover` が無ければ 0',
@@ -185,7 +185,7 @@ export const USES: { readonly ja: Uses; readonly zh: Uses } = {
     '--najimu-icon-l': '在大的组件里',
     '--najimu-control-s': '行内组件的高度',
     '--najimu-control-m': '按钮、输入框和行的高度',
-    '--najimu-control-l': '工具栏按钮的高度',
+    '--najimu-control-l': '表格行与标题栏的高度',
     '--najimu-control-xl': '`size="l"` 的按钮和输入框的高度',
     '--najimu-safe-top':
       '手机在上边遮住的宽度（刘海）。页面的 viewport 没有 `viewport-fit=cover` 时为 0',

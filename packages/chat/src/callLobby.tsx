@@ -91,7 +91,7 @@ export function CallLobby(props: CallLobbyProps) {
       </div>
       <CallProblems microphoneError={microphoneError} cameraError={cameraError} error={error} />
       {children}
-      <Button type="submit" tone="primary" size="l" busy={busy}>
+      <Button type="submit" emphasis="strong" size="l" busy={busy}>
         <Icon name={VideoIcon} />
         {joinLabel ?? words.callJoin}
       </Button>

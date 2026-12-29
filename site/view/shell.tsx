@@ -172,7 +172,12 @@ function Tools({ page, onSearch }: { page: Page; onSearch: () => void }) {
     <>
       <nav class="g-places" aria-label={frame.sites}>
         {placesOf(page).map(({ title, href, current }) => (
-          <ButtonLink key={href} quiet href={href} aria-current={current ? 'true' : undefined}>
+          <ButtonLink
+            key={href}
+            emphasis="quiet"
+            href={href}
+            aria-current={current ? 'true' : undefined}
+          >
             {title}
           </ButtonLink>
         ))}
@@ -191,6 +196,16 @@ function Tools({ page, onSearch }: { page: Page; onSearch: () => void }) {
       </span>
       <LanguageMenu page={page} />
     </>
+  );
+}
+
+/** 上のバーの頭。横のメニューを閉じても、その頭と同じ所に同じものが見える */
+function Head({ page }: { page: Page }) {
+  return (
+    <div class="g-head">
+      <Logo page={page} />
+      <VersionMenu page={page} />
+    </div>
   );
 }
 
@@ -220,7 +235,7 @@ export function Shell({ page, html }: ShellProps) {
   return (
     <Words code={code}>
       <AppLayout
-        title={<Logo page={page} />}
+        title={<Head page={page} />}
         remember="najimu-guide"
         navResizable
         defaultNavWidth={264}
@@ -234,7 +249,9 @@ export function Shell({ page, html }: ShellProps) {
           ? {}
           : { aside: <NavList label={words.frame.outline} items={outline(headings, at)} /> })}
       >
-        <Notices page={page} />
+        <div class={isHome ? 'g-notices g-wide' : 'g-notices'}>
+          <Notices page={page} />
+        </div>
         {isHome ? null : (
           <div class="g-above">
             <p class="g-section">{section?.text}</p>

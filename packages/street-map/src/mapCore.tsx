@@ -234,6 +234,7 @@ export function MapCore({ stageRef, pressKeys, ...given }: MapCoreProps) {
       <div className={s['tools']}>
         {hasList && isUp ? (
           <IconButton
+            size="s"
             icon={<ListIcon />}
             label={words.list}
             data-list=""
@@ -246,12 +247,14 @@ export function MapCore({ stageRef, pressKeys, ...given }: MapCoreProps) {
       {isUp ? (
         <div className={s['zooms']}>
           <IconButton
+            size="s"
             icon={<PlusIcon />}
             label={words.zoomIn}
             aria-disabled={zoom >= maxZoom ? 'true' : undefined}
             onClick={() => stageRef.current?.zoomBy(1)}
           />
           <IconButton
+            size="s"
             icon={<MinusIcon />}
             label={words.zoomOut}
             aria-disabled={zoom <= minZoom ? 'true' : undefined}
@@ -264,6 +267,7 @@ export function MapCore({ stageRef, pressKeys, ...given }: MapCoreProps) {
           <div className={s['head']}>
             <strong className={s['title']}>{words.list}</strong>
             <IconButton
+              size="s"
               icon={<CloseIcon />}
               label={words.closeList}
               onClick={(e: { currentTarget: unknown }) => {

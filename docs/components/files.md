@@ -120,7 +120,7 @@ export default function ChosenFiles() {
         onClear={() => setSelected([])}
         idle={<span>Choose files to download them together.</span>}
       >
-        <Button quiet size="s">
+        <Button emphasis="quiet" size="s">
           Download
         </Button>
       </SelectionBar>
@@ -163,7 +163,7 @@ export default function Preview({ files, open, onOpen, addressOf }: Props) {
       current={open}
       onCurrent={onOpen}
       actions={(file) => (
-        <Button quiet onClick={() => location.assign(addressOf(file))}>
+        <Button emphasis="quiet" onClick={() => location.assign(addressOf(file))}>
           Download
         </Button>
       )}

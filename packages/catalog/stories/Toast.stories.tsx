@@ -18,6 +18,7 @@ import { inEnglish } from './language';
  */
 const meta: Meta<ToastProps> = {
   title: 'Components/Toast',
+  parameters: { place: 'center' },
   component: Toast,
   subcomponents: { Toasts },
   args: { children: 'Everything is saved.', tone: 'success', onClose: fn() },
@@ -54,7 +55,7 @@ export const Default: StoryObj<ToastProps> = {
   }),
 };
 export const WithAction: StoryObj<ToastProps> = {
-  args: { children: 'The task is deleted.', tone: 'info', actions: <Button>Undo</Button> },
+  args: { children: 'The task is deleted.', tone: 'neutral', actions: <Button>Undo</Button> },
   play: inEnglish(async ({ canvas, userEvent, args }) => {
     await userEvent.click(canvas.getByRole('button', { name: 'Close' }));
     // It fades out first

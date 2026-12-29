@@ -71,7 +71,7 @@ export default function DarkPart() {
           <Heading level={2}>Always dark</Heading>
           <Switch defaultChecked>Notifications</Switch>
           <Stack row>
-            <Button tone="primary">Save</Button>
+            <Button emphasis="strong">Save</Button>
             <Button>Cancel</Button>
           </Stack>
         </Stack>
@@ -130,7 +130,7 @@ export default function OwnLook() {
   return (
     <UiProvider tokens={tokens}>
       <Stack row>
-        <Button tone="primary">Save</Button>
+        <Button emphasis="strong">Save</Button>
         <Button>Cancel</Button>
         <Switch defaultChecked>Notifications</Switch>
       </Stack>
@@ -239,11 +239,11 @@ export default function Night() {
 大きさと文字の変数は次のとおりです。どちらのテーマでも同じ値です。
 
 - `--najimu-space-2xs` から `--najimu-space-3xl`: 2、4、6、8、12、16、24、32px
-- `--najimu-text-s` から `--najimu-text-2xl`: 12、14、16、20、32px
+- `--najimu-text-s` から `--najimu-text-2xl`: 14、16、18、26、36px
 - `--najimu-line-height`: ふつうの文字の行の高さ。文字の大きさの 1.45 倍
 - `--najimu-weight-normal`、`--najimu-weight-medium`、`--najimu-weight-bold`: 400、600、600
 - `--najimu-radius-s`、`--najimu-radius-m`、`--najimu-radius-input`、`--najimu-radius-full`: 角丸
-- `--najimu-control-s`、`--najimu-control-m`、`--najimu-control-l`、`--najimu-control-xl`: 部品の高さ。24、28、32、40px
+- `--najimu-control-s`、`--najimu-control-m`、`--najimu-control-l`、`--najimu-control-xl`: 部品の高さ。28、36、40、44px
 - `--najimu-shadow-s`、`--najimu-shadow-m`: 影
 - `--najimu-motion-fast`、`--najimu-motion-slow`、`--najimu-motion-loop`: 動きの長さ。システムで動きを減らす設定にしている人には、
   すべて 0 になります
@@ -319,10 +319,10 @@ export default function OwnButtons() {
       <Stack row>
         <Button size="s">Small</Button>
         <Button>Medium</Button>
-        <Button size="l" tone="primary">
+        <Button size="l" emphasis="strong">
           Large
         </Button>
-        <Button tone="primary" accent={{ light: '#b3261e', dark: '#ffb4ab' }}>
+        <Button emphasis="strong" accent={{ light: '#b3261e', dark: '#ffb4ab' }}>
           Another color
         </Button>
       </Stack>
@@ -339,4 +339,4 @@ export default function OwnButtons() {
 
 部品自身のクラス名（`najimu-button-btn` など）に CSS を書かないでください。内部の都合で付けた名前なので、どのバージョンでも変わることがあります。
 
-<!-- translated from: e6a25a022906 -->
+<!-- translated from: 9a60b50b8047 -->

@@ -8,7 +8,7 @@ import {
   TrashIcon,
   UsersIcon,
 } from '@najimu/icons';
-import { Button, Card, Empty, Meter, NavList, Stack, VisuallyHidden } from '@najimu/ui/preact';
+import { Button, Card, Empty, MenuItem, Meter, NavList, VisuallyHidden } from '@najimu/ui/preact';
 
 import type { ReactElement } from '#jsx';
 
@@ -90,7 +90,7 @@ export function DownloadOne({ file, of }: { file: Stored; of: DownloadsState }) 
         onRemove={of.remove}
       />
       {item === undefined ? (
-        <Button quiet onClick={() => of.start(sourceOf([file]), file.name)}>
+        <Button emphasis="quiet" onClick={() => of.start(sourceOf([file]), file.name)}>
           Download
         </Button>
       ) : null}
@@ -107,18 +107,27 @@ export function Pages({ section }: { section: string }) {
     current: section === id,
   });
   return (
-    <Stack>
-      <NavList
-        label="Places"
-        items={[
-          page('files', 'My files', <CloudIcon />),
-          page('starred', 'Starred', <StarIcon />),
-          page('trash', 'Trash', <TrashIcon />),
-        ]}
-      />
-      <div className={s['storage']}>
-        <Meter label="Storage" value={8.2} max={15} text="8.2 of 15 GB" />
-      </div>
-    </Stack>
+    <NavList
+      label="Places"
+      items={[
+        page('files', 'My files', <CloudIcon />),
+        page('starred', 'Starred', <StarIcon />),
+        page('trash', 'Trash', <TrashIcon />),
+      ]}
+    />
   );
+}
+
+/** At the bottom of the pages: how much of the storage is in use. */
+export function Room() {
+  return (
+    <div className={s['storage']}>
+      <Meter label="Storage" value={8.2} max={15} text="8.2 of 15 GB" />
+    </div>
+  );
+}
+
+/** What the bell says. */
+export function News() {
+  return <MenuItem title="Ben Okafor shared “New shop”." icon={<UsersIcon />} href="/files/shop" />;
 }

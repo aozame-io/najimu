@@ -96,7 +96,7 @@ export const InAForm: Story = {
     <form onSubmit={(event: { preventDefault: () => void }) => event.preventDefault()}>
       <Stack gap="m">
         <PlaceField {...args} />
-        <Button tone="primary" type="submit">
+        <Button emphasis="strong" type="submit">
           Order
         </Button>
       </Stack>

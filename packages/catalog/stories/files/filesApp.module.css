@@ -38,6 +38,6 @@
 }
 
 .storage {
-  padding: var(--najimu-space-l);
+  padding: var(--najimu-space-m) var(--najimu-space-m) var(--najimu-space-l);
   white-space: nowrap;
 }

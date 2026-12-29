@@ -34,9 +34,10 @@
 }
 
 .page[aria-current] {
-  font-weight: var(--najimu-weight-medium);
+  font-weight: var(--najimu-weight-bold);
   color: var(--najimu-accent-text);
-  border-color: var(--najimu-accent-text);
+  background: var(--najimu-accent-soft);
+  border-radius: var(--najimu-radius-s);
 }
 
 .page[aria-disabled] {

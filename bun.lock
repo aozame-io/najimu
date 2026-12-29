@@ -185,6 +185,15 @@
         "react": "19.3.1",
       },
     },
+    "packages/docs": {
+      "name": "@najimu/docs",
+      "version": "0.2.0-alpha.5",
+      "dependencies": {
+        "@najimu/core": "workspace:*",
+        "minisearch": "^7.3.0",
+        "shiki": "^4.8.3",
+      },
+    },
     "packages/files": {
       "name": "@najimu/files",
       "version": "0.2.0-alpha.5",
@@ -383,13 +392,12 @@
       "name": "@najimu/site",
       "devDependencies": {
         "@fontsource-variable/noto-sans-jp": "5.3.2",
+        "@najimu/docs": "workspace:*",
         "markdown-it": "15.2.2",
-        "minisearch": "7.3.0",
         "oxc-parser": "0.162.0",
         "oxc-resolver": "11.25.0",
         "preact": "11.3.0",
         "preact-render-to-string": "6.8.4",
-        "shiki": "4.8.3",
         "subset-font": "2.10.0",
       },
     },
@@ -497,6 +505,8 @@
     "@najimu/dashboard": ["@najimu/dashboard@workspace:packages/dashboard"],
 
     "@najimu/devtools": ["@najimu/devtools@workspace:packages/devtools"],
+
+    "@najimu/docs": ["@najimu/docs@workspace:packages/docs"],
 
     "@najimu/files": ["@najimu/files@workspace:packages/files"],
 

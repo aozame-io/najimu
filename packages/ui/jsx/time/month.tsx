@@ -169,6 +169,7 @@ export function Month(props: MonthProps & OwnProps) {
     >
       <div className={s['head']}>
         <IconButton
+          size="s"
           className={s['previous']}
           icon={<ChevronLeftIcon />}
           label={props.previousLabel ?? words.previousMonth}
@@ -188,6 +189,7 @@ export function Month(props: MonthProps & OwnProps) {
           {month(at)}
         </span>
         <IconButton
+          size="s"
           className={s['next']}
           icon={<ChevronRightIcon />}
           label={props.nextLabel ?? words.nextMonth}

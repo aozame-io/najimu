@@ -103,7 +103,7 @@ export function Dice({ dice = '1d6', onRoll, roll, label, ...look }: DiceProps) 
       />
       <div className={s['bar']}>
         {isGiven ? null : (
-          <Button tone="primary" onClick={() => start()}>
+          <Button emphasis="strong" onClick={() => start()}>
             {words.rollDice}
           </Button>
         )}

@@ -24,7 +24,7 @@ export function Expenses({ guide }: { guide?: Partial<GuideProps> }) {
   return (
     <Stack gap="l">
       <Stack row gap="m">
-        <Button id="new-expense" tone="primary" opens="expense">
+        <Button id="new-expense" emphasis="strong" opens="expense">
           New expense
         </Button>
         <Button
@@ -37,7 +37,7 @@ export function Expenses({ guide }: { guide?: Partial<GuideProps> }) {
         </Button>
       </Stack>
       <div id="expenses">
-        <Notice tone={sent > 0 ? 'success' : 'info'}>
+        <Notice tone={sent > 0 ? 'success' : 'neutral'}>
           {sent > 0 ? 'Waiting for your manager.' : 'No expenses yet.'}
         </Notice>
       </div>
@@ -64,7 +64,7 @@ export function Expenses({ guide }: { guide?: Partial<GuideProps> }) {
           </Stack>
           <DialogActions>
             <Button closes="expense">Cancel</Button>
-            <Button id="send-expense" type="submit" tone="primary">
+            <Button id="send-expense" type="submit" emphasis="strong">
               Send
             </Button>
           </DialogActions>

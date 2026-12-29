@@ -17,7 +17,10 @@ describe('the places of the keys', () => {
     input();
     const layout = {
       planes: {
-        one: [['a', '', { span: 2 }], [{ type: 'b', span: 2.5, pressed: true, tone: 'accent' }]],
+        one: [
+          ['a', '', { span: 2 }],
+          [{ type: 'b', span: 2.5, pressed: true, emphasis: 'strong' }],
+        ],
         two: [['c', 'd', 'e', 'f', 'g']],
       },
     } as const;
@@ -37,7 +40,7 @@ describe('the places of the keys', () => {
       '2.5',
       'true',
     ]);
-    expect(wide.className).toBe('najimu-key is-accent');
+    expect(wide.className).toBe('najimu-key is-strong');
     // A plane that is not there, and a keyboard without one
     draw(ui.Keyboard, { layout: { planes: {} } });
     expect(all('button')).toEqual([]);

@@ -18,6 +18,7 @@ import { BackupCodeStep, CodeStep, OtherWays, PasskeyStep, type CodeStepProps } 
  */
 const meta: Meta<CodeStepProps> = {
   title: 'Examples/Sign in/Two-step verification',
+  parameters: { place: 'page' },
   component: CodeStep,
   args: { from: 'app', onSubmit: nothing },
 };

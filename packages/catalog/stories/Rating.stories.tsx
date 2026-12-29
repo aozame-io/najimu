@@ -19,6 +19,7 @@ import { inEnglish } from './language';
 const meta: Meta<RatingProps> = {
   title: 'Input/Rating',
   id: 'components-rating',
+  parameters: { place: 'center' },
   component: Rating,
   args: {
     label: 'Your rating',

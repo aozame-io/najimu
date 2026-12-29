@@ -140,7 +140,7 @@ export default function RightToLeft() {
           items={[{ title: 'الرئيسية', href: '#home' }, { title: 'الطلبات' }]}
         />
         <Stack row>
-          <Button tone="primary">حفظ</Button>
+          <Button emphasis="strong">حفظ</Button>
           <Button>إلغاء</Button>
         </Stack>
       </Stack>

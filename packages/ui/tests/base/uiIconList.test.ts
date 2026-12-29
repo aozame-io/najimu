@@ -120,7 +120,7 @@ test('the colors have 3:1 on the surfaces of the light and of the dark theme', a
   const gray = (step: number): string =>
     new RegExp(`--najimu-base-gray-${String(step)}: (#[\\da-f]+);`, 'u').exec(base)?.[1] ?? '';
   // bg, surface and surface-hover of the two themes (tokens/purpose.css)
-  const surfaces = [50, 0, 100, 950, 850, 800].map(gray);
+  const surfaces = [50, 25, 100, 950, 850, 800].map(gray);
   expect(surfaces).not.toContain('');
   const low = ICON_COLORS.flatMap(({ name, value }) =>
     surfaces.filter((on) => contrastOf(value, on) < 3).map((on) => `${name} on ${on}`),

@@ -1,4 +1,4 @@
-/** 文字を HTML の中に置ける形にする。属性の値（`"…"`）の中でも使える */
+/** Text for inside HTML, also for the value of an attribute in double quotes. */
 export const escapeHtml = (text: string): string =>
   text
     .replaceAll('&', '&amp;')
@@ -8,7 +8,7 @@ export const escapeHtml = (text: string): string =>
 
 const NAMED: Record<string, string> = { amp: '&', lt: '<', gt: '>', quot: '"', nbsp: ' ' };
 
-/** HTML から、読む文字だけを取り出す */
+/** Only what a person reads. */
 export const textOfHtml = (html: string): string =>
   html
     .replaceAll(/<[^>]*>/gu, ' ')

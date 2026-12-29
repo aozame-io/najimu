@@ -21,6 +21,7 @@ import { inEnglish } from './language';
 const meta: Meta<DiceProps> = {
   title: 'Clocks, calculator and dice/Dice',
   id: 'components-dice',
+  parameters: { place: 'center' },
   component: Dice,
   args: { dice: '2d6' },
   argTypes: {

@@ -121,8 +121,8 @@ function Entry({ entry, id, folding }: { entry: NavEntry; id: string; folding: F
     }
     return canFold ? (
       <button {...keys} {...fold} type="button" className={s['nav-link']}>
-        {content}
         {arrow(isOpen)}
+        {content}
       </button>
     ) : (
       <span className={s['nav-link']}>{content}</span>
@@ -131,16 +131,18 @@ function Entry({ entry, id, folding }: { entry: NavEntry; id: string; folding: F
   return (
     <li className={cx(section && s['nav-section'])}>
       <div className={s['nav-row']}>
-        {row()}
-        {actions === undefined ? null : <span className={s['nav-actions']}>{actions}</span>}
         {canFold && href !== undefined ? (
           <IconButton
+            size="s"
             {...fold}
+            className={s['nav-fold']}
             icon={arrow(isOpen)}
             label={textOf(entry) ?? ''}
             aria-labelledby={name}
           />
         ) : null}
+        {row()}
+        {actions === undefined ? null : <span className={s['nav-actions']}>{actions}</span>}
       </div>
       {isOpen ? (
         <NavItems items={entry.items ?? []} folding={{ ...folding, id }} labelledBy={name} />

@@ -4,8 +4,18 @@ import { mkdtemp, rm } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 
+import {
+  deadLinks,
+  isCurrent,
+  joinCjkLines,
+  sidebarFromReadme,
+  siteHref,
+  slugify,
+  stamp,
+} from '@najimu/docs';
+
 import { channelEnv, channels, currentChannel } from '../../site/channels';
-import { deadLinks, joinCjkLines, sidebarFromReadme, siteHref, slugify } from '../../site/docs';
+import docs from '../../site/docs.config';
 import {
   codePoints,
   linkJapaneseFont,
@@ -15,7 +25,6 @@ import {
 } from '../../site/japaneseFont';
 import { translationOf } from '../../site/locales';
 import { FONT_CSS, REST_CSS } from '../../site/meta';
-import { isCurrent, stamp } from '../../site/translations';
 
 describe('sidebarFromReadme', () => {
   test('見出しごとにリンクを拾い、サイトに載せないページと外のリンクは落とす', () => {
@@ -28,7 +37,7 @@ describe('sidebarFromReadme', () => {
       '## For contributors',
       '- [RELEASE.md](./RELEASE.md)',
     ].join('\n');
-    expect(sidebarFromReadme(readme)).toEqual([
+    expect(sidebarFromReadme(docs, readme)).toEqual([
       {
         text: 'Start',
         collapsed: false,
@@ -44,7 +53,7 @@ describe('sidebarFromReadme', () => {
   test('訳の目次は、その言語のページへつなぐ', () => {
     const readme =
       '## はじめに\n- [インストール](./get-started/install.md)\n- [訳の決まり](./README.md)';
-    expect(sidebarFromReadme(readme, 'ja')).toEqual([
+    expect(sidebarFromReadme(docs, readme, 'ja')).toEqual([
       {
         text: 'はじめに',
         collapsed: false,
@@ -97,7 +106,7 @@ describe('siteHref', () => {
     ['faq.md', 'https://bun.sh'],
     ['faq.md', '/api/'],
   ])('サイトの中と外のサイトへのリンクは触らない: %s → %s', (page, href) => {
-    expect(siteHref(page, href)).toBeUndefined();
+    expect(siteHref(docs, page, href)).toBeUndefined();
   });
 
   test.each([
@@ -119,11 +128,14 @@ describe('siteHref', () => {
     ],
     ['ja/samples.md', 'https://aozame-io.github.io/najimu/apps/?lang=ja', '/apps/?lang=ja'],
   ])('%s の %s は %s へ', (page, href, to) => {
-    expect(siteHref(page, href)).toBe(to);
+    expect(siteHref(docs, page, href)).toBe(to);
   });
 });
 
 describe('見出しへのリンク', () => {
+  const dead = (pages: ReadonlyMap<string, string>, base: string): string[] =>
+    deadLinks(docs, pages, base).map(({ page, href }) => `${page} の ${href} の行き先が無い`);
+
   test.each([
     ["Your project's Nuxt", 'your-projects-nuxt'],
     ['next.config', 'nextconfig'],
@@ -143,7 +155,7 @@ describe('見出しへのリンク', () => {
       ['api/cli.html', '<h2 id="b"><a href="../faq#z"></a>'],
       ['api/index.html', '<h2 id="c">'],
     ]);
-    expect(deadLinks(pages, '/najimu/')).toEqual([
+    expect(dead(pages, '/najimu/')).toEqual([
       'faq.html の ./api/cli.html#x の行き先が無い',
       'api/cli.html の ../faq#z の行き先が無い',
     ]);
@@ -155,7 +167,7 @@ describe('見出しへのリンク', () => {
       ['faq.html', links.map((to) => `<a href="/najimu/${to}">x</a>`).join('')],
       ['api/index.html', '<a class="x" href="mailto:a@example.com"></a><a href="//bun.sh/x"></a>'],
     ]);
-    expect(deadLinks(pages, '/najimu/')).toEqual(['faq.html の /najimu/gone の行き先が無い']);
+    expect(dead(pages, '/najimu/')).toEqual(['faq.html の /najimu/gone の行き先が無い']);
   });
 
   test('チャンネルのビルドでは、そのチャンネルの base から探す', () => {
@@ -163,7 +175,7 @@ describe('見出しへのリンク', () => {
       ['faq.html', '<a href="/najimu/main/api/cli#b"></a><a href="/najimu/main/api/cli#c"></a>'],
       ['api/cli.html', '<h2 id="b">'],
     ]);
-    expect(deadLinks(pages, '/najimu/main/')).toEqual([
+    expect(dead(pages, '/najimu/main/')).toEqual([
       'faq.html の /najimu/main/api/cli#c の行き先が無い',
     ]);
   });

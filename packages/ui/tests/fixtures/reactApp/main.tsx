@@ -56,7 +56,7 @@ function App() {
               {(control) => <TextField {...control} ref={field} name="name" />}
             </FormField>
             <Stack row>
-              <Button type="submit" tone="primary">
+              <Button type="submit" emphasis="strong">
                 Invite
               </Button>
             </Stack>

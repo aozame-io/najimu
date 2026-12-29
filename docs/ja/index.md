@@ -3,8 +3,8 @@ layout: home
 title: React、Preact、hono/jsx の UI 部品
 hero:
   name: Najimu
-  text: 軽量 UI ライブラリ
-  tagline: React、Preact、hono/jsx で使えます。80 個を超える部品が、はじめからアクセシブルです。
+  text: React でも Preact でも Hono でも使える、<wbr>軽量 UI ライブラリ
+  tagline: '{count} 種類を超える部品が、はじめからアクセシブル。'
   actions:
     - theme: brand
       text: インストール
@@ -53,7 +53,7 @@ export default function Invite() {
               {(control) => <TextField {...control} name="name" />}
             </FormField>
             <Stack row>
-              <Button type="submit" tone="primary">
+              <Button type="submit" emphasis="strong">
                 Invite
               </Button>
             </Stack>
@@ -87,4 +87,4 @@ export default function Invite() {
 [Najimu のカタログ](https://aozame-io.github.io/najimu/catalog/)では、すべての部品をすべての状態で見られます。
 アプリまるごとの例は、[サンプルアプリ](./samples.md)で見られます。見た目は 1 つずつ違います。
 
-<!-- translated from: 3fa4b3062c68 -->
+<!-- translated from: 45de6f9ac51f -->

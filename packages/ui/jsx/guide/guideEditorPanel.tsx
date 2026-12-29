@@ -185,6 +185,7 @@ export function GuideEditorPanel(props: GuideEditorPanelProps) {
   const isPicking = picks !== undefined;
   const otherSide = (
     <IconButton
+      size="s"
       icon={isAtStart ? <PanelRightIcon /> : <PanelLeftIcon />}
       label={words.guideOtherSide}
       {...does('side')}
@@ -223,7 +224,7 @@ export function GuideEditorPanel(props: GuideEditorPanelProps) {
             <div className={s['head']}>
               <strong className={s['title']}>{words.guideEdit}</strong>
               {otherSide}
-              <IconButton icon={<CloseIcon />} label={words.close} {...does('close')} />
+              <IconButton size="s" icon={<CloseIcon />} label={words.close} {...does('close')} />
             </div>
             {steps.length === 0 ? <p className={s['help']}>{words.guideNoSteps}</p> : null}
             <ol className={s['steps']} aria-label={words.guideSteps}>
@@ -251,7 +252,7 @@ export function GuideEditorPanel(props: GuideEditorPanelProps) {
               </div>
             )}
             <div className={s['row']}>
-              <Button size="s" tone="primary" {...does('add')}>
+              <Button size="s" emphasis="strong" {...does('add')}>
                 <PlusIcon />
                 {words.guideAdd}
               </Button>

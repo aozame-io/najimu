@@ -23,10 +23,10 @@ import s from './notice.module.css';
 
 const useWords = /* @__PURE__ */ wordsOf(enCommon);
 
-export type NoticeTone = 'info' | 'success' | 'warning' | 'danger';
+export type NoticeTone = 'neutral' | 'success' | 'warning' | 'danger';
 
 const ICONS: Record<NoticeTone, Drawing> = {
-  info: InfoIcon,
+  neutral: InfoIcon,
   success: CircleCheckIcon,
   warning: WarningIcon,
   danger: CircleXIcon,
@@ -54,7 +54,7 @@ export type NoticeProps = {
 
 /** A sentence the user should not miss, in the page where it applies. */
 export function Notice({
-  tone = 'info',
+  tone = 'neutral',
   title,
   children,
   actions,
@@ -66,7 +66,7 @@ export function Notice({
   const words = useWords();
   return (
     <div
-      className={cx(s['notice'], tone !== 'info' && s[`is-${tone}`])}
+      className={cx(s['notice'], tone !== 'neutral' && s[`is-${tone}`])}
       role={alert ? 'alert' : undefined}
       data-notice=""
       onFocusCapture={rememberOrigin}
@@ -83,6 +83,7 @@ export function Notice({
             // No tooltip: NVDA reads a `title` after the name when a notice appears, so it said the
             // name twice ("Close Close")
             <IconButton
+              size="s"
               icon={<CloseIcon />}
               label={closeLabel ?? words.close}
               title={undefined}

@@ -70,8 +70,8 @@ button.reaction:hover {
 .choice {
   display: inline-grid;
   place-items: center;
-  width: var(--najimu-control-l);
-  height: var(--najimu-control-l);
+  width: var(--najimu-control-m);
+  height: var(--najimu-control-m);
   padding: 0;
   font: inherit;
   font-size: var(--najimu-text-xl);

@@ -311,7 +311,7 @@
 }
 
 .tools {
-  inset-inline: var(--najimu-space-m) calc(var(--najimu-control-l) + 2 * var(--najimu-space-m));
+  inset-inline: var(--najimu-space-m) calc(var(--najimu-control-m) + 2 * var(--najimu-space-m));
   flex-wrap: wrap;
   align-items: start;
   pointer-events: none;
@@ -336,8 +336,8 @@
 
 .tools > button,
 .zooms > button {
-  width: var(--najimu-control-l);
-  height: var(--najimu-control-l);
+  width: var(--najimu-control-m);
+  height: var(--najimu-control-m);
   color: var(--najimu-text);
   background: var(--najimu-surface-raised);
   border: 1px solid var(--najimu-border);
@@ -382,7 +382,7 @@
   align-items: center;
   justify-content: space-between;
   width: 100%;
-  min-height: var(--najimu-control-l);
+  min-height: var(--najimu-control-m);
   padding: var(--najimu-space-xs) var(--najimu-space-s);
   font: inherit;
   color: inherit;

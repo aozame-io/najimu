@@ -194,8 +194,11 @@ export const PROPS_ZH: Readonly<Record<string, string>> = {
     '颜色表达的意思。`neutral` 不表达任何意思，例如数量、标签。',
   'What a color says. `neutral` says nothing: a count, a tag.':
     '颜色表达的意思。`neutral` 不表达任何意思，例如数量、标签。',
-  '`primary`: the one thing to do here, at most once in a view. `danger`: it cannot be undone.':
-    '`primary`：这里最重要的那件事，每个界面最多一个。`danger`：无法撤销。',
+  '`strong`: the one thing to do here, at most once in a view. `quiet`: for a bar, a row, or beside a more important one.':
+    '`strong`：这里最重要的那件事，每个界面最多一个。`quiet`：用在工具条、行里，或更重要的按钮旁边。',
+  '`danger`: it takes something away. The button that asks first is `normal` or `quiet`, only the last one, which does it, is `strong`.':
+    '`danger`：会删除某些内容。确认之前的按钮用 `normal` 或 `quiet`，只有真正执行的最后一个用 `strong`。',
+  'As in `Button`, while it is not pressed.': '未按下时的样子，与 `Button` 相同。',
   'The id of a `Dialog` to open. The browser does it, so it works without client JavaScript.':
     '要打开的 `Dialog` 的 id。由浏览器完成，所以不需要客户端 JavaScript。',
   'The id of a `Dialog` to close, in the same way.': '要关闭的 `Dialog` 的 id，方式相同。',
@@ -305,7 +308,7 @@ export const PROPS_ZH: Readonly<Record<string, string>> = {
   'What is measured, for screen readers.': '度量的是什么，供屏幕阅读器使用。',
   'The value in words: `3 of 5 GB`. Say there, too, what the color says.':
     '用文字表示的值：`3 of 5 GB`。颜色表达的意思也请写在这里。',
-  'Whether it is getting too much, or too little.': '是否过多或过少。',
+  'Whether it is enough, getting too much, or too little.': '是否足够、过多或过少。',
   'The name of this part of the page: `Breadcrumbs`.': '页面这一部分的名称：`Breadcrumbs`。',
   'From the top to the page itself, which needs no `href`.':
     '从最上层到当前页面。当前页面不需要 `href`。',
@@ -477,8 +480,8 @@ export const PROPS_ZH: Readonly<Record<string, string>> = {
     '用于数字：靠末端对齐，让各位数字上下对齐。',
   'What is in it, for screen readers.': '里面是什么，供屏幕阅读器使用。',
   'The ids of the items that are open.': '已展开项目的 id。',
-  'No line around it until it is pointed at: for a bar, a row, or beside a more important one.':
-    '指向它之前不显示边框。用在工具条、行里，或更重要的按钮旁边。',
+  '`danger`, unless it is given: most of what is asked about takes something away.':
+    '不传时为 `danger`：需要确认的操作大多会删除内容。',
   'Gets what is open then, and the item that was opened or closed. Without it, all stays as it is.':
     '接收操作后展开的项目，以及被展开或关闭的项目。省略时无法展开或关闭。',
   'Whether a letter leads to the next item that starts with it. Not where letters are shortcuts.':
@@ -545,7 +548,8 @@ export const PROPS_ZH: Readonly<Record<string, string>> = {
     '要打开的 `Dialog` 或 `Drawer` 的 id，与 `Button` 相同。',
   'The id of a `Dialog` to open, as in `Button`.': '要打开的 `Dialog` 的 id，与 `Button` 相同。',
   'The id of one to close.': '要关闭的那个的 id。',
-  'The name of the app, at the start of the bar on top.': '应用的名称，显示在顶部栏的开头。',
+  'The name of the app: over the pages, which reach the top of the window, else at the start of the bar. With a `Sidebar` that has a `title` itself it stays in the bar, where the name of the page fits too.':
+    '应用的名称。有页面列表时，显示在一直通到窗口顶部的那一列的开头，否则显示在顶部栏的开头。放入带有 `title` 的 `Sidebar` 时，它留在顶部栏，也可以用来写页面的名称。',
   "The names of the two fields in a form that is sent: `['from', 'to']`.":
     "发送表单时两个字段的名称：`['from', 'to']`。",
   'The page itself.': '页面的内容。',
@@ -570,10 +574,10 @@ export const PROPS_ZH: Readonly<Record<string, string>> = {
     '页面列表在宽窗口中是否打开。由应用自己保存时，与 `onNavOpenChange` 一起使用。',
   'Whether they are open at first, where the app does not keep that. Open unless this is `false`.':
     '应用不自己保存时，最初是否打开。不是 `false` 就是打开的。',
-  'What a narrow window of a computer does with the pages. `drawer` puts them behind a button, as on a phone. With `side` they stay at the side there, and only phones and tablets have the button.':
-    '电脑窗口变窄时页面列表的放置方式。`drawer` 与手机一样收进按钮里。`side` 则留在侧边，只有手机和平板才变成按钮。',
-  'The edge of the pages can be dragged, and moved with the arrow keys: from 180px to 480px. With `navCollapsible` it also closes them, and opens them again from the edge of the window.':
-    '可以拖动页面列表的边缘，或用方向键移动它，在 180px 到 480px 之间改变宽度。有 `navCollapsible` 时，拖到窗口边缘会关闭列表，再从窗口边缘拖出则重新打开。',
+  'What a narrow window of a computer does with the pages. They stay at the side there, and only phones, tablets and what is as narrow as a phone (480px) have a button for them. With `drawer` a computer has the button too.':
+    '电脑窗口变窄时页面列表的放置方式。列表留在侧边，只有手机、平板和与手机一样窄的地方（480px）才收进按钮。`drawer` 则在电脑上也收进按钮。',
+  'The edge of the pages can be dragged, and moved with the arrow keys: from 180px to 480px. With `navCollapsible` it also closes them, and opens them again from the edge of the window. On unless it is `false`.':
+    '可以拖动页面列表的边缘，或用方向键移动它，在 180px 到 480px 之间改变宽度。有 `navCollapsible` 时，拖到窗口边缘会关闭列表，再从窗口边缘拖出则重新打开。除非设为 `false`，否则一直有效。',
   'A name for this layout, such as that of the app. The browser then keeps under it which sides are open and how wide they are, for the next visit. Another app at the same address needs another name. What the app keeps itself, with `navWidth` or `navOpen`, stays with the app.':
     '这个布局的名称，例如应用的名称。浏览器会用这个名称记住两侧是否打开以及宽度，下次访问时恢复。同一地址下的其他应用需要用别的名称。用 `navWidth` 或 `navOpen` 由应用自己保存的内容，以应用的值为准。',
   'At the top, where it stays: the name of the app, a logo that links to the first page.':
@@ -696,8 +700,8 @@ export const PROPS_ZH: Readonly<Record<string, string>> = {
     '变化情况，文字本身要说明方向，例如 `12% more than last week`。',
   'An arrow in front of `change`. It is not read: the words say it.':
     '`change` 前面的箭头。不会被读出：方向由文字说明。',
-  'Whether the change is good or bad. Up is not always good, so it is yours to say.':
-    '变化是好是坏。上升不一定是好事，所以由你来决定。',
+  'Whether the change is good, to be watched, or bad. Up is not always good, so it is yours to say.':
+    '变化是好、需要留意还是不好。上升不一定是好事，所以由你来决定。',
   'Small, below everything: where the number comes from, or when.':
     '显示在最下方的小字：数字的来源或时间。',
   'What the list is of, for screen readers: `History of the order`.':

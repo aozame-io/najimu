@@ -48,7 +48,7 @@ test('the types fit a strict React project, and a wrong prop is an error', async
   expect(good.exitCode, good.stdout.toString() + good.stderr.toString()).toBe(0);
   const main = join(app, 'main.tsx');
   const source = await Bun.file(main).text();
-  await Bun.write(main, source.replace('tone="primary"', 'tone="loud"'));
+  await Bun.write(main, source.replace('emphasis="strong"', 'tone="loud"'));
   const bad = await check();
   await Bun.write(main, source);
   expect(bad.exitCode).not.toBe(0);
@@ -147,7 +147,7 @@ test('hono/jsx on a server without a bundler: the provider writes the styles, on
   const [styled, plain] = (await Bun.$`bun server.ts`.cwd(app).json()) as [string, string];
   expect(styled.match(/<style[^>]*>/gu)).toEqual(['<style nonce="abc">']);
   expect(styled.split('.najimu-button-btn {').length).toBe(2);
-  expect(styled).toContain('class="najimu-button-btn najimu-button-is-primary"');
+  expect(styled).toContain('class="najimu-button-btn najimu-button-is-strong"');
   expect(plain).not.toContain('<style');
 });
 
@@ -160,7 +160,7 @@ import { renderToString } from 'react-dom/server';
 import * as hono from '@najimu/ui/hono';
 import * as preact from '@najimu/ui/preact';
 import * as react from '@najimu/ui/react';
-const page = (h, ui) => h(ui.UiProvider, null, h(ui.Button, { tone: 'primary' }, 'Go'));
+const page = (h, ui) => h(ui.UiProvider, null, h(ui.Button, { emphasis: 'strong' }, 'Go'));
 console.log(JSON.stringify([
   renderToString(page(createElement, react)),
   String(page(jsx, hono)),
@@ -175,7 +175,7 @@ console.log(JSON.stringify([
     string,
     number[],
   ];
-  expect(react).toContain('class="najimu-button-btn najimu-button-is-primary"');
+  expect(react).toContain('class="najimu-button-btn najimu-button-is-strong"');
   // React gets its CSS from the app's bundle for the browser, hono from the provider
   expect(react).not.toContain('<style');
   expect(hono).toContain('.najimu-button-btn {');

@@ -38,7 +38,7 @@ export default function FirstExpense() {
             {(control) => <TextField {...control} inputMode="numeric" />}
           </FormField>
           <DialogActions>
-            <Button id="send" type="submit" tone="primary">
+            <Button id="send" type="submit" emphasis="strong">
               Send
             </Button>
           </DialogActions>
@@ -210,4 +210,4 @@ export default function CostCenter() {
 
 <!-- props: GuideTips -->
 
-<!-- translated from: 93aec7e6772b -->
+<!-- translated from: 5ea5a9ad2714 -->

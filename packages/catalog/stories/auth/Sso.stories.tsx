@@ -16,6 +16,7 @@ import { SsoAsk, SsoFailed, SsoLeaving, SsoRequired, type SsoAskProps } from './
  */
 const meta: Meta<SsoAskProps> = {
   title: 'Examples/Sign in/Company sign-in',
+  parameters: { place: 'page' },
   component: SsoAsk,
   args: { onSubmit: nothing },
 };

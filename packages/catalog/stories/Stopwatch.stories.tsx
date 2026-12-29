@@ -26,6 +26,7 @@ import { inEnglish } from './language';
 const meta: Meta<StopwatchProps> = {
   title: 'Clocks, calculator and dice/Stopwatch',
   id: 'components-stopwatch',
+  parameters: { place: 'center' },
   component: Stopwatch,
   args: { precision: 'centisecond', noLaps: false },
   argTypes: {

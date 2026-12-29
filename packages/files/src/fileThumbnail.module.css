@@ -37,7 +37,7 @@
 
 .is-folder {
   color: var(--najimu-accent-text);
-  background: var(--najimu-accent-soft);
+  background: var(--najimu-surface-hover);
 }
 
 .is-pdf {

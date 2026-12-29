@@ -108,6 +108,7 @@ export function UnitPanel(props: UnitPanelProps) {
             {readOnly ? null : (
               <span className={s['actions']}>
                 <IconButton
+                  size="s"
                   icon={<PencilIcon />}
                   label={words.editMember(member.name)}
                   onClick={() => onMember(member)}

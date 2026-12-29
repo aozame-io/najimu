@@ -42,7 +42,7 @@ export const Row: StoryObj<StackProps> = {
     <Stack row={row} gap={gap} align={align}>
       <Button>Back</Button>
       <Button>Skip</Button>
-      <Button tone="primary">Next</Button>
+      <Button emphasis="strong">Next</Button>
     </Stack>
   ),
 };

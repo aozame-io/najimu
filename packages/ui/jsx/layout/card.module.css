@@ -1,8 +1,14 @@
 .card {
-  padding: var(--najimu-space-l);
+  padding: var(--najimu-space-xl);
   background: var(--najimu-surface-raised);
-  border: 1px solid var(--najimu-border);
+
+  /* The gap between two cards parts them. The line is for high contrast, and for a card in a card */
+  border: 1px solid transparent;
   border-radius: var(--najimu-radius-m);
+}
+
+.card .card {
+  border-color: var(--najimu-border);
 }
 
 .head {
@@ -11,7 +17,7 @@
   gap: var(--najimu-space-s) var(--najimu-space-m);
   align-items: center;
   min-height: var(--najimu-control-s);
-  margin-bottom: var(--najimu-space-m);
+  margin-bottom: var(--najimu-space-l);
 }
 
 .title {
@@ -19,8 +25,9 @@
   flex: 1 1 8rem;
   min-width: 0;
   margin: 0;
-  font-size: var(--najimu-text-m);
-  font-weight: var(--najimu-weight-medium);
+  font-size: var(--najimu-text-l);
+  font-weight: var(--najimu-weight-bold);
+  line-height: 1.3;
   overflow-wrap: anywhere;
 }
 
