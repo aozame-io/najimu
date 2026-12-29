@@ -48,9 +48,12 @@ test.describe('a dashboard to put together', () => {
   test('should get small enough, and be left as it was with Escape', async ({ page }) => {
     const was = await cells(page, 'week');
     const from = await middleOf(button(page, 'Resize Orders by weekday'));
+    // To its other corner, and not further: Firefox tells of no pointer outside of the window
+    const { x, y } = await boxOf(widget(page, 'week'));
+    const [left, up] = [x + 2 - from.x, y + 2 - from.y];
     await page.mouse.move(from.x, from.y);
     await page.mouse.down();
-    await page.mouse.move(from.x - 900, from.y - 600, { steps: 8 });
+    await page.mouse.move(from.x + left, from.y + up, { steps: 8 });
     await expect.poll(() => cells(page, 'week')).not.toEqual(was);
     await page.keyboard.press('Escape');
     await page.mouse.up();
@@ -58,7 +61,7 @@ test.describe('a dashboard to put together', () => {
 
     // It has glided back
     await expect.poll(() => middleOf(button(page, 'Resize Orders by weekday'))).toEqual(from);
-    await drag(page, from, -900, -600);
+    await drag(page, from, left, up);
     await expect.poll(() => cells(page, 'week')).not.toEqual(was);
     // Nothing has to be scrolled then
     const content = widget(page, 'week').locator('[data-widget-content]');
