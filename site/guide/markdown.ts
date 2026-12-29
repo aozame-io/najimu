@@ -158,8 +158,8 @@ export function createRender(options: {
     const html = tokens[i]?.content ?? '';
     const hole = HOLES[html.trim()];
     if (hole !== undefined) return hole;
-    // 訳の印のような、書く人のためのコメントは出さない
-    return dressed(html.replaceAll(/<!--[\s\S]*?-->\s*/gu, ''));
+    // 訳の印のような、書く人のためのコメントは出さない。Markdown では、コメントだけで 1 つのかたまりになる
+    return html.trimStart().startsWith('<!--') ? '' : dressed(html);
   };
 
   return (page, source) => {
