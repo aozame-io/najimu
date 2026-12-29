@@ -45,6 +45,29 @@ body:has(> #root .najimu-appLayout-app-layout) {
 }
 `;
 
+/** 訳のページでは、部品が自分で出す言葉と日付を、その言語にする。コードに書いた文字は、コードのまま */
+const LANGUAGES: Readonly<Record<string, { suffix: string; locale: string }>> = {
+  ja: { suffix: 'Ja', locale: 'ja-JP' },
+  zh: { suffix: 'ZhHans', locale: 'zh-CN' },
+};
+/** `chatJa` のような言葉を持つパッケージ */
+const WITH_WORDS = 'barcode cards charts chat dashboard devtools files media organization'.split(
+  ' ',
+);
+
+const wordsModule = (suffix: string, locale: string): string => {
+  const own = suffix === 'Ja' ? 'ja' : 'zhHans';
+  const all = WITH_WORDS.map((name) => ({
+    name: `${name}${suffix}`,
+    from: `@najimu/${name}/react`,
+  }));
+  return `import { ${own} } from '@najimu/ui/react';
+${all.map(({ name, from }) => `import { ${name} } from ${literal(from)};`).join('\n')}
+export const locale = '${locale}';
+export const words = { ${suffix === 'Ja' ? 'ja' : "'zh-Hans'"}: [${[own, ...all.map(({ name }) => name)].join(', ')}] };
+`;
+};
+
 const PAGE = `<!doctype html>
 <html lang="en">
   <head>
@@ -91,6 +114,13 @@ export async function buildExamples(docs: string, outdir: string, temp: string):
   const imports = [...shown].map(
     ([key, path]) => `${literal(key)}: () => import(${literal(path)}),`,
   );
+  const languages = await Promise.all(
+    Object.entries(LANGUAGES).map(async ([code, { suffix, locale }]) => {
+      const path = join(temp, `words-${code}.ts`);
+      await Bun.write(path, wordsModule(suffix, locale));
+      return `${literal(code)}: () => import(${literal(path)}),`;
+    }),
+  );
   const entry = join(temp, 'main.tsx');
   await Bun.write(
     entry,
@@ -99,14 +129,19 @@ import { createRoot } from 'react-dom/client';
 const all: Record<string, () => Promise<{ default: () => React.ReactNode }>> = {
 ${imports.join('\n')}
 };
+const languages: Record<string, () => Promise<{ locale: string; words: object }>> = {
+${languages.join('\n')}
+};
 const query = new URLSearchParams(location.search);
+const lang = query.get('lang') ?? 'en';
+const { locale, words } = (await languages[lang]?.()) ?? { locale: 'en-US', words: {} };
 const Example = (await all[query.get('show') ?? '']?.())?.default;
 const container = document.querySelector('#root');
 if (Example !== undefined && container !== null) {
   const root = createRoot(container);
   const draw = (theme: string) =>
     root.render(
-      <UiProvider locale="en-US" theme={theme === 'dark' ? 'dark' : 'light'}>
+      <UiProvider locale={locale} words={words} theme={theme === 'dark' ? 'dark' : 'light'}>
         <Example />
       </UiProvider>,
     );

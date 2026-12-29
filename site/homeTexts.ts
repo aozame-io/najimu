@@ -120,7 +120,7 @@ const ENGLISH: Texts = {
   },
   gallery: {
     title: 'A look at the components',
-    text: 'Each picture is the first example of its page. Open it to try it out.',
+    text: 'Each picture is drawn with the real components. Open a page to try them out.',
     all: 'See all components',
   },
 };
@@ -189,7 +189,7 @@ const TRANSLATED: Record<string, Texts> = {
     },
     gallery: {
       title: '部品をのぞいてみる',
-      text: 'どれも、そのページの最初の見本です。開くと動かせます。',
+      text: 'どの絵も、本物の部品で描いています。ページを開くと動かせます。',
       all: '部品を全部見る',
     },
   },
@@ -253,7 +253,7 @@ const TRANSLATED: Record<string, Texts> = {
     },
     gallery: {
       title: '看看这些组件',
-      text: '每张图都是该页面的第一个示例，打开就能操作。',
+      text: '每张图都是用真实的组件绘制的，打开页面就能操作。',
       all: '查看所有组件',
     },
   },

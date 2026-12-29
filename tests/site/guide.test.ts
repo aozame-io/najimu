@@ -7,6 +7,7 @@ import { h } from 'preact';
 import { renderToString } from 'preact-render-to-string';
 
 import { breakable, withCode } from '../../site/guide/phrases';
+import { PICTURES } from '../../site/guide/pictures';
 import { drawPreviews } from '../../site/guide/previews';
 import { allTiles, componentSections } from '../../site/guide/tiles';
 
@@ -48,18 +49,29 @@ describe('部品の絵', () => {
         `import { Link } from '@najimu/ui/react';\nexport default () => <Link href="/none">Terms</Link>;`,
       ),
       'broken.md': live(`export default () => { throw new Error('no'); };`),
-      'big.md': live(`export default () => <p>{'a'.repeat(50_000)}</p>;`),
+      'big.md': live(`export default () => <p>{'a'.repeat(70_000)}</p>;`),
       'text.md': '# Only text\n',
     });
     expect([...previews.keys()]).toEqual(['links']);
-    expect(previews.get('links')).toContain('Terms');
+    expect(previews.get('links')?.html).toContain('Terms');
     // 絵の中のリンクは押せない
-    expect(previews.get('links')).not.toContain('href');
+    expect(previews.get('links')?.html).not.toContain('href');
+  });
+
+  test('どの部品のページにも、選んだ絵がある', async () => {
+    const docs = resolve(import.meta.dir, '../../docs');
+    const pages = await Array.fromAsync(new Bun.Glob('components/*.md').scan({ cwd: docs }));
+    const names = pages.map((page) => page.replace(/\.md$/u, ''));
+    expect(names.filter((name) => name !== 'components/index' && !(name in PICTURES))).toEqual([]);
+    const written = Object.keys(PICTURES).map((name) =>
+      Bun.file(join(docs, `${name}.md`)).exists(),
+    );
+    expect(await Promise.all(written)).not.toContain(false);
   });
 
   test('一覧は、その他を除いた部品の見出しごとに並び、絵の無いものはアイコンになる', () => {
     expect(componentSections(TOC).map(({ text }) => text)).toEqual(['基本']);
-    const previews = new Map([['components/buttons', '<b>drawn</b>']]);
+    const previews = new Map([['components/buttons', { html: '<b>drawn</b>', zoom: 0.5 }]]);
     const html = allTiles({ base: BASE, previews, toc: TOC });
     expect(html).toContain('<h2>基本</h2>');
     expect(html).toContain('<b>drawn</b>');
