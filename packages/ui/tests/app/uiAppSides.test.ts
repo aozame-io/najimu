@@ -6,22 +6,23 @@ import { all, clear, draw, named, one } from '../../../../tests/stage';
 
 setupDom();
 const ui = await import('../../jsx/index');
-/** The window is as narrow as a phone, or not, as `matchMedia` tells it. */
-let isNarrow = false;
+const [PHONE, TABLET, WIDE] = [390, 820, 1280];
+/** How wide the window is, as `matchMedia` tells it. */
+let windowWidth = WIDE;
 const watchers = new Set<() => void>();
-function resizeTo(narrow: boolean): void {
-  isNarrow = narrow;
+function resizeTo(width: number): void {
+  windowWidth = width;
   watchers.forEach((tell) => {
     tell();
   });
 }
 beforeEach(() => {
-  isNarrow = false;
+  windowWidth = WIDE;
   watchers.clear();
-  globalThis.matchMedia = () =>
+  globalThis.matchMedia = (query) =>
     ({
       get matches() {
-        return isNarrow;
+        return windowWidth <= Number(/width <= (\d+)px/u.exec(query)?.[1]);
       },
       addEventListener: (_: string, tell: () => void) => void watchers.add(tell),
       removeEventListener: (_: string, tell: () => void) => void watchers.delete(tell),
@@ -155,7 +156,7 @@ describe('the part at the end in a narrow window', () => {
     expect(opener.getAttribute('commandfor')).toBe(drawer().id);
   });
   test('the app opens and closes the drawer as it does the part, but not when the page comes up', async () => {
-    resizeTo(true);
+    resizeTo(PHONE);
     const props = { ...page, aside: 'Total' };
     draw(ui.AppLayout, { ...props, asideOpen: true });
     await drawn();
@@ -170,7 +171,7 @@ describe('the part at the end in a narrow window', () => {
     expect(drawer().open).toBe(false);
   });
   test('a drawer that is closed tells the app, so that it can be opened again', async () => {
-    resizeTo(true);
+    resizeTo(PHONE);
     const onAsideOpenChange = mock();
     draw(ui.AppLayout, { ...page, aside: 'Total', onAsideOpenChange });
     await drawn();
@@ -187,17 +188,67 @@ describe('the part at the end in a narrow window', () => {
     draw(ui.AppLayout, { ...props, asideOpen: true });
     await drawn();
     expect(drawer().open).toBe(false);
-    resizeTo(true);
+    resizeTo(PHONE);
     drawer().showModal();
-    resizeTo(true);
+    resizeTo(PHONE);
     expect(drawer().open).toBe(true);
     const onAsideOpenChange = mock();
     draw(ui.AppLayout, { ...props, asideOpen: true, onAsideOpenChange });
     await drawn();
-    resizeTo(false);
+    resizeTo(WIDE);
     await drawn();
     expect(drawer().open).toBe(false);
     expect(onAsideOpenChange).not.toHaveBeenCalled();
+  });
+});
+
+describe('the part at the end on a tablet held upright', () => {
+  const drawerOf = (name: string): HTMLDialogElement =>
+    one(
+      `#${one(`button[aria-label="${name}"][commandfor]`).getAttribute('commandfor') ?? ''}`,
+    ) as HTMLDialogElement;
+  const props = { ...page, aside: 'Total', asideLabel: 'Details' };
+  test('with pages it is in its drawer, and the app opens that', async () => {
+    resizeTo(TABLET);
+    draw(ui.AppLayout, { ...props, nav: 'Pages', asideOpen: false });
+    await drawn();
+    expect(one('.najimu-app-layout').className).toContain('has-both');
+    draw(ui.AppLayout, { ...props, nav: 'Pages', asideOpen: true });
+    await drawn();
+    expect(drawerOf('Details').open).toBe(true);
+  });
+  test('without pages it stays beside the content', async () => {
+    resizeTo(TABLET);
+    draw(ui.AppLayout, { ...props, asideOpen: false });
+    await drawn();
+    expect(one('.najimu-app-layout').className).not.toContain('has-both');
+    draw(ui.AppLayout, { ...props, asideOpen: true });
+    await drawn();
+    expect(drawerOf('Details').open).toBe(false);
+  });
+  test('turned on its side, the drawer closes and the part is open beside the content', async () => {
+    resizeTo(TABLET);
+    draw(ui.AppLayout, { ...props, nav: 'Pages' });
+    await drawn();
+    drawerOf('Details').showModal();
+    resizeTo(WIDE);
+    await drawn();
+    expect(drawerOf('Details').open).toBe(false);
+    expect(one('aside').className).toBe('najimu-aside');
+  });
+  test('closing the drawer is not what the browser remembers', async () => {
+    const kept = { ...props, nav: 'Pages', remember: 'tablet-test' };
+    resizeTo(TABLET);
+    draw(ui.AppLayout, kept);
+    await drawn();
+    drawerOf('Details').showModal();
+    drawerOf('Details').close();
+    await drawn();
+    clear();
+    resizeTo(WIDE);
+    draw(ui.AppLayout, kept);
+    await drawn();
+    expect(one('aside').className).toBe('najimu-aside');
   });
 });
 
@@ -229,12 +280,12 @@ describe('pages that can be put away', () => {
     expect(one('.najimu-side').className).toBe('najimu-side');
   });
   test('a menu left open in its drawer is closed when the window gets wide', async () => {
-    resizeTo(true);
+    resizeTo(PHONE);
     draw(ui.AppLayout, { ...page, nav: 'Pages' });
     await drawn();
     const menu = one('dialog') as HTMLDialogElement;
     menu.showModal();
-    resizeTo(false);
+    resizeTo(WIDE);
     expect(menu.open).toBe(false);
   });
 });

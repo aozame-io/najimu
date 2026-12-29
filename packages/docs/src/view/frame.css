@@ -77,19 +77,3 @@
 #guide header:has(+ [id$="-pages"]) > span:has(> [aria-controls])::after {
   display: none;
 }
-
-/*
- * With the menu (264px) and the outline (240px) open, the text would have less than 30 Japanese letters in
- * a line, on a tablet held upright not even 15. Up to here the outline is in its drawer, as in a narrow
- * window. The same number as in outline.tsx
- */
-@media (760px < width <= 1056px) {
-  #guide aside[id$="-aside"],
-  #guide header > span:has(> [aria-controls$="-aside"]) {
-    display: none;
-  }
-
-  #guide header > span:has(> [commandfor$="-aside-drawer"]) {
-    display: inline-flex;
-  }
-}

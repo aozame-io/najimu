@@ -10,9 +10,12 @@ import {
   type WidthLimits,
 } from './sideWidth';
 
-/** Up to this width the sides are in a `Drawer`. The same number as in appLayout.module.css. */
-const NARROW = '(width <= 760px)';
-const isNarrow = (): boolean => typeof matchMedia === 'function' && matchMedia(NARROW).matches;
+/** Where a side is in a `Drawer`. The same numbers as in appLayout.module.css. */
+export const NARROW = '(width <= 760px)';
+/** The part at the end where there are pages too: the three of them need more room than a tablet has upright. */
+export const NARROW_FOR_BOTH = '(width <= 1056px)';
+const isIn = (query: string | undefined): boolean =>
+  query !== undefined && typeof matchMedia === 'function' && matchMedia(query).matches;
 
 const dialogOf = (id: string): HTMLDialogElement | undefined => {
   const el = document.querySelector(`#${CSS.escape(id)}`);
@@ -24,8 +27,8 @@ export type SideMemory = {
   /** What the app calls the memory. Without it nothing is kept. */
   name: string | undefined;
   side: 'nav' | 'aside';
-  /** In a narrow window, open means a drawer over the page there, which is not how it was left. */
-  isDrawer?: boolean;
+  /** Where this matches, open means a drawer over the page, which is not how it was left. */
+  drawerIn?: string;
 };
 
 /**
@@ -42,14 +45,14 @@ export function useSide<T extends HTMLElement>(
 ) {
   const [isOwnOpen, setIsOwnOpen] = useState(initial);
   const isOpen = given ?? isOwnOpen;
-  const { name, side, isDrawer = false } = memory ?? {};
+  const { name, side, drawerIn } = memory ?? {};
   const isKept = given === undefined && side !== undefined;
   // After what the server drew, and before the page is painted
   useLayoutEffect(() => {
-    if (!isKept || (isDrawer && isNarrow())) return;
+    if (!isKept || isIn(drawerIn)) return;
     const was = recall(name, `${side}-open`);
     if (typeof was === 'boolean') setIsOwnOpen(was);
-  }, [name, side, isKept, isDrawer]);
+  }, [name, side, isKept, drawerIn]);
   const partRef = useRef<T>(null);
   const buttonRef = useRef<HTMLSpanElement>(null);
   const isInsideRef = useRef(false);
@@ -68,23 +71,23 @@ export function useSide<T extends HTMLElement>(
   }, [isOpen, staysUsable]);
   const setOpen = (next: boolean): void => {
     setIsOwnOpen(next);
-    if (isKept && !(isDrawer && isNarrow())) remember(name, `${side}-open`, next);
+    if (isKept && !isIn(drawerIn)) remember(name, `${side}-open`, next);
     tell?.(next);
   };
   return { isOpen, setOpen, partRef, buttonRef };
 }
 
-/** A `Drawer` that holds a side in a narrow window is closed when the window gets wide. */
-export function useDrawerClosedWhenWide(id: string | undefined): void {
+/** A `Drawer` that holds a side where `narrow` matches is closed when the window gets wider than that. */
+export function useDrawerClosedWhenWide(id: string | undefined, narrow: string): void {
   useEffect(() => {
     if (id === undefined || typeof matchMedia !== 'function') return undefined;
-    const query = matchMedia(NARROW);
+    const query = matchMedia(narrow);
     const onChange = (): void => {
       if (!query.matches) dialogOf(id)?.close();
     };
     query.addEventListener('change', onChange);
     return () => query.removeEventListener('change', onChange);
-  }, [id]);
+  }, [id, narrow]);
 }
 
 /**
@@ -92,7 +95,12 @@ export function useDrawerClosedWhenWide(id: string | undefined): void {
  * the same way in both. Only not when the page comes up: nothing lies over a page that was just
  * loaded.
  */
-export function useSideDrawer(id: string, isOpen: boolean, setOpen: (isOpen: boolean) => void) {
+export function useSideDrawer(
+  id: string,
+  isOpen: boolean,
+  setOpen: (isOpen: boolean) => void,
+  narrow: string,
+) {
   const wasOpenRef = useRef(isOpen);
   const setRef = useRef(setOpen);
   useEffect(() => {
@@ -102,20 +110,20 @@ export function useSideDrawer(id: string, isOpen: boolean, setOpen: (isOpen: boo
     if (wasOpenRef.current === isOpen) return;
     wasOpenRef.current = isOpen;
     const dialog = dialogOf(id);
-    if (dialog === undefined || !isNarrow()) return;
+    if (dialog === undefined || !isIn(narrow)) return;
     if (isOpen && !dialog.open) dialog.showModal();
     else if (!isOpen && dialog.open) dialog.close();
-  }, [id, isOpen]);
+  }, [id, isOpen, narrow]);
   useEffect(() => {
     const dialog = dialogOf(id);
     if (dialog === undefined) return undefined;
     const onClose = (): void => {
-      if (isNarrow()) setRef.current(false);
+      if (isIn(narrow)) setRef.current(false);
     };
     dialog.addEventListener('close', onClose);
     return () => dialog.removeEventListener('close', onClose);
-  }, [id]);
-  useDrawerClosedWhenWide(id);
+  }, [id, narrow]);
+  useDrawerClosedWhenWide(id, narrow);
 }
 
 export type SideShape = { side: Side; limits: WidthLimits; width: number };
