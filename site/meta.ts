@@ -1,4 +1,4 @@
-/** サイトの置き場所。ビルド（site/guide/、scripts/site.ts）と画面（site/view/）の両方が読む。 */
+/** サイトの置き場所。設定（site/docs.config.ts）、ビルド（scripts/site.ts）、画面（site/view/）が読む。 */
 export const REPO = 'https://github.com/aozame-io/najimu';
 
 /**
@@ -9,9 +9,6 @@ export const SITE = 'https://aozame-io.github.io/najimu/';
 
 /** サイトを置くパス（`/najimu/`） */
 export const BASE = new URL(SITE).pathname;
-
-/** 選んだ言語を覚えておく localStorage のキー。値は LOCALES のキー（英語は `root`） */
-export const LANGUAGE_KEY = 'najimu-site-language';
 
 /** 日本語の書体の CSS の場所（site/japaneseFont.ts が作る） */
 export const FONT_CSS = 'fonts/ja.css';

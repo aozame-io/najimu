@@ -2,7 +2,7 @@
  * The search, for the browser. The build writes only the text below each heading, and the index is made here: that is
  * less to download than an index, and the words around a hit can be shown.
  */
-import MiniSearch from 'minisearch';
+import MiniSearch, { type SearchOptions } from 'minisearch';
 
 /** A heading and the text below it. */
 export type Entry = {
@@ -14,8 +14,9 @@ export type Entry = {
   text: string;
 };
 
-export type Found = { id: string; title: string; description: string; group: string };
-export type Search = (words: string) => Found[];
+type Found = { id: string; title: string; description: string; group: string };
+/** The pages below `here` come first, such as `ja/pwa/`. */
+export type Search = (words: string, here?: string) => Found[];
 
 /** The longer the list, the more a person has to look for it again. */
 const MOST = 30;
@@ -51,10 +52,12 @@ export function searchIn(entries: readonly Entry[]): Search {
   });
   index.addAll(entries);
   const byId = new Map(entries.map((entry) => [entry.id, entry]));
-  return (words) => {
+  return (words, here) => {
+    const boost: SearchOptions =
+      here === undefined ? {} : { boostDocument: (id) => (String(id).startsWith(here) ? 10 : 1) };
     // Where all the words are, and only without any such place where one of them is
-    const both = index.search(words, { combineWith: 'AND' });
-    const hits = both.length === 0 ? index.search(words) : both;
+    const both = index.search(words, { ...boost, combineWith: 'AND' });
+    const hits = both.length === 0 ? index.search(words, boost) : both;
     const found = hits.slice(0, MOST).flatMap(({ id }) => {
       const entry = byId.get(String(id));
       if (entry === undefined) return [];

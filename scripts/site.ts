@@ -8,49 +8,19 @@
  */
 import { join, resolve } from 'node:path';
 
-import { deadLinks, LLMS_FILE, llmsText, originalPages, readSidebar } from '@najimu/docs';
+import { buildDocs } from '@najimu/docs';
 
 import { buildSamples } from '../samples/build';
 import { deadCatalogLinks } from '../site/catalogLinks';
-import { currentChannel } from '../site/channels';
 import config from '../site/docs.config';
-import { buildGuide } from '../site/guide/build';
+import { previews } from '../site/guide/previews';
 import { linkJapaneseFont, writeJapaneseFont } from '../site/japaneseFont';
-import { LOCALES, wordsIn } from '../site/locales';
-import { APPS_DIR, BASE, CATALOG_DIR, EXAMPLES_DIR, SITE } from '../site/meta';
+import { APPS_DIR, BASE, CATALOG_DIR, EXAMPLES_DIR } from '../site/meta';
 import { buildExamples } from '../site/ui/examples';
 import { headingProblems, inspectTranslations } from './docsTranslations';
 
 const root = resolve(import.meta.dir, '..');
 const docs = join(root, 'docs');
-const dist = join(root, 'site/.build/dist');
-
-/** 目次に出さないページ。トップページだけ */
-const UNLISTED = new Set(['index.md']);
-
-async function problems(): Promise<string[]> {
-  const sidebar = await readSidebar(config, docs);
-  const listed = new Set(sidebar.flatMap(({ items }) => items.map(({ link }) => link.slice(1))));
-  const pages = await originalPages(config, docs);
-  return pages
-    .filter((page) => !listed.has(page) && !UNLISTED.has(page))
-    .map((page) => `docs/${page} が目次（docs/README.md）に無い`);
-}
-
-/** AI が最初に読む一覧を、言語ごとに置く。リンク先の Markdown は buildGuide が書いてある */
-async function writeLlms(home: string): Promise<void> {
-  await Promise.all(
-    [undefined, ...Object.keys(LOCALES)].map(async (code) => {
-      const text = llmsText(
-        config,
-        home,
-        wordsIn(code).description,
-        await readSidebar(config, docs, code),
-      );
-      await Bun.write(join(dist, code ?? '', LLMS_FILE), text);
-    }),
-  );
-}
 
 function stopOn(found: readonly string[]): void {
   if (found.length === 0) return;
@@ -59,34 +29,22 @@ function stopOn(found: readonly string[]): void {
 }
 
 const translations = await inspectTranslations();
-stopOn([...(await problems()), ...translations.problems]);
+stopOn(translations.problems);
 translations.notices.forEach((notice) => {
   console.warn(notice);
 });
 
-const channel = currentChannel(process.env);
-// dist を作り直すので、カタログは後から入れる
-await buildGuide(docs, dist, channel, join(root, 'site/.build/cache/previews'));
-const files = await Array.fromAsync(new Bun.Glob('**/*.html').scan({ cwd: dist }));
-const markdown = await Array.fromAsync(new Bun.Glob('**/*.md').scan({ cwd: dist }));
-const html = new Map(
-  await Promise.all(
-    files.map(async (file) => [file, await Bun.file(join(dist, file)).text()] as const),
-  ),
-);
+// 部品の絵と、その CSS。ガイドの設定（site/docs.config.ts）が読む
+await previews();
+// 切れたリンクと、目次に無いページでも落ちる。出す所を作り直すので、カタログなどは後から入れる
+const { out: dist, channel } = await buildDocs(config, { root });
 const base = BASE + channel.path;
-stopOn([
-  ...(await headingProblems(translations.current, dist)),
-  ...deadLinks(config, html, base, markdown).map(
-    ({ page, href }) => `${page} の ${href} の行き先が無い`,
-  ),
-]);
+stopOn(await headingProblems(translations.current, dist));
 const packed = join(root, 'site/.build/cache/ui-examples');
 await buildExamples(docs, join(dist, EXAMPLES_DIR), packed);
 // 上で npm の形にした部品を、そのまま使う
 await buildSamples(join(dist, APPS_DIR), packed);
 await writeJapaneseFont(root, dist);
-await writeLlms(SITE + channel.path);
 const catalog = join(dist, CATALOG_DIR);
 await Bun.$`bunx --bun soroe build -o ${catalog}`.cwd(join(root, 'packages/catalog'));
 await linkJapaneseFont(catalog, base);

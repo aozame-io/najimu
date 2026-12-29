@@ -1,12 +1,17 @@
 # @najimu/docs
 
 Makes a documentation site from a folder of Markdown, in the look of [Najimu](https://github.com/aozame-io/najimu/tree/main/packages/ui)
-and in the theme of your project.
+and in the theme of your project. One config file is enough. The site is static: search, light and dark, several
+languages, a copy of every page as Markdown and `llms.txt` are part of it.
 
-It is not on npm yet. The documentation of Najimu is the first site that is built with it. The build runs on
-[Bun](https://bun.sh).
+It runs on [Bun](https://bun.sh) 1.5 or later.
+
+```sh
+bun add --dev @najimu/docs preact
+```
 
 ```ts
+// docs.config.ts
 import { defineDocs } from '@najimu/docs';
 
 export default defineDocs({
@@ -18,16 +23,116 @@ export default defineDocs({
     en: { label: 'English', lang: 'en', description: 'What Example is.' },
     ja: { label: '日本語', lang: 'ja', description: 'Example の説明。' },
   },
+  logo: './logo.svg',
   theme: { accent: { light: '#4a4ac4', dark: '#a9a9f5' }, radius: 6 },
+  nav: [
+    { text: { en: 'Guide', ja: 'ガイド' }, link: 'install.md' },
+    { text: 'Blog', link: 'https://example.com/blog' },
+  ],
 });
 ```
 
-- `theme` takes the same as `tokens` of `UiProvider`. A color can have one value for each of light and dark.
+```sh
+bunx najimu-docs dev      # opens the pages while you write
+bunx najimu-docs build    # writes the site to dist/
+bunx najimu-docs preview  # opens what was built
+```
+
+`--config` names another config file, and `--port` another port. A dead link, or a page that is not in the table of
+contents, stops the build.
+
+## Pages
+
 - The table of contents comes from `docs/README.md`: every `##` heading is a section, and every link below it a page.
-- `exclude` keeps pages out of the site. Links to them, and to files outside `docs/`, go to the `repository`.
-- `folders` are what you build beside the pages, such as an example app. `resolveLink` sends any other link elsewhere.
-- What a reader chooses is kept in `localStorage` under names made from `name`, so two sites on one domain do not mix.
-  `storage` sets other names.
+- `docs/index.md` is the top page. `hero` and `features` between its `---` are drawn as in VitePress.
+- A page without a translation shows the original and says so.
+- `::: info`, `tip`, `warning`, `danger` and `details` make boxes. `## Heading {#id}` sets an id.
+- A picture or a video goes by its path beside the page (`![A window](../images/window.png)`). Only the ones in use are copied.
+- What only GitHub should show goes into an element whose class ends in `github-only`.
+
+## Config
+
+What it looks like:
+
+|                         |                                                                                             |
+| ----------------------- | ------------------------------------------------------------------------------------------- |
+| `theme`                 | The same as `tokens` of `UiProvider`. A color can have one value for each of light and dark |
+| `logo`, `icon`          | An SVG or PNG file, or `<svg …>` itself. `fill="currentColor"` follows the theme            |
+| `nav`                   | The bar on top: a page (`install.md`), a place on the site (`/demo/`) or an address         |
+| `links`, `package`      | Below the menu of pages, beside the link to `repository`. `package` is the name on npm      |
+| `footer`                | At the end of every page                                                                    |
+| `languages.<key>.words` | Other words for the frame, such as `search`. English, Japanese and Chinese are there        |
+| `wide`                  | Pages with a wider text, as globs                                                           |
+| `styles`, `head`        | CSS files and HTML for `<head>`, for what `theme` cannot say                                |
+
+What is on it:
+
+|                 |                                                                                           |
+| --------------- | ----------------------------------------------------------------------------------------- |
+| `docs`, `out`   | The folders of the pages and of the site. `docs` and `dist` by default                    |
+| `exclude`       | Pages that stay out. Links to them, and to files outside `docs`, go to the `repository`   |
+| `folders`       | What you build beside the pages, such as an example app                                   |
+| `resolveLink`   | Sends a link elsewhere                                                                    |
+| `expand`        | Changes the Markdown of a page first, for marks of your own                               |
+| `codeLanguages` | Languages of code that only your components use. The ones in the pages are found          |
+| `isOutdated`    | Whether a translation is behind. By default a mark that `stamp` writes tells              |
+| `storage`       | The names in `localStorage`. They come from `name`, so two sites on one domain do not mix |
+
+## Several guides
+
+A repository with several packages can have a guide for each of them on one site:
+
+```ts
+defineDocs({
+  // …
+  nav: [
+    { text: 'PWA', link: 'pwa/index.md' },
+    { text: 'WebView', link: 'webview/index.md' },
+  ],
+  guides: {
+    pwa: {
+      name: '@example/pwa',
+      description: { en: 'Pages that open without a network.', ja: '圏外でも開くページ。' },
+      package: '@example/pwa',
+      nav: [{ text: 'Guide', link: 'pwa/install.md' }],
+    },
+    webview: { name: '@example/webview', description: 'A page in a window of its own.' },
+  },
+});
+```
+
+- The key is a folder in `docs`. It has its own table of contents (`docs/pwa/README.md`, and `docs/ja/pwa/README.md`), its own top page
+  (`docs/pwa/index.md`) and its own `/pwa/llms.txt`.
+- The name, the description, the bar on top and the link to npm change with the guide. What a guide leaves out is that of the site.
+- The search shows the pages of the open guide first, then those of the others.
+
+## Your own components
+
+```ts
+defineDocs({
+  // …
+  pages: { index: './site/Home.tsx' },
+  blocks: {
+    Gallery: './site/Gallery.tsx',
+    Version: ({ language }) => `<p lang="${language}">1.2.3</p>`,
+  },
+  search: { more: './site/more.ts' },
+});
+```
+
+- `blocks` are for the text of a page: `<Gallery group="forms" />` on a line of its own.
+- `pages` replace a whole page, by the name of its file without `.md`.
+- A file is a Preact component, its default export. It is drawn while building and runs in the browser too. A function
+  gives HTML while building, and no script of it is sent.
+- `search.more` is a file whose default export, a `SearchMore`, finds more rows for the search.
+
+They get `language`, `base` and `path`, and what the Markdown gives them. The types are `BlockProps`, `PageProps`,
+`StaticBlock` and `StaticPage`.
+
+## Several versions
+
+`channels` keeps the pages of the release, the prerelease and the main branch side by side, and the pages tell which
+one they are. `buildDocs(docs, { channel })` builds one of them from a script. Without them there is one version.
 
 ## License
 
