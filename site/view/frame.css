@@ -58,12 +58,12 @@
   }
 }
 
-/* 開いているページ。地に色が付いたので、薄塗りではなく墨で塗る */
-@media (forced-colors: none) {
-  #guide [data-sidebar] a[aria-current="page"] {
-    color: var(--najimu-on-accent-mark);
-    background: var(--najimu-accent-mark);
-  }
+/* 開いているページの塗り。直した部品と同じ、薄めた墨にする。ベタの墨は、本文より目を引く */
+#guide [data-sidebar] {
+  --najimu-accent-soft: light-dark(
+    color-mix(in srgb, var(--najimu-accent) 18%, transparent),
+    color-mix(in srgb, var(--najimu-accent) 20%, transparent)
+  );
 }
 
 @media (width > 760px) {

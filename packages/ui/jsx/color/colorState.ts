@@ -1,7 +1,7 @@
 /** The one color that the parts of a color picker show and change together. */
 import { createContext, useContext, useState } from '#jsx';
 
-import { codeOfHsva, hsvaOf, parseCode, type Hsva } from './colorSpaces';
+import { codeOfHsva, hsvaOf, parseCode, type Hsva } from '../../src/colorSpaces';
 
 export type ColorState = {
   /** As `#rrggbb`, or `#rrggbbaa` where it lets through what is behind it. */

@@ -1,9 +1,9 @@
 /** The color picker, the place to drop files, and the list that is put in order. */
 import { afterEach, describe, expect, mock, test } from 'bun:test';
 
-import { hexOf, hsvOf, parseHex } from '../../packages/ui/jsx/color/color';
 import { accepts } from '../../packages/ui/jsx/lib/accepts';
 import { gapAt, withMoved } from '../../packages/ui/jsx/lists/reorder';
+import { hexOf, hsvOf, parseHex } from '../../packages/ui/src/color';
 import { get, press } from '../chooseLists';
 import { flush, setupDom } from '../dom';
 import type { ComponentChildren } from '../preact';

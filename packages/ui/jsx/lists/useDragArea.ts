@@ -2,7 +2,7 @@ import { wordsOf } from '#core/internal';
 import { createContext, useLayoutEffect, useMemo, useRef, useState } from '#jsx';
 
 import { dragArea, type DragArea, type DragOptions } from '../../drag/index';
-import { motionMs } from '../lib/motion';
+import { motionMs } from '../../src/motion';
 import { enDrag } from './wordsDrag';
 
 const useWords = /* @__PURE__ */ wordsOf(enDrag);

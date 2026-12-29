@@ -14,11 +14,16 @@ const { SearchIcon, ArrowUpIcon } = await import('@najimu/icons');
 const { search, arrowUp } = await import('@najimu/icons/drawings');
 const { search: searchSolid } = await import('@najimu/icons/drawings/solid');
 
+/** The components draw their own icons with `@najimu/icons`, which says the line in more attributes. */
+const isOwnIcon = (el: Element): boolean =>
+  el.localName === 'svg' && (el.getAttribute('class') ?? '').includes('najimu-icon');
+
 /** An element with its attributes in one order, since that is no difference. */
 const shape = (el: Element): unknown => ({
   tag: el.localName,
   attributes: Object.fromEntries(
     [...el.attributes]
+      .filter(({ name }) => !isOwnIcon(el) || name === 'class' || name === 'viewBox')
       .map((a): [string, string] => [a.name, a.name === 'style' ? styleOf(a.value) : a.value])
       .toSorted(([a], [b]) => (a < b ? -1 : 1)),
   ),
@@ -44,6 +49,10 @@ const box = { type: 'radio', name: 'n', value: 'v', checked: true, onChange: non
 const items = [
   { id: 'a', title: 'A', checked: true },
   { id: 'b', title: 'B', checked: false },
+];
+const swatches = [
+  { value: '#0f7b4d', title: 'Green' },
+  { value: '#ffffff', title: 'White' },
 ];
 const list = {
   label: 'Theme',
@@ -85,6 +94,10 @@ const pairs: Record<string, () => [ComponentChildren, Element][]> = {
     [jsx(ui.TextField, { 'aria-label': label }), dom.textField({ 'aria-label': label })],
     [jsx(ui.TextField, { invalid: true }), dom.textField({ invalid: true })],
     [jsx(ui.TextArea, { code: true, invalid: true }), dom.textArea({ code: true, invalid: true })],
+    [
+      jsx(ui.FileField, { accept: 'image/*', className: 'own' }),
+      dom.fileField({ accept: 'image/*', class: 'own' }),
+    ],
     [jsx(ui.Select, { name: 'n' }), dom.selectField({ name: 'n' })],
     [
       jsx(ui.Switch, { id: 'on', checked: true, onChange: none, children }),
@@ -120,7 +133,46 @@ const pairs: Record<string, () => [ComponentChildren, Element][]> = {
     [jsx(ui.LogName, { children }), dom.logName(children)],
     [jsx(ui.LogText, { children }), dom.logText(children)],
   ],
+  texts: () => [
+    [jsx(ui.Kbd, { children }), dom.kbd(children)],
+    [
+      jsx(ui.Disclosure, { title: 'More', name: 'n', open: true, className: 'own', children }),
+      dom.disclosure({ title: 'More', name: 'n', open: true, class: 'own' }, children),
+    ],
+  ],
+  tables: () =>
+    (['scroll', 'stack'] as const).map((narrow): [ComponentChildren, Element] => [
+      jsx(ui.Table, {
+        label,
+        narrow,
+        children: jsx('tbody', {
+          children: jsx(ui.TableSection, { columns: 2, nested: true, children }),
+        }),
+      }),
+      dom.table(
+        { label, narrow },
+        dom.h('tbody', null, dom.tableSection({ columns: 2, nested: true }, children)),
+      ),
+    ]),
+  colors: () => [
+    [
+      jsx(ui.ColorInput, { label, value: '#0f7b4d', format: 'oklch', onChange: none }),
+      dom.colorInput({ label, value: '#0f7b4d', format: 'oklch', onChange: none }),
+    ],
+    [
+      jsx(ui.ColorSwatches, { label, swatches, value: '#ffffff', onChange: none }),
+      dom.colorSwatches({ label, swatches, value: '#ffffff', onChange: none }),
+    ],
+    [
+      jsx(ui.ColorSample, { value: '#0f7b4d', before: '#ffffff' }),
+      dom.colorSample({ value: '#0f7b4d', before: '#ffffff' }),
+    ],
+  ],
   bars: () => [
+    ...[true, false].map((selected): [ComponentChildren, Element] => [
+      jsx(ui.Tab, { selected, className: 'own', children }),
+      dom.tab({ selected, class: 'own' }, children),
+    ]),
     [jsx(ui.TabList, { 'aria-label': label }), dom.tabList({ 'aria-label': label })],
     [jsx(ui.Tool, { active: true, children }), dom.tool({ active: true }, children)],
     [jsx(ui.ToolSeparator, {}), dom.toolSeparator()],

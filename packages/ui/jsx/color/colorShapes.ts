@@ -2,7 +2,7 @@
  * Where a color lies on each shape to choose it in, and the color at a place. Places go from 0 to 1
  * across the square that holds the shape: `x` to the right, `y` down.
  */
-import { hexOf, type Hsv } from './color';
+import { hexOf, type Hsv } from '../../src/color';
 
 export type Point = { x: number; y: number };
 export type Shape = 'plane' | 'disc' | 'triangle' | 'ring';

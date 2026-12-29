@@ -7,9 +7,9 @@ import { expect } from 'bun:test';
 import { constantFrom, integer, record, tuple } from 'fast-check';
 
 import { oracle } from '../../../../tests/oracle';
-import type { Hsv } from '../../jsx/color/color';
 import { colorAt, pointOf, type Shape } from '../../jsx/color/colorShapes';
-import { formatColor, parseColor, type ColorFormat } from '../../jsx/color/colorSpaces';
+import type { Hsv } from '../../src/color';
+import { formatColor, parseColor, type ColorFormat } from '../../src/colorSpaces';
 
 const byte = integer({ min: 0, max: 255 });
 const two = (n: number): string => (n < 16 ? '0' : '') + n.toString(16);

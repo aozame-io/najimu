@@ -2,8 +2,8 @@
 /** @jsxImportSource #jsx */
 import { useEffect, useLayoutEffect, useRef, type ComponentProps } from '#jsx';
 
+import { motionMs } from '../../src/motion';
 import { followPointer } from '../lib/drag';
-import { motionMs } from '../lib/motion';
 import type { DiceRoll } from './dice';
 import { diceSolid, type Label, type SolidSides } from './diceSolids';
 import { dieAt, piecesOf, trayFor, type Piece, type SeenDie, type Throw } from './diceThrow';

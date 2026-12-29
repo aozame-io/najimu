@@ -26,12 +26,14 @@ React、Preact、hono/jsx のアプリでは[部品](./components/index.md)を�
 
 | 使いみち     | 関数                                                                                                              |
 | ------------ | ----------------------------------------------------------------------------------------------------------------- |
-| 文字と状態   | `badge`、`dot`、`muted`、`empty`、`errorBox`、`errorArtSvg`                                                       |
+| 文字と状態   | `badge`、`dot`、`muted`、`empty`、`errorBox`、`errorArtSvg`、`disclosure`、`kbd`                                  |
 | ボタン       | `button`                                                                                                          |
-| 入力欄       | `textField`、`textArea`、`selectField`、`switchField`、`choice`、`choices`、`setInvalid`                          |
+| 入力欄       | `textField`、`textArea`、`selectField`、`switchField`、`choice`、`choices`、`fileField`、`setInvalid`             |
+| 色           | `colorField`、`colorInput`、`colorSwatches`、`colorSample`                                                        |
+| 表           | `table`、`tableSection`                                                                                           |
 | ツールバー   | `tool`、`toolButton`、`toolSelect`、`toolMenu`、`toolSeparator`、`setToolActive`、`toggleSelectList`、`keepFocus` |
 | メニュー     | `menuAnchor`、`menuBody`、`menuCheckbox`、`menuField`、`menuDetails`、`menuItemForKey`                            |
-| パネルとタブ | `panelHeader`、`logList`、`logName`、`logText`、`tabList`                                                         |
+| パネルとタブ | `panelHeader`、`logList`、`logName`、`logText`、`tabList`、`tab`、`selectTab`                                     |
 | アイコン     | `icon`、`drawing`                                                                                                 |
 | 補助         | `h`、`cx`、`toggleClass`、`hasClass`、`valueOf`、`checkedOf`、`deviceOf`                                          |
 
@@ -59,6 +61,35 @@ const field = textField({
 document.body.append(field, message);
 ```
 
+タブを押したときに見せるものは、`onClick` に書きます。`selectTab` は、そのタブを列の中の選んだタブにします。矢印キーでも同じようにタブを押せます。
+
+```ts file=src/views.ts
+import { selectTab, tab, tabList } from '@najimu/ui/dom';
+
+const view = document.createElement('div');
+view.setAttribute('role', 'tabpanel');
+const texts = { Canvas: 'The page as it is', Docs: 'What it is for' };
+const tabs = Object.entries(texts).map(([title, text]) => {
+  const el = tab(
+    {
+      selected: title === 'Canvas',
+      onClick: () => {
+        selectTab(el);
+        view.textContent = text;
+        view.setAttribute('aria-label', title);
+      },
+    },
+    title,
+  );
+  return el;
+});
+document.body.append(tabList({ 'aria-label': 'Views' }, ...tabs), view);
+tabs[0]?.click();
+```
+
+`colorField` は、色を 1 つ選ぶ欄です。ブラウザーの色の選択を開く色見本、コードを入れる欄、決めた色のボタン（`swatches`）が並びます。
+どれか 1 つで変えると、ほかにも反映されます。`colorInput`、`colorSwatches`、`colorSample` は、その部品を 1 つずつ使うためのものです。
+
 ## スタイル {#styles}
 
 バンドラーを使うと、使った関数のスタイルだけが入ります。バンドラーを通らないページでは、[インストール](./install.md#pages-without-a-bundler)にあるとおり
@@ -85,4 +116,4 @@ export const notFound = (): string => `<!doctype html>
 </html>`;
 ```
 
-<!-- translated from: 6499aa113ee7 -->
+<!-- translated from: 789ae75288ec -->

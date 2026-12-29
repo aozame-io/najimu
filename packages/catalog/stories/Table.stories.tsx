@@ -1,6 +1,9 @@
 /** @jsxImportSource #jsx */
-import { Badge, Table, type TableProps } from '@najimu/ui/preact';
+import { Badge, Table, TableSection, type TableProps } from '@najimu/ui/preact';
 import type { Meta, StoryObj } from '@soroe/soroe';
+import { expect } from '@soroe/soroe/test';
+
+import { inEnglish } from './language';
 
 /**
  * A table to compare things of the same kind. With only one value each, use a list.
@@ -13,6 +16,7 @@ const meta: Meta<TableProps> = {
   title: 'Data/Table',
   id: 'components-table',
   component: Table,
+  subcomponents: { TableSection },
   args: { label: 'Files' },
   argTypes: { children: { control: false } },
   render: ({ label }) => (
@@ -80,4 +84,63 @@ export const Narrow: StoryObj<TableProps> = {
       </tbody>
     </Table>
   ),
+};
+
+const FIELDS = [
+  [
+    'Looks',
+    false,
+    [
+      ['tone', 'What it says with its color', 'neutral'],
+      ['size', 'How high it is', 'm'],
+    ],
+  ],
+  ['Events', false, [['onClick', 'Told at each press', '—']]],
+  ['From the browser', true, [['disabled', 'Cannot be pressed', 'false']]],
+] as const;
+
+/** `narrow="stack"` puts the cells of a row below each other where the table has no room. Each `TableSection` names the rows below it. */
+export const Stacked: StoryObj<TableProps> = {
+  args: { label: 'Props', narrow: 'stack' },
+  // As in a panel at the side: what counts is the room of the table, not the window
+  decorators: [
+    (Story) => (
+      <div style={{ maxWidth: '360px' }}>
+        <Story />
+      </div>
+    ),
+  ],
+  render: ({ label, narrow = 'scroll' }) => (
+    <Table label={label} narrow={narrow}>
+      <thead>
+        <tr>
+          <th scope="col">Name</th>
+          <th scope="col">Description</th>
+          <th scope="col">Default</th>
+        </tr>
+      </thead>
+      {FIELDS.map(([title, nested, rows]) => (
+        <tbody key={title}>
+          <TableSection columns={3} nested={nested}>
+            {title}
+          </TableSection>
+          {rows.map(([name, about, first]) => (
+            <tr key={name}>
+              <th scope="row">{name}</th>
+              <td data-label="Description">{about}</td>
+              <td data-label="Default">{first}</td>
+            </tr>
+          ))}
+        </tbody>
+      ))}
+    </Table>
+  ),
+  play: inEnglish(async ({ canvas }) => {
+    // Below each other, and still a table for screen readers
+    const [first, second] = canvas.getAllByRole('cell');
+    await expect(canvas.getAllByRole('columnheader', { name: 'Description' })).toHaveLength(1);
+    await expect(first?.getBoundingClientRect().bottom).toBeLessThanOrEqual(
+      second?.getBoundingClientRect().top ?? 0,
+    );
+  }),
 };

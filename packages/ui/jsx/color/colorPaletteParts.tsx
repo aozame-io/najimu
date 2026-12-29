@@ -4,12 +4,12 @@ import { wordsOf } from '#core/internal';
 import { CheckIcon, CloseIcon } from '#icons';
 import { useContext, useState } from '#jsx';
 
+import { contrastOf, inkOn, parseCode } from '../../src/colorSpaces';
 import { Select } from '../forms/field';
 import type { FieldEvent } from '../forms/input';
 import { Icon } from '../icons/icon';
 import { useLocale } from '../lib/context';
 import { colorHarmony, colorScale, HARMONIES, type ColorHarmonyKind } from './colorPalette';
-import { contrastOf, inkOn, parseCode } from './colorSpaces';
 import { ColorContext, useColor, type OwnColor } from './colorState';
 import { paletteEn } from './wordsPalette';
 
