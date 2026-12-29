@@ -1,6 +1,6 @@
 /** @jsxRuntime automatic */
 /** @jsxImportSource #jsx */
-import { useEffect, useId, useRef, type ReactNode } from '#jsx';
+import { useId, useLayoutEffect, useRef, type ReactNode } from '#jsx';
 
 import { cx } from '../../src/dom';
 import { MANUAL } from '../overlays/popup';
@@ -28,10 +28,11 @@ export function GuideTips({ tips }: GuideTipsProps) {
   const ref = useRef<HTMLDivElement>(null);
   const targets = tips.map(({ target }) => target);
   const targetsRef = useRef(targets);
-  useEffect(() => {
+  useLayoutEffect(() => {
     targetsRef.current = targets;
   });
-  useEffect(
+  // Before the paint: `useEffect` runs after it, and a field entered until then would get no words
+  useLayoutEffect(
     () => (ref.current === null ? undefined : holdGuideTips(ref.current, () => targetsRef.current)),
     [],
   );
