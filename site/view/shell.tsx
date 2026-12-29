@@ -194,6 +194,16 @@ function Tools({ page, onSearch }: { page: Page; onSearch: () => void }) {
   );
 }
 
+/** 上のバーの頭。横のメニューを閉じても、その頭と同じ所に同じものが見える */
+function Head({ page }: { page: Page }) {
+  return (
+    <div class="g-head">
+      <Logo page={page} />
+      <VersionMenu page={page} />
+    </div>
+  );
+}
+
 export type ShellProps = { page: Page; html: string };
 
 function widthOf({ isHome, isGallery }: Page): 'm' | 'l' | 'full' {
@@ -220,7 +230,7 @@ export function Shell({ page, html }: ShellProps) {
   return (
     <Words code={code}>
       <AppLayout
-        title={<Logo page={page} />}
+        title={<Head page={page} />}
         remember="najimu-guide"
         navResizable
         defaultNavWidth={264}
@@ -234,7 +244,9 @@ export function Shell({ page, html }: ShellProps) {
           ? {}
           : { aside: <NavList label={words.frame.outline} items={outline(headings, at)} /> })}
       >
-        <Notices page={page} />
+        <div class={isHome ? 'g-notices g-wide' : 'g-notices'}>
+          <Notices page={page} />
+        </div>
         {isHome ? null : (
           <div class="g-above">
             <p class="g-section">{section?.text}</p>
