@@ -15,6 +15,8 @@ bun add @najimu/ui@alpha   # 0.2.0-alpha.7
 まだ npm にはありません。次の版に入ります。
 
 - スマホで、文字の幅が広い書体でも、列の少ない表が横にスクロールせずに収まるようにしました。[一覧と表](./components/data.md#tables-on-a-phone)を見てください
+- ショートカットで `Dialog` や `CommandPalette` を開いてすぐに打っても、最初の文字が抜けなくなりました
+- `@najimu/docs` で、サイトのリンクに大きい絵を付けられます。`image` に書くか、`head` に `og:image` を書いてください。プレリリースのページに出す入れ方のコマンドは、`install` で変えられます。[設定（英語）](https://github.com/aozame-io/najimu/tree/main/packages/docs#config)を見てください
 
 ## 0.2.0-alpha.7 {#020-alpha7}
 
@@ -139,4 +141,4 @@ bun add @najimu/ui@alpha   # 0.2.0-alpha.7
 - [0.1.1](https://github.com/aozame-io/najimu/releases/tag/v0.1.1): `Carousel` と `EventTimeline` を直し、`ScatterChart` で日付と時刻を使えるようにしました。[ページを調べる道具](./components/page-tools.md)も入りました
 - [0.1.0](https://github.com/aozame-io/najimu/releases/tag/v0.1.0): 最初の版です
 
-<!-- translated from: 4e96a4592f21 -->
+<!-- translated from: 97d054799f85 -->

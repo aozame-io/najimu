@@ -16,6 +16,9 @@ Not on npm yet: the next version has it.
 
 - On a phone, a table with a few columns also fits without scrolling when the font of the phone is a wide one:
   [Lists and tables](./components/data.md#tables-on-a-phone)
+- What is typed right after a shortcut has opened a `Dialog` or a `CommandPalette` is all in its field. Before, the first letters could get lost
+- `@najimu/docs` shows a large picture for a link to the site, with `image` or an `og:image` in `head`, and `install` changes the command on the pages of a prerelease:
+  [Config](https://github.com/aozame-io/najimu/tree/main/packages/docs#config)
 
 ## 0.2.0-alpha.7
 

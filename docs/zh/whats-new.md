@@ -15,6 +15,8 @@ bun add @najimu/ui@alpha   # 0.2.0-alpha.7
 尚未发布到 npm，将包含在下一个版本中。
 
 - 在手机上，即使字体较宽，列数较少的表格也无需横向滚动就能完整显示。参见[列表和表格](./components/data.md#tables-on-a-phone)
+- 用快捷键打开 `Dialog` 或 `CommandPalette` 后立即输入时，开头的文字不再丢失
+- `@najimu/docs` 可以为网站链接显示大图：设置 `image`，或在 `head` 中写入 `og:image`。预发布版本页面上的安装命令可以用 `install` 更改。参见[配置（英文）](https://github.com/aozame-io/najimu/tree/main/packages/docs#config)
 
 ## 0.2.0-alpha.7 {#020-alpha7}
 
@@ -129,4 +131,4 @@ bun add @najimu/ui@alpha   # 0.2.0-alpha.7
 - [0.1.1](https://github.com/aozame-io/najimu/releases/tag/v0.1.1)：修正了 `Carousel` 和 `EventTimeline`，`ScatterChart` 可以使用日期和时间，并加入了[检查页面的工具](./components/page-tools.md)
 - [0.1.0](https://github.com/aozame-io/najimu/releases/tag/v0.1.0)：第一个版本
 
-<!-- translated from: 4e96a4592f21 -->
+<!-- translated from: 97d054799f85 -->
