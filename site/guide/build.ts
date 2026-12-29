@@ -1,0 +1,36 @@
+/** ガイドの全ページと、検索のファイルと、sitemap を `dist` に書く。 */
+import { rm } from 'node:fs/promises';
+import { join } from 'node:path';
+
+import type { currentChannel } from '../channels';
+import { LOCALES } from '../locales';
+import { bundleMore, bundleView } from './bundle';
+import { createGuide, searchFile } from './pages';
+import { searchEntries } from './searchEntries';
+import { sitemapOf } from './sitemap';
+
+export async function buildGuide(
+  docs: string,
+  dist: string,
+  channel: ReturnType<typeof currentChannel>,
+  temp: string,
+): Promise<void> {
+  await rm(dist, { recursive: true, force: true });
+  const [view, guide] = await Promise.all([bundleView(dist), createGuide(docs, channel, temp)]);
+  const assets = { ...view, more: await bundleMore(dist, guide.more) };
+  const names = await guide.list();
+  const pages = await Promise.all(names.map(guide.build));
+  await Promise.all(pages.map(({ file, draw }) => Bun.write(join(dist, file), draw(assets))));
+  await Bun.write(join(dist, '404.html'), guide.missing(assets));
+  await Promise.all(
+    [undefined, ...Object.keys(LOCALES)].map((code) => {
+      const entries = pages
+        .filter(({ page }) => page.code === code)
+        .flatMap(({ page, text }) => searchEntries(page.path, page.title, text));
+      return Bun.write(join(dist, searchFile(code)), JSON.stringify(entries));
+    }),
+  );
+  // 検索エンジンには直下だけを出す（同じページがチャンネルの数だけ並ばないように）
+  if (channel.path !== '') return;
+  await Bun.write(join(dist, 'sitemap.xml'), sitemapOf(pages.map(({ page }) => page)));
+}

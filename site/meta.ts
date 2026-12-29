@@ -1,4 +1,4 @@
-/** サイトの置き場所。VitePress の設定と scripts/site.ts の両方が読む。 */
+/** サイトの置き場所。ビルド（site/guide/、scripts/site.ts）と画面（site/view/）の両方が読む。 */
 export const REPO = 'https://github.com/aozame-io/najimu';
 
 /**
@@ -7,7 +7,7 @@ export const REPO = 'https://github.com/aozame-io/najimu';
  */
 export const SITE = 'https://aozame-io.github.io/najimu/';
 
-/** サイトを置くパス（`/najimu/`）。VitePress の base */
+/** サイトを置くパス（`/najimu/`） */
 export const BASE = new URL(SITE).pathname;
 
 /** 日本語の書体の CSS の場所（site/japaneseFont.ts が作る） */
@@ -20,6 +20,9 @@ export const CATALOG_DIR = 'catalog';
 
 /** サンプルアプリ（samples/）を置くフォルダ。`<SITE>apps/` で開く */
 export const APPS_DIR = 'apps';
+
+/** ガイドの動く見本（site/ui/examples.ts）を置くフォルダ */
+export const EXAMPLES_DIR = 'ui-examples';
 
 /** PR ごとのカタログ（.github/workflows/preview.yml）を置くフォルダ。`<SITE>pr/<番号>/` で開く */
 export const PREVIEWS_DIR = 'pr';

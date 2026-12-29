@@ -256,4 +256,4 @@ export default function Questions() {
 }
 ```
 
-<!-- props: Disclosure -->
+<!-- props: Disclosure Accordion -->

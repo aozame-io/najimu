@@ -3,7 +3,7 @@
   display: contents;
 
   /* For the text that is in no component. The app paints the background */
-  font: var(--najimu-text-m) / 1.45 var(--najimu-font);
+  font: var(--najimu-text-m) / var(--najimu-line-height) var(--najimu-font);
   color: var(--najimu-text);
 }
 
@@ -25,9 +25,10 @@
     --najimu-track: color-mix(in srgb, var(--najimu-text) 15%, transparent);
     --najimu-text: var(--najimu-base-gray-150);
     --najimu-text-muted: var(--najimu-base-gray-400);
-    --najimu-accent: var(--najimu-base-indigo-400);
+    --najimu-accent: var(--najimu-base-ink-100);
     --najimu-accent-soft: color-mix(in srgb, var(--najimu-accent) 14%, transparent);
     --najimu-on-accent: var(--najimu-base-gray-1000);
+    --najimu-accent-hover-tint: var(--najimu-base-gray-550);
     --najimu-accent-lightness: max(l, 0.72);
     --najimu-accent-mark-lightness: max(l, 0.66);
     --najimu-danger: var(--najimu-base-red-300);

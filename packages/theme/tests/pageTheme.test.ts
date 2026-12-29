@@ -34,6 +34,20 @@ test('without a theme and with tokens alone, the text has the color of the page'
   expect(await color('tokens', 'text')).toBe(dark);
 });
 
+test('what the browser draws goes with the theme that is written on the page', async () => {
+  const scheme = (theme: string): Promise<string> =>
+    view.evaluate<string>(`(() => {
+      const root = document.documentElement;
+      const before = root.dataset.najimuTheme;
+      root.dataset.najimuTheme = '${theme}';
+      const found = getComputedStyle(root).colorScheme;
+      root.dataset.najimuTheme = before;
+      return found;
+    })()`);
+  expect(await scheme('dark')).toBe('dark');
+  expect(await scheme('light')).toBe('light');
+});
+
 test('what is made of the accent goes with the accent of the tokens', async () => {
   expect(await color('tokens', 'bar-selected')).toBe('rgb(1, 2, 3)');
   expect(await color('plain', 'bar-selected')).toBe(await color('page', 'accent'));

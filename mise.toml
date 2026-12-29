@@ -225,7 +225,7 @@ depends = ["setup"]
 run = "bun scripts/demo.ts"
 
 [tasks."catalog:compare"]
-description = "カタログを、分かれる前の main と見くらべられる形で site/.vitepress/preview に作る（PR では preview.yml が公開する）"
+description = "カタログを、分かれる前の main と見くらべられる形で site/.build/preview に作る（PR では preview.yml が公開する）"
 depends = ["setup"]
 # 引数は比べる相手のブランチ（例: `mise run catalog:compare -- origin/main`）
 run = "bun scripts/catalogPreview.ts"
@@ -233,7 +233,7 @@ run = "bun scripts/catalogPreview.ts"
 [tasks."catalog:compare:open"]
 description = "catalog:compare で作ったカタログを開く。変わった見本の一覧は「Review」から"
 depends = ["setup"]
-run = "bunx --bun soroe preview -o site/.vitepress/preview"
+run = "bunx --bun soroe preview -o site/.build/preview"
 
 [tasks."docs:check"]
 description = "docs/ のコードを、npm に出す形の部品に当てて型を確かめる"
@@ -251,24 +251,24 @@ depends = ["setup"]
 run = "bun scripts/docsTranslations.ts"
 
 [tasks."site:dev"]
-description = "ガイドのサイト（site/。docs/ を VitePress で表示）を開く。カタログは入らない"
+description = "ガイドのサイト（docs/ を site/ で表示）を開く。docs/ と site/ を直すと読み直す。カタログは入らない"
 depends = ["setup"]
-run = "bunx --bun vitepress dev site"
+run = "bun --watch scripts/siteDev.ts"
 
 [tasks."site:build"]
-description = "ガイドとカタログを site/.vitepress/dist にビルドする。切れたリンク、目次に無いページ、訳と原文の食い違いで落ちる"
+description = "ガイドとカタログを site/.build/dist にビルドする。切れたリンク、目次に無いページ、訳と原文の食い違いで落ちる"
 depends = ["setup"]
 run = "bun scripts/site.ts"
 
 [tasks."site:channels"]
-description = "公開するサイトの全チャンネル（npm に出した版と main。site/channels.ts）を site/.vitepress/channels にビルドする"
+description = "公開するサイトの全チャンネル（npm に出した版と main。site/channels.ts）を site/.build/channels にビルドする"
 depends = ["setup"]
 run = "bun scripts/siteChannels.ts"
 
 [tasks."site:preview"]
 description = "site:build で作ったサイトを開く"
 depends = ["setup"]
-run = "bunx --bun vitepress preview site"
+run = "bun scripts/sitePreview.ts"
 
 [tasks."secrets:staged"]
 description = "コミットしようとしている差分に鍵が無いか（pre-commit）"

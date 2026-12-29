@@ -40,6 +40,8 @@ export default {
       entry: [
         'oxfmt.config.ts',
         'markdown.config.ts',
+        // `dev-tools` のコマンドが読む
+        'dev-tools.config.ts',
         // 開発レポートの設定。site.yml が、別に取ってくる Sodatsu に読ませる
         'sodatsu.config.ts',
         'scripts/*.ts',
@@ -65,9 +67,8 @@ export default {
       ],
       project: part.project,
     },
-    // サイト。設定とテーマは knip の VitePress の対応が見つけ、残りは scripts/site.ts から読む
-    // *.data.ts の default export は、VitePress が data loader として読む
-    site: { entry: ['.vitepress/theme/*.data.ts'] },
+    // サイト。scripts/site.ts から読む。client.tsx は site/guide/bundle.ts がパスで束ねる
+    site: { entry: ['view/client.tsx'], project: ['**/*.{ts,tsx}'] },
     // サンプルアプリ。入口は build.ts が名前で束ねる。hono のアプリは、写してから読む
     samples: {
       entry: ['{react,preact,hono}/*/main.tsx', 'preact/barMain.tsx'],

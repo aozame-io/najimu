@@ -7,11 +7,9 @@ import { basename } from 'node:path';
 
 import { PROPS_JA } from '../../packages/catalog/texts/propsJa';
 import { PROPS_ZH } from '../../packages/catalog/texts/propsZh';
-import { ENGLISH, LOCALES, translationOf } from '../locales';
+import { escapeHtml } from '../guide/escape';
+import { translationOf, wordsIn } from '../locales';
 import type { Described, Prop } from './props';
-
-/** 見本を置くフォルダー。サイトの直下 */
-export const EXAMPLES_DIR = 'ui-examples';
 
 /** 説明の訳。英語の説明 → 訳 */
 export const DESCRIPTIONS: Record<string, Readonly<Record<string, string>>> = {
@@ -26,13 +24,7 @@ export const exampleKey = (page: string, file?: string): string =>
     ...(file === undefined ? [] : [basename(file, '.tsx')]),
   ].join('-');
 
-const escape = (text: string): string =>
-  text
-    .replaceAll('&', '&amp;')
-    .replaceAll('<', '&lt;')
-    .replaceAll('>', '&gt;')
-    .replaceAll('"', '&quot;')
-    .replaceAll('\n', ' ');
+const escape = (text: string): string => escapeHtml(text).replaceAll('\n', ' ');
 const code = (text: string): string => `<code>${escape(text)}</code>`;
 /** 説明の中の `…` をコードにする */
 const inline = (text: string): string =>
@@ -41,9 +33,9 @@ const inline = (text: string): string =>
     .map((part, index) => (index % 2 === 1 ? code(part) : escape(part)))
     .join('');
 
-/** 1 つの部品か型の表。サイトの中では Vue のテンプレートになるので、`{{` を読ませない（v-pre） */
+/** 1 つの部品か型の表 */
 function propsTable({ name, props, element }: Described, locale?: string): string {
-  const text = (LOCALES[locale ?? ''] ?? ENGLISH).ui;
+  const text = wordsIn(locale).ui;
   const translated = DESCRIPTIONS[locale ?? ''] ?? {};
   const row = (prop: Prop): string => {
     const description = translated[prop.description] ?? prop.description;
@@ -57,14 +49,21 @@ function propsTable({ name, props, element }: Described, locale?: string): strin
   };
   const rest =
     element === undefined ? '' : `<p>${inline(text.element.replace('{element}', element))}</p>`;
-  if (props.length === 0) return `<div v-pre class="najimu-props">${rest}</div>`;
+  if (props.length === 0) return `<div class="najimu-props">${rest}</div>`;
   const heads = [text.prop, text.type, text.fallback, text.description]
     .map((head) => `<th scope="col">${head}</th>`)
     .join('');
   return [
-    `<div v-pre class="najimu-props"><table tabindex="0"><caption>${code(name)}</caption>`,
-    `<thead><tr>${heads}</tr></thead><tbody>${props.map(row).join('')}</tbody></table>${rest}</div>\n`,
+    `<div class="najimu-props"><div class="najimu-scroll" role="region" aria-label="${name}" tabindex="0"><table><caption>${code(name)}</caption>`,
+    `<thead><tr>${heads}</tr></thead><tbody>${props.map(row).join('')}</tbody></table></div>${rest}</div>\n`,
   ].join('');
+}
+
+/** 見本の枠。中身は明暗が分かってから、画面（site/view/article.ts）が読み込む */
+function exampleFrame(show: string, height: number, locale?: string): string {
+  const title = wordsIn(locale).ui.example.replace('{name}', show.slice(show.lastIndexOf('-') + 1));
+  const least = String(Math.max(height, 64) + 2);
+  return `<iframe class="najimu-example" title="${title}" data-show="${show}" loading="lazy" style="min-height:${least}px"></iframe>\n`;
 }
 
 type Token = { type: string; info: string; content: string };
@@ -82,9 +81,8 @@ export function withUi<T extends Token>(
       const file = /(?:^| )file=(?<path>\S+)/u.exec(token.info)?.groups?.['path'];
       const live = /(?:^| )live(?:=(?<height>\d+))?(?: |$)/u.exec(token.info);
       if (file === undefined || live === null) return [token];
-      const height = live.groups?.['height'] ?? '0';
-      const show = exampleKey(source, file);
-      return [makeHtml(`<UiExample show="${show}" :height="${height}" />\n`), token];
+      const height = Number(live.groups?.['height'] ?? 0);
+      return [makeHtml(exampleFrame(exampleKey(source, file), height, locale)), token];
     }
     const names = /^<!-- props: (?<names>[\w ]+) -->\s*$/u.exec(token.content)?.groups?.['names'];
     if (token.type !== 'html_block' || names === undefined) return [token];

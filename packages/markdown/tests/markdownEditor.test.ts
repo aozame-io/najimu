@@ -191,8 +191,7 @@ describe('the keys in the field', () => {
       expect(shortcutOf({ ...key, ...prevent, metaKey: true, ctrlKey: false })).toBe('b');
       expect(shortcutOf({ ...key, ...prevent, metaKey: false, ctrlKey: true })).toBeUndefined();
       show();
-      await tick();
-      expect(named('Bold').title).toBe('Bold [⌘ B]');
+      await waitFor(() => named('Bold').title === 'Bold [⌘ B]');
       expect(named('Bold').getAttribute('aria-keyshortcuts')).toBe('Meta+B');
     } finally {
       Object.defineProperty(navigator, 'userAgent', { configurable: true, value: real });
@@ -201,8 +200,7 @@ describe('the keys in the field', () => {
 
   test('the buttons say their shortcut once the browser is known', async () => {
     show();
-    await tick();
-    expect(named('Bold').title).toBe('Bold [Ctrl B]');
+    await waitFor(() => named('Bold').title === 'Bold [Ctrl B]');
     expect(named('Bold').getAttribute('aria-keyshortcuts')).toBe('Control+B');
     expect(named('Quote').title).toBe('Quote');
     expect(named('Quote').hasAttribute('aria-keyshortcuts')).toBe(false);

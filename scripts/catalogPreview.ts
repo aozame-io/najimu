@@ -3,7 +3,7 @@
  *
  *   bun scripts/catalogPreview.ts [比べる相手のブランチ。無ければ origin/main]
  *
- * 出力は site/.vitepress/preview。直下がいまのブランチ、before/ が分かれた所の commit のカタログで、
+ * 出力は site/.build/preview。直下がいまのブランチ、before/ が分かれた所の commit のカタログで、
  * `?path=/review/` に変わった見本の一覧が出る（Soroe の --compare と --review）。
  * PR では .github/workflows/preview.yml がこれを作り、site.yml が <サイト>/pr/<番号>/ に出す。
  */
@@ -15,7 +15,7 @@ import { withTrees } from './worktree';
 
 const root = resolve(import.meta.dir, '..');
 const CATALOG = 'packages/catalog';
-const out = join(root, 'site/.vitepress/preview');
+const out = join(root, 'site/.build/preview');
 const before = join(out, 'before');
 
 const [target = 'origin/main'] = process.argv.slice(2);

@@ -1,6 +1,8 @@
 # 组件（Components）
 
-按照你想做的事查找，然后打开页面查看示例和属性。在网站上，每个页面还有根据源代码生成的属性表。
+可以看图查找，也可以从下面[想做的事](#do-something)查找，然后打开页面查看示例和属性。在网站上，每个页面还有根据源代码生成的属性表。
+
+<ComponentTiles />
 
 ## 执行操作 {#do-something}
 
@@ -107,4 +109,4 @@
 
 - `Dice`、`rollDice`、`parseDice`：[骰子](./dice.md)
 
-<!-- translated from: 66142aef66c4 -->
+<!-- translated from: 86096923e6f8 -->

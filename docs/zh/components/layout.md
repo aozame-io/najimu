@@ -227,12 +227,12 @@ export default function Cover() {
 
 ## 辅助文字 {#supporting-text}
 
-`Muted` 用于补充旁边文字的文字。`VisuallyHidden` 只由屏幕阅读器朗读，不会显示。当眼睛可以从位置或图片看出意思时，用它来写成文字。
+`Muted` 用于补充旁边文字的文字，`size="s"` 会让它变小。`VisuallyHidden` 只由屏幕阅读器朗读，不会显示。当眼睛可以从位置或图片看出意思时，用它来写成文字。
 
-<!-- props: VisuallyHidden -->
+<!-- props: Muted VisuallyHidden -->
 
 ## 图标 {#icons}
 
 图标在单独的包 `@najimu/icons` 中。列表以及在组件中的用法请看[图标](../icons.md)。
 
-<!-- translated from: 777d014db4c0 -->
+<!-- translated from: 88895302d49c -->

@@ -3,6 +3,7 @@
 import { ChevronRightIcon } from '#icons';
 import { useEffect, useRef, type ReactNode } from '#jsx';
 
+import { cx } from '../../src/dom';
 import { Icon } from '../icons/icon';
 
 import s from './text.module.css';
@@ -15,11 +16,20 @@ export type DisclosureProps = {
   name?: string;
   /** Whether it starts open. The browser opens and closes it. */
   open?: boolean;
+  /** For its place on the page. */
+  className?: string | undefined;
   children: ReactNode;
 };
 
 /** Details that only some readers want, closed until asked for. Works without client JavaScript. */
-export function Disclosure({ title, level, name, open = false, children }: DisclosureProps) {
+export function Disclosure({
+  title,
+  level,
+  name,
+  open = false,
+  className,
+  children,
+}: DisclosureProps) {
   const Title = level === undefined ? 'span' : (`h${level}` as const);
   const ref = useRef<HTMLDetailsElement>(null);
   // With a heading in its summary, NVDA said nothing when it opened or closed. `aria-expanded` makes it
@@ -37,7 +47,7 @@ export function Disclosure({ title, level, name, open = false, children }: Discl
     };
   }, [level]);
   return (
-    <details ref={ref} className={s['disclosure']} name={name} open={open}>
+    <details ref={ref} className={cx(s['disclosure'], className)} name={name} open={open}>
       <summary>
         <Icon name={ChevronRightIcon} />
         <Title>{title}</Title>
@@ -47,7 +57,13 @@ export function Disclosure({ title, level, name, open = false, children }: Discl
   );
 }
 
+export type AccordionProps = {
+  /** For its place on the page. */
+  className?: string | undefined;
+  children: ReactNode;
+};
+
 /** `Disclosure`s of one kind, one below the other. Give them all the same `name` to keep one open. */
-export function Accordion({ children }: { children: ReactNode }) {
-  return <div className={s['accordion']}>{children}</div>;
+export function Accordion({ className, children }: AccordionProps) {
+  return <div className={cx(s['accordion'], className)}>{children}</div>;
 }

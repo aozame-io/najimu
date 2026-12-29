@@ -27,7 +27,7 @@ const RULES = [
 ];
 
 export default [
-  { ignores: ['**/node_modules', '**/dist', '.claude/skills', 'site/.vitepress/{cache,channels}'] },
+  { ignores: ['**/node_modules', '**/dist', '.claude/skills', 'site/.build/{cache,channels}'] },
   {
     files: ['**/*.md'],
     plugins: { markdown },

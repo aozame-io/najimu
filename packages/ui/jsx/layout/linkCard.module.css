@@ -5,7 +5,7 @@
   overflow: hidden;
   font-family: var(--najimu-font);
   font-size: var(--najimu-text-m);
-  line-height: 1.45;
+  line-height: var(--najimu-line-height);
   color: var(--najimu-text);
 
   /* In a message, which keeps the line breaks that were typed */

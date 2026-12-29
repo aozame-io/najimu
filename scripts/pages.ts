@@ -1,7 +1,7 @@
 /**
  * GitHub Pages に出すものをそろえる（.github/workflows/site.yml の deploy）。
  *
- *   bun scripts/pages.ts assemble   サイトの全チャンネルと、開いている PR のプレビューを site/.vitepress/pages に置く
+ *   bun scripts/pages.ts assemble   サイトの全チャンネルと、開いている PR のプレビューを site/.build/pages に置く
  *   bun scripts/pages.ts comment    置いたプレビューの場所を、それぞれの PR にコメントで書く（出した後に）
  *
  * Pages は 1 回のデプロイで全体が入れ替わる。サイトとプレビューのどちらが新しくなっても、もう片方は前に作ったもの
@@ -27,9 +27,9 @@ import {
 } from '../site/previews';
 
 const root = resolve(import.meta.dir, '..');
-const out = join(root, 'site/.vitepress/pages');
+const out = join(root, 'site/.build/pages');
 /** 載せたプレビュー。comment が読む */
-const LIST = join(root, 'site/.vitepress/previews.json');
+const LIST = join(root, 'site/.build/previews.json');
 
 const { GITHUB_REPOSITORY: repository = 'aozame-io/najimu', SITE_RUN: siteRun = '' } = process.env;
 const api = `repos/${repository}`;

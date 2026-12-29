@@ -27,7 +27,9 @@ describe('動く見本', () => {
     const live = token('fence', 'tsx file=src/Save.tsx live=320');
     const plain = token('fence', 'tsx file=src/Other.tsx');
     expect(withUi('forms.md', [live, plain], described, html)).toEqual([
-      html('<UiExample show="forms-Save" :height="320" />\n'),
+      html(
+        '<iframe class="najimu-example" title="Live example: Save" data-show="forms-Save" loading="lazy" style="min-height:322px"></iframe>\n',
+      ),
       live,
       plain,
     ]);
@@ -36,7 +38,8 @@ describe('動く見本', () => {
   test('訳のページは、原文のページの見本を出す', () => {
     const live = token('fence', 'tsx file=src/Save.tsx live');
     const [example] = withUi('ja/forms.md', [live], described, html);
-    expect(example?.content).toContain(`show="${exampleKey('forms.md', 'src/Save.tsx')}"`);
+    expect(example?.content).toContain('title="動く見本: Save"');
+    expect(example?.content).toContain(`data-show="${exampleKey('forms.md', 'src/Save.tsx')}"`);
   });
 });
 
@@ -50,7 +53,6 @@ describe('props の表', () => {
     const shown = table('index.md', 'Button');
     expect(shown).toContain("<code>'primary' | Array&lt;string&gt;");
     expect(shown).toContain('Not in the <code>translations</code> &lt;yet&gt;.');
-    expect(shown).toContain('v-pre');
   });
 
   test('訳の無い説明は、英語だと分かる形で出す', () => {
