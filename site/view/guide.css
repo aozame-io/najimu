@@ -87,7 +87,7 @@ html {
   overflow-wrap: anywhere;
 }
 
-[data-notice] + .g-article {
+[data-notice] + :is(.g-above, .g-article) {
   margin-block-start: var(--najimu-space-2xl);
 }
 
