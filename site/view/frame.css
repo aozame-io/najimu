@@ -1,5 +1,5 @@
 /*
- * サイトだけで先に決めている、面の色と、サイドバーを上まで通す枠。
+ * サイトだけで先に決めている、面の色と、文字と操作の大きさと、サイドバーを上まで通す枠。
  * どちらも Najimu の部品のデザインを直したら、部品の側に入る。入ったら、このファイルごと消す。
  */
 
@@ -18,6 +18,33 @@
   --g-side: color-mix(in srgb, var(--najimu-bg) 96%, var(--najimu-text));
 }
 
+/* 文字を一段大きく。行と操作の高さ、アイコンも合わせる */
+:root {
+  --najimu-text-s: 14px;
+  --najimu-text-m: 16px;
+  --najimu-text-l: 18px;
+  --najimu-text-xl: 26px;
+  --najimu-text-2xl: 36px;
+  --najimu-icon-stroke: 1.5;
+  --najimu-icon-s: 16px;
+  --najimu-icon-m: 18px;
+  --najimu-icon-l: 20px;
+  --najimu-control-s: 28px;
+  --najimu-control-m: 36px;
+  --najimu-control-l: 40px;
+  --najimu-control-xl: 44px;
+  --g-bar: 60px;
+}
+
+@media (pointer: coarse) {
+  :root {
+    --najimu-control-s: 36px;
+    --najimu-control-m: 44px;
+    --najimu-control-l: 48px;
+    --najimu-control-xl: 52px;
+  }
+}
+
 /* 上のバーは塗らずに、中身と線で分ける。本文が下を通るので、色は中身と同じものを敷く */
 #guide header:has(+ [id$="-pages"]),
 #guide aside[id$="-aside"] {
@@ -27,6 +54,22 @@
 #guide header + [id$="-pages"],
 #guide dialog:has([data-sidebar]) {
   background: var(--g-side);
+}
+
+/* 上のバーと、横のメニューの頭。大きくした操作のまわりに、すきまを残す */
+#guide header:has(+ [id$="-pages"]),
+#guide [data-sidebar] > :first-child {
+  min-height: var(--g-bar);
+}
+
+#guide aside[id$="-aside"] {
+  inset-block-start: calc(var(--g-bar) + var(--najimu-safe-top));
+}
+
+@media (width > 760px) {
+  #guide aside[id$="-aside"] {
+    height: calc(100dvh - var(--g-bar) - var(--najimu-safe-top));
+  }
 }
 
 /* 開いているページ。地に色が付いたので、薄塗りではなく墨で塗る */
