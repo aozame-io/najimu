@@ -300,35 +300,35 @@ html {
   margin-inline: auto;
 }
 
-.g-front h1,
+.g-front h1 {
+  width: clamp(220px, 38vw, 540px);
+  margin: 0 0 clamp(var(--najimu-space-m), 2vw, var(--najimu-space-2xl));
+}
+
+/* ロゴと名前は線なので、書体が届く前から同じ形で出る */
+.g-wordmark {
+  display: block;
+  width: 100%;
+  fill: currentcolor;
+}
+
 .g-big {
   margin: 0;
+  font-size: clamp(30px, 4.4vw, 52px);
   font-weight: var(--najimu-weight-bold);
   line-height: 1.12;
   letter-spacing: -0.035em;
 }
 
-.g-front h1 {
-  max-width: 13em;
-  font-size: clamp(38px, 7vw, 84px);
-}
-
-.g-big {
-  font-size: clamp(30px, 4.4vw, 52px);
-}
-
 .g-lead {
   max-width: 40em;
   margin: 0;
-  font-size: clamp(16px, 1.6vw, 20px);
+  font-size: clamp(var(--najimu-text-l), 1.6vw, 22px);
   line-height: 1.75;
-  color: var(--najimu-text-muted);
 }
 
 .g-hero {
-  padding-block: clamp(64px, 9vw, 128px) clamp(48px, 7vw, 96px);
-  color: var(--najimu-text);
-  background: #100f0d;
+  padding-block: clamp(48px, 6vw, 88px) clamp(48px, 7vw, 96px);
 }
 
 .g-hero > .g-wide,
@@ -366,6 +366,17 @@ html {
   width: min(100%, 340px);
 }
 
+.g-size {
+  margin: 0;
+  font-size: var(--najimu-text-m);
+  color: var(--najimu-text-muted);
+}
+
+/* 主役はロゴと名前なので、続く説明は小さく */
+.g-hero > header > .g-big {
+  font-size: clamp(22px, 2.6vw, 36px);
+}
+
 /* 見た目を選べる所 */
 .g-looks {
   max-width: 100%;
@@ -389,9 +400,9 @@ html {
   break-inside: avoid;
 }
 
-/* 数字 */
+/* 数字。地はほかと同じで、線だけで分ける */
 .g-band {
-  background: var(--najimu-surface-hover);
+  border-block: 1px solid var(--najimu-border);
 }
 
 .g-facts {
@@ -414,7 +425,6 @@ html {
 .g-facts span {
   font-size: var(--najimu-text-l);
   line-height: 1.7;
-  color: var(--najimu-text-muted);
 }
 
 .g-prose {

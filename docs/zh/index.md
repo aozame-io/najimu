@@ -3,8 +3,8 @@ layout: home
 title: 用于 React、Preact 和 hono/jsx 的组件
 hero:
   name: Najimu
-  text: 用于 React、Preact 和 hono/jsx 的组件
-  tagline: 80 多个面向日常 Web 应用的无障碍组件。不用导入 CSS，也不必配置打包工具。
+  text: 轻量 UI 库
+  tagline: 支持 React、Preact 和 hono/jsx。80 多个组件，从一开始就无障碍。
   actions:
     - theme: brand
       text: 安装
@@ -83,4 +83,4 @@ export default function Invite() {
 在 [Najimu 目录](https://aozame-io.github.io/najimu/catalog/)中可以看到每个组件的每种状态。
 想看完整的应用，请打开[示例应用](./samples.md)，每个外观都不同。
 
-<!-- translated from: 212c46fda4f8 -->
+<!-- translated from: 3fa4b3062c68 -->
