@@ -441,9 +441,9 @@
 
 在浅色上，文字会变成黑色。
 
-## examples-change-the-look--own-dark
+## examples-change-the-look--own-parts
 
-如果应用只有一组颜色，而且是深色，请同时传入 `theme="dark"`。浏览器绘制的内容也会变暗。
+只改变某一种部分的颜色：叠在表面之上的内容和按钮的边框。文字的行高也更大。
 
 ## examples-manage-a-team
 
