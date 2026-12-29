@@ -11,6 +11,10 @@ const BAND = 92;
 
 const LOGO = `<svg viewBox="0 0 64 64"><path fill="currentColor" d="${LOGO_PATH}"/></svg>`;
 
+/** 静止画に重ねる、再生の印 */
+const PLAY =
+  '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 104 104"><circle cx="52" cy="52" r="52" fill="white"/><path d="M42 32v40l33-20z" fill="#1f1f1c" stroke="#1f1f1c" stroke-width="5" stroke-linejoin="round"/></svg>';
+
 /** ならべて見せるアプリ。ここの分は、上の「見た目を変える」の帯を隠す */
 const TILES = ['cafe/', 'monitor/', 'trip/', 'radio/', 'quiz/', 'library/ja/paper-light.html'];
 
@@ -74,12 +78,12 @@ const STYLE = `
     display: grid; grid-template-columns: 170px 1fr; align-items: center; padding: 24px 32px; background: #fff;
     border: 1px solid #dfdedb; border-radius: 12px; font-size: 27px; font-weight: 700;
   }
-  code { font: 500 25px/1.6 "Najimu Mono", "DejaVu Sans Mono", ui-monospace, monospace; }
+  code { font: 500 25px/1.6 "Najimu Mono", ui-monospace, monospace; }
   #code mark { padding: 3px 5px; border-radius: 6px; background: #1f1f1c; color: #fff; }
   #size { display: grid; grid-template-columns: 420px 420px; gap: 28px; place-content: center; text-align: center; }
   #size div { padding: 34px 20px 40px; background: #fff; border: 1px solid #dfdedb; border-radius: 12px; font-size: 27px; }
   #size b { display: block; font-size: 68px; line-height: 1.3; }
-  #size small { grid-column: 1 / -1; color: #4e4d49; font-size: 20px; }
+  #size small { grid-column: 1 / -1; color: #4e4d49; font-size: 20px; text-wrap: balance; word-break: auto-phrase; }
   #end { display: grid; place-content: center; justify-items: center; gap: 26px; }
   #end svg { width: 92px; }
   #end code { padding: 16px 34px; border-radius: 12px; background: #1f1f1c; color: #fff; font-size: 31px; }
@@ -90,7 +94,7 @@ const STYLE = `
 /** `/` で配るページ。中のアプリは、始まるときに全部読み込んでおく */
 export const screenPage = (): string => `<!doctype html>
 <html lang="ja">
-<head><meta charset="utf-8"><title>Najimu</title><link rel="stylesheet" href="/fonts/ja.css"><style>${STYLE}</style></head>
+<head><meta charset="utf-8"><title>Najimu</title><style>${STYLE}</style></head>
 <body data-still>
 <div id="stage">
   <iframe class="scene" id="watch" src="${app('watch/')}"></iframe>
@@ -127,6 +131,21 @@ export async function prepareScreen(page: Page): Promise<void> {
       }),
   );
   await page.evaluate(() => document.fonts.ready.then(() => undefined));
+}
+
+/** 再生する前に見せる静止画。題に再生の印を重ねる */
+export async function drawPoster(page: Page): Promise<Buffer> {
+  const mark = await page.addStyleTag({
+    content: `#title::after {
+      content: ""; position: absolute; inset: 512px auto auto 588px; width: 104px; height: 104px;
+      background: url('data:image/svg+xml,${encodeURIComponent(PLAY)}');
+    }`,
+  });
+  const picture = await page.screenshot();
+  await mark.evaluate((el: HTMLStyleElement) => {
+    el.remove();
+  });
+  return picture;
 }
 
 /** 画面を入れ替える。マウスの矢印は、アプリのときだけ見せる */
