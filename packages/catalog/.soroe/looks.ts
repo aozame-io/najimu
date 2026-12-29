@@ -16,15 +16,15 @@ const COLORS = {
     onAccent: '#ffffff',
   },
   dark: {
-    ground: '#171613',
-    surface: '#21201d',
-    hover: '#2f2e2a',
-    border: '#41403c',
+    ground: '#0f1012',
+    surface: '#1a1b1e',
+    hover: '#292a2e',
+    border: '#3b3d42',
     line: '#84837f',
-    text: '#ecebe9',
-    muted: '#bfbeb9',
-    accent: '#e9e7e1',
-    onAccent: '#100f0d',
+    text: '#ebecee',
+    muted: '#bbbdc2',
+    accent: '#e7e8eb',
+    onAccent: '#0c0d0f',
   },
 };
 

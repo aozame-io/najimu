@@ -14,7 +14,7 @@ All `@najimu` packages of an app need the same version.
 
 Not on npm yet: the next version has it.
 
-- Najimu has a new logo, and its colors are ink: near black in the light theme, near white in the dark one, with warmer grays. An app with its own `accent` keeps that.
+- Najimu has a new logo, and its colors are ink: near black in the light theme, near white in the dark one, with grays that are a little warmer in the light theme and a little cooler in the dark one. An app with its own `accent` keeps that.
   [Upgrading](./upgrading.md#the-colors-are-ink) has the colors of before
 - `tokens` takes `surfaceRaised`, `buttonBorder` and `lineHeight`. `Muted` has `size="s"`, and `Disclosure` and `Accordion` take a `className`. A set of colors that is dark
   goes with `theme="dark"`: [Theming](./theming.md#colors-that-are-dark)

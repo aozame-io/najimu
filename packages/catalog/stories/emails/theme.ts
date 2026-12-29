@@ -41,14 +41,14 @@ export const LIGHT: EmailColors = {
 
 /** For mail programs that follow `prefers-color-scheme`. The others keep the light colors or turn them around by themselves. */
 export const DARK: EmailColors = {
-  bg: '#171613',
-  surface: '#21201d',
-  box: '#2f2e2a',
-  border: '#41403c',
-  text: '#ecebe9',
-  muted: '#bfbeb9',
-  accent: '#e9e7e1',
-  onAccent: '#100f0d',
+  bg: '#0f1012',
+  surface: '#1a1b1e',
+  box: '#292a2e',
+  border: '#3b3d42',
+  text: '#ebecee',
+  muted: '#bbbdc2',
+  accent: '#e7e8eb',
+  onAccent: '#0c0d0f',
   warning: '#e0be94',
   warningSoft: '#402f1b',
 };

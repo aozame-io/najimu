@@ -37,7 +37,7 @@ They have no effect either when they come past the types, as `{...settings}` out
 
 There is **no error** for this. Where your app sets no `accent`, the main color is ink instead of indigo: near black in the light theme, near white in
 the dark one. Primary buttons, links, what is selected, switches, the focus line, and charts and maps with one color change with it. The grays are a little
-warmer, and the colors of success, warning and failure are calmer. The eight colors of charts with several series stay as they were.
+warmer in the light theme and a little cooler in the dark one, and the colors of success, warning and failure are calmer. The eight colors of charts with several series stay as they were.
 
 An app that sets an `accent` keeps it, and only its grays and its status colors change. Look once at where your app shows something by the main color alone,
 such as a mark in your own CSS with `--najimu-accent`: ink beside text does not stand out.
