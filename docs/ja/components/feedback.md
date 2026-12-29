@@ -516,7 +516,7 @@ export default function ProfileForm() {
 
 500 のページはアプリ自体が動かないときに送られ、オフラインのページは何も読み込めないときに出ます。どちらも、ほかに何も要らない 1 枚の HTML
 ファイルでなければなりません。`ErrorPage` はクライアントの JavaScript を使わないので、ビルドのときにそのファイルを書き出せます。
-[hono/jsx](../install.md#honojsx) なら `UiProvider` がスタイルをページに入れます。
+[hono/jsx](../frameworks/hono.md) なら `UiProvider` がスタイルをページに入れます。
 
 ```tsx nocheck
 /** @jsxImportSource hono/jsx */
@@ -544,4 +544,4 @@ await Bun.write('public/offline.html', `<!doctype html>${page.toString()}`);
 従います。ファイルは全部の部品のスタイルを含むので、100 KB ほどになります。500 のときはサーバーがこのファイルを送り、オフラインのときのためには
 サービスワーカーに持たせておきます。
 
-<!-- translated from: 463e11475b99 -->
+<!-- translated from: 0f01ed5b56f3 -->

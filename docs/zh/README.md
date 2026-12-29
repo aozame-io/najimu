@@ -10,6 +10,14 @@ Najimu 是一套用于 React、Preact 和 hono/jsx 的组件，图标在 `@najim
 - [安装](./install.md)
 - [新增内容](./whats-new.md)
 - [升级](./upgrading.md)
+
+## 各框架的用法
+
+- [React](./frameworks/react.md)
+- [Next.js](./frameworks/nextjs.md)
+- [Astro](./frameworks/astro.md)
+- [Preact](./frameworks/preact.md)
+- [Hono](./frameworks/hono.md)
 - [不使用框架](./without-a-framework.md)
 
 ## AI
@@ -121,4 +129,4 @@ Najimu 是一套用于 React、Preact 和 hono/jsx 的组件，图标在 `@najim
 
 - [常见问题](./faq.md)
 
-<!-- translated from: a0cc1b392a0e -->
+<!-- translated from: dfe76dd30ee9 -->

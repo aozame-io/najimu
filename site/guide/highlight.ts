@@ -4,7 +4,7 @@ import { createCssVariablesTheme, createHighlighter, type BundledLanguage } from
 import { escapeHtml } from './escape';
 
 /** docs/ のコードの言語。足りないものは、ビルドが落ちて分かる */
-const LANGUAGES = ['css', 'diff', 'html', 'js', 'json', 'md', 'sh', 'ts', 'tsx', 'xml'];
+const LANGUAGES = ['astro', 'css', 'diff', 'html', 'js', 'json', 'md', 'sh', 'ts', 'tsx', 'xml'];
 
 /** shiki の色 → guide.css のクラス。ここに無い色は、地の文字の色のまま */
 const CLASSES: Record<string, string> = {

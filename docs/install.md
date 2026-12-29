@@ -100,7 +100,7 @@ rest of your CSS still wins over the components:
 
 A reset from a package goes there with `@import url('…') layer(najimu.reset);`.
 
-## React
+## A first component
 
 ```tsx file=src/Hello.tsx live
 import { Button, Notice, Stack } from '@najimu/ui/react';
@@ -121,125 +121,30 @@ export default function Hello() {
 }
 ```
 
-### Next.js and server components
+## Your framework
 
-The React components say `'use client'`, so a server component can render these components directly. As
-always, functions cannot go from a server component to a client one. That includes `onClick`, and the function that
-`FormField` and `Tooltip` take as their child: put those in a file of your own that starts with
-`'use client'`.
+Each page takes you from an empty folder to a first screen, and says where the framework needs something of its own:
 
-So `UiProvider` gets a file of its own, `app/providers.tsx`. With `navigate`, the links in the components change the page without
-loading it anew:
+- [React](./frameworks/react.md), with Vite
+- [Next.js](./frameworks/nextjs.md), with server components
+- [Astro](./frameworks/astro.md), with islands
+- [Preact](./frameworks/preact.md), with Vite
+- [Hono](./frameworks/hono.md), with hono/jsx on a server, such as Cloudflare Workers
 
-```tsx nocheck
-'use client';
+For a page with none of them, there are [small parts without a framework](./without-a-framework.md).
 
-import { Toasts, UiProvider } from '@najimu/ui/react';
-import { useRouter } from 'next/navigation';
+## With Tailwind CSS
 
-export function Providers({ children }: { children: React.ReactNode }) {
-  const router = useRouter();
-  return (
-    <UiProvider navigate={router.push}>
-      <Toasts>{children}</Toasts>
-    </UiProvider>
-  );
-}
+Tailwind brings a reset, which takes the box and the padding from the buttons if it comes after the components. Its classes, such as `rounded-full`, have the
+opposite problem: they do nothing on a component if they come before it. One line at the top of your CSS puts all of them in order:
+
+```css
+@layer theme, base, najimu, components, utilities;
+@import 'tailwindcss';
 ```
 
-The root layout, `app/layout.tsx`, is the place for it:
-
-```tsx nocheck
-import './app.css';
-import { Providers } from './providers';
-
-export default function RootLayout({ children }: { children: React.ReactNode }) {
-  return (
-    <html lang="en">
-      <body>
-        <Providers>{children}</Providers>
-      </body>
-    </html>
-  );
-}
-```
-
-## Preact
-
-The same components and props, from another entry:
-
-```tsx nocheck
-import { Button, Notice, Stack } from '@najimu/ui/preact';
-import { useState } from 'preact/hooks';
-
-export function Hello() {
-  const [saved, setSaved] = useState(false);
-  return (
-    <Stack>
-      <Button emphasis="strong" onClick={() => setSaved(true)}>
-        Save
-      </Button>
-      {saved ? <Notice tone="success">Everything is saved.</Notice> : null}
-    </Stack>
-  );
-}
-```
-
-`preact/compat` is not needed. Listen to typing with `onInput`: in Preact, `onChange` waits until the
-user leaves the field.
-
-## hono/jsx
-
-On the server, Hono turns the components into HTML, and `UiProvider` adds their styles:
-
-```tsx nocheck
-/** @jsxImportSource hono/jsx */
-import { Button, Dialog, DialogActions, Heading, UiProvider } from '@najimu/ui/hono';
-import { Hono } from 'hono';
-
-const app = new Hono();
-
-app.get('/', (c) =>
-  c.html(
-    <html lang="en">
-      <head>
-        <title>Report</title>
-      </head>
-      <body>
-        <UiProvider>
-          <Heading level={1}>Report</Heading>
-          <Button opens="delete">Delete…</Button>
-          <Dialog id="delete" title="Delete the report?">
-            <form method="post" action="/delete">
-              <DialogActions>
-                <Button closes="delete">Cancel</Button>
-                <Button type="submit" tone="danger">
-                  Delete
-                </Button>
-              </DialogActions>
-            </form>
-          </Dialog>
-        </UiProvider>
-      </body>
-    </html>,
-  ),
-);
-
-export default app;
-```
-
-With a strict Content-Security-Policy, give it the nonce of your `style-src`: `<UiProvider nonce={nonce}>`.
-
-This page has no client JavaScript, and the dialog still opens and closes: the browser does it. The same
-goes for `Disclosure`, `Accordion`, links and plain form controls. Components with state, such as `ComboBox`,
-`Calendar` and `DatePicker`, need `hono/jsx/dom` in the browser.
-
-Two things differ from the other frameworks:
-
-- `hydrateRoot` of hono/jsx draws again what the server sent. A dialog that was opened, or text that was typed,
-  before that is lost. Keep the interactive parts small, each with a root of its own
-- A `Select` finds the option of its `value` or `defaultValue` among its own children. For an `<option>` that a component
-  of yours draws, put `selected` on it
+Import that CSS file **before** anything from Najimu, in the first line of `src/main.tsx` or of the root layout. The first file that names the layers decides
+their order, so the line has no effect after the components.
 
 ## Pages without a bundler
 

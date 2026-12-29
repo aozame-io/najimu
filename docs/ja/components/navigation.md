@@ -7,7 +7,7 @@
 <UiProvider navigate={router.push}>
 ```
 
-ほかのサイトや新しいタブへのリンクと、`rel="external"` の付いたリンクはブラウザーに任せます。Next.js での書き方は[インストール](../install.md#nextjs-and-server-components)にあります。
+ほかのサイトや新しいタブへのリンクと、`rel="external"` の付いたリンクはブラウザーに任せます。Next.js での書き方は[Next.js のページ](../frameworks/nextjs.md)にあります。
 
 ## リンク {#links}
 
@@ -256,4 +256,4 @@ export default function Questions() {
 
 <!-- props: Disclosure Accordion -->
 
-<!-- translated from: 868dd480f4c1 -->
+<!-- translated from: 9dca88c527c7 -->

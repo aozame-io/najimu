@@ -496,7 +496,7 @@ export default function ProfileForm() {
 ## 不需要 JavaScript 的错误页面 {#an-error-page-without-javascript}
 
 500 的页面是在应用本身出问题时发送的，离线的页面是在什么都加载不了时显示的。两者都必须是不依赖其他任何东西的单个 HTML 文件。`ErrorPage` 不使用客户端
-JavaScript，所以可以在构建时写出这样的文件：使用 [hono/jsx](../install.md#honojsx) 时，`UiProvider` 会把样式写进页面。
+JavaScript，所以可以在构建时写出这样的文件：使用 [hono/jsx](../frameworks/hono.md) 时，`UiProvider` 会把样式写进页面。
 
 ```tsx nocheck
 /** @jsxImportSource hono/jsx */
@@ -523,4 +523,4 @@ await Bun.write('public/offline.html', `<!doctype html>${page.toString()}`);
 加上 `fill` 后，页面和窗口一样高，并且会绘制背景。`theme="system"` 不需要 JavaScript 就能跟随设备的浅色或深色设置。这个文件包含所有组件的样式，
 大约 100 KB。出现 500 时让服务器发送它，并让 Service Worker 保存它，以便设备离线时使用。
 
-<!-- translated from: 463e11475b99 -->
+<!-- translated from: 0f01ed5b56f3 -->

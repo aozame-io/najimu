@@ -521,7 +521,7 @@ second window, still needs the server to refuse a second copy.
 
 The page for a 500 is sent when the app itself is broken, and the page for being offline is shown when nothing can be loaded. Both have to be
 one HTML file that needs nothing else. `ErrorPage` uses no client JavaScript, so you can write such a file when you build: with
-[hono/jsx](../install.md#honojsx), `UiProvider` puts the styles into the page.
+[hono/jsx](../frameworks/hono.md), `UiProvider` puts the styles into the page.
 
 ```tsx nocheck
 /** @jsxImportSource hono/jsx */

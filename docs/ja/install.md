@@ -100,7 +100,7 @@ body {
 
 パッケージのリセット CSS は、`@import url('…') layer(najimu.reset);` で同じレイヤーに入ります。
 
-## React {#react}
+## 最初の部品 {#a-first-component}
 
 ```tsx file=src/Hello.tsx live
 import { Button, Notice, Stack } from '@najimu/ui/react';
@@ -121,121 +121,30 @@ export default function Hello() {
 }
 ```
 
-### Next.js とサーバーコンポーネント {#nextjs-and-server-components}
+## フレームワークごとの始め方 {#your-framework}
 
-React の部品には `'use client'` が付いているので、サーバーコンポーネントから部品をそのまま描けます。ただし、関数はサーバー
-コンポーネントからクライアントコンポーネントに渡せません。`onClick` も、`FormField` と `Tooltip` が子として受け取る関数も同じです。こうした関数を渡す
-部品は、`'use client'` で始まる自分のファイルに置いてください。
+空のフォルダから最初の画面を出すまでと、そのフレームワークで気をつけることを、それぞれのページにまとめています。
 
-そこで、`UiProvider` も自分のファイル `app/providers.tsx` に置きます。`navigate` を渡すと、部品の中のリンクが、読み込み直さずにページを
-移動します。
+- [React](./frameworks/react.md)（Vite）
+- [Next.js](./frameworks/nextjs.md)（サーバーコンポーネント）
+- [Astro](./frameworks/astro.md)（アイランド）
+- [Preact](./frameworks/preact.md)（Vite）
+- [Hono](./frameworks/hono.md)（Cloudflare Workers などのサーバーで動く hono/jsx）
 
-```tsx nocheck
-'use client';
+どれも使わないページには、[フレームワークなしの小さな部品](./without-a-framework.md)があります。
 
-import { Toasts, UiProvider } from '@najimu/ui/react';
-import { useRouter } from 'next/navigation';
+## Tailwind CSS と一緒に使う {#with-tailwind-css}
 
-export function Providers({ children }: { children: React.ReactNode }) {
-  const router = useRouter();
-  return (
-    <UiProvider navigate={router.push}>
-      <Toasts>{children}</Toasts>
-    </UiProvider>
-  );
-}
+Tailwind のリセット CSS が部品より後に来ると、ボタンの枠と余白が消えます。反対に、`rounded-full` のような Tailwind のクラスが部品より前に来ると、部品に
+付けても効きません。CSS の先頭に 1 行書くと、どちらも正しい順番になります。
+
+```css
+@layer theme, base, najimu, components, utilities;
+@import 'tailwindcss';
 ```
 
-これを、ルートレイアウトの `app/layout.tsx` に置きます。
-
-```tsx nocheck
-import './app.css';
-import { Providers } from './providers';
-
-export default function RootLayout({ children }: { children: React.ReactNode }) {
-  return (
-    <html lang="en">
-      <body>
-        <Providers>{children}</Providers>
-      </body>
-    </html>
-  );
-}
-```
-
-## Preact {#preact}
-
-部品も props も同じで、読み込み元だけが違います。
-
-```tsx nocheck
-import { Button, Notice, Stack } from '@najimu/ui/preact';
-import { useState } from 'preact/hooks';
-
-export function Hello() {
-  const [saved, setSaved] = useState(false);
-  return (
-    <Stack>
-      <Button emphasis="strong" onClick={() => setSaved(true)}>
-        Save
-      </Button>
-      {saved ? <Notice tone="success">Everything is saved.</Notice> : null}
-    </Stack>
-  );
-}
-```
-
-`preact/compat` は要りません。文字の入力は `onInput` で受け取ります。Preact の `onChange` は、欄から離れるまで呼ばれません。
-
-## hono/jsx {#honojsx}
-
-サーバーでは、Hono が部品を HTML にし、`UiProvider` がスタイルを足します。
-
-```tsx nocheck
-/** @jsxImportSource hono/jsx */
-import { Button, Dialog, DialogActions, Heading, UiProvider } from '@najimu/ui/hono';
-import { Hono } from 'hono';
-
-const app = new Hono();
-
-app.get('/', (c) =>
-  c.html(
-    <html lang="en">
-      <head>
-        <title>Report</title>
-      </head>
-      <body>
-        <UiProvider>
-          <Heading level={1}>Report</Heading>
-          <Button opens="delete">Delete…</Button>
-          <Dialog id="delete" title="Delete the report?">
-            <form method="post" action="/delete">
-              <DialogActions>
-                <Button closes="delete">Cancel</Button>
-                <Button type="submit" tone="danger">
-                  Delete
-                </Button>
-              </DialogActions>
-            </form>
-          </Dialog>
-        </UiProvider>
-      </body>
-    </html>,
-  ),
-);
-
-export default app;
-```
-
-Content-Security-Policy を厳しくしているなら、`style-src` の nonce を渡します（例: `<UiProvider nonce={nonce}>`）。
-
-このページにはクライアントの JavaScript がありませんが、ダイアログは開閉できます。ブラウザーの機能だからです。`Disclosure`、
-`Accordion`、リンク、ふつうの入力欄も同じです。`ComboBox`、`Calendar`、`DatePicker` のように状態を持つ部品は、ブラウザーで `hono/jsx/dom` が要ります。
-
-ほかのフレームワークと違うことが 2 つあります。
-
-- hono/jsx の `hydrateRoot` は、サーバーが送ったものを描き直します。それより前に開いたダイアログや、打った文字は消えます。動きの
-  ある所は小さく分けて、それぞれを 1 つのルートにしてください
-- `Select` は、`value` や `defaultValue` に合う `<option>` を、中に直接書いたものから探します。自分で作った部品が描く `<option>` には、`selected` を付けてください
+この CSS は、Najimu のどの import よりも**先に**読み込んでください。`src/main.tsx` やルートレイアウトの 1 行目に置きます。レイヤーの順番は、最初に名前を挙げた
+ファイルで決まります。部品より後に読み込むと、この行は効きません。
 
 ## バンドラーを通らないページ {#pages-without-a-bundler}
 
@@ -261,4 +170,4 @@ Najimu は最新の Chrome、Edge、Firefox、Safari に向けて作っていま
 `Button` を 1 つ描いてみてください。ブラウザーの素のボタンに見えるなら、スタイルが入っていません。Hono なら `UiProvider` があるか、
 ほかのフレームワークなら、パッケージが読み込む CSS をバンドラーが扱えるかを見てください。ダークテーマでページが白いままなら、`body` の指定がありません。
 
-<!-- translated from: 56889e8ac06c -->
+<!-- translated from: 045474b00050 -->
