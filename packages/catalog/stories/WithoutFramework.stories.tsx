@@ -48,7 +48,7 @@ import {
 import type { Meta, StoryObj } from '@soroe/soroe';
 import { expect, fn, screen } from '@soroe/soroe/test';
 
-import { anyColor, settings } from './domSettings';
+import { anyColor, isOnOneLine, settings } from './domSettings';
 import { inEnglish } from './language';
 
 import s from './layout.module.css';
@@ -225,9 +225,8 @@ export const Tabs: StoryObj<Args> = {
   },
   play: inEnglish(async ({ canvas, userEvent, args }) => {
     await userEvent.click(canvas.getByRole('tab', { name: 'Docs' }));
-    await expect(canvas.getByRole('tabpanel', { name: 'Docs' })).toHaveTextContent(
-      'What it is for.',
-    );
+    const panel = canvas.getByRole('tabpanel', { name: 'Docs' });
+    await expect(panel).toHaveTextContent('What it is for.');
     await userEvent.keyboard('{ArrowRight}');
     await expect(canvas.getByRole('tab', { name: 'Code' })).toHaveFocus();
     await expect(args.onChange).toHaveBeenLastCalledWith('Code');
@@ -288,6 +287,12 @@ export const AnyColor: StoryObj<Args> = {
     await expect(field).toHaveValue('tomato');
     await expect(args.onChange).toHaveBeenLastCalledWith('#f00');
   }),
+};
+
+/** Where there is little room, the text of a color gets shorter before anything goes to the next line. */
+export const NarrowColor: StoryObj<Args> = {
+  render: ({ onChange }) => show(anyColor(onChange, '320px')),
+  play: ({ canvasElement }) => expect(isOnOneLine(canvasElement)).toBe(true),
 };
 
 export const Icons: StoryObj<Args> = {

@@ -26,8 +26,10 @@
   align-items: center;
 }
 
+/* It gives way before what follows goes to the next line, down to the length of a code */
 .field .row {
-  flex: 0 1 12em;
+  flex: 1 1 8em;
+  max-width: 12em;
 }
 
 .picker {
