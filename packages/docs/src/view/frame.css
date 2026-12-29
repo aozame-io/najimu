@@ -98,13 +98,13 @@
 
   /* At the same place as with the menu open, so that the bar stays still from the top page to the others */
   #guide header:has([aria-controls$="-pages"][aria-expanded="false"]) {
-    & > div:has(> .g-head) {
+    & > div:has(.g-head) {
       --g-head-end: calc(var(--najimu-space-m) + 1px);
 
       flex: none;
       order: -1;
       width: calc(var(--g-nav) - var(--najimu-space-xl) - var(--g-head-end));
-      margin-inline-end: calc(var(--g-head-end) + var(--najimu-space-xl) - var(--najimu-space-l));
+      margin-inline: var(--najimu-space-m) var(--g-head-end);
     }
 
     & > span:has(> [aria-controls$="-pages"]) {
@@ -127,5 +127,11 @@
 
 /* In a narrow window the logo is always in the bar */
 #guide dialog [data-sidebar] div:has(> .g-home) {
+  display: none;
+}
+
+/* The lines beside the buttons part them from a title. This bar has none */
+#guide header:has(+ [id$="-pages"]) > span:has(> [aria-controls])::before,
+#guide header:has(+ [id$="-pages"]) > span:has(> [aria-controls])::after {
   display: none;
 }
