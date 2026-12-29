@@ -5,15 +5,21 @@
 
 ```sh
 bun add @najimu/ui         # 0.1.4
-bun add @najimu/ui@alpha   # 0.2.0-alpha.8
+bun add @najimu/ui@alpha   # 0.2.0-alpha.9
 ```
 
 アプリで使う `@najimu` のパッケージは、全部同じ版にそろえてください。
 
-## 0.2.0-alpha.8 より後 {#after-020-alpha8}
+## 0.2.0-alpha.9 {#020-alpha9}
 
-まだ npm にはありません。次の版に入ります。
-
+- `@najimu/docs` の意味の検索が、ふだんの言葉でもっと当たるようになりました。日本語と中国語でよく効きます。読む人のブラウザーが読み込む量は約 18 MB で、前より 1 MB 増えます。
+  組み立てで取るモデルは 25 MB です。日本語と中国語では、ふつうの検索の準備も速くなりました
+- `@najimu/docs` の検索で、意味の近いページが少し遅れて出たときも（3秒まで）、いちばん上が選ばれるようになりました。マウスを動かしたり、スクロールしたり、矢印キーを使ったりしたあとは、
+  選んでいる行は動きません
+- `CommandPalette` と `@najimu/docs` の検索は、外側を押すと閉じるようになりました。スマホには Escape が無く、閉じ方がありませんでした
+- `@najimu/ui/dom` の `colorField` と `colorInput` に `format: 'text'` を付けると、色でない言葉も受け取ります。[フレームワークなしで使う](./without-a-framework.md#what-there-is)を見てください。
+  狭い所の `colorField` は、色のボタンを次の行に送る前に、文字の欄を縮めます
+- `CodeBlock`、`Markdown`、`LogText` のコードと、コメントを開くボタンの数字が、テーマの書体で出るようになりました。これまでは、ブラウザーの書体でした
 - `nav` と `aside` の両方がある `AppLayout` で、縦向きのタブレットの中身が狭くならなくなりました。幅 1056px までは、`aside` を上のバーのボタンで引き出します。
   [レイアウト](./components/layout.md)を見てください
 
@@ -157,4 +163,4 @@ bun add @najimu/ui@alpha   # 0.2.0-alpha.8
 - [0.1.1](https://github.com/aozame-io/najimu/releases/tag/v0.1.1): `Carousel` と `EventTimeline` を直し、`ScatterChart` で日付と時刻を使えるようにしました。[ページを調べる道具](./components/page-tools.md)も入りました
 - [0.1.0](https://github.com/aozame-io/najimu/releases/tag/v0.1.0): 最初の版です
 
-<!-- translated from: 944ca59c26e7 -->
+<!-- translated from: 26f308181ef0 -->
