@@ -62,6 +62,19 @@ describe('a picture with a decoder', () => {
     await settle();
     expect(gone.mock.calls).toEqual([['blob:made']] as never);
   });
+  test('between the decoder and its picture, the failure of the first file does not show', async () => {
+    const seen: number[] = [];
+    draw(ui.Image, { src: 'hills.heic', alt: 'Hills', decode: async () => 'made.png' });
+    const watch = new MutationObserver(() => {
+      seen.push(all('.najimu-failed').length);
+    });
+    watch.observe(one('.najimu-image'), { childList: true, subtree: true });
+    fire('error');
+    await settle();
+    watch.disconnect();
+    expect(img().getAttribute('src')).toBe('made.png');
+    expect(seen).toEqual([]);
+  });
   test('a decoder that gives up, or whose file fails too, leaves the failure, told once', async () => {
     const onError = mock(() => {});
     const onRetry = mock(() => {});
