@@ -245,7 +245,7 @@ export default function Invoices() {
 
 ### Tables on a phone
 
-In a window of up to 760px, the column that names the rows keeps at least about a quarter of the width of the window, from 5 to 10 characters (`5em` to `10em`). Longer names wrap. The column stays in sight while the other columns scroll sideways. `Table`, `DataTable` and `DataGrid` do this by themselves.
+In a window of up to 760px, the column that names the rows keeps at least a fifth of the width of the window, from 4.5 to 10 characters (`4.5em` to `10em`). Longer names wrap. The column stays in sight while the other columns scroll sideways. `Table`, `DataTable` and `DataGrid` do this by themselves.
 
 - In `Table`, the column is the first one, when its cells are `<th scope="row">`. In a table with merged cells (`rowSpan`, `colSpan`) it is as wide, but does not stay
 - When all names are short, such as numbers of orders, the column of a `DataTable` or a `DataGrid` is only as wide as they need. That of a `Table` keeps that width: to make it narrower, give its `<th>` `style={{ minWidth: 0 }}`
