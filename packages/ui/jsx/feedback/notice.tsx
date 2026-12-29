@@ -72,27 +72,29 @@ export function Notice({
       onFocusCapture={rememberOrigin}
     >
       {busy ? <Spinner /> : <Icon name={ICONS[tone]} />}
-      <div className={s['text']}>
-        {title !== undefined && <strong className={s['title']}>{title}</strong>}
-        {children}
+      <div className={s['body']}>
+        <div className={s['text']}>
+          <div className={s['lines']}>
+            {title !== undefined && <strong className={s['title']}>{title}</strong>}
+            {children}
+          </div>
+        </div>
+        {actions !== undefined && <div className={s['actions']}>{actions}</div>}
       </div>
-      {(actions !== undefined || onClose !== undefined) && (
-        <div className={s['actions']}>
-          {actions}
-          {onClose !== undefined && (
-            // No tooltip: NVDA reads a `title` after the name when a notice appears, so it said the
-            // name twice ("Close Close")
-            <IconButton
-              size="s"
-              icon={<CloseIcon />}
-              label={closeLabel ?? words.close}
-              title={undefined}
-              onClick={(e: { currentTarget: unknown }) => {
-                giveFocusBack(e.currentTarget);
-                onClose();
-              }}
-            />
-          )}
+      {onClose !== undefined && (
+        <div className={s['close']}>
+          {/* No tooltip: NVDA reads a `title` after the name when a notice appears, so it said the
+              name twice ("Close Close") */}
+          <IconButton
+            size="s"
+            icon={<CloseIcon />}
+            label={closeLabel ?? words.close}
+            title={undefined}
+            onClick={(e: { currentTarget: unknown }) => {
+              giveFocusBack(e.currentTarget);
+              onClose();
+            }}
+          />
         </div>
       )}
     </div>

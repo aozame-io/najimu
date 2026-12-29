@@ -95,6 +95,7 @@ bun rewriteLooks.ts src --write  # writes it
 - **文字和控件变大了**：正文从 14px 变为 16px，小字从 12px 变为 14px，按钮和输入框的高度从 28px 变为 36px。原本高度刚好的行可能需要更多空间。可以像下面这样用 `tokens` 恢复原来的大小
 - **底色变为浅灰色**，卡片不再有边框，直接以面的形式放在底色上。已选内容的底下是淡墨，实心的墨色只留给最希望用户按下的按钮
 - **`AppLayout` 的页面列表一直通到窗口顶部**，顶部栏只在内容的上方。`title` 显示在页面列表的上方。放入带有 `title` 的 `Sidebar` 时，那里显示 `Sidebar` 的标题，`AppLayout` 的 `title` 留在顶部栏。没有恢复原来排列的 prop：传给 `nav` 和 `title` 的内容可以照常使用
+- **带有页面列表的 `AppLayout` 的 `title` 在 HTML 中有两个**：一个在页面列表的上方，一个在顶部栏里，不需要的那个由 CSS 隐藏。像 `getByText('Shop').first()` 这样取第一个的测试，可能会取到隐藏的那个。在 Playwright 中，请用 `getByText('Shop').filter({ visible: true })` 取可见的那个
 - **不加 `navResizable` 也可以拖动页面列表的边缘**。传入 `navResizable={false}` 则固定不动
 - **在电脑上，窗口变窄时页面列表也留在侧边**，只有窄于 480px 时才收进按钮。传入 `navNarrow="drawer"` 则与以前相同
 - **`Badge` 和 `Tag` 的 `accent`** 不再填充，而是文字周围的墨色细线
@@ -138,4 +139,4 @@ export default function SizesOfBefore() {
 
 不需要改写。只有一处外观不同：只有一种颜色的图表和地图会使用主题的 `accent`。在系列上写 `color: 1` 就会恢复原来的颜色。
 
-<!-- translated from: b13894a79e05 -->
+<!-- translated from: 4fc43c219327 -->

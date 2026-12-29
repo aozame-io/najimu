@@ -6,11 +6,20 @@ import { currentChannel, type CurrentChannel } from '../channels';
 import { localized, type Docs } from '../config';
 import { LLMS_FILE, llmsText } from '../llms';
 import { writeMeaning, type PageEntries } from '../meaning/write';
-import { deadLinks, guideOf, originalPages, readSidebar, translationOf } from '../pages';
+import {
+  deadLinks,
+  guideOf,
+  originalPages,
+  readSidebar,
+  translationOf,
+  type SidebarSection,
+} from '../pages';
+import { pathOf } from '../paths';
 import { proseEntries, searchEntries } from '../searchEntries';
 import { sitemapOf } from '../sitemap';
-import { markdownPath } from '../view/page';
+import { markdownPath, topOf } from '../view/page';
 import { bundle } from './bundle';
+import { deadMarkdown } from './fronts';
 import { createPages, searchFile, type Built } from './pages';
 import { siteOf } from './values';
 
@@ -84,8 +93,27 @@ async function copyFiles(
   if (lost.flat().length > 0) throw new Error(lost.flat().join('\n'));
 }
 
+/** A page that has no Markdown goes by its address. */
+const linked = (
+  sections: readonly SidebarSection[],
+  texts: ReadonlyMap<string, string>,
+): SidebarSection[] =>
+  sections.map(({ items, ...section }) => ({
+    ...section,
+    items: items.map(({ text, link }) => ({
+      text,
+      link: texts.has(link.slice(1)) ? link : `/${pathOf(link.slice(1))}`,
+    })),
+  }));
+
 /** The lists for an AI, one for each language. */
-const writeLlms = (docs: Docs, folder: string, out: string, home: string): Promise<unknown> =>
+const writeLlms = (
+  docs: Docs,
+  folder: string,
+  out: string,
+  home: string,
+  texts: ReadonlyMap<string, string>,
+): Promise<unknown> =>
   Promise.all(
     [undefined, ...Object.keys(docs.translations)].map(async (code) => {
       const language = code === undefined ? docs.original : docs.translations[code];
@@ -100,13 +128,13 @@ const writeLlms = (docs: Docs, folder: string, out: string, home: string): Promi
       await Promise.all([
         Bun.write(
           join(out, code ?? '', LLMS_FILE),
-          llmsText(docs, home, language?.description ?? '', sections, guides),
+          llmsText(docs, home, language?.description ?? '', linked(sections, texts), guides),
         ),
         ...guides.map(async ({ key, name, summary }) => {
           const own = await readSidebar(docs, folder, code, key);
           await Bun.write(
             join(out, code ?? '', key, LLMS_FILE),
-            llmsText({ name }, home, summary, own),
+            llmsText({ name }, home, summary, linked(own, texts)),
           );
         }),
       ]);
@@ -160,10 +188,13 @@ export async function buildDocs(docs: Docs, options: BuildOptions = {}): Promise
   const files = await pages.list();
   const built = await Promise.all(files.map(pages.build));
   const drawn = new Map(built.map(({ file, draw }) => [file, draw(assets)] as const));
-  const texts = built.flatMap(({ page, markdown }) => {
-    const text = markdown();
-    return text === undefined ? [] : [[markdownPath(page.path), text] as const];
-  });
+  const texts = new Map(
+    built.flatMap(({ page, markdown }) => {
+      const text = markdown();
+      return text === undefined ? [] : [[markdownPath(page.path), text] as const];
+    }),
+  );
+  const home = docs.url + channel.path;
   await Promise.all([
     ...[...drawn, ...texts, ['404.html', pages.missing(assets)] as const].map(([file, text]) =>
       Bun.write(join(out, file), text),
@@ -171,7 +202,7 @@ export async function buildDocs(docs: Docs, options: BuildOptions = {}): Promise
     ...[undefined, ...Object.keys(docs.translations)].map((code) =>
       Bun.write(join(out, searchFile(docs, code)), searchIn(code, built)),
     ),
-    writeLlms(docs, folder, out, docs.url + channel.path),
+    writeLlms(docs, folder, out, home, texts),
     copyFiles(docs, folder, out, built),
     ...(docs.hasMeaning === undefined
       ? []
@@ -191,12 +222,11 @@ export async function buildDocs(docs: Docs, options: BuildOptions = {}): Promise
         ]
       : []),
   ]);
-  const dead = deadLinks(
-    docs,
-    drawn,
-    docs.base + channel.path,
-    texts.map(([file]) => file),
-  );
+  const lists = built.map(({ page }) => topOf({ ...page, base: '' }) + LLMS_FILE);
+  const dead = [
+    ...deadLinks(docs, drawn, docs.base + channel.path, [...texts.keys(), ...lists]),
+    ...deadMarkdown(texts, home),
+  ];
   if (dead.length > 0)
     throw new Error(dead.map(({ page, href }) => `${page}: ${href} leads nowhere`).join('\n'));
   return { out, channel, pages: drawn };

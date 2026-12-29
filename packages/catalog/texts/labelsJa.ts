@@ -15,6 +15,7 @@ export const NAMES_JA: Readonly<Record<string, string>> = {
   'With Icons': 'アイコン付き',
   'Before And After': '前と後ろ',
   'With Title': '題名付き',
+  'Title And Action': '題名とボタン',
   'Right Click': '右クリック',
   Shapes: '形',
   All: '全部',

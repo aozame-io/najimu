@@ -58,7 +58,7 @@ describe('a notice', () => {
       onClose: () => undefined,
     });
     expect(
-      all('.najimu-actions button').map((el) => el.textContent || el.getAttribute('aria-label')),
+      all('[data-notice] button').map((el) => el.textContent || el.getAttribute('aria-label')),
     ).toEqual(['Undo', 'Close']);
   });
 });
