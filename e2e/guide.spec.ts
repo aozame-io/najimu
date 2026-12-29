@@ -151,15 +151,14 @@ test('スマホでは、メニューを引き出して移る', async ({ page }) 
   await expect(drawer).toHaveCount(0);
 });
 
-test('横のメニューは画面の上から下まで通り、ロゴはその頭にある。閉じると上のバーに移る', async ({
+test('横のメニューは画面の上から下まで通る。その上のボタンとロゴは、閉じても動かない', async ({
   page,
 }) => {
   await open(page, 'introduction');
   const side = page.locator('[id$="-pages"]');
   const bar = page.locator('#guide header');
   const button = bar.getByRole('button', { name: 'Menu', exact: true });
-  await expect(side.getByRole('link', { name: 'Najimu', exact: true })).toBeVisible();
-  await expect(bar.getByRole('link', { name: 'Najimu', exact: true })).toBeHidden();
+  const logo = bar.getByRole('link', { name: 'Najimu', exact: true });
   const [menu, top] = [await boxOf(side), await boxOf(bar)];
   expect(menu).toMatchObject({ x: 0, y: 0, height: page.viewportSize()?.height });
   expect(top.y).toBe(0);
@@ -170,10 +169,14 @@ test('横のメニューは画面の上から下まで通り、ロゴはその�
   await page.evaluate(() => scrollTo(0, 600));
   expect(await boxOf(side)).toMatchObject({ y: 0 });
   expect(await boxOf(bar)).toMatchObject({ y: 0 });
+  const [buttonAt, logoAt] = [await boxOf(button), await boxOf(logo)];
+  expect(buttonAt.x + buttonAt.width).toBeLessThanOrEqual(logoAt.x);
+  expect(logoAt.x + logoAt.width).toBeLessThan(menu.width);
   await button.click();
-  await expect(bar.getByRole('link', { name: 'Najimu', exact: true })).toBeVisible();
-  await expect(side.getByRole('link', { name: 'Najimu', exact: true })).toBeHidden();
   expect(await boxOf(bar)).toMatchObject({ x: 0, y: 0 });
+  expect(await boxOf(button)).toEqual(buttonAt);
+  expect(await boxOf(logo)).toEqual(logoAt);
+  await expect(button).toBeFocused();
 });
 
 test('ページの Markdown を、読んでいる言語でコピーする', async ({ page }) => {
