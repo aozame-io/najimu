@@ -244,6 +244,7 @@ export const Details: StoryObj<Args> = {
 
 /** A table of settings: a section names the rows below it, and without room the cells go below each other. */
 export const Settings: StoryObj<Args> = {
+  parameters: { place: 720 },
   render: ({ onChange }) => show(settings(onChange)),
   play: inEnglish(async ({ canvas, userEvent, args }) => {
     await userEvent.click(canvas.getByRole('radio', { name: 'Red' }));

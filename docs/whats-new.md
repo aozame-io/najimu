@@ -16,6 +16,8 @@ Not on npm yet: the next version has it.
 
 - Najimu has a new logo, and its colors are ink: near black in the light theme, near white in the dark one. An app with its own `accent` keeps that.
   [Upgrading](./upgrading.md#the-colors-are-ink) has the colors of before
+- The components have a new look: larger text and controls, the pages of an app from the top of the window to the bottom, and solid ink for the button to press alone.
+  `Button` says how strong it is with `emphasis` and `tone`: [Upgrading](./upgrading.md#buttons-say-how-strong-they-are) has the props to rewrite
 - `tokens` takes `surfaceRaised`, `buttonBorder` and `lineHeight`. `Muted` has `size="s"`, and `Disclosure` and `Accordion` take a `className`. A set of colors that is dark
   goes with `theme="dark"`: [Theming](./theming.md#colors-that-are-dark)
 - A page with `UiProvider` no longer bounces at its top and bottom, and what opens over a page does not scroll the page behind it:
