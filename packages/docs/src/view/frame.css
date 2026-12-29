@@ -5,6 +5,7 @@
 :root {
   --g-bar: 60px;
   --g-nav: 264px;
+  --g-logo: 26px;
   --g-side: color-mix(in srgb, var(--najimu-bg) 94%, var(--najimu-text));
 }
 
@@ -30,46 +31,94 @@
   }
 }
 
+/*
+ * The start of the bar: the button of the menu, the logo with the name, and the version. They stay where they are when
+ * the menu opens and closes. The bar is over the text alone then, so they lie on the head of the open menu, which is
+ * empty for them. `is-nav-kept` is the menu that a computer has beside the text in a narrow window too
+ */
+#guide [id$="-pages"] [data-sidebar] > :first-child > * {
+  display: none;
+}
+
+/* No narrower than what lies on it */
+#guide header:not(:has([aria-controls$="-pages"][aria-expanded="false"])) + [id$="-pages"] {
+  min-width: var(--g-nav);
+}
+
 @media (width > 760px) {
-  /* The logo and the version are at the head of the menu. They are in the bar only while the menu is closed */
-  #guide
-    header:has(+ [id$="-pages"]):not(:has([aria-controls$="-pages"][aria-expanded="false"]))
-    .g-head {
-    display: none;
-  }
+  #guide header:has(+ [id$="-pages"]):not(:has([aria-controls$="-pages"][aria-expanded="false"])) {
+    justify-content: flex-end;
 
-  /* At the same place as with the menu open, so that the bar stays still from the top page to the others */
-  #guide header:has([aria-controls$="-pages"][aria-expanded="false"]) {
+    & > span:has(> [aria-controls$="-pages"]),
     & > div:has(.g-head) {
-      --g-head-end: calc(var(--najimu-space-m) + 1px);
-
-      flex: none;
-      order: -1;
-      width: calc(var(--g-nav) - var(--najimu-space-xl) - var(--g-head-end));
-      margin-inline: var(--najimu-space-m) var(--g-head-end);
+      position: fixed;
+      inset-block-start: var(--najimu-safe-top);
+      inset-inline-start: calc(var(--najimu-space-m) + var(--najimu-safe-start));
+      display: flex;
+      align-items: center;
+      height: var(--g-bar);
     }
 
-    & > span:has(> [aria-controls$="-pages"]) {
-      margin-inline-end: auto;
+    & > div:has(.g-head) {
+      margin-inline-start: calc(var(--najimu-control-m) + var(--najimu-space-m));
     }
   }
 }
 
-/* In a narrow window the version is only at the head of the menu */
+/* As much as the head of the menu has room for: a long name is cut off */
+.g-head {
+  max-width: calc(var(--g-nav) - var(--najimu-control-m) - 3 * var(--najimu-space-m));
+}
+
+/* In a narrow window the version is only at the head of the menu, and the name is there where it fits: else the logo */
 @media (width <= 760px) {
-  .g-head > :not(.g-home) {
+  #guide header .g-version {
     display: none;
   }
+
+  #guide header .g-home {
+    flex-wrap: wrap;
+    height: var(--g-logo);
+    overflow: hidden;
+  }
 }
 
-/* Some pages have no outline. Its button goes before the places, so that the end of the bar stays still */
-#guide header > :is(.g-places, .g-tools, details) {
-  order: 1;
+@media (480px <= width <= 760px) {
+  #guide [class*="is-nav-kept"] > header .g-version {
+    display: block;
+  }
+
+  #guide
+    [class*="is-nav-kept"]
+    > header:has(+ [id$="-pages"]):not(:has([aria-controls$="-pages"][aria-expanded="false"])) {
+    justify-content: flex-end;
+
+    & > span:has(> [aria-controls$="-pages"]),
+    & > div:has(.g-head) {
+      position: fixed;
+      inset-block-start: var(--najimu-safe-top);
+      inset-inline-start: calc(var(--najimu-space-m) + var(--najimu-safe-start));
+      display: flex;
+      align-items: center;
+      height: var(--g-bar);
+    }
+
+    & > div:has(.g-head) {
+      margin-inline-start: calc(var(--najimu-control-m) + var(--najimu-space-m));
+    }
+  }
 }
 
 /* In a narrow window the logo is always in the bar */
 #guide dialog [data-sidebar] div:has(> .g-home) {
   display: none;
+}
+
+/* Some pages have no outline. Its button is the last one, and its place stays free, so that the others stay still */
+#guide header:has(+ [id$="-pages"]):not(:has([aria-controls$="-aside"])) {
+  padding-inline-end: calc(
+    var(--najimu-control-m) + 2 * var(--najimu-space-m) + var(--najimu-safe-end)
+  );
 }
 
 /* The lines beside the buttons part them from a title. This bar has none */
