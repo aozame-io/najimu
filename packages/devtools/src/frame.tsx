@@ -259,7 +259,7 @@ export function Frame({
           key={round}
           ref={frameRef}
           title={title}
-          // oxlint-disable-next-line no-restricted-syntax -- in the sandbox, without the origin of the app
+          // oxlint-disable-next-line jsx-safety/no-html-string -- in the sandbox, without the origin of the app
           {...(written === undefined ? { src } : { srcDoc: written })}
           sandbox={sandboxOf(sandbox, html !== undefined, fit, isOwnPage(src))}
           allow={allow}

@@ -1,5 +1,5 @@
 /** @jsxImportSource #jsx */
-/* oxlint-disable react/no-danger, no-restricted-syntax, no-script-url -- what may not be written is written here */
+/* oxlint-disable react/no-danger, jsx-safety/no-html-string, no-script-url -- what may not be written is written here */
 /**
  * What an app cannot write: each line below is an error of the types. `mise run typecheck` fails when one of
  * them is allowed again, since the comment before it then has nothing to expect. Without the types, as with
