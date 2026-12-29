@@ -88,6 +88,23 @@ export default function DiscColor() {
 2 本のスライダーとして伝わります（`Saturation`、`80%, Brightness 100%`）。形だけでは細かく合わせにくいので、
 正確な色が要る所ではグループに `ColorInput` も入れてください。
 
+```tsx file=src/TriangleColor.tsx live=420
+import { ColorGroup, ColorInput, ColorTriangle, ColorWheel } from '@najimu/ui/react';
+import { useState } from 'react';
+
+export default function TriangleColor() {
+  const [color, setColor] = useState('#c2410c');
+  return (
+    <ColorGroup label="Sale color" value={color} onChange={setColor}>
+      <ColorWheel>
+        <ColorTriangle />
+      </ColorWheel>
+      <ColorInput />
+    </ColorGroup>
+  );
+}
+```
+
 <!-- props: ColorPlane -->
 
 <!-- props: ColorWheel -->
@@ -307,4 +324,4 @@ export default function ThemeColor() {
 - 色の上に文字を置くなら、読めるかどうかを確かめてください。`ColorContrast` が示します。`ColorSwatches` は自分のチェックの印についてはそうしています
 - 色の付いた、名前のある数個から選ぶだけなら、`Choices` か `ListBox` のほうがよく伝わります
 
-<!-- translated from: 62387d440fbb -->
+<!-- translated from: 2111e3964259 -->

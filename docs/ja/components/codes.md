@@ -72,19 +72,19 @@ export default function Product() {
 
 ```tsx file=src/SaveCode.tsx live
 import { codeImage, qrCodeSvg } from '@najimu/barcode/react';
-import { Button, CopyButton, saveFile } from '@najimu/ui/react';
+import { Button, CopyButton, saveFile, Stack } from '@najimu/ui/react';
 
 export default function SaveCode({ value = 'https://example.com/menu' }: { value?: string }) {
   const png = () => codeImage(qrCodeSvg(value), 1024);
   return (
-    <div>
-      <CopyButton label="Copy the code" image={png} />{' '}
+    <Stack row gap="s">
+      <CopyButton label="Copy the code" image={png} />
       <Button onClick={async () => saveFile(await png(), 'menu.png')}>Save as PNG</Button>
-    </div>
+    </Stack>
   );
 }
 ```
 
 QR コードは株式会社デンソーウェーブの登録商標です。
 
-<!-- translated from: be57bdcb031a -->
+<!-- translated from: 61ec44b04165 -->

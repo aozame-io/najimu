@@ -134,13 +134,13 @@ a bad reply. A press on the chosen one takes the choice back.
 field. Ctrl or ⌘ with Enter sends, and Escape leaves the message as it was. In `onSave` the app
 usually drops what came after the message and asks its model again.
 
-```tsx file=src/Question.tsx
+```tsx file=src/Question.tsx live=160
 import { ChatEdit, ChatMessage } from '@najimu/chat/react';
 import { PencilIcon } from '@najimu/icons/react';
 import { IconButton } from '@najimu/ui/react';
 import { useState } from 'react';
 
-export default function Question({ ask }: { ask: (text: string) => void }) {
+export default function Question() {
   const [text, setText] = useState('Plan a tea tasting');
   const [isEdited, setIsEdited] = useState(false);
   if (!isEdited) {
@@ -166,9 +166,9 @@ export default function Question({ ask }: { ask: (text: string) => void }) {
       value={text}
       onCancel={() => setIsEdited(false)}
       onSave={(next) => {
+        // Here the app also asks its model again
         setText(next);
         setIsEdited(false);
-        ask(next);
       }}
     />
   );

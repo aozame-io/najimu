@@ -163,12 +163,55 @@ export default function WithFiles() {
 ファイルを送っている間は `ChatAttachment` に `busy` を渡します。どこまで送れたかが分かるときは、`progress` に 0 から 1 までの数を渡します。
 `error` には送れなかった理由を書きます。`onRetry` を渡すと、やり直すボタンが出ます。
 
+```tsx file=src/Attached.tsx live
+import { ChatAttachment } from '@najimu/chat/react';
+import { Stack } from '@najimu/ui/react';
+import { useState } from 'react';
+
+export default function Attached() {
+  const [isThere, setIsThere] = useState(true);
+  return (
+    <Stack>
+      {isThere && (
+        <ChatAttachment
+          name="Tasting notes.pdf"
+          detail="84 KB"
+          onRemove={() => setIsThere(false)}
+        />
+      )}
+      <ChatAttachment name="Beans.jpg" detail="1.2 MB" busy progress={0.6} />
+      <ChatAttachment name="Roasting.mp4" error="The connection was lost." onRetry={() => {}} />
+    </Stack>
+  );
+}
+```
+
 <!-- props: ChatAttachment -->
 
 ## 提案 {#suggestions}
 
 `ChatSuggestions` は、言えることをボタンで見せます。会話の始めや、答えのあとに使います。`onChoose` には押されたものが渡されます。そのまま送るか、`value` で欄に入れます。
 
+```tsx file=src/Suggestions.tsx live
+import { ChatSuggestions } from '@najimu/chat/react';
+import { Stack } from '@najimu/ui/react';
+import { useState } from 'react';
+
+export default function Suggestions() {
+  const [asked, setAsked] = useState('nothing yet');
+  return (
+    <Stack>
+      <ChatSuggestions
+        label="Suggestions"
+        items={['Plan a tea tasting', 'Which tea comes first?', 'Write an invitation']}
+        onChoose={setAsked}
+      />
+      <span>You asked: {asked}</span>
+    </Stack>
+  );
+}
+```
+
 <!-- props: ChatSuggestions -->
 
-<!-- translated from: fa30f3016534 -->
+<!-- translated from: 0c6ae4f7abf7 -->

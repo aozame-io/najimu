@@ -185,6 +185,29 @@ More buttons, such as a microphone, go in `tools`.
 While a file is sent, give its `ChatAttachment` `busy`, with `progress` from 0 to 1 when it is known. `error` says
 why it was not sent, with a button for `onRetry`.
 
+```tsx file=src/Attached.tsx live
+import { ChatAttachment } from '@najimu/chat/react';
+import { Stack } from '@najimu/ui/react';
+import { useState } from 'react';
+
+export default function Attached() {
+  const [isThere, setIsThere] = useState(true);
+  return (
+    <Stack>
+      {isThere && (
+        <ChatAttachment
+          name="Tasting notes.pdf"
+          detail="84 KB"
+          onRemove={() => setIsThere(false)}
+        />
+      )}
+      <ChatAttachment name="Beans.jpg" detail="1.2 MB" busy progress={0.6} />
+      <ChatAttachment name="Roasting.mp4" error="The connection was lost." onRetry={() => {}} />
+    </Stack>
+  );
+}
+```
+
 <!-- props: ChatAttachment -->
 
 ## Suggestions
@@ -192,5 +215,25 @@ why it was not sent, with a button for `onRetry`.
 `ChatSuggestions` shows things the person could say, as buttons: at the start of a conversation, or
 after an answer. `onChoose` gets the one that is pressed. Send it at once, or put it into the field
 with `value`.
+
+```tsx file=src/Suggestions.tsx live
+import { ChatSuggestions } from '@najimu/chat/react';
+import { Stack } from '@najimu/ui/react';
+import { useState } from 'react';
+
+export default function Suggestions() {
+  const [asked, setAsked] = useState('nothing yet');
+  return (
+    <Stack>
+      <ChatSuggestions
+        label="Suggestions"
+        items={['Plan a tea tasting', 'Which tea comes first?', 'Write an invitation']}
+        onChoose={setAsked}
+      />
+      <span>You asked: {asked}</span>
+    </Stack>
+  );
+}
+```
 
 <!-- props: ChatSuggestions -->

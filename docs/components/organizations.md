@@ -115,6 +115,21 @@ export default function InvitePeople() {
 
 The field for the addresses is `EmailsField`. It also works alone in a [`FormField`](../forms.md), and with a `name` in a form without any state.
 
+```tsx file=src/Emails.tsx live
+import { EmailsField } from '@najimu/organization/react';
+import { FormField } from '@najimu/ui/react';
+import { useState } from 'react';
+
+export default function Emails() {
+  const [emails, setEmails] = useState<string[]>(['ada@example.com']);
+  return (
+    <FormField label="Send the report to">
+      {(control) => <EmailsField {...control} value={emails} onChange={setEmails} />}
+    </FormField>
+  );
+}
+```
+
 <!-- props: InviteForm Invite EmailsField -->
 
 ## Open invitations

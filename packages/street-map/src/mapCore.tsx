@@ -19,7 +19,7 @@ import type { Stage, StageState } from './stageTypes';
 import { useStage } from './useStage';
 import { wordsOf } from './words';
 
-import s from './map.module.css';
+import s from './streetMap.module.css';
 
 export type MapCoreProps = Omit<StreetMapProps, 'label'> & {
   /** Left out where something around the map has the name already: it is no landmark of its own then. */

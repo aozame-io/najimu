@@ -238,4 +238,19 @@ the list there, and the keyboard goes on in it. What was added, resolved or dele
 
 ## Props of CommentOffer
 
+```tsx file=src/Offer.tsx live=120
+import { CommentOffer } from '@najimu/files/react';
+import { useState } from 'react';
+
+export default function Offer() {
+  const [isPressed, setIsPressed] = useState(false);
+  return (
+    <div style={{ position: 'relative', height: 96 }}>
+      The door is <mark>90 cm wide</mark>. {isPressed && 'Here the app starts a comment.'}
+      <CommentOffer at={{ left: '96px', top: '32px' }} onPress={() => setIsPressed(true)} />
+    </div>
+  );
+}
+```
+
 <!-- props: CommentOffer -->

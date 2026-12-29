@@ -99,6 +99,28 @@ export default function Inbox() {
 
 同一个人接着写的消息，加上 `joined`。它会靠近上一条消息，并且不显示名字和头像。在消息之间，`ChatDivider` 表示新的一天从哪里开始，加上 `unread` 则表示新消息从哪里开始。`ChatEvent` 说明发生了什么：有人加入、消息被删除。
 
+```tsx file=src/Day.tsx live=280
+import { ChatDivider, ChatEvent, ChatMessage, ChatMessages } from '@najimu/chat/react';
+import { UserPlusIcon } from '@najimu/icons/react';
+
+export default function Day() {
+  return (
+    <ChatMessages label="Design team">
+      <ChatDivider>Today</ChatDivider>
+      <ChatEvent icon={<UserPlusIcon />} time="9:30">
+        Grace joined
+      </ChatEvent>
+      <ChatMessage name="Grace" named time="9:31">
+        Good morning!
+      </ChatMessage>
+      <ChatMessage name="Grace" joined>
+        Where are the new icons?
+      </ChatMessage>
+    </ChatMessages>
+  );
+}
+```
+
 <!-- props: ChatDivider ChatEvent -->
 
 ## 回应 {#reactions}
@@ -113,18 +135,20 @@ export default function Inbox() {
 
 `ChatQuote` 简短地显示另一条消息。在回复的消息中，把它放在正文的开头。放在消息和输入框之间并传入 `onRemove` 时，它表示正在回复哪条消息。
 
-```tsx file=src/Reply.tsx
+```tsx file=src/Reply.tsx live=400
 import { Chat, ChatInput, ChatMessage, ChatMessages, ChatQuote } from '@najimu/chat/react';
+import { Button } from '@najimu/ui/react';
 import { useState } from 'react';
 
-type Message = { id: string; name: string; text: string; replyTo?: Message };
+type Message = { id: string; name: string; text: string; replyTo?: Message | undefined };
 
-type Props = {
-  messages: Message[];
-  onSend: (text: string, replyTo: Message | undefined) => void;
-};
+const LUNCH: Message = { id: '1', name: 'Ada', text: 'Lunch at noon?' };
 
-export default function Reply({ messages, onSend }: Props) {
+export default function Reply() {
+  const [messages, setMessages] = useState<Message[]>([
+    LUNCH,
+    { id: '2', name: 'Grace', text: 'Yes, at the corner cafe.', replyTo: LUNCH },
+  ]);
   const [replyTo, setReplyTo] = useState<Message>();
   return (
     <Chat style={{ height: 380 }}>
@@ -133,7 +157,13 @@ export default function Reply({ messages, onSend }: Props) {
           <ChatMessage
             key={message.id}
             name={message.name}
-            actions={<button onClick={() => setReplyTo(message)}>Reply</button>}
+            named
+            mine={message.name === 'You'}
+            actions={
+              <Button emphasis="quiet" size="s" onClick={() => setReplyTo(message)}>
+                Reply
+              </Button>
+            }
           >
             {message.replyTo && (
               <ChatQuote name={message.replyTo.name}>{message.replyTo.text}</ChatQuote>
@@ -150,7 +180,7 @@ export default function Reply({ messages, onSend }: Props) {
       <ChatInput
         label="Message"
         onSend={(text) => {
-          onSend(text, replyTo);
+          setMessages([...messages, { id: crypto.randomUUID(), name: 'You', text, replyTo }]);
           setReplyTo(undefined);
         }}
       />
@@ -163,6 +193,31 @@ export default function Reply({ messages, onSend }: Props) {
 
 如果回复与对话分开保存，`ChatReplies` 会显示回复的数量，按下即可打开。
 
+```tsx file=src/Replies.tsx live
+import { ChatMessage, ChatReplies } from '@najimu/chat/react';
+import { useState } from 'react';
+
+export default function Replies() {
+  const [isOpen, setIsOpen] = useState(false);
+  return (
+    <ChatMessage
+      name="Ada"
+      named
+      actions={
+        <ChatReplies
+          count={2}
+          people={[{ name: 'Grace' }, { name: 'Ben' }]}
+          time="10:42"
+          onOpen={() => setIsOpen(true)}
+        />
+      }
+    >
+      Which icon is better? {isOpen && '(Here the app opens the replies.)'}
+    </ChatMessage>
+  );
+}
+```
+
 <!-- props: ChatQuote ChatReplies -->
 
 ## 已读和正在输入 {#read-and-writing}
@@ -170,6 +225,25 @@ export default function Reply({ messages, onSend }: Props) {
 `ChatReceipt` 说明自己的消息到了哪一步：`sent`、`delivered` 或 `read`。在群组中，传入已读人数（`count`）或已读的人（`people`）。在最后一条消息下方放一个就够了。
 
 `ChatTyping` 说明谁正在输入。没有人输入时也把它留在消息和输入框之间：这一行的高度不变，画面就不会移动。有人开始输入时读屏软件会读出，之后又有人加入时不会再读。
+
+```tsx file=src/Typing.tsx live
+import { ChatTyping } from '@najimu/chat/react';
+import { Button, Stack } from '@najimu/ui/react';
+import { useState } from 'react';
+
+export default function Typing() {
+  const [names, setNames] = useState(['Ada', 'Grace']);
+  return (
+    <Stack>
+      <ChatTyping names={names} />
+      <Stack row>
+        <Button onClick={() => setNames(['Ada', 'Grace'])}>Two people write</Button>
+        <Button onClick={() => setNames([])}>Nobody writes</Button>
+      </Stack>
+    </Stack>
+  );
+}
+```
 
 <!-- props: ChatReceipt ChatTyping -->
 
@@ -224,4 +298,4 @@ export default function Mentions() {
 
 <!-- props: ChatMentions ChatText -->
 
-<!-- translated from: a0c48702ab00 -->
+<!-- translated from: f3409521b261 -->

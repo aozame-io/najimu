@@ -30,6 +30,28 @@ export default function VoiceMessage() {
 - Screen readers hear that it records, and how long the recording is when it ends. The focus goes
   to the button that takes the place of the one that was pressed
 
+Try it. What you record stays on this page:
+
+```tsx file=src/TryRecorder.tsx live=140
+import { Recorder } from '@najimu/media/react';
+import { useState } from 'react';
+
+export default function TryRecorder() {
+  const [said, setSaid] = useState('');
+  return (
+    <>
+      <Recorder
+        label="Voice message"
+        maxSeconds={30}
+        onRecord={({ seconds, type }) => setSaid(`${Math.round(seconds)} seconds of ${type}`)}
+        onDiscard={() => setSaid('')}
+      />
+      <p role="status">{said}</p>
+    </>
+  );
+}
+```
+
 <!-- props: Recorder -->
 
 ## What the app gets
@@ -83,13 +105,13 @@ export default function WithOwnWords({ onVoice }: { onVoice: (voice: Blob) => vo
 were kept. `progress` colors the part that has been played. The bars only show: put a button to
 play beside them.
 
-```tsx file=src/SentVoice.tsx
+```tsx file=src/SentVoice.tsx live
 import { Waveform } from '@najimu/media/react';
 
-type Props = { levels: number[]; length: string; played: number };
+const LEVELS = Array.from({ length: 48 }, (_, i) => 0.2 + 0.7 * Math.abs(Math.sin(i * 0.7)));
 
-export default function SentVoice({ levels, length, played }: Props) {
-  return <Waveform label={`Voice message, ${length}`} levels={levels} progress={played} />;
+export default function SentVoice() {
+  return <Waveform label="Voice message, 0:12" levels={LEVELS} progress={0.4} />;
 }
 ```
 

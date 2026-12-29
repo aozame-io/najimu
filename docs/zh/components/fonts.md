@@ -4,7 +4,7 @@
 
 `FontViewer` 用来查看字体文件的内容：以多种字号显示可以改写的示例文字，列出字体包含的全部字符，并显示字体自带的信息，例如许可证。
 
-```tsx file=src/OurFont.tsx
+```tsx file=src/OurFont.tsx live=460
 import { FontViewer } from '@najimu/files/react';
 
 export default function OurFont() {
@@ -90,4 +90,4 @@ export default function CommentedFont() {
 
 <!-- props: FontViewer -->
 
-<!-- translated from: e309bf6fb451 -->
+<!-- translated from: 7773b19a8a75 -->

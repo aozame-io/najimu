@@ -253,6 +253,41 @@ export default function Invoices() {
 
 `TableSection` は、下に続く行をまとめる見出しです。区切りごとに `<tbody>` を分け、その最初の行に置きます。
 
+```tsx file=src/Sections.tsx live
+import { Table, TableSection } from '@najimu/ui/react';
+
+export default function Sections() {
+  return (
+    <Table label="Prices">
+      <thead>
+        <tr>
+          <th scope="col">Item</th>
+          <th scope="col">Price</th>
+        </tr>
+      </thead>
+      <tbody>
+        <TableSection columns={2}>Coffee</TableSection>
+        <tr>
+          <th scope="row">Espresso</th>
+          <td>$3</td>
+        </tr>
+        <tr>
+          <th scope="row">Latte</th>
+          <td>$4</td>
+        </tr>
+      </tbody>
+      <tbody>
+        <TableSection columns={2}>Cake</TableSection>
+        <tr>
+          <th scope="row">Lemon cake</th>
+          <td>$5</td>
+        </tr>
+      </tbody>
+    </Table>
+  );
+}
+```
+
 <!-- props: DataTable Column Sort Table TableSection -->
 
 ## 編集できる表 {#a-table-to-edit}
@@ -996,4 +1031,4 @@ export default function Results() {
 
 <!-- props: Highlight -->
 
-<!-- translated from: a1246d2b61f6 -->
+<!-- translated from: cb93ae943e7b -->

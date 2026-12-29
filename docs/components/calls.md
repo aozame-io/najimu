@@ -99,6 +99,43 @@ export default function Meeting({ others, send, onLeave }: Props) {
   the pictures. Give `''` between two sentences, so that the pictures keep their size
 - Browsers may hold the sound back until something is pressed. A button to turn it on shows then
 
+This one has no connection and no camera, so the first letters of the names show in place of the pictures:
+
+```tsx file=src/TryCall.tsx live=480
+import { VideoCall } from '@najimu/chat/react';
+import { useState } from 'react';
+
+export default function TryCall() {
+  const [muted, setMuted] = useState(false);
+  const [cameraOff, setCameraOff] = useState(true);
+  const [handRaised, setHandRaised] = useState(false);
+  const [state, setState] = useState<'on' | 'ended'>('on');
+  return (
+    <div style={{ height: 440 }}>
+      <VideoCall
+        label="Weekly meeting"
+        title="Weekly meeting"
+        state={state}
+        people={[
+          { id: 'ada', name: 'Ada', speaking: true },
+          { id: 'ben', name: 'Ben', muted: true },
+          { id: 'chika', name: 'Chika', connection: 'weak' },
+          { id: 'me', name: 'Sora', mine: true, muted, cameraOff, handRaised },
+        ]}
+        muted={muted}
+        onMuteChange={setMuted}
+        cameraOff={cameraOff}
+        onCameraOffChange={setCameraOff}
+        handRaised={handRaised}
+        onHandRaisedChange={setHandRaised}
+        caption="Shall we start with the icons?"
+        onEnd={() => setState('ended')}
+      />
+    </div>
+  );
+}
+```
+
 <!-- props: VideoCall -->
 
 ## The people
@@ -119,25 +156,49 @@ When somebody turns the camera off, let the app tell the others, as it tells who
 
 `CallGrid` is all this without the frame and the buttons.
 
+```tsx file=src/Pictures.tsx live=360
+import { CallGrid } from '@najimu/chat/react';
+
+export default function Pictures() {
+  return (
+    <div style={{ height: 320 }}>
+      <CallGrid
+        people={[
+          { id: 'ada', name: 'Ada', speaking: true },
+          { id: 'ben', name: 'Ben', muted: true },
+          { id: 'chika', name: 'Chika', handRaised: true },
+          { id: 'me', name: 'Sora', mine: true },
+        ]}
+      />
+    </div>
+  );
+}
+```
+
 <!-- props: CallGrid -->
 
 `CallTile` is one tile, for a layout of your own. It is silent, so that the sound does not stop when a tile goes
 away: put one `CallSound` beside the tiles.
 
-```tsx file=src/OwnLayout.tsx
+```tsx file=src/OwnLayout.tsx live
 import { CallSound, CallTile, type CallPerson } from '@najimu/chat/react';
+import { Grid } from '@najimu/ui/react';
 
-export default function OwnLayout({
-  speaker,
-  listeners,
-}: {
-  speaker: CallPerson;
-  listeners: CallPerson[];
-}) {
+// The app adds the `stream` of each person
+const PEOPLE: CallPerson[] = [
+  { id: 'ada', name: 'Ada', speaking: true },
+  { id: 'ben', name: 'Ben', muted: true },
+];
+
+export default function OwnLayout() {
   return (
     <>
-      <CallTile name={speaker.name} stream={speaker.stream} speaking />
-      <CallSound streams={[speaker, ...listeners].map(({ stream }) => stream)} />
+      <Grid column="m">
+        {PEOPLE.map(({ id, ...person }) => (
+          <CallTile key={id} {...person} style={{ aspectRatio: '16 / 9' }} />
+        ))}
+      </Grid>
+      <CallSound streams={PEOPLE.map(({ stream }) => stream)} />
     </>
   );
 }
@@ -146,6 +207,33 @@ export default function OwnLayout({
 <!-- props: CallTile -->
 
 <!-- props: CallSound -->
+
+`CallControls` is the row of buttons alone, for the same layout:
+
+```tsx file=src/OwnButtons.tsx live
+import { CallControls } from '@najimu/chat/react';
+import { useState } from 'react';
+
+export default function OwnButtons() {
+  const [muted, setMuted] = useState(false);
+  const [cameraOff, setCameraOff] = useState(false);
+  const [sharing, setSharing] = useState(false);
+  return (
+    <CallControls
+      label="Weekly meeting"
+      muted={muted}
+      onMuteChange={setMuted}
+      cameraOff={cameraOff}
+      onCameraOffChange={setCameraOff}
+      sharing={sharing}
+      onSharingChange={setSharing}
+      onEnd={() => {}}
+    />
+  );
+}
+```
+
+<!-- props: CallControls -->
 
 ## With a chat beside it
 
@@ -195,12 +283,14 @@ To keep the call in a corner while the person opens other pages, give the `Video
 
 `CallLobby` shows how the person looks and whether the microphone hears them, before anybody else does.
 
-```tsx file=src/Lobby.tsx
-import { CallDevices, CallLobby, type CallMediaState } from '@najimu/chat/react';
+```tsx file=src/Lobby.tsx live=460
+import { CallDevices, CallLobby, useCallMedia } from '@najimu/chat/react';
+import { Button, Stack } from '@najimu/ui/react';
+import { useState } from 'react';
 
-type Props = { media: CallMediaState; isJoining: boolean; onJoin: () => void };
-
-export default function Lobby({ media, isJoining, onJoin }: Props) {
+export default function Lobby() {
+  const media = useCallMedia();
+  const [isJoining, setIsJoining] = useState(false);
   return (
     <CallLobby
       label="Weekly meeting"
@@ -214,14 +304,22 @@ export default function Lobby({ media, isJoining, onJoin }: Props) {
       microphoneError={media.microphoneError}
       cameraError={media.cameraError}
       busy={isJoining}
-      onJoin={onJoin}
+      onJoin={() => setIsJoining(true)}
     >
-      <CallDevices
-        microphone={media.microphoneId}
-        onMicrophoneChange={media.setMicrophoneId}
-        camera={media.cameraId}
-        onCameraChange={media.setCameraId}
-      />
+      {media.state === 'on' ? (
+        <CallDevices
+          microphone={media.microphoneId}
+          onMicrophoneChange={media.setMicrophoneId}
+          camera={media.cameraId}
+          onCameraChange={media.setCameraId}
+        />
+      ) : (
+        <Stack row>
+          <Button busy={media.state === 'asking'} onClick={media.start}>
+            Try the camera and the microphone
+          </Button>
+        </Stack>
+      )}
     </CallLobby>
   );
 }
@@ -242,19 +340,21 @@ on Android.
 `IncomingCall` says who calls. Screen readers hear it when it comes, and the focus stays where the person is
 working. The app rings, puts it over the page, and takes it away when the caller gives up.
 
-```tsx file=src/Ringing.tsx
+```tsx file=src/Ringing.tsx live
 import { IncomingCall } from '@najimu/chat/react';
+import { Button } from '@najimu/ui/react';
+import { useState } from 'react';
 
-type Props = { onAnswer: (camera: boolean) => void; onDecline: () => void };
-
-export default function Ringing({ onAnswer, onDecline }: Props) {
+export default function Ringing() {
+  const [isRinging, setIsRinging] = useState(true);
+  if (!isRinging) return <Button onClick={() => setIsRinging(true)}>Ring again</Button>;
   return (
     <IncomingCall
       name="Ada"
       detail="Design team"
-      onAnswer={() => onAnswer(true)}
-      onAnswerWithoutCamera={() => onAnswer(false)}
-      onDecline={onDecline}
+      onAnswer={() => setIsRinging(false)}
+      onAnswerWithoutCamera={() => setIsRinging(false)}
+      onDecline={() => setIsRinging(false)}
     />
   );
 }

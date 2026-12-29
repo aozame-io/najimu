@@ -49,6 +49,37 @@ export default function PictureTools() {
 
 Tab キーはツールごとに止まります。ツールが多いと、キーボードで操作する人は何度も Tab キーを押すことになります。
 
+```tsx file=src/ViewTools.tsx live=240
+import { ExternalIcon, SettingsIcon } from '@najimu/icons/react';
+import { MenuField, Select, Stack, Tool, ToolLink, ToolMenu } from '@najimu/ui/react';
+import { useState } from 'react';
+
+export default function ViewTools() {
+  const [rulers, setRulers] = useState(true);
+  const [unit, setUnit] = useState('cm');
+  const [zoom, setZoom] = useState(100);
+  return (
+    <Stack row gap="s" role="group" aria-label="View">
+      <Tool onClick={() => setZoom(zoom === 100 ? 200 : 100)}>{zoom}%</Tool>
+      <ToolMenu
+        icon={<SettingsIcon />}
+        label="Rulers"
+        items={[{ id: 'rulers', title: 'Show rulers', checked: rulers }]}
+        onToggle={(_, on) => setRulers(on)}
+      >
+        <MenuField label="Unit">
+          <Select value={unit} onChange={(e) => setUnit(e.currentTarget.value)}>
+            <option value="cm">cm</option>
+            <option value="in">in</option>
+          </Select>
+        </MenuField>
+      </ToolMenu>
+      <ToolLink icon={<ExternalIcon />} label="Open the file" href="#file" />
+    </Stack>
+  );
+}
+```
+
 <!-- props: ToolButton ToolLink ToolMenu MenuField Tool -->
 
 ## バーの中で値を 1 つ選ぶ {#one-value-in-a-bar}
@@ -76,4 +107,4 @@ export default function ZoomTool() {
 
 <!-- props: ToolSelect -->
 
-<!-- translated from: 02e999fc8086 -->
+<!-- translated from: c6cb55ae924b -->

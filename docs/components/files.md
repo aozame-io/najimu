@@ -183,6 +183,33 @@ export default function Preview({ files, open, onOpen, addressOf }: Props) {
 Files that other people uploaded can hold scripts. Do not put HTML or SVG of theirs into the page as it is; serve it from
 another domain, or show it in a sandboxed [`Frame`](./frames.md).
 
+Press the button to see one:
+
+```tsx file=src/LookInside.tsx live=420
+import { FilePreview, type FileItem } from '@najimu/files/react';
+import { Image } from '@najimu/media/react';
+import { Button } from '@najimu/ui/react';
+import { useState } from 'react';
+
+const FILES: FileItem[] = [
+  { id: 'boats', name: 'Paper boats.svg', kind: 'image', src: '/covers/1.svg' },
+  { id: 'train', name: 'Slow train.svg', kind: 'image', src: '/covers/2.svg' },
+  { id: 'plan', name: 'Floor plan.zip', size: 920_000 },
+];
+
+export default function LookInside() {
+  const [open, setOpen] = useState<string>();
+  return (
+    <>
+      <Button onClick={() => setOpen('boats')}>Open the files</Button>
+      <FilePreview items={FILES} current={open} onCurrent={setOpen}>
+        {({ src, name }) => src !== undefined && <Image src={src} alt={name} />}
+      </FilePreview>
+    </>
+  );
+}
+```
+
 <!-- props: FilePreview -->
 
 ### With viewers
@@ -228,6 +255,26 @@ There are viewers to install: `codeFiles` of [`@najimu/code`](../code.md#files) 
 
 `FileContent` shows one file with a viewer in a page, such as beside its details.
 
+```tsx file=src/Details.tsx live
+import { FileContent, type FileViewer } from '@najimu/files/react';
+
+const textFiles: FileViewer = {
+  endings: ['txt'],
+  read: 'text',
+  view: (text) => <pre style={{ margin: 0, whiteSpace: 'pre-wrap' }}>{text}</pre>,
+};
+// Or its address: '/files/notes.txt'
+const NOTES = new Blob(['Order the paper bags.\nCall the printer about the labels.\n']);
+
+export default function Details() {
+  return (
+    <div style={{ height: 80 }}>
+      <FileContent file={{ id: 'notes', name: 'notes.txt' }} source={NOTES} viewer={textFiles} />
+    </div>
+  );
+}
+```
+
 <!-- props: FileContent -->
 
 ## Sizes
@@ -237,6 +284,24 @@ Windows counts 1,024, so it says a little less for the same file. `fileKind` tel
 `sortFiles` puts files in the order of the list, for a preview that goes through them.
 
 `FileThumbnail` is the picture or the sign alone, for a list of your own.
+
+```tsx file=src/Signs.tsx live
+import { FileThumbnail } from '@najimu/files/react';
+import { Stack } from '@najimu/ui/react';
+
+export default function Signs() {
+  return (
+    <Stack>
+      {['Photos', 'Report.pdf', 'Budget.xlsx', 'Harbor.mp4'].map((name) => (
+        <Stack key={name} row gap="s">
+          <FileThumbnail name={name} {...(name === 'Photos' && { kind: 'folder' })} />
+          {name}
+        </Stack>
+      ))}
+    </Stack>
+  );
+}
+```
 
 <!-- props: FileThumbnail -->
 

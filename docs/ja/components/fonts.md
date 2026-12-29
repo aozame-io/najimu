@@ -4,7 +4,7 @@
 
 `FontViewer` はフォントのファイルの中身を見るための部品です。自由に書き換えられる見本を何種類かのサイズで表示し、フォントに入っている文字の一覧と、ライセンスなどフォント自身が持つ情報も表示します。
 
-```tsx file=src/OurFont.tsx
+```tsx file=src/OurFont.tsx live=460
 import { FontViewer } from '@najimu/files/react';
 
 export default function OurFont() {
@@ -90,4 +90,4 @@ export default function CommentedFont() {
 
 <!-- props: FontViewer -->
 
-<!-- translated from: e309bf6fb451 -->
+<!-- translated from: 7773b19a8a75 -->

@@ -115,13 +115,13 @@ export default function Reply() {
 
 `ChatEdit` は使う人のメッセージを書き直す間、そのメッセージの場所に置きます。フォーカスは入力欄から始まります。Ctrl か ⌘ を押しながら Enter で送り、Escape で元のままにします。`onSave` では、たいていアプリがそのメッセージよりあとを消して、モデルにもう一度聞きます。
 
-```tsx file=src/Question.tsx
+```tsx file=src/Question.tsx live=160
 import { ChatEdit, ChatMessage } from '@najimu/chat/react';
 import { PencilIcon } from '@najimu/icons/react';
 import { IconButton } from '@najimu/ui/react';
 import { useState } from 'react';
 
-export default function Question({ ask }: { ask: (text: string) => void }) {
+export default function Question() {
   const [text, setText] = useState('Plan a tea tasting');
   const [isEdited, setIsEdited] = useState(false);
   if (!isEdited) {
@@ -147,9 +147,9 @@ export default function Question({ ask }: { ask: (text: string) => void }) {
       value={text}
       onCancel={() => setIsEdited(false)}
       onSave={(next) => {
+        // Here the app also asks its model again
         setText(next);
         setIsEdited(false);
-        ask(next);
       }}
     />
   );
@@ -210,4 +210,4 @@ export default function Parts({ parts, onAnswer }: Props) {
 
 文字が届いている間は、まわりの `ChatMessage` に `streaming` を付けます。読み上げソフトには、返事の全体が終わったときに 1 回だけ伝わります。
 
-<!-- translated from: a5a2e7462a95 -->
+<!-- translated from: a50cf2d5b322 -->

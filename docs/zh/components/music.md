@@ -8,7 +8,7 @@
 
 把一个 `<audio>` 和播放条放在应用的根部、页面之外。这样页面切换时声音不会中断：
 
-```tsx file=src/App.tsx
+```tsx file=src/App.tsx live=260
 import { PlayerBar, TrackList, usePlayer, type Track } from '@najimu/media/react';
 import { useRef, type ReactNode } from 'react';
 
@@ -17,17 +17,17 @@ const tracks: Track[] = [
     id: '1',
     title: 'Paper Boats',
     artist: 'Mio and the Tide',
-    artwork: '/covers/1.jpg',
-    duration: 187,
-    src: '/sound/1.mp3',
+    artwork: '/covers/1.svg',
+    duration: 12,
+    src: '/sound/1.wav',
   },
   {
     id: '2',
     title: 'Slow Train North',
     artist: 'Mio and the Tide',
-    artwork: '/covers/2.jpg',
-    duration: 204,
-    src: '/sound/2.mp3',
+    artwork: '/covers/2.svg',
+    duration: 8,
+    src: '/sound/2.wav',
   },
 ];
 
@@ -137,15 +137,34 @@ export default function Covers() {
 
 `NowPlaying` 是从播放条打开的画面：封面、曲名、播放位置的滑轨和全部按钮，旁边是歌词和接下来播放的曲目。宽度窄时只有一列。没有播放时，封面略微变小。
 
-```tsx file=src/Listening.tsx
-import { NowPlaying, parseLyrics, useCoverBackdrop, type Player } from '@najimu/media/react';
+```tsx file=src/Listening.tsx live=560
+import {
+  NowPlaying,
+  parseLyrics,
+  useCoverBackdrop,
+  usePlayer,
+  type Track,
+} from '@najimu/media/react';
+import { useRef } from 'react';
 
-const lyrics = parseLyrics(`[00:05.00]Paper boats on a morning tide
-[00:09.50]Fold the map and let it ride`);
+const tracks: Track[] = [
+  { id: '1', title: 'Paper Boats', artwork: '/covers/1.svg', duration: 12, src: '/sound/1.wav' },
+  { id: '2', title: 'Slow Train North', duration: 8, src: '/sound/2.wav' },
+];
+const lyrics = parseLyrics(`[00:00.00]Paper boats on a morning tide
+[00:04.00]Fold the map and let it ride`);
 
-export default function Listening({ player, onClose }: { player: Player; onClose: () => void }) {
+export default function Listening() {
+  // In an app, the bar and this view share one player
+  const audioRef = useRef<HTMLAudioElement>(null);
+  const player = usePlayer(audioRef, { tracks, startAt: '1' });
   const backdrop = useCoverBackdrop(player.track?.artwork);
-  return <NowPlaying player={player} lyrics={lyrics} backdrop={backdrop} onClose={onClose} />;
+  return (
+    <>
+      <audio ref={audioRef} preload="metadata" />
+      <NowPlaying player={player} lyrics={lyrics} backdrop={backdrop} />
+    </>
+  );
 }
 ```
 
@@ -220,4 +239,4 @@ export default function Albums() {
 - 曲子之间有读取下一个文件所需的短暂停顿。无缝播放和曲子之间的交叉淡化尚未实现
 - `Lyrics` 按行前进，不是按单个词
 
-<!-- translated from: 9879e574c89e -->
+<!-- translated from: 442fea078cd4 -->
