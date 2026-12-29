@@ -2506,6 +2506,10 @@
 
 使用 `format: 'css'` 时，接受 CSS 的所有颜色，并保留输入的原文。
 
+## components-without-a-framework--narrow-color
+
+空间不足时，颜色的文字输入框会先变短，然后才换行。
+
 ## components-without-a-framework--settings
 
 一个设置表格。分区行是下面这些行的名称，宽度不够时单元格上下排列。
