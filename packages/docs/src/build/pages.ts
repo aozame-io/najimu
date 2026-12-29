@@ -10,6 +10,7 @@ import { codeLanguagesIn, createHighlight } from '../highlight';
 import { escapeHtml } from '../html';
 import { pageMarkdown } from '../llms';
 import { guideOf, originalPages, readSidebar, translationOf } from '../pages';
+import { pathOf } from '../paths';
 import type { BlockProps, SiteTools, StaticPageProps } from '../slots';
 import { isBehind } from '../translations';
 import { drawIsland, pageIsland } from '../view/island';
@@ -19,8 +20,9 @@ import { Shell } from '../view/shell';
 import { SiteProvider, type Site } from '../view/site';
 import type { Assets } from './bundle';
 import { documentOf, type PageAssets } from './document';
+import { frontsIn } from './fronts';
 import { drawHome, isHero } from './home';
-import { createRender, pathOf, type BlockUse } from './markdown';
+import { createRender, type BlockUse } from './markdown';
 import { iconOf } from './values';
 
 export type Built = {
@@ -121,9 +123,13 @@ export async function createPages(docs: Docs, options: PagesOptions): Promise<Pa
     return (await found.exists()) ? found.text() : undefined;
   };
 
-  const assetsOf = ({ script, styles, font, more }: Assets, source?: string): PageAssets => ({
+  const assetsOf = (
+    { script, styles, font, images, more }: Assets,
+    source?: string,
+  ): PageAssets => ({
     script,
     font,
+    images,
     icon,
     styles: [
       styles,
@@ -208,7 +214,10 @@ export async function createPages(docs: Docs, options: PagesOptions): Promise<Pa
       }
       return isHero(hero) ? drawHome({ ...whole, hero, logo: site.logo }) : body;
     };
-    const html = await filled(await drawPage());
+    const [html, fronts] = await Promise.all([
+      drawPage().then(filled),
+      frontsIn(docs, from, text, read),
+    ]);
     const page: Page = {
       base,
       path: info.path,
@@ -241,6 +250,8 @@ export async function createPages(docs: Docs, options: PagesOptions): Promise<Pa
               home,
               url: home + page.path,
               version: versionOf(channel, about?.version),
+              guide: about?.name,
+              fronts,
             }),
       draw: (assets) =>
         documentOf(

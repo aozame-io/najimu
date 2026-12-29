@@ -24,11 +24,12 @@ import { useCallback, useEffect, useRef, useState } from 'preact/hooks';
 import { liven } from './article';
 import { Logo } from './logo';
 import { LanguageMenu, VersionMenu } from './menus';
-import { ARTICLE, sourcePath, type Heading, type Page } from './page';
+import { outline, useOutlineDrawer } from './outline';
+import { ARTICLE, sourcePath, type Page } from './page';
 import { PageCopy } from './pageCopy';
 import { placesOf } from './places';
 import { SearchDialog } from './search';
-import { aboutOf, languageOf, useLanguage, useSite } from './site';
+import { aboutOf, installOf, languageOf, useLanguage, useSite } from './site';
 import { useTheme } from './theme';
 import { useReadHeading } from './useReadHeading';
 import { useSearchKeys } from './useSearchKeys';
@@ -49,7 +50,7 @@ function Notices({ page }: { page: Page }) {
           {about.package === undefined ? null : (
             <>
               {' '}
-              <code>{`bun add ${about.package}@${notice.tag}`}</code>
+              <code>{installOf(site, about.package, notice.tag)}</code>
             </>
           )}
         </Notice>
@@ -124,14 +125,6 @@ function Foot({ page }: { page: Page }) {
     </footer>
   );
 }
-
-const outline = (headings: readonly Heading[], at: string | undefined) =>
-  headings.map(({ id, text, level }) => ({
-    title: level === 3 ? <span class="g-deeper">{text}</span> : text,
-    keywords: text,
-    href: `#${id}`,
-    current: id === at,
-  }));
 
 /** In a narrow window, the places that the bar on top has no room for are at the head of the menu. */
 function Pages({ page }: { page: Page }) {
@@ -241,6 +234,7 @@ export function Shell({ page, html }: ShellProps) {
   const [said, setSaid] = useState('');
   const openSearch = useCallback(() => setIsSearching(true), []);
   useSearchKeys(openSearch);
+  useOutlineDrawer();
   // Closed at first on a front page
   const [isNavOpen, setIsNavOpen] = useState(false);
   const section = toc.find(({ items }) => items.some((item) => item.path === path));

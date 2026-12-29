@@ -51,3 +51,21 @@ const colorsOf = (page: Page, part: string): Promise<{ text: string; ground: str
     expect(alpha).toBeCloseTo(colorScheme === 'light' ? 0.18 : 0.2, 2);
   });
 });
+
+test('見本を読み込んでいる間に明暗を替えても、見本に伝わる', async ({ page }) => {
+  await page.emulateMedia({ colorScheme: 'light' });
+  const { promise: chosen, resolve: letGo } = Promise.withResolvers<undefined>();
+  await page.route('**/ui-examples/main.js', async (route) => {
+    await chosen;
+    await route.continue();
+  });
+  const asked = page.waitForRequest('**/ui-examples/main.js');
+  await open(page, 'components/buttons');
+  await asked;
+  await page.getByRole('button', { name: /dark theme/iu }).click();
+  letGo(undefined);
+  const { ground } = await colorsOf(page, '.g-article > ul > li');
+  const inside = page.locator('iframe.najimu-example').first().contentFrame();
+  await expect(inside.getByRole('button', { name: 'Save' })).toBeVisible();
+  await expect(inside.locator('body')).toHaveCSS('background-color', ground);
+});

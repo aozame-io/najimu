@@ -1742,6 +1742,10 @@ Web アプリをホーム画面や Dock に追加する手順です。追加の�
 - 「保存しました」のように少しの間だけ出すものは `NoticeArea` に入れる。`NoticeArea` は空のときも置いておく。消すのは使う側で、読む時間を残す（目安は 5 秒以上）
 - 失敗の中身をそのまま見せるときは `ErrorBox`
 
+## components-notice--title-and-action
+
+狭い場所では、ボタンはひとりでに文の下に回ります。閉じるボタンは文の横に残ります。
+
 ## components-notice--with-title
 
 長めの文の上の `title` と、閉じるボタンです。通知を消すのは使う側で、`onClose` の中で消します。

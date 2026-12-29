@@ -3,8 +3,8 @@ import { extname, resolve } from 'node:path';
 
 import { localized, type Docs } from '../config';
 import { escapeHtml } from '../html';
+import { pathOf } from '../paths';
 import type { Place, Site, SiteLanguage } from '../view/site';
-import { pathOf } from './markdown';
 
 const TYPES: Readonly<Record<string, string>> = { '.svg': 'image/svg+xml', '.png': 'image/png' };
 
@@ -54,7 +54,7 @@ function placesOf(
 
 /** What every page has in common. */
 export async function siteOf(docs: Docs, root: string): Promise<Site> {
-  const { name, links, storage, original, translations } = docs;
+  const { name, install, links, storage, original, translations } = docs;
   const languages = [
     { code: undefined, key: docs.code, language: original },
     ...Object.entries(translations).map(([code, language]) => ({ code, key: code, language })),
@@ -81,7 +81,7 @@ export async function siteOf(docs: Docs, root: string): Promise<Site> {
       { name: guide.name, package: guide.package, links: guide.links },
     ]),
   );
-  return { name, logo, package: docs.package, links, guides, storage, languages };
+  return { name, logo, package: docs.package, install, links, guides, storage, languages };
 }
 
 /** The icon of the tab. */

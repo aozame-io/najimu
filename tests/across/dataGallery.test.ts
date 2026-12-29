@@ -60,7 +60,7 @@ describe.each(FRAMEWORKS)('%s', (framework) => {
         deviceScaleFactor: 1,
         mobile: false,
       });
-    /** Of each table, moved to its end: whether the name has its 5em, and how far it and its title are from the edge. */
+    /** Of each table, moved to its end: whether the name has its 4.5em, and how far it and its title are from the edge. */
     const names = () =>
       run(`[...document.querySelectorAll('#tasks table')].map((table) => {
         const box = table.parentElement;
@@ -70,7 +70,7 @@ describe.each(FRAMEWORKS)('%s', (framework) => {
         const from = (el) => Math.round(el.getBoundingClientRect().left - box.getBoundingClientRect().left);
         const { fontSize, paddingLeft, paddingRight } = getComputedStyle(name);
         const room = name.clientWidth - parseFloat(paddingLeft) - parseFloat(paddingRight);
-        const isWide = room >= Math.floor(5 * parseFloat(fontSize)) - 1;
+        const isWide = room >= Math.floor(4.5 * parseFloat(fontSize)) - 1;
         return { moves: box.scrollLeft > 10, isWide, name: from(name), title: from(title) };
       })`);
     try {

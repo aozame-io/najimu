@@ -106,6 +106,8 @@ There is **no error** for this either.
 - **The pages of an `AppLayout` reach the top of the window**, and the bar is over the content alone. `title` stands over the pages. A `Sidebar`
   with a `title` has its own there, and the one of the `AppLayout` stays in the bar. There is no prop for the order of before: what is in
   `nav` and `title` works as it is
+- **The `title` of an `AppLayout` with pages is in the HTML twice**, over the pages and in the bar, and CSS hides the one that is not needed. A test that takes
+  the first one, such as `getByText('Shop').first()`, may get the hidden one. In Playwright, take the one that is seen: `getByText('Shop').filter({ visible: true })`
 - **The edge of the pages can be dragged** without `navResizable`. With `navResizable={false}` it stays where it is
 - **On a computer the pages stay at the side in a narrow window too**, down to 480px. `navNarrow="drawer"` puts them behind a button, as before
 - **`accent` of a `Badge` and a `Tag`** is a line of ink around the word, not a fill

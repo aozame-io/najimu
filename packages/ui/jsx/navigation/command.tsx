@@ -9,6 +9,7 @@ import { TextField } from '../forms/field';
 import { inputOf, type FieldEvent } from '../forms/input';
 import { Options } from '../forms/options';
 import { VisuallyHidden } from '../layout/layout';
+import { closeQuietly } from '../overlays/closeQuietly';
 import { Dialog } from '../overlays/dialog';
 import {
   ARROWS,
@@ -100,10 +101,15 @@ export function CommandPalette({
   useEffect(() => {
     if (open === false) emptyRef.current();
   }, [open]);
+  const dialogOf = (): HTMLDialogElement | null =>
+    document.querySelector<HTMLDialogElement>(`dialog#${CSS.escape(id)}`);
   const run = (command: Command): void => {
-    const dialog = document.querySelector(`#${CSS.escape(id)}`);
-    if (dialog instanceof HTMLDialogElement) dialog.close();
+    dialogOf()?.close();
     command.onRun();
+  };
+  const closed = (): void => {
+    empty();
+    onClose?.();
   };
   const onKeyDown = (e: ListKeyEvent): void => {
     if (isComposing(e)) return;
@@ -114,21 +120,16 @@ export function CommandPalette({
       if (command !== undefined) run(command);
       // Nothing to run and an error showing: the way to try again without a mouse
       else if (state.isFailed) load.onRetry?.();
+    } else if (e.key === 'Escape') {
+      // The `close` event of the browser comes a little later. The shortcut can be pressed again by then
+      const dialog = dialogOf();
+      if (dialog !== null) closeQuietly(dialog);
+      closed();
     } else return;
     takeKey(e);
   };
   return (
-    <Dialog
-      id={id}
-      open={open}
-      title={title}
-      wide
-      className={s['palette']}
-      onClose={() => {
-        empty();
-        onClose?.();
-      }}
-    >
+    <Dialog id={id} open={open} title={title} wide className={s['palette']} onClose={closed}>
       <TextField
         className={s['field']}
         role="combobox"

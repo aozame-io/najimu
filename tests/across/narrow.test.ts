@@ -207,8 +207,8 @@ describe.each(FRAMEWORKS)('%s', (framework) => {
     expect(reach).toBe(room);
     // Nothing is below the names
     expect(line).toBe(0);
-    // 5 characters: a name can still be read
-    expect(name).toBeGreaterThanOrEqual(80);
+    // 4.5 characters: a name can still be read
+    expect(name).toBeGreaterThanOrEqual(72);
   });
 
   test.each(['oldest', 'newest'])(

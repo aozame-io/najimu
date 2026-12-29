@@ -10,6 +10,16 @@ bun add @najimu/ui@alpha   # 0.2.0-alpha.7
 
 All `@najimu` packages of an app need the same version.
 
+## After 0.2.0-alpha.7
+
+Not on npm yet: the next version has it.
+
+- What is typed right after a shortcut has opened a `Dialog` or a `CommandPalette` is all in its field. Before, the first letters could get lost
+- `@najimu/docs` shows a large picture for a link to the site, with `image` or an `og:image` in `head`, and `install` changes the command on the pages of a prerelease:
+  [Config](https://github.com/aozame-io/najimu/tree/main/packages/docs#config)
+- `@najimu/docs` draws the alerts of GitHub (`> [!WARNING]`) as boxes, and the menu for copying a page opens its `llms.txt`. The pages as Markdown say which guide they are in,
+  and link to a drawn top page by its address. The menu of pages shows the names as `README.md` writes them, no longer with a capital
+
 ## 0.2.0-alpha.7
 
 - The search of `@najimu/docs` finds pages by what a sentence means, with `search.meaning`:

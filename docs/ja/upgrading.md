@@ -102,6 +102,8 @@ bun rewriteLooks.ts src --write  # writes it
 - **地の色が明るい灰色になりました**。カードは囲む線がなくなり、地の上に面だけで載ります。選んだものはうすい墨の上に載り、墨のベタ塗りは、押してほしいボタンだけです
 - **`AppLayout` のページの一覧が、ウィンドウの一番上まで通りました**。バーは中身の上だけにあります。`title` はページの一覧の上に出ます。`title` のある `Sidebar` を入れたときは
   `Sidebar` の題名がそこに出て、`AppLayout` の `title` はバーに残ります。前の並びに戻す props はありません。`nav` と `title` に渡しているものは、そのまま動きます
+- **ページの一覧がある `AppLayout` の `title` は、HTML に 2 つ入ります**。ページの一覧の上とバーの中にあり、使わないほうを CSS で隠しています。`getByText('Shop').first()` のように
+  最初の 1 つを取る試験は、隠れているほうに当たることがあります。Playwright では、見えているほうを `getByText('Shop').filter({ visible: true })` で取ります
 - **ページの一覧の端は、`navResizable` を付けなくてもドラッグできます**。動かないようにするには `navResizable={false}` を渡します
 - **パソコンでは、ウィンドウを狭くしてもページの一覧が横に残ります**。480px より狭いときだけボタンの中に入ります。前のようにするには `navNarrow="drawer"` を渡します
 - **`Badge` と `Tag` の `accent`** は、塗りではなく、文字を囲む墨の線になりました
@@ -148,4 +150,4 @@ export default function SizesOfBefore() {
 
 書き直すところはありません。見た目が 1 つ変わります。1 色のグラフと地図は、テーマの `accent` の色になります。系列に `color: 1` と書くと、前の色に戻ります。
 
-<!-- translated from: b13894a79e05 -->
+<!-- translated from: 4fc43c219327 -->

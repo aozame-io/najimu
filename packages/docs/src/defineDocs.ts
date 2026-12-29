@@ -88,6 +88,9 @@ export function defineDocs(config: DocsConfig): Docs {
   const meaningIn = (typeof meaning === 'object' ? meaning.languages : undefined) ?? codes;
   const unknown = meaningIn.find((one) => !codes.includes(one));
   if (unknown !== undefined) return stop(`search.meaning: ${unknown} is not in languages`);
+  const { install = 'bun add {package}@{tag}' } = config;
+  if (!install.includes('{tag}'))
+    return stop(`install needs {tag}, such as bun add --dev {package}@{tag} (it is ${install})`);
   const { blocks = {}, head = [], pages = {}, styles = [], nav = [] } = config;
   const unnamed = Object.keys(blocks).find((one) => !BLOCK.test(one));
   if (unnamed !== undefined)
@@ -115,9 +118,11 @@ export function defineDocs(config: DocsConfig): Docs {
     theme,
     logo: config.logo,
     icon: config.icon ?? config.logo,
+    image: config.image,
     nav,
     links: linksOf(config, config.package),
     package: config.package,
+    install,
     guides: Object.fromEntries(
       Object.entries(guides).map(([folder, guide]) => {
         const own = guide.package ?? config.package;

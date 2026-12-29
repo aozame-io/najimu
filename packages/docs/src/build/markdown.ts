@@ -9,6 +9,7 @@ import MarkdownIt, { type Token } from 'markdown-it';
 import type { Docs } from '../config';
 import { escapeHtml } from '../html';
 import { joinCjkLines, siteHref, slugify } from '../pages';
+import { pathOf } from '../paths';
 import type { Heading } from '../view/page';
 import type { DocsWords } from '../words';
 import { addBoxes } from './boxes';
@@ -29,9 +30,6 @@ type Rendered = {
   /** The pictures and videos it shows, as paths in the folder of the pages. */
   files: string[];
 };
-
-/** `components/index.md` → `components/`, `forms.md` → `forms`, `index.md` → `''`: an address has no `.html`. */
-export const pathOf = (page: string): string => page.replace(/(?:(^|\/)index)?\.md$/u, '$1');
 
 /** Where a link in the text goes. `base` is the path of this build. */
 export function linkOf(docs: Docs, page: string, href: string, base: string): string {
@@ -134,7 +132,7 @@ const columnsOf = (tokens: readonly Token[], table: number): string => {
 };
 
 /** What is between the `---` at the top, and the rest. */
-function frontmatter(source: string): { data: Record<string, unknown>; body: string } {
+export function frontmatter(source: string): { data: Record<string, unknown>; body: string } {
   const found = /^---\n(?<yaml>[\s\S]*?)\n---\n/u.exec(source);
   if (found === null) return { data: {}, body: source };
   // oxlint-disable-next-line typescript/no-unsafe-type-assertion -- the project wrote the YAML

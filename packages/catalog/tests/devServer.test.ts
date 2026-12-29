@@ -29,7 +29,7 @@ test('a story alone has the tokens, which the page "Tokens" reads as text', asyn
       process.execPath,
       Bun.resolveSync('@soroe/soroe/package.json', CATALOG).replace('package.json', 'bin/cli.js'),
       'dev',
-      '--no-open',
+
       '--port',
       new URL(url).port,
     ],

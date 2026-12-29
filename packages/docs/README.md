@@ -46,7 +46,7 @@ contents, stops the build.
 - The table of contents comes from `docs/README.md`: every `##` heading is a section, and every link below it a page.
 - `docs/index.md` is the top page. `hero` and `features` between its `---` are drawn as in VitePress.
 - A page without a translation shows the original and says so.
-- `::: info`, `tip`, `warning`, `danger` and `details` make boxes. `## Heading {#id}` sets an id.
+- `::: info`, `tip`, `warning`, `danger` and `details` make boxes. The alerts of GitHub (`> [!WARNING]`) are boxes too. `## Heading {#id}` sets an id.
 - A picture or a video goes by its path beside the page (`![A window](../images/window.png)`). Only the ones in use are copied.
 - What only GitHub should show goes into an element whose class ends in `github-only`.
 
@@ -61,6 +61,7 @@ What it looks like:
 | `nav`                   | The bar on top: a page (`install.md`), a place on the site (`/demo/`) or an address         |
 | `links`, `package`      | Below the menu of pages, beside the link to `repository`. `package` is the name on npm      |
 | `footer`                | At the end of every page                                                                    |
+| `image`                 | The picture for links to the site in chats: a PNG, JPEG or WebP file, or an address         |
 | `languages.<key>.words` | Other words for the frame, such as `search`. English, Japanese and Chinese are there        |
 | `wide`                  | Pages with a wider text, as globs                                                           |
 | `styles`, `head`        | CSS files and HTML for `<head>`, for what `theme` cannot say                                |
@@ -76,6 +77,7 @@ What is on it:
 | `expand`        | Changes the Markdown of a page first, for marks of your own                               |
 | `codeLanguages` | Languages of code that only your components use. The ones in the pages are found          |
 | `isOutdated`    | Whether a translation is behind. By default a mark that `stamp` writes tells              |
+| `install`       | The command on the pages of a prerelease. `bun add {package}@{tag}` by default            |
 | `storage`       | The names in `localStorage`. They come from `name`, so two sites on one domain do not mix |
 
 ## Several guides
@@ -125,6 +127,7 @@ defineDocs({
 - A file is a Preact component, its default export. It is drawn while building and runs in the browser too. A function
   gives HTML while building, and no script of it is sent.
 - `search.more` is a file whose default export, a `SearchMore`, finds more rows for the search.
+  Its rows come below those of the pages. For pages that fit a question, see [Search by meaning](#search-by-meaning).
 
 They get `language`, `base` and `path`, and what the Markdown gives them. The types are `BlockProps`, `PageProps`,
 `StaticBlock` and `StaticPage`.

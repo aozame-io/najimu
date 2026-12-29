@@ -5,6 +5,7 @@ import { join, resolve } from 'node:path';
 import { currentChannel, type CurrentChannel } from '../channels';
 import type { Docs } from '../config';
 import { filesFor, pathIn, serveFrom } from '../files';
+import { translationOf } from '../pages';
 import { searchEntries } from '../searchEntries';
 import { cacheOf } from './build';
 import { bundle } from './bundle';
@@ -81,10 +82,14 @@ export async function serveDocs(docs: Docs, options: ServeOptions = {}): Promise
     const codes = [undefined, ...Object.keys(docs.translations)];
     if (codes.every((code) => searchFile(docs, code) !== path)) return undefined;
     const files = await pages.list();
-    const built = await Promise.all(files.map(pages.build));
-    const own = built.filter(({ page }) => searchFile(docs, page.code) === path);
+    const own = files.filter((file) => searchFile(docs, translationOf(docs, file)?.code) === path);
+    // One after the other, with a pause between: a page that is opened meanwhile does not wait for all of them
+    const built = await Array.fromAsync(own, async (file) => {
+      await Bun.sleep(0);
+      return pages.build(file);
+    });
     return Response.json(
-      own.flatMap(({ page, text }) => searchEntries(page.path, page.title, text)),
+      built.flatMap(({ page, text }) => searchEntries(page.path, page.title, text)),
     );
   }
 
