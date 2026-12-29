@@ -13,6 +13,7 @@ import {
   ConfirmDialog,
   Dialog,
   Empty,
+  Heading,
   MenuItem,
   Stack,
   useToast,
@@ -64,7 +65,8 @@ export function People() {
   };
   return (
     <Stack gap="xl">
-      <Stack row align="end">
+      <Stack row align="between">
+        <Heading level={1}>Members</Heading>
         <Button emphasis="strong" onClick={() => setIsInviting(true)}>
           Invite…
         </Button>

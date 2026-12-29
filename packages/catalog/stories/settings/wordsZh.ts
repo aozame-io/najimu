@@ -269,4 +269,5 @@ export const zhSettings = {
     '使用此密钥的程序会立即停止工作，且无法撤销。',
   'Delete the key': '删除密钥',
   'The key is deleted.': '密钥已删除。',
+  'Your plan changes on January 1.': '您的方案将于 1 月 1 日变更。',
 };

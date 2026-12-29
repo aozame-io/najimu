@@ -1,7 +1,7 @@
 /** @jsxImportSource #jsx */
 import {
-  ArrowLeftIcon,
   BellIcon,
+  ComponentIcon,
   CreditCardIcon,
   EyeOffIcon,
   KeyIcon,
@@ -12,12 +12,11 @@ import {
   UsersIcon,
 } from '@najimu/icons';
 import {
-  AppLayout,
   ConfirmDialog,
   Empty,
   Heading,
-  Link,
   LoadError,
+  MenuItem,
   Muted,
   NavList,
   SearchField,
@@ -31,6 +30,7 @@ import {
 
 import { useEffect, useMemo, useRef, useState } from '#jsx';
 
+import { AppFrame, AppName } from '../appFrame';
 import { translated } from '../language';
 import { Account } from './account';
 import { Appearance } from './appearance';
@@ -56,8 +56,8 @@ import {
 } from './shared';
 
 export type SettingsProps = {
-  // The page it opens on. `list` is the list of pages, which a phone starts with.
-  page?: PageId | 'list';
+  // The page it opens on.
+  page?: PageId;
   // The page is on its way, or did not come.
   state?: 'loading' | 'failed';
   // Every save fails.
@@ -85,22 +85,6 @@ const ICONS = {
   keys: <KeyIcon />,
 } as const;
 
-/** As narrow as where `AppLayout` puts its pages behind a button. */
-const NARROW = '(width <= 760px)';
-
-function useNarrow(): boolean {
-  const [isNarrow, setIsNarrow] = useState(
-    () => typeof matchMedia === 'function' && matchMedia(NARROW).matches,
-  );
-  useEffect(() => {
-    const query = matchMedia(NARROW);
-    const onChange = (): void => setIsNarrow(query.matches);
-    query.addEventListener('change', onChange);
-    return () => query.removeEventListener('change', onChange);
-  }, []);
-  return isNarrow;
-}
-
 /**
  * The pages that have the words in their title or among their settings. The catalog translates the
  * sample with `translated`: an app looks through the words of its own language.
@@ -117,8 +101,8 @@ function found(words: string): Found[] {
   });
 }
 
-/** The search and the pages: at the side of a wide window, and the first page of a phone. */
-function Pages({ current }: { current: PageId | undefined }) {
+/** The search and the pages. */
+function Pages({ current }: { current: PageId }) {
   const [words, setWords] = useState('');
   const items: NavItem[] = found(words).map(({ page, setting }) => ({
     href: hrefOf(page.id),
@@ -190,9 +174,8 @@ function Shown({ page, ...props }: SettingsProps & { page: PageId }) {
 }
 
 /**
- * Settings of an account and its team. A wide window has the pages at the side; a phone starts with
- * their list and goes into one page at a time. Nothing is sent anywhere: `later` in ./shared.ts
- * stands where the requests of an app go.
+ * Settings of an account and its team. Nothing is sent anywhere: `later` in ./shared.ts stands where
+ * the requests of an app go.
  */
 export function Settings({
   page: first = 'profile',
@@ -200,8 +183,7 @@ export function Settings({
   open,
   ...props
 }: SettingsProps) {
-  const isNarrow = useNarrow();
-  const [href, setHref] = useState(first === 'list' ? '/settings' : hrefOf(first));
+  const [href, setHref] = useState(hrefOf(first));
   const [state, setState] = useState(firstState);
   const [textSize, setTextSize] = useState(14);
   const [isUnsaved, setIsUnsaved] = useState(false);
@@ -237,42 +219,37 @@ export function Settings({
     }
     setWanted(to);
   };
-  // A wide window has no list of its own: `/settings` is its first page
-  const page = pageOf(href) ?? (isNarrow ? undefined : 'profile');
+  const page = pageOf(href) ?? 'profile';
   const nav = useMemo(() => <Pages current={page} />, [page]);
   return (
     <UiProvider navigate={navigate} tokens={textSize === 14 ? undefined : { fontSize: textSize }}>
       <ShellContext.Provider value={shell}>
         <Toasts>
-          <AppLayout title="Example App" nav={isNarrow ? undefined : nav} width="m">
-            {page === undefined ? (
-              <Stack gap="xl">
-                <Heading level={1}>Settings</Heading>
-                {nav}
-              </Stack>
-            ) : (
-              <Stack gap="xl">
-                {isNarrow ? (
-                  <Link href="/settings">
-                    <Stack row gap="s">
-                      <ArrowLeftIcon />
-                      Settings
-                    </Stack>
-                  </Link>
-                ) : null}
-                {state === 'loading' ? <Waiting /> : null}
-                {state === 'failed' ? (
-                  <Failed
-                    onRetry={() => {
-                      setState('loading');
-                      later(() => setState(undefined));
-                    }}
-                  />
-                ) : null}
-                {state === undefined ? <Shown {...props} page={page} /> : null}
-              </Stack>
-            )}
-          </AppLayout>
+          <AppFrame
+            app={<AppName icon={<ComponentIcon />}>Example App</AppName>}
+            title={PAGES.find(({ id }) => id === page)?.title}
+            width="m"
+            settings={hrefOf('profile')}
+            news={
+              <MenuItem
+                title="Your plan changes on January 1."
+                icon={<CreditCardIcon />}
+                href={hrefOf('billing')}
+              />
+            }
+            pages={nav}
+          >
+            {state === 'loading' ? <Waiting /> : null}
+            {state === 'failed' ? (
+              <Failed
+                onRetry={() => {
+                  setState('loading');
+                  later(() => setState(undefined));
+                }}
+              />
+            ) : null}
+            {state === undefined ? <Shown {...props} page={page} /> : null}
+          </AppFrame>
           <ConfirmDialog
             open={wanted !== undefined}
             onClose={() => setWanted(undefined)}

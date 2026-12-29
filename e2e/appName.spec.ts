@@ -3,12 +3,12 @@ import { expect, test, type Page } from '@playwright/test';
 
 import { boxOf, drag, middleOf, openStory } from './browserParts';
 
-const NAME = 'Our files';
+const NAME = 'Coffee shop';
 const edgeOf = (page: Page) => page.getByRole('separator', { name: 'Resize Menu' });
 
 test.use({ viewport: { width: 1000, height: 500 } });
 test.beforeEach(async ({ page }) => {
-  await openStory(page, 'examples-file-storage--uploading');
+  await openStory(page, 'components-applayout--default');
 });
 
 test('should keep the name on one line in narrow pages', async ({ page }) => {
@@ -32,7 +32,7 @@ test('should keep the bar at the top, with the name in it, once the pages are cl
   page,
 }) => {
   await drag(page, await middleOf(edgeOf(page)), -200, 0);
-  await expect(page.getByRole('link', { name: 'My files' })).toBeHidden();
+  await expect(page.getByRole('link', { name: 'Orders' })).toBeHidden();
   const shown = page.getByText(NAME).filter({ visible: true });
   await expect(shown).toHaveCount(1);
   const [bar, name] = await Promise.all([boxOf(page.getByRole('banner')), boxOf(shown)]);

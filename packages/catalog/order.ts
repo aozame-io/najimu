@@ -11,13 +11,12 @@ import type { StorySortOrder } from '@soroe/soroe';
 export const ORDER: StorySortOrder = [
   'Welcome',
   'Design system',
-  ['Ink and gaps', 'All components', 'Tokens', 'Icons', 'Accessibility'],
+  ['Ink and gaps', 'Change the look', 'All components', 'Tokens', 'Icons', 'Accessibility'],
   'Examples',
   [
     'Shop overview',
     'File storage',
     'Messaging app',
-    'Manage a team',
     'Manage an organization',
     'Account settings',
     'Sign in',
@@ -30,8 +29,6 @@ export const ORDER: StorySortOrder = [
       'Accounts and sessions',
     ],
     'Account emails',
-    'Card wallet',
-    'Change the look',
   ],
   'Components',
   [
@@ -191,6 +188,7 @@ export const ORDER: StorySortOrder = [
     'MemberCard',
     'PaymentCard',
     'Ticket',
+    'Card wallet',
     'TiltCard',
     'QrCode',
     'Barcode',

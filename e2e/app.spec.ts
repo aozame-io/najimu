@@ -1,5 +1,5 @@
 /**
- * Najimu で組んだ小さいアプリ（packages/catalog の「見本/チームの管理」）を、使う人と同じように動かす。
+ * Najimu で組んだ小さいアプリ（packages/catalog の「AppLayout」の Whole app）を、使う人と同じように動かす。
  * 部品 1 つずつの動きは bun test で見ている。ここで見るのは、本物のブラウザーでないと分からないことだけ:
  * 切れずに見えて押せるか、フォーカスがどこへ行くか、指とポインターで動くか、ページを読み込み直さないか。
  */
@@ -8,7 +8,7 @@ import { expect, test, type Locator, type Page } from '@playwright/test';
 import { FRAMEWORKS, storyUrl, type Framework } from './catalogs';
 
 const open = async (page: Page, framework: Framework): Promise<void> => {
-  await page.goto(storyUrl(framework, 'examples-manage-a-team--default'));
+  await page.goto(storyUrl(framework, 'components-applayout--whole-app'));
   await expect(page.getByRole('heading', { name: 'Members' })).toBeVisible();
 };
 

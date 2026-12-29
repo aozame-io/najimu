@@ -278,4 +278,5 @@ export const jaSettings = {
     'このキーを使っているものは、すぐに動かなくなります。元に戻せません。',
   'Delete the key': 'キーを削除',
   'The key is deleted.': 'キーを削除しました。',
+  'Your plan changes on January 1.': '1月1日にプランが変わります。',
 };

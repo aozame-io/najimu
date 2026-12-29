@@ -38,7 +38,8 @@ type Args = { size: 's' | 'm' | 'l'; accent: TokenColor };
  *   easier to read
  */
 const meta: Meta<Args> = {
-  title: 'Examples/Change the look',
+  title: 'Design system/Change the look',
+  id: 'examples-change-the-look',
   args: { size: 'm', accent: '#0f7b4d' },
   argTypes: {
     size: { control: 'inline-radio', options: ['s', 'm', 'l'] },

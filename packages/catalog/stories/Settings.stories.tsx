@@ -7,9 +7,8 @@ import { Settings } from './settings/settingsApp';
 
 /**
  * The settings of an account and its team, made of the components alone: copy the files of
- * `stories/settings/` and put your requests where `later` is. A wide window has the pages at the
- * side; a phone starts with their list. Settings that work at once and settings that are saved with
- * a button are on different pages.
+ * `stories/settings/` and put your requests where `later` is. Settings that work at once and settings
+ * that are saved with a button are on different pages.
  */
 const meta: Meta<typeof Settings> = {
   title: 'Examples/Account settings',
@@ -42,11 +41,6 @@ export const Privacy: Story = { args: { page: 'privacy' } };
 export const Members: Story = { args: { page: 'members' } };
 export const Billing: Story = { args: { page: 'billing' } };
 export const ApiKeys: Story = { args: { page: 'keys' } };
-/** What a phone starts with. In a wide window the list is at the side. */
-export const PageList: Story = {
-  args: { page: 'list' },
-  globals: { viewport: { value: 'mobile1' } },
-};
 export const Loading: Story = { args: { state: 'loading' } };
 export const LoadFailed: Story = { args: { state: 'failed' } };
 /** Nothing can be changed while it is saved, and the button waits. */
@@ -64,10 +58,10 @@ export const SaveFailed: Story = {
 export const LeaveUnsaved: Story = {
   args: { edited: true },
   play: inEnglish(async ({ canvas, userEvent }) => {
-    // A narrow window has no list beside the page: the way out is the link back to the list
-    const away =
-      canvas.queryByRole('link', { name: 'Account' }) ??
-      canvas.getByRole('link', { name: 'Settings' });
+    // On a phone the pages are behind a button
+    const menu = canvas.queryByRole('link', { name: 'Account' }) === null;
+    if (menu) await userEvent.click(canvas.getByRole('button', { name: 'Menu' }));
+    const away = await canvas.findByRole('link', { name: 'Account' });
     await userEvent.click(away);
     await expect(
       await canvas.findByRole('heading', { name: 'Leave without saving?' }),

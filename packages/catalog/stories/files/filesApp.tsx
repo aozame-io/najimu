@@ -8,9 +8,8 @@ import {
   sortFiles,
   type DroppedFile,
 } from '@najimu/files/preact';
-import { FolderPlusIcon, UploadIcon } from '@najimu/icons';
+import { CloudIcon, FolderPlusIcon, UploadIcon } from '@najimu/icons';
 import {
-  AppLayout,
   Breadcrumbs,
   Button,
   ConfirmDialog,
@@ -28,12 +27,13 @@ import {
 
 import { useEffect, useRef, useState, type ReactNode } from '#jsx';
 
+import { AppFrame, AppName } from '../appFrame';
 import { ChosenActions, FileActions, type Doing } from './actions';
 import { pathTo, type Stored } from './data';
 import { Details } from './details';
 import { contentOf, insideOf } from './inside';
 import { MoveDialog } from './move';
-import { DownloadOne, Downloads, Marks, Nothing, Pages } from './parts';
+import { DownloadOne, Downloads, Marks, News, Nothing, Pages, Room } from './parts';
 import { sourceOf } from './server';
 import { ShareDialog } from './share';
 import { useStorage, type Storage } from './useStorage';
@@ -145,10 +145,13 @@ function Browser({ page, onPage, storage, ...first }: BrowserProps) {
   const upper = path.slice(0, -1).map(({ id, name }) => ({ title: name, href: `/files/${id}` }));
   const title = isFolder ? (path.at(-1)?.name ?? 'My files') : (TITLES[section] ?? '');
   return (
-    <AppLayout
-      title="Our files"
-      width="full"
-      nav={<Pages section={section} />}
+    <AppFrame
+      app={<AppName icon={<CloudIcon />}>Our files</AppName>}
+      title={title}
+      settings="/files"
+      side={{ footer: <Room /> }}
+      news={<News />}
+      pages={<Pages section={section} />}
       aside={<Details files={chosen} shareId="files-share" onShare={() => setAsked(chosen)} />}
       asideLabel="Details"
       defaultAsideOpen={false}
@@ -276,7 +279,7 @@ function Browser({ page, onPage, storage, ...first }: BrowserProps) {
           toast('Deleted.');
         }}
       />
-    </AppLayout>
+    </AppFrame>
   );
 }
 

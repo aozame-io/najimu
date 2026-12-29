@@ -26,7 +26,7 @@ test.describe('Najimu with a screen reader', () => {
     screenReader,
     heard,
   }) => {
-    await page.goto(story('examples-manage-a-team--default'));
+    await page.goto(story('components-applayout--whole-app'));
     await expect(page.getByRole('heading', { name: 'Members' })).toBeVisible();
     await screenReader.navigateToWebContent();
 
@@ -47,7 +47,7 @@ test.describe('Najimu with a screen reader', () => {
     screenReader,
     heard,
   }) => {
-    await page.goto(story('examples-manage-a-team--default'));
+    await page.goto(story('components-applayout--whole-app'));
     await expect(page.getByRole('heading', { name: 'Members' })).toBeVisible();
     await screenReader.navigateToWebContent();
 
@@ -67,7 +67,7 @@ test.describe('Najimu with a screen reader', () => {
   });
 
   test('should say a toast that a menu item shows', async ({ page, screenReader, heard }) => {
-    await page.goto(story('examples-manage-a-team--default'));
+    await page.goto(story('components-applayout--whole-app'));
     await expect(page.getByRole('heading', { name: 'Members' })).toBeVisible();
     await screenReader.navigateToWebContent();
 
@@ -104,7 +104,7 @@ test.describe('Najimu with a screen reader', () => {
     screenReader,
     heard,
   }) => {
-    await page.goto(story('examples-manage-a-team--default'));
+    await page.goto(story('components-applayout--whole-app'));
     await expect(page.getByRole('heading', { name: 'Members' })).toBeVisible();
     await screenReader.navigateToWebContent();
 

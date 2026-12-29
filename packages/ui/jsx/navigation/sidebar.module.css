@@ -17,10 +17,12 @@
 }
 
 .sidebar-head {
+  box-sizing: border-box;
   display: flex;
   gap: var(--najimu-space-s);
   align-items: center;
   min-height: calc(var(--najimu-control-l) + var(--najimu-space-m));
+  padding-block: var(--najimu-space-2xs);
   padding-inline-start: var(--najimu-space-m);
 }
 
@@ -64,6 +66,10 @@
   padding: var(--najimu-space-2xs) var(--najimu-space-s) var(--najimu-space-xl);
   overflow: auto;
   overscroll-behavior-y: none;
+}
+
+.sidebar-head + .sidebar-body {
+  padding-block-start: var(--najimu-space-s);
 }
 
 .sidebar.is-folded .sidebar-body {

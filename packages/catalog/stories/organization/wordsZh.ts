@@ -38,4 +38,5 @@ export const zhOrganization: Readonly<Record<string, string>> = {
   'Farid Haddad': '法里德·哈达德',
   'The department is deleted.': '部门已删除。',
   'Job title': '职位',
+  'An invitation has expired.': '有一份邀请已过期。',
 };

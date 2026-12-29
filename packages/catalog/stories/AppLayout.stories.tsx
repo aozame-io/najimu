@@ -23,6 +23,7 @@ import type { Meta, StoryObj } from '@soroe/soroe';
 import { expect } from '@soroe/soroe/test';
 
 import { inEnglish } from './language';
+import { TeamApp } from './teamApp';
 
 /**
  * The page around an app. One of it in `UiProvider` gives the background, the text, the bar at the top
@@ -249,3 +250,8 @@ export const SignIn: StoryObj<AppLayoutProps> = {
   ),
   args: { width: 's', center: true },
 };
+/**
+ * A small app of two pages, without any CSS: going from page to page (`navigate`), a menu in a table, a form in
+ * a dialog and toasts. `e2e/app.spec.ts` tries the keys and the pointer in real browsers.
+ */
+export const WholeApp: StoryObj<AppLayoutProps> = { render: () => <TeamApp /> };

@@ -10,7 +10,8 @@ import { inEnglish } from './language';
  * `MemberCard` and `Ticket`: `still` in the pocket, `appears` outside of it.
  */
 const meta: Meta = {
-  title: 'Examples/Card wallet',
+  title: 'Data/Card wallet',
+  id: 'examples-card-wallet',
   parameters: { place: 352 },
   component: Wallet,
 };

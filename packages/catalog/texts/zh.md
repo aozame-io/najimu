@@ -430,11 +430,6 @@
 
 只改变某一种部分的颜色：叠在表面之上的内容和按钮的边框。文字的行高也更大。
 
-## examples-manage-a-team
-
-一个有两个页面的小型应用。它把外框（`AppLayout`）、页面跳转（`navigate`）、表格中的菜单、对话框中的表单和轻提示组合在一起，
-没有写任何 CSS。键盘和指针的操作由 `e2e/uiApp.spec.ts` 在真实的浏览器中验证。
-
 ## examples-account-emails
 
 账号发出的邮件：确认邮箱地址、登录、通知账号发生了变化。每封邮件都有主题、邮件列表中显示的一行文字、HTML 和纯文本，
@@ -543,6 +538,11 @@
 
 `aside` 显示在内容旁边的末端一侧。栏末端的按钮可以关闭和重新打开它，关闭期间空出的位置归内容使用。
 滚动内容时，它会留在窗口中。
+
+## components-applayout--whole-app
+
+一个有两个页面的小型应用。它把页面跳转（`navigate`）、表格中的菜单、对话框中的表单和轻提示组合在一起，没有写任何 CSS。
+键盘和指针的操作由 `e2e/app.spec.ts` 在真实的浏览器中验证。
 
 ## components-badge
 
@@ -3268,7 +3268,7 @@ VRM 是人物的文件。通过 `vrm` 传入 `@pixiv/three-vrm` 后，人物会�
 
 ## examples-messaging-app
 
-可以复制使用的消息应用界面。左侧是对话列表，旁边是打开的对话；在手机上只显示其中一个。回复来自定时器，不会发送到任何地方。
+可以复制使用的消息应用界面。对话列表在侧边，内容区是打开的对话；在手机上，列表收在按钮里。回复来自定时器，不会发送到任何地方。
 
 ## maps-worldmap
 
@@ -3497,7 +3497,7 @@ VRM 是人物的文件。通过 `vrm` 传入 `@pixiv/three-vrm` 后，人物会�
 
 ## examples-account-settings
 
-账号和团队的设置页面，全部由组件搭成。复制 `stories/settings/` 中的文件，把应用的请求写在 `later` 的位置即可。宽窗口中页面列表位于侧边，手机上则从页面列表开始。立即生效的设置和需要按钮保存的设置分别放在不同的页面。
+账号和团队的设置页面，全部由组件搭成。复制 `stories/settings/` 中的文件，把应用的请求写在 `later` 的位置即可。立即生效的设置和需要按钮保存的设置分别放在不同的页面。
 
 ## examples-account-settings--profile
 
@@ -3506,10 +3506,6 @@ VRM 是人物的文件。通过 `vrm` 传入 `@pixiv/three-vrm` 后，人物会�
 ## examples-account-settings--appearance
 
 立即生效的页面。没有保存按钮，也没有提示条。
-
-## examples-account-settings--page-list
-
-手机上最先显示的页面。在宽窗口中，这个列表位于侧边。
 
 ## examples-account-settings--saving
 
