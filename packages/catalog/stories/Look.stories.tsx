@@ -92,7 +92,7 @@ export const Large: StoryObj<Args> = {
   ...OneComponent,
   args: { size: 'l' },
   play: inEnglish(async ({ canvas }) => {
-    await expect(canvas.getByRole('button', { name: 'Save' })).toHaveStyle({ minHeight: '44px' });
+    await expect(canvas.getByRole('button', { name: 'Save' })).toHaveStyle({ minHeight: '48px' });
   }),
 };
 
@@ -133,8 +133,8 @@ export const OwnParts: StoryObj<Args> = {
   ),
   play: inEnglish(async ({ canvas }) => {
     const text = canvas.getByText('The clock turns dark at 22:00');
-    await expect(text).toHaveStyle({ lineHeight: '25.2px' });
-    await expect(canvas.getByText('Changed yesterday')).toHaveStyle({ fontSize: '12px' });
+    await expect(text).toHaveStyle({ lineHeight: '28.8px' });
+    await expect(canvas.getByText('Changed yesterday')).toHaveStyle({ fontSize: '14px' });
     // In high contrast the colors are those of the system, whatever the app gives
     if (matchMedia('(forced-colors: active)').matches) return;
     const isDark = getComputedStyle(text).colorScheme === 'dark';

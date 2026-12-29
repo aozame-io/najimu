@@ -4,7 +4,7 @@
 
 ## 组件做什么 {#what-the-components-do}
 
-- **更容易按**：在用手指操作的设备上（`pointer: coarse`），按钮、输入框和行的高度是 36px，而不是 28px。
+- **更容易按**：在用手指操作的设备上（`pointer: coarse`），按钮、输入框和行的高度是 40px，而不是 36px。
   接了鼠标的平板保持较小的尺寸
 - **输入框不会被放大**：手机上的 Safari 在文字小于 16px 的输入框获得焦点时会放大页面，并且不会还原。
   在触屏设备上，输入框的文字是 16px
@@ -243,4 +243,4 @@ export default function Inbox() {
 
 **尚未检查：** 真正的 iPhone 和 Android 手机。没有真机就无法试设备的边缘和屏幕键盘。
 
-<!-- translated from: a77fec41ff9d -->
+<!-- translated from: e8e9e4630efc -->

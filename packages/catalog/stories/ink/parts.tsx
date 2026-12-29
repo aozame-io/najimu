@@ -159,7 +159,7 @@ function Lists() {
   return (
     <Card title="Table and pages" level={2}>
       <Stack>
-        <Table label="Orders">
+        <Table label={`Orders ${id}`}>
           <thead>
             <tr>
               <th scope="col">Customer</th>

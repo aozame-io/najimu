@@ -25,7 +25,7 @@ const FINISHES: readonly { finish: CardFinish; name: string; color: string }[] =
  */
 const meta: Meta<TiltCardProps> = {
   title: 'Components/TiltCard',
-  parameters: { place: 'center' },
+  parameters: { place: 352 },
   component: TiltCard,
   args: {
     label: 'Library card',

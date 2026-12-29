@@ -82,8 +82,15 @@ const meta: Meta<AppLayoutProps> = {
 };
 export default meta;
 
+/** Content that fits leaves nothing to scroll, in a wide window and on a phone. */
+async function fitsTheWindow(): Promise<void> {
+  await expect(document.documentElement.scrollHeight).toBeLessThanOrEqual(innerHeight);
+  await expect(document.documentElement.scrollWidth).toBeLessThanOrEqual(innerWidth);
+}
+
 export const Default: StoryObj<AppLayoutProps> = {
   play: inEnglish(async ({ canvas, userEvent }) => {
+    await fitsTheWindow();
     await userEvent.tab();
     const skip = canvas.getByRole('link', { name: 'Skip to the content' });
     await expect(skip).toHaveFocus();
@@ -94,6 +101,7 @@ export const Default: StoryObj<AppLayoutProps> = {
 /** As wide as a phone. The pages are behind a button. */
 export const Narrow: StoryObj<AppLayoutProps> = {
   globals: { viewport: { value: 'mobile1' } },
+  play: fitsTheWindow,
 };
 /** In a narrow window the sides are in drawers, and the buttons of a wide window are not there. */
 const isNarrow = (): boolean => matchMedia('(width <= 760px)').matches;

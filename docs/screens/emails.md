@@ -136,7 +136,7 @@ differs by country.
 ## What was checked
 
 - In Chromium: all 15 mails in the three languages, 320px, 375px and 700px wide, in light and dark colors, and once
-  more with `<style>` removed. Nothing is wider than the window, and no text is smaller than 12px
+  more with `<style>` removed. Nothing is wider than the window, and no text is smaller than 14px
 - By tests: every value and every link from outside (above), the colors against the tokens, a contrast of 4.5 to 1 for
   every text, the same content in HTML and text, and the same parts in the three languages
 

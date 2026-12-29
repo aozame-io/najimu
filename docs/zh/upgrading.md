@@ -64,6 +64,28 @@ export default function ColorsOfBefore() {
 }
 ```
 
+### 文字变大，页面列表通到顶部 {#larger-text-and-pages-up-to-the-top}
+
+这一项也**不报错**。
+
+- **文字和控件变大了**：正文从 14px 变为 16px，小字从 12px 变为 14px，按钮和输入框的高度从 28px 变为 36px。原本高度刚好的行可能需要更多空间。可以像下面这样用 `tokens` 恢复原来的大小
+- **底色变为浅灰色**，卡片不再有边框，直接以面的形式放在底色上。按钮也没有边框，变为淡墨色的面。已选内容和主要按钮是墨色的实心块，圆角与标志相同
+- **`AppLayout` 的页面列表一直通到窗口顶部**，顶部栏只在内容的上方。`title` 显示在页面列表的上方。放入带有 `title` 的 `Sidebar` 时，那里显示 `Sidebar` 的标题，`AppLayout` 的 `title` 留在顶部栏。没有恢复原来排列的 prop：传给 `nav` 和 `title` 的内容可以照常使用
+- **不加 `navResizable` 也可以拖动页面列表的边缘**。传入 `navResizable={false}` 则固定不动
+- **带有 `collapsible` 的 `NavList` 的箭头**从名称后面移到了前面
+
+```tsx file=src/SizesOfBefore.tsx
+import { Button, UiProvider } from '@najimu/ui/react';
+
+export default function SizesOfBefore() {
+  return (
+    <UiProvider tokens={{ fontSize: 14, controlHeight: 28 }}>
+      <Button tone="primary">Save</Button>
+    </UiProvider>
+  );
+}
+```
+
 ### 变宽的类型 {#types-that-got-wider}
 
 只与读取类型的代码有关，例如接受 `ColorPickerProps` 的自制组件。TypeScript 会指出这些地方。
@@ -89,4 +111,4 @@ export default function ColorsOfBefore() {
 
 不需要改写。只有一处外观不同：只有一种颜色的图表和地图会使用主题的 `accent`。在系列上写 `color: 1` 就会恢复原来的颜色。
 
-<!-- translated from: 84f56f08f83d -->
+<!-- translated from: 881cfff418d8 -->

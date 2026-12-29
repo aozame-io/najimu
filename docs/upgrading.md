@@ -70,6 +70,32 @@ export default function ColorsOfBefore() {
 }
 ```
 
+### Larger text, and pages up to the top
+
+There is **no error** for this either.
+
+- **Text and controls are larger**: text is 16px instead of 14px, small text 14px instead of 12px, and buttons and fields are 36px high instead of 28px.
+  Rows that were just high enough may need more room. The sizes of before come back with `tokens`, as below
+- **The ground is a light gray**, and cards lie on it without a line around them. Buttons are a wash of ink without a line. What is chosen,
+  and the primary button, are blocks of ink with the corners of the logo
+- **The pages of an `AppLayout` reach the top of the window**, and the bar is over the content alone. `title` stands over the pages. A `Sidebar`
+  with a `title` has its own there, and the one of the `AppLayout` stays in the bar. There is no prop for the order of before: what is in
+  `nav` and `title` works as it is
+- **The edge of the pages can be dragged** without `navResizable`. With `navResizable={false}` it stays where it is
+- **The arrow of a `NavList` with `collapsible`** is before the name instead of after it
+
+```tsx file=src/SizesOfBefore.tsx
+import { Button, UiProvider } from '@najimu/ui/react';
+
+export default function SizesOfBefore() {
+  return (
+    <UiProvider tokens={{ fontSize: 14, controlHeight: 28 }}>
+      <Button tone="primary">Save</Button>
+    </UiProvider>
+  );
+}
+```
+
 ### Types that got wider
 
 This concerns only code that reads the types, such as a component of your own that takes `ColorPickerProps`. TypeScript shows it.

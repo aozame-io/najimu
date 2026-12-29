@@ -73,7 +73,7 @@ export default function Orders() {
 - 在窄窗口中，侧边栏放进由同一个按钮打开的 `Drawer`
 - 要由应用来打开（例如点击某一行时），请自己保存 `asideOpen`，并在 `onAsideOpenChange` 中修改。在窄窗口中，同一个值会打开 `Drawer`。宽度也可以用 `asideWidth` 和 `onAsideWidthChange` 同样地保存，以便下次访问时使用
 - 菜单按钮在宽窗口中也会出现。按下它会隐藏页面列表，再按一次则恢复。`navCollapsible={false}` 会去掉这个按钮。用 `navCollapsible="rail"` 时，它不隐藏页面列表，而是把它收成一列图标：请给 `NavList` 的每一项加上 `icon`，标题会成为图标的名称和提示
-- 加上 `navResizable` 后，页面列表的边缘也可以同样地拖动，在 180px 到 480px 之间改变宽度。拖到窗口边缘会关闭，再从那里拖出则重新打开
+- 除非传入 `navResizable={false}`，页面列表的边缘也可以同样地拖动，在 180px 到 480px 之间改变宽度。拖到窗口边缘会关闭，再从那里拖出则重新打开
 - 加上 `remember="coffee-shop"`，浏览器会记住两侧的宽度和是否打开，下次访问时恢复。名称由你决定：同一地址下有多个应用时（例如同一个 GitHub Pages 网站），请使用不同的名称。要自己保存时，请传入 `navWidth` 和 `onNavWidthChange`、`navOpen` 和 `onNavOpenChange`，这时以应用的值为准
 - 加上 `navNarrow="side"`，在电脑上窗口变窄时页面列表仍留在侧边。手机和平板仍然使用按钮
 - 没有脚本时按钮不起作用，所以它在脚本运行后才出现。写明 `navCollapsible` 时，它也会出现在服务器的 HTML 中，栏里的内容不会移动。记住的宽度和状态也在脚本运行后恢复；如果第一次显示就要正确，请把值保存在 Cookie 中，用 `navWidth` 和 `navOpen` 传入
@@ -235,4 +235,4 @@ export default function Cover() {
 
 图标在单独的包 `@najimu/icons` 中。列表以及在组件中的用法请看[图标](../icons.md)。
 
-<!-- translated from: 88895302d49c -->
+<!-- translated from: a62644975c65 -->

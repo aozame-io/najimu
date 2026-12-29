@@ -11,7 +11,7 @@ import { inEnglish } from './language';
  */
 const meta: Meta = {
   title: 'Examples/Card wallet',
-  parameters: { place: 'center' },
+  parameters: { place: 352 },
   component: Wallet,
 };
 export default meta;
