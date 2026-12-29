@@ -82,8 +82,8 @@ export default function ColorsOfBefore() {
 大部分可以用 [scripts/rewriteLooks.ts](https://github.com/aozame-io/najimu/blob/main/scripts/rewriteLooks.ts) 改写。把这一个文件保存到应用中，用 Bun 运行。它不会改写按键的部分：
 
 ```bash
-bun rewriteLooks.ts src          # 只显示会改什么
-bun rewriteLooks.ts src --write  # 写入文件
+bun rewriteLooks.ts src          # says what it would do
+bun rewriteLooks.ts src --write  # writes it
 ```
 
 之后会列出需要由人来决定的行，例如每一处 `tone="danger"`。

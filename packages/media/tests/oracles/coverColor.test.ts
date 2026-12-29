@@ -5,7 +5,7 @@
  *   backdropOf([10, 0, 30])    → [10, 0, 30]: dark enough as it is
  *
  * Whatever the color of the cover is, the text of the dark theme can be read on its backdrop: the
- * text (#ecebe9) has a contrast of at least 7 (WCAG 1.4.6) and the muted text (#bfbeb9) of at least
+ * text (#ebecee) has a contrast of at least 7 (WCAG 1.4.6) and the muted text (#bbbdc2) of at least
  * 4.5 (WCAG 1.4.3), the backdrop is never lighter than the color it was made from, and the channel
  * that was the largest is still the largest, so that the hue does not turn into another one.
  *

@@ -141,4 +141,4 @@ export function OfflineHint({ online }: { online: boolean }) {
 **まだ確かめていないこと:** 本物の iPhone、iPad、Mac では手順を試していません。手順は 2026 年 12 月の Apple のガイドに合わせています。
 ほかのアプリのメニューの名前は Web 上の解説で調べました。名前はアプリによって違い、変わることもあるので、手順にはよくある名前を挙げています。
 
-<!-- translated from: 5bb380c3c218 -->
+<!-- translated from: f02b56015840 -->

@@ -238,4 +238,4 @@ export default function Cover() {
 
 アイコンは別のパッケージ `@najimu/icons` に入っています。一覧と部品での使い方は[アイコン](../icons.md)を見てください。
 
-<!-- translated from: 73d5d79d0c7c -->
+<!-- translated from: e40e355277fb -->

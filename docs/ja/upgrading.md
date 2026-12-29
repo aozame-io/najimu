@@ -87,8 +87,8 @@ export default function ColorsOfBefore() {
 ほとんどは [scripts/rewriteLooks.ts](https://github.com/aozame-io/najimu/blob/main/scripts/rewriteLooks.ts) で書き直せます。このファイル 1 つをアプリに保存して、Bun で動かします。キーの分は書き直しません。
 
 ```bash
-bun rewriteLooks.ts src          # 何を直すかを出すだけ
-bun rewriteLooks.ts src --write  # 書き直す
+bun rewriteLooks.ts src          # says what it would do
+bun rewriteLooks.ts src --write  # writes it
 ```
 
 `tone="danger"` のように、人が決める行は、そのあとに一覧で出ます。

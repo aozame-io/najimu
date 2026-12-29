@@ -184,4 +184,4 @@ Tab を押すと、フォーカスはキーボードの中の 1 つのキーに�
 - 増やすボタンと減らすボタンの付いた数: [`NumberField`](./text-fields.md)
 - 文章の中で見せるショートカットのキー: [`Kbd`](./data.md)
 
-<!-- translated from: 600d3cc66e72 -->
+<!-- translated from: a12b34b10c39 -->

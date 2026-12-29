@@ -235,4 +235,4 @@ export default function Cover() {
 
 图标在单独的包 `@najimu/icons` 中。列表以及在组件中的用法请看[图标](../icons.md)。
 
-<!-- translated from: 73d5d79d0c7c -->
+<!-- translated from: e40e355277fb -->
