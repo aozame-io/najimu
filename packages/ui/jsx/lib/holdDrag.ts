@@ -14,20 +14,23 @@ export type Drag = {
 /** Lets the handle be dragged and moved with the keys. Returns what takes the listeners away. */
 export function holdDrag(handle: HTMLElement, drag: Drag): () => void {
   const isRtl = (): boolean => getComputedStyle(handle).direction === 'rtl';
-  const change = (next: number): void => {
-    if (next !== drag.now()) drag.tell(next);
-  };
   let dragging: number | undefined;
+  /** What this drag told last: the next move may come before that is drawn. */
+  let told: number | undefined;
   const onMove = (e: PointerEvent): void => {
     const box = handle.parentElement?.getBoundingClientRect();
     if (e.pointerId !== dragging || box === undefined) return;
-    change(drag.at({ x: e.clientX, y: e.clientY }, box, isRtl()));
+    const next = drag.at({ x: e.clientX, y: e.clientY }, box, isRtl());
+    if (next === (told ?? drag.now())) return;
+    told = next;
+    drag.tell(next);
   };
   const onDown = (e: PointerEvent): void => {
     if (e.button !== 0) return;
     // Not a selection of the text beside it
     e.preventDefault();
     dragging = e.pointerId;
+    told = undefined;
     handle.setPointerCapture(e.pointerId);
     // The page stays where it is, also with a handle that is higher than the window
     handle.focus({ preventScroll: true });
@@ -40,7 +43,7 @@ export function holdDrag(handle: HTMLElement, drag: Drag): () => void {
     if (next === undefined) return;
     // Not also a scroll of the page
     e.preventDefault();
-    change(next);
+    if (next !== drag.now()) drag.tell(next);
   };
   handle.addEventListener('pointerdown', onDown);
   handle.addEventListener('pointermove', onMove);
