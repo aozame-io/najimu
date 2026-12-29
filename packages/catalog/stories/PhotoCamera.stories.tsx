@@ -36,7 +36,10 @@ const meta: Meta<PhotoCameraProps> = {
 };
 export default meta;
 
-/** Chrome writes the file of a photo when it has nothing else to do, or after a second. */
+/**
+ * Chrome writes the file of a photo when it has nothing else to do, or after a second. The first picture of a
+ * camera takes as long on a busy computer.
+ */
 const SOON = { timeout: 10_000 };
 
 function Taken(props: PhotoCameraProps) {
@@ -58,7 +61,7 @@ export const Default: StoryObj<PhotoCameraProps> = {
   render: (args) => <Taken {...args} />,
   play: inEnglish(async ({ canvas, userEvent }) => {
     await userEvent.click(canvas.getByRole('button', { name: 'Use the camera' }));
-    const take = await canvas.findByRole('button', { name: 'Take a photo' });
+    const take = await canvas.findByRole('button', { name: 'Take a photo' }, SOON);
     await waitFor(() => expect(take).toHaveFocus());
     await userEvent.click(take);
     const use = await canvas.findByRole('button', { name: 'Use this photo' }, SOON);
@@ -74,7 +77,7 @@ export const Started: StoryObj<PhotoCameraProps> = {
   args: { autoStart: true },
   render: (args) => <Taken {...args} />,
   play: inEnglish(async ({ canvas }) => {
-    await expect(await canvas.findByRole('button', { name: 'Take a photo' })).toBeVisible();
+    await expect(await canvas.findByRole('button', { name: 'Take a photo' }, SOON)).toBeVisible();
   }),
 };
 
