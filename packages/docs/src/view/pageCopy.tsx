@@ -4,7 +4,7 @@ import { CheckIcon, ChevronDownIcon, CopyIcon } from '@najimu/icons/preact';
 import { Button, ButtonGroup, Menu, MenuItem } from '@najimu/ui/preact';
 import { useEffect, useState } from 'preact/hooks';
 
-import { markdownPath, type Page } from './page';
+import { LLMS_FILE, markdownPath, topOf, type Page } from './page';
 import { useLanguage } from './site';
 
 /** How long the mark stays. */
@@ -57,6 +57,7 @@ export function PageCopy({ page }: { page: Page }) {
               }
             />
           </span>
+          <MenuItem title={words.openList} href={topOf(page) + LLMS_FILE} />
         </Menu>
       </ButtonGroup>
     </div>

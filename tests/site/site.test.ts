@@ -44,7 +44,7 @@ describe('sidebarFromReadme', () => {
         items: [
           { text: 'Frameworks', link: '/start/index.md' },
           { text: 'React', link: '/start/react.md' },
-          { text: 'Hono/jsx', link: '/start/hono.md' },
+          { text: 'hono/jsx', link: '/start/hono.md' },
         ],
       },
     ]);
