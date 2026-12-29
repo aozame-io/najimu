@@ -27,7 +27,7 @@ Yes. Give `UiProvider` your colors, corners, spaces and fonts, in light and dark
 
 ## Can I use it in Next.js and in server components?
 
-Yes. See [Next.js and server components](./install.md#nextjs-and-server-components) for the file that `UiProvider` needs.
+Yes. See [Next.js and server components](./frameworks/nextjs.md) for the file that `UiProvider` needs.
 
 ## Which browsers does it support?
 

@@ -2,6 +2,19 @@
 import { textOfHtml } from './html';
 import type { Entry } from './search';
 
+const CODE = /<pre[\s>][\s\S]*?<\/pre>/gu;
+
+/** The same without the code, which says little about the meaning. It stays below a heading that has nothing else. */
+export function proseEntries(path: string, title: string, html: string): Entry[] {
+  const prose = new Map(
+    searchEntries(path, title, html.replaceAll(CODE, ' ')).map(({ id, text }) => [id, text]),
+  );
+  return searchEntries(path, title, html).map((entry) => {
+    const text = prose.get(entry.id) ?? '';
+    return text === '' ? entry : Object.assign(entry, { text });
+  });
+}
+
 /** Tables and code can be found too, as the text below their heading. The id has to be the first attribute. */
 export function searchEntries(path: string, title: string, html: string): Entry[] {
   return html.split(/(?=<h[1-6] id=")/u).flatMap((part) => {

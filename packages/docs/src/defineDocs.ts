@@ -1,5 +1,5 @@
 /** Checks the config of a project, and fills in what it left out. */
-import type { Docs, DocsConfig, FullLanguage, Language } from './config';
+import type { Docs, DocsConfig, FullLanguage, Language, MeaningOptions } from './config';
 import { wordsFor } from './words';
 
 const stop = (what: string): never => {
@@ -55,6 +55,17 @@ function matcher(globs: readonly string[]): (page: string) => boolean {
   return (page) => all.some((glob) => glob.match(page));
 }
 
+/** The top pages say a little of everything. */
+function meaningOf(
+  given: boolean | MeaningOptions | undefined,
+  guides: readonly string[],
+): Docs['hasMeaning'] {
+  if (given === undefined || given === false) return undefined;
+  const tops = ['', ...guides.map((guide) => `${guide}/`)].map((folder) => `${folder}index.md`);
+  const isLeftOut = matcher([...tops, ...((given === true ? {} : given).exclude ?? [])]);
+  return (page) => !isLeftOut(page);
+}
+
 export function defineDocs(config: DocsConfig): Docs {
   const { name, repository, docs = 'docs', languages, exclude = [], folders = [], theme } = config;
   const { href: url, pathname: base } = siteUrl(config.url);
@@ -72,6 +83,11 @@ export function defineDocs(config: DocsConfig): Docs {
     .replaceAll(/[^\p{L}\p{N}]+/gu, '-')
     .replaceAll(/^-|-$/gu, '');
   if (key === '') return stop('name needs a letter');
+  const meaning = config.search?.meaning;
+  const codes = Object.keys(languages);
+  const meaningIn = (typeof meaning === 'object' ? meaning.languages : undefined) ?? codes;
+  const unknown = meaningIn.find((one) => !codes.includes(one));
+  if (unknown !== undefined) return stop(`search.meaning: ${unknown} is not in languages`);
   const { blocks = {}, head = [], pages = {}, styles = [], nav = [] } = config;
   const unnamed = Object.keys(blocks).find((one) => !BLOCK.test(one));
   if (unnamed !== undefined)
@@ -121,6 +137,8 @@ export function defineDocs(config: DocsConfig): Docs {
     blocks,
     isWide: matcher(config.wide ?? []),
     searchMore: config.search?.more,
+    hasMeaning: meaningOf(meaning, Object.keys(guides)),
+    meaningIn,
     expand: config.expand ?? ((markdown) => markdown),
     isOutdated: config.isOutdated,
     codeLanguages: config.codeLanguages ?? [],

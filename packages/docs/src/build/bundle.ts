@@ -6,6 +6,7 @@ import { fileURLToPath } from 'node:url';
 import type { BunPlugin } from 'bun';
 
 import type { Docs } from '../config';
+import { runtimeFile } from '../meaning/model';
 import { pageIsland } from '../view/island';
 import type { Site } from '../view/site';
 
@@ -23,6 +24,7 @@ const FOLDER = 'assets';
 const CLIENT = 'client';
 /** By its name in the package: this file may be in a bundle. */
 const VIEW = fileURLToPath(import.meta.resolve('@najimu/docs/view'));
+const MEANING = fileURLToPath(import.meta.resolve('@najimu/docs/meaning'));
 
 /** Changes only with the content. */
 const named = (name: string, content: ArrayBuffer | string, type: string): string =>
@@ -61,8 +63,10 @@ const literal = (value: unknown): string =>
     (sign) => `\\u${(sign.codePointAt(0) ?? 0).toString(16).padStart(4, '0')}`,
   );
 
+type Client = { root: string; meaning: string | undefined };
+
 /** The script that starts the pages, with the config and the files of the project in it. */
-function clientOf(docs: Docs, site: Site, root: string): string {
+function clientOf(docs: Docs, site: Site, { root, meaning }: Client): string {
   const load = (file: string): string => `() => import(${literal(resolve(root, file))})`;
   const islands = [
     ...Object.entries(docs.blocks),
@@ -77,6 +81,7 @@ function clientOf(docs: Docs, site: Site, root: string): string {
     `start(${literal(site)}, {`,
     `islands: {\n${islands.join('\n')}\n},`,
     ...(docs.searchMore === undefined ? [] : [`more: ${load(docs.searchMore)},`]),
+    ...(meaning === undefined ? [] : [`meaning: ${JSON.stringify(meaning)},`]),
     '});',
     '',
   ].join('\n');
@@ -88,7 +93,20 @@ type Options = {
   out: string;
   /** For files on the way. In the project, so that they find its packages. */
   cache: string;
+  /** With the search by meaning, whose other files `writeMeaning` writes. */
+  meaning?: boolean;
 };
+
+/** The worker of the search by meaning. Apart from the rest: hardly any page needs it. */
+async function writeWorker(out: string): Promise<string> {
+  // Says what to install where it is not there, which Bun would not
+  runtimeFile();
+  const { outputs } = await Bun.build({ entrypoints: [MEANING], minify: true });
+  const script = (await outputs[0]?.text()) ?? '';
+  const path = named('meaning', script, 'js');
+  await Bun.write(join(out, path), script);
+  return path;
+}
 
 /** Notes which CSS a bundle has, or leaves out what is noted already. */
 const cssPlugin = (known: Set<string>, isKnown: boolean): BunPlugin => ({
@@ -106,10 +124,9 @@ const cssPlugin = (known: Set<string>, isKnown: boolean): BunPlugin => ({
 export async function bundle(docs: Docs, site: Site, options: Options): Promise<Assets> {
   const { root, out, cache } = options;
   const entry = join(cache, `${CLIENT}.ts`);
-  await Promise.all([
-    mkdir(join(out, FOLDER), { recursive: true }),
-    Bun.write(entry, clientOf(docs, site, root)),
-  ]);
+  await mkdir(join(out, FOLDER), { recursive: true });
+  const meaning = options.meaning === true ? await writeWorker(out) : undefined;
+  await Bun.write(entry, clientOf(docs, site, { root, meaning }));
   const known = new Set<string>();
   const [{ outputs }, fonts] = await Promise.all([
     Bun.build({

@@ -5,10 +5,23 @@ in the [releases on GitHub](https://github.com/aozame-io/najimu/releases).
 
 ```sh
 bun add @najimu/ui         # 0.1.4
-bun add @najimu/ui@alpha   # 0.2.0-alpha.6
+bun add @najimu/ui@alpha   # 0.2.0-alpha.7
 ```
 
 All `@najimu` packages of an app need the same version.
+
+## 0.2.0-alpha.7
+
+- The search of `@najimu/docs` finds pages by what a sentence means, with `search.meaning`:
+  [Search by meaning](https://github.com/aozame-io/najimu/tree/main/packages/docs#search-by-meaning)
+- `CommandPalette` takes `ready`, which keeps the choice where it is when more comes above it: [Menus, dialogs and popovers](./components/overlays.md#all-actions-by-name)
+- On a phone, the column that names the rows of a table gets narrower than before, so that a table with a few columns fits without scrolling:
+  [Lists and tables](./components/data.md#tables-on-a-phone)
+- `@najimu/maps` and `@najimu/street-map` in one app no longer change the look of each other's map and its buttons
+- A `TextField` with `before` or `after` no longer sticks out of a narrow form
+- `astro build` keeps the styles of the components that are in no island. The setting `vite.resolve.noExternal` for Najimu can go: [Astro](./frameworks/astro.md)
+- The guide has pages for [React](./frameworks/react.md), [Next.js](./frameworks/nextjs.md), [Astro](./frameworks/astro.md), [Preact](./frameworks/preact.md) and
+  [Hono](./frameworks/hono.md)
 
 ## 0.2.0-alpha.6
 

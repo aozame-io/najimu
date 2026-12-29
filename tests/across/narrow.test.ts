@@ -192,6 +192,25 @@ describe.each(FRAMEWORKS)('%s', (framework) => {
     },
   );
 
+  test('on a phone of 360px a table with a button, names and a value does not scroll', async () => {
+    await pages.view.resize(360, 800);
+    await pages.load(framework);
+    const { room, reach, name, line } = await run<
+      Record<'room' | 'reach' | 'name' | 'line', number>
+    >(`(() => {
+      const table = document.querySelector('#narrow-numbers [role="region"]');
+      const name = table.querySelector('tbody th > div').getBoundingClientRect().width;
+      const line = Number(getComputedStyle(table.querySelector('tbody th'), '::after').opacity);
+      return { room: table.clientWidth, reach: table.scrollWidth, name, line };
+    })()`);
+    await pages.view.resize(800, 600);
+    expect(reach).toBe(room);
+    // Nothing is below the names
+    expect(line).toBe(0);
+    // 5 characters: a name can still be read
+    expect(name).toBeGreaterThanOrEqual(80);
+  });
+
   test.each(['oldest', 'newest'])(
     'periods one after the other take one narrow lane, and all can be seen: %s first',
     async (order) => {

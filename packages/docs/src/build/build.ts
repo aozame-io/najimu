@@ -5,8 +5,9 @@ import { join, posix, resolve } from 'node:path';
 import { currentChannel, type CurrentChannel } from '../channels';
 import { localized, type Docs } from '../config';
 import { LLMS_FILE, llmsText } from '../llms';
-import { deadLinks, guideOf, originalPages, readSidebar } from '../pages';
-import { searchEntries } from '../searchEntries';
+import { writeMeaning, type PageEntries } from '../meaning/write';
+import { deadLinks, guideOf, originalPages, readSidebar, translationOf } from '../pages';
+import { proseEntries, searchEntries } from '../searchEntries';
 import { sitemapOf } from '../sitemap';
 import { markdownPath } from '../view/page';
 import { bundle } from './bundle';
@@ -120,6 +121,29 @@ const searchIn = (code: string | undefined, all: readonly Built[]): string =>
       .flatMap(({ page, text }) => searchEntries(page.path, page.title, text)),
   );
 
+/** What can be found by its meaning, page by page. */
+function meanings(
+  docs: Docs,
+  hasMeaning: (page: string) => boolean,
+  all: readonly Built[],
+): PageEntries[] {
+  const sourceOf = (file: string): string =>
+    (translationOf(docs, file)?.source ?? file).replace(/\.html$/u, '.md');
+  const pages = Map.groupBy(all, ({ file }) => sourceOf(file));
+  return [...pages].flatMap(([source, own]) =>
+    hasMeaning(source)
+      ? [
+          new Map(
+            own.map(({ page, text }) => [
+              page.code ?? docs.code,
+              proseEntries(page.path, page.title, text),
+            ]),
+          ),
+        ]
+      : [],
+  );
+}
+
 export async function buildDocs(docs: Docs, options: BuildOptions = {}): Promise<BuiltSite> {
   const { root = process.cwd(), channel = currentChannel(docs, process.env) } = options;
   const out = resolve(root, docs.out);
@@ -128,8 +152,9 @@ export async function buildDocs(docs: Docs, options: BuildOptions = {}): Promise
   if (lost.length > 0) throw new Error(lost.join('\n'));
   await empty(out);
   const site = await siteOf(docs, root);
+  const cache = cacheOf(root);
   const [assets, pages] = await Promise.all([
-    bundle(docs, site, { root, out, cache: cacheOf(root) }),
+    bundle(docs, site, { root, out, cache, meaning: docs.hasMeaning !== undefined }),
     createPages(docs, { root, channel, site }),
   ]);
   const files = await pages.list();
@@ -148,6 +173,11 @@ export async function buildDocs(docs: Docs, options: BuildOptions = {}): Promise
     ),
     writeLlms(docs, folder, out, docs.url + channel.path),
     copyFiles(docs, folder, out, built),
+    ...(docs.hasMeaning === undefined
+      ? []
+      : [
+          writeMeaning(meanings(docs, docs.hasMeaning, built), { original: docs.code, out, cache }),
+        ]),
     // Only the root is for search engines: the other channels have the same pages
     ...(channel.path === ''
       ? [

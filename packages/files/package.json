@@ -1,6 +1,6 @@
 {
   "name": "@najimu/files",
-  "version": "0.2.0-alpha.6",
+  "version": "0.2.0-alpha.7",
   "private": true,
   "description": "File lists, uploads, previews of tables, JSON and fonts, and comments on them, for React, Preact and hono/jsx",
   "keywords": [

@@ -118,6 +118,12 @@ export type DocsConfig = {
   search?: {
     /** A script whose default export finds more rows for the search: `SearchMore`. */
     more?: string;
+    /**
+     * Shows up to three pages with a similar meaning above the others when the reader types a sentence, in any language of
+     * the site: "how do I show a friend what changed" finds a page about comparing. It needs `onnxruntime-web`. The first
+     * reader's question that needs it loads about 17 MB in the background, once, and not when the browser saves data.
+     */
+    meaning?: boolean | MeaningOptions;
   };
   /** Changes the Markdown of a page first, for marks of the project's own. `ai` is the copy for `llms.txt`. */
   expand?: (markdown: string, page: ExpandedPage) => string;
@@ -129,6 +135,13 @@ export type DocsConfig = {
   out?: string;
   /** The names in `localStorage`, else made from `name`. Sites on one domain share it, so they must differ. */
   storage?: { language?: string; theme?: string; layout?: string };
+};
+
+export type MeaningOptions = {
+  /** Pages that it does not show, such as news: globs from the folder of the pages. The top page never is. */
+  exclude?: readonly string[];
+  /** Only for readers of these languages, by their keys. Else for all of them. */
+  languages?: readonly string[];
 };
 
 export type ExpandedPage = {
@@ -169,6 +182,10 @@ export type Docs = Readonly<{
   blocks: Readonly<Record<string, string | StaticBlock>>;
   isWide: (page: string) => boolean;
   searchMore: string | undefined;
+  /** Whether a page can be found by its meaning. Not there where that is off. */
+  hasMeaning: ((page: string) => boolean) | undefined;
+  /** The keys of the languages whose readers can find it so. */
+  meaningIn: readonly string[];
   expand: (markdown: string, page: ExpandedPage) => string;
   isOutdated: ((original: string, translated: string) => boolean) | undefined;
   codeLanguages: readonly string[];

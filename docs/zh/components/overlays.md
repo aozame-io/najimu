@@ -424,7 +424,8 @@ export default function Commands() {
 
 如果还要在服务器上查找（例如客户），请传入 `onSearch`。文字每次变化时都会调用它，此时面板按原样显示 `commands`，所以应用自己的操作也要由你筛选。查找期间请像
 [`ComboBox`](./choosing.md#find-by-typing) 一样用 `loading` 告知。
+要在已显示的内容上方稍后再添加时，把原来排在第一的命令的 id 传给 `ready`，按 Enter 执行的就不会变。
 
 <!-- props: CommandPalette Command -->
 
-<!-- translated from: 491c5eafa24b -->
+<!-- translated from: 0504a78a8ba6 -->

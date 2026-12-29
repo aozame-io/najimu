@@ -12,6 +12,14 @@ Najimu is a set of components for React, Preact and hono/jsx, with `@najimu/icon
 - [Install](./install.md)
 - [What's new](./whats-new.md)
 - [Upgrading](./upgrading.md)
+
+## Frameworks
+
+- [React](./frameworks/react.md)
+- [Next.js](./frameworks/nextjs.md)
+- [Astro](./frameworks/astro.md)
+- [Preact](./frameworks/preact.md)
+- [Hono](./frameworks/hono.md)
 - [Without a framework](./without-a-framework.md)
 
 ## AI

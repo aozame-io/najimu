@@ -22,7 +22,7 @@
 
 ## 可以在 Next.js 和服务器组件中使用吗？ {#can-i-use-it-in-nextjs-and-in-server-components}
 
-可以。`UiProvider` 需要单独的文件，写法请看 [Next.js 和服务器组件](./install.md#nextjs-and-server-components)。
+可以。`UiProvider` 需要单独的文件，写法请看 [Next.js 和服务器组件](./frameworks/nextjs.md)。
 
 ## 支持哪些浏览器？ {#which-browsers-does-it-support}
 
@@ -44,4 +44,4 @@ Najimu 不收集任何数据。有些组件会从你给出的地址加载内容�
 
 请[在 GitHub 上提交 issue](https://github.com/aozame-io/najimu/issues)，用英文或日文均可。请写明版本、框架和浏览器。
 
-<!-- translated from: e7894268d230 -->
+<!-- translated from: a9b5a4bbcd78 -->

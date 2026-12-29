@@ -15,6 +15,7 @@ export type {
   Guide,
   Language,
   Localized,
+  MeaningOptions,
   NavItem,
   PageInfo,
   StyleFile,

@@ -5,10 +5,20 @@
 
 ```sh
 bun add @najimu/ui         # 0.1.4
-bun add @najimu/ui@alpha   # 0.2.0-alpha.6
+bun add @najimu/ui@alpha   # 0.2.0-alpha.7
 ```
 
 アプリで使う `@najimu` のパッケージは、全部同じ版にそろえてください。
+
+## 0.2.0-alpha.7 {#020-alpha7}
+
+- `@najimu/docs` に `search.meaning` を書くと、文で検索したときに意味の近いページも出ます。[使い方（英語）](https://github.com/aozame-io/najimu/tree/main/packages/docs#search-by-meaning)を見てください
+- `CommandPalette` に `ready` を渡すと、上に行が後から足されても、選んでいる所が動きません。[メニュー、ダイアログ、ポップオーバー](./components/overlays.md#all-actions-by-name)を見てください
+- スマホで、表の行の名前の列が前より狭くなるようにしました。列の少ない表なら、横にスクロールせずに収まります。[一覧と表](./components/data.md#tables-on-a-phone)を見てください
+- `@najimu/maps` と `@najimu/street-map` を同じアプリで使っても、地図とボタンの見た目が互いに変わらなくなりました
+- `before` や `after` を付けた `TextField` が、狭いフォームからはみ出さなくなりました
+- `astro build` で、アイランドの外にある部品のスタイルが消えなくなりました。Najimu のために書いた `vite.resolve.noExternal` は消せます。[Astro](./frameworks/astro.md)を見てください
+- ガイドに、[React](./frameworks/react.md)、[Next.js](./frameworks/nextjs.md)、[Astro](./frameworks/astro.md)、[Preact](./frameworks/preact.md)、[Hono](./frameworks/hono.md)のページが入りました
 
 ## 0.2.0-alpha.6 {#020-alpha6}
 
@@ -123,4 +133,4 @@ bun add @najimu/ui@alpha   # 0.2.0-alpha.6
 - [0.1.1](https://github.com/aozame-io/najimu/releases/tag/v0.1.1): `Carousel` と `EventTimeline` を直し、`ScatterChart` で日付と時刻を使えるようにしました。[ページを調べる道具](./components/page-tools.md)も入りました
 - [0.1.0](https://github.com/aozame-io/najimu/releases/tag/v0.1.0): 最初の版です
 
-<!-- translated from: 67704e6e369f -->
+<!-- translated from: e4b047b50f77 -->
