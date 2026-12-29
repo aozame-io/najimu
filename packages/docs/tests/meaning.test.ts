@@ -2,6 +2,7 @@
 import { describe, expect, test } from 'bun:test';
 
 import { DIMENSIONS } from '../src/meaning/files';
+import { smaller } from '../src/meaning/model';
 import { nearest } from '../src/meaning/nearest';
 import { isEnough, isTypedOn } from '../src/meaning/order';
 import { rowsOf } from '../src/meaning/write';
@@ -29,6 +30,24 @@ describe('言葉の結果だけで足りるか', () => {
     expect(isEnough('How do I report a bug?', ['FAQ > How do I report a bug?'])).toBe(true);
     expect(isEnough('不具合を知らせるには', ['FAQ > 不具合を知らせるには'])).toBe(true);
   });
+});
+
+test('ブラウザーに渡すモデルは、選んだ語の行だけを、同じ順に持つ', () => {
+  const half = DIMENSIONS / 2;
+  const rows = ['<bos>', '<eos>', 'a', 'b', 'c'];
+  const { names, steps, words } = smaller(
+    {
+      runtime: new Uint8Array(),
+      encoder: new Uint8Array(),
+      names: rows.slice(2),
+      steps: Float32Array.from(rows, (_, i) => i),
+      words: Uint8Array.from({ length: rows.length * half }, (_, i) => Math.floor(i / half)),
+    },
+    (word) => word !== 1,
+  );
+  expect(names).toEqual(['a', 'c']);
+  expect([...steps]).toEqual([0, 1, 2, 4]);
+  expect([0, 1, 2, 3].map((row) => words[row * half + half - 1])).toEqual([0, 1, 2, 4]);
 });
 
 test('続きを打つ間は同じ質問で、別の文を貼ったら違う質問', () => {

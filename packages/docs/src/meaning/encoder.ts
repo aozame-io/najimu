@@ -10,7 +10,7 @@ import { DIMENSIONS } from './files';
 /** The input that takes the rows of the table. */
 const WORDS_INPUT = 'embeddings.tok_embeddings.weight_quantized';
 /** Row 0 is the start of a text and row 1 its end. The words come after them. */
-const FIRST_WORD = 2;
+export const FIRST_WORD = 2;
 /** What stands for 0 in the table that the model was made with. */
 const ZERO = 128;
 /** The model reads so many words of a text. */

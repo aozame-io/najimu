@@ -128,7 +128,7 @@ export type DocsConfig = {
     /**
      * Shows up to three pages with a similar meaning above the others when the reader types a sentence, in any language of
      * the site: "how do I show a friend what changed" finds a page about comparing. It needs `onnxruntime-web`. The first
-     * reader's question that needs it loads about 17 MB in the background, once, and not when the browser saves data.
+     * reader's question that needs it loads about 18 MB in the background, once, and not when the browser saves data.
      */
     meaning?: boolean | MeaningOptions;
   };

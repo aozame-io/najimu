@@ -153,9 +153,9 @@ defineDocs({
 - The first row is ready for Enter. Where the pages come late, as while the model is loading, the choice stays on the row it was on.
 - `languages: ['en', 'ja']` has it only for readers of those, such as where it finds no more than the words do.
 - It all happens in the reader's browser, and nothing they type is sent. The first question that needs it loads about
-  17 MB in the background, once. A browser that saves data, or has a very slow line, does not load it.
+  18 MB in the background, once. A browser that saves data, or has a very slow line, does not load it.
 - `exclude` keeps out pages that are a little near to everything, such as news.
-- The build gets the model (15 MB) from GitHub, checks it, and keeps it in `node_modules/.cache/najimu-docs`. Reading the
+- The build gets the model (25 MB) from GitHub, checks it, and keeps it in `node_modules/.cache/najimu-docs`. Reading the
   pages takes about half a minute for 80 pages in three languages. `najimu-docs dev` has only the usual search.
 - It works best in English, Japanese and Chinese: the model knows few words of other languages.
 
