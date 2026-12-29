@@ -30,6 +30,27 @@ test.describe('what opens over the page', () => {
     });
   });
 
+  test('should close the commands with a tap beside them, not with marking the text of the field', async ({
+    page,
+  }) => {
+    await openStory(page, 'components-commandpalette--default');
+    const opener = button(page, 'Commands…');
+    const palette = page.getByRole('dialog');
+    await opener.click();
+    const field = palette.getByRole('combobox');
+    await field.fill('night');
+    const { x } = await boxOf(palette);
+    const middle = await middleOf(field);
+    await drag(page, middle, x / 2 - middle.x, 0);
+    await expect(palette).toBeVisible();
+    await page.mouse.click(x / 2, middle.y);
+    await expect(palette).toBeHidden();
+    await expect(opener).toBeFocused();
+    // The next one begins with all there is
+    await opener.click();
+    await expect(field).toHaveValue('');
+  });
+
   test('should keep the focus in a drawer, and the page behind it still', async ({ page }) => {
     await openStory(page, 'components-drawer--side');
     await page.evaluate(() => {

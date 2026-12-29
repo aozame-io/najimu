@@ -112,6 +112,38 @@ describe('a palette whose commands are found elsewhere', () => {
     expect(onSearch.mock.calls).toEqual([['ada'], ['']]);
   });
 
+  test('is closed by a press beside it, not by one that began in it', async () => {
+    const onClose = mock();
+    draw(ui.CommandPalette, {
+      title: 'Go to',
+      searchLabel: 'Find',
+      commands: COMMANDS,
+      onClose,
+      open: true,
+    });
+    await flush();
+    const dialog = one('dialog');
+    dialog.getBoundingClientRect = () => new DOMRect(20, 80, 300, 400);
+    const at = (name: string, x: number, target: Element = dialog) =>
+      target.dispatchEvent(new MouseEvent(name, { clientX: x, clientY: 200, bubbles: true }));
+    const pressAt = (from: number, to: number) => {
+      at('pointerdown', from);
+      at('click', to);
+    };
+    pressAt(30, 30);
+    pressAt(30, 5);
+    pressAt(5, 30);
+    at('click', 5);
+    at('pointerdown', 5, one('input'));
+    at('click', 5, one('input'));
+    expect(onClose).not.toHaveBeenCalled();
+    pressAt(5, 5);
+    expect(onClose).toHaveBeenCalledTimes(1);
+    expect(dialog.hasAttribute('open')).toBe(false);
+    await flush(60);
+    expect(onClose).toHaveBeenCalledTimes(1);
+  });
+
   test('keeps the choice on `ready` when others come above it, until the arrows are used', async () => {
     const run = mock<(id: string) => void>();
     const show = (ids: readonly string[], ready?: string) =>

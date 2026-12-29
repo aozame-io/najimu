@@ -124,7 +124,8 @@ export const PROPS_ZH: Readonly<Record<string, string>> = {
     '`Button` 的 `opens` 所写的名称。自己保存 `open` 的应用不需要它。',
   'Whether it is open, where the app keeps that: for a shortcut, such as Ctrl K. As in `Dialog`.':
     '是否打开，用于应用自己保存时：例如 Ctrl K 这样的快捷键。与 `Dialog` 相同。',
-  'It was closed: by Escape, or by running a command.': '按 Escape 或运行命令而关闭时调用。',
+  'It was closed: by Escape, by a press beside it, or by running a command.':
+    '按 Escape、点按外侧或运行命令而关闭时调用。',
   'What the `opens` and `closes` of a `Button` name. An app that keeps `open` needs none.':
     '`Button` 的 `opens` 和 `closes` 所写的名称。自己保存 `open` 的应用不需要它。',
   'Whether it is open, where the app keeps that: to open it from a shortcut or after an answer. The browser closes it too, on Escape: say `onClose={() => setOpen(false)}`. Left out, it is opened by the `opens` of a `Button`.':
