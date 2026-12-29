@@ -43,6 +43,9 @@
 
 .log-text {
   flex: 1;
+
+  /* Else a `<code>` has the font of the browser */
+  font-family: inherit;
   word-break: break-all;
   white-space: pre-wrap;
 }

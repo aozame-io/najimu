@@ -150,7 +150,10 @@ defineDocs({
 
 - Up to three pages come above the others when the reader types a sentence. A few words, and words that are in a heading,
   bring the same as before.
-- The first row is ready for Enter. Where the pages come late, as while the model is loading, the choice stays on the row it was on.
+- The first row is ready for Enter. Pages that come up to three seconds after the other rows take that place too, and Enter
+  then waits for a moment, so that nobody opens a page they have not seen. The choice stays on the row it was on where the
+  reader has moved the pointer, scrolled or used the arrow keys, and where the pages come later still, as while the model
+  loads for the first time.
 - `languages: ['en', 'ja']` has it only for readers of those, such as where it finds no more than the words do.
 - It all happens in the reader's browser, and nothing they type is sent. The first question that needs it loads about
   18 MB in the background, once. A browser that saves data, or has a very slow line, does not load it.

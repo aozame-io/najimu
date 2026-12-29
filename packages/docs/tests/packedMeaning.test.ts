@@ -116,10 +116,43 @@ describe('意味の近いページも出す検索', () => {
       await until("location.pathname === '/kura/ja/writing/'");
     }, 60_000);
 
-    test('遅れて来たら動かさない。次の文からは、いちばん上を選ぶ', async () => {
+    test('少し遅れても、何も触っていなければ、いちばん上に移る。移った直後の Enter では開かない', async () => {
+      const { ask, answerAfter, look, press, until } = await openFake('ja/install');
+      await ask(QUESTION);
+      // 移ってすぐに押したことにする。別々に送ると、試験の機械が遅いときに間が空く
+      await look(`(() => {
+        const list = ${LIST};
+        new MutationObserver((_, self) => {
+          if (list.querySelector('[role=group]').ariaLabel !== '意味の近いページ') return;
+          self.disconnect();
+          setTimeout(() => {
+            document.querySelector('dialog[open] input').dispatchEvent(
+              new KeyboardEvent('keydown', { key: 'Enter', bubbles: true, cancelable: true }));
+            globalThis.hasPressed = true;
+          }, 100);
+        }).observe(list, { childList: true, subtree: true });
+      })()`);
+      await answerAfter(1500);
+      expect(await look(CHOSEN)).toBe('意味の近いページ');
+      await until('globalThis.hasPressed === true');
+      await Bun.sleep(600);
+      expect(await look('location.pathname')).toBe('/kura/ja/install');
+      await press('Enter');
+      await until("location.pathname === '/kura/ja/writing/'");
+    }, 60_000);
+
+    test('待つ間にマウスを動かしたら、少し遅れた答えでも動かさない', async () => {
       const { ask, answerAfter, look } = await openFake('ja/install');
       await ask(QUESTION);
-      await answerAfter(2000);
+      await look("void dispatchEvent(new PointerEvent('pointermove', { movementX: 3 }))");
+      await answerAfter(1500);
+      expect(await look(CHOSEN)).toBe('入れる');
+    }, 60_000);
+
+    test('大きく遅れて来たら動かさない。次の文からは、いちばん上を選ぶ', async () => {
+      const { ask, answerAfter, look } = await openFake('ja/install');
+      await ask(QUESTION);
+      await answerAfter(4000);
       expect(await look(CHOSEN)).toBe('入れる');
       await ask(`${QUESTION}ね`);
       expect(await look(CHOSEN)).toBe('意味の近いページ');
