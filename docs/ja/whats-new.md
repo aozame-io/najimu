@@ -122,4 +122,4 @@ bun add @najimu/ui@alpha   # 0.2.0-alpha.6
 - [0.1.1](https://github.com/aozame-io/najimu/releases/tag/v0.1.1): `Carousel` と `EventTimeline` を直し、`ScatterChart` で日付と時刻を使えるようにしました。[ページを調べる道具](./components/page-tools.md)も入りました
 - [0.1.0](https://github.com/aozame-io/najimu/releases/tag/v0.1.0): 最初の版です
 
-<!-- translated from: c14dc1cc2aeb -->
+<!-- translated from: de6a15032629 -->

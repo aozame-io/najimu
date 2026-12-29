@@ -112,4 +112,4 @@ bun add @najimu/ui@alpha   # 0.2.0-alpha.6
 - [0.1.1](https://github.com/aozame-io/najimu/releases/tag/v0.1.1)：修正了 `Carousel` 和 `EventTimeline`，`ScatterChart` 可以使用日期和时间，并加入了[检查页面的工具](./components/page-tools.md)
 - [0.1.0](https://github.com/aozame-io/najimu/releases/tag/v0.1.0)：第一个版本
 
-<!-- translated from: c14dc1cc2aeb -->
+<!-- translated from: de6a15032629 -->
