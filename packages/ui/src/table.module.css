@@ -47,7 +47,11 @@
  */
 @media (width <= 760px) {
   .scroll {
-    --table-name-width: 10em;
+    /*
+     * About a quarter of the window, from 5 to 10 characters: on the narrowest phones (360px) there is still
+     * room for the button of a row and a column of numbers, without scrolling.
+     */
+    --table-name-width: clamp(5em, 24vw, 10em);
 
     isolation: isolate;
   }
@@ -111,6 +115,8 @@
     .name::after,
     .table:not(:has([rowspan], [colspan])) tbody th:first-child::after,
     .table:not(:has([rowspan], [colspan])):has(tbody th:first-child) thead th:first-child::after {
+      /* A table with room for everything has no scrolling to go with, and no line */
+      opacity: 0;
       animation: shown linear both;
       animation-timeline: scroll(inline);
       animation-range: 0 4px;
@@ -125,8 +131,8 @@
 }
 
 @keyframes shown {
-  from {
-    opacity: 0;
+  to {
+    opacity: 1;
   }
 }
 

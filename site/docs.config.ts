@@ -68,6 +68,7 @@ export default defineDocs({
     './site/view/colors.css',
     './site/view/guide.css',
     { file: PREVIEW_STYLES, pages: WITH_TILES },
+    { file: './site/view/pictures.css', pages: WITH_TILES },
   ],
   // 日本語の書体。scripts/site.ts がビルドの最後に作る（site:dev には無く、端末のフォントになる）
   head: ({ base }) => [`<link rel="stylesheet" href="${base}${FONT_CSS}">`],

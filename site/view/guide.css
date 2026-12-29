@@ -172,11 +172,11 @@
   margin-block-start: calc(2 * var(--najimu-space-3xl));
 }
 
-.g-tiles li {
+.g-tiles > li {
   position: relative;
 }
 
-.g-tiles li > a {
+.g-tiles > li > a {
   display: block;
   padding-block-start: var(--najimu-space-m);
   font-size: var(--najimu-text-l);
@@ -186,29 +186,29 @@
 }
 
 /* 部品の絵の名前も、語の途中で折らない */
-.g-tiles a:lang(ja) {
+.g-tiles > li > a:lang(ja) {
   line-break: strict;
   word-break: auto-phrase;
 }
 
 /* 絵のどこを押しても開く */
-.g-tiles li > a::after {
+.g-tiles > li > a::after {
   position: absolute;
   inset: 0;
   content: "";
   border-radius: 14px;
 }
 
-.g-tiles li > a:hover {
+.g-tiles > li > a:hover {
   text-decoration: underline;
   text-underline-offset: 4px;
 }
 
-.g-tiles li > a:focus-visible {
+.g-tiles > li > a:focus-visible {
   outline: none;
 }
 
-.g-tiles li > a:focus-visible::after {
+.g-tiles > li > a:focus-visible::after {
   outline: 2px solid var(--najimu-accent-text);
   outline-offset: 2px;
 }
@@ -217,7 +217,7 @@
   position: relative;
   box-sizing: border-box;
   display: grid;
-  place-items: center;
+  place-content: safe center;
   height: 176px;
   padding: var(--najimu-space-xl);
   overflow: clip;
@@ -227,17 +227,25 @@
   transition: border-color var(--najimu-motion-fast);
 }
 
-.g-tiles li:hover .g-picture {
+.g-tiles > li:hover .g-picture {
   border-color: var(--najimu-text-muted);
 }
 
-/* 絵は縮めて、頭の方を見せる */
+/* 真ん中に置き、入りきらないものは頭の方を見せる。大きさは site/guide/pictures.ts */
 .g-picture > div {
-  width: 100%;
-  max-height: 100%;
   font-size: var(--najimu-text-m);
   line-height: 1.5;
-  zoom: 0.72;
+}
+
+/* 地図とグラフは、図だけを見せる */
+.g-picture figure > :is(ul, details) {
+  display: none;
+}
+
+/* 開いたメニューは、ボタンの下にそのまま並べる */
+.g-picture details[open] > :not(summary) {
+  position: static;
+  margin-block-start: var(--najimu-space-s);
 }
 
 /* アイコンの一覧（docs/icons.md） */

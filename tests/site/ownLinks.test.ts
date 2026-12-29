@@ -82,7 +82,7 @@ test.each([
   [`${SITE}main/theming#light-and-dark`],
   [`${SITE}alpha/llms.txt`],
   [`${SITE}alpha/catalog/`],
-  [`${SITE}ja/install#nextjs-and-server-components`],
+  [`${SITE}ja/install#with-tailwind-css`],
   [`${SITE}catalog/?path=/docs/a`],
   [`${SITE}apps/`],
   [`${SITE}apps/cafe/?look=neon&lang=ja`],

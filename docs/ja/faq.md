@@ -27,7 +27,7 @@ React 19、Preact 11、Hono 5 と、それより新しい版で使えます（[�
 
 ## Next.js やサーバーコンポーネントで使えますか？ {#can-i-use-it-in-nextjs-and-in-server-components}
 
-使えます。`UiProvider` を置くファイルの作り方は、[Next.js とサーバーコンポーネント](./install.md#nextjs-and-server-components)にあります。
+使えます。`UiProvider` を置くファイルの作り方は、[Next.js とサーバーコンポーネント](./frameworks/nextjs.md)にあります。
 
 ## どのブラウザーで動きますか？ {#which-browsers-does-it-support}
 
@@ -51,4 +51,4 @@ Najimu は、利用状況などを集めていません。ファイルのビュ�
 
 [GitHub の issue](https://github.com/aozame-io/najimu/issues) で報告してください。日本語でも英語でもかまいません。版、フレームワーク、ブラウザーを書いてください。
 
-<!-- translated from: e7894268d230 -->
+<!-- translated from: a9b5a4bbcd78 -->

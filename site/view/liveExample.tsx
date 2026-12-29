@@ -46,7 +46,7 @@ function run(frame: HTMLIFrameElement, address: string): () => void {
 
 export default function LiveExample({ base, language, show = '', height = '0' }: BlockProps) {
   const ref = useRef<HTMLIFrameElement>(null);
-  const address = `${base}${EXAMPLES_DIR}/?show=${show}`;
+  const address = `${base}${EXAMPLES_DIR}/?show=${show}&lang=${language}`;
   useEffect(() => (ref.current === null ? undefined : run(ref.current, address)), [address]);
   const name = show.slice(show.lastIndexOf('-') + 1);
   return (
