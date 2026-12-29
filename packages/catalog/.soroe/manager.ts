@@ -3,6 +3,7 @@ import { addons } from '@soroe/soroe/manager';
 import { languageOf } from '../stories/language';
 import { NAMES, TITLES } from '../texts/labels';
 import { browserLanguage } from '../texts/locales';
+import { LOOKS } from './looks';
 
 /** The language of the last visit, for a reader who chose another one than the browser's. */
 const KEY = 'najimu-catalog-language';
@@ -40,6 +41,8 @@ function language(): string {
 }
 
 addons.setConfig({
+  // Here and not in preview.ts, which loads later: the first visit would begin in the colors of Soroe
+  theme: LOOKS,
   // A first visit shows the components in the reader's language: the samples are translated too
   componentLocale: 'browser',
   sidebar: {
