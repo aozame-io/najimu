@@ -1,12 +1,23 @@
-/** コードの色付け（shiki）。色は Najimu のトークン（`--najimu-code-*`）で決めるので、テーマを替えるとコードの色も変わる。 */
+/** Colors code while building. The colors are classes for the variables `--najimu-code-*`, so the theme sets them. */
 import { createCssVariablesTheme, createHighlighter, type BundledLanguage } from 'shiki';
 
-import { escapeHtml } from './escape';
+import { escapeHtml } from './html';
 
-/** docs/ のコードの言語。足りないものは、ビルドが落ちて分かる */
-const LANGUAGES = ['css', 'diff', 'html', 'js', 'json', 'md', 'sh', 'ts', 'tsx', 'xml'];
+/** Code in any other language stops the build, unless `languages` has it. */
+const LANGUAGES: readonly string[] = [
+  'css',
+  'diff',
+  'html',
+  'js',
+  'json',
+  'md',
+  'sh',
+  'ts',
+  'tsx',
+  'xml',
+];
 
-/** shiki の色 → guide.css のクラス。ここに無い色は、地の文字の色のまま */
+/** What is not here keeps the color of the text. */
 const CLASSES: Record<string, string> = {
   'var(--token-comment)': 'c-comment',
   'var(--token-string)': 'c-string',
@@ -17,18 +28,20 @@ const CLASSES: Record<string, string> = {
   'var(--token-function)': 'c-attr',
 };
 
-/** コード → 色の付いた HTML（`<pre>` は含まない）。1 語ずつの style をクラスにして、HTML を小さくする */
-export async function createHighlight(): Promise<(code: string, language: string) => string> {
+/** Makes code into HTML without the `<pre>`. `languages` are more names or aliases that shiki knows. */
+export async function createHighlight(
+  languages: readonly string[] = [],
+): Promise<(code: string, language: string) => string> {
   const theme = createCssVariablesTheme({ name: 'najimu', variablePrefix: '--' });
   const shiki = await createHighlighter({
     themes: [theme],
-    langs: LANGUAGES,
+    langs: [...new Set([...LANGUAGES, ...languages])],
     langAlias: { svg: 'xml' },
   });
   return (code, language) =>
     shiki
       .codeToTokens(code, {
-        // oxlint-disable-next-line typescript/no-unsafe-type-assertion -- 知らない言語なら shiki が投げて、ビルドが止まる
+        // oxlint-disable-next-line typescript/no-unsafe-type-assertion -- shiki throws for a language it does not know
         lang: (language === '' ? 'text' : language) as BundledLanguage,
         theme: 'najimu',
       })

@@ -8,13 +8,14 @@
  */
 import { join, resolve } from 'node:path';
 
+import { deadLinks, LLMS_FILE, llmsText, originalPages, readSidebar } from '@najimu/docs';
+
 import { buildSamples } from '../samples/build';
 import { deadCatalogLinks } from '../site/catalogLinks';
 import { currentChannel } from '../site/channels';
-import { deadLinks, englishPages, readSidebar } from '../site/docs';
+import config from '../site/docs.config';
 import { buildGuide } from '../site/guide/build';
 import { linkJapaneseFont, writeJapaneseFont } from '../site/japaneseFont';
-import { LLMS_FILE, llmsText } from '../site/llms';
 import { LOCALES, wordsIn } from '../site/locales';
 import { APPS_DIR, BASE, CATALOG_DIR, EXAMPLES_DIR, SITE } from '../site/meta';
 import { buildExamples } from '../site/ui/examples';
@@ -28,9 +29,9 @@ const dist = join(root, 'site/.build/dist');
 const UNLISTED = new Set(['index.md']);
 
 async function problems(): Promise<string[]> {
-  const sidebar = await readSidebar(docs);
+  const sidebar = await readSidebar(config, docs);
   const listed = new Set(sidebar.flatMap(({ items }) => items.map(({ link }) => link.slice(1))));
-  const pages = await englishPages(docs);
+  const pages = await originalPages(config, docs);
   return pages
     .filter((page) => !listed.has(page) && !UNLISTED.has(page))
     .map((page) => `docs/${page} が目次（docs/README.md）に無い`);
@@ -40,7 +41,12 @@ async function problems(): Promise<string[]> {
 async function writeLlms(home: string): Promise<void> {
   await Promise.all(
     [undefined, ...Object.keys(LOCALES)].map(async (code) => {
-      const text = llmsText(home, wordsIn(code).description, await readSidebar(docs, code));
+      const text = llmsText(
+        config,
+        home,
+        wordsIn(code).description,
+        await readSidebar(config, docs, code),
+      );
       await Bun.write(join(dist, code ?? '', LLMS_FILE), text);
     }),
   );
@@ -71,7 +77,9 @@ const html = new Map(
 const base = BASE + channel.path;
 stopOn([
   ...(await headingProblems(translations.current, dist)),
-  ...deadLinks(html, base, markdown),
+  ...deadLinks(config, html, base, markdown).map(
+    ({ page, href }) => `${page} の ${href} の行き先が無い`,
+  ),
 ]);
 const packed = join(root, 'site/.build/cache/ui-examples');
 await buildExamples(docs, join(dist, EXAMPLES_DIR), packed);

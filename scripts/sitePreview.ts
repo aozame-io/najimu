@@ -1,7 +1,8 @@
 /** `mise run site:build` で作ったサイトを、公開したときと同じアドレスの形で開く（`mise run site:preview`）。 */
 import { join, resolve } from 'node:path';
 
-import { pathIn, serveFrom } from '../site/guide/files';
+import { pathIn, serveFrom } from '@najimu/docs';
+
 import { BASE } from '../site/meta';
 
 const dist = resolve(import.meta.dir, '../site/.build/dist');

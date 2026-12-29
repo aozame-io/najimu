@@ -5,9 +5,10 @@
  */
 import { basename } from 'node:path';
 
+import { escapeHtml } from '@najimu/docs';
+
 import { PROPS_JA } from '../../packages/catalog/texts/propsJa';
 import { PROPS_ZH } from '../../packages/catalog/texts/propsZh';
-import { escapeHtml } from '../guide/escape';
 import { translationOf, wordsIn } from '../locales';
 import type { Described, Prop } from './props';
 

@@ -9,9 +9,10 @@
  */
 import { join, relative, resolve } from 'node:path';
 
-import { englishPages, readSidebar } from '../site/docs';
+import { isCurrent, originalPages, readSidebar, stamp } from '@najimu/docs';
+
+import config from '../site/docs.config';
 import { LOCALES, translationOf } from '../site/locales';
-import { isCurrent, stamp } from '../site/translations';
 import { parseBlocks } from '../site/ui/blocks';
 import { DESCRIPTIONS } from '../site/ui/markdown';
 import { describeUi } from '../site/ui/props';
@@ -48,7 +49,7 @@ async function inspect(code: string, english: readonly string[]): Promise<Report
     }
   });
 
-  const sidebar = await readSidebar(DOCS, code);
+  const sidebar = await readSidebar(config, DOCS, code);
   const listed = new Set(
     sidebar.flatMap(({ items }) => items.map(({ link }) => link.slice(code.length + 2))),
   );
@@ -103,7 +104,7 @@ async function untranslatedProps(pages: readonly string[]): Promise<string[]> {
 }
 
 export async function inspectTranslations(): Promise<Report> {
-  const english = [TOC, ...(await englishPages(DOCS))];
+  const english = [TOC, ...(await originalPages(config, DOCS))];
   const reports = await Promise.all(Object.keys(LOCALES).map((code) => inspect(code, english)));
   return {
     problems: reports.flatMap(({ problems }) => problems),

@@ -1,10 +1,12 @@
-/** 初めて来た人に出すサイトの言語（site/firstLanguage.ts） */
+/** 初めて来た人に出すサイトの言語（src/firstLanguage.ts） */
 import { describe, expect, test } from 'bun:test';
 
-import { firstLanguageScript, LANGUAGE_KEY, openFirstLanguage } from '../../site/firstLanguage';
+import { firstLanguageScript, openFirstLanguage } from '../src/firstLanguage';
+import { example } from './example';
 
 const ORIGIN = 'https://example.test';
 const CODES = ['ja', 'zh'];
+const LANGUAGE_KEY = 'example-docs-language';
 
 type Visit = {
   languages?: string[];
@@ -51,7 +53,7 @@ function visit({
       },
     },
   };
-  openFirstLanguage(page, '/najimu/', CODES, LANGUAGE_KEY);
+  openFirstLanguage(page, '/najimu/', CODES, LANGUAGE_KEY, 'en');
   return { opened, saved: saved.get(LANGUAGE_KEY) };
 }
 
@@ -121,6 +123,8 @@ test('ページに書くスクリプトは、それだけで動く', () => {
     localStorage: { getItem: () => null },
   };
   // oxlint-disable-next-line typescript/no-implied-eval, eslint/no-new-func -- 文字列のまま動くことを見る
-  Reflect.apply(new Function('window', firstLanguageScript('/najimu/', CODES)), undefined, [page]);
+  Reflect.apply(new Function('window', firstLanguageScript(example(), '/najimu/')), undefined, [
+    page,
+  ]);
   expect(opened).toEqual(['/najimu/ja/x']);
 });
