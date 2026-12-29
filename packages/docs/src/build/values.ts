@@ -32,8 +32,12 @@ async function logoOf(root: string, file: string | undefined): Promise<string> {
   return /<style|\sid=/u.test(svg) ? `<img src="${escapeHtml(svgUrl(svg))}" alt="">` : svg;
 }
 
-function placesOf(docs: Docs, key: string, code: string | undefined): Place[] {
-  return docs.nav.map(({ text, link }) => {
+function placesOf(
+  docs: Docs,
+  nav: Docs['nav'],
+  { code, key }: { code: string | undefined; key: string },
+): Place[] {
+  return nav.map(({ text, link }) => {
     const title = localized(text, key, docs.code);
     const to = localized(link, key, docs.code);
     if (/^[a-z][\w+.-]*:/iu.test(to)) return { title, href: to, isPage: false };
@@ -60,11 +64,23 @@ export async function siteOf(docs: Docs, root: string): Promise<Site> {
     label: language.label,
     lang: language.lang,
     words: language.words,
-    places: placesOf(docs, key, code),
+    places: placesOf(docs, docs.nav, { code, key }),
+    guides: Object.fromEntries(
+      Object.entries(docs.guides).map(([guide, { nav }]) => [
+        guide,
+        placesOf(docs, nav, { code, key }),
+      ]),
+    ),
     footer: docs.footer === undefined ? '' : localized(docs.footer, key, docs.code),
   }));
   const logo = await logoOf(root, docs.logo);
-  return { name, logo, package: docs.package, links, storage, languages };
+  const guides = Object.fromEntries(
+    Object.entries(docs.guides).map(([key, guide]) => [
+      key,
+      { name: guide.name, package: guide.package, links: guide.links },
+    ]),
+  );
+  return { name, logo, package: docs.package, links, guides, storage, languages };
 }
 
 /** The icon of the tab. */

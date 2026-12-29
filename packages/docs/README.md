@@ -47,6 +47,7 @@ contents, stops the build.
 - `docs/index.md` is the top page. `hero` and `features` between its `---` are drawn as in VitePress.
 - A page without a translation shows the original and says so.
 - `::: info`, `tip`, `warning`, `danger` and `details` make boxes. `## Heading {#id}` sets an id.
+- A picture or a video goes by its path beside the page (`![A window](../images/window.png)`). Only the ones in use are copied.
 - What only GitHub should show goes into an element whose class ends in `github-only`.
 
 ## Config
@@ -73,9 +74,37 @@ What is on it:
 | `folders`       | What you build beside the pages, such as an example app                                   |
 | `resolveLink`   | Sends a link elsewhere                                                                    |
 | `expand`        | Changes the Markdown of a page first, for marks of your own                               |
-| `codeLanguages` | More languages of code, by their names in shiki                                           |
+| `codeLanguages` | Languages of code that only your components use. The ones in the pages are found          |
 | `isOutdated`    | Whether a translation is behind. By default a mark that `stamp` writes tells              |
 | `storage`       | The names in `localStorage`. They come from `name`, so two sites on one domain do not mix |
+
+## Several guides
+
+A repository with several packages can have a guide for each of them on one site:
+
+```ts
+defineDocs({
+  // …
+  nav: [
+    { text: 'PWA', link: 'pwa/index.md' },
+    { text: 'WebView', link: 'webview/index.md' },
+  ],
+  guides: {
+    pwa: {
+      name: '@example/pwa',
+      description: { en: 'Pages that open without a network.', ja: '圏外でも開くページ。' },
+      package: '@example/pwa',
+      nav: [{ text: 'Guide', link: 'pwa/install.md' }],
+    },
+    webview: { name: '@example/webview', description: 'A page in a window of its own.' },
+  },
+});
+```
+
+- The key is a folder in `docs`. It has its own table of contents (`docs/pwa/README.md`, and `docs/ja/pwa/README.md`), its own top page
+  (`docs/pwa/index.md`) and its own `/pwa/llms.txt`.
+- The name, the description, the bar on top and the link to npm change with the guide. What a guide leaves out is that of the site.
+- The search shows the pages of the open guide first, then those of the others.
 
 ## Your own components
 

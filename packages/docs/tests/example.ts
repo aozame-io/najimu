@@ -1,5 +1,6 @@
 /** 試験で使う、Najimu と違うプロジェクトの設定 */
-import { defineDocs, type Docs, type DocsConfig } from '../src/config';
+import type { Docs, DocsConfig } from '../src/config';
+import { defineDocs } from '../src/defineDocs';
 import type { Page } from '../src/view/page';
 
 export const example = (own: Partial<DocsConfig> = {}): Docs =>

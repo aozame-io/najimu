@@ -12,12 +12,18 @@ import { siteHref, type SidebarSection } from './pages';
 /** The name of the file. A translated one is in the folder of its language. */
 export const LLMS_FILE = 'llms.txt';
 
-/** `home` is the address of this build, and `summary` one sentence about the project. */
+export type LlmsGuide = { name: string; summary: string; href: string };
+
+/**
+ * `home` is the address of this build, and `summary` one sentence about the project. `guides` have a list of their own,
+ * and this one leads to them.
+ */
 export function llmsText(
   { name }: Pick<Docs, 'name'>,
   home: string,
   summary: string,
   sections: readonly SidebarSection[],
+  guides: readonly LlmsGuide[] = [],
 ): string {
   const blocks = sections.map(({ text, items }) =>
     [
@@ -31,10 +37,22 @@ export function llmsText(
     '',
     `> ${summary}`,
     '',
-    'Every link below is a page of the documentation as Markdown.',
-    '',
-    blocks.join('\n\n'),
-    '',
+    ...(guides.length === 0
+      ? []
+      : [
+          'Each guide has a list of its pages:',
+          '',
+          ...guides.map((guide) => `- [${guide.name}](${guide.href}): ${guide.summary}`),
+          '',
+        ]),
+    ...(blocks.length === 0
+      ? []
+      : [
+          'Every link below is a page of the documentation as Markdown.',
+          '',
+          blocks.join('\n\n'),
+          '',
+        ]),
   ].join('\n');
 }
 
@@ -47,7 +65,7 @@ export type MarkdownSource = {
   home: string;
   /** The address of the page. */
   url: string;
-  /** Undefined for main, which is not released. */
+  /** Undefined where the site does not say. */
   version: string | undefined;
   /** Changes the text that is not code before anything else, such as marks of the project's own. */
   expand?: (text: string) => string;
@@ -64,7 +82,7 @@ function absolute(docs: Docs, href: string, { file, home }: MarkdownSource): str
 const proseOf = (docs: Docs, text: string, source: MarkdownSource): string =>
   (source.expand?.(text) ?? text)
     .replaceAll(
-      /^<!-- translated from: .*-->$|^<\w+ \/>$|^<div class="najimu-github-only">$|^<\/div>$/gmu,
+      /^<!-- translated from: .*-->$|^<[A-Z][^<>]* \/>$|^<div class="(?:[\w-]+-)?github-only">$|^<\/div>$/gmu,
       '',
     )
     .replaceAll(/^(?<heading>#+ .*?) \{#[^}\s]+\}$/gmu, '$<heading>')
@@ -89,7 +107,7 @@ export function pageMarkdown(docs: Docs, source: MarkdownSource): string {
     '---',
     `title: ${JSON.stringify(title)}`,
     `url: ${url}`,
-    `${docs.key}: ${version ?? 'main (not released on npm yet)'}`,
+    ...(version === undefined ? [] : [`${docs.key}: ${version}`]),
     '---',
     '',
     body,
