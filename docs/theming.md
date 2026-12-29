@@ -151,7 +151,7 @@ export default function OwnLook() {
 - `space` is the space between components in px, 8 unless you set it, and all other spaces grow with it. `headingSize` is the size of page
   headings, `fontWeight` and `fontWeightBold` are how bold text and headings are.
 - `lineHeight` is the height of a line of plain text, as a multiple of its size, 1.45 unless you set it. Headings, code and long texts keep their own.
-- `surfaceRaised` is behind cards, menus, dialogs and buttons. Without it, it is made from your `surface`. `buttonBorder` is the frame of buttons, else `border`.
+- `surfaceRaised` is behind cards, menus, dialogs and buttons. Without it, it is made from your `surface`. `buttonBorder` is the frame of buttons. Without it, it is made from your `text` and `surfaceRaised`.
 - `shadow` is the shadow of what floats, such as menus and dialogs, and `shadowSmall` the small one. Both take any `box-shadow`, or `'none'`.
 - `chartColors: ['accent']` draws the first series of the [charts](./charts.md#colors) and maps in your main color. Add up to seven more colors
   for the other series.
