@@ -19,6 +19,7 @@
   --najimu-control-l: 40px;
   --najimu-control-xl: 44px;
   --g-bar: 60px;
+  --g-nav: 264px;
   --g-side: color-mix(in srgb, var(--najimu-bg) 94%, var(--najimu-text));
 }
 
@@ -88,12 +89,40 @@
     grid-column: 2 / -1;
   }
 
-  /* ロゴは横のメニューの頭にある。閉じているときだけ、上のバーに出す */
+  /* ロゴと版は横のメニューの頭にある。閉じているときだけ、上のバーに出す */
   #guide
     header:has(+ [id$="-pages"]):not(:has([aria-controls$="-pages"][aria-expanded="false"]))
-    .g-home {
+    .g-head {
     display: none;
   }
+
+  /* 出す所は、開いているときと同じ。トップとほかのページを行き来しても、バーは動いて見えない */
+  #guide header:has([aria-controls$="-pages"][aria-expanded="false"]) {
+    & > div:has(> .g-head) {
+      --g-head-end: calc(var(--najimu-space-m) + 1px);
+
+      flex: none;
+      order: -1;
+      width: calc(var(--g-nav) - var(--najimu-space-xl) - var(--g-head-end));
+      margin-inline-end: calc(var(--g-head-end) + var(--najimu-space-xl) - var(--najimu-space-l));
+    }
+
+    & > span:has(> [aria-controls$="-pages"]) {
+      margin-inline-end: auto;
+    }
+  }
+}
+
+/* 狭い画面では、版は横のメニューの頭だけにある */
+@media (width <= 760px) {
+  .g-head > :not(.g-home) {
+    display: none;
+  }
+}
+
+/* 目次の無いページもある。目次のボタンを行き先の手前に置いて、右の端の並びを動かさない */
+#guide header > :is(.g-places, .g-tools, details) {
+  order: 1;
 }
 
 /* 狭い画面では、ロゴはいつも上のバーにある */
