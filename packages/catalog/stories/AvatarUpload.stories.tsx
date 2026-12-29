@@ -73,7 +73,7 @@ export const Default: StoryObj<AvatarUploadProps> = {
     await userEvent.click(canvas.getByRole('button', { name: 'Zoom in' }));
     await userEvent.click(save);
     await waitFor(() => expect(args.onSave).toHaveBeenCalledTimes(1), WRITTEN);
-    await waitFor(() => expect(dialog).not.toBeVisible());
+    await waitFor(() => expect(dialog).not.toBeVisible(), WRITTEN);
     await waitFor(
       () => expect(canvas.getByRole('status')).toHaveTextContent('Picture saved'),
       WRITTEN,

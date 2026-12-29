@@ -45,8 +45,13 @@ export const drag = async (page: Page, from: Point, x: number, y: number): Promi
   await page.mouse.up();
 };
 
-/** The story has played its part: nothing on the page has changed for a while. */
+/**
+ * The story has played its part, and nothing on the page has changed for a while. A quiet page alone does not
+ * say so: a play function also waits, such as for a PDF, and takes the focus after that.
+ */
 export async function settled(page: Page): Promise<void> {
+  // What `gotoStory` waits for
+  await page.waitForFunction('globalThis.__SOROE__?.opened !== undefined');
   await expect(page.locator('#storybook-root > *').first()).toBeVisible();
   await page.evaluate(
     () =>
