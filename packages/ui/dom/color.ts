@@ -30,25 +30,33 @@ type InputProps = Change & {
   /**
    * How the color is written: `#5b5bd6`, `rgb(91 91 214)`, `hsl(240 60% 59.8%)`, `oklch(…)`. `css` takes
    * all that CSS takes for a color, such as `tomato`, `var(--brand)` and `color-mix(…)`, and none (`''`),
-   * and leaves it as it was typed.
+   * and leaves it as it was typed. `text` takes also what is no color, such as `inherit` or the name of a
+   * token, and marks nothing as wrong: only for a value that may be something else than a color.
    */
-  format?: ColorFormat | 'css';
+  format?: InputFormat;
 };
+type InputFormat = ColorFormat | 'css' | 'text';
+/** Whether a color stays as it was typed. */
+const isAsTyped = (format: InputFormat): boolean => format === 'css' || format === 'text';
 
 /** What was typed as the value it stands for, or nothing where it is no color. */
-function readTyped(text: string, format: ColorFormat | 'css'): string | undefined {
+function readTyped(text: string, format: InputFormat): string | undefined {
+  if (format === 'text') return text.trim();
   if (format !== 'css') return parseColor(text);
   return text.trim() === '' || isCssColor(text) ? text.trim() : parseCode(text);
 }
 
 function inputPart({ label, format = 'hex', value, onChange, ...attrs }: InputProps): Part {
   const valueFor = (next: string | undefined): string | undefined =>
-    format === 'css' ? (next ?? '') : codeOf(next);
+    isAsTyped(format) ? (next ?? '') : codeOf(next);
   let now = valueFor(value);
   let isTyping = false;
   const write = (): void => {
-    const isCode = format !== 'css' && now !== undefined && parseColor(now) !== undefined;
-    field.value = isCode ? formatColor(now ?? '', format) : (now ?? '');
+    const isCode = now !== undefined && parseColor(now) !== undefined;
+    field.value =
+      isCode && format !== 'css' && format !== 'text'
+        ? formatColor(now ?? '', format)
+        : (now ?? '');
     setInvalid(field, false);
   };
   const take = (next: string): void => {
@@ -67,8 +75,9 @@ function inputPart({ label, format = 'hex', value, onChange, ...attrs }: InputPr
     const next = readTyped(field.value, format);
     isTyping = true;
     setInvalid(field, next === undefined);
-    // An empty field may be the start of another color
-    if (next !== undefined && next !== '' && !isHalf(field.value)) take(next);
+    // An empty field may be the start of another color, and a word that is no color the start of one
+    if (next === undefined || next === '' || isHalf(field.value)) return;
+    if (format !== 'text' || isCssColor(next)) take(next);
   });
   field.addEventListener('blur', () => {
     const next = isTyping ? readTyped(field.value, format) : undefined;
@@ -92,8 +101,8 @@ function inputPart({ label, format = 'hex', value, onChange, ...attrs }: InputPr
 
 /**
  * The color as text, to read, copy and type. It takes every format, whichever it shows. What is no color
- * is marked, and the color from before comes back when the field is left. Other attributes go to the
- * `<input>`.
+ * is marked, and the color from before comes back when the field is left, but for `format: 'text'`. Other
+ * attributes go to the `<input>`.
  */
 export const colorInput = (props: InputProps): HTMLElement => kept(inputPart(props));
 
@@ -248,7 +257,7 @@ export function colorField({
       });
       onChange(next);
     };
-  const isCss = format === 'css';
+  const isCss = isAsTyped(format);
   const each: Part[] = [
     pickerPart({ label: pickerLabel, value, isCss, onChange: changed(0) }),
     inputPart({ ...attrs, label, value, format, onChange: changed(1) }),
