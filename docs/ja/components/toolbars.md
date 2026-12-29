@@ -50,8 +50,8 @@ export default function PictureTools() {
 Tab キーはツールごとに止まります。ツールが多いと、キーボードで操作する人は何度も Tab キーを押すことになります。
 
 ```tsx file=src/ViewTools.tsx live=240
-import { SettingsIcon } from '@najimu/icons/react';
-import { MenuField, Select, Stack, Tool, ToolMenu } from '@najimu/ui/react';
+import { ExternalLinkIcon, SettingsIcon } from '@najimu/icons/react';
+import { MenuField, Select, Stack, Tool, ToolLink, ToolMenu } from '@najimu/ui/react';
 import { useState } from 'react';
 
 export default function ViewTools() {
@@ -74,12 +74,13 @@ export default function ViewTools() {
           </Select>
         </MenuField>
       </ToolMenu>
+      <ToolLink icon={<ExternalLinkIcon />} label="Open the file" href="#file" />
     </Stack>
   );
 }
 ```
 
-<!-- props: ToolButton ToolMenu MenuField Tool -->
+<!-- props: ToolButton ToolLink ToolMenu MenuField Tool -->
 
 ## バーの中で値を 1 つ選ぶ {#one-value-in-a-bar}
 
@@ -106,4 +107,4 @@ export default function ZoomTool() {
 
 <!-- props: ToolSelect -->
 
-<!-- translated from: 30969bb03f31 -->
+<!-- translated from: 1fc7ab0ab7ed -->
