@@ -15,6 +15,7 @@ All `@najimu` packages of an app need the same version.
 Not on npm yet: the next version has it.
 
 - What is typed right after a shortcut has opened a `Dialog` or a `CommandPalette` is all in its field. Before, the first letters could get lost
+- After a sentence, the search of `@najimu/docs` has the first of the pages with a similar meaning ready for Enter. Before, the choice stayed on the first page with the words
 - `@najimu/docs` shows a large picture for a link to the site, with `image` or an `og:image` in `head`, and `install` changes the command on the pages of a prerelease:
   [Config](https://github.com/aozame-io/najimu/tree/main/packages/docs#config)
 

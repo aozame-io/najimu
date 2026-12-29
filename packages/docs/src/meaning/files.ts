@@ -18,6 +18,7 @@ export type Files = Readonly<Record<Kind, string>> & {
 /** From the page to the worker. */
 export type Ask = {
   id: number;
+  /** Empty only to load everything, without an answer. */
   text: string;
   /** The key of the language. */
   language: string;

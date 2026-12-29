@@ -40,7 +40,12 @@ export function Options<T extends ListItem>({
   const activeId = optionId(id, items, active);
   const list = useRef<HTMLDivElement>(null);
   useEffect(() => {
-    list.current?.querySelector('[data-active]')?.scrollIntoView({ block: 'nearest' });
+    const row = list.current?.querySelector('[data-active]');
+    const above = row?.previousElementSibling;
+    // The name of its group, above the first one
+    if (above?.matches(':not([role="option"])') === true)
+      above.scrollIntoView({ block: 'nearest' });
+    row?.scrollIntoView({ block: 'nearest' });
   }, [activeId]);
   const ids = optionIds(id, items);
   const chosen = new Set(selected);

@@ -78,18 +78,18 @@ describe('the items', () => {
     options()[0]?.click();
     expect(onChoose.mock.calls).toEqual([[ITEMS[0]]]);
   });
-  test('the one at the keys comes into sight', async () => {
+  test('the one at the keys comes into sight, the first of a group with its name', async () => {
     const seen: (string | null)[] = [];
     const scroll = spyOn(Element.prototype, 'scrollIntoView');
     scroll.mockImplementation(function record(this: Element) {
       seen.push(this.textContent);
     });
     draw(Options, { ...list, active: 'ja' });
-    await waitFor(() => seen.length === 1);
+    await waitFor(() => seen.at(-1) === 'Japan');
     draw(Options, { ...list, active: 'fr' });
-    await waitFor(() => seen.length === 2);
+    await waitFor(() => seen.at(-1) === 'France');
     scroll.mockRestore();
-    expect(seen).toEqual(['Japan', 'France']);
+    expect(seen).toEqual(['Asia', 'Japan', 'France']);
   });
   test('an item that is not there has no element to point at', () => {
     expect(optionId('list', ITEMS, 'it')).toBe('list-2');

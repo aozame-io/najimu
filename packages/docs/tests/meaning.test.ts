@@ -3,7 +3,7 @@ import { describe, expect, test } from 'bun:test';
 
 import { DIMENSIONS } from '../src/meaning/files';
 import { nearest } from '../src/meaning/nearest';
-import { isEnough } from '../src/meaning/order';
+import { isEnough, isTypedOn } from '../src/meaning/order';
 import { rowsOf } from '../src/meaning/write';
 import type { Entry } from '../src/search';
 import { proseEntries } from '../src/searchEntries';
@@ -29,6 +29,14 @@ describe('言葉の結果だけで足りるか', () => {
     expect(isEnough('How do I report a bug?', ['FAQ > How do I report a bug?'])).toBe(true);
     expect(isEnough('不具合を知らせるには', ['FAQ > 不具合を知らせるには'])).toBe(true);
   });
+});
+
+test('続きを打つ間は同じ質問で、別の文を貼ったら違う質問', () => {
+  expect(isTypedOn('スマホでどう', 'スマホでどう見えるか')).toBe(true);
+  expect(isTypedOn('スマホでどうみ', 'スマホでどう見')).toBe(true);
+  expect(isTypedOn('スマホでどう見えるか', 'スマホ')).toBe(true);
+  expect(isTypedOn('スマホでどう見えるか', '消す前に本当にいいか聞きたい')).toBe(false);
+  expect(isTypedOn('', 'スマホ')).toBe(false);
 });
 
 test('開いているガイドのページは、少しだけ先に来る', () => {

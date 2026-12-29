@@ -102,7 +102,7 @@ async function answer(ask: Ask): Promise<void> {
     lists.set(language, list);
     const rows = await list;
     // Only the last question, of those that came while it was loading
-    if (id !== latest) return;
+    if (id !== latest || text === '') return;
     const near = nearest(await embed(text), vectors, rows, { count: SHOWN + 1, here });
     send({ type: 'near', id, found: near.filter((found) => found !== '').slice(0, SHOWN) });
   } catch (error) {

@@ -24,3 +24,11 @@ export function isEnough(text: string, headings: readonly string[]): boolean {
     );
   });
 }
+
+/** Whether a text is still the same question, typed on or corrected, and not another one in its place. */
+export function isTypedOn(before: string, after: string): boolean {
+  const shorter = Math.min(before.length, after.length);
+  const end =
+    Array.from({ length: shorter }, (_, i) => i).find((i) => before[i] !== after[i]) ?? shorter;
+  return end > 0 && end * 2 >= shorter;
+}
