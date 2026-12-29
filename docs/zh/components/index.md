@@ -26,6 +26,7 @@
 - `VideoCall`、`CallGrid`、`CallTile`、`CallControls`、`CallSound`、`CallLobby`、`CallDevices`、`IncomingCall`、`useCallMedia`、`useScreenShare`、`useCallDevices`：[视频通话](./calls.md)
 - `LocationButton`、`useCurrentLocation`：[当前位置](./location.md)
 - `PhotoCamera`、`CodeScanner`、`useCamera`、`readCodes`：[相机](./camera.md)
+- `useDevice`、`deviceOf`：[手机和平板](../phones.md#a-phone-a-tablet-or-a-computer)
 
 ## 选择 {#choose-something}
 
@@ -106,4 +107,4 @@
 
 - `Dice`、`rollDice`、`parseDice`：[骰子](./dice.md)
 
-<!-- translated from: adbcf1e3c138 -->
+<!-- translated from: 66142aef66c4 -->

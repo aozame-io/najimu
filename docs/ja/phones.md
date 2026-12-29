@@ -84,6 +84,66 @@ export default function PhoneShop() {
 
 <!-- props: BottomNav -->
 
+## スマホ、タブレット、パソコンを見分ける {#a-phone-a-tablet-or-a-computer}
+
+`useDevice` は、ページを見ている端末を `phone`、`tablet`、`desktop` のどれかで返します。パソコンのウィンドウを狭くしても `desktop` のままなので、
+親指で押すバーをスマホだけに出せます。
+
+```tsx file=src/Shell.tsx
+import { AppLayout, BottomNav, NavList, useDevice, type BottomNavProps } from '@najimu/ui/react';
+import type { ReactNode } from 'react';
+
+export default function Shell({
+  pages,
+  children,
+}: {
+  pages: BottomNavProps['items'];
+  children: ReactNode;
+}) {
+  const isPhone = useDevice() === 'phone';
+  return (
+    <AppLayout
+      title="Orders"
+      nav={<NavList label="Pages" items={pages} />}
+      tabs={isPhone ? <BottomNav label="Main pages" items={pages} /> : undefined}
+    >
+      {children}
+    </AppLayout>
+  );
+}
+```
+
+幅に収めるだけなら、CSS で幅を見てください（`@media` か `@container`）。パソコンのウィンドウも、スマホと同じくらい狭くなります。
+押すものの大きさを変えるなら、`pointer: coarse` を見てください。
+
+見分けるのに使うのはブラウザーのユーザーエージェントで、幅やポインターではありません。
+
+| 端末                                   | `useDevice` |
+| -------------------------------------- | ----------- |
+| iPhone、Android のスマホ               | `phone`     |
+| マウスをつないだスマホ                 | `phone`     |
+| iPad、Android のタブレット             | `tablet`    |
+| マウスやキーボードをつないだタブレット | `tablet`    |
+| Mac、Windows、Linux、Chromebook        | `desktop`   |
+| タッチ画面の付いたパソコン             | `desktop`   |
+| 何も名乗らないブラウザー               | `desktop`   |
+
+- iPad の Safari は Mac と名乗ります。Mac には無いタッチ画面があるかどうかで見分けます
+- ブラウザーで「PC 版サイト」を選ぶと、Android の端末は `desktop`、iPhone は `tablet` になります。いつも PC 版を求める Android のタブレットもあります
+- 端末を理由に、機能をまったく使えなくしないでください。ほかの行き方を残します
+
+フレームワークを使わないときや部品の外では、`deviceOf(navigator)` が同じ答えを返します。サーバーからは端末が見えないので、最初の HTML は `desktop` 向けになります。
+スマホで一瞬ちらつくのが困るなら、リクエストを読み、その答えを `useDevice(initial)` に渡してください。
+
+```ts file=src/device.ts
+import { deviceOf, type Device } from '@najimu/ui/dom';
+
+export const deviceOfRequest = (request: Request): Device =>
+  deviceOf({ userAgent: request.headers.get('user-agent') ?? '' });
+```
+
+ここでは iPad は `desktop` になり、ブラウザーで `tablet` に変わります。
+
 ## 行の後ろに置く操作 {#actions-behind-a-row}
 
 スマホのアプリはリストの行にする操作を行の後ろに置きます。指で行を横へ押すと操作が出ます。`SwipeActions` はその行です。
@@ -173,4 +233,4 @@ CSS で変数を書きます。
 
 **まだ確かめていないこと:** 本物の iPhone と Android のスマホでは試していません。端末の端と画面のキーボードは、実機が無いと試せません。
 
-<!-- translated from: 24327acff455 -->
+<!-- translated from: 3bc112ef9736 -->

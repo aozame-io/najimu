@@ -34,7 +34,7 @@ again when something changes.
 | Menus           | `menuAnchor`, `menuBody`, `menuCheckbox`, `menuField`, `menuDetails`, `menuItemForKey`                            |
 | Panels, tabs    | `panelHeader`, `logList`, `logName`, `logText`, `tabList`                                                         |
 | Icons           | `icon`, `drawing`                                                                                                 |
-| Helpers         | `h`, `cx`, `toggleClass`, `hasClass`, `valueOf`, `checkedOf`                                                      |
+| Helpers         | `h`, `cx`, `toggleClass`, `hasClass`, `valueOf`, `checkedOf`, `deviceOf`                                          |
 
 `Select` and `Switch` are `selectField` and `switchField`, because `switch` is a word of JavaScript.
 

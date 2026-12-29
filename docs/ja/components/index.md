@@ -26,6 +26,7 @@
 - `VideoCall`、`CallGrid`、`CallTile`、`CallControls`、`CallSound`、`CallLobby`、`CallDevices`、`IncomingCall`、`useCallMedia`、`useScreenShare`、`useCallDevices`: [ビデオ通話](./calls.md)
 - `LocationButton`、`useCurrentLocation`: [現在地](./location.md)
 - `PhotoCamera`、`CodeScanner`、`useCamera`、`readCodes`: [カメラ](./camera.md)
+- `useDevice`、`deviceOf`: [スマホとタブレット](../phones.md#a-phone-a-tablet-or-a-computer)
 
 ## 選ぶ {#choose-something}
 
@@ -107,4 +108,4 @@
 
 - `Dice`、`rollDice`、`parseDice`: [ダイス](./dice.md)
 
-<!-- translated from: adbcf1e3c138 -->
+<!-- translated from: 66142aef66c4 -->

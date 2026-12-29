@@ -288,6 +288,8 @@ export {
   type CurrentLocationOptions,
   type CurrentLocationState,
 } from './device/useCurrentLocation';
+export { deviceOf, type Device, type DeviceSource } from '../src/deviceOf';
+export { useDevice } from './device/useDevice';
 export { Guide, type GuideProps, type GuideStep } from './guide/guide';
 export { type GuideSide } from './guide/guidePlace';
 export { type GuideTarget } from './guide/guideTarget';
