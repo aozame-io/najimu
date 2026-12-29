@@ -12,7 +12,7 @@ html {
   overscroll-behavior-y: none;
 
   /* 上のバーの下に隠れないように */
-  scroll-padding-block-start: calc(48px + var(--najimu-safe-top) + var(--najimu-space-xl));
+  scroll-padding-block-start: calc(var(--g-bar) + var(--najimu-safe-top) + var(--najimu-space-xl));
 }
 
 /* 上のバー */
@@ -20,13 +20,14 @@ html {
   display: flex;
   gap: var(--najimu-space-m);
   align-items: center;
+  font-size: var(--najimu-text-l);
   color: inherit;
   text-decoration: none;
 }
 
 .g-home svg {
-  width: 20px;
-  height: 20px;
+  width: 26px;
+  height: 26px;
   fill: currentcolor;
 }
 
