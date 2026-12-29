@@ -7,7 +7,7 @@ the page in your router, and no link loads the page anew:
 <UiProvider navigate={router.push}>
 ```
 
-Links to other sites, to a new tab or with `rel="external"` stay with the browser. In Next.js, see [the installation](../install.md#nextjs-and-server-components).
+Links to other sites, to a new tab or with `rel="external"` stay with the browser. For Next.js, see [its page](../frameworks/nextjs.md).
 
 ## Links
 

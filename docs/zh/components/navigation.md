@@ -6,7 +6,7 @@
 <UiProvider navigate={router.push}>
 ```
 
-指向其他网站、在新标签页中打开或带有 `rel="external"` 的链接仍由浏览器处理。Next.js 中的写法见[安装](../install.md#nextjs-and-server-components)。
+指向其他网站、在新标签页中打开或带有 `rel="external"` 的链接仍由浏览器处理。Next.js 中的写法见 [Next.js 页面](../frameworks/nextjs.md)。
 
 ## 链接 {#links}
 
@@ -308,4 +308,4 @@ export default function Questions() {
 
 <!-- props: Disclosure Accordion -->
 
-<!-- translated from: 1b3c34302834 -->
+<!-- translated from: 650aaa3f6ae0 -->
