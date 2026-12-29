@@ -428,7 +428,8 @@ export default function Commands() {
 
 顧客など、サーバーにあるものも探すなら `onSearch` を渡します。言葉が変わるたびに呼ばれます。このとき `commands` は渡したとおりに出るので、アプリの操作の
 絞り込みも自分で行います。探している間は、[`ComboBox`](./choosing.md#find-by-typing) と同じように `loading` で伝えます。
+出ているものの上に後から足すときは、それまで一番上だった操作の id を `ready` に渡してください。Enter で実行されるものが変わりません。
 
 <!-- props: CommandPalette Command -->
 
-<!-- translated from: 491c5eafa24b -->
+<!-- translated from: 0504a78a8ba6 -->

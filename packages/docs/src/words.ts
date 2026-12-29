@@ -14,6 +14,8 @@ export type DocsWords = {
   search: string;
   searchPlaceholder: string;
   searchFailed: string;
+  /** The heading of the pages that `search.meaning` finds. */
+  searchNear: string;
   copy: string;
   copied: string;
   refused: string;
@@ -57,6 +59,7 @@ const en: DocsWords = {
   search: 'Search',
   searchPlaceholder: 'Search the documentation',
   searchFailed: 'The search could not be loaded.',
+  searchNear: 'Similar in meaning',
   copy: 'Copy the code',
   copied: 'Copied',
   refused: 'The browser did not allow it. Select the code and copy it.',
@@ -95,6 +98,7 @@ const ja: DocsWords = {
   search: '検索',
   searchPlaceholder: 'ドキュメントを検索',
   searchFailed: '検索を読み込めませんでした。',
+  searchNear: '意味の近いページ',
   copy: 'コードをコピー',
   copied: 'コピーしました',
   refused: 'ブラウザーがコピーを許可しませんでした。コードを選んでコピーしてください。',
@@ -132,6 +136,7 @@ const zh: DocsWords = {
   search: '搜索',
   searchPlaceholder: '搜索文档',
   searchFailed: '无法加载搜索。',
+  searchNear: '意思相近的页面',
   copy: '复制代码',
   copied: '已复制',
   refused: '浏览器不允许复制，请选中代码后手动复制。',

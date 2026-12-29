@@ -129,6 +129,36 @@ defineDocs({
 They get `language`, `base` and `path`, and what the Markdown gives them. The types are `BlockProps`, `PageProps`,
 `StaticBlock` and `StaticPage`.
 
+## Search by meaning
+
+The search finds the words that were typed. With `search.meaning` it also understands a sentence: "how do I show a friend
+what changed" finds the page about comparing, whatever words that has, and in any language of the site.
+
+```sh
+bun add --dev onnxruntime-web
+```
+
+```ts
+defineDocs({
+  // …
+  search: { meaning: { exclude: ['whats-new.md'] } }, // or `meaning: true`
+});
+```
+
+- Up to three pages come above the others when the reader types a sentence. A few words, and words that are in a heading,
+  bring the same as before.
+- `languages: ['en', 'ja']` has it only for readers of those, such as where it finds no more than the words do.
+- It all happens in the reader's browser, and nothing they type is sent. The first question that needs it loads about
+  17 MB in the background, once. A browser that saves data, or has a very slow line, does not load it.
+- `exclude` keeps out pages that are a little near to everything, such as news.
+- The build gets the model (15 MB) from GitHub, checks it, and keeps it in `node_modules/.cache/najimu-docs`. Reading the
+  pages takes about half a minute for 80 pages in three languages. `najimu-docs dev` has only the usual search.
+- It works best in English, Japanese and Chinese: the model knows few words of other languages.
+
+The model is [bekko-embedding-v1-a8m](https://huggingface.co/hotchpotch/bekko-embedding-v1-a8m) by hotchpotch, made smaller,
+and runs with [ONNX Runtime Web](https://github.com/microsoft/onnxruntime), Copyright (c) Microsoft Corporation. Both are under
+the MIT License, and the site has their notice in `search/licenses.txt`.
+
 ## Several versions
 
 `channels` keeps the pages of the release, the prerelease and the main branch side by side, and the pages tell which

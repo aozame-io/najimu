@@ -10,6 +10,14 @@ bun add @najimu/ui@alpha   # 0.2.0-alpha.6
 
 All `@najimu` packages of an app need the same version.
 
+## After 0.2.0-alpha.6
+
+Not on npm yet: the next version has it.
+
+- The search of `@najimu/docs` finds pages by what a sentence means, with `search.meaning`:
+  [Search by meaning](https://github.com/aozame-io/najimu/tree/main/packages/docs#search-by-meaning)
+- `CommandPalette` takes `ready`, which keeps the choice where it is when more comes above it: [Menus, dialogs and popovers](./components/overlays.md#all-actions-by-name)
+
 ## 0.2.0-alpha.6
 
 Buttons have other props, and text and controls are larger. Read [Upgrading](./upgrading.md#the-colors-are-ink) before you take it.
