@@ -287,7 +287,16 @@ html {
   color: var(--najimu-text-muted);
 }
 
+/* 3 列なので、狭い画面でも横に送らずに全部見せる */
 @media (width <= 760px) {
+  .g-part :has(> table) {
+    --table-name-width: 0;
+  }
+
+  .g-part :is(th, td) {
+    padding-inline: var(--najimu-space-s);
+  }
+
   .g-part th small {
     display: block;
   }
