@@ -15,8 +15,12 @@ export type Entry = {
 };
 
 type Found = { id: string; title: string; description: string; group: string };
-/** The pages below `here` come first, such as `ja/pwa/`. */
-export type Search = (words: string, here?: string) => Found[];
+export type Search = {
+  /** The headings with the words. The pages below `here` come first, such as `ja/pwa/`. */
+  withWords: (words: string, here?: string) => Found[];
+  /** Those with these ids, in one group. */
+  near: (ids: readonly string[], group: string) => Found[];
+};
 
 /** The longer the list, the more a person has to look for it again. */
 const MOST = 30;
@@ -52,7 +56,7 @@ export function searchIn(entries: readonly Entry[]): Search {
   });
   index.addAll(entries);
   const byId = new Map(entries.map((entry) => [entry.id, entry]));
-  return (words, here) => {
+  const withWords = (words: string, here?: string): Found[] => {
     const boost: SearchOptions =
       here === undefined ? {} : { boostDocument: (id) => (String(id).startsWith(here) ? 10 : 1) };
     // Where all the words are, and only without any such place where one of them is
@@ -67,6 +71,15 @@ export function searchIn(entries: readonly Entry[]): Search {
     // The hits of a page stay together, at the place of its best one
     return [...Map.groupBy(found, ({ group }) => group).values()].flat();
   };
+  const near = (ids: readonly string[], group: string): Found[] =>
+    ids.flatMap((id) => {
+      const entry = byId.get(id);
+      if (entry === undefined) return [];
+      const { title, page, text } = entry;
+      const whole = page === undefined ? title : `${page} › ${title}`;
+      return [{ id, title: whole, group, description: excerpt(text, '') }];
+    });
+  return { withWords, near };
 }
 
 export async function loadSearch(url: string): Promise<Search> {

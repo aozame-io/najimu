@@ -14,6 +14,7 @@ import own from './package.json' with { type: 'json' };
 
 const HERE = import.meta.dir;
 const TEXTS = ['README.md', 'LICENSE'];
+const RUNTIME = 'onnxruntime-web';
 const MARKDOWN = join(HERE, '../markdown/src/markdown.module.css');
 /** The CSS of the pages, in the order of ./src/view/client.tsx. */
 const STYLES = ['frame', 'guide'];
@@ -61,9 +62,10 @@ async function bundle({ target, files, as = '[name].js' }: Bundle): Promise<[str
 
 export async function packDocs(outdir: string): Promise<void> {
   const { name, version, description, keywords, license, homepage, bugs, repository } = own;
-  const [server, view, types, markdown] = await Promise.all([
-    bundle({ target: 'bun', files: ['index.ts', 'cli.ts'] }),
+  const [server, view, meaning, types, markdown] = await Promise.all([
+    bundle({ target: 'bun', files: ['index.ts', 'cli.ts', 'meaning/embed.ts'] }),
     bundle({ target: 'browser', files: ['view/client.tsx'], as: 'view.js' }),
+    bundle({ target: 'browser', files: ['meaning/worker.ts'], as: 'meaning.js' }),
     declarationsOf('preact', [join(HERE, 'src/index.ts')]),
     Bun.file(MARKDOWN).text(),
   ]);
@@ -72,7 +74,7 @@ export async function packDocs(outdir: string): Promise<void> {
     './styles/markdown.css',
     ...STYLES.map((file) => `./styles/${file}.css`),
   ];
-  const scripts = new Map([...server, ...view]);
+  const scripts = new Map([...server, ...view, ...meaning]);
   scripts.set(
     'view.js',
     `${imports.map((file) => `import '${file}';`).join('\n')}\n${scripts.get('view.js') ?? ''}`,
@@ -93,6 +95,9 @@ export async function packDocs(outdir: string): Promise<void> {
       '.': { types: './index.d.ts', default: './index.js' },
       // For the script that a build writes, which imports it by this name
       './view': './view.js',
+      // The workers of the search by meaning, in the build and in the browser
+      './embed': './embed.js',
+      './meaning': './meaning.js',
       './package.json': './package.json',
     },
     engines: { bun: '>=1.5.0' },
@@ -103,7 +108,12 @@ export async function packDocs(outdir: string): Promise<void> {
         each.startsWith('@najimu/') ? version : given,
       ]),
     ),
-    peerDependencies: { preact: since(own.devDependencies.preact) },
+    peerDependencies: {
+      preact: since(own.devDependencies.preact),
+      [RUNTIME]: `>=${own.devDependencies[RUNTIME]}`,
+    },
+    // Only for `search.meaning`
+    peerDependenciesMeta: { [RUNTIME]: { optional: true } },
   };
   await Promise.all([
     ...[...scripts].map(([file, text]) => Bun.write(join(outdir, file), text)),
