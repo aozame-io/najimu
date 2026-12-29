@@ -18,8 +18,9 @@ bun add @najimu/ui@alpha   # 0.2.0-alpha.5
 - 组件有了新外观：文字和控件变大，应用的侧边菜单从窗口顶部一直延伸到底部，只有希望用户点击的按钮才用墨色填满。`Button` 用 `emphasis` 和 `tone` 表示强弱，需要改写的属性见[升级](./upgrading.md#buttons-say-how-strong-they-are)
 - `tokens` 增加了 `surfaceRaised`、`buttonBorder` 和 `lineHeight`。`Muted` 有了 `size="s"`，`Disclosure` 和 `Accordion` 有了 `className`。传入深色的写法见[主题](./theming.md#colors-that-are-dark)
 - 使用 `UiProvider` 的页面在顶部和底部不再回弹。滚动页面上方打开的内容时，后面的页面不会移动。参见[主题](./theming.md#the-top-and-the-bottom-of-the-page)
-- `@najimu/ui/dom` 新增了标签、表格、折叠内容、颜色输入框、文件输入框和 `kbd`。参见[不使用框架](./without-a-framework.md#what-there-is)
+- `@najimu/ui/dom` 新增了标签、表格、折叠内容、颜色输入框、文件输入框、`kbd`、`buttonLink`、`iconButton`、`toolLink`，以及按钮的 `size`。参见[不使用框架](./without-a-framework.md#what-there-is)
 - `Table` 设置 `narrow="stack"` 后，宽度不够时一行的单元格会上下排列。`TableSection` 是下面这些行的标题。参见[列表和表格](./components/data.md#tables-on-a-phone)
+- `IconButton` 新增 `pressed`，用于保持按下状态的按钮。`ToolLink` 是放在[工具栏](./components/toolbars.md)中的链接
 
 ## 0.2.0-alpha.5 {#020-alpha5}
 
@@ -111,4 +112,4 @@ bun add @najimu/ui@alpha   # 0.2.0-alpha.5
 - [0.1.1](https://github.com/aozame-io/najimu/releases/tag/v0.1.1)：修正了 `Carousel` 和 `EventTimeline`，`ScatterChart` 可以使用日期和时间，并加入了[检查页面的工具](./components/page-tools.md)
 - [0.1.0](https://github.com/aozame-io/najimu/releases/tag/v0.1.0)：第一个版本
 
-<!-- translated from: 2f67bf775afa -->
+<!-- translated from: 731b4e92adf2 -->

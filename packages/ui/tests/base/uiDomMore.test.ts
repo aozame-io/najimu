@@ -11,7 +11,10 @@ const {
   colorSample,
   colorSwatches,
   disclosure,
+  buttonLink,
   fileField,
+  iconButton,
+  toolLink,
   h,
   selectTab,
   tab,
@@ -133,6 +136,30 @@ test('a field for files stays one, and takes what HTML has for it', () => {
   const field = fileField({ type: 'text', accept: 'image/*', multiple: true, class: 'own' });
   expect([field.type, field.accept, field.multiple]).toEqual(['file', 'image/*', true]);
   expect(field.className).toMatch(/ own$/u);
+});
+
+test('a link never runs a script, and keeps any other address', () => {
+  const icon = { svg: '<path d="M2 2h4"/>' };
+  const links = (href: string): (string | null)[] =>
+    [buttonLink({ href }, 'Go'), toolLink({ href, icon, label: 'Go' })].map((el) =>
+      el.getAttribute('href'),
+    );
+  expect(links('java\tscript:alert(1)')).toEqual([null, null]);
+  expect(links('../docs?q=1#top')).toEqual(['../docs?q=1#top', '../docs?q=1#top']);
+});
+
+test('a button with an icon has a name, and says whether it is on only when it can be', () => {
+  const onClick = mock<() => void>();
+  const make = (pressed?: boolean): HTMLButtonElement =>
+    iconButton({ icon: { svg: '<path d="M2 2h4"/>' }, label: 'Pin', pressed, onClick });
+  expect([undefined, true, false].map((on) => make(on).getAttribute('aria-pressed'))).toEqual([
+    null,
+    'true',
+    'false',
+  ]);
+  const el = put(make());
+  el.click();
+  expect([el.title, el.type, onClick.mock.calls.length]).toEqual(['Pin', 'button', 1]);
 });
 
 describe('colors', () => {

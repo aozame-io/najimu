@@ -18,9 +18,10 @@ export {
 export { errorArtSvg, type ErrorKind } from '../src/errorArt';
 export { type IconSize } from '../src/icons';
 export { menuItemForKey } from '../src/keys';
+export { type Size } from '../src/look';
 export { keepFocus, toggleSelectList, toolSelect, type SelectItem } from '../src/toolSelect';
 export { badge, dot, TONES } from './badge';
-export { button } from './button';
+export { button, buttonLink, iconButton } from './button';
 export { colorField, colorInput, colorSample, colorSwatches, type ColorSwatch } from './color';
 export { empty, errorBox, muted } from './feedback';
 export {
@@ -39,4 +40,4 @@ export { logList, logName, logText, panelHeader } from './panel';
 export { table, tableSection } from './table';
 export { selectTab, tab, tabList } from './tabs';
 export { disclosure, kbd } from './text';
-export { setToolActive, tool, toolButton, toolMenu, toolSeparator } from './toolbar';
+export { setToolActive, tool, toolButton, toolLink, toolMenu, toolSeparator } from './toolbar';
