@@ -88,7 +88,7 @@ describe('the edges a phone covers', () => {
     expect(padding).toEqual([`${String(16 + COVERED.start)}px`, '16px']);
   }, 30_000);
 
-  test('the side at the end of an app, on a phone held sideways: below the bar, its text clear of the end and the bottom', async () => {
+  test('the side at the end of an app, on a tablet held sideways: below the bar, its text clear of the end and the bottom', async () => {
     const at = await onPhone<{ bar: number; side: number; padding: number[] }>(
       'components-applayout--with-aside',
       `(() => {
@@ -97,7 +97,8 @@ describe('the edges a phone covers', () => {
         const top = (el) => el.getBoundingClientRect();
         return { bar: top(document.querySelector('header')).bottom, side: top(side).top, padding: [paddingBottom, paddingTop, paddingRight, paddingLeft].map(parseFloat) };
       })()`,
-      { width: 900, height: 420 },
+      // Up to 1056px it is in its drawer, since this app has pages too
+      { width: 1100, height: 800 },
     );
     expect([at.bar >= COVERED.top + 48, at.side]).toEqual([true, at.bar]);
     const [bottom = 0, top = 0, right = 0, left = 0] = at.padding;
