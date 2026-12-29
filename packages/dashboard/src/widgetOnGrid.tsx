@@ -4,7 +4,7 @@ import { wordsOf } from '#core/internal';
 import { ExpandIcon } from '#icons';
 import type { ReactNode } from '#jsx';
 import { Card, dragItem, IconButton } from '#ui';
-import { ariaBool, cx, type ListKeyEvent, takeKey } from '#ui/internal';
+import { ariaBool, cx, dragHandle, type ListKeyEvent, takeKey } from '#ui/internal';
 
 import { isPress, styleOf } from './gridOnPage';
 import type { Edge, Pointer } from './useSizing';
@@ -126,30 +126,35 @@ export function WidgetOnGrid(props: WidgetProps) {
         board.sizing?.id === spot.id && s['is-sized'],
         isPicked && s['is-picked'],
       )}
-      style={styleOf(spot)}
+      style={styleOf(spot, board.cell)}
     >
       <div className={s['frame']} data-widget-frame="">
-        <div
-          className={s['item']}
-          {...(isEditing && {
-            role: 'button',
-            tabIndex: 0,
-            'aria-label': words.editWidget(title),
-            'aria-expanded': ariaBool(isPicked),
-            'aria-controls': isPicked ? controls : undefined,
-            onClick: () => onOpen(false),
-            onKeyDown,
-            ...dragItem(spot.id, { title }),
-          })}
-        >
+        <div className={s['item']} {...(isEditing && dragItem(spot.id, { title }))}>
           <Card className={s['card']}>
             {head}
             {/* While it is edited, a press is for the widget and not for what is in it */}
-            <div className={s['content']} inert={isEditing}>
+            <div className={s['content']} data-widget-content="" inert={isEditing}>
               {widget.draw({ title, settings: settingsOf(widget, place.settings), place: 'board' })}
             </div>
           </Card>
+          {/* Over all of it, and not around it: else its name would have to be all that is written in it */}
+          {isEditing ? (
+            <div
+              className={s['cover']}
+              role="button"
+              tabIndex={0}
+              aria-label={words.editWidget(title)}
+              aria-expanded={ariaBool(isPicked)}
+              aria-controls={isPicked ? controls : undefined}
+              onClick={() => onOpen(false)}
+              onKeyDown={onKeyDown}
+              {...dragHandle(title, { large: true })}
+            />
+          ) : null}
         </div>
+        {board.sizing?.id === spot.id && board.sizing.isLeast ? (
+          <span className={s['least']}>{words.smallestSize}</span>
+        ) : null}
         {isEditing ? <Edges one={one} board={board} /> : null}
       </div>
     </li>

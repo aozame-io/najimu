@@ -39,6 +39,8 @@ export const WIDGETS: Readonly<Record<string, DashboardWidget>> = {
     draw: () => 'tick',
   },
 };
+/** Large ones, to count them more easily: a widget is as wide as its cells without 16 px. */
+export const CELLS = { width: 60, height: 40 };
 export const FIRST: readonly WidgetPlace[] = [
   { id: 'a', widget: 'orders', column: 1, row: 1 },
   { id: 'c', widget: 'clock', column: 7, row: 1 },
@@ -52,6 +54,7 @@ export const edit = (first = FIRST, props: Partial<WidgetDashboardProps> = {}) =
       widgets: WIDGETS,
       items,
       editing: true,
+      cells: CELLS,
       onChange: (next: WidgetPlace[]) => {
         setItems(next);
         onChange(next);

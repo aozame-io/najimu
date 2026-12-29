@@ -886,7 +886,7 @@ export default function Profit() {
 使う人が[大きさを変えるウィジェット](./components/dashboards.md#a-dashboard-that-people-make-themselves)の中や、背の高いものの隣で使います。
 
 - 置く所に、決まった高さが要ります。無いと、合わせる高さがありません
-- `LineChart`、`BarChart`、`TimeSeriesChart`、`ScatterChart`、`Histogram`、`CandlestickChart`、`Treemap`、`DonutChart` で使えます
+- `LineChart`、`BarChart`、`TimeSeriesChart`、`ScatterChart`、`Histogram`、`CandlestickChart`、`Treemap`、`DonutChart`、`BarList` で使えます
 - 低いチャートでは、`table={false}` を付けると表へのリンクの分だけ広く使えます。スクリーンリーダーには表が残ります
 
 ## 色 {#colors}
@@ -970,4 +970,4 @@ export const style = `<style>${css.join('\n')}</style>`;
 値の軸が 2 本あるチャートはありません。それにはチャートのライブラリを使い、上のチャートの色を渡してください。
 世界地図は [`@najimu/maps`](./maps.md) にあります。
 
-<!-- translated from: 32c0bc62a21c -->
+<!-- translated from: f5cbcfd9f631 -->

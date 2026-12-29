@@ -6,6 +6,7 @@ import { type DragDrop, enDrag, useDragArea } from '#ui/internal';
 import {
   cellAt,
   gridOf,
+  handleOf,
   isRtl,
   pitchOf,
   useCellGlide,
@@ -16,6 +17,7 @@ import {
   type ElementRef,
 } from './gridOnPage';
 import { useSizing, type Edge, type Pointer } from './useSizing';
+import { fittedCells, useGrowing } from './widgetFit';
 import {
   arrange,
   extentOf,
@@ -51,10 +53,12 @@ type Given = Pick<WidgetDashboardProps, 'widgets' | 'items'> & {
   isEditing: boolean;
 };
 
-export function useWidgetGrid(rootRef: ElementRef, given: Given) {
+export function useWidgetGrid(rootRef: ElementRef, stageRef: ElementRef, given: Given) {
   const { widgets, items, onChange, cell, isEditing } = given;
   const words = useWords();
   const width = useWidth(rootRef);
+  // Without the panels beside it: with one more of them, there are fewer cells, and none gets narrower
+  const room = useWidth(stageRef);
   const widgetWith = (name: string): DashboardWidget | undefined =>
     Object.hasOwn(widgets, name) ? widgets[name] : undefined;
   const known = new Map(
@@ -75,7 +79,7 @@ export function useWidgetGrid(rootRef: ElementRef, given: Given) {
     };
   });
   const extent = extentOf(sized);
-  const shown = shownIn(width, extent, cell, isEditing);
+  const shown = shownIn(room, extent, cell, isEditing);
   const { columns } = shown;
   const spots = arrange(sized, Math.max(columns, extent));
 
@@ -100,8 +104,7 @@ export function useWidgetGrid(rootRef: ElementRef, given: Given) {
     const id = focusRef.current;
     if (id === undefined) return;
     focusRef.current = undefined;
-    const button = widgetOf(rootRef.current, id)?.querySelector<HTMLElement>('[data-drag-item]');
-    (button ?? rootRef.current)?.focus();
+    (handleOf(rootRef.current, id) ?? rootRef.current)?.focus();
   }, [rootRef, key]);
 
   /** Tells the app where all of them are, and what else changed of them. */
@@ -115,6 +118,13 @@ export function useWidgetGrid(rootRef: ElementRef, given: Given) {
     );
   };
   const NONE: ReadonlyMap<string, WidgetPlace> = new Map();
+  const grows = useGrowing(rootRef, (id, px) => {
+    const [spot, one] = [spots.find((other) => other.id === id), known.get(id)];
+    if (spot === undefined || one === undefined) return;
+    const most = limitsOf(one.widget, cell).max.height;
+    const height = Math.min(most, spot.height + Math.ceil(px / cell.height));
+    if (height > spot.height) tell(placed(spots, { ...spot, height }), NONE);
+  });
   const titleOf = (id: string): string => {
     const one = known.get(id);
     return one?.place.title ?? one?.widget.title ?? '';
@@ -135,13 +145,18 @@ export function useWidgetGrid(rootRef: ElementRef, given: Given) {
     // From the right, the corner that counts is the one at the other side
     const taken = widgetOf(rootRef.current, id)?.offsetWidth ?? wide * pitch.width;
     const x = isRtl(grid) ? grid.getBoundingClientRect().width - at.x - taken : at.x;
-    const spot = cellAt({ x, y: at.y }, wide, columns, pitch);
+    const bounds = {
+      columns,
+      rows: Math.round((grid.getBoundingClientRect().height + pitch.gap.height) / pitch.height),
+    };
+    const spot = cellAt({ x, y: at.y }, { width: wide, height: size.height }, bounds, pitch);
     return { id, width: wide, height: size.height, ...spot };
   };
   const droppedRef = useRef('');
   const lastRef = useRef('');
   const put = (name: string, spot: Omit<Spot, 'id'>): void => {
     const id = nameFor(name, items);
+    grows(id);
     tell(placed(spots, { ...spot, id }), new Map([[id, { id, widget: name }]]));
   };
   const { said, say } = useDragArea(rootRef, {
@@ -164,6 +179,9 @@ export function useWidgetGrid(rootRef: ElementRef, given: Given) {
       if (isNew) put(name, spot);
       else if (keyOf(placed(spots, spot)) !== key) tell(placed(spots, spot), NONE);
     },
+    // Let go a little beside the dashboard, it goes to the edge there. A new one can be put back
+    staysNear: ([id = ''], under) =>
+      !id.startsWith(NEW) || under?.closest('[data-widget-list]') === null,
     onPush: ({ ids: [id = ''], x, y }) =>
       change(id, (spot) => ({
         ...spot,
@@ -185,7 +203,8 @@ export function useWidgetGrid(rootRef: ElementRef, given: Given) {
     const limits = limitsFor(id);
     if (from === undefined || limits === undefined) return;
     const next = to(from);
-    const size = fitting(next, limits);
+    const asked = fitting(next, limits);
+    const size = fittedCells(rootRef.current, from, asked, { columns, cell });
     const spot: Spot = {
       id,
       ...size,
@@ -193,7 +212,10 @@ export function useWidgetGrid(rootRef: ElementRef, given: Given) {
       row: Math.max(1, Math.round(next.row) || 1),
     };
     const isMoved = spot.column !== from.column || spot.row !== from.row;
-    if (!isMoved && size.width === from.width && size.height === from.height) return;
+    if (!isMoved && size.width === from.width && size.height === from.height) {
+      if (next.width < from.width || next.height < from.height) say(words.smallest(titleOf(id)));
+      return;
+    }
     tell(placed(spots, spot), NONE);
     const title = titleOf(id);
     say(isMoved ? sayPlace(title, spot) : words.resized(title, size.width, size.height));
@@ -226,7 +248,10 @@ export function useWidgetGrid(rootRef: ElementRef, given: Given) {
     );
   };
   /** Its title and what is set in it. */
-  const set = (place: WidgetPlace): void => tell(spots, new Map([[place.id, place]]));
+  const set = (place: WidgetPlace): void => {
+    grows(place.id);
+    tell(spots, new Map([[place.id, place]]));
+  };
   const startResize = (e: Pointer, id: string, edge: Edge): void => {
     const [spot, limits] = [spots.find((one) => one.id === id), limitsFor(id)];
     if (spot === undefined || limits === undefined) return;
@@ -247,6 +272,7 @@ export function useWidgetGrid(rootRef: ElementRef, given: Given) {
   return {
     width,
     shown,
+    cell,
     spots,
     seenSpots,
     onGrid,

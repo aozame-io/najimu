@@ -18,6 +18,11 @@ export type DragOptions = {
    * with a grid. Left out, the key takes it 10 px on, or 1 px with Shift, and `onDrop` hears of it.
    */
   onPush?: ((push: { ids: string[]; x: number; y: number }) => void) | undefined;
+  /**
+   * Whether these items, let go beside the `dropPlace` that they were in or over last, go to it all the
+   * same. `at` can then be outside of it. `under` is what the pointer is over. Left out, they go back.
+   */
+  staysNear?: ((ids: string[], under: Element | null) => boolean) | undefined;
   /** The ids of the selected items: who drags one of them takes all along. */
   selected?: readonly string[] | undefined;
   /** Whether these items may go to the list or the place with this id. Left out, all may. */

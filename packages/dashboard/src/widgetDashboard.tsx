@@ -6,10 +6,9 @@ import { useId, useRef, useState } from '#jsx';
 import { Button, Dialog, DialogActions, dropPlace, VisuallyHidden } from '#ui';
 import { ariaBool, cx, enCommon, useSide } from '#ui/internal';
 
-import { styleOf, varsOf } from './gridOnPage';
-import { useTuckedList } from './useTuckedList';
+import { handleOf, styleOf, varsOf } from './gridOnPage';
 import { useWidgetGrid } from './useWidgetGrid';
-import { cellsOf, rowAfter } from './widgetGrid';
+import { cellsFor, cellsOf, gapOf, isFine, rowAfter } from './widgetGrid';
 import { WidgetList } from './widgetList';
 import { WidgetOnGrid } from './widgetOnGrid';
 import { WidgetSettings } from './widgetSettings';
@@ -22,10 +21,12 @@ import s from './widgetDashboard.module.css';
 
 const useWords = /* @__PURE__ */ wordsOf(enCommon, enDashboard);
 
-/** So many px are needed for the dashboard and a panel beside each other. */
-const BESIDE = 720;
+/** Narrower than this, in px, the list is below the dashboard. */
+const BELOW = 1000;
+/** And narrower than this, the settings are over it, at the same side. */
+const OVER = 640;
 /** While it is edited, there is always room below the last widget. */
-const [ROOM, LEAST] = [4, 14];
+const [ROOM, LEAST] = [160, 560];
 
 /**
  * A dashboard that people make for themselves. The app says which widgets there are. While `editing`,
@@ -44,40 +45,40 @@ export function WidgetDashboard(props: WidgetDashboardProps) {
   const settingsRef = useRef<HTMLDivElement>(null);
   const stageRef = useRef<HTMLDivElement>(null);
   const cell = cellsOf(props.cells);
-  const board = useWidgetGrid(rootRef, { widgets, items, onChange, cell, isEditing: editing });
+  const board = useWidgetGrid(rootRef, stageRef, {
+    widgets,
+    items,
+    onChange,
+    cell,
+    isEditing: editing,
+  });
   const { width, shown, seenSpots, dragged, onGrid } = board;
-  const isNarrow = width !== undefined && width < BESIDE;
+  const isBelow = width !== undefined && width < BELOW;
+  const isNarrow = width !== undefined && width < OVER;
 
-  // Beside the dashboard it is open at first. Over it, only when somebody asks
-  const [asked, setAsked] = useState<boolean | undefined>(undefined);
   const {
     isOpen: isListOpen,
     setOpen: setListOpen,
     partRef,
     buttonRef,
-  } = useSide<HTMLDivElement>(asked ?? !isNarrow, true, setAsked);
+  } = useSide<HTMLDivElement>(undefined, true);
   const picked = onGrid.find(({ spot }) => spot.id === board.picked);
-  useTuckedList(stageRef, picked !== undefined, isNarrow, {
-    isOpen: isListOpen,
-    setOpen: setListOpen,
-  });
   const [largeId, setLargeId] = useState<string | undefined>(undefined);
   const large = editing ? undefined : onGrid.find(({ spot }) => spot.id === largeId);
 
   const open = (spotId: string, byKey: boolean): void => {
     board.pick(spotId);
-    // Two panels at the bottom would hide each other
-    if (isNarrow) setListOpen(false);
     if (byKey)
       setTimeout(() => settingsRef.current?.querySelector<HTMLElement>('input, select')?.focus());
   };
   const close = (): void => {
     const from = settingsRef.current?.contains(document.activeElement) === true;
-    const button = [...(rootRef.current?.querySelectorAll<HTMLElement>('[data-drag-item]') ?? [])];
+    const { picked: closed } = board;
     board.pick(undefined);
-    if (from) button.find((el) => el.dataset['dragItem'] === board.picked)?.focus();
+    if (from && closed !== undefined) handleOf(rootRef.current, closed)?.focus();
   };
   const rows = rowAfter(seenSpots) - 1;
+  const lines = (px: number): number => cellsFor(px, cell.height);
   return (
     <div
       ref={rootRef}
@@ -85,14 +86,20 @@ export function WidgetDashboard(props: WidgetDashboardProps) {
         s['dashboard'],
         editing && s['is-editing'],
         isNarrow && s['is-narrow'],
+        isBelow && s['has-list-below'],
         shown.how === 'stacked' && s['is-stacked'],
         width === undefined && s['is-unknown'],
       )}
       style={varsOf({
-        '--columns': String(shown.columns),
-        '--rows': String(editing ? Math.max(LEAST, rows + ROOM) : rows),
-        '--cell-width': `${String(cell.width)}px`,
-        '--cell-height': `${String(cell.height)}px`,
+        '--columns': String(Math.max(1, shown.columns - (isFine(cell.width) ? 1 : 0))),
+        '--rows': String(
+          -(isFine(cell.height) ? 1 : 0) +
+            (editing ? Math.max(lines(LEAST), rows + lines(ROOM)) : rows),
+        ),
+        '--step-x': `${String(cell.width)}px`,
+        '--step-y': `${String(cell.height)}px`,
+        '--gap-x': `${String(isFine(cell.width) ? 0 : gapOf(cell.width))}px`,
+        '--gap-y': `${String(isFine(cell.height) ? 0 : gapOf(cell.height))}px`,
       })}
       role="group"
       aria-label={label}
@@ -103,10 +110,7 @@ export function WidgetDashboard(props: WidgetDashboardProps) {
           <Button
             aria-expanded={ariaBool(isListOpen)}
             aria-controls={`${id}-list`}
-            onClick={() => {
-              if (isNarrow) board.pick(undefined);
-              setListOpen(!isListOpen);
-            }}
+            onClick={() => setListOpen(!isListOpen)}
           >
             <PanelLeftIcon />
             {words.widgetList}
@@ -123,11 +127,13 @@ export function WidgetDashboard(props: WidgetDashboardProps) {
             isOpen={isListOpen}
             setOpen={setListOpen}
             remember={remember}
+            isBelow={isBelow}
           >
             <WidgetList widgets={widgets} cell={cell} onAdd={board.add} />
           </WidgetSide>
         ) : null}
-        <div ref={stageRef} className={s['stage']}>
+        <div className={s['stage']}>
+          <div ref={stageRef} />
           {onGrid.length === 0 && !editing ? empty : null}
           <ul data-widget-grid="" className={s['grid']} {...dropPlace('widgets', label)}>
             {onGrid.map((one) => (
@@ -144,7 +150,7 @@ export function WidgetDashboard(props: WidgetDashboardProps) {
               />
             ))}
             {dragged === undefined || onGrid.some(({ spot }) => spot.id === dragged.id) ? null : (
-              <li className={s['target']} style={styleOf(dragged)} aria-hidden="true" />
+              <li className={s['target']} style={styleOf(dragged, cell)} aria-hidden="true" />
             )}
           </ul>
         </div>
@@ -171,11 +177,13 @@ export function WidgetDashboard(props: WidgetDashboardProps) {
           open={large !== undefined}
           onClose={() => setLargeId(undefined)}
         >
-          {large?.widget.draw({
-            title: large.title,
-            settings: settingsOf(large.widget, large.place.settings),
-            place: 'large',
-          })}
+          <div className={s['large-content']}>
+            {large?.widget.draw({
+              title: large.title,
+              settings: settingsOf(large.widget, large.place.settings),
+              place: 'large',
+            })}
+          </div>
           <DialogActions>
             <Button onClick={() => setLargeId(undefined)}>{words.close}</Button>
           </DialogActions>

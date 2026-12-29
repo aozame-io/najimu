@@ -3,12 +3,18 @@ import { useEffect, useLayoutEffect, useRef, useState } from '#jsx';
 import { followDrag, motionMs } from '#ui/internal';
 
 import { gridOf, isRtl, pitchOf, widgetOf, type ElementRef } from './gridOnPage';
-import { fitting, GAP, type Limits, type Size } from './widgetGrid';
+import { dressFrame, fitFrame } from './widgetFit';
+import { fitting, leastFor, type Limits, type Size } from './widgetGrid';
 
 export type Pointer = { button: number; clientX: number; clientY: number };
 /** What is taken: the side at the end, the one below, or the corner between them. */
 export type Edge = 'width' | 'height' | 'both';
-export type Sizing = { id: string; size: Size };
+export type Sizing = {
+  id: string;
+  size: Size;
+  /** It cannot get smaller: what is in it would not fit. */
+  isLeast: boolean;
+};
 
 /** How far it gives way beyond the least and the most that it can be, in px. */
 const GIVE = 20;
@@ -67,35 +73,59 @@ export function useSizing(
     const at = grid.getBoundingClientRect();
     const pitch = pitchOf(grid, columns, cell);
     const aside = isRtl(grid) ? -1 : 1;
-    const side = (name: keyof Size, way: number): { px: number; cells: number } => {
-      if (edge !== 'both' && edge !== name) return { px: box[name], cells: from[name] };
-      const one = pitch[name];
-      const px = held(box[name] + way, limits.min[name] * one - GAP, limits.max[name] * one - GAP);
-      return { px, cells: Math.round((box[name] + way + GAP) / one) };
+    const sides = (['width', 'height'] as const).filter((name) => edge === 'both' || edge === name);
+    const side = (name: keyof Size, way: number): number => {
+      if (!sides.includes(name)) return box[name];
+      const [step, gap] = [pitch[name], pitch.gap[name]];
+      return held(box[name] + way, limits.min[name] * step - gap, limits.max[name] * step - gap);
     };
-    const sizeAt = (x: number, y: number): { px: Size; size: Size } => {
+    const cellsAt = (name: keyof Size, asked: number, least: number): number => {
+      if (!sides.includes(name)) return from[name];
+      const [step, gap] = [pitch[name], pitch.gap[name]];
+      return Math.max(
+        Math.round((asked + gap) / step),
+        least > asked ? leastFor(name, least, step, gap, from[name]) : 0,
+      );
+    };
+    /** Shows it as large as the pointer asks, or as small as what is in it lets it be. */
+    const sizeAt = (x: number, y: number): Omit<Sizing, 'id'> => {
       // The page may have been scrolled since
       const now = grid.getBoundingClientRect();
-      const width = side('width', (x - e.clientX - (now.left - at.left)) * aside);
-      const height = side('height', y - e.clientY - (now.top - at.top));
-      return {
-        px: { width: width.px, height: height.px },
-        size: fitting({ width: width.cells, height: height.cells }, limits),
+      const asked = {
+        width: side('width', (x - e.clientX - (now.left - at.left)) * aside),
+        height: side('height', y - e.clientY - (now.top - at.top)),
       };
+      const fit = fitFrame(frame, asked, sides, {
+        width: Math.max(box.width, asked.width),
+        height: Math.max(box.height, asked.height),
+      });
+      const isLeast = sides.some(
+        (name) =>
+          fit[name] > asked[name] + 1 ||
+          asked[name] < limits.min[name] * pitch[name] - pitch.gap[name] - 1,
+      );
+      dressFrame(frame, {
+        width: held(asked.width, fit.width, Infinity),
+        height: held(asked.height, fit.height, Infinity),
+      });
+      const size = {
+        width: cellsAt('width', asked.width, fit.width),
+        height: cellsAt('height', asked.height, fit.height),
+      };
+      return { size: fitting(size, limits), isLeast };
     };
-    let last: Size | undefined;
+    let last: Omit<Sizing, 'id'> | undefined;
     stopRef.current = followDrag(
       e.clientY,
       {
         move: (y, x) => {
-          const { px, size } = sizeAt(x, y);
           // Past the framework: what is in the widgets need not be drawn again for each pixel
-          frame.style.setProperty('--sized-width', `${String(px.width)}px`);
-          frame.style.setProperty('--sized-height', `${String(px.height)}px`);
-          if (last !== undefined && isSame(last, size)) return;
-          last = size;
+          const next = sizeAt(x, y);
+          if (last !== undefined && isSame(last.size, next.size) && last.isLeast === next.isLeast)
+            return;
+          last = next;
           before();
-          setSizing({ id, size });
+          setSizing({ id, ...next });
         },
         drop: (y, x) => {
           const { size } = sizeAt(x, y);
@@ -103,8 +133,12 @@ export function useSizing(
         },
         stop: () => {
           stopRef.current = undefined;
-          if (last === undefined) return;
+          if (last === undefined) {
+            dressFrame(frame, undefined);
+            return;
+          }
           letGoRef.current = { frame, box: frame.getBoundingClientRect() };
+          dressFrame(frame, undefined);
           before();
           setSizing(undefined);
         },

@@ -2,10 +2,11 @@
 /** @jsxImportSource #jsx */
 import { wordsOf } from '#core/internal';
 import { dragItem } from '#ui';
+import { dragHandle } from '#ui/internal';
 
 import { isPress, type KeyPress } from './gridOnPage';
 import { newId } from './useWidgetGrid';
-import { GAP, sizeOf, type Size } from './widgetGrid';
+import { gapOf, sizeOf, type Size } from './widgetGrid';
 import type { DashboardWidget } from './widgetTypes';
 import { settingsOf } from './widgetValues';
 import { enDashboard } from './wordsDashboard';
@@ -22,8 +23,8 @@ function Picture({ widget, cell }: { widget: DashboardWidget; cell: Size }) {
   const { title, picture, draw } = widget;
   if (picture !== undefined) return <>{picture}</>;
   const cells = sizeOf(widget, {}, cell);
-  const width = cells.width * (cell.width + GAP) - GAP;
-  const height = cells.height * (cell.height + GAP) - GAP;
+  const width = cells.width * cell.width - gapOf(cell.width);
+  const height = cells.height * cell.height - gapOf(cell.height);
   const scale = Math.min(PICTURE.width / width, PICTURE.height / height);
   const style = {
     width: `${String(width)}px`,
@@ -54,20 +55,7 @@ export function WidgetList({
       <ul className={s['list']}>
         {Object.entries(widgets).map(([name, widget]) => (
           <li key={name}>
-            {/* Not a `<button>`: what is drawn in the picture may be anything */}
-            <div
-              className={s['choice']}
-              role="button"
-              tabIndex={0}
-              aria-label={words.addWidget(widget.title)}
-              {...dragItem(newId(name), { title: widget.title })}
-              onClick={() => onAdd(name)}
-              onKeyDown={(e: KeyPress) => {
-                if (!isPress(e)) return;
-                e.preventDefault();
-                onAdd(name);
-              }}
-            >
+            <div className={s['choice']} {...dragItem(newId(name), { title: widget.title })}>
               <div className={s['picture']} inert>
                 <Picture widget={widget} cell={cell} />
               </div>
@@ -77,6 +65,19 @@ export function WidgetList({
                   <div className={s['description']}>{widget.description}</div>
                 )}
               </div>
+              <div
+                className={s['cover']}
+                role="button"
+                tabIndex={0}
+                aria-label={words.addWidget(widget.title)}
+                onClick={() => onAdd(name)}
+                onKeyDown={(e: KeyPress) => {
+                  if (!isPress(e)) return;
+                  e.preventDefault();
+                  onAdd(name);
+                }}
+                {...dragHandle(widget.title, { large: true })}
+              />
             </div>
           </li>
         ))}

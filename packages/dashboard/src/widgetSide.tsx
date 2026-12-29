@@ -19,7 +19,7 @@ const SHAPES = {
 
 /**
  * A panel beside the dashboard. Its edge can be dragged and moved with the arrow keys, and closes it at
- * the end. Where there is no room beside the dashboard, it is at the bottom of the window.
+ * the end. The settings are at the end in every width: where it is narrow, over the dashboard.
  */
 export function WidgetSide({
   id,
@@ -29,6 +29,7 @@ export function WidgetSide({
   isOpen,
   setOpen,
   remember,
+  isBelow = false,
   children,
 }: {
   id: string;
@@ -38,6 +39,8 @@ export function WidgetSide({
   isOpen: boolean;
   setOpen: (isOpen: boolean) => void;
   remember: string | undefined;
+  /** Below the dashboard, as a line to scroll through: there is no room at its side. */
+  isBelow?: boolean;
   children: ReactNode;
 }) {
   const words = useWords();
@@ -56,7 +59,13 @@ export function WidgetSide({
       id={id}
       role="complementary"
       aria-label={title}
-      className={cx(s['side'], kind === 'settings' && s['is-end'], !isOpen && s['is-closed'])}
+      data-widget-list={kind === 'list' ? '' : undefined}
+      className={cx(
+        s['side'],
+        s[kind === 'settings' ? 'is-end' : 'is-start'],
+        isBelow && s['is-below'],
+        !isOpen && s['is-closed'],
+      )}
       style={varsOf({ '--side-width': `${String(width)}px` })}
     >
       <div ref={partRef} className={s['side-body']}>
@@ -71,14 +80,16 @@ export function WidgetSide({
         </div>
         {children}
       </div>
-      <SideHandle
-        handleRef={handleRef}
-        shape={shape}
-        controls={id}
-        label={title}
-        width={isOpen ? width : 0}
-        closes
-      />
+      {isBelow ? null : (
+        <SideHandle
+          handleRef={handleRef}
+          shape={shape}
+          controls={id}
+          label={title}
+          width={isOpen ? width : 0}
+          closes
+        />
+      )}
     </div>
   );
 }

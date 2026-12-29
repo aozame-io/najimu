@@ -1,7 +1,7 @@
 /** The panel in which the user changes what a widget shows. */
 import { afterEach, describe, expect, test } from 'bun:test';
 
-import { flush, setupDom } from '../../../tests/dom';
+import { flush, setupDom, waitFor } from '../../../tests/dom';
 import { press } from '../../../tests/dragPage';
 import { all, clear, named, one } from '../../../tests/stage';
 
@@ -87,14 +87,10 @@ describe('the panel of a widget', () => {
     all('button')
       .find((el) => el.textContent === 'Remove from the dashboard')
       ?.click();
-    await flush();
-    expect([said(), document.activeElement?.getAttribute('aria-label')]).toEqual([
-      'Orders removed',
-      'Edit Clock',
-    ]);
+    await waitFor(() => document.activeElement === all('[aria-label="Edit Clock"]')[0]);
+    expect(said()).toBe('Orders removed');
     press(named('Edit Clock'), 'Delete');
-    await flush();
+    await waitFor(() => document.activeElement === named('Shop'));
     expect(last()).toEqual([]);
-    expect(document.activeElement).toBe(named('Shop'));
   });
 });

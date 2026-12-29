@@ -876,7 +876,7 @@ export default function Profit() {
 可以用在用户[调整大小的小组件](./components/dashboards.md#a-dashboard-that-people-make-themselves)中，或较高内容的旁边。
 
 - 所在的位置必须有自己的高度，否则没有可以填满的高度
-- `LineChart`、`BarChart`、`TimeSeriesChart`、`ScatterChart`、`Histogram`、`CandlestickChart`、`Treemap` 和 `DonutChart` 都可以使用
+- `LineChart`、`BarChart`、`TimeSeriesChart`、`ScatterChart`、`Histogram`、`CandlestickChart`、`Treemap`、`DonutChart` 和 `BarList` 都可以使用
 - 加上 `table={false}`，表格的链接就不会占用较矮图表的空间。屏幕阅读器仍然可以读到表格
 
 ## 颜色 {#colors}
@@ -958,4 +958,4 @@ export const style = `<style>${css.join('\n')}</style>`;
 任何有两条数值轴的图表。这类图表请使用图表库，并把上面的图表颜色交给它。
 世界地图在 [`@najimu/maps`](./maps.md) 中。
 
-<!-- translated from: 32c0bc62a21c -->
+<!-- translated from: f5cbcfd9f631 -->

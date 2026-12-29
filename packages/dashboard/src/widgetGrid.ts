@@ -12,32 +12,50 @@ export type Cell = { column: number; row: number };
 export type Spot = { id: string } & Cell & Size;
 type Known = { id: string; column?: number | undefined; row?: number | undefined } & Size;
 
-/** Between the cells, in px: `--najimu-space-l`. */
-export const GAP = 12;
+/** From one dot to the next, in px, where the app does not say it. */
+const STEP = 16;
+/** Up to here the room between two widgets is one step. */
+const FINE = 24;
 /** Before the page has said how wide it is, and nothing is on it. */
-const COLUMNS = 16;
+const COLUMNS = 60;
 const MOST = 200;
 
 const whole = (value: number, least: number, most: number): number =>
   Number.isFinite(value) ? Math.min(most, Math.max(least, Math.round(value))) : least;
 
 export const cellsOf = (given: WidgetCells | undefined): Size => ({
-  width: whole(given?.width ?? 48, 8, 1000),
-  height: whole(given?.height ?? 28, 8, 1000),
+  width: whole(given?.width ?? STEP, 8, 1000),
+  height: whole(given?.height ?? STEP, 8, 1000),
 });
+/**
+ * The room that is left after a widget, in px, before the next one can start. It is part of its cells.
+ * With small cells it is one of them, so that all sides of a widget are on the lines of the grid.
+ */
+export const gapOf = (step: number): number => (step <= FINE ? step : STEP);
+export const isFine = (step: number): boolean => step <= FINE;
 /** How many cells take so many px. */
-const cellsFor = (px: number, cell: number): number => Math.ceil((px + GAP) / (cell + GAP));
+export const cellsFor = (px: number, step: number, gap = gapOf(step)): number =>
+  Math.ceil((px + gap) / step - 0.01);
+
+/** The least that holds so many px, and still does where the cells get a little narrower. */
+export const leastFor = (
+  side: keyof Size,
+  px: number,
+  step: number,
+  gap: number,
+  before: number,
+): number => Math.min(before, cellsFor(px, step, gap) + (side === 'width' && isFine(step) ? 1 : 0));
 
 export type Limits = { min: Size; max: Size };
 
-/** Between which sizes a widget can be. Where the app says nothing, its title and its buttons still fit. */
+/** Between which sizes a widget can be. How much room what is in it needs is seen on the page (widgetFit.ts). */
 export function limitsOf({ minSize, maxSize }: DashboardWidget, cell: Size): Limits {
   const side = (name: keyof Size, px: number) => {
     const max = whole(maxSize?.[name] ?? MOST, 1, MOST);
     const min = whole(minSize?.[name] ?? Math.min(max, cellsFor(px, cell[name])), 1, MOST);
     return { min, max: Math.max(min, max) };
   };
-  const [width, height] = [side('width', 100), side('height', 60)];
+  const [width, height] = [side('width', 48), side('height', 32)];
   return {
     min: { width: width.min, height: height.min },
     max: { width: width.max, height: height.max },
@@ -143,7 +161,7 @@ export type Shown = { columns: number; how: 'whole' | 'flowing' | 'stacked' };
 /** On something this narrow each widget is as wide as the page. */
 const PHONE = 520;
 /** How much narrower than they should be the cells get before the arrangement gives way. */
-const NARROWER = 0.7;
+const NARROWER = 0.9;
 
 /**
  * As many columns as fit into the width, and as many as were used: the arrangement stays the same as
@@ -158,13 +176,13 @@ export function shownIn(
   isEditing: boolean,
 ): Shown {
   if (width === undefined) return { columns: Math.max(extent, COLUMNS), how: 'whole' };
-  const fit = Math.max(1, Math.floor((width + GAP) / (cell.width + GAP)));
+  const fit = Math.max(1, Math.floor((width + gapOf(cell.width)) / cell.width));
   if (isEditing || extent <= fit) {
     const isStacked = !isEditing && width < PHONE;
     return { columns: Math.max(extent, fit), how: isStacked ? 'stacked' : 'whole' };
   }
   if (width < PHONE) return { columns: fit, how: 'stacked' };
-  const least = extent * (cell.width * NARROWER + GAP) - GAP;
+  const least = extent * cell.width * NARROWER - gapOf(cell.width);
   return width >= least ? { columns: extent, how: 'whole' } : { columns: fit, how: 'flowing' };
 }
 

@@ -41,8 +41,8 @@ const WIDGETS: Readonly<Record<string, DashboardWidget>> = {
     title: 'Orders today',
     description: 'One number and how it changed',
     titleHidden: true,
-    width: 4,
-    height: 4,
+    width: 15,
+    height: 8,
     fields: [{ type: 'switch', key: 'change', label: 'Compare with last week', initial: true }],
     draw: ({ settings, title }) => (
       <Stat
@@ -55,8 +55,8 @@ const WIDGETS: Readonly<Record<string, DashboardWidget>> = {
   week: {
     title: 'Orders by weekday',
     description: 'Bars or lines',
-    width: 8,
-    height: 7,
+    width: 30,
+    height: 17,
     fields: [
       {
         type: 'select',
@@ -78,8 +78,8 @@ const WIDGETS: Readonly<Record<string, DashboardWidget>> = {
   sources: {
     title: 'Where orders come from',
     description: 'The parts of a whole',
-    width: 6,
-    height: 6,
+    width: 24,
+    height: 14,
     draw: ({ title }) => (
       <DonutChart
         label={title}
@@ -95,18 +95,18 @@ const WIDGETS: Readonly<Record<string, DashboardWidget>> = {
   products: {
     title: 'Products by sales',
     description: 'What there is most of',
-    width: 6,
-    height: 6,
+    width: 22,
+    height: 13,
     fields: [{ type: 'number', key: 'count', label: 'How many', initial: 3, min: 1, max: 4 }],
     draw: ({ settings, title }) => (
-      <BarList label={title} items={PRODUCTS.slice(0, Number(settings['count']))} />
+      <BarList label={title} height="fill" items={PRODUCTS.slice(0, Number(settings['count']))} />
     ),
   },
   notes: {
     title: 'Notes',
     description: 'A few words of your own',
-    width: 5,
-    height: 3,
+    width: 18,
+    height: 8,
     fields: [
       {
         type: 'text',
@@ -119,9 +119,9 @@ const WIDGETS: Readonly<Record<string, DashboardWidget>> = {
   },
 };
 const FIRST: readonly WidgetPlace[] = [
-  { id: 'orders', widget: 'orders', column: 1, row: 1, width: 4, height: 4 },
-  { id: 'week', widget: 'week', column: 5, row: 1, width: 9, height: 7 },
-  { id: 'products', widget: 'products', column: 5, row: 8, width: 9, height: 5 },
+  { id: 'orders', widget: 'orders', column: 1, row: 1, width: 15, height: 8 },
+  { id: 'week', widget: 'week', column: 16, row: 1, width: 32, height: 17 },
+  { id: 'products', widget: 'products', column: 16, row: 18, width: 32, height: 12 },
 ];
 
 /**
@@ -132,8 +132,9 @@ const FIRST: readonly WidgetPlace[] = [
  * - Press a widget, and what it shows can be changed at the other side
  * - The arrow keys on a widget and on its corner do the same, and Delete removes it
  *
- * Places and sizes count in cells: the wider the dashboard, the more there are. Where there is too
- * little room, the widgets follow each other, and come back to their places with the room.
+ * The sides of every widget are on the dots of the grid: the wider the dashboard, the more there are.
+ * Made smaller, a widget shows less, until it cannot get smaller. Where there is too little room, the
+ * widgets follow each other, and come back to their places with the room.
  */
 const meta: Meta<WidgetDashboardProps> = {
   title: 'Data/Dashboards/WidgetDashboard',
@@ -180,7 +181,7 @@ export const Editing: StoryObj<WidgetDashboardProps> = {
 export const LargerCells: StoryObj<WidgetDashboardProps> = {
   args: {
     editing: true,
-    cells: { width: 140, height: 120 },
+    cells: { width: 160, height: 140 },
     widgets: {
       orders: {
         title: 'Orders today',
@@ -212,8 +213,8 @@ export const OwnEditor: StoryObj<WidgetDashboardProps> = {
     widgets: {
       notes: {
         title: 'Notes',
-        width: 5,
-        height: 3,
+        width: 18,
+        height: 8,
         editor: ({ settings, onChange }) => (
           <ColorPicker
             label="Color"

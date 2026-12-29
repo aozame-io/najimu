@@ -4,7 +4,7 @@ import { whenDrawn } from './changes';
 import { edgeScroll } from './edges';
 import { dress, hold, skipClick } from './elements';
 import { follow, type Press } from './follow';
-import { overTeller } from './over';
+import { lastPlace, overTeller } from './over';
 import {
   attribute,
   isInItem,
@@ -60,7 +60,6 @@ export function carry(
   let found: Found = { target: undefined, refused: false };
   let point: Point = press;
   let isUp = false;
-
   const unmark = (): void => {
     marked.forEach((el) => {
       delete el.dataset['dragLine'];
@@ -158,6 +157,7 @@ export function carry(
     };
     return { target: { place, at }, refused: false };
   };
+  const last = lastPlace(item, ids, options);
   const find = (hit: Element | null): Found => {
     const lists = listsFor(item, ids);
     const group = attribute(own ?? item, 'drag-group');
@@ -170,7 +170,7 @@ export function carry(
         options().onDrop !== undefined &&
         (!isInItem(el) || isInMiddle(el, point))
       ) {
-        if (allows(ids, el)) return onPlace(el);
+        if (allows(ids, el)) return onPlace(last.over(el));
         // In a list, one that takes nothing is an item like any other
         if (!isInItem(el)) refusing ??= el;
       }
@@ -178,6 +178,8 @@ export function carry(
       if (lists.includes(el)) return refusing ? { target: undefined, refused: true } : inList(el);
       if (![...taken].some((one) => one.contains(el))) refusing ??= el;
     }
+    const near = last.near(hit);
+    if (near !== undefined) return onPlace(near);
     if (refusing !== undefined) {
       mark(refusing, 'dragRefused');
       return { target: undefined, refused: true };
@@ -188,8 +190,7 @@ export function carry(
     return nearest === undefined ? { target: undefined, refused: false } : inList(nearest);
   };
   const tellOver = overTeller(options, ids);
-  /** Whether something scrolled since the marks were set. */
-  let isScrolled = false;
+  let isScrolled = false; // Since the marks were set
   const scrolled = (): void => {
     isScrolled = true;
   };
@@ -254,9 +255,9 @@ export function carry(
     unmark();
     delete root.dataset['dragActive'];
     const { target } = found;
+    let isWaiting = false;
     preview?.refuse(false);
     if (!isDropped || target === undefined) room?.back();
-    let isWaiting = false;
     if (isDropped && target !== undefined) {
       // The room stays until the app has drawn the item there, else the list would jump
       const stop = whenDrawn(root, DRAWN_WITHIN, done);

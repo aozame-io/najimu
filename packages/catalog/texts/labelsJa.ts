@@ -4,7 +4,6 @@ export const NAMES_JA: Readonly<Record<string, string>> = {
   'Card Parts': 'カードの部分',
   Circle: '輪',
   Dashboard: 'ダッシュボード',
-  WidgetDashboard: '自由に組むダッシュボード',
   Found: '見つかった言葉',
   Group: 'つなげる',
   Groups: '大きさとグループ',

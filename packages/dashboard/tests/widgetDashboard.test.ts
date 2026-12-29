@@ -1,5 +1,5 @@
 /** Widgets that the user takes from a list, and what is there to look at. */
-import { afterEach, describe, expect, test } from 'bun:test';
+import { afterEach, describe, expect, spyOn, test } from 'bun:test';
 
 import { flush, setupDom } from '../../../tests/dom';
 import { press } from '../../../tests/dragPage';
@@ -8,7 +8,7 @@ import type { WidgetPlace } from '../src/index';
 
 setupDom();
 const { WidgetDashboard } = await import('../src/index');
-const { cells, contentOf, edit, FIRST, panel, said, WIDGETS } = await import('./widgetPage');
+const { cells, CELLS, contentOf, edit, FIRST, panel, said, WIDGETS } = await import('./widgetPage');
 
 afterEach(clear);
 
@@ -17,6 +17,7 @@ describe('to look at', () => {
     draw(WidgetDashboard, {
       label: 'Shop',
       widgets: WIDGETS,
+      cells: CELLS,
       items: [
         ...FIRST,
         { id: 'b', widget: 'orders', column: 1, row: 9, title: 'Mine', settings: { days: 2 } },
@@ -71,6 +72,21 @@ describe('the list beside it', () => {
     });
     expect(said()).toBe('Orders added');
   });
+  test('is below the dashboard in a narrow place, where all of it is still there', async () => {
+    const width = spyOn(Element.prototype, 'getBoundingClientRect').mockReturnValue(
+      new DOMRect(0, 0, 700, 400),
+    );
+    edit();
+    await flush();
+    expect(named('Widgets').className).toContain('is-below');
+    expect(named('Widgets').querySelectorAll('[role="separator"]')).toHaveLength(0);
+    named('Edit Orders').click();
+    await flush();
+    // The settings are at the side in every width
+    expect(panel()[0]?.className).toContain('is-end');
+    expect(panel()[0]?.className).not.toContain('is-below');
+    width.mockRestore();
+  });
   test('closes and opens', async () => {
     edit();
     const opener = all('button').find((el) => el.textContent === 'Widgets');
@@ -79,56 +95,5 @@ describe('the list beside it', () => {
     await flush();
     expect(named('Widgets').className).toContain('is-closed');
     expect(opener?.getAttribute('aria-expanded')).toBe('false');
-  });
-});
-
-describe('with little room', () => {
-  /** What is in the dashboard is this much wider than its place. */
-  const over = (px: number): void => {
-    const stage = one('.najimu-stage');
-    Object.defineProperty(stage, 'clientWidth', { configurable: true, value: 600 });
-    Object.defineProperty(stage, 'scrollWidth', { configurable: true, value: 600 + px });
-  };
-  const isOpen = () => !named('Widgets').className.includes('is-closed');
-  const openSettings = async (px: number): Promise<void> => {
-    edit();
-    over(px);
-    named('Edit Orders').click();
-    await flush();
-  };
-  const closeSettings = async (): Promise<void> => {
-    panel()[0]?.querySelector<HTMLElement>('[aria-label="Close"]')?.click();
-    await flush();
-  };
-  test('the list closes for the settings, and comes back after them', async () => {
-    await openSettings(200);
-    expect(isOpen()).toBe(false);
-    named('Edit Clock').click();
-    await flush();
-    expect(isOpen()).toBe(false);
-    await closeSettings();
-    expect(isOpen()).toBe(true);
-  });
-  test('both stay where there is room for them, or where the user wants both', async () => {
-    await openSettings(0);
-    expect(isOpen()).toBe(true);
-    clear();
-    await openSettings(200);
-    all('button')
-      .find((el) => el.textContent === 'Widgets')
-      ?.click();
-    await flush();
-    expect([isOpen(), panel().length]).toEqual([true, 1]);
-    await closeSettings();
-    expect(isOpen()).toBe(true);
-  });
-  test('a list that the user closed stays closed', async () => {
-    edit();
-    named('Widgets').querySelector<HTMLElement>('[aria-label="Close"]')?.click();
-    await flush();
-    named('Edit Orders').click();
-    await flush();
-    await closeSettings();
-    expect(isOpen()).toBe(false);
   });
 });

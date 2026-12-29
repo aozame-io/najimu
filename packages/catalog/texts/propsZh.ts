@@ -2885,7 +2885,6 @@ export const PROPS_ZH: Readonly<Record<string, string>> = {
   'What the chart shows, in a few words: the name of the list for screen readers.':
     '用几个词说明图表显示什么：屏幕阅读器读出的列表名称。',
   'In any order: the largest are drawn first.': '顺序不限：从最大的开始绘制。',
-  'The height in pixels. Left out, 260.': '高度（像素）。省略时为 260。',
   'Lines at the number that this share of all is not above: `[0.5, 0.95]` for the median and the 95th percentile.':
     '在全部数字中有这一比例不超过的数字处画线：`[0.5, 0.95]` 是中位数和第 95 百分位数。',
   'How the numbers that were measured are written: options of `Intl.NumberFormat`, or a function.':
@@ -2894,8 +2893,6 @@ export const PROPS_ZH: Readonly<Record<string, string>> = {
     '统计的是什么，用于悬停时的数字和表格，例如 `请求`。省略时是应用语言的“数量”。',
   'What is measured, as the heading of the first column of the table: `Response time`.':
     '测量的是什么，作为表格第一列的表头，例如 `响应时间`。',
-  'The height of the plot in pixels, without the names below it. Left out, 200.':
-    '绘图区的高度（像素），不含下方的名称。省略时为 200。',
   'All the numbers. The chart counts them.': '全部数字，由图表统计。',
   'About how many bars there are. Their ends are at round numbers. Left out, 20.':
     '柱子的大致数量，边界落在整数处。省略时为 20。',
@@ -3137,12 +3134,14 @@ export const PROPS_ZH: Readonly<Record<string, string>> = {
     '用户起的标题。省略时为小组件的标题。',
   'What a user has set in a widget, by the `key` of the field.':
     '用户在小组件中设置的值，以项目的 `key` 为键。',
-  'How wide one is, at least. The wider the dashboard, the more columns it has. Left out, 48.':
-    '一个格子的最小宽度。仪表盘越宽，列越多。省略时为 48。',
-  'How high one is. Left out, 28.': '一个格子的高度。省略时为 28。',
+  'How far it is from one column to the next, at least. The wider the dashboard, the more there are. Left out, 16.':
+    '相邻两列的最小间距。仪表盘越宽，列越多。省略时为 16。',
+  'How far it is from one row to the next. Left out, 16.': '相邻两行的间距。省略时为 16。',
   'What the user has set, and else what the `fields` have at first.':
     '用户设置的值；尚未设置时为 `fields` 的初始值。',
   'The title that it has now.': '现在的标题。',
   'Where it is drawn: on the dashboard, over the whole page (`enlargeable`), or as the small picture of itself in the list.':
     '绘制的位置：仪表盘上、整个页面上（`enlargeable`），或列表中的小图片。',
+  '`fill`: as high as what the list is in, with as many rows as fit into it, from the top. It has to have a height, as a widget of a dashboard does. Screen readers get all rows. Left out, all of them show.':
+    '`fill`：与所在位置同高，从上往下只显示放得下的行。该位置必须有高度，例如仪表盘的小组件。屏幕阅读器可以读到所有行。省略时显示所有行。',
 };

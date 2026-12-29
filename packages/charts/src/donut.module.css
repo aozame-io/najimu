@@ -166,3 +166,25 @@
     width: min(100cqw, 50cqh);
   }
 }
+
+/* No room for the names: they are still there for screen readers */
+@container (max-height: 6em) or (max-width: 12em) {
+  .is-filling > .ring {
+    width: min(100cqw, 100cqh);
+  }
+
+  .is-filling > .parts {
+    position: absolute;
+    width: 1px;
+    min-width: 0;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+}
+
+@container (max-height: 6em) or (max-width: 6em) {
+  .is-filling .total + span {
+    display: none;
+  }
+}

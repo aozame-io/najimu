@@ -81,11 +81,11 @@ export type DashboardWidget = {
   draw: (now: WidgetDraw) => ReactNode;
 };
 
-/** The cells of a dashboard, in px. Everything on it is as large as some of them. */
+/** The grid of a dashboard, in px. The sides of every widget are on its lines. */
 export type WidgetCells = {
-  /** How wide one is, at least. The wider the dashboard, the more columns it has. Left out, 48. */
+  /** How far it is from one column to the next, at least. The wider the dashboard, the more there are. Left out, 16. */
   width?: number;
-  /** How high one is. Left out, 28. */
+  /** How far it is from one row to the next. Left out, 16. */
   height?: number;
 };
 

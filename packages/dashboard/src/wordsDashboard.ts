@@ -12,6 +12,10 @@ export type DashboardWords = {
   taller: string;
   /** Said after its size changed: `Orders, 2 wide, 1 high`. */
   resized: (title: string, width: number, height: number) => string;
+  /** Said when it should get smaller than what is in it. */
+  smallest: (title: string) => string;
+  /** Shown at a widget that is pulled further than that. */
+  smallestSize: string;
   /** Said after it came to other cells of a `WidgetDashboard`: `Orders, column 2, row 1`. */
   placed: (title: string, column: number, row: number) => string;
   /** The widgets that an app has, in a list beside the dashboard. */
@@ -46,6 +50,8 @@ export const enDashboard: DashboardWords = {
   shorter: 'Shorter',
   taller: 'Taller',
   resized: (title, width, height) => `${title}, ${String(width)} wide, ${String(height)} high`,
+  smallest: (title) => `${title} cannot get smaller`,
+  smallestSize: 'As small as it gets',
   placed: (title, column, row) => `${title}, column ${String(column)}, row ${String(row)}`,
   widgetList: 'Widgets',
   widgetListHint: 'Drag one to its place, or press it.',
@@ -72,6 +78,8 @@ export const jaDashboard: DashboardWords = {
   shorter: '高さを低く',
   taller: '高さを高く',
   resized: (title, width, height) => `${title}、幅 ${String(width)}、高さ ${String(height)}`,
+  smallest: (title) => `${title}はこれ以上小さくできません`,
+  smallestSize: 'これ以上小さくできません',
   placed: (title, column, row) =>
     `${title}、左から ${String(column)} 列目、上から ${String(row)} 行目`,
   widgetList: 'ウィジェット',
@@ -99,6 +107,8 @@ export const zhHansDashboard: DashboardWords = {
   shorter: '变矮',
   taller: '变高',
   resized: (title, width, height) => `${title}，宽 ${String(width)}，高 ${String(height)}`,
+  smallest: (title) => `${title}无法再缩小`,
+  smallestSize: '无法再缩小',
   placed: (title, column, row) => `${title}，第 ${String(column)} 列，第 ${String(row)} 行`,
   widgetList: '小组件',
   widgetListHint: '拖到想放的位置，或点按添加。',

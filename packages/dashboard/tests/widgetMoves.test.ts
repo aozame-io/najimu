@@ -44,17 +44,17 @@ describe('moving', () => {
     expect(all('[aria-label="Resize Clock"]')).toHaveLength(0);
   });
 
-  /** 16 columns of 60 px, and rows of 40 px, with the gaps in them. */
+  /** 60 columns of 60 px, and rows of 40 px, with 16 px between two widgets. */
   const page = (): void => {
     undo = layOut();
-    Object.assign(one('[data-widget-grid]').dataset, { at: '0,100,948,800' });
-    Object.assign(widget('a').dataset, { at: '0,100,168,108' });
-    Object.assign(named('Add Clock').dataset, { at: '1000,0,200,60' });
+    Object.assign(one('[data-widget-grid]').dataset, { at: '0,100,3584,800' });
+    Object.assign(widget('a').dataset, { at: '0,100,164,104' });
+    Object.assign(one('[data-drag-item="new:clock"]').dataset, { at: '4000,0,200,60' });
   };
   test('one from the list goes to the cell below the pointer, which shows on the way', async () => {
     const { last } = edit();
     page();
-    await point('down', [1010, 10], {}, named('Add Clock'));
+    await point('down', [4010, 10], {}, named('Add Clock'));
     await point('move', [130, 230]);
     await flush();
     const target = one('.najimu-target');
@@ -62,7 +62,7 @@ describe('moving', () => {
     dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape', cancelable: true }));
     await flush();
     expect(all('.najimu-target')).toHaveLength(0);
-    await point('down', [1010, 10], {}, named('Add Clock'));
+    await point('down', [4010, 10], {}, named('Add Clock'));
     await point('move', [130, 230]);
     await point('up', [130, 230]);
     await flush(20);
@@ -77,24 +77,76 @@ describe('moving', () => {
     const { onChange, last } = edit();
     page();
     const frame = one('[data-widget="a"] [data-widget-frame]');
-    frame.dataset['at'] = '0,100,168,108';
+    frame.dataset['at'] = '0,100,164,104';
     const pointer = (kind: string, clientX: number, clientY: number, button = 0): Event =>
       Object.assign(new Event(`pointer${kind}`, { bubbles: true }), { clientX, clientY, button });
     const corner = named('Resize Orders');
+    let wide = '';
     const pull = async (x: number, y: number, end = 'up', button = 0): Promise<string> => {
       corner.dispatchEvent(pointer('down', 160, 200, button));
       dispatchEvent(pointer('move', x, y));
       await flush();
       const [now = ''] = cells();
+      wide = frame.style.getPropertyValue('--sized-width');
       dispatchEvent(pointer(end, x, y));
       await flush();
       return now;
     };
     expect(await pull(280, 230)).toBe('a 1,1 5x4');
-    expect(frame.style.getPropertyValue('--sized-width')).toBe('288px');
+    expect([wide, frame.style.getPropertyValue('--sized-width')]).toEqual(['284px', '']);
     expect(last()[0]).toMatchObject({ width: 5, height: 4 });
     expect(await pull(400, 400, 'cancel')).toBe('a 1,1 7x8');
     expect(await pull(400, 400, 'up', 2)).toBe('a 1,1 5x4');
     expect(onChange).toHaveBeenCalledTimes(1);
+  });
+
+  test('let go a little beside the dashboard, it goes to its edge, and not back', async () => {
+    const { last } = edit();
+    page();
+    Object.assign(one('[data-drag-item="a"]').dataset, { at: '0,100,164,104' });
+    await point('down', [80, 150], {}, named('Edit Orders'));
+    await point('move', [200, 300]);
+    await point('move', [40, 340], {}, document.body);
+    await point('move', [-300, 340], {}, document.body);
+    await point('up', [-300, 340], {}, document.body);
+    await flush(20);
+    const moved = last().find(({ id }) => id === 'a');
+    expect(moved?.column).toBe(1);
+    expect(moved?.row).toBeGreaterThan(3);
+  });
+  test('a new one can be put back into the list', async () => {
+    const { onChange } = edit();
+    page();
+    await point('down', [4010, 10], {}, named('Add Clock'));
+    await point('move', [130, 230]);
+    // Beside both, it stays at the edge
+    Object.assign(one('*').dataset, { at: '0,0,5000,5000' });
+    Object.assign(one('[data-widget-list]').dataset, { at: '4000,1000,300,600' });
+    await point('move', [130, 2000], {}, document.body);
+    expect(one('.najimu-target').style.gridColumn).toBe('3 / span 3');
+    await point('move', [4010, 1500]);
+    expect(all('.najimu-target')).toHaveLength(0);
+    await point('up', [4010, 1500]);
+    await flush(20);
+    expect(onChange).not.toHaveBeenCalled();
+  });
+  test('it gets no smaller than what is in it, and says so', async () => {
+    const { onChange } = edit();
+    const content = one('[data-widget="a"] [data-widget-content]');
+    page();
+    // It needs 60 px, whatever the frame is
+    const highest = (): number => {
+      const frame = one('[data-widget="a"] [data-widget-frame]');
+      return Number.parseFloat(frame.style.getPropertyValue('--sized-height')) || 104;
+    };
+    Object.defineProperty(content, 'clientHeight', { configurable: true, get: highest });
+    Object.defineProperty(content, 'scrollHeight', {
+      configurable: true,
+      get: () => Math.max(100, highest()),
+    });
+    press(named('Resize Orders'), 'ArrowUp');
+    await flush();
+    expect(said()).toBe('Orders cannot get smaller');
+    expect(onChange).not.toHaveBeenCalled();
   });
 });

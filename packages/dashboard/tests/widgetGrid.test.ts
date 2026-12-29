@@ -15,7 +15,8 @@ import {
 } from '../src/widgetGrid';
 import type { DashboardWidget } from '../src/widgetTypes';
 
-const CELL = { width: 48, height: 28 };
+const CELL = { width: 60, height: 40 };
+const DOTS = { width: 16, height: 16 };
 const at = (id: string, column: number, row: number, width = 2, height = 2): Spot => ({
   id,
   column,
@@ -95,8 +96,8 @@ describe('how many columns there are', () => {
     ]);
   });
   test('stays as arranged while the cells are wide enough, and gives way after that', () => {
-    expect(show(1000, 20)).toBe('20 whole');
-    expect(show(850, 20)).toBe('14 flowing');
+    expect(show(1100, 20)).toBe('20 whole');
+    expect(show(1000, 20)).toBe('16 flowing');
     expect(show(390, 20)).toBe('6 stacked');
     // Also what would fit is as wide as the page on a phone
     expect(show(390, 4)).toBe('6 stacked');
@@ -108,8 +109,13 @@ describe('how many columns there are', () => {
       '20 whole',
     ]);
   });
+  test('with small cells, the last dot is at the end of the dashboard', () => {
+    // 0, 16, … 320: 21 lines
+    expect(shownIn(320, 0, DOTS, true).columns).toBe(21);
+    expect(shownIn(335, 0, DOTS, true).columns).toBe(21);
+  });
   test('is a guess before the page is there', () => {
-    expect([show(undefined, 0), show(undefined, 22)]).toEqual(['16 whole', '22 whole']);
+    expect([show(undefined, 0), show(undefined, 72)]).toEqual(['60 whole', '72 whole']);
   });
   test('they follow each other where there is no room, and nothing of it is changed', () => {
     const spots = [at('a', 1, 1, 6), at('b', 9, 1, 6), at('c', 1, 3, 20)];
@@ -129,15 +135,15 @@ describe('the size of a widget', () => {
     ...more,
   });
   test('has room for its title where the app does not say it', () => {
-    expect(limitsOf(widget(), CELL).min).toEqual({ width: 2, height: 2 });
-    expect(sizeOf(widget(), {}, CELL)).toEqual({ width: 5, height: 4 });
+    expect(limitsOf(widget(), DOTS).min).toEqual({ width: 4, height: 3 });
+    expect(sizeOf(widget(), {}, DOTS)).toEqual({ width: 16, height: 10 });
     // As large in px, with other cells
-    expect(sizeOf(widget(), {}, { width: 230, height: 140 })).toEqual({ width: 1, height: 1 });
+    expect(sizeOf(widget(), {}, { width: 250, height: 160 })).toEqual({ width: 1, height: 1 });
   });
   test('is within what the app allows, whatever was saved', () => {
     const one = widget({ minSize: { width: 4 }, maxSize: { width: 8, height: 3 } });
     expect(sizeOf(one, { width: 99, height: 99 }, CELL)).toEqual({ width: 8, height: 3 });
-    expect(sizeOf(one, { width: 1, height: Number.NaN }, CELL)).toEqual({ width: 4, height: 2 });
+    expect(sizeOf(one, { width: 1, height: Number.NaN }, DOTS)).toEqual({ width: 4, height: 3 });
     // A most that is less than what fits its title
     expect(limitsOf(widget({ maxSize: { width: 1 } }), CELL).min.width).toBe(1);
     expect(limitsOf(widget({ minSize: { width: 6 }, maxSize: { width: 2 } }), CELL).max.width).toBe(
@@ -145,9 +151,9 @@ describe('the size of a widget', () => {
     );
   });
   test('the cells can be told, and are never nothing', () => {
-    expect(cellsOf(undefined)).toEqual(CELL);
+    expect(cellsOf(undefined)).toEqual(DOTS);
     expect(cellsOf({ width: 100, height: 0 })).toEqual({ width: 100, height: 8 });
-    expect(cellsOf({ width: Number.NaN })).toEqual({ width: 8, height: 28 });
+    expect(cellsOf({ width: Number.NaN })).toEqual({ width: 8, height: 16 });
   });
   test('gives way a little beyond its ends', () => {
     expect(held(150, 100, 200)).toBe(150);

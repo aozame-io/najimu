@@ -2995,7 +2995,6 @@ export const PROPS_JA: Readonly<Record<string, string>> = {
   'What the chart shows, in a few words: the name of the list for screen readers.':
     '何のチャートかを短い言葉で。スクリーンリーダーが読む一覧の名前になります。',
   'In any order: the largest are drawn first.': '順番は自由です。大きいものから描きます。',
-  'The height in pixels. Left out, 260.': '高さ（ピクセル）。省くと 260 です。',
   'Lines at the number that this share of all is not above: `[0.5, 0.95]` for the median and the 95th percentile.':
     '全体のうちこの割合がそれ以下に収まる数の所に、線を引きます。`[0.5, 0.95]` なら中央値と 95 パーセンタイルです。',
   'How the numbers that were measured are written: options of `Intl.NumberFormat`, or a function.':
@@ -3004,8 +3003,6 @@ export const PROPS_JA: Readonly<Record<string, string>> = {
     '何を数えたか。ホバーしたときの数と表に出ます。`リクエスト` など。省くと、アプリの言語で「個数」と出ます。',
   'What is measured, as the heading of the first column of the table: `Response time`.':
     '何を測ったか。表の最初の列の見出しになります。`応答時間` など。',
-  'The height of the plot in pixels, without the names below it. Left out, 200.':
-    '描く領域の高さ（ピクセル）。下の名前は含みません。省くと 200 です。',
   'All the numbers. The chart counts them.': '数の全部。チャートが数えます。',
   'About how many bars there are. Their ends are at round numbers. Left out, 20.':
     '棒のおおよその本数。棒の端は切りのよい数になります。省くと 20 です。',
@@ -3259,12 +3256,15 @@ export const PROPS_JA: Readonly<Record<string, string>> = {
     '使う人が付けた題名。省くと、ウィジェットの題名です。',
   'What a user has set in a widget, by the `key` of the field.':
     '使う人が設定した値。項目の `key` で引きます。',
-  'How wide one is, at least. The wider the dashboard, the more columns it has. Left out, 48.':
-    '1 マスの最小の幅。ダッシュボードが広いほど、列が増えます。省くと 48 です。',
-  'How high one is. Left out, 28.': '1 マスの高さ。省くと 28 です。',
+  'How far it is from one column to the next, at least. The wider the dashboard, the more there are. Left out, 16.':
+    '列から次の列までの最小の間隔。ダッシュボードが広いほど、列が増えます。省くと 16 です。',
+  'How far it is from one row to the next. Left out, 16.':
+    '行から次の行までの間隔。省くと 16 です。',
   'What the user has set, and else what the `fields` have at first.':
     '使う人が設定した値。まだなら、`fields` の初めの値です。',
   'The title that it has now.': '今の題名。',
   'Where it is drawn: on the dashboard, over the whole page (`enlargeable`), or as the small picture of itself in the list.':
     '描く場所。ダッシュボードの上、ページ全体（`enlargeable`）、一覧の小さい画像のどれかです。',
+  '`fill`: as high as what the list is in, with as many rows as fit into it, from the top. It has to have a height, as a widget of a dashboard does. Screen readers get all rows. Left out, all of them show.':
+    '`fill` にすると、置いた所と同じ高さになり、上から入る行だけを出します。置く所には、ダッシュボードのウィジェットのように決まった高さが要ります。スクリーンリーダーは全部の行を読みます。省くと全部の行を出します。',
 };

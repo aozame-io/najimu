@@ -36,6 +36,11 @@ export type BarListProps = StateProps & {
   max?: number;
   /** The color of all bars. Left out, the main color of the app. */
   color?: ChartColor;
+  /**
+   * `fill`: as high as what the list is in, with as many rows as fit into it, from the top. It has to have
+   * a height, as a widget of a dashboard does. Screen readers get all rows. Left out, all of them show.
+   */
+  height?: 'fill';
   /** A locale for the numbers, such as `de-DE`. Left out, that of `UiProvider`, then of the page. */
   locale?: string;
   /** For its place on the page, such as the width. */
@@ -53,6 +58,7 @@ export function BarList({
   format,
   max,
   color,
+  height,
   className,
   empty,
   ...own
@@ -65,7 +71,10 @@ export function BarList({
   const widthOf = (value: number): number =>
     most <= 0 ? 0 : Math.min(100, (partOf(value) / most) * 100);
   return (
-    <div className={cx(s['list'], className)} aria-busy={busyOf(own)}>
+    <div
+      className={cx(s['list'], height === 'fill' && s['is-filling'], className)}
+      aria-busy={busyOf(own)}
+    >
       {isNone && (state !== null || isShown(empty)) ? null : (
         <ul className={s['bars']} aria-label={label}>
           {items.map(({ label: name, value, note, color: mine }, at) => (

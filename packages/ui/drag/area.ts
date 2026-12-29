@@ -245,7 +245,7 @@ export function dragArea(root: HTMLElement, options: () => DragOptions): DragAre
     const taken = e.button === 0 ? takenAt(root, e.target) : undefined;
     if (taken === undefined) return;
     end?.();
-    const { byHandle } = taken;
+    const isSmall = taken.byHandle && taken.byLarge !== true;
     const item = leadOf(taken.item);
     const press = { x: e.clientX, y: e.clientY, id: e.pointerId };
     const isTouch = e.pointerType === 'touch';
@@ -256,7 +256,7 @@ export function dragArea(root: HTMLElement, options: () => DragOptions): DragAre
         end = undefined;
       });
     };
-    if (!isTouch || byHandle) start(false);
+    if (!isTouch || isSmall) start(false);
     else end = afterHold(press, () => start(true));
   };
   const keep = (e: Event): void => {

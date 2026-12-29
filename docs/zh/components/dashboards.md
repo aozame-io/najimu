@@ -143,8 +143,8 @@ const WIDGETS: Record<string, DashboardWidget> = {
     title: 'Orders',
     description: 'One number',
     titleHidden: true,
-    width: 4,
-    height: 4,
+    width: 15,
+    height: 8,
     fields: [{ type: 'switch', key: 'change', label: 'Compare with last week', initial: true }],
     draw: ({ settings, title }) => (
       <Stat label={title} value="1,204" change={settings['change'] ? '+8%' : undefined} />
@@ -153,8 +153,8 @@ const WIDGETS: Record<string, DashboardWidget> = {
   days: {
     title: 'Orders by day',
     description: 'A line chart',
-    width: 7,
-    height: 6,
+    width: 28,
+    height: 14,
     draw: ({ title }) => (
       <LineChart
         label={title}
@@ -169,18 +169,18 @@ const WIDGETS: Record<string, DashboardWidget> = {
   pages: {
     title: 'Pages by visits',
     description: 'A ranking',
-    width: 6,
-    height: 5,
+    width: 22,
+    height: 11,
     fields: [{ type: 'number', key: 'count', label: 'How many', initial: 3, min: 1, max: 3 }],
     draw: ({ settings, title }) => (
-      <BarList label={title} items={PAGES.slice(0, Number(settings['count']))} />
+      <BarList label={title} height="fill" items={PAGES.slice(0, Number(settings['count']))} />
     ),
   },
 };
 
 const FIRST: WidgetPlace[] = [
   { id: 'orders', widget: 'orders', column: 1, row: 1 },
-  { id: 'days', widget: 'days', column: 1, row: 5 },
+  { id: 'days', widget: 'days', column: 1, row: 9 },
 ];
 
 export default function MyDashboard() {
@@ -204,11 +204,12 @@ export default function MyDashboard() {
 在 `editing` 期间：
 
 - **添加**：把列表中的卡片拖到想放的位置。点按卡片时，会放到第一个空位。同一个小组件可以放多个
-- **移动和调整大小**：拖动小组件来移动，拖动边或角来调整大小。挡住位置的小组件会下移。按 <kbd>Esc</kbd> 取消
+- **移动和调整大小**：拖动小组件来移动，拖动边或角来调整大小。挡住位置的小组件会下移。在仪表盘外松开时，会放到最近的边缘。按 <kbd>Esc</kbd> 取消
 - **更改显示的内容**：点按小组件，会打开一个面板，其中有标题、你的 `fields`、位置和大小
 - **用键盘**：在小组件上按方向键移动，在角上按方向键调整大小。<kbd>Enter</kbd> 打开面板，<kbd>Delete</kbd> 移除
 
-列表和面板都可以拖动边缘来改变宽度，也可以关闭。仪表盘两侧放不下两者时，面板打开期间列表会关闭。在狭窄的地方，它们从窗口底部出现。
+列表和面板都可以拖动边缘来改变宽度，也可以关闭。在狭窄的地方，列表在仪表盘下方排成一行。
+面板始终在侧面。
 给 `remember` 一个名称，浏览器就会记住宽度。
 
 ### 你的小组件 {#your-widgets}
@@ -217,13 +218,24 @@ export default function MyDashboard() {
 如果绘制它需要发出请求，请给它 `picture`。
 
 - `fields` 是用户可以设置的项目。每一项在面板中有一个控件，它的值在 `draw` 的 `settings` 中。`text`、`number`、`switch` 和 `select` 不够用时，`editor` 可以在下方放置你自己的控件
-- `minSize` 和 `maxSize` 是最小和最大的大小，以格子计算。两者相同时，不能调整大小
-- 小组件的大小由用户决定，与内容无关。放不下的部分可以滚动。因此请给图表加上 [`height="fill"`](../charts.md#as-high-as-its-place)
+- `minSize` 和 `maxSize` 是最小和最大的大小，以圆点的间距计算。两者相同时，不能调整大小
+- 小组件的大小由用户决定。因此请给图表和 `BarList` 加上 [`height="fill"`](../charts.md#as-high-as-its-place)
 
-### 决定格子的大小，而不是列数 {#cells-instead-of-columns}
+### 变小后显示得更少 {#a-small-widget-shows-less}
 
-没有固定的列数。你决定一个格子的大小，仪表盘越宽，格子越多。一个格子至少宽 48 px，高 28 px。
-`cells={{ width: 140, height: 120 }}` 会让格子更大：排列更快，可选的大小更少。
+小组件变小时，里面显示的内容会减少，这样就不需要滚动：
+
+- `Stat` 先去掉 `hint` 和 `change`，然后缩小数字，最后变成一行
+- 使用 `height="fill"` 的图表先去掉图例，再去掉坐标轴的数字。`BarList` 只显示放得下的行
+- 你自己的组件也可以用 CSS 做到：`@container najimu-widget (max-height: 6em)`
+
+没有可以再减少的内容时，小组件不会再变小，并会告诉用户。
+
+### 决定圆点的间距，而不是列数 {#dots-instead-of-columns}
+
+没有固定的列数。在 `editing` 期间，每 16 px 有一个圆点，小组件的每条边都在圆点上。仪表盘越宽，圆点越多。
+位置和大小以这个间距计算。与相邻的小组件至少相隔一个间距，它也算在大小之内。
+`cells={{ width: 160, height: 140 }}` 会让间距更大：排列更快，可选的大小更少。
 
 当仪表盘太窄、无法按原样显示时，小组件按阅读顺序依次排列，在手机上排成一列。这只是显示方式，不会保存，所以空间恢复后它们会回到原来的位置。
 在 `editing` 期间，排列始终不变，宽度不足时可以横向滚动。
@@ -231,7 +243,7 @@ export default function MyDashboard() {
 ### 保存 {#saving-it}
 
 `onChange` 给出的是普通数据：哪个小组件、列和行、大小，以及用户更改过的标题和设置。请原样保存，下次作为 `items` 传回。
-应用中已不存在的小组件不会显示；没有 `column` 和 `row` 的小组件会放到第一个空位。位置以格子计算，所以以后更改 `cells` 时，也要修改已保存的位置。
+应用中已不存在的小组件不会显示；没有 `column` 和 `row` 的小组件会放到第一个空位。位置以圆点的间距计算，所以以后更改 `cells` 时，也要修改已保存的位置。
 
 <!-- props: WidgetDashboardProps DashboardWidget WidgetPlace WidgetCells WidgetDraw -->
 
@@ -504,4 +516,4 @@ export default function Health() {
 Najimu 的目录中，“Examples / Shop overview”是一个完成的页面：顶部是时间段，下面是八个小组件，还可以添加、撤销和恢复最初的排列。
 它的源代码在 `packages/catalog/stories/shop` 中。
 
-<!-- translated from: 6f905ce78140 -->
+<!-- translated from: 29124d429e8f -->

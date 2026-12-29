@@ -75,3 +75,57 @@
   font-size: var(--najimu-text-s);
   color: var(--najimu-text-muted);
 }
+
+/*
+ * In a widget of a `WidgetDashboard`, which people make as small as they like: first what is said beside the number
+ * goes, and then all of it gets smaller. The number itself is always there
+ */
+@container najimu-widget (min-width: 0) {
+  .value {
+    font-size: clamp(var(--najimu-text-m), min(17cqi, 45cqh), var(--najimu-text-2xl));
+    overflow-wrap: normal;
+    white-space: nowrap;
+  }
+
+  .label {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+}
+
+@container najimu-widget (max-height: 7.4em) or (max-width: 8em) {
+  .hint {
+    display: none;
+  }
+}
+
+@container najimu-widget (max-height: 6em) or (max-width: 7em) {
+  .change {
+    display: none;
+  }
+}
+
+@container najimu-widget (max-height: 3.8em) {
+  .label {
+    font-size: var(--najimu-text-s);
+  }
+}
+
+/* One line is left: the name and the number beside each other */
+@container najimu-widget (max-height: 2.8em) {
+  .stat {
+    display: flex;
+    gap: var(--najimu-space-s);
+    align-items: baseline;
+    justify-content: space-between;
+  }
+
+  .label {
+    min-width: 0;
+  }
+
+  .value {
+    font-size: var(--najimu-text-m);
+  }
+}

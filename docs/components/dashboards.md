@@ -148,8 +148,8 @@ const WIDGETS: Record<string, DashboardWidget> = {
     title: 'Orders',
     description: 'One number',
     titleHidden: true,
-    width: 4,
-    height: 4,
+    width: 15,
+    height: 8,
     fields: [{ type: 'switch', key: 'change', label: 'Compare with last week', initial: true }],
     draw: ({ settings, title }) => (
       <Stat label={title} value="1,204" change={settings['change'] ? '+8%' : undefined} />
@@ -158,8 +158,8 @@ const WIDGETS: Record<string, DashboardWidget> = {
   days: {
     title: 'Orders by day',
     description: 'A line chart',
-    width: 7,
-    height: 6,
+    width: 28,
+    height: 14,
     draw: ({ title }) => (
       <LineChart
         label={title}
@@ -174,18 +174,18 @@ const WIDGETS: Record<string, DashboardWidget> = {
   pages: {
     title: 'Pages by visits',
     description: 'A ranking',
-    width: 6,
-    height: 5,
+    width: 22,
+    height: 11,
     fields: [{ type: 'number', key: 'count', label: 'How many', initial: 3, min: 1, max: 3 }],
     draw: ({ settings, title }) => (
-      <BarList label={title} items={PAGES.slice(0, Number(settings['count']))} />
+      <BarList label={title} height="fill" items={PAGES.slice(0, Number(settings['count']))} />
     ),
   },
 };
 
 const FIRST: WidgetPlace[] = [
   { id: 'orders', widget: 'orders', column: 1, row: 1 },
-  { id: 'days', widget: 'days', column: 1, row: 5 },
+  { id: 'days', widget: 'days', column: 1, row: 9 },
 ];
 
 export default function MyDashboard() {
@@ -209,12 +209,12 @@ export default function MyDashboard() {
 While `editing`:
 
 - **To add a widget**, drag its card from the list to where it should go, or press the card: it then gets the first room there is. The same widget can be there several times
-- **To move and to resize it**, drag the widget, and its edges or its corner. What is in its way goes down. <kbd>Esc</kbd> cancels
+- **To move and to resize it**, drag the widget, and its edges or its corner. What is in its way goes down. Let go beside the dashboard, it goes to the nearest edge. <kbd>Esc</kbd> cancels
 - **To change what it shows**, press it. A panel opens with its title, your `fields`, its place and its size
 - **With the keyboard**, the arrow keys on a widget move it, and on its corner they resize it. <kbd>Enter</kbd> opens its panel, and <kbd>Delete</kbd> removes it
 
-The list and the panel can be made wider by their edge, and closed. When there is no room for both beside the dashboard, the list closes while
-the panel is open. In a narrow place they come from the bottom of the window. Give `remember` a name, and the browser keeps their width.
+The list and the panel can be made wider by their edge, and closed. In a narrow place the list is
+a line below the dashboard. The panel is always at the side. Give `remember` a name, and the browser keeps their width.
 
 ### Your widgets
 
@@ -222,13 +222,24 @@ A widget has a title, a few words for the list, and `draw`, which can return any
 Its picture in the list is the widget itself, small. Give it a `picture` when drawing it costs a request.
 
 - `fields` are what people can set. For each you get a control in the panel, and its value in `settings` of `draw`. When `text`, `number`, `switch` and `select` are not enough, `editor` puts your own controls below them
-- `minSize` and `maxSize` are the least and the most it can be, in cells. The same in both, and it cannot be resized
-- A widget has the size that the user gave it, whatever is in it. What does not fit is scrolled. So give a chart [`height="fill"`](../charts.md#as-high-as-its-place)
+- `minSize` and `maxSize` are the least and the most it can be, in steps. The same in both, and it cannot be resized
+- A widget has the size that the user gave it. So give a chart or a `BarList` [`height="fill"`](../charts.md#as-high-as-its-place)
 
-### Cells instead of columns
+### A small widget shows less
 
-There is no fixed number of columns. You choose how large a cell is, and the wider the dashboard, the more of them it has. A cell is at least
-48 px wide and 28 px high. `cells={{ width: 140, height: 120 }}` makes them larger: that is quicker to arrange, and gives fewer sizes.
+When a widget gets smaller, what is in it shows less, so that nothing has to be scrolled:
+
+- `Stat` leaves out `hint` and `change`, then writes the number smaller, and at last has one line
+- Charts with `height="fill"` leave out their legend, then the numbers along the axes. A `BarList` shows as many rows as fit
+- Your own components can do the same with CSS: `@container najimu-widget (max-height: 6em)`
+
+When nothing more can go, the widget gets no smaller, and people are told so.
+
+### Dots instead of columns
+
+There is no fixed number of columns. While `editing`, the dashboard has a dot every 16 px, and every side of a widget is on the dots. The wider the
+dashboard, the more of them there are. Places and sizes count in these steps. A widget has at least one step to the next one, which is part of its size.
+`cells={{ width: 160, height: 140 }}` makes larger ones: that is quicker to arrange, and gives fewer sizes.
 
 Where the dashboard is too narrow for what was arranged, the widgets follow each other in the order in which they are read, on a phone one below
 the other. That is only shown and not saved, so they come back to their places with the room. While `editing`, the arrangement always stays, and a dashboard that is
@@ -237,7 +248,7 @@ too narrow is scrolled to the side.
 ### Saving it
 
 `onChange` gives you plain data: which widget, its column and row, its size, and its title and settings if the user changed them. Save it as it is, and
-hand it back as `items`. A widget that your app no longer has is left out, and one without a `column` and a `row` gets the first room there is. Places count in cells, so
+hand it back as `items`. A widget that your app no longer has is left out, and one without a `column` and a `row` gets the first room there is. Places count in steps, so
 change the saved ones too if you change `cells` later.
 
 <!-- props: WidgetDashboardProps DashboardWidget WidgetPlace WidgetCells WidgetDraw -->

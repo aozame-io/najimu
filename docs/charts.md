@@ -901,7 +901,7 @@ A chart is as wide as its place, and as high as its `height` in pixels. With `he
 it: in a widget that people [resize](./components/dashboards.md#a-dashboard-that-people-make-themselves), or beside something higher.
 
 - What it is in has to have a height of its own. Else there is nothing to fill
-- `LineChart`, `BarChart`, `TimeSeriesChart`, `ScatterChart`, `Histogram`, `CandlestickChart`, `Treemap` and `DonutChart` have it
+- `LineChart`, `BarChart`, `TimeSeriesChart`, `ScatterChart`, `Histogram`, `CandlestickChart`, `Treemap`, `DonutChart` and `BarList` have it
 - With `table={false}` the link to the table does not take room from a low chart. Screen readers still get the table
 
 ## Colors
