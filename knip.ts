@@ -40,6 +40,8 @@ export default {
       entry: [
         'oxfmt.config.ts',
         'markdown.config.ts',
+        // `dev-tools` のコマンドが読む
+        'dev-tools.config.ts',
         // 開発レポートの設定。site.yml が、別に取ってくる Sodatsu に読ませる
         'sodatsu.config.ts',
         'scripts/*.ts',
