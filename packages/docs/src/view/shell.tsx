@@ -28,7 +28,7 @@ import { ARTICLE, sourcePath, type Heading, type Page } from './page';
 import { PageCopy } from './pageCopy';
 import { placesOf } from './places';
 import { SearchDialog } from './search';
-import { languageOf, useLanguage, useSite } from './site';
+import { aboutOf, languageOf, useLanguage, useSite } from './site';
 import { useTheme } from './theme';
 import { useReadHeading } from './useReadHeading';
 import { useSearchKeys } from './useSearchKeys';
@@ -40,15 +40,16 @@ function Notices({ page }: { page: Page }) {
   const { words } = useLanguage(page.code);
   const { channel, outdated, base } = page;
   const { notice } = channel;
+  const about = aboutOf(site, page);
   return (
     <>
       {notice?.kind === 'prerelease' ? (
         <Notice>
           {words.prerelease.replace('{version}', notice.version)}
-          {site.package === undefined ? null : (
+          {about.package === undefined ? null : (
             <>
               {' '}
-              <code>{`bun add ${site.package}@${notice.tag}`}</code>
+              <code>{`bun add ${about.package}@${notice.tag}`}</code>
             </>
           )}
         </Notice>
@@ -56,7 +57,7 @@ function Notices({ page }: { page: Page }) {
       {notice?.kind === 'unreleased' ? (
         <Notice>
           {notice.released === undefined ? (
-            words.planned.replace('{name}', site.name)
+            words.planned.replace('{name}', about.name)
           ) : (
             <>
               {words.unreleased} <Link href={notice.released}>{words.released}</Link>
@@ -144,7 +145,7 @@ function Pages({ page }: { page: Page }) {
       actions={<VersionMenu page={page} />}
       footer={
         <span class="g-links">
-          {site.links.map(({ text, href }) => (
+          {aboutOf(site, page).links.map(({ text, href }) => (
             <Link key={href} href={href}>
               {text}
             </Link>

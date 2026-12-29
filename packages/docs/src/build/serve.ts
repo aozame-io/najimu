@@ -119,6 +119,8 @@ export async function serveDocs(docs: Docs, options: ServeOptions = {}): Promise
       return (
         (await search(path)) ??
         (await serveFrom(out, path, url)) ??
+        // The pictures beside the pages
+        (await serveFrom(resolve(root, docs.folder), path, url)) ??
         html(pages.missing(assets), 404)
       );
     },

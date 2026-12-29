@@ -1,8 +1,8 @@
-/** What a project writes about its documentation, and the same with everything filled in. */
+/** What a project writes about its documentation, and the same with everything filled in (`defineDocs`). */
 import type { Tokens } from '@najimu/core/preact';
 
 import type { StaticBlock, StaticPage } from './slots';
-import { wordsFor, type DocsWords } from './words';
+import type { DocsWords } from './words';
 
 export type Language = {
   /** Its own name, for the menu of languages. */
@@ -43,6 +43,20 @@ export type PageInfo = {
   language: string;
 };
 
+/** One of several guides on a site, such as one for each package of a repository. */
+export type Guide = {
+  /** Takes the place of the name of the site in the bar, and in the titles of its pages. */
+  name: string;
+  /** One sentence, for search engines and `llms.txt`. */
+  description: Localized;
+  /** The bar on top of its pages. Else that of the site. */
+  nav?: readonly NavItem[];
+  /** The name on npm. Else that of the site. */
+  package?: string;
+  /** Its version, for the pages as Markdown. Only for a site without channels. */
+  version?: string;
+};
+
 export type DocsConfig = {
   name: string;
   /** Where the site is published: `https://example.com/docs/`. */
@@ -77,6 +91,11 @@ export type DocsConfig = {
   links?: readonly { text: string; href: string }[];
   /** The name on npm. The pages of a prerelease show how to install it. */
   package?: string;
+  /**
+   * Several guides on one site, by the name of their folder: `docs/pwa/` is `pwa`. Each has a table of contents of its own
+   * (`docs/pwa/README.md`), a top page (`docs/pwa/index.md`) and an `llms.txt`. The search shows its pages first.
+   */
+  guides?: Readonly<Record<string, Guide>>;
   /** At the end of every page, such as the license. */
   footer?: Localized;
   /** For what `theme` cannot say. It comes after the CSS of this package. */
@@ -104,7 +123,7 @@ export type DocsConfig = {
   expand?: (markdown: string, page: ExpandedPage) => string;
   /** Whether a translation is behind. Else the mark that `stamp` writes tells, and a page without one is not. */
   isOutdated?: (original: string, translated: string) => boolean;
-  /** More languages of code, by their names in shiki. */
+  /** The languages of code in the pages are found. This is for more, such as in what a block renders, by their names in shiki. */
   codeLanguages?: readonly string[];
   /** The folder for the finished site, from the root of the repository. */
   out?: string;
@@ -142,6 +161,7 @@ export type Docs = Readonly<{
   nav: readonly NavItem[];
   links: readonly { text: string; href: string }[];
   package: string | undefined;
+  guides: Readonly<Record<string, FullGuide>>;
   footer: Localized | undefined;
   styles: readonly { file: string; pages: readonly string[] | undefined }[];
   head: (page: PageInfo) => readonly string[];
@@ -156,125 +176,17 @@ export type Docs = Readonly<{
   storage: Readonly<{ language: string; theme: string; layout: string }>;
 }>;
 
-type FullLanguage = Omit<Language, 'words'> & { words: DocsWords };
+type FullGuide = {
+  name: string;
+  description: Localized;
+  nav: readonly NavItem[];
+  package: string | undefined;
+  links: readonly { text: string; href: string }[];
+  version: string | undefined;
+};
+
+export type FullLanguage = Omit<Language, 'words'> & { words: DocsWords };
 
 /** The text for a language, by its key. */
 export const localized = (text: Localized, code: string, original: string): string =>
   typeof text === 'string' ? text : (text[code] ?? text[original] ?? '');
-
-const stop = (what: string): never => {
-  throw new Error(`defineDocs: ${what}`);
-};
-
-function siteUrl(url: string): URL {
-  const parsed = URL.parse(url);
-  if (parsed === null || !/^https?:$/u.test(parsed.protocol))
-    return stop(`url must be a whole address, such as https://example.com/docs/ (it is ${url})`);
-  if (parsed.search !== '' || parsed.hash !== '') return stop(`url takes no ? and no # (${url})`);
-  if (!parsed.pathname.endsWith('/')) return stop(`url must end with / (${url})`);
-  return parsed;
-}
-
-/** Without the slashes at the end. */
-function withoutSlash(path: string): string {
-  const parts = path.split('/');
-  return parts.slice(0, parts.findLastIndex((part) => part !== '') + 1).join('/');
-}
-
-const repositoryUrl = (url: string): string => {
-  if (URL.parse(url)?.protocol !== 'https:')
-    return stop(`repository must start with https:// (${url})`);
-  return withoutSlash(url);
-};
-
-/** The names of folders, for the paths of the site */
-const FOLDER = /^[\w-]+$/u;
-/** `<Gallery />` in Markdown. Lowercase ones are HTML. */
-const BLOCK = /^[A-Z]\w*$/u;
-
-const withWords = (language: Language): FullLanguage => ({
-  ...language,
-  words: wordsFor(language.lang, language.words),
-});
-
-/** The links below the menu: where the project itself is, then its own. */
-function linksOf({ repository, package: name, links = [] }: DocsConfig): Docs['links'] {
-  const host = repository === undefined ? undefined : new URL(repository).hostname;
-  return [
-    ...(repository === undefined || host === undefined
-      ? []
-      : [{ text: host === 'github.com' ? 'GitHub' : host, href: repositoryUrl(repository) }]),
-    ...(name === undefined ? [] : [{ text: 'npm', href: `https://www.npmjs.com/package/${name}` }]),
-    ...links,
-  ];
-}
-
-/** Whether a page is one of the globs. The same for its translations, whose names here are those of the original. */
-function matcher(globs: readonly string[]): (page: string) => boolean {
-  const all = globs.map((glob) => new Bun.Glob(glob));
-  return (page) => all.some((glob) => glob.match(page));
-}
-
-export function defineDocs(config: DocsConfig): Docs {
-  const { name, repository, docs = 'docs', languages, exclude = [], folders = [], theme } = config;
-  const { href: url, pathname: base } = siteUrl(config.url);
-  const [first, ...others] = Object.entries(languages);
-  if (first === undefined) return stop('languages needs at least one');
-  const names = [...folders, ...others.map(([code]) => code)];
-  const wrong = names.find((one) => !FOLDER.test(one));
-  if (wrong !== undefined) return stop(`${wrong} cannot be the name of a folder`);
-  const twice = names.find((one, i) => names.indexOf(one) !== i);
-  if (twice !== undefined) return stop(`${twice} is a language and a folder, or is there twice`);
-  const key = name
-    .toLowerCase()
-    .replaceAll(/[^\p{L}\p{N}]+/gu, '-')
-    .replaceAll(/^-|-$/gu, '');
-  if (key === '') return stop('name needs a letter');
-  const { blocks = {}, head = [], pages = {}, styles = [], nav = [] } = config;
-  const unnamed = Object.keys(blocks).find((one) => !BLOCK.test(one));
-  if (unnamed !== undefined)
-    return stop(`blocks: ${unnamed} must start with a capital letter, such as Gallery`);
-  const contents = ['', ...others.map(([code]) => `${code}/`)].map((code) => `${code}README.md`);
-  return {
-    name,
-    key,
-    code: first[0],
-    url,
-    base,
-    repository: repository === undefined ? undefined : repositoryUrl(repository),
-    folder: withoutSlash(docs.replace(/^\.\//u, '')),
-    original: withWords(first[1]),
-    translations: Object.fromEntries(
-      others.map(([code, language]) => [code, withWords(language)] as const),
-    ),
-    folders,
-    isExcluded: matcher([...contents, ...exclude]),
-    resolveLink: config.resolveLink ?? (() => undefined),
-    theme,
-    logo: config.logo,
-    icon: config.icon ?? config.logo,
-    nav,
-    links: linksOf(config),
-    package: config.package,
-    footer: config.footer,
-    styles: styles.map((one) =>
-      typeof one === 'string'
-        ? { file: one, pages: undefined }
-        : { file: one.file, pages: one.pages },
-    ),
-    head: typeof head === 'function' ? head : () => head,
-    pages,
-    blocks,
-    isWide: matcher(config.wide ?? []),
-    searchMore: config.search?.more,
-    expand: config.expand ?? ((markdown) => markdown),
-    isOutdated: config.isOutdated,
-    codeLanguages: config.codeLanguages ?? [],
-    out: config.out ?? 'dist',
-    storage: {
-      language: config.storage?.language ?? `${key}-docs-language`,
-      theme: config.storage?.theme ?? `${key}-docs-theme`,
-      layout: config.storage?.layout ?? `${key}-docs-layout`,
-    },
-  };
-}

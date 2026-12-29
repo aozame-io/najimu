@@ -17,15 +17,22 @@ export type SiteLanguage = {
   lang: string;
   words: DocsWords;
   places: readonly Place[];
+  /** The places in each guide. */
+  guides: Readonly<Record<string, readonly Place[]>>;
   footer: string;
 };
 
-export type Site = {
+/** What the frame of a page says of the project, or of the guide the page is in. */
+export type About = {
   name: string;
-  /** The logo as it is in the page: `<svg …>` or `<img …>`. */
-  logo: string;
   package?: string | undefined;
   links: readonly { text: string; href: string }[];
+};
+
+export type Site = About & {
+  /** The logo as it is in the page: `<svg …>` or `<img …>`. */
+  logo: string;
+  guides: Readonly<Record<string, About>>;
   storage: { language: string; theme: string; layout: string };
   /** The original first. */
   languages: readonly SiteLanguage[];
@@ -52,6 +59,9 @@ export function languageOf(site: Site, code: string | undefined): SiteLanguage {
   if (found === undefined) throw new Error('a site without a language');
   return found;
 }
+
+export const aboutOf = (site: Site, { guide }: { guide?: string | undefined }): About =>
+  (guide === undefined ? undefined : site.guides[guide]) ?? site;
 
 export const useLanguage = (code: string | undefined): SiteLanguage =>
   languageOf(useSite().site, code);

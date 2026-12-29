@@ -84,6 +84,15 @@ export function SearchDialog({ page, open, onClose }: Props) {
 
   const go = (path: string) => () =>
     location.assign(new URL(path, new URL(page.base, location.href)));
+  const { code, guide } = page;
+  const { guides } = useSite().site;
+  const folder = code === undefined ? '' : `${code}/`;
+  const here = guide === undefined ? undefined : `${folder}${guide}/`;
+  /** Two guides can have pages with the same title. */
+  const inGuide = (path: string, group: string): string => {
+    const found = Object.entries(guides).find(([key]) => path.startsWith(`${folder}${key}/`));
+    return found === undefined || found[0] === guide ? group : `${group} – ${found[1].name}`;
+  };
   const pages = (): Command[] =>
     page.toc.flatMap((section) =>
       section.items.map((item) => ({
@@ -94,7 +103,9 @@ export function SearchDialog({ page, open, onClose }: Props) {
       })),
     );
   const found = (): Command[] => [
-    ...(search?.(text) ?? []).map((one) => Object.assign(one, { onRun: go(one.id) })),
+    ...(search?.(text, here) ?? []).map((one) =>
+      Object.assign(one, { group: inGuide(one.id, one.group), onRun: go(one.id) }),
+    ),
     ...more.map(({ href, ...row }, i) =>
       Object.assign(row, { id: `more ${String(i)}`, onRun: go(href) }),
     ),
