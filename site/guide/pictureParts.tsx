@@ -206,9 +206,9 @@ export function Recorded() {
 
 export function Runner() {
   return (
-    <div class="g-code">
+    <div class="g-runner">
       <code>{'const cups = 2;\ncups * 3'}</code>
-      <div class="g-code-out">
+      <div class="g-runner-out">
         <Button size="s">Run</Button>
         <code>6</code>
       </div>

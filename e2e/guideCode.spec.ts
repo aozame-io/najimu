@@ -28,3 +28,19 @@ const { defaultBrowserType: _, ...phone } = devices['Pixel 7'];
     });
   });
 });
+
+['ja/', 'ja/install', 'ja/components/buttons'].forEach((path) => {
+  test(`コードの欄は、置いた所の幅いっぱいに広がる（${path}）`, async ({ page }) => {
+    await page.setViewportSize({ width: 1440, height: 900 });
+    await open(page, path);
+    const codes = await page.locator('main .g-code').evaluateAll((all) =>
+      all.map((code) => {
+        // 本文の中では段落と、ほかの所では入れ物と同じ
+        const beside = code.parentElement?.querySelector(':scope > p') ?? code.parentElement;
+        return [code, beside].map((each) => Math.round(each?.getBoundingClientRect().width ?? 0));
+      }),
+    );
+    expect(codes.length).toBeGreaterThan(1);
+    expect(codes.map(([code]) => code)).toEqual(codes.map(([, beside]) => beside));
+  });
+});
