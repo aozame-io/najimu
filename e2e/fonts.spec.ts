@@ -23,6 +23,7 @@ import { openStory } from './browserParts';
     const fonts = await written.evaluateAll((all) =>
       all.map((el) => getComputedStyle(el).fontFamily.split(',', 1)[0]),
     );
-    expect(fonts.filter((font) => !/^"Najimu (?:Sans|Mono)"$/u.test(font ?? ''))).toEqual([]);
+    // 名前を囲む引用符は、Firefox では付かない。
+    expect(fonts.filter((font) => !/^"?Najimu (?:Sans|Mono)"?$/u.test(font ?? ''))).toEqual([]);
   });
 });
