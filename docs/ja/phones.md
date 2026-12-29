@@ -84,6 +84,80 @@ export default function PhoneShop() {
 
 <!-- props: BottomNav -->
 
+## スマホ、タブレット、パソコンを見分ける {#a-phone-a-tablet-or-a-computer}
+
+`useDevice` は、ページを見ている端末の種類を `type`、OS を `os` に入れて返します。パソコンのウィンドウを狭くしても `desktop` のままなので、
+親指で押すバーをスマホだけに出せます。
+
+```tsx file=src/Shell.tsx
+import { AppLayout, BottomNav, NavList, useDevice, type BottomNavProps } from '@najimu/ui/react';
+import type { ReactNode } from 'react';
+
+export default function Shell({
+  pages,
+  children,
+}: {
+  pages: BottomNavProps['items'];
+  children: ReactNode;
+}) {
+  const isPhone = useDevice().type === 'phone';
+  return (
+    <AppLayout
+      title="Orders"
+      nav={<NavList label="Pages" items={pages} />}
+      tabs={isPhone ? <BottomNav label="Main pages" items={pages} /> : undefined}
+    >
+      {children}
+    </AppLayout>
+  );
+}
+```
+
+`type` によって `os` に入るものが決まり、TypeScript もそれを知っています。たとえば `tablet` が `windows` になることはありません。
+ショートカットのキーも、パソコンに合わせて書けます。
+
+```tsx file=src/SaveHint.tsx
+import { useDevice } from '@najimu/ui/react';
+
+export default function SaveHint() {
+  const { type, os } = useDevice();
+  if (type !== 'desktop') return null;
+  return <kbd>{os === 'macos' ? '⌘ S' : 'Ctrl S'}</kbd>;
+}
+```
+
+| 端末                        | `type`    | `os`                |
+| --------------------------- | --------- | ------------------- |
+| iPhone                      | `phone`   | `ios`               |
+| Android のスマホ            | `phone`   | `android`           |
+| iPad                        | `tablet`  | `ipados`            |
+| Android のタブレット        | `tablet`  | `android`           |
+| Windows（タッチ画面付きも） | `desktop` | `windows`           |
+| Mac                         | `desktop` | `macos`             |
+| Chromebook、Linux           | `desktop` | `chromeos`、`linux` |
+| ほかの OS のスマホ          | `phone`   | `other`             |
+| 何も名乗らないブラウザー    | `desktop` | `other`             |
+
+見分けるのに使うのはブラウザーのユーザーエージェントです。幅やポインターは見ないので、スマホやタブレットにマウスやキーボードをつないでも変わりません。
+
+- iPad の Safari は Mac と名乗ります。Mac には無いタッチ画面があるかどうかで見分けます
+- ブラウザーで「PC 版サイト」を選ぶと、Android の端末は `desktop` の `linux`、iPhone は `tablet` の `ipados` になります。いつも PC 版を求める Android のタブレットもあります
+- 幅に収めるだけなら、CSS で幅を見てください（`@media` か `@container`）。パソコンのウィンドウも、スマホと同じくらい狭くなります。押すものの大きさを変えるなら、`pointer: coarse` を見てください
+- ブラウザーで何ができるかは、OS からは分かりません。`'share' in navigator` のように、機能があるかを直接見てください
+- 端末を理由に、機能をまったく使えなくしないでください。ほかの行き方を残します
+
+フレームワークを使わないときや部品の外では、`deviceOf(navigator)` が同じ答えを返します。サーバーからは端末が見えないので、最初の HTML は `desktop` の `other` 向けになります。
+スマホで一瞬ちらつくのが困るなら、リクエストを読み、その答えを `useDevice(initial)` に渡してください。
+
+```ts file=src/device.ts
+import { deviceOf, type Device } from '@najimu/ui/dom';
+
+export const deviceOfRequest = (request: Request): Device =>
+  deviceOf({ userAgent: request.headers.get('user-agent') ?? '' });
+```
+
+ここでは iPad は Mac になり、ブラウザーで `tablet` に変わります。
+
 ## 行の後ろに置く操作 {#actions-behind-a-row}
 
 スマホのアプリはリストの行にする操作を行の後ろに置きます。指で行を横へ押すと操作が出ます。`SwipeActions` はその行です。
@@ -173,4 +247,4 @@ CSS で変数を書きます。
 
 **まだ確かめていないこと:** 本物の iPhone と Android のスマホでは試していません。端末の端と画面のキーボードは、実機が無いと試せません。
 
-<!-- translated from: 24327acff455 -->
+<!-- translated from: a77fec41ff9d -->

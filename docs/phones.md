@@ -88,6 +88,82 @@ export default function PhoneShop() {
 
 <!-- props: BottomNav -->
 
+## A phone, a tablet or a computer
+
+`useDevice` says what the page is on: its `type`, and its system as `os`. A small window on a computer is still a `desktop`, so a bar
+for the thumb can be left to phones:
+
+```tsx file=src/Shell.tsx
+import { AppLayout, BottomNav, NavList, useDevice, type BottomNavProps } from '@najimu/ui/react';
+import type { ReactNode } from 'react';
+
+export default function Shell({
+  pages,
+  children,
+}: {
+  pages: BottomNavProps['items'];
+  children: ReactNode;
+}) {
+  const isPhone = useDevice().type === 'phone';
+  return (
+    <AppLayout
+      title="Orders"
+      nav={<NavList label="Pages" items={pages} />}
+      tabs={isPhone ? <BottomNav label="Main pages" items={pages} /> : undefined}
+    >
+      {children}
+    </AppLayout>
+  );
+}
+```
+
+The `type` says which `os` there can be, and TypeScript knows it: a `tablet` is never `windows`. So the keys of a shortcut can be
+right for each computer:
+
+```tsx file=src/SaveHint.tsx
+import { useDevice } from '@najimu/ui/react';
+
+export default function SaveHint() {
+  const { type, os } = useDevice();
+  if (type !== 'desktop') return null;
+  return <kbd>{os === 'macos' ? '⌘ S' : 'Ctrl S'}</kbd>;
+}
+```
+
+| Device                            | `type`    | `os`                |
+| --------------------------------- | --------- | ------------------- |
+| iPhone                            | `phone`   | `ios`               |
+| Android phone                     | `phone`   | `android`           |
+| iPad                              | `tablet`  | `ipados`            |
+| Android tablet                    | `tablet`  | `android`           |
+| Windows, also with a touch screen | `desktop` | `windows`           |
+| Mac                               | `desktop` | `macos`             |
+| Chromebook, Linux                 | `desktop` | `chromeos`, `linux` |
+| A phone with another system       | `phone`   | `other`             |
+| A browser that does not say       | `desktop` | `other`             |
+
+It goes by the user agent of the browser, not by the width or the pointer, so a mouse or a keyboard on a phone or a tablet changes nothing.
+
+- Safari on an iPad says that it is a Mac. It is told apart by its touch screen, which no Mac has
+- A reader can ask the browser for the desktop site. An Android device is then a `desktop` with `linux`, and an iPhone a `tablet` with
+  `ipados`. Some Android tablets always ask for it
+- For everything that only has to fit, ask for the width in CSS (`@media` or `@container`): a window on a computer can be as narrow as a
+  phone. For the size of what is pressed, ask for `pointer: coarse`
+- The system does not say what a browser can do. Ask for the function itself, such as `'share' in navigator`
+- Never hide a function for good by the device: leave another way to it
+
+Without a framework, or outside a component, `deviceOf(navigator)` gives the same. A server does not see the device, so the first HTML is
+for a `desktop` with `other`. Where that would flash on a phone, read the request and give the answer to `useDevice(initial)`:
+
+```ts file=src/device.ts
+import { deviceOf, type Device } from '@najimu/ui/dom';
+
+export const deviceOfRequest = (request: Request): Device =>
+  deviceOf({ userAgent: request.headers.get('user-agent') ?? '' });
+```
+
+An iPad is a Mac there, and becomes a `tablet` in the browser.
+
 ## Actions behind a row
 
 A phone app keeps what you do with a row of a list behind the row: a finger pushes the row aside. `SwipeActions` is such a

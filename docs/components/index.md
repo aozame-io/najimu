@@ -28,6 +28,7 @@ also has a table of the props, made from the source.
 - `VideoCall`, `CallGrid`, `CallTile`, `CallControls`, `CallSound`, `CallLobby`, `CallDevices`, `IncomingCall`, `useCallMedia`, `useScreenShare`, `useCallDevices`: [Video calls](./calls.md)
 - `LocationButton`, `useCurrentLocation`: [Location](./location.md)
 - `PhotoCamera`, `CodeScanner`, `useCamera`, `readCodes`: [Camera](./camera.md)
+- `useDevice`, `deviceOf`: [Phones and tablets](../phones.md#a-phone-a-tablet-or-a-computer)
 
 ## Choose something
 

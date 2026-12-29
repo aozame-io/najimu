@@ -33,7 +33,7 @@ React、Preact、hono/jsx のアプリでは[部品](./components/index.md)を�
 | メニュー     | `menuAnchor`、`menuBody`、`menuCheckbox`、`menuField`、`menuDetails`、`menuItemForKey`                            |
 | パネルとタブ | `panelHeader`、`logList`、`logName`、`logText`、`tabList`                                                         |
 | アイコン     | `icon`、`drawing`                                                                                                 |
-| 補助         | `h`、`cx`、`toggleClass`、`hasClass`、`valueOf`、`checkedOf`                                                      |
+| 補助         | `h`、`cx`、`toggleClass`、`hasClass`、`valueOf`、`checkedOf`、`deviceOf`                                          |
 
 `Select` と `Switch` は `selectField` と `switchField` です。`switch` が JavaScript の予約語だからです。
 
@@ -85,4 +85,4 @@ export const notFound = (): string => `<!doctype html>
 </html>`;
 ```
 
-<!-- translated from: c0b208de7ead -->
+<!-- translated from: 6499aa113ee7 -->

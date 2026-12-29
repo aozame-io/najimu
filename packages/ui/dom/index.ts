@@ -3,6 +3,7 @@
  * HTML and the CSS of the component of the same name. The props come first, then what is in it.
  */
 export { type Tone } from '../src/badge';
+export { deviceOf, type Device, type DeviceSource } from '../src/deviceOf';
 export {
   checkedOf,
   cx,

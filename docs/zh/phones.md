@@ -83,6 +83,77 @@ export default function PhoneShop() {
 
 <!-- props: BottomNav -->
 
+## 区分手机、平板和电脑 {#a-phone-a-tablet-or-a-computer}
+
+`useDevice` 返回正在查看页面的设备：`type` 是种类，`os` 是系统。在电脑上把窗口缩窄，结果仍是 `desktop`，因此可以只在手机上显示供拇指操作的导航栏：
+
+```tsx file=src/Shell.tsx
+import { AppLayout, BottomNav, NavList, useDevice, type BottomNavProps } from '@najimu/ui/react';
+import type { ReactNode } from 'react';
+
+export default function Shell({
+  pages,
+  children,
+}: {
+  pages: BottomNavProps['items'];
+  children: ReactNode;
+}) {
+  const isPhone = useDevice().type === 'phone';
+  return (
+    <AppLayout
+      title="Orders"
+      nav={<NavList label="Pages" items={pages} />}
+      tabs={isPhone ? <BottomNav label="Main pages" items={pages} /> : undefined}
+    >
+      {children}
+    </AppLayout>
+  );
+}
+```
+
+`type` 决定 `os` 可能有哪些值，TypeScript 也知道这一点：`tablet` 不会是 `windows`。快捷键也可以按电脑来写：
+
+```tsx file=src/SaveHint.tsx
+import { useDevice } from '@najimu/ui/react';
+
+export default function SaveHint() {
+  const { type, os } = useDevice();
+  if (type !== 'desktop') return null;
+  return <kbd>{os === 'macos' ? '⌘ S' : 'Ctrl S'}</kbd>;
+}
+```
+
+| 设备                      | `type`    | `os`                |
+| ------------------------- | --------- | ------------------- |
+| iPhone                    | `phone`   | `ios`               |
+| Android 手机              | `phone`   | `android`           |
+| iPad                      | `tablet`  | `ipados`            |
+| Android 平板              | `tablet`  | `android`           |
+| Windows（包括带触摸屏的） | `desktop` | `windows`           |
+| Mac                       | `desktop` | `macos`             |
+| Chromebook、Linux         | `desktop` | `chromeos`、`linux` |
+| 其他系统的手机            | `phone`   | `other`             |
+| 没有说明自己的浏览器      | `desktop` | `other`             |
+
+判断依据是浏览器的用户代理，而不是宽度或指针，因此给手机或平板连接鼠标或键盘不会改变结果。
+
+- iPad 上的 Safari 自称是 Mac。Mac 没有触摸屏，据此加以区分
+- 读者可以让浏览器请求桌面版网站。这时 Android 设备是 `desktop` 和 `linux`，iPhone 是 `tablet` 和 `ipados`。有些 Android 平板始终请求桌面版
+- 如果只是要适应宽度，请在 CSS 中判断宽度（`@media` 或 `@container`）：电脑上的窗口也可能和手机一样窄。要改变按压目标的大小，请判断 `pointer: coarse`
+- 系统不能说明浏览器有哪些功能。请直接检查功能本身，例如 `'share' in navigator`
+- 不要因为设备而彻底去掉某项功能，请保留其他途径
+
+不使用框架时，或在组件之外，`deviceOf(navigator)` 给出相同的结果。服务器看不到设备，因此最初的 HTML 按 `desktop` 和 `other` 生成。如果不希望在手机上闪一下，请读取请求，并把结果传给 `useDevice(initial)`：
+
+```ts file=src/device.ts
+import { deviceOf, type Device } from '@najimu/ui/dom';
+
+export const deviceOfRequest = (request: Request): Device =>
+  deviceOf({ userAgent: request.headers.get('user-agent') ?? '' });
+```
+
+在这里 iPad 是 Mac，到浏览器中会变成 `tablet`。
+
 ## 行背后的操作 {#actions-behind-a-row}
 
 手机应用把对列表中一行的操作放在这一行的背后：用手指把行推到一边就会出现。`SwipeActions` 就是这样的行：
@@ -172,4 +243,4 @@ export default function Inbox() {
 
 **尚未检查：** 真正的 iPhone 和 Android 手机。没有真机就无法试设备的边缘和屏幕键盘。
 
-<!-- translated from: 24327acff455 -->
+<!-- translated from: a77fec41ff9d -->

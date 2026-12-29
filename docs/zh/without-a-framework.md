@@ -33,7 +33,7 @@ React、Preact 或 hono/jsx 的应用请使用[组件](./components/index.md)。
 | 菜单       | `menuAnchor`、`menuBody`、`menuCheckbox`、`menuField`、`menuDetails`、`menuItemForKey`                            |
 | 面板和标签 | `panelHeader`、`logList`、`logName`、`logText`、`tabList`                                                         |
 | 图标       | `icon`、`drawing`                                                                                                 |
-| 辅助       | `h`、`cx`、`toggleClass`、`hasClass`、`valueOf`、`checkedOf`                                                      |
+| 辅助       | `h`、`cx`、`toggleClass`、`hasClass`、`valueOf`、`checkedOf`、`deviceOf`                                          |
 
 `Select` 和 `Switch` 对应 `selectField` 和 `switchField`，因为 `switch` 是 JavaScript 的保留字。
 
@@ -83,4 +83,4 @@ export const notFound = (): string => `<!doctype html>
 </html>`;
 ```
 
-<!-- translated from: c0b208de7ead -->
+<!-- translated from: 6499aa113ee7 -->
