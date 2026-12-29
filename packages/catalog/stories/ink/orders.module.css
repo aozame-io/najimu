@@ -35,7 +35,7 @@
 /* The day, from 9:00 to 18:00. As thick as the n is heavy: it is what the page is about */
 .day {
   position: relative;
-  height: 72px;
+  height: 84px;
   padding: 0;
   margin: var(--najimu-space-xl) 0 0;
   list-style: none;

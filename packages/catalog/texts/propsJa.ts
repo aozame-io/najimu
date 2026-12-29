@@ -563,8 +563,8 @@ export const PROPS_JA: Readonly<Record<string, string>> = {
     '開く `Dialog` か `Drawer` の id。`Button` と同じです。',
   'The id of a `Dialog` to open, as in `Button`.': '開く `Dialog` の id。`Button` と同じです。',
   'The id of one to close.': '閉じるものの id。',
-  'The name of the app, at the start of the bar on top.':
-    'アプリの名前。上のバーの始まりに出ます。',
+  'The name of the app: over the pages, which reach the top of the window, else at the start of the bar. With a `Sidebar` that has a `title` itself it stays in the bar, where the name of the page fits too.':
+    'アプリの名前。ページの一覧があれば、窓の一番上まで通ったその列の頭に、なければバーの先頭に出ます。`title` のある `Sidebar` を入れたときはバーに残るので、ページの名前にも使えます。',
   "The names of the two fields in a form that is sent: `['from', 'to']`.":
     "フォームで送るときの、2 つの欄の名前。例: `['from', 'to']`。",
   'The page itself.': 'ページの中身。',
@@ -591,8 +591,8 @@ export const PROPS_JA: Readonly<Record<string, string>> = {
     'アプリの側で持たないときに、最初に開いているかどうか。`false` でなければ開いています。',
   'What a narrow window of a computer does with the pages. `drawer` puts them behind a button, as on a phone. With `side` they stay at the side there, and only phones and tablets have the button.':
     'パソコンの窓を狭くしたときの、ページの一覧の置き方。`drawer` では、スマホと同じようにボタンの中に入ります。`side` では横に残り、ボタンになるのはスマホとタブレットだけです。',
-  'The edge of the pages can be dragged, and moved with the arrow keys: from 180px to 480px. With `navCollapsible` it also closes them, and opens them again from the edge of the window.':
-    'ページの一覧の端をドラッグするか矢印キーで動かして、幅を 180px から 480px のあいだで変えられます。`navCollapsible` のときは、窓の端まで寄せると閉じ、窓の端から引くとまた開きます。',
+  'The edge of the pages can be dragged, and moved with the arrow keys: from 180px to 480px. With `navCollapsible` it also closes them, and opens them again from the edge of the window. On unless it is `false`.':
+    'ページの一覧の端をドラッグするか矢印キーで動かして、幅を 180px から 480px のあいだで変えられます。`navCollapsible` のときは、窓の端まで寄せると閉じ、窓の端から引くとまた開きます。`false` にしないかぎり有効です。',
   'A name for this layout, such as that of the app. The browser then keeps under it which sides are open and how wide they are, for the next visit. Another app at the same address needs another name. What the app keeps itself, with `navWidth` or `navOpen`, stays with the app.':
     'この枠の名前。アプリの名前などを書きます。両側の開閉と幅を、ブラウザーがこの名前で覚え、次に開いたときに戻します。同じアドレスに別のアプリがあるなら、別の名前にしてください。`navWidth` や `navOpen` でアプリの側が持つものは、アプリの値が優先されます。',
   'At the top, where it stays: the name of the app, a logo that links to the first page.':

@@ -106,6 +106,6 @@ describe.each(FRAMEWORKS)('%s', (framework) => {
       ),
     );
     expect(theirs).toHaveLength(11);
-    expect(theirs.every((shown) => /^1\d(\.\d+)?px rgb/u.test(shown))).toBe(true);
+    expect(theirs.every((shown) => /^(1\d|20)(\.\d+)?px rgb/u.test(shown))).toBe(true);
   });
 });

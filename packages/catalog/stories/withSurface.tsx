@@ -48,7 +48,7 @@ const WORDS = {
  * something small, as wide as it is, in the middle. A number is for what takes the width it gets, such as
  * a field: that many pixels, in the middle. Left out, a story has the whole width, with room around it.
  */
-export type Place = 'page' | 'center' | number;
+type Place = 'page' | 'center' | number;
 
 const isPlace = (value: unknown): value is Place =>
   value === 'page' || value === 'center' || typeof value === 'number';

@@ -401,6 +401,27 @@
 
 不用拖动也能移动：从菜单或上方的栏里操作。
 
+## examples-ink
+
+组件的形状取自标志的 n，颜色取自墨。
+
+- **墨块**是已选中的内容和最主要的操作。它的角与 n 相同：上方末端圆而宽，底部小
+- **淡墨**是可以按的内容，周围没有线
+- **细线**只围住可以书写的地方
+- **间隙**把两样东西分开。背景从中露出来，就像 n 的两条腿之间
+
+## examples-ink--orders
+
+一个完整的画面：今天要从店里寄出的东西，按取件的顺序排列。
+
+## examples-ink--light-paper
+
+同一个画面，用更淡的纸。
+
+## examples-ink--strong-paper
+
+同一个画面，用更深的纸。
+
 ## examples-installable-app
 
 可以安装、离线也能用的网页应用给用户看的提示，由 `Notice`、`Dialog` 和 `InstallSteps` 组成，可以整个复制。代码在 `packages/catalog/stories/appHints.tsx`。

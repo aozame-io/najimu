@@ -540,7 +540,8 @@ export const PROPS_ZH: Readonly<Record<string, string>> = {
     '要打开的 `Dialog` 或 `Drawer` 的 id，与 `Button` 相同。',
   'The id of a `Dialog` to open, as in `Button`.': '要打开的 `Dialog` 的 id，与 `Button` 相同。',
   'The id of one to close.': '要关闭的那个的 id。',
-  'The name of the app, at the start of the bar on top.': '应用的名称，显示在顶部栏的开头。',
+  'The name of the app: over the pages, which reach the top of the window, else at the start of the bar. With a `Sidebar` that has a `title` itself it stays in the bar, where the name of the page fits too.':
+    '应用的名称。有页面列表时，显示在一直通到窗口顶部的那一列的开头，否则显示在顶部栏的开头。放入带有 `title` 的 `Sidebar` 时，它留在顶部栏，也可以用来写页面的名称。',
   "The names of the two fields in a form that is sent: `['from', 'to']`.":
     "发送表单时两个字段的名称：`['from', 'to']`。",
   'The page itself.': '页面的内容。',
@@ -567,8 +568,8 @@ export const PROPS_ZH: Readonly<Record<string, string>> = {
     '应用不自己保存时，最初是否打开。不是 `false` 就是打开的。',
   'What a narrow window of a computer does with the pages. `drawer` puts them behind a button, as on a phone. With `side` they stay at the side there, and only phones and tablets have the button.':
     '电脑窗口变窄时页面列表的放置方式。`drawer` 与手机一样收进按钮里。`side` 则留在侧边，只有手机和平板才变成按钮。',
-  'The edge of the pages can be dragged, and moved with the arrow keys: from 180px to 480px. With `navCollapsible` it also closes them, and opens them again from the edge of the window.':
-    '可以拖动页面列表的边缘，或用方向键移动它，在 180px 到 480px 之间改变宽度。有 `navCollapsible` 时，拖到窗口边缘会关闭列表，再从窗口边缘拖出则重新打开。',
+  'The edge of the pages can be dragged, and moved with the arrow keys: from 180px to 480px. With `navCollapsible` it also closes them, and opens them again from the edge of the window. On unless it is `false`.':
+    '可以拖动页面列表的边缘，或用方向键移动它，在 180px 到 480px 之间改变宽度。有 `navCollapsible` 时，拖到窗口边缘会关闭列表，再从窗口边缘拖出则重新打开。除非设为 `false`，否则一直有效。',
   'A name for this layout, such as that of the app. The browser then keeps under it which sides are open and how wide they are, for the next visit. Another app at the same address needs another name. What the app keeps itself, with `navWidth` or `navOpen`, stays with the app.':
     '这个布局的名称，例如应用的名称。浏览器会用这个名称记住两侧是否打开以及宽度，下次访问时恢复。同一地址下的其他应用需要用别的名称。用 `navWidth` 或 `navOpen` 由应用自己保存的内容，以应用的值为准。',
   'At the top, where it stays: the name of the app, a logo that links to the first page.':

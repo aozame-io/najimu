@@ -5,13 +5,13 @@ import { logoWithName } from '../../../site/logo';
 /** The catalog around the components wears the same colors: those of packages/theme/src/tokens. */
 const COLORS = {
   light: {
-    ground: '#ece9e2',
-    surface: '#f9f7f3',
-    hover: '#e2dfd7',
-    border: '#d3d0c7',
+    ground: '#f7f7f6',
+    surface: '#fefefd',
+    hover: '#ebebe9',
+    border: '#dededb',
     line: '#84837f',
     text: '#201f1b',
-    muted: '#454440',
+    muted: '#4a4a47',
     accent: '#1f1f1c',
     onAccent: '#ffffff',
   },
