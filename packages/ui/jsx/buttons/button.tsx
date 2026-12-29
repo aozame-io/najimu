@@ -4,6 +4,7 @@ import { safeProps, type SafeProps } from '#core/internal';
 
 import { cx } from '../../src/dom';
 import { Icon, type IconLike } from '../icons/icon';
+import { ariaBool } from '../lib/aria';
 import { lookOf, type Look } from '../lib/look';
 import { command } from '../overlays/commandFor';
 
@@ -100,6 +101,8 @@ export type IconButtonProps = Omit<SafeProps<'button'>, 'children'> &
     icon: IconLike;
     /** The accessible name and the tooltip. */
     label: string;
+    /** On or off, for one that stays pressed. Leave it out for one that only does something. */
+    pressed?: boolean | undefined;
     /** The id of a `Dialog` or a `Drawer` to open, as in `Button`. */
     opens?: string;
     /** The id of one to close. */
@@ -112,6 +115,7 @@ export type IconButtonProps = Omit<SafeProps<'button'>, 'children'> &
 export function IconButton({
   icon,
   label,
+  pressed,
   size,
   accent,
   className,
@@ -127,9 +131,15 @@ export function IconButton({
       {...command(opens, closes)}
       title={label}
       aria-label={label}
+      aria-pressed={pressed === undefined ? undefined : ariaBool(pressed)}
       {...safeProps(props)}
       {...(busy ? BUSY : {})}
-      {...lookOf(cx(s['icon-btn'], busy && s['is-busy']), { size, accent, className, style })}
+      {...lookOf(cx(s['icon-btn'], pressed !== undefined && s['is-toggle'], busy && s['is-busy']), {
+        size,
+        accent,
+        className,
+        style,
+      })}
     >
       <Icon name={icon} />
     </button>

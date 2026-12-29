@@ -71,6 +71,22 @@ export function ToolButton({
   );
 }
 
+export type ToolLinkProps = SafeProps<'a'> & {
+  icon: IconLike;
+  /** The accessible name and the tooltip. */
+  label: string;
+  href: string;
+};
+
+/** A link of a bar with only an icon: it leads somewhere, where a `ToolButton` does something. */
+export function ToolLink({ icon, label, className, ...props }: ToolLinkProps) {
+  return (
+    <a title={label} aria-label={label} {...safeProps(props)} className={cx(s['tool'], className)}>
+      <Icon name={icon} size="l" />
+    </a>
+  );
+}
+
 /** A line between groups of tools with different roles. */
 export function ToolSeparator() {
   return <span className={s['sep']} />;
