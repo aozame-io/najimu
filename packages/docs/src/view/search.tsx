@@ -7,7 +7,8 @@ import type { Search } from '../search';
 import type { SearchRow } from '../slots';
 import type { Page } from './page';
 import { useLanguage, useSite } from './site';
-import { useMeaning, useSteady } from './useMeaning';
+import { useMeaning } from './useMeaning';
+import { useSteady } from './useSteady';
 
 type State = Search | 'failed' | undefined;
 
@@ -91,10 +92,10 @@ export function SearchDialog({ page, open, onClose }: Props) {
   const here = guide === undefined ? undefined : `${folder}${guide}/`;
   const hits = useMemo(() => search?.withWords(text, here), [search, text, here]);
   const headings = useMemo(() => hits?.map(({ group, title }) => `${group} > ${title}`), [hits]);
-  const { ids, isAbove, isLate } = useMeaning(page, { text, headings, here, open });
+  const { ids, isAbove, isSlow, isLate } = useMeaning(page, { text, headings, here, open });
   const near = search?.near(ids, words.searchNear) ?? [];
   const hasAbove = isAbove && near.length > 0;
-  const ready = useSteady({ text, hasAbove, isLate, first: hits?.[0]?.id });
+  const ready = useSteady({ text, hasAbove, isSlow, isLate, first: hits?.[0]?.id });
 
   /** Two guides can have pages with the same title. */
   const inGuide = (path: string, group: string): string => {

@@ -12,8 +12,8 @@ const FEW = 5;
 const PAUSE = 200;
 /** Nobody has read a row and pressed Enter for it so soon after the last letter. */
 const QUICK = 500;
-/** So long after the rows have moved, a press may still be for what was there before. */
-const GUARD = 400;
+/** By then the reader is reading the other rows, even without having touched anything. */
+const LATE = 3000;
 
 /** The setting to load less, or a line that would need minutes. */
 function savesData(): boolean {
@@ -47,7 +47,9 @@ export type Near = {
   /** Of the entries, the nearest first. */
   ids: readonly string[];
   isAbove: boolean;
-  /** Whether the reader may have begun to read the other rows before these were there. */
+  /** Whether the reader has seen the other rows before these were there. */
+  isSlow: boolean;
+  /** Whether the reader is likely to be among the other rows by now. */
   isLate: boolean;
 };
 
@@ -61,8 +63,34 @@ type Question = {
   open: boolean;
 };
 
-type Found = { ids: readonly string[]; text: string; isLate: boolean };
-const NOTHING: Found = { ids: [], text: '', isLate: false };
+type Found = { ids: readonly string[]; text: string; isSlow: boolean; isLate: boolean };
+const NOTHING: Found = { ids: [], text: '', isSlow: false, isLate: false };
+
+/** Sees whether the reader has begun to use the list. The arrow keys choose a row themselves (`CommandPalette`). */
+function useTouched(isOpen: boolean) {
+  const touchedRef = useRef(false);
+  useEffect(() => {
+    if (!isOpen) return undefined;
+    const touch = (event: Event): void => {
+      // A browser also tells of a pointer that rests while the rows move below it
+      const rests =
+        event.type === 'pointermove' &&
+        event instanceof PointerEvent &&
+        event.movementX === 0 &&
+        event.movementY === 0;
+      if (!rests) touchedRef.current = true;
+    };
+    const stop = new AbortController();
+    const options = { capture: true, passive: true, signal: stop.signal };
+    addEventListener('pointermove', touch, options);
+    addEventListener('pointerdown', touch, options);
+    addEventListener('wheel', touch, options);
+    return () => {
+      stop.abort();
+    };
+  }, [isOpen]);
+  return touchedRef;
+}
 
 /**
  * Asks for a sentence, and where the words find little. While more is typed the last answer stays until the next one is
@@ -74,6 +102,7 @@ export function useMeaning(page: Page, { text, headings, here, open }: Question)
   const workerRef = useRef<Worker | undefined>(undefined);
   /** The last question, and since when the reader has seen what the words found for it. */
   const askedRef = useRef({ id: 0, text: '', since: 0 });
+  const touchedRef = useTouched(open);
   const [found, setFound] = useState(NOTHING);
   const [failed, setFailed] = useState(false);
   useEffect(
@@ -99,8 +128,12 @@ export function useMeaning(page: Page, { text, headings, here, open }: Question)
         onAnswer: (answer) => {
           const { id, text: asked, since } = askedRef.current;
           if (answer.type === 'failed') setFailed(true);
-          else if (answer.id === id)
-            setFound({ ids: answer.found, text: asked, isLate: performance.now() - since > QUICK });
+          else if (answer.id === id) {
+            const time = performance.now() - since;
+            const isSlow = time > QUICK;
+            const isLate = time > LATE || (isSlow && touchedRef.current);
+            setFound({ ids: answer.found, text: asked, isSlow, isLate });
+          }
         },
         onError: () => {
           setFailed(true);
@@ -117,7 +150,7 @@ export function useMeaning(page: Page, { text, headings, here, open }: Question)
       // oxlint-disable-next-line unicorn/require-post-message-target-origin -- that of a worker takes none
       workerRef.current.postMessage(ask);
     },
-    [script, base, language, here, cache],
+    [script, base, language, here, cache, touchedRef],
   );
 
   // Ready for the first question
@@ -138,6 +171,7 @@ export function useMeaning(page: Page, { text, headings, here, open }: Question)
   useEffect(() => {
     // An answer that is still on its way is for something else
     askedRef.current = { id: askedRef.current.id + 1, text: typed, since: performance.now() };
+    touchedRef.current = false;
     if (!isAsking || savesData()) {
       setFound(NOTHING);
       return undefined;
@@ -148,46 +182,8 @@ export function useMeaning(page: Page, { text, headings, here, open }: Question)
     return () => {
       clearTimeout(timer);
     };
-  }, [isAsking, typed, send]);
+  }, [isAsking, typed, send, touchedRef]);
   const isShown = isAsking && isTypedOn(found.text, typed);
-  return { ids: isShown ? found.ids : [], isAbove: !isBelow, isLate: found.isLate };
-}
-
-/** Keeps a press from reaching a row. */
-function stop(event: MouseEvent): void {
-  if (!(event.target instanceof Element) || event.target.closest('[role=option]') === null) return;
-  event.preventDefault();
-  event.stopPropagation();
-}
-
-type Rows = { text: string; hasAbove: boolean; isLate: boolean; first: string | undefined };
-type Last = { text: string; hasAbove: boolean; hasMoved: boolean; kept: string | undefined };
-
-/**
- * The row that stays chosen when others come late above it while the text is the same: the one that was `first`. Those that
- * come at once are chosen themselves. Either way nothing can be pressed for a moment, as a finger may be on its way to a row
- * that has just moved.
- */
-export function useSteady({ text, hasAbove, isLate, first }: Rows): string | undefined {
-  const [last, setLast] = useState<Last>({ text, hasAbove, hasMoved: false, kept: undefined });
-  const isSame = last.text === text && last.hasAbove === hasAbove;
-  const hasMoved = last.text === text && hasAbove && !last.hasAbove;
-  const now = isSame
-    ? last
-    : { text, hasAbove, hasMoved, kept: hasMoved && isLate ? first : undefined };
-  // While drawing, so that no frame shows another choice
-  if (!isSame) setLast(now);
-  useEffect(() => {
-    if (!now.hasMoved) return undefined;
-    addEventListener('click', stop, { capture: true });
-    const end = (): void => {
-      removeEventListener('click', stop, { capture: true });
-    };
-    const timer = setTimeout(end, GUARD);
-    return () => {
-      clearTimeout(timer);
-      end();
-    };
-  }, [now.hasMoved, text]);
-  return now.kept;
+  const { isSlow, isLate } = found;
+  return { ids: isShown ? found.ids : [], isAbove: !isBelow, isSlow, isLate };
 }
