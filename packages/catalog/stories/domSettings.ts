@@ -67,8 +67,9 @@ export function anyColor(onChange: (value: unknown) => void, width = 'auto'): HT
   );
 }
 
-/** On how many lines the parts of the color field in `box` are. */
-export function rowsOf(box: HTMLElement): number {
-  const parts = [...box.querySelectorAll('[role="group"] > *')];
-  return new Set(parts.map((el) => Math.round(el.getBoundingClientRect().top))).size;
+/** Whether the parts of the color field in `box` are on one line, if it has the 300px that they need. */
+export function isOnOneLine(box: HTMLElement): boolean {
+  const field = box.querySelector('[role="group"]');
+  const tops = [...(field?.children ?? [])].map((el) => Math.round(el.getBoundingClientRect().top));
+  return field !== null && (field.clientWidth < 300 || new Set(tops).size === 1);
 }

@@ -48,7 +48,7 @@ import {
 import type { Meta, StoryObj } from '@soroe/soroe';
 import { expect, fn, screen } from '@soroe/soroe/test';
 
-import { anyColor, rowsOf, settings } from './domSettings';
+import { anyColor, isOnOneLine, settings } from './domSettings';
 import { inEnglish } from './language';
 
 import s from './layout.module.css';
@@ -292,7 +292,7 @@ export const AnyColor: StoryObj<Args> = {
 /** Where there is little room, the text of a color gets shorter before anything goes to the next line. */
 export const NarrowColor: StoryObj<Args> = {
   render: ({ onChange }) => show(anyColor(onChange, '320px')),
-  play: ({ canvasElement }) => expect(rowsOf(canvasElement)).toBe(1),
+  play: ({ canvasElement }) => expect(isOnOneLine(canvasElement)).toBe(true),
 };
 
 export const Icons: StoryObj<Args> = {
