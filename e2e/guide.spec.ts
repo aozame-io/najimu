@@ -112,7 +112,28 @@ test('説明動画は、押すまで読み込まない。その言語のもの�
   const video = page.getByRole('region', { name: 'Najimu の紹介動画' });
   await video.scrollIntoViewIfNeeded();
   await expect(video.locator('video')).toHaveJSProperty('paused', true);
-  expect(asked).toEqual([]);
+  // 素の <video> と比べる（CI の WebKit だけが、押す前に取りにいく理由を調べる間だけ）
+  const states = (): Promise<unknown> =>
+    page.locator('video').evaluate((el: HTMLVideoElement) => ({
+      preload: el.preload,
+      ready: el.readyState,
+      network: el.networkState,
+      buffered: el.buffered.length,
+    }));
+  const ours = { asked: [...asked], state: await states() };
+  asked.length = 0;
+  await page.route('**/plain', (route) =>
+    route.fulfill({
+      contentType: 'text/html',
+      body: '<video preload="none" src="/najimu/video/about-ja.mp4"></video>',
+    }),
+  );
+  await page.goto(guideUrl('plain'));
+  await page.waitForTimeout(1500);
+  const plain = { asked: [...asked], state: await states() };
+  asked.length = 0;
+  await open(page, 'ja/');
+  expect({ ours, plain }).toEqual({ ours: { ...ours, asked: [] }, plain: { ...plain, asked: [] } });
   // 読み込みが済むまで、押しても始まらない
   await expect(async () => {
     await video.getByRole('button', { name: '再生', exact: true }).click({ timeout: 1000 });
