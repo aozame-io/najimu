@@ -166,7 +166,9 @@ describe('colors', () => {
     const COLORS =
       /^(?:#(?:[\da-f]{3}|[\da-f]{6})|tomato|transparent|(?:rgb|var|color-mix)\(.+\))$/iu;
     const withColors = (): { [Symbol.dispose]: () => void } => {
-      const supports = spyOn(CSS, 'supports').mockImplementation((...given: string[]) =>
+      // happy-dom makes a new `CSS` each time it is read
+      const happy = Object.getPrototypeOf(CSS) as typeof CSS;
+      const supports = spyOn(happy, 'supports').mockImplementation((...given: string[]) =>
         COLORS.test(given.at(-1) ?? ''),
       );
       return { [Symbol.dispose]: () => supports.mockRestore() };
@@ -212,6 +214,37 @@ describe('colors', () => {
       });
       blur();
       expect([field.value, onChange.mock.calls.length]).toEqual(['tomato', 0]);
+    });
+
+    test('as text, a word that is no color is told when the field is left, and is not marked', () => {
+      using _ = withColors();
+      const onChange = mock<(value: string) => void>();
+      const group = put(
+        colorField({
+          label: 'C',
+          pickerLabel: 'P',
+          swatches: [{ value: 'tomato', title: 'Tomato' }],
+          format: 'text',
+          value: 'inherit',
+          onChange,
+        }),
+      );
+      const field = find(HTMLInputElement, 'span > input');
+      const picker = find(HTMLInputElement, '[type="color"]');
+      expect([field.value, picker.classList.contains('is-unknown')]).toEqual(['inherit', true]);
+      type(field, 'prim');
+      type(field, ' primary ');
+      expect([field.hasAttribute('aria-invalid'), onChange.mock.calls.length]).toEqual([false, 0]);
+      field.dispatchEvent(new Event('blur'));
+      expect([field.value, onChange.mock.calls]).toEqual(['primary', [['primary']]]);
+      // A color is told at once, as with `css`
+      type(field, 'tomato');
+      expect([onChange.mock.lastCall, checked()]).toEqual([['tomato'], ['Tomato']]);
+      setColor(group, 'unset');
+      expect([field.value, checked()]).toEqual(['unset', []]);
+      type(field, '');
+      field.dispatchEvent(new Event('blur'));
+      expect(onChange.mock.lastCall).toEqual(['']);
     });
 
     test('the swatches tell a color as it is written in them', () => {
