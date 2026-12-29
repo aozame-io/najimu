@@ -98,13 +98,13 @@
 
   /* 出す所は、開いているときと同じ。トップとほかのページを行き来しても、バーは動いて見えない */
   #guide header:has([aria-controls$="-pages"][aria-expanded="false"]) {
-    & > div:has(> .g-head) {
+    & > div:has(.g-head) {
       --g-head-end: calc(var(--najimu-space-m) + 1px);
 
       flex: none;
       order: -1;
       width: calc(var(--g-nav) - var(--najimu-space-xl) - var(--g-head-end));
-      margin-inline-end: calc(var(--g-head-end) + var(--najimu-space-xl) - var(--najimu-space-l));
+      margin-inline: var(--najimu-space-m) var(--g-head-end);
     }
 
     & > span:has(> [aria-controls$="-pages"]) {
@@ -127,5 +127,11 @@
 
 /* 狭い画面では、ロゴはいつも上のバーにある */
 #guide dialog [data-sidebar] div:has(> .g-home) {
+  display: none;
+}
+
+/* 開閉のボタンの横の線は、見出しと分けるためのもの。このバーに見出しは無い */
+#guide header:has(+ [id$="-pages"]) > span:has(> [aria-controls])::before,
+#guide header:has(+ [id$="-pages"]) > span:has(> [aria-controls])::after {
   display: none;
 }

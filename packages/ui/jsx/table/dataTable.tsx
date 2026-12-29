@@ -261,7 +261,7 @@ export function DataTable<Row extends { id: string }>(props: DataTableProps<Row>
       {isFiltered ? (
         <div className={s['found']}>
           <span aria-hidden="true">{words.found(rows.length)}</span>
-          <Button quiet size="s" onClick={clearFilters}>
+          <Button emphasis="quiet" size="s" onClick={clearFilters}>
             {words.clearFilters}
           </Button>
         </div>

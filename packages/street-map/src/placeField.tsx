@@ -259,7 +259,7 @@ export function PlaceField(props: PlaceFieldProps) {
         />
         {point === null ? null : (
           <Button
-            quiet
+            emphasis="quiet"
             onClick={(e: { currentTarget: unknown }) => {
               // This button goes with the pin: on to the field that is empty now
               if (e.currentTarget instanceof Element)

@@ -206,7 +206,7 @@ function Run({ steps, onEnd, step, onStep, onMissing, dim = true }: Omit<GuidePr
           <strong className={s['title']} id={`${id}-title`}>
             {title}
           </strong>
-          <IconButton icon={<CloseIcon />} label={words.close} {...{ [DOES]: 'close' }} />
+          <IconButton size="s" icon={<CloseIcon />} label={words.close} {...{ [DOES]: 'close' }} />
         </div>
         <div className={s['text']} id={`${id}-text`}>
           {text}
@@ -221,7 +221,7 @@ function Run({ steps, onEnd, step, onStep, onMissing, dim = true }: Omit<GuidePr
           </span>
           {at > 0 ? <Button {...{ [DOES]: 'back' }}>{words.guideBack}</Button> : null}
           {hasNext ? (
-            <Button tone="primary" {...{ [DOES]: 'next' }}>
+            <Button emphasis="strong" {...{ [DOES]: 'next' }}>
               {at === last ? words.done : words.guideNext}
             </Button>
           ) : null}

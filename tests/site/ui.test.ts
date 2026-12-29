@@ -77,7 +77,7 @@ test('部品のソースから、型・必須・既定値・説明を読む', ()
   expect(heading).toMatchObject({ required: true });
   expect(heading?.description).not.toBe('');
   const tone = found.get('Button')?.props.find(({ name }) => name === 'tone');
-  expect(tone?.type).toContain("'primary'");
+  expect(tone?.type).toContain("'danger'");
   expect(tone?.fallback).toBeDefined();
 });
 

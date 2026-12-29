@@ -3,7 +3,7 @@
   flex: none;
   gap: var(--najimu-space-s);
   align-items: center;
-  height: var(--najimu-control-l);
+  height: var(--najimu-control-m);
   padding: 0 var(--najimu-space-s);
   font: inherit;
   color: var(--najimu-bar-text);

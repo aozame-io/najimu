@@ -251,7 +251,7 @@ export function ChatMessage({
           <div ref={keptRef} className={s['error']} role="alert">
             <span>{error}</span>
             {onRetry === undefined ? null : (
-              <Button quiet size="s" onClick={onRetry}>
+              <Button emphasis="quiet" size="s" onClick={onRetry}>
                 {words.retry}
               </Button>
             )}

@@ -18,6 +18,7 @@ import { NewPassword, ResetAsk, ResetDone, ResetSent, type ResetAskProps } from 
  */
 const meta: Meta<ResetAskProps> = {
   title: 'Examples/Sign in/Password reset',
+  parameters: { place: 'page' },
   component: ResetAsk,
   args: { onSubmit: nothing },
 };

@@ -51,7 +51,12 @@ export function SelectionBar({ count, onClear, children, idle, className }: Sele
     <div ref={barRef} className={cx(s['bar'], isOn && s['is-on'], className)} tabIndex={-1}>
       {isOn ? (
         <>
-          <IconButton icon={<CloseIcon />} label={words.clearSelection} onClick={onClear} />
+          <IconButton
+            size="s"
+            icon={<CloseIcon />}
+            label={words.clearSelection}
+            onClick={onClear}
+          />
           <span className={s['count']} aria-hidden="true">
             {words.selectedCount(count)}
           </span>

@@ -153,11 +153,11 @@ export function UnsavedBar({
             {isFailed ? error : text}
           </div>
           <div className={s['buttons']}>
-            <Button quiet disabled={busy} onClick={onReset}>
+            <Button emphasis="quiet" disabled={busy} onClick={onReset}>
               {resetLabel ?? words.putBack}
             </Button>
             <Button
-              tone="primary"
+              emphasis="strong"
               type={onSave === undefined ? 'submit' : 'button'}
               busy={busy}
               {...(form === undefined ? {} : { form })}

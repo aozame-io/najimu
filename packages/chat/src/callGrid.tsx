@@ -152,6 +152,7 @@ export function CallGrid(props: CallGridProps) {
       {pages === 1 ? null : (
         <div className={s['pages']}>
           <IconButton
+            size="s"
             icon={<ChevronLeftIcon />}
             label={words.callPrevious}
             aria-disabled={page === 0 ? 'true' : undefined}
@@ -159,6 +160,7 @@ export function CallGrid(props: CallGridProps) {
           />
           <span role="status">{words.callPage(page + 1, pages)}</span>
           <IconButton
+            size="s"
             icon={<ChevronRightIcon />}
             label={words.callNext}
             aria-disabled={page === pages - 1 ? 'true' : undefined}

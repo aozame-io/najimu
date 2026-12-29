@@ -97,7 +97,7 @@ export function Popover({ label, icon, title, align = 'start', children }: Popov
       {icon === undefined ? (
         <Button {...opener}>{label}</Button>
       ) : (
-        <IconButton {...opener} icon={icon} label={label} />
+        <IconButton size="s" {...opener} icon={icon} label={label} />
       )}
       <div
         {...AUTO}

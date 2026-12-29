@@ -1,85 +1,32 @@
-.messenger {
-  display: grid;
-  grid-template-columns: minmax(240px, 320px) minmax(0, 1fr);
-  height: min(100dvh, 720px);
-  overflow: hidden;
-  background: var(--najimu-surface);
-  border: 1px solid var(--najimu-border);
-  border-radius: var(--najimu-radius-m);
-}
-
-.list {
-  display: flex;
-  flex-direction: column;
-  gap: var(--najimu-space-l);
-  min-height: 0;
-  padding: var(--najimu-space-l);
-  overflow-y: auto;
-  border-inline-end: 1px solid var(--najimu-border);
-}
-
-.none {
-  display: grid;
-  place-content: center;
-}
-
-.conversation {
-  display: flex;
-  flex-direction: column;
-  min-width: 0;
-  min-height: 0;
-}
-
-.head {
+/* Who the conversation is with, in the bar */
+.title {
   display: flex;
   gap: var(--najimu-space-m);
   align-items: center;
-  padding: var(--najimu-space-m) var(--najimu-space-l);
-  border-block-end: 1px solid var(--najimu-border);
 }
 
-.title {
-  margin: 0;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  font-size: var(--najimu-text-l);
-  white-space: nowrap;
+.list {
+  display: grid;
+  gap: var(--najimu-space-m);
 }
 
-.back {
-  display: none;
-}
-
-.pinned {
-  padding: var(--najimu-space-m) var(--najimu-space-l) 0;
+/* As high as the window leaves below the bar: the messages scroll, and the field stays */
+.conversation {
+  display: flex;
+  flex-direction: column;
+  height: calc(
+    100dvh - var(--najimu-control-l) - var(--najimu-space-m) - 2 * var(--najimu-space-2xl) -
+      var(--najimu-safe-top) - var(--najimu-safe-bottom)
+  );
+  min-height: 320px;
 }
 
 .chat {
   flex: 1;
-  padding: 0 var(--najimu-space-l) var(--najimu-space-l);
+  min-height: 0;
 }
 
 .entry {
   display: grid;
   gap: var(--najimu-space-l);
-}
-
-/* A phone: the list, or the conversation with a way back */
-@media (width <= 640px) {
-  .messenger {
-    grid-template-columns: minmax(0, 1fr);
-  }
-
-  .list {
-    border: 0;
-  }
-
-  .messenger[data-open] > .list,
-  .none {
-    display: none;
-  }
-
-  .back {
-    display: inline-flex;
-  }
 }

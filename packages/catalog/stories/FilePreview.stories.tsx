@@ -48,13 +48,14 @@ function Shown({ current, onCurrent, ...props }: Props) {
 const meta: Meta<Props> = {
   title: 'Files and documents/FilePreview',
   id: 'components-filepreview',
+  parameters: { place: 'center' },
   component: FilePreview,
   render: (args) => <Shown {...args} />,
   args: {
     items: SOME,
     onCurrent: fn(),
     children: ({ src, name }) => (src === undefined ? undefined : <Image src={src} alt={name} />),
-    actions: () => <Button quiet>Download</Button>,
+    actions: () => <Button emphasis="quiet">Download</Button>,
   },
   argTypes: {
     items: { control: false },

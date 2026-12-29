@@ -11,7 +11,12 @@ import { Button, type ButtonProps } from './button';
 
 import s from './toggle.module.css';
 
-export type ToggleButtonProps = Omit<ButtonProps, 'tone' | 'onChange' | 'opens' | 'closes'> & {
+export type ToggleButtonProps = Omit<
+  ButtonProps,
+  'emphasis' | 'tone' | 'onChange' | 'opens' | 'closes'
+> & {
+  /** As in `Button`, while it is not pressed. */
+  emphasis?: 'normal' | 'quiet';
   pressed: boolean;
   onChange: (pressed: boolean) => void;
 };

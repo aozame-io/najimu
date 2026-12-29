@@ -17,7 +17,7 @@ import {
 
 type Shown = { period: Period };
 
-const MONEY = { style: 'currency', currency: 'USD', maximumFractionDigits: 0 } as const;
+const MONEY = { style: 'currency', currency: 'JPY', maximumFractionDigits: 0 } as const;
 
 /** A number, how it changed against the period before, and its shape. */
 export function Figure({
@@ -69,7 +69,7 @@ export function Sales({ period }: Shown) {
         { key: 'now', label: translated('This period') },
         { key: 'past', label: translated('The period before'), color: 7, dashed: true },
       ]}
-      marks={[{ value: 2000, label: translated('Goal') }]}
+      marks={[{ value: 200_000, label: translated('Goal') }]}
       format={MONEY}
       height={220}
     />
@@ -111,11 +111,11 @@ export function Hours({ period }: Shown) {
 }
 
 const PRODUCTS = [
-  'House blend, 200 g',
-  'Dark roast, 200 g',
-  'Paper filters',
-  'Glass dripper for two to four cups',
-  'Gift box',
+  'House blend 500 g',
+  'Dark roast 200 g',
+  'Filters, 100',
+  'Dripper',
+  'Gift box, small',
 ];
 
 export function Products({ period }: Shown) {
@@ -131,10 +131,10 @@ export function Products({ period }: Shown) {
 
 type Order = { id: string; name: string; total: number; state: 'Sent' | 'Paid' | 'Sent back' };
 const ORDERS: Order[] = [
-  { id: '1048', name: 'Aoi Tanaka', total: 64, state: 'Paid' },
-  { id: '1047', name: 'Ben Okafor', total: 28, state: 'Sent' },
-  { id: '1046', name: 'Chloé Martin', total: 112, state: 'Sent' },
-  { id: '1045', name: 'Grace Hopper', total: 36, state: 'Sent back' },
+  { id: '1048', name: 'Aoi Tanaka', total: 6400, state: 'Paid' },
+  { id: '1047', name: 'Ben Okafor', total: 2800, state: 'Sent' },
+  { id: '1046', name: 'Chloé Martin', total: 11_200, state: 'Sent' },
+  { id: '1045', name: 'Grace Hopper', total: 3600, state: 'Sent back' },
 ];
 const TONES = { Sent: 'success', Paid: 'neutral', 'Sent back': 'warning' } as const;
 

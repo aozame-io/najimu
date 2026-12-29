@@ -169,12 +169,14 @@ export function Schedule<E extends ScheduleEvent>(props: ScheduleProps<E>) {
         <Button onClick={() => onDayChange(today)}>{todayLabel}</Button>
         <span className={s['steps']}>
           <IconButton
+            size="s"
             className={s['step']}
             icon={<ChevronLeftIcon />}
             label={props.previousLabel ?? steps[0] ?? ''}
             onClick={() => onDayChange(stepped(view, day, -1, calendar))}
           />
           <IconButton
+            size="s"
             className={s['step']}
             icon={<ChevronRightIcon />}
             label={props.nextLabel ?? steps[1] ?? ''}

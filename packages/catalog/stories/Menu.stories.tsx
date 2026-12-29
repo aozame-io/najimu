@@ -19,6 +19,7 @@ type Args = { onClick: () => void };
  */
 const meta: Meta<Args> = {
   title: 'Components/Menu',
+  parameters: { place: 320 },
   subcomponents: { MenuAnchor, MenuBody, MenuDetails, MenuItem, MenuSeparator },
   args: { onClick: fn() },
   render: ({ onClick }) => (

@@ -16,6 +16,7 @@ import { inEnglish } from './language';
  */
 const meta: Meta<TabsProps> = {
   title: 'Components/Tabs',
+  parameters: { place: 'center' },
   component: Tabs,
   subcomponents: { Tab, TabList, TabPanel },
   args: {

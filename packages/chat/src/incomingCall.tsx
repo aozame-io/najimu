@@ -42,14 +42,14 @@ export function IncomingCall(props: IncomingCallProps) {
         {isShown(detail) ? <div className={s['detail']}>{detail}</div> : null}
       </div>
       <div className={s['answers']}>
-        <Button tone="primary" onClick={onAnswer}>
+        <Button emphasis="strong" onClick={onAnswer}>
           <Icon name={VideoIcon} />
           {words.callAnswer}
         </Button>
         {onAnswerWithoutCamera === undefined ? null : (
           <Button onClick={onAnswerWithoutCamera}>{words.callAnswerWithoutCamera}</Button>
         )}
-        <Button tone="danger" onClick={onDecline}>
+        <Button emphasis="strong" tone="danger" onClick={onDecline}>
           <Icon name={PhoneOffIcon} />
           {words.callDecline}
         </Button>

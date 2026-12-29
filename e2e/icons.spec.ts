@@ -44,7 +44,7 @@ test('should draw each icon as one drawing in every style: line, solid, two-tone
   // Bell, settings, heart and info, four times. Info has a drawing of its own for solid
   const [line, solid, duotone, sharp] = [0, 4, 8, 12].map((from) => looks.slice(from, from + 4));
 
-  expect(line?.map((icon) => [icon.line, icon.cap])).toEqual(four(() => ['1.3px', 'round']));
+  expect(line?.map((icon) => [icon.line, icon.cap])).toEqual(four(() => ['1.5px', 'round']));
   // No shape is filled, and nothing of the drawings for solid is seen
   expect(
     filled(line)
@@ -54,7 +54,7 @@ test('should draw each icon as one drawing in every style: line, solid, two-tone
   expect(seen(line).every((bits) => bits.startsWith('1'))).toBe(true);
 
   // Solid: a heavier line, every shape filled, and of an icon with two drawings the other one is seen
-  expect(solid?.map((icon) => icon.line)).toEqual(four(() => '1.6px'));
+  expect(solid?.map((icon) => icon.line)).toEqual(four(() => '1.8px'));
   expect(
     new Set(
       filled(solid)
@@ -73,6 +73,6 @@ test('should draw each icon as one drawing in every style: line, solid, two-tone
       .flat()
       .filter((fill) => fill !== 'none'),
   ).toEqual(four(() => '0.2'));
-  expect(sharp?.map((icon) => [icon.line, icon.cap])).toEqual(four(() => ['1.3px', 'square']));
+  expect(sharp?.map((icon) => [icon.line, icon.cap])).toEqual(four(() => ['1.5px', 'square']));
   expect(seen(sharp)).toEqual(seen(line));
 });

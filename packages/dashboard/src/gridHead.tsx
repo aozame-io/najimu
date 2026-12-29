@@ -64,7 +64,7 @@ export function AddRow({ onAdd }: { onAdd: () => void }) {
   const words = useWords();
   return (
     <div className={s['add']}>
-      <Button quiet onClick={onAdd}>
+      <Button emphasis="quiet" onClick={onAdd}>
         <Icon name={PlusIcon} size="s" /> {words.addRow}
       </Button>
     </div>

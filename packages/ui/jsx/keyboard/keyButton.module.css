@@ -57,12 +57,12 @@
 }
 
 /* A key that does something, where the others type */
-.key.is-strong {
+.key.is-quiet {
   background: var(--najimu-surface-hover);
 }
 
 /* The one that ends the entry */
-.key.is-accent {
+.key.is-strong {
   color: var(--najimu-on-accent);
   background: var(--najimu-accent);
   border-color: transparent;
@@ -96,11 +96,11 @@
   background: color-mix(in srgb, var(--najimu-button-bg) 82%, var(--najimu-text));
 }
 
-.key.is-strong:active:not(:disabled) {
+.key.is-quiet:active:not(:disabled) {
   background: color-mix(in srgb, var(--najimu-surface-hover) 82%, var(--najimu-text));
 }
 
-.key.is-accent:active:not(:disabled) {
+.key.is-strong:active:not(:disabled) {
   background: color-mix(in srgb, var(--najimu-accent) 70%, var(--najimu-accent-hover-tint));
 }
 

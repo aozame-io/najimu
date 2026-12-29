@@ -24,6 +24,7 @@ import { landscapeCamera, refusedCamera } from './standInCamera';
 const meta: Meta<PhotoCameraProps> = {
   title: 'Pictures, video and sound/PhotoCamera',
   id: 'components-photocamera',
+  parameters: { place: 480 },
   component: PhotoCamera,
   args: { label: 'Receipt', source: landscapeCamera },
   argTypes: {

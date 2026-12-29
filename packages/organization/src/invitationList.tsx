@@ -99,7 +99,7 @@ function Row({ invitation, role, isExpired, now, onResend, onRevoke }: RowProps)
               </Button>
             )}
             {onRevoke === undefined ? null : (
-              <Button quiet aria-label={words.revokeFor(email)} onClick={onRevoke}>
+              <Button emphasis="quiet" aria-label={words.revokeFor(email)} onClick={onRevoke}>
                 {words.revoke}
               </Button>
             )}

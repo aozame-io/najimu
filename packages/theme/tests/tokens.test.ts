@@ -81,9 +81,9 @@ test('in the dark, what lies higher is lighter', () => {
 });
 
 describe('sizes', () => {
-  test('no text is smaller than 12px', () => {
+  test('no text is smaller than 14px', () => {
     const sizes = Object.keys(TOKENS.text).map((n) => Number.parseInt(all.light.get(n) ?? '', 10));
-    expect(Math.min(...sizes)).toBe(12);
+    expect(Math.min(...sizes)).toBe(14);
   });
 
   test('scales go up', () => {

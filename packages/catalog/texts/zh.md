@@ -303,7 +303,7 @@
 
 - 放在 `FileBrowser` 或 `DataTable` 上方，选择 0 个时也保留：高度不变，下面的内容不会跳动。这时显示 `idle`
 - 所选数量变化时，屏幕阅读器会读出
-- 两三个操作用 `quiet` 按钮，其余放进 `Menu`
+- 两三个操作用 `emphasis="quiet"` 按钮，其余放进 `Menu`
 
 ## components-selectionbar--nothing-chosen
 
@@ -401,34 +401,19 @@
 
 不用拖动也能移动：从菜单或上方的栏里操作。
 
-## examples-installable-app
+## design-system-ink
 
-可以安装、离线也能用的网页应用给用户看的提示，由 `Notice`、`Dialog` 和 `InstallSteps` 组成，可以整个复制。代码在 `packages/catalog/stories/appHints.tsx`。
+组件的颜色取自标志的墨色，组件之间的间隙取自 n。
 
-- 应用知道的状态通过 props 传入。示例本身不调用浏览器的功能，也不调用 Service Worker
-- 只在有用的时候建议安装一次，对已经拒绝的人不再提示
-- 不要自行重新加载页面：正在输入而没有保存的内容会丢失
-- 在页面里说明处于离线状态，页面保持原样。页面完全无法显示时，使用 `kind="offline"` 的 `ErrorPage`
+- **墨块**是最主要的操作，以及已打开的开关
+- **淡墨**垫在一直保持选中的内容下面，例如侧边栏里的当前页面
+- **细线**围住可以按的内容
+- **较深的线**围住可以书写的地方
+- **间隙**把两样东西分开。背景从中露出来，就像 n 的两条腿之间
 
-## examples-installable-app--install
+## examples-shop-overview--orders
 
-在 Chrome 和 Edge 中，按下按钮后由浏览器询问。
-
-## examples-installable-app--install-from-menu
-
-在 iPhone 上，按钮会打开步骤。
-
-## examples-installable-app--new-version
-
-一直显示到按下按钮为止：没有人能保证在几秒内按到它。
-
-## examples-installable-app--offline
-
-没有网络连接时，一直显示在内容上方。
-
-## examples-small-app
-
-只用这些组件搭建的小型 Web 应用。没有为界面写过一行 CSS。
+同一应用的另一个页面：今天要从店里寄出的东西，按取件的顺序排列。
 
 ## examples-change-the-look
 
@@ -444,11 +429,6 @@
 ## examples-change-the-look--own-parts
 
 只改变某一种部分的颜色：叠在表面之上的内容和按钮的边框。文字的行高也更大。
-
-## examples-manage-a-team
-
-一个有两个页面的小型应用。它把外框（`AppLayout`）、页面跳转（`navigate`）、表格中的菜单、对话框中的表单和轻提示组合在一起，
-没有写任何 CSS。键盘和指针的操作由 `e2e/uiApp.spec.ts` 在真实的浏览器中验证。
 
 ## examples-account-emails
 
@@ -559,6 +539,11 @@
 `aside` 显示在内容旁边的末端一侧。栏末端的按钮可以关闭和重新打开它，关闭期间空出的位置归内容使用。
 滚动内容时，它会留在窗口中。
 
+## components-applayout--whole-app
+
+一个有两个页面的小型应用。它把页面跳转（`navigate`）、表格中的菜单、对话框中的表单和轻提示组合在一起，没有写任何 CSS。
+键盘和指针的操作由 `e2e/app.spec.ts` 在真实的浏览器中验证。
+
 ## components-badge
 
 用圆角边框显示简短的词或数字。不要用在可以点击的东西上。
@@ -617,8 +602,8 @@
 
 执行操作的按钮。用动词写明"会发生什么"。
 
-- `tone="primary"` 用于当前界面中最重要的操作，只放一个。无法撤销的操作用 `danger`
-- 工具栏和行内用 `quiet`（指向之前不显示边框）。行很窄时再加上 `size="s"`
+- `emphasis="strong"` 用于当前界面中最重要的操作，只放一个。工具栏和行内用 `quiet`（没有边框，只有文字）。行很窄时再加上 `size="s"`
+- 会删除内容的操作用 `tone="danger"`。只有真正执行删除的最后一个按钮才同时用 `strong`，`ConfirmDialog` 默认如此
 - 提交表单的按钮要写 `type="submit"`（不写则是 `button`）
 - 打开或关闭对话框时，不用 `onClick`，而是把对话框的 `id` 传给 `opens` / `closes`
 - 按下后需要等待时用 `busy`。焦点保持不动，再按一次也不会发生任何事
@@ -628,6 +613,22 @@
 ## components-button--group
 
 连成一个形状，两个按钮之间只有一条线。`label` 只会被读一次。
+
+## components-button--all-kinds
+
+突出程度有三级，每一级都有普通的和用于删除的两种。
+
+## components-button--in-a-row
+
+大小相同时，能排在一行里的组件都与按钮一样高。
+
+## components-button--on-a-screen
+
+只有真正执行删除的最后一个按钮是红色实心。通向它的按钮只有文字是红色。
+
+## components-button--close
+
+用于一次显示很多内容的应用。传入了 `tokens={{ controlHeight: 28, fontSize: 14, space: 6 }}`。
 
 ## components-calendar
 
@@ -1521,7 +1522,7 @@
 - 在消息应用等其他应用里打开的页面，通常无法安装：`browser` 说明如何在浏览器中重新打开
 - Chrome 和 Edge 在应用调用时会自己询问用户，那里只要一个 `Button`
 - 菜单的名称与设备上显示的一致，语言跟随 `UiProvider`
-- 放进由按钮打开的 `Dialog`。“示例 / 可安装的应用”里有和提示搭配的例子
+- 放进由按钮打开的 `Dialog`。指南里有和提示搭配的例子
 
 ## components-installsteps--inside-another-app
 
@@ -2045,7 +2046,7 @@
 
 ## components-sidebar--in-an-app
 
-在 `AppLayout` 中占满整个侧边。拖动边缘可以改变宽度，拖到窗口边缘则收起，再从那里拖出就会重新显示。加上 `navNarrow="side"`，在电脑上无论窗口多窄都留在侧边。
+在 `AppLayout` 中占满整个侧边。拖动边缘可以改变宽度，拖到窗口边缘则收起，再从那里拖出就会重新显示。在电脑上，窗口变窄时也留在侧边。
 
 ## components-sidebar--keys
 
@@ -3263,7 +3264,7 @@ VRM 是人物的文件。通过 `vrm` 传入 `@pixiv/three-vrm` 后，人物会�
 
 ## examples-shop-overview
 
-一个小商店应用的首页，可以直接复制使用。它把带快捷选项的时间段（`DateRangePicker`）、带变化的数字（`Stat`）、`@najimu/charts` 的图表和每个人可自行排列的小组件（`Dashboard`）组合在一起，没有写任何 CSS。
+一个小商店的应用，可以直接复制使用，有仪表板和当天订单两个画面。侧栏从上到下贯通，顶栏只在内容上方。仪表板把带快捷选项的时间段（`DateRangePicker`）、带变化的数字（`Stat`）、`@najimu/charts` 的图表和每个人可自行排列的小组件（`Dashboard`）组合在一起，没有写任何 CSS。
 
 - 顶部的时间段对所有小组件生效，每个小组件都会与上一期比较
 - “排列”进入编辑。被移除的小组件可以用“撤销”或从菜单中找回
@@ -3275,7 +3276,7 @@ VRM 是人物的文件。通过 `vrm` 传入 `@pixiv/three-vrm` 后，人物会�
 
 ## examples-messaging-app
 
-可以复制使用的消息应用界面。左侧是对话列表，旁边是打开的对话；在手机上只显示其中一个。回复来自定时器，不会发送到任何地方。
+可以复制使用的消息应用界面。对话列表在侧边，内容区是打开的对话；在手机上，列表收在按钮里。回复来自定时器，不会发送到任何地方。
 
 ## maps-worldmap
 
@@ -3504,7 +3505,7 @@ VRM 是人物的文件。通过 `vrm` 传入 `@pixiv/three-vrm` 后，人物会�
 
 ## examples-account-settings
 
-账号和团队的设置页面，全部由组件搭成。复制 `stories/settings/` 中的文件，把应用的请求写在 `later` 的位置即可。宽窗口中页面列表位于侧边，手机上则从页面列表开始。立即生效的设置和需要按钮保存的设置分别放在不同的页面。
+账号和团队的设置页面，全部由组件搭成。复制 `stories/settings/` 中的文件，把应用的请求写在 `later` 的位置即可。立即生效的设置和需要按钮保存的设置分别放在不同的页面。
 
 ## examples-account-settings--profile
 
@@ -3513,10 +3514,6 @@ VRM 是人物的文件。通过 `vrm` 传入 `@pixiv/three-vrm` 后，人物会�
 ## examples-account-settings--appearance
 
 立即生效的页面。没有保存按钮，也没有提示条。
-
-## examples-account-settings--page-list
-
-手机上最先显示的页面。在宽窗口中，这个列表位于侧边。
 
 ## examples-account-settings--saving
 

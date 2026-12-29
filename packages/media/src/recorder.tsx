@@ -198,6 +198,7 @@ export function Recorder({
           {maxSeconds === undefined ? null : ` / ${clockOf(maxSeconds)}`}
         </span>
         <IconButton
+          size="s"
           icon={<CloseIcon />}
           label={words.cancel}
           onClick={follow(() => {
@@ -242,6 +243,7 @@ export function Recorder({
         />
         <span className={s['time']}>{time}</span>
         <IconButton
+          size="s"
           icon={<ResetIcon />}
           label={words.recordAgain}
           onClick={follow(() => {
@@ -249,7 +251,12 @@ export function Recorder({
             mic.start();
           })}
         />
-        <IconButton icon={<TrashIcon />} label={words.deleteRecording} onClick={follow(discard)} />
+        <IconButton
+          size="s"
+          icon={<TrashIcon />}
+          label={words.deleteRecording}
+          onClick={follow(discard)}
+        />
       </>
     );
   } else {

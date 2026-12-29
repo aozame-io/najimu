@@ -14,7 +14,8 @@ bun add @najimu/ui@alpha   # 0.2.0-alpha.5
 
 尚未发布到 npm，将包含在下一个版本中。
 
-- Najimu 有了新标志，主色变为墨色：浅色主题中接近黑色，深色主题中接近白色，灰色略微偏暖。传入自己 `accent` 的应用保留原来的主色。恢复以前颜色的代码见[升级](./upgrading.md#the-colors-are-ink)
+- Najimu 有了新标志，主色变为墨色：浅色主题中接近黑色，深色主题中接近白色。传入自己 `accent` 的应用保留原来的主色。恢复以前颜色的代码见[升级](./upgrading.md#the-colors-are-ink)
+- 组件有了新外观：文字和控件变大，应用的侧边菜单从窗口顶部一直延伸到底部，只有希望用户点击的按钮才用墨色填满。`Button` 用 `emphasis` 和 `tone` 表示强弱，需要改写的属性见[升级](./upgrading.md#buttons-say-how-strong-they-are)
 - `tokens` 增加了 `surfaceRaised`、`buttonBorder` 和 `lineHeight`。`Muted` 有了 `size="s"`，`Disclosure` 和 `Accordion` 有了 `className`。传入深色的写法见[主题](./theming.md#colors-that-are-dark)
 - 使用 `UiProvider` 的页面在顶部和底部不再回弹。滚动页面上方打开的内容时，后面的页面不会移动。参见[主题](./theming.md#the-top-and-the-bottom-of-the-page)
 - `@najimu/ui/dom` 新增了标签、表格、折叠内容、颜色输入框、文件输入框和 `kbd`。参见[不使用框架](./without-a-framework.md#what-there-is)
@@ -25,7 +26,7 @@ bun add @najimu/ui@alpha   # 0.2.0-alpha.5
 现有 `AppLayout` 的行为也有变化，请看[升级](./upgrading.md#what-behaves-in-another-way)。
 
 - 新增 `Sidebar`，为应用的页面列表加上名称、搜索和底部内容。`NavList` 增加了小标题（`section`）、文件夹、`collapsible`、`mark` 和 `actions`。参见[导航](./components/navigation.md#a-sidebar)
-- `AppLayout` 加上 `remember` 后会记住两侧的宽度和是否打开，应用无需自己编写保存的代码。还增加了 `navOpen` 和 `onNavOpenChange`；`navNarrow="side"` 让页面列表在电脑的窄窗口中仍留在侧边。参见[布局](./components/layout.md#a-side-panel-at-the-end)
+- `AppLayout` 加上 `remember` 后会记住两侧的宽度和是否打开，应用无需自己编写保存的代码。还增加了 `navOpen` 和 `onNavOpenChange`；页面列表在电脑的窄窗口中仍留在侧边。参见[布局](./components/layout.md#a-side-panel-at-the-end)
 - 按下 `AppLayout` 两侧的边缘时，页面不再滚动
 
 ## 0.2.0-alpha.4 {#020-alpha4}
@@ -110,4 +111,4 @@ bun add @najimu/ui@alpha   # 0.2.0-alpha.5
 - [0.1.1](https://github.com/aozame-io/najimu/releases/tag/v0.1.1)：修正了 `Carousel` 和 `EventTimeline`，`ScatterChart` 可以使用日期和时间，并加入了[检查页面的工具](./components/page-tools.md)
 - [0.1.0](https://github.com/aozame-io/najimu/releases/tag/v0.1.0)：第一个版本
 
-<!-- translated from: c3bdbffee266 -->
+<!-- translated from: 2f67bf775afa -->

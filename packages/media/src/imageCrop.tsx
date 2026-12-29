@@ -164,6 +164,7 @@ export function ImageCrop({ crop, label, round = false, ratios, className }: Ima
       </div>
       <div className={s['line']}>
         <IconButton
+          size="s"
           icon={<ZoomOutIcon />}
           label={words.zoomOut}
           {...off}
@@ -179,6 +180,7 @@ export function ImageCrop({ crop, label, round = false, ratios, className }: Ima
           onChange={(value) => controls.zoomTo(value / 100)}
         />
         <IconButton
+          size="s"
           icon={<ZoomInIcon />}
           label={words.zoomIn}
           {...off}
@@ -214,24 +216,28 @@ export function ImageCrop({ crop, label, round = false, ratios, className }: Ima
           }}
         >
           <IconButton
+            size="s"
             icon={<ArrowLeftIcon />}
             label={words.moveLeft}
             {...off}
             onClick={move('ArrowLeft')}
           />
           <IconButton
+            size="s"
             icon={<ArrowUpIcon />}
             label={words.moveUp}
             {...off}
             onClick={move('ArrowUp')}
           />
           <IconButton
+            size="s"
             icon={<ArrowDownIcon />}
             label={words.moveDown}
             {...off}
             onClick={move('ArrowDown')}
           />
           <IconButton
+            size="s"
             icon={<ArrowRightIcon />}
             label={words.moveRight}
             {...off}
@@ -240,18 +246,21 @@ export function ImageCrop({ crop, label, round = false, ratios, className }: Ima
         </span>
         <span className={s['set']}>
           <IconButton
+            size="s"
             icon={<RotateLeftIcon />}
             label={words.turnLeft}
             {...off}
             onClick={tell(() => controls.turn(-1))}
           />
           <IconButton
+            size="s"
             icon={<RotateRightIcon />}
             label={words.turnRight}
             {...off}
             onClick={tell(() => controls.turn(1))}
           />
           <IconButton
+            size="s"
             icon={<FlipHorizontalIcon />}
             label={words.flip}
             {...off}
@@ -260,12 +269,14 @@ export function ImageCrop({ crop, label, round = false, ratios, className }: Ima
         </span>
         <span className={s['set']}>
           <IconButton
+            size="s"
             icon={<UndoIcon />}
             label={words.undo}
             {...spent(!state.canUndo)}
             onClick={tell(controls.undo)}
           />
           <IconButton
+            size="s"
             icon={<ResetIcon />}
             label={words.reset}
             {...spent(!state.changed)}

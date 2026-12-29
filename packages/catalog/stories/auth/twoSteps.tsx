@@ -85,7 +85,7 @@ export function CodeStep(props: CodeStepProps) {
           {(control) => <CodeField {...control} name="code" readOnly={busy} />}
         </FormField>
         <Trust />
-        <Button type="submit" tone="primary" busy={busy}>
+        <Button type="submit" emphasis="strong" busy={busy}>
           Verify
         </Button>
         {onResend === undefined ? null : <Resend onResend={onResend} />}
@@ -117,7 +117,7 @@ export function PasskeyStep({ onStart, busy = false, error }: PasskeyStepProps) 
             {error}
           </Notice>
         )}
-        <Button tone="primary" busy={busy} onClick={onStart}>
+        <Button emphasis="strong" busy={busy} onClick={onStart}>
           <KeyIcon />
           Use a passkey
         </Button>
@@ -153,7 +153,7 @@ export function BackupCodeStep({ onSubmit, busy = false, error, mistakes }: Back
             />
           )}
         </FormField>
-        <Button type="submit" tone="primary" busy={busy}>
+        <Button type="submit" emphasis="strong" busy={busy}>
           Verify
         </Button>
       </AuthForm>

@@ -37,6 +37,7 @@ type Args = { onClick: () => void; onChange: (value: string) => void };
  */
 const meta: Meta<Args> = {
   title: 'Components/Toolbar',
+  parameters: { place: 'center' },
   subcomponents: { ToolButton, ToolMenu, ToolSelect, ToolSeparator, MenuField },
   args: { onClick: fn(), onChange: fn() },
 };

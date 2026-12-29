@@ -38,7 +38,8 @@ type Args = { size: 's' | 'm' | 'l'; accent: TokenColor };
  *   easier to read
  */
 const meta: Meta<Args> = {
-  title: 'Examples/Change the look',
+  title: 'Design system/Change the look',
+  id: 'examples-change-the-look',
   args: { size: 'm', accent: '#0f7b4d' },
   argTypes: {
     size: { control: 'inline-radio', options: ['s', 'm', 'l'] },
@@ -59,7 +60,7 @@ function Controls({ size, accent }: Look) {
   return (
     <Stack>
       <Stack row>
-        <Button {...look} tone="primary">
+        <Button {...look} emphasis="strong">
           Save
         </Button>
         <Button {...look}>Cancel</Button>
@@ -92,7 +93,7 @@ export const Large: StoryObj<Args> = {
   ...OneComponent,
   args: { size: 'l' },
   play: inEnglish(async ({ canvas }) => {
-    await expect(canvas.getByRole('button', { name: 'Save' })).toHaveStyle({ minHeight: '40px' });
+    await expect(canvas.getByRole('button', { name: 'Save' })).toHaveStyle({ minHeight: '44px' });
   }),
 };
 
@@ -133,8 +134,8 @@ export const OwnParts: StoryObj<Args> = {
   ),
   play: inEnglish(async ({ canvas }) => {
     const text = canvas.getByText('The clock turns dark at 22:00');
-    await expect(text).toHaveStyle({ lineHeight: '25.2px' });
-    await expect(canvas.getByText('Changed yesterday')).toHaveStyle({ fontSize: '12px' });
+    await expect(text).toHaveStyle({ lineHeight: '28.8px' });
+    await expect(canvas.getByText('Changed yesterday')).toHaveStyle({ fontSize: '14px' });
     // In high contrast the colors are those of the system, whatever the app gives
     if (matchMedia('(forced-colors: active)').matches) return;
     const isDark = getComputedStyle(text).colorScheme === 'dark';

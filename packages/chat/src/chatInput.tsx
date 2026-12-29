@@ -180,6 +180,7 @@ export function ChatInput({
               }}
             />
             <IconButton
+              size="s"
               icon={<PaperclipIcon />}
               label={attachLabel ?? words.attach}
               disabled={disabled}

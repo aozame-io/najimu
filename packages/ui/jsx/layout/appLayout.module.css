@@ -5,6 +5,9 @@ body:has(.app-layout) {
 }
 
 .app-layout {
+  /* The bar, and the head of the pages beside it */
+  --bar-height: calc(var(--najimu-control-l) + var(--najimu-space-m));
+
   display: grid;
   grid-template-rows: auto 1fr auto;
   grid-template-columns: minmax(0, 1fr);
@@ -32,23 +35,62 @@ body:has(.app-layout) {
   top: 0;
   z-index: var(--najimu-layer-sticky);
   display: flex;
+
+  /* Said, since the pages reach over this row: closed they still have their handle in it */
+  grid-row: 1;
   grid-column: 1 / -1;
-  gap: var(--najimu-space-l);
+  gap: var(--najimu-space-m);
   align-items: center;
-  min-height: 48px;
+  min-height: var(--bar-height);
 
   /* Its color goes under the notch, what is in it does not */
   padding-block: var(--najimu-safe-top) 0;
-  padding-inline: calc(var(--najimu-space-xl) + var(--najimu-safe-start))
-    calc(var(--najimu-space-xl) + var(--najimu-safe-end));
-  background: var(--najimu-surface);
-  border-bottom: 1px solid var(--najimu-border);
+  padding-inline: calc(var(--najimu-space-m) + var(--najimu-safe-start))
+    calc(var(--najimu-space-m) + var(--najimu-safe-end));
+
+  /* Not painted: it lies on the ground of the page, and a line parts it from the content */
+  background: var(--najimu-bg);
+  border-bottom: 1px solid color-mix(in srgb, var(--najimu-border) 85%, var(--najimu-text));
+}
+
+/* The pages reach the top of the window, and the bar is over the content alone */
+.has-nav > .bar {
+  grid-column: 2 / -1;
+}
+
+/* A line parts the buttons of the sides from the rest */
+.nav-button,
+.aside-button {
+  flex: none;
+  gap: var(--najimu-space-m);
+  align-items: center;
+}
+
+.nav-button::after,
+:not(.title) + .aside-button.wide-only::before {
+  width: 1px;
+  height: var(--najimu-icon-l);
+  content: "";
+  background: color-mix(in srgb, var(--najimu-border) 85%, var(--najimu-text));
 }
 
 .title {
   flex: 1;
   min-width: 0;
   font-weight: var(--najimu-weight-bold);
+}
+
+/* A name alone stays on one line. What an app puts there itself, such as a menu, must not be cut off */
+.title > span:not(:has(*)) {
+  display: block;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* Without a button before it, the title starts where the content does */
+.bar > .title:first-child {
+  padding-inline-start: var(--najimu-space-m);
 }
 
 /* An arrow that points back, also where lines go from right to left */
@@ -73,23 +115,50 @@ body:has(.app-layout) {
 }
 
 .side {
+  /* The ground is darker here, so what is under the pointer is mixed from the ink: as clear as on the page */
+  --hover: color-mix(in srgb, var(--najimu-text) 10%, transparent);
+
   position: sticky;
-  top: calc(48px + var(--najimu-safe-top));
+  top: 0;
   box-sizing: border-box;
-  grid-row: 2;
+  display: flex;
+  flex-direction: column;
+  grid-row: 1 / 3;
   grid-column: 1;
   align-self: start;
   width: 220px;
   max-width: 60vw;
-  height: calc(100dvh - 48px - var(--najimu-safe-top));
-  background: var(--najimu-surface);
-  border-inline-end: 1px solid var(--najimu-border);
+  height: 100dvh;
+  padding-top: var(--najimu-safe-top);
+
+  /* A little darker than the ground of the content, so that the two are two parts */
+  background: color-mix(in srgb, var(--najimu-bg) 96%, var(--najimu-text));
+  border-inline-end: 1px solid color-mix(in srgb, var(--najimu-border) 85%, var(--najimu-text));
 }
 
-/* In a wide window there is no bar above it then */
-.bar.is-menu-only ~ .side {
-  top: 0;
-  height: 100dvh;
+/* The name of the app, over the pages. It ends where the bar beside it does */
+.side-title {
+  display: flex;
+  flex: none;
+  align-items: center;
+  min-height: var(--bar-height);
+  padding-inline: calc(var(--najimu-space-xl) + var(--najimu-safe-start)) var(--najimu-space-xl);
+  font-size: var(--najimu-text-l);
+  font-weight: var(--najimu-weight-bold);
+}
+
+/* On one line, also where the pages are drawn narrow */
+.side-name {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* Folded to icons, and with a `Sidebar` that has a title itself: the name of the app is in the bar */
+.side.is-rail > .side-title,
+.side:has([data-sidebar="titled"]) > .side-title {
+  display: none;
 }
 
 .side-body {
@@ -102,6 +171,10 @@ body:has(.app-layout) {
   padding-inline-start: calc(var(--najimu-space-xl) + var(--najimu-safe-start));
   overflow: auto;
   overscroll-behavior-y: none;
+}
+
+.side-title + .side-body {
+  padding-block-start: var(--najimu-space-s);
 }
 
 /* A `Sidebar` has its own room around it, and scrolls by itself */
@@ -119,6 +192,7 @@ body:has(.app-layout) {
   border: 0;
 }
 
+.side.is-closed > .side-title,
 .side.is-closed > .side-body,
 .side.is-closed:not(:has(> .handle)),
 .aside.is-closed {
@@ -128,16 +202,16 @@ body:has(.app-layout) {
 /* As the pages: it stays in the window while the content is scrolled, below the bar, and scrolls by itself */
 .aside {
   position: sticky;
-  top: calc(48px + var(--najimu-safe-top));
+  top: calc(var(--bar-height) + var(--najimu-safe-top));
   box-sizing: border-box;
   grid-row: 2;
   grid-column: -2 / -1;
   align-self: start;
   min-width: 0;
   max-width: 60vw;
-  height: calc(100dvh - 48px - var(--najimu-safe-top));
-  background: var(--najimu-surface);
-  border-inline-start: 1px solid var(--najimu-border);
+  height: calc(100dvh - var(--bar-height) - var(--najimu-safe-top));
+  background: var(--najimu-bg);
+  border-inline-start: 1px solid color-mix(in srgb, var(--najimu-border) 85%, var(--najimu-text));
 }
 
 /* What is in it scrolls; the handle at its edge stays */
@@ -191,6 +265,25 @@ body:has(.app-layout) {
   }
 }
 
+/* No pointer to rest on it: what to take hold of is drawn all the time */
+@media (hover: none) {
+  .handle::after {
+    position: absolute;
+    inset-block: 0;
+    inset-inline: -3px auto;
+    width: 5px;
+    height: 40px;
+    margin-block: auto;
+    content: "";
+    background: color-mix(in srgb, var(--najimu-text-muted) 75%, var(--najimu-bg));
+    border-radius: var(--najimu-radius-full);
+  }
+
+  .handle.is-start::after {
+    inset-inline: auto -3px;
+  }
+}
+
 .handle:hover,
 .handle:active {
   border-inline-start: 2px solid var(--najimu-accent-mark);
@@ -213,7 +306,8 @@ body:has(.app-layout) {
 }
 
 /* The picture shows the part at the right: turned where it is at the left */
-.aside-button:dir(rtl) svg {
+.aside-button:dir(rtl) svg,
+.nav-button:dir(ltr) svg {
   transform: scaleX(-1);
 }
 
@@ -256,6 +350,19 @@ body:has(.app-layout) {
 }
 
 @media (width > 760px) {
+  .nav-button,
+  .aside-button.wide-only {
+    display: inline-flex;
+  }
+
+  /* It stands over the pages */
+  .has-nav:has(> .side:not(.is-rail)):not(:has(> .side [data-sidebar="titled"]))
+    > .bar
+    > .title
+    > * {
+    visibility: hidden;
+  }
+
   .opener,
   .narrow-only,
   .tabs,
@@ -283,6 +390,10 @@ body:has(.app-layout) {
     display: none;
   }
 
+  .has-nav > .bar {
+    grid-column: 1 / -1;
+  }
+
   .content {
     padding: var(--najimu-space-xl);
     padding-block-end: calc(var(--najimu-space-xl) + var(--najimu-safe-bottom));
@@ -300,14 +411,21 @@ body:has(.app-layout) {
   }
 }
 
-/* `navNarrow="side"` on a computer: the pages stay at the side of a narrow window too */
-@media (width <= 760px) {
+/*
+ * On a computer the pages stay at the side of a narrow window too. No browser window gets narrower than
+ * this: below it is a page that was enlarged to 400%, which needs its whole width
+ */
+@media (480px <= width <= 760px) {
   .app-layout.is-nav-kept.has-nav {
     grid-template-columns: auto minmax(0, 1fr);
   }
 
+  .is-nav-kept.has-nav > .bar {
+    grid-column: 2 / -1;
+  }
+
   .is-nav-kept > .side {
-    display: block;
+    display: flex;
 
     /* What is beside them can still be used */
     max-width: min(60vw, 100vw - 164px);
@@ -321,7 +439,7 @@ body:has(.app-layout) {
   }
 
   .is-nav-kept > .bar .nav-button {
-    display: inline;
+    display: inline-flex;
   }
 
   .is-nav-kept.has-aside > .content {

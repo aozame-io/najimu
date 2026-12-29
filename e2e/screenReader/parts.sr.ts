@@ -4,33 +4,8 @@
  * 見るのは、フォーカスが来たときに名前と役割と状態が読まれるか、キーで状態を変えたときに変わった先が読まれるか、
  * 画面に出た知らせ（件数、返事）が読まれるか。読み上げソフトごとに言葉が違うので、名前と、状態を表す語だけを待つ。
  */
-import type { Page } from '@playwright/test';
-
-import { storyUrl } from '../catalogs';
 import { expect, test } from './heard';
-
-/**
- * `embed=true`: the story's own interactions do not run, so the part is as it first shows.
- *
- * An empty space and two buttons are put before the part. `navigateToWebContent` clicks the middle of
- * the page, presses Tab, and presses Control+Home: without them that is done to the part itself. A
- * slider went from 40 to 0, and a field had the focus before the test listened. The space takes the
- * click. The Tab lands on the first button, or on the second in NVDA, which counts from its own place on
- * the page (the first thing to read). The way to the part starts before it either way.
- */
-const open = async (page: Page, id: string): Promise<void> => {
-  await page.goto(storyUrl('preact', `${id}&embed=true`));
-  await page.evaluate(() => {
-    const space = document.createElement('div');
-    space.style.height = '200vh';
-    const buttons = ['Start of the test', 'Next is the part'].map((name) => {
-      const button = document.createElement('button');
-      button.textContent = name;
-      return button;
-    });
-    document.body.prepend(space, ...buttons);
-  });
-};
+import { open } from './open';
 
 test.describe('the parts of Najimu with a screen reader', () => {
   test('should say the tab that has the focus, and the next one after an arrow key', async ({

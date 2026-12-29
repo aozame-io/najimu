@@ -162,7 +162,7 @@ export function createNarrowGallery(useState: UseState) {
           </div>
         </div>
         {/* In the middle of a low window, where a popup has room neither above nor below */}
-        <div id="narrow-popups" style={{ position: 'fixed', top: '200px', left: '0' }}>
+        <div id="narrow-popups" style={{ position: 'fixed', top: '240px', left: '0' }}>
           <ColorPopover label="Fill" value="#5b5bd6" onChange={() => undefined}>
             <ColorPlane />
             <ColorInput />

@@ -111,7 +111,7 @@ export function ReactionButton({ emojis, onChoose, label, children }: ReactionBu
   const name = label ?? words.react;
   return (
     <span className={s['anchor']}>
-      <IconButton {...opener} icon={<SmileIcon />} label={name} />
+      <IconButton size="s" {...opener} icon={<SmileIcon />} label={name} />
       <div
         {...AUTO}
         ref={ref}

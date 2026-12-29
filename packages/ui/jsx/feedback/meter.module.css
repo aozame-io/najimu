@@ -1,6 +1,7 @@
 .meter {
   display: flex;
-  gap: var(--najimu-space-l);
+  flex-wrap: wrap;
+  gap: var(--najimu-space-2xs) var(--najimu-space-l);
   align-items: center;
 }
 
@@ -24,6 +25,10 @@
 
 .bar:dir(rtl) {
   scale: -1 1;
+}
+
+.is-success .bar {
+  fill: var(--najimu-success);
 }
 
 .is-warning .bar {

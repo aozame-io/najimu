@@ -27,6 +27,7 @@ type Args = MenuProps & { onDuplicate: () => void };
  */
 const meta: Meta<Args> = {
   title: 'Components/MenuButton',
+  parameters: { place: 'center' },
   component: Menu,
   subcomponents: { MenuItem, MenuSeparator, ContextMenu },
   args: { label: 'Actions', align: 'start', onDuplicate: fn() },

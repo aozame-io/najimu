@@ -1,15 +1,35 @@
-/* What the manager gives its own page, so that a story looks as it does there */
+/* The ground of an app, so that a card stands out from it as it does there */
 .surface {
   box-sizing: border-box;
   min-width: 100%;
   padding: var(--najimu-space-2xl);
   font: var(--najimu-text-m) / var(--najimu-line-height) var(--najimu-font);
   color: var(--najimu-text);
-  background: var(--najimu-surface);
+  background: var(--najimu-bg);
 }
 
 /* A story on its own fills the page. On a docs page it is as high as it is */
 /* stylelint-disable-next-line najimu/modules-only -- the page of Najimu, not of a component */
 :global(#storybook-root) .surface {
   min-height: 100vh;
+}
+
+/* A whole app: it brings its own room, and is as high as the window */
+.surface.is-page {
+  padding: 0;
+}
+
+/* `safe`: what is larger than the window starts at its top, and can be scrolled to */
+.surface.is-middle {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  place-content: safe center stretch;
+}
+
+.middle {
+  box-sizing: border-box;
+  justify-self: safe center;
+  width: fit-content;
+  min-width: 0;
+  max-width: 100%;
 }

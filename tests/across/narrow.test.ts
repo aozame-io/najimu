@@ -29,7 +29,7 @@ describe.each(FRAMEWORKS)('%s', (framework) => {
     expect(boxes).toHaveLength(4);
     boxes.forEach(({ size, lines }) => {
       expect(lines).toBeGreaterThan(1);
-      expect(size).toEqual([13, 13]);
+      expect(size).toEqual([20, 20]);
     });
   });
 
@@ -109,6 +109,8 @@ describe.each(FRAMEWORKS)('%s', (framework) => {
   });
 
   test('a popup opened before the script listens is filled and beside its button', async () => {
+    // Room below each button for its popup
+    await pages.view.resize(800, 800);
     await pages.load(framework, false);
     const opened = await run<{ parts: number; gap: number }[]>(`
       import('./page-${framework}.js').then(async ({ start }) => {
@@ -139,6 +141,7 @@ describe.each(FRAMEWORKS)('%s', (framework) => {
       expect(parts).toBeGreaterThan(0);
       expect(gap).toBe(6);
     });
+    await pages.view.resize(800, 600);
   });
 
   test('a calendar is as wide as its days, or with `fill` as its place', async () => {
@@ -149,8 +152,8 @@ describe.each(FRAMEWORKS)('%s', (framework) => {
         return [table.getBoundingClientRect().width, Math.min(...days), Math.max(...days)];
       })`);
     expect(await widths('narrow-calendars')).toEqual([
-      [224, 32, 32],
-      [224, 32, 32],
+      [280, 40, 40],
+      [280, 40, 40],
     ]);
     expect(await widths('narrow-filled')).toEqual([
       [350, 50, 50],

@@ -59,14 +59,14 @@ export function useAside(props: AsideProps) {
         <IconButton
           icon={<PanelRightIcon />}
           label={label}
-          size="l"
+          size="m"
           aria-expanded={isOpen ? 'true' : 'false'}
           aria-controls={id}
           onClick={() => setOpen(!isOpen)}
         />
       </span>
       <span className={cx(s['narrow-only'], s['aside-button'])}>
-        <IconButton icon={<PanelRightIcon />} label={label} opens={drawer} size="l" />
+        <IconButton icon={<PanelRightIcon />} label={label} opens={drawer} size="m" />
       </span>
     </>
   );
@@ -100,6 +100,7 @@ export function useAside(props: AsideProps) {
 
 type PagesProps = Pick<
   AppLayoutProps,
+  | 'title'
   | 'remember'
   | 'nav'
   | 'navCollapsible'
@@ -114,7 +115,7 @@ type PagesProps = Pick<
 
 /** The pages at the start: their button in a wide window, and they themselves, whole or as icons. */
 export function usePages(props: PagesProps) {
-  const { id, menu, nav, navCollapsible = false, navResizable = false } = props;
+  const { id, menu, nav, navCollapsible = false, navResizable = true } = props;
   const words = useWords();
   const isRailKind = navCollapsible === 'rail';
   const canClose = navCollapsible !== false;
@@ -140,14 +141,14 @@ export function usePages(props: PagesProps) {
   const buttons = (
     <>
       <span className={s['opener']}>
-        <IconButton icon={<MenuIcon />} label={words.menu} opens={menu} size="l" />
+        <IconButton icon={<MenuIcon />} label={words.menu} opens={menu} size="m" />
       </span>
       {canClose ? (
         <span ref={buttonRef} className={cx(s['wide-only'], s['nav-button'])}>
           <IconButton
-            icon={<MenuIcon />}
+            icon={<PanelRightIcon />}
             label={words.menu}
-            size="l"
+            size="m"
             aria-expanded={isWhole ? 'true' : 'false'}
             aria-controls={id}
             onClick={() => setOpen(!isWhole)}
@@ -156,12 +157,21 @@ export function usePages(props: PagesProps) {
       ) : null}
     </>
   );
+  // The title and the handle are outside of the list of the pages, and a reader finds them by the landmark
+  const isPart = props.title !== undefined || navResizable;
   const part = (
     <div
       id={id}
+      role={isPart ? 'complementary' : undefined}
+      aria-label={isPart ? words.menu : undefined}
       className={cx(s['side'], isRail && s['is-rail'], !isWhole && !isRail && s['is-closed'])}
       style={navResizable && isWhole ? { width: `${String(width)}px` } : undefined}
     >
+      {props.title === undefined ? null : (
+        <div className={s['side-title']}>
+          <div className={s['side-name']}>{props.title}</div>
+        </div>
+      )}
       {/* What is in it scrolls, and the handle stays. The focus on the handle is not in the pages */}
       <div {...SCROLLS} ref={partRef} className={s['side-body']}>
         <NavCompactContext.Provider value={isRail}>{nav}</NavCompactContext.Provider>

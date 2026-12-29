@@ -38,7 +38,7 @@ export function RangePresets({
         {presets.map(({ label, value: period }) => (
           <Button
             key={label}
-            quiet
+            emphasis="quiet"
             className={s['preset']}
             aria-pressed={ariaBool(value.start === period.start && value.end === period.end)}
             onClick={() => onChoose(period)}

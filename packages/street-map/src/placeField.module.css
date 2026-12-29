@@ -67,7 +67,7 @@
 
 .result {
   width: 100%;
-  min-height: var(--najimu-control-l);
+  min-height: var(--najimu-control-m);
   padding: var(--najimu-space-xs) var(--najimu-space-s);
   font: inherit;
   color: inherit;

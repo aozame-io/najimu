@@ -5,17 +5,21 @@ import s from '../src/button.module.css';
 /** A button with a label. An icon goes before the label. In a form that it should send, give it `type: 'submit'`. */
 export function button(
   {
+    emphasis = 'normal',
     tone = 'neutral',
-    quiet = false,
     ...attrs
   }: Attrs & {
-    /** `primary`: the one thing to do here. `danger`: it cannot be undone. */
-    tone?: 'neutral' | 'primary' | 'danger';
-    /** No line around it until it is pointed at. */
-    quiet?: boolean;
+    /** `strong`: the one thing to do here. `quiet`: for a bar or a row. */
+    emphasis?: 'strong' | 'normal' | 'quiet';
+    /** `danger`: it takes something away. */
+    tone?: 'neutral' | 'danger';
   },
   ...children: Child[]
 ): HTMLButtonElement {
-  const look = cx(s['btn'], tone !== 'neutral' && s[`is-${tone}`], quiet && s['is-quiet']);
+  const look = cx(
+    s['btn'],
+    emphasis !== 'normal' && s[`is-${emphasis}`],
+    tone === 'danger' && s['is-danger'],
+  );
   return h('button', { type: 'button', ...attrs, class: cx(look, attrs['class']) }, ...children);
 }

@@ -23,6 +23,7 @@ import { standInReader, TEXT, ticketCamera } from './standInCamera';
 const meta: Meta<CodeScannerProps> = {
   title: 'Pictures, video and sound/CodeScanner',
   id: 'components-codescanner',
+  parameters: { place: 480 },
   component: CodeScanner,
   args: {
     label: 'Ticket',

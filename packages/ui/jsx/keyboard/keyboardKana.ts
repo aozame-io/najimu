@@ -52,9 +52,9 @@ export const kanaKeys: KeyboardLayout = {
       [...row('えけせてねへめ　れ'), { type: '、', name: '読点' }],
       [...row('おこそとのほもよろ'), { type: '。', name: '句点' }],
       [
-        { change: VOICED, label: '゛', name: '濁点', tone: 'strong' },
-        { change: HALF_VOICED, label: '゜', name: '半濁点', tone: 'strong' },
-        { change: SMALL, label: '小', name: '小さい文字', tone: 'strong' },
+        { change: VOICED, label: '゛', name: '濁点', emphasis: 'quiet' },
+        { change: HALF_VOICED, label: '゜', name: '半濁点', emphasis: 'quiet' },
+        { change: SMALL, label: '小', name: '小さい文字', emphasis: 'quiet' },
         { type: 'ー', name: '長音' },
         { type: '　', label: '空白', span: 2 },
         { act: 'backspace', span: 1.5 },

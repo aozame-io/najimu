@@ -29,6 +29,7 @@ import { inEnglish } from './language';
 const meta: Meta<CalculatorProps> = {
   title: 'Clocks, calculator and dice/Calculator',
   id: 'components-calculator',
+  parameters: { place: 'center' },
   component: Calculator,
   argTypes: { size: { options: ['s', 'm', 'l'], control: 'inline-radio' } },
 };

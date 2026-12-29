@@ -23,15 +23,15 @@ describe('buttons and choices', () => {
     const { Button, ButtonLink, ToggleButton } = ui;
     expect(
       looks(
-        jsx(Button, { quiet: true, children }),
-        jsx(Button, { size: 's', tone: 'primary', children }),
-        jsx(Button, { quiet: true, size: 's', className: 'mine', children }),
-        jsx(ButtonLink, { href: '/', quiet: true, size: 's', children }),
-        jsx(ToggleButton, { pressed: true, onChange: nothing, quiet: true, children }),
+        jsx(Button, { emphasis: 'quiet', children }),
+        jsx(Button, { size: 's', emphasis: 'strong', children }),
+        jsx(Button, { emphasis: 'quiet', size: 's', className: 'mine', children }),
+        jsx(ButtonLink, { href: '/', emphasis: 'quiet', size: 's', children }),
+        jsx(ToggleButton, { pressed: true, onChange: nothing, emphasis: 'quiet', children }),
       ),
     ).toEqual([
       'btn is-quiet',
-      'btn is-primary look is-s',
+      'btn is-strong look is-s',
       'btn is-quiet look is-s mine',
       'btn is-quiet look is-s',
       'btn is-quiet toggle',

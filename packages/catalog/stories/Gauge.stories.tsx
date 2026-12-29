@@ -17,6 +17,7 @@ import { LEVELS } from './monitorData';
 const meta: Meta<GaugeProps> = {
   title: 'Data/Charts/Gauge',
   id: 'charts-gauge',
+  parameters: { place: 'center' },
   component: Gauge,
   args: {
     label: 'Processor in use',

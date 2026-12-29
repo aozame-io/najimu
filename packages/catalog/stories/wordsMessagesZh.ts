@@ -21,8 +21,6 @@ export const zhMessages: Readonly<Record<string, string>> = {
   'Search conversations': '搜索对话',
   'No conversation has this name': '没有这个名称的对话',
   'No conversations yet': '还没有对话',
-  'Choose a conversation': '请选择一个对话',
-  'All conversations': '返回对话列表',
   'New messages': '以下是新消息',
   Reply: '回复',
   Pin: '置顶',
@@ -51,4 +49,5 @@ export const zhMessages: Readonly<Record<string, string>> = {
   Answered: '已接听',
   'Answered without the camera': '已不开摄像头接听',
   Declined: '已拒绝',
+  'Dana Kim wrote to you.': 'Dana Kim 给您发来消息。',
 };

@@ -7,7 +7,7 @@ import { Button, IconButton, Stack } from '@najimu/ui/react';
 export default function Buttons() {
   return (
     <Stack row>
-      <Button tone="primary">Save</Button>
+      <Button emphasis="strong">Save</Button>
       <Button>Cancel</Button>
       <Button tone="danger">Delete…</Button>
       <Button disabled>Publish</Button>
@@ -18,8 +18,11 @@ export default function Buttons() {
 }
 ```
 
-- `primary` is for the one thing to do in a view. With two of them, neither stands out
-- `danger` is for what cannot be undone. Ask before you do it, with a [`ConfirmDialog`](./overlays.md#ask-before-you-delete)
+- `emphasis="strong"` is for the one thing to do in a view. With two of them, neither stands out. `emphasis="quiet"` has no line: for a bar, a row, or
+  beside a more important button
+- `tone="danger"` is for what takes something away. Ask before you do it, with a [`ConfirmDialog`](./overlays.md#ask-before-you-delete). Only its last
+  button, which does it, is solid red
+- `size` is `s`, `m` or `l`. In each of them a button, a field and a `SegmentedControl` are as high as each other
 - Say what happens: "Delete the report", not "OK". End with `…` when a dialog comes first
 - A disabled button does not say why. Often it is better to leave it on, and to explain what is missing after the press
 - `busy` is for the time after the press. The button keeps the focus and does nothing when it is pressed again
@@ -37,7 +40,7 @@ import { ButtonLink } from '@najimu/ui/react';
 
 export default function GetStarted() {
   return (
-    <ButtonLink href="https://aozame-io.github.io/najimu/install" target="_blank" tone="primary">
+    <ButtonLink href="https://aozame-io.github.io/najimu/install" target="_blank" emphasis="strong">
       Get started
     </ButtonLink>
   );

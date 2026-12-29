@@ -53,7 +53,7 @@ export const Default: StoryObj<ErrorPageProps> = {
   args: {
     actions: (
       <>
-        <Button tone="primary">Back to the start</Button>
+        <Button emphasis="strong">Back to the start</Button>
         <Button>Search</Button>
       </>
     ),
@@ -85,7 +85,11 @@ export const Kinds: StoryObj<ErrorPageProps> = {
 export const OwnContent: StoryObj<ErrorPageProps> = {
   args: { kind: 'maintenance', code: undefined },
   render: (args) => (
-    <ErrorPage {...args} title="Back at 6:00" actions={<Button tone="primary">Look again</Button>}>
+    <ErrorPage
+      {...args}
+      title="Back at 6:00"
+      actions={<Button emphasis="strong">Look again</Button>}
+    >
       We are moving the shop to a faster server. Orders you have placed are safe. News is on{' '}
       <Link href="#status">the status page</Link>.
     </ErrorPage>
@@ -100,7 +104,7 @@ export const Details: StoryObj<ErrorPageProps> = {
   args: {
     kind: 'serverError',
     code: '500',
-    actions: <Button tone="primary">Try again</Button>,
+    actions: <Button emphasis="strong">Try again</Button>,
     details: 'TypeError: price is undefined\n    at total (cart.ts:12)\nRequest 8f3a-22c1',
   },
   play: inEnglish(async ({ canvas, userEvent }) => {
@@ -148,6 +152,6 @@ export const WholeWindow: StoryObj<ErrorPageProps> = {
     kind: 'offline',
     code: undefined,
     fill: true,
-    actions: <Button tone="primary">Try again</Button>,
+    actions: <Button emphasis="strong">Try again</Button>,
   },
 };

@@ -9,7 +9,7 @@ import { changeBefore, deleteBack, isTextField, typeText, type TextField } from 
 import type { KeyboardKeyParts, KeyboardLayout } from './keyboardKeys';
 import { keyBeside } from './keyboardNav';
 import { columnsOf, isGap, randoms, rowsOf } from './keyboardRows';
-import { KeyButton, KeyGap, KeyPad, KeyRow, type KeyTone } from './keyButton';
+import { KeyButton, KeyGap, KeyPad, KeyRow, type KeyEmphasis } from './keyButton';
 import { enKeyboard, type KeyboardWords } from './wordsKeyboard';
 
 const useWords = /* @__PURE__ */ wordsOf(enKeyboard);
@@ -41,7 +41,12 @@ export type KeyboardProps = {
 };
 
 type Shown = { plane: string; back?: string | undefined };
-type Drawn = { label: ReactNode; name: string | undefined; tone: KeyTone; pressed?: boolean };
+type Drawn = {
+  label: ReactNode;
+  name: string | undefined;
+  emphasis: KeyEmphasis;
+  pressed?: boolean;
+};
 
 /** What stands on a key and how it is named, where the layout does not say. */
 function drawn(key: KeyboardKeyParts, words: KeyboardWords): Drawn {
@@ -50,28 +55,28 @@ function drawn(key: KeyboardKeyParts, words: KeyboardWords): Drawn {
     return {
       label: label ?? <BackspaceIcon />,
       name: name ?? words.backspace,
-      tone: key.tone ?? 'strong',
+      emphasis: key.emphasis ?? 'quiet',
     };
   }
   if (key.act === 'enter') {
     return {
       label: label ?? <CornerDownLeftIcon />,
       name: name ?? (label === undefined ? words.enter : undefined),
-      tone: key.tone ?? 'accent',
+      emphasis: key.emphasis ?? 'strong',
     };
   }
   if (key.shift === true) {
     return {
       label: label ?? <ArrowUpIcon />,
       name: name ?? words.capitals,
-      tone: key.tone ?? 'strong',
+      emphasis: key.emphasis ?? 'quiet',
       pressed: key.pressed ?? false,
     };
   }
   return {
     label: label ?? key.type,
     name,
-    tone: key.tone ?? 'plain',
+    emphasis: key.emphasis ?? 'normal',
     ...(key.pressed === undefined ? {} : { pressed: key.pressed }),
   };
 }

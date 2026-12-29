@@ -4,10 +4,6 @@ export const PHONE_JA: Readonly<Record<string, string>> = {
   Tabs: '下のタブ',
   'On A Mac': 'Mac の場合',
   'Inside Another App': 'ほかのアプリの中',
-  Install: 'インストール',
-  'Install From Menu': 'メニューから入れる場合',
-  'New Version': '新しいバージョン',
-  Offline: 'オフライン',
 };
 
 export const PHONE_ZH: Readonly<Record<string, string>> = {
@@ -15,8 +11,4 @@ export const PHONE_ZH: Readonly<Record<string, string>> = {
   Tabs: '底部标签栏',
   'On A Mac': '在 Mac 上',
   'Inside Another App': '在其他应用内',
-  Install: '安装',
-  'Install From Menu': '从菜单安装',
-  'New Version': '新版本',
-  Offline: '离线',
 };

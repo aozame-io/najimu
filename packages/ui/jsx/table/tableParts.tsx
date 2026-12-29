@@ -39,6 +39,7 @@ type OpenerProps = { label: string; isOpen: boolean; onPress: () => void };
 export function Opener({ label, isOpen, onPress }: OpenerProps) {
   return (
     <IconButton
+      size="s"
       className={cx(s['opener'], isOpen && s['is-open'])}
       icon={<ChevronRightIcon />}
       label={label}

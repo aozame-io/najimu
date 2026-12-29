@@ -13,8 +13,8 @@ export type MeterProps = Omit<LookProps, 'size'> & {
   max?: number;
   /** The value in words: `3 of 5 GB`. Say there, too, what the color says. */
   text: string;
-  /** Whether it is getting too much, or too little. */
-  tone?: 'neutral' | 'warning' | 'danger';
+  /** Whether it is enough, getting too much, or too little. */
+  tone?: 'neutral' | 'success' | 'warning' | 'danger';
 };
 
 /** How much there is of something that has an end: storage, a quota. For work that goes on, `Progress`. */
