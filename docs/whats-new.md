@@ -5,14 +5,14 @@ in the [releases on GitHub](https://github.com/aozame-io/najimu/releases).
 
 ```sh
 bun add @najimu/ui         # 0.1.4
-bun add @najimu/ui@alpha   # 0.2.0-alpha.4
+bun add @najimu/ui@alpha   # 0.2.0-alpha.5
 ```
 
 All `@najimu` packages of an app need the same version.
 
-## After 0.2.0-alpha.4
+## 0.2.0-alpha.5
 
-On the main branch, and not on npm yet. An `AppLayout` that you have also behaves in another way, see [Upgrading](./upgrading.md#what-behaves-in-another-way).
+An `AppLayout` that you have also behaves in another way, see [Upgrading](./upgrading.md#what-behaves-in-another-way).
 
 - `Sidebar` puts a name, a search and a footer around the pages of an app. `NavList` has headings (`section`), folders, `collapsible`, `mark` and `actions`. See
   [Navigation](./components/navigation.md#a-sidebar)

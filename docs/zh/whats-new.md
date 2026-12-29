@@ -5,14 +5,14 @@
 
 ```sh
 bun add @najimu/ui         # 0.1.4
-bun add @najimu/ui@alpha   # 0.2.0-alpha.4
+bun add @najimu/ui@alpha   # 0.2.0-alpha.5
 ```
 
 应用中所有 `@najimu` 包都要使用相同的版本。
 
-## 0.2.0-alpha.4 之后 {#after-020-alpha4}
+## 0.2.0-alpha.5 {#020-alpha5}
 
-已进入 main 分支，还没有发布到 npm。现有 `AppLayout` 的行为也有变化，请看[升级](./upgrading.md#what-behaves-in-another-way)。
+现有 `AppLayout` 的行为也有变化，请看[升级](./upgrading.md#what-behaves-in-another-way)。
 
 - 新增 `Sidebar`，为应用的页面列表加上名称、搜索和底部内容。`NavList` 增加了小标题（`section`）、文件夹、`collapsible`、`mark` 和 `actions`。参见[导航](./components/navigation.md#a-sidebar)
 - `AppLayout` 加上 `remember` 后会记住两侧的宽度和是否打开，应用无需自己编写保存的代码。还增加了 `navOpen` 和 `onNavOpenChange`；`navNarrow="side"` 让页面列表在电脑的窄窗口中仍留在侧边。参见[布局](./components/layout.md#a-side-panel-at-the-end)
@@ -100,4 +100,4 @@ bun add @najimu/ui@alpha   # 0.2.0-alpha.4
 - [0.1.1](https://github.com/aozame-io/najimu/releases/tag/v0.1.1)：修正了 `Carousel` 和 `EventTimeline`，`ScatterChart` 可以使用日期和时间，并加入了[检查页面的工具](./components/page-tools.md)
 - [0.1.0](https://github.com/aozame-io/najimu/releases/tag/v0.1.0)：第一个版本
 
-<!-- translated from: 7680876f72ab -->
+<!-- translated from: 94b6c07b8bc7 -->

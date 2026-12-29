@@ -5,14 +5,14 @@
 
 ```sh
 bun add @najimu/ui         # 0.1.4
-bun add @najimu/ui@alpha   # 0.2.0-alpha.4
+bun add @najimu/ui@alpha   # 0.2.0-alpha.5
 ```
 
 アプリで使う `@najimu` のパッケージは、全部同じ版にそろえてください。
 
-## 0.2.0-alpha.4 より後 {#after-020-alpha4}
+## 0.2.0-alpha.5 {#020-alpha5}
 
-main ブランチに入っていて、npm にはまだありません。今ある `AppLayout` の動きも変わります。[版を上げる](./upgrading.md#what-behaves-in-another-way)を見てください。
+今ある `AppLayout` の動きも変わります。[版を上げる](./upgrading.md#what-behaves-in-another-way)を見てください。
 
 - アプリのページの一覧に、名前、検索、一番下の欄を付ける `Sidebar` が入りました。`NavList` には、見出し（`section`）、フォルダ、`collapsible`、`mark`、`actions` が
   付きました。[ナビゲーション](./components/navigation.md#a-sidebar)を見てください
@@ -106,4 +106,4 @@ main ブランチに入っていて、npm にはまだありません。今あ�
 - [0.1.1](https://github.com/aozame-io/najimu/releases/tag/v0.1.1): `Carousel` と `EventTimeline` を直し、`ScatterChart` で日付と時刻を使えるようにしました。[ページを調べる道具](./components/page-tools.md)も入りました
 - [0.1.0](https://github.com/aozame-io/najimu/releases/tag/v0.1.0): 最初の版です
 
-<!-- translated from: 7680876f72ab -->
+<!-- translated from: 94b6c07b8bc7 -->
