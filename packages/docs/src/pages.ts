@@ -34,9 +34,9 @@ export function sidebarFromReadme(docs: Docs, readme: string, code?: string): Si
   const sections = readme.split(/^## /mu).slice(1);
   return sections.flatMap((section, index) => {
     const heading = section.slice(0, section.indexOf('\n')).trim();
-    const items = [...section.matchAll(/\[([^\]]+)\]\(\.\/([^)#]+\.md)\)/gu)].flatMap(
+    const items = [...section.matchAll(/\[([^[\]]+)\]\(\.\/([^()#]+)\)/gu)].flatMap(
       ([, text = '', path = '']) =>
-        docs.isExcluded(path)
+        !path.endsWith('.md') || docs.isExcluded(path)
           ? []
           : [{ text: text.replace(/^\w/u, (c) => c.toUpperCase()), link: `${base}${path}` }],
     );
@@ -112,20 +112,22 @@ export function deadLinks(
   const others = new Set(files);
   const dead = new Map<string, DeadLink>();
   pages.forEach((html, page) => {
-    [...html.matchAll(/<a [^>]*?href="([^"#]*)(?:#([^"]+))?"/gu)].forEach(([, path = '', hash]) => {
-      if (/^(?:[a-z][\w+.-]*:|\/\/)/iu.test(path)) return;
-      const from = path === '' ? page : posix.join(posix.dirname(page), path);
-      const site = (path.startsWith(base) ? path.slice(base.length) : from).replace(/\?.*$/u, '');
-      if (others.has(site) || folders.some((dir) => site.startsWith(`${dir}/`))) return;
-      const file = site.replace(/(?:(^|\/)|\.html)$/u, (_, dir: string | undefined) =>
-        dir === undefined ? '' : `${dir}index`,
-      );
-      const target = pages.get(`${file}.html`);
-      const isThere = hash === undefined || target?.includes(`id="${decodeURIComponent(hash)}"`);
-      if (target !== undefined && isThere === true) return;
-      const href = `${path}${hash === undefined ? '' : `#${hash}`}`;
-      dead.set(`${page} ${href}`, { page, href });
-    });
+    [...html.matchAll(/<a [^<>]*?href="([^"#]*)(?:#([^"]+))?"/gu)].forEach(
+      ([, path = '', hash]) => {
+        if (/^(?:[a-z][\w+.-]*:|\/\/)/iu.test(path)) return;
+        const from = path === '' ? page : posix.join(posix.dirname(page), path);
+        const [site = ''] = (path.startsWith(base) ? path.slice(base.length) : from).split('?', 1);
+        if (others.has(site) || folders.some((dir) => site.startsWith(`${dir}/`))) return;
+        const file = site.replace(/(?:(^|\/)|\.html)$/u, (_, dir: string | undefined) =>
+          dir === undefined ? '' : `${dir}index`,
+        );
+        const target = pages.get(`${file}.html`);
+        const isThere = hash === undefined || target?.includes(`id="${decodeURIComponent(hash)}"`);
+        if (target !== undefined && isThere === true) return;
+        const href = `${path}${hash === undefined ? '' : `#${hash}`}`;
+        dead.set(`${page} ${href}`, { page, href });
+      },
+    );
   });
   return [...dead.values()];
 }

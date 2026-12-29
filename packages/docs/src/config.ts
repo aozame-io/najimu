@@ -70,10 +70,15 @@ function siteUrl(url: string): URL {
   return parsed;
 }
 
+function withoutSlash(path: string): string {
+  const parts = path.split('/');
+  return parts.slice(0, parts.findLastIndex((part) => part !== '') + 1).join('/');
+}
+
 const repositoryUrl = (url: string): string => {
   if (URL.parse(url)?.protocol !== 'https:')
     return stop(`repository must start with https:// (${url})`);
-  return url.replace(/\/+$/u, '');
+  return withoutSlash(url);
 };
 
 /** The names of folders, for the paths of the site */
@@ -102,7 +107,7 @@ export function defineDocs(config: DocsConfig): Docs {
     url,
     base,
     repository: repository === undefined ? undefined : repositoryUrl(repository),
-    folder: docs.replaceAll(/^\.\/|\/+$/gu, ''),
+    folder: withoutSlash(docs.replace(/^\.\//u, '')),
     original: first[1],
     translations: Object.fromEntries(others),
     folders,
