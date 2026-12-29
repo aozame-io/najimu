@@ -2233,6 +2233,10 @@
 
 不区分大小写，可以同时标出多个词。
 
+## components-text--opened-by-the-app
+
+应用也可以通过 `open` 打开。只有读者打开或关闭时才会调用 `onToggle`。
+
 ## components-text--times
 
 这里从 `now` 算起，所以无论哪天看都一样。没有 `now` 时从浏览器的时钟算起，文字会随时间更新。
@@ -2493,6 +2497,10 @@
 - 先传入 props，再传入内容：`button({ tone: 'primary' }, 'Save')`
 - 函数只绘制一次。内容改变时，修改元素或替换它
 - 在 React、Preact 或 hono/jsx 的应用中，请使用组件
+
+## components-without-a-framework--any-color
+
+使用 `format: 'css'` 时，接受 CSS 的所有颜色，并保留输入的原文。
 
 ## components-without-a-framework--settings
 

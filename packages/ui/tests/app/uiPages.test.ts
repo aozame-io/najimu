@@ -1,5 +1,5 @@
 /** Navigation and what is told, of the design system's library: roles, states and what they do. */
-import { afterEach, expect, test } from 'bun:test';
+import { afterEach, expect, mock, test } from 'bun:test';
 
 import { flush, setupDom } from '../../../../tests/dom';
 import type { ComponentChildren } from '../../../../tests/preact';
@@ -131,6 +131,28 @@ test('a disclosure with a heading says whether it is open; one without leaves it
   await flush(150);
   fire(details, new Event('toggle'));
   expect(said()).toBe(null);
+});
+
+test('a disclosure tells what the reader does, once, and not that it starts open', async () => {
+  const first = mock<(open: boolean) => void>();
+  const later = mock<(open: boolean) => void>();
+  const more = (open: boolean, onToggle: (open: boolean) => void): ComponentChildren =>
+    jsx(ui.Disclosure, { title: 'Why?', open, onToggle, children: 'So.' });
+  const box = draw(more(true, first));
+  const details = box.querySelector('details');
+  const says = (): unknown => fire(details, new Event('toggle'));
+  await flush(150);
+  // The browser says it for one that starts open
+  says();
+  expect(first).not.toHaveBeenCalled();
+  details?.toggleAttribute('open', false);
+  says();
+  expect(first.mock.calls).toEqual([[false]]);
+  render(more(true, later), box);
+  await flush(150);
+  details?.toggleAttribute('open', true);
+  says();
+  expect([first.mock.calls.length, later.mock.calls]).toEqual([1, [[true]]]);
 });
 
 test('a toast goes after its time, not while it is held, and never with an action', async () => {

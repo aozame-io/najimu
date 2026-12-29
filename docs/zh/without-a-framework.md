@@ -29,7 +29,7 @@ React、Preact 或 hono/jsx 的应用请使用[组件](./components/index.md)。
 | 文字和状态 | `badge`、`dot`、`muted`、`empty`、`errorBox`、`errorArtSvg`、`disclosure`、`kbd`                                              |
 | 按钮       | `button`、`buttonLink`、`iconButton`                                                                                          |
 | 输入框     | `textField`、`textArea`、`selectField`、`switchField`、`choice`、`choices`、`fileField`、`setInvalid`                         |
-| 颜色       | `colorField`、`colorInput`、`colorSwatches`、`colorSample`                                                                    |
+| 颜色       | `colorField`、`colorInput`、`colorSwatches`、`colorSample`、`setColor`                                                        |
 | 表格       | `table`、`tableSection`                                                                                                       |
 | 工具栏     | `tool`、`toolButton`、`toolLink`、`toolSelect`、`toolMenu`、`toolSeparator`、`setToolActive`、`toggleSelectList`、`keepFocus` |
 | 菜单       | `menuAnchor`、`menuBody`、`menuCheckbox`、`menuField`、`menuDetails`、`menuItemForKey`                                        |
@@ -88,6 +88,26 @@ tabs[0]?.click();
 
 `colorField` 是选择一种颜色的输入框：打开浏览器取色器的色块、输入代码的输入框，以及几个预设颜色（`swatches`）。
 改变其中一个，其他部分也会随之更新。`colorInput`、`colorSwatches` 和 `colorSample` 是可以单独使用的各个部分。
+之后要换成别的颜色时，使用 `setColor`。此时不会调用 `onChange`。
+
+无论用哪种写法输入，`onChange` 得到的都是 `#ff6347` 这样的代码。使用 `format: 'css'` 时，`tomato`、`transparent`、`var(--brand)`、`color-mix(…)` 等 CSS 的所有颜色都可以输入，
+并原样传出输入的文字。清空后传出 `''`。色块无法得知 `var()`、`currentColor` 和 `color-mix()` 是什么颜色，因此显示图案。
+
+```ts file=src/background.ts
+import { button, colorField, setColor } from '@najimu/ui/dom';
+
+const field = colorField({
+  label: 'Background',
+  pickerLabel: 'Pick the background',
+  format: 'css',
+  value: 'var(--brand)',
+  onChange: (color) => {
+    document.body.style.backgroundColor = color;
+  },
+});
+const reset = button({ onClick: () => setColor(field, 'tomato') }, 'Reset');
+document.body.append(field, reset);
+```
 
 ## 样式 {#styles}
 
@@ -114,4 +134,4 @@ export const notFound = (): string => `<!doctype html>
 </html>`;
 ```
 
-<!-- translated from: a58b730ff41b -->
+<!-- translated from: 3ee41c1d5d02 -->

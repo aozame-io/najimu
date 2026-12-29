@@ -1,4 +1,4 @@
-/** Tabs, tables, details, files and colors of `@najimu/ui/dom`: what they do. Their HTML is in uiDomSame.test.ts. */
+/** Tabs, tables, details and files of `@najimu/ui/dom`: what they do. Their HTML is in uiDomSame.test.ts. */
 import { afterEach, describe, expect, mock, test } from 'bun:test';
 
 import { setupDom } from '../../../../tests/dom';
@@ -6,10 +6,6 @@ import { setupDom } from '../../../../tests/dom';
 setupDom();
 
 const {
-  colorField,
-  colorInput,
-  colorSample,
-  colorSwatches,
   disclosure,
   buttonLink,
   fileField,
@@ -38,10 +34,6 @@ const press = (key: string): void => {
   document.activeElement?.dispatchEvent(
     new KeyboardEvent('keydown', { key, bubbles: true, cancelable: true }),
   );
-};
-const type = (field: HTMLInputElement, text: string): void => {
-  field.value = text;
-  field.dispatchEvent(new Event('input', { bubbles: true }));
 };
 
 afterEach(() => {
@@ -107,6 +99,14 @@ describe('tabs', () => {
 });
 
 describe('details', () => {
+  test('the title may be elements, and what opens it is told', () => {
+    const onToggle = mock<(event: Event) => void>();
+    const title = [h('b', null, 'More'), ' about it'];
+    const details = put(disclosure({ title, onToggle, 'data-kind': 'help' }, 'text'));
+    details.dispatchEvent(new Event('toggle'));
+    expect(find(HTMLElement, 'summary > span').innerHTML).toBe('<b>More</b> about it');
+    expect([details.dataset['kind'], onToggle.mock.calls.length]).toEqual(['help', 1]);
+  });
   test('with a heading, they say whether they are open', () => {
     const details = put(disclosure({ title: 'More', level: 3, name: 'one' }, 'text'));
     const summary = find(HTMLElement, 'summary');
@@ -160,106 +160,4 @@ test('a button with an icon has a name, and says whether it is on only when it c
   const el = put(make());
   el.click();
   expect([el.title, el.type, onClick.mock.calls.length]).toEqual(['Pin', 'button', 1]);
-});
-
-describe('colors', () => {
-  const swatches = [
-    { value: '#ff0000', title: 'Red' },
-    { value: 'rgb(0 255 0)', title: 'Green' },
-    { value: 'tomato', title: 'Tomato' },
-  ];
-  const checked = (): string[] => all('[aria-checked="true"]').map((el) => el.title);
-
-  test('what is typed is told as a code when it is a whole color', () => {
-    const onChange = mock<(value: string) => void>();
-    put(colorInput({ label: 'Color code', value: '#112233', onChange }));
-    const field = find(HTMLInputElement, 'input');
-    type(field, '#abc');
-    type(field, '#abcd');
-    expect(onChange).not.toHaveBeenCalled();
-    type(field, '#abcdef');
-    type(field, 'rgb(171 205 239)');
-    expect(onChange.mock.calls).toEqual([['#abcdef']]);
-    type(field, '#fff');
-    field.dispatchEvent(new Event('blur'));
-    expect([onChange.mock.lastCall, field.value]).toEqual([['#ffffff'], '#ffffff']);
-  });
-
-  test('what is no color is marked, and the one from before comes back', () => {
-    const onChange = mock<(value: string) => void>();
-    put(colorInput({ label: 'Color code', value: '#112233', format: 'rgb', onChange }));
-    const field = find(HTMLInputElement, 'input');
-    expect(field.value).toBe('rgb(17 34 51)');
-    type(field, 'nothing');
-    expect(field.getAttribute('aria-invalid')).toBe('true');
-    field.dispatchEvent(new Event('blur'));
-    expect([field.value, field.hasAttribute('aria-invalid')]).toEqual(['rgb(17 34 51)', false]);
-    expect(onChange).not.toHaveBeenCalled();
-  });
-
-  test('without a color the field is empty, and a name that it cannot read stays as it is', () => {
-    const written = (value?: string): string | undefined =>
-      colorInput({ label: 'Color code', value, onChange: () => undefined }).querySelector('input')
-        ?.value;
-    expect([written(), written('tomato')]).toEqual(['', 'tomato']);
-  });
-
-  test('the swatches take a press and the arrows, and mark what was taken', () => {
-    const onChange = mock<(value: string) => void>();
-    put(colorSwatches({ label: 'Brand', swatches, value: '#00ff00', onChange }));
-    expect(checked()).toEqual(['Green']);
-    find(HTMLElement, '[title="Red"]').click();
-    find(HTMLElement, '[title="Red"]').focus();
-    press('ArrowLeft');
-    expect([checked(), document.activeElement?.getAttribute('title')]).toEqual([
-      ['Tomato'],
-      'Tomato',
-    ]);
-    press('a');
-    find(HTMLElement, '[title="Tomato"]').click();
-    expect(onChange.mock.calls.flat()).toEqual(['#ff0000', 'tomato']);
-    expect(all('[role="radio"]').map((el) => el.tabIndex)).toEqual([-1, -1, 0]);
-    expect(all('svg')).toHaveLength(1);
-  });
-
-  test('a sample says its color, or what it is given to say', () => {
-    const onlyCode = colorSample({ value: 'rgb(255 0 0)' });
-    const both = colorSample({ value: '#ff0000', before: '#00ff00', label: 'New color' });
-    expect([onlyCode.getAttribute('aria-label'), onlyCode.childElementCount]).toEqual([
-      '#ff0000',
-      1,
-    ]);
-    expect([both.getAttribute('aria-label'), both.childElementCount]).toEqual(['New color', 2]);
-  });
-
-  test('in the whole field each part shows what was chosen in another', () => {
-    const onChange = mock<(value: string) => void>();
-    put(
-      colorField({
-        id: 'color',
-        label: 'Label color',
-        pickerLabel: 'Pick the label color',
-        swatches,
-        value: '#11223380',
-        onChange,
-      }),
-    );
-    const picker = find(HTMLInputElement, '[type="color"]');
-    const field = find(HTMLInputElement, '#color');
-    expect([picker.value, field.value, checked()]).toEqual(['#112233', '#11223380', []]);
-    // The picker knows nothing of what shows through: that stays
-    type(picker, '#445566');
-    expect(field.value).toBe('#44556680');
-    type(field, '#ff0000');
-    expect([picker.value, checked()]).toEqual(['#ff0000', ['Red']]);
-    find(HTMLElement, '[title="Green"]').click();
-    expect([picker.value, field.value]).toEqual(['#00ff00', '#00ff00']);
-    expect(onChange.mock.calls.flat()).toEqual(['#44556680', '#ff0000', '#00ff00']);
-  });
-
-  test('without colors to take there is no empty group', () => {
-    put(colorField({ label: 'Color', pickerLabel: 'Pick', onChange: () => undefined }));
-    expect(all('[role="radiogroup"]')).toEqual([]);
-    expect(find(HTMLInputElement, '[type="color"]').value).toBe('#000000');
-  });
 });

@@ -287,7 +287,7 @@ export default function OwnTabs() {
 
 ## 展开和收起 {#open-and-close}
 
-`Disclosure` 隐藏只有部分读者需要的细节。`Accordion` 把几个放在一起。使用相同的 `name` 时，浏览器只让其中一个保持打开。两者都不需要 JavaScript。
+`Disclosure` 隐藏只有部分读者需要的细节。`Accordion` 把几个放在一起。使用相同的 `name` 时，浏览器只让其中一个保持打开。两者都不需要 JavaScript。读者打开或关闭时会调用 `onToggle`。
 
 ```tsx file=src/Questions.tsx live
 import { Accordion, Disclosure } from '@najimu/ui/react';
@@ -308,4 +308,4 @@ export default function Questions() {
 
 <!-- props: Disclosure Accordion -->
 
-<!-- translated from: 650aaa3f6ae0 -->
+<!-- translated from: 03073cd09917 -->

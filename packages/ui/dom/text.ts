@@ -1,5 +1,6 @@
-import { cx, h, type Attrs, type Child } from '../src/dom';
+import { cx, h, type Child } from '../src/dom';
 import { CHEVRON, drawIcon } from '../src/icons';
+import type { PartAttrs } from './icon';
 
 import k from '../src/kbd.module.css';
 import s from '../src/text.module.css';
@@ -14,7 +15,8 @@ export function disclosure(
     title,
     level,
     ...attrs
-  }: Omit<Attrs, 'title'> & {
+  }: PartAttrs & {
+    /** Text, an element, or a list of them. */
     title: Child;
     /** Makes the title a heading, so that screen readers can go from one to the next. */
     level?: 2 | 3 | 4;
@@ -22,6 +24,8 @@ export function disclosure(
     name?: string;
     /** Whether it starts open. Later, set `open` of the element. */
     open?: boolean;
+    style?: string | undefined;
+    onToggle?: ((event: Event) => void) | undefined;
   },
   ...children: Child[]
 ): HTMLDetailsElement {
@@ -33,7 +37,7 @@ export function disclosure(
   );
   const details = h(
     'details',
-    { ...attrs, class: cx(s['disclosure'], attrs['class']) },
+    { ...attrs, class: cx(s['disclosure'], attrs.class) },
     summary,
     h('div', null, ...children),
   );

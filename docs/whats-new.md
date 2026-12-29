@@ -10,6 +10,14 @@ bun add @najimu/ui@alpha   # 0.2.0-alpha.7
 
 All `@najimu` packages of an app need the same version.
 
+## After 0.2.0-alpha.7
+
+Not on npm yet: the next version has it.
+
+- `colorField`, `colorInput` and `colorSwatches` of `@najimu/ui/dom` take every color of CSS with `format: 'css'`, and give it as it was written. `setColor` shows another color
+  later: [Without a framework](./without-a-framework.md#what-there-is)
+- `Disclosure` takes `onToggle`, and the `title` of `disclosure` in `@najimu/ui/dom` may be elements for TypeScript too
+
 ## 0.2.0-alpha.7
 
 - The search of `@najimu/docs` finds pages by what a sentence means, with `search.meaning`:

@@ -10,6 +10,13 @@ bun add @najimu/ui@alpha   # 0.2.0-alpha.7
 
 应用中所有 `@najimu` 包都要使用相同的版本。
 
+## 0.2.0-alpha.7 之后 {#after-020-alpha7}
+
+尚未发布到 npm，将包含在下一个版本中。
+
+- `@najimu/ui/dom` 的 `colorField`、`colorInput` 和 `colorSwatches` 使用 `format: 'css'` 时，接受 CSS 的所有颜色，并原样传出。之后可以用 `setColor` 换成别的颜色。参见[不使用框架](./without-a-framework.md#what-there-is)
+- `Disclosure` 增加了 `onToggle`。向 `@najimu/ui/dom` 的 `disclosure` 的 `title` 传入元素时，TypeScript 不再报错
+
 ## 0.2.0-alpha.7 {#020-alpha7}
 
 - 在 `@najimu/docs` 中设置 `search.meaning` 后，用句子搜索时也会显示意思相近的页面。参见[用法（英文）](https://github.com/aozame-io/najimu/tree/main/packages/docs#search-by-meaning)
@@ -123,4 +130,4 @@ bun add @najimu/ui@alpha   # 0.2.0-alpha.7
 - [0.1.1](https://github.com/aozame-io/najimu/releases/tag/v0.1.1)：修正了 `Carousel` 和 `EventTimeline`，`ScatterChart` 可以使用日期和时间，并加入了[检查页面的工具](./components/page-tools.md)
 - [0.1.0](https://github.com/aozame-io/najimu/releases/tag/v0.1.0)：第一个版本
 
-<!-- translated from: e4b047b50f77 -->
+<!-- translated from: 315aec7d4d1c -->

@@ -1,7 +1,7 @@
 /** @jsxRuntime automatic */
 /** @jsxImportSource #jsx */
 import { ChevronRightIcon } from '#icons';
-import { useEffect, useRef, type ReactNode } from '#jsx';
+import { useEffect, useLayoutEffect, useRef, type ReactNode } from '#jsx';
 
 import { cx } from '../../src/dom';
 import { Icon } from '../icons/icon';
@@ -16,6 +16,8 @@ export type DisclosureProps = {
   name?: string;
   /** Whether it starts open. The browser opens and closes it. */
   open?: boolean;
+  /** Told when the reader opens or closes it, not when `open` does. */
+  onToggle?: ((open: boolean) => void) | undefined;
   /** For its place on the page. */
   className?: string | undefined;
   children: ReactNode;
@@ -27,6 +29,7 @@ export function Disclosure({
   level,
   name,
   open = false,
+  onToggle,
   className,
   children,
 }: DisclosureProps) {
@@ -46,6 +49,26 @@ export function Disclosure({
       summary.removeAttribute('aria-expanded');
     };
   }, [level]);
+  const knownRef = useRef(open);
+  const toldRef = useRef(onToggle);
+  useEffect(() => {
+    toldRef.current = onToggle;
+  }, [onToggle]);
+  // Before the event for the change of `open`, which comes soon after it
+  useLayoutEffect(() => {
+    knownRef.current = open;
+  }, [open]);
+  useEffect(() => {
+    const details = ref.current;
+    // The browser says it also for one that starts open, and for a change of `open`
+    const tell = (): void => {
+      if (details === null || details.open === knownRef.current) return;
+      knownRef.current = details.open;
+      toldRef.current?.(details.open);
+    };
+    details?.addEventListener('toggle', tell);
+    return () => details?.removeEventListener('toggle', tell);
+  }, []);
   return (
     <details ref={ref} className={cx(s['disclosure'], className)} name={name} open={open}>
       <summary>

@@ -1,5 +1,5 @@
 /** The table of settings in the stories of the parts without a framework. */
-import { colorField, fileField, h, table, tableSection } from '@najimu/ui/dom';
+import { button, colorField, fileField, h, setColor, table, tableSection } from '@najimu/ui/dom';
 
 const HEAD = ['Name', 'Description', 'Value'];
 
@@ -43,3 +43,26 @@ export const settings = (onChange: (value: unknown) => void): HTMLElement =>
       row('picture', 'Beside the label', fileField({ 'aria-label': 'picture', accept: 'image/*' })),
     ),
   );
+
+/** A field that takes every color of CSS, and a button that sets it from outside. */
+export function anyColor(onChange: (value: unknown) => void): HTMLElement {
+  const field = colorField({
+    label: 'Background',
+    pickerLabel: 'Pick the background',
+    format: 'css',
+    value: 'tomato',
+    swatches: [
+      { value: '#f00', title: 'Red' },
+      { value: 'navy', title: 'Navy' },
+      { value: 'transparent', title: 'Transparent' },
+    ],
+    swatchesLabel: 'Backgrounds',
+    onChange,
+  });
+  return h(
+    'div',
+    { style: 'display: grid; gap: 8px; justify-items: start' },
+    field,
+    button({ onClick: () => setColor(field, 'tomato') }, 'Reset'),
+  );
+}

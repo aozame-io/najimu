@@ -2236,6 +2236,10 @@ Web アプリをホーム画面や Dock に追加する手順です。追加の�
 
 大文字と小文字は区別しません。いくつかの言葉に一度に印を付けられます。
 
+## components-text--opened-by-the-app
+
+`open` でアプリからも開けます。`onToggle` が呼ばれるのは、読む人が開け閉めしたときだけです。
+
 ## components-text--times
 
 ここでは `now` から数えているので、いつ見ても同じです。`now` が無いときはブラウザーの時計から数え、時間が経つと言葉も変わります。
@@ -2496,6 +2500,10 @@ Web アプリをホーム画面や Dock に追加する手順です。追加の�
 - 先に props、続けて中身を渡す（`button({ tone: 'primary' }, 'Save')`）
 - 関数は 1 度だけ描く。値が変わったら、要素を変えるか置き換える
 - React、Preact、hono/jsx のアプリでは、部品を使う
+
+## components-without-a-framework--any-color
+
+`format: 'css'` を付けると、CSS の色なら何でも受け取り、書いたままの文字を残します。
 
 ## components-without-a-framework--settings
 

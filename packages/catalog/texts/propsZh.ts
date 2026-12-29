@@ -290,6 +290,8 @@ export const PROPS_ZH: Readonly<Record<string, string>> = {
     '`<thead>` 和 `<tbody>`。当一行的第一个单元格是该行的名称时，使用 `<th scope="row">`。',
   'Makes the title a heading, so that screen readers can go from one to the next.':
     '让标题成为真正的标题元素，屏幕阅读器可以逐个跳转。',
+  'Told when the reader opens or closes it, not when `open` does.':
+    '读者打开或关闭时调用。通过 `open` 改变时不会调用。',
   'Of those with the same name, the browser keeps one open.':
     '同名的几个中，浏览器只保持一个打开。',
   'Whether it starts open. The browser opens and closes it.':

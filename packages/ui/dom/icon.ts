@@ -45,10 +45,10 @@ export const icon = ({ svg }: IconDrawing, size?: IconSize): SVGSVGElement => dr
 export type IconSource = IconDrawing | Element;
 
 /**
- * The other attributes of a button or a link that is only an icon. `Attrs` has no place for an `icon`,
- * which is no attribute.
+ * The other attributes of a part with a prop that is no attribute, such as an `icon` or an element as the
+ * `title`. `Attrs` has no place for one.
  */
-export type IconAttrs = {
+export type PartAttrs = {
   id?: string | undefined;
   class?: string | undefined;
   lang?: string | undefined;
