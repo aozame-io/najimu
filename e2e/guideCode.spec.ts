@@ -1,6 +1,7 @@
 /** ガイドのコードの欄 */
-import { devices, expect, test } from '@playwright/test';
+import { devices, expect, test, type Page } from '@playwright/test';
 
+import { guideUrl } from './guide';
 import { open } from './guidePage';
 
 const { defaultBrowserType: _, ...phone } = devices['Pixel 7'];
@@ -29,18 +30,32 @@ const { defaultBrowserType: _, ...phone } = devices['Pixel 7'];
   });
 });
 
+/** コードの欄は、並んで見えるもの（本文の中では段落、ほかの所では入れ物）と同じ幅 */
+async function expectWide(page: Page): Promise<void> {
+  const all = page.locator('main .g-code');
+  await expect(all.nth(1)).toBeVisible();
+  const widths = await all.evaluateAll((codes) =>
+    codes.map((code) => {
+      const beside = code.parentElement?.querySelector(':scope > p') ?? code.parentElement;
+      return [code, beside].map((each) => Math.round(each?.getBoundingClientRect().width ?? 0));
+    }),
+  );
+  expect(widths.map(([code]) => code)).toEqual(widths.map(([, beside]) => beside));
+}
+
 ['ja/', 'ja/install', 'ja/components/buttons'].forEach((path) => {
   test(`コードの欄は、置いた所の幅いっぱいに広がる（${path}）`, async ({ page }) => {
     await page.setViewportSize({ width: 1440, height: 900 });
     await open(page, path);
-    const codes = await page.locator('main .g-code').evaluateAll((all) =>
-      all.map((code) => {
-        // 本文の中では段落と、ほかの所では入れ物と同じ
-        const beside = code.parentElement?.querySelector(':scope > p') ?? code.parentElement;
-        return [code, beside].map((each) => Math.round(each?.getBoundingClientRect().width ?? 0));
-      }),
-    );
-    expect(codes.length).toBeGreaterThan(1);
-    expect(codes.map(([code]) => code)).toEqual(codes.map(([, beside]) => beside));
+    await expectWide(page);
   });
+});
+
+test('部品の一覧からリンクで移っても、コードの欄は狭くならない', async ({ page }) => {
+  // 読み直さずに移るので、一覧のページだけの CSS が残っている
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await open(page, 'ja/components/');
+  await page.locator('main a[href$="/components/buttons"]').first().click();
+  await expect(page).toHaveURL(guideUrl('ja/components/buttons'));
+  await expectWide(page);
 });
