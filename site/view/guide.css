@@ -106,9 +106,13 @@
   width: 100%;
 }
 
-/* 再生のボタンまで、1 つの画面に収まる幅 */
+/* 1 つの画面に収まる幅 */
 .g-video {
+  display: block;
   max-width: 960px;
+  height: auto;
+  background: #000;
+  border-radius: var(--najimu-radius-m);
 }
 
 /* 見た目を選べる所 */

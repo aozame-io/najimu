@@ -1,4 +1,4 @@
-/** ガイドのトップの説明動画（site/view/aboutVideo.tsx）。 */
+/** ガイドのトップの説明動画（site/guide/home.tsx）。 */
 import { expect, test } from '@playwright/test';
 
 import { guideUrl } from './guide';
@@ -13,19 +13,17 @@ test('説明動画は、押すまで読み込まない。押すと始まる', as
     if (request.url().endsWith('.mp4')) asked.push(request.url());
   });
   await open(page, 'ja/');
-  const player = page.getByRole('region', { name: 'Najimu の紹介動画' });
-  const video = player.locator('video');
-  await player.scrollIntoViewIfNeeded();
+  const video = page.getByLabel('Najimu の紹介動画');
+  await video.scrollIntoViewIfNeeded();
+  await expect(video).toHaveJSProperty('controls', true);
   await expect(video).toHaveJSProperty('paused', true);
   await expect(video).toHaveJSProperty('preload', 'none');
   await expect(video).toHaveJSProperty('readyState', 0);
   // Playwright の WebKit は、素の <video preload="none"> でも、使わないのにファイルを頼む
   if (browserName !== 'webkit') expect(asked).toEqual([]);
-  // 読み込みが済むまで、押しても始まらない
-  await expect(async () => {
-    await player.getByRole('button', { name: '再生', exact: true }).click({ timeout: 1000 });
-    await expect(video).toHaveJSProperty('paused', false, { timeout: 1000 });
-  }).toPass();
+  // 下の再生ボタンだけでなく、真ん中を押しても始まる
+  await video.click();
+  await expect(video).toHaveJSProperty('paused', false);
   expect(asked[0]).toBe(guideUrl('video/about-ja.mp4'));
 });
 
