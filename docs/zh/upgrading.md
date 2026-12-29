@@ -106,9 +106,10 @@ export default function SizesOfBefore() {
 - 应用不保存值的控件，在重置表单时会恢复初始值
 - `MiniWindow` 只用浏览器的 CSS 跟随它的位置，Chrome 125、Firefox 147 和 Safari 26 起支持
 - 按下 `TreeSelect` 中某一行的箭头，只会展开或收起该行。以前还会选中该行
+- 使用 `UiProvider` 的页面会停在顶部和底部，不再回弹，手机上下拉重新加载也会失效。加上[一行 CSS](./theming.md#the-top-and-the-bottom-of-the-page) 即可恢复两者
 
 ## 0.1.4 {#new-in-014}
 
 不需要改写。只有一处外观不同：只有一种颜色的图表和地图会使用主题的 `accent`。在系列上写 `color: 1` 就会恢复原来的颜色。
 
-<!-- translated from: 661dd9b5524f -->
+<!-- translated from: 4b7359ec8380 -->

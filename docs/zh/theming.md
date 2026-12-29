@@ -100,6 +100,18 @@ export default function Meeting() {
 
 省略 `theme` 时，组件使用周围的主题：页面上有 `data-najimu-theme` 就用它，没有则为浅色。`useUi` 不知道周围的主题，在用它选择主题之前返回 `light`。
 
+### 页面的顶部和底部 {#the-top-and-the-bottom-of-the-page}
+
+放有最外层 `UiProvider` 的页面会停在顶部和底部，不会像 Mac 和 iPhone 上的页面那样回弹，所以看不到应用背后的内容。横向滑动返回上一页，以及从 `<iframe>` 里继续滚动外面的页面，都照常可用。传入 `page={false}` 时，页面的行为不变。
+
+在手机上，下拉重新加载页面的操作也会随之失效。如果应用需要它，可以用 CSS 把两者都恢复：
+
+```css
+html {
+  overscroll-behavior-y: auto;
+}
+```
+
 ## 使用自己的颜色 {#your-own-colors}
 
 把 `tokens` 传给 `UiProvider`：颜色、圆角、尺寸和字体。颜色可以是两套主题共用的一个值，也可以每套主题各一个：
@@ -308,4 +320,4 @@ export default function OwnButtons() {
 
 不要针对组件自己的类名（`najimu-button-btn` 等）编写 CSS。它们属于内部细节，任何版本都可能改变。
 
-<!-- translated from: 7cd71e3e5e08 -->
+<!-- translated from: 80ed2d7694bd -->

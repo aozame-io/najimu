@@ -18,6 +18,7 @@ bun add @najimu/ui@alpha   # 0.2.0-alpha.5
   前の色に戻すコードは[版を上げる](./upgrading.md#the-colors-are-ink)にあります
 - `tokens` に `surfaceRaised`、`buttonBorder`、`lineHeight` が増えました。`Muted` には `size="s"`、`Disclosure` と `Accordion` には `className` が付きました。暗い色を渡すときの
   書き方は[テーマ](./theming.md#colors-that-are-dark)にあります
+- `UiProvider` を使ったページは、上と下の端で跳ね返らなくなりました。ページの上に開いたものをスクロールしても、後ろのページは動きません。[テーマ](./theming.md#the-top-and-the-bottom-of-the-page)を見てください
 
 ## 0.2.0-alpha.5 {#020-alpha5}
 
@@ -115,4 +116,4 @@ bun add @najimu/ui@alpha   # 0.2.0-alpha.5
 - [0.1.1](https://github.com/aozame-io/najimu/releases/tag/v0.1.1): `Carousel` と `EventTimeline` を直し、`ScatterChart` で日付と時刻を使えるようにしました。[ページを調べる道具](./components/page-tools.md)も入りました
 - [0.1.0](https://github.com/aozame-io/najimu/releases/tag/v0.1.0): 最初の版です
 
-<!-- translated from: fc46de9e45d7 -->
+<!-- translated from: 7ea31d951089 -->

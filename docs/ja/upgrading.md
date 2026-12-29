@@ -115,9 +115,10 @@ export default function SizesOfBefore() {
 - アプリが値を持たない部品は、フォームをリセットすると、はじめの値に戻ります
 - `MiniWindow` は、ブラウザーの CSS だけで置き場所に付いていきます。Chrome 125、Firefox 147、Safari 26 から使えます
 - `TreeSelect` の行の矢印を押すと、その行が開閉するだけになりました。前は、その行が選ばれていました
+- `UiProvider` を使ったページは、上と下の端で跳ね返らずに止まります。スマホでページを下に引いて読み込み直す操作も使えなくなります。どちらも [CSS の 1 行](./theming.md#the-top-and-the-bottom-of-the-page)で元に戻せます
 
 ## 0.1.4 {#new-in-014}
 
 書き直すところはありません。見た目が 1 つ変わります。1 色のグラフと地図は、テーマの `accent` の色になります。系列に `color: 1` と書くと、前の色に戻ります。
 
-<!-- translated from: 661dd9b5524f -->
+<!-- translated from: 4b7359ec8380 -->

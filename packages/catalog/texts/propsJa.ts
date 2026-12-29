@@ -253,8 +253,8 @@ export const PROPS_JA: Readonly<Record<string, string>> = {
     '`system` は端末の設定に合わせます。省くとライトか、外側のプロバイダーと同じになります。',
   'What the components say themselves, by language: `{ ja }`, or `{ ja: [ja, chatJa] }` with those of more packages. Else it is English.':
     '部品が自分で言う言葉。言語ごとに渡します。例: `{ ja }`。ほかのパッケージの言葉も足すときは `{ ja: [ja, chatJa] }`。無ければ英語です。',
-  '`false` writes nothing outside of it, for a few parts in a page with a theme of its own. Else the outermost provider gives its theme and its tokens to `<html>` too. Without a `theme`, the parts then have the one that is around them.':
-    '`false` なら、プロバイダーの外に何も書きません。独自のテーマがあるページに部品を少しだけ置くときに使います。省くと、いちばん外側のプロバイダーがテーマと `tokens` を `<html>` にも書きます。`false` で `theme` を省くと、周りのテーマに合わせます。',
+  '`false` writes nothing outside of it, for a few parts in a page with a theme of its own. Else the outermost provider gives its theme and its tokens to `<html>` too, and the page does not bounce at its top and bottom. Without a `theme`, the parts then have the one that is around them.':
+    '`false` なら、プロバイダーの外に何も書きません。独自のテーマがあるページに部品を少しだけ置くときに使います。省くと、いちばん外側のプロバイダーがテーマと `tokens` を `<html>` にも書き、ページは上と下の端で跳ね返らなくなります。`false` で `theme` を省くと、周りのテーマに合わせます。',
   'Called when the app changed one with `useUi`, to keep it for the next visit.':
     '`useUi` で変えられたときに呼ばれます。次に開いたときのために保存できます。',
   'For a page with a strict Content-Security-Policy: the nonce of its `style-src`.':

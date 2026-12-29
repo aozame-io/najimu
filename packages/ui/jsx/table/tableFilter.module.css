@@ -20,6 +20,7 @@
   padding: var(--najimu-space-l);
   margin: 0;
   overflow-y: auto;
+  overscroll-behavior: contain;
   font-size: var(--najimu-text-m);
   color: var(--najimu-text);
   text-align: start;

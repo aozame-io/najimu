@@ -119,6 +119,7 @@ There is **no error** for these.
 - The reset of a form brings back what a control began with, where the app does not hold the value
 - `MiniWindow` follows its place with the CSS of the browser only, which Chrome 125, Firefox 147 and Safari 26 have
 - A press on the arrow of a row in `TreeSelect` only opens and closes that row. Before, it chose the row too
+- A page with `UiProvider` stops at its top and bottom instead of bouncing, and a phone no longer loads it again when it is pulled down. [One line of CSS](./theming.md#the-top-and-the-bottom-of-the-page) brings both back
 
 ## New in 0.1.4
 

@@ -8,6 +8,14 @@
 }
 
 /*
+ * The page stops at its top and bottom: scrolled further it would move as a whole, and show what is behind it.
+ * Not sideways, as that is how people swipe back to the page before.
+ */
+html:has(.provider.is-page) {
+  overscroll-behavior-y: none;
+}
+
+/*
  * `system`: the dark theme where the device is dark. The same lines as in packages/theme/src/tokens/purpose.css,
  * which tests/ui/base/uiProvider.test.ts checks. Here, as only an app with a provider needs them.
  */

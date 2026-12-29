@@ -242,8 +242,8 @@ export const PROPS_ZH: Readonly<Record<string, string>> = {
     '`system` 跟随设备的设置。省略时为浅色，或与外层的 provider 相同。',
   'What the components say themselves, by language: `{ ja }`, or `{ ja: [ja, chatJa] }` with those of more packages. Else it is English.':
     '组件自带的文字，按语言传入：`{ ja }`；要加上其他包的文字，写成 `{ ja: [ja, chatJa] }`。没有时为英文。',
-  '`false` writes nothing outside of it, for a few parts in a page with a theme of its own. Else the outermost provider gives its theme and its tokens to `<html>` too. Without a `theme`, the parts then have the one that is around them.':
-    '`false` 时不在 provider 外面写入任何内容，用于在有自己主题的页面中放入少量组件。默认情况下，最外层的 provider 会把主题和 `tokens` 也写到 `<html>`。为 `false` 且省略 `theme` 时，使用周围的主题。',
+  '`false` writes nothing outside of it, for a few parts in a page with a theme of its own. Else the outermost provider gives its theme and its tokens to `<html>` too, and the page does not bounce at its top and bottom. Without a `theme`, the parts then have the one that is around them.':
+    '`false` 时不在 provider 外面写入任何内容，用于在有自己主题的页面中放入少量组件。默认情况下，最外层的 provider 会把主题和 `tokens` 也写到 `<html>`，页面在顶部和底部不再回弹。为 `false` 且省略 `theme` 时，使用周围的主题。',
   'Called when the app changed one with `useUi`, to keep it for the next visit.':
     '用 `useUi` 更改时调用，可以保存下来供下次访问使用。',
   'For a page with a strict Content-Security-Policy: the nonce of its `style-src`.':
