@@ -5,15 +5,23 @@ in the [releases on GitHub](https://github.com/aozame-io/najimu/releases).
 
 ```sh
 bun add @najimu/ui         # 0.1.4
-bun add @najimu/ui@alpha   # 0.2.0-alpha.8
+bun add @najimu/ui@alpha   # 0.2.0-alpha.9
 ```
 
 All `@najimu` packages of an app need the same version.
 
-## After 0.2.0-alpha.8
+## 0.2.0-alpha.9
 
-Not on npm yet: the next version has it.
-
+- The search by meaning of `@najimu/docs` finds more in everyday words, most of all in Japanese and Chinese. A reader's browser loads about 18 MB for it, 1 MB more than before,
+  and the build gets a model of 25 MB. The usual search is also ready sooner in Japanese and Chinese
+- In the search of `@najimu/docs`, a page with a similar meaning that comes up to three seconds late is now chosen for Enter too, unless the reader has moved the pointer, scrolled
+  or used the arrow keys
+- The bar on top of `@najimu/docs` has the button of the pages first, then the logo, the name and the version in short, as `alpha.9`: none of them moves when the pages open or
+  close. The links are beside the search, and the button of the outline is last. Up to a width of 1100px the links are in the menu, and the pages can no longer be narrower than 264px
+- `CommandPalette`, and with it the search of `@najimu/docs`, closes with a press beside it. A phone has no Escape, and there was no other way
+- `colorField` and `colorInput` of `@najimu/ui/dom` take also what is no color with `format: 'text'`: [Without a framework](./without-a-framework.md#what-there-is). Where there is
+  little room, the text of `colorField` gets narrower before its buttons go to the next line
+- The code in `CodeBlock`, `Markdown` and `LogText` and the number on the button of a comment have the font of the theme. They had that of the browser
 - An `AppLayout` with both `nav` and `aside` has room for the content on an upright tablet: up to a width of 1056px, the button in the bar pulls out `aside`:
   [Layout](./components/layout.md#a-side-panel-at-the-end)
 
