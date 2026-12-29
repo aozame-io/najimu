@@ -70,7 +70,12 @@ export function VideoBar({
   const times = new Intl.NumberFormat(locale, { maximumFractionDigits: 2 });
   const rate = (value: number): string => `${times.format(value)}×`;
   return (
-    <div ref={onBar} className={cx(s['bar'], className)} data-najimu-theme="dark">
+    <div
+      ref={onBar}
+      className={cx(s['bar'], className)}
+      // Where it cannot be played the bar is below the picture, in the colors of the page
+      data-najimu-theme={disabled ? undefined : 'dark'}
+    >
       <MediaSeek
         className={s['seek']}
         time={state.time}

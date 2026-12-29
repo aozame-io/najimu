@@ -241,20 +241,32 @@
   }
 }
 
-/* The line of the time goes back and on too */
-@container (width < 21rem) {
-  .skip {
-    display: none;
-  }
-}
-
-/* The smallest small window: all of its width is for the one row, and there is no middle left */
+/*
+ * The smallest small window: all of its width is for the one row, and there is no middle left. The line of
+ * the time goes back and on too.
+ */
 @container (width < 16rem) {
   .bar {
     padding-inline: 0;
   }
 
-  .big {
+  .big,
+  .skip {
     display: none;
+  }
+}
+
+/* High contrast: shades are not drawn, so the text needs a ground of its own, and its color goes with that */
+@media (forced-colors: active) {
+  .bar,
+  .big,
+  .waiting {
+    background: var(--najimu-bg);
+  }
+
+  .waiting,
+  .rate,
+  .seek > span {
+    color: CanvasText;
   }
 }
