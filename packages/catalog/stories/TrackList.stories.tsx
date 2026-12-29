@@ -17,7 +17,8 @@ import { sampleTracks } from './sampleTracks';
  * - `loading`, `error` with `onRetry`, and `empty` are the states of every list
  */
 const meta: Meta<TrackListProps> = {
-  title: 'Components/TrackList',
+  title: 'Pictures, video and sound/TrackList',
+  id: 'components-tracklist',
   component: TrackList,
   args: { label: 'Small Hours', current: 'track-2', playing: true, covers: false, onPlay: fn() },
   argTypes: { tracks: { control: false }, actions: { control: false } },

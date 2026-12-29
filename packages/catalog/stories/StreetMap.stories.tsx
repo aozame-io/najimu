@@ -34,7 +34,8 @@ const WAITING: MapEngine = {
  * - For a world whose countries have colors, take `WorldMap` of `@najimu/maps`
  */
 const meta: Meta<StreetMapProps> = {
-  title: 'Maps/StreetMap',
+  title: 'Data/Maps/StreetMap',
+  id: 'maps-streetmap',
   component: StreetMap,
   args: { label: 'Shops in the town', map: TOWN, darkMap: DARK_TOWN, pins: SHOPS, worker },
   argTypes: {

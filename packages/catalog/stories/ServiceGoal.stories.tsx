@@ -14,7 +14,8 @@ import { inEnglish } from './language';
  * - The number is never rounded up: 99.89% does not look like a goal of 99.9% that was kept
  */
 const meta: Meta<ServiceGoalProps> = {
-  title: 'Components/ServiceGoal',
+  title: 'Data/Dashboards/ServiceGoal',
+  id: 'components-servicegoal',
   component: ServiceGoal,
   args: { label: 'Payments go through', target: 0.999, actual: 0.9995, period: '30 days' },
 };

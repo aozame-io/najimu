@@ -22,7 +22,8 @@ const BROKEN = new Uint8Array([137, 80, 78, 71, 13, 10, 26, 10]);
  * - Macros never run, and nothing outside the file is fetched
  */
 const meta: Meta<DocxViewerProps> = {
-  title: 'Office/DocxViewer',
+  title: 'Files and documents/DocxViewer',
+  id: 'office-docxviewer',
   component: DocxViewer,
   args: { src: DOCUMENT, label: 'Shops in the first quarter' },
   argTypes: { src: { control: false } },

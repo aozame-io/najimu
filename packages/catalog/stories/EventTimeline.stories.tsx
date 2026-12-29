@@ -16,7 +16,8 @@ import { inEnglish } from './language';
  * - For a few events with their texts always open, use `Timeline`
  */
 const meta: Meta<EventTimelineProps> = {
-  title: 'Components/EventTimeline',
+  title: 'Data/EventTimeline',
+  id: 'components-eventtimeline',
   component: EventTimeline,
   args: { label: 'Events of the shop', events, kinds, periods: [outage] },
   argTypes: { empty: { control: false } },

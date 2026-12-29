@@ -14,7 +14,8 @@ import { inEnglish } from './language';
  * - `note` says in words what the color of a `tone` means
  */
 const meta: Meta<ServiceMapProps> = {
-  title: 'Charts/ServiceMap',
+  title: 'Data/Charts/ServiceMap',
+  id: 'charts-servicemap',
   component: ServiceMap,
   args: { label: 'Services of the shop', nodes: SERVICE_NODES, links: SERVICE_LINKS },
 };

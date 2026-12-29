@@ -18,7 +18,8 @@ const text = (row: number, column: number): string =>
  * - Its cells are only read. To change them use `DataGrid`, for a short list of things `DataTable`
  */
 const meta: Meta<Props> = {
-  title: 'Components/SheetView',
+  title: 'Files and documents/SheetView',
+  id: 'components-sheetview',
   component: SheetView,
   args: {
     label: 'Numbers',

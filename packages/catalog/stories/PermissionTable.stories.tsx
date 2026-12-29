@@ -14,7 +14,8 @@ import { ALLOWED, PERMISSIONS, ROLES } from './organization/data';
  * - It shows and asks. Your server has to check every request again, whatever the page says
  */
 const meta: Meta<PermissionTableProps> = {
-  title: 'Components/PermissionTable',
+  title: 'Data/Organizations/PermissionTable',
+  id: 'components-permissiontable',
   component: PermissionTable,
   args: { label: 'Permissions', permissions: PERMISSIONS, roles: ROLES, defaultValue: ALLOWED },
 };

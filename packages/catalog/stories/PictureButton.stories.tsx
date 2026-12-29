@@ -16,7 +16,8 @@ import { inEnglish } from './language';
  * - What an SVG cannot show is said once it is saved
  */
 const meta: Meta<PictureButtonProps> = {
-  title: 'Components/PictureButton',
+  title: 'Developer tools/PictureButton',
+  id: 'components-picturebutton',
   component: PictureButton,
   args: { target: '#seats', name: 'seats', margin: 16 },
   render: (args) => (

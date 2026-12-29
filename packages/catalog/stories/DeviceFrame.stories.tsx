@@ -23,7 +23,8 @@ import { inEnglish } from './language';
  * - `angle` shows it from another side. With `onAngle`, the user turns it by dragging or with the arrow keys
  */
 const meta: Meta<DeviceFrameProps> = {
-  title: 'Components/DeviceFrame',
+  title: 'Developer tools/DeviceFrame',
+  id: 'components-deviceframe',
   component: DeviceFrame,
   args: { device: 'iphone18pro', width: 260, children: <ShopScreen /> },
   argTypes: { children: { control: false }, onAngle: { control: false } },

@@ -40,7 +40,8 @@ const FILES: TreeItem[] = [
  * - Content that is fetched when a folder is opened: `loading` and `error` of the item say how it goes
  */
 const meta: Meta<TreeProps> = {
-  title: 'Components/Tree',
+  title: 'Data/Tree',
+  id: 'components-tree',
   component: Tree,
   args: { label: 'Files', items: FILES, expanded: ['src'], selected: 'src/keys' },
   argTypes: { items: { control: false } },

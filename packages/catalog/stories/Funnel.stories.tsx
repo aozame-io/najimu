@@ -12,7 +12,8 @@ import { inEnglish } from './language';
  * - On the right are how many got there, and their share of the first step
  */
 const meta: Meta<FunnelProps> = {
-  title: 'Charts/Funnel',
+  title: 'Data/Charts/Funnel',
+  id: 'charts-funnel',
   component: Funnel,
   args: {
     label: 'From the visit to the order',

@@ -23,7 +23,8 @@ const BROKEN = new Uint8Array([137, 80, 78, 71, 13, 10, 26, 10]);
  * - The arrow keys go through the cells, and Ctrl+C or ⌘C copies the chosen ones
  */
 const meta: Meta<XlsxViewerProps> = {
-  title: 'Office/XlsxViewer',
+  title: 'Files and documents/XlsxViewer',
+  id: 'office-xlsxviewer',
   component: XlsxViewer,
   args: { src: WORKBOOK, label: 'Sales by shop' },
   argTypes: { src: { control: false } },

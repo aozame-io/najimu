@@ -15,7 +15,8 @@ import { inEnglish } from './language';
  * - The signs of Visa and the others belong to them. Put the one you may use in `logo`
  */
 const meta: Meta<PaymentCardProps> = {
-  title: 'Components/PaymentCard',
+  title: 'Data/PaymentCard',
+  id: 'components-paymentcard',
   component: PaymentCard,
   args: {
     issuer: 'Northlight Bank',

@@ -31,7 +31,8 @@ import { sampleTracks } from './sampleTracks';
  * - `AlbumCard` is the card of an album, a playlist or an artist, with a button to play it
  */
 const meta: Meta<NowPlayingProps> = {
-  title: 'Components/NowPlaying',
+  title: 'Pictures, video and sound/NowPlaying',
+  id: 'components-nowplaying',
   component: NowPlaying,
   subcomponents: { Lyrics, AlbumCard },
   parameters: { layout: 'fullscreen' },

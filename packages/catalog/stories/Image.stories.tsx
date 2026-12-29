@@ -20,7 +20,8 @@ import { CUP, HILLS, LIGHTHOUSE, MISSING, UNKNOWN_FORMAT } from './pictures';
  * - `zoom` shows it large on a press. Escape, the button or a press beside the picture closes
  */
 const meta: Meta<ImageProps> = {
-  title: 'Components/Image',
+  title: 'Pictures, video and sound/Image',
+  id: 'components-image',
   component: Image,
   args: { src: HILLS, alt: 'Green hills under a pale sun', ratio: 16 / 9 },
   argTypes: {

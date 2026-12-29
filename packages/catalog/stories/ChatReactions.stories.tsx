@@ -41,7 +41,8 @@ import s from './layout.module.css';
  * - `ChatDivider` and `ChatEvent` go between the messages, `ChatTyping` below them
  */
 const meta: Meta<ChatReactionsProps> = {
-  title: 'Components/ChatReactions',
+  title: 'Chat and calls/ChatReactions',
+  id: 'components-chatreactions',
   component: ChatReactions,
   subcomponents: {
     ReactionButton,

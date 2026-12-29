@@ -21,7 +21,8 @@ type Args = SortableListProps<Task>;
  * `actions` puts a button or a menu at the end of each row.
  */
 const meta: Meta<Args> = {
-  title: 'Components/SortableList',
+  title: 'Data/SortableList',
+  id: 'components-sortablelist',
   component: SortableList,
   args: {
     label: 'Tasks',

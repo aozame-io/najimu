@@ -14,7 +14,8 @@ import { inEnglish } from './language';
  * - Backspace in the empty field takes the last address back into it, to put a letter right
  */
 const meta: Meta<EmailsFieldProps> = {
-  title: 'Components/EmailsField',
+  title: 'Data/Organizations/EmailsField',
+  id: 'components-emailsfield',
   component: EmailsField,
   args: {
     'aria-label': 'Email addresses',

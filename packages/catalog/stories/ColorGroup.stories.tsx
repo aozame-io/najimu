@@ -33,7 +33,8 @@ import { inEnglish } from './language';
  * - Give swatches names: a color alone says nothing to someone who cannot tell it apart
  */
 const meta: Meta<ColorGroupProps> = {
-  title: 'Components/ColorGroup',
+  title: 'Input/ColorGroup',
+  id: 'components-colorgroup',
   component: ColorGroup,
   subcomponents: {
     ColorWheel,

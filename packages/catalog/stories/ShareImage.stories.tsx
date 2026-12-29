@@ -29,7 +29,8 @@ const LOGO = `data:image/svg+xml,${encodeURIComponent(
  * - `ShareTags` puts its address, the title and the description into the `<head>` of the page
  */
 const meta: Meta<ShareImageProps> = {
-  title: 'Components/ShareImage',
+  title: 'Data/ShareImage',
+  id: 'components-shareimage',
   component: ShareImage,
   subcomponents: { ShareTags },
   args: {

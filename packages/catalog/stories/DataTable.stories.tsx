@@ -81,7 +81,8 @@ type Args = DataTableProps<File>;
  * - With pages, what was selected on another page stays selected
  */
 const meta: Meta<Args> = {
-  title: 'Components/DataTable',
+  title: 'Data/DataTable',
+  id: 'components-datatable',
   component: DataTable,
   args: { label: 'Files', columns: COLUMNS, rows: FILES },
   argTypes: { columns: { control: false }, rows: { control: false } },

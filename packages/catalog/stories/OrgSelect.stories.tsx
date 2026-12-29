@@ -22,7 +22,8 @@ import { ORG } from './organization/data';
  * - Somebody who left stays chosen, and the field says so, until the user takes another one
  */
 const meta: Meta<OrgSelectProps> = {
-  title: 'Components/OrgSelect',
+  title: 'Data/Organizations/OrgSelect',
+  id: 'components-orgselect',
   component: OrgSelect,
   args: { 'aria-label': 'Approver', org: ORG, kind: 'person' },
 };

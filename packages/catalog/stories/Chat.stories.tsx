@@ -32,7 +32,8 @@ import s from './layout.module.css';
  * - Nothing is sent anywhere: `onSend` gives the text to the app. Markdown is drawn by the app too
  */
 const meta: Meta<ChatInputProps> = {
-  title: 'Components/Chat',
+  title: 'Chat and calls/Chat',
+  id: 'components-chat',
   component: ChatInput,
   subcomponents: { Chat, ChatMessages, ChatMessage, ChatSuggestions, ChatAttachment },
   args: { label: 'Message', placeholder: 'Ask anything', sendOn: 'enter', disabled: false },

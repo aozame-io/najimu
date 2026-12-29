@@ -30,7 +30,8 @@ const FOLDERS = [
  * - For a flat list, use `RichSelect` or `Select`
  */
 const meta: Meta<TreeSelectProps> = {
-  title: 'Components/TreeSelect',
+  title: 'Input/TreeSelect',
+  id: 'components-treeselect',
   component: TreeSelect,
   args: { 'aria-label': 'Move to', placeholder: 'Choose a folder', items: FOLDERS, value: 'guide' },
   argTypes: { items: { control: false }, onChange: { control: false } },

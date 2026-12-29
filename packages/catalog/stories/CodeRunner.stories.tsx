@@ -19,7 +19,8 @@ import { inEnglish } from './language';
  * - It waits for the button, or runs by itself with `auto`
  */
 const meta: Meta<CodeRunnerProps> = {
-  title: 'Components/CodeRunner',
+  title: 'Developer tools/CodeRunner',
+  id: 'components-coderunner',
   component: CodeRunner,
   args: { title: 'An example' },
   argTypes: { onEnd: { control: false } },

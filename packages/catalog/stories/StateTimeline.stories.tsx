@@ -15,7 +15,8 @@ import { SERVICES, STATES } from './monitorData';
  * - `share` says at the end of a row how much of the known time was in that state
  */
 const meta: Meta<StateTimelineProps> = {
-  title: 'Charts/StateTimeline',
+  title: 'Data/Charts/StateTimeline',
+  id: 'charts-statetimeline',
   component: StateTimeline,
   args: {
     label: 'Services today',

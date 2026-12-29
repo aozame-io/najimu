@@ -74,7 +74,8 @@ function Pages() {
  * - The content is drawn once and never moved in the document, so a video does not start again
  */
 const meta: Meta<MiniWindowHostProps> = {
-  title: 'Components/MiniWindow',
+  title: 'Pictures, video and sound/MiniWindow',
+  id: 'components-miniwindow',
   component: MiniWindowHost,
   subcomponents: { MiniWindowSlot },
   argTypes: { children: { control: false } },
