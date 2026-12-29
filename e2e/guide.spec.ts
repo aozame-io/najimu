@@ -109,6 +109,20 @@ test('トップページで見た目を選ぶと、部品の色が変わる', as
   }).toPass();
 });
 
+test('動く見本は、ページの明暗に合わせて動き、中身の高さになる', async ({ page }) => {
+  await open(page, 'components/buttons');
+  const frame = page.locator('iframe.najimu-example').first();
+  await frame.scrollIntoViewIfNeeded();
+  const inside = frame.contentFrame();
+  await expect(inside.getByRole('button', { name: 'Save' })).toBeVisible();
+  await page.getByRole('button', { name: /dark theme/iu }).click();
+  await expect(inside.locator('[data-najimu-theme="dark"]').first()).toBeAttached();
+  const spare = await frame.evaluate(
+    (el: HTMLIFrameElement) => el.clientHeight - (el.contentDocument?.body.offsetHeight ?? 0),
+  );
+  expect(Math.abs(spare)).toBeLessThanOrEqual(2);
+});
+
 test('スマホでは、メニューを引き出して移る', async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 800 });
   await open(page, 'introduction');

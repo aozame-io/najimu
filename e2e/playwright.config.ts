@@ -12,8 +12,9 @@
  */
 import { defineConfig, devices, type PlaywrightTestConfig } from '@playwright/test';
 
+import { EXAMPLES_DIR } from '../site/meta';
 import { FRAMEWORKS, urlOf } from './catalogs';
-import { GUIDE_PORT, GUIDE_URL } from './guide';
+import { GUIDE_PORT, guideUrl } from './guide';
 import { SAMPLES_PORT, SAMPLES_URL } from './samples';
 
 const ci = process.env['CI'] !== undefined;
@@ -81,9 +82,10 @@ export default defineConfig({
       command: 'bun scripts/siteDev.ts',
       cwd: '..',
       env: { PORT: String(GUIDE_PORT) },
-      url: GUIDE_URL,
+      // 動く見本を束ね終わるのを待つ。試験の途中で束ねると、混んだ CI でほかのページが 30 秒開かない
+      url: guideUrl(`${EXAMPLES_DIR}/`),
       reuseExistingServer: !ci,
-      timeout: 60_000,
+      timeout: 180_000,
       stdout: 'ignore' as const,
       stderr: 'pipe' as const,
     },
