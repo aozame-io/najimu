@@ -325,7 +325,6 @@ html {
   margin: 0;
   font-size: clamp(var(--najimu-text-l), 1.6vw, 22px);
   line-height: 1.75;
-  color: var(--najimu-text-muted);
 }
 
 .g-hero {
@@ -401,9 +400,9 @@ html {
   break-inside: avoid;
 }
 
-/* 数字 */
+/* 数字。地はほかと同じで、線だけで分ける */
 .g-band {
-  background: var(--najimu-surface-hover);
+  border-block: 1px solid var(--najimu-border);
 }
 
 .g-facts {
@@ -426,7 +425,6 @@ html {
 .g-facts span {
   font-size: var(--najimu-text-l);
   line-height: 1.7;
-  color: var(--najimu-text-muted);
 }
 
 .g-prose {

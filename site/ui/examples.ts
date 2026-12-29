@@ -19,8 +19,11 @@ const literal = (value: string): string =>
     (char) => `\\u${(char.codePointAt(0) ?? 0).toString(16).padStart(4, '0')}`,
   );
 
+/** ガイドと同じ色。見本の地だけが、ページの中で浮かないように */
+const COLORS = await Bun.file(join(import.meta.dir, '../view/colors.css')).text();
+
 /** 見本を出すページの見た目。見本の検査（scripts/docsSnippets.ts）も、同じ背景と字の色で見る */
-export const EXAMPLE_PAGE = `body {
+export const EXAMPLE_PAGE = `${COLORS}body {
   padding: 24px;
   margin: 0;
   font: var(--najimu-text-m) / 1.45 var(--najimu-font);

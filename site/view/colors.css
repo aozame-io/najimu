@@ -1,0 +1,15 @@
+/*
+ * ガイドの色。どのページも、ページの中で動く見本も、ここの値だけを使う。
+ *
+ * 真っ白も真っ黒も使わない。中身は明るいグレーか、明るめの墨で、横のメニューはそれより少し差をつける。
+ * 暗い画面の文字は、まぶしくないように白から落とす
+ */
+:root[data-najimu-theme] {
+  --najimu-bg: light-dark(#f7f7f6, #1e1e1d);
+  --najimu-surface: light-dark(#fefefd, #282827);
+  --najimu-surface-hover: light-dark(#ebebe9, #343433);
+  --najimu-border: light-dark(#dededb, #484846);
+  --najimu-text: light-dark(#1f1f1c, #dfdfde);
+  --najimu-text-muted: light-dark(#4a4a47, #bababa);
+  --najimu-accent: light-dark(#1f1f1c, #cfcfcc);
+}
