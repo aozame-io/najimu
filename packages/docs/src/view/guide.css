@@ -25,6 +25,20 @@ html {
   text-decoration: none;
 }
 
+.g-head {
+  display: flex;
+  gap: var(--najimu-space-m);
+  align-items: center;
+}
+
+.g-head .g-home {
+  flex: 1;
+}
+
+.g-head > :not(.g-home) {
+  font-weight: var(--najimu-weight-normal);
+}
+
 .g-logo :is(svg, img) {
   display: block;
   width: 26px;
@@ -88,7 +102,7 @@ html {
   overflow-wrap: anywhere;
 }
 
-[data-notice] + :is(.g-above, .g-article) {
+.g-notices:has(> *) + :is(.g-above, .g-article) {
   margin-block-start: var(--najimu-space-2xl);
 }
 
@@ -293,6 +307,17 @@ html {
   max-width: 1200px;
   padding-inline: clamp(var(--najimu-space-xl), 4vw, var(--najimu-space-3xl));
   margin-inline: auto;
+}
+
+/* As far from the bar as on the other pages */
+.g-notices.g-wide:has(> *) {
+  padding-block-start: var(--najimu-space-2xl);
+}
+
+@media (width <= 760px) {
+  .g-notices.g-wide:has(> *) {
+    padding-block-start: var(--najimu-space-xl);
+  }
 }
 
 .g-front h1 {

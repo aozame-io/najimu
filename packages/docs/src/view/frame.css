@@ -19,6 +19,7 @@
   --najimu-control-l: 40px;
   --najimu-control-xl: 44px;
   --g-bar: 60px;
+  --g-nav: 264px;
   --g-side: color-mix(in srgb, var(--najimu-bg) 94%, var(--najimu-text));
 }
 
@@ -88,12 +89,40 @@
     grid-column: 2 / -1;
   }
 
-  /* The logo is at the head of the menu. It is in the bar only while the menu is closed */
+  /* The logo and the version are at the head of the menu. They are in the bar only while the menu is closed */
   #guide
     header:has(+ [id$="-pages"]):not(:has([aria-controls$="-pages"][aria-expanded="false"]))
-    .g-home {
+    .g-head {
     display: none;
   }
+
+  /* At the same place as with the menu open, so that the bar stays still from the top page to the others */
+  #guide header:has([aria-controls$="-pages"][aria-expanded="false"]) {
+    & > div:has(> .g-head) {
+      --g-head-end: calc(var(--najimu-space-m) + 1px);
+
+      flex: none;
+      order: -1;
+      width: calc(var(--g-nav) - var(--najimu-space-xl) - var(--g-head-end));
+      margin-inline-end: calc(var(--g-head-end) + var(--najimu-space-xl) - var(--najimu-space-l));
+    }
+
+    & > span:has(> [aria-controls$="-pages"]) {
+      margin-inline-end: auto;
+    }
+  }
+}
+
+/* In a narrow window the version is only at the head of the menu */
+@media (width <= 760px) {
+  .g-head > :not(.g-home) {
+    display: none;
+  }
+}
+
+/* Some pages have no outline. Its button goes before the places, so that the end of the bar stays still */
+#guide header > :is(.g-places, .g-tools, details) {
+  order: 1;
 }
 
 /* In a narrow window the logo is always in the bar */

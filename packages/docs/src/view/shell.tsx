@@ -210,6 +210,16 @@ function Tools({ page, onSearch }: { page: Page; onSearch: () => void }) {
   );
 }
 
+/** The head of the bar. With the menu closed it is where it was at the head of the menu. */
+function Head({ page }: { page: Page }) {
+  return (
+    <div class="g-head">
+      <Logo page={page} />
+      <VersionMenu page={page} />
+    </div>
+  );
+}
+
 export type ShellProps = { page: Page; html: string };
 
 function widthOf({ isFront, isWide }: Page): 'm' | 'l' | 'full' {
@@ -237,7 +247,7 @@ export function Shell({ page, html }: ShellProps) {
   return (
     <Words code={code}>
       <AppLayout
-        title={<Logo page={page} />}
+        title={<Head page={page} />}
         remember={own.site.storage.layout}
         navResizable
         defaultNavWidth={264}
@@ -251,7 +261,9 @@ export function Shell({ page, html }: ShellProps) {
           ? {}
           : { aside: <NavList label={words.outline} items={outline(headings, at)} /> })}
       >
-        <Notices page={page} />
+        <div class={isFront ? 'g-notices g-wide' : 'g-notices'}>
+          <Notices page={page} />
+        </div>
         {isFront ? null : (
           <div class="g-above">
             <p class="g-section">{section?.text}</p>
