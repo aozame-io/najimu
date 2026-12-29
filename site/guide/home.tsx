@@ -65,7 +65,7 @@ export async function drawHome(
   { render }: SiteTools,
 ): Promise<string> {
   const texts = homeTexts(language);
-  const { size, facts, stage, gallery } = texts;
+  const { size, facts, stage, gallery, video } = texts;
   const names = await componentNames();
   const count = String(saidCount(names.length));
   // oxlint-disable-next-line typescript/no-unsafe-type-assertion -- docs/index.md に自分たちで書いた
@@ -100,6 +100,7 @@ export async function drawHome(
             {size.text} <Link href={`#${COMPARED}`}>{size.link}</Link>
           </p>
         </header>
+        {video === undefined ? null : written(render('<AboutVideo />'), 'g-wide g-about')}
         <section class="g-wide" aria-labelledby="g-stage-title">
           <h2 class="g-big" id="g-stage-title">
             {breakable(stage.title)}
