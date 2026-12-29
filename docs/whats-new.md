@@ -22,9 +22,10 @@ Buttons have other props, and text and controls are larger. Read [Upgrading](./u
   goes with `theme="dark"`: [Theming](./theming.md#colors-that-are-dark)
 - A page with `UiProvider` no longer bounces at its top and bottom, and what opens over a page does not scroll the page behind it:
   [Theming](./theming.md#the-top-and-the-bottom-of-the-page)
-- `@najimu/ui/dom` has tabs, tables, details, a field for a color, one for files and `kbd`: [Without a framework](./without-a-framework.md#what-there-is)
+- `@najimu/ui/dom` has tabs, tables, details, a field for a color, one for files and `kbd`, and `buttonLink`, `iconButton`, `toolLink` and a `size` for the buttons: [Without a framework](./without-a-framework.md#what-there-is)
 - `Table` takes `narrow="stack"`, which puts the cells of a row below each other where there is no room, and `TableSection` names the rows below it:
   [Lists and tables](./components/data.md#tables-on-a-phone)
+- `IconButton` takes `pressed` for one that stays on, and `ToolLink` is a link in a [toolbar](./components/toolbars.md)
 - A new package, `@najimu/docs`, makes a site like this one from a folder of Markdown and one config file, in the theme of your project.
   A repository with several packages can have a guide for each. See [its README](https://github.com/aozame-io/najimu/tree/main/packages/docs#readme)
 

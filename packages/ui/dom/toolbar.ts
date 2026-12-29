@@ -1,5 +1,6 @@
 import { cx, h, toggleClass, type Attrs, type Child } from '../src/dom';
-import { iconIn, type IconSource } from './icon';
+import { hrefOf } from '../src/href';
+import { iconIn, type IconAttrs, type IconSource } from './icon';
 import { menuBody, menuCheckbox, menuDetails } from './menu';
 
 import s from '../src/toolbar.module.css';
@@ -52,6 +53,26 @@ export function toolButton({
     iconIn(icon, 'l'),
   );
 }
+
+/** A link of a bar with only an icon: it leads somewhere, where a `toolButton` does something. */
+export const toolLink = ({
+  icon,
+  label,
+  href,
+  ...attrs
+}: IconAttrs & {
+  icon: IconSource;
+  /** The accessible name and the tooltip. */
+  label: string;
+  href: string;
+  target?: string | undefined;
+  rel?: string | undefined;
+}): HTMLAnchorElement =>
+  h(
+    'a',
+    { title: label, 'aria-label': label, ...toolAttrs(attrs), href: hrefOf(href) },
+    iconIn(icon, 'l'),
+  );
 
 /** A line between groups of tools with different roles. */
 export const toolSeparator = (): HTMLElement => h('span', { class: s['sep'] });

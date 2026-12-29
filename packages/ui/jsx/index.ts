@@ -67,9 +67,11 @@ export {
 export {
   Tool,
   ToolButton,
+  ToolLink,
   ToolMenu,
   ToolSeparator,
   type ToolButtonProps,
+  type ToolLinkProps,
   type ToolMenuProps,
   type ToolProps,
 } from './buttons/toolbar';

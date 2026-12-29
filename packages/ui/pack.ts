@@ -23,7 +23,7 @@ export const ui: Library = {
   dom: [
     '../dom/index.ts',
     '../dom/*.ts',
-    '../src/{colorSpaces,deviceOf,dom,errorArt,icons,keys,motion,toolSelect}.ts',
+    '../src/{colorSpaces,deviceOf,dom,errorArt,href,icons,keys,look,motion,toolSelect}.ts',
   ],
   // With this one file a page without a bundler has all that the components need
   linked: [core],

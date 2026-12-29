@@ -44,6 +44,19 @@ export const icon = ({ svg }: IconDrawing, size?: IconSize): SVGSVGElement => dr
 /** What the parts take for an icon: a drawing, or the `<svg>` of any other set. */
 export type IconSource = IconDrawing | Element;
 
+/**
+ * The other attributes of a button or a link that is only an icon. `Attrs` has no place for an `icon`,
+ * which is no attribute.
+ */
+export type IconAttrs = {
+  id?: string | undefined;
+  class?: string | undefined;
+  lang?: string | undefined;
+  hidden?: boolean | undefined;
+  onClick?: ((event: Event) => void) | undefined;
+  [other: `aria-${string}` | `data-${string}`]: string | undefined;
+};
+
 /** The icon of a part, in the size that the part gives it. */
 export const iconIn = (source: IconSource, size: IconSize): Element =>
   source instanceof Element
