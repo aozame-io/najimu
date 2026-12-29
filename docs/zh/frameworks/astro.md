@@ -184,7 +184,7 @@ export default function ThemeSwitch() {
 - **在 `.astro` 文件中传入 `onClick`。** Astro 不会把函数发送到浏览器，也不会报错，按钮按下后没有任何反应
 - **把两个岛屿的消息排在一起。** 每个岛屿有自己的 `Toasts`，同时出现时可能会重叠。请把相关的内容放进同一个岛屿
 
-## 0.2.0-alpha.5 及更早版本 {#version-020-alpha5-and-earlier}
+## 0.2.0-alpha.6 及更早版本 {#version-020-alpha6-and-earlier}
 
 这些版本需要一项设置。请在 `astro.config.mjs` 中让 Vite 读取 Najimu 的包：
 
@@ -204,4 +204,4 @@ export default defineConfig({
 
 请运行 `bun astro add preact`。组件从 `@najimu/ui/preact` 导入，Hook 从 `preact/hooks` 导入。表单使用 `onSubmit`，而不是在 `action` 中传入函数。其余与本页相同。
 
-<!-- translated from: ce4d336efeb5 -->
+<!-- translated from: 2bb97ad475b4 -->

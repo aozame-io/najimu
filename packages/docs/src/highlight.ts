@@ -1,11 +1,15 @@
 /** Colors code while building. The colors are classes for the variables `--najimu-code-*`, so the theme sets them. */
-import { createCssVariablesTheme, createHighlighter, type BundledLanguage } from 'shiki';
+import {
+  bundledLanguages,
+  createCssVariablesTheme,
+  createHighlighter,
+  type BundledLanguage,
+} from 'shiki';
 
 import { escapeHtml } from './html';
 
-/** Code in any other language stops the build, unless `languages` has it. */
+/** Always there, for what a project draws itself. */
 const LANGUAGES: readonly string[] = [
-  'astro',
   'css',
   'diff',
   'html',
@@ -17,6 +21,13 @@ const LANGUAGES: readonly string[] = [
   'tsx',
   'xml',
 ];
+
+/** The languages of the code in Markdown. A name that shiki does not know stops the build when the page is drawn. */
+export const codeLanguagesIn = (markdown: string): string[] =>
+  Array.from(
+    markdown.matchAll(/^[ \t>]*`{3,}(?<name>[\w+#-]+)/gmu),
+    ({ groups }) => groups?.['name'] ?? '',
+  ).filter((name) => Object.hasOwn(bundledLanguages, name));
 
 /** What is not here keeps the color of the text. */
 const CLASSES: Record<string, string> = {

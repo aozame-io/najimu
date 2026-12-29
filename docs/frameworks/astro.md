@@ -190,7 +190,7 @@ export default function ThemeSwitch() {
 - **Toasts of two islands in one stack.** Each island has its own `Toasts`, so two at the same time can lie on each other. Put what belongs together
   into one island
 
-## Version 0.2.0-alpha.5 and earlier
+## Version 0.2.0-alpha.6 and earlier
 
 These versions need one setting. In `astro.config.mjs`, let Vite read the packages of Najimu:
 

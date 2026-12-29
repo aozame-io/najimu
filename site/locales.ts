@@ -4,6 +4,8 @@
  *
  * ビルド（Bun）と画面（ブラウザ）の両方が読むので、ここには値だけを書く。
  */
+import type { DocsWords } from '@najimu/docs';
+
 export type Locale = {
   /** 言語メニューに出す名前 */
   label: string;
@@ -11,8 +13,8 @@ export type Locale = {
   lang: string;
   description: string;
   nav: { guide: string; components: string; icons: string; samples: string; catalog: string };
-  /** npm の正式版でないものを見ているときの断り書き（site/channels.ts） */
-  channel: { prerelease: string; unreleased: string; released: string; planned: string };
+  /** ガイドの枠の言葉のうち、@najimu/docs のものと変えるところ */
+  words: Partial<DocsWords>;
   /** Najimu のガイド（docs/）の props の表と、動く見本の名前 */
   ui: {
     prop: string;
@@ -39,36 +41,6 @@ export type Locale = {
     /** 分け方の名前。英語（packages/icons/src/icons.ts）→ 訳 */
     groups: Record<string, string>;
   };
-  /** 原文が変わったのに訳が追いついていないページの上に出す */
-  outdated: { text: string; link: string };
-  /** ページの枠（site/view/）の言葉。部品そのものの言葉は Najimu が持っている */
-  frame: {
-    outline: string;
-    previous: string;
-    next: string;
-    updated: string;
-    license: string;
-    /** 一覧の名前。読み上げに使う */
-    pages: string;
-    sites: string;
-    language: string;
-    version: string;
-    light: string;
-    dark: string;
-    search: string;
-    searchPlaceholder: string;
-    searchFailed: string;
-    copy: string;
-    copied: string;
-    refused: string;
-    copyPage: string;
-    /** 「ページをコピー」の横のメニュー */
-    morePage: string;
-    openMarkdown: string;
-    copyMarkdownLink: string;
-    pageRefused: string;
-    home: string;
-  };
 };
 
 export const ENGLISH = {
@@ -82,11 +54,10 @@ export const ENGLISH = {
     samples: 'Samples',
     catalog: 'Catalog',
   },
-  channel: {
+  words: {
     prerelease: 'These pages describe {version}, a prerelease. To install it:',
     unreleased:
       'These pages describe the main branch, which may have features that are not on npm yet.',
-    released: 'See the released version',
     planned:
       'Najimu is not on npm yet. These pages describe the first version, which is being prepared.',
   },
@@ -109,32 +80,7 @@ export const ENGLISH = {
     empty: 'No icon has these words.',
     groups: {},
   },
-  frame: {
-    outline: 'On this page',
-    previous: 'Previous page',
-    next: 'Next page',
-    updated: 'Last updated',
-    license: 'Released under the MIT License.',
-    pages: 'Pages',
-    sites: 'Parts of the site',
-    language: 'Change language',
-    version: 'Version',
-    light: 'Switch to light theme',
-    dark: 'Switch to dark theme',
-    search: 'Search',
-    searchPlaceholder: 'Search the documentation',
-    searchFailed: 'The search could not be loaded.',
-    copy: 'Copy the code',
-    copied: 'Copied',
-    refused: 'The browser did not allow it. Select the code and copy it.',
-    copyPage: 'Copy page',
-    morePage: 'This page as Markdown',
-    openMarkdown: 'Open as Markdown',
-    copyMarkdownLink: 'Copy the link to the Markdown',
-    pageRefused: 'It could not be copied. Open the page as Markdown and copy it there.',
-    home: 'Back to the top page',
-  },
-} satisfies Omit<Locale, 'outdated'>;
+} satisfies Locale;
 
 export const LOCALES: Record<string, Locale> = {
   ja: {
@@ -149,12 +95,13 @@ export const LOCALES: Record<string, Locale> = {
       samples: 'サンプル',
       catalog: 'カタログ',
     },
-    channel: {
+    words: {
       prerelease: 'プレリリース {version} のドキュメントです。インストールするには:',
       unreleased:
         '開発中の main ブランチのドキュメントです。まだ npm にない機能が載っていることがあります。',
-      released: '公開済みの版を見る',
       planned: 'Najimu はまだ npm にありません。準備中の最初の版のドキュメントです。',
+      outdated: 'このページの訳は、英語版の最近の変更にまだ追いついていません。',
+      outdatedLink: '英語版を読む',
     },
     ui: {
       prop: 'プロップ',
@@ -186,46 +133,18 @@ export const LOCALES: Record<string, Locale> = {
         Business: 'ビジネス',
       },
     },
-    outdated: {
-      text: 'このページの訳は、英語版の最近の変更にまだ追いついていません。',
-      link: '英語版を読む',
-    },
-    frame: {
-      outline: 'このページの内容',
-      previous: '前のページ',
-      next: '次のページ',
-      updated: '最終更新',
-      license: 'MIT ライセンスで公開しています。',
-      pages: 'ページ',
-      sites: 'サイトの中',
-      language: '言語を変える',
-      version: '版',
-      light: 'ライトモードにする',
-      dark: 'ダークモードにする',
-      search: '検索',
-      searchPlaceholder: 'ドキュメントを検索',
-      searchFailed: '検索を読み込めませんでした。',
-      copy: 'コードをコピー',
-      copied: 'コピーしました',
-      refused: 'ブラウザーがコピーを許可しませんでした。コードを選んでコピーしてください。',
-      copyPage: 'ページをコピー',
-      morePage: 'このページの Markdown',
-      openMarkdown: 'Markdown で開く',
-      copyMarkdownLink: 'Markdown の URL をコピー',
-      pageRefused: 'コピーできませんでした。Markdown で開いて、そこからコピーしてください。',
-      home: 'トップページへ戻る',
-    },
   },
   zh: {
     label: '简体中文',
     lang: 'zh-CN',
     description: '用于 React、Preact 和 hono/jsx 的无障碍 UI 组件，不用导入 CSS。',
     nav: { guide: '指南', components: '组件', icons: '图标', samples: '示例', catalog: '目录' },
-    channel: {
+    words: {
       prerelease: '本文档对应预发布版本 {version}。安装命令：',
       unreleased: '本文档对应开发中的 main 分支，可能包含尚未发布到 npm 的功能。',
-      released: '查看已发布的版本',
       planned: 'Najimu 还没有发布到 npm。本文档对应正在准备的第一个版本。',
+      outdated: '本页译文尚未跟上英文版的最新改动。',
+      outdatedLink: '阅读英文版',
     },
     ui: {
       prop: '属性',
@@ -257,35 +176,6 @@ export const LOCALES: Record<string, Locale> = {
         Business: '商务',
       },
     },
-    outdated: {
-      text: '本页译文尚未跟上英文版的最新改动。',
-      link: '阅读英文版',
-    },
-    frame: {
-      outline: '本页内容',
-      previous: '上一页',
-      next: '下一页',
-      updated: '最后更新',
-      license: '基于 MIT 许可证发布。',
-      pages: '页面',
-      sites: '站点导航',
-      language: '切换语言',
-      version: '版本',
-      light: '切换到浅色模式',
-      dark: '切换到深色模式',
-      search: '搜索',
-      searchPlaceholder: '搜索文档',
-      searchFailed: '无法加载搜索。',
-      copy: '复制代码',
-      copied: '已复制',
-      refused: '浏览器不允许复制，请选中代码后手动复制。',
-      copyPage: '复制页面',
-      morePage: '本页的 Markdown',
-      openMarkdown: '以 Markdown 打开',
-      copyMarkdownLink: '复制 Markdown 的链接',
-      pageRefused: '无法复制。请以 Markdown 打开本页，再从那里复制。',
-      home: '返回首页',
-    },
   },
 };
 
@@ -296,5 +186,4 @@ export function translationOf(page: string): { code: string; source: string } | 
 }
 
 /** ページの言葉。英語は `code` が undefined */
-export const wordsIn = (code: string | undefined): Omit<Locale, 'outdated'> =>
-  LOCALES[code ?? ''] ?? ENGLISH;
+export const wordsIn = (code: string | undefined): Locale => LOCALES[code ?? ''] ?? ENGLISH;

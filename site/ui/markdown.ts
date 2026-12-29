@@ -10,6 +10,7 @@ import { escapeHtml } from '@najimu/docs';
 import { PROPS_JA } from '../../packages/catalog/texts/propsJa';
 import { PROPS_ZH } from '../../packages/catalog/texts/propsZh';
 import { translationOf, wordsIn } from '../locales';
+import { parseBlocks } from './blocks';
 import type { Described, Prop } from './props';
 
 /** 説明の訳。英語の説明 → 訳 */
@@ -60,37 +61,44 @@ function propsTable({ name, props, element }: Described, locale?: string): strin
   ].join('');
 }
 
-/** 見本の枠。中身は明暗が分かってから、画面（site/view/article.ts）が読み込む */
-function exampleFrame(show: string, height: number, locale?: string): string {
-  const title = wordsIn(locale).ui.example.replace('{name}', show.slice(show.lastIndexOf('-') + 1));
-  const least = String(Math.max(height, 64) + 2);
-  return `<iframe class="najimu-example" title="${title}" data-show="${show}" loading="lazy" style="min-height:${least}px"></iframe>\n`;
+/** 動く見本を、コードの前の行に足す（site/view/liveExample.tsx）。`live` のコードの無いページはそのまま */
+function withExamples(page: string, markdown: string): string {
+  const live = new Map(
+    parseBlocks(page, markdown).flatMap(({ line, attrs }) => {
+      const [file, height] = [attrs.get('file'), attrs.get('live')];
+      return file === undefined || height === undefined
+        ? []
+        : [
+            [
+              line,
+              `<LiveExample show="${exampleKey(page, file)}" height="${String(Number(height))}" />\n\n`,
+            ] as const,
+          ];
+    }),
+  );
+  return markdown
+    .split('\n')
+    .map((line, i) => `${live.get(i + 1) ?? ''}${line}`)
+    .join('\n');
 }
 
-type Token = { type: string; info: string; content: string };
-
-/** 1 ページの印を、見本と表に置き換える。`makeHtml` は HTML のトークンを作る（markdown-it のものをもらう） */
-export function withUi<T extends Token>(
-  page: string,
-  tokens: readonly T[],
+/** 1 ページの印を、見本と表に置き換える */
+export function withUi(
+  file: string,
+  markdown: string,
   described: () => ReadonlyMap<string, Described>,
-  makeHtml: (html: string) => T,
-): T[] {
-  const { code: locale, source = page } = translationOf(page) ?? {};
-  return tokens.flatMap((token) => {
-    if (token.type === 'fence') {
-      const file = /(?:^| )file=(?<path>\S+)/u.exec(token.info)?.groups?.['path'];
-      const live = /(?:^| )live(?:=(?<height>\d+))?(?: |$)/u.exec(token.info);
-      if (file === undefined || live === null) return [token];
-      const height = Number(live.groups?.['height'] ?? 0);
-      return [makeHtml(exampleFrame(exampleKey(source, file), height, locale)), token];
-    }
-    const names = /^<!-- props: (?<names>[\w ]+) -->\s*$/u.exec(token.content)?.groups?.['names'];
-    if (token.type !== 'html_block' || names === undefined) return [token];
-    return names.split(' ').map((name) => {
-      const found = described().get(name);
-      if (found === undefined) throw new Error(`docs/${page}: ${name} は Najimu に無い`);
-      return makeHtml(propsTable(found, locale));
-    });
-  });
+): string {
+  const { code: language, source = file } = translationOf(file) ?? {};
+  return withExamples(source, markdown).replaceAll(
+    /^<!-- props: (?<names>[\w ]+) -->$/gmu,
+    (_, names: string) =>
+      names
+        .split(' ')
+        .map((name) => {
+          const found = described().get(name);
+          if (found === undefined) throw new Error(`docs/${file}: ${name} は Najimu に無い`);
+          return propsTable(found, language);
+        })
+        .join(''),
+  );
 }

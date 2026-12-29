@@ -190,9 +190,9 @@ export default function ThemeSwitch() {
 - **2 つのアイランドのトーストを、重ならないように並べること。** `Toasts` はアイランドごとにあるので、同時に出すと重なることがあります。関係のあるものは
   1 つのアイランドにまとめてください
 
-## 0.2.0-alpha.5 以前のバージョン {#version-020-alpha5-and-earlier}
+## 0.2.0-alpha.6 以前のバージョン {#version-020-alpha6-and-earlier}
 
-0.2.0-alpha.5 以前では、設定が 1 つ要ります。`astro.config.mjs` で、Najimu のパッケージを Vite が読むようにします。
+0.2.0-alpha.6 以前では、設定が 1 つ要ります。`astro.config.mjs` で、Najimu のパッケージを Vite が読むようにします。
 
 ```js nocheck
 import react from '@astrojs/react';
@@ -212,4 +212,4 @@ export default defineConfig({
 `bun astro add preact` で入れます。部品は `@najimu/ui/preact` から、フックは `preact/hooks` から import してください。
 フォームは、`action` に関数を渡す代わりに `onSubmit` を使います。ほかはこのページのとおりです。
 
-<!-- translated from: ce4d336efeb5 -->
+<!-- translated from: 2bb97ad475b4 -->
