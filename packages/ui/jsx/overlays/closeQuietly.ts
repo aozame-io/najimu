@@ -1,6 +1,15 @@
 import { useLayoutEffect } from '#jsx';
 
 /**
+ * Safari leaves the focus in a dialog that fades away, when it was nowhere before. What is typed then would go into a field
+ * that nobody sees.
+ */
+function letGo(dialog: HTMLDialogElement): void {
+  const at = document.activeElement;
+  if (!dialog.open && at instanceof HTMLElement && dialog.contains(at)) at.blur();
+}
+
+/**
  * Closes a dialog for the app, which knows of it. The `close` event comes a little later, when the app may
  * have opened the dialog again: told then, it would close that one.
  */
@@ -11,6 +20,7 @@ export function closeQuietly(dialog: HTMLDialogElement): void {
     once: true,
   });
   dialog.close();
+  letGo(dialog);
 }
 
 /**
