@@ -2,6 +2,8 @@
 
 /** How long the list of numbers of a text is. */
 export const DIMENSIONS = 384;
+/** In the table of words, row 0 is the start of a text and row 1 its end. The words come after them. */
+export const FIRST_WORD = 2;
 
 /** Beside the words of the search. */
 export const FOLDER = 'search/';

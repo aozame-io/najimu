@@ -8,8 +8,8 @@
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
-import { FIRST_WORD, type Model } from './encoder';
-import { DIMENSIONS } from './files';
+import type { Model } from './encoder';
+import { DIMENSIONS, FIRST_WORD } from './files';
 
 const FROM =
   'https://raw.githubusercontent.com/aozame-io/najimu/9654a5c588d2e84e4176719d8cfdd63540f51331/';
