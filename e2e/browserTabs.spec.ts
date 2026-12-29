@@ -10,8 +10,9 @@ const titles = (row: Locator): Promise<string[]> =>
 const rowOf = (page: Page, name: string): Locator => page.getByRole('tablist', { name });
 const tab = (page: Page, name: string): Locator => page.getByRole('tab', { name });
 
-/** Takes a tab, and lets it go there. */
+/** Takes a tab, and brings it there. After another one has left, it first glides to its place: `hover` waits. */
 async function carry(page: Page, from: Locator, x: number, y: number): Promise<void> {
+  await from.hover();
   const start = await middleOf(from);
   await page.mouse.move(start.x, start.y);
   await page.mouse.down();
