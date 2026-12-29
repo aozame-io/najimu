@@ -61,6 +61,8 @@ const slips = (word: string): number | false => {
   return first >= PARTS && first < PARTS + 1024 ? false : 0.2;
 };
 
+const flat = (text: string): string => text.trim().toLowerCase();
+
 /** The text around the words that were typed. */
 export function excerpt(text: string, words: string): string {
   const lower = text.toLowerCase();
@@ -85,11 +87,17 @@ export function searchIn(entries: readonly Entry[]): Search {
     // Where all the words are, and only without any such place where one of them is
     const both = index.search(words, { ...boost, combineWith: 'AND' });
     const hits = both.length === 0 ? index.search(words, boost) : both;
-    const found = hits.slice(0, MOST).flatMap(({ id }) => {
-      const entry = byId.get(String(id));
-      if (entry === undefined) return [];
+    const entriesOf = hits.flatMap(({ id }) => byId.get(String(id)) ?? []);
+    // What is called just so comes first, a page before a heading. Many rows of another page would push it down
+    const asked = flat(words);
+    const rankOf = ({ title, page }: Entry): number => {
+      if (flat(title) !== asked) return 2;
+      return page === undefined ? 0 : 1;
+    };
+    const sorted = entriesOf.toSorted((one, other) => rankOf(one) - rankOf(other));
+    const found = sorted.slice(0, MOST).map((entry) => {
       const { title, page = title, text } = entry;
-      return [{ id: entry.id, title, group: page, description: excerpt(text, words) }];
+      return { id: entry.id, title, group: page, description: excerpt(text, words) };
     });
     // The hits of a page stay together, at the place of its best one
     return [...Map.groupBy(found, ({ group }) => group).values()].flat();

@@ -56,6 +56,24 @@ describe('検索', () => {
     expect(search('予算')).toEqual([]);
   });
 
+  test('打った言葉とぴったり同じ題のページが、よく当たるほかのページより先に来る', () => {
+    const text = 'React React React';
+    const page = 'React Router';
+    const { withWords } = searchIn([
+      { id: 'router', title: page, text },
+      { id: 'router#use', title: 'Use React', page, text },
+      { id: 'router#more', title: 'React and more', page, text },
+      { id: 'faq#react', title: 'React', page: 'Questions', text: 'Yes' },
+      { id: 'react', title: 'React', text: `Set up ${'the app and its parts '.repeat(20)}` },
+    ]);
+    expect(
+      withWords('react ')
+        .map(({ id }) => id)
+        .slice(0, 2),
+    ).toEqual(['react', 'faq#react']);
+    expect(withWords('react router')[0]?.id).toBe('router');
+  });
+
   test('意味の近いものは、ページの名前も付けて 1 つのまとまりにする。もう無い見出しは出ない', () => {
     expect(near(['ja/dates#range', 'ja/gone'], '近い')).toEqual([
       {
