@@ -23,3 +23,6 @@ test-results/
 .sodatsu
 .sodatsu-cache
 site/.vitepress/dev-report
+
+# scripts/demo.ts が撮る説明動画
+/demo-videos
