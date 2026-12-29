@@ -17,3 +17,15 @@ dialog.palette {
 .none {
   color: var(--najimu-text-muted);
 }
+
+.close {
+  position: absolute;
+  inset-block-start: var(--najimu-space-m);
+  inset-inline-end: var(--najimu-space-m);
+}
+
+@media not (pointer: coarse) {
+  .close {
+    display: none;
+  }
+}

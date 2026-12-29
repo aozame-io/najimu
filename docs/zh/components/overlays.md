@@ -420,7 +420,7 @@ export default function Commands() {
 }
 ```
 
-按 Esc 或点按外侧即可关闭。`keys` 只是显示快捷键，监听按键由你的应用负责。这里的所有操作也应该能通过其他方式完成。
+按 Esc 或点按外侧即可关闭，触摸屏上还会显示关闭按钮。`keys` 只是显示快捷键，监听按键由你的应用负责。这里的所有操作也应该能通过其他方式完成。
 
 如果还要在服务器上查找（例如客户），请传入 `onSearch`。文字每次变化时都会调用它，此时面板按原样显示 `commands`，所以应用自己的操作也要由你筛选。查找期间请像
 [`ComboBox`](./choosing.md#find-by-typing) 一样用 `loading` 告知。
@@ -428,4 +428,4 @@ export default function Commands() {
 
 <!-- props: CommandPalette Command -->
 
-<!-- translated from: c1305cdd6aea -->
+<!-- translated from: 95c83a8cfcd2 -->

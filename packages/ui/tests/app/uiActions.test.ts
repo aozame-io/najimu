@@ -144,6 +144,25 @@ describe('a palette whose commands are found elsewhere', () => {
     expect(onClose).toHaveBeenCalledTimes(1);
   });
 
+  test('is closed by its button, which comes after the field', async () => {
+    const onClose = mock();
+    draw(ui.CommandPalette, {
+      title: 'Go to',
+      searchLabel: 'Find',
+      commands: COMMANDS,
+      onClose,
+      open: true,
+    });
+    await flush();
+    const [field, close] = all('dialog :is(input, button)');
+    expect(field?.tagName).toBe('INPUT');
+    expect(close?.getAttribute('aria-label')).toBe('Close');
+    close?.click();
+    await flush(60);
+    expect(onClose).toHaveBeenCalledTimes(1);
+    expect(one('dialog').hasAttribute('open')).toBe(false);
+  });
+
   test('keeps the choice on `ready` when others come above it, until the arrows are used', async () => {
     const run = mock<(id: string) => void>();
     const show = (ids: readonly string[], ready?: string) =>

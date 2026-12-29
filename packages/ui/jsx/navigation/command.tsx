@@ -1,8 +1,10 @@
 /** @jsxRuntime automatic */
 /** @jsxImportSource #jsx */
 import { wordsOf } from '#core/internal';
+import { CloseIcon } from '#icons';
 import { useEffect, useId, useLayoutEffect, useRef, useState } from '#jsx';
 
+import { IconButton } from '../buttons/button';
 import { LoadLine } from '../feedback/loadParts';
 import { loadState, type LoadProps } from '../feedback/loadState';
 import { TextField } from '../forms/field';
@@ -185,6 +187,10 @@ export function CommandPalette({
       <VisuallyHidden status>
         {state.said ?? (text === '' ? null : countOf(shown.length))}
       </VisuallyHidden>
+      {/* Last, so that the field has the focus. Only seen where a finger is the pointer: a keyboard has Escape */}
+      <span className={s['close']}>
+        <IconButton size="s" icon={<CloseIcon />} label={words.close} onClick={leave} />
+      </span>
     </Dialog>
   );
 }
