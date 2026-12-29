@@ -1,6 +1,17 @@
 export { DataGrid, type DataGridProps, type GridColumn } from './dataGrid';
 export { Board, type BoardColumn, type BoardProps } from './board';
 export { Dashboard, type DashboardItem, type DashboardProps } from './dashboard';
+export { WidgetDashboard } from './widgetDashboard';
+export type {
+  DashboardWidget,
+  WidgetCells,
+  WidgetDashboardProps,
+  WidgetDraw,
+  WidgetField,
+  WidgetPlace,
+  WidgetSettings,
+  WidgetSize,
+} from './widgetTypes';
 export { Schedule, type ScheduleEvent, type ScheduleProps, type ScheduleView } from './schedule';
 export {
   EventTimeline,

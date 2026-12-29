@@ -141,3 +141,28 @@
   font-variant-numeric: tabular-nums;
   text-align: end;
 }
+
+/* As large as there is room, beside its parts or above them */
+.donut.is-filling {
+  height: 100%;
+  container-type: size;
+}
+
+.is-filling > .ring {
+  width: min(100cqh, 45cqw);
+}
+
+.is-filling > .parts {
+  flex-basis: 0;
+  min-width: 130px;
+}
+
+.is-filling .total {
+  font-size: clamp(var(--najimu-text-s), 14cqmin, var(--najimu-text-xl));
+}
+
+@container (max-width: 280px) {
+  .is-filling > .ring {
+    width: min(100cqw, 50cqh);
+  }
+}

@@ -13,3 +13,9 @@ export const styleOf = (style: Record<string, string>): Record<string, string> =
  */
 export const markOf = (color: string, at: number): Record<string, string> | undefined =>
   at === 0 ? undefined : { '--mark': color };
+
+/** How high a plot is: so many px, or `fill`, as high as what the chart is in leaves it. */
+export type ChartHeight = number | 'fill';
+/** What the CSS is told of the height. With `fill` the figure has the class `is-filling` too. */
+export const heightOf = (height: ChartHeight): string =>
+  height === 'fill' ? '100%' : `${String(height)}px`;

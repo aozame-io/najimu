@@ -12,6 +12,27 @@ export type DashboardWords = {
   taller: string;
   /** Said after its size changed: `Orders, 2 wide, 1 high`. */
   resized: (title: string, width: number, height: number) => string;
+  /** Said after it came to other cells of a `WidgetDashboard`: `Orders, column 2, row 1`. */
+  placed: (title: string, column: number, row: number) => string;
+  /** The widgets that an app has, in a list beside the dashboard. */
+  widgetList: string;
+  /** Below that: what to do with them. */
+  widgetListHint: string;
+  /** One of them, which a press adds: `Add Orders`. */
+  addWidget: (title: string) => string;
+  /** Said after it came to the dashboard. */
+  added: (title: string) => string;
+  /** A widget while the dashboard is edited: a press opens the panel with its settings. */
+  editWidget: (title: string) => string;
+  /** That panel, and what it asks for beside what the app does. */
+  widgetSettings: string;
+  widgetTitle: string;
+  widgetPlace: string;
+  widgetColumn: string;
+  widgetRow: string;
+  widgetWidth: string;
+  widgetHeight: string;
+  removeWidget: string;
   /** Said after it was taken away. */
   removed: (title: string) => string;
 };
@@ -25,6 +46,20 @@ export const enDashboard: DashboardWords = {
   shorter: 'Shorter',
   taller: 'Taller',
   resized: (title, width, height) => `${title}, ${String(width)} wide, ${String(height)} high`,
+  placed: (title, column, row) => `${title}, column ${String(column)}, row ${String(row)}`,
+  widgetList: 'Widgets',
+  widgetListHint: 'Drag one to its place, or press it.',
+  addWidget: (title) => `Add ${title}`,
+  added: (title) => `${title} added`,
+  editWidget: (title) => `Edit ${title}`,
+  widgetSettings: 'Edit widget',
+  widgetTitle: 'Title',
+  widgetPlace: 'Place and size',
+  widgetColumn: 'Column',
+  widgetRow: 'Row',
+  widgetWidth: 'Width',
+  widgetHeight: 'Height',
+  removeWidget: 'Remove from the dashboard',
   removed: (title) => `${title} removed`,
 };
 
@@ -37,6 +72,21 @@ export const jaDashboard: DashboardWords = {
   shorter: '高さを低く',
   taller: '高さを高く',
   resized: (title, width, height) => `${title}、幅 ${String(width)}、高さ ${String(height)}`,
+  placed: (title, column, row) =>
+    `${title}、左から ${String(column)} 列目、上から ${String(row)} 行目`,
+  widgetList: 'ウィジェット',
+  widgetListHint: '置きたい所へドラッグするか、押すと追加できます。',
+  addWidget: (title) => `${title}を追加`,
+  added: (title) => `${title}を追加しました`,
+  editWidget: (title) => `${title}を編集`,
+  widgetSettings: 'ウィジェットの編集',
+  widgetTitle: '題名',
+  widgetPlace: '位置と大きさ',
+  widgetColumn: '左から',
+  widgetRow: '上から',
+  widgetWidth: '幅',
+  widgetHeight: '高さ',
+  removeWidget: 'ダッシュボードから外す',
   removed: (title) => `${title}を外しました`,
 };
 
@@ -49,5 +99,19 @@ export const zhHansDashboard: DashboardWords = {
   shorter: '变矮',
   taller: '变高',
   resized: (title, width, height) => `${title}，宽 ${String(width)}，高 ${String(height)}`,
+  placed: (title, column, row) => `${title}，第 ${String(column)} 列，第 ${String(row)} 行`,
+  widgetList: '小组件',
+  widgetListHint: '拖到想放的位置，或点按添加。',
+  addWidget: (title) => `添加${title}`,
+  added: (title) => `已添加${title}`,
+  editWidget: (title) => `编辑${title}`,
+  widgetSettings: '编辑小组件',
+  widgetTitle: '标题',
+  widgetPlace: '位置和大小',
+  widgetColumn: '列',
+  widgetRow: '行',
+  widgetWidth: '宽',
+  widgetHeight: '高',
+  removeWidget: '从仪表盘移除',
   removed: (title) => `已移除${title}`,
 };

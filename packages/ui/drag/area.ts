@@ -205,9 +205,15 @@ export function dragArea(root: HTMLElement, options: () => DragOptions): DragAre
     const place = item.parentElement?.closest<HTMLElement>(PLACE);
     const ids = idsWith(item);
     if (!place || !allows(ids, place)) return;
-    const by = e.shiftKey ? SMALL_STEP : STEP;
+    const { onPush } = options();
+    const inPixels = e.shiftKey ? SMALL_STEP : STEP;
+    const by = onPush === undefined ? inPixels : 1;
     const x = { ArrowLeft: -by, ArrowRight: by }[e.key] ?? 0;
     const y = { ArrowUp: -by, ArrowDown: by }[e.key] ?? 0;
+    if (onPush !== undefined) {
+      if (x !== 0 || y !== 0) onPush({ ids, x, y });
+      return;
+    }
     const [box, around] = [restingBox(item), restingBox(place)];
     const at = {
       x: Math.max(0, Math.round(box.left - around.left + place.scrollLeft - place.clientLeft + x)),

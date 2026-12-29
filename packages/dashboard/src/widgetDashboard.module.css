@@ -1,0 +1,418 @@
+/* It has the focus only for a moment, after its last widget was removed */
+.dashboard:focus {
+  outline: none;
+}
+
+.opener {
+  display: inline-block;
+  margin-bottom: var(--najimu-space-l);
+}
+
+.parts {
+  display: flex;
+  gap: var(--najimu-space-l);
+  align-items: flex-start;
+}
+
+/* With both panels open the cells get narrower. At some point it is moved to the side instead */
+.stage {
+  flex: 1;
+  min-width: 0;
+}
+
+.is-editing .stage {
+  /* Room for the line around the one that was pressed */
+  padding: var(--najimu-space-2xs) var(--najimu-space-2xs) var(--najimu-space-l);
+  margin: calc(-1 * var(--najimu-space-2xs));
+  overflow: auto hidden;
+}
+
+.grid {
+  --gap: var(--najimu-space-l);
+
+  display: grid;
+  grid-template-rows: repeat(var(--rows), var(--cell-height));
+  grid-template-columns: repeat(var(--columns), minmax(0, 1fr));
+  grid-auto-rows: var(--cell-height);
+  gap: var(--gap);
+  padding: 0;
+  margin: 0;
+  list-style: none;
+}
+
+.is-editing .grid {
+  min-width: calc(var(--columns) * (0.6 * var(--cell-width) + var(--gap)) - var(--gap));
+  background-image: radial-gradient(circle, var(--najimu-border) 1px, transparent 1.5px);
+  background-position: calc(var(--gap) / -2) calc(var(--gap) / -2);
+  background-size: calc((100% + var(--gap)) / var(--columns)) calc(var(--cell-height) + var(--gap));
+  border-radius: var(--najimu-radius-m);
+}
+
+/* On a phone what is in a widget needs more lines: a row is as high as that */
+.is-stacked .grid {
+  grid-template-rows: none;
+  grid-auto-rows: minmax(var(--cell-height), auto);
+}
+
+.widget {
+  position: relative;
+  min-width: 0;
+}
+
+.frame,
+.item,
+.card {
+  box-sizing: border-box;
+  height: 100%;
+}
+
+.frame {
+  position: relative;
+}
+
+.card {
+  display: flex;
+  flex-direction: column;
+}
+
+.head {
+  display: flex;
+  flex: none;
+  gap: var(--najimu-space-xs);
+  align-items: center;
+  min-height: var(--najimu-control-s);
+  margin-bottom: var(--najimu-space-s);
+}
+
+.title {
+  flex: 1;
+  min-width: 0;
+  margin: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  font-size: var(--najimu-text-m);
+  font-weight: var(--najimu-weight-medium);
+  white-space: nowrap;
+}
+
+.hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  min-height: 0;
+  margin: 0;
+  overflow: hidden;
+  white-space: nowrap;
+  clip-path: inset(50%);
+}
+
+.actions {
+  display: flex;
+  flex: none;
+  margin-inline-start: auto;
+}
+
+/* What says its title itself keeps its room: the buttons are in the corner */
+.head.is-aside {
+  position: absolute;
+  inset-block-start: var(--najimu-space-s);
+  inset-inline-end: var(--najimu-space-s);
+  z-index: var(--najimu-layer-raised);
+  margin: 0;
+}
+
+/* As large as its cells, whatever is in it. The rest of that is scrolled */
+.content {
+  flex: 1;
+  min-width: 0;
+  min-height: 0;
+  padding: var(--najimu-space-2xs);
+  margin: calc(-1 * var(--najimu-space-2xs));
+  overflow: auto;
+}
+
+.is-stacked .content {
+  overflow: visible;
+}
+
+.item:focus-visible {
+  outline: 2px solid var(--najimu-accent-text);
+  outline-offset: 2px;
+}
+
+/* Pressed and dragged as one thing */
+.is-editing .item {
+  -webkit-touch-callout: none;
+  cursor: grab;
+  user-select: none;
+  border-radius: var(--najimu-radius-m);
+}
+
+.is-editing .item:active {
+  cursor: grabbing;
+}
+
+.is-editing .content {
+  overflow: hidden;
+}
+
+.widget.is-picked .card {
+  border-color: var(--najimu-accent-mark);
+  box-shadow: 0 0 0 1px var(--najimu-accent-mark);
+}
+
+/* Where it goes when it is let go */
+.target,
+.is-sized::before,
+.widget:has([data-dragging])::before {
+  background: var(--najimu-surface-hover);
+  border: 1px dashed var(--najimu-accent-mark);
+  border-radius: var(--najimu-radius-m);
+}
+
+.is-sized::before,
+.widget:has([data-dragging])::before {
+  position: absolute;
+  inset: 0;
+  content: "";
+}
+
+.widget:has([data-dragging]) .corner {
+  display: none;
+}
+
+/* Under the pointer it is just as large as it was pulled, and its cells show behind it */
+.widget.is-sized {
+  z-index: var(--najimu-layer-raised);
+}
+
+.is-sized > .frame {
+  position: absolute;
+  inset-block-start: 0;
+  inset-inline-start: 0;
+  width: var(--sized-width);
+  height: var(--sized-height);
+}
+
+.widget.is-sized .card,
+.dashboard > [data-drag-preview] .card {
+  border-color: var(--najimu-accent-mark);
+  box-shadow: var(--najimu-shadow-m);
+}
+
+/* Not the one that was pressed, nor the one that is pulled */
+.is-editing .widget:not(.is-picked, .is-sized):hover .card {
+  border-color: var(--najimu-text-muted);
+}
+
+/* As wide as the gap beside it. A line shows where it can be pulled */
+.edge {
+  position: absolute;
+  touch-action: none;
+}
+
+.edge.is-aside {
+  inset-block: var(--najimu-space-m) var(--najimu-control-s);
+  inset-inline-end: calc(var(--najimu-space-l) / -2);
+  width: var(--najimu-space-l);
+  cursor: ew-resize;
+}
+
+.edge.is-below {
+  inset-block-end: calc(var(--najimu-space-l) / -2);
+  inset-inline: var(--najimu-space-m) var(--najimu-control-s);
+  height: var(--najimu-space-l);
+  cursor: ns-resize;
+}
+
+.edge::after {
+  position: absolute;
+  inset: 0;
+  width: 3px;
+  margin-inline: auto;
+  content: "";
+  background: var(--najimu-accent-mark);
+  border-radius: var(--najimu-radius-full);
+  opacity: 0;
+}
+
+.edge.is-below::after {
+  width: auto;
+  height: 3px;
+  margin: auto 0;
+}
+
+.edge:hover::after,
+.edge:active::after {
+  opacity: 1;
+}
+
+button.corner {
+  position: absolute;
+  inset-block-end: var(--najimu-space-2xs);
+  inset-inline-end: var(--najimu-space-2xs);
+  touch-action: none;
+  cursor: nwse-resize;
+}
+
+button.corner:dir(rtl) {
+  cursor: nesw-resize;
+}
+
+.corner:dir(rtl) svg {
+  transform: scaleX(-1);
+}
+
+/* The panels at the sides. They stay in the window while the dashboard is scrolled */
+.side {
+  position: sticky;
+  top: var(--najimu-space-l);
+  box-sizing: border-box;
+  flex: none;
+  width: var(--side-width);
+  max-height: calc(100dvh - 2 * var(--najimu-space-l));
+  background: var(--najimu-surface);
+  border: 1px solid var(--najimu-border);
+  border-radius: var(--najimu-radius-m);
+}
+
+.side.is-closed {
+  display: none;
+}
+
+.side-body {
+  box-sizing: border-box;
+  max-height: inherit;
+  padding: var(--najimu-space-l);
+  overflow: auto;
+  overscroll-behavior-y: contain;
+}
+
+.side-head {
+  display: flex;
+  gap: var(--najimu-space-s);
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: var(--najimu-space-m);
+}
+
+.side-title {
+  margin: 0;
+  font-size: var(--najimu-text-m);
+  font-weight: var(--najimu-weight-medium);
+}
+
+/* No room beside the dashboard: at the bottom of the window, so that the widgets above can be seen */
+.is-narrow .side {
+  position: fixed;
+  inset: auto 0 0;
+  z-index: var(--najimu-layer-sticky);
+  width: auto;
+  max-height: 50dvh;
+  padding-bottom: var(--najimu-safe-bottom);
+  border-width: 1px 0 0;
+  border-radius: var(--najimu-radius-m) var(--najimu-radius-m) 0 0;
+  box-shadow: var(--najimu-shadow-m);
+}
+
+.is-narrow .side > [role="separator"] {
+  display: none;
+}
+
+.hint {
+  margin: 0 0 var(--najimu-space-m);
+  font-size: var(--najimu-text-s);
+  color: var(--najimu-text-muted);
+}
+
+.list {
+  display: grid;
+  gap: var(--najimu-space-m);
+  padding: 0;
+  margin: 0;
+  list-style: none;
+}
+
+.choice {
+  -webkit-touch-callout: none;
+  box-sizing: border-box;
+  display: flex;
+  gap: var(--najimu-space-m);
+  align-items: center;
+  padding: var(--najimu-space-m);
+  cursor: grab;
+  user-select: none;
+  background: var(--najimu-surface);
+  border: 1px solid var(--najimu-border);
+  border-radius: var(--najimu-radius-m);
+}
+
+.choice:hover {
+  background: var(--najimu-surface-hover);
+}
+
+.choice:focus-visible {
+  outline: 2px solid var(--najimu-accent-text);
+  outline-offset: 2px;
+}
+
+.dashboard > [data-drag-preview] .choice {
+  height: auto;
+  box-shadow: var(--najimu-shadow-m);
+}
+
+/* As large as widgetList.tsx makes what is drawn in it */
+.picture {
+  display: grid;
+  flex: none;
+  grid-template: 100% / 100%;
+  place-items: center;
+  width: 88px;
+  height: 60px;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.picture > :is(img, svg) {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.small {
+  flex: none;
+}
+
+.about {
+  min-width: 0;
+}
+
+.name {
+  font-weight: var(--najimu-weight-medium);
+  overflow-wrap: anywhere;
+}
+
+.description {
+  font-size: var(--najimu-text-s);
+  color: var(--najimu-text-muted);
+}
+
+.fields {
+  display: grid;
+  gap: var(--najimu-space-l);
+}
+
+.numbers {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--najimu-space-m);
+}
+
+.numbers * {
+  min-width: 0;
+}
+
+/* Over the page, with some of it left to see where one is */
+.large.large {
+  width: calc(100vw - 2 * var(--najimu-space-xl));
+}

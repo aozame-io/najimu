@@ -160,6 +160,7 @@ export const TITLES_ZH: Readonly<Record<string, string>> = {
   'Cards in columns': '分列的卡片',
   'Assistant replies': '助手的回复',
   'Widgets to arrange': '可排列的小组件',
+  'Widgets from a list, in any place and size': '从列表添加、位置和大小自由的小组件',
   'Several email addresses': '多个邮箱地址',
   'Invitation of people': '邀请他人的表单',
   'Members and their roles': '成员及其角色',

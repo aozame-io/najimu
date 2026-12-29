@@ -76,7 +76,7 @@ also has a table of the props, made from the source.
 - `DrawArea`, `drawingSvg`: [Drawing on photos and pages](./drawing.md)
 - `PageTools`: [Tools for looking at a page](./page-tools.md)
 - `PictureButton`: [Save a part of the page as a picture](./picture-button.md)
-- `Dashboard`, `TimeRangePicker`, `RefreshButton`, `QueryField`, `LogView`, `TraceView`, `AlertList`, `ServiceGoal`: [Dashboards](./dashboards.md)
+- `Dashboard`, `WidgetDashboard`, `TimeRangePicker`, `RefreshButton`, `QueryField`, `LogView`, `TraceView`, `AlertList`, `ServiceGoal`: [Dashboards](./dashboards.md)
 - `MemberList`, `InviteForm`, `EmailsField`, `InvitationList`, `PermissionTable`, `OrgChart`, `OrgEditor`, `OrgSelect`, `OrgSwitcher`: [Organizations](./organizations.md)
 - `TiltCard`, `PaymentCard`, `MemberCard`, `Ticket`: [Cards and tickets](./cards.md)
 - `Avatar`, `AvatarGroup`, `Code`, `CodeBlock`, `Kbd`, `Highlight`, `RelativeTime`: [Data](./data.md#people-code-and-keys)

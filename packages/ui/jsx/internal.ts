@@ -1,6 +1,7 @@
 /** For the other packages of Najimu, which are of the same version. It may change in any release. */
+export { type Box, comeFrom, seenBox } from '../drag/boxes';
 export { edgeScroll } from '../drag/edges';
-export { type DragStep, dragHandle } from '../drag/index';
+export { type DragDrop, type DragStep, dragHandle } from '../drag/index';
 export { ariaBool } from './lib/aria';
 export { useClosedLast } from './overlays/closeQuietly';
 export { command } from './overlays/commandFor';
@@ -80,7 +81,8 @@ export {
 export { afterHold, followDrag } from './lists/reorder';
 export { sliderStyles } from './forms/sliderStyles';
 export { Track } from './forms/slider';
-export { useSide } from './layout/appSides';
+export { type SideShape, useSide, useSideWidth } from './layout/appSides';
+export { SideHandle } from './layout/sideHandle';
 export { holdSideWidth, type SideSize } from './layout/sideWidth';
 export { swallowClick } from './lists/swipe';
 export { tableStyles } from './table/tableStyles';

@@ -4,6 +4,7 @@ export const NAMES_ZH: Readonly<Record<string, string>> = {
   'Card Parts': '卡片的各部分',
   Circle: '圆环',
   Dashboard: '仪表盘',
+  WidgetDashboard: '自由组合的仪表盘',
   Found: '搜索到的词',
   Group: '连在一起',
   Groups: '大小与头像组',

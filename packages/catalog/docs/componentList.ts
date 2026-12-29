@@ -257,6 +257,7 @@ export const GROUPS: Record<string, Planned[]> = {
     { title: 'Words about the fields of a screen', have: 'GuideTips' },
     { title: 'Cards in columns', have: 'Board' },
     { title: 'Widgets to arrange', have: 'Dashboard' },
+    { title: 'Widgets from a list, in any place and size', have: 'WidgetDashboard' },
     { title: 'Members and their roles', have: 'MemberList' },
     { title: 'Open invitations', have: 'InvitationList' },
     { title: 'What each role may do', have: 'PermissionTable' },

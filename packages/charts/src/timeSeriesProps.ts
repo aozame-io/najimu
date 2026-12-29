@@ -1,4 +1,5 @@
 /** What the time series chart takes. */
+import type { ChartHeight } from './cx';
 import type { ChartColor, ChartFormat, ChartMark, ChartRow } from './data';
 import type { StateProps } from './state';
 
@@ -71,8 +72,11 @@ export type TimeSeriesChartProps = StateProps & {
   stats?: readonly TimeStat[];
   /** The names of the series below the plot, which also hide and show them. Left out, they are there when there are two or more, or `stats`. */
   legend?: boolean;
-  /** The height of the plot in pixels, without the legend and the times. Left out, 200. */
-  height?: number;
+  /**
+   * The height of the plot in pixels, without the legend and the times. Left out, 200.
+   * `fill` takes the height of what the chart is in, which has to have one, as a widget of a dashboard does.
+   */
+  height?: ChartHeight;
   /** `false` takes away the link that opens the numbers as a table. Screen readers get the table either way. */
   table?: boolean;
   /** The heading of the first column of the table. Left out: "Time", in the language of the app. */

@@ -880,6 +880,15 @@ export default function Profit() {
 軸の数は 1 万から短く書きます（`$15K`）。ポインターを重ねたときと表では省かずに書きます。行が多いと、軸の下の名前は一部だけになり、
 狭い場所ではさらに減ります。
 
+## 置いた所の高さに合わせる {#as-high-as-its-place}
+
+チャートの幅は置いた所に合い、高さは `height` のピクセル数になります。`height="fill"` にすると高さも置いた所に合い、その高さが変わるとチャートも伸び縮みします。
+使う人が[大きさを変えるウィジェット](./components/dashboards.md#a-dashboard-that-people-make-themselves)の中や、背の高いものの隣で使います。
+
+- 置く所に、決まった高さが要ります。無いと、合わせる高さがありません
+- `LineChart`、`BarChart`、`TimeSeriesChart`、`ScatterChart`、`Histogram`、`CandlestickChart`、`Treemap`、`DonutChart` で使えます
+- 低いチャートでは、`table={false}` を付けると表へのリンクの分だけ広く使えます。スクリーンリーダーには表が残ります
+
 ## 色 {#colors}
 
 色が 1 つだけのチャートは、アプリの主な色（`UiProvider` の `accent`）になります。系列が 1 つのもの、`BarList`、`Sparkline`、`Heatmap`、地図の濃淡です。
@@ -961,4 +970,4 @@ export const style = `<style>${css.join('\n')}</style>`;
 値の軸が 2 本あるチャートはありません。それにはチャートのライブラリを使い、上のチャートの色を渡してください。
 世界地図は [`@najimu/maps`](./maps.md) にあります。
 
-<!-- translated from: 6e1895c3bb62 -->
+<!-- translated from: 32c0bc62a21c -->

@@ -113,10 +113,134 @@ Screen readers hear where the widget is now and how large it is. In one column t
 
 A widget has a place in the order and not a position on a grid. That way the same arrangement works in four columns, in two and on a
 phone, and it is read in the order in which it is seen. The price is that a space can stay empty beside a large widget: nobody can put
-a widget to the right with nothing to its left.
+a widget to the right with nothing to its left. For that, there is [`WidgetDashboard`](#a-dashboard-that-people-make-themselves).
 
 `Dashboard` has no button to start editing or to add a widget. Those belong to your page: a `Button` that turns `editing` on, and a
 `Menu` of the widgets that are not there yet.
+
+## A dashboard that people make themselves
+
+`WidgetDashboard` is for monitoring and for reports that each person puts together. You say once which widgets your app has, and people take
+them from a list, put them in any place, make them any size and change what they show. For a page whose widgets are given, and where only
+their order matters, `Dashboard` is simpler.
+
+```tsx file=src/MyDashboard.tsx live=720
+import { BarList, LineChart } from '@najimu/charts/react';
+import { WidgetDashboard, type DashboardWidget, type WidgetPlace } from '@najimu/dashboard/react';
+import { Button, Stack, Stat } from '@najimu/ui/react';
+import { useState } from 'react';
+
+const DAYS = [
+  { day: 'Mon', orders: 120 },
+  { day: 'Tue', orders: 98 },
+  { day: 'Wed', orders: 143 },
+  { day: 'Thu', orders: 131 },
+  { day: 'Fri', orders: 170 },
+];
+const PAGES = [
+  { label: 'Home', value: 4210 },
+  { label: 'House blend', value: 1890 },
+  { label: 'Delivery', value: 640 },
+];
+
+const WIDGETS: Record<string, DashboardWidget> = {
+  orders: {
+    title: 'Orders',
+    description: 'One number',
+    titleHidden: true,
+    width: 4,
+    height: 4,
+    fields: [{ type: 'switch', key: 'change', label: 'Compare with last week', initial: true }],
+    draw: ({ settings, title }) => (
+      <Stat label={title} value="1,204" change={settings['change'] ? '+8%' : undefined} />
+    ),
+  },
+  days: {
+    title: 'Orders by day',
+    description: 'A line chart',
+    width: 7,
+    height: 6,
+    draw: ({ title }) => (
+      <LineChart
+        label={title}
+        data={DAYS}
+        x="day"
+        series={[{ key: 'orders', label: 'Orders' }]}
+        height="fill"
+        table={false}
+      />
+    ),
+  },
+  pages: {
+    title: 'Pages by visits',
+    description: 'A ranking',
+    width: 6,
+    height: 5,
+    fields: [{ type: 'number', key: 'count', label: 'How many', initial: 3, min: 1, max: 3 }],
+    draw: ({ settings, title }) => (
+      <BarList label={title} items={PAGES.slice(0, Number(settings['count']))} />
+    ),
+  },
+};
+
+const FIRST: WidgetPlace[] = [
+  { id: 'orders', widget: 'orders', column: 1, row: 1 },
+  { id: 'days', widget: 'days', column: 1, row: 5 },
+];
+
+export default function MyDashboard() {
+  const [items, setItems] = useState(FIRST);
+  const [editing, setEditing] = useState(true);
+  return (
+    <Stack>
+      <Button onClick={() => setEditing(!editing)}>{editing ? 'Done' : 'Edit'}</Button>
+      <WidgetDashboard
+        label="My dashboard"
+        widgets={WIDGETS}
+        items={items}
+        editing={editing}
+        onChange={setItems}
+      />
+    </Stack>
+  );
+}
+```
+
+While `editing`:
+
+- **To add a widget**, drag its card from the list to where it should go, or press the card: it then gets the first room there is. The same widget can be there several times
+- **To move and to resize it**, drag the widget, and its edges or its corner. What is in its way goes down. <kbd>Esc</kbd> cancels
+- **To change what it shows**, press it. A panel opens with its title, your `fields`, its place and its size
+- **With the keyboard**, the arrow keys on a widget move it, and on its corner they resize it. <kbd>Enter</kbd> opens its panel, and <kbd>Delete</kbd> removes it
+
+The list and the panel can be made wider by their edge, and closed. When there is no room for both beside the dashboard, the list closes while
+the panel is open. In a narrow place they come from the bottom of the window. Give `remember` a name, and the browser keeps their width.
+
+### Your widgets
+
+A widget has a title, a few words for the list, and `draw`, which can return any component: one of Najimu, or your own that loads its data.
+Its picture in the list is the widget itself, small. Give it a `picture` when drawing it costs a request.
+
+- `fields` are what people can set. For each you get a control in the panel, and its value in `settings` of `draw`. When `text`, `number`, `switch` and `select` are not enough, `editor` puts your own controls below them
+- `minSize` and `maxSize` are the least and the most it can be, in cells. The same in both, and it cannot be resized
+- A widget has the size that the user gave it, whatever is in it. What does not fit is scrolled. So give a chart [`height="fill"`](../charts.md#as-high-as-its-place)
+
+### Cells instead of columns
+
+There is no fixed number of columns. You choose how large a cell is, and the wider the dashboard, the more of them it has. A cell is at least
+48 px wide and 28 px high. `cells={{ width: 140, height: 120 }}` makes them larger: that is quicker to arrange, and gives fewer sizes.
+
+Where the dashboard is too narrow for what was arranged, the widgets follow each other in the order in which they are read, on a phone one below
+the other. That is only shown and not saved, so they come back to their places with the room. While `editing`, the arrangement always stays, and a dashboard that is
+too narrow is scrolled to the side.
+
+### Saving it
+
+`onChange` gives you plain data: which widget, its column and row, its size, and its title and settings if the user changed them. Save it as it is, and
+hand it back as `items`. A widget that your app no longer has is left out, and one without a `column` and a `row` gets the first room there is. Places count in cells, so
+change the saved ones too if you change `cells` later.
+
+<!-- props: WidgetDashboardProps DashboardWidget WidgetPlace WidgetCells WidgetDraw -->
 
 ## A widget over the whole page
 

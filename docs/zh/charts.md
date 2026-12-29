@@ -870,6 +870,15 @@ export default function Profit() {
 
 在轴上，一万以上的数字用简写（`$15K`）；悬停时和表格中写全。行很多时，轴下只写出部分名称，在窄的位置更少。
 
+## 与所在位置同高 {#as-high-as-its-place}
+
+图表的宽度与所在位置相同，高度是 `height` 的像素数。使用 `height="fill"` 时，高度也与所在位置相同，并随之变化：
+可以用在用户[调整大小的小组件](./components/dashboards.md#a-dashboard-that-people-make-themselves)中，或较高内容的旁边。
+
+- 所在的位置必须有自己的高度，否则没有可以填满的高度
+- `LineChart`、`BarChart`、`TimeSeriesChart`、`ScatterChart`、`Histogram`、`CandlestickChart`、`Treemap` 和 `DonutChart` 都可以使用
+- 加上 `table={false}`，表格的链接就不会占用较矮图表的空间。屏幕阅读器仍然可以读到表格
+
 ## 颜色 {#colors}
 
 只有一种颜色的图表使用应用的主色，即 `UiProvider` 的 `accent`：只有一个系列的图表、`BarList`、`Sparkline`、`Heatmap`，以及地图的深浅。
@@ -949,4 +958,4 @@ export const style = `<style>${css.join('\n')}</style>`;
 任何有两条数值轴的图表。这类图表请使用图表库，并把上面的图表颜色交给它。
 世界地图在 [`@najimu/maps`](./maps.md) 中。
 
-<!-- translated from: 6e1895c3bb62 -->
+<!-- translated from: 32c0bc62a21c -->

@@ -4,7 +4,7 @@ import { useLocale } from '#core';
 import type { ReactElement, ReactNode } from '#jsx';
 
 import { Columns } from './columns';
-import { cx, markOf, styleOf } from './cx';
+import { cx, heightOf, markOf, styleOf, type ChartHeight } from './cx';
 import {
   axisWriterOf,
   colorsOf,
@@ -49,8 +49,11 @@ export type ChartProps = {
   max?: number;
   /** Lines across the plot at a number that matters, such as a goal. The value axis reaches them, unless `min` or `max` leave them out. */
   marks?: readonly ChartMark[];
-  /** The height of the plot in pixels, without the legend and the names. Left out, 200. */
-  height?: number;
+  /**
+   * The height of the plot in pixels, without the legend and the names. Left out, 200.
+   * `fill` takes the height of what the chart is in, which has to have one, as a widget of a dashboard does.
+   */
+  height?: ChartHeight;
   /** The names of the series above the plot. Left out, they are there when there are two or more, or `rowColors`. */
   legend?: boolean;
   /** `false` takes away the link that opens the numbers as a table. Screen readers get the table either way. */
@@ -141,11 +144,11 @@ export function Frame({
   const state = stateOf(own, !hasRows);
   const colors = colorsOf(series);
   const about = {
-    className: cx(s['chart'], className),
+    className: cx(s['chart'], height === 'fill' && s['is-filling'], className),
     'aria-label': label,
     'aria-busy': busyOf(own),
     style: styleOf({
-      '--plot-height': `${height}px`,
+      '--plot-height': heightOf(height),
       '--mark': colors[0] ?? '',
     }),
   };

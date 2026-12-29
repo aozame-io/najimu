@@ -112,9 +112,131 @@ export default function Overview() {
 
 ウィジェットが持つのは並び順で、格子の上の位置ではありません。そのため、同じ配置が 4 列でも 2 列でもスマートフォンでも使え、見える順のとおりに読み上げられます。
 その代わり、大きいウィジェットの横に空きが残ることがあります。左を空けたまま右に置くこともできません。
+どちらも、[`WidgetDashboard`](#a-dashboard-that-people-make-themselves) ならできます。
 
 編集を始めるボタンとウィジェットを足すボタンは `Dashboard` に入っていません。どちらもページの側に置きます。`editing` を切り替える `Button` と、まだ載っていない
 ウィジェットを並べた `Menu` で作れます。
+
+## 使う人が自分で組むダッシュボード {#a-dashboard-that-people-make-themselves}
+
+`WidgetDashboard` は、監視やレポートの画面を一人ひとりが組み立てるための部品です。アプリにあるウィジェットを一度書いておくと、使う人は一覧から選んで好きな位置に置き、
+大きさや見せる内容を変えられます。載せるウィジェットが決まっていて、順番だけを変えられればよいページには、`Dashboard` のほうが簡単です。
+
+```tsx file=src/MyDashboard.tsx live=720
+import { BarList, LineChart } from '@najimu/charts/react';
+import { WidgetDashboard, type DashboardWidget, type WidgetPlace } from '@najimu/dashboard/react';
+import { Button, Stack, Stat } from '@najimu/ui/react';
+import { useState } from 'react';
+
+const DAYS = [
+  { day: 'Mon', orders: 120 },
+  { day: 'Tue', orders: 98 },
+  { day: 'Wed', orders: 143 },
+  { day: 'Thu', orders: 131 },
+  { day: 'Fri', orders: 170 },
+];
+const PAGES = [
+  { label: 'Home', value: 4210 },
+  { label: 'House blend', value: 1890 },
+  { label: 'Delivery', value: 640 },
+];
+
+const WIDGETS: Record<string, DashboardWidget> = {
+  orders: {
+    title: 'Orders',
+    description: 'One number',
+    titleHidden: true,
+    width: 4,
+    height: 4,
+    fields: [{ type: 'switch', key: 'change', label: 'Compare with last week', initial: true }],
+    draw: ({ settings, title }) => (
+      <Stat label={title} value="1,204" change={settings['change'] ? '+8%' : undefined} />
+    ),
+  },
+  days: {
+    title: 'Orders by day',
+    description: 'A line chart',
+    width: 7,
+    height: 6,
+    draw: ({ title }) => (
+      <LineChart
+        label={title}
+        data={DAYS}
+        x="day"
+        series={[{ key: 'orders', label: 'Orders' }]}
+        height="fill"
+        table={false}
+      />
+    ),
+  },
+  pages: {
+    title: 'Pages by visits',
+    description: 'A ranking',
+    width: 6,
+    height: 5,
+    fields: [{ type: 'number', key: 'count', label: 'How many', initial: 3, min: 1, max: 3 }],
+    draw: ({ settings, title }) => (
+      <BarList label={title} items={PAGES.slice(0, Number(settings['count']))} />
+    ),
+  },
+};
+
+const FIRST: WidgetPlace[] = [
+  { id: 'orders', widget: 'orders', column: 1, row: 1 },
+  { id: 'days', widget: 'days', column: 1, row: 5 },
+];
+
+export default function MyDashboard() {
+  const [items, setItems] = useState(FIRST);
+  const [editing, setEditing] = useState(true);
+  return (
+    <Stack>
+      <Button onClick={() => setEditing(!editing)}>{editing ? 'Done' : 'Edit'}</Button>
+      <WidgetDashboard
+        label="My dashboard"
+        widgets={WIDGETS}
+        items={items}
+        editing={editing}
+        onChange={setItems}
+      />
+    </Stack>
+  );
+}
+```
+
+`editing` の間は、次のことができます。
+
+- **足す**: 一覧のカードを、置きたい所へドラッグします。カードを押すと、最初に空いている所に入ります。同じウィジェットをいくつでも置けます
+- **動かす、大きさを変える**: ウィジェットをドラッグすると動き、端や角をドラッグすると大きさが変わります。置いた先にあるものは下へずれます。<kbd>Esc</kbd> で取り消します
+- **見せる内容を変える**: ウィジェットを押すと、題名、`fields` に書いた項目、位置、大きさを変える欄が開きます
+- **キーボード**: ウィジェットの上の矢印キーで動き、角の上の矢印キーで大きさが変わります。<kbd>Enter</kbd> で編集の欄が開き、<kbd>Delete</kbd> で外れます
+
+一覧と編集の欄は、端をドラッグして幅を変えられ、閉じることもできます。両方を出すとダッシュボードの幅が足りなくなるときは、編集の欄が開いている間だけ一覧を閉じます。
+狭い所では、どちらもウィンドウの下から出ます。`remember` に名前を付けると、幅をブラウザーが覚えます。
+
+### ウィジェットを用意する {#your-widgets}
+
+ウィジェットには、題名、一覧に出す短い説明、`draw` を書きます。`draw` はどの部品でも返せます。Najimu の部品でも、自分でデータを読み込む部品でもかまいません。
+一覧の画像には、ウィジェットそのものを小さく描きます。描くたびに通信が起きるものには `picture` を渡してください。
+
+- `fields` には、使う人が変えられる項目を書きます。項目ごとに編集の欄へ入力欄が出て、値は `draw` の `settings` に入ります。`text`、`number`、`switch`、`select` で足りないときは、`editor` で自分の入力欄を下に出せます
+- `minSize` と `maxSize` は、最小と最大の大きさです。マスの数で書きます。2 つを同じにすると、大きさは変えられません
+- ウィジェットの大きさは使う人が決めたとおりで、中身に合わせて変わることはありません。入りきらない分はスクロールします。チャートには [`height="fill"`](../charts.md#as-high-as-its-place) を付けてください
+
+### 列の数ではなくマスの大きさを決める {#cells-instead-of-columns}
+
+列の数は決まっていません。決めるのは 1 マスの大きさで、ダッシュボードの幅が広いほどマスが増えます。1 マスは幅が 48 px 以上、高さが 28 px です。
+`cells={{ width: 140, height: 120 }}` のように大きくすると、選べる大きさが減る代わりに、手早く並べられます。
+
+並べたとおりに出すには幅が足りないとき、ウィジェットは読む順に並び、スマートフォンでは縦 1 列になります。変わるのは見え方だけで保存はされないので、幅が広がれば元の位置に戻ります。
+`editing` の間は配置を変えずに、足りない分を横にスクロールします。
+
+### 保存する {#saving-it}
+
+`onChange` には、どのウィジェットか、列と行、大きさ、使う人が変えた題名と設定が、ただのデータで渡されます。そのまま保存し、次に `items` へ渡してください。
+アプリから無くなったウィジェットは出ません。`column` と `row` が無いものは、最初に空いている所に入ります。位置はマスで数えるので、あとで `cells` を変えるときは、保存した位置も直してください。
+
+<!-- props: WidgetDashboardProps DashboardWidget WidgetPlace WidgetCells WidgetDraw -->
 
 ## ウィジェットを大きく見る {#a-widget-over-the-whole-page}
 
@@ -393,4 +515,4 @@ export default function Health() {
 Najimu のカタログの「Examples / Shop overview」に、出来上がったページがあります。上に期間、その下に 8 つのウィジェットがあり、足す、元に戻す、最初に戻す操作もできます。
 ソースは `packages/catalog/stories/shop` にあります。
 
-<!-- translated from: d29dbfe6bc68 -->
+<!-- translated from: 6f905ce78140 -->

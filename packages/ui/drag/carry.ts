@@ -4,6 +4,7 @@ import { whenDrawn } from './changes';
 import { edgeScroll } from './edges';
 import { dress, hold, skipClick } from './elements';
 import { follow, type Press } from './follow';
+import { overTeller } from './over';
 import {
   attribute,
   isInItem,
@@ -186,6 +187,7 @@ export function carry(
     const nearest = nearestOf(lists, point, itemsNow);
     return nearest === undefined ? { target: undefined, refused: false } : inList(nearest);
   };
+  const tellOver = overTeller(options, ids);
   /** Whether something scrolled since the marks were set. */
   let isScrolled = false;
   const scrolled = (): void => {
@@ -212,6 +214,7 @@ export function carry(
       if (target !== undefined) mark(target.place, 'dragOver');
       room?.back();
     }
+    tellOver(target);
     scroll.at(point, target === undefined ? hit : 'list' in target ? target.list : target.place);
   };
   const scroll = edgeScroll(update);
@@ -260,6 +263,7 @@ export function carry(
       isWaiting = shared.commit(item, ids, target);
       if (!isWaiting) stop();
     }
+    tellOver(undefined);
     if (!isWaiting) done();
     ended();
   };

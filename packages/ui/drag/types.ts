@@ -8,6 +8,16 @@ export type DragOptions = {
   onMove?: ((move: DragMove) => void) | undefined;
   /** Items come onto a `dropPlace`. */
   onDrop?: ((drop: DragDrop) => void) | undefined;
+  /**
+   * Something is over a `dropPlace` now, and where, as in `onDrop`. Undefined once it is no longer. For
+   * a place that shows on the way what would come of it.
+   */
+  onOver?: ((drop: DragDrop | undefined) => void) | undefined;
+  /**
+   * An arrow key on something that is in a `dropPlace` and in no list: which way, -1 to 1. For a place
+   * with a grid. Left out, the key takes it 10 px on, or 1 px with Shift, and `onDrop` hears of it.
+   */
+  onPush?: ((push: { ids: string[]; x: number; y: number }) => void) | undefined;
   /** The ids of the selected items: who drags one of them takes all along. */
   selected?: readonly string[] | undefined;
   /** Whether these items may go to the list or the place with this id. Left out, all may. */

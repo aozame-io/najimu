@@ -15,6 +15,7 @@ export const ui: Library = {
     '*/*.{ts,tsx}',
     '../src/{colorSpaces,dom,motion}.ts',
     '../src/deviceOf.ts',
+    '../drag/boxes.ts',
     '../drag/edges.ts',
   ],
   styles: ['../src/*.module.css', '*/*.module.css'],
