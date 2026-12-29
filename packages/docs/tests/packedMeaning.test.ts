@@ -83,6 +83,7 @@ describe('意味の近いページも出す検索', () => {
           terminate() {}
         };
         globalThis.hasAsked = () => asks.length > 0;
+        globalThis.wordedOf = () => asks.at(-1)[1].worded.join();
         globalThis.answerAfter = (time) => {
           now += time;
           for (const [worker, { id }] of asks.splice(0)) {
@@ -109,6 +110,8 @@ describe('意味の近いページも出す検索', () => {
       const { ask, answerAfter, look, press, until } = await openFake('ja/install');
       await ask(QUESTION);
       expect(await look(CHOSEN)).toBe('入れる');
+      // 言葉で見つかったページも、並べる手がかりに渡す
+      expect(await look('wordedOf()')).toStartWith('ja/install');
       await answerAfter(300);
       expect(await look(CHOSEN)).toBe('意味の近いページ');
       expect(await look(`${LIST}.scrollTop`)).toBe(0);
