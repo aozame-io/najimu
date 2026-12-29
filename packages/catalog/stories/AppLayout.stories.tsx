@@ -36,7 +36,8 @@ import { TeamApp } from './teamApp';
  *   and `center`
  * - Without `title`, `actions` and `nav`, there is no bar
  * - `aside` is a second side at the end, beside the content: details, settings, a chat. Its button
- *   in the bar closes and opens it, and `asideLabel` names it
+ *   in the bar closes and opens it, and `asideLabel` names it. In a narrow window it is in a `Drawer` that
+ *   the same button opens: with `nav` up to 1056px, so that a tablet held upright has room for the content
  * - For a phone: `tabs` takes a `BottomNav` with the few main pages, shown at the bottom of a narrow
  *   window only, and `back` puts a link to the level above at the start of the bar
  */
@@ -106,6 +107,8 @@ export const Narrow: StoryObj<AppLayoutProps> = {
 };
 /** In a narrow window the sides are in drawers, and the buttons of a wide window are not there. */
 const isNarrow = (): boolean => matchMedia('(width <= 760px)').matches;
+/** With pages too, `aside` is in its drawer up to a wider window. */
+const isAsideInDrawer = (): boolean => matchMedia('(width <= 1056px)').matches;
 const details = (
   <Stack>
     <Heading level={2}>Order 1042</Heading>
@@ -120,7 +123,7 @@ const details = (
 export const WithAside: StoryObj<AppLayoutProps> = {
   args: { aside: details, asideLabel: 'Details' },
   play: inEnglish(async ({ canvas, userEvent }) => {
-    if (isNarrow()) {
+    if (isAsideInDrawer()) {
       await userEvent.click(canvas.getByRole('button', { name: 'Details' }));
       await expect(canvas.getByRole('dialog', { name: 'Details' })).toBeVisible();
       return;
@@ -142,7 +145,7 @@ export const WithAside: StoryObj<AppLayoutProps> = {
 export const AsideResizable: StoryObj<AppLayoutProps> = {
   args: { aside: details, asideLabel: 'Details', asideResizable: true, defaultAsideWidth: 360 },
   play: inEnglish(async ({ canvas, userEvent }) => {
-    if (isNarrow()) return;
+    if (isAsideInDrawer()) return;
     const edge = canvas.getByRole('separator', { name: 'Resize Details' });
     edge.focus();
     await userEvent.keyboard('{ArrowLeft}');

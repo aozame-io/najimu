@@ -70,7 +70,7 @@ export default function Orders() {
 
 - 顶部栏末端的按钮可以关闭和重新打开侧边栏。关闭期间，空出的位置归内容使用
 - 加上 `asideResizable` 后，可以拖动侧边栏的边缘，在 240px 到 640px 之间改变宽度。用键盘时：按 Tab 移到边缘，再按方向键、Home 或 End
-- 在窄窗口中，侧边栏放进由同一个按钮打开的 `Drawer`
+- 在窄窗口中，侧边栏放进由同一个按钮打开的 `Drawer`，打开页面时它是关闭的。界限是 760px，同时有 `nav` 时是 1056px：竖着拿的平板没有足够的宽度并排放下页面列表、内容和侧边栏
 - 要由应用来打开（例如点击某一行时），请自己保存 `asideOpen`，并在 `onAsideOpenChange` 中修改。在窄窗口中，同一个值会打开 `Drawer`。宽度也可以用 `asideWidth` 和 `onAsideWidthChange` 同样地保存，以便下次访问时使用
 - 菜单按钮在宽窗口中也会出现。按下它会隐藏页面列表，再按一次则恢复。`navCollapsible={false}` 会去掉这个按钮。用 `navCollapsible="rail"` 时，它不隐藏页面列表，而是把它收成一列图标：请给 `NavList` 的每一项加上 `icon`，标题会成为图标的名称和提示
 - 除非传入 `navResizable={false}`，页面列表的边缘也可以同样地拖动，在 180px 到 480px 之间改变宽度。拖到窗口边缘会关闭，再从那里拖出则重新打开
@@ -235,4 +235,4 @@ export default function Cover() {
 
 图标在单独的包 `@najimu/icons` 中。列表以及在组件中的用法请看[图标](../icons.md)。
 
-<!-- translated from: e40e355277fb -->
+<!-- translated from: c9667a132d79 -->

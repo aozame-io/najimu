@@ -35,6 +35,8 @@ const PARTS = {
   'a field with onSelect, before its name': `type P = { onSelect: (id: string) => void; name?: string };`,
   'a field that gives an event': `type P = { onChange?: (e: FieldEvent) => void };`,
   'a field that gives an event, or nothing': `type P = { onChange?: ((e: Event) => void) | undefined };`,
+  'a text field with onChange': `const a = <input type="text" onChange={go} />;`,
+  'our text field with onChange': `const a = <TextField label="x" onChange={go} />;`,
 };
 
 /** What the same rules leave alone. */
@@ -45,13 +47,15 @@ const FINE = {
   'one prop of an element': `type Style = ComponentProps<'div'>['style'];`,
   'a field': `type P = { name?: string; value?: string; onChange?: (value: string) => void };`,
   'a list that is not sent': `type P = { selected: string; onSelect: (id: string) => void };`,
+  'a text field with onInput': `const a = <TextField label="x" onInput={go} />;`,
+  'a checkbox with onChange': `const a = <input type="checkbox" onChange={go} />;`,
   'a handler': `const a = <button type="button" onClick={go}>x</button>;`,
   'the prop align of a component': `const a = <Stack align="center">x</Stack>;`,
 };
 
 /** The rules that stop the snippets. Others may complain about them too, for being so short. */
 const OURS =
-  /no-restricted-syntax|no-danger|no-script-url|iframe-missing-sandbox|jsx-no-script-url/u;
+  /no-restricted-syntax|jsx-safety|no-danger|no-script-url|iframe-missing-sandbox|jsx-no-script-url/u;
 
 const fileOf = (at: string, name: string): string =>
   join(at, `${name.replaceAll(/\W+/gu, '-')}.tsx`);

@@ -126,6 +126,7 @@ export default function SizesOfBefore() {
 
 - `AppLayout` 侧边的页面列表不用任何设置就能收起：菜单按钮在宽窗口中也会出现。只传入 `nav` 的 `AppLayout` 会为按钮多出一条栏。写 `navCollapsible={false}` 可恢复原样。没有脚本的页面外观不变
 - `AppLayout` 侧边的页面列表在内容滚动时留在窗口中，并单独滚动
+- 同时有 `nav` 和 `aside` 的 `AppLayout`，把 `aside` 放进 `Drawer` 的界限从 760px 变成 1056px，打开页面时它是关闭的。只有其中一个时没有变化
 - 有 `navResizable` 时，边缘也能关闭页面列表：按 Home 会变为 0，而不是 180px。收成图标（`rail`）时也有边缘。写 `navCollapsible={false}` 则与以前相同
 - 没有正在进行的事时，即使写了 `busy={false}`，`ConfirmDialog` 也会在按下按钮时关闭。请在 `onConfirm` 中、开始等待之前把 `busy` 设为 `true`。以前只要写了 `busy` 就会保持打开
 - 带有 `required` 的 `RichSelect` 和 `TreeSelect` 在没有选择时会阻止表单发送，与其他控件相同
@@ -139,4 +140,4 @@ export default function SizesOfBefore() {
 
 不需要改写。只有一处外观不同：只有一种颜色的图表和地图会使用主题的 `accent`。在系列上写 `color: 1` 就会恢复原来的颜色。
 
-<!-- translated from: 4fc43c219327 -->
+<!-- translated from: 78cf8a060549 -->

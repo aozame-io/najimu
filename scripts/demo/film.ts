@@ -22,6 +22,11 @@ function ffmpeg(): string {
   return found;
 }
 
+/** PNG を、WebP にして書く */
+export async function writePicture(png: Uint8Array, file: string): Promise<void> {
+  await Bun.$`${ffmpeg()} -y -loglevel error -i - -quality 85 ${file} < ${png}`;
+}
+
 type Frame = { data: string; at: number };
 
 export type Film = {

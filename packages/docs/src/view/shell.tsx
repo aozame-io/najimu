@@ -24,7 +24,7 @@ import { useCallback, useEffect, useRef, useState } from 'preact/hooks';
 import { liven } from './article';
 import { Logo } from './logo';
 import { LanguageMenu, VersionMenu } from './menus';
-import { outline, useOutlineDrawer } from './outline';
+import { outline } from './outline';
 import { ARTICLE, sourcePath, type Page } from './page';
 import { PageCopy } from './pageCopy';
 import { placesOf } from './places';
@@ -234,7 +234,6 @@ export function Shell({ page, html }: ShellProps) {
   const [said, setSaid] = useState('');
   const openSearch = useCallback(() => setIsSearching(true), []);
   useSearchKeys(openSearch);
-  useOutlineDrawer();
   // Closed at first on a front page
   const [isNavOpen, setIsNavOpen] = useState(false);
   const section = toc.find(({ items }) => items.some((item) => item.path === path));

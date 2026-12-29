@@ -220,7 +220,7 @@ dir = "packages/catalog"
 run = "bunx --bun soroe dev"
 
 [tasks."demo:record"]
-description = "Najimu の説明動画（字幕と読み上げつきの MP4）を demo-videos/ja/about.mp4 に撮る。サンプルアプリを今の部品で組み立てて、見えない Chrome で動かす。台本は scripts/demo/intro.ts。ガイドのトップに出すものは site/video/ にある。ffmpeg が要る。初めに声のモデル 約 10 MB を取る"
+description = "Najimu の説明動画（字幕と読み上げつきの MP4）を demo-videos/ja/about.mp4 に撮る。サンプルアプリを今の部品で組み立てて、見えない Chrome で動かす。台本は scripts/demo/intro.ts。ガイドのトップに出すものは site/video/ にある。ffmpeg が要る。初めに声のモデル 約 10 MB を取る。再生前の静止画（WebP）も、同じ名前で書く"
 depends = ["setup"]
 run = "bun scripts/demo.ts"
 

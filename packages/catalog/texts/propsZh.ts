@@ -124,7 +124,8 @@ export const PROPS_ZH: Readonly<Record<string, string>> = {
     '`Button` 的 `opens` 所写的名称。自己保存 `open` 的应用不需要它。',
   'Whether it is open, where the app keeps that: for a shortcut, such as Ctrl K. As in `Dialog`.':
     '是否打开，用于应用自己保存时：例如 Ctrl K 这样的快捷键。与 `Dialog` 相同。',
-  'It was closed: by Escape, or by running a command.': '按 Escape 或运行命令而关闭时调用。',
+  'It was closed: by Escape, by a press beside it, or by running a command.':
+    '按 Escape、点按外侧或运行命令而关闭时调用。',
   'What the `opens` and `closes` of a `Button` name. An app that keeps `open` needs none.':
     '`Button` 的 `opens` 和 `closes` 所写的名称。自己保存 `open` 的应用不需要它。',
   'Whether it is open, where the app keeps that: to open it from a shortcut or after an answer. The browser closes it too, on Escape: say `onClose={() => setOpen(false)}`. Left out, it is opened by the `opens` of a `Button`.':
@@ -559,8 +560,8 @@ export const PROPS_ZH: Readonly<Record<string, string>> = {
   "The names of the two fields in a form that is sent: `['from', 'to']`.":
     "发送表单时两个字段的名称：`['from', 'to']`。",
   'The page itself.': '页面的内容。',
-  'Beside the content, at the end: the details of what is chosen, settings, the headings of the page, a chat. A button in the bar closes and opens it. On a small screen it is in a `Drawer`.':
-    '显示在内容旁边的末端一侧：所选项的详情、设置、页面的标题列表、聊天等。栏里的按钮可以关闭和打开它。在小屏幕上它放进 `Drawer`。',
+  'Beside the content, at the end: the details of what is chosen, settings, the headings of the page, a chat. A button in the bar closes and opens it. On a small screen it is in a `Drawer`: up to 760px, and with `nav` up to 1056px, so that a tablet held upright has room for the content.':
+    '显示在内容旁边的末端一侧：所选项的详情、设置、页面的标题列表、聊天等。栏里的按钮可以关闭和打开它。在小屏幕上它放进 `Drawer`：宽度不超过 760px 时；同时有 `nav` 时不超过 1056px，让竖着拿的平板也有地方放内容。',
   'What `aside` is, for its button, for screen readers and for the drawer: `Details`.':
     '`aside` 的名称，供它的按钮、屏幕阅读器和 `Drawer` 的标题使用。例如 `Details`。',
   'Whether `aside` is open, where the app keeps that: with `onAsideOpenChange`.':

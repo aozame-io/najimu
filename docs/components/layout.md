@@ -71,7 +71,7 @@ export default function Orders() {
 
 - A button at the end of the bar closes the panel and opens it again. While it is closed, the content has its room
 - With `asideResizable` the edge of the panel can be dragged, from 240px to 640px. With the keys: Tab to the edge, then the arrow keys, Home and End
-- In a narrow window the panel is in a `Drawer` that the same button opens
+- In a narrow window the panel is in a `Drawer` that the same button opens, and it is closed when the page comes up. That is up to 760px, and with `nav` up to 1056px: a tablet held upright has no room for the pages, the content and the panel
 - To open it from the app, for a row that was pressed, keep `asideOpen` yourself and change it in `onAsideOpenChange`. In a narrow window the same value opens the drawer. `asideWidth` and `onAsideWidthChange` do the same for the width, to keep it for the next visit
 - The button of the menu is in a wide window too. It hides the pages and shows them again. `navCollapsible={false}` takes the button away. With `navCollapsible="rail"` it folds them to a row of icons instead: give every item of the `NavList` an `icon`, and its title becomes the name and the tooltip of the icon
 - The edge of the pages can be dragged in the same way, unless `navResizable` is `false`, from 180px to 480px. Dragged to the edge of the window it closes them, and from there it brings them back

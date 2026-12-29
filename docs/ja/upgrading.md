@@ -136,6 +136,7 @@ export default function SizesOfBefore() {
 - `AppLayout` の横のメニューは、何も書かなくてもしまえます。メニューのボタンが広い画面にも出ます。`nav` だけを渡した `AppLayout` には、ボタンのためのバーが出ます。
   前の見た目に戻すには `navCollapsible={false}` と書きます。スクリプトの無いページの見た目は変わりません
 - `AppLayout` の横のメニューは、中身をスクロールしてもウィンドウに残り、メニューだけでスクロールします
+- `nav` と `aside` の両方がある `AppLayout` では、`aside` が `Drawer` に入る境の幅が、760px から 1056px になりました。ページを開いたときは閉じています。どちらか片方だけなら変わりません
 - `navResizable` の端で、メニューを閉じられるようになりました。Home キーを押すと、180px ではなく 0 になります。アイコンだけに畳んだとき（`rail`）にも端があります。`navCollapsible={false}` なら前と同じです
 - `ConfirmDialog` は、何も進んでいなければ、`busy={false}` と書いてあってもボタンを押したときに閉じます。`onConfirm` の中で、何かを待ち始める前に `busy` を
   `true` にしてください。前は、`busy` を書くだけで開いたままになりました
@@ -150,4 +151,4 @@ export default function SizesOfBefore() {
 
 書き直すところはありません。見た目が 1 つ変わります。1 色のグラフと地図は、テーマの `accent` の色になります。系列に `color: 1` と書くと、前の色に戻ります。
 
-<!-- translated from: 4fc43c219327 -->
+<!-- translated from: 78cf8a060549 -->

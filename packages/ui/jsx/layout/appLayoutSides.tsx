@@ -11,7 +11,15 @@ import { SCROLLS } from '../navigation/navScroll';
 import { Drawer } from '../overlays/modals';
 import { enCommon } from '../words/wordsCommon';
 import type { AppLayoutProps } from './appLayout';
-import { ASIDE, PAGES, useSide, useSideDrawer, useSideWidth } from './appSides';
+import {
+  ASIDE,
+  NARROW,
+  NARROW_FOR_BOTH,
+  PAGES,
+  useSide,
+  useSideDrawer,
+  useSideWidth,
+} from './appSides';
 import { SideHandle } from './sideHandle';
 
 import s from './appLayout.module.css';
@@ -21,6 +29,7 @@ const useWords = /* @__PURE__ */ wordsOf(enCommon);
 type AsideProps = Pick<
   AppLayoutProps,
   | 'remember'
+  | 'nav'
   | 'aside'
   | 'asideOpen'
   | 'defaultAsideOpen'
@@ -35,7 +44,8 @@ type AsideProps = Pick<
 export function useAside(props: AsideProps) {
   const { id, label, aside, asideResizable = false } = props;
   const drawer = `${id}-drawer`;
-  const memory = { name: props.remember, side: 'aside', isDrawer: true } as const;
+  const narrow = props.nav === undefined ? NARROW : NARROW_FOR_BOTH;
+  const memory = { name: props.remember, side: 'aside', drawerIn: narrow } as const;
   const { isOpen, setOpen, partRef, buttonRef } = useSide<HTMLElement>(
     props.asideOpen,
     props.defaultAsideOpen ?? true,
@@ -52,7 +62,7 @@ export function useAside(props: AsideProps) {
     undefined,
     memory,
   );
-  useSideDrawer(drawer, isOpen, setOpen);
+  useSideDrawer(drawer, isOpen, setOpen, narrow);
   const buttons = (
     <>
       <span ref={buttonRef} className={cx(s['wide-only'], s['aside-button'])}>

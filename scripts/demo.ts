@@ -6,22 +6,23 @@
  *
  * 使い方: bun scripts/demo.ts [--voice mio|yamato] [出すファイル（既定は demo-videos/ja/about.mp4）]
  */
-import { mkdir } from 'node:fs/promises';
+import { mkdir, rm } from 'node:fs/promises';
 import { dirname, join, normalize, resolve } from 'node:path';
 import { parseArgs } from 'node:util';
 
 import { currentChannel, buildDocs } from '@najimu/docs';
-import { chromium } from '@playwright/test';
+import { chromium, type Page } from '@playwright/test';
 
 import { buildSamples } from '../samples/build';
 import config from '../site/docs.config';
 import { previews } from '../site/guide/previews';
 import { writeJapaneseFont } from '../site/japaneseFont';
-import { BASE } from '../site/meta';
-import { startFilm } from './demo/film';
+import { BASE, FONT_CSS } from '../site/meta';
+import { startFilm, writePicture } from './demo/film';
+import { checkFonts, demoFonts, loadFonts } from './demo/fonts';
 import { drawPointer } from './demo/hand';
 import { intro, OPENING } from './demo/intro';
-import { prepareScreen, screenPage, SIZE } from './demo/screen';
+import { appIn, drawPoster, prepareScreen, screenPage, SIZE } from './demo/screen';
 import { createStage } from './demo/stage';
 import { isVoice, loadVoice } from './demo/voice';
 import { packAll } from './packAll';
@@ -49,20 +50,44 @@ async function buildGuide(): Promise<void> {
   await writeJapaneseFont(root, guide);
 }
 
-const [read] = await Promise.all([
+const [read, fonts] = await Promise.all([
   loadVoice(voice),
+  demoFonts(),
   packAll(packed).then(() => buildSamples(join(site, 'apps'), packed)),
   buildGuide(),
   mkdir(dirname(file), { recursive: true }),
 ]);
+
+const nothing = (): Promise<void> => Promise.resolve();
+
+/** 台本を、画面を動かさずに読んで集めた、字幕に出す字 */
+async function wordsIn(page: Page): Promise<string> {
+  const words = [OPENING];
+  await intro({
+    show: nothing,
+    click: nothing,
+    scroll: nothing,
+    pause: nothing,
+    quiet: nothing,
+    app: (scene) => appIn(page, scene),
+    say(text) {
+      words.push(text.replaceAll('|', ''));
+      return nothing();
+    },
+  });
+  return words.join('');
+}
 
 const server = Bun.serve({
   port: 0,
   hostname: 'localhost',
   async fetch(request) {
     const asked = normalize(new URL(request.url).pathname);
-    if (asked === '/')
-      return new Response(screenPage(), { headers: { 'content-type': 'text/html' } });
+    const page = (html: string): Response =>
+      new Response(fonts.into(html), { headers: { 'content-type': 'text/html' } });
+    if (asked === '/') return page(screenPage());
+    const font = fonts.answer(asked);
+    if (font !== undefined) return font;
     // アプリは /apps/ に、ガイドは公開するサイトと同じ BASE に置く。書体はどちらもガイドのものを使う
     const path = asked.startsWith(BASE) ? asked.slice(BASE.length - 1) : asked;
     const found = Bun.file(
@@ -71,7 +96,12 @@ const server = Bun.serve({
         path.endsWith('/') ? `${path}index.html` : path,
       ),
     );
-    return (await found.exists()) ? new Response(found) : new Response(null, { status: 404 });
+    if (!(await found.exists())) return new Response(null, { status: 404 });
+    if (path.endsWith(FONT_CSS))
+      return new Response(fonts.without(await found.text()), {
+        headers: { 'content-type': 'text/css' },
+      });
+    return found.name?.endsWith('.html') === true ? page(await found.text()) : new Response(found);
   },
 });
 const chrome = process.env['BUN_CHROME_PATH'] ?? '';
@@ -83,6 +113,10 @@ try {
   await page.addInitScript(drawPointer, 34);
   await page.goto(server.url.href);
   await prepareScreen(page);
+  const words = await wordsIn(page);
+  await loadFonts(page, words);
+  await checkFonts(page, words);
+  await writePicture(await drawPoster(page), file.replace(/\.mp4$/u, '.webp'));
   await page.mouse.move(SIZE.width / 2, SIZE.height / 2);
   const film = await startFilm(page);
   const stage = createStage(page, film, read);
@@ -90,6 +124,13 @@ try {
   await intro(stage);
   await stage.quiet();
   await film.save(file);
+  // 撮っている間に変わった所（見本アプリの別の見た目など）も見る
+  try {
+    await checkFonts(page, '');
+  } catch (error) {
+    await rm(file, { force: true });
+    throw error;
+  }
   console.log(file);
 } finally {
   await browser.close();

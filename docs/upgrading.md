@@ -140,6 +140,7 @@ There is **no error** for these.
 - The pages at the side of an `AppLayout` can be put away without asking for it: the button of the menu is in a wide window too. An `AppLayout` with only `nav`
   gets a bar for it. `navCollapsible={false}` brings back what it was. Pages without a script look the same as before
 - The pages at the side of an `AppLayout` stay in the window while the content scrolls, and scroll by themselves
+- An `AppLayout` with both `nav` and `aside` has `aside` in its `Drawer` up to 1056px, not 760px, and closed when the page comes up. With only one of them nothing changes
 - With `navResizable` the edge also closes the pages: Home goes to 0 and not to 180px. Folded to icons (`rail`) they have the edge too. With `navCollapsible={false}` it is as before
 - `ConfirmDialog` closes at the press when nothing is under way, also when `busy={false}` is written. Set `busy` to `true` in `onConfirm`, before
   you wait for anything. Before, writing `busy` at all kept it open
