@@ -19,7 +19,7 @@
   --najimu-control-l: 40px;
   --najimu-control-xl: 44px;
   --g-bar: 60px;
-  --g-side: color-mix(in srgb, var(--najimu-bg) 96%, var(--najimu-text));
+  --g-side: color-mix(in srgb, var(--najimu-bg) 94%, var(--najimu-text));
 }
 
 @media (pointer: coarse) {

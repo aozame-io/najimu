@@ -5,10 +5,10 @@
  * 暗い画面の文字は、まぶしくないように白から落とす
  */
 :root[data-najimu-theme] {
-  --najimu-bg: light-dark(#f7f7f6, #1e1e1d);
-  --najimu-surface: light-dark(#fefefd, #282827);
-  --najimu-surface-hover: light-dark(#ebebe9, #343433);
-  --najimu-border: light-dark(#dededb, #484846);
+  --najimu-bg: light-dark(#e3e3e1, #1e1e1d);
+  --najimu-surface: light-dark(#f1f1f0, #282827);
+  --najimu-surface-hover: light-dark(#d6d6d4, #343433);
+  --najimu-border: light-dark(#c5c5c3, #484846);
   --najimu-text: light-dark(#1f1f1c, #dfdfde);
   --najimu-text-muted: light-dark(#4a4a47, #bababa);
   --najimu-accent: light-dark(#1f1f1c, #cfcfcc);
