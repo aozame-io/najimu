@@ -7,7 +7,7 @@
  * - ブラウザーは Chrome（パソコンに入っているもの）。`E2E_BROWSER=webkit`（`mise run test:e2e:webkit`）で Safari のエンジンに、
  *   `E2E_BROWSER=firefox`（`mise run test:e2e:firefox`）で Firefox に替わる。
  *   別の Chromium を使うときは BUN_CHROME_PATH（bun test と同じ変数）にパスを入れる。
- * - Firefox では、ブラウザーで差が出やすい所だけを回す。サンプルアプリの見た目（テーマ × 幅 × 言語）は、残りの 2 つが見る。
+ * - Firefox では、ブラウザーで差が出やすい所だけを回す。サンプルアプリを開く試験（見た目と、ページの端）は、残りの 2 つが見る。
  * - stories.spec.ts は、全部の見本を test:stories が見る Chrome では回さない。
  */
 import { defineConfig, devices, type PlaywrightTestConfig } from '@playwright/test';
@@ -49,7 +49,9 @@ export default defineConfig({
   testMatch: '*.spec.ts',
   testIgnore: [
     ...(browser === 'chrome' ? ['stories.spec.ts'] : []),
-    ...(hasSamples ? [] : ['samples.spec.ts', 'samplesA11y.spec.ts', 'looks.spec.ts']),
+    ...(hasSamples
+      ? []
+      : ['samples.spec.ts', 'samplesA11y.spec.ts', 'looks.spec.ts', 'overscroll.spec.ts']),
   ],
   timeout: 30_000,
   expect: { timeout: 5000 },
