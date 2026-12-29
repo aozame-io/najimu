@@ -50,6 +50,7 @@ describe('設定', () => {
     ['cannot be the name of a folder', { languages: { en: language, '../ja': language } }],
     ['cannot be the name of a folder', { folders: ['a/b'] }],
     ['ja is there twice', { folders: ['ja'] }],
+    ['install needs {tag}', { install: 'bun add --dev {package}' }],
     ['name needs a letter', { name: '--' }],
   ])('間違いは、作り始める前に止まる: %s', (message, own) => {
     expect(() => example(own)).toThrow(message);

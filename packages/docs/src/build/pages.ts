@@ -123,9 +123,13 @@ export async function createPages(docs: Docs, options: PagesOptions): Promise<Pa
     return (await found.exists()) ? found.text() : undefined;
   };
 
-  const assetsOf = ({ script, styles, font, more }: Assets, source?: string): PageAssets => ({
+  const assetsOf = (
+    { script, styles, font, images, more }: Assets,
+    source?: string,
+  ): PageAssets => ({
     script,
     font,
+    images,
     icon,
     styles: [
       styles,

@@ -5,6 +5,7 @@ import { join } from 'node:path';
 
 import { buildDocs } from '../src/build/build';
 import { deadMarkdown } from '../src/build/fronts';
+import { currentChannel } from '../src/channels';
 import type { DocsConfig } from '../src/config';
 import { searchIn, type Entry } from '../src/search';
 import { example } from './example';
@@ -178,6 +179,24 @@ test('Markdown だけにあるリンク切れも見つける。コードの中�
   ]);
   expect(deadMarkdown(texts, home)).toEqual([{ page: 'a.md', href: `${home}c.md` }]);
 });
+test('共有の絵を写して知らせ、プレリリースの入れ方は設定のもの', async () => {
+  await Bun.write(join(root, 'site/card.png'), PNG);
+  const channel = currentChannel(
+    { url: 'https://example.com/tools/' },
+    { SITE_PATH: 'alpha/', SITE_VERSION: '1.0.0-alpha.1' },
+  );
+  const own = { ...CONFIG, image: './site/card.png', install: 'bun add -d {package}@{tag}' };
+  const { pages } = await buildDocs(example(own), { root, channel });
+  const html = pages.get('ja/web/install.html') ?? '';
+  expect(html).toContain('<code>bun add -d @example/web@alpha</code>');
+  const image = /og:image" content="https:\/\/example\.com\/tools\/alpha\/(?<path>[^"]+)"/u.exec(
+    html,
+  );
+  expect(await Bun.file(join(root, 'dist', image?.groups?.['path'] ?? '')).exists()).toBe(true);
+  await expect(build({ ...CONFIG, image: './logo.svg' })).rejects.toThrow('must be a .png');
+  await expect(build({ ...CONFIG, image: './none.png' })).rejects.toThrow('there is no ./none.png');
+  await build();
+}, 60_000);
 
 test('コードの言語は、書いてあるものを探して使う', async () => {
   expect(await read('web/install.html')).toContain('<span class="c-number">1</span>');

@@ -14,7 +14,13 @@ import { BASE, example, PAGE } from './example';
 
 describe('1 枚の HTML', () => {
   const docs = example();
-  const assets = { script: 'a.js', styles: ['a.css'], font: undefined, icon: undefined };
+  const assets = {
+    script: 'a.js',
+    styles: ['a.css'],
+    font: undefined,
+    images: {},
+    icon: undefined,
+  };
 
   test('開発中の版は検索エンジンに出さず、直下は出す', () => {
     const draft = documentOf(docs, PAGE, '', assets);
@@ -29,6 +35,34 @@ describe('1 枚の HTML', () => {
     const html = documentOf(docs, { ...PAGE, title: '</script><b>' }, '', assets);
     expect(html).toContain('<title>&lt;/script&gt;&lt;b&gt; | Example</title>');
     expect(html).not.toContain('</script><b>');
+  });
+
+  test('共有の絵は、どこからでも開けるアドレスで、大きく出す', () => {
+    const small = documentOf(docs, PAGE, '', assets);
+    expect(small).toContain('name="twitter:card" content="summary"');
+    expect(small).not.toContain('og:image');
+    const images = { en: 'https://example.org/a.png', ja: 'assets/b.png' };
+    const large = documentOf(docs, PAGE, '', { ...assets, images });
+    expect(large).toContain('name="twitter:card" content="summary_large_image"');
+    expect(large).toContain(`property="og:image" content="${docs.url}main/assets/b.png"`);
+    const { code: _, ...original } = PAGE;
+    expect(documentOf(docs, original, '', { ...assets, images })).toContain(
+      'property="og:image" content="https://example.org/a.png"',
+    );
+  });
+
+  test('絵を head に書いたサイトでも大きく出し、head にあるものは重ねない', () => {
+    const picture = '<meta property="og:image" content="https://example.org/own.png">';
+    const small = '<meta name="twitter:card" content="summary">';
+    const cards = (head: readonly string[]) =>
+      documentOf(example({ head }), PAGE, '', { ...assets, images: { ja: 'assets/b.png' } }).match(
+        /<meta [^>]*(?:og:image|twitter:card)[^>]*>/gu,
+      );
+    expect(cards([picture])).toEqual([
+      '<meta name="twitter:card" content="summary_large_image">',
+      picture,
+    ]);
+    expect(cards([picture, small])).toEqual([picture, small]);
   });
 
   test('無いページは、サイトの場所を body に書く', () => {
