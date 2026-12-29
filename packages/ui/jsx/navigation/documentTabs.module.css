@@ -7,7 +7,10 @@
   border-bottom: 1px solid var(--najimu-border);
 }
 
-/* As wide as there is room, so that a tab can also be let go behind the last one */
+/*
+ * As wide as there is room, so that a tab can also be let go behind the last one. A grid and a row ask for
+ * its least width: that is the room for one tab, not for all, or many open files would push the page out
+ */
 .list {
   position: relative;
   display: flex;
@@ -15,6 +18,8 @@
   gap: var(--najimu-space-2xs);
   min-width: 0;
   min-height: var(--najimu-control-m);
+  contain-intrinsic-inline-size: 8rem;
+  contain: inline-size;
   overflow: auto hidden;
   overscroll-behavior-x: contain;
   scrollbar-width: none;
