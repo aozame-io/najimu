@@ -124,6 +124,30 @@ test('動く見本は、ページの明暗に合わせて動き、中身の高�
   expect(Math.abs(spare)).toBeLessThanOrEqual(2);
 });
 
+test('文字は本文も横のメニューもヘッダーも 16px から。小さいものも 14px より小さくしない', async ({
+  page,
+}) => {
+  await open(page, 'forms');
+  const sizes = (within: string): Promise<number[]> =>
+    page
+      .locator(within)
+      .evaluateAll((all) =>
+        all
+          .filter((el) => el.checkVisibility() && el.textContent.trim() !== '')
+          .map((el) => Number.parseFloat(getComputedStyle(el).fontSize)),
+      );
+  const [body, links, every] = await Promise.all([
+    sizes('.g-article > p, .g-article > ul > li'),
+    sizes('.g-places a, .g-search, [data-sidebar] li li a, .g-code pre'),
+    sizes('#guide *'),
+  ]);
+  expect(body.length).toBeGreaterThan(3);
+  expect(links.length).toBeGreaterThan(10);
+  expect(Math.min(...body)).toBeGreaterThanOrEqual(16);
+  expect(Math.min(...links)).toBeGreaterThanOrEqual(16);
+  expect(Math.min(...every)).toBeGreaterThanOrEqual(14);
+});
+
 test('スマホでは、メニューを引き出して移る', async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 800 });
   await open(page, 'introduction');
