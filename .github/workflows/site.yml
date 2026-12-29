@@ -199,9 +199,19 @@ jobs:
           GH_TOKEN: ${{ github.token }}
           # サイトを作った実行の番号。プレビューだけを入れ替えるときは空で、前に作ったサイトを使う
           SITE_RUN: ${{ !inputs.previews_only && github.run_id || '' }}
-      - uses: actions/upload-pages-artifact@184611a949513b20f61dfa428290541c8711cfdf # v5.0.1
+      - id: upload
+        uses: actions/upload-pages-artifact@184611a949513b20f61dfa428290541c8711cfdf # v5.0.1
         with:
           path: site/.build/pages
+      - name: 上げたものが API の一覧に載るまで待つ
+        # 載るのは少し遅れることがある。deploy-pages は 1 回しか見ないので、先に進むと「artifact が無い」で落ちる
+        run: |
+          timeout 60 bash -c '
+            until gh api "repos/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID/artifacts?name=github-pages" \
+              --jq ".artifacts[].id" | grep -qx "$ARTIFACT"; do sleep 2; done'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          ARTIFACT: ${{ steps.upload.outputs.artifact_id }}
       - id: deploy
         uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5.0.1
       - name: プレビューの場所を PR に書く
