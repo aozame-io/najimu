@@ -10,11 +10,12 @@ import { mkdir } from 'node:fs/promises';
 import { dirname, join, normalize, resolve } from 'node:path';
 import { parseArgs } from 'node:util';
 
+import { currentChannel, buildDocs } from '@najimu/docs';
 import { chromium } from '@playwright/test';
 
 import { buildSamples } from '../samples/build';
-import { currentChannel } from '../site/channels';
-import { buildGuide } from '../site/guide/build';
+import config from '../site/docs.config';
+import { previews } from '../site/guide/previews';
 import { writeJapaneseFont } from '../site/japaneseFont';
 import { BASE } from '../site/meta';
 import { startFilm } from './demo/film';
@@ -40,13 +41,18 @@ const out = join(root, 'site/.build/cache/demo');
 const site = join(out, 'site');
 const guide = join(out, 'guide');
 const packed = join(out, 'packed');
+
+/** 公開するサイト（scripts/site.ts）と同じ順。buildDocs は出す先を作り直すので、書体はそのあとに置く */
+async function buildGuide(): Promise<void> {
+  await previews();
+  await buildDocs({ ...config, out: guide }, { root, channel: currentChannel(config, {}) });
+  await writeJapaneseFont(root, guide);
+}
+
 const [read] = await Promise.all([
   loadVoice(voice),
   packAll(packed).then(() => buildSamples(join(site, 'apps'), packed)),
-  // buildGuide は出す先を作り直すので、書体はそのあとに置く
-  buildGuide(join(root, 'docs'), guide, currentChannel({}), join(out, 'previews')).then(() =>
-    writeJapaneseFont(root, guide),
-  ),
+  buildGuide(),
   mkdir(dirname(file), { recursive: true }),
 ]);
 
