@@ -68,6 +68,20 @@ export const WithTitle: StoryObj<NoticeProps & { onClose: () => void }> = {
   }),
 };
 
+/** In a narrow place the button goes below the text by itself. The one that closes it stays beside the text. */
+export const TitleAndAction: StoryObj<NoticeProps & { onClose: () => void }> = {
+  args: { onClose: fn() },
+  render: ({ onClose }) => (
+    <Notice
+      title="Take it with you"
+      actions={<Button>See how to install it</Button>}
+      onClose={onClose}
+    >
+      The app then opens from the home screen of your phone.
+    </Notice>
+  ),
+};
+
 function Saving() {
   const [shown, setShown] = useState(false);
   return (

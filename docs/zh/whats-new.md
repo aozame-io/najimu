@@ -15,8 +15,8 @@ bun add @najimu/ui@alpha   # 0.2.0-alpha.7
 尚未发布到 npm，将包含在下一个版本中。
 
 - 用快捷键打开 `Dialog` 或 `CommandPalette` 后立即输入时，开头的文字不再丢失
-- 在 `@najimu/docs` 的搜索中输入句子时，现在会选中意思相近的页面中的第一个。以前选中的仍是按词语找到的页面
 - `@najimu/docs` 可以为网站链接显示大图：设置 `image`，或在 `head` 中写入 `og:image`。预发布版本页面上的安装命令可以用 `install` 更改。参见[配置（英文）](https://github.com/aozame-io/najimu/tree/main/packages/docs#config)
+- `@najimu/docs` 会把 GitHub 的提示（`> [!WARNING]`）显示为提示框，复制页面的菜单中可以打开 `llms.txt`。Markdown 页面会写明属于哪个指南，指向图形首页的链接使用页面地址。目录中的名称与 `README.md` 中的写法一致，不再把首字母改为大写
 
 ## 0.2.0-alpha.7 {#020-alpha7}
 
@@ -131,4 +131,4 @@ bun add @najimu/ui@alpha   # 0.2.0-alpha.7
 - [0.1.1](https://github.com/aozame-io/najimu/releases/tag/v0.1.1)：修正了 `Carousel` 和 `EventTimeline`，`ScatterChart` 可以使用日期和时间，并加入了[检查页面的工具](./components/page-tools.md)
 - [0.1.0](https://github.com/aozame-io/najimu/releases/tag/v0.1.0)：第一个版本
 
-<!-- translated from: e0c4d7c1b094 -->
+<!-- translated from: 57e89edda020 -->

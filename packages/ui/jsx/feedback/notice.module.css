@@ -38,14 +38,37 @@
 }
 
 /* Around a button there is as much room as around the text of one without */
-.notice:has(> .actions) {
+.notice:has(> .close, > .body > .actions) {
   padding-block: calc(var(--najimu-space-m) + (var(--najimu-control-m) - 1lh) / 4);
 }
 
-.text {
+/* The buttons go below the text when it has no room beside them. The one that closes it stays at the end */
+.body {
+  /* How far a button reaches over a line of text, above and below */
+  --over: calc((var(--najimu-control-m) - 1lh) / 2);
+
+  display: flex;
   flex: 1;
+  flex-wrap: wrap;
+  gap: calc(var(--najimu-space-m) + var(--over)) var(--najimu-space-m);
+  align-items: start;
+  min-width: 0;
+}
+
+/* As wide as its lines ask for, and then it takes the rest */
+.text {
+  flex: 1 1 auto;
   min-width: 0;
   overflow-wrap: anywhere;
+}
+
+/*
+ * A long text asks for 14rem and no more: beside the buttons it breaks into lines as long as that, and
+ * shorter ones put the buttons below. The percentage counts only once the text has its width.
+ */
+.lines {
+  min-width: 100%;
+  max-width: 14rem;
 }
 
 .title {
@@ -54,12 +77,38 @@
 }
 
 /* Buttons are higher than a line of text: the text stays on their middle while it is one line */
-.notice > .actions {
+.body > .actions {
   display: flex;
   flex: none;
+  flex-wrap: wrap;
   gap: var(--najimu-space-xs);
   align-items: center;
-  margin-block: calc((1lh - var(--najimu-control-m)) / 2);
+  max-width: 100%;
+  margin-block: calc(-1 * var(--over));
+}
+
+/* A title and a text are higher than a button: below them it needs all the room around it */
+.text:has(> .lines > .title) + .actions {
+  margin-block-end: 0;
+}
+
+.notice > .close {
+  flex: none;
+  margin-block: calc((1lh - var(--najimu-control-s)) / 2);
+}
+
+/*
+ * Where a button often goes below a text without a title, on a phone and in a toast, it keeps clear of the
+ * edge. CSS cannot tell whether it did go below, so there is as much room around one beside the text.
+ */
+.notices .notice:has(> .body > .actions):not(:has(.title)) {
+  padding-block: calc(var(--najimu-space-m) + (var(--najimu-control-m) - 1lh) / 2);
+}
+
+@media (width < 480px) {
+  .notice:has(> .body > .actions):not(:has(.title)) {
+    padding-block: calc(var(--najimu-space-m) + (var(--najimu-control-m) - 1lh) / 2);
+  }
 }
 
 @media (forced-colors: active) {

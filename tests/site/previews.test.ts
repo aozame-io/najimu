@@ -97,6 +97,14 @@ describe('comment', () => {
     const body = comment(preview, { new: [], modified: [], affected: [] });
     expect(body).not.toContain('/review/');
     expect(body).toContain('https://aozame-io.github.io/najimu/pr/80/');
+    expect(body).not.toContain('全部の見本に関わる');
+  });
+
+  test('一覧に並ばなくても、全部の見本に関わるファイルが変わっていれば知らせる', () => {
+    const shared = ['packages/catalog/soroe.config.ts'];
+    const body = comment(preview, { new: [], modified: [], affected: [], shared });
+    expect(body).toContain('全部の見本に関わる');
+    expect(body).toContain('`packages/catalog/soroe.config.ts`');
   });
 });
 

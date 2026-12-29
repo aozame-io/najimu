@@ -145,7 +145,9 @@ if (Example !== undefined && container !== null) {
         <Example />
       </UiProvider>,
     );
-  draw(query.get('theme') ?? 'light');
+  // 読み込んでいる間に替わった明暗は、知らせが届いていない。外のページを今見る
+  const { najimuTheme: now } = window.frameElement?.ownerDocument.documentElement.dataset ?? {};
+  draw(now ?? query.get('theme') ?? 'light');
   addEventListener('message', ({ origin, data }) => {
     if (origin === location.origin && typeof data?.najimuTheme === 'string') draw(data.najimuTheme);
   });

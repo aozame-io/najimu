@@ -99,8 +99,10 @@ export function Image(props: ImageProps) {
   const keptRef = useKeptFocus();
   const boxRef = useRef<HTMLDivElement>(null);
   const id = useId();
-  const { imgRef, is: loading, setState } = useLoading(src);
   const decoded = useDecoded(src, props.decode);
+  // The decoded file gets its own try, from its first drawing on: the failure was the other file's
+  const shown = decoded.url ?? src;
+  const { imgRef, is: loading, setState } = useLoading(shown);
   // A failed file goes to the app's decoder first, where there is one: only its failure is the picture's
   const waits = loading === 'failed' && props.decode !== undefined && !decoded.asked;
   const is = decoded.decoding || waits ? 'loading' : loading;
@@ -108,14 +110,12 @@ export function Image(props: ImageProps) {
     if (now === 'failed' && !decoded.fail()) props.onError?.();
   });
   useChange(decoded.failed || undefined, () => props.onError?.());
-  // The decoded file gets its own try
-  useChange(decoded.url, () => setState(undefined));
   const img = inPicture(
     decoded.url === undefined ? props.sources : undefined,
     <img
       ref={imgRef}
       className={s['picture']}
-      src={decoded.url ?? src}
+      src={shown}
       // In the button, the button has the name
       alt={zoom ? '' : alt}
       width={width}
@@ -129,7 +129,7 @@ export function Image(props: ImageProps) {
         props.onLoad?.();
       }}
       onError={() => {
-        setState({ src, is: 'failed' });
+        setState({ src: shown, is: 'failed' });
       }}
     />,
   );

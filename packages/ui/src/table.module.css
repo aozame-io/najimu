@@ -48,10 +48,10 @@
 @media (width <= 760px) {
   .scroll {
     /*
-     * About a quarter of the window, from 5 to 10 characters: on the narrowest phones (360px) there is still
+     * A fifth of the window, from 4.5 to 10 characters: on the narrowest phones (360px) there is still
      * room for the button of a row and a column of numbers, without scrolling.
      */
-    --table-name-width: clamp(5em, 24vw, 10em);
+    --table-name-width: clamp(4.5em, 20vw, 10em);
 
     isolation: isolate;
   }

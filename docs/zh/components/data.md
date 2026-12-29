@@ -242,7 +242,7 @@ export default function Invoices() {
 
 ### 手机上的表格 {#tables-on-a-phone}
 
-在宽度不超过 760px 的窗口中，作为行名称的列至少保留窗口宽度的约四分之一（5 到 10 个字，即 `5em` 到 `10em`），较长的名称会换行。其他列横向滚动时，这一列始终可见。`Table`、`DataTable` 和 `DataGrid` 都会自动这样做。
+在宽度不超过 760px 的窗口中，作为行名称的列至少保留窗口宽度的五分之一（4.5 到 10 个字，即 `4.5em` 到 `10em`），较长的名称会换行。其他列横向滚动时，这一列始终可见。`Table`、`DataTable` 和 `DataGrid` 都会自动这样做。
 
 - 在 `Table` 中，对象是单元格为 `<th scope="row">` 的第一列。有合并单元格（`rowSpan`、`colSpan`）的表格中，宽度相同，但这一列会随着滚动
 - 如果名称都很短（例如订单号），`DataTable` 和 `DataGrid` 的这一列只需名称所需的宽度。`Table` 的这一列仍保持上述宽度：要变窄，请给 `<th>` 加上 `style={{ minWidth: 0 }}`
@@ -1022,4 +1022,4 @@ export default function Results() {
 
 <!-- props: Highlight -->
 
-<!-- translated from: 6b5a2921a03b -->
+<!-- translated from: 9cf88ae29152 -->

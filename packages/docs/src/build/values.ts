@@ -3,8 +3,8 @@ import { extname, resolve } from 'node:path';
 
 import { localized, type Docs } from '../config';
 import { escapeHtml } from '../html';
+import { pathOf } from '../paths';
 import type { Place, Site, SiteLanguage } from '../view/site';
-import { pathOf } from './markdown';
 
 const TYPES: Readonly<Record<string, string>> = { '.svg': 'image/svg+xml', '.png': 'image/png' };
 

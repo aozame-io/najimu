@@ -52,6 +52,9 @@ export const topOf = (page: {
   guide?: string | undefined;
 }) => `${homeOf(page)}${page.guide === undefined ? '' : `${page.guide}/`}`;
 
+/** The list of the pages for an AI. A translated one is in the folder of its language, and each guide has its own. */
+export const LLMS_FILE = 'llms.txt';
+
 /** The page as Markdown: `ja/components/` → `ja/components/index.md` */
 export const markdownPath = (path: string): string =>
   `${path === '' || path.endsWith('/') ? `${path}index` : path}.md`;
