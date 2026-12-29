@@ -24,5 +24,8 @@ export const APPS_DIR = 'apps';
 /** ガイドの動く見本（site/ui/examples.ts）を置くフォルダ */
 export const EXAMPLES_DIR = 'ui-examples';
 
+/** 説明動画（site/video/）を置くフォルダ */
+export const VIDEO_DIR = 'video';
+
 /** PR ごとのカタログ（.github/workflows/preview.yml）を置くフォルダ。`<SITE>pr/<番号>/` で開く */
 export const PREVIEWS_DIR = 'pr';

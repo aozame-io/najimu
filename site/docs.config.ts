@@ -74,6 +74,7 @@ export default defineDocs({
   head: ({ base }) => [`<link rel="stylesheet" href="${base}${FONT_CSS}">`],
   pages: { index: drawHome },
   blocks: {
+    AboutVideo: './site/view/aboutVideo.tsx',
     ComponentTiles: drawTiles,
     IconList: './site/view/iconList.tsx',
     LiveExample: './site/view/liveExample.tsx',

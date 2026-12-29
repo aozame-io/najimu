@@ -97,6 +97,20 @@
   color: var(--najimu-text-muted);
 }
 
+/* 説明動画。題名の続きなので、次の段ほどは離さない */
+.g-hero > .g-wide + .g-wide.g-about {
+  margin-block-start: clamp(32px, 3.5vw, 48px);
+}
+
+.g-about > * {
+  width: 100%;
+}
+
+/* 再生のボタンまで、1 つの画面に収まる幅 */
+.g-video {
+  max-width: 960px;
+}
+
 /* 見た目を選べる所 */
 .g-looks {
   max-width: 100%;

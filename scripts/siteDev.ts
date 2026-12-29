@@ -9,7 +9,7 @@ import { serveDocs, serveFrom } from '@najimu/docs';
 import { currentChannel } from '../site/channels';
 import config from '../site/docs.config';
 import { previews } from '../site/guide/previews';
-import { EXAMPLES_DIR } from '../site/meta';
+import { EXAMPLES_DIR, VIDEO_DIR } from '../site/meta';
 import { buildExamples } from '../site/ui/examples';
 
 const root = resolve(import.meta.dir, '..');
@@ -18,8 +18,13 @@ const { PORT = '5173' } = process.env;
 
 let examples: Promise<unknown> | undefined;
 
-/** 動く見本だけ、ここで答える */
-async function example(path: string, url: URL): Promise<Response | undefined> {
+/** 動く見本と説明動画だけ、ここで答える */
+async function answer(path: string, url: URL): Promise<Response | undefined> {
+  if (path.startsWith(`${VIDEO_DIR}/`))
+    return (
+      (await serveFrom(join(root, 'site/video'), path.slice(VIDEO_DIR.length + 1), url)) ??
+      new Response(null, { status: 404 })
+    );
   if (!path.startsWith(`${EXAMPLES_DIR}/`)) return undefined;
   const outdir = join(cache, EXAMPLES_DIR);
   await (examples ??= buildExamples(join(root, 'docs'), outdir, join(cache, 'ui-examples-source')));
@@ -32,6 +37,6 @@ const url = await serveDocs(config, {
   root,
   port: Number(PORT),
   channel: currentChannel(process.env),
-  fetch: example,
+  fetch: answer,
 });
 console.log(url.href);

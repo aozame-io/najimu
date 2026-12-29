@@ -6,6 +6,7 @@
  * 原文の食い違い、カタログに無い見本へのリンクで落ちる。
  * よそのサイトへのリンクは見ない。向こうの都合で落ちると、直す所の無い PR まで止まる。
  */
+import { cp } from 'node:fs/promises';
 import { join, resolve } from 'node:path';
 
 import { buildDocs } from '@najimu/docs';
@@ -15,7 +16,7 @@ import { deadCatalogLinks } from '../site/catalogLinks';
 import config from '../site/docs.config';
 import { previews } from '../site/guide/previews';
 import { linkJapaneseFont, writeJapaneseFont } from '../site/japaneseFont';
-import { APPS_DIR, BASE, CATALOG_DIR, EXAMPLES_DIR } from '../site/meta';
+import { APPS_DIR, BASE, CATALOG_DIR, EXAMPLES_DIR, VIDEO_DIR } from '../site/meta';
 import { buildExamples } from '../site/ui/examples';
 import { headingProblems, inspectTranslations } from './docsTranslations';
 
@@ -45,6 +46,7 @@ await buildExamples(docs, join(dist, EXAMPLES_DIR), packed);
 // 上で npm の形にした部品を、そのまま使う
 await buildSamples(join(dist, APPS_DIR), packed);
 await writeJapaneseFont(root, dist);
+await cp(join(root, 'site/video'), join(dist, VIDEO_DIR), { recursive: true });
 const catalog = join(dist, CATALOG_DIR);
 await Bun.$`bunx --bun soroe build -o ${catalog}`.cwd(join(root, 'packages/catalog'));
 await linkJapaneseFont(catalog, base);

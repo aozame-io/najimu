@@ -103,6 +103,25 @@ test('トップページで見た目を選ぶと、部品の色が変わる', as
   }).toPass();
 });
 
+test('説明動画は、押すまで読み込まない。その言語のものが無ければ出さない', async ({ page }) => {
+  const asked: string[] = [];
+  page.on('request', (request) => {
+    if (request.url().endsWith('.mp4')) asked.push(request.url());
+  });
+  await open(page, 'ja/');
+  const video = page.getByRole('region', { name: 'Najimu の紹介動画' });
+  await video.scrollIntoViewIfNeeded();
+  await expect(video.locator('video')).toHaveJSProperty('paused', true);
+  expect(asked).toEqual([]);
+  // 読み込みが済むまで、押しても始まらない
+  await expect(async () => {
+    await video.getByRole('button', { name: '再生', exact: true }).click({ timeout: 1000 });
+    await expect.poll(() => asked[0], { timeout: 1000 }).toBe(guideUrl('video/about-ja.mp4'));
+  }).toPass();
+  await open(page, '');
+  await expect(page.locator('video')).toHaveCount(0);
+});
+
 test('動く見本は、ページの明暗に合わせて動き、中身の高さになる', async ({ page }) => {
   await open(page, 'components/buttons');
   const frame = page.locator('iframe.najimu-example').first();

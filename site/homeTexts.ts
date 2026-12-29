@@ -2,6 +2,8 @@ import measured from './sizes.json';
 
 /** トップページの、docs/index.md に無い言葉。キーは locales.ts の LOCALES と同じ */
 type Texts = {
+  /** 説明動画（site/video/）。その言語で話すものが無ければ、出さない */
+  video?: { file: string; title: string };
   /** どのくらい軽いか。リンクの先は比べた表 */
   size: { text: string; link: string };
   /** 大きな数字と、その説明。部品の数は数えて入れる（site/componentCount.ts） */
@@ -127,6 +129,7 @@ const ENGLISH: Texts = {
 
 const TRANSLATED: Record<string, Texts> = {
   ja: {
+    video: { file: 'about-ja', title: 'Najimu の紹介動画（1 分 29 秒）' },
     size: {
       text: `ボタンだけなら約 ${BUTTON}、部品を 12 種類使っても約 ${KINDS} です（JS と CSS、gzip 後、React は別）。`,
       link: 'ほかのライブラリと比べる',
