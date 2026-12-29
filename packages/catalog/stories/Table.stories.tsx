@@ -144,3 +144,41 @@ export const Stacked: StoryObj<TableProps> = {
     );
   }),
 };
+
+const STYLES = [
+  ['display', 'inline-flex', 'button.css:4'],
+  ['gap', '6px', 'button.css:5'],
+  ['padding', '0 12px', 'button.css:9'],
+  ['font-weight', '600', 'button.css:12'],
+  ['border-radius', '8px', 'button.css:14'],
+] as const;
+
+/** `compact` is for a panel with little room. On a touch screen the rows stay as high as others. */
+export const LowRows: StoryObj<TableProps> = {
+  args: { label: 'Styles', compact: true },
+  render: ({ label, compact = false }) => (
+    <Table label={label} compact={compact}>
+      <thead>
+        <tr>
+          <th scope="col">Property</th>
+          <th scope="col">Value</th>
+          <th scope="col">From</th>
+        </tr>
+      </thead>
+      <tbody>
+        {STYLES.map(([name, value, from]) => (
+          <tr key={name}>
+            <th scope="row">{name}</th>
+            <td>{value}</td>
+            <td>{from}</td>
+          </tr>
+        ))}
+      </tbody>
+    </Table>
+  ),
+  play: async ({ canvas }) => {
+    const [cell] = canvas.getAllByRole('cell');
+    const isTouch = matchMedia('(pointer: coarse)').matches;
+    await expect(cell && getComputedStyle(cell).paddingBlock).toBe(isTouch ? '8px' : '4px');
+  },
+};

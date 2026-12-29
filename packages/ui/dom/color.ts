@@ -31,13 +31,22 @@ type InputProps = Change & {
    * How the color is written: `#5b5bd6`, `rgb(91 91 214)`, `hsl(240 60% 59.8%)`, `oklch(…)`. `css` takes
    * all that CSS takes for a color, such as `tomato`, `var(--brand)` and `color-mix(…)`, and none (`''`),
    * and leaves it as it was typed. `text` takes also what is no color, such as `inherit` or the name of a
-   * token, and marks nothing as wrong: only for a value that may be something else than a color.
+   * token, and marks nothing as wrong: only for a value that may be something else than a color. Such a
+   * word is told with Enter, or when the field is left.
    */
   format?: InputFormat;
 };
 type InputFormat = ColorFormat | 'css' | 'text';
 /** Whether a color stays as it was typed. */
 const isAsTyped = (format: InputFormat): boolean => format === 'css' || format === 'text';
+
+/**
+ * Whether the Enter takes a word of an input method (Japanese, Chinese, Korean). Safari no longer says
+ * `isComposing` for it, but still gives it the key code of a conversion.
+ */
+const isConverting = (e: KeyboardEvent): boolean =>
+  // oxlint-disable-next-line typescript/no-deprecated -- the only sign Safari gives for that Enter
+  e.isComposing || e.keyCode === 229;
 
 /** What was typed as the value it stands for, or nothing where it is no color. */
 function readTyped(text: string, format: InputFormat): string | undefined {
@@ -79,11 +88,19 @@ function inputPart({ label, format = 'hex', value, onChange, ...attrs }: InputPr
     if (next === undefined || next === '' || isHalf(field.value)) return;
     if (format !== 'text' || isCssColor(next)) take(next);
   });
-  field.addEventListener('blur', () => {
-    const next = isTyping ? readTyped(field.value, format) : undefined;
+  /** The typing is done. */
+  const settle = (next: string | undefined): void => {
     isTyping = false;
     if (next !== undefined) take(next);
     write();
+  };
+  const read = (): string | undefined => (isTyping ? readTyped(field.value, format) : undefined);
+  field.addEventListener('blur', () => settle(read()));
+  field.addEventListener('keydown', (e) => {
+    if (e.key !== 'Enter' || isConverting(e)) return;
+    // A form is sent only after this. What is no color stays, to be corrected
+    const next = read();
+    if (next !== undefined) settle(next);
   });
   write();
   return {

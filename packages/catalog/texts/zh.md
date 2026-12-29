@@ -2224,6 +2224,10 @@
 
 在手机上，第一列保持可读的宽度，其他列横向滚动时始终可见。
 
+## components-table--low-rows
+
+`compact` 用于空间较小的面板。在触摸屏上与其他表格的行高相同。
+
 ## components-table--stacked
 
 设置 `narrow="stack"` 后，表格放不下时，一行的单元格会上下排列。`TableSection` 是下面这些行的标题。

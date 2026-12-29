@@ -95,7 +95,7 @@ tabs[0]?.click();
 CSS の色なら何でも受け取り、書いたままの文字を渡します。空にすると `''` が渡ります。`var()`、`currentColor`、`color-mix()` は、色見本では何色か分からないので、模様を出します。
 
 `inherit` のような色でない言葉には間違いの印が付き、欄を離れると前の色に戻ります。トークンの名前など、色でないものも入る値には `format: 'text'` を使います。
-どんな文字も受け取り、印を付けません。色でない言葉は、欄を離れたときに渡します。
+どんな文字も受け取り、印を付けません。色でない言葉は、Enter を押したときか、欄を離れたときに渡します。
 
 ```ts file=src/background.ts
 import { button, colorField, setColor } from '@najimu/ui/dom';
@@ -139,4 +139,4 @@ export const notFound = (): string => `<!doctype html>
 </html>`;
 ```
 
-<!-- translated from: 81fc421a0308 -->
+<!-- translated from: dcf07579cc32 -->
