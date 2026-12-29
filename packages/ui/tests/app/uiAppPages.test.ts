@@ -16,6 +16,19 @@ const drawn = (): Promise<void> => flush(60);
 const expanded = (el: HTMLElement): string | null => el.getAttribute('aria-expanded');
 const toggleOf = (name: string): HTMLElement => one(`button[aria-label="${name}"][aria-expanded]`);
 
+/** Moves that come faster than the page is drawn, as WebKit sends them. */
+const dragFast = (handle: HTMLElement, xs: readonly number[]): void => {
+  handle.setPointerCapture = () => undefined;
+  const send = (type: string, clientX: number): void => {
+    handle.dispatchEvent(
+      new PointerEvent(type, { pointerId: 1, button: 0, clientX, bubbles: true, cancelable: true }),
+    );
+  };
+  send('pointerdown', xs[0] ?? 0);
+  xs.forEach((x) => send('pointermove', x));
+  send('pointerup', xs.at(-1) ?? 0);
+};
+
 const press = (el: HTMLElement, key: string): void => {
   el.dispatchEvent(new KeyboardEvent('keydown', { key, bubbles: true, cancelable: true }));
 };
@@ -204,6 +217,28 @@ describe('`remember`', () => {
     toggleOf('Menu').click();
     await drawn();
     expect(one('.najimu-side').style.width).toBe('236px');
+  });
+  test('keeps the width it had when it is dragged shut faster than it is drawn', async () => {
+    localStorage.setItem('najimu:nav-width:shop', '280');
+    draw(ui.AppLayout, shop);
+    await drawn();
+    dragFast(named('Resize Menu'), [280, 240, 150, 40, 0]);
+    await drawn();
+    expect(one('.najimu-side').className).toBe('najimu-side is-closed');
+    expect(localStorage.getItem('najimu:nav-width:shop')).toBe('280');
+    expect(localStorage.getItem('najimu:nav-open:shop')).toBe('false');
+    toggleOf('Menu').click();
+    await drawn();
+    expect(one('.najimu-side').style.width).toBe('280px');
+  });
+  test('ends where a fast drag ends, also where it began', async () => {
+    draw(ui.AppLayout, { ...shop, defaultNavWidth: 280 });
+    await drawn();
+    dragFast(named('Resize Menu'), [280, 200, 0, 300, 280]);
+    await drawn();
+    expect(one('.najimu-side').className).toBe('najimu-side');
+    expect(one('.najimu-side').style.width).toBe('280px');
+    expect(localStorage.getItem('najimu:nav-open:shop')).toBe('true');
   });
   test('is apart for each name, and nothing is kept without one', async () => {
     draw(ui.AppLayout, shop);

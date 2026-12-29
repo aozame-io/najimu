@@ -151,23 +151,32 @@ export function useSideWidth(
   const heldRef = useRef<number>(undefined);
   // At once: the next key may come before an effect would run
   useLayoutEffect(() => {
+    // Moves come faster than they are drawn: each goes on from what the last one told
+    let toldWidth = width;
+    let isToldOpen = fold?.isOpen;
     const setWidth = (next: number): void => {
-      if (next === width) return;
+      if (next === toldWidth) return;
+      toldWidth = next;
       setOwnWidth(next);
       if (isKept) remember(name, `${side}-width`, next);
       tell?.(next);
     };
-    sizeRef.current = {
+    const size = {
       ...shape.limits,
       closes: fold !== undefined,
       side: shape.side,
       width: fold?.isOpen === false ? 0 : width,
       whole: width,
-      tell: (next) => {
-        setWidth(next === 0 ? (heldRef.current ?? width) : next);
-        if (fold !== undefined && fold.isOpen !== next > 0) fold.setOpen(next > 0);
+      tell: (next: number): void => {
+        setWidth(next === 0 ? (heldRef.current ?? toldWidth) : next);
+        size.width = next;
+        size.whole = toldWidth;
+        if (fold === undefined || isToldOpen === next > 0) return;
+        isToldOpen = next > 0;
+        fold.setOpen(isToldOpen);
       },
     };
+    sizeRef.current = size;
   });
   useEffect(() => {
     const handle = handleRef.current;
