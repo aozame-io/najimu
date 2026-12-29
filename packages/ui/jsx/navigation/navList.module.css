@@ -33,7 +33,7 @@
   min-width: 0;
 
   /* Not under what a finger or a shaky hand can hit (WCAG 2.5.8), in a dense look too */
-  min-height: max(24px, calc(var(--najimu-control-m) - var(--najimu-space-xs)));
+  min-height: max(24px, var(--najimu-control-m));
   padding: 0 var(--najimu-space-m);
   font: inherit;
   color: inherit;
