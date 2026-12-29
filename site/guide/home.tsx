@@ -34,7 +34,7 @@ export function Home({ base, code, hero, tiles, install, body }: Props) {
       <div class="g-hero">
         <header class="g-wide">
           <h1>
-            <svg viewBox={LOGO_WITH_NAME.viewBox} role="img" aria-label="Najimu">
+            <svg class="g-wordmark" viewBox={LOGO_WITH_NAME.viewBox} role="img" aria-label="Najimu">
               <path d={LOGO_WITH_NAME.path} />
             </svg>
           </h1>

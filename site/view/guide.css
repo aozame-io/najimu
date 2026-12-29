@@ -306,7 +306,7 @@ html {
 }
 
 /* ロゴと名前は線なので、書体が届く前から同じ形で出る */
-.g-front h1 svg {
+.g-wordmark {
   display: block;
   width: 100%;
   fill: currentcolor;
