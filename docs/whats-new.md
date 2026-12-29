@@ -5,14 +5,14 @@ in the [releases on GitHub](https://github.com/aozame-io/najimu/releases).
 
 ```sh
 bun add @najimu/ui         # 0.1.4
-bun add @najimu/ui@alpha   # 0.2.0-alpha.5
+bun add @najimu/ui@alpha   # 0.2.0-alpha.6
 ```
 
 All `@najimu` packages of an app need the same version.
 
-## After 0.2.0-alpha.5
+## 0.2.0-alpha.6
 
-Not on npm yet: the next version has it.
+Buttons have other props, and text and controls are larger. Read [Upgrading](./upgrading.md#the-colors-are-ink) before you take it.
 
 - Najimu has a new logo, and its colors are ink: near black in the light theme, near white in the dark one. An app with its own `accent` keeps that.
   [Upgrading](./upgrading.md#the-colors-are-ink) has the colors of before
@@ -26,6 +26,8 @@ Not on npm yet: the next version has it.
 - `Table` takes `narrow="stack"`, which puts the cells of a row below each other where there is no room, and `TableSection` names the rows below it:
   [Lists and tables](./components/data.md#tables-on-a-phone)
 - `IconButton` takes `pressed` for one that stays on, and `ToolLink` is a link in a [toolbar](./components/toolbars.md)
+- A new package, `@najimu/docs`, makes a site like this one from a folder of Markdown and one config file, in the theme of your project.
+  A repository with several packages can have a guide for each. See [its README](https://github.com/aozame-io/najimu/tree/main/packages/docs#readme)
 
 ## 0.2.0-alpha.5
 
