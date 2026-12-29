@@ -35,7 +35,7 @@
 ### 色が墨になった {#the-colors-are-ink}
 
 **エラーなし** です。`accent` を渡していないアプリでは、主な色が藍から墨に変わります。ライトテーマではほぼ黒、ダークテーマではほぼ白です。主なボタン、リンク、選んだもの、
-スイッチ、フォーカスの線、1 色のチャートと地図が変わります。灰色は少し暖かく、成功、注意、失敗の色は少し落ち着いた色になりました。系列がいくつもあるチャートの 8 色は、前のままです。
+スイッチ、フォーカスの線、1 色のチャートと地図が変わります。灰色も少し変わり、成功、注意、失敗の色は少し落ち着いた色になりました。系列がいくつもあるチャートの 8 色は、前のままです。
 
 `accent` を渡しているアプリでは、その色はそのままで、灰色と状態の色だけが変わります。自分の CSS で `--najimu-accent` を目印に使っている所など、主な色だけで何かを伝えている所は、
 一度見てください。墨は文字の横では目立ちません。
@@ -68,6 +68,31 @@ export default function ColorsOfBefore() {
 }
 ```
 
+### ボタンの強さは `emphasis` で書く {#buttons-say-how-strong-they-are}
+
+`tone` と `quiet` の 2 つで決めていた見た目を、分けました。`emphasis` はボタンがどれくらい目立つか、`tone` は意味だけを表します。
+直す所は TypeScript が教えてくれます。3 行目だけは **エラーなし** です。
+
+| 前                               | 後                                                          | 理由                                                          |
+| -------------------------------- | ----------------------------------------------------------- | ------------------------------------------------------------- |
+| `<Button tone="primary">`        | `<Button emphasis="strong">`                                | 墨のベタ塗り。いちばん押してほしいボタン                      |
+| `<Button quiet>`                 | `<Button emphasis="quiet">`                                 | ポインターを乗せるまで箱がない                                |
+| `<Button tone="danger">`         | そのまま。最後に消すボタンには `emphasis="strong"` も付ける | `danger` だけだと、赤いベタ塗りではなく、赤い線と文字になった |
+| `ButtonTone`                     | `ButtonEmphasis`                                            | props の型の名前                                              |
+| `<Notice tone="info">`           | `<Notice tone="neutral">`                                   | `Badge` と同じ名前にした                                      |
+| `<ConfirmDialog tone="primary">` | `<ConfirmDialog tone="neutral">`                            | 同じ                                                          |
+| `<KeyButton tone="accent">`      | `<KeyButton emphasis="strong">`                             | 入力を終えるキー                                              |
+| `<KeyButton tone="strong">`      | `<KeyButton emphasis="quiet">`                              | 削除など、何かをするキー                                      |
+
+ほとんどは [scripts/rewriteLooks.ts](https://github.com/aozame-io/najimu/blob/main/scripts/rewriteLooks.ts) で書き直せます。このファイル 1 つをアプリに保存して、Bun で動かします。キーの分は書き直しません。
+
+```bash
+bun rewriteLooks.ts src          # 何を直すかを出すだけ
+bun rewriteLooks.ts src --write  # 書き直す
+```
+
+`tone="danger"` のように、人が決める行は、そのあとに一覧で出ます。
+
 ### 文字が大きくなり、ページの一覧が上まで通った {#larger-text-and-pages-up-to-the-top}
 
 これも **エラーなし** です。
@@ -78,6 +103,8 @@ export default function ColorsOfBefore() {
 - **`AppLayout` のページの一覧が、ウィンドウの一番上まで通りました**。バーは中身の上だけにあります。`title` はページの一覧の上に出ます。`title` のある `Sidebar` を入れたときは
   `Sidebar` の題名がそこに出て、`AppLayout` の `title` はバーに残ります。前の並びに戻す props はありません。`nav` と `title` に渡しているものは、そのまま動きます
 - **ページの一覧の端は、`navResizable` を付けなくてもドラッグできます**。動かないようにするには `navResizable={false}` を渡します
+- **パソコンでは、ウィンドウを狭くしてもページの一覧が横に残ります**。480px より狭いときだけボタンの中に入ります。前のようにするには `navNarrow="drawer"` を渡します
+- **`Badge` と `Tag` の `accent`** は、塗りではなく、文字を囲む墨の線になりました
 - **`collapsible` を付けた `NavList` の矢印**は、名前の後ろから前に移りました
 
 ```tsx file=src/SizesOfBefore.tsx
@@ -121,4 +148,4 @@ export default function SizesOfBefore() {
 
 書き直すところはありません。見た目が 1 つ変わります。1 色のグラフと地図は、テーマの `accent` の色になります。系列に `color: 1` と書くと、前の色に戻ります。
 
-<!-- translated from: 4b7359ec8380 -->
+<!-- translated from: b13894a79e05 -->

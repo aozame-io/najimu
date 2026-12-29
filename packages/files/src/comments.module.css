@@ -349,6 +349,7 @@ button.place:focus-visible {
 /* The mark in the file. The color of the accent, with an edge that shows on any picture */
 .pin {
   display: inline-grid;
+  grid-template: minmax(0, 1fr) / minmax(0, 1fr);
   place-items: center;
   width: var(--najimu-control-s);
   height: var(--najimu-control-s);

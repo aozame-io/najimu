@@ -36,8 +36,8 @@ They have no effect either when they come past the types, as `{...settings}` out
 ### The colors are ink {#the-colors-are-ink}
 
 There is **no error** for this. Where your app sets no `accent`, the main color is ink instead of indigo: near black in the light theme, near white in
-the dark one. Primary buttons, links, what is selected, switches, the focus line, and charts and maps with one color change with it. The grays are a little
-warmer, and the colors of success, warning and failure are calmer. The eight colors of charts with several series stay as they were.
+the dark one. Primary buttons, links, what is selected, switches, the focus line, and charts and maps with one color change with it. The grays change a
+little, and the colors of success, warning and failure are calmer. The eight colors of charts with several series stay as they were.
 
 An app that sets an `accent` keeps it, and only its grays and its status colors change. Look once at where your app shows something by the main color alone,
 such as a mark in your own CSS with `--najimu-accent`: ink beside text does not stand out.
@@ -70,6 +70,31 @@ export default function ColorsOfBefore() {
 }
 ```
 
+### Buttons say how strong they are {#buttons-say-how-strong-they-are}
+
+`tone` and `quiet` were two props for one thing. Now `emphasis` says how much a button stands out, and `tone` only what it means. TypeScript
+shows the places to change, but for the third row (**no error**).
+
+| Before                           | After                                                                                   | Why                                                                 |
+| -------------------------------- | --------------------------------------------------------------------------------------- | ------------------------------------------------------------------- |
+| `<Button tone="primary">`        | `<Button emphasis="strong">`                                                            | Solid ink, for the one thing to do                                  |
+| `<Button quiet>`                 | `<Button emphasis="quiet">`                                                             | No box until the pointer is on it                                   |
+| `<Button tone="danger">`         | The same, or with `emphasis="strong"` for the button that takes something away for good | `danger` alone is a line and a word in red now, and was a solid red |
+| `ButtonTone`                     | `ButtonEmphasis`                                                                        | The type of the prop                                                |
+| `<Notice tone="info">`           | `<Notice tone="neutral">`                                                               | The same name as in `Badge`                                         |
+| `<ConfirmDialog tone="primary">` | `<ConfirmDialog tone="neutral">`                                                        | The same                                                            |
+| `<KeyButton tone="accent">`      | `<KeyButton emphasis="strong">`                                                         | The key that ends the entry                                         |
+| `<KeyButton tone="strong">`      | `<KeyButton emphasis="quiet">`                                                          | A key that does something, such as deleting                         |
+
+[scripts/rewriteLooks.ts](https://github.com/aozame-io/najimu/blob/main/scripts/rewriteLooks.ts) rewrites most of these. Save the one file in your app and run it with Bun. It does not change keys:
+
+```bash
+bun rewriteLooks.ts src          # says what it would do
+bun rewriteLooks.ts src --write  # writes it
+```
+
+Then it lists the lines that a person has to decide, such as each `tone="danger"`.
+
 ### Larger text, and pages up to the top
 
 There is **no error** for this either.
@@ -82,6 +107,8 @@ There is **no error** for this either.
   with a `title` has its own there, and the one of the `AppLayout` stays in the bar. There is no prop for the order of before: what is in
   `nav` and `title` works as it is
 - **The edge of the pages can be dragged** without `navResizable`. With `navResizable={false}` it stays where it is
+- **On a computer the pages stay at the side in a narrow window too**, down to 480px. `navNarrow="drawer"` puts them behind a button, as before
+- **`accent` of a `Badge` and a `Tag`** is a line of ink around the word, not a fill
 - **The arrow of a `NavList` with `collapsible`** is before the name instead of after it
 
 ```tsx file=src/SizesOfBefore.tsx

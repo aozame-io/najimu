@@ -245,11 +245,11 @@ Colors:
 Sizes and type, the same in both themes:
 
 - `--najimu-space-2xs` to `--najimu-space-3xl`: 2, 4, 6, 8, 12, 16, 24 and 32px
-- `--najimu-text-s` to `--najimu-text-2xl`: 12, 14, 16, 20 and 32px
+- `--najimu-text-s` to `--najimu-text-2xl`: 14, 16, 18, 26 and 36px
 - `--najimu-line-height`: the height of a line of plain text, 1.45 times its size
 - `--najimu-weight-normal`, `--najimu-weight-medium`, `--najimu-weight-bold`: 400, 600 and 600
 - `--najimu-radius-s`, `--najimu-radius-m`, `--najimu-radius-input`, `--najimu-radius-full`: corners
-- `--najimu-control-s`, `--najimu-control-m`, `--najimu-control-l`, `--najimu-control-xl`: the heights of controls, 24, 28, 32 and 40px
+- `--najimu-control-s`, `--najimu-control-m`, `--najimu-control-l`, `--najimu-control-xl`: the heights of controls, 28, 36, 40 and 44px
 - `--najimu-shadow-s`, `--najimu-shadow-m`: shadows
 - `--najimu-motion-fast`, `--najimu-motion-slow`, `--najimu-motion-loop`: how long things move. All are 0 for
   people who ask their system for less motion

@@ -62,3 +62,10 @@
     margin-top: var(--najimu-space-s);
   }
 }
+
+/* The colors are the user's own there, and the two would be the same */
+@media (forced-colors: active) {
+  .both > :last-child:not(:first-child) {
+    display: none;
+  }
+}
