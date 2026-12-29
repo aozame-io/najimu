@@ -93,3 +93,11 @@ test('they are quiet while a guide runs', () => {
   el('#code').focus();
   expect(open()).toEqual([]);
 });
+
+test('a field that gets the focus as soon as the words are on the page has them too', () => {
+  clear();
+  // No wait: what React and Preact put off until after the paint has not run yet
+  draw(ui.GuideTips, { tips: [{ target: '#code', text: 'Four digits' }] });
+  el('#code').focus();
+  expect(open()).toEqual(['Four digits']);
+});
