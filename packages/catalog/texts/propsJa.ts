@@ -99,6 +99,8 @@ export const PROPS_JA: Readonly<Record<string, string>> = {
     '動かせるもの。`onSearch` を使うときは、今までに打った言葉で見つかったもの。',
   'Finds the commands elsewhere, such as on a server. Called for each change of the words, and with none when it closes.':
     'サーバーなど、ほかの場所で操作を探します。言葉が変わるたびに呼ばれ、閉じたときは空の文字で呼ばれます。',
+  'The id of the command that Enter runs until the arrows are used, else the first. For commands that come late above the others: with the one that was first here, the choice stays where it is.':
+    '矢印キーを使うまで、Enter で実行される操作の id。省くと一番上のもの。ほかの操作が後から上に入るとき、それまで一番上だったものを渡すと、選んでいる所が動きません。',
   'What is looked at: a `Video`, a `MiniWindowSlot`, a call, slides.':
     '見せるもの。`Video`、`MiniWindowSlot`、通話、スライドなど。',
   'Beside the stage, as high as it: a `Chat`, the people of a call, what plays next. In a narrow place it is below. Closed, it stays as it was, with what was typed in it.':

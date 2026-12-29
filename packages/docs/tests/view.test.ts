@@ -34,7 +34,7 @@ describe('検索', () => {
     expect(tokenize('色')).toEqual(['色']);
   });
 
-  const search = searchIn([
+  const { find: search, near } = searchIn([
     { id: 'ja/dates', title: '日付と時刻', text: '予約の画面で使います' },
     { id: 'ja/colors', title: '色', text: '色を選ぶ DatePicker ではない' },
     { id: 'ja/dates#range', title: '期間', page: '日付と時刻', text: 'はじめと終わり' },
@@ -49,6 +49,17 @@ describe('検索', () => {
     expect(search('datepi').map(({ id }) => id)).toEqual(['ja/colors']);
     expect(search('datepiker').map(({ id }) => id)).toEqual(['ja/colors']);
     expect(search('zzzz')).toEqual([]);
+  });
+
+  test('意味の近いものは、ページの名前も付けて 1 つのまとまりにする。もう無い見出しは出ない', () => {
+    expect(near(['ja/dates#range', 'ja/gone'], '近い')).toEqual([
+      {
+        id: 'ja/dates#range',
+        title: '日付と時刻 › 期間',
+        group: '近い',
+        description: 'はじめと終わり',
+      },
+    ]);
   });
 
   test('長い文は、当たった所のあたりだけを出す', () => {

@@ -1,12 +1,13 @@
 /** @jsxImportSource preact */
 /** The search. The file with the words is read when it first opens. */
 import { CommandPalette, type Command } from '@najimu/ui/preact';
-import { useEffect, useState } from 'preact/hooks';
+import { useEffect, useMemo, useState } from 'preact/hooks';
 
 import type { Search } from '../search';
 import type { SearchRow } from '../slots';
 import type { Page } from './page';
 import { useLanguage, useSite } from './site';
+import { useMeaning, useSteady } from './useMeaning';
 
 type State = Search | 'failed' | undefined;
 
@@ -34,7 +35,7 @@ function useSearch(url: string, open: boolean) {
     };
   }, [url, isWanted, tries]);
   return {
-    search: typeof state === 'function' ? state : undefined,
+    search: typeof state === 'object' ? state : undefined,
     failed: state === 'failed',
     load: () => {
       setState(undefined);
@@ -81,6 +82,12 @@ export function SearchDialog({ page, open, onClose }: Props) {
   const [text, setText] = useState('');
   const more = useMore(page, text);
   const isEmpty = text.trim() === '';
+  const hits = useMemo(() => search?.find(text), [search, text]);
+  const headings = useMemo(() => hits?.map(({ group, title }) => `${group} > ${title}`), [hits]);
+  const { ids, isAbove } = useMeaning(page, text, headings);
+  const near = search?.near(ids, words.searchNear) ?? [];
+  const hasAbove = isAbove && near.length > 0;
+  const ready = useSteady({ text, hasAbove, first: hits?.[0]?.id });
 
   const go = (path: string) => () =>
     location.assign(new URL(path, new URL(page.base, location.href)));
@@ -93,8 +100,13 @@ export function SearchDialog({ page, open, onClose }: Props) {
         onRun: go(item.path),
       })),
     );
+  // The same heading can be among the others too
+  const similar = (): Command[] =>
+    near.map((one) => Object.assign(one, { id: `near ${one.id}`, onRun: go(one.id) }));
   const found = (): Command[] => [
-    ...(search?.(text) ?? []).map((one) => Object.assign(one, { onRun: go(one.id) })),
+    ...(isAbove ? similar() : []),
+    ...(hits ?? []).map((one) => Object.assign(one, { onRun: go(one.id) })),
+    ...(isAbove ? [] : similar()),
     ...more.map(({ href, ...row }, i) =>
       Object.assign(row, { id: `more ${String(i)}`, onRun: go(href) }),
     ),
@@ -110,6 +122,7 @@ export function SearchDialog({ page, open, onClose }: Props) {
       error={failed ? words.searchFailed : undefined}
       onRetry={load}
       commands={isEmpty ? pages() : found()}
+      ready={ready}
     />
   );
 }

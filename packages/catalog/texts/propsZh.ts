@@ -97,6 +97,8 @@ export const PROPS_ZH: Readonly<Record<string, string>> = {
     '可以执行的命令。使用 `onSearch` 时，是目前输入的文字所找到的命令。',
   'Finds the commands elsewhere, such as on a server. Called for each change of the words, and with none when it closes.':
     '在别处（例如服务器上）查找命令。文字每次变化时都会调用，关闭时以空文字调用。',
+  'The id of the command that Enter runs until the arrows are used, else the first. For commands that come late above the others: with the one that was first here, the choice stays where it is.':
+    '在使用方向键之前，按 Enter 会执行的命令的 id。省略时是第一个。当有命令稍后插到上方时，传入原来排在第一的命令，选中的位置就不会变。',
   'What is looked at: a `Video`, a `MiniWindowSlot`, a call, slides.':
     '要看的内容：`Video`、`MiniWindowSlot`、通话、幻灯片。',
   'Beside the stage, as high as it: a `Chat`, the people of a call, what plays next. In a narrow place it is below. Closed, it stays as it was, with what was typed in it.':

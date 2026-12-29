@@ -409,5 +409,6 @@ export default function Commands() {
 
 To find things on your server too, such as customers, pass `onSearch`. It gets the words after each change, and the palette then shows
 `commands` as you give them: filter your own actions yourself. Say that you are looking with `loading`, as in [`ComboBox`](./choosing.md#find-by-typing).
+When more comes above what is already there, give `ready` the id of the command that was first: Enter still runs that one.
 
 <!-- props: CommandPalette Command -->

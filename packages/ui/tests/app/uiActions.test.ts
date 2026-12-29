@@ -91,6 +91,37 @@ describe('a palette whose commands are found elsewhere', () => {
     one('dialog').dispatchEvent(new Event('close'));
     expect(onSearch).toHaveBeenCalledTimes(2);
   });
+
+  test('keeps the choice on `ready` when others come above it, until the arrows are used', async () => {
+    const run = mock<(id: string) => void>();
+    const show = (ids: readonly string[], ready?: string) =>
+      draw(ui.CommandPalette, {
+        title: 'Go to',
+        searchLabel: 'Find',
+        commands: ids.map((id) => ({
+          id,
+          title: id,
+          onRun: () => {
+            run(id);
+          },
+        })),
+        onSearch: () => undefined,
+        ready,
+      });
+    const active = () => one('[data-active]').textContent;
+    show(['a', 'b']);
+    expect(active()).toBe('a');
+    show(['new', 'a', 'b'], 'a');
+    expect(active()).toBe('a');
+    await press(one('input'), 'ArrowUp');
+    expect(active()).toBe('new');
+    show(['new', 'b'], 'a');
+    await press(one('input'), 'Enter');
+    expect(run.mock.calls).toEqual([['new']]);
+    clear();
+    show(['new', 'b'], 'a');
+    expect(active()).toBe('new');
+  });
 });
 
 describe('a toast with an id', () => {

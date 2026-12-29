@@ -99,6 +99,12 @@ export type DocsConfig = {
   search?: {
     /** A script whose default export finds more rows for the search: `SearchMore`. */
     more?: string;
+    /**
+     * Shows up to three pages with a similar meaning above the others when the reader types a sentence, in any language of
+     * the site: "how do I show a friend what changed" finds a page about comparing. It needs `onnxruntime-web`. The first
+     * reader's question that needs it loads about 17 MB in the background, once, and not when the browser saves data.
+     */
+    meaning?: boolean | MeaningOptions;
   };
   /** Changes the Markdown of a page first, for marks of the project's own. `ai` is the copy for `llms.txt`. */
   expand?: (markdown: string, page: ExpandedPage) => string;
@@ -110,6 +116,11 @@ export type DocsConfig = {
   out?: string;
   /** The names in `localStorage`, else made from `name`. Sites on one domain share it, so they must differ. */
   storage?: { language?: string; theme?: string; layout?: string };
+};
+
+export type MeaningOptions = {
+  /** Pages that it does not show, such as news: globs from the folder of the pages. The top page never is. */
+  exclude?: readonly string[];
 };
 
 export type ExpandedPage = {
@@ -149,6 +160,8 @@ export type Docs = Readonly<{
   blocks: Readonly<Record<string, string | StaticBlock>>;
   isWide: (page: string) => boolean;
   searchMore: string | undefined;
+  /** Whether a page can be found by its meaning. Not there where that is off. */
+  hasMeaning: ((page: string) => boolean) | undefined;
   expand: (markdown: string, page: ExpandedPage) => string;
   isOutdated: ((original: string, translated: string) => boolean) | undefined;
   codeLanguages: readonly string[];
@@ -215,6 +228,12 @@ function matcher(globs: readonly string[]): (page: string) => boolean {
   return (page) => all.some((glob) => glob.match(page));
 }
 
+function meaningOf(given: boolean | MeaningOptions = false): Docs['hasMeaning'] {
+  if (given === false) return undefined;
+  const isLeftOut = matcher(['index.md', ...((given === true ? {} : given).exclude ?? [])]);
+  return (page) => !isLeftOut(page);
+}
+
 export function defineDocs(config: DocsConfig): Docs {
   const { name, repository, docs = 'docs', languages, exclude = [], folders = [], theme } = config;
   const { href: url, pathname: base } = siteUrl(config.url);
@@ -267,6 +286,7 @@ export function defineDocs(config: DocsConfig): Docs {
     blocks,
     isWide: matcher(config.wide ?? []),
     searchMore: config.search?.more,
+    hasMeaning: meaningOf(config.search?.meaning),
     expand: config.expand ?? ((markdown) => markdown),
     isOutdated: config.isOutdated,
     codeLanguages: config.codeLanguages ?? [],

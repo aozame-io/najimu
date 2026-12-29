@@ -1,12 +1,13 @@
 /** Writes the whole site, and stops when something in it leads nowhere. */
-import { mkdir, readdir, rm } from 'node:fs/promises';
+import { readdir, rm } from 'node:fs/promises';
 import { join, resolve } from 'node:path';
 
 import { currentChannel, type CurrentChannel } from '../channels';
 import type { Docs } from '../config';
 import { LLMS_FILE, llmsText } from '../llms';
-import { deadLinks, originalPages, readSidebar } from '../pages';
-import { searchEntries } from '../searchEntries';
+import { writeMeaning, type PageEntries } from '../meaning/write';
+import { deadLinks, originalPages, readSidebar, translationOf } from '../pages';
+import { proseEntries, searchEntries } from '../searchEntries';
 import { sitemapOf } from '../sitemap';
 import { markdownPath } from '../view/page';
 import { bundle } from './bundle';
@@ -47,7 +48,8 @@ async function empty(out: string): Promise<void> {
   if (files.length > 0 && !files.includes('404.html'))
     throw new Error(`${out} has other files in it. Empty it, or set another folder as \`out\``);
   await rm(out, { recursive: true, force: true });
-  await mkdir(out, { recursive: true });
+  // First, so that the folder is known again after a build that stopped
+  await Bun.write(join(out, '404.html'), '');
 }
 
 /** The lists for an AI, one for each language. */
@@ -69,6 +71,29 @@ const searchIn = (code: string | undefined, all: readonly Built[]): string =>
       .flatMap(({ page, text }) => searchEntries(page.path, page.title, text)),
   );
 
+/** What can be found by its meaning, page by page. */
+function meanings(
+  docs: Docs,
+  hasMeaning: (page: string) => boolean,
+  all: readonly Built[],
+): PageEntries[] {
+  const sourceOf = (file: string): string =>
+    (translationOf(docs, file)?.source ?? file).replace(/\.html$/u, '.md');
+  const pages = Map.groupBy(all, ({ file }) => sourceOf(file));
+  return [...pages].flatMap(([source, own]) =>
+    hasMeaning(source)
+      ? [
+          new Map(
+            own.map(({ page, text }) => [
+              page.code ?? docs.code,
+              proseEntries(page.path, page.title, text),
+            ]),
+          ),
+        ]
+      : [],
+  );
+}
+
 export async function buildDocs(docs: Docs, options: BuildOptions = {}): Promise<BuiltSite> {
   const { root = process.cwd(), channel = currentChannel(docs, process.env) } = options;
   const out = resolve(root, docs.out);
@@ -77,8 +102,9 @@ export async function buildDocs(docs: Docs, options: BuildOptions = {}): Promise
   if (lost.length > 0) throw new Error(lost.join('\n'));
   await empty(out);
   const site = await siteOf(docs, root);
+  const cache = cacheOf(root);
   const [assets, pages] = await Promise.all([
-    bundle(docs, site, { root, out, cache: cacheOf(root) }),
+    bundle(docs, site, { root, out, cache, meaning: docs.hasMeaning !== undefined }),
     createPages(docs, { root, channel, site }),
   ]);
   const files = await pages.list();
@@ -96,6 +122,11 @@ export async function buildDocs(docs: Docs, options: BuildOptions = {}): Promise
       Bun.write(join(out, searchFile(docs, code)), searchIn(code, built)),
     ),
     writeLlms(docs, folder, out, docs.url + channel.path),
+    ...(docs.hasMeaning === undefined
+      ? []
+      : [
+          writeMeaning(meanings(docs, docs.hasMeaning, built), { original: docs.code, out, cache }),
+        ]),
     // Only the root is for search engines: the other channels have the same pages
     ...(channel.path === ''
       ? [

@@ -23,6 +23,7 @@ Not on npm yet: the next version has it.
 - `@najimu/ui/dom` has tabs, tables, details, a field for a color, one for files and `kbd`: [Without a framework](./without-a-framework.md#what-there-is)
 - `Table` takes `narrow="stack"`, which puts the cells of a row below each other where there is no room, and `TableSection` names the rows below it:
   [Lists and tables](./components/data.md#tables-on-a-phone)
+- `CommandPalette` takes `ready`, which keeps the choice where it is when more comes above it: [Menus, dialogs and popovers](./components/overlays.md#all-actions-by-name)
 
 ## 0.2.0-alpha.5
 

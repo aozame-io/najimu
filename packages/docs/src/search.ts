@@ -15,7 +15,12 @@ export type Entry = {
 };
 
 type Found = { id: string; title: string; description: string; group: string };
-export type Search = (words: string) => Found[];
+export type Search = {
+  /** The headings with the words. */
+  find: (words: string) => Found[];
+  /** Those with these ids, in one group. */
+  near: (ids: readonly string[], group: string) => Found[];
+};
 
 /** The longer the list, the more a person has to look for it again. */
 const MOST = 30;
@@ -51,7 +56,7 @@ export function searchIn(entries: readonly Entry[]): Search {
   });
   index.addAll(entries);
   const byId = new Map(entries.map((entry) => [entry.id, entry]));
-  return (words) => {
+  const find = (words: string): Found[] => {
     // Where all the words are, and only without any such place where one of them is
     const both = index.search(words, { combineWith: 'AND' });
     const hits = both.length === 0 ? index.search(words) : both;
@@ -64,6 +69,15 @@ export function searchIn(entries: readonly Entry[]): Search {
     // The hits of a page stay together, at the place of its best one
     return [...Map.groupBy(found, ({ group }) => group).values()].flat();
   };
+  const near = (ids: readonly string[], group: string): Found[] =>
+    ids.flatMap((id) => {
+      const entry = byId.get(id);
+      if (entry === undefined) return [];
+      const { title, page, text } = entry;
+      const whole = page === undefined ? title : `${page} › ${title}`;
+      return [{ id, title: whole, group, description: excerpt(text, '') }];
+    });
+  return { find, near };
 }
 
 export async function loadSearch(url: string): Promise<Search> {

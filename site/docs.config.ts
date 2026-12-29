@@ -79,6 +79,8 @@ export default defineDocs({
     Stage: './site/view/stage.tsx',
   },
   wide: ['components/index.md'],
+  // 友だちに聞くような文でも見つかる。知らせのページは、どの文にも少しずつ近いので出さない
+  search: { meaning: { exclude: ['whats-new.md', 'upgrading.md'] } },
   expand: (markdown, page) =>
     page.for === 'ai'
       ? expandProps(describe, translationOf(page.file)?.code)(markdown)

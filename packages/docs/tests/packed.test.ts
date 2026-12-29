@@ -24,6 +24,40 @@ const run = (...args: readonly string[]) =>
 /** ほかから入れるもの。このリポジトリのものを使う。その依存は、もとの場所から見つかる */
 const OTHERS = ['markdown-it', 'minisearch', 'preact', 'preact-render-to-string', 'shiki'];
 
+/** ビルドしたサイトを Chrome で開く */
+async function openPreview(path: string) {
+  preview?.kill();
+  view?.close();
+  const started = Bun.spawn(
+    [process.execPath, 'node_modules/@najimu/docs/cli.js', 'preview', '--port', '0'],
+    { cwd: app, stdout: 'pipe' },
+  );
+  preview = started;
+  const { value } = await started.stdout.getReader().read();
+  const address = new TextDecoder().decode(value).trim();
+  const opened = new Bun.WebView({ width: 1200, height: 900 });
+  view = opened;
+  await opened.navigate(address + path);
+  const look = (script: string): Promise<unknown> => opened.evaluate(script);
+  const until = async (script: string, tries = 100): Promise<void> => {
+    if ((await look(script)) === true) return;
+    if (tries === 0) throw new Error(`never: ${script}`);
+    await Bun.sleep(50);
+    await until(script, tries - 1);
+  };
+  /** 検索を開いて、欄の中身を替える */
+  const type = async (text: string): Promise<void> => {
+    const field = "document.querySelector('dialog[open] input')";
+    await until(`(${field} ?? document.querySelector('.g-search').click(), ${field} !== null)`);
+    await look(`(() => {
+      const field = ${field};
+      field.value = ${JSON.stringify(text)};
+      field.dispatchEvent(new InputEvent('input', { bubbles: true }));
+    })()`);
+  };
+  return { look, until, type };
+}
+
 beforeAll(async () => {
   app = await mkdtemp(join(tmpdir(), 'najimu-docs-app-'));
   await cp(join(import.meta.dir, 'fixtures/site'), app, { recursive: true });
@@ -132,40 +166,90 @@ describe('najimu-docs build', () => {
     expect(there).not.toContain(late);
   });
 
+  test('設定に書かなければ、意味の検索のものは何も出ない', async () => {
+    const assets = await readdir(join(app, 'dist/assets'));
+    expect(assets.filter((name) => name.startsWith('meaning'))).toEqual([]);
+  });
+
   test('ブラウザーで動く: 色が設定のもので、部品を押せて、検索で見つかる', async () => {
-    const started = Bun.spawn(
-      [process.execPath, 'node_modules/@najimu/docs/cli.js', 'preview', '--port', '0'],
-      { cwd: app, stdout: 'pipe' },
-    );
-    preview = started;
-    const { value } = await started.stdout.getReader().read();
-    const address = new TextDecoder().decode(value).trim();
-    view = new Bun.WebView({ width: 1200, height: 900 });
-    await view.navigate(`${address}install`);
-    const look = (script: string): Promise<unknown> => view?.evaluate(script) ?? Promise.resolve();
-    const until = async (script: string, tries = 100): Promise<void> => {
-      if ((await look(script)) === true) return;
-      if (tries === 0) throw new Error(`never: ${script}`);
-      await Bun.sleep(50);
-      await until(script, tries - 1);
-    };
+    const { look, until, type } = await openPreview('install');
     expect(await look("matchMedia('(prefers-color-scheme: dark)').matches")).toBe(false);
     expect(await look('getComputedStyle(document.body).backgroundColor')).toBe(
       'rgb(237, 240, 245)',
     );
     const button = 'document.querySelector(\'[data-island="Counter"] button\')';
     await until(`(${button}.click(), ${button}.textContent !== '0 times')`);
-    await look("document.querySelector('.g-search').click()");
-    await until("document.querySelector('dialog[open] input') !== null");
-    await look(`(() => {
-      const field = document.querySelector('dialog[open] input');
-      field.value = 'button save';
-      field.dispatchEvent(new InputEvent('input', { bubbles: true }));
-    })()`);
+    await type('button save');
     await until(
       "document.querySelector('dialog[open] [role=option]')?.textContent.includes('First story')",
     );
   }, 60_000);
+});
+
+describe('意味の近いページも出す検索', () => {
+  const runtime = 'node_modules/onnxruntime-web';
+  let config: string;
+
+  beforeAll(async () => {
+    const file = join(app, 'docs.config.ts');
+    config = await Bun.file(file).text();
+    await Bun.write(
+      file,
+      config.replace(
+        "name: 'Kura',",
+        "name: 'Kura', search: { meaning: { exclude: ['install.md'] } },",
+      ),
+    );
+  });
+  afterAll(() => Bun.write(join(app, 'docs.config.ts'), config));
+
+  test('onnxruntime-web が無ければ、入れ方を言って止まる', async () => {
+    const { exitCode, stderr } = await run('build');
+    expect(exitCode).toBe(1);
+    expect(stderr.toString()).toContain('bun add --dev onnxruntime-web');
+  }, 60_000);
+
+  test('文で聞くと、言葉の結果の上に足す。選んでいる行は動かない', async () => {
+    await Promise.all(
+      ['onnxruntime-web', 'onnxruntime-common'].map((name) =>
+        symlink(
+          dirname(Bun.resolveSync(`${name}/package.json`, import.meta.dir)),
+          join(app, 'node_modules', name),
+        ),
+      ),
+    );
+    expect(await Bun.file(join(app, runtime, 'package.json')).exists()).toBe(true);
+    const { exitCode, stderr } = await run('build');
+    expect(stderr.toString()).toBe('');
+    expect(exitCode).toBe(0);
+    expect(await read('search/licenses.txt')).toContain('Copyright (c) Microsoft Corporation');
+
+    const { look, until, type } = await openPreview('ja/install');
+    await type('入れます');
+    await until("document.querySelector('dialog[open] [role=option]') !== null");
+    // 短くはないが、見出しにある言葉ではない。言葉の結果が先に出て、読み込めたら上に足される
+    await type('次のコマンドをどうやって入れますか');
+    await until("document.querySelector('dialog[open] [role=group]')?.ariaLabel === '入れる'");
+    await until(
+      "document.querySelector('dialog[open] [role=group]')?.ariaLabel === '意味の近いページ'",
+      600,
+    );
+    const near = await look(
+      "Array.from(document.querySelectorAll('dialog[open] [role=group]')[0].children, (row) => row.textContent).join()",
+    );
+    expect(near).toContain('書く');
+    // exclude のページは出ない
+    expect(near).not.toContain('入れる');
+    const chosen =
+      "document.querySelector('dialog[open] [data-active]').closest('[role=group]').ariaLabel";
+    expect(await look(chosen)).toBe('入れる');
+    // 次の文からは、いちばん上が選ばれている
+    await type('次のコマンドをどうやって入れますかね');
+    await until(`${chosen} === '意味の近いページ'`);
+    // 短い言葉に戻すと、言葉の結果が上に戻る
+    await type('コマンド');
+    await until("document.querySelector('dialog[open] [role=group]')?.ariaLabel === '入れる'");
+  }, 120_000);
 });
 
 describe('間違い', () => {

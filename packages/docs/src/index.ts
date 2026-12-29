@@ -15,6 +15,7 @@ export {
   type ExpandedPage,
   type Language,
   type Localized,
+  type MeaningOptions,
   type NavItem,
   type PageInfo,
   type StyleFile,
