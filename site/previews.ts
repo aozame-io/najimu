@@ -71,6 +71,8 @@ export type Review = {
   affected: string[];
   /** 変わったガイドのページ。0.1.0-beta.1 までの Soroe で作ったものには無い */
   docs?: unknown[];
+  /** 全部の見本に関わる設定などのうち、変わったファイル。見本は一覧に出ず、このファイルの名前だけが出る */
+  shared?: string[];
 };
 
 /** 自分のコメントを見分ける印 */
@@ -83,6 +85,7 @@ const count = ({ new: added, modified, affected, docs = [] }: Review): string =>
 export function comment({ pr, sha }: Preview, review: Review): string {
   const url = `${SITE}${PREVIEWS_DIR}/${pr}/`;
   const listed = [review.new, review.modified, review.affected, review.docs ?? []].flat().length;
+  const { shared = [] } = review;
   return [
     MARK,
     '### カタログの見くらべ',
@@ -93,6 +96,11 @@ export function comment({ pr, sha }: Preview, review: Review): string {
     '',
     `- [この PR のカタログ](${url}) / [分かれる前のカタログ](${url}before/)`,
     '- 一覧は、変わったコードを使う見本を並べたもの。見た目が同じものも入ります。',
+    ...(shared.length === 0
+      ? []
+      : [
+          `- 全部の見本に関わるファイルも変わっています（一覧には並びません）: ${shared.map((file) => `\`${file}\``).join('、')}`,
+        ]),
     '',
     `${sha} の時点。push すると更新され、PR を閉じると次にサイトを出すときに消えます。`,
   ].join('\n');
