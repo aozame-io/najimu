@@ -2,6 +2,7 @@
  * Najimu のガイドにだけあるものの見た目: トップページ、部品の絵の並び、動く見本、props の表、アイコンの一覧。
  * ほかは packages/docs/src/view/ にある。
  */
+
 /* 部品の絵の代わりのアイコン */
 .is-icon > svg {
   width: 44px;
@@ -125,10 +126,10 @@
 }
 
 #guide .g-gallery > section > h2 {
+  margin-block: 0 var(--najimu-space-xl);
   font-size: 26px;
   line-height: 1.35;
   letter-spacing: -0.01em;
-  margin-block: 0 var(--najimu-space-xl);
 }
 
 .g-article > .g-gallery {
@@ -146,6 +147,12 @@
   font-weight: var(--najimu-weight-medium);
   color: inherit;
   text-decoration: none;
+}
+
+/* 部品の絵の名前も、語の途中で折らない */
+.g-tiles a:lang(ja) {
+  line-break: strict;
+  word-break: auto-phrase;
 }
 
 /* 絵のどこを押しても開く */
@@ -235,10 +242,4 @@
 
 .g-icons button:focus-visible {
   outline: 2px solid var(--najimu-accent-text);
-}
-
-/* 部品の絵の名前も、語の途中で折らない */
-.g-tiles a:lang(ja) {
-  line-break: strict;
-  word-break: auto-phrase;
 }
