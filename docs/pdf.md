@@ -7,7 +7,7 @@ search, small pictures of the pages, and a button that saves the file. It is a p
 bun add @najimu/pdf @najimu/ui pdfjs-dist
 ```
 
-```tsx file=src/Report.tsx
+```tsx file=src/Report.tsx live=660
 import { PdfViewer } from '@najimu/pdf/react';
 
 export default function Report() {

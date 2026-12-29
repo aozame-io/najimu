@@ -10,17 +10,17 @@ the phone of a designer too.
 
 ```tsx file=src/Preview.tsx live=300
 import { PageTools } from '@najimu/devtools/react';
-import { Card, Heading } from '@najimu/ui/react';
+import { Card, Heading, Stack } from '@najimu/ui/react';
 
 export default function Preview() {
   return (
-    <>
+    <Stack>
       <PageTools />
       <Card>
         <Heading level={2}>Your order is on its way</Heading>
         <p>It arrives on Friday between nine and twelve.</p>
       </Card>
-    </>
+    </Stack>
   );
 }
 ```

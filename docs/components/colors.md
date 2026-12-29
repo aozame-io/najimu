@@ -89,6 +89,23 @@ once, left and right change its first value, up and down its second, and Shift m
 To a screen reader a shape is two sliders with names and values (`Saturation`, `80%, Brightness 100%`).
 A shape alone is not exact, so keep a `ColorInput` in the group where the exact color matters.
 
+```tsx file=src/TriangleColor.tsx live=420
+import { ColorGroup, ColorInput, ColorTriangle, ColorWheel } from '@najimu/ui/react';
+import { useState } from 'react';
+
+export default function TriangleColor() {
+  const [color, setColor] = useState('#c2410c');
+  return (
+    <ColorGroup label="Sale color" value={color} onChange={setColor}>
+      <ColorWheel>
+        <ColorTriangle />
+      </ColorWheel>
+      <ColorInput />
+    </ColorGroup>
+  );
+}
+```
+
 <!-- props: ColorPlane -->
 
 <!-- props: ColorWheel -->

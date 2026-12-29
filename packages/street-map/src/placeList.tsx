@@ -7,7 +7,7 @@ import type { MapLocation, MapPin } from './mapTypes';
 import { metersBetween } from './point';
 import { distanceOf, type MapWords } from './words';
 
-import s from './map.module.css';
+import s from './streetMap.module.css';
 
 /** So many are drawn at a time: a list of thousands would hold the page up. */
 const STEP = 50;

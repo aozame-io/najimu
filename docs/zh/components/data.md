@@ -251,6 +251,41 @@ export default function Invoices() {
 
 `TableSection` 是下面这些行的标题。每个分区使用单独的 `<tbody>`，并把 `TableSection` 作为第一行。
 
+```tsx file=src/Sections.tsx live
+import { Table, TableSection } from '@najimu/ui/react';
+
+export default function Sections() {
+  return (
+    <Table label="Prices">
+      <thead>
+        <tr>
+          <th scope="col">Item</th>
+          <th scope="col">Price</th>
+        </tr>
+      </thead>
+      <tbody>
+        <TableSection columns={2}>Coffee</TableSection>
+        <tr>
+          <th scope="row">Espresso</th>
+          <td>$3</td>
+        </tr>
+        <tr>
+          <th scope="row">Latte</th>
+          <td>$4</td>
+        </tr>
+      </tbody>
+      <tbody>
+        <TableSection columns={2}>Cake</TableSection>
+        <tr>
+          <th scope="row">Lemon cake</th>
+          <td>$5</td>
+        </tr>
+      </tbody>
+    </Table>
+  );
+}
+```
+
 <!-- props: DataTable Column Sort Table TableSection -->
 
 ## 可以编辑的表格 {#a-table-to-edit}
@@ -987,4 +1022,4 @@ export default function Results() {
 
 <!-- props: Highlight -->
 
-<!-- translated from: c395c548e66d -->
+<!-- translated from: 6b5a2921a03b -->

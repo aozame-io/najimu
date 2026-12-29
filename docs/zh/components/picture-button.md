@@ -8,11 +8,11 @@
 
 ```tsx file=src/Report.tsx live=300
 import { PictureButton } from '@najimu/devtools/react';
-import { Card, Heading } from '@najimu/ui/react';
+import { Card, Heading, Stack } from '@najimu/ui/react';
 
 export default function Report() {
   return (
-    <>
+    <Stack>
       <div id="report">
         <Card>
           <Heading level={2}>Seats sold this week</Heading>
@@ -20,7 +20,7 @@ export default function Report() {
         </Card>
       </div>
       <PictureButton target="#report" name="seats" margin={16} />
-    </>
+    </Stack>
   );
 }
 ```
@@ -82,4 +82,4 @@ const { blob } = await pictureOf(page, { area });
 - WebP 的宽和高各不能超过 16383 像素。很长的页面请保存为 PNG，这样更清晰
 - 写在滚动容器里面的对话框，在容器滚动后，PNG 和 WebP 中会按容器的形状裁切
 
-<!-- translated from: a4a0519ee5e7 -->
+<!-- translated from: ddab966c3e26 -->

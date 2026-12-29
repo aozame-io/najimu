@@ -32,6 +32,30 @@ export default function Shops() {
 }
 ```
 
+次の地図は架空の町です。このページから地図のサービスには何も問い合わせません。[スタイルのある地図](#a-map-with-a-style)として描いています。
+
+```tsx file=src/Town.tsx live=480
+import { StreetMap } from '@najimu/street-map/react';
+
+const pins = [
+  { id: 'station', title: 'Station', text: 'Every ten minutes', latitude: 30.0003, longitude: 160 },
+  { id: 'bakery', title: 'Bakery', text: 'Until 7 pm', latitude: 30.0023, longitude: 160.0034 },
+  { id: 'cafe', title: 'Cafe', text: 'Until 9 pm', latitude: 29.9983, longitude: 159.9978 },
+];
+
+export default function Town() {
+  return (
+    <StreetMap
+      label="Shops in the town"
+      map={{ style: '/map/town.json' }}
+      darkMap={{ style: '/map/town-dark.json' }}
+      worker="/maplibre/maplibre-gl-worker.mjs"
+      pins={pins}
+    />
+  );
+}
+```
+
 地図を描くのは [MapLibre GL JS](https://maplibre.org/)（`maplibre-gl`、BSD-3-Clause）です。MapLibre は `@najimu/street-map` の中には入っていません。`@najimu/street-map` と並べてインストールし、好きなときに更新できます。MapLibre が読み込まれるのは、アプリの起動時ではなく最初の地図が現れたときです。
 
 [カタログ](https://aozame-io.github.io/najimu/catalog/)では、架空の町の地図で動きを試せます。
@@ -258,6 +282,26 @@ export default function Meet() {
 
 `onChange` は選ばれた場所を渡します。場所が外されたときは `null` を渡します。`name` を付けると、フォームでは `35.6812, 139.7671` の形で送られます。小数は 6 桁（約 10 cm）までです。
 
+```tsx file=src/MeetInTown.tsx live=560
+import { PlaceField, type GeoPoint } from '@najimu/street-map/react';
+import { useState } from 'react';
+
+export default function MeetInTown() {
+  const [place, setPlace] = useState<GeoPoint | null>({ latitude: 30.0003, longitude: 160 });
+  return (
+    <PlaceField
+      label="Meeting point"
+      map={{ style: '/map/town.json' }}
+      darkMap={{ style: '/map/town-dark.json' }}
+      worker="/maplibre/maplibre-gl-worker.mjs"
+      zoom={15}
+      value={place}
+      onChange={setPlace}
+    />
+  );
+}
+```
+
 ### 住所から探す {#finding-a-place-by-its-address}
 
 このパッケージは住所を知らず、どのサービスにも問い合わせません。`search` に、問い合わせを行うアプリの関数を渡します。
@@ -342,4 +386,4 @@ export default function Find() {
 
 <!-- props: PlaceFieldProps -->
 
-<!-- translated from: 93e980149fde -->
+<!-- translated from: 50ee3ab5908b -->

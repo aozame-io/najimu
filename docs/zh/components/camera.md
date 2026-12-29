@@ -31,6 +31,26 @@ export default function ReceiptPhoto() {
 - 用户关闭相机、使用照片，或组件离开页面时，相机会关闭
 - 请始终留有别的办法，例如上面的文件输入框：有人会拒绝，有些电脑也没有相机
 
+试一试。拍下的照片不会离开这个页面：
+
+```tsx file=src/TryCamera.tsx live=360
+import { PhotoCamera } from '@najimu/media/react';
+import { useState } from 'react';
+
+export default function TryCamera() {
+  const [said, setSaid] = useState('');
+  return (
+    <div style={{ maxWidth: 480 }}>
+      <PhotoCamera
+        label="Receipt"
+        onPhoto={({ width, height }) => setSaid(`A photo of ${width} by ${height} pixels`)}
+      />
+      <p role="status">{said}</p>
+    </div>
+  );
+}
+```
+
 <!-- props: PhotoCamera -->
 
 `Photo` 包含 `blob` 以及它的 `width` 和 `height`。它是从视频中取出的一帧，相机支持时为 1,920 × 1,080 像素，不包含拍摄地点。如果需要手机相机的全部像素，请使用 `<input type="file" accept="image/*" capture="environment">`，它会打开手机的相机应用。
@@ -68,6 +88,23 @@ export default function Ticket({ onTicket }: { onTicket: (number: string) => voi
 - 只有在浏览器自己不能读取，或不认识 `kinds` 中的某一种时，才会调用 `loadDetector`
 - 如果不指定，barcode-detector 会从公共服务器（jsDelivr）获取 WebAssembly。要从自己的服务器提供，请从它依赖的 `zxing-wasm` 包中复制 `zxing_reader.wasm`，并把地址交给 [`prepareZXingModule`](https://github.com/Sec-ant/barcode-detector#preparezxingmodule)
 - 不传 `loadDetector` 时，这些浏览器会提示无法读取码，也不会询问相机
+
+下面的示例没有传入 `loadDetector`，所以只在自身能读取条码的浏览器中有效：
+
+```tsx file=src/TryScanner.tsx live=360
+import { CodeScanner } from '@najimu/barcode/react';
+import { useState } from 'react';
+
+export default function TryScanner() {
+  const [said, setSaid] = useState('');
+  return (
+    <div style={{ maxWidth: 480 }}>
+      <CodeScanner label="Ticket" onScan={({ text }) => setSaid(`It says: ${text}`)} />
+      <p role="status">{said}</p>
+    </div>
+  );
+}
+```
 
 <!-- props: CodeScanner -->
 
@@ -173,4 +210,4 @@ export default function Mirror({ onPhoto }: { onPhoto: (picture: Blob) => void }
 
 此外还有 `flip` 和 `canFlip`、`setLight` 和 `light`（没有补光灯时为 `undefined`）、当前相机的 `side`，以及画面的 `size`。`source` 可以用别的画面代替相机：测试中画布上的图画，或应用所在外壳提供的相机。
 
-<!-- translated from: 1d593bea9a08 -->
+<!-- translated from: 79667e18c1b6 -->

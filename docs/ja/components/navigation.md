@@ -67,6 +67,26 @@ export default function MainMenu() {
 
 `count` で、未読のメッセージなどの数をページの横に出せます。`countLabel` は、読み上げで使う言葉です: `3 unread messages`。`BottomNav` の項目にも、同じように渡せます。
 
+次の見本の中をクリックしてから Tab キーを押すと、出てきます。
+
+```tsx file=src/Skip.tsx live=140
+import { Link, SkipLink } from '@najimu/ui/react';
+
+export default function Skip() {
+  return (
+    <>
+      <SkipLink to="content">Skip to content</SkipLink>
+      <nav aria-label="Pages">
+        <Link href="#orders">Orders</Link> <Link href="#members">Members</Link>
+      </nav>
+      <main id="content">
+        <p>The content of the page.</p>
+      </main>
+    </>
+  );
+}
+```
+
 <!-- props: NavList NavItem SkipLink -->
 
 ## サイドバー {#a-sidebar}
@@ -232,6 +252,41 @@ export default function OrderTabs() {
 
 <!-- props: Tabs TabPanel -->
 
+`TabList` と `Tab` は、タブの並びと 1 つのタブです。タブの中に自分で描いたものを入れるときなど、`Tabs` の props では足りないときに使います。どれを選んでいるかとパネルは、アプリが受け持ちます。
+
+```tsx file=src/OwnTabs.tsx live
+import { Badge, Stack, Tab, TabList } from '@najimu/ui/react';
+import { useState } from 'react';
+
+const COUNTS = { open: 7, closed: 24 };
+
+export default function OwnTabs() {
+  const [view, setView] = useState<'open' | 'closed'>('open');
+  return (
+    <Stack>
+      <TabList aria-label="Orders">
+        {(['open', 'closed'] as const).map((id) => (
+          <Tab
+            key={id}
+            id={`orders-${id}`}
+            aria-controls="orders-panel"
+            selected={view === id}
+            onClick={() => setView(id)}
+          >
+            {id === 'open' ? 'Open' : 'Closed'} <Badge>{COUNTS[id]}</Badge>
+          </Tab>
+        ))}
+      </TabList>
+      <div id="orders-panel" role="tabpanel" aria-labelledby={`orders-${view}`}>
+        {COUNTS[view]} {view} orders
+      </div>
+    </Stack>
+  );
+}
+```
+
+<!-- props: TabList Tab -->
+
 ## 開閉 {#open-and-close}
 
 `Disclosure` は、読みたい人だけが読む詳しい説明を隠します。`Accordion` は `Disclosure` を並べます。`name` を同じにすると、開くのは 1 つだけになります。
@@ -256,4 +311,4 @@ export default function Questions() {
 
 <!-- props: Disclosure Accordion -->
 
-<!-- translated from: 868dd480f4c1 -->
+<!-- translated from: 1b3c34302834 -->

@@ -169,6 +169,33 @@ export default function Preview({ files, open, onOpen, addressOf }: Props) {
 
 ほかの人がアップロードしたファイルには、スクリプトが入っていることがあります。HTML や SVG を、そのままページに入れないでください。別のドメインから配るか、サンドボックスを付けた [`Frame`](./frames.md) の中で見せます。
 
+ボタンを押すと開きます。
+
+```tsx file=src/LookInside.tsx live=420
+import { FilePreview, type FileItem } from '@najimu/files/react';
+import { Image } from '@najimu/media/react';
+import { Button } from '@najimu/ui/react';
+import { useState } from 'react';
+
+const FILES: FileItem[] = [
+  { id: 'boats', name: 'Paper boats.svg', kind: 'image', src: '/covers/1.svg' },
+  { id: 'train', name: 'Slow train.svg', kind: 'image', src: '/covers/2.svg' },
+  { id: 'plan', name: 'Floor plan.zip', size: 920_000 },
+];
+
+export default function LookInside() {
+  const [open, setOpen] = useState<string>();
+  return (
+    <>
+      <Button onClick={() => setOpen('boats')}>Open the files</Button>
+      <FilePreview items={FILES} current={open} onCurrent={setOpen}>
+        {({ src, name }) => src !== undefined && <Image src={src} alt={name} />}
+      </FilePreview>
+    </>
+  );
+}
+```
+
 <!-- props: FilePreview -->
 
 ### ビューアーで開く {#with-viewers}
@@ -211,6 +238,26 @@ export default function PreviewWithViewers({ files, open, onOpen }: Props) {
 
 `FileContent` は、1 つのファイルをビューアーでページの中に見せます。詳しい情報の横などに置けます。
 
+```tsx file=src/Details.tsx live
+import { FileContent, type FileViewer } from '@najimu/files/react';
+
+const textFiles: FileViewer = {
+  endings: ['txt'],
+  read: 'text',
+  view: (text) => <pre style={{ margin: 0, whiteSpace: 'pre-wrap' }}>{text}</pre>,
+};
+// Or its address: '/files/notes.txt'
+const NOTES = new Blob(['Order the paper bags.\nCall the printer about the labels.\n']);
+
+export default function Details() {
+  return (
+    <div style={{ height: 80 }}>
+      <FileContent file={{ id: 'notes', name: 'notes.txt' }} source={NOTES} viewer={textFiles} />
+    </div>
+  );
+}
+```
+
 <!-- props: FileContent -->
 
 ## サイズ {#sizes}
@@ -219,10 +266,28 @@ export default function PreviewWithViewers({ files, open, onOpen }: Props) {
 
 `FileThumbnail` は、画像か種類の印だけの部品です。自分で作るリストに使います。
 
+```tsx file=src/Signs.tsx live
+import { FileThumbnail } from '@najimu/files/react';
+import { Stack } from '@najimu/ui/react';
+
+export default function Signs() {
+  return (
+    <Stack>
+      {['Photos', 'Report.pdf', 'Budget.xlsx', 'Harbor.mp4'].map((name) => (
+        <Stack key={name} row gap="s">
+          <FileThumbnail name={name} {...(name === 'Photos' && { kind: 'folder' })} />
+          {name}
+        </Stack>
+      ))}
+    </Stack>
+  );
+}
+```
+
 <!-- props: FileThumbnail -->
 
 ## 画面の見本 {#a-whole-screen}
 
 カタログに、ここの部品で作った見本の画面があります。上のフォルダへのリンク、アップロード、共有、移動、ゴミ箱、プレビューがそろっています。[ファイルをコピーし](https://github.com/aozame-io/najimu/tree/main/packages/catalog/stories/files)、サーバーへのリクエストを `useStorage.ts` に書きます。
 
-<!-- translated from: 5db1c9fdd3ed -->
+<!-- translated from: 511991a8ffe9 -->

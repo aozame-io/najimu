@@ -31,6 +31,26 @@ export default function ReceiptPhoto() {
 - 使う人が閉じたとき、写真を使うと決めたとき、部品がページから無くなったときに、カメラは止まります
 - 上の例のファイルの欄のように、ほかの方法もいつも用意します。断る人もいて、カメラの無いパソコンもあります
 
+試してみてください。撮った写真は、このページの外に出ません。
+
+```tsx file=src/TryCamera.tsx live=360
+import { PhotoCamera } from '@najimu/media/react';
+import { useState } from 'react';
+
+export default function TryCamera() {
+  const [said, setSaid] = useState('');
+  return (
+    <div style={{ maxWidth: 480 }}>
+      <PhotoCamera
+        label="Receipt"
+        onPhoto={({ width, height }) => setSaid(`A photo of ${width} by ${height} pixels`)}
+      />
+      <p role="status">{said}</p>
+    </div>
+  );
+}
+```
+
 <!-- props: PhotoCamera -->
 
 `Photo` の中身は、`blob` と、その `width` と `height` です。映像から取り出した 1 枚で、カメラが出せれば 1,920 × 1,080 ピクセルになります。撮った場所の情報は入りません。スマートフォンのカメラの画素をすべて使いたいときは、カメラのアプリが開く `<input type="file" accept="image/*" capture="environment">` を使います。
@@ -68,6 +88,23 @@ export default function Ticket({ onTicket }: { onTicket: (number: string) => voi
 - `loadDetector` が呼ばれるのは、ブラウザーが自分で読み取れないときと、`kinds` の中にブラウザーの知らない種類があるときだけです
 - barcode-detector は、指定しなければ公開のサーバー（jsDelivr）から WebAssembly を取ってきます。自分のサーバーから配るには、依存している `zxing-wasm` のパッケージから `zxing_reader.wasm` をコピーし、そのアドレスを [`prepareZXingModule`](https://github.com/Sec-ant/barcode-detector#preparezxingmodule) に渡します
 - `loadDetector` を渡さないと、そうしたブラウザーではコードを読み取れないことを知らせ、カメラの許可は尋ねません
+
+次の見本は `loadDetector` を渡していないので、自分でコードを読めるブラウザーでだけ動きます。
+
+```tsx file=src/TryScanner.tsx live=360
+import { CodeScanner } from '@najimu/barcode/react';
+import { useState } from 'react';
+
+export default function TryScanner() {
+  const [said, setSaid] = useState('');
+  return (
+    <div style={{ maxWidth: 480 }}>
+      <CodeScanner label="Ticket" onScan={({ text }) => setSaid(`It says: ${text}`)} />
+      <p role="status">{said}</p>
+    </div>
+  );
+}
+```
 
 <!-- props: CodeScanner -->
 
@@ -173,4 +210,4 @@ export default function Mirror({ onPhoto }: { onPhoto: (picture: Blob) => void }
 
 ほかに、`flip` と `canFlip`、`setLight` と `light`（ライトが無ければ `undefined`）、映しているカメラの `side`、映像の `size` があります。`source` を渡すと、カメラの代わりに別の映像を使います。テストでキャンバスの絵を映すときや、アプリを動かしている枠のカメラを使うときに渡します。
 
-<!-- translated from: 1d593bea9a08 -->
+<!-- translated from: 79667e18c1b6 -->

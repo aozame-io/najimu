@@ -110,6 +110,33 @@ export default function SendReport() {
 }
 ```
 
+```tsx file=src/OwnMessages.tsx live=200
+import { Button, NoticeArea, Stack, Toast } from '@najimu/ui/react';
+import { useState } from 'react';
+
+export default function OwnMessages() {
+  const [messages, setMessages] = useState([1]);
+  return (
+    <Stack>
+      <Stack row>
+        <Button onClick={() => setMessages([...messages, Date.now()])}>Save</Button>
+      </Stack>
+      <NoticeArea>
+        {messages.map((id) => (
+          <Toast
+            key={id}
+            tone="success"
+            onClose={() => setMessages((all) => all.filter((other) => other !== id))}
+          >
+            The order is saved.
+          </Toast>
+        ))}
+      </NoticeArea>
+    </Stack>
+  );
+}
+```
+
 <!-- props: ToastOptions Toast NoticeArea -->
 
 ## 等待 {#waiting}
@@ -188,13 +215,32 @@ export default function Layout({ busy, children }: { busy: boolean; children: Re
 
 它过 0.3 秒才出现，所以很快打开的页面什么也不显示。没有人知道进行到哪里，所以它不显示比例。下一个页面到达之前，请保留之前的页面。
 
+```tsx file=src/GoOn.tsx live
+import { Button, PageProgress } from '@najimu/ui/react';
+import { useState } from 'react';
+
+export default function GoOn() {
+  const [busy, setBusy] = useState(false);
+  const go = () => {
+    setBusy(true);
+    setTimeout(() => setBusy(false), 3000);
+  };
+  return (
+    <>
+      <PageProgress busy={busy} label="Loading the page" />
+      <Button onClick={go}>Go to the next page</Button>
+    </>
+  );
+}
+```
+
 <!-- props: PageProgress -->
 
 ## 下载 {#downloads}
 
 `useDownloads` 获取文件，让浏览器保存，并记录每个文件的进度。`DownloadList` 显示它们，带有停止、重试和移除的按钮。
 
-```tsx file=src/Report.tsx
+```tsx file=src/Report.tsx live=150
 import { DownloadList, useDownloads } from '@najimu/files/react';
 import { Button, Stack } from '@najimu/ui/react';
 
@@ -202,7 +248,9 @@ export default function Report() {
   const { items, start, cancel, retry, remove } = useDownloads();
   return (
     <Stack gap="l">
-      <Button onClick={() => start('/reports/2026.pdf', 'Report 2026.pdf')}>Download</Button>
+      <Stack row>
+        <Button onClick={() => start('/files/report.pdf', 'Report 2026.pdf')}>Download</Button>
+      </Stack>
       <DownloadList
         label="Downloads"
         items={items}
@@ -223,6 +271,33 @@ export default function Report() {
 
 `DownloadStatus` 在一排按钮这样的狭窄位置只显示一项下载。如果应用用自己的方式获取文件，`readFile` 会读取 `Response` 并告知已收到多少，`saveFile`
 会保存结果。也可以把自己的 `items` 传给组件，不知道大小时省略 `progress`，到达后传入 `done` 会显示对勾。
+
+```tsx file=src/OneDownload.tsx live
+import { DownloadList, DownloadStatus, type Download } from '@najimu/files/react';
+import { Stack } from '@najimu/ui/react';
+
+const VIDEO: Download = { id: '1', name: 'Harbor.mp4', busy: true, progress: 0.4 };
+const DOWNLOADS: Download[] = [
+  VIDEO,
+  { id: '2', name: 'Report 2026.pdf', detail: '1.8 MB', done: true },
+  { id: '3', name: 'Photos.zip', error: 'The connection was lost.' },
+];
+
+export default function OneDownload() {
+  return (
+    <Stack gap="l">
+      <DownloadStatus item={VIDEO} onCancel={() => {}} />
+      <DownloadList
+        label="Downloads"
+        items={DOWNLOADS}
+        onCancel={() => {}}
+        onRetry={() => {}}
+        onRemove={() => {}}
+      />
+    </Stack>
+  );
+}
+```
 
 <!-- props: DownloadList DownloadStatus Download -->
 
@@ -349,6 +424,19 @@ export default function OrdersFailed() {
 ```
 
 `ErrorArt` 只有插图，用于您自己的布局：`<ErrorArt kind="offline" />`。它不会向屏幕阅读器传达任何内容，所以要把文字放在旁边。
+
+```tsx file=src/Offline.tsx live
+import { ErrorArt, Stack } from '@najimu/ui/react';
+
+export default function Offline() {
+  return (
+    <Stack row gap="l">
+      <ErrorArt kind="offline" />
+      <span>You are offline. What you write is kept on this device.</span>
+    </Stack>
+  );
+}
+```
 
 <!-- props: ErrorArt -->
 
@@ -523,4 +611,4 @@ await Bun.write('public/offline.html', `<!doctype html>${page.toString()}`);
 加上 `fill` 后，页面和窗口一样高，并且会绘制背景。`theme="system"` 不需要 JavaScript 就能跟随设备的浅色或深色设置。这个文件包含所有组件的样式，
 大约 100 KB。出现 500 时让服务器发送它，并让 Service Worker 保存它，以便设备离线时使用。
 
-<!-- translated from: 463e11475b99 -->
+<!-- translated from: aad93bb2feb0 -->

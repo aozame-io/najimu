@@ -35,6 +35,26 @@ export default function ReceiptPhoto() {
 - The camera goes off when the person closes it, when a photo is used, and when the component leaves the page
 - Always leave another way, such as the file field above: people say no, and some computers have no camera
 
+Try it. The photo stays on this page:
+
+```tsx file=src/TryCamera.tsx live=360
+import { PhotoCamera } from '@najimu/media/react';
+import { useState } from 'react';
+
+export default function TryCamera() {
+  const [said, setSaid] = useState('');
+  return (
+    <div style={{ maxWidth: 480 }}>
+      <PhotoCamera
+        label="Receipt"
+        onPhoto={({ width, height }) => setSaid(`A photo of ${width} by ${height} pixels`)}
+      />
+      <p role="status">{said}</p>
+    </div>
+  );
+}
+```
+
 <!-- props: PhotoCamera -->
 
 A `Photo` has the `blob`, its `width` and its `height`. It is a picture out of the video, 1,920 by 1,080 pixels where the camera
@@ -78,6 +98,23 @@ export default function Ticket({ onTicket }: { onTicket: (number: string) => voi
   copy `zxing_reader.wasm` out of its package `zxing-wasm`, and give the address to
   [`prepareZXingModule`](https://github.com/Sec-ant/barcode-detector#preparezxingmodule)
 - Without `loadDetector`, those browsers say that codes cannot be read, and do not ask for the camera
+
+This one has no `loadDetector`, so it reads codes only in the browsers that can do it by themselves:
+
+```tsx file=src/TryScanner.tsx live=360
+import { CodeScanner } from '@najimu/barcode/react';
+import { useState } from 'react';
+
+export default function TryScanner() {
+  const [said, setSaid] = useState('');
+  return (
+    <div style={{ maxWidth: 480 }}>
+      <CodeScanner label="Ticket" onScan={({ text }) => setSaid(`It says: ${text}`)} />
+      <p role="status">{said}</p>
+    </div>
+  );
+}
+```
 
 <!-- props: CodeScanner -->
 

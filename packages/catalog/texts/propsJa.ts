@@ -3210,4 +3210,6 @@ export const PROPS_JA: Readonly<Record<string, string>> = {
     '場所。時間の並ぶ表示で、題名と時刻の下に出ます。`会議室 2` など。',
   '`s` is one step smaller than plain text: a date, a count, a hint. Else it is as large as the text around it.':
     '`s` はふつうの文字より 1 段小さい。日付、件数、説明に。省くと周りの文字と同じ大きさ',
+  'What they are for, for screen readers: the name of the call.':
+    '何のボタンか。読み上げソフト用で、通話の名前を渡します。',
 };

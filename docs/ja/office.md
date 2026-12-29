@@ -8,15 +8,16 @@
 bun add @najimu/office @najimu/ui
 ```
 
-```tsx file=src/Files.tsx
+```tsx file=src/Files.tsx live=660
 import { DocxViewer, XlsxViewer } from '@najimu/office/react';
+import { Stack } from '@najimu/ui/react';
 
 export default function Files() {
   return (
-    <>
+    <Stack>
       <XlsxViewer src="/files/sales.xlsx" label="Sales by shop" download />
       <DocxViewer src="/files/report.docx" label="Report" download />
-    </>
+    </Stack>
   );
 }
 ```
@@ -182,4 +183,4 @@ export default function Preview({ files, open, onOpen }: Props) {
 
 <!-- props: DocxViewerProps -->
 
-<!-- translated from: 9b9c5968a187 -->
+<!-- translated from: 5725e7762c57 -->

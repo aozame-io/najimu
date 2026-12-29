@@ -24,6 +24,28 @@ export default function VoiceMessage() {
 - 传入 `maxSeconds` 后，到了这个秒数会自动停止，时间旁边会显示上限
 - 屏幕阅读器会读出录音已经开始，以及结束时录音的长度。焦点会移到取代被按下按钮的那个按钮上
 
+试一试。录下的声音不会离开这个页面：
+
+```tsx file=src/TryRecorder.tsx live=140
+import { Recorder } from '@najimu/media/react';
+import { useState } from 'react';
+
+export default function TryRecorder() {
+  const [said, setSaid] = useState('');
+  return (
+    <>
+      <Recorder
+        label="Voice message"
+        maxSeconds={30}
+        onRecord={({ seconds, type }) => setSaid(`${Math.round(seconds)} seconds of ${type}`)}
+        onDiscard={() => setSaid('')}
+      />
+      <p role="status">{said}</p>
+    </>
+  );
+}
+```
+
 <!-- props: Recorder -->
 
 ## 应用得到什么 {#what-the-app-gets}
@@ -68,13 +90,13 @@ export default function WithOwnWords({ onVoice }: { onVoice: (voice: Blob) => vo
 
 `Waveform` 把音量画成竖条。用保存下来的 `levels` 显示已经发送的语音消息。`progress` 会给已播放的部分着色。竖条只用于显示：请在旁边放一个播放按钮。
 
-```tsx file=src/SentVoice.tsx
+```tsx file=src/SentVoice.tsx live
 import { Waveform } from '@najimu/media/react';
 
-type Props = { levels: number[]; length: string; played: number };
+const LEVELS = Array.from({ length: 48 }, (_, i) => 0.2 + 0.7 * Math.abs(Math.sin(i * 0.7)));
 
-export default function SentVoice({ levels, length, played }: Props) {
-  return <Waveform label={`Voice message, ${length}`} levels={levels} progress={played} />;
+export default function SentVoice() {
+  return <Waveform label="Voice message, 0:12" levels={LEVELS} progress={0.4} />;
 }
 ```
 
@@ -103,4 +125,4 @@ export default function HoldToTalk({ onVoice }: { onVoice: (voice: Blob) => void
 - `onStream` 在录音开始时收到 `MediaStream`：用于边说边把声音发送出去，或交给语音识别
 - `capture` 用别的来源代替麦克风：用于测试，或你自己的、写出其他格式的录音
 
-<!-- translated from: a13b88c6c6d2 -->
+<!-- translated from: 0e7a48506582 -->

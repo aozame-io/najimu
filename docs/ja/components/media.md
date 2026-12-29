@@ -182,20 +182,21 @@ export default function Offers() {
 `Video` は自前のボタンを持つプレイヤーで、どのブラウザーでも同じ見た目になります。`title` は何の動画かを読み上げソフトに伝えるもので、
 必ず渡します。
 
-```tsx file=src/Lesson.tsx
+```tsx file=src/Lesson.tsx live=360
 import { Video } from '@najimu/media/react';
 
 export default function Lesson() {
   return (
-    <Video
-      title="How to brew"
-      sources={[
-        { src: '/brew.webm', type: 'video/webm' },
-        { src: '/brew.mp4', type: 'video/mp4' },
-      ]}
-      poster="/brew.jpg"
-      tracks={[{ src: '/brew.en.vtt', lang: 'en', label: 'English' }]}
-    />
+    <div style={{ maxWidth: 560 }}>
+      <Video
+        title="A square on its way"
+        sources={[
+          { src: '/video/square.webm', type: 'video/webm' },
+          { src: '/video/square.mp4', type: 'video/mp4' },
+        ]}
+        tracks={[{ src: '/video/square.en.vtt', lang: 'en', label: 'English' }]}
+      />
+    </div>
   );
 }
 ```
@@ -338,22 +339,30 @@ export default function Live() {
 `StageLayout` は、大きいものの横に細いものを並べます。ライブ動画のページのような形です。`stage` が大きいほう、`aside` がその横で、
 子要素は下に来ます。この例では `@najimu/chat` も使います。
 
-```tsx file=src/LiveVideo.tsx
+```tsx file=src/LiveVideo.tsx live=640
 import { Chat, ChatInput, ChatMessage, ChatMessages } from '@najimu/chat/react';
 import { StageLayout, Video } from '@najimu/media/react';
 import { Heading } from '@najimu/ui/react';
 import { useState } from 'react';
 
-type Message = { id: string; name: string; text: string };
-type Props = { messages: Message[]; onSend: (text: string) => void };
+const FIRST = [
+  { id: '1', name: 'Ada', text: 'Here it comes!' },
+  { id: '2', name: 'Ben', text: 'What a square.' },
+];
 
-export default function LiveVideo({ messages, onSend }: Props) {
+export default function LiveVideo() {
   const [wide, setWide] = useState(false);
+  const [messages, setMessages] = useState(FIRST);
   return (
     <StageLayout
       wide={wide}
       stage={
-        <Video title="Harbor, live" src="/harbor.mp4" theater={wide} onTheaterChange={setWide} />
+        <Video
+          title="A square, live"
+          src="/video/square.mp4"
+          theater={wide}
+          onTheaterChange={setWide}
+        />
       }
       asideLabel="Chat"
       aside={
@@ -365,11 +374,16 @@ export default function LiveVideo({ messages, onSend }: Props) {
               </ChatMessage>
             ))}
           </ChatMessages>
-          <ChatInput label="Message" onSend={onSend} />
+          <ChatInput
+            label="Message"
+            onSend={(text) =>
+              setMessages([...messages, { id: crypto.randomUUID(), name: 'You', text }])
+            }
+          />
         </Chat>
       }
     >
-      <Heading level={2}>Harbor, live</Heading>
+      <Heading level={2}>A square, live</Heading>
     </StageLayout>
   );
 }
@@ -449,4 +463,4 @@ export default function App() {
 - 使う人が切り抜いたり回したりする画像、プロフィール画像: [切り抜きとプロフィール画像](./cropping.md)
 - 形を保ちたい動画、地図、フレーム: [`AspectRatio`](./layout.md#a-box-that-keeps-its-shape)
 
-<!-- translated from: 1ed900e76205 -->
+<!-- translated from: b9805839a253 -->

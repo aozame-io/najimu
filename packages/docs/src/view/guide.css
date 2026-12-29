@@ -210,6 +210,11 @@ html {
 }
 
 .g-file {
+  /* As high as the copy button on it, which would else cover the line below */
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  min-height: calc(var(--najimu-control-m) + 2 * var(--najimu-space-xs));
   padding: var(--najimu-space-s) var(--najimu-space-l);
   font-family: var(--najimu-font-mono);
   font-size: var(--najimu-text-s);

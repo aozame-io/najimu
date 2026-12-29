@@ -182,20 +182,21 @@ export default function Offers() {
 
 `Video` 是带有自己按钮的播放器，在每个浏览器中都一样。`title` 向屏幕阅读器说明这是什么视频，是必填的。
 
-```tsx file=src/Lesson.tsx
+```tsx file=src/Lesson.tsx live=360
 import { Video } from '@najimu/media/react';
 
 export default function Lesson() {
   return (
-    <Video
-      title="How to brew"
-      sources={[
-        { src: '/brew.webm', type: 'video/webm' },
-        { src: '/brew.mp4', type: 'video/mp4' },
-      ]}
-      poster="/brew.jpg"
-      tracks={[{ src: '/brew.en.vtt', lang: 'en', label: 'English' }]}
-    />
+    <div style={{ maxWidth: 560 }}>
+      <Video
+        title="A square on its way"
+        sources={[
+          { src: '/video/square.webm', type: 'video/webm' },
+          { src: '/video/square.mp4', type: 'video/mp4' },
+        ]}
+        tracks={[{ src: '/video/square.en.vtt', lang: 'en', label: 'English' }]}
+      />
+    </div>
   );
 }
 ```
@@ -330,22 +331,30 @@ export default function Live() {
 `StageLayout` 把一个大的内容和一个窄的内容并排放置，就像直播视频的页面。`stage` 是大的部分，`aside` 在它旁边，子元素在下方。这个例子
 还用到 `@najimu/chat`。
 
-```tsx file=src/LiveVideo.tsx
+```tsx file=src/LiveVideo.tsx live=640
 import { Chat, ChatInput, ChatMessage, ChatMessages } from '@najimu/chat/react';
 import { StageLayout, Video } from '@najimu/media/react';
 import { Heading } from '@najimu/ui/react';
 import { useState } from 'react';
 
-type Message = { id: string; name: string; text: string };
-type Props = { messages: Message[]; onSend: (text: string) => void };
+const FIRST = [
+  { id: '1', name: 'Ada', text: 'Here it comes!' },
+  { id: '2', name: 'Ben', text: 'What a square.' },
+];
 
-export default function LiveVideo({ messages, onSend }: Props) {
+export default function LiveVideo() {
   const [wide, setWide] = useState(false);
+  const [messages, setMessages] = useState(FIRST);
   return (
     <StageLayout
       wide={wide}
       stage={
-        <Video title="Harbor, live" src="/harbor.mp4" theater={wide} onTheaterChange={setWide} />
+        <Video
+          title="A square, live"
+          src="/video/square.mp4"
+          theater={wide}
+          onTheaterChange={setWide}
+        />
       }
       asideLabel="Chat"
       aside={
@@ -357,11 +366,16 @@ export default function LiveVideo({ messages, onSend }: Props) {
               </ChatMessage>
             ))}
           </ChatMessages>
-          <ChatInput label="Message" onSend={onSend} />
+          <ChatInput
+            label="Message"
+            onSend={(text) =>
+              setMessages([...messages, { id: crypto.randomUUID(), name: 'You', text }])
+            }
+          />
         </Chat>
       }
     >
-      <Heading level={2}>Harbor, live</Heading>
+      <Heading level={2}>A square, live</Heading>
     </StageLayout>
   );
 }
@@ -436,4 +450,4 @@ export default function App() {
 - 由用户裁剪或旋转的图片、头像：[裁剪和头像](./cropping.md)
 - 需要保持形状的视频、地图或框架：[`AspectRatio`](./layout.md#a-box-that-keeps-its-shape)
 
-<!-- translated from: 1ed900e76205 -->
+<!-- translated from: b9805839a253 -->
