@@ -147,6 +147,8 @@ test('横のメニューは画面の上から下まで通り、ロゴはその�
   expect(menu).toMatchObject({ x: 0, y: 0, height: page.viewportSize()?.height });
   expect(top.y).toBe(0);
   expect(Math.abs(top.x - menu.width)).toBeLessThanOrEqual(1);
+  // 端で跳ね返ると、バーやメニューの後ろが見える
+  await expect(page.locator('html')).toHaveCSS('overscroll-behavior-y', 'none');
   // 送っても、どちらも残る
   await page.evaluate(() => scrollTo(0, 600));
   expect(await boxOf(side)).toMatchObject({ y: 0 });

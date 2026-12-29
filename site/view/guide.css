@@ -7,8 +7,11 @@ body {
   background: var(--najimu-bg);
 }
 
-/* 上のバーの下に隠れないように */
 html {
+  /* 端まで送っても跳ね返って、後ろを見せない。横は、戻るスワイプのために付けない */
+  overscroll-behavior-y: none;
+
+  /* 上のバーの下に隠れないように */
   scroll-padding-block-start: calc(48px + var(--najimu-safe-top) + var(--najimu-space-xl));
 }
 
