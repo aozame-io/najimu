@@ -5,10 +5,18 @@
 
 ```sh
 bun add @najimu/ui         # 0.2.0
-bun add @najimu/ui@alpha   # 0.2.1-alpha.7
+bun add @najimu/ui@alpha   # 0.2.1-alpha.8
 ```
 
 应用中所有 `@najimu` 包都要使用相同的版本。
+
+## 0.2.1-alpha.8 {#021-alpha8}
+
+- `BarChart` 和 `LineChart` 新增 `events`：用竖线和简短的名称标出某一行发生的事，例如发布。形状与 `TimeSeriesChart` 相同
+- `Tree` 的项目可以像 `NavList` 那样使用 `href`、`mark`、`actions` 和 `section`
+- `Menu` 可以用 `open` 由应用打开，用函数传入项目时只在打开时生成，并可用 `header` 在上方显示说明。带 `checked` 的项目加上 `closesMenu` 后也会关闭菜单
+- 在带有 `nav` 的 `AppLayout` 中增减行时，浏览器不再重新计算整个页面的样式，元素多的页面更流畅
+- 在手机宽度下，用 `<th>` 标明行名的长 `Table` 增减行时快了很多
 
 ## 0.2.1-alpha.7 {#021-alpha7}
 
@@ -222,4 +230,4 @@ bun add @najimu/ui@alpha   # 0.2.1-alpha.7
 - [0.1.1](https://github.com/aozame-io/najimu/releases/tag/v0.1.1)：修正了 `Carousel` 和 `EventTimeline`，`ScatterChart` 可以使用日期和时间，并加入了[检查页面的工具](./components/page-tools.md)
 - [0.1.0](https://github.com/aozame-io/najimu/releases/tag/v0.1.0)：第一个版本
 
-<!-- translated from: dd37537abb23 -->
+<!-- translated from: 643c25c865ef -->

@@ -5,10 +5,18 @@ in the [releases on GitHub](https://github.com/aozame-io/najimu/releases).
 
 ```sh
 bun add @najimu/ui         # 0.2.0
-bun add @najimu/ui@alpha   # 0.2.1-alpha.7
+bun add @najimu/ui@alpha   # 0.2.1-alpha.8
 ```
 
 All `@najimu` packages of an app need the same version.
+
+## 0.2.1-alpha.8
+
+- `BarChart` and `LineChart` take `events`: what happened at a row, such as a release, is a line with a short name, as in `TimeSeriesChart`
+- An item of a `Tree` takes `href`, `mark`, `actions` and `section`, as in a `NavList`
+- A `Menu` can be opened by the app with `open`, makes its items only when it opens if they are a function, and takes a `header`. `closesMenu` closes it also for an item with `checked`
+- A row that comes or goes inside an `AppLayout` with `nav` no longer has the browser style the whole page again
+- On a phone a long `Table` that names its rows with `<th>` is much faster when a row comes or goes
 
 ## 0.2.1-alpha.7
 
