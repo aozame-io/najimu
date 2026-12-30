@@ -73,7 +73,7 @@ export default function Reply() {
 - 模型用 `Select` 或 `Menu` 选择，对话列表用 `NavList`
 - 重新生成回复是 `actions` 里的一个 `IconButton`，放在 `CopyButton` 旁边
 
-## 助手的思考过程 {#what-the-assistant-thought}
+## 助手的思考过程（ChatReasoning） {#what-the-assistant-thought}
 
 `ChatReasoning` 把思考过程折叠在一行下面。带 `streaming` 时它是展开的，这一行显示 `Thinking`。结束后它会收起，除非用户自己展开或收起过。花了多长时间用 `label` 来说明。
 
@@ -91,7 +91,7 @@ export default function Reply() {
 
 传入和返回的内容放在 children 里，按下工具之前保持折叠。
 
-### 先询问 {#asking-first}
+### 先询问（ChatTool） {#asking-first}
 
 给 `waiting` 的工具传入 `onAllow` 和 `onDeny`，它会在 `question` 下方显示两个按钮。组件不会运行任何东西，也不保存回答：由应用告诉模型，并设置下一个 `state`。凡是无法撤销、会向他人发送内容或需要花钱的操作，都应先询问。
 
@@ -99,7 +99,7 @@ export default function Reply() {
 
 <!-- props: ChatTool -->
 
-## 来源 {#sources}
+## 来源（ChatSources） {#sources}
 
 `ChatSources` 列出回答所依据的网页，顺序与回答中使用的编号一致。模型可能写出任何地址。只有网页地址（`https:`、`http:`）或本站地址会成为链接，其余只显示为文字。加上 `newTab` 后，对话会保持打开。
 
@@ -111,7 +111,7 @@ export default function Reply() {
 
 <!-- props: ChatBranch ChatFeedback -->
 
-## 修改问题 {#changing-a-question}
+## 修改问题（ChatEdit） {#changing-a-question}
 
 修改用户的消息时，`ChatEdit` 放在这条消息的位置。焦点从输入框开始。按住 Ctrl 或 ⌘ 再按 Enter 发送，按 Escape 则保持原样。在 `onSave` 里，应用通常会删掉这条消息之后的内容，再向模型提问。
 
@@ -210,4 +210,4 @@ export default function Parts({ parts, onAnswer }: Props) {
 
 文字到达期间，给外面的 `ChatMessage` 加上 `streaming`。这样屏幕阅读器会在回复结束时一次读到完整的回复。
 
-<!-- translated from: cd196e226fb7 -->
+<!-- translated from: 49e9654ebfc0 -->

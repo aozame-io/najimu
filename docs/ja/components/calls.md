@@ -6,7 +6,7 @@
 
 声だけの会話には、[声での会話](./voice.md)を使います。
 
-## 通話 {#a-call}
+## 通話（VideoCall） {#a-call}
 
 `VideoCall` は、渡された高さいっぱいに広がります。通話にいる人は全員 `people` に入れます。画面の前の本人も入れて、`mine` を付けます。
 
@@ -131,7 +131,7 @@ export default function TryCall() {
 
 <!-- props: VideoCall CallPerson -->
 
-## 参加者 {#the-people}
+## 参加者（CallGrid） {#the-people}
 
 `muted`、`handRaised`、`weak` か `lost` の `connection` は、その人の映像の上に出ます。`speaking` を付けると線で囲みます。だれが話しているかは、通話のサービスの多くが教えてくれます。少ない人数なら、[声での会話](./voice.md#the-microphone-and-the-level)の `useVoiceLevel` で測れます。
 
@@ -265,7 +265,7 @@ export default function CallWithChat({ call, messages, onSend }: Props) {
 
 ほかのページを開いている間も通話を隅に出しておくには、`VideoCall` を `useMiniWindow().show()` に渡します。`4 / 3` のような `ratio` を付け、`title` は通話の `label` と別の言葉にしてください。くわしくは[小さいウィンドウの説明](./media.md#a-small-window-that-keeps-playing)にあります。
 
-## 通話に入る前 {#before-the-call}
+## 通話に入る前（CallLobby） {#before-the-call}
 
 `CallLobby` では、ほかの人に見える前に、自分の映り方と、マイクに声が入っているかを確かめられます。
 
@@ -321,7 +321,7 @@ export default function Lobby() {
 
 <!-- props: CallMediaOptions CallMediaState -->
 
-## 着信 {#somebody-calls}
+## 着信（IncomingCall） {#somebody-calls}
 
 `IncomingCall` は、だれからの電話かを伝えます。出てきたときに読み上げられ、フォーカスは作業していた所から動きません。音を鳴らす、ページの上に置く、相手があきらめたら片付ける、の 3 つはアプリがします。
 
@@ -366,4 +366,4 @@ export default function Ringing() {
 
 <!-- props: ScreenShareState -->
 
-<!-- translated from: 9facaf17133a -->
+<!-- translated from: c7eb5adf5ffd -->

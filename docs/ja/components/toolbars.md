@@ -84,7 +84,7 @@ export default function ViewTools() {
 
 <!-- props: ToolButton ToolLink ToolMenu MenuField Tool -->
 
-## バーの中で値を 1 つ選ぶ {#one-value-in-a-bar}
+## バーの中で値を 1 つ選ぶ（ToolSelect） {#one-value-in-a-bar}
 
 `ToolSelect` は、選ばれている値を見せて、値の一覧を開くツールです。いくつもオンとオフにするなら `ToolMenu` を使います。
 
@@ -109,4 +109,4 @@ export default function ZoomTool() {
 
 <!-- props: ToolSelect -->
 
-<!-- translated from: efa186f0ad9e -->
+<!-- translated from: fd06d92352ab -->

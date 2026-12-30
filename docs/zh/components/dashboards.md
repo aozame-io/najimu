@@ -309,7 +309,7 @@ export function restore(all: ReadonlyMap<string, DashboardItem>, first: Dashboar
 
 每个小组件加载自己的数据。等待时在其中放 `Skeleton`，失败时放 `LoadError`，它的 `onRetry` 可以重试。这样一个缓慢的数字不会拖住其他小组件。请看[反馈](./feedback.md#waiting)。
 
-## 整个页面显示的时间 {#the-time-that-all-of-it-shows}
+## 整个页面显示的时间（TimeRangePicker） {#the-time-that-all-of-it-shows}
 
 `TimeRangePicker` 选择整个仪表盘的时间：截至现在的一段时间，或从某一时间到另一时间。`RefreshButton` 在按下时或自动重新获取数字。
 
@@ -369,7 +369,7 @@ export default function Watched() {
 
 <!-- props: TimeRangePicker RefreshButton -->
 
-## 日志及其搜索 {#logs-and-a-search-for-them}
+## 日志及其搜索（LogView、QueryField） {#logs-and-a-search-for-them}
 
 `LogView` 显示服务写出的行，`QueryField` 用来查询它们。
 
@@ -457,7 +457,7 @@ export default function ShopLogs() {
 
 <!-- props: QueryTerm -->
 
-## 一个请求的组成 {#the-parts-of-one-request}
+## 一个请求的组成（TraceView） {#the-parts-of-one-request}
 
 `TraceView` 显示一个请求由哪些处理组成、各花了多长时间。让其他处理等待的那一个会很显眼。
 
@@ -493,7 +493,7 @@ export default function Checkout() {
 
 <!-- props: TraceView TraceSpan -->
 
-## 出了什么问题，以及目标 {#what-is-wrong-and-the-goal}
+## 出了什么问题，以及目标（AlertList、ServiceGoal） {#what-is-wrong-and-the-goal}
 
 `AlertList` 显示问题，需要处理的排在前面。`ServiceGoal` 显示服务达成目标（SLO）的情况，以及在未达成之前还可以出多少错。
 
@@ -545,4 +545,4 @@ export default function Health() {
 Najimu 的目录中，“Examples / Shop overview”是一个完成的页面：顶部是时间段，下面是八个小组件，还可以添加、撤销和恢复最初的排列。
 它的源代码在 `apps/catalog/stories/screens/shop` 中。
 
-<!-- translated from: 231f7217bb07 -->
+<!-- translated from: e034ae788f9f -->

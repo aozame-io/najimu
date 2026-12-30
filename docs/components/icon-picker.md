@@ -34,7 +34,7 @@ Before there is an icon, the picker keeps the style and the color for the one th
 
 <!-- props: IconPicker IconValue -->
 
-## Drawing the chosen icon {#drawing}
+## Drawing the chosen icon (PickedIcon) {#drawing}
 
 `PickedIcon` takes the value and draws it, as large as the text around it or in the `size` you give.
 Its drawings load when the first one shows, and its place stays empty until then. Give it a `label`
@@ -95,7 +95,7 @@ The names and the search words come in English, Japanese and Chinese, by the `lo
 the [`UiProvider`](../languages.md) or of the page. Any other language gets English. In Japanese and
 Chinese, English words find icons too, and so does the name of a component, such as `StarIcon`.
 
-## A button that opens it {#button}
+## A button that opens it (IconPickerButton) {#button}
 
 `IconPickerButton` shows the chosen icon and opens the picker in a popup, with the focus in the search
 field. A press on an icon closes it. The style and the color can be changed without closing it. Its

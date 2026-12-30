@@ -12,7 +12,7 @@
 - 把这些都收在一个小按钮后面：`ColorPopover`
 - 由一种颜色得到的颜色，用于主题：`ColorScale`、`ColorHarmony`、`ColorContrast`
 
-## 现成的选择器 {#the-ready-made-picker}
+## 现成的选择器（ColorPicker） {#the-ready-made-picker}
 
 ```tsx file=src/BrandColor.tsx live
 import { ColorPicker } from '@najimu/ui/react';
@@ -32,7 +32,7 @@ export default function BrandColor() {
 
 <!-- props: ColorPicker -->
 
-## 用部件组成的选择器 {#a-picker-out-of-parts}
+## 用部件组成的选择器（ColorGroup） {#a-picker-out-of-parts}
 
 颜色由组来保存，部件不需要任何参数。书写的顺序就是页面上的顺序，中间可以放任何东西：`Stack`、标题、自己的预览。
 
@@ -133,7 +133,7 @@ export default function OverlayColor() {
 
 <!-- props: ColorSample -->
 
-## 只有几种颜色 {#only-a-few-colors}
+## 只有几种颜色（ColorSwatches） {#only-a-few-colors}
 
 `ColorSwatches` 不放在组里也能用：直接把 `value` 和 `onChange` 传给它。每种颜色都需要名称。选中的颜色有一个对勾，
 而不只是边框不同，方向键可以在各颜色之间移动。
@@ -160,7 +160,7 @@ export default function LabelColor() {
 
 <!-- props: ColorSwatches -->
 
-## 用文字表示的颜色 {#the-color-as-text}
+## 用文字表示的颜色（ColorInput） {#the-color-as-text}
 
 `ColorInput` 用 `hex`、`rgb`、`hsl` 或 `oklch` 显示颜色，并且无论显示哪一种，都能读取全部写法，所以从样式表复制的颜色
 可以原样粘贴。传入 `formats` 后会出现切换写法的列表；改变的只是写法，颜色不变。在输入框之外，`formatColor` 和
@@ -196,7 +196,7 @@ export default function CodeColor() {
 
 <!-- props: ColorEyeDropper -->
 
-## 收在按钮后面 {#behind-a-button}
+## 收在按钮后面（ColorPopover） {#behind-a-button}
 
 `ColorPopover` 代替了组：一个显示颜色及其代码的小按钮，点击后在旁边打开各个部件。用在表单或一行设置里。
 
@@ -218,7 +218,7 @@ export default function CompactColor() {
 
 <!-- props: ColorPopover -->
 
-## 深浅色阶 {#lighter-and-darker-steps}
+## 深浅色阶（ColorScale） {#lighter-and-darker-steps}
 
 `ColorScale` 把一种颜色从最浅到最深分成若干级，每一级都附有代码：这是主题里围绕一种颜色所需要的颜色。
 原来的颜色也是其中一级，位于与它的明度相符的位置，并带有标记。色阶在视觉上是均匀的（用 Oklch 的明度生成），
@@ -237,7 +237,7 @@ export default function AccentScale() {
 
 <!-- props: ColorScale -->
 
-## 搭配色 {#colors-that-go-together}
+## 搭配色（ColorHarmony） {#colors-that-go-together}
 
 `ColorHarmony` 显示与一种颜色搭配的颜色：饱和度和亮度相同，位于色相环（`ColorWheel` 显示的那个环）上的其他位置。
 排在最前面的是原来的颜色。灰色没有色相，所以只会得到它自己。
@@ -266,7 +266,7 @@ export default function ChartColors() {
 
 <!-- props: ColorHarmony -->
 
-## 文字能否看清 {#whether-text-can-be-read}
+## 文字能否看清（ColorContrast） {#whether-text-can-be-read}
 
 `ColorContrast` 说明用一种颜色写的文字在 `against` 的颜色上能否看清：给出按 WCAG 2.2 计算的对比度，
 即 (L1 + 0.05) / (L2 + 0.05)，其中 L1 是两者中较亮的一个；同一种颜色是 `1:1`，白底黑字是 `21:1`。
@@ -316,4 +316,4 @@ export default function ThemeColor() {
 - 如果要在颜色上放文字，请确认文字清晰可读：`ColorContrast` 会告诉你。`ColorSwatches` 对自己的对勾是这样做的
 - 如果只是在几个带颜色、有名称的选项中选择，`Choices` 或 `ListBox` 表达得更清楚
 
-<!-- translated from: 7071d283b8ff -->
+<!-- translated from: 1643d68a19b3 -->

@@ -11,7 +11,7 @@
 
 Escape closes all of them, and the focus goes back to where it was.
 
-## A list of actions
+## A list of actions (Menu) {#a-list-of-actions}
 
 ```tsx file=src/OrderMenu.tsx live=240
 import { LinkIcon, TrashIcon } from '@najimu/icons/react';
@@ -53,7 +53,7 @@ keys of a menu only go from item to item.
 
 <!-- props: Menu MenuItem -->
 
-### A menu in a menu
+### A menu in a menu (SubMenu) {#a-menu-in-a-menu}
 
 `SubMenu` is an item that opens more items beside it. The right arrow goes in, the left one and Escape come back.
 
@@ -80,7 +80,7 @@ It works in a `ContextMenu` too. One level is enough for most: each more is hard
 
 <!-- props: SubMenu -->
 
-## A menu from something of your own
+## A menu from something of your own (MenuDetails) {#a-menu-from-something-of-your-own}
 
 `Menu` has a button of its own. To open the same list from something else, such as a name with a picture, put your `<summary>` and a
 `MenuBody` in a `MenuDetails`. The keys, Escape and a click elsewhere work as in `Menu`.
@@ -127,7 +127,7 @@ export default function SortMenu() {
 
 <!-- props: MenuDetails -->
 
-## The same actions on a right click
+## The same actions on a right click (ContextMenu) {#the-same-actions-on-a-right-click}
 
 `ContextMenu` opens a list of `MenuItem`s where the context menu is asked for: a right click, a long press, Shift+F10 or the menu key.
 
@@ -158,7 +158,7 @@ Not everybody looks for actions there, and a touch screen may not have a long pr
 
 <!-- props: ContextMenu -->
 
-## A dialog
+## A dialog (Dialog) {#a-dialog}
 
 Give the dialog an `id`. The button with the same `opens` opens it, and the one with the same `closes` closes it. There is no state to keep:
 
@@ -228,7 +228,7 @@ export default function Present() {
 
 <!-- props: Dialog -->
 
-## Ask before you delete
+## Ask before you delete (ConfirmDialog) {#ask-before-you-delete}
 
 `ConfirmDialog` starts with the focus on the button that does nothing.
 
@@ -309,7 +309,7 @@ export default function DeleteReport() {
 
 <!-- props: ConfirmDialog -->
 
-## At the side
+## At the side (Drawer) {#at-the-side}
 
 `Drawer` is a `Dialog` at the edge of the window.
 
@@ -340,7 +340,7 @@ With `side="bottom"` it is a sheet that comes up from the bottom, as phone apps 
 
 <!-- props: Drawer -->
 
-## A small panel
+## A small panel (Popover) {#a-small-panel}
 
 ```tsx file=src/ViewSettings.tsx live=220
 import { Popover, Stack, Switch } from '@najimu/ui/react';
@@ -394,7 +394,7 @@ export default function NoteButton() {
 
 <!-- props: Popover -->
 
-## A few words more
+## A few words more (Tooltip) {#a-few-words-more}
 
 ```tsx file=src/PublishHint.tsx live=140
 import { Button, Tooltip } from '@najimu/ui/react';
@@ -412,7 +412,7 @@ Touch screens may not show it, so nothing in it can be essential. An `IconButton
 
 <!-- props: Tooltip -->
 
-## A card below a link
+## A card below a link (HoverCard) {#a-card-below-a-link}
 
 `HoverCard` shows a card while the pointer or the keyboard focus is on a link: who a person is, what a page is about.
 
@@ -443,7 +443,7 @@ Touch screens do not show it, and a screen reader goes straight on to the link. 
 
 <!-- props: HoverCard -->
 
-## All actions by name
+## All actions by name (CommandPalette) {#all-actions-by-name}
 
 `CommandPalette` finds actions by typing. Open it with a button, and with a shortcut of your app:
 

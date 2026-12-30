@@ -66,7 +66,7 @@ export default function Team() {
 The catalog has a whole screen to copy, with the list, the conversation, and one of the two on a phone:
 `Examples/Messaging app`.
 
-## The list of conversations
+## The list of conversations (ConversationList) {#the-list-of-conversations}
 
 `ConversationList` shows a row for each conversation. In place of the last message (`text`) it says who
 is writing (`typing`) or what was written and not sent (`draft`).
@@ -140,7 +140,7 @@ bubble while the pointer or the focus is on the message, and always on a touch s
 
 <!-- props: ChatReactions ReactionButton Reaction -->
 
-## Replies
+## Replies (ChatReplies) {#replies}
 
 `ChatQuote` shows another message in short. Put it at the top of a message that replies to it. Between
 the messages and the field, with `onRemove`, it shows what is being replied to.
@@ -232,7 +232,7 @@ export default function Replies() {
 
 <!-- props: ChatQuote ChatReplies -->
 
-## Read, and writing
+## Read, and writing (ChatReceipt, ChatTyping) {#read-and-writing}
 
 `ChatReceipt` says how far the person's own message got: `sent`, `delivered` or `read`. In a group, give
 it the `count` of those who read it, or the `people`. One below the last message is enough.
@@ -262,7 +262,7 @@ export default function Typing() {
 
 <!-- props: ChatReceipt ChatTyping -->
 
-## Mentions and links
+## Mentions and links (ChatMentions, ChatText) {#mentions-and-links}
 
 `ChatMentions` goes around a `ChatInput`. Writing `@` opens a list of people: the arrows go through it,
 Enter or Tab takes one, Escape closes it. While the list is open, Enter does not send.

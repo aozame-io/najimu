@@ -16,7 +16,7 @@ import {
 } from '../pages';
 import { partPath, partsOf, type Part } from '../parts';
 import { pathOf } from '../paths';
-import { proseEntries, searchEntries } from '../searchEntries';
+import { proseEntries, searchEntries, withSynonyms } from '../searchEntries';
 import { sitemapOf } from '../sitemap';
 import { markdownPath, topOf } from '../view/page';
 import { bundle } from './bundle';
@@ -183,12 +183,18 @@ const writeLlms = (
   );
 
 /** The file for the search in one language. */
-const searchIn = (code: string | undefined, all: readonly Built[]): string =>
-  JSON.stringify(
-    all
-      .filter(({ page }) => page.code === code)
-      .flatMap(({ page, text }) => searchEntries(page.path, page.title, text)),
-  );
+function searchIn(docs: Docs, code: string | undefined, all: readonly Built[]): string {
+  const { synonyms } = docs;
+  const entries = all
+    .filter(({ page }) => page.code === code)
+    .flatMap(({ page, text }) => searchEntries(page.path, page.title, text));
+  // A translation may be behind, so only the original has to have them all
+  const ids = new Set(code === undefined ? entries.map(({ id }) => id) : Object.keys(synonyms));
+  const lost = Object.keys(synonyms).filter((id) => !ids.has(id));
+  if (lost.length > 0)
+    throw new Error(`search.synonyms: there is no page or heading ${lost.join(', ')}`);
+  return JSON.stringify(withSynonyms(entries, synonyms, code));
+}
 
 /** What can be found by its meaning, page by page. */
 function meanings(
@@ -247,7 +253,7 @@ export async function buildDocs(docs: Docs, options: BuildOptions = {}): Promise
       ([file, text]) => Bun.write(join(out, file), text),
     ),
     ...[undefined, ...Object.keys(docs.translations)].map((code) =>
-      Bun.write(join(out, searchFile(docs, code)), searchIn(code, built)),
+      Bun.write(join(out, searchFile(docs, code)), searchIn(docs, code, built)),
     ),
     writeLlms(docs, folder, out, home, texts, parts),
     copyFiles(docs, folder, out, built),

@@ -172,6 +172,7 @@ export function defineDocs(config: DocsConfig): Docs {
     blocks,
     isWide: matcher(config.wide ?? []),
     searchMore: config.search?.more,
+    synonyms: config.search?.synonyms ?? {},
     hasMeaning: meaningOf(meaning, Object.keys(guides)),
     meaningIn,
     parts: partsFor(config.parts, Object.keys(guides)),

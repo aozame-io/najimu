@@ -63,7 +63,7 @@ export default function People() {
 
 <!-- props: MemberList Member Role MemberSearch -->
 
-## 邀请他人 {#invite-people}
+## 邀请他人（InviteForm） {#invite-people}
 
 `InviteForm` 可以一次输入多个地址，可以键入，也可以从邮件或表格中粘贴。所有人得到同一个角色。
 
@@ -128,7 +128,7 @@ export default function Emails() {
 
 <!-- props: InviteForm Invite EmailsField -->
 
-## 待回复的邀请 {#open-invitations}
+## 待回复的邀请（InvitationList） {#open-invitations}
 
 `InvitationList` 列出还没有人回复的邀请。过了 `expires`，邀请会显示已过期。
 
@@ -170,7 +170,7 @@ export default function OpenInvitations() {
 
 <!-- props: InvitationList Invitation -->
 
-## 每个角色能做什么 {#what-each-role-may-do}
+## 每个角色能做什么（PermissionTable） {#what-each-role-may-do}
 
 `PermissionTable` 中，每个权限一行，每个角色一列。
 
@@ -223,7 +223,7 @@ export default function Permissions() {
 
 <!-- props: PermissionTable Permission PermissionRole PermissionChange -->
 
-## 团队 {#teams}
+## 团队（OrgChart） {#teams}
 
 `OrgChart` 显示哪个团队属于哪个团队、由谁负责、有多少人。按团队下方的数字，可以展开或收起其中的团队。横向放不下时会纵向排列；加上 `outline`，在任何宽度下都纵向排列。
 
@@ -263,7 +263,7 @@ export default function Teams() {
 
 <!-- props: OrgChart OrgUnit -->
 
-## 部门与人员 {#departments-and-their-people}
+## 部门与人员（OrgEditor） {#departments-and-their-people}
 
 `OrgEditor` 用来整理组织。可以添加、重命名、移动和删除部门，也可以为人员设置部门和职位。用手指、键盘或手机都能操作，不需要拖动。
 
@@ -321,7 +321,7 @@ export default function Departments() {
 
 <!-- props: OrgEditor OrgData OrgDepartment OrgMember -->
 
-## 选择人员或部门 {#choose-a-person-or-a-department}
+## 选择人员或部门（OrgSelect） {#choose-a-person-or-a-department}
 
 `OrgSelect` 是一个输入框，通过输入文字来查找一个人、一个部门或一个职位。`kind` 决定选择哪一种。人员也可以按部门、职位和邮箱地址查找。
 
@@ -378,7 +378,7 @@ export default function Approver() {
 
 <!-- props: OrgSelect -->
 
-## 切换组织 {#switch-between-organizations}
+## 切换组织（OrgSwitcher） {#switch-between-organizations}
 
 `OrgSwitcher` 显示当前组织，按下后打开其他组织的列表。请把它作为 [`AppLayout`](./layout.md) 的 `title`，放在顶栏的开头。
 
@@ -412,4 +412,4 @@ export default function Switcher() {
 [Examples / Manage an organization](https://aozame-io.github.io/najimu/catalog/?path=/story/examples-manage-an-organization--people)
 有组合好的页面：成员与邀请、角色，以及部门和其中的人员。文件在 `apps/catalog/stories/screens/organization` 中。
 
-<!-- translated from: a8bbdf1ec9b0 -->
+<!-- translated from: bac64467f332 -->

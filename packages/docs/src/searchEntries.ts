@@ -25,3 +25,14 @@ export function searchEntries(path: string, title: string, html: string): Entry[
     return [{ id: `${path}#${id}`, title: textOfHtml(written), page: title, text }];
   });
 }
+
+/** With what readers also call them. `code` is the key of a translation, which has the same ids after it. */
+export const withSynonyms = (
+  entries: readonly Entry[],
+  synonyms: Readonly<Record<string, readonly string[]>>,
+  code: string | undefined,
+): Entry[] =>
+  entries.map((entry) => {
+    const own = synonyms[code === undefined ? entry.id : entry.id.slice(code.length + 1)];
+    return own === undefined ? entry : { ...entry, synonyms: own };
+  });

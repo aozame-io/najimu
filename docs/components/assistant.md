@@ -77,7 +77,7 @@ What was there before does the rest of such a screen:
 - the model is chosen in a `Select` or a `Menu`, and the list of chats is a `NavList`
 - writing a reply again is an `IconButton` in `actions`, beside the `CopyButton`
 
-## What the assistant thought
+## What the assistant thought (ChatReasoning) {#what-the-assistant-thought}
 
 `ChatReasoning` folds the thought away below one line. With `streaming` it is open and its line says
 `Thinking`. When that is over it closes, unless the person opened or closed it themselves. Say how
@@ -99,7 +99,7 @@ of five:
 
 What went in and what came out goes into the children, and is folded away until the tool is pressed.
 
-### Asking first
+### Asking first (ChatTool) {#asking-first}
 
 Give a `waiting` tool `onAllow` and `onDeny`, and it shows the two buttons below the `question`. The
 component does not run anything and keeps no answer: the app tells its model, and sets the next
@@ -111,7 +111,7 @@ and then what became of it.
 
 <!-- props: ChatTool -->
 
-## Sources
+## Sources (ChatSources) {#sources}
 
 `ChatSources` lists the pages an answer was taken from, in the order of the numbers the answer uses
 for them. A model can write any address. Only one of the web (`https:`, `http:`) or of the site
@@ -128,7 +128,7 @@ a bad reply. A press on the chosen one takes the choice back.
 
 <!-- props: ChatBranch ChatFeedback -->
 
-## Changing a question
+## Changing a question (ChatEdit) {#changing-a-question}
 
 `ChatEdit` takes the place of a message of the person while it is changed. The focus starts in the
 field. Ctrl or ⌘ with Enter sends, and Escape leaves the message as it was. In `onSave` the app

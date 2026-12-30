@@ -102,7 +102,7 @@ so that nothing moves under the pointer.
 
 Every emoji is a button with its name, and each group has its heading. A search says how many it found.
 
-## A button that opens it {#button}
+## A button that opens it (EmojiButton) {#button}
 
 `EmojiButton` draws the picker in a popup when it is pressed, with the focus in the search field. A
 choice closes it, and so do Escape and a press elsewhere. With `keepOpen` it stays for more than one

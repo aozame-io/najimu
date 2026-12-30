@@ -13,7 +13,7 @@
 - 全部を小さいボタンの中にしまう: `ColorPopover`
 - 1 つの色から作る、テーマ用の色: `ColorScale`、`ColorHarmony`、`ColorContrast`
 
-## 出来合いのピッカー {#the-ready-made-picker}
+## 出来合いのピッカー（ColorPicker） {#the-ready-made-picker}
 
 ```tsx file=src/BrandColor.tsx live
 import { ColorPicker } from '@najimu/ui/react';
@@ -33,7 +33,7 @@ export default function BrandColor() {
 
 <!-- props: ColorPicker -->
 
-## パーツで作るピッカー {#a-picker-out-of-parts}
+## パーツで作るピッカー（ColorGroup） {#a-picker-out-of-parts}
 
 色を持つのはグループで、パーツには何も渡しません。書いた順がページでの順になり、間には `Stack` でも見出しでも
 自分のプレビューでも、何を置いてもかまいません。
@@ -137,7 +137,7 @@ export default function OverlayColor() {
 
 <!-- props: ColorSample -->
 
-## 数色だけから選ぶ {#only-a-few-colors}
+## 数色だけから選ぶ（ColorSwatches） {#only-a-few-colors}
 
 `ColorSwatches` はグループなしでも使えます。そのときは `value` と `onChange` を直接渡します。色にはどれも名前を
 付けてください。選ばれている色には枠の違いだけでなくチェックの印が付き、矢印キーで色を順に移れます。
@@ -164,7 +164,7 @@ export default function LabelColor() {
 
 <!-- props: ColorSwatches -->
 
-## 文字で書いた色 {#the-color-as-text}
+## 文字で書いた色（ColorInput） {#the-color-as-text}
 
 `ColorInput` は色を `hex`、`rgb`、`hsl`、`oklch` のどれかで見せます。読むほうはどの書き方を見せていても全部を
 受け付けるので、スタイルシートからコピーした色をそのまま貼れます。`formats` を渡すと、書き方を切り替える一覧が
@@ -200,7 +200,7 @@ export default function CodeColor() {
 
 <!-- props: ColorEyeDropper -->
 
-## ボタンの中にしまう {#behind-a-button}
+## ボタンの中にしまう（ColorPopover） {#behind-a-button}
 
 `ColorPopover` はグループの代わりになります。色とそのコードを見せる小さいボタンで、押すと横にパーツが開きます。
 フォームや、設定が並ぶ行で使います。
@@ -223,7 +223,7 @@ export default function CompactColor() {
 
 <!-- props: ColorPopover -->
 
-## 濃淡の段 {#lighter-and-darker-steps}
+## 濃淡の段（ColorScale） {#lighter-and-darker-steps}
 
 `ColorScale` は 1 つの色の濃淡を、いちばん明るい色からいちばん暗い色まで段にして並べ、それぞれにコードを添えます。
 テーマで 1 つの色のまわりに要る色です。元の色もそのうちの 1 段で、明るさに合う位置に入り、印が付きます。
@@ -243,7 +243,7 @@ export default function AccentScale() {
 
 <!-- props: ColorScale -->
 
-## 合う色 {#colors-that-go-together}
+## 合う色（ColorHarmony） {#colors-that-go-together}
 
 `ColorHarmony` はある色に合う色を見せます。彩度と明るさは同じで、色相環（`ColorWheel` が見せる輪）の別の位置にある色です。
 先頭は元の色です。灰色には色相が無いので、灰色からは同じ灰色しか出ません。
@@ -273,7 +273,7 @@ export default function ChartColors() {
 
 <!-- props: ColorHarmony -->
 
-## 文字が読めるか {#whether-text-can-be-read}
+## 文字が読めるか（ColorContrast） {#whether-text-can-be-read}
 
 `ColorContrast` はある色の文字が `against` の色の上で読めるかを示します。出す数字は WCAG 2.2 の数え方のコントラストで、
 2 色のうち明るいほうを L1 として (L1 + 0.05) / (L2 + 0.05) です。同じ色どうしの `1:1` から、白の上の黒の `21:1` までになります。
@@ -324,4 +324,4 @@ export default function ThemeColor() {
 - 色の上に文字を置くなら、読めるかどうかを確かめてください。`ColorContrast` が示します。`ColorSwatches` は自分のチェックの印についてはそうしています
 - 色の付いた、名前のある数個から選ぶだけなら、`Choices` か `ListBox` のほうがよく伝わります
 
-<!-- translated from: 7071d283b8ff -->
+<!-- translated from: 1643d68a19b3 -->

@@ -32,6 +32,7 @@ export {
   type TextAreaProps,
   type TextFieldProps,
 } from './forms/field';
+export { Checkbox, Radio } from './forms/checkbox';
 export { type IconLike } from './icons/icon';
 export { type Look, type LookProps, type Size } from './lib/look';
 export { Kbd } from './text/kbd';

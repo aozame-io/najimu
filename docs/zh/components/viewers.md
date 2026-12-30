@@ -4,7 +4,7 @@
 
 这些组件用来显示文本文件，不会修改文件。传入的是文件的文本内容，而不是它的地址。PDF 请用 [`PdfViewer`](../pdf.md)，Markdown 请用 [`Markdown`](../markdown.md)。
 
-## 像电子表格一样的表格 {#a-table-as-a-spreadsheet-shows-it}
+## 像电子表格一样的表格（CsvViewer） {#a-table-as-a-spreadsheet-shows-it}
 
 `CsvViewer` 用表格显示 CSV 或 TSV 文件：点击标题即可排序，还可以搜索和复制。
 
@@ -50,7 +50,7 @@ export default function Stock() {
 
 <!-- props: CsvTable -->
 
-## JSON 树 {#a-tree-of-json}
+## JSON 树（JsonViewer） {#a-tree-of-json}
 
 `JsonViewer` 把 JSON 显示为可以展开和收起的树。
 
@@ -106,7 +106,7 @@ export default function StoredFiles({ files, open, onOpen }: Props) {
 - `csvFiles` 打开 `.csv` 和 `.tsv`；`jsonFiles` 打开 `.json`、`.jsonl`、`.ndjson`、`.geojson` 和 `.webmanifest`
 - 如需其他扩展名或 props，可以用同样的组件编写自己的查看器，例如 `{ ...csvFiles, endings: ['txt'] }`
 
-## 其他来源的行 {#rows-from-elsewhere}
+## 其他来源的行（SheetView） {#rows-from-elsewhere}
 
 `SheetView` 是 `CsvViewer` 中的表格部分，不带搜索。用于来自数据库或电子表格的行。`rows` 可以是按行排列的文本数组，也可以是行数加上一个返回单元格文本的函数。
 
@@ -139,4 +139,4 @@ export default function Numbers() {
 
 <!-- props: SheetView SheetColumn SheetMerge -->
 
-<!-- translated from: 59c1f6c64687 -->
+<!-- translated from: 6b3a1bfb73a3 -->

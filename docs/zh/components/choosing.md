@@ -16,7 +16,7 @@
 
 如果两个都合适，请选更朴素的那个。每个人都知道 `Select` 怎么用，手机也会为它显示自己的列表。
 
-## 开或关 {#on-or-off}
+## 开或关（Switch） {#on-or-off}
 
 ```tsx file=src/Settings.tsx live
 import { Stack, Switch } from '@najimu/ui/react';
@@ -39,44 +39,55 @@ export default function Settings() {
 
 <!-- props: Switch -->
 
-## 单选按钮和复选框 {#radio-buttons-and-checkboxes}
+## 单选按钮和复选框（Checkbox、Radio、Choice） {#radio-buttons-and-checkboxes}
 
-`Choice` 是其中一项，`Choices` 把它们放在一起。整组的名称用 [`Fieldset`](../forms.md#several-controls-one-question) 提供。
+`Checkbox` 和 `Radio` 是其中一项，`Choices` 把它们放在一起。用 `type` 指定种类的 `Choice` 与它们相同。整组的名称用 [`Fieldset`](../forms.md#several-controls-one-question) 提供。
 
 ```tsx file=src/Toppings.tsx live
-import { Choice, Choices, Fieldset } from '@najimu/ui/react';
+import { Checkbox, Choices, Fieldset, Radio, Stack } from '@najimu/ui/react';
 import { useState } from 'react';
 
 const TOPPINGS = ['Cheese', 'Mushrooms', 'Olives'];
+const SIZES = ['Small', 'Large'];
 
 export default function Toppings() {
   const [chosen, setChosen] = useState(['Cheese']);
   return (
-    <Fieldset legend="Toppings">
-      <Choices inline>
-        {TOPPINGS.map((name) => (
-          <Choice
-            key={name}
-            type="checkbox"
-            name="topping"
-            value={name}
-            checked={chosen.includes(name)}
-            onChange={(on) =>
-              setChosen((all) => (on ? [...all, name] : all.filter((other) => other !== name)))
-            }
-          >
-            {name}
-          </Choice>
-        ))}
-      </Choices>
-    </Fieldset>
+    <Stack>
+      <Fieldset legend="Toppings">
+        <Choices inline>
+          {TOPPINGS.map((name) => (
+            <Checkbox
+              key={name}
+              name="topping"
+              value={name}
+              checked={chosen.includes(name)}
+              onChange={(on) =>
+                setChosen((all) => (on ? [...all, name] : all.filter((other) => other !== name)))
+              }
+            >
+              {name}
+            </Checkbox>
+          ))}
+        </Choices>
+      </Fieldset>
+      <Fieldset legend="Size">
+        <Choices inline>
+          {SIZES.map((name) => (
+            <Radio key={name} name="size" value={name} defaultChecked={name === 'Small'}>
+              {name}
+            </Radio>
+          ))}
+        </Choices>
+      </Fieldset>
+    </Stack>
   );
 }
 ```
 
-<!-- props: Choice Choices -->
+<!-- props: Choice Checkbox Radio Choices -->
 
-## 卡片形式的选项 {#choices-as-cards}
+## 卡片形式的选项（ChoiceCard） {#choices-as-cards}
 
 `ChoiceCard` 是卡片形式的单选按钮或复选框，用于数量不多、每个都需要一行说明的选择。整张卡片都可以点击，按键与其中的控件相同。
 
@@ -115,7 +126,7 @@ export default function Plans() {
 
 <!-- props: ChoiceCard -->
 
-## 几项中选一项 {#one-of-a-few}
+## 几项中选一项（SegmentedControl） {#one-of-a-few}
 
 ```tsx file=src/Period.tsx live
 import { SegmentedControl } from '@najimu/ui/react';
@@ -137,7 +148,7 @@ export default function Period() {
 
 <!-- props: SegmentedControl -->
 
-## 从列表中选一项 {#one-out-of-a-list}
+## 从列表中选一项（Select、RichSelect） {#one-out-of-a-list}
 
 `Select` 与 HTML 一样接受 `<option>`。`RichSelect` 接受项目数据，可以带图标、第二行和分组。
 
@@ -183,7 +194,7 @@ export default function Plan() {
 
 <!-- props: Select RichSelect ListItem -->
 
-## 从树中选一项 {#one-out-of-a-tree}
+## 从树中选一项（TreeSelect） {#one-out-of-a-tree}
 
 `TreeSelect` 是一个会打开树的输入框：例如要把文件移到的文件夹，或包含子分类的分类。通往已选项的路径是展开的，按键与 [`Tree`](./data.md#folders) 相同。加上 `leavesOnly` 后，包含其他项的项只会展开和收起。
 
@@ -227,7 +238,7 @@ export default function MoveTo() {
 
 <!-- props: TreeSelect -->
 
-## 始终展开的列表 {#a-list-that-is-always-open}
+## 始终展开的列表（ListBox） {#a-list-that-is-always-open}
 
 ```tsx file=src/Views.tsx live
 import { FileTextIcon, GridIcon, MapPinIcon } from '@najimu/icons/react';
@@ -248,7 +259,7 @@ export default function Views() {
 
 <!-- props: ListBox -->
 
-## 输入查找 {#find-by-typing}
+## 输入查找（ComboBox、MultiSelect） {#find-by-typing}
 
 `ComboBox` 查找一项，`MultiSelect` 查找多项。它们不区分全角和半角、大写和小写，并会等待中文或日文输入法完成转换。
 
@@ -430,4 +441,4 @@ export default function Review() {
 
 <!-- props: Rating -->
 
-<!-- translated from: 67c66bd52e3c -->
+<!-- translated from: 24e74a6b3768 -->

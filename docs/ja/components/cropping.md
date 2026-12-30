@@ -135,10 +135,10 @@ export default function Photo({ save }: { save: (picture: Blob) => Promise<void>
 - 「左右を反転」は鏡に映した向きにし、「元に戻す」は 1 つ前に戻し、「最初に戻す」は始めたときの状態に戻します
 - 読み上げソフトには操作で変わった結果として、画像の大きさと回した角度が伝わります
 
-### 自分のボタン {#your-own-buttons}
+### 自分のボタン（ImageCrop） {#your-own-buttons}
 
 `ImageCrop` は描き方の 1 つです。`ImageCrop` がすることは、すべて `controls` にあります。枠の幅を単位にした `moveBy(x, y)`、`zoomBy(times)`、`zoomTo(zoom)`、90 度ずつ回す `turn(1)` と `turn(-1)`、`tiltTo(degrees)`、`flip()`、`setRatio(ratio)`、`undo()`、`reset()`、`retry()` です。`state.crop` は今の合わせ方です。`x` と `y` は枠の真ん中に来る画像の点を 0 から 1 で表し、`zoom` は入るだけ全部を見せているときが 1、`rotation` の単位は度です。`state.tilt` はそのうち `tiltTo` で決めた分で、-45 から 45 までの値です。自分でスライダーを作るときの値に使います。`state.crop` を取っておいて `start` に渡すと、あとで続きから始められます。
 
 <!-- props: ImageCrop ImageCropHandle ImageCropRatio ImageCropState ImageCropControls Crop CropOutput -->
 
-<!-- translated from: e3a13bdb41f8 -->
+<!-- translated from: 1eb5b02149ae -->

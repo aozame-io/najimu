@@ -67,7 +67,7 @@ To choose several members at once, or to sort them by columns, take a [`DataTabl
 
 <!-- props: MemberList Member Role MemberSearch -->
 
-## Invite people
+## Invite people (InviteForm) {#invite-people}
 
 `InviteForm` takes several addresses at once, typed or pasted out of a mail or a table, and one role for all of them.
 
@@ -132,7 +132,7 @@ export default function Emails() {
 
 <!-- props: InviteForm Invite EmailsField -->
 
-## Open invitations
+## Open invitations (InvitationList) {#open-invitations}
 
 `InvitationList` shows the invitations that nobody has answered yet. After `expires`, one says that it has expired.
 
@@ -175,7 +175,7 @@ takes the clock of the browser and goes on by itself.
 
 <!-- props: InvitationList Invitation -->
 
-## What each role may do
+## What each role may do (PermissionTable) {#what-each-role-may-do}
 
 `PermissionTable` has a row for each permission and a column for each role.
 
@@ -230,7 +230,7 @@ export default function Permissions() {
 
 <!-- props: PermissionTable Permission PermissionRole PermissionChange -->
 
-## Teams
+## Teams (OrgChart) {#teams}
 
 `OrgChart` shows which team is in which, who leads it and how many people it has. The number below a team opens and closes the teams
 in it. Where there is no room beside each other, the teams go below each other; `outline` does so at any width.
@@ -272,7 +272,7 @@ hand its data to the chart with `orgUnits`.
 
 <!-- props: OrgChart OrgUnit -->
 
-## Departments and their people
+## Departments and their people (OrgEditor) {#departments-and-their-people}
 
 `OrgEditor` puts an organization in order. Departments are added, named, moved and deleted, and people get a department and a title. It
 works with a finger, with the keyboard and on a phone, so nothing has to be dragged.
@@ -332,7 +332,7 @@ export default function Departments() {
 
 <!-- props: OrgEditor OrgData OrgDepartment OrgMember -->
 
-## Choose a person or a department
+## Choose a person or a department (OrgSelect) {#choose-a-person-or-a-department}
 
 `OrgSelect` is a field that finds one person, one department or one title by typing. `kind` says which of them. People are also found by
 their department, their title and their address.
@@ -390,7 +390,7 @@ export default function Approver() {
 
 <!-- props: OrgSelect -->
 
-## Switch between organizations
+## Switch between organizations (OrgSwitcher) {#switch-between-organizations}
 
 `OrgSwitcher` shows the open organization and opens the list of the others. It goes at the start of the bar of an
 [`AppLayout`](./layout.md), as its `title`.
