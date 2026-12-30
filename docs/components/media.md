@@ -262,7 +262,7 @@ An iPhone saves its photos as HEIC, and only Safari opens them. Add `@najimu/hei
 component that shows a picture shows HEIC, also when the photo comes from a person who has just chosen it:
 
 ```sh
-bun add @najimu/heic
+bun add @najimu/heic@alpha   # with all other @najimu packages at @alpha, until 0.2.1
 ```
 
 ```tsx nocheck

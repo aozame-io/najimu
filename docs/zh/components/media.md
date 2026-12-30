@@ -258,7 +258,7 @@ iPhone 用 HEIC 保存照片，而只有 Safari 能打开它。安装 `@najimu/h
 用户刚刚选择的照片也一样：
 
 ```sh
-bun add @najimu/heic
+bun add @najimu/heic@alpha   # 0.2.1 发布之前，其他 @najimu 软件包也用 @alpha
 ```
 
 ```tsx nocheck
@@ -490,4 +490,4 @@ export default function App() {
 - 由用户裁剪或旋转的图片、头像：[裁剪和头像](./cropping.md)
 - 需要保持形状的视频、地图或框架：[`AspectRatio`](./layout.md#a-box-that-keeps-its-shape)
 
-<!-- translated from: d41b9dd0802b -->
+<!-- translated from: e6897c2f24fc -->
