@@ -245,6 +245,63 @@ export default function Invoices() {
   the box that chooses all takes only those that show
 - `hideable` on a column adds a button over the table to choose the columns. To remember them, keep `hidden` yourself and listen to `onHide`
 
+### Pages of a table
+
+`pageSize` splits a table that has all of its rows into pages. Sorting, the filters and `total` go over all rows, and another order or another filter leads back to the first page. The box that chooses all takes the page that shows, and what was chosen on other pages stays chosen.
+
+```tsx file=src/Customers.tsx live
+import { Button, DataTable, Link, type Column } from '@najimu/ui/react';
+import { useState } from 'react';
+
+type Customer = { id: number; name: string; orders: number };
+
+const CUSTOMERS: Customer[] = Array.from({ length: 23 }, (_, at) => ({
+  id: at + 1,
+  name: `Customer ${at + 1}`,
+  orders: (at * 7) % 12,
+}));
+
+export default function Customers() {
+  const [writing, setWriting] = useState('');
+  const columns: Column<Customer>[] = [
+    {
+      id: 'name',
+      title: 'Name',
+      sortable: true,
+      value: ({ name }) => name,
+      cell: ({ id, name }) => <Link href={`#customer-${id}`}>{name}</Link>,
+    },
+    {
+      id: 'orders',
+      title: 'Orders',
+      sortable: true,
+      end: true,
+      value: ({ orders }) => orders,
+      cell: ({ orders }) => orders,
+    },
+    {
+      id: 'write',
+      title: 'Message',
+      cell: ({ name }) => (
+        <Button size="s" aria-label={`Write to ${name}`} onClick={() => setWriting(name)}>
+          Write
+        </Button>
+      ),
+    },
+  ];
+  return (
+    <>
+      <DataTable label="Customers" columns={columns} rows={CUSTOMERS} pageSize={5} />
+      <p>{writing === '' ? 'No message yet.' : `A message to ${writing}`}</p>
+    </>
+  );
+}
+```
+
+- `cell` can draw anything. For a row that opens something, put a `Link` or a `Button` into the cell: it has a name and works with the keyboard, which a press on the whole row does not
+- The `id` of a row can be a number. `selected`, `onSelect`, `expanded` and `onExpand` hold it as a text, such as `'12'`
+- When your server keeps the pages, leave `pageSize` out, give the rows of one page, and put a [`Pagination`](./navigation.md#pages-of-a-long-list) below the table
+
 ### Long tables
 
 A `DataTable` with more than 200 rows only has those near what is in sight on the page, so that thousands of them stay fast. It scrolls with the page, or with a box of yours around it, and needs no height for its rows. Sorting, the filters, `total` and the box that chooses all go over all rows, and so does a printed page.

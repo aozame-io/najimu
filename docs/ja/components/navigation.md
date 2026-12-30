@@ -190,6 +190,8 @@ export default function Pages() {
 }
 ```
 
+ページがアドレスに入らない所では、`href` を省きます。ページはボタンになり、`onChange` が必須です。
+
 Next.js のサーバーコンポーネントからは関数を渡せないので、`href="?page={page}"` と書きます。
 
 <!-- props: Pagination -->
@@ -415,4 +417,4 @@ export default function Questions() {
 
 <!-- props: Disclosure Accordion -->
 
-<!-- translated from: 6d5249de8992 -->
+<!-- translated from: d2ba2b150f4f -->

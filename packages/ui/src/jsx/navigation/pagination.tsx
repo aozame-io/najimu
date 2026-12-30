@@ -1,7 +1,8 @@
 /** @jsxRuntime automatic */
 /** @jsxImportSource #jsx */
 import { safeHref, wordsOf } from '#core/internal';
-import { ChevronLeftIcon, ChevronRightIcon, type Icon as Drawing } from '#icons';
+import { ChevronLeftIcon, ChevronRightIcon } from '#icons';
+import type { ReactNode } from '#jsx';
 
 import { digitsIn } from '../forms/typing';
 import { Icon } from '../icons/icon';
@@ -30,12 +31,18 @@ export type PaginationProps = LookProps & {
   count: number;
   /**
    * The address of a page: `(page) => '/orders?page=' + page`, or `/orders?page={page}`, which a server
-   * component can give too. Links work before any client JavaScript, and in a new tab.
+   * component can give too. Links work before any client JavaScript, and in a new tab. Left out, the pages
+   * are buttons, and `onChange` changes them: for a list whose page is not in the address.
    */
-  href: string | ((page: number) => string);
+  href?: string | ((page: number) => string) | undefined;
   /** To change the page without loading: it takes the place of following the link. */
   onChange?: (page: number) => void;
-};
+} & PageWays;
+
+/** One of the two has to be there: without an address and without `onChange`, a press would do nothing. */
+type PageWays =
+  | { href: string | ((page: number) => string) }
+  | { onChange: (page: number) => void };
 
 /** The ways to the other pages of a long list. */
 export function Pagination(props: PaginationProps) {
@@ -45,39 +52,57 @@ export function Pagination(props: PaginationProps) {
   const { size, accent, className, style } = props;
   const digits = digitsIn(useLocale(props.locale));
   const to = (n: number) => ({
-    ...safeHref(typeof href === 'string' ? href.replaceAll('{page}', String(n)) : href(n)),
+    ...safeHref(
+      typeof href === 'string' ? href.replaceAll('{page}', String(n)) : (href?.(n) ?? ''),
+    ),
     onClick: (e: ClickEvent) => {
       if (onChange === undefined || e.ctrlKey || e.metaKey || e.shiftKey) return;
       e.preventDefault();
       onChange(n);
     },
   });
-  const end = (n: number, name: string, icon: Drawing) =>
-    n < 1 || n > count ? (
-      <span className={s['page']} aria-disabled={ariaBool(true)} role="link" aria-label={name}>
-        <Icon name={icon} />
-      </span>
-    ) : (
-      <a className={s['page']} aria-label={name} {...to(n)}>
-        <Icon name={icon} />
+  /** A way to a page: a link, or a button where the pages have no address. */
+  const way = (n: number, content: ReactNode, name?: string) => {
+    const current = n === page ? 'page' : undefined;
+    const isOut = n < 1 || n > count;
+    if (href === undefined)
+      return (
+        <button
+          type="button"
+          className={s['page']}
+          aria-label={name}
+          aria-current={current}
+          // Still there for the focus of who came to the last page with it
+          aria-disabled={ariaBool(isOut)}
+          onClick={() => {
+            if (!isOut) onChange?.(n);
+          }}
+        >
+          {content}
+        </button>
+      );
+    if (isOut)
+      return (
+        <span className={s['page']} aria-disabled={ariaBool(true)} role="link" aria-label={name}>
+          {content}
+        </span>
+      );
+    return (
+      <a className={s['page']} aria-label={name} aria-current={current} {...to(n)}>
+        {content}
       </a>
     );
+  };
   return (
     <nav {...lookOf(undefined, { size, accent, className, style })} aria-label={label}>
       <ul className={s['pages']}>
-        <li>{end(page - 1, previousLabel, ChevronLeftIcon)}</li>
+        <li>{way(page - 1, <Icon name={ChevronLeftIcon} />, previousLabel)}</li>
         {pagesToShow(page, count).map((n, i) => (
           <li key={n ?? `gap-${String(i)}`}>
-            {n === null ? (
-              <span className={s['gap']}>…</span>
-            ) : (
-              <a className={s['page']} aria-current={n === page ? 'page' : undefined} {...to(n)}>
-                {digits(n, 1)}
-              </a>
-            )}
+            {n === null ? <span className={s['gap']}>…</span> : way(n, digits(n, 1))}
           </li>
         ))}
-        <li>{end(page + 1, nextLabel, ChevronRightIcon)}</li>
+        <li>{way(page + 1, <Icon name={ChevronRightIcon} />, nextLabel)}</li>
       </ul>
     </nav>
   );

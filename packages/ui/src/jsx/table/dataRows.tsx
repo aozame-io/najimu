@@ -5,6 +5,7 @@ import { loadDrawNow, useEffect, useLayoutEffect, useRef, useState, type ReactNo
 import { sightOf } from '../lists/sight';
 import { useKept, useNow } from '../lists/useKept';
 import { freeWidths, keepWidths } from './columnWidths';
+import type { RowId } from './dataTableProps';
 import { heightsIn, rowOf, scaleOf, useGapWatch } from './rowsOnPage';
 import {
   AT_FIRST,
@@ -41,7 +42,7 @@ function isTakenOver(count: number): boolean {
  * The rows of a table. Of many only those near what is in sight are on the page, with room in place of the
  * others. It is a part of its own, so that a scroll does not sort and filter all rows again.
  */
-export function DataRows<Row extends { id: string }>(props: DataRowsProps<Row>) {
+export function DataRows<Row extends { id: RowId }>(props: DataRowsProps<Row>) {
   const { rows, isMany, children, empty } = props;
   const bodyRef = useRef<HTMLTableSectionElement>(null);
   const heights = useRef(createHeights()).current;
@@ -64,7 +65,7 @@ export function DataRows<Row extends { id: string }>(props: DataRowsProps<Row>) 
     const scale = scaleOf(body, box.height);
     return rowsAt(
       all.length,
-      (at) => heights.of(all[at]?.id ?? ''),
+      (at) => heights.of(String(all[at]?.id)),
       (sight.top - box.top) / scale,
       (sight.bottom - box.top) / scale,
     );
@@ -84,7 +85,7 @@ export function DataRows<Row extends { id: string }>(props: DataRowsProps<Row>) 
     heights.measure(
       heightsIn(body).flatMap(([at, height]) => {
         const id = now.current.rows[at]?.id;
-        return id === undefined ? [] : [[id, height] as const];
+        return id === undefined ? [] : [[String(id), height] as const];
       }),
     );
   };
@@ -124,7 +125,7 @@ export function DataRows<Row extends { id: string }>(props: DataRowsProps<Row>) 
     if (body === null || !isMany) return undefined;
     const onUse = ({ type, target }: Event): void => {
       const id = now.current.rows[rowOf(body, target) ?? -1]?.id;
-      heldRef.current[type === 'focusin' ? 'focus' : 'press'] = id;
+      heldRef.current[type === 'focusin' ? 'focus' : 'press'] = String(id);
     };
     const onScroll = ({ target }: Event): void => {
       if (now.current.isPart && target instanceof Node && target.contains(body)) look();
@@ -189,7 +190,7 @@ export function DataRows<Row extends { id: string }>(props: DataRowsProps<Row>) 
     rows.slice(from, to).map((row, i) => children(row, keep, isMany ? from + i : undefined));
   const gap = (from: number, to: number): ReactNode => {
     if (from >= to) return null;
-    const height = rows.slice(from, to).reduce((sum, { id }) => sum + heights.of(id), 0);
+    const height = rows.slice(from, to).reduce((sum, { id }) => sum + heights.of(String(id)), 0);
     // A name for its place, not for its rows: the same one is there while someone scrolls
     const place = from === 0 ? 'top' : to === rows.length ? 'bottom' : `after ${String(from)}`;
     return (
@@ -202,7 +203,7 @@ export function DataRows<Row extends { id: string }>(props: DataRowsProps<Row>) 
   const drawPart = (): ReactNode[] => {
     const { focus, press } = heldRef.current;
     const held = [focus, press].flatMap((id) =>
-      id === undefined ? [] : [rows.findIndex((row) => row.id === id)],
+      id === undefined ? [] : [rows.findIndex((row) => String(row.id) === id)],
     );
     const parts = partsOf(rows.length, first ?? AT_FIRST, held);
     return [

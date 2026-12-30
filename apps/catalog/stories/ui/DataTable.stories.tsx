@@ -194,6 +194,19 @@ export const ShowFirst: StoryObj<Args> = {
   }),
 };
 
+/** `pageSize` splits all rows into pages. Another order leads back to the first one. */
+export const InPages: StoryObj<Args> = {
+  args: { columns: MORE, pageSize: 2, defaultSort: { column: 'size', direction: 'descending' } },
+  render: (args) => <Files {...args} />,
+  play: inEnglish(async ({ canvas, userEvent }) => {
+    await expect(names(canvas)).toEqual(['Dialog.tsx', 'Menu.tsx', 'Total']);
+    await userEvent.click(canvas.getByRole('button', { name: 'Next page' }));
+    await waitFor(() => expect(names(canvas)).not.toContain('Menu.tsx'));
+    await userEvent.click(canvas.getByRole('button', { name: 'Size' }));
+    await expect(canvas.getByRole('button', { name: '1' })).toHaveAttribute('aria-current', 'page');
+  }),
+};
+
 const THOUSANDS: File[] = Array.from({ length: 10_000 }, (_, i) => ({
   id: `file-${String(i)}`,
   name: `file-${String(i)}.tsx`,

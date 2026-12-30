@@ -1,25 +1,25 @@
 /** @jsxRuntime automatic */
 /** @jsxImportSource #jsx */
 import { wordsOf } from '#core/internal';
-import { ChevronUpIcon, ChevronsUpDownIcon } from '#icons';
 import { useState, type ReactNode } from '#jsx';
 
 import { checkedOf, cx } from '../../shared/dom';
 import { Button } from '../buttons/button';
-import { Icon } from '../icons/icon';
 import { VisuallyHidden } from '../layout/layout';
 import { useLocale } from '../lib/context';
 import { MoreRow } from '../lists/loadMore';
 import { isBusy, isShown, type MoreProps } from '../lists/moreParts';
 import { useNow } from '../lists/useKept';
+import { Pagination } from '../navigation/pagination';
 import { enCommon } from '../words/wordsCommon';
 import { enFilter } from '../words/wordsFilter';
 import { DataRows } from './dataRows';
-import type { Column, DataTableProps } from './dataTableProps';
+import type { Column, DataTableProps, RowId } from './dataTableProps';
 import { MANY } from './rowWindow';
 import { TableFrame } from './table';
 import { ColumnChoice } from './tableColumns';
-import { ColumnFilter, type FilterKind } from './tableFilter';
+import type { FilterKind } from './tableFilter';
+import { HeadCell } from './tableHead';
 import { AllBox, Cols, NoRows, Opener, Totals } from './tableParts';
 import {
   filterRows,
@@ -39,7 +39,7 @@ export type { Column, DataTableProps } from './dataTableProps';
 const useWords = /* @__PURE__ */ wordsOf(enCommon, enFilter);
 
 /** A table whose rows can be sorted by a column and chosen. For a plain one use `Table`. */
-export function DataTable<Row extends { id: string }>(props: DataTableProps<Row>) {
+export function DataTable<Row extends { id: RowId }>(props: DataTableProps<Row>) {
   const { label, columns: all, onSort, onFilter, selected = [], onSelect, empty } = props;
   const { details, onExpand, onHide } = props;
   const { onLoadMore, more, loading, error, onRetry, noMore } = props;
@@ -47,8 +47,8 @@ export function DataTable<Row extends { id: string }>(props: DataTableProps<Row>
   const isWaiting = isBusy(given) || isShown(error);
   const words = useWords();
   const locale = useLocale(props.locale);
-  const { selectAllLabel = words.selectAll, selectLabel = ({ id }) => id } = props;
-  const { detailsLabel = ({ id }) => `${words.details} ${id}` } = props;
+  const { selectAllLabel = words.selectAll, selectLabel = ({ id }) => String(id) } = props;
+  const { detailsLabel = ({ id }) => `${words.details} ${String(id)}` } = props;
   const [ownSort, setOwnSort] = useState(props.defaultSort);
   const [ownFilters, setOwnFilters] = useState<Filters>(props.defaultFilters ?? {});
   const [said, setSaid] = useState('');
@@ -63,18 +63,25 @@ export function DataTable<Row extends { id: string }>(props: DataTableProps<Row>
   const filters = props.filters ?? ownFilters;
   const found = sortRows(filterRows(props.rows, all, filters), all, sort, locale);
   const [parts, setParts] = useState(1);
-  const most = props.showFirst === undefined ? Infinity : Math.max(1, props.showFirst) * parts;
+  const [ownPage, setOwnPage] = useState(1);
+  const { pageSize, showFirst } = props;
+  const isPaged = pageSize !== undefined;
+  const most = Math.max(1, pageSize ?? (showFirst === undefined ? Infinity : showFirst * parts));
+  const pages = isPaged ? Math.max(1, Math.ceil(found.length / most)) : 1;
+  // There may be fewer rows than when the page was opened
+  const page = Math.min(ownPage, pages);
+  const start = isPaged ? (page - 1) * most : 0;
   /** Those that show. What is chosen by "all" is among them: nobody chooses a row without seeing it. */
-  const rows = found.slice(0, most);
+  const rows = found.slice(start, start + most);
   const isMany = rows.length > (props.wholeUpTo ?? MANY);
   const isFiltered = all.some(({ id }) => isFiltering(filters[id]));
   const chosen = new Set(selected);
   const open = new Set(expanded);
-  const count = rows.filter(({ id }) => chosen.has(id)).length;
+  const count = rows.filter(({ id }) => chosen.has(String(id))).length;
   const isEmpty = rows.length === 0 && !isWaiting && (empty !== undefined || isFiltered);
   /** What is chosen on another page stays chosen. */
   const elsewhere = (): string[] => {
-    const here = new Set(rows.map(({ id }) => id));
+    const here = new Set(rows.map(({ id }) => String(id)));
     return selected.filter((id) => !here.has(id));
   };
   const now = useNow({ selected, onSelect, expanded, onExpand });
@@ -92,20 +99,23 @@ export function DataTable<Row extends { id: string }>(props: DataTableProps<Row>
     const isTurned = sort?.column === column && sort.direction === 'ascending';
     const next: Sort = { column, direction: isTurned ? 'descending' : 'ascending' };
     setOwnSort(next);
+    setOwnPage(1);
     setSaid(words.sortedBy(columns.find(({ id }) => id === column)?.title ?? '', next.direction));
     onSort?.(next);
   };
-  const filterBy = (column: string, filter: Filter | undefined): void => {
-    const { [column]: _before, ...others } = filters;
-    const next = filter === undefined ? others : { ...others, [column]: filter };
+  const filterAll = (next: Filters): void => {
     setOwnFilters(next);
+    setOwnPage(1);
     setSaid('');
     onFilter?.(next);
   };
-  const clearFilters = (): void => {
-    setOwnFilters({});
-    setSaid('');
-    onFilter?.({});
+  const filterBy = (column: string, filter: Filter | undefined): void => {
+    const { [column]: _before, ...others } = filters;
+    filterAll(filter === undefined ? others : { ...others, [column]: filter });
+  };
+  const openPage = (next: number): void => {
+    setOwnPage(next);
+    setSaid(words.outOf(next, pages));
   };
   const kindOf = ({ filter, value }: Column<Row>): FilterKind | undefined => {
     if (filter !== 'select') return filter;
@@ -118,39 +128,19 @@ export function DataTable<Row extends { id: string }>(props: DataTableProps<Row>
   const nameClass = (column: Column<Row>): string | undefined => cx(cellClass(column), t['name']);
   const classOf = (column: Column<Row>, at: number): string | undefined =>
     at === 0 ? nameClass(column) : cellClass(column);
-  const head = (column: Column<Row>, at: number): ReactNode => {
-    const { id, title, sortable } = column;
-    const direction = sort?.column === id ? sort.direction : undefined;
-    const kind = kindOf(column);
-    return (
-      <th key={id} scope="col" aria-sort={direction} className={classOf(column, at)}>
-        <span className={cx(kind !== undefined && s['head'])}>
-          {sortable === true ? (
-            <button className={s['sort']} type="button" onClick={() => sortBy(id)}>
-              {title}
-              <span className={cx(s['arrows'], direction !== undefined && s[`is-${direction}`])}>
-                <Icon
-                  name={direction === undefined ? ChevronsUpDownIcon : ChevronUpIcon}
-                  size="s"
-                />
-              </span>
-            </button>
-          ) : (
-            title
-          )}
-          {kind === undefined ? null : (
-            <ColumnFilter
-              title={title}
-              kind={kind}
-              filter={filters[id]}
-              onFilter={(filter) => filterBy(id, filter)}
-              locale={locale}
-            />
-          )}
-        </span>
-      </th>
-    );
-  };
+  const head = (column: Column<Row>, at: number): ReactNode => (
+    <HeadCell
+      key={column.id}
+      column={column}
+      direction={sort?.column === column.id ? sort.direction : undefined}
+      kind={kindOf(column)}
+      filter={filters[column.id]}
+      className={classOf(column, at)}
+      locale={locale}
+      onSort={sortBy}
+      onFilter={filterBy}
+    />
+  );
   /** The cells before those of the columns. */
   const extra = (onSelect === undefined ? 0 : 1) + (details === undefined ? 0 : 1);
   /** What the cells have from their columns. */
@@ -158,7 +148,7 @@ export function DataTable<Row extends { id: string }>(props: DataTableProps<Row>
   const hasTotals = columns.some(({ total }) => total !== undefined);
   // The app is asked for more only once all that are here show
   const ending: MoreProps =
-    found.length > rows.length && !isWaiting
+    !isPaged && found.length > rows.length && !isWaiting
       ? { onLoadMore: () => setParts(parts + 1), more: 'button' }
       : given;
   const table = (
@@ -173,7 +163,7 @@ export function DataTable<Row extends { id: string }>(props: DataTableProps<Row>
                 count={count}
                 of={rows.length}
                 onChange={(on) =>
-                  onSelect([...elsewhere(), ...(on ? rows.map(({ id }) => id) : [])])
+                  onSelect([...elsewhere(), ...(on ? rows.map(({ id }) => String(id)) : [])])
                 }
               />
             </th>
@@ -196,14 +186,15 @@ export function DataTable<Row extends { id: string }>(props: DataTableProps<Row>
         }
       >
         {(row, kept, at) => {
-          const isSelected = chosen.has(row.id);
+          const id = String(row.id);
+          const isSelected = chosen.has(id);
           const boxLabel = onSelect === undefined ? undefined : selectLabel(row);
           const cells = columns.map((column) => column.cell(row));
-          const isOpen = details !== undefined && open.has(row.id);
+          const isOpen = details !== undefined && open.has(id);
           const inside = isOpen ? details(row) : undefined;
           const openerLabel = details === undefined ? undefined : detailsLabel(row);
           const from = [shape, isSelected, boxLabel, isOpen, inside, openerLabel, at, ...cells];
-          return kept(row.id, from, () => {
+          return kept(id, from, () => {
             const line = (
               <tr
                 className={cx(isSelected && s['is-selected'], isShown(inside) && s['is-open'])}
@@ -216,13 +207,13 @@ export function DataTable<Row extends { id: string }>(props: DataTableProps<Row>
                       type="checkbox"
                       aria-label={boxLabel}
                       checked={isSelected}
-                      onChange={(e: { target: EventTarget | null }) => select(row.id, checkedOf(e))}
+                      onChange={(e: { target: EventTarget | null }) => select(id, checkedOf(e))}
                     />
                   </td>
                 )}
                 {openerLabel === undefined ? null : (
                   <td className={s['box']}>
-                    <Opener label={openerLabel} isOpen={isOpen} onPress={() => expand(row.id)} />
+                    <Opener label={openerLabel} isOpen={isOpen} onPress={() => expand(id)} />
                   </td>
                 )}
                 {columns.map((column, i) =>
@@ -285,12 +276,17 @@ export function DataTable<Row extends { id: string }>(props: DataTableProps<Row>
       {isFiltered ? (
         <div className={s['found']}>
           <span aria-hidden="true">{words.found(found.length)}</span>
-          <Button emphasis="quiet" size="s" onClick={clearFilters}>
+          <Button emphasis="quiet" size="s" onClick={() => filterAll({})}>
             {words.clearFilters}
           </Button>
         </div>
       ) : null}
-      {/* What was done last: the new order, or how many rows a filter left */}
+      {pages === 1 ? null : (
+        <div className={s['pages']}>
+          <Pagination label={label} page={page} count={pages} locale={locale} onChange={openPage} />
+        </div>
+      )}
+      {/* What was done last: the new order, the page, or how many rows a filter left */}
       <VisuallyHidden status>
         {said === '' && isFiltered ? words.found(found.length) : said}
       </VisuallyHidden>
