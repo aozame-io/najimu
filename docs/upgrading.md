@@ -5,8 +5,8 @@ What an app has to change when it takes a new version. A version that is not lis
 
 ## New in 0.2.0
 
-This version is out as an alpha: `bun add @najimu/ui@alpha`. Without `@alpha` you still get 0.1.4. Put `@alpha` on every `@najimu` package of
-your app, so that they have the same version.
+Take all `@najimu` packages of your app to 0.2.0 at once, so that they have the same version. If you have an alpha, take the `@alpha` off: that name
+stays on the last alpha, which is older. From 0.2.0-alpha.9 there is nothing to rewrite.
 
 This version makes the props safer and gives every control of a form the names that HTML has. TypeScript shows most of the places to
 change. Those that it cannot show are marked with **no error**.
@@ -86,6 +86,9 @@ shows the places to change, but for the third row (**no error**).
 | `<KeyButton tone="accent">`      | `<KeyButton emphasis="strong">`                                                         | The key that ends the entry                                         |
 | `<KeyButton tone="strong">`      | `<KeyButton emphasis="quiet">`                                                          | A key that does something, such as deleting                         |
 
+Every other button has the same change: `ButtonLink`, `IconButton`, `CopyButton`, `LocationButton` and `button` of `@najimu/ui/dom`, and `quiet` of `ToggleButton`.
+A toast takes `neutral` instead of `info` as `Notice` does, and an action of `SwipeActions` takes `neutral` instead of `primary`.
+
 [scripts/rewriteLooks.ts](https://github.com/aozame-io/najimu/blob/main/scripts/rewriteLooks.ts) rewrites most of these. Save the one file in your app and run it with Bun. It does not change keys:
 
 ```bash
@@ -150,6 +153,8 @@ There is **no error** for these.
 - `MiniWindow` follows its place with the CSS of the browser only, which Chrome 125, Firefox 147 and Safari 26 have
 - A press on the arrow of a row in `TreeSelect` only opens and closes that row. Before, it chose the row too
 - A page with `UiProvider` stops at its top and bottom instead of bouncing, and a phone no longer loads it again when it is pulled down. [One line of CSS](./theming.md#the-top-and-the-bottom-of-the-page) brings both back
+- An app with React 18, Preact 10, Hono 4 or older stops with an error: with Hono when it is built, with the others when it starts. Najimu never supported them, but Bun
+  installed them together without a word, and some components worked. [Install](./install.md) has the versions
 
 ## New in 0.1.4
 

@@ -4,11 +4,35 @@
 [GitHub 上的发布页](https://github.com/aozame-io/najimu/releases)。
 
 ```sh
-bun add @najimu/ui         # 0.1.4
-bun add @najimu/ui@alpha   # 0.2.0-alpha.9
+bun add @najimu/ui   # 0.2.0
 ```
 
 应用中所有 `@najimu` 包都要使用相同的版本。
+
+## 0.2.0 {#020}
+
+0.1.4 之后的下一个正式版。部分 props 改了名称，文字和控件变大，主要颜色变为墨色。安装之前请先阅读[升级](./upgrading.md#new-in-020)。对从 0.1.4 升级的应用来说，主要的新内容如下：
+
+- 组件换了新的外观，[主题](./theming.md)的 `tokens` 中可以更改的颜色、大小等也更多了
+- 输入控件可以自己保存值，不写状态也能制作表单。参见[表单](./forms.md#values)
+- 新增放在应用侧边的页面列表 [`Sidebar`](./components/navigation.md#a-sidebar)，可以带文件夹和搜索
+- 新增两个软件包：管理成员、角色和团队的 [`@najimu/organization`](./components/organizations.md)，以及制作文档网站的 [`@najimu/docs`](https://github.com/aozame-io/najimu/tree/main/packages/docs#readme)（英文）
+- 新增[视频通话](./components/calls.md)的界面和[用于监控界面的图表](./charts.md#numbers-that-are-watched)
+- [不使用框架](./without-a-framework.md)的部件更多了
+- 指南新增 [React](./frameworks/react.md)、[Next.js](./frameworks/nextjs.md)、[Astro](./frameworks/astro.md)、[Preact](./frameworks/preact.md) 和 [Hono](./frameworks/hono.md) 的页面
+
+详细内容见下面各个 alpha 版的部分。0.2.0-alpha.9 之后的变化如下：
+
+- 新增 `DocumentTabs`：用户已打开的文件或页面的标签。可以用鼠标、手指、键盘或菜单关闭和移动。参见[已打开的文件](./components/navigation.md#files-that-are-open)
+- `DragArea` 加上 `transfer` 后，可以在应用的不同窗口之间拖动。参见[其他窗口](./components/drag-and-drop.md#other-windows)
+- `Video` 会在中间提示正在加载，播放时隐藏按钮，移动鼠标、点按或使用键盘时重新出现。点按不再暂停。`MediaSeek` 的线更清楚地显示已加载的范围，`useMedia` 增加了 `loading`
+- `Table` 和 `@najimu/ui/dom` 的 `table` 加上 `compact` 后行高更低，适用于空间较小的面板
+- `@najimu/devtools` 的 `createInspector` 使用 `labelDelay` 后，可以等待一会儿再显示元素的说明，或只显示边框。之后可用 `setLabelDelay` 更改
+- `@najimu/ui/dom` 的 `colorField` 和 `colorInput` 在按 Enter 时也会传出输入的内容，并且早于表单提交
+- 在 `@najimu/docs` 的搜索中，标题与输入内容完全相同的页面现在会排在最前面。包含问题原词的页面也不再那么容易被意思相近的页面挤到下面
+- 在 `@najimu/docs` 的顶部栏中，手机上放不下的长名称会用“…”缩短，而不是隐藏
+- 在 Safari 中，确认中文、日文或韩文输入的 Enter 不再同时选中项目、执行命令或保存输入框，例如 `ComboBox`、`CommandPalette`、`InlineEdit` 和 `DataGrid`
+- 使用 React 18、Preact 10、Hono 4 或更旧版本的应用现在会报错并停止。以前 Bun 会不加提示地安装，可能只有部分组件出问题。参见[安装](./install.md)
 
 ## 0.2.0-alpha.9 {#020-alpha9}
 
@@ -147,4 +171,4 @@ bun add @najimu/ui@alpha   # 0.2.0-alpha.9
 - [0.1.1](https://github.com/aozame-io/najimu/releases/tag/v0.1.1)：修正了 `Carousel` 和 `EventTimeline`，`ScatterChart` 可以使用日期和时间，并加入了[检查页面的工具](./components/page-tools.md)
 - [0.1.0](https://github.com/aozame-io/najimu/releases/tag/v0.1.0)：第一个版本
 
-<!-- translated from: 85145167a58e -->
+<!-- translated from: 200634ebde5d -->

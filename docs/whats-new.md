@@ -4,11 +4,42 @@ What each version adds, the newest first. What your app has to change for a new 
 in the [releases on GitHub](https://github.com/aozame-io/najimu/releases).
 
 ```sh
-bun add @najimu/ui         # 0.1.4
-bun add @najimu/ui@alpha   # 0.2.0-alpha.9
+bun add @najimu/ui   # 0.2.0
 ```
 
 All `@najimu` packages of an app need the same version.
+
+## 0.2.0
+
+The first version since 0.1.4 that is not an alpha. Some props have other names, text and controls are larger, and the main color is ink: read [Upgrading](./upgrading.md#new-in-020)
+before you take it. For an app that is on 0.1.4, this is the most of what is new:
+
+- A new look, with the colors, the sizes and more of it in the `tokens` of the [theme](./theming.md)
+- Controls that keep their value themselves, so that a form needs no state: [Forms](./forms.md#values)
+- The pages of an app at its side, with folders and a search: [`Sidebar`](./components/navigation.md#a-sidebar)
+- Two new packages: [`@najimu/organization`](./components/organizations.md) for members, roles and teams, and
+  [`@najimu/docs`](https://github.com/aozame-io/najimu/tree/main/packages/docs#readme) for sites of documentation
+- [Video calls](./components/calls.md), and [charts for numbers that are watched](./charts.md#numbers-that-are-watched)
+- More parts [without a framework](./without-a-framework.md)
+- Pages of the guide for [React](./frameworks/react.md), [Next.js](./frameworks/nextjs.md), [Astro](./frameworks/astro.md), [Preact](./frameworks/preact.md) and
+  [Hono](./frameworks/hono.md)
+
+The sections of the alphas below have all of it. Since 0.2.0-alpha.9 there is also:
+
+- `DocumentTabs`: the files or pages that a user has open. The tabs can be closed and put in another place, with the mouse, a finger, the keys or a menu:
+  [Files that are open](./components/navigation.md#files-that-are-open)
+- With `transfer`, what is dragged in a `DragArea` also goes to other windows of your app, and comes from them: [Other windows](./components/drag-and-drop.md#other-windows)
+- `Video` says in the middle that it loads, and hides its buttons while it plays: the mouse, a tap or the keyboard brings them back. A tap no longer pauses. The line of
+  `MediaSeek` shows more clearly how far the file is loaded, and `useMedia` tells `loading`
+- `Table`, and `table` of `@najimu/ui/dom`, have lower rows with `compact`, for a panel with little room
+- `createInspector` of `@najimu/devtools` tells about an element after a wait, or only shows its boxes, with `labelDelay`. `setLabelDelay` changes it later
+- `colorField` and `colorInput` of `@najimu/ui/dom` tell what was typed with Enter too, before a form is sent
+- In the search of `@najimu/docs`, a page whose title is exactly what was typed comes first, and a page that has the words of the question is less often pushed down by the pages
+  with a similar meaning
+- On a phone, a long name in the bar of `@najimu/docs` is cut with "…" instead of hidden
+- In Safari, the Enter that takes a Japanese, Chinese or Korean word no longer also chooses an item, runs a command or saves a field, such as in `ComboBox`, `CommandPalette`,
+  `InlineEdit` and `DataGrid`
+- An app with React 18, Preact 10, Hono 4 or older stops with an error. Before, Bun installed them together without a word, and only some components broke: [Install](./install.md)
 
 ## 0.2.0-alpha.9
 

@@ -3109,4 +3109,8 @@ export const PROPS_ZH: Readonly<Record<string, string>> = {
     '`s` 比普通文字小一级，用于日期、数量、说明。不写时与周围的文字一样大',
   'What they are for, for screen readers: the name of the call.':
     '这些按钮用于什么。供屏幕阅读器使用：通话的名称。',
+  'Its name, such as that of the file. A long one ends with dots, and the tooltip has all of it.':
+    '名称，例如文件名。过长时以“…”缩短，完整内容显示在工具提示中。',
+  'Before the title.': '放在名称前面的内容。',
+  'Marks it with a dot: closing it now would lose something.': '加上圆点标记：现在关闭会丢失内容。',
 };

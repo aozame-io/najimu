@@ -3230,4 +3230,9 @@ export const PROPS_JA: Readonly<Record<string, string>> = {
     '`s` はふつうの文字より 1 段小さい。日付、件数、説明に。省くと周りの文字と同じ大きさ',
   'What they are for, for screen readers: the name of the call.':
     '何のボタンか。読み上げソフト用で、通話の名前を渡します。',
+  'Its name, such as that of the file. A long one ends with dots, and the tooltip has all of it.':
+    '名前。ファイルの名前など。長いときは「…」で縮め、全体はツールチップに出ます。',
+  'Before the title.': '名前の前に置くもの。',
+  'Marks it with a dot: closing it now would lose something.':
+    '点の印を付けます。いま閉じると失われるものがあるときに。',
 };

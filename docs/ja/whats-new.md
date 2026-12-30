@@ -4,11 +4,40 @@
 [GitHub のリリース](https://github.com/aozame-io/najimu/releases)で見られます。
 
 ```sh
-bun add @najimu/ui         # 0.1.4
-bun add @najimu/ui@alpha   # 0.2.0-alpha.9
+bun add @najimu/ui   # 0.2.0
 ```
 
 アプリで使う `@najimu` のパッケージは、全部同じ版にそろえてください。
+
+## 0.2.0 {#020}
+
+0.1.4 の次の正式版です。名前の変わった props があり、文字と操作する部品は大きく、主な色は墨になりました。入れる前に[版を上げる](./upgrading.md#new-in-020)を読んでください。
+0.1.4 から上げるアプリにとって、おもに新しいものは次のとおりです。
+
+- 部品の見た目が新しくなりました。色や大きさなど、[テーマ](./theming.md)の `tokens` で変えられるものも増えました
+- 入力の部品が自分で値を持てるので、状態を書かずにフォームを作れます。[フォーム](./forms.md#values)を見てください
+- アプリの横に置くページの一覧 [`Sidebar`](./components/navigation.md#a-sidebar) が増えました。フォルダと検索も付けられます
+- パッケージが 2 つ増えました。メンバー、権限、チームを扱う [`@najimu/organization`](./components/organizations.md) と、ドキュメントのサイトを作る
+  [`@najimu/docs`](https://github.com/aozame-io/najimu/tree/main/packages/docs#readme)（英語）です
+- [ビデオ通話](./components/calls.md)の画面と、[監視の画面のためのチャート](./charts.md#numbers-that-are-watched)が増えました
+- [フレームワークなしで使う](./without-a-framework.md)部品が増えました
+- ガイドに、[React](./frameworks/react.md)、[Next.js](./frameworks/nextjs.md)、[Astro](./frameworks/astro.md)、[Preact](./frameworks/preact.md)、[Hono](./frameworks/hono.md)のページが入りました
+
+くわしくは、下のアルファ版の節にあります。0.2.0-alpha.9 のあとに変わったのは、次のとおりです。
+
+- `DocumentTabs` が増えました。使う人が開いているファイルやページのタブです。マウス、指、キーボード、メニューのどれでも、閉じたり並べ替えたりできます。
+  [開いているファイル](./components/navigation.md#files-that-are-open)を見てください
+- `DragArea` に `transfer` を付けると、アプリのほかのウィンドウとの間でもドラッグできます。[ほかのウィンドウ](./components/drag-and-drop.md#other-windows)を見てください
+- `Video` は読み込み中であることを真ん中に出し、再生中はボタンを隠します。マウス、タップ、キーボードで出ます。タップでは止まらなくなりました。`MediaSeek` の線は、読み込んだ範囲が
+  見分けやすくなりました。`useMedia` に `loading` が増えました
+- `Table` と `@najimu/ui/dom` の `table` に `compact` を付けると、行が低くなります。場所の少ないパネル用です
+- `@najimu/devtools` の `createInspector` に `labelDelay` を付けると、要素の説明を待ってから出したり、枠だけにしたりできます。あとから変えるのは `setLabelDelay` です
+- `@najimu/ui/dom` の `colorField` と `colorInput` は、Enter を押したときにも、書いたものを渡します。フォームが送られるより先に渡ります
+- `@najimu/docs` の検索で、打った言葉とぴったり同じ題のページが、いちばん上に出るようになりました。質問の言葉が入っているページが、意味の近いページに押されて下がることも減りました
+- `@najimu/docs` の上の帯で、スマホに収まらない長い名前は、隠さずに「…」で縮めます
+- Safari で、日本語の変換を決める Enter が、項目を選んだり、コマンドを動かしたり、欄を保存したりしないようにしました。`ComboBox`、`CommandPalette`、`InlineEdit`、`DataGrid` などです
+- React 18、Preact 10、Hono 4 と、それより古いバージョンのアプリは、エラーで止まるようになりました。これまで Bun では何も言われずにインストールでき、一部の部品だけが壊れることが
+  ありました。[インストール](./install.md)を見てください
 
 ## 0.2.0-alpha.9 {#020-alpha9}
 
@@ -165,4 +194,4 @@ bun add @najimu/ui@alpha   # 0.2.0-alpha.9
 - [0.1.1](https://github.com/aozame-io/najimu/releases/tag/v0.1.1): `Carousel` と `EventTimeline` を直し、`ScatterChart` で日付と時刻を使えるようにしました。[ページを調べる道具](./components/page-tools.md)も入りました
 - [0.1.0](https://github.com/aozame-io/najimu/releases/tag/v0.1.0): 最初の版です
 
-<!-- translated from: 85145167a58e -->
+<!-- translated from: 200634ebde5d -->
