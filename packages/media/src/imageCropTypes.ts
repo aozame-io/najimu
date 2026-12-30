@@ -13,7 +13,7 @@ export type ImageCropOptions = {
   limit?: number;
   /** Where it starts. Left out, as much of the picture as fits, from its middle. */
   start?: Partial<Crop>;
-  /** For a file the browser cannot show, such as HEIC: gets its address and gives the address or the bytes of a picture the browser can. It is asked only after the browser failed. */
+  /** For a file the browser cannot show, such as HEIC: gets its address and gives the address or the bytes of a picture the browser can. It is asked only after the browser failed. In place of `decodeImage` of the `UiProvider`. */
   decode?: ImageDecode | undefined;
 };
 

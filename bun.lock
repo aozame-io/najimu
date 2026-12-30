@@ -80,6 +80,7 @@
         "@najimu/dashboard": "workspace:*",
         "@najimu/devtools": "workspace:*",
         "@najimu/files": "workspace:*",
+        "@najimu/heic": "workspace:*",
         "@najimu/icons": "workspace:*",
         "@najimu/maps": "workspace:*",
         "@najimu/markdown": "workspace:*",
@@ -222,6 +223,13 @@
         "hono": "5.0.6",
         "preact": "11.3.0",
         "react": "19.3.1",
+      },
+    },
+    "packages/heic": {
+      "name": "@najimu/heic",
+      "version": "0.2.0",
+      "dependencies": {
+        "heifer-js": "^1.12.1",
       },
     },
     "packages/icons": {
@@ -527,6 +535,8 @@
     "@najimu/docs": ["@najimu/docs@workspace:packages/docs"],
 
     "@najimu/files": ["@najimu/files@workspace:packages/files"],
+
+    "@najimu/heic": ["@najimu/heic@workspace:packages/heic"],
 
     "@najimu/icons": ["@najimu/icons@workspace:packages/icons"],
 
@@ -897,6 +907,8 @@
     "hast-util-to-html": ["hast-util-to-html@9.0.7", "", { "dependencies": { "@types/hast": "^3.0.0", "@types/unist": "^3.0.0", "ccount": "^2.0.0", "comma-separated-tokens": "^2.0.0", "hast-util-whitespace": "^3.0.0", "html-void-elements": "^3.0.0", "mdast-util-to-hast": "^13.0.0", "property-information": "^7.0.0", "space-separated-tokens": "^2.0.0", "stringify-entities": "^4.0.0", "zwitch": "^2.0.4" } }, "sha512-HYNDA3qdnzUPitY/LcQm1nWs8z0cWFNH1Nz09jdI/tXifAqF7h3+jrLl4S/b9Mi4VSjn0Dsn54ctuTV6zhBthA=="],
 
     "hast-util-whitespace": ["hast-util-whitespace@3.0.0", "", { "dependencies": { "@types/hast": "^3.0.0" } }, "sha512-88JUN06ipLwsnv+dVn+OIYOvAuvBMy/Qoi6O7mQHxdPXpjy+Cd6xRkWwux7DKO+4sYILtLBRIKgsdpS2gQc7qw=="],
+
+    "heifer-js": ["heifer-js@1.12.1", "", {}, "sha512-Q5ScahBT8jxLXBZdCI3xFfFke7qfvFAC/KSiUmBe9jhPVW8Bm/Q+QifsZoW/mgCunImVRAB1RLDjBIWGeziOlQ=="],
 
     "highlight.js": ["highlight.js@11.13.0", "", {}, "sha512-eyn4tCkC3kKevzvqd8cCxa2q32BRvWj9unB3+4X+2O1JYYuet+bOcKi5eSmnj/T4efffovvinVoYZa0qO/PgQw=="],
 

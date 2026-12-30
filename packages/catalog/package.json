@@ -27,6 +27,7 @@
     "@najimu/dashboard": "workspace:*",
     "@najimu/devtools": "workspace:*",
     "@najimu/files": "workspace:*",
+    "@najimu/heic": "workspace:*",
     "@najimu/icons": "workspace:*",
     "@najimu/maps": "workspace:*",
     "@najimu/markdown": "workspace:*",

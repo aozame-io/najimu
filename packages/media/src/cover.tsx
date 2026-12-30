@@ -2,7 +2,7 @@
 /** @jsxImportSource #jsx */
 import { MusicIcon } from '#icons';
 import { useState } from '#jsx';
-import { cx } from '#ui/internal';
+import { cx, Picture } from '#ui/internal';
 
 import s from './cover.module.css';
 
@@ -31,7 +31,7 @@ export function Cover({ src, size, round = false, className }: CoverProps) {
       aria-hidden="true"
     >
       {shown ? (
-        <img src={src} alt="" loading="lazy" decoding="async" onError={() => setFailed(src)} />
+        <Picture src={src} alt="" loading="lazy" decoding="async" onFail={() => setFailed(src)} />
       ) : (
         <MusicIcon />
       )}

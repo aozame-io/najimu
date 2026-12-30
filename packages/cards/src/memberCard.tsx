@@ -2,6 +2,7 @@
 /** @jsxImportSource #jsx */
 import { wordsOf } from '#core/internal';
 import type { ReactNode } from '#jsx';
+import { Picture } from '#ui/internal';
 
 import { CardDetails, type CardDetail } from './cardDetails';
 import { TurnedCard, type CardLook } from './turnedCard';
@@ -67,7 +68,7 @@ export function MemberCard({
             {rank !== undefined && <span className={s['rank']}>{rank}</span>}
           </div>
           <div className={s['person']}>
-            {photo !== undefined && <img className={s['photo']} src={photo} alt="" />}
+            {photo !== undefined && <Picture className={s['photo']} src={photo} alt="" />}
             <strong className={s['holder']}>{holder}</strong>
           </div>
           <CardDetails items={[...numbered, ...(details ?? [])]} />

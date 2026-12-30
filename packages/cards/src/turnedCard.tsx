@@ -4,7 +4,7 @@ import { wordsOf, inTheme } from '#core/internal';
 import { FlipHorizontalIcon } from '#icons';
 import { useLayoutEffect, useRef, useState, type ReactNode } from '#jsx';
 import { Button, type LookProps, type TokenColor } from '#ui';
-import { cx, Icon } from '#ui/internal';
+import { cx, Icon, Picture } from '#ui/internal';
 
 import { CardLight, type CardFinish } from './cardLight';
 import { lightAt, sideAt, type Side } from './turnAngles';
@@ -172,7 +172,9 @@ export function TurnedCard(props: TurnedCardProps) {
         <div className={s['body']}>
           {!bare && [1, 2, 3].map((n) => <div key={n} className={s['edge']} aria-hidden="true" />)}
           <div ref={frontRef} className={sides} aria-hidden={shown === 'back' ? 'true' : undefined}>
-            {image === undefined || bare ? null : <img className={s['image']} src={image} alt="" />}
+            {image === undefined || bare ? null : (
+              <Picture className={s['image']} src={image} alt="" />
+            )}
             {front}
             {bare ? null : <CardLight finish={finish} />}
           </div>

@@ -1,0 +1,31 @@
+{
+  "name": "@najimu/heic",
+  "version": "0.2.0",
+  "private": true,
+  "description": "Shows HEIC photos of an iPhone in every browser, with or without the components of Najimu",
+  "keywords": [
+    "heic",
+    "heif",
+    "iphone",
+    "image",
+    "decoder",
+    "react",
+    "preact",
+    "hono"
+  ],
+  "license": "MIT",
+  "homepage": "https://github.com/aozame-io/najimu/tree/main/packages/heic#readme",
+  "bugs": "https://github.com/aozame-io/najimu/issues",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/aozame-io/najimu.git",
+    "directory": "packages/heic"
+  },
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "dependencies": {
+    "heifer-js": "^1.12.1"
+  }
+}
