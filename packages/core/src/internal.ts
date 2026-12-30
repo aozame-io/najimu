@@ -2,7 +2,7 @@
 export { NEW_TAB, textAddress, wholeAddress } from './address';
 export { inTheme } from './color';
 export { tokenStyle } from './tokens';
-export { localeTag, useGivenLocale } from './context';
+export { type ImageDecode, localeTag, useGivenLocale, useImageDecode } from './context';
 export { directionOf } from './direction';
 export { dateFormat, numberFormat, relativeFormat } from './intl';
 export { giveStyles } from './serverStyles';

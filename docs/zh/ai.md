@@ -11,7 +11,7 @@ Claude Code 这样的 AI 助手本身几乎不了解 Najimu，如果不告诉它
 
 Build the screens with Najimu: `@najimu/ui` and the other `@najimu` packages.
 
-- Before you use a component, find its page in https://aozame-io.github.io/najimu/llms.txt and
+- Before you use a component, find its page in https://aozame-io.github.io/najimu/alpha/llms.txt and
   read it. It has examples and a table of the props.
 - Use no prop that is neither there nor in the types of the installed package, such as
   `node_modules/@najimu/ui/react/types/`.
@@ -27,10 +27,11 @@ Build the screens with Najimu: `@najimu/ui` and the other `@najimu` packages.
 
 只想交给它一个页面时，请按标题上方的“复制页面”。复制的是同样的 Markdown，并附有页面的 URL 和版本。
 
-| 版本                              | 地址                                               |
-| --------------------------------- | -------------------------------------------------- |
-| 正式版（`@najimu/ui`）            | <https://aozame-io.github.io/najimu/llms.txt>      |
-| main 分支（有些还没有发布到 npm） | <https://aozame-io.github.io/najimu/main/llms.txt> |
+| 版本                              | 地址                                                |
+| --------------------------------- | --------------------------------------------------- |
+| 正式版（`@najimu/ui`）            | <https://aozame-io.github.io/najimu/llms.txt>       |
+| alpha 版（`@najimu/ui@alpha`）    | <https://aozame-io.github.io/najimu/alpha/llms.txt> |
+| main 分支（有些还没有发布到 npm） | <https://aozame-io.github.io/najimu/main/llms.txt>  |
 
 请提供与应用中版本相同的地址，否则它会写出你的版本里没有的属性。
 
@@ -39,7 +40,7 @@ Build the screens with Najimu: `@najimu/ui` and the other `@najimu` packages.
 [目录](https://aozame-io.github.io/najimu/catalog/)中有每个组件的每种状态。`soroe mcp` 让助手通过 MCP（Model Context Protocol）在其中查找组件、阅读属性、查看示例代码。在 Claude Code 中这样添加：
 
 ```sh
-claude mcp add najimu -- bunx --package @soroe/soroe soroe mcp https://aozame-io.github.io/najimu/catalog/
+claude mcp add najimu -- bunx --package @soroe/soroe soroe mcp https://aozame-io.github.io/najimu/alpha/catalog/
 ```
 
 其他助手请写进它的服务器列表：
@@ -54,14 +55,14 @@ claude mcp add najimu -- bunx --package @soroe/soroe soroe mcp https://aozame-io
         "@soroe/soroe",
         "soroe",
         "mcp",
-        "https://aozame-io.github.io/najimu/catalog/"
+        "https://aozame-io.github.io/najimu/alpha/catalog/"
       ]
     }
   }
 }
 ```
 
-没有安装 Bun 的电脑，把 `bunx` 换成 `npx` 也可以使用，但第一次启动时会下载约 160 MB 的 Bun，需要等一会儿。各版本的地址与上面的分法相同：`catalog/` 和 `main/catalog/`。
+没有安装 Bun 的电脑，把 `bunx` 换成 `npx` 也可以使用，但第一次启动时会下载约 160 MB 的 Bun，需要等一会儿。各版本的地址与上面的分法相同：`catalog/`、`alpha/catalog/` 和 `main/catalog/`。
 
 ## 检查它做的内容 {#check-what-it-made}
 
@@ -73,4 +74,4 @@ claude mcp add najimu -- bunx --package @soroe/soroe soroe mcp https://aozame-io
 
 Claude 的 Artifact 不需要构建也能使用 Najimu。请看[Claude 的 Artifact 与无需构建的页面](./artifacts.md)。
 
-<!-- translated from: 578a75ec6df4 -->
+<!-- translated from: af2c7d791129 -->

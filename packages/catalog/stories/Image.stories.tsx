@@ -1,13 +1,14 @@
 /** @jsxImportSource #jsx */
+import { decodeHeic } from '@najimu/heic';
 import { Image, type ImageProps } from '@najimu/media/preact';
-import { Button, Stack } from '@najimu/ui/preact';
+import { Avatar, Button, Stack, UiProvider } from '@najimu/ui/preact';
 import type { Meta, StoryObj } from '@soroe/soroe';
 import { expect, waitFor } from '@soroe/soroe/test';
 
 import { useState } from '#jsx';
 
 import { inEnglish } from './language';
-import { CUP, HILLS, LIGHTHOUSE, MISSING, UNKNOWN_FORMAT } from './pictures';
+import { CUP, HEIC, HILLS, LIGHTHOUSE, MISSING, UNKNOWN_FORMAT } from './pictures';
 
 /**
  * A picture.
@@ -104,6 +105,34 @@ export const Decoded: StoryObj<ImageProps> = {
         HILLS,
       ),
     );
+  },
+};
+
+/**
+ * Photos of an iPhone are HEIC, which most browsers do not open. With `decodeHeic` of `@najimu/heic` on the
+ * `UiProvider` of the app, all components show them.
+ */
+export const Heic: StoryObj<ImageProps> = {
+  render: () => (
+    <UiProvider decodeImage={decodeHeic}>
+      <Stack>
+        <Image src={HEIC} alt="Green hills under a pale sun" ratio={16 / 9} zoom />
+        <Avatar name="Green Hills" src={HEIC} size="l" />
+      </Stack>
+    </UiProvider>
+  ),
+  play: async ({ canvas, canvasElement, userEvent }) => {
+    const widths = async (wanted: number[]): Promise<void> => {
+      const pictures = [...canvasElement.querySelectorAll('img')];
+      await waitFor(() => expect(pictures.map((img) => img.naturalWidth)).toEqual(wanted), {
+        timeout: 10_000,
+      });
+    };
+    // The large one loads when it opens
+    await widths([640, 0, 640]);
+    await userEvent.click(canvas.getByRole('button'));
+    await widths([640, 640, 640]);
+    await userEvent.keyboard('{Escape}');
   },
 };
 

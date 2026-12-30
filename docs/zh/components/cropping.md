@@ -45,7 +45,7 @@ export default function ProfilePicture() {
 - 新文件是逐个像素画出来的，所以旧文件的其他内容都不在其中：没有照片携带的拍摄地点和时间，也没有相机的名称
 - 手机横着保存的照片会先转正
 - 大照片在显示之前会缩小（长边缩到 4,096 像素），这样手机不会耗尽内存。因此很少需要 `maxFileSize`
-- 浏览器打不开的格式（例如 Safari 以外的 HEIC），会在对话框中说出格式的名称。Najimu 不做转换。传入 `decode` 后，应用可以在浏览器中转换，参见[浏览器不认识的图片](#pictures-the-browser-does-not-know)。不传时，请用户选择另一个文件
+- 浏览器打不开的格式（例如 Safari 以外的 HEIC），会在对话框中说出格式的名称。应用可以在浏览器中转换，HEIC 可以用 `@najimu/heic`，参见[浏览器不认识的图片](#pictures-the-browser-does-not-know)。不转换时，请用户选择另一个文件
 - SVG 作为图片绘制，输出的是像素。其中的脚本不会运行
 
 在服务器上也要检查。到达服务器的可能是客户端发送的任何内容：测量大小，从字节读取格式，如果要给其他人看，就把文件重新写一遍。
@@ -98,27 +98,25 @@ export default function CoverCrop() {
 
 ### 浏览器不认识的图片 {#pictures-the-browser-does-not-know}
 
-iPhone 的照片常常是 HEIC，而大多数浏览器打不开它。`AvatarUpload` 的 `decode` 和 `useImageCrop` 选项中的 `decode`，与 [`Image`](./media.md#formats-the-browser-does-not-know) 上的是同一个函数：它拿到文件的地址，返回浏览器能显示的图片的地址，或者 PNG、JPEG、WebP 的 `Blob`。下面的例子使用 [heic-to](https://github.com/hoppergee/heic-to)（LGPL-3.0，3 MB，HEVC 还有专利条款）：
+iPhone 的照片常常是 HEIC，而大多数浏览器打不开它。把 `@najimu/heic` 的 `decodeHeic` 传给 `UiProvider` 后，`AvatarUpload` 和 `useImageCrop` 也能使用它，参见 [iPhone 的照片](./media.md#photos-of-an-iphone)。对于其他格式，`AvatarUpload` 的 `decode` 和 `useImageCrop` 选项中的 `decode`，与 [`Image`](./media.md#formats-the-browser-does-not-know) 上的是同一个函数：它拿到文件的地址，返回浏览器能显示的图片的地址，或者 PNG、JPEG、WebP 的 `Blob`：
 
 ```tsx nocheck
-import { AvatarUpload, type ImageDecode } from '@najimu/media/react';
-
-const heic: ImageDecode = async (src) => {
-  const { heicTo } = await import('heic-to');
-  const file = await (await fetch(src)).blob();
-  return heicTo({ blob: file, type: 'image/jpeg', quality: 0.9 });
-};
+import { decodeHeic } from '@najimu/heic';
+import { AvatarUpload } from '@najimu/media/react';
+import { UiProvider } from '@najimu/ui/react';
 
 export default function Photo({ save }: { save: (picture: Blob) => Promise<void> }) {
   return (
-    <AvatarUpload name="Aiko Tanaka" onSave={save} decode={heic} accept="image/*,.heic,.heif" />
+    <UiProvider decodeImage={decodeHeic}>
+      <AvatarUpload name="Aiko Tanaka" onSave={save} />
+    </UiProvider>
   );
 }
 ```
 
 - 只在浏览器显示失败之后才会调用，每个文件调用一次，`retry()` 时再调用一次。完成之前一直是加载中的状态
 - 函数抛出错误，或者返回的内容浏览器也无法显示时，对话框中的提示与没有 `decode` 时相同
-- 在 `accept` 中写上扩展名，用户就能选择系统不认识为图片的文件
+- 有解码函数时，`AvatarUpload` 的 `accept` 还包含 `.heic` 和 `.heif`，这样在不把它们当作图片的系统上也能选择。其他格式的扩展名请自己写在 `accept` 中
 
 ### 移动、缩放和旋转 {#moving-zooming-and-turning}
 
@@ -141,4 +139,4 @@ export default function Photo({ save }: { save: (picture: Blob) => Promise<void>
 
 <!-- props: ImageCrop -->
 
-<!-- translated from: b0063a673719 -->
+<!-- translated from: b4b4dd8b4882 -->

@@ -4,7 +4,7 @@ import { safeHref, wordsOf } from '#core/internal';
 import { CloseIcon, PaperclipIcon } from '#icons';
 import type { ReactNode } from '#jsx';
 import { Button, IconButton, VisuallyHidden, ProgressCircle, Spinner } from '#ui';
-import { enCommon, enActions, cx, Icon, isShown } from '#ui/internal';
+import { enCommon, enActions, cx, Icon, isShown, Picture } from '#ui/internal';
 
 import { enChat } from './wordsChat';
 
@@ -62,7 +62,7 @@ export function ChatAttachment(props: ChatAttachmentProps) {
           <Icon name={PaperclipIcon} />
         </span>
       ) : (
-        <img className={s['file-icon']} src={src} alt="" />
+        <Picture className={s['file-icon']} src={src} alt="" />
       )}
       <span className={s['file-text']}>
         {title}
