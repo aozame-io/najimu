@@ -81,7 +81,8 @@ export async function declarationsOf(
       .filter(([path]) => used.has(path))
       .map(([path, dts]) => [
         path,
-        namedProps(dts)
+        // Preact and hono/jsx type some elements with an `or`, which an interface cannot be made from
+        (framework === 'react' ? namedProps(dts) : dts)
           .replaceAll('#jsx/', `${SOURCES[framework]}/`)
           .replaceAll('/jsx-dev-runtime', '/jsx-runtime')
           // The drawing of an icon
