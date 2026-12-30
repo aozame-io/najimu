@@ -5,10 +5,15 @@ in the [releases on GitHub](https://github.com/aozame-io/najimu/releases).
 
 ```sh
 bun add @najimu/ui         # 0.2.0
-bun add @najimu/ui@alpha   # 0.2.1-alpha.8
+bun add @najimu/ui@alpha   # 0.2.1-alpha.9
 ```
 
 All `@najimu` packages of an app need the same version.
+
+## 0.2.1-alpha.9
+
+- For AI assistants, `llms.txt` says what each page is about and which components it explains, and each component and function has a short page of its own, such as `parts/DataTable.md`. Take the new text for your `AGENTS.md` from [Work with an AI assistant](./ai.md)
+- About 490 props that had no explanation now have one, in the guide and in your editor. The guide also has the types of the props, and the options and results of the hooks
 
 ## 0.2.1-alpha.8
 
