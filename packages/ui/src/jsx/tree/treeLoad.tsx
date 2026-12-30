@@ -25,9 +25,9 @@ export type TreeProps<T extends TreeItem = TreeItem> = RowsProps<T> &
 /**
  * Things inside of things, such as folders. The arrows go through it: to the side they open and
  * close. For two levels that always show, a `NavList` with headings is easier. Thousands of items
- * are fine: those in sight come first, and the others right after. When more than 2,000 show, only
- * those near what is in sight are on the page: the search of the browser does not find the others, so
- * give it a field that filters.
+ * are fine: those in sight come first, and the others right after. When more than `wholeUpTo` show,
+ * only those near what is in sight are on the page: the search of the browser does not find the others,
+ * so give it a field that filters.
  */
 export function Tree<T extends TreeItem>(props: TreeProps<T>) {
   const { loading, error, onRetry, empty, onRetryItem, ...rows } = props;

@@ -88,6 +88,9 @@ describe('more than two thousand rows', () => {
     expect(row('i3000').getAttribute('aria-setsize')).toBe(String(COUNT));
     await see(4500, 4520);
     expect(has('i4500')).toBe(true);
+    // What was there the last time stays for one more
+    await see(1500, 1520);
+    expect(has('i4500')).toBe(true);
     expect(has('i3000')).toBe(false);
     // What the Tab key comes to stays
     expect(has('i0')).toBe(true);
@@ -112,6 +115,58 @@ describe('more than two thousand rows', () => {
     key(document.activeElement ?? row('i0'), 'ArrowUp');
     await waitFor(() => document.activeElement?.textContent === `item ${COUNT - 2}`);
   });
+
+  test('an app that makes its items and its rows anew each time draws few of them, also after many were seen', async () => {
+    let drawn = 0;
+    const drawApp = (selected: string): void =>
+      draw(ui.Tree<TreeItem>, {
+        ...props,
+        items: props.items.map((item) => ({ ...item })),
+        selected,
+        children: ({ item }: { item: TreeItem }) => {
+          drawn += 1;
+          return item.title;
+        },
+      });
+    drawApp('i1');
+    await waitFor(() => watches.length > 0);
+    // oxlint-disable-next-line no-restricted-syntax -- one after the other, as someone scrolls
+    for (let from = 100; from < COUNT / 2; from += 300) {
+      drawApp('i1');
+      // oxlint-disable-next-line no-await-in-loop -- the same
+      await see(from, from + 20);
+      // The app drew at the same moment: what came in sight is there all the same
+      expect(has(`i${String(from)}`)).toBe(true);
+    }
+    // 197 rows of 10px fit in the window and the room around it: that on both sides of the last two
+    expect(rows().length).toBeLessThan(900);
+    drawn = 0;
+    drawApp('i2');
+    await waitFor(() => row('i2').getAttribute('aria-selected') === 'true');
+    expect(drawn).toBe(rows().length);
+  }, 30_000);
+
+  test('what is in sight stays where a row comes in above it', async () => {
+    draw(ui.Tree<TreeItem>, props);
+    await waitFor(() => watches.length > 0);
+    await see(3000, 3020);
+    const items = [{ id: 'new', title: 'new' }, ...props.items];
+    draw(ui.Tree<TreeItem>, { ...props, items });
+    await waitFor(() => has('new'));
+    expect(has('i3000')).toBe(true);
+    expect(has('i3019')).toBe(true);
+  });
+
+  test('`wholeUpTo` says from how many rows on they are left out', async () => {
+    const items = props.items.slice(0, 500);
+    draw(ui.Tree<TreeItem>, { ...props, items, wholeUpTo: 499 });
+    await waitFor(() => watches.length > 0);
+    expect(rows().length).toBeLessThan(200);
+    draw(ui.Tree<TreeItem>, { ...props, items, wholeUpTo: 500 });
+    await waitFor(() => rows().length === 500);
+    draw(ui.Tree<TreeItem>, { ...props, items: props.items, wholeUpTo: Infinity });
+    await waitFor(() => rows().length === COUNT, 20_000);
+  }, 30_000);
 
   test('in a drag area all of them come: a place there is counted among the elements', async () => {
     const Area = () =>
