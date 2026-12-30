@@ -5,4 +5,4 @@ linker = "hoisted"
 
 [test]
 # CSS Modules のクラス名は、試験では `najimu-<名前>` に決める
-preload = ["./tests/cssModules.ts"]
+preload = ["./tests/support/cssModules.ts"]

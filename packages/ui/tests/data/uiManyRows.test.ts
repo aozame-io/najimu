@@ -1,17 +1,17 @@
 /** Many rows, and many parts on one page: what did not change is not drawn again, and stays right. */
 import { afterEach, beforeEach, describe, expect, mock, test } from 'bun:test';
 
-import { flush, setupDom, waitFor } from '../../../../tests/dom';
-import { countDrawn } from '../../../../tests/drawn';
-import { togglePopover } from '../../../../tests/popovers';
-import { jsx } from '../../../../tests/preact';
-import { all, clear, draw, one } from '../../../../tests/stage';
-import type { Column } from '../../jsx/index';
+import { flush, setupDom, waitFor } from '../../../../tests/support/dom';
+import { countDrawn } from '../../../../tests/support/drawn';
+import { togglePopover } from '../../../../tests/support/popovers';
+import { jsx } from '../../../../tests/support/preact';
+import { all, clear, draw, one } from '../../../../tests/support/stage';
+import type { Column } from '../../src/jsx/index';
 
 setupDom();
 const { useState } = await import('#jsx');
-const ui = await import('../../jsx/index');
-const { createKept } = await import('../../jsx/lists/useKept');
+const ui = await import('../../src/jsx/index');
+const { createKept } = await import('../../src/jsx/lists/useKept');
 
 beforeEach(() => {
   Object.assign(HTMLElement.prototype, { showPopover() {}, hidePopover() {} });

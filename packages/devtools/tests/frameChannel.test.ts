@@ -1,14 +1,14 @@
 /** The page around an iframe and the page inside it, calling each other. Both ends run in this one window. */
 import { describe, expect, mock, test } from 'bun:test';
 
-import { flush, ORIGIN, setupDom } from '../../../tests/dom';
+import { flush, ORIGIN, setupDom } from '../../../tests/support/dom';
 import { code, failure, frameLike, kept, pair } from './frameEnds';
 
 setupDom();
 const { connectFrame, connectParent, FrameError, isFrameError } =
-  await import('../src/frameChannel');
-const { frameOrigin } = await import('../src/frameLink');
-const { frameHeight, MAX_FRAME_HEIGHT } = await import('../src/frameCalls');
+  await import('../src/frame/frameChannel');
+const { frameOrigin } = await import('../src/frame/frameLink');
+const { frameHeight, MAX_FRAME_HEIGHT } = await import('../src/frame/frameCalls');
 
 type Inside = { double: (n: number) => number; slow: () => Promise<string>; boom: () => never };
 type Around = { greet: (name: string) => string };

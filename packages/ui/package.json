@@ -23,14 +23,14 @@
   },
   "type": "module",
   "exports": {
-    "./dom": "./dom/index.ts",
-    "./drag": "./drag/index.ts",
-    "./hono": "./jsx/index.ts",
-    "./preact": "./jsx/index.ts",
-    "./react": "./jsx/index.ts",
-    "./hono/internal": "./jsx/internal.ts",
-    "./preact/internal": "./jsx/internal.ts",
-    "./react/internal": "./jsx/internal.ts"
+    "./dom": "./src/dom/index.ts",
+    "./drag": "./src/drag/index.ts",
+    "./hono": "./src/jsx/index.ts",
+    "./preact": "./src/jsx/index.ts",
+    "./react": "./src/jsx/index.ts",
+    "./hono/internal": "./src/jsx/internal.ts",
+    "./preact/internal": "./src/jsx/internal.ts",
+    "./react/internal": "./src/jsx/internal.ts"
   },
   "imports": {
     "#core": {

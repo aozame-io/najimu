@@ -1,14 +1,14 @@
 /** Stopwatch and Timer of Najimu: the buttons, what is shown, and what screen readers are told. */
 import { afterEach, describe, expect, mock, test } from 'bun:test';
 
-import { flush, setupDom } from '../../../../tests/dom';
-import { all, clear, draw, one } from '../../../../tests/stage';
+import { flush, setupDom } from '../../../../tests/support/dom';
+import { all, clear, draw, one } from '../../../../tests/support/stage';
 
 setupDom();
-const ui = await import('../../jsx/index');
+const ui = await import('../../src/jsx/index');
 
 const T0 = Date.UTC(2026, 11, 24, 1, 0, 0);
-const { clock } = await import('../../jsx/time/ticks');
+const { clock } = await import('../../src/jsx/time/ticks');
 const realNow = clock.now;
 /** Sets the clock that the parts read. `Date.now` and the timers stay the real ones. */
 const setClock = (moment: number): void => {

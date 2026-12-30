@@ -1,13 +1,13 @@
 /** The parts of a color picker that also stand alone: swatches, the field, the eyedropper, the button. */
 import { afterEach, describe, expect, mock, test } from 'bun:test';
 
-import { flush, setupDom, waitFor } from '../../../../tests/dom';
-import { togglePopover } from '../../../../tests/popovers';
-import { all, clear, draw, named, one } from '../../../../tests/stage';
+import { flush, setupDom, waitFor } from '../../../../tests/support/dom';
+import { togglePopover } from '../../../../tests/support/popovers';
+import { all, clear, draw, named, one } from '../../../../tests/support/stage';
 
 setupDom();
 const { SWATCHES, field, group, key, part, type, ui } =
-  await import('../../../../tests/colorStage');
+  await import('../../../../tests/support/colorStage');
 
 afterEach(clear);
 

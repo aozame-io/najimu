@@ -1,13 +1,13 @@
 /** QrCode and Barcode, their reasons for no code, and the same as files. */
 import { afterEach, describe, expect, spyOn, test } from 'bun:test';
 
-import { flush, setupDom } from '../../../tests/dom';
-import { all, clear, draw, one } from '../../../tests/stage';
+import { flush, setupDom } from '../../../tests/support/dom';
+import { all, clear, draw, one } from '../../../tests/support/stage';
 
 setupDom();
-const ui = { ...(await import('../../ui/jsx/index')), ...(await import('../src/index')) };
+const ui = { ...(await import('../../ui/src/jsx/index')), ...(await import('../src/index')) };
 const { en, barcodeJa: ja, barcodeZhHans: zhHans } = await import('../src/words');
-const { jsx } = await import('../../../tests/preact');
+const { jsx } = await import('../../../tests/support/preact');
 
 afterEach(clear);
 

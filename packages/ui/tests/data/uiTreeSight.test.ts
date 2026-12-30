@@ -1,13 +1,13 @@
 /** A tree with more than 2,000 rows: what is on the page, and what the keys and a choice reach. */
 import { afterEach, beforeEach, describe, expect, test } from 'bun:test';
 
-import { setupDom, waitFor } from '../../../../tests/dom';
-import { all, clear, draw, one } from '../../../../tests/stage';
-import type { TreeItem } from '../../jsx/index';
+import { setupDom, waitFor } from '../../../../tests/support/dom';
+import { all, clear, draw, one } from '../../../../tests/support/stage';
+import type { TreeItem } from '../../src/jsx/index';
 
 setupDom();
-const { jsx } = await import('../../../../tests/preact');
-const ui = await import('../../jsx/index');
+const { jsx } = await import('../../../../tests/support/preact');
+const ui = await import('../../src/jsx/index');
 
 afterEach(clear);
 

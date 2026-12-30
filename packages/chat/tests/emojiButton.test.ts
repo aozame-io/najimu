@@ -1,8 +1,8 @@
 /** The button that opens the emoji picker, and typing an emoji into a field. */
 import { afterEach, beforeEach, describe, expect, mock, test } from 'bun:test';
 
-import { flush, setupDom } from '../../../tests/dom';
-import { all, clear, draw, named, one } from '../../../tests/stage';
+import { flush, setupDom } from '../../../tests/support/dom';
+import { all, clear, draw, named, one } from '../../../tests/support/stage';
 
 setupDom();
 const ui = await import('../src/index');

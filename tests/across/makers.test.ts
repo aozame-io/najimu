@@ -1,18 +1,18 @@
 /** The color picker, the place to drop files, and the list that is put in order. */
 import { afterEach, describe, expect, mock, test } from 'bun:test';
 
-import { accepts } from '../../packages/ui/jsx/lib/accepts';
-import { gapAt, withMoved } from '../../packages/ui/jsx/lists/reorder';
-import { hexOf, hsvOf, parseHex } from '../../packages/ui/src/color';
-import { get, press } from '../chooseLists';
-import { flush, setupDom } from '../dom';
-import type { ComponentChildren } from '../preact';
+import { accepts } from '../../packages/ui/src/jsx/lib/accepts';
+import { gapAt, withMoved } from '../../packages/ui/src/jsx/lists/reorder';
+import { hexOf, hsvOf, parseHex } from '../../packages/ui/src/shared/color';
+import { get, press } from '../support/chooseLists';
+import { flush, setupDom } from '../support/dom';
+import type { ComponentChildren } from '../support/preact';
 
 setupDom();
-const { jsx, render } = await import('../preact');
-const { useState } = await import('../preact');
+const { jsx, render } = await import('../support/preact');
+const { useState } = await import('../support/preact');
 const ui = {
-  ...(await import('../../packages/ui/jsx/index')),
+  ...(await import('../../packages/ui/src/jsx/index')),
   ...(await import('../../packages/files/src/index')),
 };
 

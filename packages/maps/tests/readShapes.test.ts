@@ -4,8 +4,8 @@ import { mkdtemp, rm } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 
-import { joinAtSeam } from '../../../scripts/maps/seam';
-import { readShapefile, type Ring } from '../../../scripts/maps/shapefile';
+import { joinAtSeam } from '../../../scripts/data/maps/seam';
+import { readShapefile, type Ring } from '../../../scripts/data/maps/shapefile';
 
 const dir = await mkdtemp(join(tmpdir(), 'najimu-shapefile-'));
 afterAll(() => rm(dir, { recursive: true, force: true }));

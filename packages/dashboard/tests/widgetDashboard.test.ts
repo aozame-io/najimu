@@ -1,9 +1,9 @@
 /** Widgets that the user takes from a list, and what is there to look at. */
 import { afterEach, describe, expect, spyOn, test } from 'bun:test';
 
-import { flush, setupDom } from '../../../tests/dom';
-import { press } from '../../../tests/dragPage';
-import { all, clear, draw, named, one } from '../../../tests/stage';
+import { flush, setupDom } from '../../../tests/support/dom';
+import { press } from '../../../tests/support/dragPage';
+import { all, clear, draw, named, one } from '../../../tests/support/stage';
 import type { WidgetPlace } from '../src/index';
 
 setupDom();

@@ -1,11 +1,11 @@
 /** The music parts of Najimu: the bar of a player, the list of tracks and the cover. */
 import { afterEach, describe, expect, mock, test } from 'bun:test';
 
-import { flush, setupDom } from '../../../tests/dom';
-import { all, clear, draw, named, one } from '../../../tests/stage';
+import { flush, setupDom } from '../../../tests/support/dom';
+import { all, clear, draw, named, one } from '../../../tests/support/stage';
 
 setupDom();
-const { jsx } = await import('../../../tests/preact');
+const { jsx } = await import('../../../tests/support/preact');
 const ui = await import('../src/index');
 const { playerOf, tracks } = await import('./fakePlayer');
 

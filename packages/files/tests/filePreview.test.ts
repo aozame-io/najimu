@@ -1,8 +1,8 @@
 /** A file over the whole window, the sign of a file, and the bar for the chosen ones. */
 import { afterEach, beforeEach, describe, expect, mock, test } from 'bun:test';
 
-import { flush, setupDom } from '../../../tests/dom';
-import { all, clear, draw, named, one } from '../../../tests/stage';
+import { flush, setupDom } from '../../../tests/support/dom';
+import { all, clear, draw, named, one } from '../../../tests/support/stage';
 import type { FileItem, FilePreviewProps, SelectionBarProps } from '../src/index';
 
 setupDom();

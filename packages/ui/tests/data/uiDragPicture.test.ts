@@ -1,11 +1,11 @@
 /** What is dragged turns into something else over a place: a card of a palette into what it adds. */
 import { afterEach, beforeEach, expect, test } from 'bun:test';
 
-import { setupDom, waitFor } from '../../../../tests/dom';
-import { areaWith, byId, layOut, point, type Told } from '../../../../tests/dragPage';
+import { setupDom, waitFor } from '../../../../tests/support/dom';
+import { areaWith, byId, layOut, point, type Told } from '../../../../tests/support/dragPage';
 
 setupDom();
-const { dragArea } = await import('../../drag/index');
+const { dragArea } = await import('../../src/drag/index');
 
 let told: Told | undefined;
 let undo = (): void => undefined;

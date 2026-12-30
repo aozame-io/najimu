@@ -1,14 +1,14 @@
 /** What shows over the page: where it goes, when it shows, and what takes it away. */
 import { afterEach, beforeEach, describe, expect, test } from 'bun:test';
 
-import { flush, setupDom } from '../../../../tests/dom';
-import type { ComponentChildren } from '../../../../tests/preact';
+import { flush, setupDom } from '../../../../tests/support/dom';
+import type { ComponentChildren } from '../../../../tests/support/preact';
 
 setupDom();
-const { jsx, render } = await import('../../../../tests/preact');
-const ui = await import('../../jsx/index');
+const { jsx, render } = await import('../../../../tests/support/preact');
+const ui = await import('../../src/jsx/index');
 const { SettingsIcon } = await import('../../../icons/src/icons');
-const { placeFor } = await import('../../jsx/overlays/popup');
+const { placeFor } = await import('../../src/jsx/overlays/popup');
 
 // happy-dom has no popovers: this is what the components use of them
 const open = new Set<Element>();

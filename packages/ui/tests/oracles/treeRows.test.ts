@@ -18,10 +18,10 @@ import { describe, expect } from 'bun:test';
 
 import { array, integer, record, uniqueArray } from 'fast-check';
 
-import { oracle } from '../../../../tests/oracle';
-import { range } from '../../../../tests/range';
-import type { TreeItem } from '../../jsx/tree/treeNav';
-import { createTreeRows, isGap, type Part } from '../../jsx/tree/treeRows';
+import { oracle } from '../../../../tests/support/oracle';
+import { range } from '../../../../tests/support/range';
+import type { TreeItem } from '../../src/jsx/tree/treeNav';
+import { createTreeRows, isGap, type Part } from '../../src/jsx/tree/treeRows';
 
 type View = { row: string } | { in: string; parts: Part<View>[] };
 
@@ -51,7 +51,7 @@ describe('the rows of a tree', () => {
   oracle({
     law: 'For any tree, every round adds rows, keeps those there are, and the last has all that show, in order',
     authority:
-      'packages/ui/jsx/tree/tree.tsx, "those in sight come first, and the others right after"',
+      'packages/ui/src/jsx/tree/tree.tsx, "those in sight come first, and the others right after"',
     inputs: record({
       folders: integer({ min: 0, max: 60 }),
       files: integer({ min: 0, max: 30 }),
@@ -117,7 +117,8 @@ describe('the rows of a tree', () => {
 
   oracle({
     law: 'Of many rows, those in sight, chosen, around the chosen one and held are drawn, few others, and no place is lost',
-    authority: 'packages/ui/jsx/tree/tree.tsx, "only those near what is in sight are on the page"',
+    authority:
+      'packages/ui/src/jsx/tree/tree.tsx, "only those near what is in sight are on the page"',
     inputs: record({
       files: integer({ min: 700, max: 1200 }),
       sights: array(integer({ min: 0, max: 2000 }), { minLength: 1, maxLength: 3 }),

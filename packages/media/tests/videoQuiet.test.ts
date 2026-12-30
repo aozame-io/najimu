@@ -1,8 +1,8 @@
 /** The bar of the video player: when it goes out of sight, what brings it back, and what gives way to it. */
 import { afterEach, describe, expect, test } from 'bun:test';
 
-import { flush, setupDom } from '../../../tests/dom';
-import { all, clear, draw, one } from '../../../tests/stage';
+import { flush, setupDom } from '../../../tests/support/dom';
+import { all, clear, draw, one } from '../../../tests/support/stage';
 import { tell } from './fakeMedia';
 import { faked, type Faked } from './fakeVideo';
 

@@ -2,6 +2,6 @@
   // ルートの tsconfig は Preact として見る。ここは react として見る
   "extends": "../../tsconfig.json",
   "compilerOptions": { "customConditions": ["react"] },
-  "include": ["jsx/index.ts", "jsx/internal.ts", "../../types"],
+  "include": ["src/jsx/index.ts", "src/jsx/internal.ts", "../../types"],
   "exclude": []
 }

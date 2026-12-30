@@ -16,8 +16,8 @@ import { expect } from 'bun:test';
 
 import { array, boolean, constantFrom, double, integer, record } from 'fast-check';
 
-import { oracle } from '../../../../tests/oracle';
-import { formatNumber } from '../../src/formats';
+import { oracle } from '../../../../tests/support/oracle';
+import { formatNumber } from '../../src/xlsx/formats';
 
 const shown = (value: number, code: string): string =>
   formatNumber(value, code, { locale: 'en', from1904: false }).text;

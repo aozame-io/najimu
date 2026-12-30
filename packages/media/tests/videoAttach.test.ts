@@ -1,8 +1,8 @@
 /** A video the browser cannot play itself, with a library from the app. */
 import { afterEach, describe, expect, mock, test } from 'bun:test';
 
-import { flush, setupDom } from '../../../tests/dom';
-import { all, clear, draw, one } from '../../../tests/stage';
+import { flush, setupDom } from '../../../tests/support/dom';
+import { all, clear, draw, one } from '../../../tests/support/stage';
 import { tell } from './fakeMedia';
 import { faked } from './fakeVideo';
 

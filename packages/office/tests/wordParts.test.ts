@@ -2,8 +2,8 @@
 import { describe, expect, test } from 'bun:test';
 
 import { sampleDocx } from '../../../tests/samples/office/samples';
-import { openDocument } from '../src/document';
-import { signOf, written } from '../src/wordNumbers';
+import { openDocument } from '../src/docx/document';
+import { signOf, written } from '../src/docx/wordNumbers';
 import { line, lines, p, r } from './wordLines';
 
 describe('numbers', () => {

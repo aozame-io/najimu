@@ -1,12 +1,12 @@
 /** The large view of a music player in Najimu, the card of an album, and what the device is told. */
 import { afterEach, describe, expect, mock, test } from 'bun:test';
 
-import { flush, setupDom, waitFor } from '../../../tests/dom';
-import { all, clear, draw, named, one } from '../../../tests/stage';
+import { flush, setupDom, waitFor } from '../../../tests/support/dom';
+import { all, clear, draw, named, one } from '../../../tests/support/stage';
 import { audio, tell } from './fakeMedia';
 
 setupDom();
-const { jsx } = await import('../../../tests/preact');
+const { jsx } = await import('../../../tests/support/preact');
 const ui = await import('../src/index');
 const { playerOf, tracks } = await import('./fakePlayer');
 

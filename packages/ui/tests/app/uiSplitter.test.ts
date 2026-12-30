@@ -1,12 +1,12 @@
 /** Two parts with a line between them that is dragged or moved with the keys. */
 import { afterEach, describe, expect, mock, test } from 'bun:test';
 
-import { flush, setupDom } from '../../../../tests/dom';
-import { all, clear, draw, one } from '../../../../tests/stage';
+import { flush, setupDom } from '../../../../tests/support/dom';
+import { all, clear, draw, one } from '../../../../tests/support/stage';
 
 setupDom();
-const { shareAt, shareForKey, holdSplitter } = await import('../../jsx/layout/splitAt');
-const ui = await import('../../jsx/index');
+const { shareAt, shareForKey, holdSplitter } = await import('../../src/jsx/layout/splitAt');
+const ui = await import('../../src/jsx/index');
 
 afterEach(clear);
 

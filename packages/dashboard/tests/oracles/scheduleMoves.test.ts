@@ -9,8 +9,8 @@ import { expect } from 'bun:test';
 
 import { boolean, integer, record } from 'fast-check';
 
-import { oracle } from '../../../../tests/oracle';
-import { shifted, stretched } from '../../src/scheduleMoves';
+import { oracle } from '../../../../tests/support/oracle';
+import { shifted, stretched } from '../../src/schedule/scheduleMoves';
 
 const MINUTE = 60_000;
 const DAY = 1440 * MINUTE;

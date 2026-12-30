@@ -1,8 +1,8 @@
 /** Which rows of the timeline of many events are open at first. */
 import { afterEach, describe, expect, test } from 'bun:test';
 
-import { flush, setupDom } from '../../../tests/dom';
-import { all, clear, draw } from '../../../tests/stage';
+import { flush, setupDom } from '../../../tests/support/dom';
+import { all, clear, draw } from '../../../tests/support/stage';
 import type { EventSpan, EventTimelineProps, TimelineEvent } from '../src/index';
 
 setupDom();

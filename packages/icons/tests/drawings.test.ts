@@ -1,7 +1,7 @@
 /** The drawings, line and solid: each has its components, keeps the order of its paths and stays in its box. */
 import { expect, test } from 'bun:test';
 
-import { warmChrome } from '../../../tests/chrome';
+import { warmChrome } from '../../../tests/support/chrome';
 import { corners, outline, printed } from '../cut';
 import { listIcons, solidName } from '../list';
 import { parts } from '../parts';

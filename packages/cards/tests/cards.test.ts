@@ -1,12 +1,12 @@
 /** What is on the cards and the tickets, for the eye and for a screen reader. */
 import { afterEach, describe, expect, test } from 'bun:test';
 
-import { setupDom } from '../../../tests/dom';
-import { jsx } from '../../../tests/preact';
-import { all, clear, draw, one } from '../../../tests/stage';
+import { setupDom } from '../../../tests/support/dom';
+import { jsx } from '../../../tests/support/preact';
+import { all, clear, draw, one } from '../../../tests/support/stage';
 
 setupDom();
-const ui = { ...(await import('../../ui/jsx/index')), ...(await import('../src/index')) };
+const ui = { ...(await import('../../ui/src/jsx/index')), ...(await import('../src/index')) };
 const { cardsZhHans: zhHans } = await import('../src/words');
 const { cardsJa: ja } = await import('../src/words');
 const { cardGroups } = await import('../src/cardNumber');

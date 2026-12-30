@@ -1,10 +1,10 @@
 /** The time series chart: what is drawn of its rows, what the pointer and the keys do, and what is read. */
 import { afterEach, beforeEach, describe, expect, mock, spyOn, test } from 'bun:test';
 
-import { setupDom, waitFor } from '../../../tests/dom';
-import { all, clear, draw, one } from '../../../tests/stage';
+import { setupDom, waitFor } from '../../../tests/support/dom';
+import { all, clear, draw, one } from '../../../tests/support/stage';
 import type { TimeSeriesChartProps, TimeSpan } from '../src/index';
-import { timeText } from '../src/times';
+import { timeText } from '../src/time/times';
 
 setupDom();
 const { TimeSeriesChart } = await import('../src/index');

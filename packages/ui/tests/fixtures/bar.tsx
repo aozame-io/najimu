@@ -12,7 +12,7 @@ import {
   ToolMenu,
   ToolSelect,
   ToolSeparator,
-} from '../../jsx/index';
+} from '../../src/jsx/index';
 
 type UseState = <T>(first: T) => [T, (next: T) => void];
 

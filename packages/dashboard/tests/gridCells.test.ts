@@ -1,7 +1,7 @@
 /** The cell the keys lead to in a grid. */
 import { describe, expect, test } from 'bun:test';
 
-import { cellAfter, cellForKey, isTyped } from '../src/gridCells';
+import { cellAfter, cellForKey, isTyped } from '../src/grid/gridCells';
 
 const NO_KEYS = { ctrlKey: false, metaKey: false, altKey: false };
 const SIZE = { rows: 30, columns: 4 };

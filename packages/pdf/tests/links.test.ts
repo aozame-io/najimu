@@ -1,7 +1,7 @@
 /** The links of a page (src/links.ts): which addresses become links, and what a link is on the page. */
 import { describe, expect, mock, test } from 'bun:test';
 
-import { setupDom } from '../../../tests/dom';
+import { setupDom } from '../../../tests/support/dom';
 import type { PdfLink } from '../src/engine';
 import { linksLayer, type LinkOptions } from '../src/links';
 

@@ -1,5 +1,5 @@
 /** The words of the viewers, in English, Japanese and Chinese. `words` of a viewer replaces any of them. */
-import type { OfficeErrorKind } from './errors';
+import type { OfficeErrorKind } from './shared/errors';
 
 export type OfficeWords = {
   /** The name of the bar with the buttons. */

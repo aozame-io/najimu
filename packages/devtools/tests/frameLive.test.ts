@@ -1,9 +1,9 @@
 /** A frame over time: the link it is given, the heights the page inside says, and what the browser tells it. */
 import { afterAll, afterEach, beforeAll, describe, expect, mock, spyOn, test } from 'bun:test';
 
-import { flush, setupDom, waitFor } from '../../../tests/dom';
-import { jsx } from '../../../tests/preact';
-import { all, clear, draw, one } from '../../../tests/stage';
+import { flush, setupDom, waitFor } from '../../../tests/support/dom';
+import { jsx } from '../../../tests/support/preact';
+import { all, clear, draw, one } from '../../../tests/support/stage';
 import type { FrameProps } from '../src/index';
 import { code, hello, kept, said, windowLike } from './frameEnds';
 
@@ -16,7 +16,7 @@ afterAll(() => {
   mock.restore();
 });
 const ui = await import('../src/index');
-const { connectParent, frameScript } = await import('../src/frameChannel');
+const { connectParent, frameScript } = await import('../src/frame/frameChannel');
 
 const real = {
   watcher: globalThis.IntersectionObserver,

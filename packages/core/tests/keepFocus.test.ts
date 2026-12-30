@@ -3,12 +3,12 @@ import { afterEach, expect, test } from 'bun:test';
 
 import { h } from 'preact';
 
-import { flush, setupDom } from '../../../tests/dom';
-import { clear, draw, one } from '../../../tests/stage';
+import { flush, setupDom } from '../../../tests/support/dom';
+import { clear, draw, one } from '../../../tests/support/stage';
 
 setupDom();
 const { useKeptFocus } = await import('../src/keepFocus');
-const { jsx } = await import('../../../tests/preact');
+const { jsx } = await import('../../../tests/support/preact');
 
 afterEach(clear);
 

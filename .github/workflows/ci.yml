@@ -226,7 +226,7 @@ jobs:
     steps:
       - run: echo "正式版のリリースの PR のマージが承認された"
 
-  # main のルールセットの必須チェックは、これ 1 つ。ジョブを足したら needs と JOBS に足す（tests/mergeCheck.test.ts が見張る）。
+  # main のルールセットの必須チェックは、これ 1 つ。ジョブを足したら needs と JOBS に足す（tests/repo/mergeCheck.test.ts が見張る）。
   # スキップは必須チェックとして通る扱いなので、前のジョブが落ちても取り消されても必ず動かして（always）、自分で落とす。
   # 承認待ちのあいだは始まらず、チェックは保留のまま（マージできない）
   mergeable:

@@ -6,9 +6,9 @@ import { expect } from 'bun:test';
 
 import { array, constantFrom, nat, record, type Arbitrary } from 'fast-check';
 
-import { oracle } from '../../../../tests/oracle';
-import { kanaKeys } from '../../jsx/keyboard/keyboardKana';
-import { changing, deleting, edited } from '../../jsx/keyboard/keyboardText';
+import { oracle } from '../../../../tests/support/oracle';
+import { kanaKeys } from '../../src/jsx/keyboard/keyboardKana';
+import { changing, deleting, edited } from '../../src/jsx/keyboard/keyboardText';
 
 /** Characters of one, two and more code units, none of which joins the one before it. */
 const LETTERS = [

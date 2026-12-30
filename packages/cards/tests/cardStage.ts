@@ -1,9 +1,9 @@
 /** A card on the page that is turned by hand, and the frames it moves in. */
 import { spyOn } from 'bun:test';
 
-import { flush, setupDom } from '../../../tests/dom';
-import { range } from '../../../tests/range';
-import { clear, draw, one } from '../../../tests/stage';
+import { flush, setupDom } from '../../../tests/support/dom';
+import { range } from '../../../tests/support/range';
+import { clear, draw, one } from '../../../tests/support/stage';
 
 setupDom();
 const ui = await import('../src/index');

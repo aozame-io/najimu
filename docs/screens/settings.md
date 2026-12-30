@@ -3,7 +3,7 @@
 The settings of an account and its team: nine pages, made of the components alone. Open them in the
 [catalog](https://aozame-io.github.io/najimu/catalog/?path=/story/examples-account-settings--profile), and copy the
 files from
-[`packages/catalog/stories/settings/`](https://github.com/aozame-io/najimu/tree/main/packages/catalog/stories/settings).
+[`apps/catalog/stories/screens/settings/`](https://github.com/aozame-io/najimu/tree/main/apps/catalog/stories/screens/settings).
 Nothing is sent anywhere: `later` in `shared.ts` stands where the requests of your app go.
 For a whole organization with permissions and teams, see [Organizations](../components/organizations.md).
 

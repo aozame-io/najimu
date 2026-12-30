@@ -3,7 +3,7 @@
  * keeps it. It is taken only when it is exactly the one named here.
  *
  * It is `hotchpotch/bekko-embedding-v1-a8m` (MIT License), made smaller for browsers: only the words of Japanese and
- * Chinese and the most usual ones in Latin letters, in 4 bits each. `scripts/searchModel.ts` in the repository does that.
+ * Chinese and the most usual ones in Latin letters, in 4 bits each. `scripts/site/searchModel.ts` in the repository does that.
  */
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';

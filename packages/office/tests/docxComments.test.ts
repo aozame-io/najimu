@@ -1,11 +1,11 @@
 /** Comments in the Word viewer as it is drawn: the marks, a new one, and one whose words are gone. */
 import { afterEach, describe, expect, mock, spyOn, test } from 'bun:test';
 
-import { flush } from '../../../tests/dom';
 import { DOCUMENT } from '../../../tests/samples/office/files';
-import { all, clear, draw, named, one } from '../../../tests/stage';
-import type { DocxPlace } from '../src/docxPlaces';
-import type { DocxViewerProps } from '../src/docxViewer';
+import { flush } from '../../../tests/support/dom';
+import { all, clear, draw, named, one } from '../../../tests/support/stage';
+import type { DocxPlace } from '../src/docx/docxPlaces';
+import type { DocxViewerProps } from '../src/docx/docxViewer';
 import { DocxViewer, settled } from './drawn';
 
 const spies: { mockRestore: () => void }[] = [];

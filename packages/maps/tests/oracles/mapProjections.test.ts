@@ -15,7 +15,7 @@ import { expect } from 'bun:test';
 
 import { constantFrom, integer, tuple } from 'fast-check';
 
-import { oracle } from '../../../../tests/oracle';
+import { oracle } from '../../../../tests/support/oracle';
 import type { Point } from '../../src/geo/codec';
 import { discOf, projectionOf, WIDTH } from '../../src/geo/project';
 import { placeOnDisc } from '../../src/geo/round';

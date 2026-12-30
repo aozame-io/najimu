@@ -1,7 +1,7 @@
-/** トップページに出す部品の数（site/componentCount.ts） */
+/** トップページに出す部品の数（apps/site/componentCount.ts） */
 import { expect, test } from 'bun:test';
 
-import { componentNames, saidCount } from '../../site/componentCount';
+import { componentNames, saidCount } from '../../apps/site/componentCount';
 
 test('部品は、使う人から見て 1 つのものを 1 回だけ数える', async () => {
   const names = await componentNames();

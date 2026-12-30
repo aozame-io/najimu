@@ -8,7 +8,7 @@ const office: Standalone = {
   own,
   stylesText: 'officeStylesText',
   // The error an app may catch
-  sources: ['errors.ts'],
+  sources: ['shared/errors.ts'],
 };
 
 if (import.meta.main) await packTo((outdir) => packStandalone(office, outdir));

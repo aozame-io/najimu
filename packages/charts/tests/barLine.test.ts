@@ -1,9 +1,9 @@
 /** A bar chart with a line over the bars. */
 import { afterEach, expect, test } from 'bun:test';
 
-import { setupDom } from '../../../tests/dom';
-import { all, clear, draw, one } from '../../../tests/stage';
-import type { ChartSeries } from '../src/data';
+import { setupDom } from '../../../tests/support/dom';
+import { all, clear, draw, one } from '../../../tests/support/stage';
+import type { ChartSeries } from '../src/shared/data';
 
 setupDom();
 const charts = await import('../src/index');

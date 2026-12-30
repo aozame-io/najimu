@@ -1,11 +1,11 @@
 /** A page with a small window, for the tests of it. */
-import { setupDom } from '../../../tests/dom';
-import { draw, named } from '../../../tests/stage';
-import type { MiniWindowState } from '../src/miniWindow';
+import { setupDom } from '../../../tests/support/dom';
+import { draw, named } from '../../../tests/support/stage';
+import type { MiniWindowState } from '../src/stage/miniWindow';
 
 setupDom();
 const ui = await import('../src/index');
-const { jsx } = await import('../../../tests/preact');
+const { jsx } = await import('../../../tests/support/preact');
 
 /** Stands in for the browser telling how much of a slot is on the screen. */
 type Told = (entries: readonly object[]) => void;

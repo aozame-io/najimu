@@ -4,10 +4,10 @@ import { createRequire } from 'node:module';
 import { expect, test, type Page } from '@playwright/test';
 import type Axe from 'axe-core';
 
-import { APPS } from '../samples/shared/apps';
-import { LANGUAGES } from '../samples/shared/language';
-import { libraryPage } from '../samples/shared/links';
-import { LOOK_IDS, type LookId, type Theme } from '../samples/shared/looks';
+import { APPS } from '../apps/samples/shared/apps';
+import { LANGUAGES } from '../apps/samples/shared/language';
+import { libraryPage } from '../apps/samples/shared/links';
+import { LOOK_IDS, type LookId, type Theme } from '../apps/samples/shared/looks';
 import { sampleUrl } from './samples';
 
 const AXE = createRequire(import.meta.url).resolve('axe-core/axe.min.js');

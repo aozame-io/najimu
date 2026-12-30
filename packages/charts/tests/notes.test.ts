@@ -1,8 +1,8 @@
 /** The words beside the numbers, and what lets a tap show both. */
 import { afterEach, expect, test } from 'bun:test';
 
-import { setupDom } from '../../../tests/dom';
-import { all, clear, draw, one } from '../../../tests/stage';
+import { setupDom } from '../../../tests/support/dom';
+import { all, clear, draw, one } from '../../../tests/support/stage';
 
 setupDom();
 const charts = await import('../src/index');

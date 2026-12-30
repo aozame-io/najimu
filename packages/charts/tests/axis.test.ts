@@ -19,10 +19,10 @@ import { expect } from 'bun:test';
 
 import { array, constantFrom, double, integer, oneof, option, tuple } from 'fast-check';
 
-import { oracle } from '../../../tests/oracle';
-import { stackOf } from '../src/data';
-import { nextOf, type Plotted } from '../src/points';
-import { logScaleOf, placeOf, scaleOf } from '../src/scale';
+import { oracle } from '../../../tests/support/oracle';
+import { stackOf } from '../src/shared/data';
+import { logScaleOf, placeOf, scaleOf } from '../src/shared/scale';
+import { nextOf, type Plotted } from '../src/spread/points';
 
 const amount = oneof(
   integer({ min: -1_000_000, max: 1_000_000 }),

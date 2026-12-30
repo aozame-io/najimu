@@ -1,17 +1,17 @@
 /** A guide over the screen: what takes the person on, where the focus goes, and what is missing. */
 import { afterEach, beforeEach, describe, expect, mock, test } from 'bun:test';
 
-import { flush, setupDom } from '../../../../tests/dom';
-import { clear, draw } from '../../../../tests/stage';
-import type { GuideProps, GuideStep } from '../../jsx/index';
+import { flush, setupDom } from '../../../../tests/support/dom';
+import { clear, draw } from '../../../../tests/support/stage';
+import type { GuideProps, GuideStep } from '../../src/jsx/index';
 import { scrolledTo, setupGuides, shown } from './guideStage';
 
 setupDom();
 setupGuides();
-const ui = await import('../../jsx/index');
-const { placeGuide } = await import('../../jsx/guide/guidePlace');
-const { holdGuide } = await import('../../jsx/guide/guideHold');
-const { unfilled } = await import('../../jsx/guide/guideTarget');
+const ui = await import('../../src/jsx/index');
+const { placeGuide } = await import('../../src/jsx/guide/guidePlace');
+const { holdGuide } = await import('../../src/jsx/guide/guideHold');
+const { unfilled } = await import('../../src/jsx/guide/guideTarget');
 
 let page: HTMLElement;
 beforeEach(() => {

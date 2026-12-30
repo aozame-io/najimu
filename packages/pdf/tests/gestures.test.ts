@@ -1,7 +1,7 @@
 /** Zooming with the hand (src/gestures.ts), through the viewer: two fingers, and a trackpad. */
 import { beforeEach, describe, expect, test } from 'bun:test';
 
-import { setupDom } from '../../../tests/dom';
+import { setupDom } from '../../../tests/support/dom';
 import type { Viewer, ViewerOptions, ViewerState } from '../src/viewer';
 import { a4, fakeEngine, type Fake } from './fakeEngine';
 import { lastState, openOn, viewerStage } from './viewerStage';

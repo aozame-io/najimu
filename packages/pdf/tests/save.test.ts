@@ -1,7 +1,7 @@
 /** Saving bytes as a file (src/save.ts): a link that is pressed, and an address that is given back. */
 import { expect, spyOn, test } from 'bun:test';
 
-import { setupDom } from '../../../tests/dom';
+import { setupDom } from '../../../tests/support/dom';
 import { saveBytes } from '../src/save';
 
 setupDom();

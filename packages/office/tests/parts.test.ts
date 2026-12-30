@@ -1,11 +1,11 @@
 /** What the viewers share: getting the file, naming the saved one, the pictures and the words. */
 import { afterAll, describe, expect, test } from 'bun:test';
 
-import { OfficeError, officeError } from '../src/errors';
-import { bytesOf, LARGEST, sameAs, type OfficeSource } from '../src/load';
-import { resolvePart } from '../src/parts';
-import { pictureType } from '../src/pictures';
-import { fileNameOf } from '../src/save';
+import { OfficeError, officeError } from '../src/shared/errors';
+import { bytesOf, LARGEST, sameAs, type OfficeSource } from '../src/shared/load';
+import { resolvePart } from '../src/shared/parts';
+import { pictureType } from '../src/shared/pictures';
+import { fileNameOf } from '../src/shared/save';
 import { en, ja, wordsOf, zh } from '../src/words';
 
 const server = Bun.serve({

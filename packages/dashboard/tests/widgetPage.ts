@@ -1,11 +1,11 @@
 /** A `WidgetDashboard` to try out, and what is seen of it (widgetDashboard.test.ts, widgetMoves.test.ts, widgetSettings.test.ts). */
 import { mock } from 'bun:test';
 
-import { flush } from '../../../tests/dom';
-import { all, draw, one } from '../../../tests/stage';
+import { flush } from '../../../tests/support/dom';
+import { all, draw, one } from '../../../tests/support/stage';
 import type { DashboardWidget, WidgetDashboardProps, WidgetPlace } from '../src/index';
 
-const { jsx } = await import('../../../tests/preact');
+const { jsx } = await import('../../../tests/support/preact');
 const { useState } = await import('#jsx');
 const { WidgetDashboard } = await import('../src/index');
 

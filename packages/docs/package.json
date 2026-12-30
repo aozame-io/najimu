@@ -19,7 +19,7 @@
     "url": "git+https://github.com/aozame-io/najimu.git",
     "directory": "packages/docs"
   },
-  "//": "npm に出すのは pack.ts が書き出したもの。ここは元のファイルで、このリポジトリのガイド（site/）と試験が読む",
+  "//": "npm に出すのは pack.ts が書き出したもの。ここは元のファイルで、このリポジトリのガイド（apps/site/）と試験が読む",
   "type": "module",
   "exports": {
     ".": "./src/index.ts",

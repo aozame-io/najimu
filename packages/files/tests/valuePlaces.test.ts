@@ -1,13 +1,13 @@
 /** The cells and JSON values that comments are on, in the same file and in a newer one. */
 import { describe, expect, test } from 'bun:test';
 
-import { cpuTime } from '../../../tests/cpuTime';
-import { parseCsv } from '../src/csv';
-import { locateCells, placeOfCell, type CsvPlace } from '../src/csvPlaces';
-import { csvSheet, type CsvSheet } from '../src/csvSheet';
-import { readJson, type JsonNode } from '../src/json';
-import { itemWith, jsonItems } from '../src/jsonItems';
-import { locateValues, placeOfValue, type JsonPlace } from '../src/jsonPlaces';
+import { cpuTime } from '../../../tests/support/cpuTime';
+import { parseCsv } from '../src/csv/csv';
+import { locateCells, placeOfCell, type CsvPlace } from '../src/csv/csvPlaces';
+import { csvSheet, type CsvSheet } from '../src/csv/csvSheet';
+import { readJson, type JsonNode } from '../src/json/json';
+import { itemWith, jsonItems } from '../src/json/jsonItems';
+import { locateValues, placeOfValue, type JsonPlace } from '../src/json/jsonPlaces';
 
 const thread = <Place>(place: Place) => ({ id: 'a', place, entries: [] });
 

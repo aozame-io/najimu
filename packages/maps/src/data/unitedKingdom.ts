@@ -1,4 +1,4 @@
-// Written by scripts/mapData.ts from Natural Earth 5.1.1. Not edited by hand.
+// Written by scripts/data/mapData.ts from Natural Earth 5.1.1. Not edited by hand.
 import { shapesOf, type MapData } from '../geo/data';
 
 const SHAPES = [

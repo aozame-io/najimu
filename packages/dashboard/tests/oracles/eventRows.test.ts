@@ -11,9 +11,9 @@ import { expect } from 'bun:test';
 
 import { array, constantFrom, integer, option, record, type Arbitrary } from 'fast-check';
 
-import { oracle } from '../../../../tests/oracle';
-import { range } from '../../../../tests/range';
-import { eventRows } from '../../src/eventRows';
+import { oracle } from '../../../../tests/support/oracle';
+import { range } from '../../../../tests/support/range';
+import { eventRows } from '../../src/timeline/eventRows';
 
 /** In minutes since the start of the first day. */
 type Period = { start: number; length: number | null };

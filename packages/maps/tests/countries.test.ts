@@ -1,8 +1,8 @@
 /** The maps of one country: which place is in which state, and how each map is framed and named. */
 import { afterEach, describe, expect, test } from 'bun:test';
 
-import { setupDom } from '../../../tests/dom';
-import { all, clear, draw, one } from '../../../tests/stage';
+import { setupDom } from '../../../tests/support/dom';
+import { all, clear, draw, one } from '../../../tests/support/stage';
 import { china, chinaWithTaiwan } from '../src/data/china';
 import { france } from '../src/data/france';
 import { germany } from '../src/data/germany';

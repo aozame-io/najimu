@@ -47,7 +47,7 @@ import {
   VisuallyHidden,
   type DateRange,
   type ListItem,
-} from '../../jsx/index';
+} from '../../src/jsx/index';
 
 type UseState = <T>(first: T) => [T, (next: T) => void];
 const valueOf = (event: unknown) => (event as { target: HTMLInputElement }).target.value;

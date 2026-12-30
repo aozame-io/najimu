@@ -1,11 +1,11 @@
 /** The size of a frame: its box, the page shown smaller, and following the height of the page inside. */
 import { describe, expect, test } from 'bun:test';
 
-import { range } from '../../../tests/range';
-import { pageHeight } from '../src/frameMeasure';
+import { range } from '../../../tests/support/range';
+import { pageHeight } from '../src/frame/frameMeasure';
 
 const { clampHeight, follow, frameScale, frameStyles, HOLD_TIME, NOT_FOLLOWING, release } =
-  await import('../src/frameSize');
+  await import('../src/frame/frameSize');
 
 const sizing = {
   height: undefined,

@@ -3,10 +3,10 @@ import { expect } from 'bun:test';
 
 import { array, constantFrom, integer, record, string } from 'fast-check';
 
-import { setupDom } from '../../../../tests/dom';
-import { oracle } from '../../../../tests/oracle';
-import { fitText, linesOf } from '../../jsx/share/shareText';
-import { shareMarkdown, shareTagsHtml } from '../../src/shareTags';
+import { setupDom } from '../../../../tests/support/dom';
+import { oracle } from '../../../../tests/support/oracle';
+import { fitText, linesOf } from '../../src/jsx/share/shareText';
+import { shareMarkdown, shareTagsHtml } from '../../src/shared/shareTags';
 
 setupDom();
 

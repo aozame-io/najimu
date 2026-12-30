@@ -1,7 +1,7 @@
 /** Drag and drop without a framework (`@najimu/ui/drag`): what the pointer and the keys do to a page. */
 import { afterEach, beforeEach, describe, expect, test } from 'bun:test';
 
-import { flush, setupDom, waitFor } from '../../../../tests/dom';
+import { flush, setupDom, waitFor } from '../../../../tests/support/dom';
 import {
   areaWith,
   byId,
@@ -12,10 +12,10 @@ import {
   press,
   seen,
   type Told,
-} from '../../../../tests/dragPage';
+} from '../../../../tests/support/dragPage';
 
 setupDom();
-const { dragArea } = await import('../../drag/index');
+const { dragArea } = await import('../../src/drag/index');
 
 let told: Told | undefined;
 let undo = (): void => undefined;

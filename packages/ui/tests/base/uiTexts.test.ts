@@ -1,13 +1,13 @@
 /** The texts Najimu writes itself: words that were searched for, and how long ago something was. */
 import { afterEach, describe, expect, spyOn, test } from 'bun:test';
 
-import { flush, setupDom, waitFor } from '../../../../tests/dom';
-import { all, clear, draw, one } from '../../../../tests/stage';
+import { flush, setupDom, waitFor } from '../../../../tests/support/dom';
+import { all, clear, draw, one } from '../../../../tests/support/stage';
 
 setupDom();
-const ui = await import('../../jsx/index');
-const { distanceOf, nextLook } = await import('../../jsx/time/relativeParts');
-const { partsOf } = await import('../../jsx/text/highlightParts');
+const ui = await import('../../src/jsx/index');
+const { distanceOf, nextLook } = await import('../../src/jsx/time/relativeParts');
+const { partsOf } = await import('../../src/jsx/text/highlightParts');
 
 afterEach(clear);
 

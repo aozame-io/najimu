@@ -2,14 +2,14 @@
 import { afterEach, describe, expect, mock, test } from 'bun:test';
 
 import type { Upload } from '../../packages/files/src/index';
-import type { LoadProps } from '../../packages/ui/jsx/feedback/loadState';
-import { flush, setupDom } from '../dom';
-import { jsx } from '../preact';
-import { all, clear, draw, named, one } from '../stage';
+import type { LoadProps } from '../../packages/ui/src/jsx/feedback/loadState';
+import { flush, setupDom } from '../support/dom';
+import { jsx } from '../support/preact';
+import { all, clear, draw, named, one } from '../support/stage';
 
 setupDom();
 const ui = {
-  ...(await import('../../packages/ui/jsx/index')),
+  ...(await import('../../packages/ui/src/jsx/index')),
   ...(await import('../../packages/chat/src/index')),
   ...(await import('../../packages/files/src/index')),
 };

@@ -1,8 +1,8 @@
-/** ガイド（docs/）の、動く見本と props の表（site/ui/）。見本そのものは `mise run site:build` が束ねる */
+/** ガイド（docs/）の、動く見本と props の表（apps/site/ui/）。見本そのものは `mise run site:build` が束ねる */
 import { describe, expect, test } from 'bun:test';
 
-import { exampleKey, withUi } from '../../site/ui/markdown';
-import { describeUi, type Described } from '../../site/ui/props';
+import { exampleKey, withUi } from '../../apps/site/ui/markdown';
+import { describeUi, type Described } from '../../apps/site/ui/props';
 
 const BUTTON: Described = {
   name: 'Button',

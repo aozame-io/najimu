@@ -1,13 +1,13 @@
 /** The timeline of many events: its rows, its bands, and what opens. */
 import { afterEach, describe, expect, test } from 'bun:test';
 
-import { flush, setupDom } from '../../../tests/dom';
-import { all, clear, draw, one } from '../../../tests/stage';
+import { flush, setupDom } from '../../../tests/support/dom';
+import { all, clear, draw, one } from '../../../tests/support/stage';
 import type { EventTimelineProps, TimelineEvent } from '../src/index';
 
 setupDom();
 const ui = await import('../src/index');
-const { drawnOf, eventRows, MOST_DOTS } = await import('../src/eventRows');
+const { drawnOf, eventRows, MOST_DOTS } = await import('../src/timeline/eventRows');
 const { en, dashboardJa: ja, dashboardZhHans: zhHans } = await import('../src/words');
 
 afterEach(clear);

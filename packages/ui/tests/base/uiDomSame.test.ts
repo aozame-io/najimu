@@ -3,13 +3,13 @@ import { expect, test } from 'bun:test';
 
 import type { ComponentChildren } from 'preact';
 
-import { setupDom } from '../../../../tests/dom';
+import { setupDom } from '../../../../tests/support/dom';
 
 setupDom();
 
-const { jsx, render } = await import('../../../../tests/preact');
-const dom = await import('../../dom/index');
-const ui = await import('../../jsx/index');
+const { jsx, render } = await import('../../../../tests/support/preact');
+const dom = await import('../../src/dom/index');
+const ui = await import('../../src/jsx/index');
 const { SearchIcon, ArrowUpIcon } = await import('@najimu/icons');
 const { search, arrowUp } = await import('@najimu/icons/drawings');
 const { search: searchSolid } = await import('@najimu/icons/drawings/solid');

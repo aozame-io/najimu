@@ -541,6 +541,6 @@ export default function Health() {
 ## 可以复制的完整页面 {#a-whole-page-to-copy}
 
 Najimu 的目录中，“Examples / Shop overview”是一个完成的页面：顶部是时间段，下面是八个小组件，还可以添加、撤销和恢复最初的排列。
-它的源代码在 `packages/catalog/stories/shop` 中。
+它的源代码在 `apps/catalog/stories/screens/shop` 中。
 
-<!-- translated from: a06cd93ba6a3 -->
+<!-- translated from: c0080d13bd89 -->

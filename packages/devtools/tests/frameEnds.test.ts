@@ -1,11 +1,11 @@
 /** Who each end of the link to a frame listens to, and what it answers. */
 import { describe, expect, test } from 'bun:test';
 
-import { flush, ORIGIN, setupDom } from '../../../tests/dom';
+import { flush, ORIGIN, setupDom } from '../../../tests/support/dom';
 import { code, frameLike, hello, kept, pair, said, windowLike } from './frameEnds';
 
 setupDom();
-const { connectFrame, connectParent, frameLink } = await import('../src/frameChannel');
+const { connectFrame, connectParent, frameLink } = await import('../src/frame/frameChannel');
 
 type Inside = { double: (n: number) => number; slow: () => Promise<string> };
 

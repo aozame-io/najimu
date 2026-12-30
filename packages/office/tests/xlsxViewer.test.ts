@@ -3,9 +3,9 @@ import { afterEach, describe, expect, mock, spyOn, test } from 'bun:test';
 
 import { DOCUMENT, longWorkbook, WORKBOOK } from '../../../tests/samples/office/files';
 import { sampleXlsx } from '../../../tests/samples/office/samples';
-import { all, clear, draw, named, one } from '../../../tests/stage';
-import type { OfficeError } from '../src/errors';
-import type { XlsxViewerProps } from '../src/xlsxViewer';
+import { all, clear, draw, named, one } from '../../../tests/support/stage';
+import type { OfficeError } from '../src/shared/errors';
+import type { XlsxViewerProps } from '../src/xlsx/xlsxViewer';
 import { docxFiles, settled, xlsxFiles, XlsxViewer } from './drawn';
 
 afterEach(clear);

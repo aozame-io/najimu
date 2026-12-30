@@ -1,8 +1,8 @@
 /** A picture the browser does not show, turned by the app's own decoder into one that is cut or saved as an avatar. */
 import { afterEach, beforeEach, describe, expect, mock, test } from 'bun:test';
 
-import { flush, setupDom, waitFor } from '../../../tests/dom';
-import { all, clear, draw, one } from '../../../tests/stage';
+import { flush, setupDom, waitFor } from '../../../tests/support/dom';
+import { all, clear, draw, one } from '../../../tests/support/stage';
 import type { ImageDecode } from '../src/index';
 import { cropStage } from './cropStage';
 import { fakePictures, type FakePictures } from './fakePictures';

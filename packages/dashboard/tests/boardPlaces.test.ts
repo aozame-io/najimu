@@ -1,7 +1,7 @@
 /** The cards of a board after one moved. */
 import { describe, expect, test } from 'bun:test';
 
-import { withCard } from '../src/boardPlaces';
+import { withCard } from '../src/board/boardPlaces';
 
 const CARDS = [
   { id: 'a', title: 'Milk', column: 'todo' },

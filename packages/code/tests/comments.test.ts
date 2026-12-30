@@ -1,8 +1,8 @@
 /** Comments on lines of code: where they stand, also in a newer file, and how one is begun. */
 import { afterEach, describe, expect, spyOn, test } from 'bun:test';
 
-import { waitFor } from '../../../tests/dom';
-import { all, draw, named, one } from '../../../tests/stage';
+import { waitFor } from '../../../tests/support/dom';
+import { all, draw, named, one } from '../../../tests/support/stage';
 import {
   active,
   button,

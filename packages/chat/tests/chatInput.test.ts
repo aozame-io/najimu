@@ -1,8 +1,8 @@
 /** The field of a chat, and the files that go with a message. */
 import { afterEach, describe, expect, mock, test } from 'bun:test';
 
-import { flush, setupDom } from '../../../tests/dom';
-import { all, clear, draw, named, one } from '../../../tests/stage';
+import { flush, setupDom } from '../../../tests/support/dom';
+import { all, clear, draw, named, one } from '../../../tests/support/stage';
 
 setupDom();
 const nothing = (): ReturnType<typeof mock<() => void>> => mock(() => undefined);

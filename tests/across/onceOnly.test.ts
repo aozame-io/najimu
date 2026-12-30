@@ -9,7 +9,7 @@ import { dirname, join } from 'node:path';
 
 import own from '../../packages/core/package.json' with { type: 'json' };
 import { FRAMEWORKS, SOURCES, type Framework } from '../../scripts/library/compile';
-import { install, PACK_TIME } from '../packed';
+import { install, PACK_TIME } from '../support/packed';
 
 let app: string;
 beforeAll(async () => {

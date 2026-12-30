@@ -1,4 +1,4 @@
-// Written by scripts/mapData.ts from Natural Earth 5.1.1. Not edited by hand.
+// Written by scripts/data/mapData.ts from Natural Earth 5.1.1. Not edited by hand.
 
 /** Etorofu, Kunashiri, Shikotan and three of the Habomai islands at 1:50m, to two decimals of a degree. */
 export const islands =

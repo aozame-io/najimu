@@ -13,7 +13,7 @@ Najimu で作った 7 つの小さなアプリです。見た目は 1 つずつ�
 | [子ども向けのクイズ](https://aozame-io.github.io/najimu/apps/quiz/?lang=ja)         | React          | ポップ: 大きく太い字               | 1 問ずつ進む画面、大きな選択肢                                     |
 | [図書館の催し](https://aozame-io.github.io/najimu/apps/library/ja/paper-light.html) | hono/jsx       | 紙: 明朝体と細い線                 | JavaScript を使わないダイアログとフォーム                          |
 
-コードは [`samples/`](../../samples) にあります。React のアプリと Preact のアプリで違うのは、読み込むもの（`@najimu/ui/react` か `@najimu/ui/preact`）とフックだけで、
+コードは [`apps/samples/`](../../samples) にあります。React のアプリと Preact のアプリで違うのは、読み込むもの（`@najimu/ui/react` か `@najimu/ui/preact`）とフックだけで、
 部品は同じです。hono/jsx のアプリは HTML と CSS だけでできています。見た目を変えるときは、別の見た目で描いておいたページをリンクで開きます。
 
 ## 見た目を変える {#change-the-look}
@@ -28,4 +28,4 @@ Najimu で作った 7 つの小さなアプリです。見た目は 1 つずつ�
 
 どのテーマも、部品に向けた CSS は書いていません。トークンの説明は[テーマ](./theming.md)にあります。
 
-<!-- translated from: 8775b47bf288 -->
+<!-- translated from: 01db6f7346a2 -->

@@ -3,8 +3,8 @@ import { describe, expect, test } from 'bun:test';
 
 import { DOCUMENT, JAPANESE_DOCUMENT, WORKBOOK } from '../../../tests/samples/office/files';
 import { sampleDocx } from '../../../tests/samples/office/samples';
-import { openDocument } from '../src/document';
-import type { Paragraph, Table } from '../src/wordModel';
+import { openDocument } from '../src/docx/document';
+import type { Paragraph, Table } from '../src/docx/wordModel';
 import { line, lines, p, r } from './wordLines';
 
 test('the sample reads from its title to its last line', async () => {

@@ -1,7 +1,7 @@
 /**
  * 部品を React と hono/jsx の部品としても型チェックする（`mise run typecheck`）。Preact としては、
  * ルートの tsconfig.json で見る。設定は、それぞれのパッケージの tsconfig.react.json と tsconfig.hono.json。
- * サンプルアプリ（samples/）も、フレームワークごとの設定で見る。
+ * サンプルアプリ（apps/samples/）も、フレームワークごとの設定で見る。
  */
 import { join } from 'node:path';
 
@@ -10,10 +10,10 @@ const ROOT = join(import.meta.dir, '..');
 const scan = (pattern: string) => Array.fromAsync(new Bun.Glob(pattern).scan({ cwd: ROOT }));
 const [packages, samples] = await Promise.all([
   scan('packages/*/tsconfig.{react,hono}.json'),
-  scan('samples/*/tsconfig.json'),
+  scan('apps/samples/*/tsconfig.json'),
 ]);
 const found = [...packages, ...samples];
-if (found.length === 0) throw new Error('tsconfig.react.json も tsconfig.hono.json も無い');
+if (packages.length === 0 || samples.length === 0) throw new Error('型の設定が見つからない');
 
 const results = await Promise.all(
   found.toSorted().map(async (config) => {

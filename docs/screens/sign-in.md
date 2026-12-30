@@ -6,7 +6,7 @@ to its sign-in service, and passes in what that answered.
 
 See them in the [catalog](https://aozame-io.github.io/najimu/catalog/?path=/docs/examples-sign-in-sign-in--docs), under
 "Examples / Sign in". The code is in
-[`packages/catalog/stories/auth/`](https://github.com/aozame-io/najimu/tree/main/packages/catalog/stories/auth).
+[`apps/catalog/stories/screens/auth/`](https://github.com/aozame-io/najimu/tree/main/apps/catalog/stories/screens/auth).
 
 | Group                 | Screens                                                                                                             | File                           |
 | --------------------- | ------------------------------------------------------------------------------------------------------------------- | ------------------------------ |

@@ -8,8 +8,8 @@ import { expect } from 'bun:test';
 
 import { boolean, double, record } from 'fast-check';
 
-import { oracle } from '../../../../tests/oracle';
-import { range } from '../../../../tests/range';
+import { oracle } from '../../../../tests/support/oracle';
+import { range } from '../../../../tests/support/range';
 import { swing, type Moving } from '../../src/spring';
 import { pulled, restAt } from '../../src/turnAngles';
 
