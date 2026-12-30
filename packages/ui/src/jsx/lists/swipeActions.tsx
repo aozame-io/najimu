@@ -29,6 +29,12 @@ export type SwipeActionsProps = {
   children?: ReactNode;
 };
 
+/** How far the row moves when it opens: as wide as what is behind it. */
+function measure(content: HTMLElement | null, actions: HTMLElement | null): void {
+  const width = String(actions?.offsetWidth ?? 0);
+  content?.parentElement?.style.setProperty('--shown', `${width}px`);
+}
+
 /**
  * A row of a list with actions behind it, as phone apps have them: pushing the row aside with a
  * finger shows them. The button at its end shows them too, for the mouse, the keyboard and screen
@@ -44,9 +50,8 @@ export function SwipeActions({ label, actions, children }: SwipeActionsProps) {
   const isOpenRef = useRef(isOpen);
   useEffect(() => {
     isOpenRef.current = isOpen;
-    // How far the row moves: as wide as what is behind it
-    const width = actionsRef.current?.offsetWidth ?? 0;
-    contentRef.current?.parentElement?.style.setProperty('--shown', `${String(width)}px`);
+    // Only an open row: a closed one does not need it, and each of a thousand would lay the page out
+    if (isOpen) measure(contentRef.current, actionsRef.current);
   });
   useEffect(() => {
     const [content, panel] = [contentRef.current, actionsRef.current];
@@ -55,7 +60,10 @@ export function SwipeActions({ label, actions, children }: SwipeActionsProps) {
       content,
       actions: panel,
       isOpen: () => isOpenRef.current,
-      setOpen: setIsOpen,
+      setOpen: (open) => {
+        if (open) measure(content, panel);
+        setIsOpen(open);
+      },
     });
   }, []);
   const close = (): void => {
@@ -81,7 +89,10 @@ export function SwipeActions({ label, actions, children }: SwipeActionsProps) {
           label={label}
           aria-expanded={isOpen ? 'true' : 'false'}
           aria-controls={id}
-          onClick={() => setIsOpen(!isOpen)}
+          onClick={() => {
+            if (!isOpen) measure(contentRef.current, actionsRef.current);
+            setIsOpen(!isOpen);
+          }}
         />
       </div>
       <div ref={actionsRef} id={id} className={s['swipe-actions']}>

@@ -7,6 +7,7 @@ import { useEffect, useRef, type ReactNode } from '#jsx';
 import { cx } from '../../shared/dom';
 import { Icon } from '../icons/icon';
 import { ariaBool } from '../lib/aria';
+import { useKept, useNow } from '../lists/useKept';
 import type { ListItem } from '../select/listNav';
 import { byGroup, optionId, optionIds } from '../select/optionId';
 
@@ -49,32 +50,41 @@ export function Options<T extends ListItem>({
   }, [activeId]);
   const ids = optionIds(id, items);
   const chosen = new Set(selected);
+  // The arrows and each letter draw the list again: of thousands, only the options that changed
+  const kept = useKept();
+  const now = useNow({ items, onChoose });
+  const choose = (option: string): void => {
+    const item = now.current.items.find((one) => one.id === option);
+    if (item !== undefined && item.disabled !== true) now.current.onChoose(item);
+  };
   const option = (item: T): ReactNode => {
-    const isSelected = chosen.has(item.id);
-    return (
+    const { id: own, title, description, icon, disabled = false } = item;
+    const isSelected = chosen.has(own);
+    const isActive = own === active;
+    const optionOf = ids.get(own);
+    const [start, end] = [before?.(item), after?.(item)];
+    const from = [optionOf, title, description, icon, disabled, isSelected, isActive, start, end];
+    return kept(own, from, () => (
       // oxlint-disable-next-line jsx-a11y/click-events-have-key-events, jsx-a11y/interactive-supports-focus -- キーとフォーカスは、持ち主の欄かリストが受ける（aria-activedescendant）
       <div
-        key={item.id}
-        id={ids.get(item.id)}
-        className={cx(s['option'], item.id === active && s['is-active'])}
-        data-active={item.id === active ? '' : undefined}
+        id={optionOf}
+        className={cx(s['option'], isActive && s['is-active'])}
+        data-active={isActive ? '' : undefined}
         role="option"
         aria-selected={ariaBool(isSelected)}
-        aria-disabled={item.disabled === true ? 'true' : undefined}
-        onClick={() => {
-          if (item.disabled !== true) onChoose(item);
-        }}
+        aria-disabled={disabled ? 'true' : undefined}
+        onClick={() => choose(own)}
       >
-        {before?.(item)}
-        {item.icon === undefined ? null : <Icon name={item.icon} />}
+        {start}
+        {icon === undefined ? null : <Icon name={icon} />}
         <span className={s['text']}>
-          {item.title}
-          {item.description === undefined ? null : <small>{item.description}</small>}
+          {title}
+          {description === undefined ? null : <small>{description}</small>}
         </span>
-        {after?.(item)}
+        {end}
         <span className={s['check']}>{isSelected ? <Icon name={CheckIcon} /> : null}</span>
       </div>
-    );
+    ));
   };
   return (
     // Chrome lets the Tab key into anything that scrolls, unless it has a `tabindex`

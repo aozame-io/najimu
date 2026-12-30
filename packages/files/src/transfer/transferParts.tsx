@@ -1,9 +1,9 @@
 /** @jsxRuntime automatic */
 /** @jsxImportSource #jsx */
-import { wordsOf } from '#core/internal';
+import { numberFormat, wordsOf } from '#core/internal';
 import { CheckIcon, CloseIcon, FileIcon } from '#icons';
 import { Button, IconButton, useLocale, VisuallyHidden, Progress, Spinner } from '#ui';
-import { enCommon, enActions, cx, Icon, isShown, Picture } from '#ui/internal';
+import { enCommon, enActions, cx, Icon, isShown, Picture, useKept, useNow } from '#ui/internal';
 
 import { useEnded, type Transfer, type TransferCalls, type TransferWords } from './transfer';
 
@@ -28,7 +28,7 @@ export function TransferRow<T extends Transfer>(props: RowProps<T>) {
   const { item, words, onCancel, onRetry, onRemove } = props;
   const { name, detail, src, busy = false, progress, done = false, error } = item;
   const own = useWords();
-  const percent = new Intl.NumberFormat(useLocale(undefined), { style: 'percent' });
+  const percent = numberFormat(useLocale(undefined), { style: 'percent' });
   const hasError = isShown(error) && !busy;
   const isDone = done && !busy;
   const end = busy ? onCancel : onRemove;
@@ -133,15 +133,34 @@ type ListProps<T extends Transfer> = TransferCalls<T> & {
 
 /** Files on their way, one below the other. */
 export function TransferList<T extends Transfer>(props: ListProps<T>) {
-  const { label, items, words, className, ...calls } = props;
+  const { label, items, words, className, onCancel, onRetry, onRemove } = props;
+  // How far a file has come changes many times a second: of a thousand rows, only the one of that file
+  const kept = useKept();
+  const now = useNow(props);
+  const call =
+    (name: keyof TransferCalls<T>) =>
+    ({ id }: T): void => {
+      const item = now.current.items.find((one) => one.id === id);
+      if (item !== undefined) now.current[name]?.(item);
+    };
+  const calls: TransferCalls<T> = {
+    onCancel: onCancel === undefined ? undefined : call('onCancel'),
+    onRetry: onRetry === undefined ? undefined : call('onRetry'),
+    onRemove: onRemove === undefined ? undefined : call('onRemove'),
+  };
+  const has = Object.values(calls).map((one) => one === undefined);
   return (
     <div className={className}>
       <ul className={s['transfers']} aria-label={label} tabIndex={-1}>
-        {items.map((item) => (
-          <li key={item.id} className={s['transfer']}>
-            <TransferRow {...calls} item={item} words={words} />
-          </li>
-        ))}
+        {items.map((item) => {
+          const { id, name, detail, src, busy, progress, done, error } = item;
+          const from = [name, detail, src, busy, progress, done, error, words.going, ...has];
+          return kept(id, from, () => (
+            <li className={s['transfer']}>
+              <TransferRow {...calls} item={item} words={words} />
+            </li>
+          ));
+        })}
       </ul>
       <TransferSaid items={items} words={words} />
     </div>

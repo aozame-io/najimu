@@ -4,7 +4,7 @@ import { wordsOf } from '#core/internal';
 import { WarningIcon } from '#icons';
 import { useMemo, useRef, useState } from '#jsx';
 import { useLocale, VisuallyHidden } from '#ui';
-import { ariaBool, cx, Icon, type KeyEvent } from '#ui/internal';
+import { ariaBool, cx, Icon, useKept, useNow, type KeyEvent } from '#ui/internal';
 
 import { traceRows, traceTicks, traceTimes, type TraceRow, type TraceSpan } from './traceRows';
 import { enTrace } from './wordsLogs';
@@ -112,6 +112,9 @@ export function TraceView({
     else return;
     event.preventDefault();
   };
+  // The arrows go from row to row: of thousands, only the two that changed are drawn
+  const kept = useKept();
+  const now = useNow(onSelect);
   return (
     <div className={cx(s['trace'], className)}>
       {services.length < 2 ? null : (
@@ -145,25 +148,31 @@ export function TraceView({
           const failed = span.error !== undefined && span.error !== false;
           const why = typeof span.error === 'string' ? span.error : words.traceFailed;
           const took = write(span.duration);
-          return (
+          const isClosed = closed.has(span.id);
+          const isSelected = span.id === selected;
+          const isStop = span.id === stop;
+          const color = colorOf(span.service);
+          const began = words.traceFrom(write(span.start - times.start));
+          const own = [span.name, span.service, color, failed, why, took, began];
+          const place = [depth, at, of, hasParts, left, width, isClosed, isSelected, isStop];
+          return kept(span.id, [...own, ...place], () => (
             // oxlint-disable-next-line jsx-a11y/click-events-have-key-events -- the tree has the keys of all rows
             <div
-              key={span.id}
               data-span={span.id}
               role="treeitem"
               aria-level={depth + 1}
               aria-posinset={at + 1}
               aria-setsize={of}
-              aria-expanded={hasParts ? ariaBool(!closed.has(span.id)) : undefined}
-              aria-selected={ariaBool(span.id === selected)}
-              tabIndex={span.id === stop ? 0 : -1}
-              className={cx(s['row'], span.id === selected && s['is-selected'])}
+              aria-expanded={hasParts ? ariaBool(!isClosed) : undefined}
+              aria-selected={ariaBool(isSelected)}
+              tabIndex={isStop ? 0 : -1}
+              className={cx(s['row'], isSelected && s['is-selected'])}
               onClick={(event: { target: unknown }) => {
                 setFocused(span.id);
                 const { target } = event;
                 if (hasParts && target instanceof Element && target.closest('[data-toggle]'))
-                  toggle(span.id, !closed.has(span.id));
-                else onSelect?.(span.id);
+                  toggle(span.id, !isClosed);
+                else now.current?.(span.id);
               }}
             >
               <span
@@ -172,11 +181,7 @@ export function TraceView({
                 style={{ paddingInlineStart: `${String(Math.min(depth, 12) * 14)}px` }}
               >
                 <span
-                  className={cx(
-                    s['toggle'],
-                    !hasParts && s['is-none'],
-                    closed.has(span.id) && s['is-closed'],
-                  )}
+                  className={cx(s['toggle'], !hasParts && s['is-none'], isClosed && s['is-closed'])}
                   data-toggle={hasParts ? '' : undefined}
                 />
                 {failed ? (
@@ -193,9 +198,7 @@ export function TraceView({
                 {' '}
                 {took}
                 <VisuallyHidden>
-                  {[words.traceFrom(write(span.start - times.start)), ...(failed ? [why] : [])]
-                    .map((part) => `, ${part}`)
-                    .join('')}
+                  {[began, ...(failed ? [why] : [])].map((part) => `, ${part}`).join('')}
                 </VisuallyHidden>
               </span>
               <span className={s['track']}>
@@ -204,12 +207,12 @@ export function TraceView({
                   style={{
                     left: `${left.toFixed(3)}%`,
                     width: `${width.toFixed(3)}%`,
-                    background: colorOf(span.service),
+                    background: color,
                   }}
                 />
               </span>
             </div>
-          );
+          ));
         })}
       </div>
     </div>

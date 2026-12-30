@@ -4,7 +4,16 @@ import { wordsOf, useKeptFocus } from '#core/internal';
 import { PlayIcon } from '#icons';
 import type { ReactNode } from '#jsx';
 import { type LookProps, VisuallyHidden, Skeleton } from '#ui';
-import { enCommon, cx, lookOf, LoadLine, loadState, formatTime } from '#ui/internal';
+import {
+  enCommon,
+  cx,
+  lookOf,
+  LoadLine,
+  loadState,
+  formatTime,
+  useKept,
+  useNow,
+} from '#ui/internal';
 
 import { Cover } from './cover';
 import type { Track } from './playQueue';
@@ -51,18 +60,22 @@ function Bars({ moving }: { moving: boolean }) {
 
 /** What every row is told of the list. */
 type Shared = {
-  current: string | undefined;
-  playing: boolean;
-  onPlay: (track: Track) => void;
+  onPlay: (id: string) => void;
   covers: boolean;
-  actions: ((track: Track) => ReactNode) | undefined;
+  hasActions: boolean;
 };
 
-function Row(props: { track: Track; place: number; list: Shared }) {
-  const { track, place, list } = props;
+type RowProps = {
+  track: Track;
+  place: number;
+  isCurrent: boolean;
+  isPlaying: boolean;
+  actions: ReactNode;
+  list: Shared;
+};
+
+function Row({ track, place, isCurrent, isPlaying, actions, list }: RowProps) {
   const words = useWords();
-  const isCurrent = track.id === list.current;
-  const isPlaying = isCurrent && list.playing;
   // Played from a queue, it leaves the queue
   const keptRef = useKeptFocus();
   return (
@@ -72,7 +85,7 @@ function Row(props: { track: Track; place: number; list: Shared }) {
         className={s['main']}
         disabled={track.disabled}
         aria-current={isCurrent ? 'true' : undefined}
-        onClick={() => list.onPlay(track)}
+        onClick={() => list.onPlay(track.id)}
       >
         <span className={s['lead']}>
           {list.covers ? <Cover src={track.artwork} /> : null}
@@ -94,9 +107,7 @@ function Row(props: { track: Track; place: number; list: Shared }) {
         {isPlaying ? <VisuallyHidden>{words.nowPlaying}</VisuallyHidden> : null}
       </button>
       {track.album === undefined ? null : <span className={s['album']}>{track.album}</span>}
-      {list.actions === undefined ? null : (
-        <span className={s['actions']}>{list.actions(track)}</span>
-      )}
+      {list.hasActions ? <span className={s['actions']}>{actions}</span> : null}
       <span className={s['duration']}>
         {track.duration === undefined ? null : formatTime(track.duration)}
       </span>
@@ -125,6 +136,14 @@ export function TrackList({
   const words = useWords();
   const load = loadState(words, { loading, error });
   const none = tracks.length === 0;
+  // The next track, and play and pause, change one or two rows of a long list
+  const kept = useKept();
+  const now = useNow({ tracks, onPlay });
+  const play = (id: string): void => {
+    const track = now.current.tracks.find((one) => one.id === id);
+    if (track !== undefined) now.current.onPlay(track);
+  };
+  const list = { onPlay: play, covers, hasActions: actions !== undefined };
   return (
     <div {...lookOf(s['track-list'], look)} aria-busy={load.busy}>
       {none && load.isLoading ? (
@@ -134,14 +153,19 @@ export function TrackList({
       ) : null}
       {none ? null : (
         <ol className={s['rows']} aria-label={label}>
-          {tracks.map((track, i) => (
-            <Row
-              key={track.id}
-              track={track}
-              place={i + 1}
-              list={{ current, playing, onPlay, covers, actions }}
-            />
-          ))}
+          {tracks.map((track, i) => {
+            const { id, title, artist, album, artwork, duration, disabled } = track;
+            const isCurrent = id === current;
+            const own = {
+              isCurrent,
+              isPlaying: isCurrent && playing,
+              actions: actions?.(track),
+              place: i + 1,
+            };
+            const about = [title, artist, album, artwork, duration, disabled];
+            const from = [words, ...about, ...Object.values(own), covers, list.hasActions];
+            return kept(id, from, () => <Row track={track} {...own} list={list} />);
+          })}
         </ol>
       )}
       {none && load.isLoading ? null : <LoadLine state={load} onRetry={onRetry} />}

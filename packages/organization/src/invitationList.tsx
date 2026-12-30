@@ -3,7 +3,7 @@
 import { useKeptFocus, wordsOf } from '#core/internal';
 import { useEffect, useState } from '#jsx';
 import { Badge, BusyArea, Button, List, RelativeTime, type ListProps } from '#ui';
-import { cx } from '#ui/internal';
+import { cx, useKept, useNow } from '#ui/internal';
 
 import { roleTitle, type Role } from './roles';
 import { enMembers } from './wordsMembers';
@@ -54,6 +54,10 @@ function useClock(given: Moment | undefined): number | undefined {
   }, [given]);
   return given === undefined ? clock : new Date(given).getTime();
 }
+
+/** As a number: a `Date` that is made for each draw is not the same one. */
+const timeOf = (moment: Moment | undefined): number | undefined =>
+  moment === undefined ? undefined : new Date(moment).getTime();
 
 type RowProps = {
   invitation: Invitation;
@@ -113,24 +117,43 @@ function Row({ invitation, role, isExpired, now, onResend, onRevoke }: RowProps)
 /** The invitations that nobody has answered yet: when each was sent, how long it works, and a way to take it back. */
 export function InvitationList<T extends Invitation>(props: InvitationListProps<T>) {
   const { invitations, roles, onResend, onRevoke, now, ...list } = props;
+  const words = useWords();
   const clock = useClock(now);
+  // An invitation that is sent again or taken back changes one row
+  const kept = useKept();
+  const latest = useNow({ invitations, onResend, onRevoke });
+  const call = (name: 'onResend' | 'onRevoke', id: string): void => {
+    const invitation = latest.current.invitations.find((one) => one.id === id);
+    if (invitation !== undefined) latest.current[name]?.(invitation);
+  };
   return (
     <div className={s['members']}>
       <List {...list} items={invitations}>
-        {(invitation) => (
-          <Row
-            invitation={invitation}
-            role={roleTitle(roles, invitation.role)}
-            isExpired={
-              clock !== undefined &&
-              invitation.expires !== undefined &&
-              new Date(invitation.expires).getTime() <= clock
-            }
-            now={now}
-            onResend={onResend === undefined ? undefined : () => onResend(invitation)}
-            onRevoke={onRevoke === undefined ? undefined : () => onRevoke(invitation)}
-          />
-        )}
+        {(invitation) => {
+          const { id, email, sent, expires, busy } = invitation;
+          const role = roleTitle(roles, invitation.role);
+          const end = timeOf(expires);
+          const isExpired = clock !== undefined && end !== undefined && end <= clock;
+          const has = [onResend === undefined, onRevoke === undefined];
+          const from = [
+            words,
+            email,
+            role,
+            timeOf(sent),
+            end,
+            busy,
+            isExpired,
+            timeOf(now),
+            ...has,
+          ];
+          return kept(id, from, () => (
+            <Row
+              {...{ invitation, role, isExpired, now }}
+              onResend={onResend === undefined ? undefined : () => call('onResend', id)}
+              onRevoke={onRevoke === undefined ? undefined : () => call('onRevoke', id)}
+            />
+          ));
+        }}
       </List>
     </div>
   );
