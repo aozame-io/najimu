@@ -108,35 +108,38 @@
   --najimu-backdrop: rgb(0 0 0 / 40%);
 }
 
-[data-najimu-theme="dark"] {
-  --najimu-bg: var(--najimu-base-gray-950);
-  --najimu-surface: var(--najimu-base-gray-850);
-  --najimu-surface-raised: color-mix(in srgb, var(--najimu-surface) 96%, var(--najimu-text));
-  --najimu-surface-hover: var(--najimu-base-gray-800);
-  --najimu-border: var(--najimu-base-gray-750);
-  --najimu-track: color-mix(in srgb, var(--najimu-text) 15%, transparent);
-  --najimu-text: var(--najimu-base-gray-150);
-  --najimu-text-muted: var(--najimu-base-gray-400);
-  --najimu-accent: var(--najimu-base-ink-100);
-  --najimu-accent-soft: color-mix(in srgb, var(--najimu-accent) 20%, transparent);
-  --najimu-on-accent: var(--najimu-base-gray-1000);
-  --najimu-accent-hover-tint: var(--najimu-base-gray-550);
-  --najimu-accent-lightness: max(l, 0.72);
-  --najimu-accent-mark-lightness: max(l, 0.66);
-  --najimu-danger: var(--najimu-base-red-300);
-  --najimu-danger-soft: var(--najimu-base-red-900);
-  --najimu-on-danger: var(--najimu-base-gray-1000);
-  --najimu-success: var(--najimu-base-green-300);
-  --najimu-success-soft: var(--najimu-base-green-900);
-  --najimu-warning: var(--najimu-base-amber-300);
-  --najimu-warning-soft: var(--najimu-base-amber-900);
-  --najimu-code-comment: var(--najimu-base-gray-400);
-  --najimu-code-string: var(--najimu-base-green-300);
-  --najimu-code-keyword: var(--najimu-base-purple-300);
-  --najimu-code-number: var(--najimu-base-amber-300);
-  --najimu-code-tag: var(--najimu-base-red-300);
-  --najimu-code-attr: var(--najimu-base-blue-300);
-  --najimu-shadow-m: 0 6px 24px rgb(0 0 0 / 40%);
+/* Paper is white: the dark theme is printed in the light colors, as the browsers do it for `system` */
+@media not print {
+  [data-najimu-theme="dark"] {
+    --najimu-bg: var(--najimu-base-gray-950);
+    --najimu-surface: var(--najimu-base-gray-850);
+    --najimu-surface-raised: color-mix(in srgb, var(--najimu-surface) 96%, var(--najimu-text));
+    --najimu-surface-hover: var(--najimu-base-gray-800);
+    --najimu-border: var(--najimu-base-gray-750);
+    --najimu-track: color-mix(in srgb, var(--najimu-text) 15%, transparent);
+    --najimu-text: var(--najimu-base-gray-150);
+    --najimu-text-muted: var(--najimu-base-gray-400);
+    --najimu-accent: var(--najimu-base-ink-100);
+    --najimu-accent-soft: color-mix(in srgb, var(--najimu-accent) 20%, transparent);
+    --najimu-on-accent: var(--najimu-base-gray-1000);
+    --najimu-accent-hover-tint: var(--najimu-base-gray-550);
+    --najimu-accent-lightness: max(l, 0.72);
+    --najimu-accent-mark-lightness: max(l, 0.66);
+    --najimu-danger: var(--najimu-base-red-300);
+    --najimu-danger-soft: var(--najimu-base-red-900);
+    --najimu-on-danger: var(--najimu-base-gray-1000);
+    --najimu-success: var(--najimu-base-green-300);
+    --najimu-success-soft: var(--najimu-base-green-900);
+    --najimu-warning: var(--najimu-base-amber-300);
+    --najimu-warning-soft: var(--najimu-base-amber-900);
+    --najimu-code-comment: var(--najimu-base-gray-400);
+    --najimu-code-string: var(--najimu-base-green-300);
+    --najimu-code-keyword: var(--najimu-base-purple-300);
+    --najimu-code-number: var(--najimu-base-amber-300);
+    --najimu-code-tag: var(--najimu-base-red-300);
+    --najimu-code-attr: var(--najimu-base-blue-300);
+    --najimu-shadow-m: 0 6px 24px rgb(0 0 0 / 40%);
+  }
 }
 
 /*

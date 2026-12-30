@@ -206,6 +206,41 @@ export default function Sources() {
 }
 ```
 
+### A line over the bars
+
+A series with `shape: 'line'` is a line over the bars: the mean of the last days, or a plan. It has the same value axis as the bars, so its numbers are of the same
+kind. With `stacked` it is no part of the bar. The chart does not work out a mean itself: put it in your rows.
+
+```tsx file=src/DailyOrders.tsx live=330
+import { BarChart } from '@najimu/charts/react';
+
+const counts = [4, 7, 3, 9, 12, 1, 0, 6, 8, 11, 5, 9, 2, 1];
+const days = counts.map((orders, at) => {
+  const week = counts.slice(at - 6, at + 1);
+  return {
+    day: `12/${at + 1}`,
+    orders,
+    // The first days have no whole week before them
+    mean: at < 6 ? null : week.reduce((sum, count) => sum + count, 0) / 7,
+  };
+});
+
+export default function DailyOrders() {
+  return (
+    <BarChart
+      label="Orders by day"
+      data={days}
+      x="day"
+      format={{ maximumFractionDigits: 1 }}
+      series={[
+        { key: 'orders', label: 'Orders' },
+        { key: 'mean', label: 'Mean of 7 days', shape: 'line' },
+      ]}
+    />
+  );
+}
+```
+
 ## Lines
 
 `LineChart` shows how numbers change along an order, most often time. The numbers of all series show for the place
@@ -982,6 +1017,11 @@ export const style = `<style>${css.join('\n')}</style>`;
   compression takes most of it away again. With many different charts on a page, `styles.css` can be the smaller one: compare the two.
 - `@najimu/core/styles.css` goes along once. It has the `--najimu-` variables that all of them use.
 - **Not in an app that a bundler builds.** There the charts bring their styles themselves, and these files would add them a second time.
+
+## On paper
+
+The bars, the colors and the marks of the legend are printed also where the browser leaves out backgrounds. A chart is not cut in two between pages, and
+the link to a table that is closed is left out: open the table to print its numbers too.
 
 ## What is not here
 

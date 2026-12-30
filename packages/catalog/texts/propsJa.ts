@@ -1964,8 +1964,10 @@ export const PROPS_JA: Readonly<Record<string, string>> = {
     '`Stat` のように自分で題名を出すもののため。題名は `editing` の間だけ見えます。',
   'Periods to choose with one press, beside the calendar: `Last 7 days`, `This month`.':
     'カレンダーの横に並ぶ、1 回押すだけで選べる期間。`Last 7 days` や `This month` など。',
-  'In a line chart, a broken line: for what is not measured now, such as last month or a forecast.':
-    '折れ線グラフで破線にします。先月の数や予測など、今測ったものではない数のため。',
+  'In a bar chart, `line` draws it as a line over the bars, on the same axis: the mean of the last days, or a plan. It is no part of a stack. With `stacked="share"` its numbers are shares, such as `0.5`.':
+    '棒グラフで `line` にすると、棒の上に線で描きます。軸は棒と同じです。直近の数日の平均や、計画の数に使います。積み上げには入りません。`stacked="share"` のとき、数は `0.5` のような割合で書きます。',
+  'For a line, a broken one: for what is not measured now, such as last month or a forecast.':
+    '線を破線にします。先月の数や予測など、今測ったものではない数のため。',
   'The key of a few words about each of its numbers, such as `of 4 calls` beside a share. They show after the number on hover and in the table. A row without them has only its number.':
     'それぞれの数に添える短い言葉のキー。割合の横の「4 件のうち」など。ポインターを重ねたときと表で、数の後ろに出ます。言葉の無い行は数だけです。',
   'What it is, written on the line: `Goal`.': '何の線か。線の上に書きます。`Goal` など。',

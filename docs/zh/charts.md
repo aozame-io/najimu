@@ -198,6 +198,41 @@ export default function Sources() {
 }
 ```
 
+### 柱子上方的线 {#a-line-over-the-bars}
+
+带有 `shape: 'line'` 的系列画成柱子上方的线：用于最近几天的平均值或计划值。它与柱子共用数值轴，因此应是同一类数字。
+使用 `stacked` 时，它不计入柱子。图表不会自行计算平均值，请把它放进你的数据行。
+
+```tsx file=src/DailyOrders.tsx live=330
+import { BarChart } from '@najimu/charts/react';
+
+const counts = [4, 7, 3, 9, 12, 1, 0, 6, 8, 11, 5, 9, 2, 1];
+const days = counts.map((orders, at) => {
+  const week = counts.slice(at - 6, at + 1);
+  return {
+    day: `12/${at + 1}`,
+    orders,
+    // The first days have no whole week before them
+    mean: at < 6 ? null : week.reduce((sum, count) => sum + count, 0) / 7,
+  };
+});
+
+export default function DailyOrders() {
+  return (
+    <BarChart
+      label="Orders by day"
+      data={days}
+      x="day"
+      format={{ maximumFractionDigits: 1 }}
+      series={[
+        { key: 'orders', label: 'Orders' },
+        { key: 'mean', label: 'Mean of 7 days', shape: 'line' },
+      ]}
+    />
+  );
+}
+```
+
 ## 折线图 {#lines}
 
 `LineChart` 显示数字沿某个顺序（通常是时间）的变化。指针所在的位置会显示所有系列的数字。除上面的属性外，它还接受 `area`：
@@ -953,9 +988,14 @@ export const style = `<style>${css.join('\n')}</style>`;
 - `@najimu/core/styles.css` 也要放一次，其中有所有图表都使用的 `--najimu-` 变量。
 - **用打包工具构建的应用不要使用这些文件。** 图表会自己带上样式，再加这些文件就会重复。
 
+## 打印到纸上 {#on-paper}
+
+即使浏览器不打印背景，柱子、颜色和图例的标记也会出现在纸上。图表不会被分到两页。
+收起的表格的链接不会打印；要同时打印数字，请先展开表格。
+
 ## 这里没有的 {#what-is-not-here}
 
 任何有两条数值轴的图表。这类图表请使用图表库，并把上面的图表颜色交给它。
 世界地图在 [`@najimu/maps`](./maps.md) 中。
 
-<!-- translated from: f5cbcfd9f631 -->
+<!-- translated from: 6a58baa2b635 -->

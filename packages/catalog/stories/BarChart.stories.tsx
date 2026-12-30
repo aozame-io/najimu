@@ -79,6 +79,30 @@ export const Shares: StoryObj<BarChartProps> = {
   },
 };
 
+/** A series with `shape: 'line'` is a line over the bars, on the same axis: here the mean of seven days. It is no part of a stack. */
+export const LineOver: StoryObj<BarChartProps> = {
+  args: {
+    label: 'Visits by day',
+    data: DAYS.map((row, at) => {
+      const week = DAYS.slice(Math.max(0, at - 6), at + 1).flatMap(({ visits }) => visits ?? []);
+      return {
+        ...row,
+        mean: at < 6 ? null : week.reduce((sum, visits) => sum + visits, 0) / week.length,
+      };
+    }),
+    x: 'day',
+    xLabel: 'Day',
+    format: { maximumFractionDigits: 0 },
+    series: [
+      { key: 'visits', label: 'Visits' },
+      { key: 'mean', label: 'Mean of 7 days', shape: 'line' },
+    ],
+  },
+  play: inEnglish(async ({ canvas }) => {
+    await expect(canvas.getByRole('list')).toHaveTextContent('VisitsMean of 7 days');
+  }),
+};
+
 /** `rowColor` colors single bars, and `rowColors` says what the colors mean: in the legend, on hover and in the table. */
 export const Colors: StoryObj<BarChartProps> = {
   args: {

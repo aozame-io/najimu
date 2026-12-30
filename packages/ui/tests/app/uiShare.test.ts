@@ -179,7 +179,7 @@ describe('ShareImage', () => {
       Bun.file(join(import.meta.dir, '../../../theme/src/tokens', `${name}.css`)).text();
     const base = await text('base');
     const [, light = '', dark = ''] =
-      /\[data-najimu-theme="light"\],(?<light>[\s\S]*?)\n\}\s*\[data-najimu-theme="dark"\] \{(?<dark>[\s\S]*?)\n\}/u.exec(
+      /\[data-najimu-theme="light"\],(?<light>[\s\S]*?)\n\}[^{}]*\{\s*\[data-najimu-theme="dark"\] \{(?<dark>[\s\S]*?)\n {2}\}/u.exec(
         await text('purpose'),
       ) ?? [];
     const token = (css: string, name: string): string | undefined => {
