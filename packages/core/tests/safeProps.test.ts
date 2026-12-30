@@ -62,6 +62,20 @@ describe('safeProps', () => {
       expect(safeProps({ [name]: action })).toEqual({ [name]: action });
     },
   );
+  test('looks at what is no string as the text it becomes in the page', () => {
+    const [script = ''] = SCRIPTS;
+    const given: Record<string, unknown> = {
+      href: [script],
+      formAction: [[script]],
+      action: { toString: () => script },
+      onclick: ['alert(1)'],
+      onFocus: { a: 1 },
+    };
+    expect(safeProps(given)).toEqual({});
+    expect(safeHref([script] as unknown as string)).toEqual({});
+    const kept = { href: ['/save'], action: undefined, onClick: undefined, onBlur: false };
+    expect(safeProps(kept)).toBe(kept);
+  });
   test('a text that only looks like one stays', () => {
     const props = { title: 'javascript:alert(1)', 'data-online': 'yes', value: 'innerHTML' };
     expect(safeProps(props)).toBe(props);
