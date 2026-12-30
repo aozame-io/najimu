@@ -205,7 +205,7 @@ export default function MyDashboard() {
 
 - **添加**：把列表中的卡片拖到想放的位置。移到仪表盘上时，卡片会变成小组件。点按卡片时，会放到第一个空位。同一个小组件可以放多个
 - **移动和调整大小**：拖动小组件来移动，拖动任意一条边或一个角来调整大小。放到另一个小组件上时，两者交换位置。小组件之间总会留出一点空隙。变大时挡住位置的小组件会下移。在仪表盘外松开时，会放到最近的边缘。按 <kbd>Esc</kbd> 取消
-- **更改显示的内容**：点按小组件，会打开一个面板，其中有标题、你的 `fields`、位置和大小
+- **更改显示的内容**：点按小组件，会打开一个面板，其中有标题、你的 `fields`、位置和大小。点按面板中的“复制一份”，会再添加一个设置相同的小组件。移除按钮也在那里
 - **用键盘**：在小组件上按方向键移动，在角上按方向键调整大小。<kbd>Enter</kbd> 打开面板，<kbd>Delete</kbd> 移除
 
 列表和面板都可以拖动边缘来改变宽度，也可以关闭。在狭窄的地方，两者也在侧面：
@@ -220,6 +220,29 @@ export default function MyDashboard() {
 - `fields` 是用户可以设置的项目。每一项在面板中有一个控件，它的值在 `draw` 的 `settings` 中。`text`、`number`、`switch` 和 `select` 不够用时，`editor` 可以在下方放置你自己的控件
 - `minSize` 和 `maxSize` 是最小和最大的大小，以圆点的间距计算。两者相同时，不能调整大小
 - 小组件的大小由用户决定。因此请给图表和 `BarList` 加上 [`height="fill"`](../charts.md#as-high-as-its-place)
+
+### 从 `Dashboard` 迁移 {#from-a-dashboard}
+
+用 [`Dashboard`](#arranging-the-widgets) 保存的宽和高是列数和行数，而 `WidgetDashboard` 用的是圆点的数量。这样改写后，顺序不变，一列的宽度为 15。
+
+```ts file=src/fromDashboard.ts
+import type { DashboardItem, WidgetPlace } from '@najimu/dashboard';
+
+export function widgetsFrom(items: readonly DashboardItem[]): WidgetPlace[] {
+  let [column, row, below] = [1, 1, 1];
+  return items.map(({ id, width = 1, height = 1 }) => {
+    const size = { width: width * 15, height: height * 10 };
+    // No room in this row: on to the next one
+    if (column + size.width > 61) [column, row] = [1, below];
+    const place = { id, widget: id, column, row, ...size };
+    column += size.width;
+    below = Math.max(below, row + size.height);
+    return place;
+  });
+}
+```
+
+`widget` 是 `widgets` 中的名称。这个例子使用原来的 `id`。
 
 ### 变小后显示得更少 {#a-small-widget-shows-less}
 
@@ -516,4 +539,4 @@ export default function Health() {
 Najimu 的目录中，“Examples / Shop overview”是一个完成的页面：顶部是时间段，下面是八个小组件，还可以添加、撤销和恢复最初的排列。
 它的源代码在 `packages/catalog/stories/shop` 中。
 
-<!-- translated from: d33401025dea -->
+<!-- translated from: 0b656af2ba3b -->

@@ -199,6 +199,11 @@
   box-shadow: 0 0 0 1px var(--najimu-accent-mark);
 }
 
+/* It was just added: one sees where it is */
+.widget.is-new .card {
+  border-color: var(--najimu-accent-mark);
+}
+
 /* Where it goes when it is let go */
 .target,
 .is-sized::before,
@@ -483,6 +488,12 @@ button.corner:dir(rtl) {
 .fields {
   display: grid;
   gap: var(--najimu-space-l);
+}
+
+.last {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
 }
 
 .numbers {

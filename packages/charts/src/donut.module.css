@@ -149,7 +149,10 @@
 }
 
 .is-filling > .ring {
-  width: min(100cqh, 45cqw);
+  --names: 130px;
+
+  width: min(100cqh, 45cqw, 100cqw - var(--names) - var(--najimu-space-2xl));
+  container-type: inline-size;
 }
 
 .is-filling > .parts {
@@ -158,17 +161,30 @@
 }
 
 .is-filling .total {
-  font-size: clamp(var(--najimu-text-s), 14cqmin, var(--najimu-text-xl));
+  font-size: clamp(var(--najimu-text-s), 20cqi, var(--najimu-text-xl));
 }
 
-@container (max-width: 280px) {
+/* Above them, where that leaves more room for the ring */
+@container (max-width: 280px) and (min-height: 200px) {
   .is-filling > .ring {
     width: min(100cqw, 50cqh);
   }
 }
 
-/* No room for the names: they are still there for screen readers */
-@container (max-height: 6em) or (max-width: 12em) {
+/* Beside a ring in a narrow place there is no room for the shares: only screen readers read them there */
+@container (max-width: 290px) and (max-height: 199.9px) {
+  .is-filling .share {
+    position: absolute;
+    width: 1px;
+    min-width: 0;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+}
+
+/* No room for the names either */
+@container (max-height: 6em) or (max-width: 12em) or ((max-width: 220px) and (max-height: 199.9px)) {
   .is-filling > .ring {
     width: min(100cqw, 100cqh);
   }
@@ -183,8 +199,15 @@
   }
 }
 
-@container (max-height: 6em) or (max-width: 6em) {
+/* Nothing in the middle lies over the ring: what it counts goes first, and then the number */
+@container (max-width: 88px) {
   .is-filling .total + span {
+    display: none;
+  }
+}
+
+@container (max-width: 60px) {
+  .is-filling .middle {
     display: none;
   }
 }

@@ -208,7 +208,7 @@ export default function MyDashboard() {
 
 - **足す**: 一覧のカードを、置きたい所へドラッグします。ダッシュボードの上では、カードがウィジェットに変わります。カードを押すと、最初に空いている所に入ります。同じウィジェットをいくつでも置けます
 - **動かす、大きさを変える**: ウィジェットをドラッグすると動き、どの辺や角をドラッグしても大きさが変わります。ほかのウィジェットに重ねると、場所が入れ替わります。隣とはかならず少しすき間が空きます。大きくすると、じゃまになるものは下へずれます。ダッシュボードの外で離すと、いちばん近い端に置きます。<kbd>Esc</kbd> で取り消します
-- **見せる内容を変える**: ウィジェットを押すと、題名、`fields` に書いた項目、位置、大きさを変える欄が開きます
+- **見せる内容を変える**: ウィジェットを押すと、題名、`fields` に書いた項目、位置、大きさを変える欄が開きます。その欄の「複製」を押すと、同じ設定のウィジェットがもう1つ増えます。外すボタンもそこにあります
 - **キーボード**: ウィジェットの上の矢印キーで動き、角の上の矢印キーで大きさが変わります。<kbd>Enter</kbd> で編集の欄が開き、<kbd>Delete</kbd> で外れます
 
 一覧と編集の欄は、端をドラッグして幅を変えられ、閉じることもできます。狭い所でも、どちらも横に出ます。
@@ -222,6 +222,29 @@ export default function MyDashboard() {
 - `fields` には、使う人が変えられる項目を書きます。項目ごとに編集の欄へ入力欄が出て、値は `draw` の `settings` に入ります。`text`、`number`、`switch`、`select` で足りないときは、`editor` で自分の入力欄を下に出せます
 - `minSize` と `maxSize` は、最小と最大の大きさです。ドットの間隔いくつ分かで書きます。2 つを同じにすると、大きさは変えられません
 - ウィジェットの大きさは、使う人が決めたとおりになります。チャートと `BarList` には [`height="fill"`](../charts.md#as-high-as-its-place) を付けてください
+
+### `Dashboard` から移す {#from-a-dashboard}
+
+[`Dashboard`](#arranging-the-widgets) で保存した幅と高さは列と行の数ですが、`WidgetDashboard` ではドットの数です。次のように書きかえると、並び順は変わらず、1列の幅が15になります。
+
+```ts file=src/fromDashboard.ts
+import type { DashboardItem, WidgetPlace } from '@najimu/dashboard';
+
+export function widgetsFrom(items: readonly DashboardItem[]): WidgetPlace[] {
+  let [column, row, below] = [1, 1, 1];
+  return items.map(({ id, width = 1, height = 1 }) => {
+    const size = { width: width * 15, height: height * 10 };
+    // No room in this row: on to the next one
+    if (column + size.width > 61) [column, row] = [1, below];
+    const place = { id, widget: id, column, row, ...size };
+    column += size.width;
+    below = Math.max(below, row + size.height);
+    return place;
+  });
+}
+```
+
+`widget` には `widgets` に書いた名前を渡します。この例では、前の `id` と同じ名前にしています。
 
 ### 小さくすると中身が減る {#a-small-widget-shows-less}
 
@@ -525,4 +548,4 @@ export default function Health() {
 Najimu のカタログの「Examples / Shop overview」に、出来上がったページがあります。上に期間、その下に 8 つのウィジェットがあり、足す、元に戻す、最初に戻す操作もできます。
 ソースは `packages/catalog/stories/shop` にあります。
 
-<!-- translated from: d33401025dea -->
+<!-- translated from: 0b656af2ba3b -->

@@ -1,5 +1,5 @@
 /** What is set in a widget. */
-import type { DashboardWidget, WidgetField, WidgetSettings } from './widgetTypes';
+import type { DashboardWidget, WidgetField, WidgetPlace, WidgetSettings } from './widgetTypes';
 
 export type WidgetValue = WidgetSettings[string];
 
@@ -14,3 +14,15 @@ export function settingsOf(widget: DashboardWidget, set: WidgetSettings = {}): W
   });
   return { ...Object.fromEntries(initial), ...set };
 }
+
+/** What was saved, with its widget, by its id. One that the app no longer has is left out. */
+export const knownOf = (
+  items: readonly WidgetPlace[],
+  widgetWith: (name: string) => DashboardWidget | undefined,
+): ReadonlyMap<string, { place: WidgetPlace; widget: DashboardWidget }> =>
+  new Map(
+    items.flatMap((place) => {
+      const widget = widgetWith(place.widget);
+      return widget === undefined ? [] : [[place.id, { place, widget }] as const];
+    }),
+  );
