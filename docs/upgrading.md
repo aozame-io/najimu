@@ -5,8 +5,8 @@ What an app has to change when it takes a new version. A version that is not lis
 
 ## New in 0.2.0
 
-Take all `@najimu` packages of your app to 0.2.0 at once, so that they have the same version. If you have an alpha, take the `@alpha` off: that name
-stays on the last alpha, which is older. From 0.2.0-alpha.9 there is nothing to rewrite.
+Take all `@najimu` packages of your app to 0.2.0 at once, so that they have the same version. If you have an alpha of it, take the `@alpha` off:
+that name has the next version, which is still being made. From 0.2.0-alpha.9 there is nothing to rewrite.
 
 This version makes the props safer and gives every control of a form the names that HTML has. TypeScript shows most of the places to
 change. Those that it cannot show are marked with **no error**.

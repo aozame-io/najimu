@@ -5,6 +5,7 @@
 import { useEffect, useMemo, useRef, useState } from '#jsx';
 import {
   readPicture,
+  useImageDecode,
   type ReadPicture,
   type PictureError,
   type PictureFile,
@@ -43,7 +44,8 @@ export function useImageCrop(
   file: PictureFile | null | undefined,
   options: ImageCropOptions = {},
 ): ImageCropHandle {
-  const { ratio: givenRatio = 1, maxZoom = MAX_ZOOM, limit = LIMIT, start, decode } = options;
+  const { ratio: givenRatio = 1, maxZoom = MAX_ZOOM, limit = LIMIT, start } = options;
+  const decode = useImageDecode(options.decode);
   const [loaded, setLoaded] = useState<Loaded>({ status: 'empty' });
   const [placed, setPlaced] = useState<Placed>({
     crop: WHOLE,

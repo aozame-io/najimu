@@ -1528,6 +1528,10 @@
 
 `decode` 是应用自己的解码函数，用于浏览器无法显示的格式，例如 HEIC 或 TIFF。只有在浏览器显示失败后才会调用，并返回浏览器能显示的文件。
 
+## components-image--heic
+
+iPhone 的照片是 HEIC，大多数浏览器打不开。把 `@najimu/heic` 的 `decodeHeic` 传给应用的 `UiProvider`，所有组件就都能显示它。
+
 ## components-image--own-fallback
 
 `fallback` 可以在那里放别的内容，例如重试按钮。
