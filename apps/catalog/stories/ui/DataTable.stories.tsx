@@ -202,7 +202,7 @@ export const InPages: StoryObj<Args> = {
     await expect(names(canvas)).toEqual(['Dialog.tsx', 'Menu.tsx', 'Total']);
     await userEvent.click(canvas.getByRole('button', { name: 'Next page' }));
     await waitFor(() => expect(names(canvas)).not.toContain('Menu.tsx'));
-    await userEvent.click(canvas.getByRole('button', { name: 'Size' }));
+    await userEvent.click(canvas.getByRole('button', { name: 'Bytes' }));
     await expect(canvas.getByRole('button', { name: '1' })).toHaveAttribute('aria-current', 'page');
   }),
 };
