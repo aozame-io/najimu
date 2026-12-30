@@ -5,10 +5,18 @@ in the [releases on GitHub](https://github.com/aozame-io/najimu/releases).
 
 ```sh
 bun add @najimu/ui         # 0.2.0
-bun add @najimu/ui@alpha   # 0.2.1-alpha.2
+bun add @najimu/ui@alpha   # 0.2.1-alpha.3
 ```
 
 All `@najimu` packages of an app need the same version.
+
+## 0.2.1-alpha.3
+
+- `Tabs` and `TabList` take `vertical`: the tabs are one below the other, at the side of the view, and the up and down arrows go through them. See [Tabs](./components/navigation.md#views-of-one-page)
+- A `Tree` with more than 2,000 open rows only has those near what is in sight on the page, and stays fast. The search of the browser and a printed page do not have the others: give it a field that filters
+- `DocumentTabs`, and a `DragArea` with `transfer`, can be dragged in again right after a drag in the web views of apps on Mac and Linux. What is let go just as it comes over a list is no longer lost
+- A long name at the right end of a chart, such as `6/9 (Tue)`, no longer reaches out of it and makes a narrow page scroll to the side. On a phone, the last name is left out where it would run into the one before
+- `@najimu/markdown` reads Markdown with marked 18.4.4: long lists and quotes no longer slow it down, and some rare forms of tables, links and emphasis are read correctly
 
 ## 0.2.1-alpha.2
 
