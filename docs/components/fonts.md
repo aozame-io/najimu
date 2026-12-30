@@ -91,6 +91,8 @@ export default function CommentedFont() {
 
 What else `comments` takes is in [Comments](./comments.md#what-the-app-gives).
 
+<!-- props: FontPlace -->
+
 ## In a file preview
 
 `fontFiles` opens fonts in a [`FilePreview`](./files.md#with-viewers), up to 50 MB: `viewers={[fontFiles]}`.

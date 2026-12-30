@@ -227,12 +227,14 @@ export default function Files({ files, open, onOpen }: Props) {
 バンドラーでアプリを作る場合、スタイルはビューアーと一緒に入ります。CSS を扱うバンドラーなしで hono/jsx がサーバーで描くページには、`<ModelStyles />` を 1 つ置いてください。
 ビルドをしないページでは、`@najimu/ui/styles.css` のあとに `@najimu/model/styles.css` を読み込みます。
 
+<!-- props: ModelStylesProps -->
+
 ## まだ無いもの {#not-here-yet}
 
 長さの計測、断面の表示、影、AR、FBX と USDZ には対応していません。
 
 ## Props {#props}
 
-<!-- props: ModelViewerProps ModelInfo ModelAvatar ModelTerms -->
+<!-- props: ModelViewerProps ModelPlace ModelInfo ModelAvatar ModelTerms -->
 
-<!-- translated from: 771b83d4a7ce -->
+<!-- translated from: c2478938f735 -->

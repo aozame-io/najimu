@@ -76,7 +76,7 @@ also has tables of the props, made from the source, with the types they need bel
 - `SwipeActions`: [Phones and tablets](../phones.md#actions-behind-a-row)
 - `LineChart`, `BarChart`, `BarList`, `DonutChart`, `ScatterChart`, `Heatmap`, `Sparkline`, `Gauge`, `Histogram`, `BoxPlot`, `Candlestick`, `Treemap`, `Funnel`, `Waterfall`, `Sankey`: [Charts](../charts.md)
 - `TimeSeriesChart`, `StateTimeline`, `HostMap`, `ServiceMap`, `FlameGraph`: [Charts](../charts.md#numbers-that-are-watched)
-- `WorldMap`, `mapFromGeoJson`: [Maps](../maps.md)
+- `WorldMap`, `mapFromGeoJson`, `encodeRings`, `decodeRings`, `withNorthernTerritories`: [Maps](../maps.md)
 - `StreetMap`: [Street map](../street-map.md)
 - `FileBrowser`, `FilePreview`, `FileContent`, `FileThumbnail`, `SelectionBar`, `sortFiles`, `formatBytes`, `fileKind`, `decodeText`: [Files](./files.md)
 - `FontViewer`, `fontFiles`: [Fonts](./fonts.md)
@@ -119,7 +119,7 @@ also has tables of the props, made from the source, with the types they need bel
 ## Set up the app
 
 - `UiProvider`, `useUi`: [Theming](../theming.md)
-- `useLocale`: [Languages and countries](../languages.md#dates)
+- `useLocale`, `en`, `ja`, `zhHans`: [Languages and countries](../languages.md)
 
 ## Keep the time
 

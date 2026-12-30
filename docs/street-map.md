@@ -413,6 +413,8 @@ a bundler builds the app. A page that hono/jsx draws on a server without a bundl
 `<StreetMapStyles />` on the page once. A page without a build links `@najimu/street-map/styles.css` after
 `@najimu/ui/styles.css`.
 
+<!-- props: StreetMapStylesProps -->
+
 ## Not here yet
 
 Lines and areas of your own (a route, a delivery area), turning and tilting the map, and maps for use without a
@@ -422,7 +424,7 @@ network.
 
 ### StreetMap
 
-<!-- props: StreetMapProps MapLocation -->
+<!-- props: StreetMapProps GeoPoint MapLocation -->
 
 A pin:
 

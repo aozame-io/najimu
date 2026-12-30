@@ -201,6 +201,8 @@ Web のアドレスとメールのアドレス（`http`、`https`、`mailto`）�
 バンドラーでアプリをビルドするなら、スタイルはビューアーと一緒に入ります。hono/jsx がサーバーで描くページで、CSS をバンドラーに通さないなら、`<PdfStyles />` をページに 1 回置きます。
 ビルドをしないページでは `@najimu/ui/styles.css` のあとに `@najimu/pdf/styles.css` をリンクします。
 
+<!-- props: PdfStylesProps -->
+
 ## まだ無いもの {#not-here-yet}
 
 フォーム、PDF の中に保存する注釈、ファイルの目次（しおり）、印刷はありません。
@@ -208,6 +210,6 @@ Web のアドレスとメールのアドレス（`http`、`https`、`mailto`）�
 
 ## Props {#props}
 
-<!-- props: PdfViewerProps -->
+<!-- props: PdfViewerProps PdfPlace -->
 
-<!-- translated from: d9a4006b452c -->
+<!-- translated from: 05da2907cfe2 -->

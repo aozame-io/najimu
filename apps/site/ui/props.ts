@@ -224,11 +224,13 @@ export function describeUi(): Map<string, Described> {
           ? fallbacks(place.node, place)
           : new Map<string, string>();
       const props = (shape === undefined ? [] : membersOf(shape))
-        // `section?: never` は、書けないことを型に言わせるもの
-        .filter(
-          ({ places: [first] }) =>
-            first === undefined || typeOf(first)?.node.type !== 'TSNeverKeyword',
-        )
+        // `section?: never` は、書けないことを型に言わせるもの。ほかの組み合わせで書けるなら、そちらを見せる
+        .map(({ name: prop, optional, places }) => ({
+          name: prop,
+          optional,
+          places: places.filter((one) => typeOf(one)?.node.type !== 'TSNeverKeyword'),
+        }))
+        .filter(({ places }) => places.length > 0)
         .map((member): Prop => ({
           name: member.name,
           type: typeText(member, (type) => names.has(type)),

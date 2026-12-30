@@ -1,6 +1,7 @@
 /** @jsxRuntime automatic */
 /** @jsxImportSource #jsx */
 /** How the rows of a tree look: an item, and what an open one says while its content is not there. */
+import { safeHref } from '#core/internal';
 import { ChevronRightIcon } from '#icons';
 import type { ReactNode } from '#jsx';
 
@@ -38,6 +39,8 @@ type RowParts<T extends TreeItem> = {
   children?: ((row: TreeRow<T>) => ReactNode) | undefined;
   nameId?: ((item: T) => string) | undefined;
   lines?: TreeLines | undefined;
+  /** The start of the ids in this tree. Undefined: something is chosen here, and a row is only that. */
+  treeId?: string | undefined;
 };
 
 const indent = (level: number): ReactNode => (
@@ -45,19 +48,68 @@ const indent = (level: number): ReactNode => (
 );
 
 /** The arrow, the icon and the title. */
-const contentView = ({ item, level, open }: TreeRow): ReactNode => (
-  <>
-    {indent(level)}
-    <span
-      className={cx(s['arrow'], open && s['is-open'])}
-      data-arrow={item.children === undefined ? undefined : ''}
-    >
-      {item.children === undefined ? null : <Icon name={ChevronRightIcon} size="s" />}
-    </span>
-    {item.icon === undefined ? null : <Icon name={item.icon} />}
-    <span>{item.title}</span>
-  </>
-);
+const contentView = (
+  { item, level, open }: TreeRow,
+  [name, mark]: readonly [string | undefined, string | undefined],
+  isChoice: boolean,
+): ReactNode => {
+  const words = (
+    <>
+      {item.icon === undefined ? null : <Icon name={item.icon} />}
+      <span id={name} className={s['text']}>
+        {item.title}
+      </span>
+      {/* Not seen, but in the words of the row: the title and the mark are two of them */}
+      {item.mark === undefined ? null : ' '}
+      {item.mark === undefined ? null : (
+        <span id={mark} className={s['mark']}>
+          {item.mark}
+        </span>
+      )}
+    </>
+  );
+  return (
+    <>
+      {indent(level)}
+      <span
+        className={cx(s['arrow'], open && s['is-open'])}
+        data-arrow={item.children === undefined ? undefined : ''}
+      >
+        {item.children === undefined ? null : <Icon name={ChevronRightIcon} size="s" />}
+      </span>
+      {item.href === undefined || isChoice ? (
+        words
+      ) : (
+        // The keys are on the row: Enter there presses it
+        <a {...safeHref(item.href)} className={s['link']} tabIndex={-1}>
+          {words}
+        </a>
+      )}
+      {item.actions === undefined || isChoice ? null : (
+        <span className={s['actions']} data-actions="">
+          {item.actions}
+        </span>
+      )}
+    </>
+  );
+};
+
+/** A heading, and the rows under it: a group with a name, as a `tree` may only hold rows and groups. */
+export const sectionView = (item: TreeItem, treeId: string, rows: ReactNode): ReactNode => {
+  const id = `${treeId}-${encodeURIComponent(item.id)}`;
+  return (
+    <li key={`section ${item.id}`} className={s['section']} role="none">
+      <div id={id} className={s['heading']} role="none">
+        {item.icon === undefined ? null : <Icon name={item.icon} />}
+        <span className={s['text']}>{item.title}</span>
+        {item.mark === undefined ? null : <span className={s['mark']}>{item.mark}</span>}
+      </div>
+      <ul className={s['tree']} role="group" aria-labelledby={id}>
+        {rows}
+      </ul>
+    </li>
+  );
+};
 
 /** The words in an open item, below those that are in it. */
 const lineView = (level: number, words: ReactNode): ReactNode => (
@@ -93,10 +145,15 @@ export const failedView = (
 export function rowView<T extends TreeItem>(
   { id, item, level, place, count }: Shown<T>,
   state: RowState,
-  { children, nameId, lines }: RowParts<T>,
+  { children, nameId, lines, treeId }: RowParts<T>,
 ): ReactNode {
   const own = children?.({ item, level, ...state });
   const isPlain = children === undefined;
+  // The name of a row is what is in it, but not the names of its buttons
+  const start = `${treeId ?? ''}-${encodeURIComponent(id)}`;
+  const isNamed = isPlain && treeId !== undefined && item.actions !== undefined;
+  const name = isNamed ? start : undefined;
+  const mark = isNamed && item.mark !== undefined ? `${start}-mark` : undefined;
   return (
     <li
       key={id}
@@ -108,11 +165,11 @@ export function rowView<T extends TreeItem>(
       aria-expanded={item.children === undefined ? undefined : ariaBool(state.open)}
       aria-selected={ariaBool(state.selected)}
       aria-busy={lines?.isLoading(item) === true ? 'true' : undefined}
-      aria-labelledby={nameId?.(item)}
+      aria-labelledby={nameId?.(item) ?? (mark === undefined ? name : `${start} ${mark}`)}
       tabIndex={state.current ? 0 : -1}
       data-item={id}
     >
-      {isPlain ? contentView({ item, level, ...state }) : own}
+      {isPlain ? contentView({ item, level, ...state }, [name, mark], treeId === undefined) : own}
     </li>
   );
 }

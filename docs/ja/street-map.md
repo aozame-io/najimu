@@ -360,6 +360,8 @@ export default function Find() {
 
 サーバーが描くのは地図の枠までで、地図そのものはブラウザーで現れます。スタイルはバンドラーでアプリをビルドすると部品と一緒に入ります。hono/jsx が CSS のバンドラーなしでサーバーで描くページには、`<StreetMapStyles />` を 1 つ置きます。ビルドをしないページでは `@najimu/ui/styles.css` のあとに `@najimu/street-map/styles.css` をリンクします。
 
+<!-- props: StreetMapStylesProps -->
+
 ## まだ無いもの {#not-here-yet}
 
 経路や配達の範囲のような自分の線と面、地図の回転と傾き、ネットワークなしで使う地図。
@@ -368,7 +370,7 @@ export default function Find() {
 
 ### StreetMap {#streetmap}
 
-<!-- props: StreetMapProps MapLocation -->
+<!-- props: StreetMapProps GeoPoint MapLocation -->
 
 ピンの中身は次のとおりです。
 
@@ -386,4 +388,4 @@ export default function Find() {
 
 <!-- props: PlaceFieldProps FoundPlace -->
 
-<!-- translated from: 4512ed1ad872 -->
+<!-- translated from: 62241e412c0e -->

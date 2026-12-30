@@ -220,12 +220,14 @@ export default function Files({ files, open, onOpen }: Props) {
 
 用打包工具构建应用时，样式随查看器一起提供。如果由 hono/jsx 在服务器上绘制页面，且没有处理 CSS 的打包工具，请在页面上放一次 `<ModelStyles />`。没有构建步骤的页面，请在 `@najimu/ui/styles.css` 之后引入 `@najimu/model/styles.css`。
 
+<!-- props: ModelStylesProps -->
+
 ## 尚未提供 {#not-here-yet}
 
 测量、剖切、阴影、AR、FBX 和 USDZ。
 
 ## Props {#props}
 
-<!-- props: ModelViewerProps ModelInfo ModelAvatar ModelTerms -->
+<!-- props: ModelViewerProps ModelPlace ModelInfo ModelAvatar ModelTerms -->
 
-<!-- translated from: 771b83d4a7ce -->
+<!-- translated from: c2478938f735 -->

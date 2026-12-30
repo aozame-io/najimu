@@ -74,7 +74,7 @@
 - `SwipeActions`: [スマホとタブレット](../phones.md#actions-behind-a-row)
 - `LineChart`、`BarChart`、`BarList`、`DonutChart`、`ScatterChart`、`Heatmap`、`Sparkline`、`Gauge`、`Histogram`、`BoxPlot`、`Candlestick`、`Treemap`、`Funnel`、`Waterfall`、`Sankey`: [チャート](../charts.md)
 - `TimeSeriesChart`、`StateTimeline`、`HostMap`、`ServiceMap`、`FlameGraph`: [チャート](../charts.md#numbers-that-are-watched)
-- `WorldMap`、`mapFromGeoJson`: [地図](../maps.md)
+- `WorldMap`、`mapFromGeoJson`、`encodeRings`、`decodeRings`、`withNorthernTerritories`: [地図](../maps.md)
 - `StreetMap`: [道まで見られる地図](../street-map.md)
 - `FileBrowser`、`FilePreview`、`FileContent`、`FileThumbnail`、`SelectionBar`、`sortFiles`、`formatBytes`、`fileKind`、`decodeText`: [ファイル](./files.md)
 - `FontViewer`、`fontFiles`: [フォント](./fonts.md)
@@ -117,7 +117,7 @@
 ## アプリ全体の設定 {#set-up-the-app}
 
 - `UiProvider`、`useUi`: [テーマ](../theming.md)
-- `useLocale`: [言語と国](../languages.md#dates)
+- `useLocale`、`en`、`ja`、`zhHans`: [言語と国](../languages.md)
 
 ## 時間を数える {#keep-the-time}
 
@@ -131,4 +131,4 @@
 
 - `Dice`、`rollDice`、`parseDice`: [ダイス](./dice.md)
 
-<!-- translated from: 944459ea8c0b -->
+<!-- translated from: c9fdc543332b -->

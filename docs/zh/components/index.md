@@ -73,7 +73,7 @@
 - `SwipeActions`：[手机和平板](../phones.md#actions-behind-a-row)
 - `LineChart`、`BarChart`、`BarList`、`DonutChart`、`ScatterChart`、`Heatmap`、`Sparkline`、`Gauge`、`Histogram`、`BoxPlot`、`Candlestick`、`Treemap`、`Funnel`、`Waterfall`、`Sankey`：[图表](../charts.md)
 - `TimeSeriesChart`、`StateTimeline`、`HostMap`、`ServiceMap`、`FlameGraph`：[图表](../charts.md#numbers-that-are-watched)
-- `WorldMap`、`mapFromGeoJson`：[地图](../maps.md)
+- `WorldMap`、`mapFromGeoJson`、`encodeRings`、`decodeRings`、`withNorthernTerritories`：[地图](../maps.md)
 - `StreetMap`：[街道地图](../street-map.md)
 - `FileBrowser`、`FilePreview`、`FileContent`、`FileThumbnail`、`SelectionBar`、`sortFiles`、`formatBytes`、`fileKind`、`decodeText`：[文件](./files.md)
 - `FontViewer`、`fontFiles`：[字体](./fonts.md)
@@ -116,7 +116,7 @@
 ## 设置整个应用 {#set-up-the-app}
 
 - `UiProvider`、`useUi`：[主题](../theming.md)
-- `useLocale`：[语言和地区](../languages.md#dates)
+- `useLocale`、`en`、`ja`、`zhHans`：[语言和地区](../languages.md)
 
 ## 计时 {#keep-the-time}
 
@@ -130,4 +130,4 @@
 
 - `Dice`、`rollDice`、`parseDice`：[骰子](./dice.md)
 
-<!-- translated from: 944459ea8c0b -->
+<!-- translated from: c9fdc543332b -->

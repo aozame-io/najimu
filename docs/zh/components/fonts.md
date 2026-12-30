@@ -80,6 +80,8 @@ export default function CommentedFont() {
 
 `comments` 的其他内容见[评论](./comments.md#what-the-app-gives)。
 
+<!-- props: FontPlace -->
+
 ## 在文件预览中 {#in-a-file-preview}
 
 `fontFiles` 可以在 [`FilePreview`](./files.md#with-viewers) 中打开最大 50 MB 的字体：`viewers={[fontFiles]}`。
@@ -90,4 +92,4 @@ export default function CommentedFont() {
 
 <!-- props: FontViewer FontInfo -->
 
-<!-- translated from: 168360d17c81 -->
+<!-- translated from: 42196238140e -->

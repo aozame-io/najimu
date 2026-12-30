@@ -80,6 +80,8 @@ export default function CommentedFont() {
 
 `comments` に渡せるほかのものは、[コメント](./comments.md#what-the-app-gives)のページにあります。
 
+<!-- props: FontPlace -->
+
 ## ファイルのプレビューで開く {#in-a-file-preview}
 
 `fontFiles` を使うと、[`FilePreview`](./files.md#with-viewers) で 50 MB までのフォントを開けます。例: `viewers={[fontFiles]}`
@@ -90,4 +92,4 @@ export default function CommentedFont() {
 
 <!-- props: FontViewer FontInfo -->
 
-<!-- translated from: 168360d17c81 -->
+<!-- translated from: 42196238140e -->

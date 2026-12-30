@@ -3,6 +3,7 @@
  * before and after them, which tells one "Total" from the next.
  */
 
+/** The words it is about, with a little of what stands around them, to find them again in a newer file. */
 export type Quote = {
   /** The words that were selected. */
   text: string;

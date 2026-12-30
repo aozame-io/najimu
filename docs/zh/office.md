@@ -170,14 +170,16 @@ export default function Preview({ files, open, onOpen }: Props) {
 用打包工具构建应用时，样式会随查看器一起带上。由 hono/jsx 在服务器上绘制、又没有用打包工具处理 CSS 的页面，在页面上放一次 `<OfficeStyles />`。
 不经构建的页面，在 `@najimu/ui/styles.css` 之后链接 `@najimu/office/styles.css`。
 
+<!-- props: OfficeStylesProps -->
+
 ## Props {#props}
 
 ### XlsxViewer {#xlsxviewer}
 
-<!-- props: XlsxViewerProps -->
+<!-- props: XlsxViewerProps XlsxPlace -->
 
 ### DocxViewer {#docxviewer}
 
-<!-- props: DocxViewerProps -->
+<!-- props: DocxViewerProps DocxPlace -->
 
-<!-- translated from: 5725e7762c57 -->
+<!-- translated from: 159139883cf0 -->
