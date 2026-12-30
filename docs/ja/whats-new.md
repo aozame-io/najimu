@@ -5,10 +5,15 @@
 
 ```sh
 bun add @najimu/ui         # 0.2.0
-bun add @najimu/ui@alpha   # 0.2.1-alpha.5
+bun add @najimu/ui@alpha   # 0.2.1-alpha.6
 ```
 
 アプリで使う `@najimu` のパッケージは、全部同じ版にそろえてください。
+
+## 0.2.1-alpha.6 {#021-alpha6}
+
+- 長い `Tree` でページに残る行が減り、見えている行とその前後だけになりました
+- `pickFiles` と `FileButton` に、ファイルを選ばずに閉じたときの `onCancel` が付きました
 
 ## 0.2.1-alpha.5 {#021-alpha5}
 
@@ -239,4 +244,4 @@ bun add @najimu/ui@alpha   # 0.2.1-alpha.5
 - [0.1.1](https://github.com/aozame-io/najimu/releases/tag/v0.1.1): `Carousel` と `EventTimeline` を直し、`ScatterChart` で日付と時刻を使えるようにしました。[ページを調べる道具](./components/page-tools.md)も入りました
 - [0.1.0](https://github.com/aozame-io/najimu/releases/tag/v0.1.0): 最初の版です
 
-<!-- translated from: f24fc20f2a1b -->
+<!-- translated from: 894f9d8dc634 -->
