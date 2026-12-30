@@ -1,0 +1,196 @@
+/** @jsxRuntime automatic */
+/** @jsxImportSource #jsx */
+import { wordsOf } from '#core/internal';
+import { PanelLeftIcon } from '#icons';
+import { useId, useRef, useState } from '#jsx';
+import { Button, Dialog, DialogActions, dropPlace, VisuallyHidden } from '#ui';
+import { ariaBool, cx, enCommon, useSide } from '#ui/internal';
+
+import { handleOf, varsOf } from './gridOnPage';
+import { useWidgetGrid } from './useWidgetGrid';
+import { cellsFor, cellsOf, gapOf, rowAfter } from './widgetGrid';
+import { WidgetList } from './widgetList';
+import { WidgetComing, WidgetOnGrid } from './widgetOnGrid';
+import { WidgetSettings } from './widgetSettings';
+import { WidgetSide } from './widgetSide';
+import type { WidgetDashboardProps } from './widgetTypes';
+import { settingsOf } from './widgetValues';
+import { enDashboard } from './wordsDashboard';
+
+import s from './widgetDashboard.module.css';
+
+const useWords = /* @__PURE__ */ wordsOf(enCommon, enDashboard);
+
+/** Narrower than this, in px, the list has small cards. */
+const NARROW = 640;
+/** And narrower than this, there is no room for the settings beside the list: they are over the dashboard. */
+const OVER = 1000;
+/** While it is edited, there is always room below the last widget. */
+const [ROOM, LEAST] = [160, 560];
+
+/**
+ * A dashboard that people make for themselves. The app says which widgets there are. While `editing`,
+ * people drag them from a list to any place, pull them to any size, and press one to change what it
+ * shows.
+ *
+ * Places and sizes count in cells. The wider the dashboard, the more of them it has. Where it is too
+ * narrow for what was arranged, the widgets follow each other, and come back to their places with the room.
+ */
+export function WidgetDashboard(props: WidgetDashboardProps) {
+  const words = useWords();
+  const { label, widgets, items, onChange, editing = false, actions, enlargeable = false } = props;
+  const { level = 2, empty, remember } = props;
+  const id = useId();
+  const rootRef = useRef<HTMLDivElement>(null);
+  const settingsRef = useRef<HTMLDivElement>(null);
+  const stageRef = useRef<HTMLDivElement>(null);
+  const cell = cellsOf(props.cells);
+  const board = useWidgetGrid(rootRef, stageRef, {
+    widgets,
+    items,
+    onChange,
+    cell,
+    isEditing: editing,
+  });
+  const { width, shown, seenSpots, dragged, onGrid } = board;
+  const isNarrow = width !== undefined && width < NARROW;
+
+  const {
+    isOpen: isListOpen,
+    setOpen: setListOpen,
+    partRef,
+    buttonRef,
+  } = useSide<HTMLDivElement>(undefined, true);
+  const isOver = width !== undefined && width < (isListOpen ? OVER : NARROW);
+  const picked = onGrid.find(({ spot }) => spot.id === board.picked);
+  const [largeId, setLargeId] = useState<string | undefined>(undefined);
+  const large = editing ? undefined : onGrid.find(({ spot }) => spot.id === largeId);
+
+  const open = (spotId: string, byKey: boolean): void => {
+    board.pick(spotId);
+    if (byKey)
+      setTimeout(() => settingsRef.current?.querySelector<HTMLElement>('input, select')?.focus());
+  };
+  const close = (): void => {
+    const from = settingsRef.current?.contains(document.activeElement) === true;
+    const { picked: closed } = board;
+    board.pick(undefined);
+    if (from && closed !== undefined) handleOf(rootRef.current, closed)?.focus();
+  };
+  const rows = rowAfter(seenSpots) - 1;
+  const lines = (px: number): number => cellsFor(px, cell.height);
+  return (
+    <div
+      ref={rootRef}
+      className={cx(
+        s['dashboard'],
+        editing && s['is-editing'],
+        isNarrow && s['is-narrow'],
+        isOver && s['is-over'],
+        editing && isListOpen && s['has-list'],
+        shown.how === 'stacked' && s['is-stacked'],
+        width === undefined && s['is-unknown'],
+      )}
+      style={varsOf({
+        '--columns': String(shown.columns),
+        '--rows': String(editing ? Math.max(lines(LEAST), rows + lines(ROOM)) : rows),
+        '--step-x': `${String(cell.width)}px`,
+        '--step-y': `${String(cell.height)}px`,
+        '--whole': `${String(width ?? 0)}px`,
+        '--gap-x': `${String(gapOf(cell.width))}px`,
+        '--gap-y': `${String(gapOf(cell.height))}px`,
+      })}
+      role="group"
+      aria-label={label}
+      tabIndex={-1}
+    >
+      {editing ? (
+        <span ref={buttonRef} className={s['opener']}>
+          <Button
+            aria-expanded={ariaBool(isListOpen)}
+            aria-controls={`${id}-list`}
+            onClick={() => setListOpen(!isListOpen)}
+          >
+            <PanelLeftIcon />
+            {words.widgetList}
+          </Button>
+        </span>
+      ) : null}
+      <div className={s['parts']}>
+        {editing ? (
+          <WidgetSide
+            id={`${id}-list`}
+            kind="list"
+            title={words.widgetList}
+            partRef={partRef}
+            isOpen={isListOpen}
+            setOpen={setListOpen}
+            remember={remember}
+          >
+            <WidgetList widgets={widgets} cell={cell} onAdd={board.add} />
+          </WidgetSide>
+        ) : null}
+        <div className={s['stage']}>
+          <div ref={stageRef} className={s['room']} />
+          {onGrid.length === 0 && !editing ? empty : null}
+          <ul data-widget-grid="" className={s['grid']} {...dropPlace('widgets', label)}>
+            {onGrid.map((one) => (
+              <WidgetOnGrid
+                key={one.spot.id}
+                one={one}
+                board={board}
+                isEditing={editing}
+                level={level}
+                actions={actions?.(one.place)}
+                onEnlarge={enlargeable ? () => setLargeId(one.spot.id) : undefined}
+                controls={`${id}-settings`}
+                onOpen={(byKey) => open(one.spot.id, byKey)}
+              />
+            ))}
+            {dragged === undefined || onGrid.some(({ spot }) => spot.id === dragged.id) ? null : (
+              <WidgetComing
+                widget={board.coming}
+                spot={seenSpots.find(({ id: one }) => one === dragged.id) ?? dragged}
+              />
+            )}
+          </ul>
+        </div>
+        {picked === undefined ? null : (
+          <WidgetSide
+            id={`${id}-settings`}
+            kind="settings"
+            title={words.widgetSettings}
+            partRef={settingsRef}
+            isOpen
+            setOpen={(isOpen) => {
+              if (!isOpen) close();
+            }}
+            remember={remember}
+          >
+            <WidgetSettings key={picked.spot.id} one={picked} board={board} />
+          </WidgetSide>
+        )}
+      </div>
+      {enlargeable ? (
+        <Dialog
+          className={s['large']}
+          title={large?.title ?? ''}
+          open={large !== undefined}
+          onClose={() => setLargeId(undefined)}
+        >
+          <div className={s['large-content']}>
+            {large?.widget.draw({
+              title: large.title,
+              settings: settingsOf(large.widget, large.place.settings),
+              place: 'large',
+            })}
+          </div>
+          <DialogActions>
+            <Button onClick={() => setLargeId(undefined)}>{words.close}</Button>
+          </DialogActions>
+        </Dialog>
+      ) : null}
+      <VisuallyHidden status>{board.said}</VisuallyHidden>
+    </div>
+  );
+}

@@ -414,3 +414,49 @@ figure.chart.is-quiet .tip {
   white-space: nowrap;
   clip-path: inset(50%);
 }
+
+/* As high as what it is in. The plot takes what the legend and the names leave, and gets no lower than this */
+.chart.is-filling {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  container-type: size;
+}
+
+.is-filling > .body {
+  flex: 1;
+  grid-template-rows: var(--plot-rows, minmax(24px, 1fr));
+  min-height: 0;
+}
+
+.is-filling > .legend {
+  flex: none;
+}
+
+.is-filling > .none {
+  flex: 1;
+  min-height: 0;
+}
+
+/* With little room, what the lines and bars mean is left to the title and to the numbers on hover */
+@container (max-height: 11em) {
+  .is-filling > .legend {
+    display: none;
+  }
+}
+
+@container (max-height: 7em) or (max-width: 10em) {
+  .is-filling > .body {
+    grid-template-rows: minmax(24px, 1fr);
+    grid-template-columns: minmax(0, 1fr);
+    padding: var(--najimu-space-2xs) 0 0;
+  }
+
+  .is-filling > .body > :not(.plot) {
+    display: none;
+  }
+
+  .is-filling .plot {
+    grid-column: 1;
+  }
+}

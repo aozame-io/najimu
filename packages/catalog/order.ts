@@ -163,6 +163,7 @@ export const ORDER: StorySortOrder = [
     'Dashboards',
     [
       'Dashboard',
+      'WidgetDashboard',
       'TimeRangePicker',
       'RefreshButton',
       'QueryField',

@@ -933,8 +933,8 @@ export const PROPS_JA: Readonly<Record<string, string>> = {
     '値の軸の始まり。省くと 0 から。負の数があるときは 0 より下から。',
   'Where the value axis ends. Left out, at a round number above the largest value.':
     '値の軸の終わり。省くと、いちばん大きい値より上のきりのよい数。',
-  'The height of the plot in pixels, without the legend and the names. Left out, 200.':
-    '描く領域の高さ（ピクセル）。凡例と名前は含みません。省くと 200。',
+  'The height of the plot in pixels, without the legend and the names. Left out, 200. `fill` takes the height of what the chart is in, which has to have one, as a widget of a dashboard does.':
+    '描く領域の高さ（ピクセル）。凡例と名前は含みません。省くと 200。`fill` で、置いた所の高さに合わせます。置く所には、ダッシュボードのウィジェットのように決まった高さが要ります。',
   '`false` takes away the link that opens the numbers as a table. Screen readers get the table either way.':
     '`false` にすると、数字を表で開くリンクが無くなります。どちらでも、スクリーンリーダーには表が届きます。',
   'The heading of the first column of the table: what `x` is, such as `Day`.':
@@ -2835,8 +2835,8 @@ export const PROPS_JA: Readonly<Record<string, string>> = {
     '選ばれている点の id。無ければ `null`。省くと、チャートが自分で覚えます。',
   'Called with the id and the row of a point that is clicked, tapped or reached with the arrow keys, and with `null` when none is chosen any more.':
     '点をクリックやタップ、矢印キーで選ぶと、その id と行を渡して呼ばれます。選択を外したときは `null` を渡します。',
-  'The height of the plot in pixels, without the legend and the names of the axes. Left out, 240.':
-    '描く領域の高さ（ピクセル）。凡例と軸の名前は含みません。省くと 240 です。',
+  'The height of the plot in pixels, without the legend and the names of the axes. Left out, 240. `fill` takes the height of what the chart is in, which has to have one, as a widget of a dashboard does.':
+    '描く領域の高さ（ピクセル）。凡例と軸の名前は含みません。省くと 240 です。`fill` で、置いた所の高さに合わせます。置く所には、ダッシュボードのウィジェットのように決まった高さが要ります。',
   'The names of the series and of the highlight above the plot. Left out, they are there when there are two series or a highlight.':
     '描く領域の上に出す、系列と目立たせた点の名前。省くと、系列が 2 つ以上あるか `highlight` があるときに出ます。',
   'The heading of the first column of the table: what a point is, such as `Pull request`.':
@@ -2982,8 +2982,8 @@ export const PROPS_JA: Readonly<Record<string, string>> = {
     '系列の名前の横に、系列全体についての数をこの順で出します。凡例は小さな表になります。',
   'The names of the series below the plot, which also hide and show them. Left out, they are there when there are two or more, or `stats`.':
     '描く領域の下に出る系列の名前。押すと系列を隠したり出したりできます。省くと、系列が 2 つ以上あるときか `stats` があるときに出ます。',
-  'The height of the plot in pixels, without the legend and the times. Left out, 200.':
-    '描く領域の高さ（ピクセル）。凡例と時刻は含みません。省くと 200 です。',
+  'The height of the plot in pixels, without the legend and the times. Left out, 200. `fill` takes the height of what the chart is in, which has to have one, as a widget of a dashboard does.':
+    '描く領域の高さ（ピクセル）。凡例と時刻は含みません。省くと 200 です。`fill` で、置いた所の高さに合わせます。置く所には、ダッシュボードのウィジェットのように決まった高さが要ります。',
   'The heading of the first column of the table. Left out: "Time", in the language of the app.':
     '表の最初の列の見出し。省くと、アプリの言語で「時刻」と出ます。',
   'A locale for the numbers and times, such as `de-DE`. Left out, that of `UiProvider`, then of the page.':
@@ -3009,7 +3009,6 @@ export const PROPS_JA: Readonly<Record<string, string>> = {
   'What the chart shows, in a few words: the name of the list for screen readers.':
     '何のチャートかを短い言葉で。スクリーンリーダーが読む一覧の名前になります。',
   'In any order: the largest are drawn first.': '順番は自由です。大きいものから描きます。',
-  'The height in pixels. Left out, 260.': '高さ（ピクセル）。省くと 260 です。',
   'Lines at the number that this share of all is not above: `[0.5, 0.95]` for the median and the 95th percentile.':
     '全体のうちこの割合がそれ以下に収まる数の所に、線を引きます。`[0.5, 0.95]` なら中央値と 95 パーセンタイルです。',
   'How the numbers that were measured are written: options of `Intl.NumberFormat`, or a function.':
@@ -3018,8 +3017,6 @@ export const PROPS_JA: Readonly<Record<string, string>> = {
     '何を数えたか。ホバーしたときの数と表に出ます。`リクエスト` など。省くと、アプリの言語で「個数」と出ます。',
   'What is measured, as the heading of the first column of the table: `Response time`.':
     '何を測ったか。表の最初の列の見出しになります。`応答時間` など。',
-  'The height of the plot in pixels, without the names below it. Left out, 200.':
-    '描く領域の高さ（ピクセル）。下の名前は含みません。省くと 200 です。',
   'All the numbers. The chart counts them.': '数の全部。チャートが数えます。',
   'About how many bars there are. Their ends are at round numbers. Left out, 20.':
     '棒のおおよその本数。棒の端は切りのよい数になります。省くと 20 です。',
@@ -3230,4 +3227,58 @@ export const PROPS_JA: Readonly<Record<string, string>> = {
     '`s` はふつうの文字より 1 段小さい。日付、件数、説明に。省くと周りの文字と同じ大きさ',
   'What they are for, for screen readers: the name of the call.':
     '何のボタンか。読み上げソフト用で、通話の名前を渡します。',
+  'The height of the plot in pixels, without the names below it. Left out, 200. `fill` takes the height of what the chart is in, which has to have one, as a widget of a dashboard does.':
+    '描く領域の高さ（ピクセル）。下の名前は含みません。省くと 200 です。`fill` で、置いた所の高さに合わせます。置く所には、ダッシュボードのウィジェットのように決まった高さが要ります。',
+  'The height in pixels. Left out, 260. `fill` takes the height of what the chart is in, which has to have one, as a widget of a dashboard does.':
+    '高さ（ピクセル）。省くと 260 です。`fill` で、置いた所の高さに合わせます。置く所には、ダッシュボードのウィジェットのように決まった高さが要ります。',
+  '`fill`: the ring gets as large as what the chart is in, which has to have a height, as a widget of a dashboard does. Left out, 160 px.':
+    '`fill` にすると、置いた所に合わせて輪が大きくなります。置く所には、ダッシュボードのウィジェットのように決まった高さが要ります。省くと 160 px です。',
+  'Every widget that the app has, by its name. While `editing` they are in a list at the side.':
+    'アプリにあるウィジェットの全部。名前をキーにします。`editing` の間、横の一覧に出ます。',
+  'Those that are on the dashboard. Save it, and hand it back the next time.':
+    'ダッシュボードに載っているもの。保存しておき、次に開くときに渡します。',
+  'Called with all that are on it after the user changed something.':
+    '使う人が何かを変えたあと、載っているもの全部を渡して呼びます。',
+  'Whether the user can add, move, resize, set and remove widgets now.':
+    'ウィジェットを足す、動かす、大きさを変える、設定する、外す操作が今できるかどうか。',
+  'The cells that places and sizes count in.': '位置と大きさを数えるマス。',
+  'A name under which the browser keeps how wide the panels at the sides are.':
+    '横の欄の幅を、ブラウザーがこの名前で覚えます。',
+  'What it shows: its heading, and its name in the list.':
+    '何を見せるか。見出しと、一覧での名前になります。',
+  'What it shows.': '見せるもの。',
+  'A few words on it, in the list.': '一覧に出す短い説明。',
+  'Its picture in the list. Left out, it is drawn there itself, small.':
+    '一覧での画像。省くと、ウィジェットそのものを小さく描きます。',
+  'How large it is when it is added, in cells.': '足したときの大きさ。マスの数です。',
+  'The least it can be.': '最小の大きさ。',
+  'The most it can be. The same as `minSize`, and it stays as it is.':
+    '最大の大きさ。`minSize` と同じにすると、大きさは変えられません。',
+  'What the user can set in it, beside its title.': '題名のほかに、使う人が変えられる項目。',
+  'More to set than `fields` can ask for: controls of your own, below them.':
+    '`fields` で足りないときの、自分で作る入力欄。`fields` の下に出ます。',
+  'Its own name, for the same widget can be there twice.':
+    'それぞれに付ける名前。同じウィジェットを 2 つ置けるので、ウィジェットの名前とは別です。',
+  'Which one of the `widgets` it is.': '`widgets` のどれか。',
+  'The column it starts in, from 1. Without it and `row`, it gets the first room there is.':
+    '左端の列。1 から数えます。`row` と一緒に省くと、最初に空いている所に入ります。',
+  'The row it starts in, from 1.': '上端の行。1 から数えます。',
+  'How many columns it takes. Left out, as many as the widget has at first.':
+    '使う列の数。省くと、ウィジェットの初めの幅です。',
+  'How many rows it takes.': '使う行の数。',
+  'The title that the user gave it. Left out, that of the widget.':
+    '使う人が付けた題名。省くと、ウィジェットの題名です。',
+  'What a user has set in a widget, by the `key` of the field.':
+    '使う人が設定した値。項目の `key` で引きます。',
+  'How far it is from one column to the next, at least. The wider the dashboard, the more there are. Left out, 16.':
+    '列から次の列までの最小の間隔。ダッシュボードが広いほど、列が増えます。省くと 16 です。',
+  'How far it is from one row to the next. Left out, 16.':
+    '行から次の行までの間隔。省くと 16 です。',
+  'What the user has set, and else what the `fields` have at first.':
+    '使う人が設定した値。まだなら、`fields` の初めの値です。',
+  'The title that it has now.': '今の題名。',
+  'Where it is drawn: on the dashboard, over the whole page (`enlargeable`), or as the small picture of itself in the list.':
+    '描く場所。ダッシュボードの上、ページ全体（`enlargeable`）、一覧の小さい画像のどれかです。',
+  '`fill`: as high as what the list is in, with as many rows as fit into it, from the top. It has to have a height, as a widget of a dashboard does. Screen readers get all rows. Left out, all of them show.':
+    '`fill` にすると、置いた所と同じ高さになり、上から入る行だけを出します。置く所には、ダッシュボードのウィジェットのように決まった高さが要ります。スクリーンリーダーは全部の行を読みます。省くと全部の行を出します。',
 };
