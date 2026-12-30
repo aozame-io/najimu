@@ -11,7 +11,7 @@
     "@najimu/icons": "workspace:*",
     "@najimu/media": "workspace:*",
     "@najimu/ui": "workspace:*",
-    "hono": "5.0.3",
+    "hono": "5.0.6",
     "preact": "11.3.0",
     "react": "19.3.1",
     "react-dom": "19.3.1"

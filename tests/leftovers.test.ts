@@ -58,7 +58,10 @@ test('no single file keeps anything in an app that uses nothing of it', async ()
   expect(checked).toContain('ui/preact.whole.js');
   expect(checked).toContain('devtools/page.js');
   const left = await Promise.all(checked.map(async (file) => [file, await leftOf(file)] as const));
-  expect(left.filter(([, js]) => js !== '')).toEqual([]);
+  // Except what stops an app with a Preact that is too old (scripts/library/oldest.ts)
+  expect(left.filter(([, js]) => js !== '')).toEqual([
+    ['core/preact.whole.js', expect.stringMatching(/^if\([^;]*\bthrow Error\([^;]*\);$/u)],
+  ]);
 }, 60_000);
 
 test('one name of a script does not bring what the others need', async () => {

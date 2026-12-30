@@ -12,6 +12,9 @@ There is one entry per framework. Import only from yours:
 - `@najimu/ui/preact`: Preact 11 or later
 - `@najimu/ui/hono`: Hono 5 or later
 
+An older version stops with an error. npm does not install the two together. Bun does, and then the build stops with Hono,
+and the app stops when it starts with React and Preact.
+
 ## Packages
 
 `@najimu/ui` has what every app uses. The rest is in packages by use, so that you add only what you need. Install each of them beside

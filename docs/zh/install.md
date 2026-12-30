@@ -12,6 +12,8 @@ bun add @najimu/ui
 - `@najimu/ui/preact`：Preact 11 或更高版本
 - `@najimu/ui/hono`：Hono 5 或更高版本
 
+更旧的版本会报错并停止。npm 不会把两者安装在一起。Bun 可以安装，但使用 Hono 时构建会停止，使用 React 和 Preact 时应用会在启动时停止。
+
 ## 软件包 {#packages}
 
 `@najimu/ui` 包含每个应用都会用到的组件，其余按用途分在各个软件包中。请只把需要的与 `@najimu/ui` 一起安装。所有软件包的版本相同，
@@ -158,4 +160,4 @@ Najimu 面向最新的 Chrome、Edge、Firefox 和 Safari。对于更早的浏�
 
 渲染一个 `Button`。如果它看起来是浏览器的原生按钮，说明缺少样式：使用 Hono 时请检查 `UiProvider`，其他情况请检查打包工具能否处理包所导入的 CSS。如果深色主题下页面仍是白色，说明缺少 `body` 的规则。
 
-<!-- translated from: ddc176c4ed85 -->
+<!-- translated from: 2f981b69045e -->
