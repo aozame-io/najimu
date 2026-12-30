@@ -107,13 +107,13 @@ function tools(): void {
     await wait(500);
     return { lift, move, drop };
   };
-  Object.assign(globalThis, { many: { plain, press, show, best, drag, timed, wait } });
+  Object.assign(globalThis, { many: { plain, press, until, show, best, drag, timed, wait } });
 }
 
 /** Runs `script`, which gives milliseconds, and says them in thousands of plain rows. */
 const inRows = async <T extends number | Record<string, number>>(script: string): Promise<T> => {
   const said = await pages.view.evaluate<string>(`(async () => {
-    const { plain, press, show, best, drag, timed, wait } = many;
+    const { plain, press, until, show, best, drag, timed, wait } = many;
     const before = plain();
     const time = await (async () => { ${script} })();
     // The slower one: the machine may have had more to do in the meantime
@@ -150,6 +150,11 @@ const PARTS: [part: string, selector: string, there: number, change: number][] =
   ['datePickers', '[popover]', 200, 14],
   ['sortable', 'li', 1000, 10],
   ['board', 'li', 1000, 10],
+  ['logView', 'li', 2000, 3],
+  ['traceView', '[role="treeitem"]', 1000, 3],
+  ['uploads', 'li', 1000, 3],
+  ['tracks', 'li', 1000, 3],
+  ['swipe', 'li', 1000, 15],
 ];
 
 describe.each(FRAMEWORKS)('%s', (framework) => {
@@ -168,6 +173,22 @@ describe.each(FRAMEWORKS)('%s', (framework) => {
       expect(
         await pages.view.evaluate<string>(`document.querySelector('output').textContent`),
       ).toBe(`${part} 5`);
+    },
+    30_000,
+  );
+
+  test.each([
+    ['listBox', '[role="listbox"]', '[data-active]'],
+    ['traceView', '[role="tree"]', '[role="treeitem"][tabindex="0"]'],
+  ])(
+    'an arrow in %s goes on by one',
+    async (part, list, here) => {
+      await inRows(`return show('${part}');`);
+      const arrow = `document.querySelector('#many ${list}').dispatchEvent(
+        new KeyboardEvent('keydown', { key: 'ArrowDown', bubbles: true, cancelable: true }))`;
+      await pages.view.evaluate(`${arrow}, many.wait(100)`);
+      expect(await inRows(`return best(() => until('#many', () => ${arrow}));`)).toBeLessThan(3);
+      expect(await count(here)).toBe(1);
     },
     30_000,
   );

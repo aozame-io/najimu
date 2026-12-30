@@ -14,7 +14,16 @@ import {
   VisuallyHidden,
   type ListProps,
 } from '#ui';
-import { cx, enCommon, fold, inputOf, isShown, type FieldEvent } from '#ui/internal';
+import {
+  cx,
+  enCommon,
+  fold,
+  inputOf,
+  isShown,
+  useKept,
+  useNow,
+  type FieldEvent,
+} from '#ui/internal';
 
 import { roleTitle, type Role } from './roles';
 import { enMembers } from './wordsMembers';
@@ -186,6 +195,14 @@ export function MemberList<T extends Member>(props: MemberListProps<T>) {
     setAsked(next);
     onSearch?.(next);
   };
+  // A letter in the search, or a new role for one, changes few of a thousand rows
+  const kept = useKept();
+  const now = useNow({ members, onRole });
+  const setRole = (id: string, role: string): void => {
+    const member = now.current.members.find((one) => one.id === id);
+    if (member !== undefined) now.current.onRole?.(member, role);
+  };
+  const choices = roles.flatMap(({ id, title, disabled }) => [id, title, disabled]);
   const none = <p className={s['none']}>{words.found(0)}</p>;
   return (
     <div className={s['members']}>
@@ -218,19 +235,23 @@ export function MemberList<T extends Member>(props: MemberListProps<T>) {
       <List {...list} items={shown} empty={isAsked ? none : empty}>
         {(member) => {
           const isLast = member.id === last;
-          return (
+          const { id, name, email, src, role, detail, badge, inactive, busy } = member;
+          const own = {
+            isYou: id === you,
+            fixed:
+              member.fixed ?? (isLast ? words.lastWithRole(roleTitle(roles, role)) : undefined),
+            actions: actions?.(member, isLast),
+          };
+          const about = [name, email, src, role, detail, badge, inactive, busy];
+          const from = [words, ...about, ...Object.values(own), onRole === undefined, ...choices];
+          return kept(id, from, () => (
             <Row
+              {...own}
               member={member}
               roles={roles}
-              isYou={member.id === you}
-              fixed={
-                member.fixed ??
-                (isLast ? words.lastWithRole(roleTitle(roles, member.role)) : undefined)
-              }
-              onRole={onRole === undefined ? undefined : (role) => onRole(member, role)}
-              actions={actions?.(member, isLast)}
+              onRole={onRole === undefined ? undefined : (next) => setRole(id, next)}
             />
-          );
+          ));
         }}
       </List>
       <VisuallyHidden status>

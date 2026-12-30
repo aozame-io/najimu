@@ -1,7 +1,7 @@
 /** @jsxRuntime automatic */
 /** @jsxImportSource #jsx */
 import { wordsOf } from '#core/internal';
-import { useEffect, useId, useLayoutEffect, useRef, useState } from '#jsx';
+import { useEffect, useId, useLayoutEffect, useRef, useState, type ReactNode } from '#jsx';
 
 import { isComposing } from '../../shared/keys';
 import { LoadLine } from '../feedback/loadParts';
@@ -10,6 +10,7 @@ import { TextField } from '../forms/field';
 import { inputOf, type FieldEvent } from '../forms/input';
 import { Options } from '../forms/options';
 import { VisuallyHidden } from '../layout/layout';
+import { useKept } from '../lists/useKept';
 import { closeQuietly } from '../overlays/closeQuietly';
 import { Dialog } from '../overlays/dialog';
 import { onPressBeside } from '../overlays/pressBeside';
@@ -62,8 +63,6 @@ export type CommandPaletteProps = LoadProps & {
   countText?: (count: number) => string;
 };
 
-const shortcut = ({ keys }: Command) => (keys === undefined ? null : <Kbd>{keys}</Kbd>);
-
 /** Everything the app can do, by name: type some letters, press Enter. Escape and a press beside it close it. */
 export function CommandPalette({
   id: given,
@@ -80,6 +79,10 @@ export function CommandPalette({
   const words = useWords();
   const countOf = countText ?? words.found;
   const state = loadState(words, load);
+  // The same element as the last time, so that the list can leave its option alone
+  const kept = useKept();
+  const shortcut = ({ id: command, keys }: Command): ReactNode =>
+    keys === undefined ? null : kept(command, [keys], () => <Kbd>{keys}</Kbd>);
   const ownId = useId();
   const id = given ?? ownId;
   const listId = useId();
