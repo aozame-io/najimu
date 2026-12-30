@@ -39,13 +39,24 @@ export async function originalPages(docs: Docs, folder: string): Promise<string[
     .toSorted();
 }
 
-/** A link, and what follows it after a colon up to the next item. The links in that are found too. */
-const LINK =
-  /\[([^[\]]+)\]\(\.\/([^()#]+)\)(?=(?::[ \t]+(?<about>[^\n]+(?:\n[ \t]+(?![-*+] )[^\n]+)*))?)/gu;
+const LINK = /\[([^[\]]+)\]\(\.\/([^()#]+)\)/gu;
 
-/** More links behind a link are pages below it, and no words about it. */
-const aboutOf = (text: string): { about?: string } =>
-  text === '' || text.includes('](') ? {} : { about: text.replaceAll(/\s*\n\s*/gu, ' ').trim() };
+/** A line that goes on with the item above it */
+const goesOn = (line: string): boolean =>
+  /^[ \t]/u.test(line) && line.trim() !== '' && !/^[-*+] /u.test(line.trim());
+
+/**
+ * What follows a link after a colon, up to the next item. More links behind a link are pages below it, and no words
+ * about it.
+ */
+function aboutAt(section: string, end: number): { about?: string } {
+  if (!/^:[ \t]/u.test(section.slice(end, end + 2))) return {};
+  const [first = '', ...rest] = section.slice(end + 1).split('\n');
+  const next = rest.findIndex((line) => !goesOn(line));
+  const lines = [first, ...(next === -1 ? rest : rest.slice(0, next))];
+  const about = lines.map((line) => line.trim()).join(' ');
+  return about.trim() === '' || about.includes('](') ? {} : { about: about.trim() };
+}
 
 /** The `##` headings with the links below them. With only a few of them, all start open. */
 export function sidebarFromReadme(
@@ -59,10 +70,11 @@ export function sidebarFromReadme(
   const sections = readme.split(/^## /mu).slice(1);
   return sections.flatMap((section, index) => {
     const heading = section.slice(0, section.indexOf('\n')).trim();
-    const items = [...section.matchAll(LINK)].flatMap(([, text = '', path = '', about = '']) =>
-      !path.endsWith('.md') || docs.isExcluded(within + path)
-        ? []
-        : [{ text, link: `${base}${path}`, ...aboutOf(about) }],
+    const items = [...section.matchAll(LINK)].flatMap(
+      ({ 0: link, 1: text = '', 2: path = '', index: at }) =>
+        !path.endsWith('.md') || docs.isExcluded(within + path)
+          ? []
+          : [{ text, link: `${base}${path}`, ...aboutAt(section, at + link.length) }],
     );
     return items.length === 0
       ? []
