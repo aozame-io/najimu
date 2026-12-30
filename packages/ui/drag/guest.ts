@@ -2,7 +2,7 @@
 import type { Point } from './boxes';
 import { whenDrawn } from './changes';
 import { edgeScroll } from './edges';
-import { dataOf, isKind, whenOutside } from './native';
+import { dataOf, isKind, isPlaced, whenOutside } from './native';
 import { attribute, isList, isPlace, itemsOf } from './page';
 import { makeRoom, markLine, type Room } from './show';
 import { gapIn } from './spot';
@@ -93,8 +93,12 @@ export function takeGuests(
     const isTaken = transfer?.onReceive !== undefined && isKind(e, transfer);
     return isTaken && !e.defaultPrevented && !isOwn() ? transfer : undefined;
   };
+  /**
+   * Of `dragenter` too: over a new element some browsers ask with that alone, and send no `dragover`
+   * to a pointer that rests from there on. What is let go then would be lost.
+   */
   const over = (e: DragEvent): void => {
-    if (transferOf(e) === undefined) return;
+    if (transferOf(e) === undefined || !isPlaced(e)) return;
     const isSame = point?.x === e.clientX && point.y === e.clientY;
     root.dataset['dragGuest'] = '';
     if (!isSame) {
@@ -129,10 +133,12 @@ export function takeGuests(
     );
   };
   const stopWatch = whenOutside(root, clear);
+  root.addEventListener('dragenter', over);
   root.addEventListener('dragover', over);
   root.addEventListener('drop', drop);
   return () => {
     clear();
+    root.removeEventListener('dragenter', over);
     root.removeEventListener('dragover', over);
     stopWatch();
     root.removeEventListener('drop', drop);

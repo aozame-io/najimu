@@ -75,6 +75,10 @@ test.describe('the tabs of open files', () => {
     await expect.poll(() => titles(row)).toEqual(['style.css', 'main.ts']);
     await expect(page.locator('[data-drag-room], [data-dragging], [draggable]')).toHaveCount(0);
     expect(await page.title()).toBe('application/x-najimu-tab');
+    // Again at once: after a drag of its own, WebKit tells of the next press in another way
+    await carry(page, tab(page, 'style.css'), last.x + last.width - 5, last.y + 100);
+    await page.mouse.up();
+    await expect.poll(() => titles(row)).toEqual(['main.ts', 'style.css']);
     await expect(page.getByText('It was let go outside')).toHaveCount(0);
   });
 
