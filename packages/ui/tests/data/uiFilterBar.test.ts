@@ -9,16 +9,16 @@ import {
   standInForPopovers,
   titles,
   type,
-} from '../../../../tests/chooseLists';
-import { flush, setupDom } from '../../../../tests/dom';
-import type { ComponentChildren } from '../../../../tests/preact';
-import type { FilterField, Filters, ListItem } from '../../jsx/index';
+} from '../../../../tests/support/chooseLists';
+import { flush, setupDom } from '../../../../tests/support/dom';
+import type { ComponentChildren } from '../../../../tests/support/preact';
+import type { FilterField, Filters, ListItem } from '../../src/jsx/index';
 
 setupDom();
-const { jsx, render } = await import('../../../../tests/preact');
-const { filterText } = await import('../../jsx/table/filterText');
-const { enFilter } = await import('../../jsx/words/wordsFilter');
-const ui = await import('../../jsx/index');
+const { jsx, render } = await import('../../../../tests/support/preact');
+const { filterText } = await import('../../src/jsx/table/filterText');
+const { enFilter } = await import('../../src/jsx/words/wordsFilter');
+const ui = await import('../../src/jsx/index');
 
 beforeEach(standInForPopovers);
 afterEach(() => render(null, document.body));

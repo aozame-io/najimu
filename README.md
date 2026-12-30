@@ -1,6 +1,6 @@
 # najimu
 
-<img src="site/logo.svg" width="64" height="64" alt="">
+<img src="apps/site/logo.svg" width="64" height="64" alt="">
 
 Najimu - UI components for React, Preact, and Hono
 
@@ -48,17 +48,17 @@ mise run fmt     # 整形と、自動で直せる指摘の修正
 mise run pack    # 全部を npm に出す形で dist/ に書き出して確かめる。1 つだけなら bun packages/ui/pack.ts dist/ui
 mise run test:e2e   # 部品をブラウザーで人のように操作する試験（Preact と React）
 
-mise run dev:samples   # サンプルアプリ（samples/）を開く
-mise run dev:catalog   # カタログ（packages/catalog）を開く
+mise run dev:samples   # サンプルアプリ（apps/samples/）を開く
+mise run dev:catalog   # カタログ（apps/catalog）を開く
 mise run catalog:compare   # カタログを、分かれる前の main と見くらべられる形で作る。catalog:compare:open で開く
-mise run site:dev      # ガイドのサイト（docs/ と site/）を開く
+mise run site:dev      # ガイドのサイト（docs/ と apps/site/）を開く
 mise run site:build    # ガイドとカタログとサンプルアプリを、公開する形にビルドする
 ```
 
 - パッケージの間の依存に輪は作りません。ほかのパッケージの中身は `internal.ts` から読みます。
 - PR を出すと、その PR のカタログを main と見くらべられるページが公開され、リンクが PR のコメントに付きます
   （[`preview.yml`](.github/workflows/preview.yml)）。フォークからの PR では公開しません。
-- npm の形を作る仕組みは [`scripts/library`](scripts/library)、それを入れて試す仕組みは [`tests/packed.ts`](tests/packed.ts) です。
+- npm の形を作る仕組みは [`scripts/library`](scripts/library)、それを入れて試す仕組みは [`tests/support/packed.ts`](tests/support/packed.ts) です。
 - npm への公開の手順は [docs/RELEASE.md](docs/RELEASE.md) にあります。
 - ガイドとカタログは、main に入ると GitHub Pages に出ます（[`site.yml`](.github/workflows/site.yml)）。ガイドの訳の決まりは
   [`docs/_translations.md`](docs/_translations.md) にあります。

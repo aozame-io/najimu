@@ -1,8 +1,8 @@
 /** What the parts for files know of a file, and what they read out of a drop. */
 import { describe, expect, test } from 'bun:test';
 
-import { droppedFiles } from '../src/droppedFiles';
-import { choosingOf, placeForKey } from '../src/fileChoices';
+import { droppedFiles } from '../src/browser/droppedFiles';
+import { choosingOf, placeForKey } from '../src/browser/fileChoices';
 import {
   endingAt,
   fileKind,
@@ -11,7 +11,7 @@ import {
   kindOf,
   sortFiles,
   timeOf,
-} from '../src/files';
+} from '../src/browser/files';
 import { en, filesJa as ja, filesZhHans as zhHans } from '../src/words';
 
 describe('a file', () => {

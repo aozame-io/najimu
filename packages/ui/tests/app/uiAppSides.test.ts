@@ -1,11 +1,11 @@
 /** The sides of the layout of an app: the part at the end, and pages that can be put away. */
 import { afterEach, beforeEach, describe, expect, mock, test } from 'bun:test';
 
-import { flush, setupDom } from '../../../../tests/dom';
-import { all, clear, draw, named, one } from '../../../../tests/stage';
+import { flush, setupDom } from '../../../../tests/support/dom';
+import { all, clear, draw, named, one } from '../../../../tests/support/stage';
 
 setupDom();
-const ui = await import('../../jsx/index');
+const ui = await import('../../src/jsx/index');
 const [PHONE, TABLET, WIDE] = [390, 820, 1280];
 /** How wide the window is, as `matchMedia` tells it. */
 let windowWidth = WIDE;
@@ -83,7 +83,7 @@ describe('the part at the end of the layout', () => {
     expect(onAsideOpenChange.mock.calls).toEqual([[false]]);
   });
   test('closed with the focus in it, the focus goes to its button', async () => {
-    const { jsx } = await import('../../../../tests/preact');
+    const { jsx } = await import('../../../../tests/support/preact');
     const aside = jsx('button', { id: 'inside', children: 'Save' });
     draw(ui.AppLayout, { ...page, aside, asideOpen: true });
     await drawn();
@@ -93,7 +93,7 @@ describe('the part at the end of the layout', () => {
     expect(document.activeElement).toBe(toggleOf('Side panel'));
   });
   test('closed with the focus elsewhere, the focus stays', async () => {
-    const { jsx } = await import('../../../../tests/preact');
+    const { jsx } = await import('../../../../tests/support/preact');
     const actions = jsx('button', { id: 'other', children: 'Help' });
     draw(ui.AppLayout, { ...page, actions, aside: 'Total', asideOpen: true });
     await drawn();
@@ -254,7 +254,7 @@ describe('the part at the end on a tablet held upright', () => {
 
 describe('pages that can be put away', () => {
   test('have a button in a wide window too, which hides them and gives their room to the content', async () => {
-    const { jsx } = await import('../../../../tests/preact');
+    const { jsx } = await import('../../../../tests/support/preact');
     const nav = jsx('button', { children: 'Orders' });
     draw(ui.AppLayout, { ...page, nav, navCollapsible: true });
     await drawn();

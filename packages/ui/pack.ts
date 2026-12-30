@@ -7,24 +7,24 @@ import own from './package.json' with { type: 'json' };
 export const ui: Library = {
   dir: import.meta.dir,
   own,
-  source: 'jsx',
+  source: 'src/jsx',
   hasInternal: true,
   // `internal.ts` passes on something of dom.ts, keys.ts and edges.ts
   scripts: [
     '*.ts',
     '*/*.{ts,tsx}',
-    '../src/{colorSpaces,dom,keys,motion}.ts',
-    '../src/deviceOf.ts',
+    '../shared/{colorSpaces,dom,keys,motion}.ts',
+    '../shared/deviceOf.ts',
     '../drag/boxes.ts',
     '../drag/edges.ts',
   ],
-  styles: ['../src/*.module.css', '*/*.module.css'],
+  styles: ['../shared/*.module.css', '*/*.module.css'],
   data: { 'icons/iconData': 'icons' },
   plain: { drag: '../drag/index.ts' },
   dom: [
     '../dom/index.ts',
     '../dom/*.ts',
-    '../src/{colorSpaces,deviceOf,dom,errorArt,href,icons,keys,look,motion,toolSelect}.ts',
+    '../shared/{colorSpaces,deviceOf,dom,errorArt,href,icons,keys,look,motion,toolSelect}.ts',
   ],
   // With this one file a page without a bundler has all that the components need
   linked: [core],

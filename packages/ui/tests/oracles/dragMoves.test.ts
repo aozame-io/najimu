@@ -3,8 +3,8 @@ import { expect } from 'bun:test';
 
 import { array, constantFrom, nat, record, uniqueArray, type Arbitrary } from 'fast-check';
 
-import { oracle } from '../../../../tests/oracle';
-import { moveBetween, moveInTree, moveItems } from '../../drag/move';
+import { oracle } from '../../../../tests/support/oracle';
+import { moveBetween, moveInTree, moveItems } from '../../src/drag/move';
 
 const DOCS = 'docs/ui/components/drag-and-drop.md';
 const IDS = 'abcdefghij'.split('');

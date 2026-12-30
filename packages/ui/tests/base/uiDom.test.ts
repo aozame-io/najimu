@@ -1,10 +1,10 @@
-/** The helpers that the design system's elements are made with (packages/ui/src/dom.ts). */
+/** The helpers that the design system's elements are made with (packages/ui/src/shared/dom.ts). */
 import { expect, test } from 'bun:test';
 
-import { setupDom } from '../../../../tests/dom';
+import { setupDom } from '../../../../tests/support/dom';
 
 setupDom();
-const { h, hasClass, toggleClass } = await import('../../src/dom');
+const { h, hasClass, toggleClass } = await import('../../src/shared/dom');
 
 test('content that is not there is left out, and the rest is text or an element', () => {
   const el = h('p', null, null, undefined, false, 0, '', ['a', [h('b', null, 'c'), null]]);

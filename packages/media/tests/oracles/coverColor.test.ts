@@ -1,5 +1,5 @@
 /**
- * The background that Najimu makes from the color of a cover (packages/media/src/coverColor.ts).
+ * The background that Najimu makes from the color of a cover (packages/media/src/music/coverColor.ts).
  *
  *   backdropOf([255, 200, 0])  → a dark yellow: the same hue, dark enough for light text
  *   backdropOf([10, 0, 30])    → [10, 0, 30]: dark enough as it is
@@ -15,8 +15,8 @@ import { expect } from 'bun:test';
 
 import { integer, tuple, type Arbitrary } from 'fast-check';
 
-import { oracle } from '../../../../tests/oracle';
-import { backdropOf, type Rgb } from '../../src/coverColor';
+import { oracle } from '../../../../tests/support/oracle';
+import { backdropOf, type Rgb } from '../../src/music/coverColor';
 
 const byte = integer({ min: 0, max: 255 });
 const color: Arbitrary<Rgb> = tuple(byte, byte, byte);

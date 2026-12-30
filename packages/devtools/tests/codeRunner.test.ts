@@ -1,8 +1,8 @@
 /** The part that runs code: its button, what it shows of a run, and when it runs by itself. */
 import { afterAll, afterEach, beforeAll, describe, expect, mock, spyOn, test } from 'bun:test';
 
-import { flush, setupDom, waitFor } from '../../../tests/dom';
-import { all, clear, draw, one } from '../../../tests/stage';
+import { flush, setupDom, waitFor } from '../../../tests/support/dom';
+import { all, clear, draw, one } from '../../../tests/support/stage';
 import type { CodeResult, CodeRunnerProps } from '../src/index';
 
 setupDom();
@@ -13,7 +13,7 @@ beforeAll(() => {
 afterAll(() => {
   mock.restore();
 });
-const ui = { ...(await import('../../ui/jsx/index')), ...(await import('../src/index')) };
+const ui = { ...(await import('../../ui/src/jsx/index')), ...(await import('../src/index')) };
 afterEach(clear);
 
 const show = async (props: Partial<CodeRunnerProps> = {}): Promise<void> => {

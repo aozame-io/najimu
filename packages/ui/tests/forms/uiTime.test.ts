@@ -9,7 +9,7 @@ import {
   unitName,
   untilParts,
   zoneOf,
-} from '../../jsx/time/clockParts';
+} from '../../src/jsx/time/clockParts';
 import {
   elapsedAt,
   formatElapsed,
@@ -22,9 +22,9 @@ import {
   remainingAt,
   secondsLeft,
   started,
-} from '../../jsx/time/elapsed';
-import { untilNext } from '../../jsx/time/ticks';
-import { en, ja, zhHans } from '../../jsx/words/words';
+} from '../../src/jsx/time/elapsed';
+import { untilNext } from '../../src/jsx/time/ticks';
+import { en, ja, zhHans } from '../../src/jsx/words/words';
 
 describe('the time of a stopwatch', () => {
   test('is the stretches it ran, without the pauses', () => {

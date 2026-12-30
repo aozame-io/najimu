@@ -1,16 +1,16 @@
 /** What a calendar shows of its days, and what the fields for dates say. */
 import { afterEach, beforeEach, describe, expect, mock, spyOn, test } from 'bun:test';
 
-import { open, standInForPopovers } from '../../../../tests/chooseLists';
-import { setupDom, waitFor } from '../../../../tests/dom';
-import { togglePopover } from '../../../../tests/popovers';
-import { all, clear, draw, named, one } from '../../../../tests/stage';
+import { open, standInForPopovers } from '../../../../tests/support/chooseLists';
+import { setupDom, waitFor } from '../../../../tests/support/dom';
+import { togglePopover } from '../../../../tests/support/popovers';
+import { all, clear, draw, named, one } from '../../../../tests/support/stage';
 
 setupDom();
-const ui = await import('../../jsx/index');
-const calendars = await import('../../jsx/time/calendars');
-const dates = await import('../../jsx/time/dates');
-const { inputOf, keepTyped, tellChange } = await import('../../jsx/forms/input');
+const ui = await import('../../src/jsx/index');
+const calendars = await import('../../src/jsx/time/calendars');
+const dates = await import('../../src/jsx/time/dates');
+const { inputOf, keepTyped, tellChange } = await import('../../src/jsx/forms/input');
 
 beforeEach(standInForPopovers);
 afterEach(clear);

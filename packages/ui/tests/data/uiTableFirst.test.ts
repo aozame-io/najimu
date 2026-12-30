@@ -1,12 +1,12 @@
 /** A long data table that shows only its first rows. */
 import { afterEach, describe, expect, mock, test } from 'bun:test';
 
-import { flush, setupDom } from '../../../../tests/dom';
-import { all, clear, draw, one } from '../../../../tests/stage';
-import type { Column, Sort } from '../../jsx/index';
+import { flush, setupDom } from '../../../../tests/support/dom';
+import { all, clear, draw, one } from '../../../../tests/support/stage';
+import type { Column, Sort } from '../../src/jsx/index';
 
 setupDom();
-const ui = await import('../../jsx/index');
+const ui = await import('../../src/jsx/index');
 afterEach(clear);
 
 type Row = { id: string; size: number };

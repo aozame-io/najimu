@@ -9,9 +9,9 @@ import { join } from 'node:path';
 import * as three from 'three';
 import { zipSync } from 'three/addons/libs/fflate.module.js';
 
-import { setupDom } from '../../../tests/dom';
 import { glb } from '../../../tests/samples/sampleGlb';
 import { bracket, cloud, windmill } from '../../../tests/samples/sampleModel';
+import { setupDom } from '../../../tests/support/dom';
 import type {
   ModelEngine,
   ModelFormat,

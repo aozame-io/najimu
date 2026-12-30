@@ -4,10 +4,10 @@
  */
 import { describe, expect, test } from 'bun:test';
 
-import { setupDom, waitFor } from '../../../tests/dom';
-import type { Order } from '../src/sandboxHost';
-import { codeInside } from '../src/sandboxInside';
-import { textOf } from '../src/sandboxText';
+import { setupDom, waitFor } from '../../../tests/support/dom';
+import type { Order } from '../src/codeRunner/sandboxHost';
+import { codeInside } from '../src/codeRunner/sandboxInside';
+import { textOf } from '../src/codeRunner/sandboxText';
 import { around, fire, kinds, put, sent, standIn, type Message } from './sandboxStand';
 
 setupDom();

@@ -1,7 +1,7 @@
 /** What `UiProvider page={false}` leaves on its element, in a real Chrome with the tokens: the colors are those around it. */
 import { afterAll, beforeAll, expect, test } from 'bun:test';
 
-import { warmChrome } from '../../../tests/chrome';
+import { warmChrome } from '../../../tests/support/chrome';
 import { chrome } from '../../icons/tests/page';
 
 warmChrome();

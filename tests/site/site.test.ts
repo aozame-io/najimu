@@ -1,4 +1,4 @@
-/** ガイドのサイト（site/）が docs/ をどう読み替えるか。サイト全体のビルドは `mise run site:build` */
+/** ガイドのサイト（apps/site/）が docs/ をどう読み替えるか。サイト全体のビルドは `mise run site:build` */
 import { describe, expect, test } from 'bun:test';
 import { mkdtemp, rm } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
@@ -14,17 +14,17 @@ import {
   stamp,
 } from '@najimu/docs';
 
-import { channelEnv, channels, currentChannel } from '../../site/channels';
-import docs from '../../site/docs.config';
+import { channelEnv, channels, currentChannel } from '../../apps/site/channels';
+import docs from '../../apps/site/docs.config';
 import {
   codePoints,
   linkJapaneseFont,
   pieces,
   unicodeRange,
   writeJapaneseFont,
-} from '../../site/japaneseFont';
-import { translationOf } from '../../site/locales';
-import { FONT_CSS, REST_CSS } from '../../site/meta';
+} from '../../apps/site/japaneseFont';
+import { translationOf } from '../../apps/site/locales';
+import { FONT_CSS, REST_CSS } from '../../apps/site/meta';
 
 describe('sidebarFromReadme', () => {
   test('見出しごとにリンクを拾い、サイトに載せないページと外のリンクは落とす', () => {
@@ -258,7 +258,7 @@ describe('currentChannel', () => {
   });
 });
 
-describe('日本語の書体（site/japaneseFont.ts）', () => {
+describe('日本語の書体（apps/site/japaneseFont.ts）', () => {
   test('unicode-range を字に開いて、同じ範囲に戻せる', () => {
     expect(codePoints('U+3042-3044, U+4e00')).toEqual([0x30_42, 0x30_43, 0x30_44, 0x4e_00]);
     expect(unicodeRange([0x30_42, 0x30_43, 0x30_44, 0x4e_00])).toBe('U+3042-3044,U+4e00');

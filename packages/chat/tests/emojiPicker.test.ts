@@ -1,22 +1,22 @@
 /** The emoji picker and the button that opens it. */
 import { afterEach, beforeEach, describe, expect, mock, test } from 'bun:test';
 
-import { flush, setupDom } from '../../../tests/dom';
-import { jsx } from '../../../tests/preact';
-import { all, clear, draw, named, one } from '../../../tests/stage';
+import { flush, setupDom } from '../../../tests/support/dom';
+import { jsx } from '../../../tests/support/preact';
+import { all, clear, draw, named, one } from '../../../tests/support/stage';
 
 setupDom();
-const { loadEmoji } = await import('../src/emojiLoad');
+const { loadEmoji } = await import('../src/emoji/emojiLoad');
 /** How many loads fail before one gets through. Other test files get the real loader. */
 let failing = 0;
-void mock.module('../src/emojiLoad', () => ({
+void mock.module('../src/emoji/emojiLoad', () => ({
   loadEmoji: (language: 'en' | 'ja' | 'zh') => {
     if (failing === 0) return loadEmoji(language);
     failing -= 1;
     return Promise.reject(new Error('offline'));
   },
 }));
-const ui = { ...(await import('../../ui/jsx/index')), ...(await import('../src/index')) };
+const ui = { ...(await import('../../ui/src/jsx/index')), ...(await import('../src/index')) };
 
 type Props = Parameters<typeof ui.EmojiPicker>[0];
 type Select = Props['onSelect'];

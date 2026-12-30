@@ -1,14 +1,14 @@
 /** Dates whose value the app changes from outside: the calendar and the typed parts follow it. */
 import { afterEach, expect, test } from 'bun:test';
 
-import { get, standInForPopovers } from '../../../../tests/chooseLists';
-import { flush, setupDom } from '../../../../tests/dom';
-import type { ComponentChildren } from '../../../../tests/preact';
+import { get, standInForPopovers } from '../../../../tests/support/chooseLists';
+import { flush, setupDom } from '../../../../tests/support/dom';
+import type { ComponentChildren } from '../../../../tests/support/preact';
 
 setupDom();
-const { jsx, render } = await import('../../../../tests/preact');
+const { jsx, render } = await import('../../../../tests/support/preact');
 const { useState } = await import('#jsx');
-const ui = await import('../../jsx/index');
+const ui = await import('../../src/jsx/index');
 
 afterEach(() => render(null, document.body));
 const draw = async (view: ComponentChildren): Promise<void> => {

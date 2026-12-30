@@ -1,13 +1,13 @@
 /**
  * The CSS of one chart, as an app reads it by name. How the charts look with it alone is compared in Chrome, on
- * the stories (packages/catalog/tests/chartStyles.test.ts).
+ * the stories (apps/catalog/tests/chartStyles.test.ts).
  */
 import { afterAll, beforeAll, expect, test } from 'bun:test';
 import { mkdtemp, rm } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 
-import { install, PACK_TIME } from '../../../tests/packed';
+import { install, PACK_TIME } from '../../../tests/support/packed';
 import { partsOf } from '../parts';
 
 let app: string;

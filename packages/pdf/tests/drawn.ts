@@ -1,6 +1,6 @@
 /** What the tests of the drawn viewer share: the viewer on a file of a few sheets, and its parts by name. */
-import { flush as wait, setupDom, waitFor } from '../../../tests/dom';
-import { all, draw, named } from '../../../tests/stage';
+import { flush as wait, setupDom, waitFor } from '../../../tests/support/dom';
+import { all, draw, named } from '../../../tests/support/stage';
 import type { PdfViewerProps } from '../src/pdfViewer';
 import { a4, fakeEngine } from './fakeEngine';
 

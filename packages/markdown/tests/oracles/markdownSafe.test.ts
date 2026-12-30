@@ -18,10 +18,10 @@ import { expect } from 'bun:test';
 
 import { array, constantFrom, oneof, string, tuple } from 'fast-check';
 
-import { setupDom } from '../../../../tests/dom';
-import { oracle } from '../../../../tests/oracle';
-import { clear, draw, one } from '../../../../tests/stage';
-import { address, text } from '../../../../tests/unsafeTexts';
+import { setupDom } from '../../../../tests/support/dom';
+import { oracle } from '../../../../tests/support/oracle';
+import { clear, draw, one } from '../../../../tests/support/stage';
+import { address, text } from '../../../../tests/support/unsafeTexts';
 
 setupDom();
 const { Markdown } = await import('../../src/index');

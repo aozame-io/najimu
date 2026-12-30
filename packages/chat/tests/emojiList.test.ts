@@ -1,11 +1,11 @@
 /** The data of the emoji picker: what is read from it, the search, the skin tones, and what a device draws. */
 import { describe, expect, test } from 'bun:test';
 
-import { emojiMove, type Spot } from '../../ui/jsx/emoji/emojiKeys';
-import { fold } from '../../ui/jsx/lib/namedSearch';
-import { pickerLanguage } from '../../ui/jsx/lib/pickerLanguage';
-import { GROUPS, PROBES, VERSIONS } from '../src/emojiData/list';
-import { emojiDrawn } from '../src/emojiDrawn';
+import { emojiMove, type Spot } from '../../ui/src/jsx/emoji/emojiKeys';
+import { fold } from '../../ui/src/jsx/lib/namedSearch';
+import { pickerLanguage } from '../../ui/src/jsx/lib/pickerLanguage';
+import { GROUPS, PROBES, VERSIONS } from '../src/emoji/emojiData/list';
+import { emojiDrawn } from '../src/emoji/emojiDrawn';
 import {
   ALL_DRAWN,
   bareEmoji,
@@ -17,8 +17,8 @@ import {
   recentWith,
   searchEmoji,
   type Emoji,
-} from '../src/emojiList';
-import { loadEmoji } from '../src/emojiLoad';
+} from '../src/emoji/emojiList';
+import { loadEmoji } from '../src/emoji/emojiLoad';
 
 const { all: en, probed } = await loadEmoji('en');
 const { all: ja } = await loadEmoji('ja');

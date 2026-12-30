@@ -1,15 +1,15 @@
 /** Reading CSV, and what the viewer of it does. */
 import { afterEach, describe, expect, test } from 'bun:test';
 
-import { cpuTime } from '../../../tests/cpuTime';
-import { flush, setupDom } from '../../../tests/dom';
-import { all, clear, draw, one } from '../../../tests/stage';
+import { cpuTime } from '../../../tests/support/cpuTime';
+import { flush, setupDom } from '../../../tests/support/dom';
+import { all, clear, draw, one } from '../../../tests/support/stage';
 import type { CsvViewerProps } from '../src/index';
 
 setupDom();
 const ui = await import('../src/index');
-const { csvSheet } = await import('../src/csvSheet');
-const { typeValue } = await import('../../ui/jsx/forms/input');
+const { csvSheet } = await import('../src/csv/csvSheet');
+const { typeValue } = await import('../../ui/src/jsx/forms/input');
 
 afterEach(clear);
 

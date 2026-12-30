@@ -1,17 +1,23 @@
 /** What the lists to choose from show, and the keys that they leave to others. */
 import { afterEach, beforeEach, describe, expect, mock, spyOn, test } from 'bun:test';
 
-import { activeText, FIELD, ITEMS, open, standInForPopovers } from '../../../../tests/chooseLists';
-import { setupDom, waitFor, IN_CONVERSION } from '../../../../tests/dom';
-import { all, clear, draw, named, one } from '../../../../tests/stage';
-import type { Command } from '../../jsx/index';
+import {
+  activeText,
+  FIELD,
+  ITEMS,
+  open,
+  standInForPopovers,
+} from '../../../../tests/support/chooseLists';
+import { setupDom, waitFor, IN_CONVERSION } from '../../../../tests/support/dom';
+import { all, clear, draw, named, one } from '../../../../tests/support/stage';
+import type { Command } from '../../src/jsx/index';
 
 setupDom();
-const ui = await import('../../jsx/index');
-const { Options } = await import('../../jsx/forms/options');
-const { startingWith } = await import('../../jsx/select/listNav');
-const { byGroup, optionId } = await import('../../jsx/select/optionId');
-const { showBeside } = await import('../../jsx/overlays/popup');
+const ui = await import('../../src/jsx/index');
+const { Options } = await import('../../src/jsx/forms/options');
+const { startingWith } = await import('../../src/jsx/select/listNav');
+const { byGroup, optionId } = await import('../../src/jsx/select/optionId');
+const { showBeside } = await import('../../src/jsx/overlays/popup');
 
 beforeEach(standInForPopovers);
 afterEach(clear);

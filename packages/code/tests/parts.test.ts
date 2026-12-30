@@ -1,8 +1,8 @@
 /** What the viewers are made of: their words, their styles on a server, and the parts of a long text. */
 import { afterEach, beforeEach, describe, expect, test } from 'bun:test';
 
-import { setupDom, waitFor } from '../../../tests/dom';
-import { all, clear, draw, one } from '../../../tests/stage';
+import { setupDom, waitFor } from '../../../tests/support/dom';
+import { all, clear, draw, one } from '../../../tests/support/stage';
 
 setupDom();
 const { CodeStyles, CodeViewer } = await import('../src/index');

@@ -1,8 +1,8 @@
 /** The people of an organization and the invitations. */
 import { afterEach, describe, expect, mock, test } from 'bun:test';
 
-import { flush, setupDom } from '../../../tests/dom';
-import { all, clear, draw, named, one } from '../../../tests/stage';
+import { flush, setupDom } from '../../../tests/support/dom';
+import { all, clear, draw, named, one } from '../../../tests/support/stage';
 import type {
   Invitation,
   InvitationListProps,
@@ -12,7 +12,7 @@ import type {
 } from '../src/index';
 
 setupDom();
-const { jsx } = await import('../../../tests/preact');
+const { jsx } = await import('../../../tests/support/preact');
 const { MenuItem } = await import('#ui');
 const ui = await import('../src/index');
 

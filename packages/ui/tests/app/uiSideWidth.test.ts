@@ -1,11 +1,11 @@
 /** How wide a side of the layout of an app is: the numbers, and the handle at its inner edge. */
 import { afterEach, describe, expect, mock, test } from 'bun:test';
 
-import { setupDom } from '../../../../tests/dom';
+import { setupDom } from '../../../../tests/support/dom';
 
 setupDom();
 const { widthAt, widthForKey, widthWithin, holdSideWidth } =
-  await import('../../jsx/layout/sideWidth');
+  await import('../../src/jsx/layout/sideWidth');
 
 const LIMITS = { min: 240, max: 640 };
 

@@ -4,15 +4,15 @@
  */
 import { describe, expect, test } from 'bun:test';
 
-import { cpuTime } from '../../../tests/cpuTime';
 import { sampleDocx, sampleXlsx, type SampleBook } from '../../../tests/samples/office/samples';
-import { openDocument, type WordDocument } from '../src/document';
-import { isDrawable } from '../src/pictures';
-import type { SheetData } from '../src/sheet';
-import { apart, widthsOf } from '../src/sheetTidy';
-import type { Block, Inline } from '../src/wordModel';
-import { openWorkbook } from '../src/workbook';
-import { parseXml } from '../src/xml';
+import { cpuTime } from '../../../tests/support/cpuTime';
+import { openDocument, type WordDocument } from '../src/docx/document';
+import type { Block, Inline } from '../src/docx/wordModel';
+import { isDrawable } from '../src/shared/pictures';
+import { parseXml } from '../src/shared/xml';
+import type { SheetData } from '../src/xlsx/sheet';
+import { apart, widthsOf } from '../src/xlsx/sheetTidy';
+import { openWorkbook } from '../src/xlsx/workbook';
 import { p, r } from './wordLines';
 
 /** The most processor time for one file, in milliseconds. */

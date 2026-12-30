@@ -1,8 +1,8 @@
 /** A page inside the page: its attributes, its size, and what it says while the page is on its way. */
 import { afterAll, afterEach, beforeAll, describe, expect, mock, spyOn, test } from 'bun:test';
 
-import { flush, ORIGIN, setupDom, waitFor } from '../../../tests/dom';
-import { all, clear, draw, one } from '../../../tests/stage';
+import { flush, ORIGIN, setupDom, waitFor } from '../../../tests/support/dom';
+import { all, clear, draw, one } from '../../../tests/support/stage';
 import type { FrameProps } from '../src/index';
 
 setupDom();
@@ -14,7 +14,8 @@ afterAll(() => {
   mock.restore();
 });
 const ui = await import('../src/index');
-const { sandboxOf, isOwnPage, isWeb, isThere, documentIn } = await import('../src/frameParts');
+const { sandboxOf, isOwnPage, isWeb, isThere, documentIn } =
+  await import('../src/frame/frameParts');
 
 afterEach(clear);
 

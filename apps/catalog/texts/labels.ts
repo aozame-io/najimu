@@ -1,0 +1,92 @@
+/**
+ * What the sidebar and the headings of the docs pages say in Japanese and Chinese. Names of components
+ * are names in the code, and stay as they are.
+ */
+import { gather } from './gather';
+
+type Words = Readonly<Record<string, string>>;
+
+/** Parts of titles: groups and pages. */
+export const TITLES: Readonly<Record<string, Words>> = {
+  ja: {
+    Welcome: 'ようこそ',
+    Icons: 'アイコン',
+    'Design system': 'デザインシステム',
+    'Ink and gaps': '墨とすきま',
+    'All components': '部品の一覧',
+    Tokens: 'トークン',
+    Accessibility: 'アクセシビリティ',
+    Examples: '見本',
+    'Card wallet': 'カード入れ',
+    'Manage an organization': '組織の管理',
+    'File storage': 'ファイルの保管',
+    'Shop overview': '店のダッシュボード',
+    'Messaging app': 'メッセージアプリ',
+    'Without a framework': 'フレームワークなしで使う',
+    'Sign in': 'ログイン',
+    'Sign up': '新規登録',
+    'Two-step verification': '2 段階認証',
+    'Company sign-in': '会社のログイン（SSO）',
+    'Password reset': 'パスワードの再設定',
+    'Accounts and sessions': 'アカウントの選択とセッション',
+    'Account settings': 'アカウントの設定',
+    'Account emails': 'アカウントのメール',
+    'Change the look': '見た目を変える',
+    Components: '部品の基本',
+    Input: '入力と選択',
+    Data: 'データの表示',
+    Charts: 'チャート',
+    Dashboards: 'ダッシュボード',
+    Maps: '地図',
+    'States and provinces': '州や省',
+    Organizations: '組織',
+    'Files and documents': 'ファイルと文書',
+    'Chat and calls': 'チャットと通話',
+    'Pictures, video and sound': '画像、動画、音',
+    'Clocks, calculator and dice': '時計、電卓、ダイス',
+    'Developer tools': '開発の道具',
+  },
+  zh: {
+    Welcome: '欢迎',
+    Icons: '图标',
+    'Design system': '设计系统',
+    'Ink and gaps': '墨与缝隙',
+    'All components': '组件一览',
+    Tokens: '设计令牌',
+    Accessibility: '无障碍',
+    Examples: '示例',
+    'Card wallet': '卡包',
+    'Manage an organization': '组织管理',
+    'File storage': '文件存储',
+    'Shop overview': '商店仪表板',
+    'Messaging app': '消息应用',
+    'Without a framework': '不使用框架',
+    'Sign in': '登录',
+    'Sign up': '注册',
+    'Two-step verification': '两步验证',
+    'Company sign-in': '公司登录（SSO）',
+    'Password reset': '重置密码',
+    'Accounts and sessions': '账号选择与会话',
+    'Account settings': '账号设置',
+    'Account emails': '账号邮件',
+    'Change the look': '改变外观',
+    Components: '组件基础',
+    Input: '输入和选择',
+    Data: '显示数据',
+    Charts: '图表',
+    Dashboards: '仪表盘',
+    Maps: '地图',
+    'States and provinces': '州和省',
+    Organizations: '组织',
+    'Files and documents': '文件和文档',
+    'Chat and calls': '聊天和通话',
+    'Pictures, video and sound': '图片、视频和声音',
+    'Clocks, calculator and dice': '时钟、计算器和骰子',
+    'Developer tools': '开发工具',
+  },
+};
+
+/** Names of stories: a file in names/ for each file of stories, and common.ts for what several have. */
+export const NAMES: Readonly<Record<string, Words>> = gather(
+  import.meta.glob('./names/**/*.ts', { eager: true }),
+);

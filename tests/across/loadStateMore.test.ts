@@ -2,13 +2,13 @@
 import { afterEach, describe, expect, mock, test } from 'bun:test';
 
 import type { BoardProps } from '../../packages/dashboard/src/index';
-import type { TreeItem, TreeProps } from '../../packages/ui/jsx/index';
-import { flush, setupDom } from '../dom';
-import { all, clear, draw, one } from '../stage';
+import type { TreeItem, TreeProps } from '../../packages/ui/src/jsx/index';
+import { flush, setupDom } from '../support/dom';
+import { all, clear, draw, one } from '../support/stage';
 
 setupDom();
 const ui = {
-  ...(await import('../../packages/ui/jsx/index')),
+  ...(await import('../../packages/ui/src/jsx/index')),
   ...(await import('../../packages/dashboard/src/index')),
 };
 

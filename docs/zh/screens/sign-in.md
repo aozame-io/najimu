@@ -4,7 +4,7 @@
 也不会真的登录：与服务器或登录服务通信的是你的应用，再把得到的回答传给页面。
 
 可以在[目录](https://aozame-io.github.io/najimu/catalog/?path=/docs/examples-sign-in-sign-in--docs)的“示例 / 登录”中查看。
-代码在 [`packages/catalog/stories/auth/`](https://github.com/aozame-io/najimu/tree/main/packages/catalog/stories/auth)。
+代码在 [`apps/catalog/stories/screens/auth/`](https://github.com/aozame-io/najimu/tree/main/apps/catalog/stories/screens/auth)。
 
 | 分组            | 页面                                                                                   | 文件                           |
 | --------------- | -------------------------------------------------------------------------------------- | ------------------------------ |
@@ -234,4 +234,4 @@ export default function NewPassword() {
 通过公司自己的页面登录时，先询问公司邮箱。公司不允许其他方式时，不显示密码框；公司的页面没有让用户登录就把用户送回来时，
 说明该问谁，并为那个人保留该页面的回答。
 
-<!-- translated from: 118f409c6bbb -->
+<!-- translated from: fd4bf577c585 -->

@@ -1,13 +1,13 @@
 /** A grid with a thousand rows: going through it and typing in it draws only the rows it is about. */
 import { afterEach, expect, test } from 'bun:test';
 
-import { flush, setupDom } from '../../../tests/dom';
-import { countDrawn } from '../../../tests/drawn';
-import { all, clear, draw, one } from '../../../tests/stage';
+import { flush, setupDom } from '../../../tests/support/dom';
+import { countDrawn } from '../../../tests/support/drawn';
+import { all, clear, draw, one } from '../../../tests/support/stage';
 import type { DataGridProps } from '../src/index';
 
 setupDom();
-const { jsx } = await import('../../../tests/preact');
+const { jsx } = await import('../../../tests/support/preact');
 const { useState } = await import('#jsx');
 const ui = await import('../src/index');
 

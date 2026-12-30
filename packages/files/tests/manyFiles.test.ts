@@ -1,9 +1,9 @@
 /** A folder with a thousand files: what is done to one draws that one. */
 import { describe, expect, test } from 'bun:test';
 
-import { setupDom } from '../../../tests/dom';
-import { countDrawn } from '../../../tests/drawn';
-import { one } from '../../../tests/stage';
+import { setupDom } from '../../../tests/support/dom';
+import { countDrawn } from '../../../tests/support/drawn';
+import { one } from '../../../tests/support/stage';
 import { chosen, forFile, key, order, row, setupFiles, show } from './fileList';
 
 setupDom();

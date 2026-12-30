@@ -1,8 +1,8 @@
 /** The catalog itself, around the stories: what the tab of the browser shows, and its colors. */
 import { expect, test } from '@playwright/test';
 
-import { LOOKS } from '../packages/catalog/.soroe/looks';
-import { FAVICON } from '../site/logo';
+import { LOOKS } from '../apps/catalog/.soroe/looks';
+import { FAVICON } from '../apps/site/logo';
 import { urlOf } from './catalogs';
 
 const ICONS = 'link[rel~="icon"]';

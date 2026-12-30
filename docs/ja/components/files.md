@@ -288,6 +288,6 @@ export default function Signs() {
 
 ## 画面の見本 {#a-whole-screen}
 
-カタログに、ここの部品で作った見本の画面があります。上のフォルダへのリンク、アップロード、共有、移動、ゴミ箱、プレビューがそろっています。[ファイルをコピーし](https://github.com/aozame-io/najimu/tree/main/packages/catalog/stories/files)、サーバーへのリクエストを `useStorage.ts` に書きます。
+カタログに、ここの部品で作った見本の画面があります。上のフォルダへのリンク、アップロード、共有、移動、ゴミ箱、プレビューがそろっています。[ファイルをコピーし](https://github.com/aozame-io/najimu/tree/main/apps/catalog/stories/screens/files)、サーバーへのリクエストを `useStorage.ts` に書きます。
 
-<!-- translated from: 511991a8ffe9 -->
+<!-- translated from: 51ba6e4734cd -->

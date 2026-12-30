@@ -1,12 +1,12 @@
 /** What is pressed as a whole (rows, pictures), the button for files, and the small sizes of the tools. */
 import { afterEach, describe, expect, mock, test } from 'bun:test';
 
-import { setupDom } from '../../../../tests/dom';
-import type { ComponentChildren } from '../../../../tests/preact';
+import { setupDom } from '../../../../tests/support/dom';
+import type { ComponentChildren } from '../../../../tests/support/preact';
 
 setupDom();
-const { jsx, render } = await import('../../../../tests/preact');
-const ui = await import('../../jsx/index');
+const { jsx, render } = await import('../../../../tests/support/preact');
+const ui = await import('../../src/jsx/index');
 
 let box: HTMLElement;
 function draw(view: ComponentChildren): HTMLElement {

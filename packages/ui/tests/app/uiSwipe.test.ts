@@ -1,12 +1,12 @@
 /** A row with actions behind it: shown by a swipe, and by its button without one. */
 import { afterEach, describe, expect, test } from 'bun:test';
 
-import { flush, setupDom } from '../../../../tests/dom';
-import { all, clear, draw, named, one } from '../../../../tests/stage';
+import { flush, setupDom } from '../../../../tests/support/dom';
+import { all, clear, draw, named, one } from '../../../../tests/support/stage';
 
 setupDom();
-const ui = await import('../../jsx/index');
-const { shownAt, staysOpen } = await import('../../jsx/lists/swipe');
+const ui = await import('../../src/jsx/index');
+const { shownAt, staysOpen } = await import('../../src/jsx/lists/swipe');
 
 afterEach(clear);
 

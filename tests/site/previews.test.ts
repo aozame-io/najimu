@@ -1,4 +1,4 @@
-/** PR のプレビュー（site/previews.ts）で、何をサイトに載せて PR に何を書くか */
+/** PR のプレビュー（apps/site/previews.ts）で、何をサイトに載せて PR に何を書くか */
 import { describe, expect, test } from 'bun:test';
 
 import {
@@ -10,7 +10,7 @@ import {
   newest,
   previewed,
   type Artifact,
-} from '../../site/previews';
+} from '../../apps/site/previews';
 
 const REPO = 'aozame-io/najimu';
 const OWN = 1;
@@ -101,10 +101,10 @@ describe('comment', () => {
   });
 
   test('一覧に並ばなくても、全部の見本に関わるファイルが変わっていれば知らせる', () => {
-    const shared = ['packages/catalog/soroe.config.ts'];
+    const shared = ['apps/catalog/soroe.config.ts'];
     const body = comment(preview, { new: [], modified: [], affected: [], shared });
     expect(body).toContain('全部の見本に関わる');
-    expect(body).toContain('`packages/catalog/soroe.config.ts`');
+    expect(body).toContain('`apps/catalog/soroe.config.ts`');
   });
 });
 

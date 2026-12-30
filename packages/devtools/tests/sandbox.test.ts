@@ -1,10 +1,10 @@
 /** The outer page of the sandbox of `runCode`, and the rules that are written into it. */
 import { describe, expect, test } from 'bun:test';
 
-import { setupDom } from '../../../tests/dom';
-import { range } from '../../../tests/range';
-import { hostInside, type Order } from '../src/sandboxHost';
-import { flagsOf, hostHtml, pageHead, policiesOf } from '../src/sandboxPolicy';
+import { setupDom } from '../../../tests/support/dom';
+import { range } from '../../../tests/support/range';
+import { hostInside, type Order } from '../src/codeRunner/sandboxHost';
+import { flagsOf, hostHtml, pageHead, policiesOf } from '../src/codeRunner/sandboxPolicy';
 import {
   around,
   fire,

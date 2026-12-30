@@ -1,11 +1,16 @@
 /** What the components of this package say themselves, beside the words of `@najimu/ui`. */
 import { en as enUi, type Words as UiWords } from '#ui';
 
-import { enCrop, jaCrop, zhHansCrop, type CropWords } from './wordsCrop';
-import { enMedia, jaMedia, zhHansMedia, type MediaWords } from './wordsMedia';
-import { enMusic, jaMusic, zhHansMusic, type MusicWords } from './wordsMusic';
-import { enRecorder, jaRecorder, zhHansRecorder, type RecorderWords } from './wordsRecorder';
-import { enVideo, jaVideo, zhHansVideo, type VideoWords } from './wordsVideo';
+import { enCrop, jaCrop, zhHansCrop, type CropWords } from './crop/wordsCrop';
+import { enMusic, jaMusic, zhHansMusic, type MusicWords } from './music/wordsMusic';
+import { enMedia, jaMedia, zhHansMedia, type MediaWords } from './pictures/wordsMedia';
+import {
+  enRecorder,
+  jaRecorder,
+  zhHansRecorder,
+  type RecorderWords,
+} from './recorder/wordsRecorder';
+import { enVideo, jaVideo, zhHansVideo, type VideoWords } from './video/wordsVideo';
 
 type OwnWords = CropWords & MediaWords & MusicWords & RecorderWords & VideoWords;
 export type Words = UiWords & OwnWords;

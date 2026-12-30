@@ -1,7 +1,7 @@
 import { expect, test } from 'bun:test';
 
-import { withNajimuIcon } from '../../site/catalogIcon';
-import { FAVICON } from '../../site/logo';
+import { withNajimuIcon } from '../../apps/site/catalogIcon';
+import { FAVICON } from '../../apps/site/logo';
 
 const page = (icon: string): string => `<!doctype html>
 <html lang="en">

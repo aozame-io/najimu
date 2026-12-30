@@ -1,8 +1,8 @@
 /** The editor as a field of a form: its name and messages, who keeps the text, and its words. */
 import { afterEach, describe, expect, mock, test } from 'bun:test';
 
-import { setupDom } from '../../../tests/dom';
-import { all, clear, draw, named, one } from '../../../tests/stage';
+import { setupDom } from '../../../tests/support/dom';
+import { all, clear, draw, named, one } from '../../../tests/support/stage';
 
 setupDom();
 const { MarkdownEditor } = await import('../src/index');

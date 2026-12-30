@@ -131,7 +131,7 @@ jobs:
     permissions:
       contents: read
       # npm の Trusted Publishing と provenance（来歴の証明）の署名に使う OIDC トークン。
-      # **このジョブでは、依存を入れず、ビルドもしない**（それは pack ジョブ。tests/releaseTarballs.test.ts が見張る）
+      # **このジョブでは、依存を入れず、ビルドもしない**（それは pack ジョブ。tests/repo/releaseTarballs.test.ts が見張る）
       id-token: write
     env: *node
     steps:

@@ -424,4 +424,4 @@ of one organization in another.
 
 The catalog has the screens put together, under
 [Examples / Manage an organization](https://aozame-io.github.io/najimu/catalog/?path=/story/examples-manage-an-organization--people):
-members with invitations, roles, and the departments with their people. The files are in `packages/catalog/stories/organization`.
+members with invitations, roles, and the departments with their people. The files are in `apps/catalog/stories/screens/organization`.

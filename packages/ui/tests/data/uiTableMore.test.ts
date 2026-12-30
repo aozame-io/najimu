@@ -1,13 +1,13 @@
 /** The last row of a data table, what opens below a row, and the columns that can be hidden. */
 import { afterEach, describe, expect, mock, test } from 'bun:test';
 
-import { flush, setupDom } from '../../../../tests/dom';
-import { togglePopover } from '../../../../tests/popovers';
-import { all, clear, draw, named, one } from '../../../../tests/stage';
-import type { Column } from '../../jsx/index';
+import { flush, setupDom } from '../../../../tests/support/dom';
+import { togglePopover } from '../../../../tests/support/popovers';
+import { all, clear, draw, named, one } from '../../../../tests/support/stage';
+import type { Column } from '../../src/jsx/index';
 
 setupDom();
-const ui = await import('../../jsx/index');
+const ui = await import('../../src/jsx/index');
 afterEach(clear);
 
 type Row = { id: string; name: string; size: number; kind: string };

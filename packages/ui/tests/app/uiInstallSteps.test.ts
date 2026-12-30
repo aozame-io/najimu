@@ -1,12 +1,12 @@
 /** The steps that put a web app on the home screen: one item each, with the sign of the button in its place. */
 import { afterEach, describe, expect, test } from 'bun:test';
 
-import { setupDom } from '../../../../tests/dom';
-import { jsx } from '../../../../tests/preact';
-import { all, clear, draw } from '../../../../tests/stage';
+import { setupDom } from '../../../../tests/support/dom';
+import { jsx } from '../../../../tests/support/preact';
+import { all, clear, draw } from '../../../../tests/support/stage';
 
 setupDom();
-const ui = await import('../../jsx/index');
+const ui = await import('../../src/jsx/index');
 
 afterEach(clear);
 

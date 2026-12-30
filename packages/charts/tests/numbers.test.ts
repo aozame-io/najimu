@@ -13,9 +13,9 @@ import {
   tableWordOf,
   valueOf,
   writerOf,
-} from '../src/data';
-import { areasOf, linesOf, runsOf } from '../src/path';
-import { scaleOf } from '../src/scale';
+} from '../src/shared/data';
+import { areasOf, linesOf, runsOf } from '../src/shared/path';
+import { scaleOf } from '../src/shared/scale';
 
 describe('the numbers before they are drawn', () => {
   test('an axis has zero on it, unless its ends are given', () => {

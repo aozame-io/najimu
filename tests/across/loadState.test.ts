@@ -4,18 +4,27 @@
  */
 import { afterEach, beforeEach, describe, expect, mock, test } from 'bun:test';
 
-import { FIELD, get, input, ITEMS, press, standInForPopovers, titles, type } from '../chooseLists';
-import { flush, setupDom } from '../dom';
-import type { ComponentChildren } from '../preact';
+import {
+  FIELD,
+  get,
+  input,
+  ITEMS,
+  press,
+  standInForPopovers,
+  titles,
+  type,
+} from '../support/chooseLists';
+import { flush, setupDom } from '../support/dom';
+import type { ComponentChildren } from '../support/preact';
 
 setupDom();
-const { jsx, render } = await import('../preact');
+const { jsx, render } = await import('../support/preact');
 const ui = {
-  ...(await import('../../packages/ui/jsx/index')),
+  ...(await import('../../packages/ui/src/jsx/index')),
   ...(await import('../../packages/dashboard/src/index')),
 };
-const { en, ja, zhHans } = await import('../../packages/ui/jsx/words/words');
-const { loadState } = await import('../../packages/ui/jsx/feedback/loadState');
+const { en, ja, zhHans } = await import('../../packages/ui/src/jsx/words/words');
+const { loadState } = await import('../../packages/ui/src/jsx/feedback/loadState');
 
 beforeEach(standInForPopovers);
 afterEach(() => render(null, document.body));

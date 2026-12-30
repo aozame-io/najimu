@@ -1,13 +1,13 @@
 /** A time out of a list, and a month of a year out of two. */
 import { afterEach, describe, expect, mock, test } from 'bun:test';
 
-import { flush, setupDom } from '../../../../tests/dom';
-import { all, clear, draw, one } from '../../../../tests/stage';
+import { flush, setupDom } from '../../../../tests/support/dom';
+import { all, clear, draw, one } from '../../../../tests/support/stage';
 
 setupDom();
 const { timesBetween, timeWords, monthWords, partsOfMonth, yearsBetween } =
-  await import('../../jsx/time/timeSteps');
-const ui = await import('../../jsx/index');
+  await import('../../src/jsx/time/timeSteps');
+const ui = await import('../../src/jsx/index');
 
 afterEach(clear);
 

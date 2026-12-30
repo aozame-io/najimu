@@ -1,11 +1,11 @@
 /** What `useMedia` of Najimu reads off an element, and what its controls do to it. */
 import { describe, expect, test } from 'bun:test';
 
-import { flush, setupDom } from '../../../tests/dom';
+import { flush, setupDom } from '../../../tests/support/dom';
 import { audio, ranges } from './fakeMedia';
 
 setupDom();
-const { controlsOf, readMedia, NO_MEDIA } = await import('../src/media');
+const { controlsOf, readMedia, NO_MEDIA } = await import('../src/playback/media');
 
 describe('what is read off an element', () => {
   test('before anything is loaded', () => {

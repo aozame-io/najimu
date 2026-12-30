@@ -1,10 +1,10 @@
 /** What `UiProvider` puts on the page, with and without the styles that the packages give it. */
 import { expect, test } from 'bun:test';
 
-import { setupDom } from '../../../tests/dom';
+import { setupDom } from '../../../tests/support/dom';
 
 setupDom();
-const { jsx, render } = await import('../../../tests/preact');
+const { jsx, render } = await import('../../../tests/support/preact');
 const { UiProvider } = await import('../src/index');
 const { giveStyles, givenStyles } = await import('../src/serverStyles');
 

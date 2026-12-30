@@ -1,13 +1,13 @@
 /** How things come and go where CSS alone cannot do it: `animate` is stood in for, as happy-dom has none. */
 import { afterEach, beforeEach, describe, expect, mock, spyOn, test } from 'bun:test';
 
-import { flush, setupDom, waitFor } from '../../../../tests/dom';
-import type { ComponentType } from '../../../../tests/preact';
-import { all, clear, draw, named, one } from '../../../../tests/stage';
+import { flush, setupDom, waitFor } from '../../../../tests/support/dom';
+import type { ComponentType } from '../../../../tests/support/preact';
+import { all, clear, draw, named, one } from '../../../../tests/support/stage';
 
 setupDom();
-const ui = await import('../../jsx/index');
-const { glide, leave, motionMs, slideMark, topsOf } = await import('../../src/motion');
+const ui = await import('../../src/jsx/index');
+const { glide, leave, motionMs, slideMark, topsOf } = await import('../../src/shared/motion');
 
 type Played = { el: Element; frames: Keyframe[]; options: KeyframeAnimationOptions };
 let played: Played[] = [];

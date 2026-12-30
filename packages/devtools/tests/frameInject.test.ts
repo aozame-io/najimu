@@ -1,7 +1,7 @@
 /** What the page around puts into the page in a frame: CSS, the theme, and functions to run there. */
 import { afterAll, afterEach, beforeAll, describe, expect, mock, spyOn, test } from 'bun:test';
 
-import { setupDom, waitFor } from '../../../tests/dom';
+import { setupDom, waitFor } from '../../../tests/support/dom';
 import { code, frameLike, kept, pair, windowLike } from './frameEnds';
 
 setupDom();
@@ -13,9 +13,9 @@ afterAll(() => {
   mock.restore();
 });
 const ui = await import('../src/index');
-const { connectFrame, connectParent, frameScript } = await import('../src/frameChannel');
+const { connectFrame, connectParent, frameScript } = await import('../src/frame/frameChannel');
 const { codeOf, htmlWith, putStyle, runIn, takenMethods, tokenNames, themeText } =
-  await import('../src/frameInject');
+  await import('../src/frame/frameInject');
 
 const put = (kind: string): string | null | undefined =>
   document.querySelector(`style[data-najimu-frame="${kind}"]`)?.textContent;

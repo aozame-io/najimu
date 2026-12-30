@@ -1,8 +1,8 @@
 /** A widget over the whole page, and the few words below a title. */
 import { afterEach, describe, expect, test } from 'bun:test';
 
-import { flush, setupDom } from '../../../tests/dom';
-import { all, clear, draw, named, one } from '../../../tests/stage';
+import { flush, setupDom } from '../../../tests/support/dom';
+import { all, clear, draw, named, one } from '../../../tests/support/stage';
 import type { DashboardItem, DashboardProps } from '../src/index';
 
 setupDom();

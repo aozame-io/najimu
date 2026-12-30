@@ -1,17 +1,17 @@
 /** Reading JSON for showing it, and the tree that shows it. */
 import { afterEach, describe, expect, test } from 'bun:test';
 
-import { cpuTime } from '../../../tests/cpuTime';
-import { flush, setupDom } from '../../../tests/dom';
-import { all, clear, draw, named, one } from '../../../tests/stage';
+import { cpuTime } from '../../../tests/support/cpuTime';
+import { flush, setupDom } from '../../../tests/support/dom';
+import { all, clear, draw, named, one } from '../../../tests/support/stage';
 import type { JsonViewerProps } from '../src/index';
 
 setupDom();
 const ui = await import('../src/index');
-const { readJson } = await import('../src/json');
+const { readJson } = await import('../src/json/json');
 const { aroundOf, itemWith, jsonHits, jsonItems, openedTo, rowText } =
-  await import('../src/jsonItems');
-const { typeValue } = await import('../../ui/jsx/forms/input');
+  await import('../src/json/jsonItems');
+const { typeValue } = await import('../../ui/src/jsx/forms/input');
 
 afterEach(clear);
 

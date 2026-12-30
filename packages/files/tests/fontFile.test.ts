@@ -2,8 +2,8 @@
 import { describe, expect, spyOn, test } from 'bun:test';
 import { join } from 'node:path';
 
-import { range } from '../../../tests/range';
-import { readFont } from '../src/fontFile';
+import { range } from '../../../tests/support/range';
+import { readFont } from '../src/font/fontFile';
 import {
   codeOf,
   drawnOf,
@@ -12,7 +12,7 @@ import {
   lacking,
   sampleFor,
   scriptName,
-} from '../src/fontText';
+} from '../src/font/fontText';
 import { cmapOf, fontOf, FONTS, format12, letters, namesOf, u16, u32, WOFF2 } from './fontBytes';
 
 async function charactersOf(cmap: number[]) {

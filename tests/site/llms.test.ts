@@ -1,10 +1,10 @@
-/** llms.txt: サイトのページの一覧を、AI が読む形で出す（packages/docs/src/llms.ts と site/llms.ts）。 */
+/** llms.txt: サイトのページの一覧を、AI が読む形で出す（packages/docs/src/llms.ts と apps/site/llms.ts）。 */
 import { expect, test } from 'bun:test';
 
 import { llmsText, pageMarkdown, sidebarFromReadme } from '@najimu/docs';
 
-import docs from '../../site/docs.config';
-import { expandProps } from '../../site/llms';
+import docs from '../../apps/site/docs.config';
+import { expandProps } from '../../apps/site/llms';
 
 const sections = sidebarFromReadme(
   docs,

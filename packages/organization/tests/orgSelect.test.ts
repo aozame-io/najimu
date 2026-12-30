@@ -1,8 +1,8 @@
 /** The field that chooses a person, a department or a title out of an organization. */
 import { afterEach, beforeEach, describe, expect, mock, test } from 'bun:test';
 
-import { flush, setupDom } from '../../../tests/dom';
-import { all, clear, draw, named, one } from '../../../tests/stage';
+import { flush, setupDom } from '../../../tests/support/dom';
+import { all, clear, draw, named, one } from '../../../tests/support/stage';
 import type { OrgData, OrgSelectProps } from '../src/index';
 
 setupDom();

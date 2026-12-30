@@ -16,7 +16,7 @@ import {
   ToolMenu,
   Tree,
   type IconLike,
-} from '../../jsx/index';
+} from '../../src/jsx/index';
 
 const nothing = (): void => undefined;
 

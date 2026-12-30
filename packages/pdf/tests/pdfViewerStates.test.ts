@@ -1,8 +1,8 @@
 /** The viewer as it is drawn from src/: what it says while loading and after a failure, its words and its styles. */
 import { afterEach, describe, expect, mock, test } from 'bun:test';
 
-import { jsx } from '../../../tests/preact';
-import { all, clear, draw, named, one } from '../../../tests/stage';
+import { jsx } from '../../../tests/support/preact';
+import { all, clear, draw, named, one } from '../../../tests/support/stage';
 import { PdfError } from '../src/engine';
 import type { PdfStylesProps } from '../src/pdfStyles';
 import {
@@ -20,7 +20,7 @@ import {
 import { a4, fakeEngine } from './fakeEngine';
 
 const { StyleTag } = await import('../src/styleTag');
-const ui = await import('../../ui/jsx/index');
+const ui = await import('../../ui/src/jsx/index');
 
 afterEach(clear);
 

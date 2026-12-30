@@ -1,8 +1,8 @@
 /** A camera for the tests: happy-dom has none, and plays no video. Call `setupDom()` first, then this in `beforeEach`. */
 import { mock } from 'bun:test';
 
-import { waitFor } from '../../../tests/dom';
-import { all } from '../../../tests/stage';
+import { waitFor } from '../../../tests/support/dom';
+import { all } from '../../../tests/support/stage';
 
 type Settings = { facingMode?: string; deviceId?: string };
 

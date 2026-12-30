@@ -11,8 +11,8 @@ import { expect } from 'bun:test';
 
 import { integer, record } from 'fast-check';
 
-import { oracle } from '../../../../tests/oracle';
-import { pulled, tilt } from '../../src/deviceTilt';
+import { oracle } from '../../../../tests/support/oracle';
+import { pulled, tilt } from '../../src/device/deviceTilt';
 
 /** The numbers in `scale(a) perspective(bpx) rotateX(cdeg) rotateY(ddeg)`. */
 const numbers = (css: string): number[] => (css.match(/-?[\d.]+(?:e-?\d+)?/gu) ?? []).map(Number);

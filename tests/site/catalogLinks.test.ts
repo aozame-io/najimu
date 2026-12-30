@@ -1,6 +1,6 @@
 import { expect, test } from 'bun:test';
 
-import { deadCatalogLinks } from '../../site/catalogLinks';
+import { deadCatalogLinks } from '../../apps/site/catalogLinks';
 
 test('カタログに無い見本へのリンクを見つける', () => {
   const catalog = 'https://aozame-io.github.io/najimu/catalog/';

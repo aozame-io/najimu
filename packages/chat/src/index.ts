@@ -7,9 +7,9 @@ export {
   type ChatMessagesProps,
   type ChatProps,
   type ChatSuggestionsProps,
-} from './chat';
-export { ChatAttachment, type ChatAttachmentProps } from './chatAttachment';
-export { ChatInput, type ChatInputProps } from './chatInput';
+} from './talk/chat';
+export { ChatAttachment, type ChatAttachmentProps } from './talk/chatAttachment';
+export { ChatInput, type ChatInputProps } from './talk/chatInput';
 export {
   ChatReasoning,
   ChatSources,
@@ -19,7 +19,7 @@ export {
   type ChatSourcesProps,
   type ChatToolProps,
   type ChatToolState,
-} from './chatAssistant';
+} from './assistant/chatAssistant';
 export {
   ChatBranch,
   ChatEdit,
@@ -28,7 +28,7 @@ export {
   type ChatEditProps,
   type ChatFeedbackProps,
   type ChatRating,
-} from './chatReply';
+} from './assistant/chatReply';
 export {
   type Capture,
   type CaptureOptions,
@@ -46,18 +46,18 @@ export {
   type VoiceCallProps,
   type VoiceOrbProps,
   type VoiceState,
-} from './voice';
+} from './voice/voice';
 export {
   useMicrophone,
   useVoiceLevel,
   type MicrophoneOptions,
   type MicrophoneState,
-} from './useVoice';
+} from './voice/useVoice';
 export {
   ConversationList,
   type Conversation,
   type ConversationListProps,
-} from './conversationList';
+} from './messages/conversationList';
 export {
   ChatDivider,
   ChatEvent,
@@ -68,29 +68,34 @@ export {
   type ChatPerson,
   type ChatReceiptProps,
   type ChatTypingProps,
-} from './chatMarks';
-export { ChatQuote, ChatReplies, type ChatQuoteProps, type ChatRepliesProps } from './chatQuote';
+} from './messages/chatMarks';
+export {
+  ChatQuote,
+  ChatReplies,
+  type ChatQuoteProps,
+  type ChatRepliesProps,
+} from './messages/chatQuote';
 export {
   ChatReactions,
   ReactionButton,
   type ChatReactionsProps,
   type Reaction,
   type ReactionButtonProps,
-} from './chatReactions';
-export { EmojiButton, type EmojiButtonProps } from './emojiButton';
-export { EmojiPicker, type EmojiChoice, type EmojiPickerProps } from './emojiPicker';
-export { type EmojiTone } from './emojiList';
-export { insertAtCaret } from './insertAtCaret';
+} from './messages/chatReactions';
+export { EmojiButton, type EmojiButtonProps } from './emoji/emojiButton';
+export { EmojiPicker, type EmojiChoice, type EmojiPickerProps } from './emoji/emojiPicker';
+export { type EmojiTone } from './emoji/emojiList';
+export { insertAtCaret } from './talk/insertAtCaret';
 export { chatJa, chatZhHans } from './words';
-export { CallControls, type CallControlsProps } from './callControls';
-export { CallDevices, type CallDevicesProps } from './callDevices';
-export { CallGrid, type CallGridProps } from './callGrid';
-export { CallLobby, type CallLobbyProps } from './callLobby';
-export { CallSound, type CallSoundProps } from './callSound';
-export { CallTile, type CallPerson, type CallTileProps } from './callTile';
-export { IncomingCall, type IncomingCallProps } from './incomingCall';
-export { VideoCall, type CallState, type VideoCallProps } from './videoCall';
-export { useCallDevices, type CallDevice, type CallDevicesState } from './useCallDevices';
+export { CallControls, type CallControlsProps } from './calls/callControls';
+export { CallDevices, type CallDevicesProps } from './calls/callDevices';
+export { CallGrid, type CallGridProps } from './calls/callGrid';
+export { CallLobby, type CallLobbyProps } from './calls/callLobby';
+export { CallSound, type CallSoundProps } from './calls/callSound';
+export { CallTile, type CallPerson, type CallTileProps } from './calls/callTile';
+export { IncomingCall, type IncomingCallProps } from './calls/incomingCall';
+export { VideoCall, type CallState, type VideoCallProps } from './calls/videoCall';
+export { useCallDevices, type CallDevice, type CallDevicesState } from './calls/useCallDevices';
 export {
   useCallMedia,
   useScreenShare,
@@ -98,4 +103,4 @@ export {
   type CallMediaState,
   type ScreenShareError,
   type ScreenShareState,
-} from './useCallMedia';
+} from './calls/useCallMedia';

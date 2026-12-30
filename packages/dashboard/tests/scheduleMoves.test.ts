@@ -9,7 +9,7 @@ import {
   stepForKey,
   stretched,
   stretchForKey,
-} from '../src/scheduleMoves';
+} from '../src/schedule/scheduleMoves';
 
 describe('moving an event', () => {
   test('it goes days and minutes on and stays as long as it was', () => {

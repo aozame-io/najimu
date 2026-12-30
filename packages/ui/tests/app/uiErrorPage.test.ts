@@ -1,14 +1,14 @@
 /** ErrorPage: the words and the drawing of each kind, what replaces them, and the drawing as text. */
 import { afterEach, describe, expect, test } from 'bun:test';
 
-import { flush, setupDom } from '../../../../tests/dom';
-import { jsx } from '../../../../tests/preact';
-import { all, clear, draw, one } from '../../../../tests/stage';
+import { flush, setupDom } from '../../../../tests/support/dom';
+import { jsx } from '../../../../tests/support/preact';
+import { all, clear, draw, one } from '../../../../tests/support/stage';
 
 setupDom();
-const ui = await import('../../jsx/index');
-const { ERROR_ART, ERROR_KINDS, errorArtSvg } = await import('../../src/errorArt');
-const { en, ja, zhHans } = await import('../../jsx/words/words');
+const ui = await import('../../src/jsx/index');
+const { ERROR_ART, ERROR_KINDS, errorArtSvg } = await import('../../src/shared/errorArt');
+const { en, ja, zhHans } = await import('../../src/jsx/words/words');
 
 afterEach(clear);
 

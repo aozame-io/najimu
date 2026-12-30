@@ -5,9 +5,9 @@
 import { expect, test } from 'bun:test';
 import { join, resolve } from 'node:path';
 
-import { translationOf } from '../../site/locales';
-import { parseBlocks } from '../../site/ui/blocks';
-import { exportsOf } from '../../site/ui/source';
+import { translationOf } from '../../apps/site/locales';
+import { parseBlocks } from '../../apps/site/ui/blocks';
+import { exportsOf } from '../../apps/site/ui/source';
 
 const ROOT = resolve(import.meta.dir, '../..');
 const DOCS = join(ROOT, 'docs');

@@ -4,8 +4,8 @@ import { mkdir, mkdtemp, rm, symlink } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { dirname, join } from 'node:path';
 
-import { warmChrome } from '../../../tests/chrome';
-import { install, PACK_TIME } from '../../../tests/packed';
+import { warmChrome } from '../../../tests/support/chrome';
+import { install, PACK_TIME } from '../../../tests/support/packed';
 
 const FRAMEWORKS = ['react', 'preact', 'hono'] as const;
 type Framework = (typeof FRAMEWORKS)[number];

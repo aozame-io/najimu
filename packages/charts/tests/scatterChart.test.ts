@@ -1,11 +1,11 @@
 /** The scatter chart: where its points are, how one is chosen, and what is read. */
 import { afterEach, beforeEach, describe, expect, spyOn, test } from 'bun:test';
 
-import { setupDom, waitFor } from '../../../tests/dom';
-import { all, clear, draw, one } from '../../../tests/stage';
+import { setupDom, waitFor } from '../../../tests/support/dom';
+import { all, clear, draw, one } from '../../../tests/support/stage';
 import type { ScatterChartProps } from '../src/index';
-import { nearestOf, plottedOf, pointAxisOf, rowsOf } from '../src/points';
-import { logScaleOf, placeOf } from '../src/scale';
+import { logScaleOf, placeOf } from '../src/shared/scale';
+import { nearestOf, plottedOf, pointAxisOf, rowsOf } from '../src/spread/points';
 
 setupDom();
 const { ScatterChart } = await import('../src/index');

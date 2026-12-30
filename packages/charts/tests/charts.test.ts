@@ -3,13 +3,13 @@ import { afterEach, describe, expect, test } from 'bun:test';
 
 import { jsx } from 'preact/jsx-runtime';
 
-import { flush, setupDom } from '../../../tests/dom';
-import { all, clear, draw, one } from '../../../tests/stage';
+import { flush, setupDom } from '../../../tests/support/dom';
+import { all, clear, draw, one } from '../../../tests/support/stage';
 
 setupDom();
 const charts = await import('../src/index');
 const ui = await import('@najimu/ui/preact');
-const { StyleTag } = await import('../src/styleTag');
+const { StyleTag } = await import('../src/shared/styleTag');
 
 afterEach(clear);
 

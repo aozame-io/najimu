@@ -1,16 +1,16 @@
 /** What a country has: calendars, days off, digits, and the day it is there. */
 import { afterAll, afterEach, describe, expect, mock, test } from 'bun:test';
 
-import { get } from '../../../../tests/chooseLists';
-import { flush, setupDom } from '../../../../tests/dom';
-import type { ComponentChildren } from '../../../../tests/preact';
+import { get } from '../../../../tests/support/chooseLists';
+import { flush, setupDom } from '../../../../tests/support/dom';
+import type { ComponentChildren } from '../../../../tests/support/preact';
 
 setupDom();
-const { jsx, render } = await import('../../../../tests/preact');
-const ui = await import('../../jsx/index');
-const dates = await import('../../jsx/time/dates');
+const { jsx, render } = await import('../../../../tests/support/preact');
+const ui = await import('../../src/jsx/index');
+const dates = await import('../../src/jsx/time/dates');
 const { directionOf } = await import('../../../core/src/direction');
-const { typedDate } = await import('../../jsx/time/dateParts');
+const { typedDate } = await import('../../src/jsx/time/dateParts');
 
 const zone = process.env.TZ;
 afterAll(() => {
@@ -46,7 +46,7 @@ describe('a calendar', () => {
     expect(title()).toBe('2026年12月');
   });
   test('the years of other calendars are as long as they are', async () => {
-    const { addYears } = await import('../../jsx/time/calendars');
+    const { addYears } = await import('../../src/jsx/time/calendars');
     // 5784 has 13 months, 5785 has 12
     expect(addYears('2023-09-16', 1, 'hebrew')).toBe('2024-10-03');
     expect(addYears('2024-10-03', 1, 'hebrew')).toBe('2025-09-23');

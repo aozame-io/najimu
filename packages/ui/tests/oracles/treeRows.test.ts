@@ -13,10 +13,10 @@ import { describe, expect } from 'bun:test';
 
 import { integer, record, uniqueArray } from 'fast-check';
 
-import { oracle } from '../../../../tests/oracle';
-import { range } from '../../../../tests/range';
-import type { TreeItem } from '../../jsx/tree/treeNav';
-import { createTreeRows, type Part } from '../../jsx/tree/treeRows';
+import { oracle } from '../../../../tests/support/oracle';
+import { range } from '../../../../tests/support/range';
+import type { TreeItem } from '../../src/jsx/tree/treeNav';
+import { createTreeRows, type Part } from '../../src/jsx/tree/treeRows';
 
 type View = { row: string } | { in: string; parts: Part<View>[] };
 
@@ -46,7 +46,7 @@ describe('the rows of a tree', () => {
   oracle({
     law: 'For any tree, every round adds rows, keeps those there are, and the last has all that show, in order',
     authority:
-      'packages/ui/jsx/tree/tree.tsx, "those in sight come first, and the others right after"',
+      'packages/ui/src/jsx/tree/tree.tsx, "those in sight come first, and the others right after"',
     inputs: record({
       folders: integer({ min: 0, max: 60 }),
       files: integer({ min: 0, max: 30 }),

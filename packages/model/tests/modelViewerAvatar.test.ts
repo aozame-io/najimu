@@ -1,8 +1,8 @@
 /** The person in a VRM, in the viewer: the button that stops them, their faces and what is told of them. */
 import { afterEach, describe, expect, test } from 'bun:test';
 
-import { waitFor } from '../../../tests/dom';
-import { all, named } from '../../../tests/stage';
+import { waitFor } from '../../../tests/support/dom';
+import { all, named } from '../../../tests/support/stage';
 import type { ModelAvatar } from '../src/avatar';
 import type { ModelViewerProps } from '../src/modelViewer';
 import { box, key, press, show, views } from './drawn';

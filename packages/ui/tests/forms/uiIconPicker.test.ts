@@ -1,13 +1,13 @@
 /** The icon picker, the button that opens it, and the icon that was chosen. */
 import { afterEach, beforeEach, describe, expect, mock, test } from 'bun:test';
 
-import { flush, setupDom } from '../../../../tests/dom';
-import { togglePopover } from '../../../../tests/popovers';
-import { jsx } from '../../../../tests/preact';
-import { all, clear, draw, named, one } from '../../../../tests/stage';
+import { flush, setupDom } from '../../../../tests/support/dom';
+import { togglePopover } from '../../../../tests/support/popovers';
+import { jsx } from '../../../../tests/support/preact';
+import { all, clear, draw, named, one } from '../../../../tests/support/stage';
 
 setupDom();
-const real = { ...(await import('../../jsx/icons/iconLoad')) };
+const real = { ...(await import('../../src/jsx/icons/iconLoad')) };
 /** How many loads fail before one gets through. */
 let failing = 0;
 const orFail =
@@ -17,12 +17,12 @@ const orFail =
     failing -= 1;
     return Promise.reject(new Error('offline'));
   };
-void mock.module('../../jsx/icons/iconLoad', () => ({
+void mock.module('../../src/jsx/icons/iconLoad', () => ({
   ...real,
   loadIcons: orFail(real.loadIcons),
   loadDrawings: orFail(real.loadDrawings),
 }));
-const ui = await import('../../jsx/index');
+const ui = await import('../../src/jsx/index');
 
 type Props = Parameters<typeof ui.IconPicker>[0];
 type Change = NonNullable<Props['onChange']>;

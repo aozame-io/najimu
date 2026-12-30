@@ -6,9 +6,9 @@ import own from './package.json' with { type: 'json' };
 export const devtools: Library = {
   dir: import.meta.dir,
   own,
-  plain: { draw: '../draw/index.ts', page: '../page/index.ts', picture: '../picture/index.ts' },
+  plain: { draw: 'draw/index.ts', page: 'page/index.ts', picture: 'picture/index.ts' },
   // The page inside a frame takes it alone
-  alone: { frame: 'frameChannel.ts' },
+  alone: { frame: 'frame/frameChannel.ts' },
   texts: ['THIRD_PARTY_NOTICES.md'],
 };
 

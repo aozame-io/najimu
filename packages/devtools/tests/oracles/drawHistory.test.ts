@@ -7,8 +7,8 @@ import { describe, expect } from 'bun:test';
 
 import { array, constant, integer, oneof, type Arbitrary } from 'fast-check';
 
-import { oracle } from '../../../../tests/oracle';
-import { change, emptyHistory, redo, undo } from '../../draw/history';
+import { oracle } from '../../../../tests/support/oracle';
+import { change, emptyHistory, redo, undo } from '../../src/draw/history';
 
 type Step = 'undo' | 'redo' | number;
 

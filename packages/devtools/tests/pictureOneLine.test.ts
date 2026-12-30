@@ -1,8 +1,8 @@
 /** What is on one line on the page stays so in a picture, where Safari sets text a hair wider. */
 import { beforeAll, expect, test } from 'bun:test';
 
-import { setupDom } from '../../../tests/dom';
-import { oneLine } from '../picture/oneLine';
+import { setupDom } from '../../../tests/support/dom';
+import { oneLine } from '../src/picture/oneLine';
 
 setupDom();
 

@@ -18,7 +18,7 @@ import { expect } from 'bun:test';
 
 import { array, constantFrom, double, integer, record, tuple } from 'fast-check';
 
-import { oracle } from '../../../../tests/oracle';
+import { oracle } from '../../../../tests/support/oracle';
 import { anchorOf, GAP, scaled, seenOf, topOf, topsOf } from '../../src/layout';
 
 const size = record({

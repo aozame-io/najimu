@@ -1,8 +1,8 @@
 /** Setting an avatar: a file is chosen, dropped or pasted, cut in a dialog, and handed to the app, which may fail. */
 import { afterEach, beforeEach, describe, expect, mock, test } from 'bun:test';
 
-import { flush, setupDom } from '../../../tests/dom';
-import { all, clear, draw, one } from '../../../tests/stage';
+import { flush, setupDom } from '../../../tests/support/dom';
+import { all, clear, draw, one } from '../../../tests/support/stage';
 import { fakePictures, type FakePictures } from './fakePictures';
 
 setupDom();

@@ -1,8 +1,8 @@
 /** The rows and the axis of a time series chart, before anything is drawn. */
 import { describe, expect, test } from 'bun:test';
 
-import { firstFrom, keptRows, nearestRow, stepOfRows } from '../src/timeRows';
-import { periodScaleOf, timeText } from '../src/times';
+import { firstFrom, keptRows, nearestRow, stepOfRows } from '../src/time/timeRows';
+import { periodScaleOf, timeText } from '../src/time/times';
 
 const utc = (text: string): number => Date.parse(`2026-12-22T${text}Z`);
 

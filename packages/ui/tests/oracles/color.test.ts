@@ -6,8 +6,8 @@ import { expect } from 'bun:test';
 
 import { integer, tuple } from 'fast-check';
 
-import { oracle } from '../../../../tests/oracle';
-import { hexOf, hsvOf, parseHex } from '../../src/color';
+import { oracle } from '../../../../tests/support/oracle';
+import { hexOf, hsvOf, parseHex } from '../../src/shared/color';
 
 const byte = integer({ min: 0, max: 255 });
 const two = (n: number): string => (n < 16 ? '0' : '') + n.toString(16);

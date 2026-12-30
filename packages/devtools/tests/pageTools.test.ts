@@ -1,9 +1,9 @@
 /** `PageTools`, and the tools of `@najimu/devtools/page` below it: turned on and off, and what they give (happy-dom). */
 import { afterEach, beforeEach, describe, expect, mock, test } from 'bun:test';
 
-import { flush, setupDom } from '../../../tests/dom';
-import { jsx } from '../../../tests/preact';
-import { all, clear, draw, named, one } from '../../../tests/stage';
+import { flush, setupDom } from '../../../tests/support/dom';
+import { jsx } from '../../../tests/support/preact';
+import { all, clear, draw, named, one } from '../../../tests/support/stage';
 import type { PageToolsProps, PickedColor } from '../src/index';
 import { allOver, click, giveDropper, oneOver, pointAt, RED, setupPage, target } from './pageStage';
 
@@ -11,7 +11,7 @@ setupDom();
 setupPage();
 const ui = await import('../src/index');
 const { devtoolsJa: ja } = await import('../src/words');
-const page = await import('../page/index');
+const page = await import('../src/page/index');
 const { PageTools } = ui;
 const { UiProvider } = await import('../../core/src/index');
 

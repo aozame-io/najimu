@@ -1,7 +1,7 @@
 /** The pages in what scrolls (src/viewer.ts): pages of several sizes, failures, and the end of a viewer. */
 import { describe, expect, test } from 'bun:test';
 
-import { flush, setupDom } from '../../../tests/dom';
+import { flush, setupDom } from '../../../tests/support/dom';
 import { PdfError } from '../src/engine';
 import type { PageSize, PdfZoom } from '../src/layout';
 import type { Viewer, ViewerOptions, ViewerState } from '../src/viewer';

@@ -1,13 +1,13 @@
 /** `useMedia` of Najimu: it follows the element it is given, and draws again only for a change. */
 import { afterEach, describe, expect, test } from 'bun:test';
 
-import { flush, setupDom } from '../../../tests/dom';
-import { clear, draw } from '../../../tests/stage';
+import { flush, setupDom } from '../../../tests/support/dom';
+import { clear, draw } from '../../../tests/support/stage';
 import { audio, tell } from './fakeMedia';
 
 setupDom();
 const ui = await import('../src/index');
-const { NO_MEDIA } = await import('../src/media');
+const { NO_MEDIA } = await import('../src/playback/media');
 
 afterEach(clear);
 
