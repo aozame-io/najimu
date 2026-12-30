@@ -76,35 +76,67 @@ function rangeInSight(tree: HTMLElement): Range | undefined {
     : undefined;
 }
 
+type Told = { onSeen: (range: Range) => void; onAll: () => void };
+export type GapWatch = {
+  /** After each time the tree is drawn. `onSeen` and `onAll` are those of the last time. */
+  update: (tree: HTMLElement, told: Told) => void;
+  stop: () => void;
+};
+
 /**
  * Calls `onSeen` with what is in sight, from the first row to the last, when some of it is left out or
  * close to that. What is dragged goes to a place among the elements on the page, so a tree in a drag
  * area needs all of them. Then it calls `onAll`, and where it cannot be told what is in sight.
+ *
+ * An app may draw the tree on every move of the pointer. While the gaps are the same, so is the observer:
+ * a new one has the browser look at each of them again.
  */
-export function watchGaps(
-  tree: HTMLElement,
-  { onSeen, onAll }: { onSeen: (range: Range) => void; onAll: () => void },
-): () => void {
-  if (typeof IntersectionObserver === 'undefined') {
-    onAll();
-    return () => undefined;
-  }
-  const margin = `${String(MARGIN * 100)}%`;
-  // The second is the same for the box that the tree scrolls in
-  const options: IntersectionObserverInit & { scrollMargin: string } = {
-    rootMargin: margin,
-    scrollMargin: margin,
+export function createGapWatch(): GapWatch {
+  let watcher: IntersectionObserver | undefined;
+  let watched: { gap: HTMLElement; is: string | undefined }[] = [];
+  let last: Told | undefined;
+  const stop = (): void => {
+    watcher?.disconnect();
+    watcher = undefined;
+    watched = [];
   };
-  const watcher = new IntersectionObserver((entries) => {
+  const tell = (tree: HTMLElement, entries: IntersectionObserverEntry[]): void => {
     if (tree.closest(`${AREA}, ${LIST}`) !== null) {
-      onAll();
+      last?.onAll();
       return;
     }
     if (!entries.some((one) => one.isIntersecting)) return;
     // Where it is now: since the browser looked, someone may have scrolled far away from there
     const range = rangeInSight(tree);
-    if (range !== undefined) onSeen(range);
-  }, options);
-  tree.querySelectorAll('[data-gap]').forEach((gap) => watcher.observe(gap));
-  return () => watcher.disconnect();
+    // It may be close to one all the same, and does not tell of that again: the next draw asks anew
+    if (range === undefined) watched = [];
+    else last?.onSeen(range);
+  };
+  return {
+    update: (tree, told) => {
+      last = told;
+      if (typeof IntersectionObserver === 'undefined') {
+        told.onAll();
+        return;
+      }
+      const gaps = [...tree.querySelectorAll<HTMLElement>('[data-gap]')];
+      const isSame =
+        watcher !== undefined &&
+        gaps.length === watched.length &&
+        gaps.every((gap, i) => gap === watched[i]?.gap && gap.dataset['gap'] === watched[i].is);
+      if (isSame) return;
+      stop();
+      const margin = `${String(MARGIN * 100)}%`;
+      // The second is the same for the box that the tree scrolls in
+      const options: IntersectionObserverInit & { scrollMargin: string } = {
+        rootMargin: margin,
+        scrollMargin: margin,
+      };
+      const made = new IntersectionObserver((entries) => tell(tree, entries), options);
+      gaps.forEach((gap) => made.observe(gap));
+      watcher = made;
+      watched = gaps.map((gap) => ({ gap, is: gap.dataset['gap'] }));
+    },
+    stop,
+  };
 }
