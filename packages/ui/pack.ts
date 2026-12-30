@@ -20,7 +20,7 @@ export const ui: Library = {
   ],
   styles: ['../shared/*.module.css', '*/*.module.css'],
   data: { 'icons/iconData': 'icons' },
-  plain: { drag: '../drag/index.ts' },
+  plain: { drag: '../drag/index.ts', testing: '../testing/index.ts' },
   dom: [
     '../dom/index.ts',
     '../dom/*.ts',
