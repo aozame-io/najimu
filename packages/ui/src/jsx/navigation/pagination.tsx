@@ -73,7 +73,7 @@ export function Pagination(props: PaginationProps) {
           aria-label={name}
           aria-current={current}
           // Still there for the focus of who came to the last page with it
-          aria-disabled={ariaBool(isOut)}
+          aria-disabled={isOut ? ariaBool(true) : undefined}
           onClick={() => {
             if (!isOut) onChange?.(n);
           }}

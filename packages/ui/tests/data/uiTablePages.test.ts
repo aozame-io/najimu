@@ -88,6 +88,8 @@ describe('Pagination without addresses', () => {
     const onChange = mock((_page: number): void => undefined);
     draw(ui.Pagination, { label: 'Pages', page: 1, count: 3, onChange });
     expect(all('nav a')).toEqual([]);
+    // Only the way before the first page: the look goes by the attribute, also with `false`
+    expect(all('nav [aria-disabled]')).toHaveLength(1);
     one('[aria-label="Previous page"]').click();
     expect(onChange).toHaveBeenCalledTimes(0);
     one(NEXT).click();
