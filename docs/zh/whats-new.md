@@ -5,10 +5,15 @@
 
 ```sh
 bun add @najimu/ui         # 0.2.0
-bun add @najimu/ui@alpha   # 0.2.1-alpha.8
+bun add @najimu/ui@alpha   # 0.2.1-alpha.9
 ```
 
 应用中所有 `@najimu` 包都要使用相同的版本。
+
+## 0.2.1-alpha.9 {#021-alpha9}
+
+- 面向 AI 的 `llms.txt` 现在会说明每个页面的内容和其中的组件，每个组件和函数也有自己的短页面，例如 `parts/DataTable.md`。`AGENTS.md` 用的新文字见[让 AI 使用 Najimu](./ai.md)
+- 约 490 个原来没有说明的 props 有了说明，在指南和编辑器里都能看到。指南还列出了 props 的类型内容，以及 hook 的选项和返回值
 
 ## 0.2.1-alpha.8 {#021-alpha8}
 
@@ -230,4 +235,4 @@ bun add @najimu/ui@alpha   # 0.2.1-alpha.8
 - [0.1.1](https://github.com/aozame-io/najimu/releases/tag/v0.1.1)：修正了 `Carousel` 和 `EventTimeline`，`ScatterChart` 可以使用日期和时间，并加入了[检查页面的工具](./components/page-tools.md)
 - [0.1.0](https://github.com/aozame-io/najimu/releases/tag/v0.1.0)：第一个版本
 
-<!-- translated from: 643c25c865ef -->
+<!-- translated from: aa6b3d99e01e -->
