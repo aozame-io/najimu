@@ -45,7 +45,7 @@ export default function ProfilePicture() {
 - 新しいファイルはピクセルを 1 つずつ描いて作るので、元のファイルのほかの情報は入りません。写真が持っている撮った場所と時刻も、カメラの名前も入りません
 - スマートフォンが横向きのまま保存した写真は、先に正しい向きに直します
 - 大きな写真は表示する前に小さくします（長い辺を 4,096 ピクセルまで）。スマートフォンのメモリが足りなくならないようにするためです。そのため `maxFileSize` が要ることはあまりありません
-- Safari 以外での HEIC のように、ブラウザーが開けない形式のときは、ダイアログの中に形式の名前を出して伝えます。Najimu は変換をしません。`decode` を渡せば、アプリがブラウザーの中で変換できます（[ブラウザーが知らない形式の画像](#pictures-the-browser-does-not-know)）。渡さないときは、使う人に別のファイルを選んでもらいます
+- Safari 以外での HEIC のように、ブラウザーが開けない形式のときは、ダイアログの中に形式の名前を出して伝えます。アプリがブラウザーの中で変換することもでき、HEIC には `@najimu/heic` を使えます（[ブラウザーが知らない形式の画像](#pictures-the-browser-does-not-know)）。変換しないときは、使う人に別のファイルを選んでもらいます
 - SVG は画像として描かれ、ピクセルになって出てきます。中のスクリプトは動きません
 
 サーバーでも確かめてください。サーバーに届くのは、クライアントが送ったものなら何でもありえます。大きさを測り、形式をバイト列から読み、ほかの人に見せる画像ならファイルを書き直します。
@@ -98,27 +98,25 @@ export default function CoverCrop() {
 
 ### ブラウザーが知らない形式の画像 {#pictures-the-browser-does-not-know}
 
-iPhone の写真は HEIC であることが多く、ほとんどのブラウザーは HEIC を開けません。`AvatarUpload` の `decode` と、`useImageCrop` のオプションの `decode` には、[`Image`](./media.md#formats-the-browser-does-not-know) と同じ関数を渡せます。ファイルの場所を受け取り、ブラウザーが表示できる画像の場所か、PNG・JPEG・WebP の `Blob` を返す関数です。次の例は [heic-to](https://github.com/hoppergee/heic-to) を使います（LGPL-3.0、3 MB。HEVC には特許の条件もあります）。
+iPhone の写真は HEIC であることが多く、ほとんどのブラウザーは HEIC を開けません。`UiProvider` に `@najimu/heic` の `decodeHeic` を渡すと、`AvatarUpload` と `useImageCrop` でも使えるようになります（[iPhone の写真](./media.md#photos-of-an-iphone)）。ほかの形式には、`AvatarUpload` の `decode` か、`useImageCrop` のオプションの `decode` に、[`Image`](./media.md#formats-the-browser-does-not-know) と同じ関数を渡せます。ファイルの場所を受け取り、ブラウザーが表示できる画像の場所か、PNG・JPEG・WebP の `Blob` を返す関数です。
 
 ```tsx nocheck
-import { AvatarUpload, type ImageDecode } from '@najimu/media/react';
-
-const heic: ImageDecode = async (src) => {
-  const { heicTo } = await import('heic-to');
-  const file = await (await fetch(src)).blob();
-  return heicTo({ blob: file, type: 'image/jpeg', quality: 0.9 });
-};
+import { decodeHeic } from '@najimu/heic';
+import { AvatarUpload } from '@najimu/media/react';
+import { UiProvider } from '@najimu/ui/react';
 
 export default function Photo({ save }: { save: (picture: Blob) => Promise<void> }) {
   return (
-    <AvatarUpload name="Aiko Tanaka" onSave={save} decode={heic} accept="image/*,.heic,.heif" />
+    <UiProvider decodeImage={decodeHeic}>
+      <AvatarUpload name="Aiko Tanaka" onSave={save} />
+    </UiProvider>
   );
 }
 ```
 
 - 呼ばれるのはブラウザーが表示に失敗したあとだけです。1 つのファイルにつき 1 回呼ばれ、`retry()` でもう一度呼ばれます。終わるまでは読み込み中のままです
 - 関数が例外を投げたときや、返したものもブラウザーが表示できないときは、`decode` がないときと同じようにダイアログの中で伝えます
-- `accept` に拡張子も書いておくと、システムが画像だと知らないファイルも選べます
+- 変換の関数があると、`AvatarUpload` の `accept` に `.heic` と `.heif` も入ります。HEIC を画像だと知らないシステムでも選べるようにするためです。ほかの形式の拡張子は、自分で `accept` に書いてください
 
 ### 動かす・大きさを変える・回す {#moving-zooming-and-turning}
 
@@ -141,4 +139,4 @@ export default function Photo({ save }: { save: (picture: Blob) => Promise<void>
 
 <!-- props: ImageCrop -->
 
-<!-- translated from: b0063a673719 -->
+<!-- translated from: b4b4dd8b4882 -->

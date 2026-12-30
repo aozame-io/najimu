@@ -4,10 +4,21 @@ What each version adds, the newest first. What your app has to change for a new 
 in the [releases on GitHub](https://github.com/aozame-io/najimu/releases).
 
 ```sh
-bun add @najimu/ui   # 0.2.0
+bun add @najimu/ui         # 0.2.0
+bun add @najimu/ui@alpha   # 0.2.1-alpha.1
 ```
 
 All `@najimu` packages of an app need the same version.
+
+## 0.2.1-alpha.1
+
+Nothing to rewrite from 0.2.0.
+
+- `@najimu/heic` shows the photos of an iPhone (HEIC) in the browsers that do not open them, in all components that show pictures: `<UiProvider decodeImage={decodeHeic}>`. See
+  [Photos of an iPhone](./components/media.md#photos-of-an-iphone)
+- In `WidgetDashboard`, the panel of a widget has a "Duplicate" button, and the board scrolls to a widget that was just added and marks it for a moment. The number in a small
+  `DonutChart` no longer lies over its ring. See [From a `Dashboard`](./components/dashboards.md#from-a-dashboard) to carry over saved boards
+- On a phone 360px wide, `DateRangePicker` has both dates and the button of the calendar in one row. Under 480px its digits are 16px on touch, and the room around them is smaller
 
 ## 0.2.0
 

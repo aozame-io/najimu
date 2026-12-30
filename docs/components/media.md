@@ -256,15 +256,51 @@ replaces that message, and `onError` tells the app why: `'unsupported'`, `'decod
 the sentence and keeps the buttons. Give it as well for what the player cannot know, such as a library that gave up, and take it away
 in `onRetry`.
 
+### Photos of an iPhone
+
+An iPhone saves its photos as HEIC, and only Safari opens them. Add `@najimu/heic` and write one line on the `UiProvider`. Then every
+component that shows a picture shows HEIC, also when the photo comes from a person who has just chosen it:
+
+```sh
+bun add @najimu/heic
+```
+
+```tsx nocheck
+import { decodeHeic } from '@najimu/heic';
+import { Image } from '@najimu/media/react';
+import { UiProvider } from '@najimu/ui/react';
+
+export default function App() {
+  return (
+    <UiProvider decodeImage={decodeHeic}>
+      <Image src="/IMG_0123.heic" alt="The harbor in the evening" width={4032} height={3024} />
+    </UiProvider>
+  );
+}
+```
+
+- It works in `Image`, `Gallery`, `Cover`, `Avatar`, `AvatarUpload`, `useImageCrop`, the files, the attachments of a chat and the cards.
+  It does not work for a picture in `Markdown`, in `LinkCard` or inside a Word file: turn those into JPEG on the server
+- It is asked only for a picture that failed, so Safari never loads it. Elsewhere about 500 KB load with the first HEIC, once.
+  A photo of 12 megapixels took half a second in Chrome on a computer, and a phone takes longer. For a page with many photos, make small
+  JPEG or WebP files on the server
+- The file is read in the browser and goes nowhere. The picture is upright, and no side is longer than 4,096 pixels
+- A photo from another site needs the CORS headers of that site. With a Content Security Policy, allow
+  `script-src 'wasm-unsafe-eval'`, `img-src blob:`, and in `connect-src` the places of the photos and `blob:`
+- `@najimu/heic` is MIT, and so is the library in it ([heifer](https://www.npmjs.com/package/heifer-js), MIT or Apache-2.0). But there are patents on
+  HEVC, the format inside a HEIC, and no such license covers them. For a product you sell, ask someone who knows
+
+`decodeHeic(address)` also works alone, in any script, and gives a `Blob`.
+
 ### Formats the browser does not know
 
-Najimu brings no decoder: they are large, and some have licence or patent terms to read first. It has two places where an app
+Najimu has a decoder only for HEIC, in [a package of its own](#photos-of-an-iphone). For other formats it has two places where an app
 puts its own, and both are asked only after the browser failed. So a browser that knows the format never loads the library.
 
 `decode` on `Image` gets the address of the file and gives back one the browser can show: an address, or a `Blob` with a PNG, a
 JPEG or a WebP. The box keeps its loading look meanwhile. When the decoder throws, the picture has failed as any other. This one
-reads TIFF with [utif2](https://github.com/photopea/UTIF.js) (MIT). HEIC works the same way, with a library such as
-[heic-to](https://github.com/hoppergee/heic-to) (LGPL-3.0, 3 MB, and HEVC has patent terms):
+reads TIFF with [utif2](https://github.com/photopea/UTIF.js) (MIT). The same function on the `UiProvider`, as
+`decodeImage`, is for all components, and `decode` on one of them goes before it:
 
 ```tsx nocheck
 import { Image, type ImageDecode } from '@najimu/media/react';
@@ -322,21 +358,21 @@ export default function Live() {
 }
 ```
 
-Both were tried in Chromium with real TIFF, HEIC and HLS files. What a decoder reads is up to the
+Both were tried in Chromium with real TIFF and HLS files. What a decoder reads is up to the
 library: utif2 drew an RGB TIFF well and a YCbCr one as noise, so try it with your own files. A file as AVI or WMV is another matter: turning it into something
 browsers play takes many megabytes of code in the browser and far longer than the video lasts. That is work for the server, before
 the page.
 
 The same holds for pictures. As of December 2026:
 
-| Format                        | Where it shows                                             |
-| ----------------------------- | ---------------------------------------------------------- |
-| JPEG, PNG, GIF, SVG, BMP, ICO | Every browser                                              |
-| WebP                          | Every browser (Safari from 14)                             |
-| AVIF                          | Every browser (Chrome 85, Firefox 113, Safari 16.4)        |
-| JPEG XL                       | Safari 17, Chrome 155 and Firefox 158. Not Edge            |
-| HEIC                          | Safari 17 only. Elsewhere with a decoder, through `decode` |
-| TIFF                          | Safari only. Elsewhere with a decoder, through `decode`    |
+| Format                        | Where it shows                                                        |
+| ----------------------------- | --------------------------------------------------------------------- |
+| JPEG, PNG, GIF, SVG, BMP, ICO | Every browser                                                         |
+| WebP                          | Every browser (Safari from 14)                                        |
+| AVIF                          | Every browser (Chrome 85, Firefox 113, Safari 16.4)                   |
+| JPEG XL                       | Safari 17, Chrome 155 and Firefox 158. Not Edge                       |
+| HEIC                          | Safari 17 only. Elsewhere [with `@najimu/heic`](#photos-of-an-iphone) |
+| TIFF                          | Safari only. Elsewhere with a decoder, through `decode`               |
 
 ## A video with a chat beside it
 
