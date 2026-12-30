@@ -155,6 +155,14 @@ describe('the refresh', () => {
     wait(5);
     expect(count).toBe(2);
   });
+  test('asks for nothing more once it is gone', () => {
+    let count = 0;
+    show(RefreshButton, { onRefresh: () => (count += 1), value: 'PT10S' });
+    void act(clear);
+    wait(20);
+    document.dispatchEvent(new Event('visibilitychange'));
+    expect(count).toBe(0);
+  });
   test('does nothing by itself until that is chosen', () => {
     let count = 0;
     const seen: (string | null)[] = [];

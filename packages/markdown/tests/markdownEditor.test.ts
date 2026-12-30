@@ -207,6 +207,19 @@ describe('the keys in the field', () => {
   });
 });
 
+describe('Enter in a list', () => {
+  test('goes on with the list, and with another key it is what the browser makes of it', () => {
+    show();
+    type('- a', 3);
+    [{ shiftKey: true }, { altKey: true }, { ctrlKey: true }, { metaKey: true }].forEach((more) => {
+      expect(press(field(), 'Enter', more)).toBe(true);
+      expect(field().value).toBe('- a');
+    });
+    expect(press(field(), 'Enter')).toBe(false);
+    expect(field().value).toBe('- a\n- ');
+  });
+});
+
 describe('the preview', () => {
   test('shows the text as Markdown reads it, with the props of the viewer, and keeps what was typed', async () => {
     show({ defaultValue: '# Title\n\n- a\n- b', viewer: { headingLevel: 3 } });

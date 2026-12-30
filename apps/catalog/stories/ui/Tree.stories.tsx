@@ -134,13 +134,15 @@ export const Thousands: StoryObj<TreeProps> = {
     const slow = { timeout: 10_000 };
     await waitFor(() => expect(document.activeElement).toHaveTextContent('Story 199.9'), slow);
     const tree = canvas.getByRole('tree');
-    await expect(tree.querySelectorAll('[role="treeitem"]').length).toBeLessThan(1500);
+    await expect(tree.querySelectorAll('[role="treeitem"]').length).toBeLessThan(400);
     // Somewhere in the middle, where nobody was: the rows come as it gets into view
     const row = 36;
     const { top } = tree.getBoundingClientRect();
     scrollBy({ top: top + 1100 * row, behavior: 'instant' });
     const inView = () => document.elementFromPoint(tree.getBoundingClientRect().left + 40, 100);
     await waitFor(() => expect(inView()?.closest('[role="treeitem"]')).not.toBeNull(), slow);
+    // Those that went out of view do not pile up
+    await expect(tree.querySelectorAll('[role="treeitem"]').length).toBeLessThan(500);
   },
 };
 

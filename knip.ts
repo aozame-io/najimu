@@ -57,9 +57,9 @@ export default {
         'e2e/screenReader/{install,run,playwright.config}.ts',
       ],
     },
-    // tests/fixtures は、試験が利用者のプロジェクトとして組み立てる
+    // tests/fixtures は、試験が利用者のプロジェクトとして組み立てる。serveSite.ts は、試験が別のプロセスで起こす
     'packages/docs': {
-      entry: ['pack.ts', 'tests/fixtures/site/{docs.config.ts,parts/*.tsx}'],
+      entry: ['pack.ts', 'tests/serveSite.ts', 'tests/fixtures/site/{docs.config.ts,parts/*.tsx}'],
       project: ['**/*.{ts,tsx}'],
     },
     'packages/theme': { entry: ['pack.ts'] },

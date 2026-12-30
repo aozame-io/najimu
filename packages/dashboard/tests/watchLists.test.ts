@@ -3,7 +3,7 @@ import { afterEach, describe, expect, test } from 'bun:test';
 
 import { act } from 'preact/test-utils';
 
-import { setupDom } from '../../../tests/support/dom';
+import { setupDom, waitFor } from '../../../tests/support/dom';
 import { all, clear, draw, one } from '../../../tests/support/stage';
 import type { AlertListProps, LogViewProps, TraceSpan } from '../src/index';
 import { budgetLeft } from '../src/watch/goalBudget';
@@ -54,6 +54,37 @@ describe('the logs', () => {
     one('dd button').click();
     expect(found).toEqual([['order', '1042']]);
   });
+  test('with `follow` new lines are in sight, until the reader scrolls away and presses to go back', async () => {
+    const more = (count: number): LogViewProps => ({
+      ...props,
+      follow: true,
+      lines: Array.from({ length: count }, (_, i) => ({
+        id: String(i),
+        at: '2026-12-22T00:00:04',
+        text: 'Payment sent',
+      })),
+    });
+    draw(LogView, more(3));
+    const box = one('[role="region"]');
+    let height = 1000;
+    Object.defineProperties(box, {
+      clientHeight: { configurable: true, value: 100 },
+      scrollHeight: { configurable: true, get: () => height },
+    });
+    const toEnd = (): HTMLElement | undefined =>
+      all('button').find((el) => el.textContent === 'To the newest');
+    draw(LogView, more(4));
+    await waitFor(() => box.scrollTop === 1000);
+    box.scrollTop = 200;
+    box.dispatchEvent(new Event('scroll'));
+    height = 1200;
+    draw(LogView, more(5));
+    await waitFor(() => toEnd() !== undefined);
+    expect(box.scrollTop).toBe(200);
+    toEnd()?.click();
+    await waitFor(() => toEnd() === undefined);
+    expect(box.scrollTop).toBe(1200);
+  });
   test('without lines say so, but not while they come', () => {
     draw(LogView, { ...props, lines: [], empty: 'No logs' });
     expect(one('[role="region"]').textContent).toBe('No logs');
@@ -89,6 +120,7 @@ describe('a trace', () => {
   });
   test('has round times above it', () => {
     expect(traceTicks(250)).toEqual([0, 100, 200]);
+    expect(traceTicks(400)).toEqual([0, 100, 200, 300, 400]);
     expect(traceTicks(1000)).toEqual([0, 500, 1000]);
     expect(traceTicks(0)).toEqual([0]);
   });

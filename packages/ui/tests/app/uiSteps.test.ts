@@ -74,6 +74,7 @@ describe('the number beside a page', () => {
       render(null, document.body);
       return [seen, ...said];
     };
+    expect(await draws(1)).toEqual(['1', 'Inbox, 1']);
     expect(await draws(3)).toEqual(['3', 'Inbox, 3']);
     expect(await draws(120, '120 unread')).toEqual(['99+', 'Inbox, 120 unread']);
     expect(await draws(0, 'none')).toEqual([undefined, 'Inbox']);

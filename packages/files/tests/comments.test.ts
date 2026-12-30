@@ -33,6 +33,8 @@ describe('the list', () => {
     expect(cards()).toEqual(['b', 'a']);
     await click(named('Close'));
     expect(list().hidden).toBe(true);
+    // The button that was pressed is gone: the keyboard goes on from the one that opened the list
+    expect(document.activeElement).toBe(named('2 open comments'));
   });
 
   test('a mark opens it at its thread, with all replies and the keyboard there', async () => {

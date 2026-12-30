@@ -105,6 +105,17 @@ describe('a list that is put in order', () => {
     });
     expect(onOrder).not.toHaveBeenCalled();
   });
+  test('the first has nowhere to go up to, and the last nowhere to go down to', async () => {
+    draw(ui.SortableList<Item>, { ...words, items, onOrder: mock() });
+    const ends = async (name: string): Promise<(string | null)[]> => {
+      named(`Move ${name}`).click();
+      await waitFor(() => picked()[0] === `Move ${name}`);
+      return ['Up', 'Down'].map((way) => named(way).getAttribute('aria-disabled'));
+    };
+    expect(await ends('a')).toEqual(['true', null]);
+    expect(await ends('b')).toEqual([null, null]);
+    expect(await ends('c')).toEqual([null, 'true']);
+  });
   test('an item goes past the middle of another one, not before', () => {
     const onOrder = mock();
     draw(ui.SortableList<Item>, { ...words, items, onOrder });

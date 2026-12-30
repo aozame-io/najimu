@@ -11,6 +11,8 @@ import {
   isBusy,
   isShown,
   MoreRow,
+  useKept,
+  useNow,
   type Follow,
   type MoreProps,
   type Tone,
@@ -137,6 +139,13 @@ export function LogView({
   }, [follow]);
   const days = new Intl.DateTimeFormat(locale, { dateStyle: 'medium', timeZone: 'UTC' });
   const hasDays = dayOf(lines[0]) !== dayOf(lines.at(-1));
+  // New lines come all the time: those that are there already are left alone
+  const kept = useKept();
+  const now = useNow(onFind);
+  const find =
+    onFind === undefined
+      ? undefined
+      : (key: string, value: string): void => now.current?.(key, value);
   const lineOf = (line: LogLine): ReactNode => (
     <>
       <time className={s['time']} dateTime={line.at}>
@@ -168,26 +177,28 @@ export function LogView({
           <div className={s['empty']}>{empty}</div>
         ) : null}
         <ul className={s['lines']} aria-label={label}>
-          {lines.map((line, at) => (
-            <li
-              key={line.id}
-              className={cx(s['line'], line.level !== undefined && s[`is-${TONES[line.level]}`])}
-            >
-              {hasDays && dayOf(line) !== dayOf(lines[at - 1]) ? (
-                <div className={s['day']}>
-                  {days.format(new Date(`${line.at.slice(0, 10)}T00:00:00Z`))}
-                </div>
-              ) : null}
-              {line.fields === undefined ? (
-                <div className={s['row']}>{lineOf(line)}</div>
-              ) : (
-                <details>
-                  <summary className={s['row']}>{lineOf(line)}</summary>
-                  <Fields fields={line.fields} onFind={onFind} />
-                </details>
-              )}
-            </li>
-          ))}
+          {lines.map((line, at) => {
+            const { id, at: time, level, text, fields } = line;
+            const day =
+              hasDays && dayOf(line) !== dayOf(lines[at - 1])
+                ? days.format(new Date(`${time.slice(0, 10)}T00:00:00Z`))
+                : undefined;
+            const about = fields === undefined ? [undefined] : Object.entries(fields).flat();
+            const from = [time, level, text, highlight, day, find === undefined, ...about];
+            return kept(id, from, () => (
+              <li className={cx(s['line'], level !== undefined && s[`is-${TONES[level]}`])}>
+                {day === undefined ? null : <div className={s['day']}>{day}</div>}
+                {fields === undefined ? (
+                  <div className={s['row']}>{lineOf(line)}</div>
+                ) : (
+                  <details>
+                    <summary className={s['row']}>{lineOf(line)}</summary>
+                    <Fields fields={fields} onFind={find} />
+                  </details>
+                )}
+              </li>
+            ));
+          })}
         </ul>
         <MoreRow {...more} count={lines.length} />
       </div>

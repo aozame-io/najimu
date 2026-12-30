@@ -4,7 +4,7 @@ import { safeHref, wordsOf } from '#core/internal';
 import { AtSignIcon, BellOffIcon, PinIcon, type Icon as Drawing } from '#icons';
 import type { ReactNode } from '#jsx';
 import { Avatar, VisuallyHidden, type LoadProps } from '#ui';
-import { enCommon, cx, Icon, LoadLine, loadState } from '#ui/internal';
+import { enCommon, cx, Icon, LoadLine, loadState, useKept, useNow } from '#ui/internal';
 
 import { enMessages } from './wordsMessages';
 
@@ -121,6 +121,10 @@ function Row({ item }: { item: Conversation }) {
 
 function Rows(props: RowsProps & { 'aria-busy': 'true' | undefined }) {
   const { label, items, selected, onSelect, actions } = props;
+  const words = useWords();
+  // Each message that comes in draws the list again: of a thousand rows, only the one it is in
+  const kept = useKept();
+  const now = useNow(onSelect);
   return (
     // Named a list: Safari takes one without bullets for plain text
     <ul
@@ -134,10 +138,14 @@ function Rows(props: RowsProps & { 'aria-busy': 'true' | undefined }) {
         const row = {
           className: s['row'],
           'aria-current': item.id === selected ? ('true' as const) : undefined,
-          onClick: () => onSelect?.(item.id),
+          onClick: () => now.current?.(item.id),
         };
-        return (
-          <li key={item.id} className={s['item']}>
+        const { name, src, group, text, time, unread, mentioned, muted, pinned } = item;
+        const about = [name, src, group, text, time, unread, mentioned, muted, pinned];
+        const state = [item.online, item.typing, item.draft, item.href, row['aria-current']];
+        const end = actions?.(item);
+        return kept(item.id, [words, ...about, ...state, actions === undefined, end], () => (
+          <li className={s['item']}>
             {item.href === undefined ? (
               <button type="button" {...row}>
                 <Row item={item} />
@@ -147,9 +155,9 @@ function Rows(props: RowsProps & { 'aria-busy': 'true' | undefined }) {
                 <Row item={item} />
               </a>
             )}
-            {actions === undefined ? null : <span className={s['actions']}>{actions(item)}</span>}
+            {actions === undefined ? null : <span className={s['actions']}>{end}</span>}
           </li>
-        );
+        ));
       })}
     </ul>
   );

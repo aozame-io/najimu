@@ -5,10 +5,15 @@
 
 ```sh
 bun add @najimu/ui         # 0.2.0
-bun add @najimu/ui@alpha   # 0.2.1-alpha.4
+bun add @najimu/ui@alpha   # 0.2.1-alpha.5
 ```
 
 アプリで使う `@najimu` のパッケージは、全部同じ版にそろえてください。
+
+## 0.2.1-alpha.5 {#021-alpha5}
+
+- `Tree` に `wholeUpTo` が付きました。開いている行がこの数を超えると、見えている所の近くの行だけをページに置きます。省くと 2,000 で、何度も描き直す木では下げると速くなります。見終わった行がページに残り続けることもなくなりました
+- 長い一覧で、変わった行だけを描き直すようになりました。対象は、選ぶ欄の一覧、`CommandPalette`、`LogView`、`TraceView`、`AlertList`、`EventTimeline`、`ConversationList`、`TrackList`、`UploadList`、`DownloadList`、`MemberList`、`InvitationList` です。`SwipeActions` がたくさんあるときの最初の表示も速くなりました
 
 ## 0.2.1-alpha.4 {#021-alpha4}
 
@@ -234,4 +239,4 @@ bun add @najimu/ui@alpha   # 0.2.1-alpha.4
 - [0.1.1](https://github.com/aozame-io/najimu/releases/tag/v0.1.1): `Carousel` と `EventTimeline` を直し、`ScatterChart` で日付と時刻を使えるようにしました。[ページを調べる道具](./components/page-tools.md)も入りました
 - [0.1.0](https://github.com/aozame-io/najimu/releases/tag/v0.1.0): 最初の版です
 
-<!-- translated from: b80763063738 -->
+<!-- translated from: f24fc20f2a1b -->

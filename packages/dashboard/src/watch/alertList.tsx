@@ -3,7 +3,7 @@
 import { safeHref, wordsOf } from '#core/internal';
 import { BellIcon, BellOffIcon, CheckIcon, ClockIcon } from '#icons';
 import type { ReactNode } from '#jsx';
-import { cx, Icon } from '#ui/internal';
+import { cx, Icon, useKept } from '#ui/internal';
 
 import { enAlerts, type AlertState } from './wordsLogs';
 
@@ -55,6 +55,7 @@ const ICONS: Record<AlertState, typeof BellIcon> = {
 /** What is wrong with a service, with what needs someone first. The state is a word and a shape, not only a color. */
 export function AlertList({ label, items, summary = true, empty, className }: AlertListProps) {
   const words = useWords();
+  const kept = useKept();
   if (items.length === 0) return empty === undefined ? null : <>{empty}</>;
   const groups = STATES.map((state) => ({
     state,
@@ -77,24 +78,26 @@ export function AlertList({ label, items, summary = true, empty, className }: Al
       <ul className={s['list']} aria-label={label}>
         {groups
           .flatMap(({ some }) => some)
-          .map(({ id, title, state, detail, time, href, actions }) => (
-            <li key={id} className={cx(s['item'], s[`is-${state}`])}>
-              <span className={s['icon']}>
-                <Icon name={ICONS[state]} />
-              </span>
-              <div className={s['body']}>
-                <div className={s['title']}>
-                  {href === undefined ? title : <a {...safeHref(href)}>{title}</a>}
+          .map(({ id, title, state, detail, time, href, actions }) =>
+            kept(id, [words, title, state, detail, time, href, actions], () => (
+              <li className={cx(s['item'], s[`is-${state}`])}>
+                <span className={s['icon']}>
+                  <Icon name={ICONS[state]} />
+                </span>
+                <div className={s['body']}>
+                  <div className={s['title']}>
+                    {href === undefined ? title : <a {...safeHref(href)}>{title}</a>}
+                  </div>
+                  <div className={s['about']}>
+                    <span className={s['state']}>{words.alertState[state]}</span>
+                    {time === undefined ? null : <span>{time}</span>}
+                    {detail === undefined ? null : <span>{detail}</span>}
+                  </div>
                 </div>
-                <div className={s['about']}>
-                  <span className={s['state']}>{words.alertState[state]}</span>
-                  {time === undefined ? null : <span>{time}</span>}
-                  {detail === undefined ? null : <span>{detail}</span>}
-                </div>
-              </div>
-              {actions === undefined ? null : <div className={s['actions']}>{actions}</div>}
-            </li>
-          ))}
+                {actions === undefined ? null : <div className={s['actions']}>{actions}</div>}
+              </li>
+            )),
+          )}
       </ul>
     </div>
   );

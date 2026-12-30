@@ -78,6 +78,27 @@ describe('parts in a group', () => {
     expect((one('input[type="hidden"]') as HTMLInputElement).value).toBe('#5bffd680');
     expect((one('input[type="hidden"]') as HTMLInputElement).name).toBe('accent');
   });
+  test('a code is wrong while it is no color, and what was typed goes when the field is left', async () => {
+    const said = group('#ff0000', [part(ui.ColorInput, {})]);
+    const code = (): HTMLInputElement => field('Color code');
+    const isWrong = (): boolean => code().getAttribute('aria-invalid') === 'true';
+    expect(isWrong()).toBe(false);
+    type(code(), '#00f');
+    await flush();
+    expect([isWrong(), said]).toEqual([false, []]); // it may be the start of a longer one
+    type(code(), 'no color');
+    await waitFor(isWrong);
+    code().dispatchEvent(new FocusEvent('focusout', { bubbles: true }));
+    code().dispatchEvent(new FocusEvent('blur'));
+    await waitFor(() => code().value === '#ff0000');
+    expect([isWrong(), said]).toEqual([false, []]);
+    type(code(), '#00f');
+    await flush();
+    code().dispatchEvent(new FocusEvent('focusout', { bubbles: true }));
+    code().dispatchEvent(new FocusEvent('blur'));
+    await waitFor(() => said.length === 1);
+    expect(said).toEqual(['#0000ff']);
+  });
   test('a press on a shape takes the color at that place, for every part', async () => {
     const said = group('#ff0000', [part(ui.ColorPlane, {}), part(ui.ColorSlider, {})]);
     await flush(60); // the listeners come with the first effect
