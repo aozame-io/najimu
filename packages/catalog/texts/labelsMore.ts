@@ -18,6 +18,10 @@ export const MORE_JA: Readonly<Record<string, string>> = {
   'Edge With Keys': '端をキーで動かす',
   Keys: 'キー操作',
   Searching: '検索',
+  Current: 'いまのもの',
+  Fullscreen: '画面いっぱい',
+  'In A List': '一覧の中で',
+  Truncated: '長い題名を切る',
 };
 
 export const MORE_ZH: Readonly<Record<string, string>> = {
@@ -38,4 +42,8 @@ export const MORE_ZH: Readonly<Record<string, string>> = {
   'Edge With Keys': '用按键移动边缘',
   Keys: '按键操作',
   Searching: '搜索',
+  Current: '当前项',
+  Fullscreen: '占满窗口',
+  'In A List': '在列表中',
+  Truncated: '截断长标题',
 };

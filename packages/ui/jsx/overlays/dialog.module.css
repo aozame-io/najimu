@@ -18,6 +18,29 @@
   width: min(720px, calc(100vw - 2 * var(--najimu-space-xl)));
 }
 
+/* The notch and the bar to swipe home of a phone cover its background, not what is in it */
+.dialog.is-fullscreen {
+  width: 100%;
+  max-width: none;
+  height: 100dvh;
+  max-height: none;
+  padding-block: var(--najimu-safe-top) var(--najimu-safe-bottom);
+  padding-inline: var(--najimu-safe-start) var(--najimu-safe-end);
+  background: var(--najimu-surface);
+  border: 0;
+  border-radius: 0;
+}
+
+.dialog.is-fullscreen > .unseen {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: 0;
+  overflow: hidden;
+  white-space: nowrap;
+  clip-path: inset(50%);
+}
+
 /* The page behind an open dialog stays where it is: the wheel and a finger move only the dialog */
 html:has(.dialog:modal) {
   overflow: hidden;

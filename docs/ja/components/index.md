@@ -15,7 +15,7 @@
 ## 入力する {#type-something}
 
 - `TextField`、`TextArea`、`NumberField`、`SearchField`、`SearchBox`、`PasswordField`、`CodeField`、`InlineEdit`: [文字と数](./text-fields.md)
-- `FileField`、`DropZone`、`UploadList`: [文字と数](./text-fields.md#files)
+- `FileField`、`FileButton`、`DropZone`、`UploadList`: [文字と数](./text-fields.md#files)
 - `DateField`、`TimeField`、`TimeSelect`、`MonthSelect`、`DatePicker`、`DateRangePicker`、`DateTimePicker`、`Calendar`、`RangeCalendar`: [日付と時刻](./dates.md)
 - `FormField`、`Fieldset`、ラベル、説明、エラー: [フォーム](../forms.md)
 - `Chat`、`ChatMessages`、`ChatMessage`、`ChatInput`、`ChatAttachment`、`ChatSuggestions`: [チャット](./chat.md)
@@ -64,7 +64,7 @@
 
 ## データを見せる {#show-data}
 
-- `Table`、`DataTable`、`FilterBar`、`DataGrid`、`DataList`、`Tree`、`VirtualList`、`SortableList`、`Board`、`Tags`、`Stat`、`Timeline`、`EventTimeline`: [データ](./data.md)
+- `Table`、`DataTable`、`FilterBar`、`DataGrid`、`DataList`、`Tree`、`VirtualList`、`SortableList`、`RowButton`、`Board`、`Tags`、`Stat`、`Timeline`、`EventTimeline`: [データ](./data.md)
 - `FileBrowser`、`FilePreview`、`FileContent`、`FileThumbnail`、`SelectionBar`: [ファイル](./files.md)
 - `FontViewer`: [フォント](./fonts.md)
 - `CsvViewer`、`JsonViewer`、`SheetView`: [CSV と JSON のビューアー](./viewers.md)
@@ -85,7 +85,7 @@
 
 ## ページを組み立てる {#arrange-the-page}
 
-- `AppLayout`、`Splitter`、`Stack`、`Grid`、`Card`、`AspectRatio`、`Heading`、`Separator`、`Muted`、`VisuallyHidden`: [レイアウト](./layout.md)
+- `AppLayout`、`Splitter`、`Stack`、`Grid`、`Card`、`PictureCard`、`AspectRatio`、`Heading`、`Separator`、`Muted`、`VisuallyHidden`: [レイアウト](./layout.md)
 - `Frame`、`useFrameLink`、`connectParent`: [フレーム](./frames.md)
 - `DeviceFrame`、`DeviceArt`、`TurnPad`、`devices`: [端末の枠](./devices.md)
 - `CodeRunner`、`runCode`: [コードを実行する](./code-runner.md)
@@ -110,4 +110,4 @@
 
 - `Dice`、`rollDice`、`parseDice`: [ダイス](./dice.md)
 
-<!-- translated from: 902e6388e6f5 -->
+<!-- translated from: e68122069820 -->

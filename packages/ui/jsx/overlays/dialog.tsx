@@ -9,7 +9,8 @@ import { closeQuietly, useClosedLast } from './closeQuietly';
 import m from '../../src/motion.module.css';
 import s from './dialog.module.css';
 
-export type DialogProps = Omit<SafeProps<'dialog'>, 'id' | 'title' | 'open'> & {
+/** What a `Drawer` has too. */
+export type DialogBase = Omit<SafeProps<'dialog'>, 'id' | 'title' | 'open'> & {
   /** What the `opens` and `closes` of a `Button` name. An app that keeps `open` needs none. */
   id?: string;
   /**
@@ -23,6 +24,14 @@ export type DialogProps = Omit<SafeProps<'dialog'>, 'id' | 'title' | 'open'> & {
   wide?: boolean;
 };
 
+export type DialogProps = DialogBase & {
+  /**
+   * All of the window, without a frame or space around what is in it: to play something, to present. The
+   * title is for screen readers alone then. Phones have no Escape: put a button with `closes` in it.
+   */
+  fullscreen?: boolean;
+};
+
 /**
  * A modal dialog, closed until a `<Button opens={id}>` is pressed or `open` says so. Escape closes it,
  * and `onClose` tells an app that keeps `open`.
@@ -33,6 +42,7 @@ export function Dialog({
   title,
   description,
   wide = false,
+  fullscreen = false,
   className,
   children,
   ...props
@@ -51,18 +61,29 @@ export function Dialog({
     else closeQuietly(dialog);
   }, [open]);
   useClosedLast(titleRef);
+  const unseen = fullscreen ? s['unseen'] : undefined;
   return (
     <dialog
       aria-labelledby={titleId}
       aria-describedby={description === undefined ? undefined : `${id}-description`}
       {...safeProps(props)}
       id={id}
-      className={cx(s['dialog'], m['shows'], wide && s['is-wide'], className)}
+      className={cx(
+        s['dialog'],
+        m['shows'],
+        wide && s['is-wide'],
+        fullscreen && s['is-fullscreen'],
+        className,
+      )}
     >
-      <h2 id={titleId} ref={titleRef}>
+      <h2 id={titleId} ref={titleRef} className={unseen}>
         {title}
       </h2>
-      {description === undefined ? null : <p id={`${id}-description`}>{description}</p>}
+      {description === undefined ? null : (
+        <p id={`${id}-description`} className={unseen}>
+          {description}
+        </p>
+      )}
       {children}
     </dialog>
   );

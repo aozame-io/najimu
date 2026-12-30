@@ -80,6 +80,8 @@ export default function ViewTools() {
 }
 ```
 
+どの道具にも狭いバーや行の終わりのための `size="s"` があります。指で使う画面では、押しやすい大きさのままです。
+
 <!-- props: ToolButton ToolLink ToolMenu MenuField Tool -->
 
 ## バーの中で値を 1 つ選ぶ {#one-value-in-a-bar}
@@ -107,4 +109,4 @@ export default function ZoomTool() {
 
 <!-- props: ToolSelect -->
 
-<!-- translated from: c6cb55ae924b -->
+<!-- translated from: efa186f0ad9e -->

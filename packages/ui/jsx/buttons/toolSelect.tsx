@@ -4,6 +4,7 @@ import { ChevronRightIcon } from '#icons';
 import type { ReactNode } from '#jsx';
 
 import { cx } from '../../src/dom';
+import { sizeClass, type Size } from '../../src/look';
 import { keepFocus, toggleSelectList, type SelectItem } from '../../src/toolSelect';
 import { Icon } from '../icons/icon';
 
@@ -34,6 +35,8 @@ export type ToolSelectProps = {
    * name and the tooltip, and a choice that can be reset is highlighted.
    */
   iconOnly?: boolean;
+  /** `s` for a narrow bar or the end of a row. A finger gets a higher one. */
+  size?: Size | undefined;
 };
 
 /**
@@ -42,7 +45,7 @@ export type ToolSelectProps = {
  */
 export function ToolSelect(props: ToolSelectProps) {
   const { label, items, value, prefix, disabled = false, title } = props;
-  const { labelled = false, iconOnly = false } = props;
+  const { labelled = false, iconOnly = false, size } = props;
   const chosen = items.find((item) => item.value === value && item.value !== '');
   const resettable = items.some((item) => item.value === '');
   const name = chosen === undefined ? label : `${label}: ${chosen.title}`;
@@ -56,6 +59,7 @@ export function ToolSelect(props: ToolSelectProps) {
         s['select'],
         iconOnly && s['is-icon'],
         resettable && chosen !== undefined && s['is-active'],
+        sizeClass(size),
       )}
       title={iconOnly && chosen !== undefined && !disabled ? name : (title ?? name)}
       aria-label={name}

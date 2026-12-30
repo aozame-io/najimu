@@ -79,6 +79,8 @@ export default function ViewTools() {
 }
 ```
 
+所有工具都可以加上 `size="s"`，用于较窄的工具栏或行的末尾。用手指操作时，仍保持容易按到的大小。
+
 <!-- props: ToolButton ToolLink ToolMenu MenuField Tool -->
 
 ## 在工具栏中选一个值 {#one-value-in-a-bar}
@@ -106,4 +108,4 @@ export default function ZoomTool() {
 
 <!-- props: ToolSelect -->
 
-<!-- translated from: c6cb55ae924b -->
+<!-- translated from: efa186f0ad9e -->
