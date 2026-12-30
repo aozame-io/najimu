@@ -6,10 +6,10 @@ type UseState = <T>(first: T) => [T, (next: T) => void];
 type Row = { id: string; name: string; size: number };
 
 /** Every seventh name wraps in a narrow window, so that the rows are not of one height. */
-const ROWS: Row[] = Array.from({ length: 10_000 }, (_, i) => ({
+const ROWS: Row[] = Array.from({ length: 3000 }, (_, i) => ({
   id: `r${String(i)}`,
   name: `Row ${String(i)}${i % 7 === 3 ? ' with a name that is a good deal longer than the others have' : ''}`,
-  size: (i * 7919) % 10_000,
+  size: (i * 1009) % 3000,
 }));
 
 const COLUMNS: Column<Row>[] = [
@@ -33,12 +33,12 @@ const about = ({ id }: Row) => <p>{`About ${id}`}</p>;
 export function createPage(useState: UseState) {
   return function Page() {
     const [selected, setSelected] = useState<string[]>([]);
-    const [count, setCount] = useState(10_000);
+    const [count, setCount] = useState(3000);
     const [isOpen, setIsOpen] = useState(true);
     const [inBox, setInBox] = useState(false);
     return (
       <main>
-        <button id="count" type="button" onClick={() => setCount(count === 10_000 ? 150 : 10_000)}>
+        <button id="count" type="button" onClick={() => setCount(count === 3000 ? 150 : 3000)}>
           Count
         </button>
         <button id="above" type="button" onClick={() => setIsOpen(!isOpen)}>

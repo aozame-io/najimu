@@ -25,8 +25,7 @@ export type ComponentProps<T extends keyof JSX.IntrinsicElements> = OmitEach<
   JSX.IntrinsicElements[T],
   'className'
 > & { className?: string | undefined };
-/** Changes a state and draws it before it returns, for what the browser does right after an event, such as printing. */
-export function drawNow(change: () => void): void {
+function drawNow(change: () => void): void {
   const before = { ...options };
   options.debounceRendering = (draw) => draw();
   try {
@@ -36,6 +35,11 @@ export function drawNow(change: () => void): void {
     Object.assign(options, before);
   }
 }
+/**
+ * Gives a function that changes a state and draws it before it returns, for what the browser does right
+ * after an event, such as printing.
+ */
+export const loadDrawNow = (): Promise<(change: () => void) => void> => Promise.resolve(drawNow);
 /** A `<select>`, as the framework takes it. `runtime.hono.ts` has a component of its own. */
 export const NativeSelect = 'select';
 

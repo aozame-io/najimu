@@ -1,6 +1,6 @@
 /** @jsxRuntime automatic */
 /** @jsxImportSource #jsx */
-import { drawNow, useEffect, useLayoutEffect, useRef, useState, type ReactNode } from '#jsx';
+import { loadDrawNow, useEffect, useLayoutEffect, useRef, useState, type ReactNode } from '#jsx';
 
 import { sightOf } from '../lists/sight';
 import { useKept, useNow } from '../lists/useKept';
@@ -129,6 +129,15 @@ export function DataRows<Row extends { id: string }>(props: DataRowsProps<Row>) 
     const onScroll = ({ target }: Event): void => {
       if (now.current.isPart && target instanceof Node && target.contains(body)) look();
     };
+    let drawNow = (change: () => void): void => change();
+    const load = async (): Promise<void> => {
+      try {
+        drawNow = await loadDrawNow();
+      } catch {
+        // All rows then come a moment later, which is too late only for a script that prints at once
+      }
+    };
+    void load();
     const onPrint = (): void => {
       drawNow(() => setWhole('print'));
       // All rows are there, and the paper has another width

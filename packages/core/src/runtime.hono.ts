@@ -1,5 +1,6 @@
 /** What the components need from the framework, for hono/jsx, under React's names (`runtime.react.ts`). */
 import { cloneElement, Fragment, isValidElement, type Child } from 'hono/jsx';
+import { flushSync } from 'hono/jsx/dom';
 import { jsx, type JSX } from 'hono/jsx/jsx-runtime';
 
 export {
@@ -11,8 +12,12 @@ export {
   useRef,
   useState,
 } from 'hono/jsx';
-export { flushSync as drawNow } from 'hono/jsx/dom';
 export { useEffect } from './runtime.honoEffects';
+/**
+ * Gives a function that changes a state and draws it before it returns, for what the browser does right
+ * after an event, such as printing.
+ */
+export const loadDrawNow = (): Promise<(change: () => void) => void> => Promise.resolve(flushSync);
 export type ReactNode = Child;
 export type ReactElement = JSX.Element;
 export type ComponentProps<T extends keyof JSX.IntrinsicElements> = JSX.IntrinsicElements[T];

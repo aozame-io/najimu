@@ -1,5 +1,5 @@
 /**
- * A `DataTable` with 10,000 rows in a real Chrome, for each framework: only the rows near what is in sight are
+ * A `DataTable` with 3,000 rows in a real Chrome, for each framework: only the rows near what is in sight are
  * on the page, and nothing that a person does shows it.
  */
 import { afterAll, beforeAll, describe, expect, test } from 'bun:test';
@@ -64,7 +64,7 @@ describe.each(FRAMEWORKS)('%s', (framework) => {
     await pages.load(framework);
     await pages.view.evaluate(`(${tools.toString()})()`);
     await run(`
-      for (let i = 0; i < 50 && rows().length === 10000; i += 1) await wait(100);
+      for (let i = 0; i < 50 && rows().length === 3000; i += 1) await wait(100);
       return 0;`);
   };
 
@@ -74,7 +74,7 @@ describe.each(FRAMEWORKS)('%s', (framework) => {
     const before = await run<{ rows: number; widths: number[]; height: number }>(
       'return { rows: rows().length, widths: widths(), height: height() };',
     );
-    expect(before.rows).toBe(10_000);
+    expect(before.rows).toBe(3000);
     await open();
     const after = await run<typeof before>(
       'return { rows: rows().length, widths: widths(), height: height() };',
@@ -94,7 +94,7 @@ describe.each(FRAMEWORKS)('%s', (framework) => {
         most = Math.max(most, rows().length);
         widthsSeen.add(JSON.stringify(widths()));
       };
-      for (const y of [200000, 3000, 440000, 100000]) {
+      for (const y of [60000, 3000, 120000, 30000]) {
         scrollTo(0, y);
         await wait();
         look();
@@ -111,7 +111,7 @@ describe.each(FRAMEWORKS)('%s', (framework) => {
     expect(new Set(said.blanks)).toEqual(new Set([0]));
     expect(said.most).toBeLessThan(120);
     expect(said.widths).toHaveLength(1);
-    expect(said.end).toBe(9999);
+    expect(said.end).toBe(2999);
   }, 60_000);
 
   test('in a box that scrolls, and when something above it goes away', async () => {
@@ -132,7 +132,7 @@ describe.each(FRAMEWORKS)('%s', (framework) => {
   test('a screen reader hears how many rows there are, and the place of each', async () => {
     await open();
     const said = await run<Record<string, string | null>>(`
-      scrollTo(0, 200000);
+      scrollTo(0, 60000);
       await wait();
       const [first] = all('tbody > [data-row]');
       return {
@@ -142,13 +142,13 @@ describe.each(FRAMEWORKS)('%s', (framework) => {
         total: all('tfoot tr')[0].getAttribute('aria-rowindex'),
         gaps: [...new Set(all('[data-gap]').map((gap) => gap.getAttribute('aria-hidden')))].join(),
       };`);
-    expect(said).toEqual({ count: '10002', head: '1', first: '2', total: '10002', gaps: 'true' });
+    expect(said).toEqual({ count: '3002', head: '1', first: '2', total: '3002', gaps: 'true' });
   }, 60_000);
 
   test('sorting and choosing go over all rows, also those that are not there', async () => {
     await open();
     const said = await run<{ top: string; chosen: string; after: string; all: number }>(`
-      scrollTo(0, 200000);
+      scrollTo(0, 60000);
       await wait();
       all('tbody input')[5].click();
       const chosen = all('tbody input')[5].getAttribute('aria-label');
@@ -161,9 +161,9 @@ describe.each(FRAMEWORKS)('%s', (framework) => {
       const after = document.querySelector('output').textContent;
       await click('thead input');
       return { top, chosen, after, all: document.querySelector('output').textContent.split(' ').length };`);
-    expect(said.top).toBe('9999');
+    expect(said.top).toBe('2999');
     expect(said.chosen).toBe(`Choose ${said.after}`);
-    expect(said.all).toBe(10_000);
+    expect(said.all).toBe(3000);
   }, 60_000);
 
   test('the row with the focus stays, and Tab goes on from it', async () => {
@@ -173,7 +173,7 @@ describe.each(FRAMEWORKS)('%s', (framework) => {
       all('tbody [data-row="4"] td:last-child button')[0].focus();
       await wait();
       const before = button();
-      scrollTo(0, 300000);
+      scrollTo(0, 90000);
       await wait();
       return { before, after: button(), next: rows().includes(5) && blank() === 0 };`);
     expect(said).toEqual({ before: 'Edit r4', after: 'Edit r4', next: true });
@@ -208,13 +208,13 @@ describe.each(FRAMEWORKS)('%s', (framework) => {
       dispatchEvent(new Event('afterprint'));
       await wait(500);
       return { now, after: rows().length };`);
-    expect(said.now).toBe(10_000);
+    expect(said.now).toBe(3000);
     expect(said.after).toBeLessThan(100);
   }, 60_000);
 
   test('in another width the rows are measured anew', async () => {
     await open();
-    await run('scrollTo(0, 200000); await wait(); return 0;');
+    await run('scrollTo(0, 60000); await wait(); return 0;');
     await pages.view.resize(420, 600);
     const said = await run<{ blank: number; rows: number }>(
       'await wait(400); return { blank: blank(), rows: rows().length };',

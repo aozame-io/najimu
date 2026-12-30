@@ -12,7 +12,16 @@ export {
   type ReactElement,
   type ReactNode,
 } from 'react';
-export { flushSync as drawNow } from 'react-dom';
+/**
+ * Gives a function that changes a state and draws it before it returns, for what the browser does right
+ * after an event, such as printing.
+ * `react-dom` is only loaded then: on a server a component needs `react` alone.
+ */
+export async function loadDrawNow(): Promise<(change: () => void) => void> {
+  const { flushSync } = await import('react-dom');
+  // oxlint-disable-next-line node/no-sync -- draws at once, and reads no file
+  return (change) => flushSync(change);
+}
 /** A `<select>`, as the framework takes it. `runtime.hono.ts` has a component of its own. */
 export const NativeSelect = 'select';
 

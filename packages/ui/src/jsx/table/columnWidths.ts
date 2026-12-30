@@ -6,7 +6,7 @@
 type Column = { col: HTMLElement; width: number };
 
 function columnsOf(table: HTMLTableElement): Column[] {
-  const cells = [...(table.tHead?.rows[0]?.cells ?? [])];
+  const cells = [...table.querySelectorAll(':scope > thead > tr:first-child > *')];
   const scale = table.getBoundingClientRect().width / table.offsetWidth || 1;
   return [...table.querySelectorAll<HTMLElement>(':scope > colgroup > col')].flatMap((col, at) => {
     const cell = cells[at];
