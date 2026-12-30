@@ -16,8 +16,9 @@ import {
   WHOLE,
 } from './build';
 import { FRAMEWORKS, TOKENS, type Framework } from './compile';
-import type { Library } from './library';
+import { shortName, type Library } from './library';
 import { needs, where } from './manifest';
+import { OLDEST } from './oldest';
 import { writeTypes } from './types';
 
 /** Which script runs where. Only Preact has all components in one file for a server too (build.ts). */
@@ -55,6 +56,7 @@ export async function packLibrary(library: Library, outdir: string): Promise<voi
   const { dir, own, source = 'src', hasInternal = false, dom } = library;
   const folders = Object.values(library.data ?? {});
   const plain = { ...library.plain, ...library.alone };
+  const isCore = shortName(library) === 'core';
   const texts = ['README.md', 'LICENSE', ...(library.texts ?? [])];
   const { name, version, description, keywords, license, homepage, bugs, repository } = own;
   const manifest = {
@@ -75,12 +77,13 @@ export async function packLibrary(library: Library, outdir: string): Promise<voi
         : []),
       ...(dom === undefined ? [] : [DOM, `${DOM}.d.ts`, `${DOM}.server.js`]),
       ...Object.keys(plain).flatMap((each) => [`${each}.js`, `${each}.d.ts`]),
+      ...(isCore ? [OLDEST] : []),
       'styles',
       'styles.css',
       ...folders,
       ...texts,
     ],
-    sideEffects: ['*.css', `./${GIVEN_STYLES}`],
+    sideEffects: ['*.css', `./${GIVEN_STYLES}`, ...(isCore ? [`./${OLDEST}/*.js`] : [])],
     exports: {
       ...Object.fromEntries(FRAMEWORKS.map((f) => [`./${f}`, entry(f, 'index')])),
       // For the other packages, which are of the same version
@@ -103,6 +106,7 @@ export async function packLibrary(library: Library, outdir: string): Promise<voi
           }),
       // For the scripts themselves (`imports` above); an app imports components, which bring theirs
       './styles/*': './styles/*',
+      ...(isCore ? { [`./${OLDEST}/*`]: `./${OLDEST}/*` } : {}),
       './styles.css': './styles.css',
       './package.json': './package.json',
     },
@@ -138,6 +142,7 @@ export async function packLibrary(library: Library, outdir: string): Promise<voi
       ? []
       : [write(`${DOM}/package.json`, { type: 'module', sideEffects: false })]),
     write('styles/package.json', { type: 'module', sideEffects: true }),
+    ...(isCore ? [write(`${OLDEST}/package.json`, { type: 'module', sideEffects: true })] : []),
     ...folders.map((f) => write(`${f}/package.json`, { type: 'module', sideEffects: false })),
   ]);
 }

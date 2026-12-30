@@ -29,7 +29,7 @@
     "axe-core": "4.14.1",
     "chibi-runtime": "0.6.0",
     "fast-check": "5.0.1",
-    "hono": "5.0.3",
+    "hono": "5.0.6",
     "knip": "6.57.0",
     "lefthook": "2.3.3",
     "oxc-parser": "0.162.0",
