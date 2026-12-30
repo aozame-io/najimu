@@ -5,10 +5,20 @@
 
 ```sh
 bun add @najimu/ui         # 0.2.0
-bun add @najimu/ui@alpha   # 0.2.1-alpha.1
+bun add @najimu/ui@alpha   # 0.2.1-alpha.2
 ```
 
 应用中所有 `@najimu` 包都要使用相同的版本。
+
+## 0.2.1-alpha.2 {#021-alpha2}
+
+- 新增整行可按的 `RowButton`、上方带图片的卡片 `PictureCard`，以及选择文件的按钮 `FileButton`。`Dialog` 新增 `fullscreen`，`Heading` 新增 `level={4}`，工具栏的工具和 `Menu`、`ContextMenu`、`ColorSwatches`、`Disclosure` 新增 `size`。带文字的 `Tool` 现在与文字同宽
+- `WidgetDashboard` 新增：`editing` 期间的“撤销”和“重做”（Ctrl+Z）、列表分组 `group` 和长列表的搜索、供 `editor` 保存数组和对象的 `data`，以及让高度随内容增加的 `grows`。参见[你的小组件](./components/dashboards.md#your-widgets)
+- 当 `WidgetDashboard` 太窄、无法按原样显示时，小组件的高度随内容增加（最多到 `maxSize`）。在手机上，小组件列表一开始是关闭的；列很多时，`editing` 期间也不再横向滚动
+- 新增两种图表：`BoxPlot` 比较[各类数字的分布](./charts.md#how-several-kinds-are-spread)，`Waterfall` 显示[什么增加了，什么减少了](./charts.md#what-made-it-more-or-less)
+- `BarChart` 中带有 `shape: 'line'` 的系列画成柱子上方的线，参见[柱子上方的线](./charts.md#a-line-over-the-bars)
+- 打印时，`AppLayout` 只打印内容，图表保留柱子和颜色，深色主题变为浅色。自己为打印隐藏侧边栏的 CSS 可以删除
+- `DataTable` 的 `showFirst` 只显示最前面的若干行，其余通过按钮显示。排序、筛选和合计仍针对全部行
 
 ## 0.2.1-alpha.1 {#021-alpha1}
 
@@ -184,4 +194,4 @@ bun add @najimu/ui@alpha   # 0.2.1-alpha.1
 - [0.1.1](https://github.com/aozame-io/najimu/releases/tag/v0.1.1)：修正了 `Carousel` 和 `EventTimeline`，`ScatterChart` 可以使用日期和时间，并加入了[检查页面的工具](./components/page-tools.md)
 - [0.1.0](https://github.com/aozame-io/najimu/releases/tag/v0.1.0)：第一个版本
 
-<!-- translated from: e6fde8a96d97 -->
+<!-- translated from: 922193c0e4a4 -->

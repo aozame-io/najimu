@@ -5,10 +5,20 @@
 
 ```sh
 bun add @najimu/ui         # 0.2.0
-bun add @najimu/ui@alpha   # 0.2.1-alpha.1
+bun add @najimu/ui@alpha   # 0.2.1-alpha.2
 ```
 
 アプリで使う `@najimu` のパッケージは、全部同じ版にそろえてください。
+
+## 0.2.1-alpha.2 {#021-alpha2}
+
+- 全体を押せる行 `RowButton`、上に絵のあるカード `PictureCard`、ファイルを選ぶボタン `FileButton` を足しました。`Dialog` に `fullscreen`、`Heading` に `level={4}`、ツールバーの道具と `Menu`、`ContextMenu`、`ColorSwatches`、`Disclosure` に `size` が付きました。文字を入れた `Tool` は、文字に合わせて幅が広がります
+- `WidgetDashboard` に、`editing` の間の「元に戻す」と「やり直す」（Ctrl+Z）、一覧をまとめる `group` と長い一覧の検索、`editor` で配列やオブジェクトを持てる `data`、高さを中身に合わせる `grows` を足しました。[ウィジェットを用意する](./components/dashboards.md#your-widgets)を見てください
+- `WidgetDashboard` を並べたとおりに出す幅が無いとき、ウィジェットの高さが中身に合わせて伸びます（`maxSize` まで）。スマホではウィジェットの一覧を閉じて始め、列が多くても `editing` の間に横へスクロールしなくなりました
+- グラフを 2 つ足しました。`BoxPlot` は[種類ごとの散らばり](./charts.md#how-several-kinds-are-spread)を比べ、`Waterfall` は[何が増えて何が減ったか](./charts.md#what-made-it-more-or-less)を見せます
+- `BarChart` の系列に `shape: 'line'` を付けると、棒の上に線を重ねられます。[棒に重ねる線](./charts.md#a-line-over-the-bars)を見てください
+- 印刷すると、`AppLayout` は中身だけを出し、グラフの棒と色が残り、ダークテーマはライトの色になります。印刷のときに横のメニューなどを隠していた自分の CSS は消せます
+- `DataTable` に `showFirst` を渡すと、上から決めた数の行だけを出し、続きは「もっと見る」で出ます。並べ替え、絞り込み、合計は全部の行が対象です
 
 ## 0.2.1-alpha.1 {#021-alpha1}
 
@@ -210,4 +220,4 @@ bun add @najimu/ui@alpha   # 0.2.1-alpha.1
 - [0.1.1](https://github.com/aozame-io/najimu/releases/tag/v0.1.1): `Carousel` と `EventTimeline` を直し、`ScatterChart` で日付と時刻を使えるようにしました。[ページを調べる道具](./components/page-tools.md)も入りました
 - [0.1.0](https://github.com/aozame-io/najimu/releases/tag/v0.1.0): 最初の版です
 
-<!-- translated from: e6fde8a96d97 -->
+<!-- translated from: 922193c0e4a4 -->
