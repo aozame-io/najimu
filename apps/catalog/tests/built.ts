@@ -6,7 +6,7 @@ import { join } from 'node:path';
 export const CATALOG = join(import.meta.dir, '..');
 
 /** The files of the build, as far as the tests read them. */
-type Entry = { id: string; title: string; name: string };
+type Entry = { importPath: string; id: string; title: string; name: string };
 type Component = {
   id: string;
   name: string;

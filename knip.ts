@@ -96,6 +96,8 @@ export default {
         'hono/{soroe.config,honoPlugin}.ts',
         'hono/.soroe/preview.ts',
         'stories/**/*.stories.{ts,tsx}',
+        // texts/ の import.meta.glob が読む
+        'texts/{props,names}/**/*.ts',
         // MDX のページ（docs/*.mdx）から読まれる。knip は MDX の中を読まない
         'docs/{h,componentTable,tokenTable,tokenUses}.ts',
       ],

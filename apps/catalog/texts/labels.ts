@@ -2,36 +2,7 @@
  * What the sidebar and the headings of the docs pages say in Japanese and Chinese. Names of components
  * are names in the code, and stay as they are.
  */
-import { ASSISTANT_JA, ASSISTANT_ZH } from './labelsAssistant';
-import { BUSY_JA, BUSY_ZH } from './labelsBusy';
-import { BUTTON_JA, BUTTON_ZH } from './labelsButton';
-import { CALCULATOR_JA, CALCULATOR_ZH } from './labelsCalculator';
-import { CARDS_JA, CARDS_ZH } from './labelsCards';
-import { CODE_JA, CODE_ZH } from './labelsCode';
-import { CODES_JA, CODES_ZH } from './labelsCodes';
-import { COMMENTS_JA, COMMENTS_ZH } from './labelsComments';
-import { DASHBOARD_JA, DASHBOARD_ZH } from './labelsDashboard';
-import { DEVICE_JA, DEVICE_ZH } from './labelsDevice';
-import { DICE_JA, DICE_ZH } from './labelsDice';
-import { DOM_JA, DOM_ZH } from './labelsDom';
-import { DRAG_JA, DRAG_ZH } from './labelsDrag';
-import { DRAW_JA, DRAW_ZH } from './labelsDraw';
-import { EVENTS_JA, EVENTS_ZH } from './labelsEvents';
-import { FILES_JA, FILES_ZH } from './labelsFiles';
-import { GUIDE_JA, GUIDE_ZH } from './labelsGuide';
-import { ICONS_JA, ICONS_ZH } from './labelsIcons';
-import { NAMES_JA } from './labelsJa';
-import { MAPS_JA, MAPS_ZH } from './labelsMaps';
-import { MEDIA_JA, MEDIA_ZH } from './labelsMedia';
-import { MESSAGES_JA, MESSAGES_ZH } from './labelsMessages';
-import { MODEL_JA, MODEL_ZH } from './labelsModel';
-import { MONITOR_JA, MONITOR_ZH } from './labelsMonitor';
-import { MORE_JA, MORE_ZH } from './labelsMore';
-import { ORGANIZATION_JA, ORGANIZATION_ZH } from './labelsOrganization';
-import { PHONE_JA, PHONE_ZH } from './labelsPhone';
-import { RUNNER_JA, RUNNER_ZH } from './labelsRunner';
-import { SHARE_JA, SHARE_ZH } from './labelsShare';
-import { NAMES_ZH } from './labelsZh';
+import { gather } from './gather';
 
 type Words = Readonly<Record<string, string>>;
 
@@ -115,68 +86,7 @@ export const TITLES: Readonly<Record<string, Words>> = {
   },
 };
 
-/** Names of stories. */
-export const NAMES: Readonly<Record<string, Words>> = {
-  ja: {
-    ...NAMES_JA,
-    ...MAPS_JA,
-    ...MEDIA_JA,
-    ...MORE_JA,
-    ...MESSAGES_JA,
-    ...DASHBOARD_JA,
-    ...DEVICE_JA,
-    ...BUTTON_JA,
-    ...DOM_JA,
-    ...DICE_JA,
-    ...MONITOR_JA,
-    ...GUIDE_JA,
-    ...ICONS_JA,
-    ...BUSY_JA,
-    ...CALCULATOR_JA,
-    ...MODEL_JA,
-    ...CARDS_JA,
-    ...CODE_JA,
-    ...CODES_JA,
-    ...RUNNER_JA,
-    ...COMMENTS_JA,
-    ...DRAG_JA,
-    ...DRAW_JA,
-    ...EVENTS_JA,
-    ...FILES_JA,
-    ...ORGANIZATION_JA,
-    ...PHONE_JA,
-    ...ASSISTANT_JA,
-    ...SHARE_JA,
-  },
-  zh: {
-    ...NAMES_ZH,
-    ...MAPS_ZH,
-    ...MEDIA_ZH,
-    ...MORE_ZH,
-    ...MESSAGES_ZH,
-    ...DASHBOARD_ZH,
-    ...DEVICE_ZH,
-    ...BUTTON_ZH,
-    ...DOM_ZH,
-    ...DICE_ZH,
-    ...MONITOR_ZH,
-    ...GUIDE_ZH,
-    ...ICONS_ZH,
-    ...BUSY_ZH,
-    ...CALCULATOR_ZH,
-    ...MODEL_ZH,
-    ...CARDS_ZH,
-    ...CODE_ZH,
-    ...CODES_ZH,
-    ...RUNNER_ZH,
-    ...COMMENTS_ZH,
-    ...DRAG_ZH,
-    ...DRAW_ZH,
-    ...EVENTS_ZH,
-    ...FILES_ZH,
-    ...ORGANIZATION_ZH,
-    ...PHONE_ZH,
-    ...ASSISTANT_ZH,
-    ...SHARE_ZH,
-  },
-};
+/** Names of stories: a file in names/ for each file of stories, and common.ts for what several have. */
+export const NAMES: Readonly<Record<string, Words>> = gather(
+  import.meta.glob('./names/**/*.ts', { eager: true }),
+);
