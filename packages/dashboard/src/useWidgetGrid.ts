@@ -76,7 +76,8 @@ export function useWidgetGrid(rootRef: ElementRef, stageRef: ElementRef, given: 
   const shown = shownIn(room, extent, cell, isEditing);
   const { columns } = shown;
   const spots = arrange(sized, Math.max(columns, extent));
-  const flowing = useFlowed(rootRef, spots, shown, cell, limitsFor);
+  const isLong = (id: string): boolean => !isEditing && known.get(id)?.widget.grows === true;
+  const flowing = useFlowed(rootRef, spots, shown, cell, limitsFor, isLong);
 
   const news = useNewWidget(rootRef, { columns, cell }, widgetWith);
   const { calledRef, widgetIn, sizeIn, picture } = news;

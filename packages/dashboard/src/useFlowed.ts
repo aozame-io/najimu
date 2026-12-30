@@ -1,4 +1,4 @@
-/** Where the widgets are when there is no room for what the user arranged: as high there as what is in them. */
+/** Where the widgets are when they are shown: those that can be as high as what is in them are, and the others make way. */
 import { useLayoutEffect, useState } from '#jsx';
 
 import { contentOf, widgetOf, type ElementRef } from './gridOnPage';
@@ -7,6 +7,7 @@ import {
   cellsFor,
   flowed,
   gapOf,
+  settled,
   type Limits,
   type Shown,
   type Size,
@@ -36,6 +37,7 @@ function rowsFor(root: HTMLElement, { id, height }: Spot, cell: Size, most: numb
 /**
  * The sizes are those of the arrangement. Where the widgets follow each other they have other widths,
  * and a list that fitted would be cut off: there each one gets as high as it needs, up to its `maxSize`.
+ * Where there is room, only those do that the app lets grow. None of that is saved.
  */
 export function useFlowed(
   rootRef: ElementRef,
@@ -43,16 +45,19 @@ export function useFlowed(
   shown: Shown,
   cell: Size,
   limitsFor: (id: string) => Limits | undefined,
+  /** Whether one of them grows where there is room for the arrangement. */
+  isGrowing: (id: string) => boolean,
 ): Spot[] {
   const [rows, setRows] = useState<Readonly<Record<string, number>>>({});
   const isWhole = shown.how === 'whole';
+  const growing = spots.filter(({ id }) => !isWhole || isGrowing(id));
   // After every drawing: what is in them can be another thing each time
   useLayoutEffect(() => {
     const { current: root } = rootRef;
-    if (root === null || isWhole) return undefined;
+    if (root === null || growing.length === 0) return undefined;
     const measure = (): void => {
       const next = Object.fromEntries(
-        spots.map((spot) => [
+        growing.map((spot) => [
           spot.id,
           rowsFor(root, spot, cell, limitsFor(spot.id)?.max.height ?? spot.height),
         ]),
@@ -63,7 +68,7 @@ export function useFlowed(
     // What loads its data itself is drawn later, without the dashboard
     const sizes = 'ResizeObserver' in globalThis ? new ResizeObserver(measure) : undefined;
     const parts = new MutationObserver(measure);
-    spots.forEach(({ id }) => {
+    growing.forEach(({ id }) => {
       const content = contentOf(root, id);
       if (content === undefined) return;
       [...content.children].forEach((el) => sizes?.observe(el));
@@ -74,10 +79,9 @@ export function useFlowed(
       parts.disconnect();
     };
   });
-  if (isWhole) return [...spots];
   const high = spots.map((spot) => ({
     ...spot,
-    height: Math.max(spot.height, rows[spot.id] ?? 0),
+    height: growing.includes(spot) ? Math.max(spot.height, rows[spot.id] ?? 0) : spot.height,
   }));
-  return flowed(high, shown);
+  return isWhole ? settled([], high) : flowed(high, shown);
 }

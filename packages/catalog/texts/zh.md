@@ -4005,7 +4005,7 @@ VRM 是人物的文件。通过 `vrm` 传入 `@pixiv/three-vrm` 后，人物会�
 
 ## components-widgetdashboard--long-lists
 
-空间不足以按原样显示时，小组件依次排列，高度随内容增加。每天行数不同的表格也不会被截断。更适合滚动的列表，可以用 `maxSize` 限制高度。
+空间不足以按原样显示时，小组件依次排列，高度随内容增加。每天行数不同的表格也不会被截断。更适合滚动的列表，可以用 `maxSize` 限制高度。加上 `grows` 后，在宽的地方也会变高，下方的小组件会让出位置。
 
 ## components-widgetdashboard--own-editor
 

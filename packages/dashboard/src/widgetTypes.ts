@@ -86,6 +86,8 @@ export type DashboardWidget = {
   minSize?: WidgetSize;
   /** The most it can be. The same as `minSize`, and it stays as it is. */
   maxSize?: WidgetSize;
+  /** For what is longer on some days, such as a table: it gets as high as what is in it, up to `maxSize`, and those below make way. Only while it is shown: `editing`, it is as high as the user made it. */
+  grows?: boolean;
   /** What the user can set in it, beside its title. */
   fields?: readonly WidgetField[];
   /** More to set than `fields` can ask for: controls of your own, below them. */

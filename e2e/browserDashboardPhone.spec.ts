@@ -58,6 +58,9 @@ test('a widget on a phone should be as high as what is in it, up to the most it 
   // With the room for it, the sizes are the ones that were arranged
   await page.setViewportSize({ width: 1300, height: 900 });
   await expect.poll(() => rows('latest')).toBe(11);
+  // But the one that `grows` is higher, and what is below it makes way
+  await expect.poll(() => rows('short')).toBe(14);
+  await expect(widget(page, 'orders')).toHaveCSS('grid-row-start', '26');
 });
 
 test('a dashboard on a phone should show one widget below the other, and give them back their places', async ({

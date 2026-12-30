@@ -254,7 +254,7 @@ export const OwnEditor: StoryObj<WidgetDashboardProps> = {
 /**
  * Where there is no room for what was arranged, the widgets follow each other, and each is as high as what
  * is in it: a table that has other lines every day is not cut off there. `maxSize` holds that back, for a
- * list that is better scrolled.
+ * list that is better scrolled. With `grows`, a widget does so in a wide place too, and those below make way.
  */
 export const LongLists: StoryObj<WidgetDashboardProps> = {
   args: {
@@ -268,6 +268,7 @@ export const LongLists: StoryObj<WidgetDashboardProps> = {
       },
       short: {
         title: 'Log',
+        grows: true,
         width: 20,
         height: 11,
         maxSize: { height: 14 },
@@ -278,6 +279,7 @@ export const LongLists: StoryObj<WidgetDashboardProps> = {
       { id: 'latest', widget: 'latest', column: 1, row: 1 },
       { id: 'week', widget: 'week', column: 27, row: 1, width: 20, height: 11 },
       { id: 'short', widget: 'short', column: 1, row: 12 },
+      { id: 'orders', widget: 'orders', column: 1, row: 23 },
     ],
   },
 };

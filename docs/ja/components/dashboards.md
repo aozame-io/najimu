@@ -222,6 +222,7 @@ export default function MyDashboard() {
 - `fields` には、使う人が変えられる項目を書きます。項目ごとに編集の欄へ入力欄が出て、値は `draw` の `settings` に入ります。`text`、`number`、`switch`、`select` で足りないときは、`editor` で自分の入力欄を下に出せます
 - `settings` に入るのは文字、数、オンとオフだけです。配列やオブジェクトは `data` に入れます。`draw` と `editor` に渡り、`editor` からは `onChange(settings, data)` で両方を一度に変えられます。最初の値はウィジェットの `data` に書きます。位置といっしょに保存するので、JSON にできる値にしてください。アプリを更新したあとも、前の版で保存した値が届きます
 - `minSize` と `maxSize` は、最小と最大の大きさです。ドットの間隔いくつ分かで書きます。2 つを同じにすると、大きさは変えられません
+- `grows` は、表のように日によって長さが変わるものに付けます。高さが中身に合わせて `maxSize` まで伸び、下のウィジェットはその分ずれます。変わるのは見え方だけで保存はされず、`editing` の間は使う人が決めた大きさに戻ります
 - ウィジェットの大きさは、使う人が決めたとおりになります。チャートと `BarList` には [`height="fill"`](../charts.md#as-high-as-its-place) を付けてください
 
 ### `Dashboard` から移す {#from-a-dashboard}
@@ -549,4 +550,4 @@ export default function Health() {
 Najimu のカタログの「Examples / Shop overview」に、出来上がったページがあります。上に期間、その下に 8 つのウィジェットがあり、足す、元に戻す、最初に戻す操作もできます。
 ソースは `packages/catalog/stories/shop` にあります。
 
-<!-- translated from: 253f82b57bcd -->
+<!-- translated from: 93f2b126548b -->

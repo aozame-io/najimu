@@ -224,6 +224,7 @@ Its picture in the list is the widget itself, small. Give it a `picture` when dr
 - `fields` are what people can set. For each you get a control in the panel, and its value in `settings` of `draw`. When `text`, `number`, `switch` and `select` are not enough, `editor` puts your own controls below them
 - `settings` hold texts, numbers and switches. For lists and objects there is `data`: `draw` and `editor` get it, and `editor` changes both with `onChange(settings, data)`. The `data` of the widget is what it starts with. It is saved with the place, so it has to be possible to write it as JSON, and a new version of your app has to read what an old one saved
 - `minSize` and `maxSize` are the least and the most it can be, in steps. The same in both, and it cannot be resized
+- `grows` is for what is longer on some days, such as a table. It gets as high as what is in it, up to its `maxSize`, and the widgets below make way. That is only shown and not saved, and `editing` shows the size that the user gave it
 - A widget has the size that the user gave it. So give a chart or a `BarList` [`height="fill"`](../charts.md#as-high-as-its-place)
 
 ### From a `Dashboard`

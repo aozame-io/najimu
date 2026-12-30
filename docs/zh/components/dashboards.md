@@ -220,6 +220,7 @@ export default function MyDashboard() {
 - `fields` 是用户可以设置的项目。每一项在面板中有一个控件，它的值在 `draw` 的 `settings` 中。`text`、`number`、`switch` 和 `select` 不够用时，`editor` 可以在下方放置你自己的控件
 - `settings` 只能存放文字、数字和开关。数组和对象放在 `data` 中：`draw` 和 `editor` 都会收到它，`editor` 用 `onChange(settings, data)` 一次更改两者。初始值写在小组件的 `data` 中。它与位置一起保存，所以必须能写成 JSON；应用更新之后，也会收到旧版本保存的值
 - `minSize` 和 `maxSize` 是最小和最大的大小，以圆点的间距计算。两者相同时，不能调整大小
+- `grows` 用于表格等每天长度不同的内容。高度随内容增加，最多到 `maxSize`，下方的小组件会让出位置。这只是显示方式，不会保存；`editing` 期间显示用户设定的大小
 - 小组件的大小由用户决定。因此请给图表和 `BarList` 加上 [`height="fill"`](../charts.md#as-high-as-its-place)
 
 ### 从 `Dashboard` 迁移 {#from-a-dashboard}
@@ -540,4 +541,4 @@ export default function Health() {
 Najimu 的目录中，“Examples / Shop overview”是一个完成的页面：顶部是时间段，下面是八个小组件，还可以添加、撤销和恢复最初的排列。
 它的源代码在 `packages/catalog/stories/shop` 中。
 
-<!-- translated from: 253f82b57bcd -->
+<!-- translated from: 93f2b126548b -->
