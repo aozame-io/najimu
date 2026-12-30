@@ -27,7 +27,12 @@
 
 ## 0.2.1 {#new-in-021}
 
-没有需要改写的内容。有一处行为不同，而且**不会报错**：超过 200 行的 `DataTable` 只把看得见的部分附近的行放在页面上。详见[行数很多的表格](./components/data.md#long-tables)。
+需要改写的地方有两处，TypeScript 都会指出：
+
+- `TimeSelect` 的 `onFocus` 和 `onBlur` 收到的事件只有 `target` 和 `relatedTarget`。读取 `e.currentTarget` 的地方请改为 `e.target`
+- 如果使用自己准备的文字，请把 `redo` 从 `@najimu/devtools` 的文字移到 `@najimu/ui` 的文字中，与 `undo` 放在一起
+
+有一处行为不同，而且**不会报错**：超过 200 行的 `DataTable` 只把看得见的部分附近的行放在页面上。详见[行数很多的表格](./components/data.md#long-tables)。
 
 - 查找靠下的行的测试会找不到该行。请在测试中给表格传 `wholeUpTo={Infinity}`，或滚动到该行，或先筛选
 - 浏览器的查找找不到不在页面上的行。如果用户会用到查找，请给列加上 `filter`，或调高 `wholeUpTo`
@@ -175,4 +180,4 @@ export default function SizesOfBefore() {
 
 不需要改写。只有一处外观不同：只有一种颜色的图表和地图会使用主题的 `accent`。在系列上写 `color: 1` 就会恢复原来的颜色。
 
-<!-- translated from: d8b787ae843b -->
+<!-- translated from: d3bb87aa76f8 -->

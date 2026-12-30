@@ -5,10 +5,21 @@ in the [releases on GitHub](https://github.com/aozame-io/najimu/releases).
 
 ```sh
 bun add @najimu/ui         # 0.2.0
-bun add @najimu/ui@alpha   # 0.2.1-alpha.9
+bun add @najimu/ui@alpha   # 0.2.1-alpha.10
 ```
 
 All `@najimu` packages of an app need the same version.
+
+## 0.2.1-alpha.10
+
+- A `DataTable` with more than 200 rows only has those near what is in sight on the page: 10,000 rows show in a twentieth of the time. `wholeUpTo` says from how many rows on, and `wholeUpTo={Infinity}` keeps all of them there. The search of the browser does not find the others. See [Long tables](./components/data.md#long-tables), and [Upgrading](./upgrading.md) if your tests look for rows far down
+- Fields made of several elements, such as `RichSelect`, `ComboBox` and the date fields, take `ref`, `onFocus`, `onBlur` and `data-*`, so they work with React Hook Form
+- New `Checkbox` and `Radio`. They are the same as `Choice` with a `type`, which stays
+- `setUpTestDom()` from `@najimu/ui/testing` adds what jsdom and happy-dom lack. See [Testing](./testing.md)
+- `@najimu/ui` has the English guide in it, as Markdown: `node_modules/@najimu/ui/docs/llms.txt` and the pages beside it. An AI assistant then reads the guide of the installed version, also without a network. The download grows from about 725 to 1,080 KB; your bundle does not change. The text for `AGENTS.md` in [Work with an AI assistant](./ai.md) now begins there
+- A toast shown right after the app closes a dialog with `open` now appears. When an item of a `Menu` moves the focus to a field or a dialog, it stays there
+- In development, the console says when `locale` is set to a language whose `words` were not passed. In React, type errors name the props of the component, such as `DialogProps`, in place of all that they are made of
+- The guide can be searched with words such as "modal" and "dropdown", and has a page for those who come from another library. `@najimu/docs` has `search.synonyms` for this
 
 ## 0.2.1-alpha.9
 
