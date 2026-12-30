@@ -116,11 +116,7 @@ const LIBRARIES: readonly Library[] = [
 ];
 
 const app = await mkdtemp(join(tmpdir(), 'compare-sizes-'));
-/** Najimu は、案内のとおりプレリリースも数える */
-const packages = LIBRARIES.flatMap(({ from, needs = [] }) => [
-  from === '@najimu/ui' ? `${from}@alpha` : from,
-  ...needs,
-]);
+const packages = LIBRARIES.flatMap(({ from, needs = [] }) => [from, ...needs]);
 
 const compress = promisify(gzip);
 /** gzip した大きさ（KB、小数 1 桁） */
