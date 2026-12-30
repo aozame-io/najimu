@@ -35,10 +35,21 @@ export default function OrderMenu() {
 With `icon`, the button shows the icon and the label is its name: `icon={<EllipsisIcon />}`. In a list, say what the menu is for:
 `label={'Actions for ' + name}`.
 
-An item with `checked` turns something on and off, and leaves the menu open. To choose a value, use a [`Select`](./choosing.md).
+An item with `checked` turns something on and off, and leaves the menu open. Where only one of a few is on, such as an order, add
+`closesMenu`. To choose a value, use a [`Select`](./choosing.md).
 
 An item with `href` is a link: it goes to a page, and can be opened in a new tab. `tone="danger"` is for what takes something away. An item that
 is `disabled` stays in the list, and the keys pass it by.
+
+To open it with a shortcut, give it `open` and `onToggle`. With one on each of many rows, give the items as a function, which is only called when
+that menu is about to open. `header` is for words above the items. Anything to press belongs in a `Popover` instead: the arrow
+keys of a menu only go from item to item.
+
+```tsx nocheck
+<Menu label="Actions" open={isOpen} onToggle={setIsOpen} header="3 of 4 checks passed">
+  {() => <MenuItem title="Run again" onClick={run} />}
+</Menu>
+```
 
 <!-- props: Menu MenuItem -->
 

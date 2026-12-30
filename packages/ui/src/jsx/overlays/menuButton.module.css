@@ -2,3 +2,16 @@
 details > .is-end {
   inset-inline: auto 0;
 }
+
+/* As wide as the items make the menu, and not wider */
+.header {
+  box-sizing: border-box;
+  width: 0;
+  min-width: 100%;
+  padding: var(--najimu-space-xs) var(--najimu-space-s) var(--najimu-space-s);
+  margin-block-end: var(--najimu-space-xs);
+  font-size: var(--najimu-text-s);
+  color: var(--najimu-text-muted);
+  overflow-wrap: anywhere;
+  border-block-end: 1px solid var(--najimu-border);
+}

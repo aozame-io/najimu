@@ -34,9 +34,18 @@ export default function OrderMenu() {
 
 传入 `icon` 时，按钮显示图标，标签成为它的名称：`icon={<EllipsisIcon />}`。在列表中，请写明菜单针对的是什么：`label={'Actions for ' + name}`。
 
-带有 `checked` 的项目用于开关，并让菜单保持打开。要选择一个值，请使用 [`Select`](./choosing.md)。
+带有 `checked` 的项目用于开关，并让菜单保持打开。像排序方式这样只选一项时，加上 `closesMenu`，选择后菜单会关闭。要选择一个值，请使用 [`Select`](./choosing.md)。
 
 带有 `href` 的项目是链接：前往某个页面，也可以在新标签页中打开。会删除内容的操作请使用 `tone="danger"`。`disabled` 的项目留在列表中，键盘移动时会跳过。
+
+要用快捷键打开，请传入 `open` 和 `onToggle`。在很多行中各放一个时，请用函数传入项目，它只在该菜单即将打开时调用。`header` 是显示在各项上方的说明。
+菜单的方向键只在项目之间移动，所以要放可点击的内容时，请使用 `Popover`。
+
+```tsx nocheck
+<Menu label="Actions" open={isOpen} onToggle={setIsOpen} header="3 of 4 checks passed">
+  {() => <MenuItem title="Run again" onClick={run} />}
+</Menu>
+```
 
 <!-- props: Menu MenuItem -->
 
@@ -481,4 +490,4 @@ export default function Commands() {
 
 <!-- props: CommandPalette Command -->
 
-<!-- translated from: a2700c5cf85d -->
+<!-- translated from: 02ab46eab09e -->

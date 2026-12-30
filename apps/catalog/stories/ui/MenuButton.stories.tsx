@@ -108,6 +108,30 @@ export const Nested: StoryObj<Args> = {
   }),
 };
 
+/** Words above the items, and items of which one is on: choosing another closes the menu. */
+export const WithHeader: StoryObj<Args> = {
+  args: { header: '3 of 4 checks passed. The last run took 12 seconds.' },
+  render: ({ onDuplicate, ...args }) => (
+    <div className={s['menu']}>
+      <Menu {...args}>
+        <MenuItem title="Run again" onClick={onDuplicate} />
+        <MenuSeparator />
+        <MenuItem title="Newest first" checked closesMenu onClick={onDuplicate} />
+        <MenuItem title="By name" checked={false} closesMenu onClick={onDuplicate} />
+      </Menu>
+    </div>
+  ),
+  play: inEnglish(async ({ canvas, userEvent, args }) => {
+    await userEvent.click(canvas.getByText('Actions'));
+    const item = canvas.getByRole('menuitemcheckbox', { name: 'By name' });
+    await waitFor(() => expect(item).toBeVisible());
+    await expect(canvas.getByRole('menu')).toHaveAccessibleDescription(/3 of 4 checks passed/u);
+    await userEvent.click(item);
+    await expect(args.onDuplicate).toHaveBeenCalledOnce();
+    await waitFor(() => expect(item).not.toBeVisible());
+  }),
+};
+
 /**
  * The same actions on a right click, a long press, Shift+F10 or the menu key. Not everybody looks
  * for them there: keep a `Menu` in sight too.
