@@ -25,6 +25,8 @@ bun add @najimu/ui   # 0.2.0
 
 くわしくは、下のアルファ版の節にあります。0.2.0-alpha.9 のあとに変わったのは、次のとおりです。
 
+- `@najimu/dashboard` に `WidgetDashboard` が増えました。使う人が一覧からウィジェットを選び、好きな場所と大きさに置いて、見せる内容を変えられます。
+  [ダッシュボード](./components/dashboards.md#a-dashboard-that-people-make-themselves)を見てください。チャートと `BarList` に `height="fill"` を付けると、置いた所と同じ高さになります
 - `DocumentTabs` が増えました。使う人が開いているファイルやページのタブです。マウス、指、キーボード、メニューのどれでも、閉じたり並べ替えたりできます。
   [開いているファイル](./components/navigation.md#files-that-are-open)を見てください
 - `DragArea` に `transfer` を付けると、アプリのほかのウィンドウとの間でもドラッグできます。[ほかのウィンドウ](./components/drag-and-drop.md#other-windows)を見てください
@@ -194,4 +196,4 @@ bun add @najimu/ui   # 0.2.0
 - [0.1.1](https://github.com/aozame-io/najimu/releases/tag/v0.1.1): `Carousel` と `EventTimeline` を直し、`ScatterChart` で日付と時刻を使えるようにしました。[ページを調べる道具](./components/page-tools.md)も入りました
 - [0.1.0](https://github.com/aozame-io/najimu/releases/tag/v0.1.0): 最初の版です
 
-<!-- translated from: 200634ebde5d -->
+<!-- translated from: c1a4e2ba632a -->

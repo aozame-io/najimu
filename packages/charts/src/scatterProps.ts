@@ -1,4 +1,5 @@
 /** What the scatter chart takes. */
+import type { ChartHeight } from './cx';
 import type { ChartColor, ChartFormat, ChartMark, ChartRow } from './data';
 import type { StateProps } from './state';
 import type { TimeFormat } from './times';
@@ -86,8 +87,11 @@ export type ScatterChartProps = StateProps & {
    * keys, which go from point to point, do not call it.
    */
   onOpen?: (id: string, row: ChartRow) => void;
-  /** The height of the plot in pixels, without the legend and the names of the axes. Left out, 240. */
-  height?: number;
+  /**
+   * The height of the plot in pixels, without the legend and the names of the axes. Left out, 240.
+   * `fill` takes the height of what the chart is in, which has to have one, as a widget of a dashboard does.
+   */
+  height?: ChartHeight;
   /** The names of the series and of the highlight above the plot. Left out, they are there when there are two series or a highlight. */
   legend?: boolean;
   /** `false` takes away the link that opens the numbers as a table. Screen readers get the table either way. */

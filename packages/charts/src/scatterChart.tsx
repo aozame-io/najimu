@@ -3,7 +3,7 @@
 import { useLocale } from '#core';
 import type { ReactElement } from '#jsx';
 
-import { cx, styleOf } from './cx';
+import { cx, heightOf, styleOf } from './cx';
 import { axisWriterOf, colorsOf, groupWordOf, knownMarks, writerOf } from './data';
 import { MarkLines, MarkTexts } from './marks';
 import { Numbers } from './numbers';
@@ -101,10 +101,10 @@ export function ScatterChart({
   const hasRows = rows.length > 0;
   const state = stateOf(own, !hasRows);
   const about = {
-    className: cx(chart['chart'], className),
+    className: cx(chart['chart'], height === 'fill' && chart['is-filling'], className),
     'aria-label': label,
     'aria-busy': busyOf(own),
-    style: styleOf({ '--plot-height': `${height}px` }),
+    style: styleOf({ '--plot-height': heightOf(height) }),
   };
   if (!hasRows && (state !== null || isShown(empty)))
     return (

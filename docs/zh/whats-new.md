@@ -23,6 +23,7 @@ bun add @najimu/ui   # 0.2.0
 
 详细内容见下面各个 alpha 版的部分。0.2.0-alpha.9 之后的变化如下：
 
+- `@najimu/dashboard` 新增 `WidgetDashboard`：用户从列表中选取小组件，放到任意位置，调整大小，并更改显示的内容。参见[仪表盘](./components/dashboards.md#a-dashboard-that-people-make-themselves)。图表和 `BarList` 使用 `height="fill"` 时，与所在位置同高
 - 新增 `DocumentTabs`：用户已打开的文件或页面的标签。可以用鼠标、手指、键盘或菜单关闭和移动。参见[已打开的文件](./components/navigation.md#files-that-are-open)
 - `DragArea` 加上 `transfer` 后，可以在应用的不同窗口之间拖动。参见[其他窗口](./components/drag-and-drop.md#other-windows)
 - `Video` 会在中间提示正在加载，播放时隐藏按钮，移动鼠标、点按或使用键盘时重新出现。点按不再暂停。`MediaSeek` 的线更清楚地显示已加载的范围，`useMedia` 增加了 `loading`
@@ -171,4 +172,4 @@ bun add @najimu/ui   # 0.2.0
 - [0.1.1](https://github.com/aozame-io/najimu/releases/tag/v0.1.1)：修正了 `Carousel` 和 `EventTimeline`，`ScatterChart` 可以使用日期和时间，并加入了[检查页面的工具](./components/page-tools.md)
 - [0.1.0](https://github.com/aozame-io/najimu/releases/tag/v0.1.0)：第一个版本
 
-<!-- translated from: 200634ebde5d -->
+<!-- translated from: c1a4e2ba632a -->

@@ -45,3 +45,22 @@
   background: var(--mark);
   border-radius: var(--najimu-radius-full);
 }
+
+.list.is-filling {
+  height: 100%;
+  min-height: 2.4em;
+}
+
+/* What does not fit goes to a second column, which is out of sight */
+.is-filling > .bars {
+  display: flex;
+  flex-flow: column wrap;
+  align-content: flex-start;
+  height: 100%;
+  overflow: hidden;
+}
+
+.is-filling > .bars > .row {
+  flex: none;
+  width: 100%;
+}

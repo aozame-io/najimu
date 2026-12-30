@@ -220,3 +220,45 @@ describe('with a line', () => {
     expect(moves[0]?.to).toEqual({ list: 't', index: 1 });
   });
 });
+
+describe('a place that shows on the way what would come of it', () => {
+  const CANVAS = `<div data-drop-place="canvas" data-drag-label="Canvas" data-at="0,100,300,200">
+    <div data-drag-item="x" data-at="10,110,20,20" tabindex="0">x</div></div>
+    <button data-drag-item="new" data-at="0,0,20,20">New</button>`;
+  test('hears where something is over it, and when it is no longer', async () => {
+    const heard: unknown[] = [];
+    draw(CANVAS, {
+      onOver: (drop) => {
+        heard.push(drop && [drop.ids, drop.onto, drop.at]);
+      },
+    });
+    await point('down', [5, 5]);
+    await point('move', [5, 40]);
+    expect(heard).toEqual([]);
+    await point('move', [55, 145]);
+    expect(heard).toEqual([[['new'], 'canvas', { x: 50, y: 40 }]]);
+    await point('move', [55, 40]);
+    expect(heard.slice(1)).toEqual([undefined]);
+    await point('move', [55, 145]);
+    await point('up', [55, 145]);
+    expect(heard).toHaveLength(4);
+    expect(heard.at(-1)).toBeUndefined();
+    expect(told?.drops).toHaveLength(1);
+  });
+  test('can take the arrows for steps of its own', () => {
+    const pushed: unknown[] = [];
+    draw(CANVAS, {
+      onPush: (push) => {
+        pushed.push(push);
+      },
+    });
+    press(byId('x'), 'ArrowLeft');
+    press(byId('x'), 'ArrowDown', { shiftKey: true });
+    press(byId('x'), 'Home');
+    expect(pushed).toEqual([
+      { ids: ['x'], x: -1, y: 0 },
+      { ids: ['x'], x: 0, y: 1 },
+    ]);
+    expect(told?.drops).toEqual([]);
+  });
+});

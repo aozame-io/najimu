@@ -26,6 +26,8 @@ before you take it. For an app that is on 0.1.4, this is the most of what is new
 
 The sections of the alphas below have all of it. Since 0.2.0-alpha.9 there is also:
 
+- `WidgetDashboard` of `@najimu/dashboard`: people take widgets from a list, put them in any place, make them any size and change what they show:
+  [Dashboards](./components/dashboards.md#a-dashboard-that-people-make-themselves). Charts and `BarList` have `height="fill"`, to be as high as their place
 - `DocumentTabs`: the files or pages that a user has open. The tabs can be closed and put in another place, with the mouse, a finger, the keys or a menu:
   [Files that are open](./components/navigation.md#files-that-are-open)
 - With `transfer`, what is dragged in a `DragArea` also goes to other windows of your app, and comes from them: [Other windows](./components/drag-and-drop.md#other-windows)

@@ -1,5 +1,7 @@
-/* Half of the last number under the plot is written beyond its end */
+/* Half of the last number under the plot is written beyond its end. The name of the axis has a row above the plot */
 .body {
+  --plot-rows: auto minmax(24px, 1fr);
+
   padding-inline-end: var(--najimu-space-l);
 }
 

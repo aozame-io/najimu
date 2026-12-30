@@ -161,6 +161,8 @@ export const TITLES_JA: Readonly<Record<string, string>> = {
   'Cards in columns': '列に並べるカード',
   'Assistant replies': 'アシスタントの返答',
   'Widgets to arrange': '並べ替えられるウィジェット',
+  'Widgets from a list, in any place and size':
+    '一覧から足し、位置と大きさを自由に決めるウィジェット',
   'Several email addresses': 'メールアドレスをいくつも入れる欄',
   'Invitation of people': '人を招待するフォーム',
   'Members and their roles': 'メンバーとその役割',

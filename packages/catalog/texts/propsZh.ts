@@ -897,8 +897,8 @@ export const PROPS_ZH: Readonly<Record<string, string>> = {
     '数值轴的起点。省略时从零开始；有负数时从零以下开始。',
   'Where the value axis ends. Left out, at a round number above the largest value.':
     '数值轴的终点。省略时取大于最大值的一个整齐的数。',
-  'The height of the plot in pixels, without the legend and the names. Left out, 200.':
-    '绘图区的高度（像素），不含图例和名称。省略时为 200。',
+  'The height of the plot in pixels, without the legend and the names. Left out, 200. `fill` takes the height of what the chart is in, which has to have one, as a widget of a dashboard does.':
+    '绘图区的高度（像素），不含图例和名称。省略时为 200。`fill` 会占满所在位置的高度，该位置必须有自己的高度，例如仪表盘的小组件。',
   '`false` takes away the link that opens the numbers as a table. Screen readers get the table either way.':
     '`false` 会去掉以表格打开数值的链接。无论哪种情况，读屏软件都能得到表格。',
   'The heading of the first column of the table: what `x` is, such as `Day`.':
@@ -2729,8 +2729,8 @@ export const PROPS_ZH: Readonly<Record<string, string>> = {
     '选中的点的 id，没有则为 `null`。省略时，由图表自己记住。',
   'Called with the id and the row of a point that is clicked, tapped or reached with the arrow keys, and with `null` when none is chosen any more.':
     '点击、轻触或用方向键选中一个点时，以它的 id 和行调用；取消选择时以 `null` 调用。',
-  'The height of the plot in pixels, without the legend and the names of the axes. Left out, 240.':
-    '绘图区的高度，以像素为单位，不含图例和轴的名称。省略时为 240。',
+  'The height of the plot in pixels, without the legend and the names of the axes. Left out, 240. `fill` takes the height of what the chart is in, which has to have one, as a widget of a dashboard does.':
+    '绘图区的高度，以像素为单位，不含图例和轴的名称。省略时为 240。`fill` 会占满所在位置的高度，该位置必须有自己的高度，例如仪表盘的小组件。',
   'The names of the series and of the highlight above the plot. Left out, they are there when there are two series or a highlight.':
     '绘图区上方的系列名称和突出显示的名称。省略时，有两个系列或有突出显示时出现。',
   'The heading of the first column of the table: what a point is, such as `Pull request`.':
@@ -2872,8 +2872,8 @@ export const PROPS_ZH: Readonly<Record<string, string>> = {
     '在系列名称旁按此顺序显示整个系列的数字。图例会变成一个小表格。',
   'The names of the series below the plot, which also hide and show them. Left out, they are there when there are two or more, or `stats`.':
     '绘图区下方的系列名称，按下可以隐藏或显示该系列。省略时，有两个以上系列或有 `stats` 时显示。',
-  'The height of the plot in pixels, without the legend and the times. Left out, 200.':
-    '绘图区的高度（像素），不含图例和时间。省略时为 200。',
+  'The height of the plot in pixels, without the legend and the times. Left out, 200. `fill` takes the height of what the chart is in, which has to have one, as a widget of a dashboard does.':
+    '绘图区的高度（像素），不含图例和时间。省略时为 200。`fill` 会占满所在位置的高度，该位置必须有自己的高度，例如仪表盘的小组件。',
   'The heading of the first column of the table. Left out: "Time", in the language of the app.':
     '表格第一列的表头。省略时是应用语言的“时间”。',
   'A locale for the numbers and times, such as `de-DE`. Left out, that of `UiProvider`, then of the page.':
@@ -2899,7 +2899,6 @@ export const PROPS_ZH: Readonly<Record<string, string>> = {
   'What the chart shows, in a few words: the name of the list for screen readers.':
     '用几个词说明图表显示什么：屏幕阅读器读出的列表名称。',
   'In any order: the largest are drawn first.': '顺序不限：从最大的开始绘制。',
-  'The height in pixels. Left out, 260.': '高度（像素）。省略时为 260。',
   'Lines at the number that this share of all is not above: `[0.5, 0.95]` for the median and the 95th percentile.':
     '在全部数字中有这一比例不超过的数字处画线：`[0.5, 0.95]` 是中位数和第 95 百分位数。',
   'How the numbers that were measured are written: options of `Intl.NumberFormat`, or a function.':
@@ -2908,8 +2907,6 @@ export const PROPS_ZH: Readonly<Record<string, string>> = {
     '统计的是什么，用于悬停时的数字和表格，例如 `请求`。省略时是应用语言的“数量”。',
   'What is measured, as the heading of the first column of the table: `Response time`.':
     '测量的是什么，作为表格第一列的表头，例如 `响应时间`。',
-  'The height of the plot in pixels, without the names below it. Left out, 200.':
-    '绘图区的高度（像素），不含下方的名称。省略时为 200。',
   'All the numbers. The chart counts them.': '全部数字，由图表统计。',
   'About how many bars there are. Their ends are at round numbers. Left out, 20.':
     '柱子的大致数量，边界落在整数处。省略时为 20。',
@@ -3113,4 +3110,56 @@ export const PROPS_ZH: Readonly<Record<string, string>> = {
     '名称，例如文件名。过长时以“…”缩短，完整内容显示在工具提示中。',
   'Before the title.': '放在名称前面的内容。',
   'Marks it with a dot: closing it now would lose something.': '加上圆点标记：现在关闭会丢失内容。',
+  'The height of the plot in pixels, without the names below it. Left out, 200. `fill` takes the height of what the chart is in, which has to have one, as a widget of a dashboard does.':
+    '绘图区的高度（像素），不含下方的名称。省略时为 200。`fill` 会占满所在位置的高度，该位置必须有自己的高度，例如仪表盘的小组件。',
+  'The height in pixels. Left out, 260. `fill` takes the height of what the chart is in, which has to have one, as a widget of a dashboard does.':
+    '高度（像素）。省略时为 260。`fill` 会占满所在位置的高度，该位置必须有自己的高度，例如仪表盘的小组件。',
+  '`fill`: the ring gets as large as what the chart is in, which has to have a height, as a widget of a dashboard does. Left out, 160 px.':
+    '`fill`：圆环与所在位置一样大，该位置必须有高度，例如仪表盘的小组件。省略时为 160 px。',
+  'Every widget that the app has, by its name. While `editing` they are in a list at the side.':
+    '应用拥有的所有小组件，以名称为键。`editing` 期间显示在侧面的列表中。',
+  'Those that are on the dashboard. Save it, and hand it back the next time.':
+    '仪表盘上的小组件。请保存，下次再传回。',
+  'Called with all that are on it after the user changed something.':
+    '用户更改后调用，传入仪表盘上的所有小组件。',
+  'Whether the user can add, move, resize, set and remove widgets now.':
+    '用户现在能否添加、移动、调整大小、设置和移除小组件。',
+  'The cells that places and sizes count in.': '位置和大小所用的格子。',
+  'A name under which the browser keeps how wide the panels at the sides are.':
+    '浏览器用这个名称记住两侧面板的宽度。',
+  'What it shows: its heading, and its name in the list.': '显示什么：它的标题，也是列表中的名称。',
+  'What it shows.': '显示的内容。',
+  'A few words on it, in the list.': '列表中的简短说明。',
+  'Its picture in the list. Left out, it is drawn there itself, small.':
+    '列表中的图片。省略时，以缩小的小组件本身显示。',
+  'How large it is when it is added, in cells.': '添加时的大小，以格子计算。',
+  'The least it can be.': '最小的大小。',
+  'The most it can be. The same as `minSize`, and it stays as it is.':
+    '最大的大小。与 `minSize` 相同时，大小不可更改。',
+  'What the user can set in it, beside its title.': '除标题外，用户可以设置的项目。',
+  'More to set than `fields` can ask for: controls of your own, below them.':
+    '`fields` 不够用时，在其下方放置你自己的控件。',
+  'Its own name, for the same widget can be there twice.':
+    '它自己的名称，因为同一个小组件可以出现两次。',
+  'Which one of the `widgets` it is.': '是 `widgets` 中的哪一个。',
+  'The column it starts in, from 1. Without it and `row`, it gets the first room there is.':
+    '起始列，从 1 开始。与 `row` 一起省略时，放到第一个空位。',
+  'The row it starts in, from 1.': '起始行，从 1 开始。',
+  'How many columns it takes. Left out, as many as the widget has at first.':
+    '占用的列数。省略时为小组件最初的宽度。',
+  'How many rows it takes.': '占用的行数。',
+  'The title that the user gave it. Left out, that of the widget.':
+    '用户起的标题。省略时为小组件的标题。',
+  'What a user has set in a widget, by the `key` of the field.':
+    '用户在小组件中设置的值，以项目的 `key` 为键。',
+  'How far it is from one column to the next, at least. The wider the dashboard, the more there are. Left out, 16.':
+    '相邻两列的最小间距。仪表盘越宽，列越多。省略时为 16。',
+  'How far it is from one row to the next. Left out, 16.': '相邻两行的间距。省略时为 16。',
+  'What the user has set, and else what the `fields` have at first.':
+    '用户设置的值；尚未设置时为 `fields` 的初始值。',
+  'The title that it has now.': '现在的标题。',
+  'Where it is drawn: on the dashboard, over the whole page (`enlargeable`), or as the small picture of itself in the list.':
+    '绘制的位置：仪表盘上、整个页面上（`enlargeable`），或列表中的小图片。',
+  '`fill`: as high as what the list is in, with as many rows as fit into it, from the top. It has to have a height, as a widget of a dashboard does. Screen readers get all rows. Left out, all of them show.':
+    '`fill`：与所在位置同高，从上往下只显示放得下的行。该位置必须有高度，例如仪表盘的小组件。屏幕阅读器可以读到所有行。省略时显示所有行。',
 };
