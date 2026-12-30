@@ -7,6 +7,7 @@ import { Select, type SelectProps } from '../forms/field';
 import { FormValue } from '../forms/formValue';
 import type { FieldEvent } from '../forms/input';
 import { useLocale } from '../lib/context';
+import { dataOf, useFieldFocus, type FieldFocus } from '../lib/fieldFocus';
 import { lookOf, type LookProps } from '../lib/look';
 import { useOwn } from '../lib/useOwn';
 import { monthWords, partsOfMonth, timesBetween, timeWords, yearsBetween } from './timeSteps';
@@ -18,25 +19,36 @@ const valueOf = (e: FieldEvent): string =>
 
 export type TimeSelectProps = Omit<
   SelectProps,
-  'children' | 'value' | 'defaultValue' | 'onChange' | 'min' | 'max' | 'multiple' | 'role' | 'ref'
-> & {
-  /** The chosen time, as `09:30` in every language. Left out, the list keeps it itself. */
-  value?: string | undefined;
-  /** The time that is chosen at first, where the app does not keep it. */
-  defaultValue?: string | undefined;
-  /** Gets the time as in `value`, and `undefined` for the `placeholder`. */
-  onChange?: ((value: string | undefined) => void) | undefined;
-  /** The first and the last time of the list: `09:00`, `18:00`. */
-  min?: string;
-  /** The last time of the list. */
-  max?: string;
-  /** How far apart the times are, in minutes. */
-  step?: number;
-  /** Shown while no time is chosen: `Choose a time`. Without it, the first time is chosen. */
-  placeholder?: string;
-  /** The language and the country that say whether there are 12 or 24 hours. */
-  locale?: string;
-};
+  | 'children'
+  | 'value'
+  | 'defaultValue'
+  | 'onChange'
+  | 'min'
+  | 'max'
+  | 'multiple'
+  | 'role'
+  | 'ref'
+  | 'onFocus'
+  | 'onBlur'
+> &
+  FieldFocus & {
+    /** The chosen time, as `09:30` in every language. Left out, the list keeps it itself. */
+    value?: string | undefined;
+    /** The time that is chosen at first, where the app does not keep it. */
+    defaultValue?: string | undefined;
+    /** Gets the time as in `value`, and `undefined` for the `placeholder`. */
+    onChange?: ((value: string | undefined) => void) | undefined;
+    /** The first and the last time of the list: `09:00`, `18:00`. */
+    min?: string;
+    /** The last time of the list. */
+    max?: string;
+    /** How far apart the times are, in minutes. */
+    step?: number;
+    /** Shown while no time is chosen: `Choose a time`. Without it, the first time is chosen. */
+    placeholder?: string;
+    /** The language and the country that say whether there are 12 or 24 hours. */
+    locale?: string;
+  };
 
 /**
  * A time of the day out of a list of the browser: an opening hour, a slot to book. For any time to
@@ -44,7 +56,8 @@ export type TimeSelectProps = Omit<
  */
 export function TimeSelect(all: TimeSelectProps) {
   const { min = '00:00', max = '23:59', step = 30, placeholder, locale: given, ...rest } = all;
-  const { value: _value, defaultValue: _default, onChange: _onChange, ...props } = rest;
+  const { value: _value, defaultValue: _default, onChange: _onChange, ...own } = rest;
+  const { ref: _ref, onFocus: _onFocus, onBlur: _onBlur, ...props } = own;
   const locale = useLocale(given);
   const words = useMemo(() => timeWords(locale), [locale]);
   const times = useMemo(() => timesBetween(min, max, step), [min, max, step]);
@@ -53,6 +66,7 @@ export function TimeSelect(all: TimeSelectProps) {
     all,
     undefined,
   );
+  useFieldFocus(all, ref);
   return (
     <Select
       {...props}
@@ -70,32 +84,33 @@ export function TimeSelect(all: TimeSelectProps) {
   );
 }
 
-export type MonthSelectProps = LookProps & {
-  /** Given by a `FormField`, whose label then names both lists. */
-  id?: string;
-  'aria-label'?: string | undefined;
-  'aria-describedby'?: string | undefined;
-  invalid?: boolean;
-  required?: boolean;
-  disabled?: boolean;
-  /** Its name in a form that is sent, with the value as in `value`. */
-  name?: string;
-  /**
-   * The chosen month, as `2026-03` in every language. Undefined while one of the two is not chosen.
-   * Left out, the control keeps it itself.
-   */
-  value?: string | undefined;
-  /** The month that is chosen at first, where the app does not keep it. */
-  defaultValue?: string | undefined;
-  /** Called with the month, `2026-12`, or with `undefined` while a part is missing. */
-  onChange?: ((value: string | undefined) => void) | undefined;
-  /** The first and the last month to choose: `2020-01`, `2030-12`. Their years are the list of years. */
-  min: string;
-  /** The last month to choose. */
-  max: string;
-  /** The language that says the names of the months, and whether the year comes first. */
-  locale?: string;
-};
+export type MonthSelectProps = LookProps &
+  FieldFocus & {
+    /** Given by a `FormField`, whose label then names both lists. */
+    id?: string;
+    'aria-label'?: string | undefined;
+    'aria-describedby'?: string | undefined;
+    invalid?: boolean;
+    required?: boolean;
+    disabled?: boolean;
+    /** Its name in a form that is sent, with the value as in `value`. */
+    name?: string;
+    /**
+     * The chosen month, as `2026-03` in every language. Undefined while one of the two is not chosen.
+     * Left out, the control keeps it itself.
+     */
+    value?: string | undefined;
+    /** The month that is chosen at first, where the app does not keep it. */
+    defaultValue?: string | undefined;
+    /** Called with the month, `2026-12`, or with `undefined` while a part is missing. */
+    onChange?: ((value: string | undefined) => void) | undefined;
+    /** The first and the last month to choose: `2020-01`, `2030-12`. Their years are the list of years. */
+    min: string;
+    /** The last month to choose. */
+    max: string;
+    /** The language that says the names of the months, and whether the year comes first. */
+    locale?: string;
+  };
 
 /**
  * A month of a year, from two lists of the browser: the month a card ends, a month to report on. For
@@ -103,6 +118,7 @@ export type MonthSelectProps = LookProps & {
  */
 export function MonthSelect(all: MonthSelectProps) {
   const { value, change, ref, resets } = useOwn<string | undefined>(all, undefined);
+  useFieldFocus(all, ref);
   const {
     id,
     invalid = false,
@@ -178,7 +194,7 @@ export function MonthSelect(all: MonthSelectProps) {
     ),
   };
   return (
-    <span ref={ref} {...lookOf(s['month-select'], { className, style })}>
+    <span ref={ref} {...dataOf(all)} {...lookOf(s['month-select'], { className, style })}>
       {order.map((part) => {
         const list = lists[part];
         // Named by itself and by the label of the field: "Month, Card ends"

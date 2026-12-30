@@ -5,6 +5,7 @@ import { useId, useLayoutEffect, type ReactNode } from '#jsx';
 import { cx } from '../../shared/dom';
 import { slideMark } from '../../shared/motion';
 import { ariaBool } from '../lib/aria';
+import { dataOf, useFieldFocus, type FieldFocus } from '../lib/fieldFocus';
 import { lookOf, type LookProps } from '../lib/look';
 import { useOwn } from '../lib/useOwn';
 import { Button, type ButtonProps } from './button';
@@ -35,21 +36,22 @@ export function ToggleButton({ pressed, onChange, className, ...props }: ToggleB
   );
 }
 
-export type SegmentedControlProps<Id extends string = string> = LookProps & {
-  /** What is chosen, for screen readers. */
-  label: string;
-  /** What can be chosen, in this order. */
-  items: readonly { id: Id; title: ReactNode; disabled?: boolean }[];
-  /** The id of what is chosen. Left out, the control keeps it itself. */
-  value?: Id | undefined;
-  /** What is chosen at first, where the app does not keep it. */
-  defaultValue?: Id | undefined;
-  /** Something else was chosen. */
-  onChange?: ((value: Id) => void) | undefined;
-  /** The name in the form that is sent. Without one it is not sent. */
-  name?: string;
-  disabled?: boolean;
-};
+export type SegmentedControlProps<Id extends string = string> = LookProps &
+  FieldFocus & {
+    /** What is chosen, for screen readers. */
+    label: string;
+    /** What can be chosen, in this order. */
+    items: readonly { id: Id; title: ReactNode; disabled?: boolean }[];
+    /** The id of what is chosen. Left out, the control keeps it itself. */
+    value?: Id | undefined;
+    /** What is chosen at first, where the app does not keep it. */
+    defaultValue?: Id | undefined;
+    /** Something else was chosen. */
+    onChange?: ((value: Id) => void) | undefined;
+    /** The name in the form that is sent. Without one it is not sent. */
+    name?: string;
+    disabled?: boolean;
+  };
 
 /**
  * One of a few, all in sight, that takes effect at once. They are radio buttons: the Tab key goes to
@@ -59,6 +61,7 @@ export function SegmentedControl<Id extends string>(props: SegmentedControlProps
   const { label, items, name, disabled: isOff = false } = props;
   const { size, accent, className, style } = props;
   const { value, change, ref } = useOwn<Id | undefined, Id>(props, undefined);
+  useFieldFocus(props, ref);
   const ownName = useId();
   // The browser has checked what was pressed. Where the app does not take it, hono/jsx leaves that
   useLayoutEffect(() => {
@@ -74,6 +77,7 @@ export function SegmentedControl<Id extends string>(props: SegmentedControlProps
   return (
     <span
       ref={ref}
+      {...dataOf(props)}
       {...lookOf(s['segments'], { size, accent, className, style })}
       role="radiogroup"
       aria-label={label}

@@ -200,3 +200,46 @@ export default function Delivery() {
 
 Anything that gives you a value, an error and a way to report a change fits. Pass its error to `FormField`, and
 its value and handler to the control. The components keep no state that a library would have to know about.
+With React Hook Form:
+
+```tsx nocheck
+import { Button, FormField, RichSelect, Stack, TextField } from '@najimu/ui/react';
+import { Controller, useForm } from 'react-hook-form';
+
+const PLANS = [
+  { id: 'free', title: 'Free' },
+  { id: 'team', title: 'Team' },
+];
+
+export default function Plan({ save }: { save: (to: { name: string; plan: string }) => void }) {
+  const { register, control, handleSubmit, formState } = useForm({
+    defaultValues: { name: '', plan: '' },
+  });
+  return (
+    <form noValidate onSubmit={handleSubmit(save)}>
+      <Stack>
+        <FormField label="Name" error={formState.errors.name?.message}>
+          {(given) => <TextField {...given} {...register('name', { required: 'Enter a name' })} />}
+        </FormField>
+        <Controller
+          name="plan"
+          control={control}
+          rules={{ required: 'Choose a plan' }}
+          render={({ field, fieldState }) => (
+            <FormField label="Plan" error={fieldState.error?.message}>
+              {(given) => <RichSelect {...given} {...field} items={PLANS} />}
+            </FormField>
+          )}
+        />
+        <Button type="submit">Save</Button>
+      </Stack>
+    </form>
+  );
+}
+```
+
+- `TextField`, `TextArea`, `Select` and the other fields of the browser take `register`. Their `onChange` gets the event
+- `RichSelect`, `ComboBox`, `DatePicker` and the others that give you the value itself go in a `Controller`
+- `ref` is the element that takes the focus, so the library can go to the first field with an error
+- `onBlur` is called when the focus leaves the whole control, not on the way from one part of it to another
+- `data-…`, such as `data-testid`, goes on the outer element

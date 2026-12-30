@@ -32,6 +32,7 @@ Najimu 是一套用于 React、Preact 和 hono/jsx 的组件，图标在 `@najim
 - [图标](./icons.md): `@najimu/icons`：全部图标及其名称、大小和样式
 - [语言和地区](./languages.md): 翻译、各国的日期和数字格式、从右到左
 - [无障碍](./accessibility.md): 组件为键盘和屏幕阅读器做了什么，以及你要做什么
+- [测试你的应用](./testing.md): 使用 Vitest 或 Jest 在 jsdom、happy-dom 中做单元测试，以及需要真实浏览器的内容
 - [手机和平板](./phones.md): 触控大小、底部面板、底部标签栏、滑动操作、安全区域，以及设备判断
 - [可安装的网页应用](./installable.md): PWA 要提示的内容：安装、新版本、没有网络
 
