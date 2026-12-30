@@ -166,6 +166,26 @@ describe('more than two thousand rows', () => {
     expect(watches.length).toBe(before);
   });
 
+  test('while the gaps are the same, one watch goes on, and what it tells is of the last list', async () => {
+    const more = (prefix: string): TreeItem[] =>
+      props.items.map(({ id }) => ({ id, title: `${prefix} ${id}` }));
+    draw(ui.Tree<TreeItem>, props);
+    await waitFor(() => watches.length > 0);
+    await see(3000);
+    await Bun.sleep(50);
+    const before = watches.length;
+    draw(ui.Tree<TreeItem>, { ...props, items: more('a') });
+    draw(ui.Tree<TreeItem>, { ...props, items: more('b') });
+    await waitFor(() => row('i3000').textContent === 'b i3000');
+    await Bun.sleep(50);
+    expect(watches.length).toBe(before);
+    expect(watches.filter(({ isOn }) => isOn)).toHaveLength(1);
+    await see(4000);
+    expect(row('i4000').textContent).toBe('b i4000');
+    clear();
+    await waitFor(() => watches.every(({ isOn }) => !isOn));
+  });
+
   test('a box that scrolls cuts off what is outside of it', async () => {
     const Box = () =>
       jsx('div', { style: { overflowY: 'auto' }, 'data-box': '', children: jsx(ui.Tree, props) });
