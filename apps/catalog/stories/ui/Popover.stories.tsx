@@ -115,7 +115,7 @@ export const BesideAFrame: StoryObj<PopoverProps> = {
   render: (args) => (
     <Stack>
       <Popover {...args} />
-      <iframe title="Preview" sandbox="" />
+      <iframe title="Preview" tabIndex={-1} sandbox="" />
     </Stack>
   ),
   play: inEnglish(async ({ canvas, userEvent }) => {
