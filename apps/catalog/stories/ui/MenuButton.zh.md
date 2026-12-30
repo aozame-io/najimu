@@ -12,6 +12,10 @@
 
 右方向键进入，左方向键或 Escape 返回。在手机上，项目在下方打开。
 
+## components-menubutton--with-header
+
+可以在各项上方显示说明。像排序方式这样只选一项的，选择后菜单会关闭。
+
 ## components-menubutton--right-click
 
 右键点击、长按、Shift+F10 或菜单键打开同样的操作。不是每个人都会去那里找，所以也要在看得见的地方放一个 `Menu`。

@@ -96,7 +96,7 @@ export function radioForKey(e: KeyEvent): number | undefined {
 
 const MENU_ITEMS = '[role^="menuitem"]:not(:disabled)';
 /** What is chosen, and closes the menu. One that opens more items, or turns something on, leaves it open. */
-export const MENU_ACTION = '[role="menuitem"]:not([aria-haspopup])';
+export const MENU_ACTION = '[role="menuitem"]:not([aria-haspopup]), [data-closes]';
 const MENU_MOVES: Partial<Record<string, 'next' | 'previous' | 'first' | 'last'>> = {
   ArrowDown: 'next',
   ArrowUp: 'previous',
@@ -113,6 +113,10 @@ function itemsAround(menu: Element, focused: Element | null): HTMLElement[] {
     (item) => list === null || item.closest('[role="menu"]') === list,
   );
 }
+
+/** Goes to the first item of the menu that opened without a pointer. */
+export const focusMenu = (details: Element): void =>
+  details.querySelector<HTMLElement>(MENU_ITEMS)?.focus();
 
 /** The item a key goes to in a menu: arrows, Home, End, or the next one that starts with the letter. */
 export function menuItemForKey(menu: Element, e: KeyEvent): HTMLElement | undefined {
@@ -140,7 +144,7 @@ const within = (start: number, size: number, room: number): number =>
  * its button, and inside the window. One that `floats` becomes fixed here: without JavaScript nothing
  * could place it. Where there is no room below, it goes above.
  */
-function placePopup(details: HTMLDetailsElement, floats?: 'start' | 'end'): void {
+export function placePopup(details: HTMLDetailsElement, floats?: 'start' | 'end'): void {
   const [summary, popup] = details.children;
   if (!details.open || summary === undefined || !(popup instanceof HTMLElement)) return;
   if (floats !== undefined) Object.assign(popup.style, { position: 'fixed', inset: 'auto' });
