@@ -5,10 +5,14 @@ in the [releases on GitHub](https://github.com/aozame-io/najimu/releases).
 
 ```sh
 bun add @najimu/ui         # 0.2.0
-bun add @najimu/ui@alpha   # 0.2.1-alpha.6
+bun add @najimu/ui@alpha   # 0.2.1-alpha.7
 ```
 
 All `@najimu` packages of an app need the same version.
+
+## 0.2.1-alpha.7
+
+- The arrow keys go through a long `Tree` faster: it no longer looks anew for what is in sight each time it is drawn
 
 ## 0.2.1-alpha.6
 

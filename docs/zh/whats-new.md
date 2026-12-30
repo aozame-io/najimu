@@ -5,10 +5,14 @@
 
 ```sh
 bun add @najimu/ui         # 0.2.0
-bun add @najimu/ui@alpha   # 0.2.1-alpha.6
+bun add @najimu/ui@alpha   # 0.2.1-alpha.7
 ```
 
 应用中所有 `@najimu` 包都要使用相同的版本。
+
+## 0.2.1-alpha.7 {#021-alpha7}
+
+- 在长的 `Tree` 中用方向键移动更快：不再每次绘制都重新查找看得见的部分
 
 ## 0.2.1-alpha.6 {#021-alpha6}
 
@@ -218,4 +222,4 @@ bun add @najimu/ui@alpha   # 0.2.1-alpha.6
 - [0.1.1](https://github.com/aozame-io/najimu/releases/tag/v0.1.1)：修正了 `Carousel` 和 `EventTimeline`，`ScatterChart` 可以使用日期和时间，并加入了[检查页面的工具](./components/page-tools.md)
 - [0.1.0](https://github.com/aozame-io/najimu/releases/tag/v0.1.0)：第一个版本
 
-<!-- translated from: 894f9d8dc634 -->
+<!-- translated from: dd37537abb23 -->
