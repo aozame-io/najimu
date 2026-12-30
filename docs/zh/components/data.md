@@ -401,7 +401,25 @@ export default function Files() {
 
 向右键打开文件夹，向左键关闭，输入字母会跳到下一个以它开头的项目。
 
-要在行里放链接、徽标等更多内容，请用 `children` 来绘制。在行上按 Enter 会按下其中第一个链接或按钮。有几千个项目也没问题：先显示看得见的部分，其余随后补上，所以浏览器的查找也能找到全部项目。
+项目可以使用与 `NavList` 相同的内容：`href` 让标题成为链接，`mark` 是行尾属于该行的部分，`actions` 是其后的按钮。加上 `section: true` 后，标题会成为
+`children` 上方的小标题。
+
+```tsx nocheck
+const items: TreeItem[] = [
+  {
+    id: 'reports',
+    title: 'Reports',
+    section: true,
+    children: [
+      { id: 'july', title: 'July', href: '/july', mark: <Badge>New</Badge>, actions: <JulyMenu /> },
+    ],
+  },
+];
+```
+
+在行上按 Enter 会打开链接，按 Tab 会从该行移到它的按钮。方向键会跳过小标题。使用鼠标时，只显示所指的行上的按钮。
+
+要自己绘制行的内容，请用 `children`。在行上按 Enter 会按下其中第一个链接或按钮。有几千个项目也没问题：先显示看得见的部分，其余随后补上，所以浏览器的查找也能找到全部项目。
 
 显示的行超过 2,000 行时，为了保持流畅，页面上只有看得见的部分附近的行。其余的行用浏览器的查找找不到，打印时也不会出现，请为树加一个筛选栏。按键可以到达所有行，用 `selected` 选中的行也始终在页面上。在 `DragArea` 中，无论有多少行，都会全部放在页面上。如果绘制一行很慢，或者应用在指针每次移动时都重新绘制树，请调低这个数，例如 `wholeUpTo={100}`。使用 `wholeUpTo={Infinity}` 时，始终放置所有行。
 
@@ -1071,4 +1089,4 @@ export default function Results() {
 
 <!-- props: Highlight -->
 
-<!-- translated from: d0aa6496a191 -->
+<!-- translated from: b52b234b5b5a -->

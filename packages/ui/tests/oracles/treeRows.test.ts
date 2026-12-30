@@ -95,6 +95,7 @@ describe('the rows of a tree', () => {
           by: undefined,
           row: ({ id }) => ({ row: id }),
           group: (id, parts) => ({ in: id, parts }),
+          section: ({ id }, parts) => ({ in: id, parts }),
         });
       let before: string[] = [];
       let round = draw();
@@ -157,6 +158,7 @@ describe('the rows of a tree', () => {
           by: undefined,
           row: ({ id }) => ({ row: id }),
           group: (id, parts) => ({ in: id, parts }),
+          section: ({ id }, parts) => ({ in: id, parts }),
         });
       };
       sights.forEach((from) => {

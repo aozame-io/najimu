@@ -29,8 +29,11 @@ function placesIn(list: readonly Shown[]): (id: string) => number | undefined {
   };
 }
 
-/** Rows that are left out for now: how many, and the place of the first in the list. */
-export type Gap = { gap: number; from: number };
+/**
+ * Rows that are left out for now: how many, the place of the first in the list, and how many headings
+ * are among them.
+ */
+export type Gap = { gap: number; from: number; heads: number };
 /** Something drawn, or what is left out there. */
 export type Part<V> = V | Gap;
 export const isGap = (part: unknown): part is Gap =>
@@ -61,6 +64,8 @@ type Draw<T extends TreeItem, V> = {
   row: (row: Shown<T>, state: RowState) => V;
   /** Draws what is in an open item. */
   group: (id: string, parts: Part<V>[]) => V;
+  /** Draws a heading, and what is under it. */
+  section: (item: T, parts: Part<V>[]) => V;
   /** Draws the line in an open item whose content is on its way. Undefined: there is none. */
   line?: ((row: Shown<T>) => V | undefined) | undefined;
   /** While this is the same, a row with the same state is too. */
@@ -69,7 +74,7 @@ type Draw<T extends TreeItem, V> = {
 
 type KeptRow<V> = RowState & { from: Shown; by: unknown; view: V };
 type KeptLine<V> = { from: Shown; by: unknown; view: V | undefined };
-type KeptGroup<V> = { parts: Part<V>[]; view: V };
+type KeptGroup<V> = { of: unknown; parts: Part<V>[]; view: V };
 
 export type TreeRows<T extends TreeItem, V> = {
   /** The items that show. The same list until the tree or what is open changes. */
@@ -92,14 +97,16 @@ const isSameRow = (a: Shown, b: Shown): boolean =>
   a.item === b.item && a.level === b.level && a.place === b.place && a.count === b.count;
 
 /** Leaves rows out. Those one after the other are one gap, which only this list has: it can grow. */
-function leaveOut<V>(parts: Part<V>[], from: number, count: number): void {
+function leaveOut<V>(parts: Part<V>[], more: Gap): void {
   const last = parts.at(-1);
-  if (isGap(last)) last.gap += count;
-  else parts.push({ gap: count, from });
+  if (isGap(last)) {
+    last.gap += more.gap;
+    last.heads += more.heads;
+  } else parts.push({ ...more });
 }
 
 const isSamePart = (a: unknown, b: unknown): boolean =>
-  a === b || (isGap(a) && isGap(b) && a.gap === b.gap && a.from === b.from);
+  a === b || (isGap(a) && isGap(b) && a.gap === b.gap && a.from === b.from && a.heads === b.heads);
 
 const isIn = (i: number, ranges: readonly Range[]): boolean =>
   ranges.some(([from, to]) => i >= from && i < to);
@@ -162,7 +169,7 @@ export function createTreeRows<T extends TreeItem, V>(): TreeRows<T, V> {
     },
     draw: (
       { list, open, placeOf },
-      { selected, at, seen, all, wholeUpTo = MANY, row, group, line, by },
+      { selected, at, seen, all, wholeUpTo = MANY, row, group, section, line, by },
     ) => {
       const rows = new Map<string, KeptRow<V>>();
       const lines = new Map<string, KeptLine<V>>();
@@ -211,13 +218,17 @@ export function createTreeRows<T extends TreeItem, V>(): TreeRows<T, V> {
         rows.set(id, kept);
         return kept.view;
       };
-      const drawGroup = (id: string, parts: Part<V>[]): V => {
+      /** A folder draws the same for the same parts, and a section also has its heading. */
+      const drawGroup = (id: string, parts: Part<V>[], of?: T): V => {
         const before = keptGroups.get(id);
         const isSame =
           before !== undefined &&
+          before.of === of &&
           before.parts.length === parts.length &&
           parts.every((part, i) => isSamePart(part, before.parts[i]));
-        const kept = isSame ? before : { parts, view: group(id, parts) };
+        const kept = isSame
+          ? before
+          : { of, parts, view: of === undefined ? group(id, parts) : section(of, parts) };
         groups.set(id, kept);
         return kept.view;
       };
@@ -232,13 +243,22 @@ export function createTreeRows<T extends TreeItem, V>(): TreeRows<T, V> {
         return kept.view;
       };
       let i = 0;
-      /** The rows of one level, from the one at `i`. */
-      const drawLevel = (level: number): Part<V>[] => {
+      /** The rows of one level, from the one at `i`, or only those in one section of it. */
+      const drawLevel = (level: number, under?: T): Part<V>[] => {
         const parts: Part<V>[] = [];
         // oxlint-disable-next-line no-restricted-syntax -- drawing the rows inside moves `i` on
         for (let from = list[i]; from?.level === level; from = list[i]) {
+          if (from.under !== under) {
+            if (under !== undefined || from.under === undefined) return parts;
+            const below = drawLevel(level, from.under);
+            const [only] = below;
+            if (below.length === 1 && isGap(only))
+              leaveOut(parts, { ...only, heads: only.heads + 1 });
+            else parts.push(drawGroup(from.under.id, below, from.under));
+            continue;
+          }
           const view = drawRow(from, i);
-          if (view === undefined) leaveOut(parts, i, 1);
+          if (view === undefined) leaveOut(parts, { gap: 1, from: i, heads: 0 });
           else parts.push(view);
           i += 1;
           const inside = list[i]?.level === level + 1 ? drawLevel(level + 1) : [];
@@ -246,7 +266,7 @@ export function createTreeRows<T extends TreeItem, V>(): TreeRows<T, V> {
           if (words !== undefined) inside.push(words);
           const [first] = inside;
           // Nothing of it is drawn yet: it joins the gap around it
-          if (inside.length === 1 && isGap(first)) leaveOut(parts, first.from, first.gap);
+          if (inside.length === 1 && isGap(first)) leaveOut(parts, first);
           else if (inside.length > 0) parts.push(drawGroup(from.id, inside));
         }
         return parts;
