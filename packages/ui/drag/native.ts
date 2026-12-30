@@ -26,6 +26,10 @@ export function load({ dataTransfer }: DragEvent, transfer: DragTransfer, ids: s
 export const dataOf = (e: DragEvent, transfer: DragTransfer): string =>
   e.dataTransfer?.getData(kindOf(transfer)) ?? '';
 
+/** The first `dragenter` of a drag in WebKit does not know where it is, and says 0, 0. */
+export const isPlaced = ({ type, clientX, clientY }: DragEvent): boolean =>
+  type !== 'dragenter' || clientX !== 0 || clientY !== 0;
+
 /** A drag of the browser can leave the window and come back, and asks before it is let go. */
 export type FollowNative = Follow & {
   leave: () => void;
@@ -70,6 +74,7 @@ export function followNative(on: FollowNative, ended: (e: DragEvent) => void): (
   };
   const stopWatch = whenOutside(document, left);
   const over = (e: DragEvent): void => {
+    if (!isPlaced(e)) return;
     // Something else on the page takes it, such as another area
     if (e.defaultPrevented) {
       left();
@@ -101,12 +106,15 @@ export function followNative(on: FollowNative, ended: (e: DragEvent) => void): (
   };
   function stop(): void {
     stopWatch();
+    document.removeEventListener('dragenter', over);
     document.removeEventListener('dragover', over);
     document.removeEventListener('drop', drop);
     document.removeEventListener('dragend', end);
     removeEventListener('pointermove', lost);
     on.stop();
   }
+  // Asked with either: see guest.ts
+  document.addEventListener('dragenter', over);
   document.addEventListener('dragover', over);
   document.addEventListener('drop', drop);
   document.addEventListener('dragend', end);

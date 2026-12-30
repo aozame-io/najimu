@@ -153,3 +153,30 @@ export function areaWith(
   }));
   return { root, area, ...told };
 }
+
+/** What a drag carries, as the browser gives it: the kinds in small letters. */
+export function carried(first: Record<string, string> = {}) {
+  const data = new Map(Object.entries(first));
+  return {
+    effectAllowed: 'uninitialized',
+    dropEffect: 'none',
+    get types() {
+      return [...data.keys()];
+    },
+    setData: (type: string, text: string) => void data.set(type.toLowerCase(), text),
+    getData: (type: string) => data.get(type.toLowerCase()) ?? '',
+  };
+}
+export type Carried = ReturnType<typeof carried>;
+
+/** Tells what the browser does in a drag of its own. */
+export function tell(
+  kind: 'dragstart' | 'dragenter' | 'dragover' | 'dragleave' | 'drop' | 'dragend',
+  [x, y]: readonly [x: number, y: number],
+  dataTransfer: Carried,
+  on: EventTarget = document.elementFromPoint(x, y) ?? document.body,
+): Event {
+  const event = new Event(kind, { bubbles: true, cancelable: true });
+  on.dispatchEvent(Object.assign(event, { clientX: x, clientY: y, dataTransfer }));
+  return event;
+}
