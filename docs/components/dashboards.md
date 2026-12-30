@@ -230,7 +230,7 @@ Its picture in the list is the widget itself, small. Give it a `picture` when dr
 What was saved with a [`Dashboard`](#arranging-the-widgets) counts in columns and rows, and here it counts in steps. This keeps the order, and makes a column 15 steps wide:
 
 ```ts file=src/fromDashboard.ts
-import type { DashboardItem, WidgetPlace } from '@najimu/dashboard';
+import type { DashboardItem, WidgetPlace } from '@najimu/dashboard/react';
 
 export function widgetsFrom(items: readonly DashboardItem[]): WidgetPlace[] {
   let [column, row, below] = [1, 1, 1];

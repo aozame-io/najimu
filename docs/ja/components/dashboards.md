@@ -228,7 +228,7 @@ export default function MyDashboard() {
 [`Dashboard`](#arranging-the-widgets) で保存した幅と高さは列と行の数ですが、`WidgetDashboard` ではドットの数です。次のように書きかえると、並び順は変わらず、1列の幅が15になります。
 
 ```ts file=src/fromDashboard.ts
-import type { DashboardItem, WidgetPlace } from '@najimu/dashboard';
+import type { DashboardItem, WidgetPlace } from '@najimu/dashboard/react';
 
 export function widgetsFrom(items: readonly DashboardItem[]): WidgetPlace[] {
   let [column, row, below] = [1, 1, 1];
@@ -548,4 +548,4 @@ export default function Health() {
 Najimu のカタログの「Examples / Shop overview」に、出来上がったページがあります。上に期間、その下に 8 つのウィジェットがあり、足す、元に戻す、最初に戻す操作もできます。
 ソースは `packages/catalog/stories/shop` にあります。
 
-<!-- translated from: 0b656af2ba3b -->
+<!-- translated from: 73775d2f21a5 -->

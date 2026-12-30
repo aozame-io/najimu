@@ -226,7 +226,7 @@ export default function MyDashboard() {
 用 [`Dashboard`](#arranging-the-widgets) 保存的宽和高是列数和行数，而 `WidgetDashboard` 用的是圆点的数量。这样改写后，顺序不变，一列的宽度为 15。
 
 ```ts file=src/fromDashboard.ts
-import type { DashboardItem, WidgetPlace } from '@najimu/dashboard';
+import type { DashboardItem, WidgetPlace } from '@najimu/dashboard/react';
 
 export function widgetsFrom(items: readonly DashboardItem[]): WidgetPlace[] {
   let [column, row, below] = [1, 1, 1];
@@ -539,4 +539,4 @@ export default function Health() {
 Najimu 的目录中，“Examples / Shop overview”是一个完成的页面：顶部是时间段，下面是八个小组件，还可以添加、撤销和恢复最初的排列。
 它的源代码在 `packages/catalog/stories/shop` 中。
 
-<!-- translated from: 0b656af2ba3b -->
+<!-- translated from: 73775d2f21a5 -->
