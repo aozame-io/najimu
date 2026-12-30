@@ -72,6 +72,7 @@ export default {
         'tests/fixtures/manyPage.tsx',
         'tests/fixtures/appNames.tsx',
         'tests/fixtures/tablePage.tsx',
+        'tests/fixtures/longTable.tsx',
         'tests/fixtures/goneDialogs.tsx',
         'tests/fixtures/formsPage.tsx',
         'tests/fixtures/reactApp/main.tsx',
