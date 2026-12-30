@@ -5,7 +5,6 @@ import {
   type Hand,
   type Narrator,
   type Recording,
-  type Speech,
   type Voice,
 } from '@aozame/dev-tools/film';
 import type { FrameLocator, Page } from '@playwright/test';
@@ -25,17 +24,12 @@ export type Stage = Pick<Hand, 'click' | 'pause'> & {
   quiet: Narrator['quiet'];
 };
 
-export function createStage(page: Page, play: Recording['play'], read: Voice): Stage {
-  /**
-   * 次に読む音。声を作る間（0.2〜0.4 秒）は録画も止まる。createNarrator に任せると、押したあとの画面が動いている途中で
-   * 作り始めて、動きが固まって写る。話し終わって画面が止まってから作る
-   */
-  let next: Speech | undefined;
+export function createStage(page: Page, play: Recording['play'], voice: Voice): Stage {
   const { say, quiet, beat } = createNarrator({
     page,
     play,
     show: (words) => writeCaption(page, words),
-    voice: (text) => next ?? read(text),
+    voice,
   });
   const hand = createHand(page, {
     start: { x: SIZE.width / 2, y: SIZE.height / 2 },
@@ -43,11 +37,7 @@ export function createStage(page: Page, play: Recording['play'], read: Voice): S
     beat,
   });
   return {
-    async say(text) {
-      await quiet();
-      next = read(text);
-      await say(text);
-    },
+    say: (text) => say(text),
     quiet,
     click: hand.click,
     pause: hand.pause,
