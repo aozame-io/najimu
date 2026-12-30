@@ -4,7 +4,7 @@
 
 ## 0.2.0 {#new-in-020}
 
-这个版本目前是 alpha 版，用 `bun add @najimu/ui@alpha` 安装。不加 `@alpha` 时，安装的仍是 0.1.4。请给应用使用的每个 `@najimu` 软件包都加上 `@alpha`，让它们的版本一致。
+请把应用使用的所有 `@najimu` 软件包一起升级到 0.2.0，让它们的版本一致。如果正在使用 alpha 版，请去掉 `@alpha` 重新安装：`@alpha` 安装的是最后一个 alpha 版，比 0.2.0 旧。从 0.2.0-alpha.9 升级时，没有需要改写的地方。
 
 这个版本让 props 更安全，并让表单的每个控件都使用与 HTML 相同的名称。需要修改的地方大多会由 TypeScript 指出。它指不出的，标有**不报错**。
 
@@ -26,7 +26,7 @@
 | 之前                                                                                              | 之后                                                                   | 原因                                                             |
 | ------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------- | ---------------------------------------------------------------- |
 | `dangerouslySetInnerHTML`、`innerHTML`、`outerHTML`、`srcDoc`                                     | 写 `children`。用户的文字用 `Markdown`，HTML 页面用 `<Frame html={…}>` | 文字里的脚本会以你的应用的身份运行                               |
-| `href="javascript:…"`，`action` 和 `formAction` 也一样                                            | `Button` 的 `onClick`                                                  | 同上。这样的链接现在没有地址                                     |
+| `href="javascript:…"`，`action`、`formAction` 和 `Frame` 的 `src` 也一样                          | `Button` 的 `onClick`                                                  | 同上。这样的链接现在没有地址                                     |
 | `onclick="…"`，写成字符串的处理函数                                                               | `onClick={f}`                                                          | 同上                                                             |
 | 对 `html` 或自己的页面写 `<Frame sandbox={['allow-scripts', 'allow-same-origin']}>`（**不报错**） | 信任的页面用 `sandbox={false}`，否则不写 `allow-same-origin`           | 两项都有时，页面可以去掉 sandbox。现在会去掉 `allow-same-origin` |
 
@@ -78,6 +78,8 @@ export default function ColorsOfBefore() {
 | `<ConfirmDialog tone="primary">` | `<ConfirmDialog tone="neutral">`                       | 同上                                             |
 | `<KeyButton tone="accent">`      | `<KeyButton emphasis="strong">`                        | 结束输入的键                                     |
 | `<KeyButton tone="strong">`      | `<KeyButton emphasis="quiet">`                         | 执行操作的键，例如删除                           |
+
+其他按钮也要同样修改：`ButtonLink`、`IconButton`、`CopyButton`、`LocationButton`、`@najimu/ui/dom` 的 `button`，以及 `ToggleButton` 的 `quiet`。轻提示（toast）与 `Notice` 一样，把 `info` 改为 `neutral`；`SwipeActions` 的操作把 `primary` 改为 `neutral`。
 
 大部分可以用 [scripts/rewriteLooks.ts](https://github.com/aozame-io/najimu/blob/main/scripts/rewriteLooks.ts) 改写。把这一个文件保存到应用中，用 Bun 运行。它不会改写按键的部分：
 
@@ -135,9 +137,10 @@ export default function SizesOfBefore() {
 - `MiniWindow` 只用浏览器的 CSS 跟随它的位置，Chrome 125、Firefox 147 和 Safari 26 起支持
 - 按下 `TreeSelect` 中某一行的箭头，只会展开或收起该行。以前还会选中该行
 - 使用 `UiProvider` 的页面会停在顶部和底部，不再回弹，手机上下拉重新加载也会失效。加上[一行 CSS](./theming.md#the-top-and-the-bottom-of-the-page) 即可恢复两者
+- 使用 React 18、Preact 10、Hono 4 或更旧版本的应用会报错并停止：Hono 在构建时停止，React 和 Preact 在启动时停止。这些版本本来就不受支持，但 Bun 会不加提示地安装，部分组件也能运行。支持的版本见[安装](./install.md)
 
 ## 0.1.4 {#new-in-014}
 
 不需要改写。只有一处外观不同：只有一种颜色的图表和地图会使用主题的 `accent`。在系列上写 `color: 1` 就会恢复原来的颜色。
 
-<!-- translated from: 78cf8a060549 -->
+<!-- translated from: 798a6c0112bf -->

@@ -4,8 +4,8 @@
 
 ## 0.2.0 {#new-in-020}
 
-この版は、アルファ版として出ています。`bun add @najimu/ui@alpha` で入ります。`@alpha` を付けなければ、今までどおり 0.1.4 が入ります。
-版がそろうように、アプリで使う `@najimu` のパッケージ全部に `@alpha` を付けてください。
+アプリで使う `@najimu` のパッケージは、全部まとめて 0.2.0 に上げて、版をそろえてください。アルファ版を使っていたアプリでは、`@alpha` を付けずに入れ直します。
+`@alpha` で入るのは、0.2.0 より古い、最後のアルファ版です。0.2.0-alpha.9 から上げるときに、書き直すところはありません。
 
 この版では、props をより安全にし、フォームの部品の props を HTML と同じ名前にそろえました。直すところのほとんどは TypeScript が教えてくれます。
 教えられないものには **エラーなし** と書いています。
@@ -28,7 +28,7 @@
 | 前                                                                                                     | 後                                                                                    | 理由                                                                                |
 | ------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------- |
 | `dangerouslySetInnerHTML`、`innerHTML`、`outerHTML`、`srcDoc`                                          | `children` を書く。使う人の文章には `Markdown`、HTML のページには `<Frame html={…}>`  | 文字の中のスクリプトが、アプリとして動いてしまう                                    |
-| `href="javascript:…"`。`action` と `formAction` も同じ                                                 | `Button` の `onClick`                                                                 | 同上。リンクからはアドレスが消える                                                  |
+| `href="javascript:…"`。`action`、`formAction`、`Frame` の `src` も同じ                                 | `Button` の `onClick`                                                                 | 同上。リンクからはアドレスが消える                                                  |
 | `onclick="…"` のような文字のハンドラー                                                                 | `onClick={f}`                                                                         | 同上                                                                                |
 | `html` か自分のページへの `<Frame sandbox={['allow-scripts', 'allow-same-origin']}>`（**エラーなし**） | 信頼できるページなら `sandbox={false}`。そうでなければ `allow-same-origin` を書かない | 両方あると、中のページが sandbox を外せる。`allow-same-origin` を付けないようにした |
 
@@ -83,6 +83,9 @@ export default function ColorsOfBefore() {
 | `<ConfirmDialog tone="primary">` | `<ConfirmDialog tone="neutral">`                            | 同じ                                                          |
 | `<KeyButton tone="accent">`      | `<KeyButton emphasis="strong">`                             | 入力を終えるキー                                              |
 | `<KeyButton tone="strong">`      | `<KeyButton emphasis="quiet">`                              | 削除など、何かをするキー                                      |
+
+ほかのボタンも同じように書き直します。`ButtonLink`、`IconButton`、`CopyButton`、`LocationButton`、`@najimu/ui/dom` の `button` と、`ToggleButton` の `quiet` です。
+トーストは `Notice` と同じく `info` を `neutral` に、`SwipeActions` の操作は `primary` を `neutral` にします。
 
 ほとんどは [scripts/rewriteLooks.ts](https://github.com/aozame-io/najimu/blob/main/scripts/rewriteLooks.ts) で書き直せます。このファイル 1 つをアプリに保存して、Bun で動かします。キーの分は書き直しません。
 
@@ -146,9 +149,11 @@ export default function SizesOfBefore() {
 - `MiniWindow` は、ブラウザーの CSS だけで置き場所に付いていきます。Chrome 125、Firefox 147、Safari 26 から使えます
 - `TreeSelect` の行の矢印を押すと、その行が開閉するだけになりました。前は、その行が選ばれていました
 - `UiProvider` を使ったページは、上と下の端で跳ね返らずに止まります。スマホでページを下に引いて読み込み直す操作も使えなくなります。どちらも [CSS の 1 行](./theming.md#the-top-and-the-bottom-of-the-page)で元に戻せます
+- React 18、Preact 10、Hono 4 と、それより古いバージョンのアプリは、エラーで止まるようになりました。Hono ではビルドのとき、React と Preact では起動したときに止まります。
+  もともと対応していない版ですが、Bun では何も言われずにインストールでき、一部の部品は動いていました。使える版は[インストール](./install.md)にあります
 
 ## 0.1.4 {#new-in-014}
 
 書き直すところはありません。見た目が 1 つ変わります。1 色のグラフと地図は、テーマの `accent` の色になります。系列に `color: 1` と書くと、前の色に戻ります。
 
-<!-- translated from: 78cf8a060549 -->
+<!-- translated from: 798a6c0112bf -->
