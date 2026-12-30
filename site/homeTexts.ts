@@ -80,7 +80,7 @@ const ENGLISH: Texts = {
     button: 'A button alone',
     kinds: '12 kinds of components',
     notes: [
-      `Measured on ${MEASURED} with Vite ${VITE} and the newest version of each on npm (for Najimu, the alpha).`,
+      `Measured on ${MEASURED} with Vite ${VITE} and the newest version of each on npm.`,
       'The 12 kinds are a button, checkbox, switch, dialog, tabs, text field, badge, card, accordion, avatar, progress bar and tooltip, with the provider where the library asks for one.',
       'What the components can do is not the same in every library.',
       `With esbuild, an app that uses Najimu gets the CSS of all components of \`@najimu/ui\`, about ${kb(ESBUILD_CSS)}, even for a button alone.`,
@@ -150,7 +150,7 @@ const TRANSLATED: Record<string, Texts> = {
       button: 'ボタンだけ',
       kinds: '部品 12 種類',
       notes: [
-        `${MEASURED} に、npm の一番新しい版（Najimu はアルファ版）を Vite ${VITE} で組んで測りました。`,
+        `${MEASURED} に、npm の一番新しい版を Vite ${VITE} で組んで測りました。`,
         '12 種類は、ボタン、チェックボックス、スイッチ、ダイアログ、タブ、入力欄、バッジ、カード、アコーディオン、アバター、進み具合、ツールチップです。ライブラリが置くように案内している Provider も入れています。',
         '部品にできることは、ライブラリごとに違います。',
         `esbuild で組むと、Najimu はボタンだけでも \`@najimu/ui\` の全部の部品の CSS（約 ${kb(ESBUILD_CSS)}）が入ります。`,
@@ -214,7 +214,7 @@ const TRANSLATED: Record<string, Texts> = {
       button: '只用按钮',
       kinds: '12 种组件',
       notes: [
-        `${MEASURED} 用 Vite ${VITE} 打包 npm 上的最新版本测得（Najimu 为 alpha 版）。`,
+        `${MEASURED} 用 Vite ${VITE} 打包 npm 上的最新版本测得。`,
         '12 种组件是按钮、复选框、开关、对话框、标签页、输入框、徽章、卡片、折叠面板、头像、进度条和工具提示，并包含各个库要求放置的 Provider。',
         '各个库的组件功能并不相同。',
         `用 esbuild 打包时，即使只用 Najimu 的按钮，也会带上 \`@najimu/ui\` 全部组件的 CSS（约 ${kb(ESBUILD_CSS)}）。`,
