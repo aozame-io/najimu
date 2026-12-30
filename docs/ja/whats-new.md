@@ -5,10 +5,14 @@
 
 ```sh
 bun add @najimu/ui         # 0.2.0
-bun add @najimu/ui@alpha   # 0.2.1-alpha.6
+bun add @najimu/ui@alpha   # 0.2.1-alpha.7
 ```
 
 アプリで使う `@najimu` のパッケージは、全部同じ版にそろえてください。
+
+## 0.2.1-alpha.7 {#021-alpha7}
+
+- 長い `Tree` の矢印キーが速くなりました。描くたびに、見えている所を調べ直さなくなりました
 
 ## 0.2.1-alpha.6 {#021-alpha6}
 
@@ -244,4 +248,4 @@ bun add @najimu/ui@alpha   # 0.2.1-alpha.6
 - [0.1.1](https://github.com/aozame-io/najimu/releases/tag/v0.1.1): `Carousel` と `EventTimeline` を直し、`ScatterChart` で日付と時刻を使えるようにしました。[ページを調べる道具](./components/page-tools.md)も入りました
 - [0.1.0](https://github.com/aozame-io/najimu/releases/tag/v0.1.0): 最初の版です
 
-<!-- translated from: 894f9d8dc634 -->
+<!-- translated from: dd37537abb23 -->
