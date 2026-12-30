@@ -50,7 +50,7 @@
 }
 
 /* The list takes no room from a small dashboard: that is scrolled beside it, as wide as without it */
-.is-over.has-list :is(.room, .grid) {
+.is-over.has-list:not(.is-narrow) :is(.room, .grid) {
   min-width: calc(var(--whole) - 2 * var(--najimu-space-xs));
 }
 
@@ -391,16 +391,41 @@ button.corner:dir(rtl) {
   font-weight: var(--najimu-weight-medium);
 }
 
-/* No room for both: the settings are over the dashboard, still at its end */
-.is-over .side.is-end {
+/* No room for both: the settings are over the dashboard, still at its end. On a phone the list is too, at its start */
+.is-over .side.is-end,
+.is-narrow .side.is-start {
   position: fixed;
   inset-block: 0;
-  inset-inline-end: 0;
   z-index: var(--najimu-layer-sticky);
   width: min(var(--side-width), 85vw);
   padding-inline: var(--najimu-space-l);
   background: var(--najimu-bg);
   box-shadow: var(--najimu-shadow-m);
+}
+
+.is-over .side.is-end {
+  inset-inline-end: 0;
+}
+
+.is-narrow .side.is-start {
+  inset-inline-start: 0;
+  width: min(360px, 85vw);
+  transition: translate var(--najimu-motion-fast) ease-out;
+}
+
+/* As wide as it can be already */
+.is-narrow .side.is-start > [role="separator"] {
+  display: none;
+}
+
+/* What is dragged out of it goes to the dashboard below it */
+.is-narrow[data-drag-active] .side.is-start {
+  pointer-events: none;
+  translate: -110%;
+}
+
+.is-narrow[data-drag-active] .side.is-start:dir(rtl) {
+  translate: 110%;
 }
 
 .hint {
@@ -449,23 +474,6 @@ button.corner:dir(rtl) {
   background: var(--najimu-surface);
   border: 1px solid var(--najimu-border);
   border-radius: var(--najimu-radius-m);
-}
-
-/* On a phone the list stays at the side, with less in it: the dashboard needs the room */
-.is-narrow .side.is-start {
-  width: 116px;
-  padding-inline-end: var(--najimu-space-s);
-}
-
-.is-narrow .choice {
-  flex-direction: column;
-  gap: var(--najimu-space-xs);
-  align-items: stretch;
-  padding: var(--najimu-space-s);
-}
-
-.is-narrow :is(.hint, .description) {
-  display: none;
 }
 
 .choice:hover {

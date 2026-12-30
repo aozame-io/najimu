@@ -17,6 +17,36 @@ test('a dashboard on a phone should have the list closed until it is opened', as
   expect(over).toBe(0);
   await button(page, 'Widgets').click();
   await expect(list).toBeVisible();
+  // Over the dashboard, with room for its cards and the search
+  const { width } = await boxOf(list);
+  expect(width).toBeGreaterThan(300);
+  const before = await page.locator('[data-widget]').count();
+  const card = await boxOf(list.locator('[data-drag-item]').first());
+  await page.mouse.move(card.x + 40, card.y + 20);
+  await page.mouse.down();
+  // Straight down, to where the list was
+  await page.mouse.move(card.x + 60, card.y + 200, { steps: 8 });
+  await expect(page.locator('[data-widget-coming]')).toBeVisible();
+  await page.mouse.up();
+  await expect(page.locator('[data-widget]')).toHaveCount(before + 1);
+  await expect(list).toBeHidden();
+});
+
+test('what is added beside the open list should go as far to the end as without the list', async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 1300, height: 900 });
+  await openStory(page, 'components-widgetdashboard--editing');
+  const columns = (): Promise<string> =>
+    page
+      .locator('[data-widget-grid]')
+      .evaluate((el) =>
+        String(el.closest<HTMLElement>('[role="group"]')?.style.getPropertyValue('--columns')),
+      );
+  const beside = await columns();
+  await button(page, 'Widgets').click();
+  await expect(page.getByRole('complementary', { name: 'Widgets' })).toBeHidden();
+  expect(await columns()).toBe(beside);
 });
 
 test('a widget on a phone should be as high as what is in it, up to the most it can be', async ({

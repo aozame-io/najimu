@@ -212,10 +212,10 @@ While `editing`:
 - **To move and to resize it**, drag the widget, and any of its edges and corners. Over another widget, the two change places. Between two widgets there is always a little room, and one that gets larger pushes those below it down. Let go beside the dashboard, a widget goes to the nearest edge. <kbd>Esc</kbd> cancels
 - **To change what it shows**, press it. A panel opens with its title, your `fields`, its place and its size. There, `Duplicate` adds one more with the same settings, and another button removes it
 - **With the keyboard**, the arrow keys on a widget move it, and on its corner they resize it. <kbd>Enter</kbd> opens its panel, and <kbd>Delete</kbd> removes it
-- **To take something back**, press `Undo` above the dashboard, or <kbd>Ctrl</kbd>+<kbd>Z</kbd> (<kbd>⌘</kbd>+<kbd>Z</kbd>). `Redo` does it again. What is typed in one go is one step, and the steps are kept until `editing` ends
+- **To take something back**, press `Undo` above the dashboard, or <kbd>Ctrl</kbd>+<kbd>Z</kbd> (<kbd>⌘</kbd>+<kbd>Z</kbd>). `Redo` does it again. What is typed in one go is one step, and the steps are kept until `editing` ends. After that they are gone, as what was arranged may be saved by then
 
-The list and the panel can be made wider by their edge, and closed. They stay at the sides in a narrow place too: the
-list is closed at first on a phone and has small cards, and the panel is over the dashboard. Give `remember` a name, and the browser keeps their width.
+The list and the panel can be made wider by their edge, and closed. On a phone both are over the dashboard:
+the list is closed at first, makes way for what is dragged out of it, and closes once a widget was added. Give `remember` a name, and the browser keeps their width.
 
 ### Your widgets
 
@@ -270,7 +270,7 @@ dashboard, the more of them there are. Places and sizes count in these steps.
 
 Where the dashboard is too narrow for what was arranged, the widgets follow each other in the order in which they are read, on a phone one below
 the other, each as high as what is in it, up to its `maxSize`. That is only shown and not saved, so they come back to their places with the room. While `editing`, the arrangement always stays, and
-its columns get narrower. Only beside the open list is a small dashboard scrolled to the side.
+its columns get narrower. So it does while the list is open: a widget that is added beside it can go as far to the end as without it. Only beside the open list is a small dashboard scrolled to the side.
 
 ### Saving it
 

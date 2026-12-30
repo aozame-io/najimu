@@ -72,8 +72,8 @@ test.describe('a dashboard to put together', () => {
   test('should take a card from the list to where it is let go', async ({ page }) => {
     const orders = await boxOf(widget(page, 'orders'));
     const from = await middleOf(button(page, 'Add Notes'));
-    const card = await boxOf(button(page, 'Add Notes'));
-    const to = { x: orders.x + 5 + (from.x - card.x), y: orders.y + orders.height + 60 };
+    // On the dashboard the pointer is over the middle of the widget
+    const to = { x: orders.x + 40, y: orders.y + orders.height + 60 };
     await drag(page, from, to.x - from.x, to.y - from.y);
     await expect(widget(page, 'notes')).toBeVisible();
     await expect(status(page)).toHaveText(/^Notes, column 1, row \d+$/u);

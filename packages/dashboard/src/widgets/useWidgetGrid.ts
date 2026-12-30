@@ -25,6 +25,7 @@ import {
   arrange,
   extentOf,
   fitting,
+  isPhone,
   LAST,
   limitsOf,
   nameFor,
@@ -49,22 +50,23 @@ export type OnGrid = { place: WidgetPlace; widget: DashboardWidget; title: strin
 type Given = Pick<WidgetDashboardProps, 'widgets' | 'items'> & {
   /** `follows`: it only makes room for what was just changed. */
   onChange: (items: WidgetPlace[], follows: boolean) => void;
+  /** One more is there, on a dashboard this wide. */
+  onAdded: (width: number | undefined) => void;
   cell: Size;
   isEditing: boolean;
 };
 
-export function useWidgetGrid(rootRef: ElementRef, stageRef: ElementRef, given: Given) {
-  const { widgets, items, onChange, cell, isEditing } = given;
+export function useWidgetGrid(rootRef: ElementRef, given: Given) {
+  const { widgets, items, onChange, onAdded, cell, isEditing } = given;
   const words = useWords();
   const width = useWidth(rootRef);
-  // Without the panels beside it: with one more of them, there are fewer cells, and none gets narrower
-  const room = useWidth(stageRef);
   const widgetWith = (name: string): DashboardWidget | undefined =>
     Object.hasOwn(widgets, name) ? widgets[name] : undefined;
   const known = knownOf(items, widgetWith);
   const sized = sizedOf(known, cell);
   const extent = extentOf(sized);
-  const shown = shownIn(room, extent, cell, isEditing);
+  // As many as there are without the panels: else what is added beside one would leave the end empty
+  const shown = shownIn(width, extent, cell, isEditing);
   const { columns } = shown;
   const spots = arrange(sized, Math.max(columns, extent));
   const isLong = (id: string): boolean => !isEditing && known.get(id)?.widget.grows === true;
@@ -143,6 +145,7 @@ export function useWidgetGrid(rootRef: ElementRef, stageRef: ElementRef, given: 
     const id = nameFor(place.widget, items);
     grows(id);
     calledRef.current = id;
+    onAdded(width);
     const next = placed(spots, { ...spot, id }, { columns, by: 'pointer' });
     tell(next, new Map([[id, { ...place, id }]]));
     return id;
@@ -227,7 +230,7 @@ export function useWidgetGrid(rootRef: ElementRef, stageRef: ElementRef, given: 
     if (widget === undefined) return;
     const size = sizeIn(widget);
     const free = roomFrom({ column: 1, row: 1 }, size, spots, columns);
-    show(put({ widget: name }, { ...size, ...free }), false);
+    show(put({ widget: name }, { ...size, ...free }), isPhone(width));
     say(words.added(widget.title));
   };
   /** One more with the same settings, in the first room from there on. It is the one that is edited then. */
@@ -270,7 +273,6 @@ export function useWidgetGrid(rootRef: ElementRef, stageRef: ElementRef, given: 
   });
   return {
     width,
-    room,
     shown,
     seenSpots,
     onGrid,

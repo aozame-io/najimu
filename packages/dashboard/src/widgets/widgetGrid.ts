@@ -36,6 +36,10 @@ export const gapIn = (width: number, columns: number, step: number): number =>
 export const cellsFor = (px: number, step: number, gap = gapOf(step)): number =>
   Math.ceil((px + gap) / step - 0.01);
 
+/** Narrower than this, in px, the panels are over the dashboard. */
+export const PHONE = 640;
+export const isPhone = (width: number | undefined): boolean => width !== undefined && width < PHONE;
+
 export type Limits = { min: Size; max: Size };
 
 /** Between which sizes a widget can be. How much room what is in it needs is seen on the page (widgetFit.ts). */
@@ -149,7 +153,7 @@ export function arrange(items: readonly Known[], columns: number): Spot[] {
 export type Shown = { columns: number; how: 'whole' | 'flowing' | 'stacked' };
 
 /** On something this narrow each widget is as wide as the page. */
-const PHONE = 520;
+const STACKED = 520;
 /** How much narrower than they should be the cells get before the arrangement gives way. */
 const NARROWER = 0.9;
 
@@ -168,10 +172,10 @@ export function shownIn(
   if (width === undefined) return { columns: Math.max(extent, COLUMNS), how: 'whole' };
   const fit = Math.max(1, Math.floor((width + gapOf(cell.width)) / cell.width));
   if (isEditing || extent <= fit) {
-    const isStacked = !isEditing && width < PHONE;
+    const isStacked = !isEditing && width < STACKED;
     return { columns: Math.max(extent, fit), how: isStacked ? 'stacked' : 'whole' };
   }
-  if (width < PHONE) return { columns: fit, how: 'stacked' };
+  if (width < STACKED) return { columns: fit, how: 'stacked' };
   const least = extent * cell.width * NARROWER - gapOf(cell.width);
   return width >= least ? { columns: extent, how: 'whole' } : { columns: fit, how: 'flowing' };
 }
