@@ -51,6 +51,11 @@ export type DataTableProps<Row extends { id: string }> = MoreProps & {
    * filters and adds up all of `rows` before, so the first ones are the first of all.
    */
   showFirst?: number | undefined;
+  /**
+   * With more rows than this, only those near what is in sight are on the page. The search of the
+   * browser then does not find the others. 200, unless it is given. `Infinity`: always all of them.
+   */
+  wholeUpTo?: number | undefined;
   /** Left out, the table keeps the order the user asks for. `null`: none, and you keep it. */
   sort?: Sort | null | undefined;
   /** The order at first, while the table keeps it. */

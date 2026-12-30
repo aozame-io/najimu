@@ -24,6 +24,10 @@
 
 `showFirst` 会先隐藏长表格的其余行。排序、筛选和合计仍然针对全部行。
 
+## components-datatable--many-rows
+
+一万行中，页面上只有看得见的部分附近的行。`wholeUpTo` 决定多少行以内全部放置。
+
 ## components-datatable--totals-and-details
 
 合计行、可展开的行和可隐藏的列。
