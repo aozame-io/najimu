@@ -218,6 +218,7 @@ export default function MyDashboard() {
 如果绘制它需要发出请求，请给它 `picture`。
 
 - `fields` 是用户可以设置的项目。每一项在面板中有一个控件，它的值在 `draw` 的 `settings` 中。`text`、`number`、`switch` 和 `select` 不够用时，`editor` 可以在下方放置你自己的控件
+- `settings` 只能存放文字、数字和开关。数组和对象放在 `data` 中：`draw` 和 `editor` 都会收到它，`editor` 用 `onChange(settings, data)` 一次更改两者。初始值写在小组件的 `data` 中。它与位置一起保存，所以必须能写成 JSON；应用更新之后，也会收到旧版本保存的值
 - `minSize` 和 `maxSize` 是最小和最大的大小，以圆点的间距计算。两者相同时，不能调整大小
 - 小组件的大小由用户决定。因此请给图表和 `BarList` 加上 [`height="fill"`](../charts.md#as-high-as-its-place)
 
@@ -268,7 +269,7 @@ export function widgetsFrom(items: readonly DashboardItem[]): WidgetPlace[] {
 `onChange` 给出的是普通数据：哪个小组件、列和行、大小，以及用户更改过的标题和设置。请原样保存，下次作为 `items` 传回。
 应用中已不存在的小组件不会显示；没有 `column` 和 `row` 的小组件会放到第一个空位。位置以圆点的间距计算，所以以后更改 `cells` 时，也要修改已保存的位置。
 
-<!-- props: WidgetDashboardProps DashboardWidget WidgetPlace WidgetCells WidgetDraw -->
+<!-- props: WidgetDashboardProps DashboardWidget WidgetPlace WidgetCells WidgetDraw WidgetEdit -->
 
 ## 放大小组件 {#a-widget-over-the-whole-page}
 
@@ -539,4 +540,4 @@ export default function Health() {
 Najimu 的目录中，“Examples / Shop overview”是一个完成的页面：顶部是时间段，下面是八个小组件，还可以添加、撤销和恢复最初的排列。
 它的源代码在 `packages/catalog/stories/shop` 中。
 
-<!-- translated from: 2f2bd9fa5db0 -->
+<!-- translated from: 253f82b57bcd -->

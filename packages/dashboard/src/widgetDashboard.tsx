@@ -14,7 +14,7 @@ import { WidgetComing, WidgetOnGrid } from './widgetOnGrid';
 import { WidgetSettings } from './widgetSettings';
 import { WidgetSide } from './widgetSide';
 import type { WidgetDashboardProps } from './widgetTypes';
-import { settingsOf } from './widgetValues';
+import { drawnWith } from './widgetValues';
 import { enDashboard } from './wordsDashboard';
 
 import s from './widgetDashboard.module.css';
@@ -182,11 +182,7 @@ export function WidgetDashboard(props: WidgetDashboardProps) {
           onClose={() => setLargeId(undefined)}
         >
           <div className={s['large-content']}>
-            {large?.widget.draw({
-              title: large.title,
-              settings: settingsOf(large.widget, large.place.settings),
-              place: 'large',
-            })}
+            {large?.widget.draw(drawnWith(large.widget, large.title, 'large', large.place))}
           </div>
           <DialogActions>
             <Button onClick={() => setLargeId(undefined)}>{words.close}</Button>

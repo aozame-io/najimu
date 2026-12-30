@@ -222,6 +222,7 @@ A widget has a title, a few words for the list, and `draw`, which can return any
 Its picture in the list is the widget itself, small. Give it a `picture` when drawing it costs a request.
 
 - `fields` are what people can set. For each you get a control in the panel, and its value in `settings` of `draw`. When `text`, `number`, `switch` and `select` are not enough, `editor` puts your own controls below them
+- `settings` hold texts, numbers and switches. For lists and objects there is `data`: `draw` and `editor` get it, and `editor` changes both with `onChange(settings, data)`. The `data` of the widget is what it starts with. It is saved with the place, so it has to be possible to write it as JSON, and a new version of your app has to read what an old one saved
 - `minSize` and `maxSize` are the least and the most it can be, in steps. The same in both, and it cannot be resized
 - A widget has the size that the user gave it. So give a chart or a `BarList` [`height="fill"`](../charts.md#as-high-as-its-place)
 
@@ -274,7 +275,7 @@ its columns get narrower. Only beside the open list is a small dashboard scrolle
 hand it back as `items`. A widget that your app no longer has is left out, and one without a `column` and a `row` gets the first room there is. Places count in steps, so
 change the saved ones too if you change `cells` later.
 
-<!-- props: WidgetDashboardProps DashboardWidget WidgetPlace WidgetCells WidgetDraw -->
+<!-- props: WidgetDashboardProps DashboardWidget WidgetPlace WidgetCells WidgetDraw WidgetEdit -->
 
 ## A widget over the whole page
 

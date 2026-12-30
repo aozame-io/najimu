@@ -7,7 +7,7 @@ import { Button } from '#ui';
 import type { OnGrid, WidgetGridState } from './useWidgetGrid';
 import { NumberInput, TextInput, WidgetFieldInput } from './widgetFields';
 import type { WidgetPlace, WidgetSettings as Settings } from './widgetTypes';
-import { settingsOf } from './widgetValues';
+import { drawnWith } from './widgetValues';
 import { enDashboard } from './wordsDashboard';
 
 import s from './widgetDashboard.module.css';
@@ -18,10 +18,11 @@ const useWords = /* @__PURE__ */ wordsOf(enDashboard);
 export function WidgetSettings({ one, board }: { one: OnGrid; board: WidgetGridState }) {
   const words = useWords();
   const { place, widget, spot } = one;
-  const settings = settingsOf(widget, place.settings);
+  const { settings, data } = drawnWith(widget, one.title, 'board', place);
   const limits = board.limitsFor(place.id);
   const { columns } = board.shown;
-  const set = (next: Settings): void => board.set({ ...place, settings: next });
+  const set = (next: Settings, kept?: unknown): void =>
+    board.set({ ...place, settings: next, ...(kept !== undefined && { data: kept }) });
   const rename = (title: string): void => {
     const { title: _, ...rest } = place;
     // Emptied, it has that of the app again
@@ -44,7 +45,7 @@ export function WidgetSettings({ one, board }: { one: OnGrid; board: WidgetGridS
           onChange={(value) => set({ ...place.settings, [field.key]: value })}
         />
       ))}
-      {widget.editor?.({ settings, onChange: set })}
+      {widget.editor?.({ id: place.id, settings, data, onChange: set })}
       <div role="group" aria-label={words.widgetPlace} className={s['numbers']}>
         <NumberInput
           label={words.widgetColumn}

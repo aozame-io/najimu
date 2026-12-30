@@ -220,6 +220,7 @@ export default function MyDashboard() {
 一覧の画像には、ウィジェットそのものを小さく描きます。描くたびに通信が起きるものには `picture` を渡してください。
 
 - `fields` には、使う人が変えられる項目を書きます。項目ごとに編集の欄へ入力欄が出て、値は `draw` の `settings` に入ります。`text`、`number`、`switch`、`select` で足りないときは、`editor` で自分の入力欄を下に出せます
+- `settings` に入るのは文字、数、オンとオフだけです。配列やオブジェクトは `data` に入れます。`draw` と `editor` に渡り、`editor` からは `onChange(settings, data)` で両方を一度に変えられます。最初の値はウィジェットの `data` に書きます。位置といっしょに保存するので、JSON にできる値にしてください。アプリを更新したあとも、前の版で保存した値が届きます
 - `minSize` と `maxSize` は、最小と最大の大きさです。ドットの間隔いくつ分かで書きます。2 つを同じにすると、大きさは変えられません
 - ウィジェットの大きさは、使う人が決めたとおりになります。チャートと `BarList` には [`height="fill"`](../charts.md#as-high-as-its-place) を付けてください
 
@@ -269,7 +270,7 @@ export function widgetsFrom(items: readonly DashboardItem[]): WidgetPlace[] {
 `onChange` には、どのウィジェットか、列と行、大きさ、使う人が変えた題名と設定が、ただのデータで渡されます。そのまま保存し、次に `items` へ渡してください。
 アプリから無くなったウィジェットは出ません。`column` と `row` が無いものは、最初に空いている所に入ります。位置はドットの間隔で数えるので、あとで `cells` を変えるときは、保存した位置も直してください。
 
-<!-- props: WidgetDashboardProps DashboardWidget WidgetPlace WidgetCells WidgetDraw -->
+<!-- props: WidgetDashboardProps DashboardWidget WidgetPlace WidgetCells WidgetDraw WidgetEdit -->
 
 ## ウィジェットを大きく見る {#a-widget-over-the-whole-page}
 
@@ -548,4 +549,4 @@ export default function Health() {
 Najimu のカタログの「Examples / Shop overview」に、出来上がったページがあります。上に期間、その下に 8 つのウィジェットがあり、足す、元に戻す、最初に戻す操作もできます。
 ソースは `packages/catalog/stories/shop` にあります。
 
-<!-- translated from: 2f2bd9fa5db0 -->
+<!-- translated from: 253f82b57bcd -->

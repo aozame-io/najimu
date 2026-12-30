@@ -8,7 +8,7 @@ import { isPress, type KeyPress } from './gridOnPage';
 import { newId } from './newWidget';
 import { gapOf, sizeOf, type Size } from './widgetGrid';
 import type { DashboardWidget } from './widgetTypes';
-import { settingsOf } from './widgetValues';
+import { drawnWith } from './widgetValues';
 import { enDashboard } from './wordsDashboard';
 
 import s from './widgetDashboard.module.css';
@@ -33,7 +33,7 @@ function Picture({ widget, cell }: { widget: DashboardWidget; cell: Size }) {
   };
   return (
     <div className={s['small']} style={style}>
-      {draw({ title, settings: settingsOf(widget), place: 'list' })}
+      {draw(drawnWith(widget, title, 'list'))}
     </div>
   );
 }
