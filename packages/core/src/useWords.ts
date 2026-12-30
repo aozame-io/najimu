@@ -1,6 +1,6 @@
 import { useContext } from '#jsx';
 
-import { WordsContext } from './context';
+import { LocaleContext, WordsContext } from './context';
 import type { GivenWords } from './words';
 
 /** All of these objects in one: `[A, B]` → `A & B`. */
@@ -10,6 +10,17 @@ type Together<Parts extends readonly object[]> = Parts extends readonly [
 ]
   ? First & Together<Rest>
   : object;
+
+const told = new Set<string>();
+/** Once for a language: dates in it and words in English are easy to miss, and hard to explain. */
+function tellNoWords(locale: string, word: string | undefined): void {
+  const { language } = new Intl.Locale(locale);
+  if (language === 'en' || told.has(language)) return;
+  told.add(language);
+  console.warn(
+    `[Najimu] locale="${locale}" has no words for \`${word ?? ''}\`, so it is in English. Give them to UiProvider, such as words={{ ja }}: https://aozame-io.github.io/najimu/languages#words`,
+  );
+}
 
 /**
  * Makes the hook with which a component reads its words. `parts` are the English ones that it needs, and
@@ -25,6 +36,17 @@ export function wordsOf<const Parts extends readonly object[]>(
   const whole = new WeakMap<GivenWords, Together<Parts>>();
   return function useWords() {
     const given = useContext(WordsContext);
+    const locale = useContext(LocaleContext);
+    try {
+      // Bundlers put the value here, and leave all of it out of what they build for production
+      if (process.env.NODE_ENV === 'development' && locale !== undefined) {
+        const names = Object.keys(en);
+        if (given === undefined || !names.some((name) => name in given))
+          tellNoWords(locale, names[0]);
+      }
+    } catch {
+      // Without a bundler there is no `process`
+    }
     if (given === undefined) return en;
     const words = whole.get(given) ?? { ...en, ...given };
     whole.set(given, words);
