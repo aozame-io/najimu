@@ -5,10 +5,21 @@
 
 ```sh
 bun add @najimu/ui         # 0.2.0
-bun add @najimu/ui@alpha   # 0.2.1-alpha.9
+bun add @najimu/ui@alpha   # 0.2.1-alpha.10
 ```
 
 应用中所有 `@najimu` 包都要使用相同的版本。
+
+## 0.2.1-alpha.10 {#021-alpha10}
+
+- 超过 200 行的 `DataTable` 现在只把看得见的部分附近的行放在页面上，一万行的表格只需以前约二十分之一的时间即可显示。`wholeUpTo` 决定从多少行开始，`wholeUpTo={Infinity}` 则始终放置所有行。浏览器的查找找不到其余的行。详见[行数很多的表格](./components/data.md#long-tables)。如果测试要查找靠下的行，请看[升级](./upgrading.md)
+- `RichSelect`、`ComboBox`、日期字段等由多个元素组成的输入组件，现在接受 `ref`、`onFocus`、`onBlur` 和 `data-*`，可以配合 React Hook Form 使用
+- 新增 `Checkbox` 和 `Radio`，与带有 `type` 的 `Choice` 相同，`Choice` 也可以继续使用
+- `@najimu/ui/testing` 的 `setUpTestDom()` 可补上 jsdom 和 happy-dom 缺少的功能。参见[测试](./testing.md)
+- `@najimu/ui` 现在附带 Markdown 格式的英文指南：`node_modules/@najimu/ui/docs/llms.txt` 以及旁边的页面。AI 助手不联网也能阅读与安装版本一致的指南。下载大小从约 725 KB 增加到约 1,080 KB，应用的打包结果不变。`AGENTS.md` 用的文字也已更新，见[让 AI 使用 Najimu](./ai.md)
+- 应用用 `open` 关闭对话框后立即显示的 toast，现在能正常出现。`Menu` 的项目把焦点移到输入框或对话框时，焦点不再回到菜单按钮
+- 如果设置了 `locale` 却没有传入该语言的 `words`，开发时控制台会给出提示。在 React 中，类型错误显示 `DialogProps` 这样的名称，而不是冗长的类型内容
+- 指南可以用“弹窗”“下拉菜单”等词搜索，并新增了面向其他库用户的页面。`@najimu/docs` 可以用 `search.synonyms` 做到同样的事
 
 ## 0.2.1-alpha.9 {#021-alpha9}
 
@@ -235,4 +246,4 @@ bun add @najimu/ui@alpha   # 0.2.1-alpha.9
 - [0.1.1](https://github.com/aozame-io/najimu/releases/tag/v0.1.1)：修正了 `Carousel` 和 `EventTimeline`，`ScatterChart` 可以使用日期和时间，并加入了[检查页面的工具](./components/page-tools.md)
 - [0.1.0](https://github.com/aozame-io/najimu/releases/tag/v0.1.0)：第一个版本
 
-<!-- translated from: aa6b3d99e01e -->
+<!-- translated from: ca04586c6855 -->

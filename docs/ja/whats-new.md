@@ -5,10 +5,21 @@
 
 ```sh
 bun add @najimu/ui         # 0.2.0
-bun add @najimu/ui@alpha   # 0.2.1-alpha.9
+bun add @najimu/ui@alpha   # 0.2.1-alpha.10
 ```
 
 アプリで使う `@najimu` のパッケージは、全部同じ版にそろえてください。
+
+## 0.2.1-alpha.10 {#021-alpha10}
+
+- 行が 200 を超える `DataTable` は、見えている所の近くの行だけをページに置くようになりました。1 万行の表が、これまでの 20 分の 1 ほどの時間で出ます。境目は `wholeUpTo` で変えられ、`wholeUpTo={Infinity}` ならいつも全部を置きます。ブラウザーの検索では、置いていない行は見つかりません。詳しくは[行の多い表](./components/data.md#long-tables)にあります。下のほうの行を探すテストの直し方は、[版を上げる](./upgrading.md)を見てください
+- `RichSelect`、`ComboBox`、日付の欄など、いくつもの要素でできた入力の部品が、`ref`・`onFocus`・`onBlur`・`data-*` を受け取ります。React Hook Form でも使えます
+- `Checkbox` と `Radio` を足しました。`Choice` に `type` を付けたものと同じで、`Choice` もそのまま使えます
+- `@najimu/ui/testing` の `setUpTestDom()` で、jsdom と happy-dom に無いものを足せます。[テスト](./testing.md)を見てください
+- `@najimu/ui` に英語のガイドが Markdown で入りました。`node_modules/@najimu/ui/docs/llms.txt` と、その隣のページです。AI は、ネットワークが無くても、インストールした版のガイドを読めます。ダウンロードは約 725KB から約 1,080KB に増えますが、アプリのバンドルは変わりません。`AGENTS.md` に貼る文も新しくなりました（[AI に使わせる](./ai.md)）
+- アプリが `open` でダイアログを閉じた直後のトーストが、出るようになりました。`Menu` の項目が入力欄やダイアログにフォーカスを移したとき、メニューのボタンへ戻らなくなりました
+- `locale` の言語の `words` を渡していないと、開発中だけコンソールで知らせます。React の型エラーに、長い型の中身ではなく `DialogProps` のような名前が出ます
+- ガイドを「モーダル」「ドロップダウン」などの言葉でも探せるようになり、ほかのライブラリから来た人のページもできました。`@najimu/docs` では `search.synonyms` で同じことができます
 
 ## 0.2.1-alpha.9 {#021-alpha9}
 
@@ -261,4 +272,4 @@ bun add @najimu/ui@alpha   # 0.2.1-alpha.9
 - [0.1.1](https://github.com/aozame-io/najimu/releases/tag/v0.1.1): `Carousel` と `EventTimeline` を直し、`ScatterChart` で日付と時刻を使えるようにしました。[ページを調べる道具](./components/page-tools.md)も入りました
 - [0.1.0](https://github.com/aozame-io/najimu/releases/tag/v0.1.0): 最初の版です
 
-<!-- translated from: aa6b3d99e01e -->
+<!-- translated from: ca04586c6855 -->

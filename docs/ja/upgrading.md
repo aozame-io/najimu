@@ -4,7 +4,12 @@
 
 ## 0.2.1 {#new-in-021}
 
-書き直すものはありません。動きが 1 つ変わり、**エラーは出ません**。行が 200 を超える `DataTable` は、見えている所の近くの行だけをページに置きます。詳しくは[行の多い表](./components/data.md#long-tables)にあります。
+書き直すところは 2 つです。どちらも TypeScript が教えてくれます。
+
+- `TimeSelect` の `onFocus` と `onBlur` に渡るイベントは、`target` と `relatedTarget` だけになりました。`e.currentTarget` を読んでいるところは `e.target` にしてください
+- 自分で用意した言葉では、`redo` を `@najimu/devtools` の言葉から `@najimu/ui` の言葉へ移してください。`undo` と同じ所です
+
+動きも 1 つ変わります。こちらは**エラーが出ません**。行が 200 を超える `DataTable` は、見えている所の近くの行だけをページに置きます。詳しくは[行の多い表](./components/data.md#long-tables)にあります。
 
 - 下のほうの行を探すテストは、その行を見つけられません。テストでは表に `wholeUpTo={Infinity}` を渡すか、その行までスクロールするか、先に絞り込んでください
 - ブラウザーの検索では、ページに置いていない行が見つかりません。検索を使う画面では、列に `filter` を付けるか、`wholeUpTo` を上げてください
@@ -165,4 +170,4 @@ export default function SizesOfBefore() {
 
 書き直すところはありません。見た目が 1 つ変わります。1 色のグラフと地図は、テーマの `accent` の色になります。系列に `color: 1` と書くと、前の色に戻ります。
 
-<!-- translated from: deeff94944e8 -->
+<!-- translated from: 75aaf15cf3a3 -->
