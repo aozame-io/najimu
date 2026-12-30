@@ -22,17 +22,19 @@ function rangeIn({
   ];
 }
 
-/** Whether it can be told what is in sight. Elsewhere all rows are drawn. */
-export const canSee = (): boolean => typeof IntersectionObserver !== 'undefined';
-
 /**
  * Calls `onSeen` with the rows that are left out and in sight. What is dragged goes to a place among
- * the elements on the page, so a tree in a drag area needs all of them: then it calls `onAll`.
+ * the elements on the page, so a tree in a drag area needs all of them. Then it calls `onAll`, and where it cannot be told what is
+ * in sight.
  */
 export function watchGaps(
   tree: HTMLElement,
   { onSeen, onAll }: { onSeen: (ranges: Range[]) => void; onAll: () => void },
 ): () => void {
+  if (typeof IntersectionObserver === 'undefined') {
+    onAll();
+    return () => undefined;
+  }
   const options: IntersectionObserverInit & { scrollMargin: string } = {
     rootMargin: MARGIN,
     // The same for the box that the tree scrolls in

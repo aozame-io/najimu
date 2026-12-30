@@ -8,7 +8,7 @@ import { createTyped } from '../select/typed';
 import { treeMove, type Shown, type TreeItem } from './treeNav';
 import { createTreeRows, isGap, type Part, type Seen } from './treeRows';
 import { failedView, loadingView, rowView, type TreeLines, type TreeRow } from './treeRowView';
-import { canSee, watchGaps } from './treeSight';
+import { watchGaps } from './treeSight';
 
 import s from './treeItems.module.css';
 
@@ -96,7 +96,7 @@ export function TreeRows<T extends TreeItem>(
   );
   const [, setRound] = useState(0);
   const [seen, setSeen] = useState<Seen>({ list: undefined, ranges: [] });
-  const [isAll, setIsAll] = useState(() => !canSee());
+  const [isAll, setIsAll] = useState(false);
   /** The item the keys went to when it was not on the page yet. It gets the focus once it is. */
   const wantedRef = useRef<string | undefined>(undefined);
   const shown = rows.shown(items, expanded, lines?.hasFailed);
