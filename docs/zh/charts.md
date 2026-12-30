@@ -618,6 +618,42 @@ export default function Goal() {
 
 <!-- props: ChartMark -->
 
+### 当天发生的事 {#what-happened-on-a-day}
+
+`events` 在柱状图或折线图的某一行标出发生的事，如发布或新价格。`at` 写该行 `x` 的值。竖线画在该位置，位于柱子后面，名称写在图的上方。位置不够的名称会被截断，
+或只留下三角标记。完整的名称总会在悬停时与数值一起显示，表格里也有。行不在 `data` 中的事件不会显示。
+
+```tsx file=src/Releases.tsx live=330
+import { BarChart } from '@najimu/charts/react';
+
+const days = [
+  { day: 'Dec 1', tasks: 18 },
+  { day: 'Dec 2', tasks: 21 },
+  { day: 'Dec 3', tasks: 17 },
+  { day: 'Dec 4', tasks: 26 },
+  { day: 'Dec 5', tasks: 31 },
+  { day: 'Dec 6', tasks: 29 },
+  { day: 'Dec 7', tasks: 34 },
+];
+
+export default function Releases() {
+  return (
+    <BarChart
+      label="Tasks done by day"
+      data={days}
+      x="day"
+      series={[{ key: 'tasks', label: 'Tasks' }]}
+      events={[
+        { at: 'Dec 4', label: 'New tool' },
+        { at: 'Dec 7', label: 'Release 2.0' },
+      ]}
+    />
+  );
+}
+```
+
+<!-- props: ChartEvent -->
+
 ## 整体的各个部分 {#parts-of-a-whole}
 
 `DonutChart` 用圆环显示整体的各个部分，旁边写着每部分的数字和比例。它适合部分不多、总和有意义的情况。超过约六个时，请把小的合并为“其他”，
@@ -1011,7 +1047,7 @@ export default function Profit() {
 - 对屏幕阅读器来说，`DonutChart`、`BarList`、`Treemap`、`Funnel`、`Waterfall`、`Sankey`、`HostMap` 和 `ServiceMap` 是列表，每个数字都写了出来。`Gauge` 是仪表，`FlameGraph` 是树。
 - 散点图的点同时也是一个列表，用方向键从一个点到下一个点。表格中有全部的点。
 - `TimeSeriesChart` 是沿时间移动的滑块，会朗读该处的数字。`events` 的内容在表格之前朗读。
-- `marks` 的名称和数字在表格之前朗读。
+- `marks` 的名称和数字在表格之前朗读。柱状图和折线图的 `events` 也一样，并且在表格中写在行名称之后。
 - 悬停时显示的数字与表格中的相同。指针不动时，按 <kbd>Esc</kbd> 可以收起它们。
 - 用手指轻触一个位置，也会显示那里的数字。为此，图表会在轻触或点击时获得焦点。<kbd>Tab</kbd> 键不会停在它上面。
 - 迷你图是一张图片：它的 `label` 说明它显示什么。
@@ -1059,4 +1095,4 @@ export const style = `<style>${css.join('\n')}</style>`;
 任何有两条数值轴的图表。这类图表请使用图表库，并把上面的图表颜色交给它。
 世界地图在 [`@najimu/maps`](./maps.md) 中。
 
-<!-- translated from: f046b84b59b9 -->
+<!-- translated from: 8fa83e3b25fa -->

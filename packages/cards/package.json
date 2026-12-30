@@ -1,6 +1,6 @@
 {
   "name": "@najimu/cards",
-  "version": "0.2.1-alpha.7",
+  "version": "0.2.1-alpha.8",
   "private": true,
   "description": "Payment cards, member cards and tickets for React, Preact and hono/jsx",
   "keywords": [

@@ -5,10 +5,18 @@
 
 ```sh
 bun add @najimu/ui         # 0.2.0
-bun add @najimu/ui@alpha   # 0.2.1-alpha.7
+bun add @najimu/ui@alpha   # 0.2.1-alpha.8
 ```
 
 アプリで使う `@najimu` のパッケージは、全部同じ版にそろえてください。
+
+## 0.2.1-alpha.8 {#021-alpha8}
+
+- `BarChart` と `LineChart` に `events` を渡すと、リリースなど、その行で起きたことを縦の線と短い名前で出せます。`TimeSeriesChart` と同じ形です
+- `Tree` の項目に、`NavList` と同じ `href`・`mark`・`actions`・`section` を付けられます
+- `Menu` は `open` でアプリから開けて、項目を関数で渡すと開くときに作り、`header` で上に説明を出せます。`checked` のある項目も `closesMenu` で閉じます
+- `nav` のある `AppLayout` の中で行が出入りするとき、ページ全体のスタイルを計算し直さなくなり、要素の多い画面が速くなりました
+- スマホの幅で、行の名前を `<th>` で書いた長い `Table` の行の出し入れが、ずっと速くなりました
 
 ## 0.2.1-alpha.7 {#021-alpha7}
 
@@ -248,4 +256,4 @@ bun add @najimu/ui@alpha   # 0.2.1-alpha.7
 - [0.1.1](https://github.com/aozame-io/najimu/releases/tag/v0.1.1): `Carousel` と `EventTimeline` を直し、`ScatterChart` で日付と時刻を使えるようにしました。[ページを調べる道具](./components/page-tools.md)も入りました
 - [0.1.0](https://github.com/aozame-io/najimu/releases/tag/v0.1.0): 最初の版です
 
-<!-- translated from: dd37537abb23 -->
+<!-- translated from: 643c25c865ef -->

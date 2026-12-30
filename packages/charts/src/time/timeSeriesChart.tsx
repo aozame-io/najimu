@@ -166,7 +166,7 @@ export function TimeSeriesChart({
             {events.map(({ from: at, to: over, label: name, color }) => (
               <span
                 key={`${at} ${name}`}
-                className={cx(s['event'], over !== null && s['is-span'])}
+                className={cx(chart['event'], over !== null && chart['is-span'])}
                 style={styleOf({
                   left: `${placeOf(across, at)}%`,
                   ...(over === null ? {} : { right: `${100 - placeOf(across, over)}%` }),
