@@ -8,7 +8,7 @@ import { createTyped } from '../select/typed';
 import { treeMove, type Shown, type TreeItem } from './treeNav';
 import { createTreeRows, isGap, type Part, type Seen } from './treeRows';
 import { failedView, loadingView, rowView, type TreeLines, type TreeRow } from './treeRowView';
-import { watchGaps } from './treeSight';
+import { createGapWatch } from './treeSight';
 
 import s from './treeItems.module.css';
 
@@ -96,6 +96,7 @@ export function TreeRows<T extends TreeItem>(
   const treeRef = useRef<HTMLUListElement>(null);
   const typedRef = useRef(createTyped());
   const rows = useRef(createTreeRows<T, ReactNode>()).current;
+  const gapWatch = useRef(createGapWatch()).current;
   /** Where the keys were, and what was chosen then: another choice takes the Tab key with it. */
   const [last, setLast] = useState<{ id: string; selected: string | undefined } | undefined>(
     undefined,
@@ -231,20 +232,17 @@ export function TreeRows<T extends TreeItem>(
         ? loadingView(from, lines)
         : undefined,
   });
+  useEffect(() => () => gapWatch.stop(), [gapWatch]);
   useEffect(() => {
-    if (next === 'none') return undefined;
-    if (next === 'sight') {
-      const tree = treeRef.current;
-      if (tree === null) return undefined;
-      return watchGaps(tree, {
-        onSeen: (ranges, room) =>
-          setSeen(([before]) => [
-            { list, ranges, room },
-            ...(before === undefined ? [] : [before]),
-          ]),
+    const tree = treeRef.current;
+    if (next !== 'sight') gapWatch.stop();
+    else if (tree !== null)
+      gapWatch.update(tree, {
+        onSeen: (range) =>
+          setSeen(([before]) => [{ list, range }, ...(before === undefined ? [] : [before])]),
         onAll: () => setIsAll(true),
       });
-    }
+    if (next !== 'round') return undefined;
     // After the frame that shows the first ones, and with room for what the user does meanwhile
     const timer = setTimeout(() => setRound((round) => round + 1));
     return () => clearTimeout(timer);

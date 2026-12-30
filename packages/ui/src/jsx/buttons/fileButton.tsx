@@ -22,10 +22,12 @@ export function FileButton({
   directory = false,
   onFiles,
   onRefuse,
+  onCancel,
   disabled,
   ...props
 }: FileButtonProps) {
   const inputRef = useRef<HTMLInputElement>(null);
+  const options = { accept, ...(onCancel && { onCancel }) };
   return (
     <>
       {/* Before the button, whose place at the end of a group it would take */}
@@ -38,10 +40,10 @@ export function FileButton({
         {...(directory ? FOLDER : {})}
         disabled={disabled}
         onChange={(e: FieldEvent) =>
-          takeFiles(inputOf(e), { accept, onFiles, ...(onRefuse && { onRefuse }) })
+          takeFiles(inputOf(e), { ...options, onFiles, ...(onRefuse && { onRefuse }) })
         }
       />
-      <Button {...props} disabled={disabled} onClick={() => openField(inputRef.current, accept)} />
+      <Button {...props} disabled={disabled} onClick={() => openField(inputRef.current, options)} />
     </>
   );
 }

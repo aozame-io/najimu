@@ -52,25 +52,34 @@ describe('more than two thousand rows', () => {
     Object.assign(globalThis, { IntersectionObserver: Observer });
   });
   afterEach(() => Object.assign(globalThis, { IntersectionObserver: real }));
-  /** The browser says that these rows of a gap are in sight. Each row is 10px high. */
-  const tell = (from: number, to: number): void => {
-    const watch = watches.findLast(({ isOn }) => isOn);
-    const entries = (watch?.gaps ?? []).map((target) => {
-      const [first = 0, count = 0] = target.dataset['gap']?.split(' ').map(Number) ?? [];
-      const [top, bottom] = [Math.max(first, from) * 10, Math.min(first + count, to) * 10];
-      return {
-        target,
-        isIntersecting: top < bottom,
-        boundingClientRect: { top: first * 10, height: count * 10 },
-        intersectionRect: { top, bottom },
-      };
-    });
-    watch?.tell(entries as unknown as IntersectionObserverEntry[], {} as IntersectionObserver);
+  /**
+   * The window shows 20 rows of 10px, and a quarter more on both sides counts as close: 5 rows and a
+   * bit. happy-dom gives nothing a height.
+   */
+  let scrolled = 0;
+  beforeEach(() => {
+    scrolled = 0;
+    Object.defineProperty(globalThis, 'innerHeight', { value: 200, configurable: true });
+    const heights = function heights(this: HTMLElement): Partial<DOMRect> {
+      if (this.dataset['box'] !== undefined) return { top: 0, height: 80, bottom: 80 };
+      const gap = this.dataset['gap']?.split(' ').map(Number);
+      const place = Number(this.dataset['item']?.slice(1));
+      const [from = 0, count = 0] = gap ?? [Number.isNaN(place) ? 0 : place, 1];
+      const top = from * 10 - scrolled;
+      return { top, height: count * 10, bottom: top + count * 10 };
+    };
+    Object.assign(HTMLElement.prototype, { getBoundingClientRect: heights });
+  });
+  afterEach(() => Reflect.deleteProperty(HTMLElement.prototype, 'getBoundingClientRect'));
+  const tell = (): void => {
+    const entries = [{ isIntersecting: true }] as IntersectionObserverEntry[];
+    watches.findLast(({ isOn }) => isOn)?.tell(entries, {} as IntersectionObserver);
   };
-  /** The same, and waits: what is drawn then is watched anew. */
-  const see = async (from: number, to: number): Promise<void> => {
+  /** Scrolls to a row, and the browser tells. What is drawn then is watched anew. */
+  const see = async (from: number): Promise<void> => {
     const before = watches.length;
-    tell(from, to);
+    scrolled = from * 10;
+    tell();
     await waitFor(() => watches.length > before);
   };
   const has = (id: string): boolean => all(`[data-item="${id}"]`).length === 1;
@@ -81,15 +90,12 @@ describe('more than two thousand rows', () => {
     expect(rows().length).toBeLessThan(200);
     // It is not on its way: nothing comes before someone scrolls
     expect(one('[role="tree"]').hasAttribute('aria-busy')).toBe(false);
-    await see(3000, 3020);
+    await see(3000);
     expect(has('i3000')).toBe(true);
     expect(has('i3019')).toBe(true);
     expect(row('i3000').getAttribute('aria-posinset')).toBe('3001');
     expect(row('i3000').getAttribute('aria-setsize')).toBe(String(COUNT));
-    await see(4500, 4520);
-    expect(has('i4500')).toBe(true);
-    // What was there the last time stays for one more
-    await see(1500, 1520);
+    await see(4500);
     expect(has('i4500')).toBe(true);
     expect(has('i3000')).toBe(false);
     // What the Tab key comes to stays
@@ -102,7 +108,7 @@ describe('more than two thousand rows', () => {
     await goInto('i5');
     draw(ui.Tree<TreeItem>, { ...props, selected: 'i4000' });
     await waitFor(() => has('i4000'));
-    await see(2000, 2020);
+    await see(2000);
     expect(has('i2000')).toBe(true);
     expect(document.activeElement).toBe(row('i5'));
     expect(has('i4000')).toBe(true);
@@ -134,22 +140,67 @@ describe('more than two thousand rows', () => {
     for (let from = 100; from < COUNT / 2; from += 300) {
       drawApp('i1');
       // oxlint-disable-next-line no-await-in-loop -- the same
-      await see(from, from + 20);
+      await see(from);
       // The app drew at the same moment: what came in sight is there all the same
       expect(has(`i${String(from)}`)).toBe(true);
     }
-    // 197 rows of 10px fit in the window and the room around it: that on both sides of the last two
-    expect(rows().length).toBeLessThan(900);
+    // The 20 in sight, 6 and 6 that are close, 6 and 6 around them, and the chosen one
+    expect(rows().length).toBeLessThan(50);
     drawn = 0;
     drawApp('i2');
     await waitFor(() => row('i2').getAttribute('aria-selected') === 'true');
     expect(drawn).toBe(rows().length);
   }, 30_000);
 
+  test('scrolling a little keeps what was in sight, and nothing is drawn where no gap is close', async () => {
+    draw(ui.Tree<TreeItem>, props);
+    await waitFor(() => watches.length > 0);
+    await see(3000);
+    await see(3010);
+    expect([has('i3000'), has('i3010'), has('i3029')]).toEqual([true, true, true]);
+    const before = watches.length;
+    // The browser told of a gap, and since then it went out of sight again
+    scrolled = 30_050;
+    tell();
+    await Bun.sleep(50);
+    expect(watches.length).toBe(before);
+  });
+
+  test('while the gaps are the same, one watch goes on, and what it tells is of the last list', async () => {
+    const more = (prefix: string): TreeItem[] =>
+      props.items.map(({ id }) => ({ id, title: `${prefix} ${id}` }));
+    draw(ui.Tree<TreeItem>, props);
+    await waitFor(() => watches.length > 0);
+    await see(3000);
+    await Bun.sleep(50);
+    const before = watches.length;
+    draw(ui.Tree<TreeItem>, { ...props, items: more('a') });
+    draw(ui.Tree<TreeItem>, { ...props, items: more('b') });
+    await waitFor(() => row('i3000').textContent === 'b i3000');
+    await Bun.sleep(50);
+    expect(watches.length).toBe(before);
+    expect(watches.filter(({ isOn }) => isOn)).toHaveLength(1);
+    await see(4000);
+    expect(row('i4000').textContent).toBe('b i4000');
+    clear();
+    await waitFor(() => watches.every(({ isOn }) => !isOn));
+  });
+
+  test('a box that scrolls cuts off what is outside of it', async () => {
+    const Box = () =>
+      jsx('div', { style: { overflowY: 'auto' }, 'data-box': '', children: jsx(ui.Tree, props) });
+    draw(Box, {});
+    await waitFor(() => watches.length > 0);
+    await see(3000);
+    expect(has('i3007')).toBe(true);
+    // 8 in sight, 3 and 3 that are close, 6 and 6 around them, and the first one
+    expect(rows().length).toBeLessThan(30);
+  });
+
   test('what is in sight stays where a row comes in above it', async () => {
     draw(ui.Tree<TreeItem>, props);
     await waitFor(() => watches.length > 0);
-    await see(3000, 3020);
+    await see(3000);
     const items = [{ id: 'new', title: 'new' }, ...props.items];
     draw(ui.Tree<TreeItem>, { ...props, items });
     await waitFor(() => has('new'));
@@ -175,8 +226,7 @@ describe('more than two thousand rows', () => {
       });
     draw(Area, {});
     await waitFor(() => watches.length > 0);
-    // Then nothing is left out, and so nothing is watched anew
-    tell(0, 0);
+    tell();
     await waitFor(() => rows().length === COUNT, 20_000);
   }, 30_000);
 });

@@ -34,9 +34,6 @@ const rowsOf = (parts: Part<View>[]): string[] =>
 const total = (parts: Part<View>[]): number =>
   flat(parts).reduce<number>((sum, part) => sum + (typeof part === 'number' ? part : 1), 0);
 
-/** So many rows on either side can be in sight at the same time. */
-const ROOM = 60;
-
 /** `folders` items with `files` each. What is in the `failed` ones did not all come. */
 const treeOf = (folders: number, files: number, failed: number[]): TreeItem[] =>
   Array.from({ length: folders }, (_, f) => ({
@@ -150,7 +147,7 @@ describe('the rows of a tree', () => {
       let seen: Seen[] = [];
       const drawAt = (from: number, all = false) => {
         // The last two, as the tree keeps them
-        seen = [{ list: shown.list, ranges: [[from, from + 20]], room: ROOM }, ...seen.slice(0, 1)];
+        seen = [{ list: shown.list, range: [from, from + 20] }, ...seen.slice(0, 1)];
         // An app may make its items anew each time it draws
         return rows.draw(isAnew ? rows.shown([...items], open) : shown, {
           selected: undefined,
@@ -172,9 +169,9 @@ describe('the rows of a tree', () => {
         expect([...places.slice(from, from + 20), current, `f${String(at)}`, kept]).toSatisfy(
           (needed: string[]) => needed.every((id) => now.has(id)),
         );
-        // What was in sight the last two times with the room around it, 10 rows on both sides of the
+        // What was in sight with 6 rows on both sides, and the time before where it is close by, the
         // chosen one, the held one, and the folders
-        expect(now.size).toBeLessThanOrEqual(2 * (20 + 2 * ROOM) + 21 + 1 + folders);
+        expect(now.size).toBeLessThanOrEqual(20 + 2 * 6 + 20 + 1 + 1 + folders);
         // Each gap says which row it starts with
         let place = 0;
         const walk = (inside: Part<View>[]): void =>

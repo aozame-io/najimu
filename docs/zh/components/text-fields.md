@@ -210,7 +210,7 @@ export default function AddPictures() {
 }
 ```
 
-在窗口中也可能选到不符合 `accept` 的文件，它们会交给 `onRefuse`。
+在窗口中也可能选到不符合 `accept` 的文件，它们会交给 `onRefuse`。没有选择文件就关闭窗口时，会调用 `onCancel`。
 
 加上 `directory` 后可以选择整个文件夹，原来的位置见每个文件的 `webkitRelativePath`。`pickFiles` 可以从菜单的项目或快捷键打开同样的窗口：
 
@@ -276,4 +276,4 @@ export default function Attachments() {
 
 <!-- props: UploadList Upload -->
 
-<!-- translated from: 1f0596d7c147 -->
+<!-- translated from: 79dab3f006cb -->
