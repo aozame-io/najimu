@@ -12,7 +12,7 @@ Put this into the `AGENTS.md` or `CLAUDE.md` of your project, and change the ent
 
 Build the screens with Najimu: `@najimu/ui` and the other `@najimu` packages.
 
-- Before you use a component, find its page in https://aozame-io.github.io/najimu/alpha/llms.txt and
+- Before you use a component, find its page in https://aozame-io.github.io/najimu/llms.txt and
   read it. It has examples and a table of the props.
 - Use no prop that is neither there nor in the types of the installed package, such as
   `node_modules/@najimu/ui/react/types/`.
@@ -29,11 +29,10 @@ Markdown, with the tables of the props. The other languages have their own, such
 
 To hand over a single page, press **Copy page** above its title. It copies the same Markdown, with the address and the version of the page.
 
-| Version                               | Address                                             |
-| ------------------------------------- | --------------------------------------------------- |
-| The released one, `@najimu/ui`        | <https://aozame-io.github.io/najimu/llms.txt>       |
-| The alpha, `@najimu/ui@alpha`         | <https://aozame-io.github.io/najimu/alpha/llms.txt> |
-| The main branch, not all of it on npm | <https://aozame-io.github.io/najimu/main/llms.txt>  |
+| Version                               | Address                                            |
+| ------------------------------------- | -------------------------------------------------- |
+| The released one, `@najimu/ui`        | <https://aozame-io.github.io/najimu/llms.txt>      |
+| The main branch, not all of it on npm | <https://aozame-io.github.io/najimu/main/llms.txt> |
 
 Give it the one of the version that your app has. Otherwise it reads of props that you do not have.
 
@@ -43,7 +42,7 @@ The [catalog](https://aozame-io.github.io/najimu/catalog/) has every component i
 Context Protocol): find a component, read its props, and see the code of an example. For Claude Code:
 
 ```sh
-claude mcp add najimu -- bunx --package @soroe/soroe soroe mcp https://aozame-io.github.io/najimu/alpha/catalog/
+claude mcp add najimu -- bunx --package @soroe/soroe soroe mcp https://aozame-io.github.io/najimu/catalog/
 ```
 
 For other assistants, in their list of servers:
@@ -58,7 +57,7 @@ For other assistants, in their list of servers:
         "@soroe/soroe",
         "soroe",
         "mcp",
-        "https://aozame-io.github.io/najimu/alpha/catalog/"
+        "https://aozame-io.github.io/najimu/catalog/"
       ]
     }
   }
@@ -66,7 +65,7 @@ For other assistants, in their list of servers:
 ```
 
 Without Bun, `npx` in place of `bunx` works too. The first start then takes a while, because it downloads a Bun of about 160 MB. The addresses of the
-versions are as above: `catalog/`, `alpha/catalog/` and `main/catalog/`.
+versions are as above: `catalog/` and `main/catalog/`.
 
 ## Check what it made
 
