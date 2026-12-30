@@ -168,6 +168,17 @@ describe('the editor', () => {
     expect(one('[role="region"]').getAttribute('aria-label')).toBe('Payroll');
     expect(row('new').getAttribute('aria-selected')).toBe('true');
   });
+  test('an empty name is no mistake before it is sent', async () => {
+    await show();
+    await press(row('sales'));
+    await press(button('Edit department'));
+    await type(field('Name'), '');
+    expect(one('dialog[open]').textContent).not.toContain('Give the department a name.');
+    await press(button('Save'));
+    expect(one('dialog[open]').textContent).toContain('Give the department a name.');
+    await type(field('Name'), 'Selling');
+    expect(one('dialog[open]').textContent).not.toContain('Give the department a name.');
+  });
   test('names and moves a department, but not into itself', async () => {
     const onChange = await show();
     await press(row('sales'));

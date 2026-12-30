@@ -61,3 +61,9 @@ export async function waitFor(ready: () => boolean, ms = 5000): Promise<void> {
 /** How Safari tells of the Enter that takes a Japanese word: `isComposing` is already false. */
 // oxlint-disable-next-line typescript/no-deprecated -- what Safari does
 export const IN_CONVERSION: KeyboardEventInit = { keyCode: 229 };
+
+/** The URL a `fetch` stand-in was called with. */
+export function urlOf(input: string | URL | Request): string {
+  if (typeof input === 'string') return input;
+  return input instanceof URL ? input.href : input.url;
+}

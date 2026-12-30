@@ -75,3 +75,8 @@ test('nothing is told once another file is there', async () => {
   await looking;
   expect(told).toEqual([]);
 });
+
+test('a comment on a whole page is at its top', async () => {
+  const { last } = await located([threadOf({ page: 1 })], fileOf(['a']));
+  expect(last?.get('one')).toEqual({ page: 1, down: 0 });
+});
