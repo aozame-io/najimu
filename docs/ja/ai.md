@@ -31,7 +31,7 @@ Build the screens with Najimu: `@najimu/ui` and the other `@najimu` packages.
 リンクの先は Markdown のページで、props の表も付いています。日本語のものは `ja/llms.txt` にあります。
 
 ページには長いものもあります。そこで、部品と関数には 1 つずつ、短い `parts/{name}.md` も用意しています。読み込み方、見本、props と、その中に出てくる型が
-書いてあります。たとえば [`parts/DataTable.md`](https://aozame-io.github.io/najimu/alpha/parts/DataTable.md) です。
+書いてあります。たとえば <https://aozame-io.github.io/najimu/alpha/parts/DataTable.md> です。
 
 1 ページだけ渡したいときは、題名の上の「ページをコピー」を押してください。同じ Markdown が、ページの URL と版を付けてコピーされます。
 
@@ -84,4 +84,4 @@ Bun が入っていないパソコンでは、`bunx` を `npx` に替えても�
 
 Claude のアーティファクトでも、ビルドせずに Najimu を使えます。[Claude のアーティファクトとビルドしないページ](./artifacts.md)を見てください。
 
-<!-- translated from: ad09989816f7 -->
+<!-- translated from: 111702cd6df7 -->

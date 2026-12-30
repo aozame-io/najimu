@@ -33,7 +33,7 @@ own, such as `ja/llms.txt`.
 
 A page can be long. Every component and every function also has a short one of its own, `parts/{name}.md`: how to import it, its examples, its props
 and the types in them. An example is
-[`parts/DataTable.md`](https://aozame-io.github.io/najimu/alpha/parts/DataTable.md).
+<https://aozame-io.github.io/najimu/alpha/parts/DataTable.md>.
 
 To hand over a single page, press **Copy page** above its title. It copies the same Markdown, with the address and the version of the page.
 
