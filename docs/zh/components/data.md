@@ -419,6 +419,21 @@ const items: TreeItem[] = [
 
 在行上按 Enter 会打开链接，按 Tab 会从该行移到它的按钮。方向键会跳过小标题。使用鼠标时，只显示所指的行上的按钮。
 
+加上 `collapsible: true` 的小标题可以像文件夹一样展开和折叠。如果 `expanded` 中没有它的 `id`，就以折叠状态开始。这时方向键会移到小标题上，它也可以有
+`actions`。`label` 代替标题绘制，例如把搜索到的部分加粗；`name` 是屏幕阅读器读出的行名称。
+
+要给每行加上菜单，请把 `menu` 传给树。它只为打开菜单的那一行调用，比在几千行的 `actions` 中各放一个 `Menu` 轻得多。带 `menu: false` 的项目没有按钮。
+
+```tsx nocheck
+<Tree
+  label="Reports"
+  items={items}
+  expanded={expanded}
+  onExpand={setExpanded}
+  menu={(item) => <MenuItem title="Rename" onClick={() => rename(item.id)} />}
+/>
+```
+
 要自己绘制行的内容，请用 `children`。在行上按 Enter 会按下其中第一个链接或按钮。有几千个项目也没问题：先显示看得见的部分，其余随后补上，所以浏览器的查找也能找到全部项目。
 
 显示的行超过 2,000 行时，为了保持流畅，页面上只有看得见的部分附近的行。其余的行用浏览器的查找找不到，打印时也不会出现，请为树加一个筛选栏。按键可以到达所有行，用 `selected` 选中的行也始终在页面上。在 `DragArea` 中，无论有多少行，都会全部放在页面上。如果绘制一行很慢，或者应用在指针每次移动时都重新绘制树，请调低这个数，例如 `wholeUpTo={100}`。使用 `wholeUpTo={Infinity}` 时，始终放置所有行。
@@ -1089,4 +1104,4 @@ export default function Results() {
 
 <!-- props: Highlight -->
 
-<!-- translated from: 755b1194c005 -->
+<!-- translated from: 6b44c40c9bb2 -->

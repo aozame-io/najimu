@@ -94,7 +94,11 @@ export type TreeRows<T extends TreeItem, V> = {
 };
 
 const isSameRow = (a: Shown, b: Shown): boolean =>
-  a.item === b.item && a.level === b.level && a.place === b.place && a.count === b.count;
+  a.item === b.item &&
+  a.level === b.level &&
+  a.flat === b.flat &&
+  a.place === b.place &&
+  a.count === b.count;
 
 /** Leaves rows out. Those one after the other are one gap, which only this list has: it can grow. */
 function leaveOut<V>(parts: Part<V>[], more: Gap): void {

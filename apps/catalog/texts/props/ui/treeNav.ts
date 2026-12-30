@@ -27,9 +27,31 @@ export default {
       ja: '行の終わりに置く、独立したボタン。`Menu` など。マウスでは、乗せている行だけに見えます。キーでは、行から Tab で移ります。',
       zh: '放在行尾的独立按钮，例如 `Menu`。使用鼠标时，只在所指的行上显示。使用键盘时，用 Tab 从该行移过去。',
     },
-  'A small heading over its `children`, which are always there and not indented. The keys pass it by. Not in another section.':
+  'A small heading over its `children`, which are always there and not indented. The keys pass it by, so it has no `actions`. Not in another section.':
     {
-      ja: '`children` の上に出す小さい見出しにします。中身はいつも見えていて、字下げしません。キーは見出しを飛ばします。見出しの中に見出しは置けません。',
-      zh: '让它成为 `children` 上方的小标题。里面的内容始终显示，也不缩进。键盘移动时会跳过它。不能放在另一个小标题里。',
+      ja: '`children` の上に出す小さい見出しにします。中身はいつも見えていて、字下げしません。キーは見出しを飛ばすので、`actions` は付けられません。見出しの中に見出しは置けません。',
+      zh: '让它成为 `children` 上方的小标题。里面的内容始终显示，也不缩进。键盘移动时会跳过它，因此不能有 `actions`。不能放在另一个小标题里。',
     },
+  'For a `section`: it opens and closes as the other items do, with `expanded`. The keys then come to the heading, and it can have `actions`. A press on it does not choose it.':
+    {
+      ja: '`section` 用です。ほかの項目と同じように `expanded` で開け閉めします。キーで見出しに移れるようになり、`actions` も付けられます。押しても、選んだことにはなりません。',
+      zh: '用于 `section`：和其他项目一样，用 `expanded` 展开和折叠。这时键盘可以移到小标题上，也可以有 `actions`。点击它不会选中它。',
+    },
+  'The words that show. The letters on the keyboard go by them, and what is chosen is told with them.':
+    {
+      ja: '画面に出る言葉。文字キーでの移動や、選んだ項目を伝えるときにも使います。',
+      zh: '显示的文字。按字母键移动、说明所选项目时也会用到。',
+    },
+  'Drawn in place of the `title`: with the part that was searched for in bold.': {
+    ja: '`title` の代わりに描くもの。検索に合った部分を太字にするときなどに使います。',
+    zh: '代替 `title` 绘制的内容，例如把搜索到的部分加粗。',
+  },
+  'What a screen reader says for the row, in place of the words in it.': {
+    ja: '行の中の言葉の代わりに、読み上げソフトが読む名前。',
+    zh: '屏幕阅读器读出的名称，代替该行中的文字。',
+  },
+  '`false`: this row has no button for the `menu` of the tree.': {
+    ja: '`false` にすると、この行には木の `menu` のボタンが付きません。',
+    zh: '设为 `false` 时，该行没有树的 `menu` 按钮。',
+  },
 };

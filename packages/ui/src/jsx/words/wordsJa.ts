@@ -79,6 +79,7 @@ export const ja: Words = {
   more: (count) => `ほか ${String(count)} 人`,
   levels: (count) => `ほか ${String(count)} 階層`,
   edit: (label) => `${label}を編集`,
+  actionsFor: (title) => `${title}の操作`,
   details: '詳細',
   seek: '再生位置',
   timeOf: (time, total) => `${total} のうち ${time}`,

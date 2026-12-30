@@ -67,6 +67,8 @@ export type CommonWords = {
   levels: (count: number) => string;
   /** InlineEdit: the button that turns the text into a field. */
   edit: (label: string) => string;
+  /** Tree: the button that opens the menu of a row: `Actions for Button`. */
+  actionsFor: (title: string) => string;
   /** ErrorPage: the line that opens the technical message. */
   details: string;
   /** Players: the name of the line that shows where a sound or a video is, and of its volume. */
@@ -160,6 +162,7 @@ export const enCommon: CommonWords = {
   more: (count) => `${String(count)} more`,
   levels: (count) => `${String(count)} more levels`,
   edit: (label) => `Edit ${label}`,
+  actionsFor: (title) => `Actions for ${title}`,
   details: 'Details',
   seek: 'Seek',
   timeOf: (time, total) => `${time} of ${total}`,

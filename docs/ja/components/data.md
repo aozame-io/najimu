@@ -421,6 +421,23 @@ const items: TreeItem[] = [
 
 行で Enter を押すとリンクが開き、Tab で行からボタンへ移ります。矢印キーは見出しを飛ばします。マウスでは、乗せている行のボタンだけが見えます。
 
+`collapsible: true` を付けた見出しは、フォルダと同じように開け閉めできます。`expanded` に `id` が無ければ、閉じた状態で始まります。矢印キーで
+見出しに移れるようになり、`actions` も付けられます。`label` は題の代わりに描く物で、検索に合った部分を太字にするときなどに使います。`name` は、
+読み上げソフトが読む行の名前です。
+
+行ごとにメニューを付けるには、木に `menu` を渡します。メニューを開いた行の分だけ呼ばれるので、何千行もの `actions` に `Menu` を置くよりずっと
+軽くなります。`menu: false` の項目には、ボタンが付きません。
+
+```tsx nocheck
+<Tree
+  label="Reports"
+  items={items}
+  expanded={expanded}
+  onExpand={setExpanded}
+  menu={(item) => <MenuItem title="Rename" onClick={() => rename(item.id)} />}
+/>
+```
+
 行の中身を自分で描くときは `children` を使います。行で Enter を押すと、中の最初のリンクかボタンが押されます。項目は何千あってもかまいません。見える分を先に出し、残りをすぐ後から足すので、ブラウザーの検索でも全部見つかります。
 
 開いている行が 2,000 を超えると、速さを保つために、見えている所の近くの行だけをページに置きます。残りの行は、ブラウザーの検索でも印刷でも出ないので、絞り込む欄を付けてください。キーではどの行にも行けて、`selected` で選んだ行はいつもページにあります。`DragArea` の中では、何行あっても全部を置きます。行を描くのが重いときや、ポインターを動かすたびに木を描き直すアプリでは、`wholeUpTo={100}` のように、この数を下げてください。`wholeUpTo={Infinity}` なら、いつも全部を置きます。
@@ -1098,4 +1115,4 @@ export default function Results() {
 
 <!-- props: Highlight -->
 
-<!-- translated from: 755b1194c005 -->
+<!-- translated from: 6b44c40c9bb2 -->
