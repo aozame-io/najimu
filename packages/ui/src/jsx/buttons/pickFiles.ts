@@ -15,6 +15,8 @@ export type PickFilesOptions = {
   onFiles: (files: File[]) => void;
   /** Files that `accept` does not name, which the window of the system lets people choose. Say so. */
   onRefuse?: (files: File[]) => void;
+  /** The window was closed without a file. For an app that waits: one of the three always comes. */
+  onCancel?: () => void;
 };
 
 /** Endings that an iPhone knows. Files with another one are gray there, and cannot be chosen. */
@@ -37,19 +39,27 @@ export function acceptOn(accept: string, os: string): string {
 }
 
 /** Opens the window of the system for a file field. Only in answer to a press or a key. */
-export function openField(input: HTMLInputElement | null, accept: string): void {
+export function openField(
+  input: HTMLInputElement | null,
+  { accept = '', onCancel }: Pick<PickFilesOptions, 'accept' | 'onCancel'>,
+): void {
   if (input === null) return;
   input.accept = acceptOn(accept, deviceOf(navigator).os);
+  // Not a prop: React only listens for it on a dialog
+  // oxlint-disable-next-line unicorn/prefer-add-event-listener -- the next press takes the place of this one
+  input.oncancel = () => onCancel?.();
   input.click();
 }
 
 /** Hands on what was chosen in a file field, and empties it. */
 export function takeFiles(
   input: HTMLInputElement | null,
-  { accept = '', onFiles, onRefuse }: PickFilesOptions,
+  { accept = '', onFiles, onRefuse, onCancel }: PickFilesOptions,
 ): void {
   const files = [...(input?.files ?? [])];
   if (input !== null) input.value = ''; // so that the same file can be chosen again
+  // A folder with nothing in it
+  if (files.length === 0) onCancel?.();
   const good = files.filter((file) => accepts(file, accept));
   if (good.length > 0) onFiles(good);
   if (good.length < files.length) onRefuse?.(files.filter((file) => !good.includes(file)));
@@ -72,5 +82,5 @@ export function pickFiles(options: PickFilesOptions): void {
   input.addEventListener('cancel', () => input.remove());
   // On the page while the window is open: Safari can forget one that is not
   document.body.append(input);
-  openField(input, options.accept ?? '');
+  openField(input, options);
 }

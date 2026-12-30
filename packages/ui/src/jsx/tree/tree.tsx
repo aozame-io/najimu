@@ -237,11 +237,8 @@ export function TreeRows<T extends TreeItem>(
       const tree = treeRef.current;
       if (tree === null) return undefined;
       return watchGaps(tree, {
-        onSeen: (ranges, room) =>
-          setSeen(([before]) => [
-            { list, ranges, room },
-            ...(before === undefined ? [] : [before]),
-          ]),
+        onSeen: (range) =>
+          setSeen(([before]) => [{ list, range }, ...(before === undefined ? [] : [before])]),
         onAll: () => setIsAll(true),
       });
     }

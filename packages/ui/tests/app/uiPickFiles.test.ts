@@ -40,7 +40,21 @@ describe('asking for files without a button', () => {
     expect(onRefuse.mock.calls).toEqual([[[text]]]);
     expect(field()).toBeNull();
   });
-  test('a window that is closed without a file says nothing', () => {
+  test('a window that is closed without a file, and a folder with nothing in it, tell so', () => {
+    const onFiles = mock<(files: File[]) => void>();
+    const onCancel = mock<() => void>();
+    ui.pickFiles({ onFiles, onCancel });
+    field()?.dispatchEvent(new Event('cancel'));
+    expect([field(), onCancel.mock.calls.length]).toEqual([null, 1]);
+    ui.pickFiles({ directory: true, onFiles, onCancel });
+    choose();
+    expect(onCancel).toHaveBeenCalledTimes(2);
+    // Files that do not fit are not a window that was closed
+    ui.pickFiles({ accept: 'image/*', onFiles, onCancel });
+    choose(text);
+    expect(onCancel).toHaveBeenCalledTimes(2);
+  });
+  test('without `onCancel` it says nothing', () => {
     const onFiles = mock<(files: File[]) => void>();
     ui.pickFiles({ directory: true, onFiles });
     expect(field()?.webkitdirectory).toBe(true);
