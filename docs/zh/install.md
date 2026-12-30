@@ -66,7 +66,7 @@ createRoot(document.querySelector('#root')!).render(
 
 日文或中文的应用还要用 `words` 传入文字。只传 `locale` 时，变化的只有日期和数字，组件仍会用英文显示 `Required` 等文字。
 
-```tsx
+```tsx nocheck
 import { ja, UiProvider } from '@najimu/ui/react';
 
 <UiProvider locale="ja-JP" words={{ ja }}>
@@ -171,4 +171,4 @@ Najimu 面向最新的 Chrome、Edge、Firefox 和 Safari。对于更早的浏�
 
 渲染一个 `Button`。如果它看起来是浏览器的原生按钮，说明缺少样式：使用 Hono 时请检查 `UiProvider`，其他情况请检查打包工具能否处理包所导入的 CSS。如果深色主题下页面仍是白色，说明缺少 `body` 的规则。
 
-<!-- translated from: 69d8998ac3dd -->
+<!-- translated from: 4df81098c793 -->

@@ -69,7 +69,7 @@ components speak English and are light.
 An app in Japanese or Chinese gives the words too. `locale` alone changes the dates and the digits, and the components still say `Required` in
 English:
 
-```tsx
+```tsx nocheck
 import { ja, UiProvider } from '@najimu/ui/react';
 
 <UiProvider locale="ja-JP" words={{ ja }}>

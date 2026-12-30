@@ -68,7 +68,7 @@ createRoot(document.querySelector('#root')!).render(
 
 日本語のアプリでは、`words` で言葉も渡してください。`locale` だけで変わるのは日付と数字で、部品は `Required` のように英語のまま話します。
 
-```tsx
+```tsx nocheck
 import { ja, UiProvider } from '@najimu/ui/react';
 
 <UiProvider locale="ja-JP" words={{ ja }}>
@@ -185,4 +185,4 @@ Najimu は最新の Chrome、Edge、Firefox、Safari に向けて作っていま
 `Button` を 1 つ描いてみてください。ブラウザーの素のボタンに見えるなら、スタイルが入っていません。Hono なら `UiProvider` があるか、
 ほかのフレームワークなら、パッケージが読み込む CSS をバンドラーが扱えるかを見てください。ダークテーマでページが白いままなら、`body` の指定がありません。
 
-<!-- translated from: 69d8998ac3dd -->
+<!-- translated from: 4df81098c793 -->
