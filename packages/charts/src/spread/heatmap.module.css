@@ -133,14 +133,12 @@
 
 /* The pointer goes through it to the next field */
 .tip {
-  position: absolute;
-  inset-block-end: calc(100% + var(--najimu-space-s));
-  inset-inline-start: 0;
-  z-index: var(--najimu-layer-raised);
-  display: none;
+  position: relative;
+  display: grid;
+  flex: none;
   gap: var(--najimu-space-2xs);
   width: max-content;
-  max-width: 200px;
+  max-width: min(200px, 100% - 2 * var(--najimu-space-m) - 2px);
   padding: var(--najimu-space-s) var(--najimu-space-m);
   color: var(--najimu-text);
   pointer-events: none;
@@ -150,12 +148,34 @@
   box-shadow: var(--najimu-shadow-m);
 }
 
-.field.is-end .tip {
-  inset-inline: auto 0;
+/* As wide as all fields of the row. The room before the number gives way where it would reach out of them */
+.tip-line {
+  --all: calc(100% + var(--najimu-space-2xs));
+
+  position: absolute;
+  inset-block-end: calc(100% + var(--najimu-space-s));
+  inset-inline-start: calc(var(--at) * -1 * var(--all));
+  z-index: var(--najimu-layer-raised);
+  display: none;
+  width: calc(var(--columns) * var(--all) - var(--najimu-space-2xs) - 2px);
+  pointer-events: none;
 }
 
-.field:hover .tip {
-  display: grid;
+.tip-line.is-end {
+  flex-direction: row-reverse;
+}
+
+.tip-line::before {
+  flex: 0 1 calc(var(--at) / var(--columns) * 100%);
+  content: "";
+}
+
+.tip-line.is-end::before {
+  flex-basis: calc((var(--columns) - var(--at) - 1) / var(--columns) * 100%);
+}
+
+.field:hover > .tip-line {
+  display: flex;
 }
 
 /* Escape puts the number away until the pointer comes back */

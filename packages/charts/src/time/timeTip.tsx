@@ -36,15 +36,17 @@ export function TimeTip({ left, time, happened, series, colors, textOf }: TimeTi
     series.length <= NAMED
       ? series
       : series.toSorted((a, b) => (b.value ?? -Infinity) - (a.value ?? -Infinity)).slice(0, NAMED);
+  const isEnd = left > 50;
+  const side = `calc(${isEnd ? 100 - left : left}% + var(--najimu-space-l))`;
   return (
     <div
-      className={cx(chart['tip'], chart['is-shown'], s['tip'])}
+      className={cx(chart['tip'], chart['is-shown'])}
       aria-hidden="true"
-      style={
-        left > 50
-          ? { right: `calc(${100 - left}% + var(--najimu-space-l))`, left: 'auto' }
-          : { left: `calc(${left}% + var(--najimu-space-l))` }
-      }
+      style={{
+        left: isEnd ? 'auto' : side,
+        right: isEnd ? side : 'auto',
+        maxWidth: `min(320px, 50cqi, calc(${isEnd ? left : 100 - left}% - var(--najimu-space-l) - var(--edges)))`,
+      }}
     >
       <div className={s['time']}>{time}</div>
       {happened.map(({ label, from, color }) => (

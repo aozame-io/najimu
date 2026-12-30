@@ -2,7 +2,7 @@
 /** @jsxImportSource #jsx */
 import { useState, type ReactElement } from '#jsx';
 
-import { cx } from '../shared/cx';
+import { cx, styleOf } from '../shared/cx';
 import type { ChartRow, ChartSeries } from '../shared/data';
 
 import s from '../shared/chart.module.css';
@@ -71,17 +71,14 @@ export function Columns({
   return (
     <div
       className={s['columns']}
+      style={styleOf({ '--columns': String(names.length) })}
       {...(onOpen === undefined ? {} : { role: 'group', 'aria-label': label })}
     >
       {names.map((name, row) => (
         <div
           // oxlint-disable-next-line react/no-array-index-key -- two rows may have the same name
           key={row}
-          className={cx(
-            s['column'],
-            hasLine && s['has-line'],
-            row >= names.length / 2 && s['is-end'],
-          )}
+          className={cx(s['column'], hasLine && s['has-line'])}
         >
           {onOpen === undefined ? null : (
             <button
@@ -98,19 +95,25 @@ export function Columns({
             />
           )}
           {renderColumn(row)}
-          <div className={s['tip']} aria-hidden={isHidden}>
-            {name}
-            {series.map(({ key, label: seriesName }, at) => {
-              const note = notes[row]?.[at] ?? '';
-              return (
-                <div key={key}>
-                  {renderKey(row, at)}
-                  <span>{seriesName}</span>
-                  <b>{texts[row]?.[at]}</b>
-                  {note === '' ? null : <span className={s['note']}>{note}</span>}
-                </div>
-              );
-            })}
+          <div
+            className={cx(s['tip-line'], row >= names.length / 2 && s['is-end'])}
+            style={styleOf({ '--at': String(row) })}
+            aria-hidden={isHidden}
+          >
+            <div className={s['tip']}>
+              {name}
+              {series.map(({ key, label: seriesName }, at) => {
+                const note = notes[row]?.[at] ?? '';
+                return (
+                  <div key={key}>
+                    {renderKey(row, at)}
+                    <span>{seriesName}</span>
+                    <b>{texts[row]?.[at]}</b>
+                    {note === '' ? null : <span className={s['note']}>{note}</span>}
+                  </div>
+                );
+              })}
+            </div>
           </div>
         </div>
       ))}

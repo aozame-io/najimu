@@ -128,12 +128,16 @@ export function Heatmap({
                   className={cx(
                     s['field'],
                     value === null ? s['is-gap'] : s[`is-${stepOf(value, low, high)}`],
-                    at >= columns.length / 2 && s['is-end'],
                   )}
                 >
-                  <span className={s['tip']}>
-                    <span className={s['tip-title']}>{`${name}, ${column}`}</span>
-                    <span className={s['tip-value']}>{value === null ? '–' : write(value)}</span>
+                  <span
+                    className={cx(s['tip-line'], at >= columns.length / 2 && s['is-end'])}
+                    style={styleOf({ '--at': String(at) })}
+                  >
+                    <span className={s['tip']}>
+                      <span className={s['tip-title']}>{`${name}, ${column}`}</span>
+                      <span className={s['tip-value']}>{value === null ? '–' : write(value)}</span>
+                    </span>
                   </span>
                 </span>
               );

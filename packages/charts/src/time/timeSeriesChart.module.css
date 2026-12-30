@@ -104,10 +104,6 @@ path.is-stacked {
   transform: translate(-50%, 50%);
 }
 
-div.tip {
-  max-width: min(320px, 50cqi);
-}
-
 .time {
   color: var(--najimu-text-muted);
 }

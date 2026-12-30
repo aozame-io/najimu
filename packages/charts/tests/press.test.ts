@@ -78,7 +78,7 @@ describe('a press', () => {
       expect(onOpen.mock.calls).toEqual([[DATA[1]]]);
       // What can be pressed is not hidden from screen readers, and what it says is not read twice
       expect(all('[aria-hidden] button')).toEqual([]);
-      expect(all('.najimu-tip:not([aria-hidden])')).toEqual([]);
+      expect(all('.najimu-tip-line:not([aria-hidden])')).toEqual([]);
     });
   });
 
