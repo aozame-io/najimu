@@ -8,10 +8,12 @@ import { cx, heightOf, markOf, styleOf, type ChartHeight } from './cx';
 import {
   axisWriterOf,
   colorsOf,
+  crowdedOf,
   knownMarks,
   namedEvery,
   nameOf,
   notesOf,
+  sideOf,
   valuesOf,
   writerOf,
   type ChartFormat,
@@ -181,6 +183,8 @@ export function Frame({
     namedEvery(names.length, mostNames ?? NAMES),
     namedEvery(names.length, (mostNames ?? NAMES) / 2),
   ];
+  const isWide = names.some((name) => name.length > SHORT);
+  const crowded = isWide ? crowdedOf(names.length, every, everyNarrow) : null;
   const key = (at: number, mine?: string): ReactElement => (
     <span
       className={cx(
@@ -238,21 +242,28 @@ export function Frame({
           className={cx(
             s['names'],
             mostNames !== undefined && s['are-long'],
-            names.some((name) => name.length > SHORT) && s['are-wide'],
+            isWide && s['are-wide'],
           )}
         >
-          {names.map((name, row) => (
-            <span
-              // oxlint-disable-next-line react/no-array-index-key -- two rows may have the same name
-              key={row}
-              className={cx(
-                row % everyNarrow !== 0 && s['is-extra'],
-                row % (everyNarrow * 2) !== 0 && s['is-rare'],
-              )}
-            >
-              {row % every === 0 ? name : ''}
-            </span>
-          ))}
+          {names.map((name, row) => {
+            const side = row % every === 0 ? sideOf(row, names.length, everyNarrow * 2) : null;
+            return (
+              <span
+                // oxlint-disable-next-line react/no-array-index-key -- two rows may have the same name
+                key={row}
+                className={cx(
+                  side !== null && s['is-near-end'],
+                  (row % everyNarrow !== 0 || row === crowded) && s['is-extra'],
+                  row % (everyNarrow * 2) !== 0 && s['is-rare'],
+                )}
+                style={
+                  side === null || side === 0 ? undefined : styleOf({ '--side': String(side) })
+                }
+              >
+                {row % every === 0 ? name : ''}
+              </span>
+            );
+          })}
         </div>
       </div>
       <MarkTexts marks={marks} write={writerOf(locale, axisFormat ?? format)} />

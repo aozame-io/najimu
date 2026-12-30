@@ -6,8 +6,9 @@ import { cx } from '../../shared/dom';
 import { startingWith, takeKey, type ListKeyEvent } from '../select/listNav';
 import { createTyped } from '../select/typed';
 import { treeMove, type Shown, type TreeItem } from './treeNav';
-import { createTreeRows, type Part } from './treeRows';
+import { createTreeRows, isGap, type Part, type Seen } from './treeRows';
 import { failedView, loadingView, rowView, type TreeLines, type TreeRow } from './treeRowView';
+import { watchGaps } from './treeSight';
 
 import s from './treeItems.module.css';
 
@@ -49,11 +50,12 @@ const rowOf = (target: unknown): HTMLElement | null =>
 
 /** A row or a group, or the room of the rows that are still to come, so that nothing jumps. */
 const partView = (part: Part<ReactNode>, i: number): ReactNode =>
-  typeof part === 'number' ? (
+  isGap(part) ? (
     <li
       key={`gap ${String(i)}`}
       role="none"
-      style={{ height: `calc(${String(part)} * var(--row-h, var(--najimu-control-m)))` }}
+      data-gap={`${String(part.from)} ${String(part.gap)}`}
+      style={{ height: `calc(${String(part.gap)} * var(--row-h, var(--najimu-control-m)))` }}
     />
   ) : (
     part
@@ -76,7 +78,9 @@ const groupView = (id: string, parts: Part<ReactNode>[]): ReactNode => (
 /**
  * Things inside of things, such as folders. The arrows go through it: to the side they open and
  * close. For two levels that always show, a `NavList` with headings is easier. Thousands of items
- * are fine: those in sight come first, and the others right after.
+ * are fine: those in sight come first, and the others right after. When more than 2,000 show, only
+ * those near what is in sight are on the page: the search of the browser does not find the others, so
+ * give it a field that filters.
  */
 export function TreeRows<T extends TreeItem>(
   props: TreeProps<T> & Inner & { 'aria-busy'?: 'true' | undefined },
@@ -91,6 +95,8 @@ export function TreeRows<T extends TreeItem>(
     undefined,
   );
   const [, setRound] = useState(0);
+  const [seen, setSeen] = useState<Seen>({ list: undefined, ranges: [] });
+  const [isAll, setIsAll] = useState(false);
   /** The item the keys went to when it was not on the page yet. It gets the focus once it is. */
   const wantedRef = useRef<string | undefined>(undefined);
   const shown = rows.shown(items, expanded, lines?.hasFailed);
@@ -118,6 +124,20 @@ export function TreeRows<T extends TreeItem>(
     tree?.addEventListener('focusin', onFocus);
     return () => tree?.removeEventListener('focusin', onFocus);
   }, [selected]);
+  useEffect(() => {
+    const tree = treeRef.current;
+    const onUse = ({ type, target }: Event): void => {
+      const id = rowOf(target)?.dataset['item'];
+      rows.hold(type === 'focusin' ? 'focus' : 'press', id);
+      if (type === 'focusin') wantedRef.current = undefined;
+    };
+    tree?.addEventListener('focusin', onUse);
+    tree?.addEventListener('pointerdown', onUse);
+    return () => {
+      tree?.removeEventListener('focusin', onUse);
+      tree?.removeEventListener('pointerdown', onUse);
+    };
+  }, [rows]);
 
   const goTo = (id: string | undefined): void => {
     if (id === undefined) return;
@@ -142,7 +162,8 @@ export function TreeRows<T extends TreeItem>(
   };
   const onKeyDown = (e: ListKeyEvent & { currentTarget: unknown; target: unknown }): void => {
     const row = rowOf(e.target);
-    const from = row?.dataset['item'] ?? at;
+    // Where the last key went, also when that row is not there yet
+    const from = wantedRef.current ?? row?.dataset['item'] ?? at;
     if (from === undefined) return;
     if (e.key === 'Enter' || e.key === ' ') {
       // On a button in the row it is for that button
@@ -185,7 +206,9 @@ export function TreeRows<T extends TreeItem>(
   };
 
   const by = useMemo(() => [children, lines], [children, lines]);
-  const { parts, isWhole } = rows.draw(shown, {
+  const { parts, next } = rows.draw(shown, {
+    seen,
+    all: isAll,
     selected,
     at,
     by,
@@ -200,7 +223,15 @@ export function TreeRows<T extends TreeItem>(
         : undefined,
   });
   useEffect(() => {
-    if (isWhole) return undefined;
+    if (next === 'none') return undefined;
+    if (next === 'sight') {
+      const tree = treeRef.current;
+      if (tree === null) return undefined;
+      return watchGaps(tree, {
+        onSeen: (ranges) => setSeen({ list, ranges }),
+        onAll: () => setIsAll(true),
+      });
+    }
     // After the frame that shows the first ones, and with room for what the user does meanwhile
     const timer = setTimeout(() => setRound((round) => round + 1));
     return () => clearTimeout(timer);
@@ -213,7 +244,7 @@ export function TreeRows<T extends TreeItem>(
       className={cx(s['tree'], className)}
       role="tree"
       aria-label={label}
-      aria-busy={isWhole ? props['aria-busy'] : 'true'}
+      aria-busy={next === 'round' ? 'true' : props['aria-busy']}
       onKeyDown={onKeyDown}
       onClick={onClick}
     >
