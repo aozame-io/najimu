@@ -83,6 +83,19 @@
   white-space: nowrap;
 }
 
+/* Near the end, a name is over the middle of its place while there is room, and else ends with the plot */
+.column.is-near-end {
+  justify-content: flex-end;
+  margin-inline: calc(var(--side, 0) * (-100% - var(--najimu-space-2xs)));
+}
+
+/* The room that is left, the same on both sides */
+.column.is-near-end::before,
+.column.is-near-end::after {
+  flex: 1;
+  content: "";
+}
+
 /* In `em`, as larger names need more room: 480px where the app has not changed the size of the text */
 @container (max-width: 40em) {
   .column.is-extra {

@@ -8,6 +8,7 @@ import {
   mostOf,
   singleOf,
   namedEvery,
+  sideOf,
   STEPS,
   stepOf,
   writerOf,
@@ -141,19 +142,26 @@ export function Heatmap({
         ))}
         <div className={s['row']}>
           <span />
-          {columns.map((column, at) => (
-            <span
-              // oxlint-disable-next-line react/no-array-index-key -- two columns may have the same name
-              key={at}
-              className={cx(
-                s['column'],
-                at % everyNarrow !== 0 && s['is-extra'],
-                at % (everyNarrow * 2) !== 0 && s['is-rare'],
-              )}
-            >
-              {at % every === 0 ? column : ''}
-            </span>
-          ))}
+          {columns.map((column, at) => {
+            const side = at % every === 0 ? sideOf(at, columns.length, everyNarrow * 2) : null;
+            return (
+              <span
+                // oxlint-disable-next-line react/no-array-index-key -- two columns may have the same name
+                key={at}
+                className={cx(
+                  s['column'],
+                  side !== null && s['is-near-end'],
+                  at % everyNarrow !== 0 && s['is-extra'],
+                  at % (everyNarrow * 2) !== 0 && s['is-rare'],
+                )}
+                style={
+                  side === null || side === 0 ? undefined : styleOf({ '--side': String(side) })
+                }
+              >
+                {at % every === 0 ? column : ''}
+              </span>
+            );
+          })}
         </div>
       </div>
       <div className={s['scale']} aria-hidden="true">

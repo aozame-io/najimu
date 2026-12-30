@@ -2600,6 +2600,10 @@ iPhone 的照片是 HEIC，大多数浏览器打不开。把 `@najimu/heic` 的 
 
 行数多时柱子变细，只写出部分名称，在较窄的地方写得更少。没有数值的行没有柱子。
 
+## charts-barchart--long-names
+
+较长的名称会写到自己位置的外面。最后一个名称不超出图表的右端。
+
 ## charts-barchart--loading
 
 获取数据期间，`loading` 的文字显示在图表的位置上，高度相同。已有的行会保留，文字显示在下方。
@@ -3072,6 +3076,10 @@ VRM 是人物的文件。通过 `vrm` 传入 `@pixiv/three-vrm` 后，人物会�
 ## charts-heatmap--percent
 
 用另一种图表颜色显示 0 到 100% 的比例：首次购买几个月后仍在下单的人。
+
+## charts-heatmap--long-names
+
+较长的名称会写到自己位置的外面。最后一个名称不超出格子的右端。
 
 ## charts-heatmap--loading
 

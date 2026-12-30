@@ -5,9 +5,11 @@ import {
   axisOf,
   axisWriterOf,
   colorOf,
+  crowdedOf,
   fromZero,
   namedEvery,
   nameOf,
+  sideOf,
   tableWordOf,
   valueOf,
   writerOf,
@@ -87,6 +89,21 @@ describe('the numbers before they are drawn', () => {
     expect([0, 6, 12, 13, 30, 60].map((count) => namedEvery(count, 12))).toEqual([
       1, 1, 1, 2, 3, 5,
     ]);
+  });
+
+  test('a name near the end has as many places on both sides as are after it', () => {
+    expect([12, 11, 10, 9, 8].map((at) => sideOf(at, 13, 4))).toEqual([0, 1, 2, 3, null]);
+    // There are not as many before it
+    expect(sideOf(0, 3, 4)).toBe(0);
+  });
+
+  test('the last of many names is left out where it would run into the one before', () => {
+    const crowded = (count: number): number | null =>
+      crowdedOf(count, namedEvery(count, 12), namedEvery(count, 6));
+    // Every second of 9 and every sixth of 31, up to the very end
+    expect([9, 31].map(crowded)).toEqual([8, 30]);
+    // Room after it, few names, and none
+    expect([10, 28, 13, 6, 1, 0].map(crowded)).toEqual([null, null, null, null, null, null]);
   });
 
   test('a gap ends a stroke; a point alone is no stroke and no area', () => {

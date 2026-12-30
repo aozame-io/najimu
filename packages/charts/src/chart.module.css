@@ -203,6 +203,12 @@
   opacity: 0;
 }
 
+/* Where a place is narrower than a point, the last one stays in the plot */
+.column:last-child .dot {
+  inset-inline: auto max(0px, calc(50% - var(--najimu-space-m) / 2));
+  margin-inline-start: 0;
+}
+
 /* A point with a gap on both sides has no line to show it */
 .column:hover .dot,
 .dot.is-alone {
@@ -318,17 +324,31 @@ figure.chart.is-quiet .tip {
 }
 
 .names {
-  display: flex;
+  display: grid;
   grid-column: 2;
+  grid-auto-columns: minmax(0, 1fr);
+  grid-auto-flow: column;
 }
 
 /* A long name is written over the edges of its place, to both sides */
 .names > span {
   display: flex;
-  flex: 1 1 0;
   justify-content: center;
   min-width: 0;
   white-space: nowrap;
+}
+
+/* Near the end, a name is over the middle of its place while there is room, and else ends with the plot */
+.names > .is-near-end {
+  justify-content: flex-end;
+  margin-inline: calc(var(--side, 0) * -100%);
+}
+
+/* The room that is left, the same on both sides */
+.names > .is-near-end::before,
+.names > .is-near-end::after {
+  flex: 1;
+  content: "";
 }
 
 /* In `em`, as larger names need more room: 480px where the app has not changed the size of the text */
@@ -344,14 +364,10 @@ figure.chart.is-quiet .tip {
   }
 }
 
-/* Long ones at the ends stay within the plot */
+/* A long one at the start stays within the plot */
 @container (max-width: 40em) {
   .are-long > :first-child {
     justify-content: flex-start;
-  }
-
-  .are-long > :last-child {
-    justify-content: flex-end;
   }
 
   .are-long > .is-extra {
