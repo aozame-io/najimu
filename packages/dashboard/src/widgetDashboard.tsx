@@ -6,10 +6,10 @@ import { useId, useRef, useState } from '#jsx';
 import { Button, Dialog, DialogActions, dropPlace, VisuallyHidden } from '#ui';
 import { ariaBool, cx, enCommon, useSide } from '#ui/internal';
 
-import { handleOf, varsOf } from './gridOnPage';
+import { handleOf, useWidth, varsOf } from './gridOnPage';
 import { useStepKeys, useUndo } from './useUndo';
 import { useWidgetGrid } from './useWidgetGrid';
-import { cellsFor, cellsOf, gapIn, gapOf, rowAfter } from './widgetGrid';
+import { cellsFor, cellsOf, gapIn, gapOf, isPhone, PHONE, rowAfter } from './widgetGrid';
 import { WidgetList } from './widgetList';
 import { WidgetComing, WidgetOnGrid } from './widgetOnGrid';
 import { WidgetSettings } from './widgetSettings';
@@ -23,9 +23,7 @@ import s from './widgetDashboard.module.css';
 
 const useWords = /* @__PURE__ */ wordsOf(enCommon, enDashboard);
 
-/** Narrower than this, in px, the list has small cards. */
-const NARROW = 640;
-/** And narrower than this, there is no room for the settings beside the list: they are over the dashboard. */
+/** Narrower than this, in px, there is no room for the settings beside the list: they are over the dashboard. */
 const OVER = 1000;
 /** While it is edited, there is always room below the last widget. */
 const [ROOM, LEAST] = [160, 560];
@@ -49,25 +47,31 @@ export function WidgetDashboard(props: WidgetDashboardProps) {
   const stageRef = useRef<HTMLDivElement>(null);
   const cell = cellsOf(props.cells);
   const { change, ...steps } = useUndo(items, onChange, editing);
-  const board = useWidgetGrid(rootRef, stageRef, {
+  const [askedOpen, setAskedOpen] = useState<boolean | undefined>(undefined);
+  const board = useWidgetGrid(rootRef, {
     widgets,
     items,
     onChange: change,
+    // There the list is over the dashboard: what was added is seen without it
+    onAdded: (now) => {
+      if (isPhone(now)) setAskedOpen(false);
+    },
     cell,
     isEditing: editing,
   });
-  const { width, room, shown, seenSpots, dragged, onGrid } = board;
-  const isNarrow = width !== undefined && width < NARROW;
+  const { width, shown, seenSpots, dragged, onGrid } = board;
+  // Without the panels beside it
+  const room = useWidth(stageRef);
+  const isNarrow = isPhone(width);
 
-  // On a phone it would take the room of the dashboard, so there it is opened when it is needed
-  const [askedOpen, setAskedOpen] = useState<boolean | undefined>(undefined);
+  // On a phone it is over the dashboard, so there it is opened when it is needed
   const {
     isOpen: isListOpen,
     setOpen: setListOpen,
     partRef,
     buttonRef,
   } = useSide<HTMLDivElement>(askedOpen ?? !isNarrow, true, setAskedOpen);
-  const isOver = width !== undefined && width < (isListOpen ? OVER : NARROW);
+  const isOver = width !== undefined && width < (isListOpen ? OVER : PHONE);
   const picked = onGrid.find(({ spot }) => spot.id === board.picked);
   const [largeId, setLargeId] = useState<string | undefined>(undefined);
   const large = editing ? undefined : onGrid.find(({ spot }) => spot.id === largeId);
