@@ -59,17 +59,14 @@
   }
 }
 
-.span .tip {
-  inset-block: calc(100% + var(--najimu-space-s)) auto;
-  inset-inline-start: 0;
+/* From the start of the span, or to its end, and within the strip */
+.strip > .tip-line {
+  inset-block-start: calc(100% - 4px + var(--najimu-space-s));
+  inset-inline: 0;
 }
 
-.span.is-end .tip {
-  inset-inline: auto 0;
-}
-
-.span:hover .tip {
-  display: grid;
+.span:hover + .tip-line {
+  display: flex;
 }
 
 .share {
