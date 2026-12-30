@@ -189,6 +189,35 @@ export default function Resume() {
 
 <!-- props: DropZone FileField RefusedFile -->
 
+### A button that asks for files
+
+`FileButton` is a `Button` that opens the window to choose files, for a toolbar or beside other buttons. It gives them to `onFiles` and keeps none, so it is not for a form that sends them: that is a `FileField`.
+
+```tsx file=src/AddPictures.tsx live
+import { FileButton, Stack } from '@najimu/ui/react';
+import { useState } from 'react';
+
+export default function AddPictures() {
+  const [names, setNames] = useState<string[]>([]);
+  return (
+    <Stack>
+      <FileButton
+        accept="image/*"
+        multiple
+        onFiles={(files) => setNames(files.map(({ name }) => name))}
+      >
+        Add pictures…
+      </FileButton>
+      {names.length > 0 ? <span>{names.join(', ')}</span> : null}
+    </Stack>
+  );
+}
+```
+
+The window lets people choose other files than those that `accept` names. They go to `onRefuse`.
+
+<!-- props: FileButton -->
+
 ### Files on their way
 
 `UploadList` shows the files that were chosen: how far each has come, which ones failed, and buttons to stop, to try again and to take away. It sends

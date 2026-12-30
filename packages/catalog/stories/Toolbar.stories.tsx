@@ -34,7 +34,8 @@ type Args = { onClick: () => void; onChange: (value: string) => void };
  * - `ToolButton` is only an icon. Add the shortcut to its `label` (`Zoom in [⌥ +]`)
  * - `ToolSelect` chooses one, `ToolMenu` several. A `MenuField` puts a field below its checkboxes
  * - For attributes that `ToolButton` does not have, such as `aria-expanded`, use `Tool`. It has the
- *   same size and holds only an icon
+ *   same height and holds an icon or a few words
+ * - `size="s"` is for a narrow bar. Under a finger the tools stay higher
  * - `ToolSeparator` goes only between groups with different roles
  */
 const meta: Meta<Args> = {
@@ -63,6 +64,26 @@ export const Buttons: StoryObj<Args> = {
     await userEvent.click(canvas.getByRole('button', { name: 'Remount' }));
     await expect(args.onClick).toHaveBeenCalledOnce();
   }),
+};
+
+/** For a narrow bar, or at the end of a row. */
+export const Small: StoryObj<Args> = {
+  render: ({ onClick, onChange }) => (
+    <div className={s['row']}>
+      <ToolButton size="s" icon={<GridIcon />} label="Grid" pressed onClick={onClick} />
+      <Tool size="s" onClick={onClick}>
+        100%
+      </Tool>
+      <ToolLink size="s" icon={<HelpIcon />} label="Help" href="#help" />
+      <ToolSelect
+        size="s"
+        label="Theme"
+        items={[{ value: 'light', title: 'Light' }]}
+        value="light"
+        onChange={onChange}
+      />
+    </div>
+  ),
 };
 
 export const Select: StoryObj<Args> = {

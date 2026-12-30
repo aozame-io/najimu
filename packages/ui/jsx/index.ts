@@ -86,6 +86,7 @@ export { BottomNav, type BottomNavItem, type BottomNavProps } from './navigation
 export { Toasts } from './feedback/toasts';
 export { useToast, type ShowToast, type ToastOptions } from './feedback/useToast';
 export { Card, type CardProps } from './layout/card';
+export { PictureCard, type PictureCardProps } from './layout/pictureCard';
 export { FormField, type FormControl, type FormFieldProps } from './forms/formField';
 export { BusyArea, type BusyAreaProps } from './feedback/busyArea';
 export { ErrorArt, ErrorPage, type ErrorKind, type ErrorPageProps } from './feedback/errorPage';
@@ -201,6 +202,7 @@ export {
 export { DateTimePicker, type DateTimePickerProps } from './time/dateTimePicker';
 export { DataTable, type Column, type DataTableProps } from './table/dataTable';
 export { List, type ListProps } from './lists/list';
+export { RowButton, type RowButtonProps } from './lists/rowButton';
 export {
   filterRows,
   sortRows,
@@ -270,6 +272,7 @@ export {
   type DragTransfer,
 } from '../drag/index';
 export { AspectRatio, type AspectRatioProps } from './layout/aspectRatio';
+export { FileButton, type FileButtonProps } from './buttons/fileButton';
 export { ButtonGroup, type ButtonGroupProps } from './buttons/buttonGroup';
 export { Highlight, type HighlightProps } from './text/highlight';
 export { Rating, type RatingProps } from './forms/rating';

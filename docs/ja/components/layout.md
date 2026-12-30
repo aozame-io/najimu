@@ -195,6 +195,51 @@ export default function Members() {
 
 <!-- props: Card -->
 
+## 押せる絵 {#pictures-to-press}
+
+`PictureCard` は、上に絵、下に名前があり、全体を押せるカードです。ひな形、スライド、テーマなどに使います。
+
+```tsx file=src/Templates.tsx live
+import { Grid, PictureCard } from '@najimu/ui/react';
+import { useState } from 'react';
+
+const TEMPLATES = [
+  { id: 'letter', title: 'Letter', color: '#bcd7f5' },
+  { id: 'poster', title: 'Poster', color: '#f5d9bc' },
+  { id: 'menu', title: 'Menu', color: '#c9e7d3' },
+];
+
+export default function Templates() {
+  const [chosen, setChosen] = useState('letter');
+  return (
+    <Grid column="s">
+      {TEMPLATES.map(({ id, title, color }) => (
+        <PictureCard
+          key={id}
+          title={title}
+          pressed={id === chosen}
+          onClick={() => setChosen(id)}
+          picture={
+            <svg viewBox="0 0 160 90">
+              <rect width="160" height="90" fill={color} />
+              <path d="M56 28h48M56 45h48M56 62h30" stroke="#334" strokeWidth="5" />
+            </svg>
+          }
+        />
+      ))}
+    </Grid>
+  );
+}
+```
+
+- いま表示しているものには `current` を、選んだものには `pressed` を付けます。どちらも、まわりの線が太くなります
+- 読み上げで伝わるのは言葉だけです。絵の違いは、題名でも分かるようにしてください
+- `ratio` は絵の縦横の比です。`<img>` はその形いっぱいに広がり、はみ出す端は切れます
+- `onPointerDown` や `onKeyDown` など、`<button>` の属性を渡せます。ドラッグしたり、キーで動かしたりするときに使います
+- フォームの中で 1 つ選ぶなら、[`ChoiceCard`](./choosing.md#choices-as-cards) を使います
+
+<!-- props: PictureCard -->
+
 ## 形を保つ箱 {#a-box-that-keeps-its-shape}
 
 `AspectRatio` は写真・動画・地図の形をどの幅でも保ちます。読み込んだときにページが動きません。中のものは箱いっぱいに広がり、はみ出た分は切れます。
@@ -226,6 +271,8 @@ export default function Cover() {
 `Separator` は 2 つの部分の間に引く線です。余白や見出しのほうがよいことも多いです。言葉を入れると
 （`<Separator>or</Separator>`）、同じことをする 2 つの方法の間に置く線になります。
 
+`level={4}` はまわりの文字より小さく、狭いパネルの中の見出しに使います。
+
 <!-- props: Heading -->
 
 ## 補足の文字 {#supporting-text}
@@ -239,4 +286,4 @@ export default function Cover() {
 
 アイコンは別のパッケージ `@najimu/icons` に入っています。一覧と部品での使い方は[アイコン](../icons.md)を見てください。
 
-<!-- translated from: e12aea21c9cc -->
+<!-- translated from: 9472c6f4b4c9 -->

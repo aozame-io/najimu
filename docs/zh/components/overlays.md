@@ -160,6 +160,32 @@ export default function Rename() {
 - 也可以只在打开时才放到页面上：`{open && <Dialog title="Rename the file" open onClose={() => setOpen(false)}>…</Dialog>}`。焦点同样会回到原处
 - 继续操作的按钮放在 `DialogActions` 的最后
 
+### 占满整个窗口 {#all-of-the-window}
+
+加上 `fullscreen` 后，对话框会占满窗口，没有边框和四周的留白。用于播放或演示。
+
+```tsx file=src/Present.tsx live
+import { Button, Dialog, Heading, Stack } from '@najimu/ui/react';
+
+export default function Present() {
+  return (
+    <>
+      <Button opens="slides">Present</Button>
+      <Dialog id="slides" title="Slides" fullscreen>
+        <Stack>
+          <Button closes="slides">End</Button>
+          <Heading level={2}>From the farm to the cup</Heading>
+        </Stack>
+      </Dialog>
+    </>
+  );
+}
+```
+
+- `title` 和 `description` 不会显示出来，但屏幕阅读器仍会读出
+- 手机没有 Escape 键，请在其中放一个带 `closes` 的按钮
+- 其中的内容会避开手机屏幕的刘海和底部的横条
+
 <!-- props: Dialog -->
 
 ## 删除之前先询问 {#ask-before-you-delete}
@@ -428,4 +454,4 @@ export default function Commands() {
 
 <!-- props: CommandPalette Command -->
 
-<!-- translated from: c1305cdd6aea -->
+<!-- translated from: e0bd11047c20 -->

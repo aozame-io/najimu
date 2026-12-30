@@ -9,7 +9,8 @@
   position: relative;
 }
 
-.button-group > :not(:first-child) {
+/* The field in a `FileButton`, which is hidden, does not count */
+.button-group > :not(:nth-child(1 of :not([hidden]))) {
   margin-inline-start: -1px;
   border-start-start-radius: 0;
   border-end-start-radius: 0;

@@ -3,6 +3,7 @@
 import { useEffect, useRef, type ReactNode } from '#jsx';
 
 import { cx } from '../../src/dom';
+import { sizeClass, type Size } from '../../src/look';
 import { MenuBody } from './menu';
 import { holdContextMenu } from './menuAt';
 import { MANUAL } from './popup';
@@ -16,6 +17,8 @@ export type ContextMenuProps = {
   menu: ReactNode;
   /** What the menu belongs to: a row, a card, a picture. */
   children: ReactNode;
+  /** `s` makes the items lower. A finger gets higher ones. */
+  size?: Size | undefined;
   /** For its place on the page. */
   className?: string | undefined;
 };
@@ -25,14 +28,14 @@ export type ContextMenuProps = {
  * Shift+F10 or the menu key. Not every user finds it, so each action must also be somewhere in sight,
  * such as in a `Menu` on the row.
  */
-export function ContextMenu({ label, menu, children, className }: ContextMenuProps) {
+export function ContextMenu({ label, menu, children, size, className }: ContextMenuProps) {
   const ref = useRef<HTMLDivElement>(null);
   useEffect(() => (ref.current === null ? undefined : holdContextMenu(ref.current)), []);
   return (
     <div ref={ref} className={cx(s['area'], className)}>
       {children}
       <div {...MANUAL} className={s['popup']}>
-        <MenuBody aria-label={label} className={s['list']}>
+        <MenuBody aria-label={label} className={cx(s['list'], sizeClass(size))}>
           {menu}
         </MenuBody>
       </div>

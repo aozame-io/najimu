@@ -58,6 +58,12 @@ export const GROUPS: Record<string, Planned[]> = {
       aria: 'ToggleButtonGroup',
       mantine: 'SegmentedControl',
     },
+    {
+      title: 'Button that asks for files',
+      have: 'FileButton',
+      aria: 'FileTrigger',
+      mantine: 'FileButton',
+    },
     { title: 'File field', have: 'FileField', aria: 'FileTrigger', mantine: 'FileInput' },
     {
       title: 'Buttons joined together',
@@ -103,6 +109,8 @@ export const GROUPS: Record<string, Planned[]> = {
   '3. Places and steps': [
     { title: 'Link', have: 'Link', aria: 'Link', mantine: 'Anchor' },
     { title: 'Preview of a link', have: 'LinkCard' },
+    { title: 'Row that can be pressed', have: 'RowButton' },
+    { title: 'Picture that can be pressed', have: 'PictureCard' },
     { title: 'What a page says when its link is shared', have: 'ShareTags' },
     { title: 'Picture for a shared link', have: 'ShareImage' },
     { title: 'Tabs', have: 'Tabs', aria: 'Tabs', mantine: 'Tabs' },

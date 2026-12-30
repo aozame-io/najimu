@@ -3222,6 +3222,43 @@ export const PROPS_JA: Readonly<Record<string, string>> = {
   'The name of what it comes from: `Search`.': 'どこから来るかの名前。`検索` など。',
   'The name of what it goes to. The same name is always the same node.':
     'どこへ行くかの名前。同じ名前は、いつも同じ箱になります。',
+  'More than one file at a time.': '一度に 2 つ以上のファイルを選べます。',
+  'The files that were chosen. Look at them on the server too: the type comes from the name.':
+    '選ばれたファイル。サーバーでも確かめてください。種類は名前から決まるだけです。',
+  'Files that `accept` does not name, which the window of the system lets people choose. Say so.':
+    '`accept` に合わないファイル。OS の窓では選べることがあります。使う人に知らせてください。',
+  'Of its title: `s` for a narrow panel. What is in it stays as it is.':
+    '題名の大きさ。狭いパネルでは `s`。中身の大きさは変わりません。',
+  'The name of what the row stands for.': 'その行が表すものの名前。',
+  'A second line, smaller: when it was changed, how much is in it.':
+    '小さめの 2 行目。変えた日時や、中身の量など。',
+  'Before the words: an icon or a small picture.': '言葉の前に出す、アイコンか小さい絵。',
+  'The one that is shown or worked on now.': 'いま表示しているもの、または作業しているもの。',
+  'On or off, for a row that stays pressed. Leave it out for one that only does something.':
+    'オンかオフか。押したままになる行に使います。何かをするだけの行では省きます。',
+  'Ends a long title and second line with dots. Left out, they go on in the next line.':
+    '長い題名と 2 行目を「…」で終わらせます。省くと、次の行に続きます。',
+  'Buttons of their own at the end of the row: an `IconButton`, a `Menu`.':
+    '行の終わりに置く別のボタン。`IconButton` や `Menu` など。',
+  '`s` makes the button and the items lower, for a narrow bar. A finger gets higher ones.':
+    '`s` で、ボタンと項目が低くなります。狭いバーで使います。指で使う画面では高めです。',
+  '`s` makes the items lower. A finger gets higher ones.':
+    '`s` で、項目が低くなります。指で使う画面では高めです。',
+  '`s` for a narrow bar. A finger gets larger ones.':
+    '狭いバーでは `s`。指で使う画面では大きめです。',
+  'All of the window, without a frame or space around what is in it: to play something, to present. The title is for screen readers alone then. Phones have no Escape: put a button with `closes` in it.':
+    '枠も余白もなく、画面いっぱいに出します。再生や発表に使います。題名は読み上げだけに伝わります。スマホには Escape が無いので、`closes` を付けたボタンを中に置いてください。',
+  'What it looks like: an `<img alt="">`, an `<svg>`. Screen readers hear only the words.':
+    '見た目を表す絵。`<img alt="">` や `<svg>` など。読み上げで伝わるのは言葉だけです。',
+  'Its name, below the picture.': '絵の下に出す名前。',
+  'A second line, smaller: when it was changed, how many pages it has.':
+    '小さめの 2 行目。変えた日時や、ページの数など。',
+  'The shape of the picture, its width by its height: `4 / 3`. `16 / 9`, unless it is given.':
+    '絵の縦横の比（幅 ÷ 高さ）。`4 / 3` のように書きます。省くと `16 / 9` です。',
+  'On or off, for one that stays chosen. Leave it out for one that only does something.':
+    'オンかオフか。選んだままになるものに使います。何かをするだけのものでは省きます。',
+  '`s` for a narrow bar or the end of a row. A finger gets a higher one.':
+    '狭いバーや行の終わりでは `s`。指で使う画面では高めです。',
   'How much. The flow is as thick as this.': '量。流れの太さになります。',
   'A few words below the title: what is counted, or since when.':
     '題名の下に出る短い説明。何を数えたか、いつからかなどです。',

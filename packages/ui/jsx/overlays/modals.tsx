@@ -8,14 +8,14 @@ import { cx } from '../../src/dom';
 import { Button, IconButton } from '../buttons/button';
 import { isShown } from '../lists/moreParts';
 import { enCommon } from '../words/wordsCommon';
-import { Dialog, DialogActions, type DialogProps } from './dialog';
+import { Dialog, DialogActions, type DialogBase } from './dialog';
 import { aboveKeyboard, pullToClose } from './sheet';
 
 import s from './modals.module.css';
 
 const useWords = /* @__PURE__ */ wordsOf(enCommon);
 
-export type DrawerProps = DialogProps & {
+export type DrawerProps = DialogBase & {
   /**
    * `bottom` is a sheet that comes up from the bottom, as on phones: as high as what is in it, and
    * pulling its handle down closes it, as the close button does.
