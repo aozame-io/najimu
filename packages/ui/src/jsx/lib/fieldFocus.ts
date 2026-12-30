@@ -22,33 +22,24 @@ type FieldFocusEvent = {
 };
 type FieldRef = NonNullable<FieldFocus['ref']>;
 
-/** From the one a user knows as the field to any other. A calendar or a list in it comes last. */
-const PLACES = [
-  '[role="combobox"]',
-  'input:checked',
-  'input:not([type="hidden"], [tabindex="-1"]), select',
-  '[tabindex="0"]',
-];
+/** What a user knows as the field. A list or a calendar in it comes after it. */
 const fieldIn = (outer: HTMLElement): HTMLElement | null =>
   outer.matches('input, select')
     ? outer
-    : (PLACES.map((place) => outer.querySelector<HTMLElement>(place)).find((el) => el !== null) ??
-      null);
+    : (outer.querySelector<HTMLElement>('[role="combobox"], input:checked') ??
+      outer.querySelector<HTMLElement>(
+        'input:not([type="hidden"], [tabindex="-1"]), select, [tabindex="0"]',
+      ));
 
-const isFunction = (it: unknown): it is () => void => typeof it === 'function';
+const isFunction = (it: unknown): it is () => unknown => typeof it === 'function';
 /** Tells the app the element, and gives back what takes it away again. */
-function give(ref: FieldRef, element: HTMLElement): () => void {
+function give(ref: FieldRef, element: HTMLElement): () => unknown {
   if (typeof ref !== 'function') {
     ref.current = element;
-    return () => {
-      ref.current = null;
-    };
+    return () => (ref.current = null);
   }
   const clean = ref(element);
-  return () => {
-    if (isFunction(clean)) clean();
-    else ref(null);
-  };
+  return isFunction(clean) ? clean : () => ref(null);
 }
 
 /** `ref`, `onFocus` and `onBlur` for a control of more than one element. `outer` is the one around it. */
@@ -56,38 +47,35 @@ export function useFieldFocus(
   { ref, onFocus, onBlur }: FieldFocus,
   outer: { readonly current: HTMLElement | null },
 ): void {
-  const givenRef = useRef<{ ref: FieldRef; element: HTMLElement; take: () => void } | null>(null);
+  const givenRef = useRef<{ ref?: FieldRef; element?: HTMLElement; take?: () => unknown }>({});
   // After each time it is drawn: the element may be another one then
   useLayoutEffect(() => {
-    const element = ref && outer.current !== null ? fieldIn(outer.current) : null;
-    const given = givenRef.current;
-    if (given?.ref === ref && given?.element === element) return;
-    given?.take();
-    givenRef.current = ref && element !== null ? { ref, element, take: give(ref, element) } : null;
+    const box = outer.current;
+    if (box === null) return undefined;
+    const element = (ref && fieldIn(box)) ?? undefined;
+    const { current } = givenRef;
+    if (current.ref !== ref || current.element !== element) {
+      current.take?.();
+      givenRef.current = ref && element ? { ref, element, take: give(ref, element) } : {};
+    }
+    const tell = (e: FocusEvent): void => {
+      if (e.relatedTarget instanceof Node && box.contains(e.relatedTarget)) return;
+      (e.type === 'focusin' ? onFocus : onBlur)?.(e);
+    };
+    box.addEventListener('focusin', tell);
+    box.addEventListener('focusout', tell);
+    return () => {
+      box.removeEventListener('focusin', tell);
+      box.removeEventListener('focusout', tell);
+    };
   });
   useLayoutEffect(
     () => () => {
-      givenRef.current?.take();
-      givenRef.current = null;
+      givenRef.current.take?.();
+      givenRef.current = {};
     },
     [],
   );
-  useLayoutEffect(() => {
-    const box = outer.current;
-    if (box === null || (onFocus === undefined && onBlur === undefined)) return undefined;
-    const from = (tell: FieldFocus['onBlur']) => (e: FocusEvent) => {
-      if (e.relatedTarget instanceof Node && box.contains(e.relatedTarget)) return;
-      tell?.(e);
-    };
-    const enter = from(onFocus);
-    const leave = from(onBlur);
-    box.addEventListener('focusin', enter);
-    box.addEventListener('focusout', leave);
-    return () => {
-      box.removeEventListener('focusin', enter);
-      box.removeEventListener('focusout', leave);
-    };
-  });
 }
 
 /** The `data-…` that the app gives, such as `data-testid`, for the outer element. */
