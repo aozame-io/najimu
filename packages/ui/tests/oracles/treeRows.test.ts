@@ -7,8 +7,7 @@
  *
  * An open folder whose content did not come has one more row at its end, which says so.
  *
- *
- * With more than 2,000 rows only those near what is in sight are drawn, and those far from it go again:
+ * With more than 2,000 rows, or as many as the app says, only those near what is in sight are drawn, and those far from it go again:
  *
  *   in sight 9,000 to 9,020:  gap of 8,950, 120 rows, gap of 930
  *
@@ -16,12 +15,12 @@
  */
 import { describe, expect } from 'bun:test';
 
-import { array, integer, record, uniqueArray } from 'fast-check';
+import { array, boolean, integer, record, uniqueArray } from 'fast-check';
 
 import { oracle } from '../../../../tests/support/oracle';
 import { range } from '../../../../tests/support/range';
 import type { TreeItem } from '../../src/jsx/tree/treeNav';
-import { createTreeRows, isGap, type Part } from '../../src/jsx/tree/treeRows';
+import { createTreeRows, isGap, type Part, type Seen } from '../../src/jsx/tree/treeRows';
 
 type View = { row: string } | { in: string; parts: Part<View>[] };
 
@@ -90,7 +89,7 @@ describe('the rows of a tree', () => {
       const draw = () =>
         rows.draw(shown, {
           selected: undefined,
-          seen: { list: undefined, ranges: [] },
+          seen: [],
           all: false,
           at: current,
           by: undefined,
@@ -124,15 +123,18 @@ describe('the rows of a tree', () => {
       sights: array(integer({ min: 0, max: 2000 }), { minLength: 1, maxLength: 3 }),
       at: integer({ min: 0, max: 2 }),
       held: integer({ min: 0, max: 2 }),
+      isAnew: boolean(),
     }),
     edges: [
-      { files: 700, sights: [0], at: 0, held: 2 },
-      { files: 1200, sights: [0, 2000, 1000, 0], at: 2, held: 0 },
+      { files: 700, sights: [0], at: 0, held: 2, isAnew: false },
+      { files: 1200, sights: [0, 2000, 1000, 0], at: 2, held: 0, isAnew: true },
     ],
-    check: async ({ files, sights, at, held }) => {
+    check: async ({ files, sights, at, held, isAnew }) => {
       const folders = 3;
       const rows = createTreeRows<TreeItem, View>();
-      const shown = rows.shown(treeOf(folders, files, []), ['f0', 'f1', 'f2']);
+      const items = treeOf(folders, files, []);
+      const open = ['f0', 'f1', 'f2'];
+      const shown = rows.shown(items, open);
       const filesIn = (f: number): string[] =>
         range(0, files).map((i) => `f${String(f)}/${String(i)}`);
       const places = range(0, folders).flatMap((f) => {
@@ -142,16 +144,21 @@ describe('the rows of a tree', () => {
       });
       const [current, kept] = [`f${String(at)}/${String(files - 1)}`, `f${String(held)}/300`];
       rows.hold('focus', kept);
-      const drawAt = (from: number, all = false) =>
-        rows.draw(shown, {
+      let seen: Seen[] = [];
+      const drawAt = (from: number, all = false) => {
+        // The last two, as the tree keeps them
+        seen = [{ list: shown.list, range: [from, from + 20] }, ...seen.slice(0, 1)];
+        // An app may make its items anew each time it draws
+        return rows.draw(isAnew ? rows.shown([...items], open) : shown, {
           selected: undefined,
-          seen: { list: shown.list, ranges: [[from, from + 20]] },
+          seen,
           all,
           at: current,
           by: undefined,
           row: ({ id }) => ({ row: id }),
           group: (id, parts) => ({ in: id, parts }),
         });
+      };
       sights.forEach((from) => {
         const before = new Set(rowsOf(drawAt(places.indexOf(kept)).parts));
         expect(before.has(kept)).toBe(true);
@@ -162,8 +169,9 @@ describe('the rows of a tree', () => {
         expect([...places.slice(from, from + 20), current, `f${String(at)}`, kept]).toSatisfy(
           (needed: string[]) => needed.every((id) => now.has(id)),
         );
-        // 500 on both sides of what is in sight and of the chosen one, at most
-        expect(now.size).toBeLessThan(2 * 1000 + 100);
+        // What was in sight with 6 rows on both sides, and the time before where it is close by, the
+        // chosen one, the held one, and the folders
+        expect(now.size).toBeLessThanOrEqual(20 + 2 * 6 + 20 + 1 + 1 + folders);
         // Each gap says which row it starts with
         let place = 0;
         const walk = (inside: Part<View>[]): void =>

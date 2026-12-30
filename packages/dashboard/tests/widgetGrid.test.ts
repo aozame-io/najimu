@@ -35,6 +35,12 @@ const isOver = (a: Spot, b: Spot): boolean =>
   a.row < b.row + b.height &&
   b.row < a.row + a.height;
 
+test('one right below another changes places with it from above to below', () => {
+  const spots = [at('tall', 1, 1, 2, 3), at('low', 1, 4, 2, 1)];
+  const moved = at('low', 1, 3, 2, 1);
+  expect(seen(placed(spots, moved, { columns: 12, by: 'keys' }))).toBe('low 1,1 | tall 1,2');
+});
+
 describe('what was saved', () => {
   test('stays where it is, with its gaps, in the order in which it is read', () => {
     expect(seen(arrange([at('b', 9, 4), at('a', 1, 4), at('c', 5, 9)], 12))).toBe(

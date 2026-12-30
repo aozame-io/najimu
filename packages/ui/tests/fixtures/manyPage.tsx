@@ -1,6 +1,7 @@
 /** @jsxImportSource #jsx */
-import { Board, DataGrid } from '../../../dashboard/src/index';
-import { FileBrowser } from '../../../files/src/index';
+import { Board, DataGrid, LogView, TraceView } from '../../../dashboard/src/index';
+import { FileBrowser, UploadList } from '../../../files/src/index';
+import { TrackList } from '../../../media/src/index';
 /** One kind of part at a time, very many of it. `many.test.ts` measures what a change to one costs. */
 import {
   Accordion,
@@ -12,6 +13,7 @@ import {
   Menu,
   MenuItem,
   SortableList,
+  SwipeActions,
   Tree,
   type Column,
 } from '../../src/jsx/index';
@@ -33,6 +35,7 @@ const rowsOf = (count: number): Row[] =>
 const MANY = rowsOf(2000);
 const SOME = rowsOf(1000);
 const FEW = rowsOf(20);
+const FIELDS = { host: 'tyo-01' };
 const TREE = listOf(80, (i) => ({
   id: `t${i}`,
   title: `Folder ${i}`,
@@ -62,6 +65,7 @@ const CELLS = ['a', 'b', 'c', 'd'].map((id) => ({
   value: ({ title }: Row) => title,
   edit: 'text' as const,
 }));
+const DELETE = [{ label: 'Delete', onPress: noop }];
 const LANES = ['a', 'b', 'c'].map((id) => ({ id, title: id }));
 
 /** The sixth one says how many times it was changed. */
@@ -153,6 +157,55 @@ const PARTS = {
     )),
   sortable: (times: number) => (
     <SortableList label="x" items={changed(SOME, times)} onOrder={noop} />
+  ),
+  logView: (times: number) => (
+    <LogView
+      label="x"
+      lines={changed(MANY, times).map(({ id, title }) => ({
+        id,
+        at: '2026-12-22T09:30:15',
+        level: 'info',
+        text: title,
+        fields: FIELDS,
+      }))}
+      onFind={() => undefined}
+    />
+  ),
+  traceView: (times: number) => (
+    <TraceView
+      label="x"
+      spans={changed(SOME, times).map(({ id, name }, i) => ({ id, name, start: i, duration: 9 }))}
+      onSelect={() => undefined}
+    />
+  ),
+  uploads: (times: number) => (
+    <UploadList
+      label="x"
+      items={SOME.map(({ id, name }, i) => ({
+        id,
+        name,
+        busy: true,
+        progress: i === 5 ? times / 10 : 0,
+      }))}
+      onCancel={() => undefined}
+    />
+  ),
+  tracks: (times: number) => (
+    <TrackList
+      label="x"
+      tracks={SOME.map(({ id, title }) => ({ id, title, src: 'x.mp3' }))}
+      current={`r${times}`}
+      onPlay={() => undefined}
+    />
+  ),
+  swipe: (times: number) => (
+    <List label="x" items={changed(SOME, times)}>
+      {({ title }) => (
+        <SwipeActions label="More" actions={DELETE}>
+          {title}
+        </SwipeActions>
+      )}
+    </List>
   ),
   board: (times: number) => (
     <Board label="x" columns={LANES} items={changed(SOME, times)} onMove={noop} />

@@ -149,6 +149,14 @@ describe('a timer', () => {
     draw(ui.Timer, { duration: 0 });
     expect([shown(), button('Start').disabled]).toEqual(['0:00', true]);
   });
+  test('its reset leaves the keyboard on a button that can be pressed', async () => {
+    draw(ui.Timer, { duration: 60 });
+    await press('Start', T0);
+    button('Reset').focus();
+    await press('Reset', T0 + 5000);
+    expect([shown(), button('Reset').disabled]).toEqual(['1:00', true]);
+    expect(document.activeElement).toBe(button('Start'));
+  });
   test('is set back when it is given another time', async () => {
     draw(ui.Timer, { duration: 60 });
     await press('Start', T0);

@@ -36,6 +36,9 @@ describe('the menu', () => {
     expect(list().textContent).toBe('n');
     expect(await ask(row('b'), { button: 0 })).toBe(true);
     expect(list().textContent).toBe('b');
+    // In the field of a new name, the browser's own, with its paste
+    await show({ menu, onRename: () => undefined, renaming: 'n' });
+    expect(await ask(one('[data-file] input:not([type="checkbox"])'), { button: 2 })).toBe(false);
     expect(await ask(one('[role="columnheader"]'), { button: 2, clientX: 1 })).toBe(false);
     expect(list().textContent).toBe('b');
   });

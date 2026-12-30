@@ -119,6 +119,8 @@ describe('the codes in sight', () => {
   });
   test('are those that show: what the square box cuts off does not count', () => {
     // The box shows 720 of the 1,280 pixels, from 280 to 1,000
+    const tall = { width: 720, height: 1280 };
+    expect(texts([code('above', 360, 270), code('in it', 360, 290)], tall, box)).toEqual(['in it']);
     expect(texts([code('cut off', 270, 360), code('in it', 290, 360)], video, box)).toEqual([
       'in it',
     ]);

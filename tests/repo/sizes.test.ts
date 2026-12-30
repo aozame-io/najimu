@@ -53,7 +53,7 @@ describe('gzipped, in bytes', () => {
     { what: 'Button', from: 'ui', limit: 1100 },
     { what: 'Loading', from: 'ui', limit: 2550 },
     { what: 'Notice', from: 'ui', limit: 4000 },
-    { what: 'ComboBox', from: 'ui', limit: 8800 },
+    { what: 'ComboBox', from: 'ui', limit: 9100 },
     { what: 'DataTable', from: 'ui', limit: 16_200 },
     { what: 'a usual app', from: 'ui', names: [...FORM, ...PAGE, ...OVER], limit: 30_600 },
     { what: 'BarChart', from: 'charts', limit: 7750 },

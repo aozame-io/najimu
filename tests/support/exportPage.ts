@@ -99,10 +99,13 @@ export function place<T extends Element>(el: T, box: [number, number, number, nu
   return el;
 }
 
+/** The page itself has a size, as every page with something on it; an element that was not placed has none. */
+const unplaced = (el: Element | null): [number, number, number, number] =>
+  el === document.documentElement ? [0, 0, 800, 600] : [0, 0, 0, 0];
+
 const rectOf = (el: Element | null): DOMRect => {
-  const [x, y, w, h] = (el === null ? undefined : (boxes.get(el) ?? boxesById.get(el.id))) ?? [
-    0, 0, 0, 0,
-  ];
+  const placed = el === null ? undefined : (boxes.get(el) ?? boxesById.get(el.id));
+  const [x, y, w, h] = placed ?? unplaced(el);
   return { x, y, left: x, top: y, right: x + w, bottom: y + h, width: w, height: h } as DOMRect;
 };
 
@@ -185,11 +188,27 @@ beforeAll(() => {
   });
 });
 
-const root = (): HTMLElement => {
+export const root = (): HTMLElement => {
   const el = document.querySelector<HTMLElement>('#storybook-root');
   if (el === null) throw new Error('no root');
   return el;
 };
+
+type Box = { x: number; y: number; w: number; h: number };
+
+/** The SVG of a part of the page, and what was left out. */
+export async function vector(
+  { x, y, w, h }: Box,
+  background?: string,
+): Promise<{ svg: string; skipped: string[] }> {
+  const { pictureOf } = await import('../../packages/devtools/src/picture/index');
+  const { blob, skipped } = await pictureOf(document.documentElement, {
+    format: 'svg',
+    area: { x, y, width: w, height: h },
+    background,
+  });
+  return { svg: await blob.text(), skipped };
+}
 
 /** Puts `html` into the story's root and gives back the elements with the ids `ids`, by their id. */
 export function page<const K extends string>(html: string, ...ids: K[]): Record<K, HTMLElement> {
@@ -203,7 +222,7 @@ export function page<const K extends string>(html: string, ...ids: K[]): Record<
 }
 
 /** The first element below `from` that matches, which has to be there. */
-function find(from: ParentNode, selector: string): HTMLElement {
+export function find(from: ParentNode, selector: string): HTMLElement {
   const el = from.querySelector<HTMLElement>(selector);
   if (el === null) throw new Error(`no ${selector}`);
   return el;

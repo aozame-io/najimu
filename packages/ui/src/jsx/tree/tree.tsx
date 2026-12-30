@@ -8,7 +8,7 @@ import { createTyped } from '../select/typed';
 import { treeMove, type Shown, type TreeItem } from './treeNav';
 import { createTreeRows, isGap, type Part, type Seen } from './treeRows';
 import { failedView, loadingView, rowView, type TreeLines, type TreeRow } from './treeRowView';
-import { watchGaps } from './treeSight';
+import { createGapWatch } from './treeSight';
 
 import s from './treeItems.module.css';
 
@@ -34,6 +34,12 @@ export type TreeProps<T extends TreeItem = TreeItem> = {
   children?: ((row: TreeRow<T>) => ReactNode) | undefined;
   /** The id of what names a row, when `children` puts more in it than its name. */
   nameId?: ((item: T) => string) | undefined;
+  /**
+   * With more open rows than this, only those near what is in sight are on the page. Lower it where
+   * drawing a row takes long. The search of the browser, and a printed page, then do not have the
+   * others. 2,000, unless it is given.
+   */
+  wholeUpTo?: number | undefined;
   className?: string | undefined;
 };
 
@@ -78,32 +84,35 @@ const groupView = (id: string, parts: Part<ReactNode>[]): ReactNode => (
 /**
  * Things inside of things, such as folders. The arrows go through it: to the side they open and
  * close. For two levels that always show, a `NavList` with headings is easier. Thousands of items
- * are fine: those in sight come first, and the others right after. When more than 2,000 show, only
- * those near what is in sight are on the page: the search of the browser does not find the others, so
- * give it a field that filters.
+ * are fine: those in sight come first, and the others right after. When more than `wholeUpTo` show,
+ * only those near what is in sight are on the page: the search of the browser does not find the others,
+ * so give it a field that filters.
  */
 export function TreeRows<T extends TreeItem>(
   props: TreeProps<T> & Inner & { 'aria-busy'?: 'true' | undefined },
 ) {
   const { label, items, expanded, onExpand, selected, onSelect, letters = true } = props;
-  const { children, nameId, className, lines } = props;
+  const { children, nameId, wholeUpTo, className, lines } = props;
   const treeRef = useRef<HTMLUListElement>(null);
   const typedRef = useRef(createTyped());
   const rows = useRef(createTreeRows<T, ReactNode>()).current;
+  const gapWatch = useRef(createGapWatch()).current;
   /** Where the keys were, and what was chosen then: another choice takes the Tab key with it. */
   const [last, setLast] = useState<{ id: string; selected: string | undefined } | undefined>(
     undefined,
   );
   const [, setRound] = useState(0);
-  const [seen, setSeen] = useState<Seen>({ list: undefined, ranges: [] });
+  const [seen, setSeen] = useState<readonly Seen[]>([]);
   const [isAll, setIsAll] = useState(false);
   /** The item the keys went to when it was not on the page yet. It gets the focus once it is. */
   const wantedRef = useRef<string | undefined>(undefined);
   const shown = rows.shown(items, expanded, lines?.hasFailed);
-  const { list, open, places } = shown;
+  const { list, open, placeOf } = shown;
   // What the Tab key comes to: where the keys were, what is chosen, or the first one
   const kept = last !== undefined && last.selected === selected ? last.id : undefined;
-  const at = [kept, selected, list[0]?.id].find((id) => id !== undefined && places.has(id));
+  const at = [kept, selected, list[0]?.id].find(
+    (id) => id !== undefined && placeOf(id) !== undefined,
+  );
 
   const rowFor = (id: string): HTMLElement | undefined =>
     [...(treeRef.current?.querySelectorAll<HTMLElement>(ROW) ?? [])].find(
@@ -146,7 +155,7 @@ export function TreeRows<T extends TreeItem>(
     else row.focus();
     setLast({ id, selected });
   };
-  const rowAt = (id: string): Shown<T> | undefined => list[places.get(id) ?? -1];
+  const rowAt = (id: string): Shown<T> | undefined => list[placeOf(id) ?? -1];
   const toggle = (id: string): void =>
     onExpand?.(open.has(id) ? expanded.filter((one) => one !== id) : [...expanded, id], id);
 
@@ -209,6 +218,7 @@ export function TreeRows<T extends TreeItem>(
   const { parts, next } = rows.draw(shown, {
     seen,
     all: isAll,
+    wholeUpTo,
     selected,
     at,
     by,
@@ -222,16 +232,17 @@ export function TreeRows<T extends TreeItem>(
         ? loadingView(from, lines)
         : undefined,
   });
+  useEffect(() => () => gapWatch.stop(), [gapWatch]);
   useEffect(() => {
-    if (next === 'none') return undefined;
-    if (next === 'sight') {
-      const tree = treeRef.current;
-      if (tree === null) return undefined;
-      return watchGaps(tree, {
-        onSeen: (ranges) => setSeen({ list, ranges }),
+    const tree = treeRef.current;
+    if (next !== 'sight') gapWatch.stop();
+    else if (tree !== null)
+      gapWatch.update(tree, {
+        onSeen: (range) =>
+          setSeen(([before]) => [{ list, range }, ...(before === undefined ? [] : [before])]),
         onAll: () => setIsAll(true),
       });
-    }
+    if (next !== 'round') return undefined;
     // After the frame that shows the first ones, and with room for what the user does meanwhile
     const timer = setTimeout(() => setRound((round) => round + 1));
     return () => clearTimeout(timer);

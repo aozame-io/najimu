@@ -2,7 +2,7 @@
 /** @jsxImportSource #jsx */
 import { useMemo, type ReactNode } from '#jsx';
 import { useLocale } from '#ui';
-import { cx, weekStartOf, type Tone, type Weekday } from '#ui/internal';
+import { cx, useKept, weekStartOf, type Tone, type Weekday } from '#ui/internal';
 
 import { eventRows, slotsOf, startOf, type EventUnit } from './eventRows';
 import { EventTimelineRow, Mark, type Row } from './eventTimelineRow';
@@ -97,6 +97,21 @@ export type EventTimelineProps = {
 const NO_KINDS: readonly EventKind[] = [];
 const NO_PERIODS: readonly EventPeriod[] = [];
 
+/** All that shows of a row, open or not. */
+const shownOf = ({ start, end, isEmpty, events, bands }: Row): unknown[] =>
+  [
+    [start, end, isEmpty, events.length],
+    ...events.map(({ id, at, title, detail, kind, size }) => [id, at, title, detail, kind, size]),
+    ...bands.map(({ period: { id, label, start: first, end: last, tone }, ...band }) => [
+      ...Object.values(band),
+      id,
+      label,
+      first,
+      last,
+      tone,
+    ]),
+  ].flat();
+
 /** Many events, one row for each hour, day or week: dots side by side, and bands for what went on meanwhile. */
 export function EventTimeline({
   label,
@@ -122,6 +137,7 @@ export function EventTimeline({
   const yearOf = (slot: number | undefined): number => startOf(slot ?? 0, slots).getUTCFullYear();
   const withYear = yearOf(rows[0]?.start) !== yearOf(rows.at(-1)?.start);
   const times = useMemo(() => eventTimes(locale, slots, withYear), [locale, slots, withYear]);
+  const kept = useKept();
 
   if (rows.length === 0) return empty === undefined ? null : <>{empty}</>;
   const lanes = Math.max(0, ...rows.flatMap((row) => row.bands.map((band) => band.lane + 1)));
@@ -147,6 +163,8 @@ export function EventTimeline({
       .filter((row, i) => (typeof open === 'number' ? i < open : open(spanOf(row)))),
   );
 
+  const marks = kinds.flatMap(({ key, label: name, tone, shape }) => [key, name, tone, shape]);
+
   return (
     <div className={cx(s['timeline'], unit === 'week' && s['is-weeks'])}>
       {kinds.length > 0 && (
@@ -162,19 +180,21 @@ export function EventTimeline({
       <ol className={s['rows']} aria-label={label}>
         {rows.map((row, i) => {
           const day = dayOf(row);
-          return (
+          const date = day === dayOf(rows[i - 1]) ? undefined : day;
+          const end = note?.(spanOf(row));
+          const look = [times, lanes, newestFirst, date, end, ...marks, ...shownOf(row)];
+          return kept(`${unit}-${String(row.start)}`, look, () => (
             <EventTimelineRow
-              key={`${unit}-${String(row.start)}`}
               row={row}
               lanes={lanes}
-              date={day === dayOf(rows[i - 1]) ? undefined : day}
+              date={date}
               kindOf={(event) => byKey.get(event.kind ?? '')}
               times={times}
               newestFirst={newestFirst}
-              note={note?.(spanOf(row))}
+              note={end}
               open={opened.has(row)}
             />
-          );
+          ));
         })}
       </ol>
     </div>

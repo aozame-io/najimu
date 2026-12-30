@@ -108,6 +108,13 @@ describe('a picture to press', () => {
 });
 
 describe('a button for files', () => {
+  test('it tells of a window that was closed without a file', () => {
+    const onCancel = mock();
+    draw(jsx(ui.FileButton, { onFiles: mock(), onCancel, children: 'Open…' }));
+    one('button').click();
+    one('input').dispatchEvent(new Event('cancel', { bubbles: true }));
+    expect(onCancel).toHaveBeenCalledTimes(1);
+  });
   test('it asks for a folder', () => {
     draw(jsx(ui.FileButton, { onFiles: mock(), directory: true, children: 'Folder…' }));
     expect(one('input').hasAttribute('webkitdirectory')).toBe(true);

@@ -152,6 +152,11 @@ describe('usePlayer', () => {
     await flush(60);
     expect(player().upcoming.map((track) => track.id)).toEqual(['c']);
   });
+  test('can begin mixed', async () => {
+    const { player } = await start({ startAt: 'b', shuffle: true, random: () => 0 });
+    expect(player().shuffle).toBe(true);
+    expect(player().upcoming.map((track) => track.id)).toEqual(['c', 'a']);
+  });
   test('given another list, the track goes on if it is still there', async () => {
     const { el, player, again } = await start({ startAt: 'b' });
     const [a, b, c] = tracks;

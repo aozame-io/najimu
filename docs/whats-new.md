@@ -5,10 +5,24 @@ in the [releases on GitHub](https://github.com/aozame-io/najimu/releases).
 
 ```sh
 bun add @najimu/ui         # 0.2.0
-bun add @najimu/ui@alpha   # 0.2.1-alpha.4
+bun add @najimu/ui@alpha   # 0.2.1-alpha.7
 ```
 
 All `@najimu` packages of an app need the same version.
+
+## 0.2.1-alpha.7
+
+- The arrow keys go through a long `Tree` faster: it no longer looks anew for what is in sight each time it is drawn
+
+## 0.2.1-alpha.6
+
+- A long `Tree` keeps fewer rows on the page: only those in sight and a few around them
+- `pickFiles` and `FileButton` take `onCancel`, for when no file is chosen
+
+## 0.2.1-alpha.5
+
+- `Tree` takes `wholeUpTo`: with more open rows than that, only those near what is in sight are on the page. It is 2,000 unless you give it, and a lower one keeps a tree fast that is drawn again often. Rows that went out of sight no longer pile up
+- Long lists draw only the rows that changed: the lists to choose from, `CommandPalette`, `LogView`, `TraceView`, `AlertList`, `EventTimeline`, `ConversationList`, `TrackList`, `UploadList`, `DownloadList`, `MemberList` and `InvitationList`. With many `SwipeActions` the first draw is faster
 
 ## 0.2.1-alpha.4
 
