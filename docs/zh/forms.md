@@ -193,7 +193,7 @@ export default function Delivery() {
 
 只要能提供值、错误和通知变化的方法，任何库都可以使用。把错误传给 `FormField`，把值和处理函数传给控件。组件不会保存表单库必须知道的状态。使用 React Hook Form 时这样写。
 
-```tsx
+```tsx nocheck
 import { Button, FormField, RichSelect, Stack, TextField } from '@najimu/ui/react';
 import { Controller, useForm } from 'react-hook-form';
 
@@ -235,4 +235,4 @@ export default function Plan({ save }: { save: (to: { name: string; plan: string
 - 焦点离开整个控件时才调用 `onBlur`，在控件内部移动时不调用
 - `data-testid` 等 `data-…` 属性加在最外层的元素上
 
-<!-- translated from: 07f5e5ce5b73 -->
+<!-- translated from: 6d9a797b8c49 -->

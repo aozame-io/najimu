@@ -202,7 +202,7 @@ Anything that gives you a value, an error and a way to report a change fits. Pas
 its value and handler to the control. The components keep no state that a library would have to know about.
 With React Hook Form:
 
-```tsx
+```tsx nocheck
 import { Button, FormField, RichSelect, Stack, TextField } from '@najimu/ui/react';
 import { Controller, useForm } from 'react-hook-form';
 

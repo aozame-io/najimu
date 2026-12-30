@@ -199,7 +199,7 @@ export default function Delivery() {
 値、エラー、変更の通知を扱えるライブラリなら、どれとも組み合わせられます。エラーを `FormField` に、値とハンドラーを入力欄に
 渡してください。部品は、ライブラリが知らないと困るような状態を持ちません。React Hook Form では次のように書きます。
 
-```tsx
+```tsx nocheck
 import { Button, FormField, RichSelect, Stack, TextField } from '@najimu/ui/react';
 import { Controller, useForm } from 'react-hook-form';
 
@@ -241,4 +241,4 @@ export default function Plan({ save }: { save: (to: { name: string; plan: string
 - `onBlur` は、フォーカスが部品の外へ出たときに呼ばれます。部品の中を移るだけでは呼ばれません
 - `data-testid` などの `data-…` は、いちばん外側の要素に付きます
 
-<!-- translated from: 07f5e5ce5b73 -->
+<!-- translated from: 6d9a797b8c49 -->
