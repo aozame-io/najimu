@@ -2,7 +2,7 @@
  * What the components need from the framework, for Preact, under React's names (`runtime.react.ts`).
  * Without preact/compat.
  */
-import type { ComponentChildren, JSX } from 'preact';
+import { options, type ComponentChildren, type JSX } from 'preact';
 
 export { createContext } from 'preact';
 export {
@@ -25,6 +25,17 @@ export type ComponentProps<T extends keyof JSX.IntrinsicElements> = OmitEach<
   JSX.IntrinsicElements[T],
   'className'
 > & { className?: string | undefined };
+/** Changes a state and draws it before it returns, for what the browser does right after an event, such as printing. */
+export function drawNow(change: () => void): void {
+  const before = { ...options };
+  options.debounceRendering = (draw) => draw();
+  try {
+    change();
+  } finally {
+    delete options.debounceRendering;
+    Object.assign(options, before);
+  }
+}
 /** A `<select>`, as the framework takes it. `runtime.hono.ts` has a component of its own. */
 export const NativeSelect = 'select';
 

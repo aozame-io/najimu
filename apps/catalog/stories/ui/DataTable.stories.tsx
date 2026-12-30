@@ -194,6 +194,30 @@ export const ShowFirst: StoryObj<Args> = {
   }),
 };
 
+const THOUSANDS: File[] = Array.from({ length: 10_000 }, (_, i) => ({
+  id: `file-${String(i)}`,
+  name: `file-${String(i)}.tsx`,
+  size: (i * 7919) % 10_000,
+  state: i % 5 === 1 ? 'Fail' : 'Pass',
+  changed: '2026-12-22',
+}));
+
+/** Of 10,000 rows only those near what is in sight are on the page. `wholeUpTo` says from how many rows on. */
+export const ManyRows: StoryObj<Args> = {
+  args: { rows: THOUSANDS },
+  render: (args) => (
+    <div style={{ height: '320px', overflow: 'auto' }}>
+      <Files {...args} />
+    </div>
+  ),
+  play: inEnglish(async ({ canvas, userEvent }) => {
+    await waitFor(() => expect(names(canvas).length).toBeLessThan(100));
+    await expect(canvas.getByRole('table')).toHaveAttribute('aria-rowcount', '10001');
+    await userEvent.click(canvas.getByRole('button', { name: 'Bytes' }));
+    await waitFor(() => expect(names(canvas)[0]).toBe('file-0.tsx'));
+  }),
+};
+
 /** A last row, rows that open, and a column that can be hidden. */
 export const TotalsAndDetails: StoryObj<Args> = {
   args: {

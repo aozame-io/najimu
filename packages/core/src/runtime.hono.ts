@@ -11,6 +11,7 @@ export {
   useRef,
   useState,
 } from 'hono/jsx';
+export { flushSync as drawNow } from 'hono/jsx/dom';
 export { useEffect } from './runtime.honoEffects';
 export type ReactNode = Child;
 export type ReactElement = JSX.Element;

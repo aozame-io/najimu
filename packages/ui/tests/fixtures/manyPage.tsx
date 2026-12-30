@@ -36,6 +36,7 @@ const rowsOf = (count: number): Row[] =>
   }));
 const MANY = rowsOf(2000);
 const SOME = rowsOf(1000);
+const HUGE = rowsOf(10_000);
 const FEW = rowsOf(20);
 const FIELDS = { host: 'tyo-01' };
 const TREE = listOf(80, (i) => ({
@@ -84,6 +85,17 @@ const PARTS = {
       label="x"
       columns={COLUMNS}
       rows={changed(MANY, times)}
+      wholeUpTo={Infinity}
+      selected={[]}
+      onSelect={noop}
+    />
+  ),
+  /** Only the rows near what is in sight are on the page. */
+  longTable: (times: number) => (
+    <DataTable
+      label="x"
+      columns={COLUMNS}
+      rows={changed(HUGE, times)}
       selected={[]}
       onSelect={noop}
     />

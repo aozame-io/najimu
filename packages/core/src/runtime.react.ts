@@ -12,6 +12,7 @@ export {
   type ReactElement,
   type ReactNode,
 } from 'react';
+export { flushSync as drawNow } from 'react-dom';
 /** A `<select>`, as the framework takes it. `runtime.hono.ts` has a component of its own. */
 export const NativeSelect = 'select';
 

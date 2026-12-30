@@ -30,7 +30,7 @@ export async function bundlePage(
             path: join(import.meta.dir, `fixtures/${page}.tsx`),
           }));
           // The packages are in a temp folder, without the frameworks
-          build.onResolve({ filter: /^(?:preact|react|hono)(?:\/|$)/u }, ({ path }) => ({
+          build.onResolve({ filter: /^(?:preact|react|react-dom|hono)(?:\/|$)/u }, ({ path }) => ({
             path: Bun.resolveSync(path, import.meta.dir),
           }));
           build.onLoad({ filter: /\.css$/u }, () => ({ contents: '', loader: 'js' }));
