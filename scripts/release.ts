@@ -5,11 +5,12 @@
  *   bun scripts/release.ts version <上げ方>   全部の version を一緒に上げる（mise run release:version）。
  *                                             上げ方は alpha / beta / rc / patch / minor / major / x.y.z / x.y.z-beta.N
  *   bun scripts/release.ts check              全部の version がルートと同じか確かめる（lint:deps）
- *   bun scripts/release.ts step <前の版>      前の版と npm に出ている版の次に出してよい版か確かめる（release-gate.yml）
+ *   bun scripts/release.ts step <前の版>      前の版と npm に出ている版の次に出してよい版か確かめる（ci.yml）
  *   bun scripts/release.ts step-main          origin/main の版と比べて step する（lint:deps。npm を読めなければ飛ばす）
- *   bun scripts/release.ts published          今の版が npm に全部出ているか（yes / no。release-gate.yml）
+ *   bun scripts/release.ts published          今の版が npm に全部出ているか（yes / no。ci.yml）
  *   bun scripts/release.ts pack               出す形を dist/ に作り、出せる形か確かめる（mise run pack）
  *   bun scripts/release.ts plan               今の版が npm にまだ無いかを見る（GITHUB_OUTPUT に publish）
+ *   bun scripts/release.ts approved           正式版なら、その版の PR を人が承認したか確かめる（gh を使う）
  *   bun scripts/release.ts publish            まだ出ていないパッケージを npm に出す（先に pack しておく）
  *   bun scripts/release.ts release            タグ v<版> と GitHub のリリースを作る（無ければ。gh を使う）
  *   bun scripts/release.ts register           npm に無い名前を作り、release.yml を信頼させる（人が手元で）
@@ -21,6 +22,7 @@
 import { appendFile } from 'node:fs/promises';
 import { join, resolve } from 'node:path';
 
+import { approved } from './releaseApproval';
 import { pack, packed } from './releasePack';
 import {
   annotate,
@@ -115,7 +117,7 @@ async function stepMain(): Promise<boolean> {
   try {
     return await step(base);
   } catch (error) {
-    // 手元の検査は npm に届かなくても通す。PR（release-gate.yml）と Release では落とす
+    // 手元の検査は npm に届かなくても通す。PR（ci.yml）と Release では落とす
     console.log(`版の進み方は見ない: ${String(error)}`);
     return true;
   }
@@ -259,6 +261,7 @@ const commands: Record<string, ((arg: string | undefined) => Promise<boolean>) |
   published: isPublished,
   pack,
   plan,
+  approved,
   publish,
   release: createRelease,
   register,

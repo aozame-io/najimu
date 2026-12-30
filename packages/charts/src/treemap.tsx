@@ -4,7 +4,7 @@ import { useLocale } from '#core';
 import { safeHref } from '#core/internal';
 import type { ReactElement } from '#jsx';
 
-import { cx, styleOf } from './cx';
+import { cx, heightOf, styleOf, type ChartHeight } from './cx';
 import { colorOf, partOf, singleOf, writerOf, type ChartColor, type ChartFormat } from './data';
 import { squarify } from './squarify';
 import { busyOf, stateOf, type StateProps } from './state';
@@ -36,8 +36,11 @@ export type TreemapProps = StateProps & {
   items: readonly TreemapItem[];
   /** How numbers are written: options of `Intl.NumberFormat`, or a function. */
   format?: ChartFormat;
-  /** The height in pixels. Left out, 260. */
-  height?: number;
+  /**
+   * The height in pixels. Left out, 260.
+   * `fill` takes the height of what the chart is in, which has to have one, as a widget of a dashboard does.
+   */
+  height?: ChartHeight;
   /** A locale for the numbers, such as `de-DE`. Left out, that of `UiProvider`, then of the page. */
   locale?: string;
   /** For its place on the page, such as the width. */
@@ -67,10 +70,10 @@ export function Treemap({
   const isNone = known.length === 0;
   const state = stateOf(own, isNone);
   const about = {
-    className: cx(chart['chart'], className),
+    className: cx(chart['chart'], height === 'fill' && chart['is-filling'], className),
     'aria-label': label,
     'aria-busy': busyOf(own),
-    style: styleOf({ '--plot-height': `${height}px` }),
+    style: styleOf({ '--plot-height': heightOf(height) }),
   };
   if (isNone)
     return (

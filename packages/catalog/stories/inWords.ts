@@ -6,9 +6,11 @@ const TEXTS =
   /^(?:children|label|asideLabel|title|placeholder|text|name|nameLabel|hint|note|description|error|message|draft|detail|question|group|header|empty|unit|aria-label|alt)$/u;
 /** Lists of things with such texts in them. */
 const LISTS =
-  /^(?:children|items|options|columns|rows|groups|commands|steps|series|marks|presets|colors|files|pins|initial|tips|events|kinds|periods|members|roles|permissions|invitations|organizations|units)$/u;
+  /^(?:children|items|options|columns|rows|groups|commands|steps|series|marks|presets|colors|fields|files|pins|initial|tips|events|kinds|periods|members|roles|permissions|invitations|organizations|units)$/u;
 /** One thing with such texts in it. In other parts the same prop is a plain value, which stays. */
 const THINGS = /^(?:x|y|highlight|lead)$/u;
+/** Several such things, each under a name of its own. */
+const NAMED = /^widgets$/u;
 /** More is a list to scroll through, such as the 10,000 lines of `VirtualList`. */
 const MOST = 200;
 
@@ -32,6 +34,8 @@ function propsInWords(props: Record<string, unknown>, host = false): Record<stri
       (isPlain(value) && (THINGS.test(name) || 'units' in value))
     )
       next[name] = inWords(value);
+    else if (NAMED.test(name) && isPlain(value))
+      next[name] = Object.fromEntries(Object.entries(value).map(([k, v]) => [k, inWords(v)]));
     // An `<option>` without a value has its text as the value
     else if (host && name === 'value') next[name] = inWords(value);
   });

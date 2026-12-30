@@ -3,6 +3,7 @@
 import { useLocale } from '#core';
 
 import { binsOf, percentileInBins, percentileOf, placeInBins, type HistogramBin } from './bins';
+import type { ChartHeight } from './cx';
 import { axisOf, rangeWriterOf, writerOf, type ChartColor, type ChartFormat } from './data';
 import { Frame } from './frame';
 import { placeOf } from './scale';
@@ -25,8 +26,11 @@ type HistogramOwn = StateProps & {
   xLabel?: string;
   /** One of the eight chart colors by its number, or any CSS color. Left out, the main color of the app. */
   color?: ChartColor;
-  /** The height of the plot in pixels, without the names below it. Left out, 200. */
-  height?: number;
+  /**
+   * The height of the plot in pixels, without the names below it. Left out, 200.
+   * `fill` takes the height of what the chart is in, which has to have one, as a widget of a dashboard does.
+   */
+  height?: ChartHeight;
   /** `false` takes away the link that opens the numbers as a table. Screen readers get the table either way. */
   table?: boolean;
   /** The words of the link to the table. Left out: "Data table", in English, Japanese or Chinese. */

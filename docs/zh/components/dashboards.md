@@ -110,9 +110,142 @@ export default function Overview() {
 屏幕阅读器会读出小组件现在的位置和大小。只有一列时没有可调整的大小，所以不显示角。
 
 小组件拥有的是顺序，而不是网格上的位置。这样，同一种排列在四列、两列和手机上都适用，并且按看到的顺序朗读。代价是较大的小组件旁边可能留有空位：
-不能把小组件放在右边而让左边空着。
+不能把小组件放在右边而让左边空着。需要这样做时，请用 [`WidgetDashboard`](#a-dashboard-that-people-make-themselves)。
 
 `Dashboard` 没有开始编辑或添加小组件的按钮。它们属于你的页面：一个切换 `editing` 的 `Button`，和一个列出尚未放上的小组件的 `Menu`。
+
+## 由用户自己组合的仪表盘 {#a-dashboard-that-people-make-themselves}
+
+`WidgetDashboard` 用于每个人自己组合的监控和报表页面。你只需写一次应用有哪些小组件，用户就可以从列表中选取，放到任意位置，调整大小，并更改显示的内容。
+如果页面上的小组件是固定的，只需要改变顺序，用 `Dashboard` 更简单。
+
+```tsx file=src/MyDashboard.tsx live=720
+import { BarList, LineChart } from '@najimu/charts/react';
+import { WidgetDashboard, type DashboardWidget, type WidgetPlace } from '@najimu/dashboard/react';
+import { Button, Stack, Stat } from '@najimu/ui/react';
+import { useState } from 'react';
+
+const DAYS = [
+  { day: 'Mon', orders: 120 },
+  { day: 'Tue', orders: 98 },
+  { day: 'Wed', orders: 143 },
+  { day: 'Thu', orders: 131 },
+  { day: 'Fri', orders: 170 },
+];
+const PAGES = [
+  { label: 'Home', value: 4210 },
+  { label: 'House blend', value: 1890 },
+  { label: 'Delivery', value: 640 },
+];
+
+const WIDGETS: Record<string, DashboardWidget> = {
+  orders: {
+    title: 'Orders',
+    description: 'One number',
+    titleHidden: true,
+    width: 14,
+    height: 7,
+    fields: [{ type: 'switch', key: 'change', label: 'Compare with last week', initial: true }],
+    draw: ({ settings, title }) => (
+      <Stat label={title} value="1,204" change={settings['change'] ? '+8%' : undefined} />
+    ),
+  },
+  days: {
+    title: 'Orders by day',
+    description: 'A line chart',
+    width: 27,
+    height: 13,
+    draw: ({ title }) => (
+      <LineChart
+        label={title}
+        data={DAYS}
+        x="day"
+        series={[{ key: 'orders', label: 'Orders' }]}
+        height="fill"
+        table={false}
+      />
+    ),
+  },
+  pages: {
+    title: 'Pages by visits',
+    description: 'A ranking',
+    width: 21,
+    height: 10,
+    fields: [{ type: 'number', key: 'count', label: 'How many', initial: 3, min: 1, max: 3 }],
+    draw: ({ settings, title }) => (
+      <BarList label={title} height="fill" items={PAGES.slice(0, Number(settings['count']))} />
+    ),
+  },
+};
+
+const FIRST: WidgetPlace[] = [
+  { id: 'orders', widget: 'orders', column: 1, row: 1 },
+  { id: 'days', widget: 'days', column: 1, row: 9 },
+];
+
+export default function MyDashboard() {
+  const [items, setItems] = useState(FIRST);
+  const [editing, setEditing] = useState(true);
+  return (
+    <Stack>
+      <Button onClick={() => setEditing(!editing)}>{editing ? 'Done' : 'Edit'}</Button>
+      <WidgetDashboard
+        label="My dashboard"
+        widgets={WIDGETS}
+        items={items}
+        editing={editing}
+        onChange={setItems}
+      />
+    </Stack>
+  );
+}
+```
+
+在 `editing` 期间：
+
+- **添加**：把列表中的卡片拖到想放的位置。移到仪表盘上时，卡片会变成小组件。点按卡片时，会放到第一个空位。同一个小组件可以放多个
+- **移动和调整大小**：拖动小组件来移动，拖动任意一条边或一个角来调整大小。放到另一个小组件上时，两者交换位置。小组件之间总会留出一点空隙。变大时挡住位置的小组件会下移。在仪表盘外松开时，会放到最近的边缘。按 <kbd>Esc</kbd> 取消
+- **更改显示的内容**：点按小组件，会打开一个面板，其中有标题、你的 `fields`、位置和大小
+- **用键盘**：在小组件上按方向键移动，在角上按方向键调整大小。<kbd>Enter</kbd> 打开面板，<kbd>Delete</kbd> 移除
+
+列表和面板都可以拖动边缘来改变宽度，也可以关闭。在狭窄的地方，两者也在侧面：
+在手机上，列表的卡片变小，面板覆盖在仪表盘上。
+给 `remember` 一个名称，浏览器就会记住宽度。
+
+### 你的小组件 {#your-widgets}
+
+每个小组件有标题、列表中的简短说明和 `draw`。`draw` 可以返回任何组件：Najimu 的组件，或自己加载数据的组件。列表中的图片就是缩小的小组件本身。
+如果绘制它需要发出请求，请给它 `picture`。
+
+- `fields` 是用户可以设置的项目。每一项在面板中有一个控件，它的值在 `draw` 的 `settings` 中。`text`、`number`、`switch` 和 `select` 不够用时，`editor` 可以在下方放置你自己的控件
+- `minSize` 和 `maxSize` 是最小和最大的大小，以圆点的间距计算。两者相同时，不能调整大小
+- 小组件的大小由用户决定。因此请给图表和 `BarList` 加上 [`height="fill"`](../charts.md#as-high-as-its-place)
+
+### 变小后显示得更少 {#a-small-widget-shows-less}
+
+小组件变小时，里面显示的内容会减少，这样就不需要滚动：
+
+- `Stat` 先去掉 `hint` 和 `change`，然后缩小数字，最后变成一行
+- 使用 `height="fill"` 的图表先去掉图例，再去掉坐标轴的数字。`BarList` 只显示放得下的行
+- 你自己的组件也可以用 CSS 做到：`@container najimu-widget (max-height: 6em)`
+
+没有可以再减少的内容时，小组件不会再变小。
+
+### 决定圆点的间距，而不是列数 {#dots-instead-of-columns}
+
+没有固定的列数。在 `editing` 期间会显示圆点，小组件的每条边都在圆点上。小组件每次移动 16 px，两个小组件之间至少相隔 8 px。仪表盘越宽，圆点越多。
+位置和大小以这个间距计算。
+`cells={{ width: 160, height: 140 }}` 会让间距更大：排列更快，可选的大小更少。
+
+当仪表盘太窄、无法按原样显示时，小组件按阅读顺序依次排列，在手机上排成一列。这只是显示方式，不会保存，所以空间恢复后它们会回到原来的位置。
+在 `editing` 期间，排列始终不变，列会变窄。只有在较小的仪表盘上打开列表时，才可以横向滚动。
+
+### 保存 {#saving-it}
+
+`onChange` 给出的是普通数据：哪个小组件、列和行、大小，以及用户更改过的标题和设置。请原样保存，下次作为 `items` 传回。
+应用中已不存在的小组件不会显示；没有 `column` 和 `row` 的小组件会放到第一个空位。位置以圆点的间距计算，所以以后更改 `cells` 时，也要修改已保存的位置。
+
+<!-- props: WidgetDashboardProps DashboardWidget WidgetPlace WidgetCells WidgetDraw -->
 
 ## 放大小组件 {#a-widget-over-the-whole-page}
 
@@ -383,4 +516,4 @@ export default function Health() {
 Najimu 的目录中，“Examples / Shop overview”是一个完成的页面：顶部是时间段，下面是八个小组件，还可以添加、撤销和恢复最初的排列。
 它的源代码在 `packages/catalog/stories/shop` 中。
 
-<!-- translated from: d29dbfe6bc68 -->
+<!-- translated from: d33401025dea -->

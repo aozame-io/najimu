@@ -21,6 +21,11 @@ export type DonutChartProps = StateProps & {
   total?: string;
   /** Small, under the number in the middle: what it counts, such as `Orders`. */
   totalLabel?: string;
+  /**
+   * `fill`: the ring gets as large as what the chart is in, which has to have a height, as a widget of a
+   * dashboard does. Left out, 160 px.
+   */
+  height?: 'fill';
   /** A press on a part, or on its name beside the ring: show more of it. */
   onOpen?: ((item: ChartItem) => void) | undefined;
   /** A locale for the numbers, such as `de-DE`. Left out, that of `UiProvider`, then of the page. */
@@ -47,6 +52,7 @@ export function DonutChart({
   format,
   total,
   totalLabel,
+  height,
   className,
   onOpen,
   empty,
@@ -56,7 +62,7 @@ export function DonutChart({
   const isNone = items.length === 0;
   const state = stateOf(own, isNone);
   const about = {
-    className: cx(s['donut'], className),
+    className: cx(s['donut'], height === 'fill' && s['is-filling'], className),
     'aria-label': label,
     'aria-busy': busyOf(own),
   };

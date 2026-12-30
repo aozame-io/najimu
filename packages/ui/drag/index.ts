@@ -26,6 +26,7 @@ export type {
   DragArea,
   DragChoices,
   DragOptions,
+  DragPicture,
   DragReceived,
   DragStep,
   DragTransfer,

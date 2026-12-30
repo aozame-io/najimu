@@ -21,11 +21,20 @@ describe('links in a text', () => {
     ['The plan is at https://example.com/plan.', 'https://example.com/plan'],
     ['(see https://example.com/a)', 'https://example.com/a'],
     ['https://example.com/a_(b)', 'https://example.com/a_(b)'],
+    ['(https://example.com/a_(b)).', 'https://example.com/a_(b)'],
+    ['https://example.com/a_(b).)!)', 'https://example.com/a_(b)'],
+    ['https://example.com/((a)', 'https://example.com/((a)'],
     ['計画はhttps://example.com/planです。', 'https://example.com/planです'],
     ['「https://example.com/plan」を見て', 'https://example.com/plan'],
     ['https://example.com/?a=1&b=2, please', 'https://example.com/?a=1&b=2'],
   ])('%s', (text, link) => {
     expect(found(text)).toEqual([link]);
+  });
+  test('a link with very many signs at its end takes no longer than its length', () => {
+    const start = performance.now();
+    expect(found(`https://example.com/a${')'.repeat(200_000)}`)).toEqual(['https://example.com/a']);
+    // Counting them again for each took minutes
+    expect(performance.now() - start).toBeLessThan(5000);
   });
   test('no address of another kind, and none without a place', () => {
     expect(found('example.com ftp://example.com mailto:ada@example.com https://')).toEqual([]);

@@ -17,14 +17,19 @@ const count = (text: string, sign: string): number => text.split(sign).length - 
 
 /** `(see https://example.com/a).`: the end of the sentence is not of the address, unless `(` is in it. */
 function withoutEnd(link: string): string {
-  let end = link;
+  let end = link.length;
+  // Counted once: a link can end in thousands of signs
+  const opened = count(link, '(');
+  let closed = count(link, ')');
   // oxlint-disable-next-line no-restricted-syntax -- each sign that goes can change whether the next one belongs to the address
-  for (;;) {
-    const last = end.at(-1) ?? '';
-    const isOpen = last === ')' && count(end, '(') >= count(end, ')');
-    if (!/[.,:;!?'*_~)\]}]/u.test(last) || isOpen) return end;
-    end = end.slice(0, -1);
+  for (; end > 0; end -= 1) {
+    const last = link[end - 1] ?? '';
+    if (!/[.,:;!?'*_~)\]}]/u.test(last)) break;
+    if (last !== ')') continue;
+    if (opened >= closed) break;
+    closed -= 1;
   }
+  return link.slice(0, end);
 }
 
 /** The name that is mentioned at a sign, the longest one that fits. */

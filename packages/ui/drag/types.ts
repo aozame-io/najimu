@@ -30,11 +30,35 @@ export type DragTransfer = {
   onNewWindow?: ((ids: string[]) => void) | undefined;
 };
 
+/** How large something is over a place, in px, and the element that it looks like, once there is one. */
+export type DragPicture = { width: number; height: number; element: HTMLElement | undefined };
+
 export type DragOptions = {
   /** Items come to another place in their list, or to another list. */
   onMove?: ((move: DragMove) => void) | undefined;
   /** Items come onto a `dropPlace`. */
   onDrop?: ((drop: DragDrop) => void) | undefined;
+  /**
+   * Something is over a `dropPlace` now, and where, as in `onDrop`. Undefined once it is no longer. For
+   * a place that shows on the way what would come of it.
+   */
+  onOver?: ((drop: DragDrop | undefined) => void) | undefined;
+  /**
+   * An arrow key on something that is in a `dropPlace` and in no list: which way, -1 to 1. For a place
+   * with a grid. Left out, the key takes it 10 px on, or 1 px with Shift, and `onDrop` hears of it.
+   */
+  onPush?: ((push: { ids: string[]; x: number; y: number }) => void) | undefined;
+  /**
+   * Whether these items, let go beside the `dropPlace` that they were in or over last, go to it all the
+   * same. `at` can then be outside of it. `under` is what the pointer is over. Left out, they go back.
+   */
+  staysNear?: ((ids: string[], under: Element | null) => boolean) | undefined;
+  /**
+   * What an item is over a `dropPlace`, where it is not what the list shows of it: a card that adds a
+   * widget. What is dragged turns into that there. Asked again after `onDrop`, it tells the element that
+   * came of it, where the drag ends. Left out, an item looks the same everywhere.
+   */
+  picture?: ((id: string) => DragPicture | undefined) | undefined;
   /** The ids of the selected items: who drags one of them takes all along. */
   selected?: readonly string[] | undefined;
   /** Whether these items may go to the list or the place with this id. Left out, all may. */
