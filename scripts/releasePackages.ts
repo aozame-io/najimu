@@ -1,6 +1,6 @@
 /**
  * npm に出すパッケージ（packages/* のうち pack.ts のあるもの）と、npm のレジストリの読み取り（scripts/release.ts から使う）。
- * 依存のパッケージは使わない（release.yml の version・release ジョブは bun install をしない）。
+ * 依存のパッケージは使わない（release.yml の version・publish・release ジョブは bun install をしない）。
  */
 import { access, readdir } from 'node:fs/promises';
 import { join } from 'node:path';
@@ -23,12 +23,12 @@ export type Manifest = {
 /** npm に出すもの。source は元のフォルダ、output は pack.ts が作る、npm に出すフォルダ、pkg は元の package.json */
 export type Package = { source: string; output: string; pkg: Manifest };
 
-function isRecord(value: unknown): value is Record<string, unknown> {
+export function isRecord(value: unknown): value is Record<string, unknown> {
   return typeof value === 'object' && value !== null && !Array.isArray(value);
 }
 
 /** 値が文字列のものだけを取り出す（オブジェクトでなければ空） */
-function stringEntries(value: unknown): Record<string, string> {
+export function stringEntries(value: unknown): Record<string, string> {
   if (!isRecord(value)) return {};
   return Object.fromEntries(
     Object.entries(value).filter((e): e is [string, string] => typeof e[1] === 'string'),
