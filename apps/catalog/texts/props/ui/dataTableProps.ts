@@ -1,5 +1,10 @@
 /** The descriptions of the props in dataTableProps of ui. */
 export default {
+  'With more rows than this, only those near what is in sight are on the page. The search of the browser then does not find the others. 200, unless it is given. `Infinity`: always all of them.':
+    {
+      ja: '行がこの数を超えると、見えている所の近くの行だけをページに置きます。ほかの行は、ブラウザーの検索では見つかりません。省くと 200 です。`Infinity` なら、いつも全部を置きます。',
+      zh: '行数超过这个数时，页面上只有看得见的部分附近的行，其余的行用浏览器的查找找不到。省略时为 200。`Infinity` 表示始终放置所有行。',
+    },
   'What stands below the column, in a last row: `(rows) => sum(rows)`. It gets the rows that pass the filters, also those that `showFirst` holds back. Of rows that come in pages these are only some: let your server count.':
     {
       ja: '最後の行で、この列の下に出すもの。例: `(rows) => sum(rows)`。絞り込みに合う行を受け取ります。`showFirst` でまだ出していない行も入ります。ページに分けた行では一部だけになるので、合計はサーバーで数えてください。',

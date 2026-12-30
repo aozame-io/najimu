@@ -1,9 +1,7 @@
 /** Finds out which rows are in sight, once some that are left out come close to it. */
 import { AREA, LIST } from '../../drag/names';
+import { MARGIN, sightOf, type Heights } from '../lists/sight';
 import type { Range } from './treeRows';
-
-/** How far outside of a box that shows some of the tree a row counts as in sight, by its height. */
-const MARGIN = 0.25;
 
 const gapOf = (gap: Element): [from: number, count: number] => {
   const [from = 0, count = 0] = (gap instanceof HTMLElement ? (gap.dataset['gap'] ?? '') : '')
@@ -15,11 +13,6 @@ const gapOf = (gap: Element): [from: number, count: number] => {
 const isGapRow = (one: Element): boolean =>
   one instanceof HTMLElement && one.dataset['gap'] !== undefined;
 
-/** What an `overflow` is called that cuts off what is outside of the box. */
-const CUTS = /^(?:auto|scroll|hidden|clip)$/u;
-
-type Heights = Pick<DOMRect, 'top' | 'bottom'>;
-
 /** Which of the rows of a gap are between `top` and `bottom`, from how much of its height is. */
 function rangeIn(gap: Element, box: DOMRect, { top, bottom }: Heights): Range {
   const [from, count] = gapOf(gap);
@@ -30,29 +23,6 @@ function rangeIn(gap: Element, box: DOMRect, { top, bottom }: Heights): Range {
   return first < last
     ? [from + first, from + last]
     : [from + Math.min(first, count - 1), from + Math.min(first, count - 1) + 1];
-}
-
-/** A little more than the browser counts, not less: it does not tell again of a gap it told of. */
-const withMargin = ({ top, bottom }: Heights): Heights => {
-  const margin = (bottom - top) * MARGIN + 2;
-  return { top: top - margin, bottom: bottom + margin };
-};
-
-/**
- * What shows of the tree and the margin around it, as the browser works it out for the observer: the
- * boxes around the tree that scroll cut off what is outside of them.
- */
-function sightOf(tree: HTMLElement): Heights {
-  let sight = withMargin({ top: 0, bottom: innerHeight });
-  // What the page and its body do is up to the window, which is there already
-  const page = new Set<Element | null>([null, document.body, document.documentElement]);
-  // oxlint-disable-next-line no-restricted-syntax -- walks outward from box to box
-  for (let box = tree.parentElement; !page.has(box); box = box?.parentElement ?? null) {
-    if (box === null || !CUTS.test(getComputedStyle(box).overflowY)) continue;
-    const cut = withMargin(box.getBoundingClientRect());
-    sight = { top: Math.max(sight.top, cut.top), bottom: Math.min(sight.bottom, cut.bottom) };
-  }
-  return sight;
 }
 
 /** From the first row in sight to the last. Undefined: none of them is left out. */

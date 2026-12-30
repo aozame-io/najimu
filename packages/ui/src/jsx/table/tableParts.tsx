@@ -56,15 +56,23 @@ type TotalsProps<Row> = {
   /** How many cells stand before those of the columns. */
   extra: number;
   classOf: (column: Column<Row>, at: number) => string | undefined;
+  /** Its place, where some of the rows are not on the page. */
+  rowIndex: number | undefined;
 };
 
 /** The last row, if a column has something to say there. */
-export function Totals<Row>({ columns, rows, extra, classOf }: TotalsProps<Row>): ReactNode {
+export function Totals<Row>({
+  columns,
+  rows,
+  extra,
+  classOf,
+  rowIndex,
+}: TotalsProps<Row>): ReactNode {
   const words = useWords();
   if (columns.every(({ total }) => total === undefined)) return null;
   return (
     <tfoot>
-      <tr>
+      <tr aria-rowindex={rowIndex}>
         {/* oxlint-disable-next-line jsx-a11y/control-has-associated-label -- チェックボックスと開くボタンの下は空ける */}
         {extra === 0 ? null : <td colSpan={extra} />}
         {columns.map((column, at) =>
@@ -80,5 +88,33 @@ export function Totals<Row>({ columns, rows, extra, classOf }: TotalsProps<Row>)
         )}
       </tr>
     </tfoot>
+  );
+}
+
+type ColsProps<Row> = { columns: readonly Column<Row>[]; extra: number };
+
+/** What keeps the width of the columns (columnWidths.ts). */
+export function Cols<Row>({ columns, extra }: ColsProps<Row>) {
+  return (
+    <colgroup>
+      {Array.from({ length: extra }, (_, i) => (
+        <col key={`extra ${String(i)}`} />
+      ))}
+      {columns.map(({ id }) => (
+        <col key={id} />
+      ))}
+    </colgroup>
+  );
+}
+
+/** The one row of a table without any. Without `children` it says that the filters left none. */
+export function NoRows({ cells, children }: { cells: number; children: ReactNode }) {
+  const words = useWords();
+  return (
+    <tr>
+      <td colSpan={cells}>
+        {children === undefined ? <p className={s['none']}>{words.found(0)}</p> : children}
+      </td>
+    </tr>
   );
 }

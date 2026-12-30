@@ -20,8 +20,18 @@ export type TableProps = {
   children: ReactNode;
 };
 
-/** Rows of the same kind. A wide one scrolls sideways in its place, also with the keyboard. */
-export function Table({ label, narrow = 'scroll', compact = false, children }: TableProps) {
+type TableFrameProps = {
+  label: string;
+  narrow?: TableProps['narrow'];
+  compact?: boolean | undefined;
+  children: ReactNode;
+  /** With the head, where some of the rows are not on the page. */
+  rowCount?: number | undefined;
+};
+
+/** A `Table`, which can also say that it has more rows than are on the page. */
+export function TableFrame(props: TableFrameProps) {
+  const { label, narrow = 'scroll', compact = false, rowCount, children } = props;
   return (
     <div
       className={cx(s['scroll'], narrow === 'stack' && s['stacks'], compact && s['is-compact'])}
@@ -30,8 +40,19 @@ export function Table({ label, narrow = 'scroll', compact = false, children }: T
       // oxlint-disable-next-line jsx-a11y/no-noninteractive-tabindex -- 横に長い表を、キーボードでも動かせるように
       tabIndex={0}
     >
-      <table className={s['table']}>{children}</table>
+      <table className={s['table']} aria-rowcount={rowCount}>
+        {children}
+      </table>
     </div>
+  );
+}
+
+/** Rows of the same kind. A wide one scrolls sideways in its place, also with the keyboard. */
+export function Table({ label, narrow, compact, children }: TableProps) {
+  return (
+    <TableFrame label={label} narrow={narrow} compact={compact}>
+      {children}
+    </TableFrame>
   );
 }
 
