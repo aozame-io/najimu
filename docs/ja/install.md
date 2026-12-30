@@ -66,6 +66,16 @@ createRoot(document.querySelector('#root')!).render(
 アプリの[言語と国](./languages.md)と[テーマ](./theming.md#light-and-dark)も、ここに渡します。渡さなければ、部品の言葉は英語で、
 テーマはライトになります。
 
+日本語のアプリでは、`words` で言葉も渡してください。`locale` だけで変わるのは日付と数字で、部品は `Required` のように英語のまま話します。
+
+```tsx nocheck
+import { ja, UiProvider } from '@najimu/ui/react';
+
+<UiProvider locale="ja-JP" words={{ ja }}>
+```
+
+渡し忘れると、開発中だけコンソールに知らせが出ます。
+
 スタイルは部品と一緒に入り、バンドラーが足すのは使っている部品の分だけです。そのために、部品は名前を挙げて import して
 ください。`import * as ui` や `export *` で読み込むと、Bun は全部の部品のスタイルを足します。esbuild は、どう書いても全部を足します。Hono がサーバーでページを描くときは、
 `UiProvider` がスタイルをページに書きます。
@@ -175,4 +185,4 @@ Najimu は最新の Chrome、Edge、Firefox、Safari に向けて作っていま
 `Button` を 1 つ描いてみてください。ブラウザーの素のボタンに見えるなら、スタイルが入っていません。Hono なら `UiProvider` があるか、
 ほかのフレームワークなら、パッケージが読み込む CSS をバンドラーが扱えるかを見てください。ダークテーマでページが白いままなら、`body` の指定がありません。
 
-<!-- translated from: 343a791b8bef -->
+<!-- translated from: 4df81098c793 -->
