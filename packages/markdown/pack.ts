@@ -1,32 +1,24 @@
 /**
- * Writes the Markdown parts as the package for npm: `bun packages/markdown/pack.ts <folder>`. The scripts and
- * the stylesheet are those of build.ts, with type declarations for each framework. The shape is that
- * of `@najimu/ui` (../../scripts/library/manifest.ts says why each condition of `exports` is where it is).
+ * Writes this package as it goes to npm: `bun packages/markdown/pack.ts <folder>`. It has two ways in: all parts
+ * but the rich text editor, and that one (`/rich`). `marked.js` and `prosemirror.js` are one copy for the three
+ * folders; a file for a server carries its own.
  */
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
+import type { BunPlugin } from 'bun';
 import reader from 'marked/package.json' with { type: 'json' };
 
-import { FRAMEWORKS, type Framework } from '../../scripts/library/compile';
-import { needs, where } from '../../scripts/library/manifest';
-import { writeTypes } from '../../scripts/library/types';
-import { buildMarkdown } from './build';
+import { outputs } from '../../scripts/library/compile';
+import { packTo } from '../../scripts/library/pack';
+import {
+  packStandalone,
+  type Built,
+  type Standalone,
+  type Styles,
+} from '../../scripts/library/standalone';
 import own from './package.json' with { type: 'json' };
 
-const HERE = import.meta.dir;
-
-/** Which script runs where: as in `@najimu/ui`, so that both read the same provider. */
-const entry = (framework: Framework, rich = false): Record<string, string> => {
-  const styled = `./${framework}/${rich ? 'rich' : 'index'}.js`;
-  const server = `./${framework}${rich ? '.rich' : ''}.server.js`;
-  return {
-    types: `./${framework}${rich ? '.rich' : ''}.d.ts`,
-    ...where(framework, styled, server),
-  };
-};
-
-const TEXTS = ['README.md', 'LICENSE'];
 const NOTICES = 'THIRD_PARTY_NOTICES.md';
 
 /** What src/pm.ts brings into `prosemirror.js`, with what those packages need themselves. */
@@ -109,65 +101,48 @@ async function notices(): Promise<string> {
   ].join('\n');
 }
 
-export async function packMarkdown(outdir: string): Promise<void> {
-  await buildMarkdown(outdir);
-  await writeTypes(HERE, outdir, { '': 'types.ts', '.rich': 'typesRich.ts' });
-  const { name, version, description, keywords, license, homepage, bugs, repository } = own;
-  const manifest = {
-    name,
-    version,
-    description,
-    keywords,
-    license,
-    type: 'module',
-    homepage,
-    bugs,
-    repository,
-    files: [
-      ...FRAMEWORKS.flatMap((f) => [
-        f,
-        `${f}.server.js`,
-        `${f}.d.ts`,
-        `${f}.rich.server.js`,
-        `${f}.rich.d.ts`,
-      ]),
-      'marked.js',
-      'prosemirror.js',
-      'styles',
-      'styles.css',
-      ...TEXTS,
-      NOTICES,
-    ],
-    sideEffects: ['*.css'],
-    exports: {
-      ...Object.fromEntries(
-        FRAMEWORKS.flatMap((f) => [
-          [`./${f}`, entry(f)],
-          [`./${f}/rich`, entry(f, true)],
-        ]),
-      ),
-      './styles.css': './styles.css',
-      './package.json': './package.json',
-    },
-    publishConfig: { access: 'public' },
-    ...needs(own),
-  };
-  await Promise.all([
-    ...TEXTS.map((file) => Bun.write(join(outdir, file), Bun.file(join(HERE, file)))),
-    Bun.write(join(outdir, NOTICES), await notices()),
+const oneCopy = (styles: Styles): BunPlugin => ({
+  name: 'one-copy',
+  setup(build) {
+    if (styles !== 'import') return;
+    build.onResolve({ filter: /^marked$/u }, () => ({ path: '../marked.js', external: true }));
+    build.onResolve({ filter: /^\.\/pm$/u }, () => ({ path: '../prosemirror.js', external: true }));
+  },
+});
+
+async function writeEngines({ write }: Built): Promise<unknown> {
+  const [marked, prosemirror] = await Promise.all([
+    outputs({
+      entrypoints: [fileURLToPath(import.meta.resolve('marked'))],
+      minify: true,
+      naming: 'marked.[ext]',
+    }),
+    outputs({
+      entrypoints: [join(import.meta.dir, 'src/pm.ts')],
+      minify: true,
+      naming: 'prosemirror.[ext]',
+    }),
   ]);
-  const write = (file: string, value: object): Promise<number> =>
-    Bun.write(join(outdir, file), `${JSON.stringify(value, null, 2)}\n`);
-  await Promise.all([
-    write('package.json', manifest),
-    // As in @najimu/ui: Bun 1.5 keeps every stylesheet when `sideEffects` is a list, so each folder says it
-    ...FRAMEWORKS.map((f) => write(`${f}/package.json`, { type: 'module', sideEffects: false })),
-    write('styles/package.json', { sideEffects: true }),
+  return Promise.all([
+    write(NOTICES, await notices()),
+    // Only `Lexer` is used; marked is one file, so all of it comes
+    write('marked.js', marked.get('marked.js') ?? ''),
+    // Only what src/pm.ts names
+    write('prosemirror.js', prosemirror.get('prosemirror.js') ?? ''),
   ]);
 }
 
-if (import.meta.main) {
-  const outdir = process.argv[2];
-  if (outdir === undefined) throw new Error('usage: bun packages/markdown/pack.ts <folder>');
-  await packMarkdown(outdir);
-}
+const markdown: Standalone = {
+  dir: import.meta.dir,
+  own,
+  stylesText: 'markdownStylesText',
+  entries: { rich: { types: 'typesRich.ts' } },
+  // The editors keep what is typed and listen to keys. `Markdown` alone stays a part a server can draw
+  clients: ['markdownEditor.js', 'richTextEditor.js'],
+  plugin: oneCopy,
+  files: ['marked.js', 'prosemirror.js'],
+  notices: [NOTICES],
+  extra: writeEngines,
+};
+
+if (import.meta.main) await packTo((outdir) => packStandalone(markdown, outdir));

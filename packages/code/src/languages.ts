@@ -1,7 +1,7 @@
 /**
  * The languages that get colors: how a file name or the word after ``` leads to one, and the `import()`
  * that brings it. Each is a file of its own, fetched when a text in that language shows for the first
- * time. The build gives them their place in the package (../build.ts).
+ * time. The build gives them their place in the package (../pack.ts).
  */
 import type { LanguageFn } from 'highlight.js';
 
