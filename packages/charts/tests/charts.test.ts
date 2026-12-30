@@ -104,7 +104,7 @@ describe('a bar chart', () => {
     expect(all('tbody tr')[2]?.querySelectorAll('td')).toHaveLength(2);
     expect(one('thead td').textContent).toBe('');
     // The second half of the rows shows its numbers towards the middle
-    expect(all('.najimu-column').map((column) => column.classList.contains('is-end'))).toEqual([
+    expect(all('.najimu-tip-line').map((line) => line.classList.contains('is-end'))).toEqual([
       false,
       false,
       true,

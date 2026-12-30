@@ -5,10 +5,16 @@
 
 ```sh
 bun add @najimu/ui         # 0.2.0
-bun add @najimu/ui@alpha   # 0.2.1-alpha.3
+bun add @najimu/ui@alpha   # 0.2.1-alpha.4
 ```
 
 アプリで使う `@najimu` のパッケージは、全部同じ版にそろえてください。
+
+## 0.2.1-alpha.4 {#021-alpha4}
+
+- `Menu` と `ContextMenu` の項目から、横にさらに項目を開く `SubMenu` を足しました。`pickFiles` は、メニューの項目やショートカットからファイルを選ぶ窓を開きます。`FileButton` は `directory` でフォルダごと選べ、`PictureCard` には `size="s"` が付きました。iPhone と iPad でも、独自の拡張子のファイルを選べます
+- スマホで `WidgetDashboard` の一覧がダッシュボードに重なって広く出て、検索しやすくなりました。中からドラッグすると、一覧はよけます。一覧を開いたままでも、右端までウィジェットを置けるようになりました
+- グラフに触れたときの数の吹き出しが、グラフの幅に収まるようになりました。スマホや狭いパネルで、数が切れたり、パネルの中が横に動いたりしません
 
 ## 0.2.1-alpha.3 {#021-alpha3}
 
@@ -228,4 +234,4 @@ bun add @najimu/ui@alpha   # 0.2.1-alpha.3
 - [0.1.1](https://github.com/aozame-io/najimu/releases/tag/v0.1.1): `Carousel` と `EventTimeline` を直し、`ScatterChart` で日付と時刻を使えるようにしました。[ページを調べる道具](./components/page-tools.md)も入りました
 - [0.1.0](https://github.com/aozame-io/najimu/releases/tag/v0.1.0): 最初の版です
 
-<!-- translated from: 56a9d84c83ef -->
+<!-- translated from: b80763063738 -->
