@@ -5,10 +5,10 @@ import { shownItems, type Shown, type TreeItem } from './treeNav';
 const AT_FIRST = 100;
 /** New rows drawn in each round after it, a few frames long. */
 const AFTER = 300;
-/** Rows drawn on either side of those in sight, and at first of the one the Tab key comes to. */
+/** Rows drawn on either side of the one the Tab key comes to, before it is known what is in sight. */
 const AROUND = 50;
-/** On either side of the one the Tab key comes to, once it is known what is in sight. */
-const AROUND_TAB = 10;
+/** On either side of those in sight and close to it: a sixth of them, and at least this many. */
+const ROOM = 6;
 /** With more rows than this, only those near what is in sight are drawn, unless the app says otherwise. */
 const MANY = 2000;
 
@@ -38,13 +38,8 @@ export const isGap = (part: unknown): part is Gap =>
 
 /** The places of some rows in the list: from the first to the one after the last. */
 export type Range = readonly [from: number, to: number];
-/** What was left out and came in sight, or close to it, while the list was this one. */
-export type Seen = {
-  list: readonly Shown[];
-  ranges: readonly Range[];
-  /** Rows further from it than this cannot be in sight with it: they go away again. */
-  room: number;
-};
+/** What was in sight, or close to it, while the list was this one. */
+export type Seen = { list: readonly Shown[]; range: Range };
 
 type Next = 'none' | 'round' | 'sight';
 
@@ -55,8 +50,8 @@ type Draw<T extends TreeItem, V> = {
   /** The row the Tab key comes to. */
   at: string | undefined;
   /**
-   * The last times, the newest first. With two of them, one end of what is in sight does not take the
-   * other away, which would come back and take the first away in turn.
+   * The last two times, the newest first. What is drawn can be higher than its gap was, and push what
+   * was in sight out of it: the time before keeps that from going and coming in turn.
    */
   seen: readonly Seen[];
   /** All rows are needed, however many there are. */
@@ -108,30 +103,35 @@ const isSamePart = (a: unknown, b: unknown): boolean =>
 
 const isIn = (i: number, ranges: readonly Range[]): boolean =>
   ranges.some(([from, to]) => i >= from && i < to);
-const wider = ([from, to]: Range, room: number): Range => [from - room, to + room];
+const withRoom = ([from, to]: Range): Range => {
+  const room = Math.max(ROOM, Math.ceil((to - from) / 6));
+  return [from - room, to + room];
+};
+/** Whether one is at most as far from the other as that one is long: someone scrolled a little. */
+const isBeside = ([from, to]: Range, other: Range): boolean =>
+  from < other[1] + (other[1] - other[0]) && to > other[0] - (other[1] - other[0]);
 
 /**
  * Where what was in sight is now. An app that makes its items anew each time gives another list each
  * time, with the same rows in it.
  */
-function rangesNow(
-  { list, ranges }: Seen,
+function rangeNow(
+  { list, range }: Seen,
   now: readonly Shown[],
   placeOf: (id: string) => number | undefined,
-): readonly Range[] {
-  if (list === now) return ranges;
+): Range | undefined {
+  if (list === now) return range;
+  const [from, to] = range;
   const placeNow = (i: number): number | undefined => {
     const id = list[i]?.id;
     return id === undefined || now[i]?.id === id ? i : placeOf(id);
   };
-  return ranges.flatMap(([from, to]): Range[] => {
-    const [first, last] = [placeNow(from), placeNow(to - 1)];
-    const start = first ?? (last === undefined ? undefined : last - (to - 1 - from));
-    // One that opened in between makes it longer, but not without an end
-    return start === undefined
-      ? []
-      : [[start, Math.max(start, Math.min(last ?? Infinity, start + to - 1 - from)) + 1]];
-  });
+  const [first, last] = [placeNow(from), placeNow(to - 1)];
+  const start = first ?? (last === undefined ? undefined : last - (to - 1 - from));
+  // What opened in between does not make it longer
+  return start === undefined
+    ? undefined
+    : [start, Math.max(start, Math.min(last ?? Infinity, start + to - 1 - from)) + 1];
 }
 
 export function createTreeRows<T extends TreeItem, V>(): TreeRows<T, V> {
@@ -169,24 +169,24 @@ export function createTreeRows<T extends TreeItem, V>(): TreeRows<T, V> {
       const groups = new Map<string, KeptGroup<V>>();
       const middle = at === undefined ? 0 : (placeOf(at) ?? 0);
       const isMany = !all && list.length > wholeUpTo;
-      const sights = isMany
-        ? seen.map((one) => ({ room: one.room, ranges: rangesNow(one, list, placeOf) }))
-        : [];
-      const isSeen = sights.some(({ ranges }) => ranges.length > 0);
-      const tab = wider([middle, middle + 1], isSeen ? AROUND_TAB : AROUND);
-      const inRoom = (roomOf: (room: number) => number): Range[] => [
-        tab,
-        ...sights.flatMap(({ room, ranges }) => ranges.map((one) => wider(one, roomOf(room)))),
-      ];
+      const [now, earlier] = isMany ? seen.map((one) => rangeNow(one, list, placeOf)) : [];
+      const isSeen = now !== undefined;
       /** What is drawn when it is not there yet, and what stays when it is. */
-      const [near, stays] = [inRoom(() => AROUND), inRoom((room) => Math.max(room, AROUND))];
+      const near: Range[] = [isSeen ? withRoom(now) : [middle - AROUND, middle + AROUND + 1]];
+      const stays = [...near];
+      if (isSeen && earlier !== undefined && isBeside(earlier, now)) stays.push(earlier);
       /** What the row for the Tab key is in: who looks for the chosen one finds the way to it. */
       const around = new Set<string>();
       // oxlint-disable-next-line no-restricted-syntax -- walks outward from parent to parent
       for (let up = list[middle]?.parent; up !== undefined; up = list[placeOf(up) ?? -1]?.parent)
         around.add(up);
       const isKept = (id: string, i: number): boolean =>
-        !isSeen || isIn(i, stays) || held.focus === id || held.press === id || around.has(id);
+        !isSeen ||
+        isIn(i, stays) ||
+        i === middle ||
+        held.focus === id ||
+        held.press === id ||
+        around.has(id);
       let left = isWhole ? AT_FIRST : AFTER;
       if (isMany && !isWhole) left = 0;
       /** Undefined: it is left out. */
@@ -196,7 +196,7 @@ export function createTreeRows<T extends TreeItem, V>(): TreeRows<T, V> {
         if (!isKept(id, i)) return undefined;
         const before = keptRows.get(id);
         if (before === undefined) {
-          if (left === 0 && !isIn(i, near) && !around.has(id)) return undefined;
+          if (left === 0 && !isIn(i, near) && i !== middle && !around.has(id)) return undefined;
           left = Math.max(0, left - 1);
         }
         const state = { open: open.has(id), selected: id === selected, current: id === at };

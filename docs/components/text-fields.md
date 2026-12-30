@@ -214,7 +214,7 @@ export default function AddPictures() {
 }
 ```
 
-The window lets people choose other files than those that `accept` names. They go to `onRefuse`.
+The window lets people choose other files than those that `accept` names. They go to `onRefuse`. When the window is closed without a file, `onCancel` is called.
 
 With `directory` it asks for a whole folder: `webkitRelativePath` of each file says where it was in it. `pickFiles` opens the same window from an item of a menu, or a shortcut:
 
