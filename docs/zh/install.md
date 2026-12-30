@@ -25,6 +25,7 @@ bun add @najimu/ui
 | `@najimu/icons`        | 图标                                               |
 | `@najimu/chat`         | 消息、助手回复、回应、表情、语音、视频通话         |
 | `@najimu/media`        | 图片、视频、音乐、录音、相机、裁剪                 |
+| `@najimu/heic`         | 在打不开 HEIC 的浏览器中显示 iPhone 的照片         |
 | `@najimu/files`        | 文件列表、上传、预览、CSV 和 JSON、字体、批注      |
 | `@najimu/dashboard`    | 仪表盘、看板、日程、可编辑的表格                   |
 | `@najimu/organization` | 成员、邀请、角色与权限、团队、组织切换             |
@@ -160,4 +161,4 @@ Najimu 面向最新的 Chrome、Edge、Firefox 和 Safari。对于更早的浏�
 
 渲染一个 `Button`。如果它看起来是浏览器的原生按钮，说明缺少样式：使用 Hono 时请检查 `UiProvider`，其他情况请检查打包工具能否处理包所导入的 CSS。如果深色主题下页面仍是白色，说明缺少 `body` 的规则。
 
-<!-- translated from: 2f981b69045e -->
+<!-- translated from: c503b41fc8df -->

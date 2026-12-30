@@ -12,11 +12,14 @@ import { markPure } from '../scripts/library/pure';
 import { install, PACK_TIME } from './packed';
 
 const PACKAGES =
-  'barcode cards charts chat code core dashboard devtools files icons maps markdown media model office organization pdf street-map ui'.split(
+  'barcode cards charts chat code core dashboard devtools files heic icons maps markdown media model office organization pdf street-map ui'.split(
     ' ',
   );
-/** They hold a library of others, or load a part of themselves later, which a single file cannot. */
-const HEAVY = /^(?:code|markdown|model)\/|\/(?:marked|prosemirror)\.js$/u;
+/**
+ * They hold a library of others, or load a part of themselves later, which a single file cannot. The worker
+ * is no part of the app's script: the browser runs it by its address.
+ */
+const HEAVY = /^(?:code|markdown|model)\/|^heic\/worker\.js$|\/(?:marked|prosemirror)\.js$/u;
 
 let app: string;
 beforeAll(async () => {

@@ -20,27 +20,28 @@ and the app stops when it starts with React and Preact.
 `@najimu/ui` has what every app uses. The rest is in packages by use, so that you add only what you need. Install each of them beside
 `@najimu/ui`. All packages have the same version: update them together.
 
-| Package                | What is in it                                                    |
-| ---------------------- | ---------------------------------------------------------------- |
-| `@najimu/ui`           | Buttons, fields, dialogs, menus, tables, dates, colors, layout   |
-| `@najimu/icons`        | Icons                                                            |
-| `@najimu/chat`         | Messages, replies of an assistant, reactions, emoji, calls       |
-| `@najimu/media`        | Pictures, video, music, recorder, camera, cropping               |
-| `@najimu/files`        | Lists of files, uploads, previews, CSV and JSON, fonts, comments |
-| `@najimu/dashboard`    | Dashboards, boards, schedules, a table to edit                   |
-| `@najimu/organization` | Members, invitations, roles, teams, a switch of organizations    |
-| `@najimu/cards`        | Cards of members, payment cards, tickets                         |
-| `@najimu/barcode`      | QR codes and barcodes, to show and to read                       |
-| `@najimu/devtools`     | Running code, frames, devices, tools for a page                  |
-| `@najimu/docs`         | Sites of documentation, from Markdown                            |
-| `@najimu/charts`       | Charts                                                           |
-| `@najimu/maps`         | Maps of the world and of countries                               |
-| `@najimu/street-map`   | A map down to the streets                                        |
-| `@najimu/markdown`     | Markdown, and editors for it                                     |
-| `@najimu/code`         | Code and changes                                                 |
-| `@najimu/pdf`          | PDF files                                                        |
-| `@najimu/office`       | Excel and Word files                                             |
-| `@najimu/model`        | 3D models                                                        |
+| Package                | What is in it                                                     |
+| ---------------------- | ----------------------------------------------------------------- |
+| `@najimu/ui`           | Buttons, fields, dialogs, menus, tables, dates, colors, layout    |
+| `@najimu/icons`        | Icons                                                             |
+| `@najimu/chat`         | Messages, replies of an assistant, reactions, emoji, calls        |
+| `@najimu/media`        | Pictures, video, music, recorder, camera, cropping                |
+| `@najimu/heic`         | Photos of an iPhone (HEIC), in the browsers that do not open them |
+| `@najimu/files`        | Lists of files, uploads, previews, CSV and JSON, fonts, comments  |
+| `@najimu/dashboard`    | Dashboards, boards, schedules, a table to edit                    |
+| `@najimu/organization` | Members, invitations, roles, teams, a switch of organizations     |
+| `@najimu/cards`        | Cards of members, payment cards, tickets                          |
+| `@najimu/barcode`      | QR codes and barcodes, to show and to read                        |
+| `@najimu/devtools`     | Running code, frames, devices, tools for a page                   |
+| `@najimu/docs`         | Sites of documentation, from Markdown                             |
+| `@najimu/charts`       | Charts                                                            |
+| `@najimu/maps`         | Maps of the world and of countries                                |
+| `@najimu/street-map`   | A map down to the streets                                         |
+| `@najimu/markdown`     | Markdown, and editors for it                                      |
+| `@najimu/code`         | Code and changes                                                  |
+| `@najimu/pdf`          | PDF files                                                         |
+| `@najimu/office`       | Excel and Word files                                              |
+| `@najimu/model`        | 3D models                                                         |
 
 `@najimu/theme` (colors, sizes and fonts as CSS) and `@najimu/core` (the provider) come along by themselves.
 

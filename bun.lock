@@ -5,7 +5,7 @@
     "": {
       "name": "najimu",
       "devDependencies": {
-        "@aozame/dev-tools": "0.1.11",
+        "@aozame/dev-tools": "0.1.12",
         "@eslint/markdown": "9.1.0",
         "@fontsource-variable/noto-sans-jp": "5.3.2",
         "@fontsource-variable/noto-serif-jp": "5.3.2",
@@ -39,7 +39,7 @@
     },
     "packages/barcode": {
       "name": "@najimu/barcode",
-      "version": "0.2.0",
+      "version": "0.2.1-alpha.1",
       "dependencies": {
         "@najimu/core": "workspace:*",
         "@najimu/theme": "workspace:*",
@@ -54,7 +54,7 @@
     },
     "packages/cards": {
       "name": "@najimu/cards",
-      "version": "0.2.0",
+      "version": "0.2.1-alpha.1",
       "dependencies": {
         "@najimu/core": "workspace:*",
         "@najimu/theme": "workspace:*",
@@ -69,7 +69,7 @@
     },
     "packages/catalog": {
       "name": "@najimu/catalog",
-      "version": "0.2.0",
+      "version": "0.2.1-alpha.1",
       "devDependencies": {
         "@najimu/barcode": "workspace:*",
         "@najimu/cards": "workspace:*",
@@ -80,6 +80,7 @@
         "@najimu/dashboard": "workspace:*",
         "@najimu/devtools": "workspace:*",
         "@najimu/files": "workspace:*",
+        "@najimu/heic": "workspace:*",
         "@najimu/icons": "workspace:*",
         "@najimu/maps": "workspace:*",
         "@najimu/markdown": "workspace:*",
@@ -102,7 +103,7 @@
     },
     "packages/charts": {
       "name": "@najimu/charts",
-      "version": "0.2.0",
+      "version": "0.2.1-alpha.1",
       "dependencies": {
         "@najimu/core": "workspace:*",
         "@najimu/theme": "workspace:*",
@@ -115,7 +116,7 @@
     },
     "packages/chat": {
       "name": "@najimu/chat",
-      "version": "0.2.0",
+      "version": "0.2.1-alpha.1",
       "dependencies": {
         "@najimu/core": "workspace:*",
         "@najimu/theme": "workspace:*",
@@ -130,7 +131,7 @@
     },
     "packages/code": {
       "name": "@najimu/code",
-      "version": "0.2.0",
+      "version": "0.2.1-alpha.1",
       "dependencies": {
         "@najimu/core": "workspace:*",
         "@najimu/files": "workspace:*",
@@ -147,7 +148,7 @@
     },
     "packages/core": {
       "name": "@najimu/core",
-      "version": "0.2.0",
+      "version": "0.2.1-alpha.1",
       "dependencies": {
         "@najimu/theme": "workspace:*",
       },
@@ -159,7 +160,7 @@
     },
     "packages/dashboard": {
       "name": "@najimu/dashboard",
-      "version": "0.2.0",
+      "version": "0.2.1-alpha.1",
       "dependencies": {
         "@najimu/core": "workspace:*",
         "@najimu/theme": "workspace:*",
@@ -174,7 +175,7 @@
     },
     "packages/devtools": {
       "name": "@najimu/devtools",
-      "version": "0.2.0",
+      "version": "0.2.1-alpha.1",
       "dependencies": {
         "@najimu/core": "workspace:*",
         "@najimu/theme": "workspace:*",
@@ -190,7 +191,7 @@
     },
     "packages/docs": {
       "name": "@najimu/docs",
-      "version": "0.2.0",
+      "version": "0.2.1-alpha.1",
       "bin": {
         "najimu-docs": "./src/cli.ts",
       },
@@ -211,7 +212,7 @@
     },
     "packages/files": {
       "name": "@najimu/files",
-      "version": "0.2.0",
+      "version": "0.2.1-alpha.1",
       "dependencies": {
         "@najimu/core": "workspace:*",
         "@najimu/theme": "workspace:*",
@@ -224,9 +225,16 @@
         "react": "19.3.1",
       },
     },
+    "packages/heic": {
+      "name": "@najimu/heic",
+      "version": "0.2.1-alpha.1",
+      "dependencies": {
+        "heifer-js": "^1.12.1",
+      },
+    },
     "packages/icons": {
       "name": "@najimu/icons",
-      "version": "0.2.0",
+      "version": "0.2.1-alpha.1",
       "devDependencies": {
         "hono": "5.0.6",
         "preact": "11.3.0",
@@ -235,7 +243,7 @@
     },
     "packages/maps": {
       "name": "@najimu/maps",
-      "version": "0.2.0",
+      "version": "0.2.1-alpha.1",
       "dependencies": {
         "@najimu/core": "workspace:*",
         "@najimu/theme": "workspace:*",
@@ -248,7 +256,7 @@
     },
     "packages/markdown": {
       "name": "@najimu/markdown",
-      "version": "0.2.0",
+      "version": "0.2.1-alpha.1",
       "dependencies": {
         "@najimu/core": "workspace:*",
         "@najimu/theme": "workspace:*",
@@ -271,7 +279,7 @@
     },
     "packages/media": {
       "name": "@najimu/media",
-      "version": "0.2.0",
+      "version": "0.2.1-alpha.1",
       "dependencies": {
         "@najimu/core": "workspace:*",
         "@najimu/theme": "workspace:*",
@@ -286,7 +294,7 @@
     },
     "packages/model": {
       "name": "@najimu/model",
-      "version": "0.2.0",
+      "version": "0.2.1-alpha.1",
       "dependencies": {
         "@najimu/core": "workspace:*",
         "@najimu/files": "workspace:*",
@@ -305,7 +313,7 @@
     },
     "packages/office": {
       "name": "@najimu/office",
-      "version": "0.2.0",
+      "version": "0.2.1-alpha.1",
       "dependencies": {
         "@najimu/core": "workspace:*",
         "@najimu/files": "workspace:*",
@@ -321,7 +329,7 @@
     },
     "packages/organization": {
       "name": "@najimu/organization",
-      "version": "0.2.0",
+      "version": "0.2.1-alpha.1",
       "dependencies": {
         "@najimu/core": "workspace:*",
         "@najimu/theme": "workspace:*",
@@ -336,7 +344,7 @@
     },
     "packages/pdf": {
       "name": "@najimu/pdf",
-      "version": "0.2.0",
+      "version": "0.2.1-alpha.1",
       "dependencies": {
         "@najimu/core": "workspace:*",
         "@najimu/files": "workspace:*",
@@ -354,7 +362,7 @@
     },
     "packages/street-map": {
       "name": "@najimu/street-map",
-      "version": "0.2.0",
+      "version": "0.2.1-alpha.1",
       "dependencies": {
         "@najimu/core": "workspace:*",
         "@najimu/theme": "workspace:*",
@@ -370,11 +378,11 @@
     },
     "packages/theme": {
       "name": "@najimu/theme",
-      "version": "0.2.0",
+      "version": "0.2.1-alpha.1",
     },
     "packages/ui": {
       "name": "@najimu/ui",
-      "version": "0.2.0",
+      "version": "0.2.1-alpha.1",
       "dependencies": {
         "@najimu/core": "workspace:*",
         "@najimu/theme": "workspace:*",
@@ -420,7 +428,7 @@
     "katex": "0.18.2",
   },
   "packages": {
-    "@aozame/dev-tools": ["@aozame/dev-tools@0.1.11", "", { "peerDependencies": { "@playwright/test": ">=1.59", "@types/bun": ">=1.5", "chibi-runtime": ">=0.6", "knip": ">=6", "lefthook": ">=2", "markdownlint": ">=0.41", "markdownlint-cli2": ">=0.25", "postcss": ">=8", "stylelint": ">=18", "stylelint-config-recess-order": ">=7", "stylelint-config-standard": ">=41", "subset-font": ">=2", "syncpack": ">=15" }, "optionalPeers": ["@playwright/test", "@types/bun", "chibi-runtime", "knip", "lefthook", "markdownlint", "markdownlint-cli2", "postcss", "stylelint", "stylelint-config-recess-order", "stylelint-config-standard", "subset-font", "syncpack"], "bin": { "dev-tools": "dist/cli.js" } }, "sha512-8seI5mYN1p6UrXqfPLgWICmXhwy5+bwXOHM+vPuTSY7qTCMy22ndJscDYkiXwQSIxTIX80Olc9JSrVOjM4tS2g=="],
+    "@aozame/dev-tools": ["@aozame/dev-tools@0.1.12", "", { "peerDependencies": { "@playwright/test": ">=1.59", "@types/bun": ">=1.5", "chibi-runtime": ">=0.6", "knip": ">=6", "lefthook": ">=2", "markdownlint": ">=0.41", "markdownlint-cli2": ">=0.25", "postcss": ">=8", "stylelint": ">=18", "stylelint-config-recess-order": ">=7", "stylelint-config-standard": ">=41", "subset-font": ">=2", "syncpack": ">=15" }, "optionalPeers": ["@playwright/test", "@types/bun", "chibi-runtime", "knip", "lefthook", "markdownlint", "markdownlint-cli2", "postcss", "stylelint", "stylelint-config-recess-order", "stylelint-config-standard", "subset-font", "syncpack"], "bin": { "dev-tools": "dist/cli.js" } }, "sha512-VCt/aNJSwK/V/MrFk0+p7rUhDxcQ1WzEAUtaic1e4ucTXoAQ8Qmfk8o7GVXT0pRUYYZdTUWZxydmCwsEL1+kUg=="],
 
     "@bruits/satteri-android-arm64": ["@bruits/satteri-android-arm64@0.12.0", "", { "os": "android", "cpu": "arm64" }, "sha512-SqzjjzRyEwvTdlpCG7ZysdMsM9qf2zJ+Bh56U3UQNKbaFkbENbCG7yLtGPTxRkh7Zq3xPGLHCWRTIIhZlp8nQw=="],
 
@@ -527,6 +535,8 @@
     "@najimu/docs": ["@najimu/docs@workspace:packages/docs"],
 
     "@najimu/files": ["@najimu/files@workspace:packages/files"],
+
+    "@najimu/heic": ["@najimu/heic@workspace:packages/heic"],
 
     "@najimu/icons": ["@najimu/icons@workspace:packages/icons"],
 
@@ -897,6 +907,8 @@
     "hast-util-to-html": ["hast-util-to-html@9.0.7", "", { "dependencies": { "@types/hast": "^3.0.0", "@types/unist": "^3.0.0", "ccount": "^2.0.0", "comma-separated-tokens": "^2.0.0", "hast-util-whitespace": "^3.0.0", "html-void-elements": "^3.0.0", "mdast-util-to-hast": "^13.0.0", "property-information": "^7.0.0", "space-separated-tokens": "^2.0.0", "stringify-entities": "^4.0.0", "zwitch": "^2.0.4" } }, "sha512-HYNDA3qdnzUPitY/LcQm1nWs8z0cWFNH1Nz09jdI/tXifAqF7h3+jrLl4S/b9Mi4VSjn0Dsn54ctuTV6zhBthA=="],
 
     "hast-util-whitespace": ["hast-util-whitespace@3.0.0", "", { "dependencies": { "@types/hast": "^3.0.0" } }, "sha512-88JUN06ipLwsnv+dVn+OIYOvAuvBMy/Qoi6O7mQHxdPXpjy+Cd6xRkWwux7DKO+4sYILtLBRIKgsdpS2gQc7qw=="],
+
+    "heifer-js": ["heifer-js@1.12.1", "", {}, "sha512-Q5ScahBT8jxLXBZdCI3xFfFke7qfvFAC/KSiUmBe9jhPVW8Bm/Q+QifsZoW/mgCunImVRAB1RLDjBIWGeziOlQ=="],
 
     "highlight.js": ["highlight.js@11.13.0", "", {}, "sha512-eyn4tCkC3kKevzvqd8cCxa2q32BRvWj9unB3+4X+2O1JYYuet+bOcKi5eSmnj/T4efffovvinVoYZa0qO/PgQw=="],
 

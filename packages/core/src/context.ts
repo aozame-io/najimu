@@ -16,6 +16,9 @@ export type Ui = {
   setTheme: (theme: Theme) => void;
 };
 
+/** Turns a file the browser could not show into one it can: an address, or the bytes of a PNG, a JPEG or a WebP. */
+export type ImageDecode = (src: string) => Promise<string | Blob>;
+
 const nothing = (): void => undefined;
 export const NO_PROVIDER: Ui = {
   locale: undefined,
@@ -34,6 +37,8 @@ export const AllWordsContext = /* @__PURE__ */ createContext<WordsByLanguage | u
 export const TokensContext = /* @__PURE__ */ createContext<TokenStyle | undefined>(undefined);
 /** Only providers read it: nobody in Najimu has said which theme it is, so it is that of the page. */
 export const PageThemeContext = /* @__PURE__ */ createContext(false);
+/** For the pictures of all packages: what the app shows a format with that the browser does not know. */
+export const ImageDecodeContext = /* @__PURE__ */ createContext<ImageDecode | undefined>(undefined);
 export const UiContext = /* @__PURE__ */ createContext<Ui>(NO_PROVIDER);
 
 /**
@@ -51,6 +56,12 @@ export function localeTag(locale: string | undefined): string | undefined {
 
 /** The language and the theme of the app, and how to change them: for a switch in a header. */
 export const useUi = (): Ui => useContext(UiContext);
+
+/** The decoder of a component: its own, or that of the provider. */
+export const useImageDecode = (own?: ImageDecode): ImageDecode | undefined => {
+  const given = useContext(ImageDecodeContext);
+  return own ?? given;
+};
 
 /** The locale of the provider, if there is one. */
 export const useGivenLocale = (): string | undefined => useContext(LocaleContext);
