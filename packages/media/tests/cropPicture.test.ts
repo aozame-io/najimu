@@ -2,8 +2,8 @@
 import { afterEach, beforeEach, describe, expect, test } from 'bun:test';
 
 import { setupDom } from '../../../tests/dom';
-import type { ImageDecode } from '../../ui/jsx/pictures/readPicture';
 import { WHOLE } from '../src/cropMath';
+import type { ImageDecode } from '../src/index';
 import { fakePictures, type FakePictures } from './fakePictures';
 
 setupDom();

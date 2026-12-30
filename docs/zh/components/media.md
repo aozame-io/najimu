@@ -252,14 +252,49 @@ export default function Lesson() {
 `'unsupported'`、`'decode'`、`'network'` 或 `'aborted'`。`error` 只替换提示文字，按钮保持不变。播放器无法得知的失败（例如所用的库出错）
 也用它来说明，并在 `onRetry` 中去掉。
 
+### iPhone 的照片 {#photos-of-an-iphone}
+
+iPhone 用 HEIC 保存照片，而只有 Safari 能打开它。安装 `@najimu/heic`，再在 `UiProvider` 上写一行，所有显示图片的组件就都能显示 HEIC，
+用户刚刚选择的照片也一样：
+
+```sh
+bun add @najimu/heic
+```
+
+```tsx nocheck
+import { decodeHeic } from '@najimu/heic';
+import { Image } from '@najimu/media/react';
+import { UiProvider } from '@najimu/ui/react';
+
+export default function App() {
+  return (
+    <UiProvider decodeImage={decodeHeic}>
+      <Image src="/IMG_0123.heic" alt="The harbor in the evening" width={4032} height={3024} />
+    </UiProvider>
+  );
+}
+```
+
+- 适用于 `Image`、`Gallery`、`Cover`、`Avatar`、`AvatarUpload`、`useImageCrop`、文件组件、聊天附件和卡片。
+  不适用于 `Markdown` 和 `LinkCard` 中的图片，以及 Word 文件里的图片：请在服务器上把它们转成 JPEG
+- 只有显示失败的图片才会调用它，所以 Safari 不会加载它。其他浏览器在遇到第一个 HEIC 时加载约 500 KB，只加载一次。
+  1200 万像素的照片在电脑的 Chrome 中用了约半秒，手机需要更久。如果页面上有很多照片，请在服务器上生成小的 JPEG 或 WebP
+- 文件在浏览器中读取，不会发送到任何地方。照片方向会转正，长边不超过 4,096 像素
+- 其他网站的照片需要该网站的 CORS 标头。使用 Content Security Policy 时，请允许 `script-src 'wasm-unsafe-eval'` 和 `img-src blob:`，
+  并在 `connect-src` 中写上照片的地址和 `blob:`
+- `@najimu/heic` 使用 MIT 许可，其中的库（[heifer](https://www.npmjs.com/package/heifer-js)）可按 MIT 或 Apache-2.0 使用。
+  但是 HEIC 内部的格式 HEVC 有专利，这些许可并不包含专利授权。用于销售的产品时，请咨询了解的人
+
+`decodeHeic(地址)` 也可以在任何脚本中单独使用，返回一个 `Blob`。
+
 ### 浏览器不认识的格式 {#formats-the-browser-does-not-know}
 
-Najimu 不带解码器：它们体积大，有些还有需要先阅读的许可或专利条款。它有两处可以让应用放入自己的解码器，而且都只在浏览器失败之后
+Najimu 只有 HEIC 的解码器，放在[单独的软件包](#photos-of-an-iphone)中。对于其他格式，它有两处可以让应用放入自己的解码器，而且都只在浏览器失败之后
 才会调用。所以认识该格式的浏览器不会加载这个库。
 
 `Image` 的 `decode` 拿到文件的地址，返回浏览器能显示的东西：一个地址，或者 PNG、JPEG、WebP 的 `Blob`。在此期间，盒子保持加载中的
-样子。解码器抛出错误时，图片和其他失败一样处理。下面的例子用 [utif2](https://github.com/photopea/UTIF.js)（MIT）读取 TIFF。HEIC
-也一样，可以用 [heic-to](https://github.com/hoppergee/heic-to)（LGPL-3.0，3 MB，而且 HEVC 有专利条款）这样的库：
+样子。解码器抛出错误时，图片和其他失败一样处理。下面的例子用 [utif2](https://github.com/photopea/UTIF.js)（MIT）读取 TIFF。把同一个函数
+作为 `decodeImage` 传给 `UiProvider`，就用于所有组件；组件自己的 `decode` 优先：
 
 ```tsx nocheck
 import { Image, type ImageDecode } from '@najimu/media/react';
@@ -316,20 +351,20 @@ export default function Live() {
 }
 ```
 
-两者都在 Chromium 中用真实的 TIFF、HEIC 和 HLS 文件试过。解码器能读什么取决于库：utif2 能正确画出 RGB 的 TIFF，而 YCbCr 的 TIFF 则变成了
+两者都在 Chromium 中用真实的 TIFF 和 HLS 文件试过。解码器能读什么取决于库：utif2 能正确画出 RGB 的 TIFF，而 YCbCr 的 TIFF 则变成了
 噪点，所以请用自己的文件试一试。AVI 或 WMV 这样的文件是另一回事：在浏览器中把它变成能播放的格式，需要
 好几兆字节的代码，花的时间也远比视频本身长。这是页面之前服务器的工作。
 
 图片也是如此。截至 2026 年 12 月：
 
-| 格式                          | 能显示的地方                                         |
-| ----------------------------- | ---------------------------------------------------- |
-| JPEG、PNG、GIF、SVG、BMP、ICO | 所有浏览器                                           |
-| WebP                          | 所有浏览器（Safari 从 14 起）                        |
-| AVIF                          | 所有浏览器（Chrome 85、Firefox 113、Safari 16.4 起） |
-| JPEG XL                       | Safari 17、Chrome 155、Firefox 158。Edge 不支持      |
-| HEIC                          | 只有 Safari 17。其他情况通过 `decode` 使用解码器     |
-| TIFF                          | 只有 Safari。其他情况通过 `decode` 使用解码器        |
+| 格式                          | 能显示的地方                                                        |
+| ----------------------------- | ------------------------------------------------------------------- |
+| JPEG、PNG、GIF、SVG、BMP、ICO | 所有浏览器                                                          |
+| WebP                          | 所有浏览器（Safari 从 14 起）                                       |
+| AVIF                          | 所有浏览器（Chrome 85、Firefox 113、Safari 16.4 起）                |
+| JPEG XL                       | Safari 17、Chrome 155、Firefox 158。Edge 不支持                     |
+| HEIC                          | 只有 Safari 17。其他情况使用 [`@najimu/heic`](#photos-of-an-iphone) |
+| TIFF                          | 只有 Safari。其他情况通过 `decode` 使用解码器                       |
 
 ## 视频和旁边的聊天 {#a-video-with-a-chat-beside-it}
 
@@ -455,4 +490,4 @@ export default function App() {
 - 由用户裁剪或旋转的图片、头像：[裁剪和头像](./cropping.md)
 - 需要保持形状的视频、地图或框架：[`AspectRatio`](./layout.md#a-box-that-keeps-its-shape)
 
-<!-- translated from: b9805839a253 -->
+<!-- translated from: d41b9dd0802b -->

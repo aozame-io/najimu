@@ -4,10 +4,19 @@
 [GitHub 上的发布页](https://github.com/aozame-io/najimu/releases)。
 
 ```sh
-bun add @najimu/ui   # 0.2.0
+bun add @najimu/ui         # 0.2.0
+bun add @najimu/ui@alpha   # 0.2.1-alpha.1
 ```
 
 应用中所有 `@najimu` 包都要使用相同的版本。
+
+## 0.2.1-alpha.1 {#021-alpha1}
+
+从 0.2.0 升级时，没有需要改写的地方。
+
+- 安装 `@najimu/heic` 后，在打不开 HEIC 的浏览器中，显示图片的组件也能显示 iPhone 的照片：`<UiProvider decodeImage={decodeHeic}>`。参见 [iPhone 的照片](./components/media.md#photos-of-an-iphone)
+- `WidgetDashboard` 的小组件编辑栏新增“复制一份”，画面会移到刚添加的小组件并短暂突出显示。小尺寸 `DonutChart` 的数字不再与圆环重叠。已保存的排列如何迁移，参见[从 `Dashboard` 迁移](./components/dashboards.md#from-a-dashboard)
+- 在宽 360px 的手机上，`DateRangePicker` 的两个日期和日历按钮排在同一行。屏幕宽度不超过 480px 时，间距更小，触屏设备上的数字为 16px
 
 ## 0.2.0 {#020}
 
@@ -175,4 +184,4 @@ bun add @najimu/ui   # 0.2.0
 - [0.1.1](https://github.com/aozame-io/najimu/releases/tag/v0.1.1)：修正了 `Carousel` 和 `EventTimeline`，`ScatterChart` 可以使用日期和时间，并加入了[检查页面的工具](./components/page-tools.md)
 - [0.1.0](https://github.com/aozame-io/najimu/releases/tag/v0.1.0)：第一个版本
 
-<!-- translated from: 00d834f87a74 -->
+<!-- translated from: e6fde8a96d97 -->

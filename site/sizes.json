@@ -1,16 +1,16 @@
 {
-  "date": "2026-12-29",
+  "date": "2026-12-30",
   "vite": "8.4.6",
   "rows": [
     {
       "name": "Najimu",
-      "version": "0.2.0-alpha.5",
-      "button": 5.8,
-      "kinds": 15.6
+      "version": "0.2.0",
+      "button": 6.3,
+      "kinds": 16.4
     },
     {
       "name": "Mantine",
-      "version": "9.9.2",
+      "version": "9.9.3",
       "button": 20.6,
       "kinds": 73.9
     },
@@ -33,5 +33,5 @@
       "kinds": 141.8
     }
   ],
-  "esbuildCss": 21.5
+  "esbuildCss": 24
 }

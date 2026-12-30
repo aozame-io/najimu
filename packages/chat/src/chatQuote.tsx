@@ -4,7 +4,7 @@ import { wordsOf } from '#core/internal';
 import { CloseIcon, CornerDownLeftIcon } from '#icons';
 import type { ReactNode } from '#jsx';
 import { IconButton, type IconLike, AvatarGroup, VisuallyHidden } from '#ui';
-import { enActions, Icon } from '#ui/internal';
+import { enActions, Icon, Picture } from '#ui/internal';
 
 import type { ChatPerson } from './chatMarks';
 import { enMessages } from './wordsMessages';
@@ -44,7 +44,7 @@ export function ChatQuote(props: ChatQuoteProps) {
   const inside = (
     <>
       {sign === undefined ? <span className={s['bar']} /> : <Icon name={sign} />}
-      {src === undefined ? null : <img className={s['picture']} src={src} alt="" />}
+      {src === undefined ? null : <Picture className={s['picture']} src={src} alt="" />}
       <span className={s['words']}>
         <span className={s['name']}>
           {label ?? (isDraft ? words.replyTo(name) : <span aria-hidden="true">{name}</span>)}
