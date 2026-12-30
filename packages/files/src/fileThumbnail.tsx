@@ -17,7 +17,7 @@ import {
 } from '#icons';
 import { useState } from '#jsx';
 import { VisuallyHidden } from '#ui';
-import { cx, Icon, type IconProps } from '#ui/internal';
+import { cx, Icon, type IconProps, Picture } from '#ui/internal';
 
 import { kindOf, type FileItem, type FileKind } from './files';
 import { enFiles } from './wordsFiles';
@@ -64,13 +64,13 @@ export function FileThumbnail({ name, kind, src, size = 'm', className }: FileTh
       {src === undefined || src === failed ? (
         <Icon name={SIGNS[what]} size={size === 's' ? 's' : 'l'} />
       ) : (
-        <img
+        <Picture
           src={src}
           alt=""
           loading="lazy"
           decoding="async"
           draggable={false}
-          onError={() => setFailed(src)}
+          onFail={() => setFailed(src)}
         />
       )}
       <VisuallyHidden>{words.fileKinds[what]}</VisuallyHidden>

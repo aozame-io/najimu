@@ -26,6 +26,7 @@ React と Preact はアプリが動き始めたときに止まります。
 | `@najimu/icons`        | アイコン                                                                  |
 | `@najimu/chat`         | メッセージ、アシスタントの返事、リアクション、絵文字、音声、ビデオ通話    |
 | `@najimu/media`        | 画像、動画、音楽、録音、カメラ、切り抜き                                  |
+| `@najimu/heic`         | iPhone の写真（HEIC）を、開けないブラウザーでも表示する変換               |
 | `@najimu/files`        | ファイルの一覧、アップロード、プレビュー、CSV と JSON、フォント、コメント |
 | `@najimu/dashboard`    | ダッシュボード、ボード、予定表、編集できる表                              |
 | `@najimu/organization` | メンバー、招待、役割と権限、チーム、組織の切り替え                        |
@@ -174,4 +175,4 @@ Najimu は最新の Chrome、Edge、Firefox、Safari に向けて作っていま
 `Button` を 1 つ描いてみてください。ブラウザーの素のボタンに見えるなら、スタイルが入っていません。Hono なら `UiProvider` があるか、
 ほかのフレームワークなら、パッケージが読み込む CSS をバンドラーが扱えるかを見てください。ダークテーマでページが白いままなら、`body` の指定がありません。
 
-<!-- translated from: 2f981b69045e -->
+<!-- translated from: c503b41fc8df -->

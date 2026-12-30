@@ -10,12 +10,13 @@ import {
   command,
   Icon,
   type ImageDecode,
+  Picture,
+  useDecoded,
   useLoading,
   motionStyles as m,
 } from '#ui/internal';
 
 import { useChange } from './useChange';
-import { useDecoded } from './useDecoded';
 
 import s from './image.module.css';
 
@@ -51,7 +52,7 @@ export type ImageProps = {
   zoomSrc?: string;
   /** Shown in the box when the picture cannot be loaded. Left out, an icon and the `alt`. */
   fallback?: ReactNode;
-  /** For formats the browser cannot show, as HEIC or TIFF: asked only when the picture failed, it gives a file the browser can show. */
+  /** For formats the browser cannot show, as HEIC or TIFF: asked only when the picture failed, it gives a file the browser can show. In place of `decodeImage` of the `UiProvider`. */
   decode?: ImageDecode;
   onLoad?: () => void;
   onError?: () => void;
@@ -104,7 +105,7 @@ export function Image(props: ImageProps) {
   const shown = decoded.url ?? src;
   const { imgRef, is: loading, setState } = useLoading(shown);
   // A failed file goes to the app's decoder first, where there is one: only its failure is the picture's
-  const waits = loading === 'failed' && props.decode !== undefined && !decoded.asked;
+  const waits = loading === 'failed' && decoded.decodes && !decoded.asked;
   const is = decoded.decoding || waits ? 'loading' : loading;
   useChange(loading, (now) => {
     if (now === 'failed' && !decoded.fail()) props.onError?.();
@@ -189,6 +190,7 @@ export function Image(props: ImageProps) {
           id={id}
           src={props.zoomSrc ?? src}
           sources={props.zoomSrc === undefined ? props.sources : undefined}
+          decode={props.decode}
           alt={alt}
           label={alt === '' ? words.picture : alt}
           caption={caption}
@@ -210,6 +212,7 @@ type LightboxProps = {
   id: string;
   src: string;
   sources: readonly ImageSource[] | undefined;
+  decode: ImageDecode | undefined;
   alt: string;
   label: string;
   caption: ReactNode;
@@ -217,7 +220,7 @@ type LightboxProps = {
 };
 
 /** The picture over the page, as large as the window allows. The browser opens and closes it. */
-function Lightbox({ id, src, sources, alt, label, caption, closeLabel }: LightboxProps) {
+function Lightbox({ id, src, sources, decode, alt, label, caption, closeLabel }: LightboxProps) {
   return (
     // oxlint-disable-next-line jsx-a11y/click-events-have-key-events, jsx-a11y/no-noninteractive-element-interactions -- a press beside the picture closes; the keys have Escape and the button
     <dialog
@@ -233,7 +236,10 @@ function Lightbox({ id, src, sources, alt, label, caption, closeLabel }: Lightbo
       </span>
       <figure>
         {/* Not loaded before it is shown: what is not drawn waits */}
-        {inPicture(sources, <img className={s['large']} src={src} alt={alt} loading="lazy" />)}
+        {inPicture(
+          sources,
+          <Picture className={s['large']} src={src} alt={alt} loading="lazy" decode={decode} />,
+        )}
         {caption === undefined ? null : <figcaption>{caption}</figcaption>}
       </figure>
     </dialog>

@@ -269,6 +269,8 @@ export const PROPS_JA: Readonly<Record<string, string>> = {
     '`system` は端末の設定に合わせます。省くとライトか、外側のプロバイダーと同じになります。',
   'What the components say themselves, by language: `{ ja }`, or `{ ja: [ja, chatJa] }` with those of more packages. Else it is English.':
     '部品が自分で言う言葉。言語ごとに渡します。例: `{ ja }`。ほかのパッケージの言葉も足すときは `{ ja: [ja, chatJa] }`。無ければ英語です。',
+  'Shows pictures the browser does not know, in all components: `decodeImage={decodeHeic}` with `@najimu/heic`, for the photos of an iPhone. It is asked only for a picture that failed. A provider inside keeps it.':
+    'ブラウザーが対応していない画像を、すべての部品で表示します。iPhone の写真には `@najimu/heic` の `decodeImage={decodeHeic}` を使います。呼ばれるのは、表示に失敗した画像だけです。内側のプロバイダーにも引き継がれます。',
   '`false` writes nothing outside of it, for a few parts in a page with a theme of its own. Else the outermost provider gives its theme and its tokens to `<html>` too, and the page does not bounce at its top and bottom. Without a `theme`, the parts then have the one that is around them.':
     '`false` なら、プロバイダーの外に何も書きません。独自のテーマがあるページに部品を少しだけ置くときに使います。省くと、いちばん外側のプロバイダーがテーマと `tokens` を `<html>` にも書き、ページは上と下の端で跳ね返らなくなります。`false` で `theme` を省くと、周りのテーマに合わせます。',
   'Called when the app changed one with `useUi`, to keep it for the next visit.':
@@ -2048,8 +2050,8 @@ export const PROPS_JA: Readonly<Record<string, string>> = {
   'What to show when it cannot be played, in place of the message and the download link.':
     '再生できないときに、メッセージとダウンロードのリンクの代わりに出すもの。',
   'Called when it cannot be played, with why.': '再生できないときに呼ばれます。理由が渡されます。',
-  'For formats the browser cannot show, as HEIC or TIFF: asked only when the picture failed, it gives a file the browser can show.':
-    'HEIC や TIFF のようにブラウザーが表示できない形式のための関数。画像の表示に失敗したときだけ呼ばれ、ブラウザーが表示できるファイルを返します。',
+  'For formats the browser cannot show, as HEIC or TIFF: asked only when the picture failed, it gives a file the browser can show. In place of `decodeImage` of the `UiProvider`.':
+    'HEIC や TIFF のようにブラウザーが表示できない形式のための関数。画像の表示に失敗したときだけ呼ばれ、ブラウザーが表示できるファイルを返します。`UiProvider` の `decodeImage` の代わりに使います。',
   "For streams the browser cannot play itself, as HLS or DASH: asked only then, it feeds the video with the app's own library.":
     'HLS や DASH のようにブラウザーだけでは再生できない配信のための関数。そのときだけ呼ばれ、アプリの側のライブラリーで動画を再生します。',
   'The content is on its way. `true` says `Loading`, a text says that instead: `Searching`. It shows after 0.3 seconds, so that a quick answer does not flicker. What is already there stays.':
@@ -2283,12 +2285,12 @@ export const PROPS_JA: Readonly<Record<string, string>> = {
   'Its format, or several, the best first: a browser that cannot write one takes the next.':
     '保存する形式。いくつか渡すときは、使いたい順に並べます。ブラウザーが書き出せない形式は飛ばして、次の形式を使います。',
   'From 0 to 1, for WebP and JPEG.': 'WebP と JPEG の画質。0 から 1 までの数です。',
-  'The files that can be chosen, as in HTML: `image/png,image/jpeg`.':
-    '選べるファイル。HTML と同じ書き方です。例: `image/png,image/jpeg`',
+  'The files that can be chosen, as in HTML: `image/png,image/jpeg`. Left out, every picture, with HEIC where there is a decoder.':
+    '選べるファイル。HTML と同じ書き方です。例: `image/png,image/jpeg`。省くと、すべての画像を選べます。変換の関数があれば HEIC も選べます。',
   'The largest file that is taken, in bytes. Photos are made smaller in the browser, so few apps need it.':
     '受け取るファイルの大きさの上限。単位はバイトです。写真はブラウザーの中で小さくするので、要るアプリは多くありません。',
-  'For a file the browser cannot show, such as HEIC: gets its address and gives the address or the bytes of a picture the browser can. It is asked only after the browser failed.':
-    'HEIC のようにブラウザーが表示できないファイルを変換する関数です。ファイルの場所を受け取り、ブラウザーが表示できる画像の場所か中身を返します。ブラウザーが表示に失敗したあとにだけ呼びます。',
+  'For a file the browser cannot show, such as HEIC: gets its address and gives the address or the bytes of a picture the browser can. It is asked only after the browser failed. In place of `decodeImage` of the `UiProvider`.':
+    'HEIC のようにブラウザーが表示できないファイルを変換する関数です。ファイルの場所を受け取り、ブラウザーが表示できる画像の場所か中身を返します。ブラウザーが表示に失敗したあとにだけ呼びます。`UiProvider` の `decodeImage` の代わりに使います。',
   'A button that takes a photo with the camera of the device, where it has one.':
     '端末のカメラで写真を撮るボタンを出します。カメラのある端末でだけ出ます。',
   'A line below the buttons: `PNG, JPEG or WebP`.':

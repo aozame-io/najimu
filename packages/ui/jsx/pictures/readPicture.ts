@@ -1,7 +1,6 @@
 /** Reading a picture file in the browser: it is drawn once, made smaller where it is large. Nothing is sent anywhere. */
 
-/** Turns a file the browser could not show into one it can: an address, or the bytes of a PNG, a JPEG or a WebP. */
-export type ImageDecode = (src: string) => Promise<string | Blob>;
+import type { ImageDecode } from '#core/internal';
 
 /** A picture that was read: drawn the right way up, no side longer than the limit. */
 export type ReadPicture = {
