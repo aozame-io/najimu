@@ -171,17 +171,29 @@ export function BoxPlot({
           <span key={place} className={s['point']} style={{ left: percent(place) }} />
         ))}
         <span className={s['middle']} style={{ left: percent(middle) }} />
-        <span className={cx(chart['tip'], s['tip'], middle > 50 && s['is-end'])}>
-          {cellsOf(spread).map((text, column) => (
-            <span key={columns[column]?.key} className={s['tip-row']}>
-              <span>{columns[column]?.label}</span>
-              <b>{text}</b>
-            </span>
-          ))}
-        </span>
       </>
     );
   };
+
+  const tipOf = (spread: Spread) => (
+    <span
+      className={cx(
+        chart['tip-line'],
+        s['tip-line'],
+        placeOf(scale, spread.middle) > 50 && cx(chart['is-end'], s['is-end']),
+      )}
+      aria-hidden="true"
+    >
+      <span className={chart['tip']}>
+        {cellsOf(spread).map((text, column) => (
+          <span key={columns[column]?.key} className={s['tip-row']}>
+            <span>{columns[column]?.label}</span>
+            <b>{text}</b>
+          </span>
+        ))}
+      </span>
+    </span>
+  );
 
   return (
     <figure ref={figureRef} {...about} {...TAPPED}>
@@ -202,6 +214,7 @@ export function BoxPlot({
                 ))}
                 {spread === null ? null : boxOf(spread, values)}
               </div>
+              {spread === null ? null : tipOf(spread)}
               <span className={s['value']}>
                 <span className={chart['hidden']}>{`${words.chartMedian} `}</span>
                 {spread === null ? '–' : write(spread.middle)}

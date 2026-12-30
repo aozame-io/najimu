@@ -98,6 +98,9 @@
   inset-inline: var(--x) auto;
   display: grid;
   width: max-content;
+
+  /* Over the middle third, both halves stay within the chart */
+  max-width: min(260px, 68cqi - var(--edges));
   height: auto;
   padding: var(--najimu-space-s) var(--najimu-space-m);
   white-space: normal;

@@ -46,7 +46,7 @@ function PointTip({
         right: isLeft ? side : 'auto',
         top: bottom > 50 ? `${100 - bottom}%` : 'auto',
         bottom: bottom > 50 ? 'auto' : `${bottom}%`,
-        maxWidth: `min(260px, calc(${isLeft ? left : 100 - left}% - var(--najimu-space-l)))`,
+        maxWidth: `min(260px, calc(${isLeft ? left : 100 - left}% - var(--najimu-space-l) - var(--edges)))`,
       }}
     >
       <div className={cx(chart['tip-row'], s['tip-name'])}>
