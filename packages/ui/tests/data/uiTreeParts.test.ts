@@ -108,7 +108,7 @@ describe('buttons', () => {
     draw(ui.TreeSelect, { 'aria-label': 'Part', items: chosen, onChange: mock() } as never);
     await togglePopover(one('[popover]'));
     expect(row('a').querySelector('a, button')).toBeNull();
-    expect(row('a').textContent).toBe('Buttonfailed');
+    expect(row('a').textContent).toBe('Button failed');
   });
 });
 

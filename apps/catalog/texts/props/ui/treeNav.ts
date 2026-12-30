@@ -19,8 +19,8 @@ export default {
       zh: '把标题变成链接，也可以在新标签页中打开。当前显示的是哪一项，由应用通过 `selected` 说明。',
     },
   'At the end of the row, a part of it: a `Badge`, an icon that says how it went.': {
-    ja: '行の終わりに出す、行の一部。`Badge` や、結果を表すアイコンなど。',
-    zh: '显示在行尾，是该行的一部分，例如 `Badge` 或表示结果的图标。',
+    ja: '行の終わりに、行の一部として出すもの。`Badge` や、結果を表すアイコンなど。',
+    zh: '显示在行尾、属于该行的内容：`Badge`、表示结果的图标等。',
   },
   'Buttons of their own at the end of the row, such as a `Menu`. A mouse sees them on the row it is over. With the keys, Tab goes from the row to them.':
     {
