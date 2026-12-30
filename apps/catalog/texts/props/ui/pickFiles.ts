@@ -1,5 +1,9 @@
 /** The descriptions of the props in pickFiles of ui. */
 export default {
+  'The window was closed without a file. For an app that waits: one of the three always comes.': {
+    ja: 'ファイルを選ばずに窓が閉じられました。結果を待つアプリでは、3 つのうちどれかが必ず呼ばれます。',
+    zh: '没有选择文件就关闭了窗口。对于等待结果的应用：三者之一一定会被调用。',
+  },
   'More than one file at a time.': {
     ja: '一度に 2 つ以上のファイルを選べます。',
     zh: '一次可以选择多个文件。',

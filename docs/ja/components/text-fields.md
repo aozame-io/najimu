@@ -213,7 +213,7 @@ export default function AddPictures() {
 }
 ```
 
-`accept` に合わないファイルも、窓の中では選べることがあります。そのファイルは `onRefuse` に渡ります。
+`accept` に合わないファイルも、窓の中では選べることがあります。そのファイルは `onRefuse` に渡ります。ファイルを選ばずに窓が閉じられると、`onCancel` が呼ばれます。
 
 `directory` を付けると、フォルダごと選べます。元の場所は、各ファイルの `webkitRelativePath` で分かります。`pickFiles` は、メニューの項目やショートカットから同じ窓を開きます。
 
@@ -279,4 +279,4 @@ export default function Attachments() {
 
 <!-- props: UploadList Upload -->
 
-<!-- translated from: 1f0596d7c147 -->
+<!-- translated from: 79dab3f006cb -->
