@@ -63,6 +63,11 @@ body {
 }
 ```
 
+## Every component
+
+The [list of the components](https://aozame-io.github.io/najimu/llms.txt) is plain text, for you and for an AI assistant. How to
+tell the assistant about it is in [Work with an AI assistant](https://aozame-io.github.io/najimu/ai).
+
 ## License
 
 MIT

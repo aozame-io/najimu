@@ -18,6 +18,7 @@ export type {
   MeaningOptions,
   NavItem,
   PageInfo,
+  PartsOptions,
   StyleFile,
 } from './config';
 export { defineDocs } from './defineDocs';
@@ -38,6 +39,7 @@ export {
   type DeadLink,
   type SidebarSection,
 } from './pages';
+export { partsOf, type Part } from './parts';
 export { searchEntries } from './searchEntries';
 export { sitemapOf, type SitemapPage } from './sitemap';
 export type {

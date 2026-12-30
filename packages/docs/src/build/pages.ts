@@ -10,15 +10,17 @@ import { codeLanguagesIn, createHighlight } from '../highlight';
 import { escapeHtml } from '../html';
 import { pageMarkdown } from '../llms';
 import { guideOf, originalPages, readSidebar, translationOf } from '../pages';
+import type { Part } from '../parts';
 import { pathOf } from '../paths';
 import type { BlockProps, SiteTools, StaticPageProps } from '../slots';
 import { isBehind } from '../translations';
 import { drawIsland, pageIsland } from '../view/island';
 import { NotFound } from '../view/notFound';
-import type { Page, Section } from '../view/page';
+import { markdownPath, type Page, type Section } from '../view/page';
 import { Shell } from '../view/shell';
 import { SiteProvider, type Site } from '../view/site';
 import type { Assets } from './bundle';
+import { changedDays } from './days';
 import { documentOf, type PageAssets } from './document';
 import { frontsIn } from './fronts';
 import { drawHome, isHero } from './home';
@@ -35,30 +37,13 @@ export type Built = {
   files: readonly string[];
   /** For an AI. A page that the project draws has none. */
   markdown: () => string | undefined;
+  /** The Markdown as written, that of the original where there is no translation. */
+  source: string;
+  /** One part of the page for an AI. */
+  part: (part: Part) => string;
   /** The whole HTML. It takes longer than the rest, so it is drawn when it is needed. */
   draw: (assets: Assets) => string;
 };
-
-/** The day of the last change of each file: `forms.md` → `2026-12-29`. Empty without git. */
-async function changedDays(folder: string): Promise<Map<string, string>> {
-  const { stdout } = await Bun.$`git log --format=%x00%cs --name-only --relative -- .`
-    .cwd(folder)
-    .quiet()
-    .nothrow();
-  const days = new Map<string, string>();
-  stdout
-    .toString()
-    .split('\0')
-    .forEach((commit) => {
-      const [day = '', ...files] = commit.split('\n').filter((line) => line !== '');
-      files
-        .filter((file) => !days.has(file))
-        .forEach((file) => {
-          days.set(file, day);
-        });
-    });
-  return days;
-}
 
 /** What the search reads, one file for each language. */
 export const searchFile = (docs: Docs, code: string | undefined): string =>
@@ -234,25 +219,32 @@ export async function createPages(docs: Docs, options: PagesOptions): Promise<Pa
       channel: { label, menu, notice },
       search: base + searchFile(docs, code),
     };
+    const forAi = (one: { title: string; markdown: string; url: string; whole?: string }): string =>
+      pageMarkdown(docs, {
+        ...one,
+        file: from,
+        expand: (markdown) => docs.expand(markdown, { file, language, for: 'ai' }),
+        home,
+        version: versionOf(channel, about?.version),
+        guide: about?.name,
+        fronts,
+      });
+    const url = home + page.path;
     return {
       file: file.replace(/\.md$/u, '.html'),
       page,
       files: [...shown],
       text: body.replaceAll(/<!--block-of-page-\d+-->/gu, ''),
+      source: text,
       markdown: () =>
-        page.isFront
-          ? undefined
-          : pageMarkdown(docs, {
-              file: from,
-              title: page.title,
-              markdown: text,
-              expand: (markdown) => docs.expand(markdown, { file, language, for: 'ai' }),
-              home,
-              url: home + page.path,
-              version: versionOf(channel, about?.version),
-              guide: about?.name,
-              fronts,
-            }),
+        page.isFront ? undefined : forAi({ title: page.title, markdown: text, url }),
+      part: ({ name, hash, markdown }) =>
+        forAi({
+          title: name,
+          markdown,
+          url: hash === '' ? url : `${url}#${hash}`,
+          whole: home + markdownPath(page.path),
+        }),
       draw: (assets) =>
         documentOf(
           docs,

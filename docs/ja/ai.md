@@ -12,8 +12,11 @@ Claude Code のような AI のアシスタントは、Najimu のことをほと
 
 Build the screens with Najimu: `@najimu/ui` and the other `@najimu` packages.
 
-- Before you use a component, find its page in https://aozame-io.github.io/najimu/alpha/llms.txt and
-  read it. It has examples and a table of the props.
+- Find what fits in https://aozame-io.github.io/najimu/alpha/llms.txt. It lists the names by what they
+  are for.
+- Before you use a component or a hook, read https://aozame-io.github.io/najimu/alpha/parts/{name}.md,
+  such as https://aozame-io.github.io/najimu/alpha/parts/DataTable.md. It has the import, examples and
+  tables of the props. Do not guess props from other libraries.
 - Use no prop that is neither there nor in the types of the installed package, such as
   `node_modules/@najimu/ui/react/types/`.
 - Import from the entry of our framework only: `@najimu/ui/react`.
@@ -24,9 +27,11 @@ Build the screens with Najimu: `@najimu/ui` and the other `@najimu` packages.
 
 ## 文字だけのガイド {#the-guide-as-text}
 
-`llms.txt` は、AI が最初に読むための、全ページの一覧です（[llmstxt.org](https://llmstxt.org)）。リンクの先は Markdown のページで、props の表も付いています。
-日本語のものは
-`ja/llms.txt` にあります。
+`llms.txt` は、AI が最初に読むための、全ページの一覧です（[llmstxt.org](https://llmstxt.org)）。どのページに何が書いてあり、どの部品と関数の説明があるかが分かります。
+リンクの先は Markdown のページで、props の表も付いています。日本語のものは `ja/llms.txt` にあります。
+
+ページには長いものもあります。そこで、部品と関数には 1 つずつ、短い `parts/{name}.md` も用意しています。読み込み方、見本、props と、その中に出てくる型が
+書いてあります。たとえば [`parts/DataTable.md`](https://aozame-io.github.io/najimu/alpha/parts/DataTable.md) です。
 
 1 ページだけ渡したいときは、題名の上の「ページをコピー」を押してください。同じ Markdown が、ページの URL と版を付けてコピーされます。
 
@@ -79,4 +84,4 @@ Bun が入っていないパソコンでは、`bunx` を `npx` に替えても�
 
 Claude のアーティファクトでも、ビルドせずに Najimu を使えます。[Claude のアーティファクトとビルドしないページ](./artifacts.md)を見てください。
 
-<!-- translated from: af2c7d791129 -->
+<!-- translated from: ad09989816f7 -->

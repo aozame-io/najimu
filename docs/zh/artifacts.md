@@ -152,8 +152,8 @@ Build this page with Najimu (@najimu/ui), in one HTML file without a build step.
   stylesheet links (styles and typeface) and import map, with exact versions, and Preact's `h()`
   instead of JSX.
 - Every component has a page with examples and a table of its props. They are listed in
-  https://aozame-io.github.io/najimu/alpha/llms.txt. Read the page before using a component, and use
-  no prop that is not in it.
+  https://aozame-io.github.io/najimu/alpha/llms.txt. Before using one, read
+  https://aozame-io.github.io/najimu/alpha/parts/{name}.md, and use no prop that is not in it.
 - Use the components for everything they cover (layout with Stack, Grid and Card; Heading; Button;
   FormField with TextField, Select, Switch; DataTable; Tabs; Dialog; Notice; Stat; Badge) and write
   no CSS for them. For what is left, use the `--najimu-` variables: no colors or sizes of your own.
@@ -167,4 +167,4 @@ Build this page with Najimu (@najimu/ui), in one HTML file without a build step.
 - **离线。** 页面每次打开都需要 CDN
 - **类型。** 没有任何东西检查你写的 props。写错的 prop 会被忽略，不会报错
 
-<!-- translated from: ec7c26e72058 -->
+<!-- translated from: 89bc5d269e61 -->

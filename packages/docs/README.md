@@ -75,6 +75,7 @@ What is on it:
 | `folders`       | What you build beside the pages, such as an example app                                   |
 | `resolveLink`   | Sends a link elsewhere                                                                    |
 | `expand`        | Changes the Markdown of a page first, for marks of your own                               |
+| `parts`         | Names that each get a short Markdown for an AI. See [For an AI](#for-an-ai)               |
 | `codeLanguages` | Languages of code that only your components use. The ones in the pages are found          |
 | `isOutdated`    | Whether a translation is behind. By default a mark that `stamp` writes tells              |
 | `install`       | The command on the pages of a prerelease. `bun add {package}@{tag}` by default            |
@@ -131,6 +132,31 @@ defineDocs({
 
 They get `language`, `base` and `path`, and what the Markdown gives them. The types are `BlockProps`, `PageProps`,
 `StaticBlock` and `StaticPage`.
+
+## For an AI
+
+`llms.txt` lists the pages for an AI, and every page is there as Markdown too. What stands behind a link in the table of contents tells it what the
+page is about:
+
+```md
+- [Data](./data.md): Tables that sort and filter, trees, boards
+```
+
+Where the pages explain things by their names, such as the components or the functions of a package, give those names:
+
+```ts
+defineDocs({
+  // …
+  parts: { names: ['Button', 'useToast'], exclude: ['whats-new.md'] },
+});
+```
+
+- `llms.txt` then has the names of each page, and each name has a short Markdown of its own, `/parts/Button.md`: the sections about it, without the
+  rest of a long page.
+- The sections are those of the page that has the name most, and what is said in the text counts more than the code. Where your pages have a mark of
+  their own, `isAbout: (name, markdown) => …` finds them by it. `markdown` is what stands between two headings.
+- `write: (name, markdown) => …` changes that Markdown, for example to say first how the name is imported.
+- A name that is on no page stops the build. `exclude` is for pages that only mention them, such as news.
 
 ## Search by meaning
 

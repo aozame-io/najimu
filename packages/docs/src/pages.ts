@@ -6,7 +6,12 @@ import { join, posix } from 'node:path';
 
 import type { Docs } from './config';
 
-type SidebarItem = { text: string; link: string };
+type SidebarItem = {
+  text: string;
+  link: string;
+  /** What is on the page, from behind its link: `- [Data](./data.md): Tables, lists and trees`. */
+  about?: string;
+};
 export type SidebarSection = { text: string; collapsed: boolean; items: SidebarItem[] };
 
 /** `ja/faq.md` is `faq.md` in the language `ja`. Undefined for a page of the original. */
@@ -34,6 +39,14 @@ export async function originalPages(docs: Docs, folder: string): Promise<string[
     .toSorted();
 }
 
+/** A link, and what follows it after a colon up to the next item. The links in that are found too. */
+const LINK =
+  /\[([^[\]]+)\]\(\.\/([^()#]+)\)(?=(?::[ \t]+(?<about>[^\n]+(?:\n[ \t]+(?![-*+] )[^\n]+)*))?)/gu;
+
+/** More links behind a link are pages below it, and no words about it. */
+const aboutOf = (text: string): { about?: string } =>
+  text === '' || text.includes('](') ? {} : { about: text.replaceAll(/\s*\n\s*/gu, ' ').trim() };
+
 /** The `##` headings with the links below them. With only a few of them, all start open. */
 export function sidebarFromReadme(
   docs: Docs,
@@ -46,11 +59,10 @@ export function sidebarFromReadme(
   const sections = readme.split(/^## /mu).slice(1);
   return sections.flatMap((section, index) => {
     const heading = section.slice(0, section.indexOf('\n')).trim();
-    const items = [...section.matchAll(/\[([^[\]]+)\]\(\.\/([^()#]+)\)/gu)].flatMap(
-      ([, text = '', path = '']) =>
-        !path.endsWith('.md') || docs.isExcluded(within + path)
-          ? []
-          : [{ text, link: `${base}${path}` }],
+    const items = [...section.matchAll(LINK)].flatMap(([, text = '', path = '', about = '']) =>
+      !path.endsWith('.md') || docs.isExcluded(within + path)
+        ? []
+        : [{ text, link: `${base}${path}`, ...aboutOf(about) }],
     );
     return items.length === 0
       ? []

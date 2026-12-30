@@ -132,6 +132,11 @@ export type DocsConfig = {
      */
     meaning?: boolean | MeaningOptions;
   };
+  /**
+   * What the pages explain by its name, such as the components of a package. `llms.txt` then says which page has which, and
+   * each of them has a short Markdown of its own for an AI: `/parts/Button.md`.
+   */
+  parts?: PartsOptions;
   /** Changes the Markdown of a page first, for marks of the project's own. `ai` is the copy for `llms.txt`. */
   expand?: (markdown: string, page: ExpandedPage) => string;
   /** Whether a translation is behind. Else the mark that `stamp` writes tells, and a page without one is not. */
@@ -142,6 +147,23 @@ export type DocsConfig = {
   out?: string;
   /** The names in `localStorage`, else made from `name`. Sites on one domain share it, so they must differ. */
   storage?: { language?: string; theme?: string; layout?: string };
+};
+
+export type PartsOptions = {
+  /** `['Button', 'useToast']`. A function runs only when the site is built. One that is on no page stops the build. */
+  names: readonly string[] | (() => readonly string[]);
+  /**
+   * Whether a piece of a page, from one `##` or `###` to the next, is the one about it: a mark that `expand` turns into a
+   * table, for example. Else it is where the text has the name most.
+   */
+  isAbout?: (name: string, markdown: string) => boolean;
+  /**
+   * Changes the Markdown of a part before `expand` does: to add how it is imported, or take out what is about the whole
+   * page.
+   */
+  write?: (name: string, markdown: string) => string;
+  /** Pages that only mention them, such as news: globs from the folder of the pages. The top pages never count. */
+  exclude?: readonly string[];
 };
 
 export type MeaningOptions = {
@@ -195,6 +217,15 @@ export type Docs = Readonly<{
   hasMeaning: ((page: string) => boolean) | undefined;
   /** The keys of the languages whose readers can find it so. */
   meaningIn: readonly string[];
+  parts:
+    | {
+        names: () => readonly string[];
+        isAbout: (name: string, markdown: string) => boolean;
+        write: (name: string, markdown: string) => string;
+        /** Whether a page can be the one about a part. */
+        canHave: (page: string) => boolean;
+      }
+    | undefined;
   expand: (markdown: string, page: ExpandedPage) => string;
   isOutdated: ((original: string, translated: string) => boolean) | undefined;
   codeLanguages: readonly string[];
