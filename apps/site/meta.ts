@@ -1,5 +1,7 @@
 /** サイトの置き場所。設定（apps/site/docs.config.ts）、ビルド（scripts/site/site.ts）、画面（apps/site/view/）が読む。 */
 export const REPO = 'https://github.com/aozame-io/najimu';
+/** ほかの UI ライブラリとの比較。道具も結果もここにある */
+export const COMPARISON = 'https://github.com/aozame-io/oss-bench/tree/main/najimu';
 
 /**
  * 公開先。独自ドメインに移すときはここと、docs/ と README.md の URL を書き換える

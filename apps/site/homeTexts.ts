@@ -49,7 +49,7 @@ type Texts = {
 export const LOOK_NAMES = ['najimu', 'latte', 'sea', 'paper', 'console', 'neon', 'pop'] as const;
 export type LookName = (typeof LOOK_NAMES)[number];
 
-/** `bun scripts/site/compareSizes.ts` で測り直す */
+/** 測るのは aozame-io/oss-bench の najimu/。その results/latest.json の数字を sizes.json に写す */
 export const SIZES = measured.rows;
 const { date: MEASURED, vite: VITE, esbuildCss: ESBUILD_CSS } = measured;
 export const kb = (size: number): string => `${String(Math.round(size))}\u00A0KB`;

@@ -8,7 +8,7 @@ import { componentNames, saidCount } from '../componentCount';
 import { COUNT, homeTexts, kb, SIZES } from '../homeTexts';
 import { translationOf } from '../locales';
 import { LOGO_WITH_NAME } from '../logo';
-import { REPO, VIDEO_DIR } from '../meta';
+import { COMPARISON, VIDEO_DIR } from '../meta';
 import { breakable, withCode } from './phrases';
 
 /** 頭に置く、入れるためのコマンド。コピーのボタンが付く */
@@ -68,7 +68,7 @@ const drawSizes = ({ sizes }: ReturnType<typeof homeTexts>) => (
         <li key={note}>{withCode(note)}</li>
       ))}
       <li>
-        <Link href={`${REPO}/blob/main/scripts/site/compareSizes.ts`}>{sizes.how}</Link>
+        <Link href={COMPARISON}>{sizes.how}</Link>
       </li>
     </ul>
   </section>

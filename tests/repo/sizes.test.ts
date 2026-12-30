@@ -70,7 +70,7 @@ describe('gzipped, in bytes', () => {
   });
 });
 
-// トップページの「軽量」の裏付け。離れたら `bun scripts/site/compareSizes.ts` で測り直す。束ねる道具が違う分は大きめに見る
+// トップページの「軽量」の裏付け。離れたら aozame-io/oss-bench の najimu/ で測り直し、apps/site/sizes.json に写す。束ねる道具が違う分は大きめに見る
 const [NAJIMU] = SIZES;
 const TWELVE =
   'Button Choice Switch Dialog DialogActions Tabs TabList Tab TabPanel FormField TextField Badge Card Accordion Disclosure Avatar Progress Tooltip';
