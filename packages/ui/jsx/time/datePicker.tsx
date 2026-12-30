@@ -250,7 +250,9 @@ export function DateRangePicker(props: DateRangePickerProps) {
       )}
     >
       {field('start', endLabels[0], names?.[0])}
-      <span aria-hidden="true">–</span>
+      <span className={s['dash']} aria-hidden="true">
+        –
+      </span>
       {field('end', endLabels[1], names?.[1])}
     </WithCalendar>
   );

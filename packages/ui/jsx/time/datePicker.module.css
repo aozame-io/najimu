@@ -16,10 +16,17 @@
  */
 @media (width <= 480px) {
   .is-range {
+    --field-space: var(--najimu-space-xs);
     --part-space: var(--najimu-space-2xs);
     --part-text: max(16px, 1em);
 
-    gap: var(--najimu-space-xs);
+    /* The button stands apart from the dates, also with the ring of its focus */
+    gap: var(--najimu-space-xs) var(--najimu-space-l);
+  }
+
+  /* Closer to its dates than the button is */
+  .dash {
+    margin-inline: calc(var(--najimu-space-xs) - var(--najimu-space-l));
   }
 }
 

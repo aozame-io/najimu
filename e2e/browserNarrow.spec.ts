@@ -93,7 +93,8 @@ test.describe('the row of a setting in a window of 390px', () => {
           await boxOf(button(page, 'Open the calendar')),
         ];
         expect(end.x).toBeGreaterThanOrEqual(start.x + start.width);
-        expect(opener.x).toBeGreaterThanOrEqual(end.x + end.width);
+        // The ring of its focus is 4px wide with its gap, and does not touch the date
+        expect(opener.x).toBeGreaterThanOrEqual(end.x + end.width + 8);
         expect(opener.y).toBeLessThan(start.y + start.height);
         // Safari zooms the page into a field with smaller text
         const size = await from

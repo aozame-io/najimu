@@ -6,7 +6,7 @@
   width: fit-content;
   max-width: 100%;
   min-height: var(--najimu-control-m);
-  padding: 0 var(--najimu-space-s);
+  padding: 0 var(--field-space, var(--najimu-space-s));
   font-variant-numeric: tabular-nums;
   color: var(--najimu-input-text);
   background: var(--najimu-input-bg);
