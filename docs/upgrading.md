@@ -3,6 +3,16 @@
 What an app has to change when it takes a new version. A version that is not listed needs no change. What a version adds is in
 [What's new](./whats-new.md).
 
+## New in 0.2.1
+
+Nothing to rewrite. One thing behaves in another way, and there is **no error** for it: a `DataTable` with more than 200 rows only has those near what is in sight on
+the page. See [Long tables](./components/data.md#long-tables).
+
+- A test that looks for a row further down does not find it. Give the table `wholeUpTo={Infinity}` there, scroll to the row, or filter the table first
+- The search of the browser does not find the rows that are not there. Where people use it, give the columns a `filter`, or raise `wholeUpTo`
+- Code of yours that counts the `<tr>`, or takes one by its number, gets others. `aria-rowindex` on a row says its place, and the head is 1
+- Rows are printed as before, all of them
+
 ## New in 0.2.0
 
 Take all `@najimu` packages of your app to 0.2.0 at once, so that they have the same version. If you have an alpha of it, take the `@alpha` off:

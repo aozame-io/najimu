@@ -103,7 +103,7 @@ test.each([
 });
 
 test('README と docs/ のリンクに行き先がある', async () => {
-  const globs = ['README.md', 'packages/*/README.md', 'docs/**/*.md'];
+  const globs = ['README.md', 'README.ja.md', 'packages/*/README.md', 'docs/**/*.md'];
   const listed = await Promise.all(
     globs.map((glob) => Array.fromAsync(new Bun.Glob(glob).scan({ cwd: ROOT }))),
   );

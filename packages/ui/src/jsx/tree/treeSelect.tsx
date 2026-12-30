@@ -11,6 +11,7 @@ import { FormValue } from '../forms/formValue';
 import { Icon } from '../icons/icon';
 import { VisuallyHidden } from '../layout/layout';
 import { ariaBool } from '../lib/aria';
+import { dataOf, useFieldFocus, type FieldFocus } from '../lib/fieldFocus';
 import { lookOf, type LookProps } from '../lib/look';
 import { useOwn } from '../lib/useOwn';
 import { AUTO } from '../overlays/popup';
@@ -31,6 +32,7 @@ const useWords = /* @__PURE__ */ wordsOf(enCommon);
 const NONE: readonly TreeItem[] = [];
 
 export type TreeSelectProps = LookProps &
+  FieldFocus &
   LoadProps & {
     /** Given by a `FormField`. */
     id?: string;
@@ -66,6 +68,7 @@ export type TreeSelectProps = LookProps &
 export function TreeSelect(props: TreeSelectProps) {
   const words = useWords();
   const { value, change, ref } = useOwn<string | undefined, string>(props, undefined);
+  useFieldFocus(props, ref);
   const {
     id,
     items,
@@ -122,7 +125,7 @@ export function TreeSelect(props: TreeSelectProps) {
   // The browser opens it, and tells screen readers that the button does
   const opener: Record<string, string> = { command: 'toggle-popover', commandfor: popupId };
   return (
-    <span ref={ref} {...lookOf(s['choose'], { size, accent, className, style })}>
+    <span ref={ref} {...dataOf(props)} {...lookOf(s['choose'], { size, accent, className, style })}>
       <button
         {...opener}
         className={cx(f['input'], s['button'], invalid && f['is-invalid'])}

@@ -223,6 +223,23 @@ describe.each(FRAMEWORKS)('%s', (framework) => {
     expect(await inRows(sort)).toBeLessThan(40);
   }, 30_000);
 
+  test('a table of 10,000 rows costs little more than the rows in sight', async () => {
+    // Less than the plain rows alone would: they are ten thousand rows of 1/1,000 each
+    expect(await inRows(`return show('longTable');`)).toBeLessThan(8);
+    expect(await count('tbody tr')).toBeLessThan(120);
+    expect(await inRows(`return best(() => press('#change'));`)).toBeLessThan(3);
+    const sort = `return best(() => press('#many th:nth-child(3) button', '#many thead'), 3);`;
+    expect(await inRows(sort)).toBeLessThan(8);
+    const frames = await inRows<number>(`
+      const from = performance.now();
+      for (let i = 1; i <= 20; i += 1) {
+        scrollTo(0, i * 700);
+        await new Promise((resolve) => requestAnimationFrame(resolve));
+      }
+      return (performance.now() - from) / 20;`);
+    expect(frames).toBeLessThan(10);
+  }, 30_000);
+
   test('opening one of an accordion of 1,000, and one that has a table in it', async () => {
     const open = `
       let at = 0;

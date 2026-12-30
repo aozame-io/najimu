@@ -8,6 +8,7 @@ import { cx } from '../../shared/dom';
 import { IconButton } from '../buttons/button';
 import type { PartLabels } from '../forms/partsField';
 import { useLocale } from '../lib/context';
+import { dataOf, useFieldFocus, type FieldFocus } from '../lib/fieldFocus';
 import { lookOf, type LookProps } from '../lib/look';
 import { useOwn } from '../lib/useOwn';
 import { AUTO, closePopover } from '../overlays/popup';
@@ -27,15 +28,16 @@ const NONE: PartLabels = {};
 const NO_DATES: DateRange = { start: undefined, end: undefined };
 const NO_PRESETS: readonly RangePreset[] = [];
 
-type OwnProps = LookProps & {
-  /** The name of the button that opens the calendar: `Open the calendar`. */
-  openLabel?: string;
-  invalid?: boolean;
-  required?: boolean;
-  disabled?: boolean;
-  /** The names of the parts that are typed. Else the browser's words in that language. */
-  partLabels?: PartLabels;
-};
+type OwnProps = LookProps &
+  FieldFocus & {
+    /** The name of the button that opens the calendar: `Open the calendar`. */
+    openLabel?: string;
+    invalid?: boolean;
+    required?: boolean;
+    disabled?: boolean;
+    /** The names of the parts that are typed. Else the browser's words in that language. */
+    partLabels?: PartLabels;
+  };
 
 /** Fields with a button at the end that opens a calendar. */
 function WithCalendar({
@@ -44,10 +46,12 @@ function WithCalendar({
   children,
   renderCalendar,
   look,
+  data,
   outer,
   isRange = false,
 }: {
   look: LookProps;
+  data: ReturnType<typeof dataOf>;
   /** Two dates, which are drawn closer together on a phone. */
   isRange?: boolean;
   outer: { current: HTMLSpanElement | null };
@@ -70,7 +74,7 @@ function WithCalendar({
   const close = (): void => closePopover(id);
   const opener: Record<string, string> = { command: 'toggle-popover', commandfor: id };
   return (
-    <span ref={outer} {...lookOf(s['picker'], look)}>
+    <span ref={outer} {...data} {...lookOf(s['picker'], look)}>
       <span className={cx(s['fields'], isRange && s['is-range'])}>
         {children}
         <IconButton
@@ -128,6 +132,7 @@ export function DatePicker(props: DatePickerProps) {
     ...rest
   } = props;
   const { value, change, ref, resets } = useOwn<string | undefined>(props, undefined);
+  useFieldFocus(props, ref);
   const {
     value: _value,
     defaultValue: _default,
@@ -141,6 +146,7 @@ export function DatePicker(props: DatePickerProps) {
     <WithCalendar
       outer={ref}
       look={{ size, accent, className, style }}
+      data={dataOf(props)}
       openLabel={openLabel}
       disabled={disabled}
       renderCalendar={(close) => (
@@ -196,6 +202,7 @@ export function DateRangePicker(props: DateRangePickerProps) {
   const { openLabel, invalid = false, required = false, disabled = false, ...own } = props;
   const { size, accent, className, style, ...rest } = own;
   const { value, change, ref, resets } = useOwn<DateRange>(props, NO_DATES);
+  useFieldFocus(props, ref);
   const {
     value: _value,
     defaultValue: _default,
@@ -229,6 +236,7 @@ export function DateRangePicker(props: DateRangePickerProps) {
       isRange
       outer={ref}
       look={{ size, accent, className, style }}
+      data={dataOf(props)}
       openLabel={openLabel}
       disabled={disabled}
       renderCalendar={(close) => (
