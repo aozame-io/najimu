@@ -65,8 +65,10 @@ export const PROPS_ZH: Readonly<Record<string, string>> = {
     '使用 `multiple` 时一次可接受的数量。超出时接受靠前的文件。',
   'Files that were not taken, and why each was not. Say so, with a `Notice`.':
     '未被接受的文件，以及各自的原因。请用 `Notice` 告知。',
-  'What stands below the column, in a last row: `(rows) => sum(rows)`. It gets the rows that are shown, after the filters. Of rows that come in pages these are only some: let your server count.':
-    '最后一行中显示在该列下方的内容：`(rows) => sum(rows)`。它得到筛选后显示的行。分页加载时这些只是一部分，请由服务器计算。',
+  'What stands below the column, in a last row: `(rows) => sum(rows)`. It gets the rows that pass the filters, also those that `showFirst` holds back. Of rows that come in pages these are only some: let your server count.':
+    '最后一行中显示在该列下方的内容：`(rows) => sum(rows)`。它得到符合筛选的行，包括 `showFirst` 尚未显示的行。分页加载时这些只是一部分，请由服务器计算。',
+  'How many rows show at first, of a long table. A button below shows as many again. The table sorts, filters and adds up all of `rows` before, so the first ones are the first of all.':
+    '行数很多时，开始显示多少行。按下方的按钮会再显示同样多的行。表格先对 `rows` 的全部行排序、筛选和合计，因此显示的是全部行中最前面的行。',
   'The user can hide it, with a button over the table. The first column always shows.':
     '用户可以用表格上方的按钮隐藏该列。第一列始终显示。',
   'More about a row, which opens below it with a button at its start. `null` for a row that has none. It is only asked for while the row is open.':

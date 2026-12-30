@@ -1022,6 +1022,10 @@
 
 像服务器那样，由应用来排序：列没有 `value`。
 
+## components-datatable--show-first
+
+`showFirst` 会先隐藏长表格的其余行。排序、筛选和合计仍然针对全部行。
+
 ## components-datatable--totals-and-details
 
 合计行、可展开的行和可隐藏的列。
