@@ -5,7 +5,7 @@ import { CheckIcon } from '#icons';
 import { useEffect, useRef, type ReactNode } from '#jsx';
 
 import { checkedOf, cx } from '../../shared/dom';
-import { holdMenu } from '../../shared/keys';
+import { focusMenu, holdMenu } from '../../shared/keys';
 import { Icon, type IconLike } from '../icons/icon';
 import { ariaBool } from '../lib/aria';
 import { Kbd } from '../text/kbd';
@@ -42,6 +42,11 @@ export type MenuItemProps = {
   disabled?: boolean | undefined;
   /** Makes it a toggle, with a check mark while it is on. */
   checked?: boolean | undefined;
+  /**
+   * Closes the menu also where it has `checked`: for one of a few that go together, such as an order, where
+   * nobody turns on a second one.
+   */
+  closesMenu?: boolean | undefined;
   icon?: IconLike | undefined;
   /** The shortcut, already formatted for the platform. */
   keys?: string | undefined;
@@ -57,7 +62,7 @@ function pressWithSpace(e: { key: string; currentTarget: unknown; preventDefault
 /** One action of a menu, or with `href` a page that it leads to. */
 export function MenuItem(props: MenuItemProps) {
   const { title, onClick, opens, href, tone = 'neutral', disabled = false } = props;
-  const { checked, icon, keys } = props;
+  const { checked, closesMenu = false, icon, keys } = props;
   const className = cx(s['menu-item'], tone === 'danger' && s['is-danger']);
   const press = onClick === undefined ? {} : { onClick };
   const inside = (
@@ -94,6 +99,7 @@ export function MenuItem(props: MenuItemProps) {
       {...command(opens)}
       role={checked === undefined ? 'menuitem' : 'menuitemcheckbox'}
       aria-checked={checked === undefined ? undefined : ariaBool(checked)}
+      data-closes={closesMenu ? '' : undefined}
       disabled={disabled}
       {...press}
     >
@@ -153,6 +159,13 @@ export function MenuField({ label, children }: MenuFieldProps) {
 export type MenuDetailsProps = {
   /** Lays the list over the page, lined up with this side of the button. Left out, the CSS places it. */
   floats?: 'start' | 'end';
+  /**
+   * Opens and closes it from the app, for a shortcut: the focus goes to the first item. Give it `onToggle`
+   * too, and keep what that says. Left out, only the button opens it.
+   */
+  open?: boolean | undefined;
+  /** Told when the user opens or closes it, not when `open` does. */
+  onToggle?: ((open: boolean) => void) | undefined;
   /** The `<summary>`, which is the button, and a `MenuBody`. */
   children: ReactNode;
 };
@@ -161,9 +174,34 @@ export type MenuDetailsProps = {
  * `<details>` as a menu: its `<summary>` opens it; Escape, a click elsewhere and Tab close it. With
  * `floats` the list lies over the page, so that a box that scrolls, such as a table, does not cut it off.
  */
-export function MenuDetails({ floats, children }: MenuDetailsProps) {
+export function MenuDetails({ floats, open, onToggle, children }: MenuDetailsProps) {
   const ref = useRef<HTMLDetailsElement>(null);
   useEffect(() => (ref.current === null ? undefined : holdMenu(ref.current, floats)), [floats]);
+  const knownRef = useRef(false);
+  const toldRef = useRef(onToggle);
+  useEffect(() => {
+    toldRef.current = onToggle;
+  }, [onToggle]);
+  useEffect(() => {
+    const details = ref.current;
+    const tell = (): void => {
+      if (details === null || details.open === knownRef.current) return;
+      knownRef.current = details.open;
+      toldRef.current?.(details.open);
+    };
+    details?.addEventListener('toggle', tell);
+    return () => details?.removeEventListener('toggle', tell);
+  }, []);
+  useEffect(() => {
+    const details = ref.current;
+    if (details === null || open === undefined || details.open === open) return;
+    const hadFocus = details.contains(document.activeElement);
+    // Before the event for it, which comes soon after
+    knownRef.current = open;
+    details.open = open;
+    if (open) focusMenu(details);
+    else if (hadFocus) details.querySelector('summary')?.focus();
+  }, [open]);
   return (
     <details ref={ref} className={s['menu']}>
       {children}

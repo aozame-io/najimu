@@ -12,6 +12,10 @@
 
 右の矢印キーで中に入り、左の矢印キーか Escape で戻ります。スマホでは、項目の下に開きます。
 
+## components-menubutton--with-header
+
+項目の上に説明を出せます。並べ方のように1つを選ぶ項目は、選ぶとメニューが閉じます。
+
 ## components-menubutton--right-click
 
 同じ操作を、右クリック、長押し、Shift+F10、メニューキーで開く。そこを探さない人もいるので、見える所にも `Menu` を置く。
