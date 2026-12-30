@@ -355,9 +355,10 @@ body:has(.app-layout) {
     display: inline-flex;
   }
 
-  /* It stands over the pages */
-  .has-nav:has(> .side:not(.is-rail)):not(:has(> .side [data-sidebar="titled"]))
-    > .bar
+  /* It stands over the pages. `:has()` is on the bar: on the whole layout, each row that comes or goes in the
+     content would make the browser style the whole page again */
+  .has-nav
+    > .bar:has(+ .side:not(.is-rail)):not(:has(+ .side [data-sidebar="titled"]))
     > .title
     > * {
     visibility: hidden;
@@ -422,7 +423,7 @@ body:has(.app-layout) {
   }
 
   /* The bar at the bottom already keeps clear of the bar to swipe home */
-  .app-layout:has(> .tabs) > .content {
+  .app-layout.has-tabs > .content {
     padding-block-end: var(--najimu-space-xl);
   }
 }

@@ -205,6 +205,18 @@ describe.each(FRAMEWORKS)('%s', (framework) => {
     expect(frame).toBeLessThan(300);
   }, 30_000);
 
+  test('a row that comes into an `AppLayout` does not have the 2,000 others styled again', async () => {
+    await inRows(`return show('layout');`);
+    const time = await inRows<number>(`
+      const main = document.querySelector('#many main');
+      return best(() => {
+        const row = document.createElement('p');
+        row.textContent = 'New';
+        return timed(() => main.prepend(row));
+      }, 9);`);
+    expect(time).toBeLessThan(0.5);
+  }, 30_000);
+
   test('sorting a table of 2,000 rows', async () => {
     await inRows(`return show('table');`);
     const sort = `return best(() => press('#many th:nth-child(3) button', '#many thead'), 3);`;

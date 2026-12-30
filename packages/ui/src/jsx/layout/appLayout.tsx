@@ -136,6 +136,7 @@ export function AppLayout(props: AppLayoutProps) {
         hasNav && pages.isShown && s['has-nav'],
         hasAside && s['has-aside'],
         hasNav && hasAside && s['has-both'],
+        tabs !== undefined && s['has-tabs'],
         staysAtSide && s['is-nav-kept'],
       )}
     >
