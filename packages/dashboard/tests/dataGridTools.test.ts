@@ -1,13 +1,13 @@
 /** What is around the cells of a data grid: titles to sort by, and a button that adds a row. */
 import { afterEach, expect, mock, test } from 'bun:test';
 
-import { flush, setupDom, waitFor } from '../../../tests/dom';
-import { all, clear, draw, one } from '../../../tests/stage';
-import type { Sort } from '../../ui/jsx/index';
+import { flush, setupDom, waitFor } from '../../../tests/support/dom';
+import { all, clear, draw, one } from '../../../tests/support/stage';
+import type { Sort } from '../../ui/src/jsx/index';
 import type { DataGridProps } from '../src/index';
 
 setupDom();
-const { jsx } = await import('../../../tests/preact');
+const { jsx } = await import('../../../tests/support/preact');
 const { useState } = await import('#jsx');
 const ui = await import('../src/index');
 

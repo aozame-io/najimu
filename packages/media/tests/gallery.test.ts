@@ -1,8 +1,8 @@
 /** Pictures in a grid, and the row of large ones that a press opens. */
 import { afterEach, describe, expect, test } from 'bun:test';
 
-import { flush, setupDom, waitFor } from '../../../tests/dom';
-import { all, clear, draw, named, one } from '../../../tests/stage';
+import { flush, setupDom, waitFor } from '../../../tests/support/dom';
+import { all, clear, draw, named, one } from '../../../tests/support/stage';
 import { halts, laidOut, scrolled, setupRows } from './rows';
 
 setupDom();

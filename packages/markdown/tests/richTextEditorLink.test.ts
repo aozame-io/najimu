@@ -1,8 +1,8 @@
 /** The link of the rich text editor: the row that asks for its address, and which addresses a link may have. */
 import { afterEach, describe, expect, mock, test } from 'bun:test';
 
-import { setupDom, waitFor } from '../../../tests/dom';
-import { all, clear, draw, named, one } from '../../../tests/stage';
+import { setupDom, waitFor } from '../../../tests/support/dom';
+import { all, clear, draw, named, one } from '../../../tests/support/stage';
 
 setupDom();
 const { RichTextEditor } = await import('../src/rich');

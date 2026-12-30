@@ -1,16 +1,16 @@
 /** Making a guide on the screen: choosing what a step is about, its fields, and the order. */
 import { afterEach, beforeEach, describe, expect, mock, spyOn, test } from 'bun:test';
 
-import { flush, setupDom } from '../../../../tests/dom';
-import { clear, draw } from '../../../../tests/stage';
-import type { GuideDraft } from '../../jsx/index';
+import { flush, setupDom } from '../../../../tests/support/dom';
+import { clear, draw } from '../../../../tests/support/stage';
+import type { GuideDraft } from '../../src/jsx/index';
 import { scrolledTo, setupGuides } from './guideStage';
 
 setupDom();
 setupGuides();
-const ui = await import('../../jsx/index');
-const { isByPlace, namedAround, selectorFor } = await import('../../jsx/guide/guideSelector');
-const { nameOfPicked } = await import('../../jsx/guide/guidePick');
+const ui = await import('../../src/jsx/index');
+const { isByPlace, namedAround, selectorFor } = await import('../../src/jsx/guide/guideSelector');
+const { nameOfPicked } = await import('../../src/jsx/guide/guidePick');
 
 let page: HTMLElement;
 let steps: readonly GuideDraft[] = [];

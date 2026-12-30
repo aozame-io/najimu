@@ -2,25 +2,15 @@
   "$schema": "https://json.schemastore.org/tsconfig",
   // 型チェックは `bun check`（`mise run typecheck`）。型の宣言は `bun build` の dts で作る（scripts/library/types.ts）
   "extends": "@aozame/dev-tools/tsconfig.json",
-  "include": [
-    "e2e",
-    "packages",
-    "samples",
-    "scripts",
-    "site",
-    "tests",
-    "types",
-    "*.ts",
-    ".syncpackrc.ts"
-  ],
+  "include": ["apps", "e2e", "packages", "scripts", "tests", "types", "*.ts", ".syncpackrc.ts"],
   "exclude": [
     "dist",
-    // JSX を Preact で見る（packages/catalog/tsconfig.json）
-    "packages/catalog",
-    // サンプルアプリ。フレームワークごとの設定で見る（samples/*/tsconfig.json。scripts/typecheck.ts）
-    "samples/hono",
-    "samples/preact",
-    "samples/react",
+    // JSX を Preact で見る（apps/catalog/tsconfig.json）
+    "apps/catalog",
+    // サンプルアプリ。フレームワークごとの設定で見る（apps/samples/*/tsconfig.json。scripts/typecheck.ts）
+    "apps/samples/hono",
+    "apps/samples/preact",
+    "apps/samples/react",
     // 使う側のアプリ。npm の形にした部品を隣に置いて、試験（packages/ui/tests/pack.test.ts）が自分の設定で見る
     "packages/ui/tests/fixtures/reactApp"
   ]

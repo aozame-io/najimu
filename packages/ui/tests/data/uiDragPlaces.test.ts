@@ -1,7 +1,7 @@
 /** Drag and drop without a framework (`@najimu/ui/drag`): where a drag can go, and how that shows. */
 import { afterEach, beforeEach, describe, expect, test } from 'bun:test';
 
-import { setupDom, waitFor } from '../../../../tests/dom';
+import { setupDom, waitFor } from '../../../../tests/support/dom';
 import {
   areaWith,
   byId,
@@ -12,10 +12,11 @@ import {
   press,
   seen,
   type Told,
-} from '../../../../tests/dragPage';
+} from '../../../../tests/support/dragPage';
 
 setupDom();
-const { dragArea, dragHandle, dragItem, dragList, dropPlace } = await import('../../drag/index');
+const { dragArea, dragHandle, dragItem, dragList, dropPlace } =
+  await import('../../src/drag/index');
 
 let told: Told | undefined;
 let undo = (): void => undefined;

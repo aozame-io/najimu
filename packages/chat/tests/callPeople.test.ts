@@ -1,9 +1,9 @@
 /** The people in a call: how they are laid out, one of them, and all of them. */
 import { afterEach, beforeEach, describe, expect, mock, test } from 'bun:test';
 
-import { flush, setupDom } from '../../../tests/dom';
-import { all, clear, draw, named, one } from '../../../tests/stage';
-import { columnsFor } from '../src/callLayout';
+import { flush, setupDom } from '../../../tests/support/dom';
+import { all, clear, draw, named, one } from '../../../tests/support/stage';
+import { columnsFor } from '../src/calls/callLayout';
 import { fakePlayback, fakeStream, fakeTrack } from './fakeCall';
 
 setupDom();

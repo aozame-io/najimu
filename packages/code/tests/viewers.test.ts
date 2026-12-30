@@ -1,9 +1,9 @@
 /** The two viewers as they are drawn: their lines, buttons and names, and what the app puts beside a line. */
 import { afterEach, describe, expect, test } from 'bun:test';
 
-import { setupDom, waitFor } from '../../../tests/dom';
-import { jsx } from '../../../tests/preact';
-import { all, clear, draw, one } from '../../../tests/stage';
+import { setupDom, waitFor } from '../../../tests/support/dom';
+import { jsx } from '../../../tests/support/preact';
+import { all, clear, draw, one } from '../../../tests/support/stage';
 
 setupDom();
 const { codeFiles, CodeViewer, DiffViewer } = await import('../src/index');

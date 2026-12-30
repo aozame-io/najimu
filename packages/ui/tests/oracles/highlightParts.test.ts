@@ -14,8 +14,8 @@ import { expect } from 'bun:test';
 
 import { array, constantFrom, record, string, type Arbitrary } from 'fast-check';
 
-import { oracle } from '../../../../tests/oracle';
-import { partsOf } from '../../jsx/text/highlightParts';
+import { oracle } from '../../../../tests/support/oracle';
+import { partsOf } from '../../src/jsx/text/highlightParts';
 
 type Search = { text: string; words: string[] };
 
@@ -30,7 +30,7 @@ const lower = (text: string): string => text.toLowerCase();
 oracle<Search>({
   law: 'for every text and words, the pieces are the text again, every mark is a word, and no word is left between the marks',
   authority:
-    'docs/ui/components/data.md ("Highlight") and the comment on partsOf in packages/ui/jsx/text/highlightParts.ts',
+    'docs/ui/components/data.md ("Highlight") and the comment on partsOf in packages/ui/src/jsx/text/highlightParts.ts',
   inputs: searches,
   edges: [
     { text: '', words: ['a'] },

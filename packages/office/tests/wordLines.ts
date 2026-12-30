@@ -1,7 +1,7 @@
 /** Writes what was read of a Word file as lines of text, to compare. */
 import { sampleDocx, type SampleDocument } from '../../../tests/samples/office/samples';
-import { openDocument } from '../src/document';
-import type { Block, Inline } from '../src/wordModel';
+import { openDocument } from '../src/docx/document';
+import type { Block, Inline } from '../src/docx/wordModel';
 
 /** The text of what is drawn, with a sign for what is no text. */
 const plain = (inlines: readonly Inline[]): string =>

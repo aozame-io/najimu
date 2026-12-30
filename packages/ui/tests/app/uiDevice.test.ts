@@ -4,12 +4,12 @@ import { afterEach, describe, expect, test } from 'bun:test';
 import { h, type VNode } from 'preact';
 import { renderToString } from 'preact-render-to-string';
 
-import { flush, setupDom } from '../../../../tests/dom';
-import { clear, draw, one } from '../../../../tests/stage';
-import { deviceOf, type Device } from '../../src/deviceOf';
+import { flush, setupDom } from '../../../../tests/support/dom';
+import { clear, draw, one } from '../../../../tests/support/stage';
+import { deviceOf, type Device } from '../../src/shared/deviceOf';
 
 setupDom();
-const ui = await import('../../jsx/index');
+const ui = await import('../../src/jsx/index');
 
 const SAFARI = 'AppleWebKit/605.1.15 (KHTML, like Gecko) Version/26.0';
 const CHROME = 'AppleWebKit/537.36 (KHTML, like Gecko) Chrome/150.0.0.0';

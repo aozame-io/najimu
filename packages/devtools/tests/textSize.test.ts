@@ -1,9 +1,9 @@
 /** Text at the reader's size: what is rewritten in the styles, and put back (happy-dom). */
 import { afterEach, beforeAll, describe, expect, test } from 'bun:test';
 
-import { flush, setupDom } from '../../../tests/dom';
-import type { Conditions } from '../page/mediaQuery';
-import { createTextSizer, scaleSize } from '../page/textSize';
+import { flush, setupDom } from '../../../tests/support/dom';
+import type { Conditions } from '../src/page/mediaQuery';
+import { createTextSizer, scaleSize } from '../src/page/textSize';
 
 setupDom();
 

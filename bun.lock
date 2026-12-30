@@ -37,39 +37,8 @@
         "zxing-wasm": "3.1.9",
       },
     },
-    "packages/barcode": {
-      "name": "@najimu/barcode",
-      "version": "0.2.1-alpha.2",
-      "dependencies": {
-        "@najimu/core": "workspace:*",
-        "@najimu/theme": "workspace:*",
-        "@najimu/ui": "workspace:*",
-      },
-      "devDependencies": {
-        "@najimu/icons": "workspace:*",
-        "hono": "5.0.6",
-        "preact": "11.3.0",
-        "react": "19.3.1",
-      },
-    },
-    "packages/cards": {
-      "name": "@najimu/cards",
-      "version": "0.2.1-alpha.2",
-      "dependencies": {
-        "@najimu/core": "workspace:*",
-        "@najimu/theme": "workspace:*",
-        "@najimu/ui": "workspace:*",
-      },
-      "devDependencies": {
-        "@najimu/icons": "workspace:*",
-        "hono": "5.0.6",
-        "preact": "11.3.0",
-        "react": "19.3.1",
-      },
-    },
-    "packages/catalog": {
+    "apps/catalog": {
       "name": "@najimu/catalog",
-      "version": "0.2.1-alpha.2",
       "devDependencies": {
         "@najimu/barcode": "workspace:*",
         "@najimu/cards": "workspace:*",
@@ -97,6 +66,63 @@
         "@soroe/addon-mdx": "0.1.0-beta.4",
         "@soroe/soroe": "0.1.0-beta.4",
         "maplibre-gl": "6.23.1",
+        "preact": "11.3.0",
+        "react": "19.3.1",
+      },
+    },
+    "apps/samples": {
+      "name": "@najimu/samples",
+      "devDependencies": {
+        "@najimu/charts": "workspace:*",
+        "@najimu/core": "workspace:*",
+        "@najimu/dashboard": "workspace:*",
+        "@najimu/icons": "workspace:*",
+        "@najimu/media": "workspace:*",
+        "@najimu/ui": "workspace:*",
+        "hono": "5.0.6",
+        "preact": "11.3.0",
+        "react": "19.3.1",
+        "react-dom": "19.3.1",
+      },
+    },
+    "apps/site": {
+      "name": "@najimu/site",
+      "devDependencies": {
+        "@fontsource-variable/noto-sans-jp": "5.3.2",
+        "@najimu/docs": "workspace:*",
+        "oxc-parser": "0.164.0",
+        "oxc-resolver": "11.25.0",
+        "preact": "11.3.0",
+        "preact-render-to-string": "6.8.4",
+        "subset-font": "2.10.0",
+      },
+    },
+    "packages/barcode": {
+      "name": "@najimu/barcode",
+      "version": "0.2.1-alpha.2",
+      "dependencies": {
+        "@najimu/core": "workspace:*",
+        "@najimu/theme": "workspace:*",
+        "@najimu/ui": "workspace:*",
+      },
+      "devDependencies": {
+        "@najimu/icons": "workspace:*",
+        "hono": "5.0.6",
+        "preact": "11.3.0",
+        "react": "19.3.1",
+      },
+    },
+    "packages/cards": {
+      "name": "@najimu/cards",
+      "version": "0.2.1-alpha.2",
+      "dependencies": {
+        "@najimu/core": "workspace:*",
+        "@najimu/theme": "workspace:*",
+        "@najimu/ui": "workspace:*",
+      },
+      "devDependencies": {
+        "@najimu/icons": "workspace:*",
+        "hono": "5.0.6",
         "preact": "11.3.0",
         "react": "19.3.1",
       },
@@ -396,33 +422,6 @@
         "react-dom": "19.3.1",
       },
     },
-    "samples": {
-      "name": "@najimu/samples",
-      "devDependencies": {
-        "@najimu/charts": "workspace:*",
-        "@najimu/core": "workspace:*",
-        "@najimu/dashboard": "workspace:*",
-        "@najimu/icons": "workspace:*",
-        "@najimu/media": "workspace:*",
-        "@najimu/ui": "workspace:*",
-        "hono": "5.0.6",
-        "preact": "11.3.0",
-        "react": "19.3.1",
-        "react-dom": "19.3.1",
-      },
-    },
-    "site": {
-      "name": "@najimu/site",
-      "devDependencies": {
-        "@fontsource-variable/noto-sans-jp": "5.3.2",
-        "@najimu/docs": "workspace:*",
-        "oxc-parser": "0.164.0",
-        "oxc-resolver": "11.25.0",
-        "preact": "11.3.0",
-        "preact-render-to-string": "6.8.4",
-        "subset-font": "2.10.0",
-      },
-    },
   },
   "overrides": {
     "katex": "0.18.2",
@@ -518,7 +517,7 @@
 
     "@najimu/cards": ["@najimu/cards@workspace:packages/cards"],
 
-    "@najimu/catalog": ["@najimu/catalog@workspace:packages/catalog"],
+    "@najimu/catalog": ["@najimu/catalog@workspace:apps/catalog"],
 
     "@najimu/charts": ["@najimu/charts@workspace:packages/charts"],
 
@@ -554,9 +553,9 @@
 
     "@najimu/pdf": ["@najimu/pdf@workspace:packages/pdf"],
 
-    "@najimu/samples": ["@najimu/samples@workspace:samples"],
+    "@najimu/samples": ["@najimu/samples@workspace:apps/samples"],
 
-    "@najimu/site": ["@najimu/site@workspace:site"],
+    "@najimu/site": ["@najimu/site@workspace:apps/site"],
 
     "@najimu/street-map": ["@najimu/street-map@workspace:packages/street-map"],
 

@@ -1,11 +1,11 @@
 /** The Enter key in the color fields of `@najimu/ui/dom`. What else they do is in uiDomColors.test.ts. */
 import { afterEach, describe, expect, mock, spyOn, test } from 'bun:test';
 
-import { setupDom } from '../../../../tests/dom';
+import { setupDom } from '../../../../tests/support/dom';
 
 setupDom();
 
-const { colorInput } = await import('../../dom/index');
+const { colorInput } = await import('../../src/dom/index');
 
 const inputOf = (): HTMLInputElement => {
   const el = document.querySelector('input');

@@ -9,7 +9,7 @@ import {
   Slider,
   Switch,
   useUi,
-} from '../../jsx/index';
+} from '../../src/jsx/index';
 
 const DAY = '2026-12-10';
 const nothing = (): void => undefined;

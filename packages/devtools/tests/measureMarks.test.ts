@@ -1,7 +1,7 @@
 /** What Measure draws: distances and scales, by their exact places (happy-dom). */
 import { afterEach, describe, expect, test } from 'bun:test';
 
-import { setupDom } from '../../../tests/dom';
+import { setupDom } from '../../../tests/support/dom';
 
 setupDom();
 
@@ -35,7 +35,7 @@ afterEach(() => {
 
 describe('dragged distances', () => {
   const draw = async (scale: number, from: [number, number], to: [number, number]) => {
-    const { drawMeasured } = await import('../page/marks');
+    const { drawMeasured } = await import('../src/page/marks');
     const marks = document.createElement('div');
     drawMeasured(marks, scale, { x: from[0], y: from[1] }, { x: to[0], y: to[1] });
     return marks;
@@ -63,7 +63,7 @@ describe('dragged distances', () => {
   });
 
   test('labels stay in the window, and off the rulers', async () => {
-    const { RULER_SIZE } = await import('../page/rulerSize');
+    const { RULER_SIZE } = await import('../src/page/rulerSize');
     const far = await draw(1, [0, 0], [5000, 6000]);
     expect(labelsOf(far)[0]?.slice(1)).toEqual([
       `${String(innerWidth - 2)}px`,
@@ -78,7 +78,7 @@ describe('dragged distances', () => {
 });
 
 test('gaps: both elements, the lines between them, and dashes where they do not face each other', async () => {
-  const { drawGaps } = await import('../page/marks');
+  const { drawGaps } = await import('../src/page/marks');
   const marks = document.createElement('div');
   // Below and to the right, not overlapping on either side
   drawGaps(marks, 1, boxed(new DOMRect(100, 100, 40, 20)), boxed(new DOMRect(200, 180, 60, 30)));
@@ -107,8 +107,8 @@ test('gaps: both elements, the lines between them, and dashes where they do not 
 
 describe('scales', () => {
   test('numbers stand at the pixels of the page they name, also when it is scrolled', async () => {
-    const { createScales } = await import('../page/scales');
-    const { RULER_SIZE } = await import('../page/rulerSize');
+    const { createScales } = await import('../src/page/scales');
+    const { RULER_SIZE } = await import('../src/page/rulerSize');
     const scales = createScales();
     expect([scales.top.type, scales.left.type]).toEqual(['button', 'button']);
     const numbers = (ruler: Element) =>
@@ -141,7 +141,7 @@ describe('scales', () => {
   });
 
   test('they mark the pointer until it leaves', async () => {
-    const { createScales } = await import('../page/scales');
+    const { createScales } = await import('../src/page/scales');
     const scales = createScales();
     const marks = [scales.top, scales.left].map((r) => {
       const mark = r.querySelector<HTMLElement>('.at');

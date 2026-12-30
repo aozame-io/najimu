@@ -24,10 +24,10 @@
   },
   "type": "module",
   "exports": {
-    "./draw": "./draw/index.ts",
-    "./frame": "./src/frameChannel.ts",
-    "./page": "./page/index.ts",
-    "./picture": "./picture/index.ts",
+    "./draw": "./src/draw/index.ts",
+    "./frame": "./src/frame/frameChannel.ts",
+    "./page": "./src/page/index.ts",
+    "./picture": "./src/picture/index.ts",
     "./hono": "./src/index.ts",
     "./preact": "./src/index.ts",
     "./react": "./src/index.ts"

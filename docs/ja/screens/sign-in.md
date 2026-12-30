@@ -4,7 +4,7 @@
 CSS は書いていません。実際のログインの処理はしません。サーバーやログインのサービスと話すのはアプリで、その答えを画面に渡します。
 
 画面は[カタログ](https://aozame-io.github.io/najimu/catalog/?path=/docs/examples-sign-in-sign-in--docs)の「見本 / ログイン」で見られます。
-コードは [`packages/catalog/stories/auth/`](https://github.com/aozame-io/najimu/tree/main/packages/catalog/stories/auth) にあります。
+コードは [`apps/catalog/stories/screens/auth/`](https://github.com/aozame-io/najimu/tree/main/apps/catalog/stories/screens/auth) にあります。
 
 | まとまり                     | 画面                                                                                                                         | ファイル                       |
 | ---------------------------- | ---------------------------------------------------------------------------------------------------------------------------- | ------------------------------ |
@@ -238,4 +238,4 @@ export default function NewPassword() {
 パスワードの欄を出しません。会社のページがログインさせずに利用者を戻したときは、誰に聞けばよいかを伝え、
 会社のページの答えをその人のために残します。
 
-<!-- translated from: 118f409c6bbb -->
+<!-- translated from: fd4bf577c585 -->

@@ -1,7 +1,7 @@
 /** What the tests of src/viewer.ts share: an element that scrolls, a viewer in it and what it reported. */
 import { afterEach, beforeEach } from 'bun:test';
 
-import { flush } from '../../../tests/dom';
+import { flush } from '../../../tests/support/dom';
 import type { PdfError } from '../src/engine';
 import { createViewer, type Viewer, type ViewerOptions, type ViewerState } from '../src/viewer';
 import type { Fake } from './fakeEngine';

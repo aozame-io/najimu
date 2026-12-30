@@ -1,14 +1,14 @@
 /** The video player of Najimu: its buttons, its keys, and what it says when it cannot play. */
 import { afterEach, beforeEach, describe, expect, mock, test } from 'bun:test';
 
-import { flush, setupDom } from '../../../tests/dom';
-import { all, clear, draw, named, one } from '../../../tests/stage';
+import { flush, setupDom } from '../../../tests/support/dom';
+import { all, clear, draw, named, one } from '../../../tests/support/stage';
 import { tell } from './fakeMedia';
 import { asked, browser, faked } from './fakeVideo';
 
 setupDom();
 const ui = await import('../src/index');
-const { jsx } = await import('../../../tests/preact');
+const { jsx } = await import('../../../tests/support/preact');
 
 const SOURCES = [
   { src: '/talk.webm', type: 'video/webm' },

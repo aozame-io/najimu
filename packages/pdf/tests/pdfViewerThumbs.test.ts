@@ -1,8 +1,8 @@
 /** The viewer as it is drawn from src/: the column of small pictures of the pages. */
 import { afterEach, describe, expect, test } from 'bun:test';
 
-import { waitFor } from '../../../tests/dom';
-import { all, clear, named, one } from '../../../tests/stage';
+import { waitFor } from '../../../tests/support/dom';
+import { all, clear, named, one } from '../../../tests/support/stage';
 import { field, flush, show } from './drawn';
 import { a4, fakeEngine } from './fakeEngine';
 

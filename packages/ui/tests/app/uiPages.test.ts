@@ -1,14 +1,14 @@
 /** Navigation and what is told, of the design system's library: roles, states and what they do. */
 import { afterEach, expect, mock, test } from 'bun:test';
 
-import { flush, setupDom } from '../../../../tests/dom';
-import type { ComponentChildren } from '../../../../tests/preact';
+import { flush, setupDom } from '../../../../tests/support/dom';
+import type { ComponentChildren } from '../../../../tests/support/preact';
 
 setupDom();
-const { jsx, render } = await import('../../../../tests/preact');
-const ui = await import('../../jsx/index');
+const { jsx, render } = await import('../../../../tests/support/preact');
+const ui = await import('../../src/jsx/index');
 const { BookIcon } = await import('../../../icons/src/icons');
-const { pagesToShow } = await import('../../jsx/navigation/pages');
+const { pagesToShow } = await import('../../src/jsx/navigation/pages');
 
 afterEach(() => document.body.replaceChildren());
 

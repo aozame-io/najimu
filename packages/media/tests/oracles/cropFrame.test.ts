@@ -1,5 +1,5 @@
 /**
- * Cutting a picture (packages/media/src/cropMath.ts, behind `ImageCrop` and `AvatarUpload`): the
+ * Cutting a picture (packages/media/src/crop/cropMath.ts, behind `ImageCrop` and `AvatarUpload`): the
  * file that is written shows nothing but the picture, whatever the person did before.
  *
  *   fit({ zoom: 0.2, x: 9 })            → as much of the picture as fits, at its edge, never past it
@@ -16,8 +16,8 @@ import { expect } from 'bun:test';
 
 import { boolean, constantFrom, double, integer, record, type Arbitrary } from 'fast-check';
 
-import { oracle } from '../../../../tests/oracle';
-import { changed, fit, mirrored, placing, type Area, type Crop } from '../../src/cropMath';
+import { oracle } from '../../../../tests/support/oracle';
+import { changed, fit, mirrored, placing, type Area, type Crop } from '../../src/crop/cropMath';
 
 type Case = { picture: Area; ratio: number; crop: Crop };
 
@@ -108,7 +108,7 @@ oracle<Case>({
 oracle<Case>({
   law: 'For every crop: the point of the picture that x and y name is written at the middle of the file, and a mirror shown twice is the picture again',
   authority:
-    'packages/media/src/cropMath.ts (the `Crop` type: "the point of the picture at the middle of the frame")',
+    'packages/media/src/crop/cropMath.ts (the `Crop` type: "the point of the picture at the middle of the frame")',
   inputs: cases,
   edges: [
     {

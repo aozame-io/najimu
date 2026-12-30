@@ -1,13 +1,13 @@
 /** The tools of a bar: buttons, a list of checkboxes, and a choice of one value. */
 import { afterEach, expect, test } from 'bun:test';
 
-import { setupDom } from '../../../../tests/dom';
-import { jsx } from '../../../../tests/preact';
-import { all, clear, draw, one } from '../../../../tests/stage';
-import type { ToolSelectProps } from '../../jsx/index';
+import { setupDom } from '../../../../tests/support/dom';
+import { jsx } from '../../../../tests/support/preact';
+import { all, clear, draw, one } from '../../../../tests/support/stage';
+import type { ToolSelectProps } from '../../src/jsx/index';
 
 setupDom();
-const ui = await import('../../jsx/index');
+const ui = await import('../../src/jsx/index');
 const { GridIcon } = await import('../../../icons/src/icons');
 
 afterEach(clear);

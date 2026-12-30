@@ -10,7 +10,7 @@ import {
   upcomingIn,
   withShuffle,
   type Track,
-} from '../src/playQueue';
+} from '../src/music/playQueue';
 
 const tracks: Track[] = ['a', 'b', 'c', 'd'].map((id) => ({ id, title: id }));
 /** Always the first of what is left to choose from. */

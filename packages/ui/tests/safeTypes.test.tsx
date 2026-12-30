@@ -7,11 +7,11 @@
  */
 import { afterEach, describe, expect, test } from 'bun:test';
 
-import { setupDom } from '../../../tests/dom';
-import { clear, draw, one } from '../../../tests/stage';
+import { setupDom } from '../../../tests/support/dom';
+import { clear, draw, one } from '../../../tests/support/stage';
 
 setupDom();
-const ui = await import('../jsx/index');
+const ui = await import('../src/jsx/index');
 const { Button, ButtonLink, Dialog, Link, SegmentedControl, Select, Switch, TextArea, TextField } =
   ui;
 

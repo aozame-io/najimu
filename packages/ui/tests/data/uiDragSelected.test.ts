@@ -1,7 +1,7 @@
 /** Drag and drop without a framework (`@najimu/ui/drag`): many selected items, and some in others. */
 import { afterEach, beforeEach, describe, expect, test } from 'bun:test';
 
-import { flush, setupDom } from '../../../../tests/dom';
+import { flush, setupDom } from '../../../../tests/support/dom';
 import {
   areaWith,
   byId,
@@ -10,10 +10,10 @@ import {
   point,
   press,
   type Told,
-} from '../../../../tests/dragPage';
+} from '../../../../tests/support/dragPage';
 
 setupDom();
-const { dragArea } = await import('../../drag/index');
+const { dragArea } = await import('../../src/drag/index');
 
 let told: Told | undefined;
 let undo = (): void => undefined;

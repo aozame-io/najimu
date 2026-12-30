@@ -1,11 +1,11 @@
 /** Where a menu that floats goes: beside its button, inside the window, and with it when the page scrolls. */
 import { afterEach, describe, expect, test } from 'bun:test';
 
-import { setupDom } from '../../../../tests/dom';
+import { setupDom } from '../../../../tests/support/dom';
 
 setupDom();
-const { h } = await import('../../src/dom');
-const { holdMenu } = await import('../../src/keys');
+const { h } = await import('../../src/shared/dom');
+const { holdMenu } = await import('../../src/shared/keys');
 
 afterEach(() => document.body.replaceChildren());
 

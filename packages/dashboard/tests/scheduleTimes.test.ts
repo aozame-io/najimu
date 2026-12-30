@@ -16,7 +16,7 @@ import {
   isWholeDay,
   lastDayOf,
   minutesOf,
-} from '../src/scheduleTimes';
+} from '../src/schedule/scheduleTimes';
 
 type Event = { id: string; title: string; start: string; end: string };
 const event = (id: string, start: string, end: string): Event => ({ id, title: id, start, end });

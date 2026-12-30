@@ -1,11 +1,11 @@
-/** The keys of tabs and menus (packages/ui/src/keys.ts), on elements as the components draw them. */
+/** The keys of tabs and menus (packages/ui/src/shared/keys.ts), on elements as the components draw them. */
 import { afterEach, describe, expect, test } from 'bun:test';
 
-import { setupDom } from '../../../../tests/dom';
+import { setupDom } from '../../../../tests/support/dom';
 
 setupDom();
-const { h } = await import('../../src/dom');
-const { holdMenu, onTabKey } = await import('../../src/keys');
+const { h } = await import('../../src/shared/dom');
+const { holdMenu, onTabKey } = await import('../../src/shared/keys');
 
 /** `<details>` as a menu, as `MenuDetails` draws it. */
 const menuBody = (attrs: { role: string; style?: string }, ...children: (HTMLElement | string)[]) =>

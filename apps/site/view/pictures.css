@@ -1,0 +1,242 @@
+/* 部品の一覧の絵のためだけに描いたもの（apps/site/guide/pictureParts.tsx と pictureDrawings.tsx） */
+
+.g-window {
+  display: grid;
+  grid-template-columns: 116px 1fr;
+  width: 290px;
+  height: 200px;
+  overflow: clip;
+  background: var(--najimu-surface);
+  border: 1px solid var(--najimu-border);
+  border-radius: var(--najimu-radius-l);
+}
+
+.g-window > * {
+  display: grid;
+  gap: var(--najimu-space-m);
+  align-content: start;
+  padding: var(--najimu-space-l);
+}
+
+.g-window > :last-child {
+  border-inline-start: 1px solid var(--najimu-border);
+}
+
+.g-block {
+  height: 32px;
+  background: var(--najimu-surface-hover);
+  border-radius: var(--najimu-radius-m);
+}
+
+.g-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 30px);
+  gap: var(--najimu-space-l) var(--najimu-space-xl);
+  font-size: 26px;
+  line-height: 30px;
+}
+
+.g-grid svg {
+  width: 26px;
+  height: 26px;
+}
+
+.g-album {
+  display: grid;
+  grid-template-columns: 92px 92px;
+  gap: var(--najimu-space-m);
+}
+
+.g-album img {
+  display: block;
+  width: 92px;
+  height: 64px;
+  object-fit: cover;
+  border-radius: var(--najimu-radius-m);
+}
+
+.g-crop {
+  position: relative;
+  overflow: clip;
+  border-radius: var(--najimu-radius-m);
+}
+
+.g-crop img {
+  display: block;
+  width: 190px;
+  height: 136px;
+  object-fit: cover;
+}
+
+/* 切り抜く所の外は暗く、中には三つに分ける線 */
+.g-crop-frame {
+  position: absolute;
+  inset: 16px 43px;
+  background:
+    linear-gradient(90deg, #0000 33%, #fffa 33% 34%, #0000 34% 66%, #fffa 66% 67%, #0000 67%),
+    linear-gradient(#0000 33%, #fffa 33% 34%, #0000 34% 66%, #fffa 66% 67%, #0000 67%);
+  border: 2px solid #fff;
+  box-shadow: 0 0 0 200px rgb(0 0 0 / 55%);
+}
+
+.g-song {
+  display: grid;
+  gap: var(--najimu-space-s);
+  justify-items: center;
+  width: 190px;
+}
+
+.g-song > :last-child {
+  width: 100%;
+}
+
+.g-song img {
+  display: block;
+  width: 110px;
+  border-radius: var(--najimu-radius-m);
+}
+
+.g-recorded {
+  display: grid;
+  gap: var(--najimu-space-l);
+  justify-items: center;
+  width: 190px;
+}
+
+.g-dragged > * {
+  display: flex;
+  gap: var(--najimu-space-s);
+  align-items: center;
+  width: 190px;
+  padding: var(--najimu-space-s) var(--najimu-space-m);
+  margin-block-end: var(--najimu-space-s);
+  background: var(--najimu-surface);
+  border: 1px solid var(--najimu-border);
+  border-radius: var(--najimu-radius-m);
+}
+
+.g-dragged > :nth-child(2) {
+  box-shadow: var(--najimu-shadow-m);
+  transform: translate(14px, -8px) rotate(-3deg);
+}
+
+.g-pinned {
+  position: relative;
+}
+
+.g-town {
+  display: block;
+  border-radius: var(--najimu-radius-m);
+}
+
+.g-pinned > svg + svg {
+  position: absolute;
+  inset-block-start: 58px;
+  inset-inline-start: 138px;
+  width: 44px;
+  height: 44px;
+  color: #b3261e;
+}
+
+.g-sheet {
+  display: grid;
+  gap: 9px;
+  width: 150px;
+  padding: 18px 16px;
+  color: #1d1e20;
+  background: #fff;
+  box-shadow: var(--najimu-shadow-m);
+}
+
+.g-line {
+  height: 5px;
+  background: #d5d7da;
+}
+
+.g-cells {
+  font-size: var(--najimu-text-s);
+  color: #1d1e20;
+  border-spacing: 0;
+  border-collapse: collapse;
+  background: #fff;
+}
+
+.g-cells :is(th, td) {
+  padding: 3px 10px;
+  text-align: end;
+  border: 1px solid #d5d7da;
+}
+
+.g-cells th {
+  font-weight: var(--najimu-weight-normal);
+  color: #55585d;
+  text-align: center;
+  background: #f0f1f2;
+}
+
+.g-cells td:nth-child(2) {
+  text-align: start;
+}
+
+.g-cells .is-head td {
+  color: #fff;
+  background: #1f6f5c;
+}
+
+.g-font {
+  display: grid;
+  justify-items: center;
+}
+
+.g-font > :first-child {
+  font-size: 84px;
+  font-weight: var(--najimu-weight-bold);
+  line-height: 1.1;
+}
+
+.g-camera {
+  position: relative;
+}
+
+.g-camera img {
+  display: block;
+  width: 224px;
+  height: 140px;
+  object-fit: cover;
+  border-radius: var(--najimu-radius-m);
+}
+
+.g-shutter {
+  position: absolute;
+  inset-block-end: 10px;
+  inset-inline-start: calc(50% - 18px);
+  box-sizing: border-box;
+  width: 36px;
+  height: 36px;
+  padding: 3px;
+  background: #fff;
+  background-clip: content-box;
+  border: 3px solid #fff;
+  border-radius: 50%;
+}
+
+.g-runner {
+  width: 250px;
+  background: var(--najimu-surface);
+  border: 1px solid var(--najimu-border);
+  border-radius: var(--najimu-radius-m);
+}
+
+.g-runner > code {
+  display: block;
+  padding: var(--najimu-space-m);
+  white-space: pre;
+}
+
+.g-runner-out {
+  display: flex;
+  gap: var(--najimu-space-m);
+  align-items: center;
+  padding: var(--najimu-space-s) var(--najimu-space-m);
+  border-block-start: 1px solid var(--najimu-border);
+}

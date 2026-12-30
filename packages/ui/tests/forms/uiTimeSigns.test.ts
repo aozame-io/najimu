@@ -5,7 +5,7 @@
  */
 import { expect, test } from 'bun:test';
 
-import { piecesOf } from '../../jsx/forms/typing';
+import { piecesOf } from '../../src/jsx/forms/typing';
 
 const part = (type: Intl.DateTimeFormatPartTypes, value: string): Intl.DateTimeFormatPart => ({
   type,

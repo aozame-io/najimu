@@ -3,8 +3,8 @@ import { expect } from 'bun:test';
 
 import { array, constantFrom, record, string } from 'fast-check';
 
-import { oracle } from '../../../../tests/oracle';
-import { textPartsOf } from '../../jsx/chat/chatTextParts';
+import { oracle } from '../../../../tests/support/oracle';
+import { textPartsOf } from '../../src/jsx/chat/chatTextParts';
 
 const NAMES = ['Ada', 'Ada Lovelace', 'Adam', '葵', 'every(one)', ''];
 /** Pieces that meet at the places where a link or a name begins and ends. */

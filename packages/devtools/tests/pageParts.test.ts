@@ -1,12 +1,12 @@
 /** The parts of `@najimu/devtools/page` for a tool of one's own, one at a time (happy-dom). */
 import { describe, expect, mock, test } from 'bun:test';
 
-import { flush, setupDom } from '../../../tests/dom';
+import { flush, setupDom } from '../../../tests/support/dom';
 import { allOver, click, giveDropper, oneOver, pointAt, RED, setupPage, target } from './pageStage';
 
 setupDom();
 setupPage();
-const page = await import('../page/index');
+const page = await import('../src/page/index');
 
 describe('the tools one at a time', () => {
   test('the inspector goes on and off again, in the words it was given', () => {

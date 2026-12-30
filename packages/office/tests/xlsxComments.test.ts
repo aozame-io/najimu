@@ -3,8 +3,8 @@ import { afterEach, describe, expect, mock, test } from 'bun:test';
 
 import { WORKBOOK } from '../../../tests/samples/office/files';
 import { sampleXlsx } from '../../../tests/samples/office/samples';
-import { all, clear, draw, named, one } from '../../../tests/stage';
-import { openWorkbook } from '../src/workbook';
+import { all, clear, draw, named, one } from '../../../tests/support/stage';
+import { openWorkbook } from '../src/xlsx/workbook';
 import {
   firstOf,
   locateCells,
@@ -12,8 +12,8 @@ import {
   type CellSpot,
   type Sheet,
   type XlsxPlace,
-} from '../src/xlsxPlaces';
-import type { XlsxViewerProps } from '../src/xlsxViewer';
+} from '../src/xlsx/xlsxPlaces';
+import type { XlsxViewerProps } from '../src/xlsx/xlsxViewer';
 import { settled, XlsxViewer } from './drawn';
 
 afterEach(clear);

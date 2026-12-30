@@ -1,6 +1,6 @@
 /** What the tests of the drawn viewer share: the viewer on a small model, and its parts by name. */
-import { setupDom, waitFor } from '../../../tests/dom';
-import { all, draw, named } from '../../../tests/stage';
+import { setupDom, waitFor } from '../../../tests/support/dom';
+import { all, draw, named } from '../../../tests/support/stage';
 import type { ModelViewerProps } from '../src/modelViewer';
 import { fakeEngine } from './fakeEngine';
 

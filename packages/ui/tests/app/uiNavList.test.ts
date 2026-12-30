@@ -1,14 +1,14 @@
 /** The list of pages: sections and folders that open and close, the keys, the search, the memory. */
 import { afterEach, describe, expect, mock, test } from 'bun:test';
 
-import { flush, setupDom } from '../../../../tests/dom';
-import { all, clear, draw, one } from '../../../../tests/stage';
-import type { NavEntry } from '../../jsx/index';
+import { flush, setupDom } from '../../../../tests/support/dom';
+import { all, clear, draw, one } from '../../../../tests/support/stage';
+import type { NavEntry } from '../../src/jsx/index';
 
 setupDom();
-const ui = await import('../../jsx/index');
-const { jsx } = await import('../../../../tests/preact');
-const { entriesFitting, pagesIn } = await import('../../jsx/navigation/navEntries');
+const ui = await import('../../src/jsx/index');
+const { jsx } = await import('../../../../tests/support/preact');
+const { entriesFitting, pagesIn } = await import('../../src/jsx/navigation/navEntries');
 
 afterEach(() => {
   clear();

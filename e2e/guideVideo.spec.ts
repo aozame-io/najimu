@@ -1,4 +1,4 @@
-/** ガイドのトップの説明動画（site/guide/home.tsx）。 */
+/** ガイドのトップの説明動画（apps/site/guide/home.tsx）。 */
 import { expect, test } from '@playwright/test';
 
 import { guideUrl } from './guide';

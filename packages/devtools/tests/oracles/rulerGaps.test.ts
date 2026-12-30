@@ -11,8 +11,8 @@ import { describe, expect } from 'bun:test';
 
 import { boolean, integer, record } from 'fast-check';
 
-import { oracle } from '../../../../tests/oracle';
-import { gapsBetween, lengthOf, type Box, type Line } from '../../page/geometry';
+import { oracle } from '../../../../tests/support/oracle';
+import { gapsBetween, lengthOf, type Box, type Line } from '../../src/page/geometry';
 
 const side = integer({ min: 1, max: 400 });
 const gap = integer({ min: 0, max: 400 });
@@ -27,7 +27,7 @@ const sorted = (values: number[]): number[] => values.toSorted((a, b) => a - b);
 describe('gaps between elements', () => {
   oracle({
     law: 'For any two boxes apart on one axis or both, each axis shows its own distance, whichever box comes first',
-    authority: 'packages/devtools/page/geometry.ts: the gaps between two elements',
+    authority: 'packages/devtools/src/page/geometry.ts: the gaps between two elements',
     inputs: record({
       at: record({ left: place, top: place }),
       a: size,
@@ -81,7 +81,7 @@ describe('gaps between elements', () => {
 
   oracle({
     law: 'For any box inside another, the lines are its distances from the four sides',
-    authority: 'packages/devtools/page/geometry.ts: the gaps between two elements',
+    authority: 'packages/devtools/src/page/geometry.ts: the gaps between two elements',
     inputs: record({ inner: size, top: gap, right: gap, bottom: gap, left: gap }),
     edges: [
       { inner: { w: 10, h: 10 }, top: 0, right: 0, bottom: 0, left: 0 },

@@ -1,8 +1,8 @@
 /** Stand-ins for the two windows of a frame, for the tests of the link between them. Both ends run in one window. */
 import { afterEach } from 'bun:test';
 
-import { ORIGIN } from '../../../tests/dom';
-import { FrameError } from '../src/frameChannel';
+import { ORIGIN } from '../../../tests/support/dom';
+import { FrameError } from '../src/frame/frameChannel';
 
 type Posted = { data: unknown; target: string; ports: MessagePort[] };
 type Closing = { close: () => void };

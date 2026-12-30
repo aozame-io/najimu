@@ -1,8 +1,8 @@
 /** Numbers, days and texts as Excel shows them. */
 import { describe, expect, test } from 'bun:test';
 
-import { general } from '../src/formatNumber';
-import { builtIn, formatNumber, formatText } from '../src/formats';
+import { general } from '../src/xlsx/formatNumber';
+import { builtIn, formatNumber, formatText } from '../src/xlsx/formats';
 
 const shown = (value: number, code: string, locale = 'en', from1904 = false): string =>
   formatNumber(value, code, { locale, from1904 }).text;

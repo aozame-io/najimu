@@ -14,10 +14,10 @@ import { expect } from 'bun:test';
 
 import { constantFrom, oneof, record, string } from 'fast-check';
 
-import { oracle } from '../../../../tests/oracle';
+import { oracle } from '../../../../tests/support/oracle';
 import { listIcons } from '../../../icons/list';
-import { iconStyleVars, type IconStyle } from '../../jsx/icons/iconList';
-import { drawnBy, loadDrawings } from '../../jsx/icons/iconLoad';
+import { iconStyleVars, type IconStyle } from '../../src/jsx/icons/iconList';
+import { drawnBy, loadDrawings } from '../../src/jsx/icons/iconLoad';
 
 const drawings = await loadDrawings();
 const icons = await listIcons();

@@ -1,8 +1,8 @@
 /** The sliders of a picture behind a frame: how near it is, and the small turn that sets it straight. */
 import { afterEach, beforeEach, describe, expect, test } from 'bun:test';
 
-import { flush, setupDom } from '../../../tests/dom';
-import { clear, named } from '../../../tests/stage';
+import { flush, setupDom } from '../../../tests/support/dom';
+import { clear, named } from '../../../tests/support/stage';
 import { cropStage } from './cropStage';
 import { fakePictures, type FakePictures } from './fakePictures';
 

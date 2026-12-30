@@ -1,7 +1,7 @@
 /** The sample app in a real Chrome, for the tests that need its layout: how to open a page and to ask it things. */
 import { afterAll, beforeAll } from 'bun:test';
 
-import { warmChrome } from '../../../tests/chrome';
+import { warmChrome } from '../../../tests/support/chrome';
 import { sampleApp, type FRAMEWORKS, type SampleApp } from './sampleApp';
 
 type ChromePage = {

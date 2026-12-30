@@ -1,8 +1,8 @@
 /** The editor as it is drawn from src/: its buttons, its keys, and what must not happen while a word is being composed. */
 import { afterEach, describe, expect, mock, test } from 'bun:test';
 
-import { setupDom, waitFor } from '../../../tests/dom';
-import { all, clear, draw, named, one } from '../../../tests/stage';
+import { setupDom, waitFor } from '../../../tests/support/dom';
+import { all, clear, draw, named, one } from '../../../tests/support/stage';
 
 setupDom();
 const { MarkdownEditor } = await import('../src/index');

@@ -1,11 +1,11 @@
 /** Fingers, the mouse and the wheel on the frame of a picture that is cut, and files that are dropped and pasted. */
 import { afterEach, beforeEach, describe, expect, mock, test } from 'bun:test';
 
-import { setupDom } from '../../../tests/dom';
+import { setupDom } from '../../../tests/support/dom';
 
 setupDom();
-const { followFingers } = await import('../src/cropFingers');
-const { pickFiles } = await import('../src/pickFiles');
+const { followFingers } = await import('../src/crop/cropFingers');
+const { pickFiles } = await import('../src/crop/pickFiles');
 
 type Told = [string, ...unknown[]];
 

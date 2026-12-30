@@ -1,13 +1,13 @@
 /** The words about a field or a button that the screen itself knows nothing of. */
 import { afterEach, beforeEach, expect, test } from 'bun:test';
 
-import { flush, setupDom } from '../../../../tests/dom';
-import { all, clear, draw } from '../../../../tests/stage';
+import { flush, setupDom } from '../../../../tests/support/dom';
+import { all, clear, draw } from '../../../../tests/support/stage';
 import { setupGuides, shown } from './guideStage';
 
 setupDom();
 setupGuides();
-const ui = await import('../../jsx/index');
+const ui = await import('../../src/jsx/index');
 
 let page: HTMLElement;
 const el = (selector: string): HTMLElement => {

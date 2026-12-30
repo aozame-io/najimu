@@ -12,7 +12,7 @@ import {
   MenuItem,
   Switch,
   TextField,
-} from '../../jsx/index';
+} from '../../src/jsx/index';
 import { createAppGallery } from './appGallery';
 import { createAppHints } from './appHints';
 import { createBar } from './bar';

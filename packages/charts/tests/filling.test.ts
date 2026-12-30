@@ -1,8 +1,8 @@
 /** Charts that are as high as what they are in, for widgets that people resize. */
 import { afterEach, expect, test } from 'bun:test';
 
-import { setupDom } from '../../../tests/dom';
-import { clear, draw, one } from '../../../tests/stage';
+import { setupDom } from '../../../tests/support/dom';
+import { clear, draw, one } from '../../../tests/support/stage';
 
 setupDom();
 const { DonutChart, LineChart, ScatterChart, TimeSeriesChart, Treemap } =

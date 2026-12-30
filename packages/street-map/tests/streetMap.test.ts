@@ -1,7 +1,7 @@
 /** The map as it is drawn, over an engine that paints nothing. */
 import { afterEach, describe, expect, mock, spyOn, test } from 'bun:test';
 
-import { all, clear, draw, named, one } from '../../../tests/stage';
+import { all, clear, draw, named, one } from '../../../tests/support/stage';
 import type { MapPin, StreetMapProps } from '../src/index';
 import { fakeMap } from './fakeMap';
 import { isTaken, key, lib, names, press, settle, SHOPS, show, texts, TILES } from './mapStage';

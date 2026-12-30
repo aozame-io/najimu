@@ -29,7 +29,7 @@ import {
 import { indexOf } from './indexFile';
 import type { Library } from './library';
 import { needs, where } from './manifest';
-import { find } from './styles';
+import { find, onlyOnce } from './styles';
 import { writeTypes } from './types';
 
 /** How the CSS gets to the page: components import theirs, one component draws it all, or neither. */
@@ -138,6 +138,7 @@ async function writeScripts(standalone: Standalone, outdir: string): Promise<voi
     ),
   ]);
   const sources = [...parts, ...(standalone.sources ?? [])];
+  onlyOnce(sources);
   const clients = new Set([
     ...(standalone.clients ?? parts.map(scriptOf)),
     ...(standalone.moreClients ?? []),

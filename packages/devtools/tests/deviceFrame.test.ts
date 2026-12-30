@@ -1,13 +1,13 @@
 /** The device drawn around a picture or a part of an app, and how the user turns it. */
 import { afterEach, describe, expect, mock, test } from 'bun:test';
 
-import { flush, setupDom } from '../../../tests/dom';
-import { jsx } from '../../../tests/preact';
-import { all, clear, draw, one } from '../../../tests/stage';
+import { flush, setupDom } from '../../../tests/support/dom';
+import { jsx } from '../../../tests/support/preact';
+import { all, clear, draw, one } from '../../../tests/support/stage';
 import type { DeviceAngle, DeviceFrameProps, TurnPadProps } from '../src/index';
 
 setupDom();
-const ui = { ...(await import('../../ui/jsx/index')), ...(await import('../src/index')) };
+const ui = { ...(await import('../../ui/src/jsx/index')), ...(await import('../src/index')) };
 const { UiProvider } = ui;
 
 afterEach(clear);

@@ -17,7 +17,7 @@ import { expect } from 'bun:test';
 
 import { array, constantFrom, record, string, tuple } from 'fast-check';
 
-import { oracle } from '../../../../tests/oracle';
+import { oracle } from '../../../../tests/support/oracle';
 import { findAll } from '../../src/search';
 
 const LATIN = {

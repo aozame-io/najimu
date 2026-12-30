@@ -1,13 +1,13 @@
 /** The timeline of many events by the week, with the newest on top, and with notes at the end of its rows. */
 import { afterEach, describe, expect, test } from 'bun:test';
 
-import { flush, setupDom } from '../../../tests/dom';
-import { all, clear, draw, one } from '../../../tests/stage';
+import { flush, setupDom } from '../../../tests/support/dom';
+import { all, clear, draw, one } from '../../../tests/support/stage';
 import type { EventSpan, EventTimelineProps, TimelineEvent } from '../src/index';
 
 setupDom();
 const ui = await import('../src/index');
-const { eventRows, slotsOf, startOf } = await import('../src/eventRows');
+const { eventRows, slotsOf, startOf } = await import('../src/timeline/eventRows');
 
 afterEach(clear);
 

@@ -557,4 +557,4 @@ of 99.9% that was kept.
 ## A whole page to copy
 
 The catalog of Najimu has a finished page under "Examples / Shop overview": the period on top, eight widgets, adding, undoing and
-starting over. Its source is in `packages/catalog/stories/shop`.
+starting over. Its source is in `apps/catalog/stories/screens/shop`.

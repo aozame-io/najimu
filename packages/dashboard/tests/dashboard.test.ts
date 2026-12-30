@@ -1,16 +1,16 @@
 /** Widgets that the user moves, resizes and removes. */
 import { afterEach, describe, expect, mock, test } from 'bun:test';
 
-import { flush, setupDom } from '../../../tests/dom';
-import { layOut, point, press } from '../../../tests/dragPage';
-import { togglePopover } from '../../../tests/popovers';
-import { all, clear, draw, named, one } from '../../../tests/stage';
+import { flush, setupDom } from '../../../tests/support/dom';
+import { layOut, point, press } from '../../../tests/support/dragPage';
+import { togglePopover } from '../../../tests/support/popovers';
+import { all, clear, draw, named, one } from '../../../tests/support/stage';
 import type { DashboardItem, DashboardProps } from '../src/index';
 
 setupDom();
-const { jsx } = await import('../../../tests/preact');
+const { jsx } = await import('../../../tests/support/preact');
 const { useState } = await import('#jsx');
-const ui = { ...(await import('../../ui/jsx/index')), ...(await import('../src/index')) };
+const ui = { ...(await import('../../ui/src/jsx/index')), ...(await import('../src/index')) };
 const { en, dashboardJa: ja, dashboardZhHans: zhHans } = await import('../src/words');
 
 afterEach(clear);

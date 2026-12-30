@@ -13,7 +13,7 @@ import {
   organizationJa,
   organizationZhHans,
 } from '../../packages/organization/src/words';
-import { en as enUi, ja as jaUi, zhHans as zhHansUi } from '../../packages/ui/jsx/words/words';
+import { en as enUi, ja as jaUi, zhHans as zhHansUi } from '../../packages/ui/src/jsx/words/words';
 
 const en = { ...enUi, ...chatEn, ...dashboardEn, ...mediaEn, ...organizationEn };
 const ja = { ...jaUi, ...chatJa, ...dashboardJa, ...mediaJa, ...organizationJa };

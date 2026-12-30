@@ -1,8 +1,8 @@
 /** What the tests of the drawn map share: a page where the map has a size, and shops to put on it. */
 import { beforeAll } from 'bun:test';
 
-import { flush, setupDom } from '../../../tests/dom';
-import { all, draw, named } from '../../../tests/stage';
+import { flush, setupDom } from '../../../tests/support/dom';
+import { all, draw, named } from '../../../tests/support/stage';
 import type { PlaceFieldProps, StreetMapProps } from '../src/index';
 import { fakeMap, type FakeMap } from './fakeMap';
 

@@ -13,9 +13,9 @@ import { expect } from 'bun:test';
 
 import { array, boolean, constantFrom, integer, nat, record, tuple } from 'fast-check';
 
-import { oracle } from '../../../../tests/oracle';
-import { choose, placeForKey } from '../../src/fileChoices';
-import { formatBytes, sortFiles, type FileItem } from '../../src/files';
+import { oracle } from '../../../../tests/support/oracle';
+import { choose, placeForKey } from '../../src/browser/fileChoices';
+import { formatBytes, sortFiles, type FileItem } from '../../src/browser/files';
 
 const AUTHORITY = 'docs/ui/components/files.md, "Choosing files"';
 const ORDER = ['a', 'b', 'c', 'd', 'e', 'f'];

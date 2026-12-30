@@ -2,8 +2,8 @@
 import { describe, expect, test } from 'bun:test';
 
 import { zipOf } from '../../../tests/samples/office/zip';
-import { OfficeError } from '../src/errors';
-import { LIMITS, openZip } from '../src/zip';
+import { OfficeError } from '../src/shared/errors';
+import { LIMITS, openZip } from '../src/shared/zip';
 import { packedZip } from './packed';
 
 const kindOf = async (run: () => unknown): Promise<string> => {

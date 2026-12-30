@@ -8,16 +8,16 @@ import {
   open,
   press,
   standInForPopovers,
-} from '../../../../tests/chooseLists';
-import { flush, setupDom } from '../../../../tests/dom';
-import type { ComponentChildren } from '../../../../tests/preact';
+} from '../../../../tests/support/chooseLists';
+import { flush, setupDom } from '../../../../tests/support/dom';
+import type { ComponentChildren } from '../../../../tests/support/preact';
 
 setupDom();
-const { jsx, render } = await import('../../../../tests/preact');
+const { jsx, render } = await import('../../../../tests/support/preact');
 const { useState } = await import('#jsx');
-const ui = await import('../../jsx/index');
-const { matching, moved, startingWith } = await import('../../jsx/select/listNav');
-const { createTyped } = await import('../../jsx/select/typed');
+const ui = await import('../../src/jsx/index');
+const { matching, moved, startingWith } = await import('../../src/jsx/select/listNav');
+const { createTyped } = await import('../../src/jsx/select/typed');
 
 beforeEach(standInForPopovers);
 afterEach(() => render(null, document.body));

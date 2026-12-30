@@ -36,7 +36,7 @@ export default {
   overrides: [
     {
       // 値はトークンで、スタイルは CSS Modules で書く。右から左に書く言葉（アラビア語など）のアプリでも使われる
-      files: ['packages/**/*.css'],
+      files: ['apps/catalog/**/*.css', 'packages/**/*.css'],
       rules: {
         'selector-pseudo-class-no-unknown': [true, { ignorePseudoClasses: ['global'] }],
         'najimu/token-values': true,
@@ -67,7 +67,7 @@ export default {
     {
       // provider: 端末の設定に合わせるときの、ダークのトークン。purpose.css と同じ行（試験で比べる）。
       // look: 部品 1 つの大きさと色。中で使うトークンを置き換えて効かせる
-      files: ['packages/core/src/provider.module.css', 'packages/ui/src/look.module.css'],
+      files: ['packages/core/src/provider.module.css', 'packages/ui/src/shared/look.module.css'],
       rules: { 'najimu/token-values': null, 'najimu/known-tokens': null },
     },
   ],

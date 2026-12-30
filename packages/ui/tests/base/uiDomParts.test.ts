@@ -1,7 +1,7 @@
 /** What the parts of `@najimu/ui/dom` do. What they look like is in uiDomSame.test.ts. */
 import { afterEach, expect, test } from 'bun:test';
 
-import { setupDom } from '../../../../tests/dom';
+import { setupDom } from '../../../../tests/support/dom';
 
 setupDom();
 
@@ -21,7 +21,7 @@ const {
   tool,
   toolMenu,
   valueOf,
-} = await import('../../dom/index');
+} = await import('../../src/dom/index');
 
 /** What an element says, in one order. */
 const attributes = (el: Element): string[] =>

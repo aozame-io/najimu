@@ -1,8 +1,8 @@
 /** What the charts say themselves. The words of `@najimu/ui` have those of `en` too, so an app with that needs no others for them. */
 import { wordsOf } from '#core/internal';
 
-import type { FlowWords } from './flowWords';
-import type { SpreadWords } from './spreadWords';
+import type { FlowWords } from './flow/flowWords';
+import type { SpreadWords } from './spread/spreadWords';
 
 type Words = { loading: string; retry: string };
 

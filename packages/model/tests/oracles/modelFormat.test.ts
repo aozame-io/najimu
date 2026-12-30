@@ -9,7 +9,7 @@ import { expect } from 'bun:test';
 
 import { constantFrom, string, tuple, uint8Array, webUrl } from 'fast-check';
 
-import { oracle } from '../../../../tests/oracle';
+import { oracle } from '../../../../tests/support/oracle';
 import { formatOf } from '../../src/format';
 import { isBeside } from '../../src/gltf';
 

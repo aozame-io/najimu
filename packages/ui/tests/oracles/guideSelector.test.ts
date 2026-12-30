@@ -3,11 +3,11 @@ import { expect } from 'bun:test';
 
 import { array, constantFrom, letrec, option, record, string, type Arbitrary } from 'fast-check';
 
-import { setupDom } from '../../../../tests/dom';
-import { oracle } from '../../../../tests/oracle';
+import { setupDom } from '../../../../tests/support/dom';
+import { oracle } from '../../../../tests/support/oracle';
 
 setupDom();
-const { selectorFor } = await import('../../jsx/guide/guideSelector');
+const { selectorFor } = await import('../../src/jsx/guide/guideSelector');
 
 type Tree = { tag: string; id: string | null; testid: string | null; children: Tree[] };
 

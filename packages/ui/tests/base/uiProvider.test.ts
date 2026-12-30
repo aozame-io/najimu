@@ -1,15 +1,15 @@
 /** The language, the theme and the words that the provider hands down. */
 import { afterEach, describe, expect, mock, test } from 'bun:test';
 
-import { get } from '../../../../tests/chooseLists';
-import { flush, setupDom } from '../../../../tests/dom';
-import type { ComponentChildren } from '../../../../tests/preact';
+import { get } from '../../../../tests/support/chooseLists';
+import { flush, setupDom } from '../../../../tests/support/dom';
+import type { ComponentChildren } from '../../../../tests/support/preact';
 import { parseBlocks } from '../../../theme/readTokens';
 
 setupDom();
-const { jsx, render } = await import('../../../../tests/preact');
-const ui = await import('../../jsx/index');
-const { en } = await import('../../jsx/words/words'),
+const { jsx, render } = await import('../../../../tests/support/preact');
+const ui = await import('../../src/jsx/index');
+const { en } = await import('../../src/jsx/words/words'),
   { wordsFor } = await import('../../../core/src/words');
 
 afterEach(() => {

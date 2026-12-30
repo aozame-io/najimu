@@ -14,9 +14,9 @@ import { expect } from 'bun:test';
 
 import { array, constantFrom, integer, string, tuple } from 'fast-check';
 
-import { oracle } from '../../../../tests/oracle';
-import { range } from '../../../../tests/range';
-import { findQuote, quoteAt } from '../../src/quotes';
+import { oracle } from '../../../../tests/support/oracle';
+import { range } from '../../../../tests/support/range';
+import { findQuote, quoteAt } from '../../src/comments/quotes';
 
 /** Letters that repeat a lot, so that the same words stand in several places, with characters of two units. */
 const OLD = string({

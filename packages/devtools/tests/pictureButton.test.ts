@@ -1,9 +1,9 @@
 /** `PictureButton`, and `@najimu/devtools/picture` below it: what is made, saved, copied and said (happy-dom). */
 import { afterEach, beforeEach, expect, mock, test } from 'bun:test';
 
-import { flush, waitFor } from '../../../tests/dom';
-import { look, page, place } from '../../../tests/exportPage';
-import { clear, draw, one } from '../../../tests/stage';
+import { flush, waitFor } from '../../../tests/support/dom';
+import { look, page, place } from '../../../tests/support/exportPage';
+import { clear, draw, one } from '../../../tests/support/stage';
 import type { PictureButtonProps } from '../src/index';
 
 type Asked = { width: number; height: number; scale: number; backgroundColor: string | null };
@@ -25,11 +25,11 @@ await mock.module('modern-screenshot', () => ({
   },
 }));
 const { PictureButton } = await import('../src/index'),
-  { UiProvider } = await import('../../ui/jsx/index');
+  { UiProvider } = await import('../../ui/src/jsx/index');
 const { devtoolsJa: ja } = await import('../src/words');
 const { devtoolsZhHans: zhHans } = await import('../src/words');
-const { jsx } = await import('../../../tests/preact');
-const { pictureOf, savePicture } = await import('../picture/index');
+const { jsx } = await import('../../../tests/support/preact');
+const { pictureOf, savePicture } = await import('../src/picture/index');
 
 const blobs: Blob[] = [];
 const saved: string[] = [];

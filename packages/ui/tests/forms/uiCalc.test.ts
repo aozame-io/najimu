@@ -8,8 +8,8 @@ import {
   shownText,
   startingAt,
   type CalcKey,
-} from '../../jsx/calculator/calc';
-import { formatNumber, keyOf, shownNumber, waiting } from '../../jsx/calculator/calcShown';
+} from '../../src/jsx/calculator/calc';
+import { formatNumber, keyOf, shownNumber, waiting } from '../../src/jsx/calculator/calcShown';
 import {
   add,
   divide,
@@ -21,10 +21,10 @@ import {
   wholeDigits,
   ZERO,
   type Decimal,
-} from '../../jsx/calculator/decimal';
-import { en } from '../../jsx/words/words';
-import { ja } from '../../jsx/words/wordsJa';
-import { zhHans } from '../../jsx/words/wordsZhHans';
+} from '../../src/jsx/calculator/decimal';
+import { en } from '../../src/jsx/words/words';
+import { ja } from '../../src/jsx/words/wordsJa';
+import { zhHans } from '../../src/jsx/words/wordsZhHans';
 
 const num = (text: string): Decimal => {
   const value = parse(text);

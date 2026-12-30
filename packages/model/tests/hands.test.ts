@@ -1,7 +1,7 @@
 /** Fingers, the mouse and the wheel on the picture. */
 import { afterEach, beforeEach, describe, expect, mock, test } from 'bun:test';
 
-import { setupDom } from '../../../tests/dom';
+import { setupDom } from '../../../tests/support/dom';
 import { watchHands } from '../src/hands';
 
 setupDom();

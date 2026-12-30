@@ -1,13 +1,13 @@
 /** What Najimu shows of things and people: the parts that are there only when asked for, and what a screen reader gets. */
 import { afterEach, describe, expect, mock, test } from 'bun:test';
 
-import { flush, setupDom } from '../dom';
-import { all, clear, draw, named, one } from '../stage';
+import { flush, setupDom } from '../support/dom';
+import { all, clear, draw, named, one } from '../support/stage';
 
 setupDom();
-const { jsx } = await import('../preact');
+const { jsx } = await import('../support/preact');
 const ui = {
-  ...(await import('../../packages/ui/jsx/index')),
+  ...(await import('../../packages/ui/src/jsx/index')),
   ...(await import('../../packages/dashboard/src/index')),
 };
 

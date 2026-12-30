@@ -13,7 +13,7 @@ a computer or a phone. The names, numbers and places in them are made up, and wh
 | [A quiz for children](https://aozame-io.github.io/najimu/apps/quiz/)    | React     | Pop: large and bold             | One question at a time, large choices                          |
 | [Events of a library](https://aozame-io.github.io/najimu/apps/library/) | hono/jsx  | Paper: serifs and thin lines    | Dialogs and a form without any JavaScript                      |
 
-The code is in [`samples/`](../samples). An app in React and one in Preact differ in what they import (`@najimu/ui/react` or
+The code is in [`apps/samples/`](../samples). An app in React and one in Preact differ in what they import (`@najimu/ui/react` or
 `@najimu/ui/preact`) and in the hooks. The components are the same. The app in hono/jsx is only HTML and CSS: to change its look,
 a link opens a page that was drawn in another one.
 

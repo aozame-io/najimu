@@ -1,13 +1,13 @@
 /** Beside which rows the periods of an event timeline stand, and which of them share a lane. */
 import { afterEach, describe, expect, test } from 'bun:test';
 
-import { flush, setupDom } from '../../../tests/dom';
-import { all, clear, draw } from '../../../tests/stage';
+import { flush, setupDom } from '../../../tests/support/dom';
+import { all, clear, draw } from '../../../tests/support/stage';
 import type { EventPeriod, EventTimelineProps } from '../src/index';
 
 setupDom();
 const ui = await import('../src/index');
-const { eventRows } = await import('../src/eventRows');
+const { eventRows } = await import('../src/timeline/eventRows');
 
 afterEach(clear);
 

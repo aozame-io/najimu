@@ -20,8 +20,8 @@ const SIBLINGS: Readonly<Record<string, readonly [name: string, end: string]>> =
   'core/src/index.d.ts': ['core', ''],
   'core/src/internal.d.ts': ['core', '/internal'],
   'files/src/index.d.ts': ['files', ''],
-  'ui/jsx/index.d.ts': ['ui', ''],
-  'ui/jsx/internal.d.ts': ['ui', '/internal'],
+  'ui/src/jsx/index.d.ts': ['ui', ''],
+  'ui/src/jsx/internal.d.ts': ['ui', '/internal'],
 };
 
 /** A declaration that takes the types of another package from there, as its script does. */

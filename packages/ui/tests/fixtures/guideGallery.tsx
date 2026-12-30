@@ -1,6 +1,6 @@
 /** @jsxImportSource #jsx */
 /** A guide that the test starts at something outside the root of the app, with what it reports. */
-import { Guide, GuideEditor, type GuideDraft } from '../../jsx/index';
+import { Guide, GuideEditor, type GuideDraft } from '../../src/jsx/index';
 
 type UseState = <T>(first: T) => [T, (next: T) => void];
 

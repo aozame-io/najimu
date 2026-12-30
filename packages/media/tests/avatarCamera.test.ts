@@ -1,8 +1,8 @@
 /** Taking a photo for an avatar: the camera is asked for, shown as a mirror, and let go of. */
 import { afterEach, beforeEach, describe, expect, mock, test } from 'bun:test';
 
-import { flush, setupDom } from '../../../tests/dom';
-import { all, clear, draw, one } from '../../../tests/stage';
+import { flush, setupDom } from '../../../tests/support/dom';
+import { all, clear, draw, one } from '../../../tests/support/stage';
 import { fakePictures, type FakePictures } from './fakePictures';
 
 setupDom();

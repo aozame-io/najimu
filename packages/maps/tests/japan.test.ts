@@ -1,8 +1,8 @@
 /** The map of Japan: which place is in which prefecture, and how it is framed and named. */
 import { afterEach, describe, expect, test } from 'bun:test';
 
-import { setupDom } from '../../../tests/dom';
-import { all, clear, draw, one } from '../../../tests/stage';
+import { setupDom } from '../../../tests/support/dom';
+import { all, clear, draw, one } from '../../../tests/support/stage';
 import { japan, japanWithNorthernTerritories } from '../src/data/japan';
 import { decodeRings, type Point } from '../src/geo/codec';
 import type { MapData } from '../src/geo/data';
