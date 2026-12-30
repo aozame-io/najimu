@@ -3286,4 +3286,6 @@ export const PROPS_JA: Readonly<Record<string, string>> = {
     '描く場所。ダッシュボードの上、ページ全体（`enlargeable`）、一覧の小さい画像のどれかです。',
   '`fill`: as high as what the list is in, with as many rows as fit into it, from the top. It has to have a height, as a widget of a dashboard does. Screen readers get all rows. Left out, all of them show.':
     '`fill` にすると、置いた所と同じ高さになり、上から入る行だけを出します。置く所には、ダッシュボードのウィジェットのように決まった高さが要ります。スクリーンリーダーは全部の行を読みます。省くと全部の行を出します。',
+  'One below the other, at the side of the view: the up and down arrows go through them then. For a few views with longer names, where the window is wide.':
+    '中身の横に、縦に並べます。上下の矢印キーで動きます。名前が長めの表示をいくつか、幅の広い画面で切り替えるときに使います。',
 };

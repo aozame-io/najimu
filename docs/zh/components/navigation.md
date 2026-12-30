@@ -248,6 +248,33 @@ export default function OrderTabs() {
 
 带有 `disabled: true` 的项目仍在这一行中，但不能选择，方向键会跳过它。
 
+加上 `vertical` 后，标签在内容旁边纵向排列。用上下方向键移动，屏幕阅读器也会读出是纵向的。手机上旁边的空间不够，请不要使用 `vertical`。
+
+```tsx file=src/SideTabs.tsx live
+import { Stack, TabPanel, Tabs } from '@najimu/ui/react';
+import { useState } from 'react';
+
+const PARTS = [
+  { id: 'general', title: 'General' },
+  { id: 'opening', title: 'Opening hours' },
+  { id: 'payment', title: 'Payment' },
+] as const;
+
+type Part = (typeof PARTS)[number]['id'];
+
+export default function SideTabs() {
+  const [part, setPart] = useState<Part>('general');
+  return (
+    <Stack row align="start" gap="l" style={{ alignItems: 'flex-start' }}>
+      <Tabs vertical id="shop" label="Shop" items={PARTS} selected={part} onSelect={setPart} />
+      <TabPanel tabs="shop" selected={part}>
+        {PARTS.find(({ id }) => id === part)?.title}
+      </TabPanel>
+    </Stack>
+  );
+}
+```
+
 <!-- props: Tabs TabPanel -->
 
 `TabList` 和 `Tab` 是标签栏和单个标签，用于 `Tabs` 的 props 做不到的情况，例如在标签中放自定义内容。选中哪一个以及面板由应用自己处理：
@@ -385,4 +412,4 @@ export default function Questions() {
 
 <!-- props: Disclosure Accordion -->
 
-<!-- translated from: 627f8d705f75 -->
+<!-- translated from: 6d5249de8992 -->

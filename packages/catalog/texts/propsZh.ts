@@ -3162,4 +3162,6 @@ export const PROPS_ZH: Readonly<Record<string, string>> = {
     '绘制的位置：仪表盘上、整个页面上（`enlargeable`），或列表中的小图片。',
   '`fill`: as high as what the list is in, with as many rows as fit into it, from the top. It has to have a height, as a widget of a dashboard does. Screen readers get all rows. Left out, all of them show.':
     '`fill`：与所在位置同高，从上往下只显示放得下的行。该位置必须有高度，例如仪表盘的小组件。屏幕阅读器可以读到所有行。省略时显示所有行。',
+  'One below the other, at the side of the view: the up and down arrows go through them then. For a few views with longer names, where the window is wide.':
+    '在内容旁边纵向排列，用上下方向键移动。适合在较宽的窗口中切换几个名称较长的视图。',
 };

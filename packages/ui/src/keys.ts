@@ -48,8 +48,13 @@ export function onTabKey(e: KeyEvent): void {
   if (!(e.currentTarget instanceof HTMLElement) || isShortcut(e)) return;
   const row = e.currentTarget.closest('[role="tablist"]');
   if (row === null) return;
-  const back = getComputedStyle(row).direction === 'rtl' ? 'ArrowRight' : 'ArrowLeft';
-  const forward = back === 'ArrowLeft' ? 'ArrowRight' : 'ArrowLeft';
+  const isRtl = getComputedStyle(row).direction === 'rtl';
+  const [back, forward] =
+    row.getAttribute('aria-orientation') === 'vertical'
+      ? ['ArrowUp', 'ArrowDown']
+      : isRtl
+        ? ['ArrowRight', 'ArrowLeft']
+        : ['ArrowLeft', 'ArrowRight'];
   const moves = { [back]: 'previous', [forward]: 'next', Home: 'first', End: 'last' } as const;
   const move = moves[e.key];
   if (move === undefined) return;

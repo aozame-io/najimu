@@ -1,5 +1,14 @@
 /** @jsxImportSource #jsx */
-import { Badge, Muted, Tab, TabList, TabPanel, Tabs, type TabsProps } from '@najimu/ui/preact';
+import {
+  Badge,
+  Muted,
+  Stack,
+  Tab,
+  TabList,
+  TabPanel,
+  Tabs,
+  type TabsProps,
+} from '@najimu/ui/preact';
 import type { Meta, StoryObj } from '@soroe/soroe';
 import { expect, fn, waitFor } from '@soroe/soroe/test';
 
@@ -13,6 +22,7 @@ import { inEnglish } from './language';
  * - Put the content of the selected tab in a `TabPanel`, and give its `tabs` the `id` of the `Tabs`
  * - The Tab key goes to the selected tab only. Left and right arrows, Home and End choose another
  * - Without room, they scroll sideways
+ * - `vertical` puts them one below the other, at the side of the view
  */
 const meta: Meta<TabsProps> = {
   title: 'Components/Tabs',
@@ -91,6 +101,31 @@ export const Own: StoryObj<TabsProps> = {
     await waitFor(() =>
       expect(canvas.getByRole('tab', { name: /Passes/u, selected: true })).toHaveFocus(),
     );
+  }),
+};
+
+function SideViews() {
+  const [view, setView] = useState('first');
+  return (
+    <Stack row align="start" style={{ alignItems: 'flex-start' }}>
+      <Tabs vertical id="side" label="Views" items={VIEWS} selected={view} onSelect={setView} />
+      <TabPanel tabs="side" selected={view}>
+        <Muted>The {view} view.</Muted>
+      </TabPanel>
+    </Stack>
+  );
+}
+/** At the side of the view. The up and down arrows go through them. */
+export const Vertical: StoryObj<TabsProps> = {
+  render: () => <SideViews />,
+  play: inEnglish(async ({ canvas, userEvent }) => {
+    await expect(canvas.getByRole('tablist')).toHaveAttribute('aria-orientation', 'vertical');
+    await userEvent.tab();
+    await userEvent.keyboard('{ArrowDown}');
+    await expect(canvas.getByRole('tab', { name: 'Second', selected: true })).toHaveFocus();
+    await expect(await canvas.findByRole('tabpanel', { name: 'Second' })).toBeVisible();
+    await userEvent.keyboard('{ArrowRight}');
+    await expect(canvas.getByRole('tab', { name: 'Second' })).toHaveFocus();
   }),
 };
 

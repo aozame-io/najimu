@@ -252,6 +252,33 @@ If each view should have an address of its own, they are pages: use a `NavList`.
 
 An item with `disabled: true` stays in the row, but cannot be chosen, and the arrow keys pass it.
 
+With `vertical` the tabs are one below the other, at the side of the view. The up and down arrows go through them, and screen readers say so. On a phone there is little room beside them: leave `vertical` out there.
+
+```tsx file=src/SideTabs.tsx live
+import { Stack, TabPanel, Tabs } from '@najimu/ui/react';
+import { useState } from 'react';
+
+const PARTS = [
+  { id: 'general', title: 'General' },
+  { id: 'opening', title: 'Opening hours' },
+  { id: 'payment', title: 'Payment' },
+] as const;
+
+type Part = (typeof PARTS)[number]['id'];
+
+export default function SideTabs() {
+  const [part, setPart] = useState<Part>('general');
+  return (
+    <Stack row align="start" gap="l" style={{ alignItems: 'flex-start' }}>
+      <Tabs vertical id="shop" label="Shop" items={PARTS} selected={part} onSelect={setPart} />
+      <TabPanel tabs="shop" selected={part}>
+        {PARTS.find(({ id }) => id === part)?.title}
+      </TabPanel>
+    </Stack>
+  );
+}
+```
+
 <!-- props: Tabs TabPanel -->
 
 `TabList` and `Tab` are the row and one tab, for what `Tabs` has no prop for, such as something of your own in a tab. Which one is selected, and the panel, are then yours:

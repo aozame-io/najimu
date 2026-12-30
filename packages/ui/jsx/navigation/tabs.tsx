@@ -12,13 +12,21 @@ import { panelId, tabId } from './tabIds';
 
 import s from '../../src/tabs.module.css';
 
-export type TabListProps = SafeProps<'div'> & Pick<Look, 'accent'>;
+export type TabListProps = SafeProps<'div'> &
+  Pick<Look, 'accent'> & {
+    /**
+     * One below the other, at the side of the view: the up and down arrows go through them then. For a few
+     * views with longer names, where the window is wide.
+     */
+    vertical?: boolean;
+  };
 
 /** The row that holds `Tab`s, for what `Tabs` has no prop for. Name it with `aria-label`. */
-export function TabList({ accent, className, style, ...props }: TabListProps) {
+export function TabList({ accent, vertical = false, className, style, ...props }: TabListProps) {
   return (
     <div
       role="tablist"
+      aria-orientation={vertical ? 'vertical' : undefined}
       {...safeProps(props)}
       {...lookOf(s['tabs'], { accent, className, style })}
     />
@@ -57,6 +65,11 @@ export type TabsProps<Id extends string = string> = Pick<Look, 'accent'> & {
   items: readonly { id: Id; title: ReactNode; disabled?: boolean }[];
   selected: Id | undefined;
   onSelect: (id: Id) => void;
+  /**
+   * One below the other, at the side of the view: the up and down arrows go through them then. For a few
+   * views with longer names, where the window is wide.
+   */
+  vertical?: boolean;
   className?: string | undefined;
 };
 
@@ -68,6 +81,7 @@ export function Tabs<Id extends string>({
   selected,
   onSelect,
   accent,
+  vertical = false,
   className,
 }: TabsProps<Id>) {
   // With none selected, the Tab key still has to get in
@@ -75,7 +89,7 @@ export function Tabs<Id extends string>({
     ? undefined
     : items.find(({ disabled }) => disabled !== true)?.id;
   return (
-    <TabList aria-label={label} accent={accent} className={className}>
+    <TabList aria-label={label} accent={accent} vertical={vertical} className={className}>
       {items.map(({ id, title, disabled }) => (
         <Tab
           key={id}
