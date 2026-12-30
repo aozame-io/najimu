@@ -26,7 +26,7 @@
 | 之前                                                                                              | 之后                                                                   | 原因                                                             |
 | ------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------- | ---------------------------------------------------------------- |
 | `dangerouslySetInnerHTML`、`innerHTML`、`outerHTML`、`srcDoc`                                     | 写 `children`。用户的文字用 `Markdown`，HTML 页面用 `<Frame html={…}>` | 文字里的脚本会以你的应用的身份运行                               |
-| `href="javascript:…"`，`action` 和 `formAction` 也一样                                            | `Button` 的 `onClick`                                                  | 同上。这样的链接现在没有地址                                     |
+| `href="javascript:…"`，`action`、`formAction` 和 `Frame` 的 `src` 也一样                          | `Button` 的 `onClick`                                                  | 同上。这样的链接现在没有地址                                     |
 | `onclick="…"`，写成字符串的处理函数                                                               | `onClick={f}`                                                          | 同上                                                             |
 | 对 `html` 或自己的页面写 `<Frame sandbox={['allow-scripts', 'allow-same-origin']}>`（**不报错**） | 信任的页面用 `sandbox={false}`，否则不写 `allow-same-origin`           | 两项都有时，页面可以去掉 sandbox。现在会去掉 `allow-same-origin` |
 
@@ -143,4 +143,4 @@ export default function SizesOfBefore() {
 
 不需要改写。只有一处外观不同：只有一种颜色的图表和地图会使用主题的 `accent`。在系列上写 `color: 1` 就会恢复原来的颜色。
 
-<!-- translated from: 9c7829e5a79d -->
+<!-- translated from: 798a6c0112bf -->

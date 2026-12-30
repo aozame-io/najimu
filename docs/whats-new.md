@@ -41,6 +41,10 @@ The sections of the alphas below have all of it. Since 0.2.0-alpha.9 there is al
 - On a phone, a long name in the bar of `@najimu/docs` is cut with "…" instead of hidden
 - In Safari, the Enter that takes a Japanese, Chinese or Korean word no longer also chooses an item, runs a command or saves a field, such as in `ComboBox`, `CommandPalette`,
   `InlineEdit` and `DataGrid`
+- `Frame` holds its `src` to the same rule as the address of a link, and the props that a component hands on to its element are held to theirs also where a value is no string:
+  [Upgrading](./upgrading.md#props-that-can-no-longer-be-written)
+- A very long address in `ChatText` no longer slows the page down
+- `najimu-docs dev` and `najimu-docs preview` serve only the files of the site
 - An app with React 18, Preact 10, Hono 4 or older stops with an error. Before, Bun installed them together without a word, and only some components broke: [Install](./install.md)
 
 ## 0.2.0-alpha.9

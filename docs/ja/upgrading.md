@@ -28,7 +28,7 @@
 | 前                                                                                                     | 後                                                                                    | 理由                                                                                |
 | ------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------- |
 | `dangerouslySetInnerHTML`、`innerHTML`、`outerHTML`、`srcDoc`                                          | `children` を書く。使う人の文章には `Markdown`、HTML のページには `<Frame html={…}>`  | 文字の中のスクリプトが、アプリとして動いてしまう                                    |
-| `href="javascript:…"`。`action` と `formAction` も同じ                                                 | `Button` の `onClick`                                                                 | 同上。リンクからはアドレスが消える                                                  |
+| `href="javascript:…"`。`action`、`formAction`、`Frame` の `src` も同じ                                 | `Button` の `onClick`                                                                 | 同上。リンクからはアドレスが消える                                                  |
 | `onclick="…"` のような文字のハンドラー                                                                 | `onClick={f}`                                                                         | 同上                                                                                |
 | `html` か自分のページへの `<Frame sandbox={['allow-scripts', 'allow-same-origin']}>`（**エラーなし**） | 信頼できるページなら `sandbox={false}`。そうでなければ `allow-same-origin` を書かない | 両方あると、中のページが sandbox を外せる。`allow-same-origin` を付けないようにした |
 
@@ -156,4 +156,4 @@ export default function SizesOfBefore() {
 
 書き直すところはありません。見た目が 1 つ変わります。1 色のグラフと地図は、テーマの `accent` の色になります。系列に `color: 1` と書くと、前の色に戻ります。
 
-<!-- translated from: 9c7829e5a79d -->
+<!-- translated from: 798a6c0112bf -->

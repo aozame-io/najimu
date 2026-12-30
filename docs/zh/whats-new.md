@@ -33,6 +33,9 @@ bun add @najimu/ui   # 0.2.0
 - 在 `@najimu/docs` 的搜索中，标题与输入内容完全相同的页面现在会排在最前面。包含问题原词的页面也不再那么容易被意思相近的页面挤到下面
 - 在 `@najimu/docs` 的顶部栏中，手机上放不下的长名称会用“…”缩短，而不是隐藏
 - 在 Safari 中，确认中文、日文或韩文输入的 Enter 不再同时选中项目、执行命令或保存输入框，例如 `ComboBox`、`CommandPalette`、`InlineEdit` 和 `DataGrid`
+- `Frame` 的 `src` 现在与链接的地址遵守相同的规则；组件传给元素的 props，即使值不是字符串也会检查。参见[升级](./upgrading.md#props-that-can-no-longer-be-written)
+- `ChatText` 中有很长的地址时，页面不再变慢
+- `najimu-docs dev` 和 `najimu-docs preview` 只提供网站中的文件
 - 使用 React 18、Preact 10、Hono 4 或更旧版本的应用现在会报错并停止。以前 Bun 会不加提示地安装，可能只有部分组件出问题。参见[安装](./install.md)
 
 ## 0.2.0-alpha.9 {#020-alpha9}
@@ -172,4 +175,4 @@ bun add @najimu/ui   # 0.2.0
 - [0.1.1](https://github.com/aozame-io/najimu/releases/tag/v0.1.1)：修正了 `Carousel` 和 `EventTimeline`，`ScatterChart` 可以使用日期和时间，并加入了[检查页面的工具](./components/page-tools.md)
 - [0.1.0](https://github.com/aozame-io/najimu/releases/tag/v0.1.0)：第一个版本
 
-<!-- translated from: c1a4e2ba632a -->
+<!-- translated from: 00d834f87a74 -->

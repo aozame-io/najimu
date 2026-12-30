@@ -38,6 +38,9 @@ bun add @najimu/ui   # 0.2.0
 - `@najimu/docs` の検索で、打った言葉とぴったり同じ題のページが、いちばん上に出るようになりました。質問の言葉が入っているページが、意味の近いページに押されて下がることも減りました
 - `@najimu/docs` の上の帯で、スマホに収まらない長い名前は、隠さずに「…」で縮めます
 - Safari で、日本語の変換を決める Enter が、項目を選んだり、コマンドを動かしたり、欄を保存したりしないようにしました。`ComboBox`、`CommandPalette`、`InlineEdit`、`DataGrid` などです
+- `Frame` の `src` も、リンクのアドレスと同じ決まりで確かめます。部品が要素に渡す props は、値が文字でないときも確かめるようになりました。[版を上げる](./upgrading.md#props-that-can-no-longer-be-written)を見てください
+- `ChatText` にとても長いアドレスがあっても、ページが遅くならなくなりました
+- `najimu-docs dev` と `najimu-docs preview` は、サイトのファイルだけを返します
 - React 18、Preact 10、Hono 4 と、それより古いバージョンのアプリは、エラーで止まるようになりました。これまで Bun では何も言われずにインストールでき、一部の部品だけが壊れることが
   ありました。[インストール](./install.md)を見てください
 
@@ -196,4 +199,4 @@ bun add @najimu/ui   # 0.2.0
 - [0.1.1](https://github.com/aozame-io/najimu/releases/tag/v0.1.1): `Carousel` と `EventTimeline` を直し、`ScatterChart` で日付と時刻を使えるようにしました。[ページを調べる道具](./components/page-tools.md)も入りました
 - [0.1.0](https://github.com/aozame-io/najimu/releases/tag/v0.1.0): 最初の版です
 
-<!-- translated from: c1a4e2ba632a -->
+<!-- translated from: 00d834f87a74 -->
