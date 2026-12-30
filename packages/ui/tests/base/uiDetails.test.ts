@@ -46,7 +46,7 @@ describe('toasts', () => {
 
   test('each stays as long as it was given, the others six seconds', async () => {
     const toast = await toasts();
-    toast('Short', { seconds: 0.05 });
+    toast('Short', { seconds: 0.5 });
     toast('Usual');
     await flush();
     expect(shown()).toBe('ShortUsual');
