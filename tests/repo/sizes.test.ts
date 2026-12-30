@@ -47,13 +47,14 @@ describe('gzipped, in bytes', () => {
    * About a tenth above what it was on 2026-12-26. When one is over because the component can do more
    * now, raise it. When it only changed inside, look at what else came along.
    * Every picture can ask the decoder of the app: some 800 with `Avatar`, 500 with `Image`.
+   * `ref` and `onBlur` of a control of several elements (lib/fieldFocus.ts) are some 350, once in an app.
    * About 100 of each are the check of the framework's version (scripts/library/oldest.ts)
    */
   const LIMITS = [
     { what: 'Button', from: 'ui', limit: 1100 },
     { what: 'Loading', from: 'ui', limit: 2550 },
     { what: 'Notice', from: 'ui', limit: 4000 },
-    { what: 'ComboBox', from: 'ui', limit: 9100 },
+    { what: 'ComboBox', from: 'ui', limit: 9500 },
     { what: 'DataTable', from: 'ui', limit: 20_000 },
     { what: 'a usual app', from: 'ui', names: [...FORM, ...PAGE, ...OVER], limit: 36_000 },
     { what: 'BarChart', from: 'charts', limit: 7750 },

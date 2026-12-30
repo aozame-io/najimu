@@ -7,6 +7,7 @@ import { cx } from '../../shared/dom';
 import { FormValue } from '../forms/formValue';
 import type { PartLabels } from '../forms/partsField';
 import { useLocale } from '../lib/context';
+import { dataOf, useFieldFocus } from '../lib/fieldFocus';
 import { lookOf } from '../lib/look';
 import { useOwn } from '../lib/useOwn';
 import { TimeField } from './dateField';
@@ -54,13 +55,16 @@ const isOutside = (value: string, min: string | undefined, max: string | undefin
 
 /** A day with a time: to type, or the day from a calendar. When a meeting begins, when a post goes out. */
 export function DateTimePicker(props: DateTimePickerProps) {
-  const { value: _value, defaultValue: _default, onChange: _onChange, ...own } = props;
+  const { value: _value, defaultValue: _default, onChange: _onChange, ...given } = props;
+  // They are of both fields together
+  const { ref: _ref, onFocus: _onFocus, onBlur: _onBlur, ...own } = given;
   const { id, name, step, min, max, size, accent, className, style, ...rest } = own;
   const { 'aria-label': label, 'aria-describedby': hint, partLabels = NONE, ...picker } = rest;
   const { invalid = false, required = false, disabled = false } = props;
   const locale = useLocale(props.locale);
   const words = useWords();
   const { value, change, ref, resets } = useOwn<string | undefined>(props, undefined);
+  useFieldFocus(props, ref);
   /** One of the two while the other is missing: the app is told `undefined` until then. */
   const [half, setHalf] = useState<Parts & { resets: number }>({
     day: undefined,
@@ -79,6 +83,7 @@ export function DateTimePicker(props: DateTimePickerProps) {
   return (
     <span
       ref={ref}
+      {...dataOf(props)}
       {...lookOf(s['date-time'], { size, accent, className, style })}
       role="group"
       aria-label={label}

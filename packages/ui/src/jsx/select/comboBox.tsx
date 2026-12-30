@@ -12,6 +12,7 @@ import { TextField } from '../forms/field';
 import { FormValue } from '../forms/formValue';
 import { Options } from '../forms/options';
 import { VisuallyHidden } from '../layout/layout';
+import { dataOf, useFieldFocus, type FieldFocus } from '../lib/fieldFocus';
 import { lookOf, type LookProps } from '../lib/look';
 import { useOwn } from '../lib/useOwn';
 import { keepFocus, MANUAL, showBeside } from '../overlays/popup';
@@ -27,6 +28,7 @@ import s from '../forms/choose.module.css';
 const useWords = /* @__PURE__ */ wordsOf(enCommon, enField);
 
 type FieldProps<T extends ListItem> = LookProps &
+  FieldFocus &
   LoadProps & {
     /** Given by a `FormField`. */
     id?: string;
@@ -76,6 +78,7 @@ function Field<T extends ListItem>(
   const field = useRef<HTMLSpanElement>(null);
   const popup = useRef<HTMLDivElement>(null);
   const { open } = combo;
+  useFieldFocus(props, outer);
   useEffect(() => (open ? showBeside(popup.current, field.current) : undefined), [open]);
   // The list has the name of the field. Without `aria-label` that is a `<label>` of the page, such
   // as the one of a `FormField`, which only the page knows
@@ -93,7 +96,11 @@ function Field<T extends ListItem>(
   const { createLabel } = combo;
   const status = state.said ?? props.full ?? countText(count);
   return (
-    <span ref={outer} {...lookOf(s['choose'], { size, accent, className, style })}>
+    <span
+      ref={outer}
+      {...dataOf(props)}
+      {...lookOf(s['choose'], { size, accent, className, style })}
+    >
       {children}
       <span ref={field} className={s['input-row']}>
         <TextField

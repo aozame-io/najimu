@@ -8,6 +8,7 @@ import { get, ITEMS, press, standInForPopovers } from '../../../../tests/support
 import { flush, setupDom } from '../../../../tests/support/dom';
 import type { ComponentType } from '../../../../tests/support/preact';
 import type { FormControl } from '../../src/jsx/forms/formField';
+import type { FieldFocus } from '../../src/jsx/lib/fieldFocus';
 
 setupDom();
 const { jsx, render } = await import('../../../../tests/support/preact');
@@ -16,7 +17,8 @@ const ui = await import('../../src/jsx/index');
 beforeEach(standInForPopovers);
 afterEach(() => render(null, document.body));
 
-type Given = Partial<FormControl> & { name?: string; disabled?: boolean };
+type Given = Partial<FormControl> &
+  FieldFocus & { name?: string; disabled?: boolean; 'data-testid'?: string };
 const nothing = (): void => undefined;
 const [JAPAN, , ITALY] = ITEMS;
 const item = <T>(found: T | undefined): T => {
@@ -85,6 +87,19 @@ const CONTROLS = {
   ),
   SearchBox: control(ui.SearchBox, { items: ITEMS, defaultValue: 'a' }, ['a']),
 };
+/** Those that take the focus as every control does, but have a label of their own and no `id`. */
+const LABELLED = {
+  Rating: control(ui.Rating, { label: 'Stars', value: 3, onChange: nothing }, []),
+  SegmentedControl: control(
+    ui.SegmentedControl,
+    { label: 'Size', items: ITEMS, value: 'it', onChange: nothing },
+    [],
+  ),
+  ListBox: control(ui.ListBox, { label: 'Languages', items: ITEMS, onChange: nothing }, []),
+  ColorPicker: control(ui.ColorPicker, { label: 'Color', onChange: nothing }, []),
+  DateRangePicker: control(ui.DateRangePicker, { locale: 'en-GB', onChange: nothing }, []),
+  NativeDateField: control(ui.DateField, { native: true, onChange: nothing }, []),
+};
 
 /** What the browser sends: the `FormData` of happy-dom also takes a `<textarea disabled>`. */
 const valuesOf = (name: string): string[] =>
@@ -145,6 +160,71 @@ describe.each(Object.entries(CONTROLS))('%s', (_, { draw, sent }) => {
     render(jsx('form', { children: draw({}) }), document.body);
     await flush();
     expect([...document.querySelectorAll('form [name]:not([name=""])')]).toEqual([]);
+  });
+});
+
+describe.each(Object.entries({ ...CONTROLS, ...LABELLED }))('%s with a form library', (_, one) => {
+  const show = async (given: Given): Promise<void> => {
+    render(
+      jsx('div', {
+        children: [one.draw(given), jsx('button', { id: 'after', children: 'After' })],
+      }),
+      document.body,
+    );
+    await flush();
+  };
+
+  test('gives the element that takes the focus, once, and takes it back', async () => {
+    const told: (string | null)[] = [];
+    const elements: HTMLElement[] = [];
+    const ref = (el: HTMLElement | null): void => {
+      told.push(el === null ? null : el.tagName);
+      if (el !== null) elements.push(el);
+    };
+    await show({ ref });
+    const given = item(elements[0]);
+    given.focus();
+    expect(document.activeElement).toBe(given);
+    await show({ ref });
+    expect(told).toEqual([given.tagName]);
+    render(null, document.body);
+    await flush();
+    expect(told).toEqual([given.tagName, null]);
+
+    // A ref may also say itself how it is taken back, as in React 19
+    const clean = mock<() => void>();
+    await show({ ref: () => clean });
+    render(null, document.body);
+    await flush();
+    expect(clean).toHaveBeenCalledTimes(1);
+
+    const box: { current: HTMLElement | null } = { current: null };
+    await show({ ref: box });
+    expect(box.current?.tagName).toBe(given.tagName);
+    render(null, document.body);
+    await flush();
+    expect(box.current).toBeNull();
+  });
+
+  test('tells that the focus came and left, not that it moved inside', async () => {
+    const onFocus = mock<() => void>();
+    const onBlur = mock<() => void>();
+    const box: { current: HTMLElement | null } = { current: null };
+    await show({ ref: box, onFocus, onBlur, 'data-testid': 'it' });
+    const outer = get('[data-testid="it"]');
+    const own = item(box.current ?? undefined);
+    own.focus();
+    expect([onFocus.mock.calls.length, onBlur.mock.calls.length]).toEqual([1, 0]);
+    const others = [
+      ...outer.querySelectorAll<HTMLElement>('input:not([type="hidden"]), button, [tabindex="0"]'),
+    ].filter((el) => el !== own && el.tabIndex >= 0);
+    others.forEach((el) => {
+      el.focus();
+    });
+    own.focus();
+    expect([onFocus.mock.calls.length, onBlur.mock.calls.length]).toEqual([1, 0]);
+    get('#after').focus();
+    expect([onFocus.mock.calls.length, onBlur.mock.calls.length]).toEqual([1, 1]);
   });
 });
 
