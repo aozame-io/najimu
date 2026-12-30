@@ -408,7 +408,8 @@ To put more in a row, such as a link or a badge, draw it with `children`. Enter 
 
 When more than 2,000 rows show, only those near what is in sight are on the page, so that it stays fast. The search of the browser and
 a printed page then do not have the others: give the tree a field that filters. The keys reach all rows, and a row that you choose with
-`selected` is always on the page. In a `DragArea` all rows are, however many there are.
+`selected` is always on the page. In a `DragArea` all rows are, however many there are. Where drawing a row takes long, or the app draws the tree again on every move of the pointer, lower the number: `wholeUpTo={100}`.
+With `wholeUpTo={Infinity}` all rows are always there.
 
 <!-- props: Tree TreeItem -->
 

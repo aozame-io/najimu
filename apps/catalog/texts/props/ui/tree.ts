@@ -1,5 +1,10 @@
 /** The descriptions of the props in tree of ui. */
 export default {
+  'With more open rows than this, only those near what is in sight are on the page. Lower it where drawing a row takes long. The search of the browser, and a printed page, then do not have the others. 2,000, unless it is given.':
+    {
+      ja: '開いている行がこの数を超えると、見えている所の近くの行だけをページに置きます。行を描くのが重いときは下げてください。残りの行は、ブラウザーの検索にも印刷にも出ません。省くと 2,000 です。',
+      zh: '展开的行超过这个数时，页面上只有看得见的部分附近的行。绘制一行很慢时请调低。其余的行用浏览器的查找找不到，打印时也不会出现。省略时为 2,000。',
+    },
   'The ids of the items that are open.': { ja: '開いている項目の id。', zh: '已展开项目的 id。' },
   'Gets what is open then, and the item that was opened or closed. Without it, all stays as it is.':
     {
