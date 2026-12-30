@@ -4,7 +4,7 @@
 
 `PhotoCamera` 用来拍照，`CodeScanner` 用来读取二维码和条形码。两者都在浏览器中运行，照片和读到的文字只交给应用，不会发送到任何地方。
 
-## 拍照 {#take-a-photo}
+## 拍照（PhotoCamera） {#take-a-photo}
 
 ```tsx file=src/ReceiptPhoto.tsx
 import { PhotoCamera, type Photo } from '@najimu/media/react';
@@ -57,7 +57,7 @@ export default function TryCamera() {
 
 人物头像请用 [`AvatarUpload`](./cropping.md)，它自带相机，还可以裁剪照片。
 
-## 读取码 {#read-a-code}
+## 读取码（CodeScanner） {#read-a-code}
 
 只有一部分浏览器自己能读取码：Android 上的 Chrome，以及 Mac 上的 Chrome 和 Edge。Windows 上的 Chrome 和 Edge、Firefox，以及 iPhone 上的所有浏览器都不能。对于这些浏览器，请加载一个读取库。下面的例子使用 [barcode-detector](https://github.com/Sec-ant/barcode-detector)（MIT），它带有约 1 MB 的 WebAssembly：
 
@@ -214,4 +214,4 @@ export default function Mirror({ onPhoto }: { onPhoto: (picture: Blob) => void }
 
 <!-- props: CameraOptions CameraState PhotoOptions -->
 
-<!-- translated from: 78d15eb6b8f5 -->
+<!-- translated from: 0152d22725b0 -->

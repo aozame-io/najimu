@@ -21,7 +21,7 @@ export default function Note() {
 }
 ```
 
-## ページの情報を伝える {#what-your-page-says}
+## ページの情報を伝える（ShareTags） {#what-your-page-says}
 
 `ShareTags` に、ページの題名と `https://` から始まるアドレスを渡します。タグは、**サーバーが送る** HTML の `<head>` に入っている必要があります。読みに来るサイトは JavaScript を動かさないので、アプリがブラウザーで足したタグは読まれません。React 19 では部品をページのどこに置いても、React がタグを `<head>` へ移します。
 
@@ -80,7 +80,7 @@ export default function ShareButton() {
 
 <!-- props: ShareInfo -->
 
-## 共有用の画像 {#the-picture}
+## 共有用の画像（ShareImage） {#the-picture}
 
 `ShareImage` は、ほとんどのサイトに合う 1200 × 630 ピクセルの画像を描きます。文字の大きさは長さに合わせて決まり、長すぎる分は省略します。サイトが読むのは PNG か JPEG なので、部品から画像ファイルを作る必要があります。Next.js では、ページの横にファイルを 1 つ置きます。
 
@@ -123,7 +123,7 @@ export default function SharePicture() {
 
 <!-- props: ShareImage -->
 
-## アプリの中のカード {#the-card-in-your-app}
+## アプリの中のカード（LinkCard） {#the-card-in-your-app}
 
 `LinkCard` は渡された情報を描くだけで、問い合わせはしません。ブラウザーからほかのサイトのページは読めないことが多いので、アプリがサーバーで取りに行きます。待っている間は `loading` でカードの場所を取っておけます。その間もリンクは開けます。
 
@@ -167,4 +167,4 @@ export default function Attached() {
 
 <!-- props: LinkCard -->
 
-<!-- translated from: 6c6a08fe8047 -->
+<!-- translated from: 32f1acd5dfc7 -->

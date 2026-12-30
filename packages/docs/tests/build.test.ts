@@ -137,6 +137,22 @@ describe('1 つのサイトに 2 つのガイド', () => {
     expect(search('install', 'window/')).toHaveLength(search('install').length);
   });
 
+  test('検索の別名は、どの言語でも同じ見出しに付く。無い見出しを書くと止まる', async () => {
+    const synonyms = { 'web/install': ['setup', 'セットアップ'] };
+    await build({ ...CONFIG, search: { synonyms } });
+    const found = await Promise.all(
+      ['en', 'ja'].map(async (code) =>
+        searchIn(JSON.parse(await read(`search/${code}.json`)) as Entry[]).withWords('setup'),
+      ),
+    );
+    expect(found.map(([first]) => first?.id)).toEqual(['web/install', 'ja/web/install']);
+    await expect(
+      build({ ...CONFIG, search: { synonyms: { 'web/install#gone': ['x'] } } }),
+    ).rejects.toThrow('search.synonyms: there is no page or heading web/install#gone');
+    // 止まったビルドはフォルダを空にしている
+    await build();
+  });
+
   test('ガイドの目次に無いページは、どの目次に足すかを言う', async () => {
     await Bun.write(join(root, 'docs/web/lost.md'), '# Lost\n');
     await expect(build()).rejects.toThrow('docs/web/lost.md is not in docs/web/README.md');

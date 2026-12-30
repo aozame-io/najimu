@@ -38,7 +38,7 @@
 
 どれが合うかは、[選ぶ](./choosing.md)にまとめてあります。
 
-- `Choice`、`Choices`、`ChoiceCard`、`Switch`、`SegmentedControl`: 少しのものを、全部見せて選ぶ
+- `Checkbox`、`Radio`、`Choice`、`Choices`、`ChoiceCard`、`Switch`、`SegmentedControl`: 少しのものを、全部見せて選ぶ
 - `Select`、`RichSelect`、`ListBox`、`ComboBox`、`MultiSelect`、`TreeSelect`: 一覧やツリーから選ぶ
 - `Slider`、`RangeSlider`、`Rating`: 値を選ぶ
 - `ColorPicker`、`ColorGroup` と `ColorWheel`、`ColorPlane`、`ColorDisc`、`ColorTriangle`、`ColorSlider`、`ColorSwatches`、`ColorInput`、`ColorSample`、`ColorEyeDropper`、`ColorPopover`: [色](./colors.md)
@@ -131,4 +131,4 @@
 
 - `Dice`、`rollDice`、`parseDice`: [ダイス](./dice.md)
 
-<!-- translated from: c9fdc543332b -->
+<!-- translated from: 1dd681e861a0 -->

@@ -56,7 +56,7 @@ With `native`, `DateField` and `TimeField` are the browser's own fields. A phone
 
 <!-- props: DatePicker DateField TimeField DateRangePicker DateRange -->
 
-## A day with a time
+## A day with a time (DateTimePicker) {#a-day-with-a-time}
 
 `DateTimePicker` has one value for both: `2026-12-22T09:30`. It is `undefined` until both are there.
 
@@ -81,7 +81,7 @@ more than one use your app. A value with a zone, such as `2026-12-22T09:30Z`, sh
 
 <!-- props: DateTimePicker -->
 
-## A time or a month from a list
+## A time or a month from a list (TimeSelect, MonthSelect) {#a-time-or-a-month-from-a-list}
 
 `TimeSelect` offers the times from `min` to `max`, every `step` minutes, in a list of the browser: opening hours, a slot to book. `MonthSelect` is a list of months and a list of years, for a month without a day, such as the month a card ends.
 

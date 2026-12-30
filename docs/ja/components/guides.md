@@ -130,7 +130,7 @@ export default function PageGuide({ steps }: { steps: GuideStep[] }) {
 
 正しくないセレクターを渡すと、見つからない場所として扱います。ページは止まりません。
 
-## 画面の上でガイドを作る {#make-guides-on-the-screen}
+## 画面の上でガイドを作る（GuideEditor） {#make-guides-on-the-screen}
 
 `GuideEditor` を使うと、コードを書かない人も、実際の画面の上で手順を作れます。`Guide` だけでも動くので、ガイドを見せるだけのアプリには要りません。
 
@@ -182,7 +182,7 @@ export default function GuideMaker() {
 
 <!-- props: GuideEditor GuideDraft -->
 
-## 欄を 1 つずつ説明する {#explain-single-fields}
+## 欄を 1 つずつ説明する（GuideTips） {#explain-single-fields}
 
 `GuideTips` は、ポインターかフォーカスが当たっている間だけ、短い説明を出します。ページに 1 つ置けば足ります。
 
@@ -210,4 +210,4 @@ export default function CostCenter() {
 
 <!-- props: GuideTips GuideTip -->
 
-<!-- translated from: 8936ce4b8d91 -->
+<!-- translated from: 8bacbf86018a -->

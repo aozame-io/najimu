@@ -86,7 +86,7 @@ export default function Parcel() {
 
 Screen readers do not read them with the name of the field, so the label says the unit too. A small button can go in `after`, and keeps its own press.
 
-## Text that is changed where it stands
+## Text that is changed where it stands (InlineEdit) {#text-that-is-changed-where-it-stands}
 
 `InlineEdit` shows text that turns into a field: the title of a page, a name in a row. A press or Enter starts. Enter or leaving the field saves, and Escape takes the old text back.
 
@@ -189,7 +189,7 @@ export default function Resume() {
 
 <!-- props: DropZone FileField RefusedFile -->
 
-### A button that asks for files
+### A button that asks for files (FileButton) {#a-button-that-asks-for-files}
 
 `FileButton` is a `Button` that opens the window to choose files, for a toolbar or beside other buttons. It gives them to `onFiles` and keeps none, so it is not for a form that sends them: that is a `FileField`.
 
@@ -226,7 +226,7 @@ An iPhone and an iPad do not let people choose files whose ending they do not kn
 
 <!-- props: FileButton PickFilesOptions -->
 
-### Files on their way
+### Files on their way (UploadList) {#files-on-their-way}
 
 `UploadList` shows the files that were chosen: how far each has come, which ones failed, and buttons to stop, to try again and to take away. It sends
 nothing. Your code does that, and tells it with `busy`, `progress`, `done` and `error`.

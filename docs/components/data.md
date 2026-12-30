@@ -305,7 +305,7 @@ export default function Sections() {
 
 <!-- props: DataTable Column Sort Table TableSection -->
 
-## A table to edit
+## A table to edit (DataGrid) {#a-table-to-edit}
 
 `DataGrid` is a table to work in as in a spreadsheet. The arrow keys go from cell to cell. Enter, F2, a double click or simply typing edits a cell. Enter keeps the change and goes down, Tab goes on beside it, Escape drops it.
 
@@ -356,7 +356,7 @@ The title of a `sortable` column is a button that calls `onSort`. Your code sort
 
 <!-- props: DataGrid GridColumn -->
 
-## Facts about one thing
+## Facts about one thing (DataList) {#facts-about-one-thing}
 
 ```tsx file=src/Customer.tsx live
 import { DataList, Link } from '@najimu/ui/react';
@@ -376,7 +376,7 @@ export default function Customer() {
 
 <!-- props: DataList -->
 
-## Folders
+## Folders (Tree) {#folders}
 
 ```tsx file=src/Files.tsx live
 import { FolderIcon } from '@najimu/icons/react';
@@ -584,7 +584,7 @@ Keep the items that have come outside the component that shows them, in the stat
 
 A table that has only a part of its rows cannot sort or filter them: [let your server do it](#when-your-server-sorts-and-filters), and start again from the first part when the order or a filter changes.
 
-### Buttons in the rows
+### Buttons in the rows (List) {#buttons-in-the-rows}
 
 `actions` puts a button or a `Menu` at the end of each row. A long text wraps, and the buttons stay at the end. `SortableList` takes it too. Name the button after its row, so that a screen reader tells them apart.
 
@@ -621,7 +621,7 @@ export default function Tasks() {
 
 <!-- props: List -->
 
-### Rows to press
+### Rows to press (RowButton) {#rows-to-press}
 
 `RowButton` is a row that is pressed as a whole: a page, a layer, a comment. It is as wide as its place, and what stands in it is its second line.
 
@@ -664,7 +664,7 @@ export default function Pages() {
 
 <!-- props: RowButton -->
 
-## Thousands of rows
+## Thousands of rows (VirtualList) {#thousands-of-rows}
 
 `VirtualList` only draws what is in sight. All rows have the same height.
 
@@ -687,7 +687,7 @@ better.
 
 <!-- props: VirtualList -->
 
-## An order of the user's own
+## An order of the user's own (SortableList) {#an-order-of-the-users-own}
 
 ```tsx file=src/Playlist.tsx live
 import { SortableList } from '@najimu/ui/react';
@@ -707,7 +707,7 @@ There are three ways to move an item: drag the handle, press the arrow keys on i
 
 <!-- props: SortableList -->
 
-## Cards in columns
+## Cards in columns (Board) {#cards-in-columns}
 
 `Board` shows cards in columns, such as tasks by their state. The cards are one list in your state, each with the id of its column. Those of one column are in their order.
 
@@ -762,7 +762,7 @@ Without `onRemove`, they only show. An item with a `tone` takes the color of a `
 
 <!-- props: Tags -->
 
-## People, code and keys
+## People, code and keys (Avatar, CodeBlock, Kbd) {#people-code-and-keys}
 
 ```tsx file=src/Small.tsx live
 import { Avatar, Code, CodeBlock, Kbd, Stack } from '@najimu/ui/react';
@@ -787,7 +787,7 @@ beside it. `CodeBlock` shows code as it is, without colors.
 
 <!-- props: Avatar CodeBlock Kbd Code -->
 
-## Several people
+## Several people (AvatarGroup) {#several-people}
 
 `AvatarGroup` shows several people in little room. Past `max`, the rest is a number, which screen readers hear in words. An `Avatar`
 whose picture cannot be loaded shows the letters, and `square` is for a team or a project.
@@ -815,7 +815,7 @@ export default function Team() {
 
 <!-- props: AvatarGroup -->
 
-## Numbers that matter
+## Numbers that matter (Stat) {#numbers-that-matter}
 
 `Stat` shows one number with its name and how it changed. Write `value` in the form of the reader's country. The arrow of `trend`
 is not read, so `change` says the direction in words. Up is not always good: `tone` says whether the change is good or bad.
@@ -872,7 +872,7 @@ export default function LeadTime() {
 
 <!-- props: Stat -->
 
-## What happened, and when
+## What happened, and when (Timeline) {#what-happened-and-when}
 
 `Timeline` is an ordered list of what happened, along a line. `tone` and `icon` are for the eye, so the `title` says the same in
 words. `RelativeTime` writes a moment as its distance from now, in the words of the language, and shows the exact time when it is
@@ -906,7 +906,7 @@ export default function OrderHistory() {
 
 <!-- props: Timeline TimelineItem RelativeTime -->
 
-## Many events {#many-events}
+## Many events (EventTimeline) {#many-events}
 
 `EventTimeline` is for hundreds of events: a row stands for an hour, or for a day or a week with `unit`. The events of a row are dots side by
 side, and a press on the row opens it and shows them in words. Hours, days or weeks in which nothing happened share one row.
@@ -1004,7 +1004,7 @@ export default function Jobs() {
 
 <!-- props: EventTimeline TimelineEvent EventKind EventPeriod EventSpan -->
 
-## Searching and filtering
+## Searching and filtering (FilterBar) {#searching-and-filtering}
 
 `FilterBar` narrows what is not a table too: a list, a page of cards, a map. Each of its `fields` gets a button, what is on stands
 below with a button to take it away, and `count` says what is left. A `SearchField` goes in it as its content.
@@ -1078,7 +1078,7 @@ export default function Orders() {
 
 <!-- props: FilterBar FilterField FilterOption -->
 
-### Suggestions while typing
+### Suggestions while typing (SearchBox) {#suggestions-while-typing}
 
 `SearchBox` suggests what to search for. Enter searches for what was typed, in the list or not. To choose only from the list,
 use a [`ComboBox`](./choosing.md#find-by-typing).
@@ -1109,7 +1109,7 @@ from your server.
 
 <!-- props: SearchBox -->
 
-## Words that were searched for
+## Words that were searched for (Highlight) {#words-that-were-searched-for}
 
 `Highlight` marks the words of a search in a text. Upper and lower case are the same.
 

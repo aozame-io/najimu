@@ -5,7 +5,7 @@ Beside `@najimu/ui`, the code on this page needs `@najimu/media` and `@najimu/ba
 `PhotoCamera` takes a photo, and `CodeScanner` reads QR codes and barcodes. Both work in the browser and send nothing
 anywhere: the photo and the text go to the app.
 
-## Take a photo
+## Take a photo (PhotoCamera) {#take-a-photo}
 
 ```tsx file=src/ReceiptPhoto.tsx
 import { PhotoCamera, type Photo } from '@najimu/media/react';
@@ -63,7 +63,7 @@ gives that much, and says nothing of where it was taken. When you need every pix
 
 For the picture of a person, [`AvatarUpload`](./cropping.md) has a camera of its own, and cuts the photo too.
 
-## Read a code
+## Read a code (CodeScanner) {#read-a-code}
 
 Only some browsers read codes by themselves: Chrome on Android, and Chrome and Edge on a Mac. Chrome and Edge on Windows,
 Firefox, and every browser on an iPhone do not. For those, load a reader. This one uses

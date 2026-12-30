@@ -56,7 +56,7 @@ export default function Booking() {
 
 <!-- props: DatePicker DateField TimeField DateRangePicker DateRange -->
 
-## 時刻の付いた日付 {#a-day-with-a-time}
+## 時刻の付いた日付（DateTimePicker） {#a-day-with-a-time}
 
 `DateTimePicker` の値は、両方を合わせた `2026-12-22T09:30` です。両方がそろうまでは `undefined` です。
 
@@ -81,7 +81,7 @@ HTML の `datetime-local` と同じで、値にタイムゾーンは付きませ
 
 <!-- props: DateTimePicker -->
 
-## 一覧から選ぶ時刻と月 {#a-time-or-a-month-from-a-list}
+## 一覧から選ぶ時刻と月（TimeSelect、MonthSelect） {#a-time-or-a-month-from-a-list}
 
 `TimeSelect` は `min` から `max` までの時刻を `step` 分おきに、ブラウザーの一覧に並べます。営業時間や予約の枠に使います。`MonthSelect` は月の一覧と年の一覧です。カードの有効期限のような、日の無い月に使います。
 
@@ -340,4 +340,4 @@ export default function MovableSchedule() {
 
 <!-- props: Schedule ScheduleEvent -->
 
-<!-- translated from: 85ebd620d627 -->
+<!-- translated from: a0be22fdd2de -->

@@ -21,7 +21,7 @@ export default function Note() {
 }
 ```
 
-## 页面提供的信息 {#what-your-page-says}
+## 页面提供的信息（ShareTags） {#what-your-page-says}
 
 把页面的标题和完整地址交给 `ShareTags`。标签必须位于**服务器发送**的 HTML 的 `<head>` 中：读取它的网站不运行 JavaScript，所以应用在浏览器中添加的标签不会被看到。在 React 19 中，组件可以放在页面的任何位置，React 会把标签移到 `<head>`。
 
@@ -80,7 +80,7 @@ export default function ShareButton() {
 
 <!-- props: ShareInfo -->
 
-## 图片 {#the-picture}
+## 图片（ShareImage） {#the-picture}
 
 `ShareImage` 绘制 1200 × 630 像素的图片，这个大小适合多数网站。文字会自行选择大小，过长的部分会被截断。网站需要 PNG 或 JPEG，因此要由程序生成图片文件。在 Next.js 中，只需在页面旁边放一个文件：
 
@@ -123,7 +123,7 @@ export default function SharePicture() {
 
 <!-- props: ShareImage -->
 
-## 应用中的卡片 {#the-card-in-your-app}
+## 应用中的卡片（LinkCard） {#the-card-in-your-app}
 
 `LinkCard` 只绘制收到的内容，不发出查询。由应用在服务器上请求页面，因为浏览器通常不能读取其他网站的页面。等待期间，`loading` 会保留位置，此时地址已经可以打开。
 
@@ -167,4 +167,4 @@ export default function Attached() {
 
 <!-- props: LinkCard -->
 
-<!-- translated from: 6c6a08fe8047 -->
+<!-- translated from: 32f1acd5dfc7 -->

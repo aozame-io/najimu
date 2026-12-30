@@ -29,7 +29,7 @@ export default function FolderIcon() {
 
 <!-- props: IconPicker IconValue -->
 
-## 選んだアイコンを描く {#drawing}
+## 選んだアイコンを描く（PickedIcon） {#drawing}
 
 `PickedIcon` は値を受け取ってアイコンを描きます。大きさは周りの文字と同じで、`size` で変えられます。絵は最初の 1 つが表示されるときに読み込み、それまでその場所は空いたままです。アイコンだけで意味を伝える所では `label` を渡します。渡さなければ、読み上げソフトはアイコンを読み飛ばします。
 
@@ -77,7 +77,7 @@ export default function LabelIcon() {
 
 名前と検索語は英語、日本語、中国語の 3 つです。ピッカーの `locale`、[`UiProvider`](../languages.md)、ページの言語の順で決まります。ほかの言語では英語になります。日本語と中国語では、英語の語でもアイコンが見つかります。`StarIcon` のような部品の名前でも見つかります。
 
-## ピッカーを開くボタン {#button}
+## ピッカーを開くボタン（IconPickerButton） {#button}
 
 `IconPickerButton` は選んだアイコンを見せ、押すとポップアップでピッカーを開いて検索欄にフォーカスを置きます。アイコンを押すと閉じます。スタイルと色は、閉じずに変えられます。`label` はボタンの名前なので、何のためのアイコンかを書きます。
 
@@ -124,4 +124,4 @@ export function ServerIcon({ name, color }: { name: string; color: string }) {
 
 **未対応**: アプリが自分で用意したアイコン、最近使ったアイコンの一覧。
 
-<!-- translated from: 2c70e804292b -->
+<!-- translated from: 5d1a2af37411 -->

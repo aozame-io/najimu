@@ -170,6 +170,20 @@ await Promise.all(Array.from(texts, ([file, text]) => Bun.write(`dist/docs/${fil
 
 It has `llms.txt` with the names, and the pages. `url` is where this version is online: links to what is not a page lead there.
 
+## Other words for the search
+
+The search finds the words of your pages. Readers often type another name, such as that of the same thing in another library:
+
+```ts
+defineDocs({
+  // …
+  search: { synonyms: { 'components#a-dialog': ['modal', 'popup'] } },
+});
+```
+
+The key is the address of a page or a heading in the original language, and the words count in every language as the heading does. An address that is
+not there stops the build.
+
 ## Search by meaning
 
 The search finds the words that were typed. With `search.meaning` it also understands a sentence: "how do I show a friend

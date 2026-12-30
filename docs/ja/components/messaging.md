@@ -62,7 +62,7 @@ export default function Team() {
 
 カタログの `Examples/Messaging app` に、コピーして使える画面があります。会話の一覧と開いている会話が並び、スマートフォンではどちらか 1 つが出ます。
 
-## 会話の一覧 {#the-list-of-conversations}
+## 会話の一覧（ConversationList） {#the-list-of-conversations}
 
 `ConversationList` は、会話ごとに 1 行を出します。相手が書いている間（`typing`）は入力中の表示が、書いてまだ送っていない文字（`draft`）があるときはその下書きが、最後のメッセージ（`text`）の代わりに出ます。
 
@@ -131,7 +131,7 @@ export default function Day() {
 
 <!-- props: ChatReactions ReactionButton Reaction -->
 
-## 返信 {#replies}
+## 返信（ChatReplies） {#replies}
 
 `ChatQuote` は、ほかのメッセージを短く見せます。返信のメッセージでは、本文の先頭に置きます。メッセージと入力欄の間に `onRemove` を付けて置くと、どのメッセージに返信しているかを示します。
 
@@ -220,7 +220,7 @@ export default function Replies() {
 
 <!-- props: ChatQuote ChatReplies -->
 
-## 既読と入力中 {#read-and-writing}
+## 既読と入力中（ChatReceipt、ChatTyping） {#read-and-writing}
 
 `ChatReceipt` は、自分のメッセージがどこまで届いたかを `sent`、`delivered`、`read` で示します。グループでは、読んだ人の数（`count`）か、読んだ人（`people`）を渡します。最後のメッセージの下に 1 つあれば足ります。
 
@@ -247,7 +247,7 @@ export default function Typing() {
 
 <!-- props: ChatReceipt ChatTyping -->
 
-## メンションとリンク {#mentions-and-links}
+## メンションとリンク（ChatMentions、ChatText） {#mentions-and-links}
 
 `ChatMentions` で `ChatInput` を囲みます。`@` を書くと人の一覧が開き、矢印キーで選び、Enter か Tab で決め、Escape で閉じます。一覧が開いている間、Enter では送りません。
 
@@ -298,4 +298,4 @@ export default function Mentions() {
 
 <!-- props: ChatMentions ChatText MentionPerson -->
 
-<!-- translated from: 730c42c9bac0 -->
+<!-- translated from: 9803a1d15961 -->

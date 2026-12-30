@@ -135,10 +135,10 @@ export default function Photo({ save }: { save: (picture: Blob) => Promise<void>
 - “左右翻转”把它镜像，“撤销”退回一步，“重置”回到开始时的样子
 - 屏幕阅读器会读出一次改变的结果：图片有多大，旋转了多少
 
-### 自己的按钮 {#your-own-buttons}
+### 自己的按钮（ImageCrop） {#your-own-buttons}
 
 `ImageCrop` 只是其中一种画法。它做的一切都在 `controls` 里：以框的宽度为单位的 `moveBy(x, y)`、`zoomBy(times)`、`zoomTo(zoom)`、每次旋转 90 度的 `turn(1)` 和 `turn(-1)`、`tiltTo(degrees)`、`flip()`、`setRatio(ratio)`、`undo()`、`reset()` 和 `retry()`。`state.crop` 是当前的调整：`x` 和 `y` 表示位于框中央的图片上的点，取 0 到 1；`zoom` 在显示尽可能多的内容时为 1；`rotation` 以度为单位。`state.tilt` 是其中由 `tiltTo` 设置的部分，取 -45 到 45，可用作自制滑块的值。保存 `state.crop`，并作为 `start` 传回，就可以以后继续。
 
 <!-- props: ImageCrop ImageCropHandle ImageCropRatio ImageCropState ImageCropControls Crop CropOutput -->
 
-<!-- translated from: e3a13bdb41f8 -->
+<!-- translated from: 1eb5b02149ae -->

@@ -138,7 +138,7 @@ export default function Concert() {
 
 <!-- props: Ticket -->
 
-## 自分のカードを作る {#your-own-card}
+## 自分のカードを作る（TiltCard） {#your-own-card}
 
 `TiltCard` は何も載っていないカードです。表にも、裏の `back` にも、好きなものを載せられます。裏が無ければ、傾いて戻るだけで裏返りません。
 
@@ -159,4 +159,4 @@ export default function Library() {
 
 <!-- props: TiltCard -->
 
-<!-- translated from: 5f2ae9ac9b8d -->
+<!-- translated from: 77830f5bf31d -->

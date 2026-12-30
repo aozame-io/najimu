@@ -10,6 +10,7 @@ Najimu は React、Preact、hono/jsx で使う部品のセットです。アイ�
 
 - [Najimu とは](./introduction.md): 何ができるか、しくみ、ほかの物のほうが合う場合
 - [インストール](./install.md): パッケージ、`UiProvider`、Tailwind CSS などのリセット、対応するブラウザー
+- [ほかのライブラリから来た人へ](./from-another-library.md): `Modal`、`Checkbox`、`variant` などが Najimu で何に当たるか
 - [新着情報](./whats-new.md): 版ごとに増えたもの
 - [版を上げる](./upgrading.md): 新しい版にするとき、アプリで直すこと
 
@@ -132,4 +133,4 @@ Najimu は React、Preact、hono/jsx で使う部品のセットです。アイ�
 
 - [よくある質問](./faq.md): 大きさ、ブラウザー、ライセンスなどの短い答え
 
-<!-- translated from: cb3ca1f532ad -->
+<!-- translated from: 4409cdda64fa -->

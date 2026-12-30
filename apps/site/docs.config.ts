@@ -11,6 +11,7 @@ import { ENGLISH, LOCALES } from './locales';
 import { FAVICON, LOGO_PATH } from './logo';
 import { APPS_DIR, CATALOG_DIR, FONT_CSS, REPO, SITE } from './meta';
 import { partsWith } from './parts';
+import { SYNONYMS } from './synonyms';
 import { withUi } from './ui/markdown';
 import { describeUi, type Described } from './ui/props';
 import { createTypeNotes, readPages } from './ui/typeNotes';
@@ -90,7 +91,7 @@ export default defineDocs({
   },
   wide: ['components/index.md'],
   // 友だちに聞くような文でも見つかる。知らせのページは、どの文にも少しずつ近いので出さない
-  search: { meaning: { exclude: ['whats-new.md', 'upgrading.md'] } },
+  search: { synonyms: SYNONYMS, meaning: { exclude: ['whats-new.md', 'upgrading.md'] } },
   parts: partsWith(describe),
   expand: (markdown, page) =>
     page.for === 'ai'

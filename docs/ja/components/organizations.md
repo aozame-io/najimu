@@ -66,7 +66,7 @@ export default function People() {
 
 <!-- props: MemberList Member Role MemberSearch -->
 
-## 人を招待する {#invite-people}
+## 人を招待する（InviteForm） {#invite-people}
 
 `InviteForm` には、アドレスをいくつもまとめて入れられます。打っても、メールや表から貼り付けても入ります。役割は全員に同じものを付けます。
 
@@ -131,7 +131,7 @@ export default function Emails() {
 
 <!-- props: InviteForm Invite EmailsField -->
 
-## 返事待ちの招待 {#open-invitations}
+## 返事待ちの招待（InvitationList） {#open-invitations}
 
 `InvitationList` は、まだ返事の無い招待を並べます。`expires` を過ぎた招待には「期限切れ」と出ます。
 
@@ -174,7 +174,7 @@ export default function OpenInvitations() {
 
 <!-- props: InvitationList Invitation -->
 
-## 役割ごとにできること {#what-each-role-may-do}
+## 役割ごとにできること（PermissionTable） {#what-each-role-may-do}
 
 `PermissionTable` は、権限を行に、役割を列に並べます。
 
@@ -228,7 +228,7 @@ export default function Permissions() {
 
 <!-- props: PermissionTable Permission PermissionRole PermissionChange -->
 
-## チーム {#teams}
+## チーム（OrgChart） {#teams}
 
 `OrgChart` は、どのチームがどこに入っているか、誰が率いているか、何人いるかを見せます。チームの下の数字を押すと、中のチームが開いたり閉じたりします。
 横に並べる場所が無ければ縦に並びます。`outline` を付けると、どの幅でも縦になります。
@@ -269,7 +269,7 @@ export default function Teams() {
 
 <!-- props: OrgChart OrgUnit -->
 
-## 部署と所属する人 {#departments-and-their-people}
+## 部署と所属する人（OrgEditor） {#departments-and-their-people}
 
 `OrgEditor` は、組織を整理する部品です。部署を追加し、名前を変え、移し、削除できます。人には部署と役職を付けられます。指でもキーボードでもスマートフォンでも使え、
 ドラッグは要りません。
@@ -328,7 +328,7 @@ export default function Departments() {
 
 <!-- props: OrgEditor OrgData OrgDepartment OrgMember -->
 
-## 人や部署を選ぶ {#choose-a-person-or-a-department}
+## 人や部署を選ぶ（OrgSelect） {#choose-a-person-or-a-department}
 
 `OrgSelect` は、人、部署、役職のどれか 1 つを、文字を打って探す欄です。どれを選ぶかは `kind` で決めます。人は、部署、役職、アドレスでも見つかります。
 
@@ -385,7 +385,7 @@ export default function Approver() {
 
 <!-- props: OrgSelect -->
 
-## 組織を切り替える {#switch-between-organizations}
+## 組織を切り替える（OrgSwitcher） {#switch-between-organizations}
 
 `OrgSwitcher` は開いている組織を見せ、押すとほかの組織の一覧を開きます。[`AppLayout`](./layout.md) の `title` に渡して、バーの先頭に置きます。
 
@@ -419,4 +419,4 @@ export default function Switcher() {
 [Examples / Manage an organization](https://aozame-io.github.io/najimu/catalog/?path=/story/examples-manage-an-organization--people)
 に、組み上げた画面があります。メンバーと招待、役割、部署と所属する人の 3 つです。ソースは `apps/catalog/stories/screens/organization` にあります。
 
-<!-- translated from: a8bbdf1ec9b0 -->
+<!-- translated from: bac64467f332 -->
