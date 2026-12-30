@@ -30,6 +30,7 @@ describe('a mini window', () => {
       edge.dispatchEvent(new KeyboardEvent('keydown', { key: name, bubbles: true }));
       // A busy machine takes longer than any fixed time
       await waitFor(() => box().style.width !== width);
+      await flush(120); // what the next key goes from comes a moment after it
       return box().style.width;
     };
     // At the end of the window it grows to the left
