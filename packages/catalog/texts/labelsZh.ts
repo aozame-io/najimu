@@ -29,6 +29,7 @@ export const NAMES_ZH: Readonly<Record<string, string>> = {
   Countries: '各个国家',
   Danger: '无法撤销的操作',
   Default: '默认',
+  'Show First': '先显示的行',
   Grouped: '并排',
   Stacked: '堆叠',
   'Low Rows': '紧凑行',

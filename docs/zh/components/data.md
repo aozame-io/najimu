@@ -236,8 +236,10 @@ export default function Invoices() {
 }
 ```
 
-- 在列上写 `total` 会添加最后一行。它得到的是显示的行，因此会随筛选变化。如果只加载了部分行，请使用服务器计算的数值
+- 在列上写 `total` 会添加最后一行。它得到的是符合筛选的行。如果只加载了部分行，请使用服务器计算的数值
 - `details` 会在每行前加一个按钮，在该行下方展开更多内容。它只在行展开时调用，因此也可以放置自行获取内容的组件
+- `showFirst={20}` 开始只显示长表格的前 20 行，按下方的按钮再显示 20 行。排序、筛选和 `total` 仍然针对全部行，
+  而全选的复选框只选中已显示的行
 - 在列上写 `hideable` 会在表格上方添加选择列的按钮。要记住选择，请自己保存 `hidden` 并监听 `onHide`
 
 ### 手机上的表格 {#tables-on-a-phone}
@@ -1067,4 +1069,4 @@ export default function Results() {
 
 <!-- props: Highlight -->
 
-<!-- translated from: ae9f48b0f4fe -->
+<!-- translated from: 72e0bc59b71c -->

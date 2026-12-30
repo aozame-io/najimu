@@ -1,0 +1,52 @@
+# 依存の定期更新。週に 1 回、月曜の朝、種類ごとに 1 本の PR にまとめる。自動ではマージしない。
+#
+#   tools     開発の道具の小さい更新
+#   packages  npm に出すパッケージが使うものの小さい更新。見た目や動きが変わることがあるので、分けて見る
+#   大きい更新は、1 つずつ別の PR になる
+#
+# 出てから 7 日たった版だけを使う（乗っ取られた版を拾わないため）。待つのは定期の更新だけで、脆弱性の直しはすぐ出る。
+version: 2
+updates:
+  - package-ecosystem: bun
+    directory: /
+    schedule:
+      interval: weekly
+      day: monday
+      time: '05:00'
+      timezone: Asia/Tokyo
+    cooldown:
+      default-days: 7
+      # 自分たちのパッケージは待たない
+      exclude: ['@aozame/*']
+    open-pull-requests-limit: 5
+    commit-message:
+      prefix: '⬆️'
+    ignore:
+      # Bun（mise.toml と packageManager）と同じ版にするので、Bun と一緒に手で上げる
+      - dependency-name: '@types/bun'
+      # カタログの確認が要るので、手で上げる
+      - dependency-name: '@soroe/soroe'
+    groups:
+      tools:
+        dependency-type: development
+        update-types: [minor, patch]
+      packages:
+        dependency-type: production
+        update-types: [minor, patch]
+
+  # 公開の流れ（release.yml）は PR では動かないので、変わる所を読んでからマージする
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly
+      day: monday
+      time: '05:00'
+      timezone: Asia/Tokyo
+    cooldown:
+      default-days: 7
+    open-pull-requests-limit: 3
+    commit-message:
+      prefix: '⬆️'
+    groups:
+      actions:
+        update-types: [minor, patch]

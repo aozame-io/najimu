@@ -1023,6 +1023,10 @@ HTML 形式、テキスト形式があり、1 つの中身から書き出しま�
 
 サーバーがするように、アプリが並べ替える例です。列に `value` はありません。
 
+## components-datatable--show-first
+
+`showFirst` を渡すと、行が多い表の残りを初めは出しません。並べ替え、絞り込み、合計は全部の行にかかります。
+
 ## components-datatable--totals-and-details
 
 合計の行、開く行、隠せる列。
