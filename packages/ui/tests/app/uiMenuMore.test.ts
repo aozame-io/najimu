@@ -96,6 +96,23 @@ test('an item with `checked` leaves it open, and with `closesMenu` closes it', a
   expect(details().open).toBe(false);
 });
 
+test('an action that moves the focus on keeps it there, and any other gives it to the button', async () => {
+  const field = document.createElement('input');
+  document.body.append(field);
+  await show({}, [item('Rename', { onClick: () => field.focus() }), item('Copy')]);
+  const press = (title: string): void => {
+    details().open = true;
+    const button = all('[role="menuitem"]').find((el) => el.textContent === title);
+    button?.focus();
+    button?.click();
+  };
+  press('Rename');
+  expect([details().open, document.activeElement === field]).toEqual([false, true]);
+  press('Copy');
+  expect([details().open, focused()]).toEqual([false, 'Actions']);
+  field.remove();
+});
+
 test('a press in a frame, which the page only sees as the window losing the focus, closes it', async () => {
   await show({});
   details().open = true;

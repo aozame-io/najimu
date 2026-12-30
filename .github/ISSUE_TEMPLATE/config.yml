@@ -1,0 +1,8 @@
+blank_issues_enabled: true
+contact_links:
+  - name: Guide / ガイド
+    url: https://aozame-io.github.io/najimu/
+    about: How to install and use the components. / 入れ方と使い方
+  - name: Security / セキュリティ
+    url: https://github.com/aozame-io/najimu/security/advisories/new
+    about: Report a vulnerability in private. / 公開せずに知らせる

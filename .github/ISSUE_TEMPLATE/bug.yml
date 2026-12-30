@@ -1,0 +1,36 @@
+name: Bug / 不具合
+description: Something does not work as the guide says. / ガイドのとおりに動かない
+labels: [bug]
+body:
+  - type: textarea
+    id: what
+    attributes:
+      label: What happens, and what did you expect? / 起きたことと、期待したこと
+    validations:
+      required: true
+  - type: textarea
+    id: code
+    attributes:
+      label: The smallest code that shows it / 再現する、いちばん小さいコード
+      render: tsx
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: Version of the package / パッケージの版
+      placeholder: '@najimu/ui 0.2.0'
+    validations:
+      required: true
+  - type: dropdown
+    id: framework
+    attributes:
+      label: Framework / フレームワーク
+      options: [React, Next.js, Preact, Astro, Hono, None / なし]
+    validations:
+      required: true
+  - type: input
+    id: browser
+    attributes:
+      label: Browser and system / ブラウザーと OS
+      placeholder: Safari 26, iOS 26
