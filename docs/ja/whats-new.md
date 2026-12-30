@@ -5,10 +5,18 @@
 
 ```sh
 bun add @najimu/ui         # 0.2.0
-bun add @najimu/ui@alpha   # 0.2.1-alpha.2
+bun add @najimu/ui@alpha   # 0.2.1-alpha.3
 ```
 
 アプリで使う `@najimu` のパッケージは、全部同じ版にそろえてください。
+
+## 0.2.1-alpha.3 {#021-alpha3}
+
+- `Tabs` と `TabList` に `vertical` を付けると、タブが中身の横に縦に並び、上下の矢印キーで動きます。[タブ](./components/navigation.md#views-of-one-page)を見てください
+- `Tree` で開いている行が 2,000 を超えると、見えている所の近くの行だけをページに置き、速さを保ちます。残りの行はブラウザーの検索（Ctrl+F）にも印刷にも出ないので、絞り込む欄を付けてください
+- Mac と Linux のアプリの WebView で、`DocumentTabs` と `transfer` を付けた `DragArea` を、続けて何度もドラッグできるようになりました。リストの上に入ってすぐに放しても、失われなくなりました
+- グラフの右端の長い名前（「6/9（火）」など）が外に出て、狭い画面が横に動くことがなくなりました。スマホで前の名前と重なるときは、最後の名前を書きません
+- `@najimu/markdown` の中の marked を 18.4.4 に上げました。長いリストや引用で遅くなりにくくなり、表・リンク・強調の一部のまれな書き方を正しく読みます
 
 ## 0.2.1-alpha.2 {#021-alpha2}
 
@@ -220,4 +228,4 @@ bun add @najimu/ui@alpha   # 0.2.1-alpha.2
 - [0.1.1](https://github.com/aozame-io/najimu/releases/tag/v0.1.1): `Carousel` と `EventTimeline` を直し、`ScatterChart` で日付と時刻を使えるようにしました。[ページを調べる道具](./components/page-tools.md)も入りました
 - [0.1.0](https://github.com/aozame-io/najimu/releases/tag/v0.1.0): 最初の版です
 
-<!-- translated from: 922193c0e4a4 -->
+<!-- translated from: 56a9d84c83ef -->
