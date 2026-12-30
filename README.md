@@ -20,6 +20,7 @@ Najimu - UI components for React, Preact, and Hono
 | [`@najimu/model`](packages/model)               | 3D モデルと VRM のビューアー                                          |
 | [`@najimu/chat`](packages/chat)                 | チャット・AI との会話・絵文字・音声入力・ビデオ通話                   |
 | [`@najimu/media`](packages/media)               | 動画・音楽・カメラ・録音・画像の切り抜き                              |
+| [`@najimu/heic`](packages/heic)                 | iPhone の写真（HEIC）を、開けないブラウザーでも表示する変換           |
 | [`@najimu/files`](packages/files)               | ファイルの一覧・アップロード・プレビュー・コメント                    |
 | [`@najimu/dashboard`](packages/dashboard)       | ダッシュボード・予定表・大きな表                                      |
 | [`@najimu/organization`](packages/organization) | 組織の管理（メンバー・招待・役割と権限・チーム・組織の切り替え）      |
@@ -44,7 +45,7 @@ Najimu - UI components for React, Preact, and Hono
 mise install
 mise run check   # CI と同じ検査
 mise run fmt     # 整形と、自動で直せる指摘の修正
-mise run pack    # 20 個を npm に出す形で dist/ に書き出して確かめる。1 つだけなら bun packages/ui/pack.ts dist/ui
+mise run pack    # 全部を npm に出す形で dist/ に書き出して確かめる。1 つだけなら bun packages/ui/pack.ts dist/ui
 mise run test:e2e   # 部品をブラウザーで人のように操作する試験（Preact と React）
 
 mise run dev:samples   # サンプルアプリ（samples/）を開く

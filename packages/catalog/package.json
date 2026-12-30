@@ -1,6 +1,6 @@
 {
   "name": "@najimu/catalog",
-  "version": "0.2.0",
+  "version": "0.2.1-alpha.1",
   "private": true,
   "description": "The catalog of Najimu: its stories and docs",
   "//": "npm には出さない（pack.ts を置かない）。サイトの catalog/ に出るカタログで、Preact で描く。カタログを動かす Soroe は npm のもの",
@@ -27,6 +27,7 @@
     "@najimu/dashboard": "workspace:*",
     "@najimu/devtools": "workspace:*",
     "@najimu/files": "workspace:*",
+    "@najimu/heic": "workspace:*",
     "@najimu/icons": "workspace:*",
     "@najimu/maps": "workspace:*",
     "@najimu/markdown": "workspace:*",

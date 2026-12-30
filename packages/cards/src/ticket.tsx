@@ -2,7 +2,7 @@
 /** @jsxImportSource #jsx */
 import { wordsOf } from '#core/internal';
 import type { ReactNode } from '#jsx';
-import { cx } from '#ui/internal';
+import { cx, Picture } from '#ui/internal';
 
 import { CardDetails, type CardDetail } from './cardDetails';
 import { CardLight } from './cardLight';
@@ -59,7 +59,7 @@ export function Ticket({
       front={
         <>
           <div className={s['main']}>
-            {image !== undefined && <img className={s['image']} src={image} alt="" />}
+            {image !== undefined && <Picture className={s['image']} src={image} alt="" />}
             <div className={s['text']}>
               {kind !== undefined && <span className={parts['label']}>{kind}</span>}
               <strong className={s['title']}>{title}</strong>

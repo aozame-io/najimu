@@ -1529,6 +1529,10 @@ HTML を独立したページとして、その高さのまま見せる。
 
 `decode` は、HEIC や TIFF のようにブラウザーが表示できない形式のための、アプリの側の変換の関数。ブラウザーが表示に失敗したときだけ呼ばれ、ブラウザーが表示できるファイルを返す。
 
+## components-image--heic
+
+iPhone の写真は HEIC で、開けるブラウザーは Safari だけ。アプリの `UiProvider` に `@najimu/heic` の `decodeHeic` を渡すと、どの部品でも表示できる。
+
 ## components-image--own-fallback
 
 `fallback` を渡すと、代わりに別のものを置ける。もう一度試すボタンなどに使う。

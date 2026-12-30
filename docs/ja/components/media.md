@@ -256,16 +256,52 @@ export default function Lesson() {
 `error` を渡すと、ボタンはそのままで文だけが変わります。つないだライブラリーの失敗のように、プレイヤーには分からない失敗もこれで伝え、
 `onRetry` で消します。
 
+### iPhone の写真 {#photos-of-an-iphone}
+
+iPhone の写真は HEIC で保存されます。HEIC を開けるブラウザーは Safari だけです。`@najimu/heic` を入れて `UiProvider` に 1 行書くと、
+画像を表示するどの部品でも HEIC を表示できます。使う人が選んだばかりの写真も同じです。
+
+```sh
+bun add @najimu/heic
+```
+
+```tsx nocheck
+import { decodeHeic } from '@najimu/heic';
+import { Image } from '@najimu/media/react';
+import { UiProvider } from '@najimu/ui/react';
+
+export default function App() {
+  return (
+    <UiProvider decodeImage={decodeHeic}>
+      <Image src="/IMG_0123.heic" alt="The harbor in the evening" width={4032} height={3024} />
+    </UiProvider>
+  );
+}
+```
+
+- `Image`、`Gallery`、`Cover`、`Avatar`、`AvatarUpload`、`useImageCrop`、ファイルの部品、チャットの添付、カードで使えます。
+  `Markdown` と `LinkCard` の画像、Word のファイルの中の画像では使えません。サーバーで JPEG に変えてください
+- 呼ばれるのは表示に失敗した画像だけなので、Safari は変換のコードを読み込みません。ほかのブラウザーは、最初の HEIC のときに約 500 KB を
+  1 回読み込みます。1200 万画素の写真の変換は、パソコンの Chrome で約 0.5 秒でした。スマートフォンではもっとかかります。写真を何枚も並べるページでは、
+  サーバーで小さな JPEG や WebP を作ってください
+- ファイルはブラウザーの中で読み、どこにも送りません。写真は正しい向きになり、長い辺は 4,096 ピクセルまでになります
+- ほかのサイトの写真には、そのサイトの CORS のヘッダーが要ります。Content Security Policy を使うときは、`script-src 'wasm-unsafe-eval'` と
+  `img-src blob:` を許可し、`connect-src` に写真の場所と `blob:` を書いてください
+- `@najimu/heic` のライセンスは MIT です。中のライブラリー（[heifer](https://www.npmjs.com/package/heifer-js)）も MIT か Apache-2.0 で使えます。
+  ただし、HEIC の中身の形式である HEVC には特許があり、これらのライセンスでは特許の許可は得られません。販売する製品に入れるときは、くわしい人に確かめてください
+
+`decodeHeic(場所)` は、部品を使わないスクリプトからも呼べます。`Blob` が返ります。
+
 ### ブラウザーが対応していない形式 {#formats-the-browser-does-not-know}
 
-Najimu に変換のライブラリーは入っていません。大きいうえに、先に読んでおくライセンスや特許の条件があるものもあるからです。代わりに、
+Najimu が変換できるのは HEIC だけで、[別のパッケージ](#photos-of-an-iphone)に入っています。ほかの形式のために、
 アプリが自分のライブラリーを差し込める所が 2 つあります。どちらも、ブラウザーが失敗したあとにだけ呼ばれます。その形式に対応している
 ブラウザーは、ライブラリーを読み込みません。
 
 `Image` の `decode` は、ファイルの場所を受け取り、ブラウザーが表示できるものを返します。返すのは場所か、PNG・JPEG・WebP の `Blob` です。
 そのあいだ、箱は読み込み中の見た目のままです。関数が例外を投げると、画像はほかの失敗と同じ扱いになります。次の例は
-[utif2](https://github.com/photopea/UTIF.js)（MIT）で TIFF を読みます。HEIC も [heic-to](https://github.com/hoppergee/heic-to)
-（LGPL-3.0、3 MB。HEVC には特許の条件がある）のようなライブラリーで同じように読めます。
+[utif2](https://github.com/photopea/UTIF.js)（MIT）で TIFF を読みます。同じ関数を `UiProvider` の
+`decodeImage` に渡すと、すべての部品で使われます。部品に `decode` があれば、そちらを使います。
 
 ```tsx nocheck
 import { Image, type ImageDecode } from '@najimu/media/react';
@@ -323,21 +359,21 @@ export default function Live() {
 }
 ```
 
-どちらも本物の TIFF・HEIC・HLS のファイルを使い、Chromium で確かめました。どこまで読めるかはライブラリーで決まります。utif2 は、RGB の TIFF は
+どちらも本物の TIFF と HLS のファイルを使い、Chromium で確かめました。どこまで読めるかはライブラリーで決まります。utif2 は、RGB の TIFF は
 正しく描きましたが、YCbCr の TIFF はノイズになりました。自分のファイルで試してください。AVI や WMV のようなファイルは事情が違います。ブラウザーの
 中で再生できる形式に変えると、何メガバイトものコードが要り、動画の長さよりずっと時間がかかります。これはページを出す前の
 サーバーの仕事です。
 
 画像も同じです。2026 年 12 月の時点では次のとおりです。
 
-| 形式                          | 表示できるところ                                               |
-| ----------------------------- | -------------------------------------------------------------- |
-| JPEG、PNG、GIF、SVG、BMP、ICO | すべてのブラウザー                                             |
-| WebP                          | すべてのブラウザー（Safari は 14 から）                        |
-| AVIF                          | すべてのブラウザー（Chrome 85、Firefox 113、Safari 16.4 から） |
-| JPEG XL                       | Safari 17、Chrome 155、Firefox 158。Edge は未対応              |
-| HEIC                          | Safari 17 だけ。ほかは、`decode` に変換の関数を渡す            |
-| TIFF                          | Safari だけ。ほかは、`decode` に変換の関数を渡す               |
+| 形式                          | 表示できるところ                                                     |
+| ----------------------------- | -------------------------------------------------------------------- |
+| JPEG、PNG、GIF、SVG、BMP、ICO | すべてのブラウザー                                                   |
+| WebP                          | すべてのブラウザー（Safari は 14 から）                              |
+| AVIF                          | すべてのブラウザー（Chrome 85、Firefox 113、Safari 16.4 から）       |
+| JPEG XL                       | Safari 17、Chrome 155、Firefox 158。Edge は未対応                    |
+| HEIC                          | Safari 17 だけ。ほかは [`@najimu/heic`](#photos-of-an-iphone) を使う |
+| TIFF                          | Safari だけ。ほかは、`decode` に変換の関数を渡す                     |
 
 ## 動画とその横のチャット {#a-video-with-a-chat-beside-it}
 
@@ -468,4 +504,4 @@ export default function App() {
 - 使う人が切り抜いたり回したりする画像、プロフィール画像: [切り抜きとプロフィール画像](./cropping.md)
 - 形を保ちたい動画、地図、フレーム: [`AspectRatio`](./layout.md#a-box-that-keeps-its-shape)
 
-<!-- translated from: b9805839a253 -->
+<!-- translated from: d41b9dd0802b -->
