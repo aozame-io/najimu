@@ -160,6 +160,20 @@ describe('the frame', () => {
     show({ title: 'Open', src: SRC, sandbox: false });
     expect(frame().hasAttribute('sandbox')).toBe(false);
   });
+  test('an address is held to what a link may have', () => {
+    [['java', 'script:alert(1)'].join(''), ' java\nscript:alert(1)'].forEach((src) => {
+      const own = [
+        {},
+        { sandbox: false },
+        { sandbox: ['allow-scripts', 'allow-same-origin'] },
+      ] as const;
+      own.forEach((sandbox) => {
+        show({ title: 'Map', src, ...sandbox });
+        expect(frame().hasAttribute('src')).toBe(false);
+        clear();
+      });
+    });
+  });
   test('HTML is a page of its own where nothing runs, and says nothing about loading', async () => {
     show({ title: 'Mail', html: '<p>Hi <script>alert(1)</script></p>' });
     expect([frame().getAttribute('srcdoc'), frame().getAttribute('sandbox')]).toEqual([

@@ -1,6 +1,6 @@
 /** @jsxRuntime automatic */
 /** @jsxImportSource #jsx */
-import { wordsOf } from '#core/internal';
+import { safeHref, wordsOf } from '#core/internal';
 import { useEffect, useMemo, useRef, useState, type ReactNode } from '#jsx';
 import type { LookProps } from '#ui';
 import { enCommon, cx } from '#ui/internal';
@@ -110,7 +110,7 @@ type Phase = 'poster' | 'idle' | 'loading' | 'shown' | 'failed';
  */
 export function Frame({
   title,
-  src,
+  src: given,
   html,
   height,
   ratio,
@@ -136,6 +136,7 @@ export function Frame({
   className,
 }: FrameProps) {
   const words = useWords();
+  const src = given === undefined ? undefined : safeHref(given).href;
   const hasPoster = poster !== undefined && poster !== null && poster !== false;
   const [phase, setPhase] = useState<Phase>(hasPoster ? 'poster' : 'idle');
   /** Goes up with each new try: a new iframe. */
