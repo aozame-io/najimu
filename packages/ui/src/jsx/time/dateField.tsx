@@ -1,11 +1,14 @@
 /** @jsxRuntime automatic */
 /** @jsxImportSource #jsx */
+import { useRef } from '#jsx';
+
 import { cx } from '../../shared/dom';
 import { TextField } from '../forms/field';
 import { inputOf, keepTyped, type FieldEvent } from '../forms/input';
 import { PartsField, type PartsProps } from '../forms/partsField';
 import { digitsIn, type Typing } from '../forms/typing';
 import { localeTag, useGivenLocale } from '../lib/context';
+import { useFieldFocus } from '../lib/fieldFocus';
 import { useOwn } from '../lib/useOwn';
 import { calendarOf } from './calendars';
 import { typedDate, typedLocale } from './dateParts';
@@ -31,6 +34,9 @@ function BrowserField({
   value,
   defaultValue,
   isKept,
+  ref,
+  onFocus,
+  onBlur,
   ...props
 }: PartsProps & {
   type: 'date' | 'time';
@@ -38,18 +44,21 @@ function BrowserField({
   autoComplete?: string;
   isKept: boolean;
 }) {
+  const input = useRef<HTMLInputElement>(null);
+  useFieldFocus({ ref, onFocus, onBlur }, input);
   return (
     <TextField
       {...props}
+      ref={input}
       type={type}
       className={cx(s['date'], className)}
       // Where the app does not keep the value the browser does, and sets it back with its form
       {...(isKept ? { value: value ?? '' } : { defaultValue: defaultValue ?? '' })}
       onInput={(e: FieldEvent) => {
-        const input = inputOf(e);
-        if (input === null) return;
-        keepTyped(input);
-        onChange?.(input.value === '' ? undefined : input.value);
+        const typed = inputOf(e);
+        if (typed === null) return;
+        keepTyped(typed);
+        onChange?.(typed.value === '' ? undefined : typed.value);
       }}
     />
   );

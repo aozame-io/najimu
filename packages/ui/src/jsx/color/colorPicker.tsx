@@ -9,6 +9,7 @@ import { FormValue } from '../forms/formValue';
 import { inputOf, type FieldEvent } from '../forms/input';
 import { ariaBool } from '../lib/aria';
 import { useLocale } from '../lib/context';
+import { dataOf, useFieldFocus, type FieldFocus } from '../lib/fieldFocus';
 import { useOwn } from '../lib/useOwn';
 import { enCommon } from '../words/wordsCommon';
 
@@ -17,7 +18,7 @@ import s from './colorPicker.module.css';
 const useWords = /* @__PURE__ */ wordsOf(enCommon);
 
 type Swatches = readonly { value: string; title: string }[];
-export type ColorPickerProps = {
+export type ColorPickerProps = FieldFocus & {
   /** What the color is for, for screen readers. */
   label: string;
   /** As `#5b5bd6`. Left out, the control keeps it itself. */
@@ -45,6 +46,7 @@ const STOPS = [0, 1, 2, 3, 4, 5, 6];
 export function ColorPicker(props: ColorPickerProps) {
   const { label, partLabels, locale: own, swatches = NONE, name } = props;
   const { value, change, ref } = useOwn(props, '#000000');
+  useFieldFocus(props, ref);
   const locale = useLocale(own);
   const words = useWords();
   const names = partLabels ?? {
@@ -70,7 +72,7 @@ export function ColorPicker(props: ColorPickerProps) {
       return hexOf(part === 'h' ? { h: at, s: 100, v: 100 } : { ...hsv, [part]: at });
     });
   return (
-    <div ref={ref} className={s['picker']} role="group" aria-label={label}>
+    <div ref={ref} {...dataOf(props)} className={s['picker']} role="group" aria-label={label}>
       <FormValue name={name} value={color} />
       {PARTS.map((part) => (
         <span key={part} className={s['rail']}>

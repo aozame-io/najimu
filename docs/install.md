@@ -66,6 +66,17 @@ createRoot(document.querySelector('#root')!).render(
 It takes the [language and the country](./languages.md) of your app, and its [theme](./theming.md#light-and-dark). Without them, the
 components speak English and are light.
 
+An app in Japanese or Chinese gives the words too. `locale` alone changes the dates and the digits, and the components still say `Required` in
+English:
+
+```tsx nocheck
+import { ja, UiProvider } from '@najimu/ui/react';
+
+<UiProvider locale="ja-JP" words={{ ja }}>
+```
+
+Forget them, and the console says so while you develop.
+
 The styles come with the components: your bundler adds those of the components you use, and no others. For that, import the components by
 name. With `import * as ui` or `export *`, Bun adds the styles of all components, and esbuild adds them all in any case. When Hono draws the page on a
 server, `UiProvider` writes them into the page.
