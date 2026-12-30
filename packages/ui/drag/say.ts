@@ -9,13 +9,16 @@ export type DragWords = {
   movedOnto: (title: string, place: string) => string;
   /** In place of the title, for more than one: `3 items`. */
   several: (count: number) => string;
+  /** The place outside of this window, as `movedOnto` says it. Left out, it is English. */
+  newWindow?: string;
 };
 
-export const english: DragWords = {
+export const english: Required<DragWords> = {
   moved: (title, place, count) => `${title}, ${place} of ${count}`,
   movedTo: (title, list, place, count) => `${title}, ${list}, ${place} of ${count}`,
   movedOnto: (title, place) => `${title}, ${place}`,
   several: (count) => `${count} items`,
+  newWindow: 'new window',
 };
 
 const regions = new WeakMap<Element, HTMLElement>();

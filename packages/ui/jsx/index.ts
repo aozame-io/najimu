@@ -58,6 +58,7 @@ export {
   type TabProps,
   type TabsProps,
 } from './navigation/tabs';
+export { DocumentTabs, type DocumentTab, type DocumentTabsProps } from './navigation/documentTabs';
 export {
   SegmentedControl,
   ToggleButton,
@@ -260,10 +261,13 @@ export {
   moveInTree,
   moveItems,
   type DragDrop,
+  type DragHandleOptions,
   type DragItemOptions,
   type DragListOptions,
   type DragMove,
   type DragPlace,
+  type DragReceived,
+  type DragTransfer,
 } from '../drag/index';
 export { AspectRatio, type AspectRatioProps } from './layout/aspectRatio';
 export { ButtonGroup, type ButtonGroupProps } from './buttons/buttonGroup';

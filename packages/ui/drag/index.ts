@@ -17,8 +17,16 @@ export {
   dragItem,
   dragList,
   dropPlace,
+  type DragHandleOptions,
   type DragItemOptions,
   type DragListOptions,
 } from './names';
 export type { DragWords } from './say';
-export type { DragArea, DragChoices, DragOptions, DragStep } from './types';
+export type {
+  DragArea,
+  DragChoices,
+  DragOptions,
+  DragReceived,
+  DragStep,
+  DragTransfer,
+} from './types';

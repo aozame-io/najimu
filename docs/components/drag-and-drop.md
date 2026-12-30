@@ -206,6 +206,37 @@ menu of your own, or a button.
 
 <!-- props: DragHandle -->
 
+## Other windows
+
+With `transfer`, items go to other windows of your app, and come from them. `DragArea` and `DocumentTabs` have it. The mouse then drags
+in the way of the browser, which reaches those.
+
+```tsx nocheck
+<DocumentTabs
+  {...tabs}
+  transfer={{
+    type: 'application/x-myapp-tab',
+    data: (ids) => JSON.stringify({ window: windowId, ids }),
+    onReceive: ({ data, to }) => {
+      const { window, ids } = JSON.parse(data);
+      open(ids, to);
+      channel.postMessage({ window, taken: ids });
+    },
+    onEnd: (event, ids) => openWindowIfOutside(event, ids),
+    onNewWindow: (ids) => openWindow(ids),
+  }}
+/>
+```
+
+- `type` is a name of your own. Only what has the same is taken. No plain text goes along, which other apps would take
+- `onReceive` hears what came, and where: `to` in a list, or `onto` and `at` on a `dropPlace`. Before that, `canDrop` is asked with no ids
+- Take the items out of the first window only when the other one says that it has them, as with a `BroadcastChannel` here. The browser
+  does not say it reliably: Chrome on Linux tells `move` for what was let go over nothing
+- `onEnd` gets the `dragend` of the browser, at once, for a drag that ended nowhere in this area: outside, in another window, or with
+  <kbd>Esc</kbd>. Keep the elements on the page until then
+- `onNewWindow` puts `Move to new window` in the menu, for those who do not drag. Your app opens the window
+- A finger, the keys, and a handle that is a button, such as `DragHandle`, stay in this window
+
 ## How it looks
 
 The item follows the pointer, and the others make way for it. In a table, and with `look="line"`, nothing moves until it is let go, and
@@ -257,5 +288,5 @@ the place under it, and `[data-drag-line]` the item with the line (`top`, `botto
 ## What it does not do
 
 - Rows that are not drawn, as in a `VirtualList`, cannot be moved past. 10,000 drawn rows are fine
-- Between two windows, or to another app. Files from the device: [`DropZone`](./files.md)
+- To another app. Files from the device: [`DropZone`](./files.md)
 - Items are not held to one axis, or to a grid, while they are dragged

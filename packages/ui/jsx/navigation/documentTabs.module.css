@@ -1,0 +1,183 @@
+.row {
+  display: flex;
+  gap: var(--najimu-space-xs);
+  align-items: center;
+  min-width: 0;
+  padding: var(--najimu-space-xs);
+  border-bottom: 1px solid var(--najimu-border);
+}
+
+/*
+ * As wide as there is room, so that a tab can also be let go behind the last one. A grid and a row ask for
+ * its least width: that is the room for one tab, not for all, or many open files would push the page out
+ */
+.list {
+  position: relative;
+  display: flex;
+  flex: 1;
+  gap: var(--najimu-space-2xs);
+  min-width: 0;
+  min-height: var(--najimu-control-m);
+  contain-intrinsic-inline-size: 8rem;
+  contain: inline-size;
+  overflow: auto hidden;
+  overscroll-behavior-x: contain;
+  scrollbar-width: none;
+}
+
+.item {
+  position: relative;
+  box-sizing: border-box;
+  display: flex;
+  flex: none;
+  align-items: center;
+  max-width: min(16rem, 100%);
+  height: var(--najimu-control-m);
+  color: var(--najimu-text-muted);
+  border-radius: var(--najimu-radius-s);
+}
+
+.item:hover {
+  color: var(--najimu-text);
+  background: var(--hover, var(--najimu-surface-hover));
+}
+
+/* The only gray in the row, as in the list of a `Sidebar` */
+.item.is-selected {
+  color: var(--najimu-accent-text);
+  background: var(--najimu-accent-soft);
+}
+
+.tab {
+  display: flex;
+  flex: 1;
+  gap: var(--najimu-space-s);
+  align-items: center;
+  min-width: 0;
+  height: 100%;
+  padding-inline: var(--najimu-space-m);
+  cursor: pointer;
+  user-select: none;
+  border-radius: var(--najimu-radius-s);
+  -webkit-touch-callout: none;
+}
+
+.tab:not(:last-child) {
+  padding-inline-end: var(--najimu-space-2xs);
+}
+
+.tab:focus-visible {
+  outline: 2px solid var(--najimu-accent-text);
+  outline-offset: -2px;
+}
+
+/* A picture in it would be dragged by itself */
+.icon {
+  display: inline-flex;
+  flex: none;
+  pointer-events: none;
+}
+
+.icon > svg {
+  width: var(--najimu-icon-m);
+  height: var(--najimu-icon-m);
+}
+
+.title {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.close {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 24px;
+  height: 24px;
+  padding: 0;
+  margin-inline-end: var(--najimu-space-xs);
+  color: inherit;
+  cursor: pointer;
+  background: none;
+  border: 0;
+  border-radius: var(--najimu-radius-s);
+}
+
+.close > svg {
+  width: var(--najimu-icon-s);
+  height: var(--najimu-icon-s);
+}
+
+.close:hover {
+  background: color-mix(in srgb, transparent 86%, currentcolor);
+}
+
+.dot {
+  flex: none;
+  width: 8px;
+  height: 8px;
+  margin-inline: var(--najimu-space-xs);
+  pointer-events: none;
+  background: currentcolor;
+  border-radius: var(--najimu-radius-full);
+}
+
+/* A mouse sees the cross on the selected tab and on the one it is over. The dot stands in its place */
+@media (hover: hover) {
+  .item:not(:hover, .is-selected) > .close,
+  .item:not(:hover) > .dot + .close {
+    opacity: 0;
+  }
+
+  .dot:not(:last-child) {
+    position: absolute;
+    inset-inline-end: calc(var(--najimu-space-xs) + 8px);
+    margin: 0;
+  }
+
+  .item:hover > .dot:not(:last-child) {
+    opacity: 0;
+  }
+}
+
+/* What follows the pointer has nothing behind it */
+[data-drag-preview] > .item {
+  max-width: none;
+  background: var(--najimu-surface-raised);
+}
+
+/*
+ * While a tab from another window is over the row, only the row is under the pointer. The browser takes a
+ * step for each new thing there before it asks whether that takes the tab: let go by then, it would be lost
+ */
+[data-drag-guest] .item {
+  pointer-events: none;
+}
+
+/* The room for a tab from another window, whose title nobody knows here */
+.list > [data-guest] {
+  flex: none;
+  width: 8rem;
+  height: var(--najimu-control-m);
+  background: var(--najimu-accent-mark);
+  border-radius: var(--najimu-radius-s);
+}
+
+/* High contrast: backgrounds are not drawn */
+@media (forced-colors: active) {
+  .item.is-selected {
+    color: HighlightText;
+    forced-color-adjust: none;
+    background: Highlight;
+  }
+
+  .dot {
+    forced-color-adjust: none;
+    background: CanvasText;
+  }
+
+  .is-selected > .dot {
+    background: HighlightText;
+  }
+}
