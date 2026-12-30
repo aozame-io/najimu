@@ -48,6 +48,19 @@ export const Percent: StoryObj<HeatmapProps> = {
   },
 };
 
+/** Long names are written over the edges of their place. The last one ends with the fields. */
+export const LongNames: StoryObj<HeatmapProps> = {
+  args: {
+    label: 'Merged by week',
+    columns: ['June 1', 'June 8', 'June 15', 'June 22', 'June 29', 'July 6, 2026'],
+    rowLabel: 'Team',
+    rows: [
+      { label: 'Design', values: [3, 5, 2, 8, 6, 9] },
+      { label: 'Platform', values: [7, 4, 6, 1, 3, 2] },
+    ],
+  },
+};
+
 /** Numbers that are already there stay while newer ones are on their way, and the words are below. */
 export const Loading: StoryObj<HeatmapProps> = {
   args: { loading: 'Loading the orders' },

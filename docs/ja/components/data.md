@@ -405,6 +405,8 @@ export default function Files() {
 
 行にリンクやバッジなどを足すときは、`children` で中身を描きます。行で Enter を押すと、中の最初のリンクかボタンが押されます。項目は何千あってもかまいません。見える分を先に出し、残りをすぐ後から足すので、ブラウザーの検索でも全部見つかります。
 
+開いている行が 2,000 を超えると、速さを保つために、見えている所の近くの行だけをページに置きます。残りの行は、ブラウザーの検索でも印刷でも出ないので、絞り込む欄を付けてください。キーではどの行にも行けて、`selected` で選んだ行はいつもページにあります。`DragArea` の中では、何行あっても全部を置きます。
+
 <!-- props: Tree TreeItem -->
 
 ### 開いたときに中身を取ってくるフォルダ {#folders-that-are-fetched-when-they-are-opened}
@@ -1078,4 +1080,4 @@ export default function Results() {
 
 <!-- props: Highlight -->
 
-<!-- translated from: 72e0bc59b71c -->
+<!-- translated from: 3b044710a5bb -->

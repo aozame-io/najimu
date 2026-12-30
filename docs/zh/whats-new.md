@@ -5,10 +5,18 @@
 
 ```sh
 bun add @najimu/ui         # 0.2.0
-bun add @najimu/ui@alpha   # 0.2.1-alpha.2
+bun add @najimu/ui@alpha   # 0.2.1-alpha.3
 ```
 
 应用中所有 `@najimu` 包都要使用相同的版本。
+
+## 0.2.1-alpha.3 {#021-alpha3}
+
+- `Tabs` 和 `TabList` 加上 `vertical` 后，标签在内容旁边纵向排列，用上下方向键移动。参见[标签](./components/navigation.md#views-of-one-page)
+- `Tree` 展开的行超过 2,000 行时，页面上只有看得见的部分附近的行，保持流畅。其余的行用浏览器的查找找不到，打印时也不会出现，请加一个筛选栏
+- 在 Mac 和 Linux 应用的 WebView 中，`DocumentTabs` 和带 `transfer` 的 `DragArea` 现在可以连续拖动。刚进入列表就松开时，内容也不再丢失
+- 图表右端较长的名称（如“6/9（周二）”）不再超出图表而导致窄屏横向滚动。在手机上，如果会与前一个名称重叠，则不写最后一个名称
+- `@najimu/markdown` 内的 marked 升级到 18.4.4：很长的列表和引用不再容易变慢，表格、链接和强调的一些少见写法也能正确解析
 
 ## 0.2.1-alpha.2 {#021-alpha2}
 
@@ -194,4 +202,4 @@ bun add @najimu/ui@alpha   # 0.2.1-alpha.2
 - [0.1.1](https://github.com/aozame-io/najimu/releases/tag/v0.1.1)：修正了 `Carousel` 和 `EventTimeline`，`ScatterChart` 可以使用日期和时间，并加入了[检查页面的工具](./components/page-tools.md)
 - [0.1.0](https://github.com/aozame-io/najimu/releases/tag/v0.1.0)：第一个版本
 
-<!-- translated from: 922193c0e4a4 -->
+<!-- translated from: 56a9d84c83ef -->

@@ -403,6 +403,8 @@ export default function Files() {
 
 要在行里放链接、徽标等更多内容，请用 `children` 来绘制。在行上按 Enter 会按下其中第一个链接或按钮。有几千个项目也没问题：先显示看得见的部分，其余随后补上，所以浏览器的查找也能找到全部项目。
 
+显示的行超过 2,000 行时，为了保持流畅，页面上只有看得见的部分附近的行。其余的行用浏览器的查找找不到，打印时也不会出现，请为树加一个筛选栏。按键可以到达所有行，用 `selected` 选中的行也始终在页面上。在 `DragArea` 中，无论有多少行，都会全部放在页面上。
+
 <!-- props: Tree TreeItem -->
 
 ### 打开时才获取内容的文件夹 {#folders-that-are-fetched-when-they-are-opened}
@@ -1069,4 +1071,4 @@ export default function Results() {
 
 <!-- props: Highlight -->
 
-<!-- translated from: 72e0bc59b71c -->
+<!-- translated from: 3b044710a5bb -->

@@ -82,6 +82,7 @@ export default {
   Shares: { ja: '割合', zh: '比例' },
   Editing: { ja: '編集中', zh: '编辑中' },
   'No Widgets': { ja: 'ウィジェットが無いとき', zh: '没有小组件时' },
+  'Long Names': { ja: '長い名前', zh: '较长的名称' },
   Logarithmic: { ja: '対数の軸', zh: '对数轴' },
   Colors: { ja: '色を変える', zh: '更改颜色' },
   Pressed: { ja: '押して開く', zh: '按下打开' },
