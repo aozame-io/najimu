@@ -367,6 +367,92 @@ figure.chart.is-quiet .tip {
   border-radius: var(--najimu-radius-s);
 }
 
+/* When something happened. A line of its own kind: those of the values are dashed and go across */
+.event {
+  --mark: var(--najimu-text-muted);
+
+  position: absolute;
+  inset-block: 0;
+  border-inline-start: 1px solid var(--mark);
+}
+
+.event::before,
+.flag {
+  print-color-adjust: exact;
+  background: var(--mark, var(--najimu-text-muted));
+  clip-path: polygon(0 0, 100% 0, 50% 100%);
+}
+
+.event::before {
+  position: absolute;
+  inset-block-start: 0;
+  inset-inline-start: -5px;
+  width: 9px;
+  height: 7px;
+  content: "";
+}
+
+.event.is-span {
+  print-color-adjust: exact;
+  background: color-mix(in srgb, var(--mark) 14%, transparent);
+  border-inline-end: 1px solid var(--mark);
+}
+
+.flag {
+  --mark: initial;
+
+  flex: none;
+  width: 10px;
+  height: 7px;
+}
+
+/* Of a row: the flag stands on the plot, where no bar is over it, and the line goes down behind the bars */
+.events > .event {
+  inset-block-start: -7px;
+}
+
+.has-events {
+  padding-block-start: calc(var(--najimu-space-m) + 1lh);
+}
+
+/* The room from one line to the next. What has not enough of it is cut */
+.event-names {
+  position: absolute;
+  inset-block-end: calc(100% + 7px);
+  display: flex;
+  container-type: inline-size;
+  color: var(--najimu-text);
+  white-space: nowrap;
+  pointer-events: none;
+}
+
+/* It starts or ends with the flag */
+.event-names > span {
+  min-width: 0;
+  padding-inline-end: var(--najimu-space-m);
+  margin-inline: calc(-1 * var(--najimu-space-xs)) auto;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.event-names > .is-end {
+  padding-inline: var(--najimu-space-m) 0;
+  margin-inline: auto calc(-1 * var(--najimu-space-xs));
+}
+
+/* With no room for a few letters there is no name: the flag stays, and the name is with the numbers on hover */
+@container (max-width: 4em) {
+  .event-names > span {
+    display: none;
+  }
+}
+
+@container (max-width: 8em) {
+  .are-two > span {
+    display: none;
+  }
+}
+
 .names {
   display: grid;
   grid-column: 2;
@@ -525,7 +611,8 @@ figure.chart.is-quiet .tip {
     padding: var(--najimu-space-2xs) 0 0;
   }
 
-  .is-filling > .body > :not(.plot) {
+  .is-filling > .body > :not(.plot),
+  .is-filling .event-names {
     display: none;
   }
 

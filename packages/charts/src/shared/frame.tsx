@@ -21,6 +21,8 @@ import {
   type ChartRow,
   type ChartSeries,
 } from './data';
+import { EventLines, EventTexts } from './eventLines';
+import { eventsOf, type ChartEvent } from './events';
 import { MarkLines, MarkTexts } from './marks';
 import { Numbers } from './numbers';
 import { colorNameOf, legendOf, rowColorsOf } from './rowColors';
@@ -51,6 +53,8 @@ export type ChartProps = {
   max?: number;
   /** Lines across the plot at a number that matters, such as a goal. The value axis reaches them, unless `min` or `max` leave them out. */
   marks?: readonly ChartMark[];
+  /** What happened at a row, such as a release: a line at its place, with its name above the plot, on hover and in the table. */
+  events?: readonly ChartEvent[];
   /**
    * The height of the plot in pixels, without the legend and the names. Left out, 200.
    * `fill` takes the height of what the chart is in, which has to have one, as a widget of a dashboard does.
@@ -123,6 +127,7 @@ export function Frame({
   series,
   format,
   marks: given,
+  events: happened = NONE,
   height = 200,
   mark,
   legend = series.length > 1 || (mark === 'bar' && series.some(({ rowColors }) => rowColors)),
@@ -179,6 +184,8 @@ export function Frame({
     }),
   );
   const marks = knownMarks(given);
+  const events = eventsOf(data, x, happened);
+  const hasEvents = events.some((each) => each.length > 0);
   const [every, everyNarrow] = [
     namedEvery(names.length, mostNames ?? NAMES),
     namedEvery(names.length, (mostNames ?? NAMES) / 2),
@@ -207,7 +214,10 @@ export function Frame({
           ))}
         </ul>
       ) : null}
-      <div className={s['body']} aria-hidden={onOpen === undefined ? 'true' : undefined}>
+      <div
+        className={cx(s['body'], hasEvents && s['has-events'])}
+        aria-hidden={onOpen === undefined ? 'true' : undefined}
+      >
         <div className={s['axis']} aria-hidden="true">
           {scale.ticks.map((tick) => (
             <span key={tick} className={s['tick']}>
@@ -223,9 +233,10 @@ export function Frame({
               style={{ bottom: `${placeOf(scale, tick)}%` }}
             />
           ))}
+          {hasEvents ? <EventLines events={events} /> : null}
           {under}
           <Columns
-            {...{ label, data, names, series, notes, renderColumn, onOpen }}
+            {...{ label, data, names, series, notes, events, renderColumn, onOpen }}
             texts={values.map((row) =>
               row.map((value, at) => (value === null ? '–' : write(value, at))),
             )}
@@ -267,6 +278,7 @@ export function Frame({
         </div>
       </div>
       <MarkTexts marks={marks} write={writerOf(locale, axisFormat ?? format)} />
+      {hasEvents ? <EventTexts {...{ events, names }} /> : null}
       {said.map((text) => (
         <div key={text} className={s['hidden']}>
           {text}
@@ -274,7 +286,7 @@ export function Frame({
       ))}
       <Numbers
         isOpenable={table}
-        {...{ label, xLabel, tableLabel, locale, names, series, values, notes, write }}
+        {...{ label, xLabel, tableLabel, locale, names, events, series, values, notes, write }}
       />
       {state}
     </figure>

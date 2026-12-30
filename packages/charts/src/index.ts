@@ -15,6 +15,7 @@ export type {
   ChartRow,
   ChartSeries,
 } from './shared/data';
+export type { ChartEvent } from './shared/events';
 export { DonutChart, type DonutChartProps } from './basic/donutChart';
 export type { ChartProps } from './shared/frame';
 export type { HistogramBin } from './spread/bins';

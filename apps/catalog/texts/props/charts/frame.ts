@@ -1,5 +1,10 @@
 /** The descriptions of the props in frame of charts. */
 export default {
+  'What happened at a row, such as a release: a line at its place, with its name above the plot, on hover and in the table.':
+    {
+      ja: '行に起きた、リリースのような出来事。その位置に線を引き、名前をグラフの上と、触れたときの数と、表に書きます。',
+      zh: '某一行发生的事，如发布：在该位置画一条线，名称写在图的上方、悬停时的数值旁和表格中。',
+    },
   'What the chart shows, in a few words: its name for screen readers, and the caption of its table.':
     {
       ja: 'チャートが何を表すかを短く書きます。スクリーンリーダーが読む名前と、表のキャプションになります。',

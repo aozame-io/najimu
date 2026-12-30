@@ -4,6 +4,8 @@ import { useState, type ReactElement } from '#jsx';
 
 import { cx, styleOf } from '../shared/cx';
 import type { ChartRow, ChartSeries } from '../shared/data';
+import { EventRows } from '../shared/eventLines';
+import type { ChartEvent } from '../shared/events';
 
 import s from '../shared/chart.module.css';
 
@@ -15,6 +17,8 @@ type ColumnsProps = {
   /** The numbers as they are written, by row and series. */
   texts: readonly (readonly string[])[];
   notes: readonly (readonly string[])[];
+  /** What happened at each row. */
+  events: readonly (readonly ChartEvent[])[];
   /** Lines are read at a place, not on a mark. */
   hasLine: boolean;
   renderKey: (row: number, at: number) => ReactElement;
@@ -27,6 +31,8 @@ type KeyPress = Pick<
   KeyboardEvent,
   'key' | 'ctrlKey' | 'metaKey' | 'altKey' | 'shiftKey' | 'preventDefault'
 > & { currentTarget: EventTarget | null };
+
+const NONE: readonly never[] = [];
 
 const STEPS: Readonly<Record<string, (at: number, last: number) => number>> = {
   ArrowRight: (at, last) => Math.min(last, at + 1),
@@ -43,6 +49,7 @@ export function Columns({
   series,
   texts,
   notes,
+  events,
   hasLine,
   renderKey,
   renderColumn,
@@ -63,6 +70,7 @@ export function Columns({
   const said = (row: number): string =>
     [
       names[row] ?? '',
+      ...(events[row] ?? []).map((event) => event.label),
       ...series.map((one, at) =>
         [one.label, texts[row]?.[at], notes[row]?.[at]].filter(Boolean).join(' '),
       ),
@@ -102,6 +110,7 @@ export function Columns({
           >
             <div className={s['tip']}>
               {name}
+              <EventRows events={events[row] ?? NONE} />
               {series.map(({ key, label: seriesName }, at) => {
                 const note = notes[row]?.[at] ?? '';
                 return (
