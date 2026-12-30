@@ -9,7 +9,7 @@ import { originalPages, type Part, partsOf, readSidebar } from '@najimu/docs';
 
 import docs from '../../apps/site/docs.config';
 import { LOCALES } from '../../apps/site/locales';
-import { exportedParts, UNWRITTEN } from '../../apps/site/parts';
+import { exportedParts } from '../../apps/site/parts';
 
 const DOCS = resolve(import.meta.dir, '../../docs');
 const PACKAGES = resolve(import.meta.dir, '../../packages');
@@ -32,12 +32,6 @@ beforeAll(async () => {
 test('部品と関数のどれにも、短いページがある', () => {
   expect(found.size).toBeGreaterThan(400);
   expect(options?.names().filter((name) => !found.has(name))).toEqual([]);
-});
-
-test('まだ書いていないことにした関数は、本当に書いていない', () => {
-  const texts = [...pages.values()].join('\n');
-  expect(UNWRITTEN.filter((name) => !exportedParts().has(name))).toEqual([]);
-  expect(UNWRITTEN.filter((name) => texts.includes(`\`${name}\``))).toEqual([]);
 });
 
 test('import 元のパッケージがある', async () => {

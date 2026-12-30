@@ -13,17 +13,6 @@ const ENTRIES = await Array.fromAsync(new Bun.Glob('*/types{,Rich}.ts').scan(ROO
 /** 部品の言葉の訳。使い方は、どれも docs/languages.md の 1 か所にある */
 const WORDS = /(?:Ja|ZhHans)$|^(?:en|ja|zhHans)$/u;
 
-/** まだガイドに書いていない関数。書いたら、ここから消す（tests/site/parts.test.ts が見る） */
-export const UNWRITTEN: readonly string[] = [
-  'columnLetters',
-  'frameLink',
-  'isSameQuote',
-  'lineAt',
-  'seekValues',
-  'useLocale',
-  'valueQuote',
-];
-
 type Exported = {
   /** `@najimu/files/react` */
   from: string;
@@ -110,7 +99,7 @@ function typesFor(
 const PACKAGES = /^(?!- ).*`@najimu\/ui`.*\(\.\.?\/(?:\.\.\/)?install\.md#packages\).*\n/mu;
 
 export const partsWith = (described: () => ReadonlyMap<string, Described>): PartsOptions => ({
-  names: () => [...exportedParts().keys()].filter((name) => !UNWRITTEN.includes(name)),
+  names: () => [...exportedParts().keys()],
   isAbout: (name, markdown) => {
     const own = ownNames(name);
     return markedIn(markdown).some((marked) => own.includes(marked));
@@ -125,7 +114,11 @@ export const partsWith = (described: () => ReadonlyMap<string, Described>): Part
     const isShown = own.some((one) => marked.has(one));
     // `FileBrowser<T extends FileItem>` の `FileItem` は、表には `T` としか出ない
     const others = types.filter((type) => !own.includes(type));
-    const found = [...(isShown ? [] : [name]), ...others, ...typesFor([name, ...others], all)];
+    const found = [
+      ...(isShown || !isComponent(name) ? [] : [name]),
+      ...others,
+      ...typesFor([name, ...others], all),
+    ];
     const missing = new Set(
       found.filter(
         (one) =>
