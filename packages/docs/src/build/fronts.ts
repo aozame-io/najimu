@@ -8,7 +8,7 @@ import { isHero } from './home';
 import { frontmatter } from './markdown';
 
 /** `text` is the page as written, that of the original where it has no translation. */
-const isFront = (docs: Docs, file: string, text: string): boolean => {
+export const isFront = (docs: Docs, file: string, text: string): boolean => {
   const source = translationOf(docs, file)?.source ?? file;
   return (
     docs.pages[source.replace(/\.md$/u, '')] !== undefined || isHero(frontmatter(text).data['hero'])

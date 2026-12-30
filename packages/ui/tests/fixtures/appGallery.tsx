@@ -9,6 +9,7 @@ import {
   ConfirmDialog,
   DataTable,
   DateRangePicker,
+  Dialog,
   FormField,
   ListBox,
   Menu,
@@ -74,6 +75,23 @@ const valuesOf = (form: unknown): string[][] =>
     : [];
 
 export function createAppGallery(useState: UseState) {
+  /** Closes its dialog itself, and says so in the same step. */
+  function Rename() {
+    const toast = useToast();
+    const [open, setOpen] = useState(false);
+    const save = (): void => {
+      setOpen(false);
+      toast('Renamed', { seconds: 60 });
+    };
+    return (
+      <>
+        <Button onClick={() => setOpen(true)}>Rename…</Button>
+        <Dialog title="A new name" open={open} onClose={() => setOpen(false)}>
+          <Button onClick={save}>Save the name</Button>
+        </Dialog>
+      </>
+    );
+  }
   return function AppGallery() {
     const [went, setWent] = useState<string[]>([]);
     const [sent, setSent] = useState<string[][]>([]);
@@ -99,6 +117,7 @@ export function createAppGallery(useState: UseState) {
               }
             >
               <Stack>
+                <Rename />
                 <Greet onUndo={() => setUndone(undone + 1)} />
                 <Pagination label="App pages" page={1} count={3} href="/orders?page={page}" />
                 <DataTable label="Rows" columns={COLUMNS} rows={ROWS} />

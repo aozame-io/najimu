@@ -45,6 +45,8 @@ export function needs(
   }: { version: string; dependencies: Versions; devDependencies: Versions },
   others: Versions = {},
 ): object {
+  // Only a package that draws at once, for print, needs it. Every React app for the browser has it
+  const optional = [...FRAMEWORKS, ...('react-dom' in devDependencies ? ['react-dom'] : [])];
   return {
     dependencies: Object.fromEntries(
       Object.entries(dependencies).map(([name, given]) => [
@@ -54,8 +56,8 @@ export function needs(
     ),
     peerDependencies: {
       ...others,
-      ...Object.fromEntries(FRAMEWORKS.map((name) => [name, since(devDependencies[name] ?? '')])),
+      ...Object.fromEntries(optional.map((name) => [name, since(devDependencies[name] ?? '')])),
     },
-    peerDependenciesMeta: Object.fromEntries(FRAMEWORKS.map((name) => [name, { optional: true }])),
+    peerDependenciesMeta: Object.fromEntries(optional.map((name) => [name, { optional: true }])),
   };
 }
