@@ -40,6 +40,33 @@ export default function OrderMenu() {
 
 <!-- props: Menu MenuItem -->
 
+### 菜单中的菜单 {#a-menu-in-a-menu}
+
+`SubMenu` 是在旁边打开更多项目的项目。右方向键进入，左方向键或 Escape 返回。
+
+```tsx file=src/PhotoMenu.tsx live=240
+import { FolderIcon } from '@najimu/icons/react';
+import { Menu, MenuItem, SubMenu } from '@najimu/ui/react';
+import { useState } from 'react';
+
+export default function PhotoMenu() {
+  const [folder, setFolder] = useState('Inbox');
+  return (
+    <Menu label={`In ${folder}`}>
+      <MenuItem title="Duplicate" onClick={() => {}} />
+      <SubMenu title="Move to" icon={<FolderIcon />}>
+        <MenuItem title="Work" onClick={() => setFolder('Work')} />
+        <MenuItem title="Travel" onClick={() => setFolder('Travel')} />
+      </SubMenu>
+    </Menu>
+  );
+}
+```
+
+也可以用在 `ContextMenu` 中。层数越多越难点中，大多数情况下一层就够。在手机上，项目在下方打开。
+
+<!-- props: SubMenu -->
+
 ## 从自己的元素打开菜单 {#a-menu-from-something-of-your-own}
 
 `Menu` 自带按钮。要从其他元素（例如带图片的名称）打开同样的列表，请把自己的 `<summary>` 和 `MenuBody` 放进 `MenuDetails`。
@@ -454,4 +481,4 @@ export default function Commands() {
 
 <!-- props: CommandPalette Command -->
 
-<!-- translated from: e0bd11047c20 -->
+<!-- translated from: a2700c5cf85d -->

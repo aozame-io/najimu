@@ -1,4 +1,4 @@
-import { menuItemForKey } from '../../shared/keys';
+import { MENU_ACTION, menuItemForKey } from '../../shared/keys';
 
 const EDGE = 6;
 const within = (start: number, size: number, room: number): number =>
@@ -72,9 +72,7 @@ export function holdContextMenu(area: HTMLElement): () => void {
     else next.focus();
   };
   const onClick = (e: MouseEvent): void => {
-    // One with a check mark (`menuitemcheckbox`) leaves it open, to choose more
-    const item = e.target instanceof Element ? e.target.closest('[role^="menuitem"]') : null;
-    if (item?.getAttribute('role') === 'menuitem') close();
+    if (e.target instanceof Element && e.target.closest(MENU_ACTION) !== null) close();
   };
   const onPress = (e: Event): void => {
     if (!(e.target instanceof Node && popup.contains(e.target))) close();

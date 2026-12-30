@@ -95,9 +95,24 @@ describe('a picture to press', () => {
     button.dispatchEvent(new KeyboardEvent('keydown', { key: 'ArrowRight', bubbles: true }));
     expect(onKeyDown).toHaveBeenCalledTimes(1);
   });
+  test('the small one only looks different', () => {
+    const card = (size?: 's' | 'm'): Element => {
+      draw(jsx(ui.PictureCard, { picture: jsx('svg', {}), title: 'Hills', size }));
+      return one('button');
+    };
+    const [usual, small] = [card().className, card('s')];
+    expect(card('m').className).toBe(usual);
+    expect(small.textContent).toBe('Hills');
+    expect(card('s').className).not.toBe(usual);
+  });
 });
 
 describe('a button for files', () => {
+  test('it asks for a folder', () => {
+    draw(jsx(ui.FileButton, { onFiles: mock(), directory: true, children: 'Folder…' }));
+    expect(one('input').hasAttribute('webkitdirectory')).toBe(true);
+  });
+
   const choose = (...files: File[]): void => {
     const input = one('input') as HTMLInputElement;
     Object.defineProperty(input, 'files', { configurable: true, value: files });

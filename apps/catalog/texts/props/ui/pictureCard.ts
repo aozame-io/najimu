@@ -1,5 +1,9 @@
 /** The descriptions of the props in pictureCard of ui. */
 export default {
+  '`s` for a narrow place, up to about 160px: smaller words, and less space around them.': {
+    ja: '160px くらいまでの狭い場所では `s`。文字が小さく、まわりの余白が狭くなります。',
+    zh: '约 160px 以内的较窄位置使用 `s`：文字更小，周围的留白更少。',
+  },
   'The one that is shown or worked on now.': {
     ja: 'いま表示しているもの、または作業しているもの。',
     zh: '当前显示或正在处理的项。',

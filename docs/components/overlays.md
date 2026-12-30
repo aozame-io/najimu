@@ -42,6 +42,33 @@ is `disabled` stays in the list, and the keys pass it by.
 
 <!-- props: Menu MenuItem -->
 
+### A menu in a menu
+
+`SubMenu` is an item that opens more items beside it. The right arrow goes in, the left one and Escape come back.
+
+```tsx file=src/PhotoMenu.tsx live=240
+import { FolderIcon } from '@najimu/icons/react';
+import { Menu, MenuItem, SubMenu } from '@najimu/ui/react';
+import { useState } from 'react';
+
+export default function PhotoMenu() {
+  const [folder, setFolder] = useState('Inbox');
+  return (
+    <Menu label={`In ${folder}`}>
+      <MenuItem title="Duplicate" onClick={() => {}} />
+      <SubMenu title="Move to" icon={<FolderIcon />}>
+        <MenuItem title="Work" onClick={() => setFolder('Work')} />
+        <MenuItem title="Travel" onClick={() => setFolder('Travel')} />
+      </SubMenu>
+    </Menu>
+  );
+}
+```
+
+It works in a `ContextMenu` too. One level is enough for most: each more is harder to hit. On a phone the items open below the item.
+
+<!-- props: SubMenu -->
+
 ## A menu from something of your own
 
 `Menu` has a button of its own. To open the same list from something else, such as a name with a picture, put your `<summary>` and a

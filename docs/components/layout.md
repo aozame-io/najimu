@@ -240,6 +240,8 @@ export default function Templates() {
 - It takes the attributes of a `<button>`, such as `onPointerDown` and `onKeyDown`, to drag it or to move it with the keys
 - To choose one in a form, use a [`ChoiceCard`](./choosing.md#choices-as-cards)
 
+In a narrow place, up to about 160px, give it `size="s"`: more of the name has room.
+
 <!-- props: PictureCard -->
 
 ## A box that keeps its shape

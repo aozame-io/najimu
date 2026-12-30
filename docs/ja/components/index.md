@@ -55,7 +55,7 @@
 
 ## ページの上に開く {#open-something-over-the-page}
 
-- `Dialog`、`ConfirmDialog`、`Drawer`、`Popover`、`HoverCard`、`ContextMenu`: [メニュー、ダイアログ、ポップオーバー](./overlays.md)
+- `Dialog`、`ConfirmDialog`、`Drawer`、`Popover`、`HoverCard`、`ContextMenu`、`SubMenu`: [メニュー、ダイアログ、ポップオーバー](./overlays.md)
 
 ## 移動する {#go-somewhere}
 
@@ -110,4 +110,4 @@
 
 - `Dice`、`rollDice`、`parseDice`: [ダイス](./dice.md)
 
-<!-- translated from: e68122069820 -->
+<!-- translated from: fdb4acc15748 -->

@@ -15,6 +15,7 @@ import { CUP, HILLS } from '../shared/pictures';
  * - The picture is for the eye alone: what it shows has to be in the words
  * - Attributes of a `<button>`, such as `onPointerDown` and `onKeyDown`, go to it: to drag it
  * - As wide as its place: put them in a `Grid`
+ * - `size="s"` for a narrow place, up to about 160px
  * - To choose one in a form, use `ChoiceCard`
  */
 const meta: Meta<PictureCardProps> = {
@@ -70,6 +71,12 @@ export const Current: StoryObj<PictureCardProps> = {
     await userEvent.click(card);
     await expect(card).toHaveAttribute('aria-current', 'true');
   }),
+};
+
+/** In a narrow panel: more of the name has room. */
+export const Small: StoryObj<PictureCardProps> = {
+  parameters: { place: 100 },
+  args: { size: 's', title: 'Hills at dusk', children: 'Today' },
 };
 
 /** The chosen one stays pressed. */

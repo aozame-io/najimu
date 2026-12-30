@@ -42,6 +42,33 @@ export default function OrderMenu() {
 
 <!-- props: Menu MenuItem -->
 
+### メニューの中のメニュー {#a-menu-in-a-menu}
+
+`SubMenu` は、横にさらに項目を開く項目です。右の矢印キーで中に入り、左の矢印キーか Escape で戻ります。
+
+```tsx file=src/PhotoMenu.tsx live=240
+import { FolderIcon } from '@najimu/icons/react';
+import { Menu, MenuItem, SubMenu } from '@najimu/ui/react';
+import { useState } from 'react';
+
+export default function PhotoMenu() {
+  const [folder, setFolder] = useState('Inbox');
+  return (
+    <Menu label={`In ${folder}`}>
+      <MenuItem title="Duplicate" onClick={() => {}} />
+      <SubMenu title="Move to" icon={<FolderIcon />}>
+        <MenuItem title="Work" onClick={() => setFolder('Work')} />
+        <MenuItem title="Travel" onClick={() => setFolder('Travel')} />
+      </SubMenu>
+    </Menu>
+  );
+}
+```
+
+`ContextMenu` の中でも使えます。深くなるほど押しにくくなるので、たいていは 1 段で足ります。スマホでは、項目の下に開きます。
+
+<!-- props: SubMenu -->
+
 ## 自分で作ったものから開くメニュー {#a-menu-from-something-of-your-own}
 
 `Menu` は自分のボタンを持っています。画像の付いた名前など、ほかのものから同じ一覧を開くには、`MenuDetails` に自分の `<summary>` と
@@ -458,4 +485,4 @@ Esc キーか、外側を押すと閉じます。`keys` はショートカット
 
 <!-- props: CommandPalette Command -->
 
-<!-- translated from: e0bd11047c20 -->
+<!-- translated from: a2700c5cf85d -->

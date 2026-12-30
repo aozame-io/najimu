@@ -4,6 +4,7 @@ import { safeProps, type SafeProps } from '#core/internal';
 import type { ReactNode } from '#jsx';
 
 import { cx } from '../../shared/dom';
+import type { Size } from '../../shared/look';
 import { ariaBool } from '../lib/aria';
 
 import s from './pictureCard.module.css';
@@ -24,6 +25,8 @@ export type PictureCardProps = Omit<
   current?: boolean | undefined;
   /** On or off, for one that stays chosen. Leave it out for one that only does something. */
   pressed?: boolean | undefined;
+  /** `s` for a narrow place, up to about 160px: smaller words, and less space around them. */
+  size?: Extract<Size, 's' | 'm'> | undefined;
 };
 
 /**
@@ -37,6 +40,7 @@ export function PictureCard({
   ratio = 16 / 9,
   current = false,
   pressed,
+  size,
   className,
   ...props
 }: PictureCardProps) {
@@ -44,7 +48,7 @@ export function PictureCard({
     <button
       type="button"
       {...safeProps(props)}
-      className={cx(s['card'], className)}
+      className={cx(s['card'], size === 's' && s['is-s'], className)}
       aria-current={current ? 'true' : undefined}
       aria-pressed={pressed === undefined ? undefined : ariaBool(pressed)}
     >

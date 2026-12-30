@@ -95,6 +95,8 @@ export function radioForKey(e: KeyEvent): number | undefined {
 }
 
 const MENU_ITEMS = '[role^="menuitem"]:not(:disabled)';
+/** What is chosen, and closes the menu. One that opens more items, or turns something on, leaves it open. */
+export const MENU_ACTION = '[role="menuitem"]:not([aria-haspopup])';
 const MENU_MOVES: Partial<Record<string, 'next' | 'previous' | 'first' | 'last'>> = {
   ArrowDown: 'next',
   ArrowUp: 'previous',
@@ -102,11 +104,21 @@ const MENU_MOVES: Partial<Record<string, 'next' | 'previous' | 'first' | 'last'>
   End: 'last',
 };
 
+/** The items of the menu that the focus is in, without those of the menus in it. */
+function itemsAround(menu: Element, focused: Element | null): HTMLElement[] {
+  const own = menu.matches('[role="menu"]') ? menu : menu.querySelector('[role="menu"]');
+  const level = menu.contains(focused) ? focused?.closest('[role="menu"]') : null;
+  const list = level !== null && level !== undefined && menu.contains(level) ? level : own;
+  return all(menu, MENU_ITEMS).filter(
+    (item) => list === null || item.closest('[role="menu"]') === list,
+  );
+}
+
 /** The item a key goes to in a menu: arrows, Home, End, or the next one that starts with the letter. */
 export function menuItemForKey(menu: Element, e: KeyEvent): HTMLElement | undefined {
   if (isShortcut(e)) return undefined;
-  const items = all(menu, MENU_ITEMS);
   const { activeElement } = document;
+  const items = itemsAround(menu, activeElement);
   const at = activeElement instanceof HTMLElement ? items.indexOf(activeElement) : -1;
   const move = MENU_MOVES[e.key];
   if (move !== undefined) return step(items, at, move);
@@ -185,7 +197,7 @@ export function holdMenu(details: HTMLDetailsElement, floats?: 'start' | 'end'):
     const list = menu();
     if (list === null || !(e.target instanceof Element)) return;
     if (list.contains(e.target)) {
-      if (e.target.closest('[role="menuitem"]') !== null) closeToButton();
+      if (e.target.closest(MENU_ACTION) !== null) closeToButton();
     } else if (e.detail === 0 && !details.open && !e.defaultPrevented) {
       // Opened with Enter, Space or a screen reader: on to the first action
       e.preventDefault();

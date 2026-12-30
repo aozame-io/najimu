@@ -54,7 +54,7 @@
 
 ## 在页面上方打开 {#open-something-over-the-page}
 
-- `Dialog`、`ConfirmDialog`、`Drawer`、`Popover`、`HoverCard`、`ContextMenu`：[菜单、对话框和弹出框](./overlays.md)
+- `Dialog`、`ConfirmDialog`、`Drawer`、`Popover`、`HoverCard`、`ContextMenu`、`SubMenu`：[菜单、对话框和弹出框](./overlays.md)
 
 ## 前往别处 {#go-somewhere}
 
@@ -109,4 +109,4 @@
 
 - `Dice`、`rollDice`、`parseDice`：[骰子](./dice.md)
 
-<!-- translated from: e68122069820 -->
+<!-- translated from: fdb4acc15748 -->
