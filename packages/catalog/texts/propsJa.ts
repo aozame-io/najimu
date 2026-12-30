@@ -65,8 +65,10 @@ export const PROPS_JA: Readonly<Record<string, string>> = {
     '`multiple` のときに、1 回で受け取る数。多いときは、先のものから受け取ります。',
   'Files that were not taken, and why each was not. Say so, with a `Notice`.':
     '受け取らなかったファイルと、それぞれの理由。`Notice` で伝えてください。',
-  'What stands below the column, in a last row: `(rows) => sum(rows)`. It gets the rows that are shown, after the filters. Of rows that come in pages these are only some: let your server count.':
-    '最後の行で、この列の下に出すもの。例: `(rows) => sum(rows)`。絞り込んだあとの、表示されている行を受け取ります。ページに分けた行では一部だけになるので、合計はサーバーで数えてください。',
+  'What stands below the column, in a last row: `(rows) => sum(rows)`. It gets the rows that pass the filters, also those that `showFirst` holds back. Of rows that come in pages these are only some: let your server count.':
+    '最後の行で、この列の下に出すもの。例: `(rows) => sum(rows)`。絞り込みに合う行を受け取ります。`showFirst` でまだ出していない行も入ります。ページに分けた行では一部だけになるので、合計はサーバーで数えてください。',
+  'How many rows show at first, of a long table. A button below shows as many again. The table sorts, filters and adds up all of `rows` before, so the first ones are the first of all.':
+    '行が多い表で、初めに出す行の数。下のボタンを押すと、同じ数ずつ増えます。並べ替え、絞り込み、合計は、先に `rows` の全部にかけます。出るのは、全部の行の中で上から順の行です。',
   'The user can hide it, with a button over the table. The first column always shows.':
     '表の上のボタンで、使う人がこの列を隠せます。最初の列はいつも出ます。',
   'More about a row, which opens below it with a button at its start. `null` for a row that has none. It is only asked for while the row is open.':

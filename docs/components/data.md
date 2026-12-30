@@ -237,10 +237,12 @@ export default function Invoices() {
 }
 ```
 
-- `total` on a column adds a last row. It gets the rows that are shown, so it follows the filters. When only some of the rows are there, take the
+- `total` on a column adds a last row. It gets the rows that pass the filters. When only some of the rows are there, take the
   number from your server
 - `details` puts a button before each row, which opens more about it below. It is called while the row is open, so it can also draw something that
   fetches its content
+- `showFirst={20}` shows the first 20 rows of a long table, with a button below for 20 more. Sorting, the filters and `total` still go over all rows, and
+  the box that chooses all takes only those that show
 - `hideable` on a column adds a button over the table to choose the columns. To remember them, keep `hidden` yourself and listen to `onHide`
 
 ### Tables on a phone
