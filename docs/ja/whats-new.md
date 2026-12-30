@@ -4,10 +4,21 @@
 [GitHub のリリース](https://github.com/aozame-io/najimu/releases)で見られます。
 
 ```sh
-bun add @najimu/ui   # 0.2.0
+bun add @najimu/ui         # 0.2.0
+bun add @najimu/ui@alpha   # 0.2.1-alpha.1
 ```
 
 アプリで使う `@najimu` のパッケージは、全部同じ版にそろえてください。
+
+## 0.2.1-alpha.1 {#021-alpha1}
+
+0.2.0 から上げるときに、書き直すところはありません。
+
+- `@najimu/heic` を入れると、iPhone の写真（HEIC）を開けないブラウザーでも、画像を出す部品で表示できます。`<UiProvider decodeImage={decodeHeic}>` と書きます。
+  [iPhone の写真](./components/media.md#photos-of-an-iphone)を見てください
+- `WidgetDashboard` で、ウィジェットを編集する欄に「複製」が付き、足したウィジェットの所まで画面が動いて少しの間目立ちます。小さい `DonutChart` の数字が輪に重ならなくなりました。
+  保存した並びの移し方は [`Dashboard` から移す](./components/dashboards.md#from-a-dashboard)を見てください
+- 幅 360px のスマホで、`DateRangePicker` の 2 つの日付とカレンダーのボタンが 1 行に収まります。画面の幅が 480px 以下のとき、すき間を詰め、指で使う端末の数字を 16px にします
 
 ## 0.2.0 {#020}
 
@@ -199,4 +210,4 @@ bun add @najimu/ui   # 0.2.0
 - [0.1.1](https://github.com/aozame-io/najimu/releases/tag/v0.1.1): `Carousel` と `EventTimeline` を直し、`ScatterChart` で日付と時刻を使えるようにしました。[ページを調べる道具](./components/page-tools.md)も入りました
 - [0.1.0](https://github.com/aozame-io/najimu/releases/tag/v0.1.0): 最初の版です
 
-<!-- translated from: 00d834f87a74 -->
+<!-- translated from: e6fde8a96d97 -->
