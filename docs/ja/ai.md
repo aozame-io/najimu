@@ -12,7 +12,7 @@ Claude Code のような AI のアシスタントは、Najimu のことをほと
 
 Build the screens with Najimu: `@najimu/ui` and the other `@najimu` packages.
 
-- Before you use a component, find its page in https://aozame-io.github.io/najimu/alpha/llms.txt and
+- Before you use a component, find its page in https://aozame-io.github.io/najimu/llms.txt and
   read it. It has examples and a table of the props.
 - Use no prop that is neither there nor in the types of the installed package, such as
   `node_modules/@najimu/ui/react/types/`.
@@ -30,11 +30,10 @@ Build the screens with Najimu: `@najimu/ui` and the other `@najimu` packages.
 
 1 ページだけ渡したいときは、題名の上の「ページをコピー」を押してください。同じ Markdown が、ページの URL と版を付けてコピーされます。
 
-| 版                                    | アドレス                                            |
-| ------------------------------------- | --------------------------------------------------- |
-| 正式版（`@najimu/ui`）                | <https://aozame-io.github.io/najimu/llms.txt>       |
-| アルファ版（`@najimu/ui@alpha`）      | <https://aozame-io.github.io/najimu/alpha/llms.txt> |
-| main ブランチ（npm にまだ無いものも） | <https://aozame-io.github.io/najimu/main/llms.txt>  |
+| 版                                    | アドレス                                           |
+| ------------------------------------- | -------------------------------------------------- |
+| 正式版（`@najimu/ui`）                | <https://aozame-io.github.io/najimu/llms.txt>      |
+| main ブランチ（npm にまだ無いものも） | <https://aozame-io.github.io/najimu/main/llms.txt> |
 
 アプリに入っている版のものを渡してください。違う版を読ませると、アプリに無い props を書いてしまいます。
 
@@ -44,7 +43,7 @@ Build the screens with Najimu: `@najimu/ui` and the other `@najimu` packages.
 カタログの中を探せます。部品を見つけ、props を読み、見本のコードを見られます。Claude Code では次のように足します。
 
 ```sh
-claude mcp add najimu -- bunx --package @soroe/soroe soroe mcp https://aozame-io.github.io/najimu/alpha/catalog/
+claude mcp add najimu -- bunx --package @soroe/soroe soroe mcp https://aozame-io.github.io/najimu/catalog/
 ```
 
 ほかのアシスタントでは、サーバーの一覧に次のように書きます。
@@ -59,7 +58,7 @@ claude mcp add najimu -- bunx --package @soroe/soroe soroe mcp https://aozame-io
         "@soroe/soroe",
         "soroe",
         "mcp",
-        "https://aozame-io.github.io/najimu/alpha/catalog/"
+        "https://aozame-io.github.io/najimu/catalog/"
       ]
     }
   }
@@ -67,7 +66,7 @@ claude mcp add najimu -- bunx --package @soroe/soroe soroe mcp https://aozame-io
 ```
 
 Bun が入っていないパソコンでは、`bunx` を `npx` に替えても動きます。その場合は最初に約 160 MB の Bun をダウンロードするので、始まるまで時間がかかります。
-版ごとのアドレスは上と同じ分け方で、`catalog/`、`alpha/catalog/`、`main/catalog/` です。
+版ごとのアドレスは上と同じ分け方で、`catalog/`、`main/catalog/` です。
 
 ## できたものを確かめる {#check-what-it-made}
 
@@ -79,4 +78,4 @@ Bun が入っていないパソコンでは、`bunx` を `npx` に替えても�
 
 Claude のアーティファクトでも、ビルドせずに Najimu を使えます。[Claude のアーティファクトとビルドしないページ](./artifacts.md)を見てください。
 
-<!-- translated from: af2c7d791129 -->
+<!-- translated from: 578a75ec6df4 -->
