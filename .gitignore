@@ -1,5 +1,7 @@
 node_modules
 /dist
+# 公開する tarball（release.yml の pack ジョブが作る）
+/release-tarballs
 coverage
 *.log
 .DS_Store
