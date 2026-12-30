@@ -36,6 +36,7 @@
   position: absolute;
   width: 10px;
   min-height: 2px;
+  print-color-adjust: exact;
   background: var(--mark);
   border-radius: calc(var(--najimu-radius-s) / 4);
 }

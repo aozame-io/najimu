@@ -203,6 +203,41 @@ export default function Sources() {
 }
 ```
 
+### 棒に重ねる線 {#a-line-over-the-bars}
+
+`shape: 'line'` を付けた系列は、棒の上に線で描きます。直近の数日の平均や、計画の数に使います。値の軸は棒と同じなので、棒と同じ種類の数を渡します。
+`stacked` のとき、線は積み上げに入りません。平均はグラフでは計算しないので、行のデータに入れてください。
+
+```tsx file=src/DailyOrders.tsx live=330
+import { BarChart } from '@najimu/charts/react';
+
+const counts = [4, 7, 3, 9, 12, 1, 0, 6, 8, 11, 5, 9, 2, 1];
+const days = counts.map((orders, at) => {
+  const week = counts.slice(at - 6, at + 1);
+  return {
+    day: `12/${at + 1}`,
+    orders,
+    // The first days have no whole week before them
+    mean: at < 6 ? null : week.reduce((sum, count) => sum + count, 0) / 7,
+  };
+});
+
+export default function DailyOrders() {
+  return (
+    <BarChart
+      label="Orders by day"
+      data={days}
+      x="day"
+      format={{ maximumFractionDigits: 1 }}
+      series={[
+        { key: 'orders', label: 'Orders' },
+        { key: 'mean', label: 'Mean of 7 days', shape: 'line' },
+      ]}
+    />
+  );
+}
+```
+
 ## 折れ線 {#lines}
 
 `LineChart` は数が順番（多くは時間）に沿ってどう変わるかを見せます。ポインターのある場所について、すべての系列の数が出ます。
@@ -965,9 +1000,14 @@ export const style = `<style>${css.join('\n')}</style>`;
 - `@najimu/core/styles.css` も 1 回入れます。どのチャートも使う `--najimu-` の変数が入っています。
 - **バンドラーでビルドするアプリでは使いません。** チャートが自分のスタイルを持ってくるので、同じスタイルが 2 回入ります。
 
+## 紙に印刷するとき {#on-paper}
+
+ブラウザーが背景を印刷しない設定でも、棒、色、凡例の印は紙に出ます。グラフは 2 ページに分かれません。
+閉じた表を開くリンクは紙に出ません。表の数も印刷するときは、表を開いておきます。
+
 ## ここに無いもの {#what-is-not-here}
 
 値の軸が 2 本あるチャートはありません。それにはチャートのライブラリを使い、上のチャートの色を渡してください。
 世界地図は [`@najimu/maps`](./maps.md) にあります。
 
-<!-- translated from: f5cbcfd9f631 -->
+<!-- translated from: 6a58baa2b635 -->

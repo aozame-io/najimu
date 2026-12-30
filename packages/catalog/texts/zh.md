@@ -2570,6 +2570,10 @@
 
 加上 `stacked` 后，各系列成为一根柱子的各个部分，柱子的高度是它们的总和。
 
+## charts-barchart--line-over
+
+带有 `shape: 'line'` 的系列画成柱子上方的线，与柱子共用数值轴，也不计入堆叠。这里是 7 天的平均值。
+
 ## charts-barchart--below-zero
 
 小于零的数从零线向下延伸。这里用 `format` 把数值写成金额。

@@ -4,6 +4,7 @@
   height: 4px;
   overflow: hidden;
   appearance: none;
+  print-color-adjust: exact;
   background: var(--najimu-track);
   border: 0;
   border-radius: var(--najimu-radius-s);

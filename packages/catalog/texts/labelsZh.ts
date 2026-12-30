@@ -30,6 +30,7 @@ export const NAMES_ZH: Readonly<Record<string, string>> = {
   Danger: '无法撤销的操作',
   Default: '默认',
   Grouped: '并排',
+  'Line Over': '柱子上方的线',
   Stacked: '堆叠',
   'Low Rows': '紧凑行',
   Styles: '样式',

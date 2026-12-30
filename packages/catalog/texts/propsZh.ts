@@ -1883,8 +1883,10 @@ export const PROPS_ZH: Readonly<Record<string, string>> = {
     '用于自己会显示标题的内容，如 `Stat`：标题只在 `editing` 时显示。',
   'Periods to choose with one press, beside the calendar: `Last 7 days`, `This month`.':
     '日历旁边一按即选的时间段，如 `Last 7 days`、`This month`。',
-  'In a line chart, a broken line: for what is not measured now, such as last month or a forecast.':
-    '在折线图中画成虚线：用于不是当前测得的数据，如上个月或预测。',
+  'In a bar chart, `line` draws it as a line over the bars, on the same axis: the mean of the last days, or a plan. It is no part of a stack. With `stacked="share"` its numbers are shares, such as `0.5`.':
+    '在柱状图中，`line` 把它画成柱子上方的线，与柱子共用数值轴：用于最近几天的平均值或计划值。它不计入堆叠。使用 `stacked="share"` 时，它的数字写成 `0.5` 这样的比例。',
+  'For a line, a broken one: for what is not measured now, such as last month or a forecast.':
+    '把线画成虚线：用于不是当前测得的数据，如上个月或预测。',
   'The key of a few words about each of its numbers, such as `of 4 calls` beside a share. They show after the number on hover and in the table. A row without them has only its number.':
     '每个数字的简短说明所在的键，例如比例旁边的“共 4 个电话”。悬停时和表格中显示在数字之后。没有说明的行只有数字。',
   'What it is, written on the line: `Goal`.': '这条线是什么，写在线上，如 `Goal`。',

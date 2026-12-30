@@ -30,6 +30,7 @@ export const NAMES_JA: Readonly<Record<string, string>> = {
   Danger: '取り消せない操作',
   Default: '基本',
   Grouped: '横に並べる',
+  'Line Over': '棒に重ねる線',
   Stacked: '積み上げ',
   'Low Rows': '行を詰める',
   Styles: 'スタイル',

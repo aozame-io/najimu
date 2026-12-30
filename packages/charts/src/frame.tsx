@@ -89,6 +89,8 @@ export type FrameProps = Omit<ChartProps, 'min' | 'max'> & {
   under?: ReactElement | undefined;
   /** How the numbers of the axis and of the marks are written, where they are no numbers of `data`. */
   axisFormat?: ChartFormat | undefined;
+  /** How the numbers of a series are written, where not as `format` says. */
+  formatOf?: ((at: number) => ChartFormat | undefined) | undefined;
   /** A few words after a number, before its `note`. */
   noteOf?: ((row: number, at: number) => string) | undefined;
   /** How many names fit below the plot. Left out, as many as short ones do. */
@@ -133,6 +135,7 @@ export function Frame({
   said = NONE,
   renderColumn,
   axisFormat,
+  formatOf,
   noteOf,
   onOpen,
   empty,
@@ -159,7 +162,9 @@ export function Frame({
       </figure>
     );
 
-  const write = writerOf(locale, format);
+  const writers = series.map((_, at) => writerOf(locale, formatOf?.(at) ?? format));
+  const write = (value: number, at: number): string => writers[at]?.(value) ?? '';
+  const isLine = (at: number): boolean => mark === 'line' || series[at]?.shape === 'line';
   const writeAxis = axisWriterOf(locale, axisFormat ?? format, scale);
   const names = data.map((row) => nameOf(row, x));
   const values = valuesOf(data, series);
@@ -180,8 +185,8 @@ export function Frame({
     <span
       className={cx(
         s['key'],
-        mark === 'line' && s['is-line'],
-        mark === 'line' && series[at]?.dashed === true && s['is-dashed'],
+        isLine(at) && s['is-line'],
+        isLine(at) && series[at]?.dashed === true && s['is-dashed'],
       )}
       style={mine === undefined ? markOf(colors[at] ?? '', at) : styleOf({ '--mark': mine })}
     />
@@ -217,7 +222,9 @@ export function Frame({
           {under}
           <Columns
             {...{ label, data, names, series, notes, renderColumn, onOpen }}
-            texts={values.map((row) => row.map((value) => (value === null ? '–' : write(value))))}
+            texts={values.map((row) =>
+              row.map((value, at) => (value === null ? '–' : write(value, at))),
+            )}
             hasLine={mark === 'line'}
             renderKey={(row, at) => key(at, rowColors[row]?.[at])}
           />
@@ -248,10 +255,7 @@ export function Frame({
           ))}
         </div>
       </div>
-      <MarkTexts
-        marks={marks}
-        write={axisFormat === undefined ? write : writerOf(locale, axisFormat)}
-      />
+      <MarkTexts marks={marks} write={writerOf(locale, axisFormat ?? format)} />
       {said.map((text) => (
         <div key={text} className={s['hidden']}>
           {text}

@@ -8,6 +8,7 @@ Try seven different looks on whole apps, and copy the code of the one you make, 
 ## Light and dark
 
 The theme is light, unless you give `UiProvider` another one: `dark`, or `system` to follow the setting of the device.
+On paper it is always light.
 Change it from anywhere inside with `useUi`, and save the choice in `onChange`:
 
 ```tsx file=src/ThemedApp.tsx

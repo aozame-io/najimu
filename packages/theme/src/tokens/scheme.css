@@ -7,6 +7,9 @@
   color-scheme: light;
 }
 
-[data-najimu-theme="dark"] {
-  color-scheme: dark;
+/* On paper too the dark theme is light, as in ./purpose.css */
+@media not print {
+  [data-najimu-theme="dark"] {
+    color-scheme: dark;
+  }
 }

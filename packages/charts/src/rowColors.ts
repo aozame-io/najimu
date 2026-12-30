@@ -17,8 +17,8 @@ function isColor(value: unknown): value is ChartColor {
   return typeof value === 'object' && value !== null && 'light' in value && 'dark' in value;
 }
 
-const ownOf = (row: ChartRow, { rowColor }: ChartSeries): string | undefined => {
-  const color = rowColor === undefined ? undefined : row[rowColor];
+const ownOf = (row: ChartRow, { rowColor, shape }: ChartSeries): string | undefined => {
+  const color = rowColor === undefined || shape === 'line' ? undefined : row[rowColor];
   return isColor(color) ? colorOf(color, 0) : undefined;
 };
 
@@ -58,7 +58,7 @@ export function legendOf(
   const colors = colorsOf(series);
   return series.flatMap((one, at): LegendEntry[] => {
     const own = { at, label: one.label, color: colors[at] ?? '' };
-    if (!hasRowColors || one.rowColors === undefined) return [own];
+    if (!hasRowColors || one.rowColors === undefined || one.shape === 'line') return [own];
     const named = one.rowColors.map(({ color, label }): LegendEntry => ({
       at,
       label,

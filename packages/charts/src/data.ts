@@ -17,7 +17,12 @@ export type ChartSeries = {
   label: string;
   /** Left out, the series take the chart colors in order: the first is 1, the second 2. */
   color?: ChartColor;
-  /** In a line chart, a broken line: for what is not measured now, such as last month or a forecast. */
+  /**
+   * In a bar chart, `line` draws it as a line over the bars, on the same axis: the mean of the last
+   * days, or a plan. It is no part of a stack. With `stacked="share"` its numbers are shares, such as `0.5`.
+   */
+  shape?: 'bar' | 'line';
+  /** For a line, a broken one: for what is not measured now, such as last month or a forecast. */
   dashed?: boolean;
   /**
    * The key of a few words about each of its numbers, such as `of 4 calls` beside a share. They show

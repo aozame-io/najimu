@@ -7,6 +7,7 @@ Najimu の色、大きさ、書体は、どれも `--najimu-` で始まる CSS �
 ## ライトとダーク {#light-and-dark}
 
 何も渡さなければ、テーマはライトです。変えるときは `UiProvider` に `dark` か `system` を渡します。`system` は端末の設定に合わせます。
+紙に印刷するときは、いつもライトです。
 中の部品からは `useUi` で変えられます。選んだものは `onChange` で保存します。
 
 ```tsx file=src/ThemedApp.tsx
@@ -339,4 +340,4 @@ export default function OwnButtons() {
 
 部品自身のクラス名（`najimu-button-btn` など）に CSS を書かないでください。内部の都合で付けた名前なので、どのバージョンでも変わることがあります。
 
-<!-- translated from: f102ce52a287 -->
+<!-- translated from: 1f2dc4fbe2ff -->
