@@ -251,6 +251,8 @@ export default function Invoices() {
 
 - `Table` に `narrow="stack"` を付けると、横には動きません。表の幅が 640px を切ると、行のセルが縦に積まれます。それぞれの `<td>` に列の名前を `data-label` で書くと、値の前に出ます
 
+場所の少ないパネルに置く `Table` には、`compact` を付けると行が低くなります。タッチの画面では、行の中のリンクを押せるように、ほかの表と同じ高さのままです。
+
 `TableSection` は、下に続く行をまとめる見出しです。区切りごとに `<tbody>` を分け、その最初の行に置きます。
 
 ```tsx file=src/Sections.tsx live
@@ -1031,4 +1033,4 @@ export default function Results() {
 
 <!-- props: Highlight -->
 
-<!-- translated from: 9cf88ae29152 -->
+<!-- translated from: 64f8c3d73f60 -->

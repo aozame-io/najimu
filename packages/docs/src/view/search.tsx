@@ -3,6 +3,7 @@
 import { CommandPalette, type Command } from '@najimu/ui/preact';
 import { useEffect, useMemo, useState } from 'preact/hooks';
 
+import { pageOf } from '../meaning/nearest';
 import type { Search } from '../search';
 import type { SearchRow } from '../slots';
 import type { Page } from './page';
@@ -45,6 +46,8 @@ function useSearch(url: string, open: boolean) {
   };
 }
 
+/** So many of the pages with the words help to order those with a similar meaning. */
+const WORDED = 10;
 const NONE: readonly SearchRow[] = [];
 /** Until the reader stops typing for a moment. */
 const PAUSE = 200;
@@ -92,7 +95,11 @@ export function SearchDialog({ page, open, onClose }: Props) {
   const here = guide === undefined ? undefined : `${folder}${guide}/`;
   const hits = useMemo(() => search?.withWords(text, here), [search, text, here]);
   const headings = useMemo(() => hits?.map(({ group, title }) => `${group} > ${title}`), [hits]);
-  const { ids, isAbove, isSlow, isLate } = useMeaning(page, { text, headings, here, open });
+  const worded = useMemo(
+    () => [...new Set(hits?.map(({ id }) => pageOf(id)))].slice(0, WORDED),
+    [hits],
+  );
+  const { ids, isAbove, isSlow, isLate } = useMeaning(page, { text, headings, worded, here, open });
   const near = search?.near(ids, words.searchNear) ?? [];
   const hasAbove = isAbove && near.length > 0;
   const ready = useSteady({ text, hasAbove, isSlow, isLate, first: hits?.[0]?.id });

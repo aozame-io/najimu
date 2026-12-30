@@ -3,6 +3,7 @@
 import { wordsOf } from '#core/internal';
 import { useEffect, useId, useLayoutEffect, useMemo, useRef, useState, type ReactNode } from '#jsx';
 
+import { isInConversion } from '../../src/keys';
 import { Options } from '../forms/options';
 import { VisuallyHidden } from '../layout/layout';
 import { keepFocus } from '../overlays/popup';
@@ -10,7 +11,7 @@ import { LIST_MOVES, moved, type ListItem } from '../select/listNav';
 import { optionId } from '../select/optionId';
 import { Avatar } from '../text/avatar';
 import { enCommon } from '../words/wordsCommon';
-import { isConverting, sendKeyOf, type SendKey } from './chatKeys';
+import { sendKeyOf, type SendKey } from './chatKeys';
 import { mentionAt, type Mention } from './mentionAt';
 
 import s from './chatMentions.module.css';
@@ -61,7 +62,7 @@ const picture = ({ person: { name, src } }: Item): ReactNode => (
 
 /** What is looked at in a key, before the field gets it. */
 const isPlainKey = (e: SendKey): boolean =>
-  !isConverting(e) && !e.altKey && !e.ctrlKey && !e.metaKey && !e.shiftKey;
+  !isInConversion(e) && !e.altKey && !e.ctrlKey && !e.metaKey && !e.shiftKey;
 
 /**
  * Around a `ChatInput`: writing `@` opens a list of people above the field. The arrows go through it,

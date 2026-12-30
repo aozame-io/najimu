@@ -3,6 +3,7 @@
 import { wordsOf } from '#core/internal';
 import { useEffect, useId, useLayoutEffect, useRef, useState } from '#jsx';
 
+import { isComposing } from '../../src/keys';
 import { LoadLine } from '../feedback/loadParts';
 import { loadState, type LoadProps } from '../feedback/loadState';
 import { TextField } from '../forms/field';
@@ -14,7 +15,6 @@ import { Dialog } from '../overlays/dialog';
 import { onPressBeside } from '../overlays/pressBeside';
 import {
   ARROWS,
-  isComposing,
   matching,
   moved,
   takeKey,

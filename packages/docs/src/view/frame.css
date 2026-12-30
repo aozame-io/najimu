@@ -70,7 +70,10 @@
   max-width: calc(var(--g-nav) - var(--najimu-control-m) - 3 * var(--najimu-space-m));
 }
 
-/* In a narrow window the version is only at the head of the menu, and the name is there where it fits: else the logo */
+/*
+ * In a narrow window the version is only at the head of the menu. A name that does not fit is cut off, and where less
+ * than a few letters of it would be left, the logo is alone
+ */
 @media (width <= 760px) {
   #guide header .g-version {
     display: none;
@@ -78,8 +81,20 @@
 
   #guide header .g-home {
     flex-wrap: wrap;
+    width: max-content;
+    max-width: 100%;
     height: var(--g-logo);
     overflow: hidden;
+  }
+
+  #guide header .g-home > :not(.g-logo) {
+    flex: 1 1 64px;
+    max-width: max-content;
+  }
+
+  /* A long name may come closer to the buttons */
+  #guide header > div:has(.g-head) {
+    margin-inline-end: -6px;
   }
 }
 

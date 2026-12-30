@@ -93,7 +93,7 @@ const lists = new Map<string, Promise<string[]>>();
 let latest = 0;
 
 async function answer(ask: Ask): Promise<void> {
-  const { id, language, text, here } = ask;
+  const { id, language, text, here, worded } = ask;
   latest = id;
   try {
     loading ??= load(ask);
@@ -103,7 +103,7 @@ async function answer(ask: Ask): Promise<void> {
     const rows = await list;
     // Only the last question, of those that came while it was loading
     if (id !== latest || text === '') return;
-    const near = nearest(await embed(text), vectors, rows, { count: SHOWN + 1, here });
+    const near = nearest(await embed(text), vectors, rows, { count: SHOWN + 1, here, worded });
     send({ type: 'near', id, found: near.filter((found) => found !== '').slice(0, SHOWN) });
   } catch (error) {
     console.error(error);

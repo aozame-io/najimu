@@ -1,4 +1,5 @@
 /** Keeps the panel of the guide editor over the page, and tells what is done in it. */
+import { isComposing } from '../../src/keys';
 import { holdLayer, ringAt } from './guideLayer';
 import { holdPick, nameOfPicked, type GuidePick } from './guidePick';
 import { findTarget } from './guideTarget';
@@ -83,7 +84,7 @@ export function holdEditor({ home, panel, ring }: EditorParts, events: EditorEve
     (e) => {
       const isSending = e.key === 'Enter' && e.target instanceof HTMLInputElement;
       // The panel may be in a dialog of the app: neither may close it or send its form
-      if (e.key === 'Escape' || (isSending && !e.isComposing)) e.preventDefault();
+      if (e.key === 'Escape' || (isSending && !isComposing(e))) e.preventDefault();
     },
     { signal },
   );

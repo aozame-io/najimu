@@ -1,7 +1,7 @@
 /** The viewer as it is drawn from src/: the row that searches the file. */
 import { afterEach, describe, expect, test } from 'bun:test';
 
-import { waitFor } from '../../../tests/dom';
+import { waitFor, IN_CONVERSION } from '../../../tests/dom';
 import { all, clear, named, one } from '../../../tests/stage';
 import { flush, scroller, show } from './drawn';
 import { a4, fakeEngine } from './fakeEngine';
@@ -48,6 +48,10 @@ describe('the search of the viewer', () => {
     named('Find in the file').click();
     await flush();
     await type('apple');
+    expect(status()).toBe('1 of 3');
+    // The Enter that takes a Japanese word, as Safari tells of it
+    press(field(), 'Enter', IN_CONVERSION);
+    await flush();
     expect(status()).toBe('1 of 3');
     press(field(), 'Enter');
     await flush();

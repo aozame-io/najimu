@@ -45,11 +45,19 @@ function place(el: HTMLElement, x: number, y: number, w: number, h: number): voi
 
 export type BoxSides = { margin: Sides; border: Sides; padding: Sides };
 
+/** How many milliseconds the label waits on each element, or `'off'` for none. */
+export type LabelDelay = number | 'off';
+
 export type HoverOverlayOptions = {
   /** The `data-*` attribute that marks the overlay, in camelCase. */
   name?: string;
   /** What the label says about an element. */
   label: (target: Element, boxes: BoxSides) => string | Node;
+  /**
+   * How many milliseconds the pointer or the focus is on an element before the label comes, or `'off'`
+   * for none. The boxes come at once. Left out, the label does too.
+   */
+  labelDelay?: LabelDelay | undefined;
   /** How far the label stays from the edges of the window, in pixels: `RULER_SIZE + 4` beside the rulers. */
   inset?: number;
   /** Told on every drawing which element it is on. */
@@ -71,7 +79,7 @@ export function describeBoxes(target: Element, { margin, border, padding }: BoxS
   ].join('\n');
 }
 
-type Overlay = { el: HTMLElement; draw: (target: Element | null) => void };
+type Overlay = { el: HTMLElement; draw: (target: Element | null, withLabel: boolean) => void };
 
 function createOverlay(options: HoverOverlayOptions): Overlay {
   const el = document.createElement('div');
@@ -94,7 +102,7 @@ function createOverlay(options: HoverOverlayOptions): Overlay {
     background: 'rgb(29 35 48 / 95%)',
     borderRadius: '0.33em',
   });
-  const draw = (target: Element | null): void => {
+  const draw: Overlay['draw'] = (target, withLabel) => {
     el.replaceChildren();
     options.onDraw?.(target);
     if (target === null) return;
@@ -129,9 +137,11 @@ function createOverlay(options: HoverOverlayOptions): Overlay {
       Math.max(0, r.width - b.left - b.right - p.left - p.right),
       Math.max(0, r.height - b.top - b.bottom - p.top - p.bottom),
     );
+    el.append(margin, border, padding, content);
+    if (!withLabel) return;
     label.style.fontSize = `${String(12 / canvasScale())}px`; // readable in a small canvas
     label.replaceChildren(options.label(target, { margin: m, border: b, padding: p }));
-    el.append(margin, border, padding, content, label);
+    el.append(label);
     const { offsetWidth: width, offsetHeight: height } = label;
     const below = r.bottom + m.bottom + 4;
     const inset = (options.inset ?? 4) / canvasScale();
@@ -169,6 +179,8 @@ export type HoverOverlay = {
   disable: () => void;
   /** Hides the boxes while something else is shown in their place. */
   setPaused: (paused: boolean) => void;
+  /** Changes `labelDelay`, also while the overlay is on. */
+  setLabelDelay: (delay: LabelDelay) => void;
 };
 
 /** Draws the overlay on the element under the pointer, or the one the Tab key went to, while enabled. */
@@ -176,28 +188,48 @@ export function createHoverOverlay(options: HoverOverlayOptions): HoverOverlay {
   let overlay: Overlay | undefined;
   let last: Element | null = null;
   let paused = false;
-  const redraw = (): void => overlay?.draw(paused ? null : last);
+  let delay = options.labelDelay ?? 0;
+  let hasWaited = false;
+  let timer: ReturnType<typeof setTimeout> | undefined;
+  const redraw = (): void => overlay?.draw(paused ? null : last, hasWaited);
+  /** Draws the boxes at once, and the label when it is time for it. */
+  const drawAnew = (): void => {
+    clearTimeout(timer);
+    hasWaited = delay !== 'off' && delay <= 0;
+    redraw();
+    if (hasWaited || delay === 'off' || last === null) return;
+    timer = setTimeout(() => {
+      hasWaited = true;
+      redraw();
+    }, delay);
+  };
   const onMove = (e: PointerEvent): void => {
     const target = elementAt(e.clientX, e.clientY);
     if (target === last || overlay === undefined) return;
     last = target === document.documentElement || target === document.body ? null : target;
-    redraw();
+    drawAnew();
   };
   const onLeave = (): void => {
     last = null;
-    redraw();
+    drawAnew();
   };
   const onFocus = (e: FocusEvent): void => {
     const [target] = e.composedPath();
     if (!(target instanceof Element) || !target.matches(':focus-visible')) return;
     if (e.target instanceof Element && isOurs(e.target)) return;
+    const draw = target === last ? redraw : drawAnew;
     last = target;
-    redraw();
+    draw();
   };
   return {
     setPaused(next): void {
       paused = next;
       redraw();
+    },
+    setLabelDelay(next): void {
+      if (next === delay) return;
+      delay = next;
+      drawAnew();
     },
     enable(): void {
       if (overlay !== undefined) return;
@@ -209,6 +241,7 @@ export function createHoverOverlay(options: HoverOverlayOptions): HoverOverlay {
       globalThis.addEventListener('scroll', redraw, true);
     },
     disable(): void {
+      clearTimeout(timer);
       overlay?.el.remove();
       overlay = undefined;
       last = null;

@@ -1,4 +1,5 @@
 /** The row of the search that Enter opens, while the pages with a similar meaning come above the others. */
+import { isComposing } from '@najimu/ui/preact/internal';
 import { useEffect, useState } from 'preact/hooks';
 
 /** So long after the rows have moved, a press may still be for what was there before. */
@@ -12,7 +13,7 @@ function stopClick(event: MouseEvent): void {
 }
 
 function stopEnter(event: KeyboardEvent): void {
-  if (event.key !== 'Enter' || event.isComposing) return;
+  if (event.key !== 'Enter' || isComposing(event)) return;
   event.preventDefault();
   event.stopPropagation();
 }

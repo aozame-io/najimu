@@ -7,18 +7,6 @@ export const typedOf = (field: HTMLTextAreaElement): Typed => ({
   end: field.selectionEnd,
 });
 
-/**
- * Whether the key belongs to the input method: Enter then takes a Japanese word and must not start
- * an item, and Ctrl+B must not write signs into a word that is not finished. Safari says 229 and
- * not `isComposing` for the Enter that ends a word.
- */
-export function isComposing(event: object): boolean {
-  const native = 'nativeEvent' in event ? event.nativeEvent : event;
-  if (!(native instanceof KeyboardEvent)) return false;
-  // oxlint-disable-next-line typescript/no-deprecated -- the only sign Safari gives for that Enter
-  return native.isComposing || native.keyCode === 229;
-}
-
 /** What is used of a key event, which each framework types in its own way. */
 export type FieldKeyEvent = Pick<
   KeyboardEvent,

@@ -43,8 +43,10 @@ export function openTextField(into: ParentNode, options: Options): TextField {
   el.addEventListener('keydown', (e) => {
     // These letters are no shortcuts of the page
     e.stopPropagation();
-    // The Enter that takes a word of an input method. Safari says so by the key code only
-    if (e.isComposing || e.key === 'å') return;
+    // The Enter that takes a word of an input method. Safari says so by the key code only. As in
+    // `isComposing` of @najimu/ui, which these scripts for any page do not load
+    // oxlint-disable-next-line typescript/no-deprecated, unicorn/prefer-keyboard-event-key -- the only sign Safari gives for that Enter
+    if (e.isComposing || e.keyCode === 229) return;
     if (e.key === 'Escape') end(false);
     else if (e.key === 'Enter' && !e.shiftKey) end(true);
     else return;

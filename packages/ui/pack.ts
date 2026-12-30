@@ -9,11 +9,11 @@ export const ui: Library = {
   own,
   source: 'jsx',
   hasInternal: true,
-  // `internal.ts` passes on something of dom.ts and edges.ts
+  // `internal.ts` passes on something of dom.ts, keys.ts and edges.ts
   scripts: [
     '*.ts',
     '*/*.{ts,tsx}',
-    '../src/{colorSpaces,dom,motion}.ts',
+    '../src/{colorSpaces,dom,keys,motion}.ts',
     '../src/deviceOf.ts',
     '../drag/edges.ts',
   ],

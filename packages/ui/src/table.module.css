@@ -197,3 +197,20 @@
     content: attr(data-label) ": " / "";
   }
 }
+
+/* Under a finger the rows stay as high as others: a link in a row has to be hit */
+@media not (pointer: coarse) {
+  .is-compact > .table > * > tr > :is(th, td) {
+    padding-block: var(--najimu-space-xs);
+  }
+
+  @container (width <= 640px) {
+    .stacks.is-compact > .table > tbody > tr {
+      padding-block: var(--najimu-space-xs);
+    }
+
+    .stacks.is-compact > .table > tbody > tr > :is(th, td) {
+      padding-block: 0;
+    }
+  }
+}

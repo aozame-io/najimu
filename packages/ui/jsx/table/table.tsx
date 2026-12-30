@@ -14,15 +14,17 @@ export type TableProps = {
    * row below each other. For `stack`, write the name of the column on each `<td>` as `data-label`.
    */
   narrow?: 'scroll' | 'stack';
+  /** Rows that are less high, for a panel with little room. On a touch screen they stay as high as others. */
+  compact?: boolean;
   /** `<thead>` and `<tbody>`. The first cell of a row is a `<th scope="row">` when it names the row. */
   children: ReactNode;
 };
 
 /** Rows of the same kind. A wide one scrolls sideways in its place, also with the keyboard. */
-export function Table({ label, narrow = 'scroll', children }: TableProps) {
+export function Table({ label, narrow = 'scroll', compact = false, children }: TableProps) {
   return (
     <div
-      className={cx(s['scroll'], narrow === 'stack' && s['stacks'])}
+      className={cx(s['scroll'], narrow === 'stack' && s['stacks'], compact && s['is-compact'])}
       role="region"
       aria-label={label}
       // oxlint-disable-next-line jsx-a11y/no-noninteractive-tabindex -- 横に長い表を、キーボードでも動かせるように

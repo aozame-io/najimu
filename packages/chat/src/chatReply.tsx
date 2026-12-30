@@ -4,7 +4,7 @@ import { wordsOf } from '#core/internal';
 import { ChevronLeftIcon, ChevronRightIcon, ThumbsDownIcon, ThumbsUpIcon } from '#icons';
 import { textAreaProps, useEffect, useRef, useState, type ReactElement } from '#jsx';
 import { Button, IconButton, VisuallyHidden } from '#ui';
-import { enCommon, cx, ariaBool, sendKeyOf, sends, type KeyOf } from '#ui/internal';
+import { enCommon, cx, ariaBool, isComposing, sendKeyOf, sends, type KeyOf } from '#ui/internal';
 
 import { enAssistant } from './wordsAssistant';
 import { enChat } from './wordsChat';
@@ -133,7 +133,7 @@ export function ChatEdit({
   };
   const onKeyDown = (e: KeyOf & { preventDefault: () => void }): void => {
     const key = sendKeyOf(e);
-    if (key.key === 'Escape' && !key.isComposing) {
+    if (key.key === 'Escape' && !isComposing(e)) {
       e.preventDefault();
       onCancel();
     } else if (sends(key, 'mod-enter', false)) {

@@ -183,12 +183,13 @@ const pairs: Record<string, () => [ComponentChildren, Element][]> = {
       jsx(ui.Table, {
         label,
         narrow,
+        compact: narrow === 'stack',
         children: jsx('tbody', {
           children: jsx(ui.TableSection, { columns: 2, nested: true, children }),
         }),
       }),
       dom.table(
-        { label, narrow },
+        { label, narrow, compact: narrow === 'stack' },
         dom.h('tbody', null, dom.tableSection({ columns: 2, nested: true }, children)),
       ),
     ]),

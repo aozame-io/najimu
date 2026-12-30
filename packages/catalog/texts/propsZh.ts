@@ -283,6 +283,8 @@ export const PROPS_ZH: Readonly<Record<string, string>> = {
     '横向排列时内容的对齐方式。`between` 会把第一个和最后一个推到两端。',
   'Where there is no room for the columns: `scroll` moves the table sideways, `stack` puts the cells of a row below each other. For `stack`, write the name of the column on each `<td>` as `data-label`.':
     '放不下所有列时：`scroll` 让表格横向滚动，`stack` 把一行的单元格上下排列。使用 `stack` 时，请在每个 `<td>` 上用 `data-label` 写出列名。',
+  'Rows that are less high, for a panel with little room. On a touch screen they stay as high as others.':
+    '降低行高，用于空间较小的面板。在触摸屏上与其他表格的行高相同。',
   'How many columns the table has.': '表格的列数。',
   'For a part of a section.': '用于分区中更小的部分。',
   'The name of the rows below it.': '下面这些行的名称。',

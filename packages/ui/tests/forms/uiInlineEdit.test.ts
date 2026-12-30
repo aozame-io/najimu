@@ -1,7 +1,7 @@
 /** Text that turns into a field where it stands. */
 import { afterEach, describe, expect, mock, test } from 'bun:test';
 
-import { setupDom, waitFor } from '../../../../tests/dom';
+import { setupDom, waitFor, IN_CONVERSION } from '../../../../tests/dom';
 import { all, clear, draw, one } from '../../../../tests/stage';
 
 setupDom();
@@ -10,8 +10,8 @@ const ui = await import('../../jsx/index');
 afterEach(clear);
 
 const field = (): HTMLInputElement => one('input') as HTMLInputElement;
-const press = (key: string): KeyboardEvent => {
-  const e = new KeyboardEvent('keydown', { key, bubbles: true, cancelable: true });
+const press = (key: string, more: KeyboardEventInit = {}): KeyboardEvent => {
+  const e = new KeyboardEvent('keydown', { key, bubbles: true, cancelable: true, ...more });
   field().dispatchEvent(e);
   return e;
 };
@@ -87,6 +87,16 @@ describe('text that turns into a field', () => {
     press('Enter');
     await waitFor(() => all('button').length === 1);
     expect(onSave).not.toHaveBeenCalled();
+  });
+  test('the Enter and the Escape of a conversion are not for the field', async () => {
+    const onSave = await start('Report');
+    type('計画');
+    // As Safari tells of the Enter that takes the word
+    expect(press('Enter', IN_CONVERSION).defaultPrevented).toBe(false);
+    expect(press('Escape', IN_CONVERSION).defaultPrevented).toBe(false);
+    expect([field().value, onSave.mock.calls.length]).toEqual(['計画', 0]);
+    press('Enter');
+    expect(onSave.mock.calls).toEqual([['計画']]);
   });
   test("other keys are the field's own", async () => {
     await start('Report');

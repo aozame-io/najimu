@@ -66,6 +66,15 @@ test('開いているガイドのページは、少しだけ先に来る', () =>
   expect(first(100, 50, 10)).toEqual(['ja/pwa/a']);
 });
 
+test('言葉でも見つかったページは、その順に、少しだけ先に来る', () => {
+  const rows = ['a#1', 'b#1', 'c'];
+  const order = (worded: string[], ...near: number[]) =>
+    nearest(new Float32Array([1]), new Int8Array(near), rows, { count: 3, worded });
+  expect(order([], 100, 95, 94)).toEqual(['a#1', 'b#1', 'c']);
+  expect(order(['c', 'b'], 100, 95, 94)).toEqual(['c', 'a#1', 'b#1']);
+  expect(order(['c'], 100, 95, 50)).toEqual(['a#1', 'b#1', 'c']);
+});
+
 test('nearest は、近い順に 1 ページ 1 つずつ選ぶ', () => {
   const vectors = new Int8Array([1, 0, 9, 0, 5, 0, 0, 9]);
   const rows = ['a#1', 'a#2', 'b#1', 'c'];
