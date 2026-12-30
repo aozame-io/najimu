@@ -7,22 +7,27 @@
  *
  * An open folder whose content did not come has one more row at its end, which says so.
  *
+ *
+ * With more than 2,000 rows only those near what is in sight are drawn, and those far from it go again:
+ *
+ *   in sight 9,000 to 9,020:  gap of 8,950, 120 rows, gap of 930
+ *
  * The rows that show are worked out here from the tree as it was made, not with the code under test.
  */
 import { describe, expect } from 'bun:test';
 
-import { integer, record, uniqueArray } from 'fast-check';
+import { array, integer, record, uniqueArray } from 'fast-check';
 
 import { oracle } from '../../../../tests/oracle';
 import { range } from '../../../../tests/range';
 import type { TreeItem } from '../../jsx/tree/treeNav';
-import { createTreeRows, type Part } from '../../jsx/tree/treeRows';
+import { createTreeRows, isGap, type Part } from '../../jsx/tree/treeRows';
 
 type View = { row: string } | { in: string; parts: Part<View>[] };
 
 const flat = (parts: Part<View>[]): (string | number)[] =>
   parts.flatMap((part) => {
-    if (typeof part === 'number') return [part];
+    if (isGap(part)) return [part.gap];
     return 'row' in part ? [part.row] : flat(part.parts);
   });
 const rowsOf = (parts: Part<View>[]): string[] =>
@@ -85,6 +90,8 @@ describe('the rows of a tree', () => {
       const draw = () =>
         rows.draw(shown, {
           selected: undefined,
+          seen: { list: undefined, ranges: [] },
+          all: false,
           at: current,
           by: undefined,
           row: ({ id }) => ({ row: id }),
@@ -93,7 +100,7 @@ describe('the rows of a tree', () => {
       let before: string[] = [];
       let round = draw();
       // oxlint-disable-next-line no-restricted-syntax -- draws again until the tree is whole, however many rounds it takes
-      for (; !round.isWhole; round = draw()) {
+      for (; round.next !== 'none'; round = draw()) {
         const now = rowsOf(round.parts);
         expect(total(round.parts)).toBe(expected.length);
         expect(now.length).toBeGreaterThan(before.length);
@@ -104,6 +111,77 @@ describe('the rows of a tree', () => {
       expect(flat(round.parts)).toEqual(expected);
       // Nothing changed: the same objects, which a framework leaves alone
       expect(draw().parts.every((part, i) => part === round.parts[i])).toBe(true);
+      await Promise.resolve();
+    },
+  });
+
+  oracle({
+    law: 'Of many rows, those in sight, chosen, around the chosen one and held are drawn, few others, and no place is lost',
+    authority: 'packages/ui/jsx/tree/tree.tsx, "only those near what is in sight are on the page"',
+    inputs: record({
+      files: integer({ min: 700, max: 1200 }),
+      sights: array(integer({ min: 0, max: 2000 }), { minLength: 1, maxLength: 3 }),
+      at: integer({ min: 0, max: 2 }),
+      held: integer({ min: 0, max: 2 }),
+    }),
+    edges: [
+      { files: 700, sights: [0], at: 0, held: 2 },
+      { files: 1200, sights: [0, 2000, 1000, 0], at: 2, held: 0 },
+    ],
+    check: async ({ files, sights, at, held }) => {
+      const folders = 3;
+      const rows = createTreeRows<TreeItem, View>();
+      const shown = rows.shown(treeOf(folders, files, []), ['f0', 'f1', 'f2']);
+      const filesIn = (f: number): string[] =>
+        range(0, files).map((i) => `f${String(f)}/${String(i)}`);
+      const places = range(0, folders).flatMap((f) => {
+        const own = filesIn(f);
+        own.unshift(`f${String(f)}`);
+        return own;
+      });
+      const [current, kept] = [`f${String(at)}/${String(files - 1)}`, `f${String(held)}/300`];
+      rows.hold('focus', kept);
+      const drawAt = (from: number, all = false) =>
+        rows.draw(shown, {
+          selected: undefined,
+          seen: { list: shown.list, ranges: [[from, from + 20]] },
+          all,
+          at: current,
+          by: undefined,
+          row: ({ id }) => ({ row: id }),
+          group: (id, parts) => ({ in: id, parts }),
+        });
+      sights.forEach((from) => {
+        const before = new Set(rowsOf(drawAt(places.indexOf(kept)).parts));
+        expect(before.has(kept)).toBe(true);
+        const { parts, next } = drawAt(from);
+        const now = new Set(rowsOf(parts));
+        expect(next).toBe('sight');
+        expect(total(parts)).toBe(places.length);
+        expect([...places.slice(from, from + 20), current, `f${String(at)}`, kept]).toSatisfy(
+          (needed: string[]) => needed.every((id) => now.has(id)),
+        );
+        // 500 on both sides of what is in sight and of the chosen one, at most
+        expect(now.size).toBeLessThan(2 * 1000 + 100);
+        // Each gap says which row it starts with
+        let place = 0;
+        const walk = (inside: Part<View>[]): void =>
+          inside.forEach((part) => {
+            if (isGap(part)) {
+              expect(part.from).toBe(place);
+              place += part.gap;
+            } else if ('row' in part) {
+              expect(part.row).toBe(places[place] ?? '');
+              place += 1;
+            } else walk(part.parts);
+          });
+        walk(parts);
+      });
+      // Where all are needed, they come in rounds as in a small tree
+      let round = drawAt(0, true);
+      // oxlint-disable-next-line no-restricted-syntax -- draws again until the tree is whole
+      for (; round.next !== 'none'; round = drawAt(0, true)) expect(round.next).toBe('round');
+      expect(rowsOf(round.parts)).toEqual(places);
       await Promise.resolve();
     },
   });

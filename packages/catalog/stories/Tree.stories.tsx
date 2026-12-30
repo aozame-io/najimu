@@ -36,7 +36,8 @@ const FILES: TreeItem[] = [
  * - For a plain list of places to go, use `NavList`
  * - Draw your own rows with `children`. If a row has links or buttons, Enter presses the first
  * - Thousands of rows are fine: what is in view comes first, the rest right after, so find in page
- *   works
+ *   works. With more than 2,000 rows open, only those near what is in view are on the page: add a
+ *   field to filter
  * - Content that is fetched when a folder is opened: `loading` and `error` of the item say how it goes
  */
 const meta: Meta<TreeProps> = {
@@ -107,7 +108,7 @@ export const OwnContent: StoryObj<TreeProps> = {
   },
 };
 
-/** Enough to be drawn in rounds. The accessibility check of all rows grows with their square: 5,500 took 12 seconds. */
+/** More than 2,000: only those near what is in view are drawn. The accessibility check of all rows grows with their square: 5,500 took 12 seconds. */
 const MANY: TreeItem[] = Array.from({ length: 200 }, (_, i) => ({
   id: `c${String(i)}`,
   title: `Component ${String(i)}`,
@@ -129,11 +130,17 @@ export const Thousands: StoryObj<TreeProps> = {
   play: async ({ canvas, userEvent }) => {
     await userEvent.tab();
     await userEvent.keyboard('{End}');
-    // 2,200 rows: a busy machine takes longer than the usual second
+    // A busy machine takes longer than the usual second
     const slow = { timeout: 10_000 };
-    const busy = (): boolean => canvas.getByRole('tree').hasAttribute('aria-busy');
     await waitFor(() => expect(document.activeElement).toHaveTextContent('Story 199.9'), slow);
-    await waitFor(() => expect(busy()).toBe(false), slow);
+    const tree = canvas.getByRole('tree');
+    await expect(tree.querySelectorAll('[role="treeitem"]').length).toBeLessThan(1500);
+    // Somewhere in the middle, where nobody was: the rows come as it gets into view
+    const row = 36;
+    const { top } = tree.getBoundingClientRect();
+    scrollBy({ top: top + 1100 * row, behavior: 'instant' });
+    const inView = () => document.elementFromPoint(tree.getBoundingClientRect().left + 40, 100);
+    await waitFor(() => expect(inView()?.closest('[role="treeitem"]')).not.toBeNull(), slow);
   },
 };
 

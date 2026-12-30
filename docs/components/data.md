@@ -406,6 +406,10 @@ The right arrow opens a folder, the left one closes it, and letters go to the ne
 
 To put more in a row, such as a link or a badge, draw it with `children`. Enter on the row presses the first link or button in it. Thousands of items are fine: those in sight come first and the others right after, so the search of the browser finds them all.
 
+When more than 2,000 rows show, only those near what is in sight are on the page, so that it stays fast. The search of the browser and
+a printed page then do not have the others: give the tree a field that filters. The keys reach all rows, and a row that you choose with
+`selected` is always on the page. In a `DragArea` all rows are, however many there are.
+
 <!-- props: Tree TreeItem -->
 
 ### Folders that are fetched when they are opened
