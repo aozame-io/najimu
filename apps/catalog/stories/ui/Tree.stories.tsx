@@ -1,6 +1,15 @@
 /** @jsxImportSource #jsx */
-import { ComponentIcon, FileIcon, FileTextIcon, FolderIcon } from '@najimu/icons';
-import { Dot, Tree, type TreeItem, type TreeProps, type TreeRow } from '@najimu/ui/preact';
+import { ComponentIcon, EllipsisIcon, FileIcon, FileTextIcon, FolderIcon } from '@najimu/icons';
+import {
+  Badge,
+  Dot,
+  Menu,
+  MenuItem,
+  Tree,
+  type TreeItem,
+  type TreeProps,
+  type TreeRow,
+} from '@najimu/ui/preact';
 import type { Meta, StoryObj } from '@soroe/soroe';
 import { expect, fn, waitFor } from '@soroe/soroe/test';
 
@@ -34,6 +43,7 @@ const FILES: TreeItem[] = [
  *   the first letters of a title move too
  * - The Tab key stops at one place only
  * - For a plain list of places to go, use `NavList`
+ * - An item takes `href`, a `mark`, `actions` and headings (`section`), as in a `NavList`
  * - Draw your own rows with `children`. If a row has links or buttons, Enter presses the first
  * - Thousands of rows are fine: what is in view comes first, the rest right after, so find in page
  *   works. With more than 2,000 rows open, only those near what is in view are on the page: add a
@@ -106,6 +116,72 @@ export const OwnContent: StoryObj<TreeProps> = {
     await userEvent.keyboard('{Enter}');
     await waitFor(() => expect(location.hash).toBe('#src/keys'));
   },
+};
+
+const actionsFor = (name: string) => (
+  <Menu label={`Actions for ${name}`} icon={<EllipsisIcon />} size="s" align="end">
+    <MenuItem title="Copy the link" />
+    <MenuItem title="Rename" />
+  </Menu>
+);
+const page = (id: string, title: string, tone: 'success' | 'danger'): TreeItem => ({
+  id,
+  title,
+  href: `#${id}`,
+  icon: <FileIcon />,
+  mark: <Badge tone={tone}>{tone === 'success' ? 'Passed' : 'Failed'}</Badge>,
+  actions: actionsFor(title),
+});
+const PARTS: TreeItem[] = [
+  {
+    id: 'forms',
+    title: 'Forms',
+    section: true,
+    children: [
+      {
+        ...page('button', 'Button', 'danger'),
+        icon: <ComponentIcon />,
+        children: [page('small', 'Small', 'success'), page('busy', 'Busy', 'danger')],
+      },
+      page('field', 'Text field', 'success'),
+    ],
+  },
+  {
+    id: 'data',
+    title: 'Data',
+    section: true,
+    children: [page('table', 'Table', 'success')],
+  },
+];
+
+/**
+ * The title is a link, with a mark and buttons after it, and headings are over the rows. The arrows go
+ * from row to row and pass the headings by. Enter opens the link, and Tab goes on to the buttons.
+ */
+export const WithActions: StoryObj<TreeProps> = {
+  args: { label: 'Parts', items: PARTS, expanded: ['button'], selected: 'small' },
+  render: (args) => <Files {...args} />,
+  play: inEnglish(async ({ canvas, userEvent }) => {
+    const item = (name: string) => canvas.getByRole('treeitem', { name });
+    await expect(canvas.getByRole('group', { name: 'Data' })).toContainElement(
+      item('Table Passed'),
+    );
+    await userEvent.tab();
+    await expect(item('Small Passed')).toHaveFocus();
+    await userEvent.keyboard('{Enter}');
+    await waitFor(() => expect(location.hash).toBe('#small'));
+    await userEvent.tab();
+    const button = canvas.getByTitle('Actions for Small');
+    await expect(button).toHaveFocus();
+    await userEvent.keyboard('{ArrowDown}');
+    const copy = item('Small Passed').querySelector('[role="menuitem"]');
+    await waitFor(() => expect(copy).toHaveFocus());
+    await userEvent.keyboard('{Escape}');
+    await expect(button).toHaveFocus();
+    item('Small Passed').focus();
+    await userEvent.keyboard('{ArrowDown}{ArrowDown}{ArrowDown}');
+    await waitFor(() => expect(item('Table Passed')).toHaveFocus());
+  }),
 };
 
 /** More than 2,000: only those near what is in view are drawn. The accessibility check of all rows grows with their square: 5,500 took 12 seconds. */
