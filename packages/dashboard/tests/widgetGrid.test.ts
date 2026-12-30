@@ -6,6 +6,7 @@ import {
   cellsOf,
   extentOf,
   flowed,
+  gapIn,
   gapOf,
   limitsOf,
   nameFor,
@@ -137,6 +138,15 @@ describe('another size', () => {
 });
 
 describe('how many columns there are', () => {
+  test('leaves less room between them than they take, however many there are', () => {
+    expect(gapIn(1000, 60, 16)).toBe(8);
+    [46, 63, 200].forEach((columns) => {
+      const gap = gapIn(360, columns, 16);
+      expect(gap).toBeGreaterThan(0);
+      expect(gap * (columns - 1)).toBeLessThan(360);
+    });
+  });
+
   const show = (width: number | undefined, extent: number, isEditing = false) => {
     const { columns, how } = shownIn(width, extent, CELL, isEditing);
     return `${String(columns)} ${how}`;

@@ -21,6 +21,8 @@ export type WidgetPlace = {
   /** The title that the user gave it. Left out, that of the widget. */
   title?: string;
   settings?: WidgetSettings;
+  /** What its `editor` keeps beside the `settings`: lists and objects too, as long as they can be written as JSON. */
+  data?: unknown;
 };
 
 /** How large a widget is, in columns and rows. */
@@ -45,12 +47,26 @@ export type WidgetField =
     });
 
 export type WidgetDraw = {
+  /** Which one on the dashboard it is. One that is still in the list has none. */
+  id?: string;
   /** What the user has set, and else what the `fields` have at first. */
   settings: WidgetSettings;
+  /** What the `editor` has kept, and else the `data` of the widget. It was saved, so check what is in it. */
+  data?: unknown;
   /** The title that it has now. */
   title: string;
   /** Where it is drawn: on the dashboard, over the whole page (`enlargeable`), or as the small picture of itself in the list. */
   place: 'board' | 'large' | 'list';
+};
+
+/** What an `editor` of your own gets. */
+export type WidgetEdit = {
+  /** Which one on the dashboard it is. */
+  id: string;
+  settings: WidgetSettings;
+  data?: unknown;
+  /** Both at once. Without `data`, that stays as it is. */
+  onChange: (settings: WidgetSettings, data?: unknown) => void;
 };
 
 /** One of the widgets that an app has. */
@@ -59,6 +75,8 @@ export type DashboardWidget = {
   title: string;
   /** A few words on it, in the list. */
   description?: string;
+  /** Where it belongs in the list: those of a group are together, below its name. */
+  group?: string;
   /** For what says its title itself, such as a `Stat`: the title shows only while `editing`. */
   titleHidden?: boolean;
   /** Its picture in the list. Left out, it is drawn there itself, small. */
@@ -70,13 +88,14 @@ export type DashboardWidget = {
   minSize?: WidgetSize;
   /** The most it can be. The same as `minSize`, and it stays as it is. */
   maxSize?: WidgetSize;
+  /** For what is longer on some days, such as a table: it gets as high as what is in it, up to `maxSize`, and those below make way. Only while it is shown: `editing`, it is as high as the user made it. */
+  grows?: boolean;
   /** What the user can set in it, beside its title. */
   fields?: readonly WidgetField[];
   /** More to set than `fields` can ask for: controls of your own, below them. */
-  editor?: (edit: {
-    settings: WidgetSettings;
-    onChange: (settings: WidgetSettings) => void;
-  }) => ReactNode;
+  editor?: (edit: WidgetEdit) => ReactNode;
+  /** The `data` that it has at first: what the `editor` starts from, when that is more than `settings` can hold. */
+  data?: unknown;
   /** What it shows. */
   draw: (now: WidgetDraw) => ReactNode;
 };

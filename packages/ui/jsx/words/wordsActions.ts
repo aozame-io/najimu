@@ -11,6 +11,7 @@ export type ActionWords = {
   moveEarlier: string;
   moveLater: string;
   undo: string;
+  redo: string;
   /** Why there is no location, and what to do next. */
   locationDenied: string;
   locationUnavailable: string;
@@ -44,6 +45,7 @@ export const enActions: ActionWords = {
   moveEarlier: 'Move earlier',
   moveLater: 'Move later',
   undo: 'Undo',
+  redo: 'Redo',
   locationDenied:
     'The location is not allowed. Allow it for this site in the settings of the browser and of the device, then try again.',
   locationUnavailable:
@@ -74,6 +76,7 @@ export const jaActions: ActionWords = {
   moveEarlier: '前へ',
   moveLater: '後ろへ',
   undo: '元に戻す',
+  redo: 'やり直す',
   locationDenied:
     '位置情報が許可されていません。ブラウザーと端末の設定でこのサイトの位置情報を許可してから、もう一度試してください。',
   locationUnavailable:
@@ -103,6 +106,7 @@ export const zhHansActions: ActionWords = {
   moveEarlier: '前移',
   moveLater: '后移',
   undo: '撤销',
+  redo: '重做',
   locationDenied: '位置信息未获允许。请在浏览器和设备的设置中允许此网站使用位置信息，然后重试。',
   locationUnavailable: '未找到当前位置。请打开 Wi-Fi 或设备的定位功能，然后重试。',
   locationTimeout: '查找当前位置用时过长。请重试。',

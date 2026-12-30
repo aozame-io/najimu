@@ -2,7 +2,7 @@
 import { useLayoutEffect, useRef, useState } from '#jsx';
 import { comeFrom, motionMs, seenBox, type Box } from '#ui/internal';
 
-import { gapOf, type Cell, type Size, type Spot } from './widgetGrid';
+import { gapIn, gapOf, type Cell, type Size, type Spot } from './widgetGrid';
 
 export type ElementRef = { readonly current: HTMLElement | null };
 
@@ -40,7 +40,7 @@ export const isRtl = (el: HTMLElement | null | undefined): boolean =>
 export type Pitch = Size & { gap: Size };
 export function pitchOf(grid: HTMLElement, columns: number, cell: Size): Pitch {
   const { width: all } = grid.getBoundingClientRect();
-  const gap = { width: gapOf(cell.width), height: gapOf(cell.height) };
+  const gap = { width: gapIn(all, columns, cell.width), height: gapOf(cell.height) };
   return { width: (all + gap.width) / columns, height: cell.height, gap };
 }
 

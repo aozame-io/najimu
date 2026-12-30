@@ -3163,6 +3163,21 @@ export const PROPS_ZH: Readonly<Record<string, string>> = {
   'How far it is from one row to the next. Left out, 16.': '相邻两行的间距。省略时为 16。',
   'What the user has set, and else what the `fields` have at first.':
     '用户设置的值；尚未设置时为 `fields` 的初始值。',
+  'Which one on the dashboard it is. One that is still in the list has none.':
+    '仪表盘上的哪一个。还在列表中的没有。',
+  'Which one on the dashboard it is.': '仪表盘上的哪一个。',
+  'What its `editor` keeps beside the `settings`: lists and objects too, as long as they can be written as JSON.':
+    '`editor` 在 `settings` 之外保存的值。只要能写成 JSON，也可以是数组和对象。',
+  'What the `editor` has kept, and else the `data` of the widget. It was saved, so check what is in it.':
+    '`editor` 保存的值；尚未保存时为小组件的 `data`。它来自保存的数据，请检查内容后再使用。',
+  'The `data` that it has at first: what the `editor` starts from, when that is more than `settings` can hold.':
+    '初始的 `data`。当 `editor` 处理的值超出 `settings` 能存放的形式时使用。',
+  'Both at once. Without `data`, that stays as it is.':
+    '一次更改两者。省略 `data` 时，它保持不变。',
+  'For what is longer on some days, such as a table: it gets as high as what is in it, up to `maxSize`, and those below make way. Only while it is shown: `editing`, it is as high as the user made it.':
+    '用于表格等每天长度不同的内容。高度随内容增加，最多到 `maxSize`，下方的小组件让出位置。`editing` 期间为用户设定的高度。',
+  'Where it belongs in the list: those of a group are together, below its name.':
+    '在列表中所属的分组。同一组的小组件排在组名下方。',
   'The title that it has now.': '现在的标题。',
   'Where it is drawn: on the dashboard, over the whole page (`enlargeable`), or as the small picture of itself in the list.':
     '绘制的位置：仪表盘上、整个页面上（`enlargeable`），或列表中的小图片。',
