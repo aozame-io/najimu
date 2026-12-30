@@ -1,7 +1,7 @@
 /** @jsxRuntime automatic */
 /** @jsxImportSource #jsx */
 import { wordsOf } from '#core/internal';
-import { TrashIcon } from '#icons';
+import { CopyIcon, TrashIcon } from '#icons';
 import { Button } from '#ui';
 
 import type { OnGrid, WidgetGridState } from './useWidgetGrid';
@@ -78,10 +78,16 @@ export function WidgetSettings({ one, board }: { one: OnGrid; board: WidgetGridS
           />
         )}
       </div>
-      <Button emphasis="quiet" tone="danger" onClick={() => board.remove(place.id)}>
-        <TrashIcon />
-        {words.removeWidget}
-      </Button>
+      <div className={s['last']}>
+        <Button emphasis="quiet" onClick={() => board.copy(place.id)}>
+          <CopyIcon />
+          {words.copyWidget}
+        </Button>
+        <Button emphasis="quiet" tone="danger" onClick={() => board.remove(place.id)}>
+          <TrashIcon />
+          {words.removeWidget}
+        </Button>
+      </div>
     </div>
   );
 }

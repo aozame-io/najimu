@@ -1,12 +1,11 @@
 /** What the user does to the widgets of a `WidgetDashboard`, with the pointer, the keys and the panels. */
 import { wordsOf } from '#core/internal';
-import { useEffect, useRef, useState } from '#jsx';
+import { useRef, useState } from '#jsx';
 import { type DragDrop, enDrag, useDragArea } from '#ui/internal';
 
 import {
   cellAt,
   gridOf,
-  handleOf,
   isRtl,
   pitchOf,
   useCellGlide,
@@ -17,6 +16,7 @@ import {
   type ElementRef,
 } from './gridOnPage';
 import { nameIn, useNewWidget } from './newWidget';
+import { useArrival } from './useArrival';
 import { useSizing, type Edge, type Pointer } from './useSizing';
 import { settled, useGrowing } from './widgetFit';
 import {
@@ -36,6 +36,7 @@ import {
 } from './widgetGrid';
 import { grown, limitsAt, placed } from './widgetSwap';
 import type { DashboardWidget, WidgetDashboardProps, WidgetPlace } from './widgetTypes';
+import { knownOf } from './widgetValues';
 import { enDashboard } from './wordsDashboard';
 
 const useWords = /* @__PURE__ */ wordsOf(enDashboard, enDrag);
@@ -60,13 +61,7 @@ export function useWidgetGrid(rootRef: ElementRef, stageRef: ElementRef, given: 
   const room = useWidth(stageRef);
   const widgetWith = (name: string): DashboardWidget | undefined =>
     Object.hasOwn(widgets, name) ? widgets[name] : undefined;
-  const known = new Map(
-    items.flatMap((place) => {
-      const widget = widgetWith(place.widget);
-      // One that the app no longer has is left out
-      return widget === undefined ? [] : [[place.id, { place, widget }] as const];
-    }),
-  );
+  const known = knownOf(items, widgetWith);
   const sized = [...known.values()].map(({ place, widget }) => {
     const size = sizeOf(widget, place, cell);
     return {
@@ -97,15 +92,8 @@ export function useWidgetGrid(rootRef: ElementRef, stageRef: ElementRef, given: 
   const seenSpots = seen();
   useCellGlide(rootRef, beforeRef, keyOf(seenSpots));
 
-  /** What gets the focus once the page shows what was asked for. */
-  const focusRef = useRef<string | undefined>(undefined);
   const key = keyOf(spots);
-  useEffect(() => {
-    const id = focusRef.current;
-    if (id === undefined) return;
-    focusRef.current = undefined;
-    (handleOf(rootRef.current, id) ?? rootRef.current)?.focus();
-  }, [rootRef, key]);
+  const { arrived, focusOn, show } = useArrival(rootRef, key);
 
   /** Tells the app where all of them are, and what else changed of them. */
   const tell = (next: readonly Spot[], changed: ReadonlyMap<string, WidgetPlace>): void => {
@@ -153,12 +141,13 @@ export function useWidgetGrid(rootRef: ElementRef, stageRef: ElementRef, given: 
   };
   const droppedRef = useRef('');
   const lastRef = useRef('');
-  const put = (name: string, spot: Omit<Spot, 'id'>): void => {
-    const id = nameFor(name, items);
+  const put = (place: Omit<WidgetPlace, 'id'>, spot: Omit<Spot, 'id'>): string => {
+    const id = nameFor(place.widget, items);
     grows(id);
     calledRef.current = id;
     const next = placed(spots, { ...spot, id }, { columns, by: 'pointer' });
-    tell(next, new Map([[id, { id, widget: name }]]));
+    tell(next, new Map([[id, { ...place, id }]]));
+    return id;
   };
   const { said, say } = useDragArea(rootRef, {
     words: { ...words, movedOnto: (title) => droppedRef.current || title },
@@ -178,7 +167,7 @@ export function useWidgetGrid(rootRef: ElementRef, stageRef: ElementRef, given: 
       const title = widgetIn(spot.id)?.title ?? titleOf(spot.id);
       const next = placed(spots, spot, { columns, by: 'pointer' });
       droppedRef.current = sayPlace(title, next.find((one) => one.id === spot.id) ?? spot);
-      if (name !== undefined) put(name, spot);
+      if (name !== undefined) put({ widget: name }, spot);
       else if (keyOf(next) !== key) tell(next, NONE);
     },
     // Let go a little beside the dashboard, it goes to the edge there. A new one can be put back
@@ -239,19 +228,27 @@ export function useWidgetGrid(rootRef: ElementRef, stageRef: ElementRef, given: 
     const widget = widgetWith(name);
     if (widget === undefined) return;
     const size = sizeIn(widget);
-    put(name, { ...size, ...roomFrom({ column: 1, row: 1 }, size, spots, columns) });
+    const free = roomFrom({ column: 1, row: 1 }, size, spots, columns);
+    show(put({ widget: name }, { ...size, ...free }), false);
     say(words.added(widget.title));
+  };
+  /** One more with the same settings, in the first room from there on. It is the one that is edited then. */
+  const copy = (id: string): void => {
+    const [one, spot] = [known.get(id), spots.find((other) => other.id === id)];
+    if (one === undefined || spot === undefined) return;
+    const copied = put(one.place, { ...spot, ...roomFrom(spot, spot, spots, columns) });
+    setPicked(copied);
+    show(copied, true);
+    say(words.added(titleOf(id)));
   };
   const remove = (id: string): void => {
     const all = widgetsOf(rootRef.current).map((el) => el.dataset['widget'] ?? '');
     const at = all.indexOf(id);
-    focusRef.current = all[at + 1] ?? all[at - 1] ?? '';
+    focusOn(all[at + 1] ?? all[at - 1] ?? '');
     say(words.removed(titleOf(id)));
     if (picked === id) setPicked(undefined);
-    tell(
-      spots.filter((one) => one.id !== id),
-      NONE,
-    );
+    const rest = spots.filter((one) => one.id !== id);
+    tell(rest, NONE);
   };
   /** Its title and what is set in it. */
   const set = (place: WidgetPlace): void => {
@@ -290,7 +287,9 @@ export function useWidgetGrid(rootRef: ElementRef, stageRef: ElementRef, given: 
     limitsFor,
     change,
     pull,
+    arrived,
     add,
+    copy,
     remove,
     set,
     startResize,
