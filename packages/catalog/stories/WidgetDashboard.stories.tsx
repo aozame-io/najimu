@@ -7,7 +7,7 @@ import {
   type WidgetPlace,
 } from '@najimu/dashboard/preact';
 import { EllipsisIcon } from '@najimu/icons';
-import { Button, ColorPicker, Empty, Menu, MenuItem, Stat } from '@najimu/ui/preact';
+import { Button, ColorPicker, Empty, Menu, MenuItem, Stat, Table } from '@najimu/ui/preact';
 import type { Meta, StoryObj } from '@soroe/soroe';
 import { expect, waitFor } from '@soroe/soroe/test';
 
@@ -144,6 +144,21 @@ const meta: Meta<WidgetDashboardProps> = {
 };
 export default meta;
 
+function Latest({ label }: { label: string }) {
+  return (
+    <Table label={label}>
+      <tbody>
+        {Array.from({ length: 12 }, (_, at) => (
+          <tr key={at}>
+            <td>#{1204 - at}</td>
+            <td>{at % 3 === 0 ? 'Gift box' : 'House blend, 200 g'}</td>
+          </tr>
+        ))}
+      </tbody>
+    </Table>
+  );
+}
+
 function Mine({ items: first, ...props }: WidgetDashboardProps) {
   const [items, setItems] = useState([...first]);
   return <WidgetDashboard {...props} items={items} onChange={setItems} />;
@@ -234,6 +249,36 @@ export const OwnEditor: StoryObj<WidgetDashboardProps> = {
     await userEvent.click(canvas.getByRole('button', { name: 'Edit Notes' }));
     await expect(await canvas.findByRole('group', { name: 'Color' })).toBeVisible();
   }),
+};
+
+/**
+ * On a phone one widget is below the other, and each is as high as what is in it: a table that has other
+ * lines every day is not cut off there. `maxSize` holds that back, for a list that is better scrolled.
+ */
+export const LongLists: StoryObj<WidgetDashboardProps> = {
+  args: {
+    widgets: {
+      ...WIDGETS,
+      latest: {
+        title: 'Latest orders',
+        width: 26,
+        height: 11,
+        draw: ({ title }) => <Latest label={title} />,
+      },
+      short: {
+        title: 'Log',
+        width: 20,
+        height: 11,
+        maxSize: { height: 14 },
+        draw: ({ title }) => <Latest label={title} />,
+      },
+    },
+    items: [
+      { id: 'latest', widget: 'latest', column: 1, row: 1 },
+      { id: 'week', widget: 'week', column: 27, row: 1, width: 20, height: 11 },
+      { id: 'short', widget: 'short', column: 1, row: 12 },
+    ],
+  },
 };
 
 /** `empty` shows when there is no widget. */

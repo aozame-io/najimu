@@ -253,20 +253,3 @@ test.describe('a dashboard to put together', () => {
     expect(over).toBe(0);
   });
 });
-
-test('a dashboard on a phone should show one widget below the other, and give them back their places', async ({
-  page,
-}) => {
-  await openStory(page, 'components-widgetdashboard--default');
-  await page.setViewportSize({ width: 1300, height: 900 });
-  const [orders, week] = [widget(page, 'orders'), widget(page, 'week')];
-  const isBeside = async (): Promise<boolean> => {
-    const [first, second] = [await boxOf(orders), await boxOf(week)];
-    return second.x > first.x;
-  };
-  await expect.poll(isBeside).toBe(true);
-  await page.setViewportSize({ width: 390, height: 800 });
-  await expect.poll(isBeside).toBe(false);
-  await page.setViewportSize({ width: 1300, height: 900 });
-  await expect.poll(isBeside).toBe(true);
-});

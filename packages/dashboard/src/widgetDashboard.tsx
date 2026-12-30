@@ -8,7 +8,7 @@ import { ariaBool, cx, enCommon, useSide } from '#ui/internal';
 
 import { handleOf, varsOf } from './gridOnPage';
 import { useWidgetGrid } from './useWidgetGrid';
-import { cellsFor, cellsOf, gapOf, rowAfter } from './widgetGrid';
+import { cellsFor, cellsOf, gapIn, gapOf, rowAfter } from './widgetGrid';
 import { WidgetList } from './widgetList';
 import { WidgetComing, WidgetOnGrid } from './widgetOnGrid';
 import { WidgetSettings } from './widgetSettings';
@@ -34,7 +34,8 @@ const [ROOM, LEAST] = [160, 560];
  * shows.
  *
  * Places and sizes count in cells. The wider the dashboard, the more of them it has. Where it is too
- * narrow for what was arranged, the widgets follow each other, and come back to their places with the room.
+ * narrow for what was arranged, the widgets follow each other, as high as what is in them, and come back
+ * to their places with the room.
  */
 export function WidgetDashboard(props: WidgetDashboardProps) {
   const words = useWords();
@@ -52,15 +53,17 @@ export function WidgetDashboard(props: WidgetDashboardProps) {
     cell,
     isEditing: editing,
   });
-  const { width, shown, seenSpots, dragged, onGrid } = board;
+  const { width, room, shown, seenSpots, dragged, onGrid } = board;
   const isNarrow = width !== undefined && width < NARROW;
 
+  // On a phone it would take the room of the dashboard, so there it is opened when it is needed
+  const [askedOpen, setAskedOpen] = useState<boolean | undefined>(undefined);
   const {
     isOpen: isListOpen,
     setOpen: setListOpen,
     partRef,
     buttonRef,
-  } = useSide<HTMLDivElement>(undefined, true);
+  } = useSide<HTMLDivElement>(askedOpen ?? !isNarrow, true, setAskedOpen);
   const isOver = width !== undefined && width < (isListOpen ? OVER : NARROW);
   const picked = onGrid.find(({ spot }) => spot.id === board.picked);
   const [largeId, setLargeId] = useState<string | undefined>(undefined);
@@ -97,7 +100,7 @@ export function WidgetDashboard(props: WidgetDashboardProps) {
         '--step-x': `${String(cell.width)}px`,
         '--step-y': `${String(cell.height)}px`,
         '--whole': `${String(width ?? 0)}px`,
-        '--gap-x': `${String(gapOf(cell.width))}px`,
+        '--gap-x': `${String(gapIn(room ?? Infinity, shown.columns, cell.width))}px`,
         '--gap-y': `${String(gapOf(cell.height))}px`,
       })}
       role="group"

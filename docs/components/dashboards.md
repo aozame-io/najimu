@@ -214,7 +214,7 @@ While `editing`:
 - **With the keyboard**, the arrow keys on a widget move it, and on its corner they resize it. <kbd>Enter</kbd> opens its panel, and <kbd>Delete</kbd> removes it
 
 The list and the panel can be made wider by their edge, and closed. They stay at the sides in a narrow place too: the
-list has small cards on a phone, and the panel is over the dashboard. Give `remember` a name, and the browser keeps their width.
+list is closed at first on a phone and has small cards, and the panel is over the dashboard. Give `remember` a name, and the browser keeps their width.
 
 ### Your widgets
 
@@ -265,7 +265,7 @@ dashboard, the more of them there are. Places and sizes count in these steps.
 `cells={{ width: 160, height: 140 }}` makes larger ones: that is quicker to arrange, and gives fewer sizes.
 
 Where the dashboard is too narrow for what was arranged, the widgets follow each other in the order in which they are read, on a phone one below
-the other. That is only shown and not saved, so they come back to their places with the room. While `editing`, the arrangement always stays, and
+the other, each as high as what is in it, up to its `maxSize`. That is only shown and not saved, so they come back to their places with the room. While `editing`, the arrangement always stays, and
 its columns get narrower. Only beside the open list is a small dashboard scrolled to the side.
 
 ### Saving it

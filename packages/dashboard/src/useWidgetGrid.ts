@@ -17,6 +17,7 @@ import {
 } from './gridOnPage';
 import { nameIn, useNewWidget } from './newWidget';
 import { useArrival } from './useArrival';
+import { useFlowed } from './useFlowed';
 import { useSizing, type Edge, type Pointer } from './useSizing';
 import { settled, useGrowing } from './widgetFit';
 import {
@@ -24,7 +25,6 @@ import {
   extentOf,
   fitting,
   LAST,
-  flowed,
   limitsOf,
   nameFor,
   roomFrom,
@@ -76,6 +76,7 @@ export function useWidgetGrid(rootRef: ElementRef, stageRef: ElementRef, given: 
   const shown = shownIn(room, extent, cell, isEditing);
   const { columns } = shown;
   const spots = arrange(sized, Math.max(columns, extent));
+  const flowing = useFlowed(rootRef, spots, shown, cell, limitsFor);
 
   const news = useNewWidget(rootRef, { columns, cell }, widgetWith);
   const { calledRef, widgetIn, sizeIn, picture } = news;
@@ -87,7 +88,7 @@ export function useWidgetGrid(rootRef: ElementRef, stageRef: ElementRef, given: 
   /** With what the pointer does right now. */
   const seen = (): Spot[] => {
     if (dragged !== undefined) return placed(spots, dragged, { columns, by: 'pointer' });
-    return sizing ? grown(spots, sizing.spot) : flowed(spots, shown);
+    return sizing ? grown(spots, sizing.spot) : flowing;
   };
   const seenSpots = seen();
   useCellGlide(rootRef, beforeRef, keyOf(seenSpots));
@@ -272,9 +273,8 @@ export function useWidgetGrid(rootRef: ElementRef, stageRef: ElementRef, given: 
   });
   return {
     width,
+    room,
     shown,
-    cell,
-    spots,
     seenSpots,
     onGrid,
     dragged,

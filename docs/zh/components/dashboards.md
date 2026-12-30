@@ -209,7 +209,7 @@ export default function MyDashboard() {
 - **用键盘**：在小组件上按方向键移动，在角上按方向键调整大小。<kbd>Enter</kbd> 打开面板，<kbd>Delete</kbd> 移除
 
 列表和面板都可以拖动边缘来改变宽度，也可以关闭。在狭窄的地方，两者也在侧面：
-在手机上，列表的卡片变小，面板覆盖在仪表盘上。
+在手机上，列表一开始是关闭的，卡片也变小，面板覆盖在仪表盘上。
 给 `remember` 一个名称，浏览器就会记住宽度。
 
 ### 你的小组件 {#your-widgets}
@@ -260,7 +260,7 @@ export function widgetsFrom(items: readonly DashboardItem[]): WidgetPlace[] {
 位置和大小以这个间距计算。
 `cells={{ width: 160, height: 140 }}` 会让间距更大：排列更快，可选的大小更少。
 
-当仪表盘太窄、无法按原样显示时，小组件按阅读顺序依次排列，在手机上排成一列。这只是显示方式，不会保存，所以空间恢复后它们会回到原来的位置。
+当仪表盘太窄、无法按原样显示时，小组件按阅读顺序依次排列，在手机上排成一列。此时高度随内容增加，最多到 `maxSize`。这只是显示方式，不会保存，所以空间恢复后它们会回到原来的位置。
 在 `editing` 期间，排列始终不变，列会变窄。只有在较小的仪表盘上打开列表时，才可以横向滚动。
 
 ### 保存 {#saving-it}
@@ -539,4 +539,4 @@ export default function Health() {
 Najimu 的目录中，“Examples / Shop overview”是一个完成的页面：顶部是时间段，下面是八个小组件，还可以添加、撤销和恢复最初的排列。
 它的源代码在 `packages/catalog/stories/shop` 中。
 
-<!-- translated from: 73775d2f21a5 -->
+<!-- translated from: 2f2bd9fa5db0 -->

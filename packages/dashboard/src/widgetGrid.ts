@@ -29,6 +29,9 @@ export const cellsOf = (given: WidgetCells | undefined): Size => ({
 });
 /** The room between two cells, in px: widgets never touch. Of small cells it is half of one, so the dots are even. */
 export const gapOf = (step: number): number => Math.min(STEP, Math.round(step / 2));
+/** So many of them in a narrow place get narrower, and the room between them with them: else it would be more than there is. */
+export const gapIn = (width: number, columns: number, step: number): number =>
+  Math.min(gapOf(step), (0.7 * width) / columns);
 /** How many cells take so many px. */
 export const cellsFor = (px: number, step: number, gap = gapOf(step)): number =>
   Math.ceil((px + gap) / step - 0.01);
