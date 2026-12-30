@@ -44,7 +44,7 @@ Build the screens with Najimu: `@najimu/ui` and the other `@najimu` packages.
 カタログの中を探せます。部品を見つけ、props を読み、見本のコードを見られます。Claude Code では次のように足します。
 
 ```sh
-claude mcp add najimu -- npx -y --package @soroe/soroe soroe mcp https://aozame-io.github.io/najimu/alpha/catalog/
+claude mcp add najimu -- bunx --package @soroe/soroe soroe mcp https://aozame-io.github.io/najimu/alpha/catalog/
 ```
 
 ほかのアシスタントでは、サーバーの一覧に次のように書きます。
@@ -53,9 +53,8 @@ claude mcp add najimu -- npx -y --package @soroe/soroe soroe mcp https://aozame-
 {
   "mcpServers": {
     "najimu": {
-      "command": "npx",
+      "command": "bunx",
       "args": [
-        "-y",
         "--package",
         "@soroe/soroe",
         "soroe",
@@ -67,8 +66,8 @@ claude mcp add najimu -- npx -y --package @soroe/soroe soroe mcp https://aozame-
 }
 ```
 
-Bun が入っていないパソコンでは、最初に約 160 MB の Bun をダウンロードするので、始まるまで時間がかかります。版ごとのアドレスは上と同じ分け方で、
-`catalog/`、`alpha/catalog/`、`main/catalog/` です。
+Bun が入っていないパソコンでは、`bunx` を `npx` に替えても動きます。その場合は最初に約 160 MB の Bun をダウンロードするので、始まるまで時間がかかります。
+版ごとのアドレスは上と同じ分け方で、`catalog/`、`alpha/catalog/`、`main/catalog/` です。
 
 ## できたものを確かめる {#check-what-it-made}
 
@@ -80,4 +79,4 @@ Bun が入っていないパソコンでは、最初に約 160 MB の Bun をダ
 
 Claude のアーティファクトでも、ビルドせずに Najimu を使えます。[Claude のアーティファクトとビルドしないページ](./artifacts.md)を見てください。
 
-<!-- translated from: 674e31e176af -->
+<!-- translated from: af2c7d791129 -->

@@ -23,6 +23,11 @@ export type MediaState = {
   rate: number;
   /** Playing was asked for, and there is not yet enough data to go on. */
   waiting: boolean;
+  /**
+   * There is nothing to go on with yet, and data is on its way: it opens the file, moves to a time that is
+   * not loaded, or is `waiting`. Never for a file that is not read before it plays (`preload="none"`).
+   */
+  loading: boolean;
   /** It is moving to another time. */
   seeking: boolean;
   /** There is something to show or to hear at this time: the first picture of a video is there. */
@@ -67,6 +72,7 @@ export const NO_MEDIA: MediaState = {
   muted: false,
   rate: 1,
   waiting: false,
+  loading: false,
   seeking: false,
   ready: false,
   ended: false,
@@ -81,6 +87,8 @@ const ERRORS: readonly (MediaErrorKind | undefined)[] = [
   'unsupported',
 ];
 
+/** `HTMLMediaElement.NETWORK_LOADING`. */
+const IS_LOADING = 2;
 /** `HTMLMediaElement.HAVE_CURRENT_DATA` and `HAVE_FUTURE_DATA`. */
 const HAS_NOW = 2;
 const HAS_MORE = 3;
@@ -95,10 +103,15 @@ function loadedTo(el: HTMLMediaElement): number {
   return ends.find((end, i) => buffered.start(i) <= currentTime && currentTime <= end) ?? 0;
 }
 
+/** Whether it reads the start of the file. Some browsers say so of one that they were told not to read. */
+const opens = (el: HTMLMediaElement): boolean =>
+  el.readyState === 0 && el.networkState === IS_LOADING && el.preload !== 'none';
+
 /** All of it is read off the element, so that whatever changed it (the page, a key of the headset) is seen. */
 export function readMedia(el: HTMLMediaElement): MediaState {
   const error = el.error === null ? undefined : (ERRORS[el.error.code] ?? 'unsupported');
   const going = !el.paused && !el.ended && error === undefined;
+  const waiting = going && el.readyState < HAS_MORE;
   return {
     playing: going,
     time: el.currentTime,
@@ -107,7 +120,9 @@ export function readMedia(el: HTMLMediaElement): MediaState {
     volume: el.volume,
     muted: el.muted,
     rate: el.playbackRate,
-    waiting: going && el.readyState < HAS_MORE,
+    waiting,
+    loading:
+      error === undefined && (waiting || opens(el) || (el.seeking && el.readyState < HAS_NOW)),
     seeking: el.seeking,
     ready: el.readyState >= HAS_NOW,
     ended: el.ended,
@@ -134,6 +149,7 @@ const EVENTS = [
   'pause',
   'waiting',
   'stalled',
+  'suspend',
   'seeking',
   'seeked',
   'timeupdate',

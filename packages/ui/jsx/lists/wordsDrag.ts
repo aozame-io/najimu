@@ -13,6 +13,8 @@ export type DragWords = {
   movedOnto: (title: string, place: string) => string;
   /** Said in place of the title, when more than one was moved: `3 items`. */
   several: (count: number) => string;
+  /** The place outside of this window, in `moveTo` and `movedOnto`. */
+  newWindow: string;
 };
 
 export const enDrag: DragWords = {
@@ -25,6 +27,7 @@ export const enDrag: DragWords = {
     `${title}, ${column}, ${String(place)} of ${String(count)}`,
   movedOnto: (title, place) => `${title}, ${place}`,
   several: (count) => `${String(count)} items`,
+  newWindow: 'new window',
 };
 
 export const jaDrag: DragWords = {
@@ -37,6 +40,7 @@ export const jaDrag: DragWords = {
     `${title}、${column}、${String(count)} 件中 ${String(place)} 番目`,
   movedOnto: (title, place) => `${title}、${place}へ移動しました`,
   several: (count) => `${String(count)} 件`,
+  newWindow: '新しいウィンドウ',
 };
 
 export const zhHansDrag: DragWords = {
@@ -49,4 +53,5 @@ export const zhHansDrag: DragWords = {
     `${title}，${column}，第 ${String(place)} 项，共 ${String(count)} 项`,
   movedOnto: (title, place) => `${title}，已移到${place}`,
   several: (count) => `${String(count)} 项`,
+  newWindow: '新窗口',
 };

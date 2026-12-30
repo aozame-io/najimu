@@ -2,7 +2,7 @@
 import { afterEach, beforeEach, describe, expect, mock, spyOn, test } from 'bun:test';
 
 import { activeText, FIELD, ITEMS, open, standInForPopovers } from '../../../../tests/chooseLists';
-import { setupDom, waitFor } from '../../../../tests/dom';
+import { setupDom, waitFor, IN_CONVERSION } from '../../../../tests/dom';
 import { all, clear, draw, named, one } from '../../../../tests/stage';
 import type { Command } from '../../jsx/index';
 
@@ -252,6 +252,10 @@ describe('the command palette', () => {
     const enter = new KeyboardEvent('keydown', { key: 'Enter', bubbles: true });
     Object.defineProperty(enter, 'isComposing', { value: true });
     field().dispatchEvent(enter);
+    // Safari tells of it only with the key code
+    field().dispatchEvent(
+      new KeyboardEvent('keydown', { key: 'Enter', bubbles: true, ...IN_CONVERSION }),
+    );
     expect(key(field(), 'Home')).toEqual(LEFT);
     expect(run).not.toHaveBeenCalled();
     expect(key(field(), 'Enter')).toEqual(TAKEN);

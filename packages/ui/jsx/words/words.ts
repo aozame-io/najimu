@@ -8,6 +8,7 @@ import { enGuide, type GuideWords } from '../guide/wordsGuide';
 import { enIcons, type IconWords } from '../icons/wordsIcons';
 import { enKeyboard, type KeyboardWords } from '../keyboard/wordsKeyboard';
 import { enDrag, type DragWords } from '../lists/wordsDrag';
+import { enTabs, type TabWords } from '../navigation/wordsTabs';
 import { enTime, type TimeWords } from '../time/wordsTime';
 /**
  * The words the components say themselves, such as the name of a button with only an icon. English
@@ -26,6 +27,7 @@ export type Words = ActionWords &
   CameraWords &
   DiceWords &
   DragWords &
+  TabWords &
   FieldWords &
   FilterWords &
   GuideWords &
@@ -51,6 +53,7 @@ export const en: Words = {
   ...enInstall,
   ...enDice,
   ...enDrag,
+  ...enTabs,
   ...enKeyboard,
   ...enTime,
   ...enCalc,

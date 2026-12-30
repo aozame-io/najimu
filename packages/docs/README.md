@@ -149,7 +149,7 @@ defineDocs({
 ```
 
 - Up to three pages come above the others when the reader types a sentence. A few words, and words that are in a heading,
-  bring the same as before.
+  bring the same as before. Of the pages near in meaning, those that also have the words come a little earlier.
 - The first row is ready for Enter. Pages that come up to three seconds after the other rows take that place too, and Enter
   then waits for a moment, so that nobody opens a page they have not seen. The choice stays on the row it was on where the
   reader has moved the pointer, scrolled or used the arrow keys, and where the pages come later still, as while the model

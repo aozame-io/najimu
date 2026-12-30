@@ -13,7 +13,7 @@ import {
   titles,
   type,
 } from '../../../../tests/chooseLists';
-import { flush, setupDom, waitFor } from '../../../../tests/dom';
+import { flush, setupDom, waitFor, IN_CONVERSION } from '../../../../tests/dom';
 import type { ComponentChildren } from '../../../../tests/preact';
 import type { Command } from '../../jsx/index';
 
@@ -73,6 +73,10 @@ describe('a combobox', () => {
     const enter = new KeyboardEvent('keydown', { key: 'Enter', isComposing: true, bubbles: true });
     Object.defineProperty(enter, 'isComposing', { value: true });
     input().dispatchEvent(enter);
+    // Safari tells of it only with the key code
+    input().dispatchEvent(
+      new KeyboardEvent('keydown', { key: 'Enter', bubbles: true, ...IN_CONVERSION }),
+    );
     await flush(60);
     expect(onChange).not.toHaveBeenCalled();
     expect(open.size).toBe(1);

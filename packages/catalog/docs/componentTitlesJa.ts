@@ -42,6 +42,7 @@ export const TITLES_JA: Readonly<Record<string, string>> = {
   'What a page says when its link is shared': 'リンクを共有したときにページが伝えること',
   'Picture for a shared link': '共有したリンクの画像',
   Tabs: 'タブ',
+  'Tabs of open files': '開いているファイルのタブ',
   'Part that opens': '開閉',
   'Several of them': '開閉の並び',
   Breadcrumbs: 'パンくず',

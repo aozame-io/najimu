@@ -94,7 +94,7 @@ tabs[0]?.click();
 并原样传出输入的文字。清空后传出 `''`。色块无法得知 `var()`、`currentColor` 和 `color-mix()` 是什么颜色，因此显示图案。
 
 `inherit` 等不是颜色的词会被标为错误，离开输入框后恢复为之前的颜色。如果值也可能不是颜色，例如令牌的名称，请使用 `format: 'text'`。
-它接受任何文字，也不标错。不是颜色的词在离开输入框时传出。
+它接受任何文字，也不标错。不是颜色的词在按 Enter 或离开输入框时传出。
 
 ```ts file=src/background.ts
 import { button, colorField, setColor } from '@najimu/ui/dom';
@@ -137,4 +137,4 @@ export const notFound = (): string => `<!doctype html>
 </html>`;
 ```
 
-<!-- translated from: 81fc421a0308 -->
+<!-- translated from: dcf07579cc32 -->

@@ -1,19 +1,18 @@
 /** One drag, from the press until what was dragged is in its place. */
-import { farFrom, gapAt, restingBox, type Box, type Gap, type Point } from './boxes';
+import { restingBox, type Box, type Gap, type Point } from './boxes';
 import { whenDrawn } from './changes';
 import { edgeScroll } from './edges';
 import { dress, hold, skipClick } from './elements';
 import { follow, type Press } from './follow';
+import type { FollowNative } from './native';
 import { lastPlace, overTeller } from './over';
 import {
   attribute,
   isInItem,
   isInMiddle,
-  isInRows,
   isInTable,
   isList,
   isPlace,
-  isRtl,
   itemsOf,
   itemsWith,
   itemWith,
@@ -23,6 +22,7 @@ import {
   titleOf,
 } from './page';
 import { isByApp, makeRoom, markLine, MOST, showPreview, type Preview, type Room } from './show';
+import { gapIn } from './spot';
 import type { Shared, Target } from './types';
 
 /** How long an app has to draw what was dropped, before it goes back, in ms. */
@@ -37,15 +37,14 @@ type Found = {
   refused: boolean;
 };
 
-const isBefore = (one: Element, other: Element | null): boolean =>
-  other !== null && (one.compareDocumentPosition(other) & Node.DOCUMENT_POSITION_FOLLOWING) !== 0;
-
 export function carry(
   shared: Shared,
   item: HTMLElement,
   press: Press,
   isLifted: boolean,
   ended: () => void,
+  /** Follows a drag of the browser, which shows the item itself. Left out, the pointer. */
+  followed?: (on: FollowNative) => () => void,
 ): () => void {
   const { root, options, listsFor, allows, duration } = shared;
   const isLine = options().look === 'line';
@@ -115,7 +114,8 @@ export function carry(
     taken = new Set(itemsWith(root, ids));
     if (!isLine) {
       const chip = isTable ? titleOf(item) : undefined;
-      preview = showPreview(root, { item, at: press, count: ids.length, chip });
+      if (followed === undefined)
+        preview = showPreview(root, { item, at: press, count: ids.length, chip });
       if (own !== null && !isTable) room = makeRoom(root, item, duration);
     }
     if (room === undefined) hide();
@@ -130,19 +130,9 @@ export function carry(
     const items = itemsNow(list);
     const isOut = room !== undefined;
     const shown = isOut ? items.filter((one) => !taken.has(one)) : items;
-    const roomNow = isOut ? list.querySelector<HTMLElement>('[data-drag-room]') : null;
-    const inRows = isInRows(list, items);
+    const gap = gapIn(list, shown, point, isOut);
     // Over the room it has already: it goes there
-    const roomBox = roomNow === null ? undefined : restingBox(roomNow);
-    if (roomBox !== undefined && inRows && farFrom(roomBox, point) === 0) return found;
-    const making =
-      roomBox && inRows
-        ? {
-            index: shown.filter((one) => isBefore(one, roomNow)).length,
-            width: roomBox.right - roomBox.left,
-          }
-        : undefined;
-    const gap = gapAt(shown, point, { inRows, rtl: isRtl(list), room: making });
+    if (gap === undefined) return found;
     const index = isOut
       ? gap.index
       : shown.slice(0, gap.index).filter((one) => !taken.has(one)).length;
@@ -172,7 +162,9 @@ export function carry(
       ) {
         if (allows(ids, el)) return onPlace(last.over(el));
         // In a list, one that takes nothing is an item like any other
-        if (!isInItem(el)) refusing ??= el;
+        // Around the list that it is from, it is beside that list: half a way out moves it in there
+        if (!isInItem(el) && attribute(el, 'drop-place') !== attribute(own, 'drag-list'))
+          refusing ??= el;
       }
       if (!isList(el) || attribute(el, 'drag-group') !== group) continue;
       if (lists.includes(el)) return refusing ? { target: undefined, refused: true } : inList(el);
@@ -277,24 +269,29 @@ export function carry(
     lift();
     update();
   }
-  return follow(
-    press,
-    {
-      move: (at) => {
-        point = at;
-        if (!isUp) lift();
-        update();
-      },
-      drop: (at) => {
-        const isSame = isUp && !isScrolled && at.x === point.x && at.y === point.y;
-        point = at;
-        if (!isUp) lift();
-        // It goes where the marks say: the others may have glided under a pointer that rests
-        if (!isSame) update();
-        isDropped = true;
-      },
-      stop: () => finish(isDropped),
+  const on: FollowNative = {
+    move: (at) => {
+      point = at;
+      if (!isUp) lift();
+      update();
     },
-    isLifted,
-  );
+    drop: (at) => {
+      const isSame = isUp && !isScrolled && at.x === point.x && at.y === point.y;
+      point = at;
+      if (!isUp) lift();
+      // It goes where the marks say: the others may have glided under a pointer that rests
+      if (!isSame) update();
+      isDropped = true;
+    },
+    stop: () => finish(isDropped),
+    leave: () => {
+      unmark();
+      found = { target: undefined, refused: false };
+      room?.back();
+      tellOver(undefined);
+      scroll.stop();
+    },
+    takes: () => found.target !== undefined,
+  };
+  return followed?.(on) ?? follow(press, on, isLifted);
 }

@@ -107,6 +107,8 @@ export type Taken = {
   byHandle: boolean;
   /** By a handle that a finger can scroll on. */
   byLarge?: boolean;
+  /** Its arrow keys move only with Shift. */
+  withShift?: boolean;
 };
 
 /** The item that a press on `target` takes: by its handle, or by itself where it has none. */
@@ -116,7 +118,12 @@ export function takenAt(root: HTMLElement, target: EventTarget | null): Taken | 
   const item = (handle ?? target).closest<HTMLElement>(ITEM);
   if (item === null || item.dataset['dragLocked'] !== undefined) return undefined;
   if (handle !== null)
-    return { item, byHandle: true, byLarge: attribute(handle, 'drag-handle') === 'large' };
+    return {
+      item,
+      byHandle: true,
+      byLarge: attribute(handle, 'drag-handle') === 'large',
+      withShift: attribute(handle, 'drag-keys') === 'shift',
+    };
   const pressed = target.closest(PRESSED);
   const isPressed = pressed !== null && pressed !== item && item.contains(pressed);
   return isPressed || handleOf(item) !== undefined ? undefined : { item, byHandle: false };

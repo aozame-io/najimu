@@ -1,7 +1,7 @@
 /** The parts of `@najimu/devtools/page` for a tool of one's own, one at a time (happy-dom). */
 import { describe, expect, mock, test } from 'bun:test';
 
-import { setupDom } from '../../../tests/dom';
+import { flush, setupDom } from '../../../tests/dom';
 import { allOver, click, giveDropper, oneOver, pointAt, RED, setupPage, target } from './pageStage';
 
 setupDom();
@@ -19,6 +19,55 @@ describe('the tools one at a time', () => {
       inspector.disable();
       expect(allOver('[data-najimu-inspect]')).toHaveLength(0);
     });
+    el.remove();
+  });
+
+  test('the label can wait on each element, or stay away, while the boxes come at once', async () => {
+    const [el, other] = [target(), target()];
+    const overlay = page.createHoverOverlay({ label: () => 'mine', labelDelay: 40 });
+    const shown = (): [boxes: boolean, label: string] => {
+      const root = oneOver('[data-najimu-overlay]');
+      return [root.childElementCount >= 4, root.textContent];
+    };
+    overlay.enable();
+    pointAt(el);
+    expect(shown()).toEqual([true, '']);
+    await flush(60);
+    expect(shown()).toEqual([true, 'mine']);
+    // The page scrolls below the pointer: it has waited for this one already
+    globalThis.dispatchEvent(new Event('scroll'));
+    expect(shown()).toEqual([true, 'mine']);
+    pointAt(other);
+    expect(shown()).toEqual([true, '']);
+    overlay.setLabelDelay('off');
+    await flush(60);
+    expect(shown()).toEqual([true, '']);
+    overlay.setLabelDelay(0);
+    expect(shown()).toEqual([true, 'mine']);
+    pointAt(el);
+    expect(shown()).toEqual([true, 'mine']);
+    overlay.setLabelDelay(40);
+    expect(shown()).toEqual([true, '']);
+    overlay.disable();
+    await flush(60);
+    expect(allOver('[data-najimu-overlay]')).toHaveLength(0);
+    [el, other].forEach((each) => each.remove());
+  });
+
+  test('the inspector takes the same wait, and nothing is told of an element that was left', async () => {
+    const el = target();
+    const inspector = page.createInspector({ labelDelay: 40 });
+    inspector.enable();
+    pointAt(el);
+    document.dispatchEvent(new PointerEvent('pointerleave'));
+    await flush(60);
+    expect(oneOver('[data-najimu-inspect]').childElementCount).toBe(0);
+    pointAt(el);
+    inspector.setLabelDelay('off');
+    expect(oneOver('[data-najimu-inspect]').textContent).toBe('');
+    inspector.setLabelDelay(0);
+    expect(oneOver('[data-najimu-inspect]').textContent).toContain('font');
+    inspector.disable();
     el.remove();
   });
 

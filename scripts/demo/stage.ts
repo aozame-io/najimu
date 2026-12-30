@@ -1,11 +1,16 @@
 /** 台本（intro.ts）に渡す道具をまとめる。 */
+import {
+  createHand,
+  createNarrator,
+  type Hand,
+  type Narrator,
+  type Recording,
+  type Speech,
+  type Voice,
+} from '@aozame/dev-tools/film';
 import type { FrameLocator, Page } from '@playwright/test';
 
-import type { Film } from './film';
-import { createHand, type Hand } from './hand';
-import { appIn, scrollParts, showScene, SIZE, type Scene } from './screen';
-import { secondsOf } from './sound';
-import type { Speech } from './voice';
+import { appIn, scrollParts, showScene, SIZE, writeCaption, type Scene } from './screen';
 
 export type Stage = Pick<Hand, 'click' | 'pause'> & {
   /** 話し終わるのを待って、画面を入れ替える */
@@ -17,50 +22,40 @@ export type Stage = Pick<Hand, 'click' | 'pause'> & {
   /** 部品の一覧を、話している間に下へ送る */
   scroll: (seconds: number) => Promise<void>;
   /** 話し終わるのを待つ */
-  quiet: () => Promise<void>;
+  quiet: Narrator['quiet'];
 };
 
-/** 読み上げが終わってから、次に動くまでの間（ミリ秒） */
-const BREATH = 350;
-/** 言葉より、これだけ遅れて操作したら知らせる（ミリ秒）。台本の `|` が早すぎる */
-const LATE = 300;
-
-export function createStage(page: Page, film: Film, read: (text: string) => Speech): Stage {
-  /** いま話している文の、`|` を読む時刻と、読み終わる時刻 */
-  let talk: { cues: number[]; ends: number; words: string } = { cues: [], ends: 0, words: '' };
-  const quiet = (): Promise<void> => page.waitForTimeout(Math.max(0, talk.ends - Date.now()));
-  const hand = createHand(page, { x: SIZE.width / 2, y: SIZE.height / 2 }, 0.8, {
-    next: () => talk.cues.shift(),
-    done(due) {
-      const late = Date.now() - due;
-      if (late > LATE) console.warn(`操作が言葉より ${String(late)} ミリ秒遅い: ${talk.words}`);
-    },
+export function createStage(page: Page, play: Recording['play'], read: Voice): Stage {
+  /**
+   * 次に読む音。声を作る間（0.2〜0.4 秒）は録画も止まる。createNarrator に任せると、押したあとの画面が動いている途中で
+   * 作り始めて、動きが固まって写る。話し終わって画面が止まってから作る
+   */
+  let next: Speech | undefined;
+  const { say, quiet, beat } = createNarrator({
+    page,
+    play,
+    show: (words) => writeCaption(page, words),
+    voice: (text) => next ?? read(text),
+  });
+  const hand = createHand(page, {
+    start: { x: SIZE.width / 2, y: SIZE.height / 2 },
+    speed: 0.8,
+    beat,
   });
   return {
+    async say(text) {
+      await quiet();
+      next = read(text);
+      await say(text);
+    },
+    quiet,
     click: hand.click,
     pause: hand.pause,
-    quiet,
     app: (scene) => appIn(page, scene),
     scroll: (seconds) => scrollParts(page, seconds),
     async show(scene) {
       await quiet();
       await showScene(page, scene);
-    },
-    async say(text) {
-      await quiet();
-      const words = text.replaceAll('|', '');
-      const { sound, cues } = read(text);
-      await page.locator('#caption').evaluate((caption, shown) => {
-        caption.textContent = shown;
-      }, words);
-      film.play(sound);
-      const began = Date.now();
-      talk = {
-        cues: cues.map((at) => began + at * 1000),
-        ends: began + secondsOf(sound) * 1000 + BREATH,
-        words,
-      };
-      if (talk.cues.length === 0) await quiet();
     },
   };
 }

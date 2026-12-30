@@ -30,13 +30,21 @@ export const dragItem = (id: string, { title, locked }: DragItemOptions = {}): A
   'data-drag-locked': locked === true ? '' : undefined,
 });
 
-/**
- * For the button that an item is dragged by, and moved with the keys. One that covers the whole item is
- * `large`: a finger on it scrolls, and drags only after it was held there.
- */
-export const dragHandle = (title: string, { large }: { large?: boolean } = {}): Attributes => ({
+export type DragHandleOptions = {
+  /** It covers the whole item: a finger on it scrolls, and drags only after it was held there. */
+  large?: boolean;
+  /** The arrows move the item only with Shift: alone they do something else, as on a tab. */
+  shift?: boolean;
+};
+
+/** For the button that an item is dragged by, and moved with the keys. */
+export const dragHandle = (
+  title: string,
+  { large, shift }: DragHandleOptions = {},
+): Attributes => ({
   'data-drag-handle': large === true ? 'large' : '',
   'data-drag-title': title,
+  ...(shift === true ? { 'data-drag-keys': 'shift' } : {}),
 });
 
 /** For a place that takes items and has no order: a folder, a bin, a canvas. */

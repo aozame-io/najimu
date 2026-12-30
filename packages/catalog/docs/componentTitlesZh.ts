@@ -42,6 +42,7 @@ export const TITLES_ZH: Readonly<Record<string, string>> = {
   'What a page says when its link is shared': '分享链接时页面提供的信息',
   'Picture for a shared link': '分享链接时的图片',
   Tabs: '标签页',
+  'Tabs of open files': '已打开文件的标签页',
   'Part that opens': '展开与收起',
   'Several of them': '一组展开与收起',
   Breadcrumbs: '面包屑',

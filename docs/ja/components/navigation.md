@@ -287,6 +287,83 @@ export default function OwnTabs() {
 
 <!-- props: TabList Tab -->
 
+## 開いているファイル {#files-that-are-open}
+
+`DocumentTabs` は、エディターのファイルやノートのページなど、使う人が開いたものをタブで並べます。タブは 1 つずつ閉じられ、並べ替えもできます。
+
+```tsx file=src/OpenFiles.tsx live
+import { DocumentTabs, Stack, TabPanel } from '@najimu/ui/react';
+import { useState } from 'react';
+
+const FILES = [
+  { id: 'main', title: 'main.ts' },
+  { id: 'style', title: 'style.css', unsaved: true },
+  { id: 'notes', title: 'notes.md' },
+];
+
+export default function OpenFiles() {
+  const [files, setFiles] = useState(FILES);
+  const [open, setOpen] = useState<string | undefined>('main');
+  return (
+    <Stack>
+      <DocumentTabs
+        id="files"
+        label="Open files"
+        items={files}
+        selected={open}
+        onSelect={setOpen}
+        onOrder={setFiles}
+        onClose={(id, next) => {
+          setFiles(files.filter((file) => file.id !== id));
+          setOpen(next);
+        }}
+      />
+      {open === undefined ? (
+        'No file is open'
+      ) : (
+        <TabPanel tabs="files" selected={open}>
+          {files.find(({ id }) => id === open)?.title}
+        </TabPanel>
+      )}
+    </Stack>
+  );
+}
+```
+
+- `unsaved` を付けたタブには点が付きます。`onClose` が呼ばれただけではタブは閉じません。保存していないものがあれば、ここで確認してください
+- `onClose` の `next` は、閉じたあとに選ぶタブです
+- 幅が足りないときは、横にスクロールします
+
+| 操作の方法     | 選ぶ       | 動かす                           | 閉じる              |
+| -------------- | ---------- | -------------------------------- | ------------------- |
+| マウス         | 押す       | ドラッグする                     | ×、ホイールのボタン |
+| 指             | タップする | タブを長押ししてからドラッグする | ×                   |
+| キーボード     | 左右の矢印 | <kbd>Shift</kbd> と左右の矢印    | <kbd>Delete</kbd>   |
+| 右端のメニュー |            | 前へ、後ろへ、ほかの場所へ       | 閉じる              |
+
+エディターの画面を分割するときのように、タブの列がいくつもあるときは、`onOrder` を渡さず、全部を 1 つの `DragArea` に入れます。同じ列の中で動いたときも、別の列へ移ったときも `onMove` が呼ばれます。別の列へ移ったときは、`from.list` と `to.list` が違います。列と同じ `id` の `dropPlace` を付けると、タブの下の表示の上で放しても、その列に入ります。次の `canDrop` を渡すと、同じ列のタブは下で放しても列の中に残ります。
+
+```tsx nocheck
+<DragArea
+  onMove={({ ids, to }) => setPanes(moveBetween(panes, { ids, to }))}
+  onDrop={({ ids, onto }) =>
+    setPanes(moveBetween(panes, { ids, to: { list: onto, index: Infinity } }))
+  }
+  canDrop={(ids, to) => !panes[to]?.some(({ id }) => ids.includes(id))}
+>
+  <section {...dropPlace('left', 'Left')}>
+    <DocumentTabs id="left" label="Left" items={panes.left} {...left} />
+  </section>
+  <section {...dropPlace('right', 'Right')}>
+    <DocumentTabs id="right" label="Right" items={panes.right} {...right} />
+  </section>
+</DragArea>
+```
+
+タブは別のウィンドウへも移せます。[ドラッグ&ドロップ](./drag-and-drop.md#other-windows)で説明します。
+
+<!-- props: DocumentTabs DocumentTab -->
+
 ## 開閉 {#open-and-close}
 
 `Disclosure` は、読みたい人だけが読む詳しい説明を隠します。`Accordion` は `Disclosure` を並べます。`name` を同じにすると、開くのは 1 つだけになります。読む人が開け閉めすると `onToggle` が呼ばれます。
@@ -311,4 +388,4 @@ export default function Questions() {
 
 <!-- props: Disclosure Accordion -->
 
-<!-- translated from: 03073cd09917 -->
+<!-- translated from: 627f8d705f75 -->

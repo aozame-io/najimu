@@ -126,7 +126,7 @@ describe('a video', () => {
     expect(el.playbackRate).toBe(2);
     tell(el, 'ratechange');
     await settle();
-    expect(one('.najimu-buttons summary').textContent).toBe('Speed: 2×');
+    expect(one('.najimu-buttons summary').getAttribute('aria-label')).toBe('Speed: 2×');
     all('[role="menu"] [role="menuitemcheckbox"]').at(0)?.click();
     expect(el.playbackRate).toBe(1);
     const level = one('input[aria-label="Volume"]') as HTMLInputElement;

@@ -39,11 +39,18 @@ type RangeProps = Omit<
   };
 
 /** The line, and the part of it that is chosen. `loaded` is how far a player has its data. */
-export function Track({ from, to, loaded = 0 }: { from: number; to: number; loaded?: number }) {
+export function Track({ from, to, loaded }: { from: number; to: number; loaded?: number }) {
   return (
-    <svg className={s['track']} viewBox="0 0 100 1" preserveAspectRatio="none" aria-hidden="true">
+    <svg
+      className={cx(s['track'], loaded !== undefined && s['is-loading'])}
+      viewBox="0 0 100 1"
+      preserveAspectRatio="none"
+      aria-hidden="true"
+    >
       <rect width="100" height="1" />
-      {loaded > to ? <rect className={s['loaded']} x={to} width={loaded - to} height="1" /> : null}
+      {loaded !== undefined && loaded > to ? (
+        <rect className={s['loaded']} x={to} width={loaded - to} height="1" />
+      ) : null}
       <rect className={s['fill']} x={from} width={Math.max(0, to - from)} height="1" />
     </svg>
   );

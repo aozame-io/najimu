@@ -43,7 +43,7 @@ The [catalog](https://aozame-io.github.io/najimu/catalog/) has every component i
 Context Protocol): find a component, read its props, and see the code of an example. For Claude Code:
 
 ```sh
-claude mcp add najimu -- npx -y --package @soroe/soroe soroe mcp https://aozame-io.github.io/najimu/alpha/catalog/
+claude mcp add najimu -- bunx --package @soroe/soroe soroe mcp https://aozame-io.github.io/najimu/alpha/catalog/
 ```
 
 For other assistants, in their list of servers:
@@ -52,9 +52,8 @@ For other assistants, in their list of servers:
 {
   "mcpServers": {
     "najimu": {
-      "command": "npx",
+      "command": "bunx",
       "args": [
-        "-y",
         "--package",
         "@soroe/soroe",
         "soroe",
@@ -66,8 +65,8 @@ For other assistants, in their list of servers:
 }
 ```
 
-The first start takes a while where Bun is not installed, because it downloads one of about 160 MB. The addresses of the versions are as above:
-`catalog/`, `alpha/catalog/` and `main/catalog/`.
+Without Bun, `npx` in place of `bunx` works too. The first start then takes a while, because it downloads a Bun of about 160 MB. The addresses of the
+versions are as above: `catalog/`, `alpha/catalog/` and `main/catalog/`.
 
 ## Check what it made
 

@@ -33,6 +33,11 @@
   fill: var(--najimu-switch-off);
 }
 
+/* Fainter where what is loaded is drawn on it, so that the two can be told apart */
+.track.is-loading {
+  fill: color-mix(in srgb, var(--najimu-text) 24%, transparent);
+}
+
 .track:dir(rtl) {
   scale: -1 1;
 }
@@ -121,6 +126,10 @@
 @media (forced-colors: active) {
   .track {
     fill: ButtonText;
+  }
+
+  .track.is-loading {
+    fill: GrayText;
   }
 
   .fill {

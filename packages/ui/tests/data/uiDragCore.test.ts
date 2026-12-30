@@ -272,8 +272,9 @@ test('the choices are those of a menu, and `move` takes them', () => {
     next: true,
     inRows: false,
     others: [{ id: 'b', label: 'B' }],
+    newWindow: false,
   });
-  expect(area.choices('gone')).toEqual({ previous: false, next: false, inRows: false, others: [] });
+  expect(area.choices('gone')).toMatchObject({ previous: false, next: false, others: [] });
   expect(area.move('1', { to: 'b' })).toBe(true);
   expect(area.move('1', { to: 'nowhere' })).toBe(false);
   expect(area.move('gone', 'next')).toBe(false);

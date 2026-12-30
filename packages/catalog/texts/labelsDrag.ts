@@ -6,6 +6,8 @@ export const DRAG_JA: Readonly<Record<string, string>> = {
   'Selected Together': '選んだものをまとめて',
   'Rows And Columns': '表の行と列',
   'Placed Freely': '好きな場所に置く',
+  Split: '2 つの欄',
+  'Other Windows': 'ほかのウィンドウ',
 };
 
 export const DRAG_ZH: Readonly<Record<string, string>> = {
@@ -14,4 +16,6 @@ export const DRAG_ZH: Readonly<Record<string, string>> = {
   'Selected Together': '一起移动选中的',
   'Rows And Columns': '表格的行和列',
   'Placed Freely': '自由放置',
+  Split: '两栏',
+  'Other Windows': '其他窗口',
 };

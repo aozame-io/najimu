@@ -31,6 +31,7 @@ describe('what is read off an element', () => {
       muted: true,
       rate: 1.5,
       waiting: false,
+      loading: false,
       seeking: false,
       ready: true,
       ended: false,
@@ -46,6 +47,21 @@ describe('what is read off an element', () => {
     ]);
     el.paused = true;
     expect(readMedia(el).waiting).toBe(false);
+  });
+  test('it loads while the start of the file is read, and where it moves to is not there', () => {
+    const loads = (values: Parameters<typeof audio>[0], preload = 'metadata'): boolean => {
+      const el = audio(values);
+      Object.defineProperty(el, 'networkState', { value: 2 });
+      el.setAttribute('preload', preload);
+      return readMedia(el).loading;
+    };
+    expect(loads({})).toBe(true);
+    expect(loads({}, 'none')).toBe(false);
+    expect(loads({ readyState: 1 })).toBe(false);
+    expect(loads({ readyState: 1, seeking: true })).toBe(true);
+    expect(loads({ readyState: 4, seeking: true })).toBe(false);
+    expect(loads({ readyState: 2, paused: false })).toBe(true);
+    expect(loads({ error: { code: 2 } })).toBe(false);
   });
   test('at the end it plays no more', () => {
     const el = audio({ paused: false, ended: true, readyState: 4 });

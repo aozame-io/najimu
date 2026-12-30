@@ -5,6 +5,7 @@ import { useEffect, useLayoutEffect, useRef, useState } from '#jsx';
 import { Button } from '#ui';
 import {
   enCommon,
+  isComposing,
   sendKeyOf,
   sends,
   type KeyOf,
@@ -74,7 +75,7 @@ export function CommentField(props: CommentFieldProps) {
       send();
       return;
     }
-    if (key.key !== 'Escape' || key.isComposing || onCancel === undefined) return;
+    if (key.key !== 'Escape' || isComposing(e) || onCancel === undefined) return;
     // Written text is not lost to one key: then only the button gives it up
     e.stopPropagation();
     e.preventDefault();

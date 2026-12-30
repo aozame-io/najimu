@@ -1,7 +1,34 @@
 /** What an area is told, and what its parts share. */
 import type { Point } from './boxes';
-import type { DragDrop, DragMove } from './move';
+import type { DragDrop, DragMove, DragPlace } from './move';
 import type { DragWords } from './say';
+
+/** Something that came from another window, and where it was let go: in a list, or on a `dropPlace`. */
+export type DragReceived = { data: string } & (
+  | { to: DragPlace; onto?: undefined }
+  | ({ to?: undefined } & Pick<DragDrop, 'onto' | 'at'>)
+);
+
+/**
+ * Items that go to other windows and come from them. The mouse then drags in the way of the browser,
+ * which reaches those. A finger, the keys and a handle that is a button stay in this window.
+ */
+export type DragTransfer = {
+  /** The kind of what is carried, in small letters: `application/x-myapp-tab`. Only the same is taken. */
+  type: string;
+  /** What another window has to know about these items, as a text: JSON, for example. */
+  data: (ids: string[]) => string;
+  /** Something from another window was let go here. It is not in your data yet. */
+  onReceive?: ((received: DragReceived) => void) | undefined;
+  /**
+   * A drag is over that ended nowhere in this area: outside, in another window, or with Escape. The
+   * event is the `dragend` of the browser. Its `dropEffect` does not say everywhere whether another
+   * window took it: let that window tell, and take the items away only then.
+   */
+  onEnd?: ((event: DragEvent, ids: string[]) => void) | undefined;
+  /** `Move to new window` was chosen in the menu. Left out, the menu does not offer it. */
+  onNewWindow?: ((ids: string[]) => void) | undefined;
+};
 
 export type DragOptions = {
   /** Items come to another place in their list, or to another list. */
@@ -32,6 +59,8 @@ export type DragOptions = {
    * is let go: for tables and long texts.
    */
   look?: 'room' | 'line' | undefined;
+  /** Lets items go to other windows and come from them. */
+  transfer?: DragTransfer | undefined;
   /** What is said to screen readers after a move, in the language of the app. */
   words?: DragWords | undefined;
   /** Says it. Left out, the area does it itself. */
@@ -48,9 +77,10 @@ export type DragChoices = {
   inRows: boolean;
   /** The other lists and the places, by their labels. */
   others: { id: string; label: string }[];
+  newWindow: boolean;
 };
-/** One step on, an end of the list, or the id of another list or a place. */
-export type DragStep = 'previous' | 'next' | 'first' | 'last' | { to: string };
+/** One step on, an end of the list, a window of its own, or the id of another list or a place. */
+export type DragStep = 'previous' | 'next' | 'first' | 'last' | 'newWindow' | { to: string };
 
 export type DragArea = {
   choices: (id: string) => DragChoices;

@@ -106,6 +106,7 @@ export async function pick() {
 ```
 
 - `createInspector`、`createRulers`、`createHoverOverlay` が返すものは、`enable` で始まり、`disable` で止まります。要素の横に出す文は `label` で決めます。`elementAt` は、ある位置の要素をシャドウルートの中まで探します
+- `createInspector({ labelDelay: 500 })` と書くと、要素の枠はすぐに、スタイルの説明は 0.5 秒後に出ます。`'off'` にすると枠だけになります。スタイルを自分のパネルに出すページで使います。動いている間に変えるときは `setLabelDelay` を使います。どちらも `createHoverOverlay` にもあります
 - `pickPixel` はブラウザーのスポイトを開くだけ、`pointAtColor` は要素の色を読むだけです。`pickColor` は両方を続けて使います。`<iframe>` の中のページのために外側のページがスポイトを開くときは、2 つを別々に使います
 - `sameColor` は 2 つの色が同じかどうかを、`contrastWith` は重ねたときのコントラストを調べます
 - `canvasScale` は、縮めて表示したフレームの中で、ページの 1 ピクセルが画面でどの大きさになるかを返します
@@ -130,4 +131,4 @@ export const seeAs = (el: HTMLElement, vision: Vision) => {
 - 別のオリジンのスタイルシートは、ブラウザーがページに読ませません。そこにある変数とメディアクエリは対象になりません
 - `<iframe>` の中は調べません
 
-<!-- translated from: 3b6d3d36c698 -->
+<!-- translated from: 8cff98aeb774 -->

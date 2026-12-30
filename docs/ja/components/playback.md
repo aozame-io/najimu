@@ -46,6 +46,7 @@ export default function Player({ src }: { src: string }) {
 
 - `playing`、`time`、`duration`、`buffered`、`volume`、`muted`、`rate`: 要素の値です。`duration` は長さが分かるまで 0 です
 - `waiting`: 再生を頼まれたのに、続けるためのデータがまだ足りません。`Spinner` に文を添えて見せます
+- `loading`: 続けるためのデータがまだ無く、いま読み込んでいます。ファイルを開いているとき、読み込んでいない時間へ移ったとき、`waiting` のときです
 - `seeking`、`ready`、`ended`: それぞれ、別の時刻へ移っている途中、今の時刻に見せるものがある、最後まで来た、を表します
 - `error`: `'aborted'`、`'network'`、`'decode'`、`'unsupported'` のどれかです。使う人に見せる文はアプリで書き、`controls.retry` を
   押せるようにします。`controls.retry` はファイルを読み直し、止まった所から続けます

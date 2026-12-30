@@ -231,8 +231,20 @@ export const PROPS_JA: Readonly<Record<string, string>> = {
     'オンとオフの項目にします。オンの間はチェックの印が付きます。',
   'The shortcut, already formatted for the platform.':
     'ショートカット。使う環境に合わせて書いたもの。',
-  'The `id` of the `Tabs`.': '`Tabs` の `id`。',
+  'The `id` of the `Tabs` or the `DocumentTabs`.': '`Tabs` か `DocumentTabs` の `id`。',
   'The selected tab, which names the view.': '選んだタブ。中身の名前になります。',
+  'Ties the tabs to their `TabPanel`: the same `id` there as `tabs`. In a `DragArea` also the id of the list.':
+    'タブと `TabPanel` を結び付けます。そちらの `tabs` と同じ `id` にします。`DragArea` の中では、一覧の id にもなります。',
+  'What is open in it, for screen readers: `Open files`.':
+    '何が開いているか。読み上げソフト用です。例: `Open files`',
+  'Called when a tab should close: ask first when it is `unsaved`. `next` is the tab to select then, and undefined after the last one. Left out, the tabs cannot be closed.':
+    'タブを閉じようとしたときに呼ばれます。`unsaved` なら、先に使う人に確認してください。`next` は次に選ぶタブで、最後の 1 つを閉じたあとは undefined です。省くとタブは閉じられません。',
+  'Called with all of them, in the new order. For tabs that also go to other rows, leave it out, and put all rows in one `DragArea`.':
+    '新しい順番の全部を受け取ります。別の列へも移せるようにするときは省き、全部の列を 1 つの `DragArea` に入れます。',
+  'Lets tabs go to other windows of your app, and come from them. In a `DragArea`, give it to that.':
+    'アプリのほかのウィンドウとの間で、タブを動かせるようにします。`DragArea` の中では、`DragArea` に渡します。',
+  'Lets items go to other windows of your app, and come from them. The mouse then drags in the way of the browser.':
+    'アプリのほかのウィンドウとの間で、項目を動かせるようにします。マウスでは、ブラウザー標準のドラッグになります。',
   'What the tabs switch, for screen readers.': 'タブが何を切り替えるか。読み上げソフト用です。',
   'Ties the tabs to their `TabPanel`: the same `id` there as `tabs`.':
     'タブと `TabPanel` を結び付けます。そちらの `tabs` と同じ `id` にします。',
@@ -294,6 +306,8 @@ export const PROPS_JA: Readonly<Record<string, string>> = {
     '横に並べたときの中身の寄せ方。`between` は最初と最後を両端に寄せます。',
   'Where there is no room for the columns: `scroll` moves the table sideways, `stack` puts the cells of a row below each other. For `stack`, write the name of the column on each `<td>` as `data-label`.':
     '列を並べる幅が無いとき。`scroll` は表を横に動かし、`stack` は行のセルを縦に積みます。`stack` では、それぞれの `<td>` に列の名前を `data-label` で書きます。',
+  'Rows that are less high, for a panel with little room. On a touch screen they stay as high as others.':
+    '行を低くします。場所の少ないパネルに置く表のためのものです。タッチの画面では、ほかの表と同じ高さです。',
   'How many columns the table has.': '表の列の数。',
   'For a part of a section.': '区切りの中の、さらに小さい区切り。',
   'The name of the rows below it.': '下に続く行の名前。',

@@ -48,6 +48,7 @@ export const ORDER: StorySortOrder = [
     'Navigation',
     'Sidebar',
     'Tabs',
+    'DocumentTabs',
     'Pagination',
     // Menus, dialogs and popovers
     'Menu',

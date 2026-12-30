@@ -31,6 +31,7 @@ export const NAMES_ZH: Readonly<Record<string, string>> = {
   Default: '默认',
   Grouped: '并排',
   Stacked: '堆叠',
+  'Low Rows': '紧凑行',
   Styles: '样式',
   'Below Zero': '低于零',
   'Many Rows': '行数多',

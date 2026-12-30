@@ -59,7 +59,7 @@
 ## 前往别处 {#go-somewhere}
 
 - `Link`、`NavList`、`Breadcrumbs`、`Pagination`、`Steps`、`SkipLink`：[导航](./navigation.md)
-- `Tabs`、`TabList`、`Tab`、`Disclosure`、`Accordion`：[导航](./navigation.md#views-of-one-page)
+- `Tabs`、`TabList`、`Tab`、`DocumentTabs`、`Disclosure`、`Accordion`：[导航](./navigation.md#views-of-one-page)
 
 ## 显示数据 {#show-data}
 
@@ -109,4 +109,4 @@
 
 - `Dice`、`rollDice`、`parseDice`：[骰子](./dice.md)
 
-<!-- translated from: 8c362f02c476 -->
+<!-- translated from: 902e6388e6f5 -->

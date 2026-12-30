@@ -4,8 +4,9 @@
  */
 import { useEffect, useRef } from '#jsx';
 
+import { isComposing } from '../../src/keys';
 import { emojiMove } from '../emoji/emojiKeys';
-import { isComposing, takeKey, type ListKeyEvent } from '../select/listNav';
+import { takeKey, type ListKeyEvent } from '../select/listNav';
 
 type Box = { current: HTMLDivElement | null };
 export type PickerCells = {
