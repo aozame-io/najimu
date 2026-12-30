@@ -123,6 +123,7 @@ describe('toasts', () => {
     draw(ui.Toasts, { children: jsx(Page, {}) });
     const dialog = document.createElement('dialog');
     document.body.append(dialog);
+    dialog.show();
     // The DOM of the tests has no `:modal`. Real browsers are tried in e2e/uiApp.spec.ts
     const query = spyOn(document, 'querySelector').mockImplementation((selector: string) => {
       if (selector !== 'dialog:modal') throw new Error(`asked for ${selector}`);
@@ -132,7 +133,7 @@ describe('toasts', () => {
     query.mockRestore();
     await flush();
     expect(one('[role="status"]').textContent).toBe('');
-    dialog.dispatchEvent(new Event('close'));
+    dialog.close();
     await flush();
     // Not at once: a screen reader has to see the page again first
     expect(one('[role="status"]').textContent).toBe('');
