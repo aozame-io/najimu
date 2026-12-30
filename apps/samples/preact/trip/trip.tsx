@@ -54,8 +54,8 @@ function Plan() {
         id="days"
         label={t.days}
         items={DAYS.map((id) => ({ id, title: t.dayNames[id] }))}
-        selected={day}
-        onSelect={setDay}
+        value={day}
+        onChange={setDay}
       />
       <TabPanel tabs="days" value={day}>
         <Timeline label={t.planOf(t.dayNames[day])}>
