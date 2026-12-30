@@ -68,7 +68,7 @@ const CELLS = ['a', 'b', 'c', 'd'].map((id) => ({
   value: ({ title }: Row) => title,
   edit: 'text' as const,
 }));
-const DELETE = [{ label: 'Delete', onPress: noop }];
+const DELETE = [{ label: 'Delete', onClick: noop }];
 const LANES = ['a', 'b', 'c'].map((id) => ({ id, title: id }));
 
 /** The sixth one says how many times it was changed. */
@@ -148,7 +148,7 @@ const PARTS = {
     </List>
   ),
   listBox: (times: number) => (
-    <ListBox label="x" items={changed(MANY, times)} value={[]} onChange={noop} />
+    <ListBox label="x" items={changed(MANY, times)} value={undefined} onChange={noop} />
   ),
   tree: (times: number) => (
     <Tree

@@ -81,7 +81,7 @@ function Controls({ size, accent }: Look) {
       <DateField {...look} aria-label="Start" value="2026-12-22" onChange={nothing} />
       <Slider {...look} aria-label="Volume" value={60} onChange={nothing} />
       <Progress accent={accent} label="Upload" value={3} max={5} />
-      <Tabs accent={accent} label="Pages" items={VIEWS} selected="week" onSelect={nothing} />
+      <Tabs accent={accent} label="Pages" items={VIEWS} value="week" onChange={nothing} />
       <Pagination {...look} label="Results" page={2} count={5} href={(page) => `#page-${page}`} />
     </Stack>
   );

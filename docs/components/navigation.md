@@ -241,8 +241,8 @@ export default function OrderTabs() {
   const [view, setView] = useState<'items' | 'history'>('items');
   return (
     <Stack>
-      <Tabs id="order" label="Order" items={VIEWS} selected={view} onSelect={setView} />
-      <TabPanel tabs="order" selected={view}>
+      <Tabs id="order" label="Order" items={VIEWS} value={view} onChange={setView} />
+      <TabPanel tabs="order" value={view}>
         {view === 'items' ? 'Two coffees and a cake' : 'Ordered on December 22'}
       </TabPanel>
     </Stack>
@@ -272,8 +272,8 @@ export default function SideTabs() {
   const [part, setPart] = useState<Part>('general');
   return (
     <Stack row align="start" gap="l" style={{ alignItems: 'flex-start' }}>
-      <Tabs vertical id="shop" label="Shop" items={PARTS} selected={part} onSelect={setPart} />
-      <TabPanel tabs="shop" selected={part}>
+      <Tabs vertical id="shop" label="Shop" items={PARTS} value={part} onChange={setPart} />
+      <TabPanel tabs="shop" value={part}>
         {PARTS.find(({ id }) => id === part)?.title}
       </TabPanel>
     </Stack>
@@ -341,8 +341,8 @@ export default function OpenFiles() {
         id="files"
         label="Open files"
         items={files}
-        selected={open}
-        onSelect={setOpen}
+        value={open}
+        onChange={setOpen}
         onOrder={setFiles}
         onClose={(id, next) => {
           setFiles(files.filter((file) => file.id !== id));
@@ -352,7 +352,7 @@ export default function OpenFiles() {
       {open === undefined ? (
         'No file is open'
       ) : (
-        <TabPanel tabs="files" selected={open}>
+        <TabPanel tabs="files" value={open}>
           {files.find(({ id }) => id === open)?.title}
         </TabPanel>
       )}
@@ -400,7 +400,7 @@ Tabs can also go to other windows: see [Drag and drop](./drag-and-drop.md#other-
 ## Open and close (Accordion, Disclosure) {#open-and-close}
 
 `Disclosure` hides details that only some readers want. `Accordion` puts several of them together. With the same
-`name`, the browser keeps only one of them open. Both work without JavaScript. `onToggle` says when the reader opens or closes one.
+`name`, the browser keeps only one of them open. Both work without JavaScript. `onOpenChange` says when the reader opens or closes one.
 
 ```tsx file=src/Questions.tsx live
 import { Accordion, Disclosure } from '@najimu/ui/react';

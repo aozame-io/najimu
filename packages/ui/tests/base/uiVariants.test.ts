@@ -253,7 +253,7 @@ describe('tabs, tables and forms', () => {
     const row = (id?: string): Element => {
       const own = id === undefined ? {} : { id };
       return draw(
-        jsx(ui.Tabs<string>, { ...own, label: 'L', items, selected: 'b', onSelect: nothing }),
+        jsx(ui.Tabs<string>, { ...own, label: 'L', items, value: 'b', onChange: nothing }),
       );
     };
     expect(attributes(row(), 'role', 'aria-label')).toEqual(['tablist', 'L']);
@@ -267,7 +267,7 @@ describe('tabs, tables and forms', () => {
       ['najimu-tab', 'button', 't-tab-a', null],
       ['najimu-tab is-active', 'button', 't-tab-b', 't-panel'],
     ]);
-    const panel = draw(jsx(ui.TabPanel, { tabs: 't', selected: 'b', children }));
+    const panel = draw(jsx(ui.TabPanel, { tabs: 't', value: 'b', children }));
     expect(attributes(panel, 'role', 'id')).toEqual(['tabpanel', 't-panel']);
   });
 

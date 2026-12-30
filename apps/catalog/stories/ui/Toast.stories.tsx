@@ -68,7 +68,7 @@ function Archive() {
   const undo = (): void => toast('The task is back.');
   return (
     <Button
-      onClick={() => toast('The task is archived.', { action: { label: 'Undo', onPress: undo } })}
+      onClick={() => toast('The task is archived.', { action: { label: 'Undo', onClick: undo } })}
     >
       Archive
     </Button>

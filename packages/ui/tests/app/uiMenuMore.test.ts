@@ -26,26 +26,26 @@ const key = (name: string): void => {
 
 describe('opened by the app', () => {
   test('the focus goes in and comes back, and only what the user does is told', async () => {
-    const onToggle = mock<(open: boolean) => void>();
-    await show({ open: false, onToggle });
-    await show({ open: true, onToggle });
+    const onOpenChange = mock<(open: boolean) => void>();
+    await show({ open: false, onOpenChange });
+    await show({ open: true, onOpenChange });
     expect([details().open, focused()]).toEqual([true, 'Copy']);
-    await show({ open: false, onToggle });
+    await show({ open: false, onOpenChange });
     expect([details().open, focused()]).toEqual([false, 'Actions']);
-    expect(onToggle).not.toHaveBeenCalled();
-    await show({ open: true, onToggle });
+    expect(onOpenChange).not.toHaveBeenCalled();
+    await show({ open: true, onOpenChange });
     key('Escape');
     await flush(60);
     expect(details().open).toBe(false);
-    expect(onToggle.mock.calls).toEqual([[false]]);
+    expect(onOpenChange.mock.calls).toEqual([[false]]);
   });
 
   test('without `open` the button does it, and tells', async () => {
-    const onToggle = mock<(open: boolean) => void>();
-    await show({ onToggle });
+    const onOpenChange = mock<(open: boolean) => void>();
+    await show({ onOpenChange });
     details().open = true;
     await flush(60);
-    expect(onToggle.mock.calls).toEqual([[true]]);
+    expect(onOpenChange.mock.calls).toEqual([[true]]);
   });
 });
 

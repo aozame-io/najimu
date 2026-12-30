@@ -1,5 +1,9 @@
 /** The descriptions of the props in slider of ui. */
 export default {
+  'What it sets, for screen readers, where no `FormField` or `<label>` names it.': {
+    ja: '何を決めるものか。`FormField` や `<label>` で名前を付けないときに、読み上げソフト用に書きます。',
+    zh: '它设置的是什么。没有用 `FormField` 或 `<label>` 命名时，供屏幕阅读器使用。',
+  },
   'Left out, the control keeps it itself.': {
     ja: '書かなければ部品が自分で持ちます。',
     zh: '省略时由组件自己保存。',

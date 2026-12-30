@@ -30,16 +30,28 @@ MUI、Mantine、Chakra UI、shadcn/ui、Ant Design で使っていた名前が�
 
 ## props {#props}
 
-| 探しているもの                     | Najimu では                                                                             |
-| ---------------------------------- | --------------------------------------------------------------------------------------- |
-| `variant="primary"`, `"contained"` | `Button` の `emphasis="strong"`                                                         |
-| `variant="ghost"`, `"text"`        | `Button` の `emphasis="quiet"`                                                          |
-| `color="red"`, `"destructive"`     | `tone="danger"`                                                                         |
-| `loading`                          | `busy`                                                                                  |
-| `onOpenChange`                     | `Dialog` の `onClose`。ブラウザーが閉じたあとに呼ばれるので、アプリは `open` を合わせる |
-| `isDisabled`, `isInvalid`          | `disabled`, `invalid`                                                                   |
-| `asChild`, `as`, `component`       | 場合ごとの部品。ボタンに見えるリンクなら `ButtonLink`                                   |
-| `sx`, `css`, `p={4}`               | `className`、`style` と、[CSS 変数](./theming.md)                                       |
+| 探しているもの                     | Najimu では                                                                                                              |
+| ---------------------------------- | ------------------------------------------------------------------------------------------------------------------------ |
+| `variant="primary"`, `"contained"` | `Button` の `emphasis="strong"`                                                                                          |
+| `variant="ghost"`, `"text"`        | `Button` の `emphasis="quiet"`                                                                                           |
+| `color="red"`, `"destructive"`     | `tone="danger"`                                                                                                          |
+| `loading`                          | `busy`                                                                                                                   |
+| `onOpenChange`                     | `Disclosure` と `Menu` では同じ。`Dialog` の `onClose`。ブラウザーが閉じたあとに呼ばれるので、アプリは `open` を合わせる |
+| `isDisabled`, `isInvalid`          | `disabled`, `invalid`                                                                                                    |
+| `asChild`, `as`, `component`       | 場合ごとの部品。ボタンに見えるリンクなら `ButtonLink`                                                                    |
+| `sx`, `css`, `p={4}`               | `className`、`style` と、[CSS 変数](./theming.md)                                                                        |
+
+## どの部品でも同じ名前 {#the-same-names-everywhere}
+
+| 名前                                | 意味                                                                                      |
+| ----------------------------------- | ----------------------------------------------------------------------------------------- |
+| `value`、`defaultValue`、`onChange` | 部品が持つ値と、それが変わったこと。選ぶ部品では、選んだものの `id`                       |
+| `selected`、`onSelect`              | 選ぶだけではない一覧で、印の付いているもの。`Tree`、`DataTable` など                      |
+| `onClick`                           | ボタンが押されたこと。トースト、メニュー、`CommandPalette` にデータとして渡すボタンも同じ |
+| `open`、`onOpenChange`              | ページの中で、使う人が開け閉めするもの。`Disclosure`、`Menu`                              |
+| `open`、`onClose`                   | 使う人が閉じるだけのもの。`Dialog`、`CommandPalette`                                      |
+| `label`                             | 部品の名前。ボタンや入力欄では画面に出る。表、一覧、タブでは読み上げソフトだけが使う      |
+| `title`                             | 部品の上に出る見出しと、一覧の項目 1 つずつの文字                                         |
 
 ## 使い方が違うところ {#what-works-in-another-way}
 
@@ -49,4 +61,4 @@ MUI、Mantine、Chakra UI、shadcn/ui、Ant Design で使っていた名前が�
 - 一覧の中身は、子要素ではなく `items` に、`id` と `title` を持つデータとして渡します
 - 入力欄のラベル、ヒント、エラーは、[`FormField`](./forms.md) に書きます
 
-<!-- translated from: c95e1dc7999a -->
+<!-- translated from: d30e1096b1d6 -->

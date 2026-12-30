@@ -46,10 +46,10 @@ export default {
       ja: '`checked` があっても、選ぶとメニューを閉じます。並べ方のように、いくつかから1つを選ぶ項目に使います。',
       zh: '即使有 `checked`，选择后也关闭菜单。用于从几项中选一项的情况，例如排序方式。',
     },
-  'Opens and closes it from the app, for a shortcut: the focus goes to the first item. Give it `onToggle` too, and keep what that says. Left out, only the button opens it.':
+  'Opens and closes it from the app, for a shortcut: the focus goes to the first item. Give it `onOpenChange` too, and keep what that says. Left out, only the button opens it.':
     {
-      ja: 'アプリから開け閉めします。ショートカットで開くときに使い、フォーカスは最初の項目に移ります。`onToggle` も渡し、その値を持っておいてください。省くとボタンだけで開きます。',
-      zh: '由应用打开和关闭，例如用快捷键打开，焦点会移到第一项。请同时传入 `onToggle` 并保存它给出的值。省略时只能用按钮打开。',
+      ja: 'アプリから開け閉めします。ショートカットで開くときに使い、フォーカスは最初の項目に移ります。`onOpenChange` も渡し、その値を持っておいてください。省くとボタンだけで開きます。',
+      zh: '由应用打开和关闭，例如用快捷键打开，焦点会移到第一项。请同时传入 `onOpenChange` 并保存它给出的值。省略时只能用按钮打开。',
     },
   'Told when the user opens or closes it, not when `open` does.': {
     ja: '使う人が開け閉めしたときに呼ばれます。`open` で変えたときは呼ばれません。',

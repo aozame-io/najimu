@@ -49,11 +49,11 @@ export type DocumentTabsProps<T extends DocumentTab> = {
   /** What is open, in the order of the tabs. */
   items: readonly T[];
   /** The id of the tab that shows. */
-  selected: string | undefined;
+  value: string | undefined;
   /** Another tab was chosen. Called with its id. */
-  onSelect: (id: string) => void;
+  onChange: (id: string) => void;
   /**
-   * Called when a tab should close: ask first when it is `unsaved`. `next` is the tab to select then,
+   * Called when a tab should close: ask first when it is `unsaved`. `next` is the tab to show then,
    * and undefined after the last one. Left out, the tabs cannot be closed.
    */
   onClose?: (id: string, next: string | undefined) => void;
@@ -79,7 +79,7 @@ function nextWithout(
 }
 
 function Row<T extends DocumentTab>(props: DocumentTabsProps<T>) {
-  const { id: own, label, items, selected, onSelect, onClose, className } = props;
+  const { id: own, label, items, value: selected, onChange, onClose, className } = props;
   const words = useWords();
   const area = useContext(DragContext);
   const canMove = area !== NOTHING;
@@ -114,7 +114,7 @@ function Row<T extends DocumentTab>(props: DocumentTabsProps<T>) {
     } else if (isPlain && (e.key === 'Enter' || e.key === ' ')) {
       // Not also a scroll of the page
       e.preventDefault();
-      onSelect(id);
+      onChange(id);
     } else onTabKey(e);
   };
   const shortcuts = [
@@ -159,7 +159,7 @@ function Row<T extends DocumentTab>(props: DocumentTabsProps<T>) {
               tabIndex={id === entry ? 0 : -1}
               title={title}
               className={s['tab']}
-              onClick={() => onSelect(id)}
+              onClick={() => onChange(id)}
               onKeyDown={(e: KeyEvent) => onKeyDown(id, e)}
               {...(canMove ? dragHandle(title, { large: true, shift: true }) : {})}
             >

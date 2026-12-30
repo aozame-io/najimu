@@ -147,8 +147,8 @@ export function XlsxViewer(props: XlsxViewerProps) {
               className={s['sheets']}
               label={words.sheets}
               items={book.sheets.map((title, id) => ({ id: String(id), title }))}
-              selected={String(at)}
-              onSelect={(id) => {
+              value={String(at)}
+              onChange={(id) => {
                 noted.leave();
                 go(Number(id));
               }}

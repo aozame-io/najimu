@@ -36,8 +36,8 @@ export function createBar(useState: UseState) {
             { id: 'a', title: 'First' },
             { id: 'b', title: 'Second' },
           ]}
-          selected={tab}
-          onSelect={setTab}
+          value={tab}
+          onChange={setTab}
         />
         <ToolButton
           icon={<GridIcon />}

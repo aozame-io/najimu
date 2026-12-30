@@ -81,8 +81,8 @@ test('what is in a popover can close it', () => {
 
 describe('a palette whose commands are found elsewhere', () => {
   const COMMANDS = [
-    { id: 'a', title: 'Ada Lovelace', onRun: () => undefined },
-    { id: 'b', title: 'Order 1042', onRun: () => undefined },
+    { id: 'a', title: 'Ada Lovelace', onClick: () => undefined },
+    { id: 'b', title: 'Order 1042', onClick: () => undefined },
   ];
   test('tells what is typed and shows what it is given', async () => {
     const onSearch = mock();
@@ -159,7 +159,7 @@ describe('a palette whose commands are found elsewhere', () => {
         commands: ids.map((id) => ({
           id,
           title: id,
-          onRun: () => {
+          onClick: () => {
             run(id);
           },
         })),

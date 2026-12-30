@@ -3,6 +3,31 @@
 What an app has to change when it takes a new version. A version that is not listed needs no change. What a version adds is in
 [What's new](./whats-new.md).
 
+## New in 0.3.0
+
+Take all `@najimu` packages of your app to 0.3.0 at once, so that they have the same version.
+
+This version gives values and events the same shape and the same name in every component. TypeScript shows all of the places to change in a TypeScript app; in a
+JavaScript app, look for the names of the first column.
+
+| Before                                                  | After                                                                                    | Why                                                                                                     |
+| ------------------------------------------------------- | ---------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------- |
+| `<ComboBox value={person} onChange={setPerson}>`        | `<ComboBox value={person?.id} onChange={(id, person) => setPerson(person)}>`             | All controls that choose something hold ids now, as `Select` and `RichSelect` do. The item comes second |
+| `<MultiSelect value={tags} onChange={setTags}>`         | `<MultiSelect value={tags.map(({ id }) => id)} onChange={(ids, tags) => setTags(tags)}>` | All controls that choose something hold ids now, as `Select` and `RichSelect` do. The item comes second |
+| `<ComboBox onSearch={find} value={person}>`             | `<ComboBox onSearch={find} value={person?.id} chosenItem={person}>`                      | `items` may not have what is chosen. Without it, the field shows the id until the item was found        |
+| `<ListBox value={['list']} onChange={([id]) => f(id)}>` | `<ListBox value="list" onChange={f}>`                                                    | One choice is one id. With `multiple` it is a list, as before                                           |
+| `<Tabs selected={x} onSelect={f}>`                      | `<Tabs value={x} onChange={f}>`                                                          | It holds a value and changes it, as `SegmentedControl` does                                             |
+| `<TabPanel selected={x}>`                               | `<TabPanel value={x}>`                                                                   | The same                                                                                                |
+| `<DocumentTabs selected={x} onSelect={f}>`              | `<DocumentTabs value={x} onChange={f}>`                                                  | The same                                                                                                |
+| `<Disclosure onToggle={f}>`, `<Menu onToggle={f}>`      | `onOpenChange={f}`                                                                       | It is called for both ways, as `onAsideOpenChange` is                                                   |
+| `{ id, title, onRun: f }` in `CommandPalette`           | `{ id, title, onClick: f }`                                                              | It is a button, and has the name of one                                                                 |
+| `toast(text, { action: { label, onPress: f } })`        | `{ label, onClick: f }`                                                                  | It is a button, and has the name of one                                                                 |
+| `{ label, onPress: f }` in `SwipeActions`               | `{ label, onClick: f }`                                                                  | It is a button, and has the name of one                                                                 |
+| `<CommentOffer onPress={f}>`                            | `<CommentOffer onClick={f}>`                                                             | It is a button, and has the name of one                                                                 |
+
+What did not change: `TextField`, `Select` and the other fields of the browser still give you the event in `onChange`, so that `register` of React Hook Form works with
+them. Lists of things keep `selected` and `onSelect`: `Tree`, `DataTable`, `FileBrowser` and the like.
+
 ## New in 0.2.1
 
 Nothing to rewrite. One thing behaves in another way, and there is **no error** for it: a `DataTable` with more than 200 rows only has those near what is in sight on

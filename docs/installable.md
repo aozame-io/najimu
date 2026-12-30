@@ -108,7 +108,7 @@ export function UpdateHint({ ready, busy = false, onUpdate }: Props) {
 - `onUpdate` loads the page again. If your service worker waits for the old windows to close, first tell it to take over, and set
   `busy` until it has
 - The hint stays until it is pressed
-- With `Toasts` in your app, `useToast` does the same: `toast('A new version is here.', { action: { label: 'Reload', onPress: onUpdate } })`
+- With `Toasts` in your app, `useToast` does the same: `toast('A new version is here.', { action: { label: 'Reload', onClick: onUpdate } })`
 
 ## No connection
 

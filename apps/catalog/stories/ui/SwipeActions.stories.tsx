@@ -41,12 +41,12 @@ function Tasks() {
             <SwipeActions
               label={`Actions for ${task}`}
               actions={[
-                { label: 'Archive', icon: <ArchiveIcon />, onPress: () => take(task, 'Archived.') },
+                { label: 'Archive', icon: <ArchiveIcon />, onClick: () => take(task, 'Archived.') },
                 {
                   label: 'Delete',
                   icon: <TrashIcon />,
                   tone: 'danger',
-                  onPress: () => take(task, 'Deleted.'),
+                  onClick: () => take(task, 'Deleted.'),
                 },
               ]}
             >

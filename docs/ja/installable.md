@@ -107,7 +107,7 @@ export function UpdateHint({ ready, busy = false, onUpdate }: Props) {
 - `onUpdate` でページを読み込み直します。Service Worker が古いウィンドウが閉じるまで待つ作りなら、先に切り替わるように伝え、
   切り替わるまで `busy` を渡します
 - 案内はボタンが押されるまで残ります
-- アプリに `Toasts` があれば、`useToast` でも同じことができます: `toast('A new version is here.', { action: { label: 'Reload', onPress: onUpdate } })`
+- アプリに `Toasts` があれば、`useToast` でも同じことができます: `toast('A new version is here.', { action: { label: 'Reload', onClick: onUpdate } })`
 
 ## オフライン {#no-connection}
 
@@ -141,4 +141,4 @@ export function OfflineHint({ online }: { online: boolean }) {
 **まだ確かめていないこと:** 本物の iPhone、iPad、Mac では手順を試していません。手順は 2026 年 12 月の Apple のガイドに合わせています。
 ほかのアプリのメニューの名前は Web 上の解説で調べました。名前はアプリによって違い、変わることもあるので、手順にはよくある名前を挙げています。
 
-<!-- translated from: f02b56015840 -->
+<!-- translated from: 7328361b356a -->

@@ -20,7 +20,6 @@ afterEach(() => render(null, document.body));
 type Given = Partial<FormControl> &
   FieldFocus & { name?: string; disabled?: boolean; 'data-testid'?: string };
 const nothing = (): void => undefined;
-const [JAPAN, , ITALY] = ITEMS;
 const item = <T>(found: T | undefined): T => {
   if (found === undefined) throw new Error('no item');
   return found;
@@ -59,12 +58,11 @@ const CONTROLS = {
     },
     ['guide'],
   ),
-  ComboBox: control(ui.ComboBox, { items: ITEMS, value: item(JAPAN), onChange: nothing }, ['ja']),
-  MultiSelect: control(
-    ui.MultiSelect,
-    { items: ITEMS, value: [item(JAPAN), item(ITALY)], onChange: nothing },
-    ['ja', 'it'],
-  ),
+  ComboBox: control(ui.ComboBox, { items: ITEMS, value: 'ja', onChange: nothing }, ['ja']),
+  MultiSelect: control(ui.MultiSelect, { items: ITEMS, value: ['ja', 'it'], onChange: nothing }, [
+    'ja',
+    'it',
+  ]),
   DateField: control(ui.DateField, { locale: 'en-GB', value: '2026-12-22', onChange: nothing }, [
     '2026-12-22',
   ]),

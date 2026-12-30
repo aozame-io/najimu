@@ -63,7 +63,7 @@ function ArchiveButton() {
       onClick={() =>
         toast('The order is archived.', {
           tone: 'success',
-          action: { label: 'Undo', onPress: () => toast('The order is back.') },
+          action: { label: 'Undo', onClick: () => toast('The order is back.') },
         })
       }
     >
@@ -505,7 +505,7 @@ import { useState } from 'react';
 type Props = { members: ListItem[] | undefined; failed: boolean; reload: () => void };
 
 export function MemberList({ members, failed, reload }: Props) {
-  const [selected, setSelected] = useState<string[]>([]);
+  const [selected, setSelected] = useState<string>();
   return (
     <ListBox
       label="Members"
@@ -636,4 +636,4 @@ await Bun.write('public/offline.html', `<!doctype html>${page.toString()}`);
 従います。ファイルは全部の部品のスタイルを含むので、100 KB ほどになります。500 のときはサーバーがこのファイルを送り、オフラインのときのためには
 サービスワーカーに持たせておきます。
 
-<!-- translated from: c73cb297ad16 -->
+<!-- translated from: 75fb1cccb9b4 -->

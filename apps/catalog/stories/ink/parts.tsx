@@ -102,7 +102,7 @@ function Chosen() {
     <Card title="What is chosen" level={2}>
       <Stack>
         <SegmentedControl label="View" items={VIEWS} value={view} onChange={setView} />
-        <Tabs label="Range" items={VIEWS} selected={tab} onSelect={setTab} />
+        <Tabs label="Range" items={VIEWS} value={tab} onChange={setTab} />
         <Stack row>
           <Choice type="checkbox" defaultChecked>
             Coffee

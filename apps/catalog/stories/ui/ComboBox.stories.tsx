@@ -44,8 +44,8 @@ function Country(props: ComboBoxProps) {
   );
 }
 function Countries(props: ComboBoxProps) {
-  const [value, setValue] = useState<ListItem[]>(COUNTRIES.slice(0, 1));
-  const { onChange: _one, value: _none, defaultValue: _first, ...rest } = props;
+  const [value, setValue] = useState(COUNTRIES.slice(0, 1).map(({ id }) => id));
+  const { onChange: _one, value: _none, defaultValue: _first, chosenItem: _item, ...rest } = props;
   return (
     <FormField label="Countries">
       {(control) => (
@@ -101,7 +101,7 @@ export const Default: StoryObj<ComboBoxProps> = {
 };
 /** Shown open. */
 export const Open: StoryObj<ComboBoxProps> = {
-  args: { value: COUNTRIES[1] },
+  args: { value: 'br' },
   render: (args) => <Country {...args} />,
   play: inEnglish(async ({ canvas, userEvent }) => {
     await userEvent.click(canvas.getByRole('button', { name: 'Show the list' }));
@@ -139,7 +139,7 @@ const TAGS: ListItem[] = [
   { id: 'writing', title: 'Writing' },
 ];
 function TagField() {
-  const [value, setValue] = useState<ListItem[]>(TAGS.slice(0, 1));
+  const [value, setValue] = useState(['design']);
   return (
     <FormField label="Tags" hint="Up to 4. Enter adds a new one.">
       {(control) => (

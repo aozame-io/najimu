@@ -177,7 +177,7 @@ export const OnlyToRead: Story = {
 export const BesideSelectedText: Story = {
   render: () => (
     <div style={{ position: 'relative', height: '80px' }}>
-      <CommentOffer at={{ left: '20px', top: '20px' }} onPress={() => undefined} />
+      <CommentOffer at={{ left: '20px', top: '20px' }} onClick={() => undefined} />
     </div>
   ),
 };

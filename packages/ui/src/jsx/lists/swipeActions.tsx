@@ -18,7 +18,7 @@ export type SwipeAction = {
   /** `danger` for what takes something away. */
   tone?: 'neutral' | 'danger';
   /** The button was pressed. The row then goes back. */
-  onPress: () => void;
+  onClick: () => void;
 };
 
 export type SwipeActionsProps = {
@@ -97,13 +97,13 @@ export function SwipeActions({ label, actions, children }: SwipeActionsProps) {
         />
       </div>
       <div ref={actionsRef} id={id} className={s['swipe-actions']}>
-        {actions.map(({ label: name, icon, tone = 'neutral', onPress }) => (
+        {actions.map(({ label: name, icon, tone = 'neutral', onClick }) => (
           <Button
             key={name}
             tone={tone}
             emphasis={tone === 'danger' ? 'strong' : 'normal'}
             onClick={() => {
-              onPress();
+              onClick();
               close();
             }}
           >

@@ -2,6 +2,29 @@
 
 新しい版にするとき、アプリで直すところをまとめています。ここに無い版では、直すところはありません。増えたものは[新着情報](./whats-new.md)にあります。
 
+## 0.3.0 {#new-in-030}
+
+アプリで使う `@najimu` のパッケージは、全部まとめて 0.3.0 に上げて、版をそろえてください。
+
+この版では、値の形とイベントの名前を、どの部品でも同じにしました。TypeScript のアプリでは、直すところを全部 TypeScript が教えてくれます。JavaScript のアプリでは、「前」の列の名前を検索してください。
+
+| 前                                                      | 後                                                                                       | 理由                                                                                                     |
+| ------------------------------------------------------- | ---------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------- |
+| `<ComboBox value={person} onChange={setPerson}>`        | `<ComboBox value={person?.id} onChange={(id, person) => setPerson(person)}>`             | 選ぶ部品は、`Select` や `RichSelect` と同じく、どれも id を持つようになりました。項目は 2 番目に渡ります |
+| `<MultiSelect value={tags} onChange={setTags}>`         | `<MultiSelect value={tags.map(({ id }) => id)} onChange={(ids, tags) => setTags(tags)}>` | 選ぶ部品は、`Select` や `RichSelect` と同じく、どれも id を持つようになりました。項目は 2 番目に渡ります |
+| `<ComboBox onSearch={find} value={person}>`             | `<ComboBox onSearch={find} value={person?.id} chosenItem={person}>`                      | 選んだものが `items` に無いことがあります。渡さないと、その項目が見つかるまで欄に id が出ます            |
+| `<ListBox value={['list']} onChange={([id]) => f(id)}>` | `<ListBox value="list" onChange={f}>`                                                    | 1 つ選ぶときは id が 1 つです。`multiple` のときは、前と同じく並びです                                   |
+| `<Tabs selected={x} onSelect={f}>`                      | `<Tabs value={x} onChange={f}>`                                                          | `SegmentedControl` と同じく、値を持って変えるものです                                                    |
+| `<TabPanel selected={x}>`                               | `<TabPanel value={x}>`                                                                   | 同じ                                                                                                     |
+| `<DocumentTabs selected={x} onSelect={f}>`              | `<DocumentTabs value={x} onChange={f}>`                                                  | 同じ                                                                                                     |
+| `<Disclosure onToggle={f}>`, `<Menu onToggle={f}>`      | `onOpenChange={f}`                                                                       | 開いたときにも閉じたときにも呼ばれます。`onAsideOpenChange` と同じ言い方です                             |
+| `CommandPalette` の `{ id, title, onRun: f }`           | `{ id, title, onClick: f }`                                                              | ボタンなので、ボタンと同じ名前にしました                                                                 |
+| `toast(text, { action: { label, onPress: f } })`        | `{ label, onClick: f }`                                                                  | ボタンなので、ボタンと同じ名前にしました                                                                 |
+| `SwipeActions` の `{ label, onPress: f }`               | `{ label, onClick: f }`                                                                  | ボタンなので、ボタンと同じ名前にしました                                                                 |
+| `<CommentOffer onPress={f}>`                            | `<CommentOffer onClick={f}>`                                                             | ボタンなので、ボタンと同じ名前にしました                                                                 |
+
+変わらないところもあります。`TextField` や `Select` など、ブラウザーの入力欄をそのまま使う部品の `onChange` は、これまでどおりイベントを渡します。React Hook Form の `register` がそのまま使えます。`Tree`、`DataTable`、`FileBrowser` のような一覧は、`selected` と `onSelect` のままです。
+
 ## 0.2.1 {#new-in-021}
 
 書き直すものはありません。動きが 1 つ変わり、**エラーは出ません**。行が 200 を超える `DataTable` は、見えている所の近くの行だけをページに置きます。詳しくは[行の多い表](./components/data.md#long-tables)にあります。
@@ -165,4 +188,4 @@ export default function SizesOfBefore() {
 
 書き直すところはありません。見た目が 1 つ変わります。1 色のグラフと地図は、テーマの `accent` の色になります。系列に `color: 1` と書くと、前の色に戻ります。
 
-<!-- translated from: deeff94944e8 -->
+<!-- translated from: d8b787ae843b -->

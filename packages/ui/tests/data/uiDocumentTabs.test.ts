@@ -31,8 +31,8 @@ function open(more: Partial<Props> = {}, first = 'a') {
       id: 'files',
       label: 'Open files',
       items,
-      selected,
-      onSelect: setSelected,
+      value: selected,
+      onChange: setSelected,
       onClose: (id, next) => {
         onClose(id, next);
         setItems((now) => now.filter((item) => item.id !== id));
@@ -153,8 +153,8 @@ describe('the tabs of open files', () => {
       id: 'files',
       label: 'Open files',
       items: FILES,
-      selected: undefined,
-      onSelect: () => undefined,
+      value: undefined,
+      onChange: () => undefined,
     };
     draw(ui.DocumentTabs<DocumentTab>, props);
     expect(all('button, summary, [data-drag-item]')).toEqual([]);

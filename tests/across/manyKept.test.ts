@@ -57,7 +57,7 @@ const PARTS: Part[] = [
   {
     name: 'ListBox',
     view: (items, told) =>
-      part(ui.ListBox, { label: 'x', items, value: [], onChange: ([id]: string[]) => told(id) }),
+      part(ui.ListBox, { label: 'x', items, value: undefined, onChange: told }),
     item: (at) => ({ id: `i${at}`, title: `Row ${at}`, description: 'More' }) as Item,
     changed: { title: 'New' },
     rows: '[role="option"]',
@@ -67,7 +67,7 @@ const PARTS: Part[] = [
     name: 'CommandPalette',
     view: (commands) =>
       part(ui.CommandPalette, { title: 'x', searchLabel: 'x', commands, open: true }),
-    item: (at) => ({ id: `i${at}`, title: `Row ${at}`, keys: 'Ctrl K', onRun: () => {} }) as Item,
+    item: (at) => ({ id: `i${at}`, title: `Row ${at}`, keys: 'Ctrl K', onClick: () => {} }) as Item,
     changed: { title: 'New' },
     rows: '[role="option"]',
   },
@@ -265,7 +265,7 @@ describe('rows that a finger pushes aside', () => {
         h(ui.SwipeActions, {
           key: at,
           label: 'More',
-          actions: [{ label: 'Delete', onPress() {} }],
+          actions: [{ label: 'Delete', onClick() {} }],
         });
       draw(
         () =>

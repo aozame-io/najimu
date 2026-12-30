@@ -239,8 +239,8 @@ export default function OrderTabs() {
   const [view, setView] = useState<'items' | 'history'>('items');
   return (
     <Stack>
-      <Tabs id="order" label="Order" items={VIEWS} selected={view} onSelect={setView} />
-      <TabPanel tabs="order" selected={view}>
+      <Tabs id="order" label="Order" items={VIEWS} value={view} onChange={setView} />
+      <TabPanel tabs="order" value={view}>
         {view === 'items' ? 'Two coffees and a cake' : 'Ordered on December 22'}
       </TabPanel>
     </Stack>
@@ -270,8 +270,8 @@ export default function SideTabs() {
   const [part, setPart] = useState<Part>('general');
   return (
     <Stack row align="start" gap="l" style={{ alignItems: 'flex-start' }}>
-      <Tabs vertical id="shop" label="Shop" items={PARTS} selected={part} onSelect={setPart} />
-      <TabPanel tabs="shop" selected={part}>
+      <Tabs vertical id="shop" label="Shop" items={PARTS} value={part} onChange={setPart} />
+      <TabPanel tabs="shop" value={part}>
         {PARTS.find(({ id }) => id === part)?.title}
       </TabPanel>
     </Stack>
@@ -339,8 +339,8 @@ export default function OpenFiles() {
         id="files"
         label="Open files"
         items={files}
-        selected={open}
-        onSelect={setOpen}
+        value={open}
+        onChange={setOpen}
         onOrder={setFiles}
         onClose={(id, next) => {
           setFiles(files.filter((file) => file.id !== id));
@@ -350,7 +350,7 @@ export default function OpenFiles() {
       {open === undefined ? (
         'No file is open'
       ) : (
-        <TabPanel tabs="files" selected={open}>
+        <TabPanel tabs="files" value={open}>
           {files.find(({ id }) => id === open)?.title}
         </TabPanel>
       )}
@@ -395,7 +395,7 @@ export default function OpenFiles() {
 
 ## 開閉（Accordion、Disclosure） {#open-and-close}
 
-`Disclosure` は、読みたい人だけが読む詳しい説明を隠します。`Accordion` は `Disclosure` を並べます。`name` を同じにすると、開くのは 1 つだけになります。読む人が開け閉めすると `onToggle` が呼ばれます。
+`Disclosure` は、読みたい人だけが読む詳しい説明を隠します。`Accordion` は `Disclosure` を並べます。`name` を同じにすると、開くのは 1 つだけになります。読む人が開け閉めすると `onOpenChange` が呼ばれます。
 どちらも JavaScript が無くても動きます。
 
 ```tsx file=src/Questions.tsx live
@@ -417,4 +417,4 @@ export default function Questions() {
 
 <!-- props: Disclosure Accordion -->
 
-<!-- translated from: 2616824b4ea9 -->
+<!-- translated from: 6a8836f02520 -->

@@ -80,11 +80,11 @@ export type CommentOfferProps = {
   /** Beside the end of the selected text. */
   at: CommentSpot;
   /** The person wants to comment on what is selected. */
-  onPress: () => void;
+  onClick: () => void;
 };
 
 /** A button beside text that was just selected in the file, to comment on it. It leaves the text selected. */
-export function CommentOffer({ at, onPress }: CommentOfferProps) {
+export function CommentOffer({ at, onClick }: CommentOfferProps) {
   const words = useWords();
   return (
     <button
@@ -92,7 +92,7 @@ export function CommentOffer({ at, onPress }: CommentOfferProps) {
       className={s['offer']}
       style={at}
       onMouseDown={keepFocus}
-      onClick={onPress}
+      onClick={onClick}
     >
       <Icon name={MessageIcon} />
       {words.commentOn}

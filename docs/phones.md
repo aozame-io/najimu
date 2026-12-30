@@ -188,8 +188,8 @@ export default function Inbox() {
           <SwipeActions
             label={`Actions for ${mail}`}
             actions={[
-              { label: 'Archive', icon: <ArchiveIcon />, onPress: () => take(mail) },
-              { label: 'Delete', icon: <TrashIcon />, tone: 'danger', onPress: () => take(mail) },
+              { label: 'Archive', icon: <ArchiveIcon />, onClick: () => take(mail) },
+              { label: 'Delete', icon: <TrashIcon />, tone: 'danger', onClick: () => take(mail) },
             ]}
           >
             <div style={{ padding: 'var(--najimu-space-l) var(--najimu-space-m)' }}>{mail}</div>
@@ -206,7 +206,7 @@ export default function Inbox() {
 - The button at the end of the row shows them too, and Escape puts the row back. So the mouse, the keyboard and screen
   readers need no swipe, and `label` is the name of that button: say which row it is for
 - One to three actions, each with words. The last one is at the edge, where it is reached first
-- `onPress` runs at once. For what cannot be undone, ask first with a
+- `onClick` runs at once. For what cannot be undone, ask first with a
   [`ConfirmDialog`](./components/overlays.md#ask-before-you-delete), or do it and offer Undo in a `Toast`
 - A full swipe does not run an action by itself: it only shows them
 

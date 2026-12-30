@@ -26,7 +26,7 @@ const meta: Meta<DisclosureProps> = {
   title: 'Components/Text',
   component: Disclosure,
   subcomponents: { Link, Highlight, RelativeTime },
-  args: { title: 'Details', open: false, onToggle: fn(), children: 'It ran on Chrome 141.' },
+  args: { title: 'Details', open: false, onOpenChange: fn(), children: 'It ran on Chrome 141.' },
 };
 export default meta;
 
@@ -35,12 +35,12 @@ export const Details: StoryObj<DisclosureProps> = {
     await expect(canvas.getByText('It ran on Chrome 141.')).not.toBeVisible();
     await userEvent.click(canvas.getByText('Details'));
     await expect(canvas.getByText('It ran on Chrome 141.')).toBeVisible();
-    await waitFor(() => expect(args.onToggle).toHaveBeenCalledExactlyOnceWith(true));
+    await waitFor(() => expect(args.onOpenChange).toHaveBeenCalledExactlyOnceWith(true));
   }),
 };
-/** `open` of the app opens it too. `onToggle` is only for what the reader does. */
+/** `open` of the app opens it too. `onOpenChange` is only for what the reader does. */
 export const OpenedByTheApp: StoryObj<DisclosureProps> = {
-  render: function OpenedByTheApp({ onToggle, ...args }) {
+  render: function OpenedByTheApp({ onOpenChange, ...args }) {
     const [open, setOpen] = useState(false);
     return (
       <Stack gap="s">
@@ -48,9 +48,9 @@ export const OpenedByTheApp: StoryObj<DisclosureProps> = {
         <Disclosure
           {...args}
           open={open}
-          onToggle={(next) => {
+          onOpenChange={(next) => {
             setOpen(next);
-            onToggle?.(next);
+            onOpenChange?.(next);
           }}
         />
       </Stack>
@@ -66,9 +66,9 @@ export const OpenedByTheApp: StoryObj<DisclosureProps> = {
     await userEvent.click(canvas.getByRole('button', { name: 'Show the details' }));
     await opened;
     await expect(canvas.getByText('It ran on Chrome 141.')).toBeVisible();
-    await expect(args.onToggle).not.toHaveBeenCalled();
+    await expect(args.onOpenChange).not.toHaveBeenCalled();
     await userEvent.click(canvas.getByText('Details'));
-    await waitFor(() => expect(args.onToggle).toHaveBeenCalledExactlyOnceWith(false));
+    await waitFor(() => expect(args.onOpenChange).toHaveBeenCalledExactlyOnceWith(false));
   }),
 };
 export const InAText: StoryObj<DisclosureProps> = {

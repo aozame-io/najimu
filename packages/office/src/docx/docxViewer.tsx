@@ -182,7 +182,7 @@ export function DocxViewer(props: DocxViewerProps) {
             <Remarks noted={noted} />
           </div>
         </div>
-        {noted.offer === undefined ? null : <CommentOffer at={noted.offer} onPress={noted.begin} />}
+        {noted.offer === undefined ? null : <CommentOffer at={noted.offer} onClick={noted.begin} />}
       </CommentArea>
     </ViewerFrame>
   );

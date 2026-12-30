@@ -152,8 +152,8 @@ export function TaskApp() {
         }}
       />
       <div>
-        <Tabs id="views" label="Tasks" items={VIEWS} selected={view} onSelect={setView} />
-        <TabPanel tabs="views" selected={view}>
+        <Tabs id="views" label="Tasks" items={VIEWS} value={view} onChange={setView} />
+        <TabPanel tabs="views" value={view}>
           <TaskTable
             tasks={tasks.filter((task) => task.done === (view === 'done'))}
             onToggle={(id) =>

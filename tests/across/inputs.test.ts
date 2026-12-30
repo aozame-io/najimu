@@ -1,7 +1,7 @@
 /** What is typed, files and colors that are put in, and the tool that shows what is chosen. */
 import { afterEach, describe, expect, mock, test } from 'bun:test';
 
-import { FIELD, ITEMS } from '../support/chooseLists';
+import { FIELD } from '../support/chooseLists';
 import { setupDom, waitFor } from '../support/dom';
 import { all, clear, draw, named, one } from '../support/stage';
 
@@ -147,7 +147,7 @@ describe('the fields with buttons', () => {
     const onChange = mock();
     draw(ui.MultiSelect, {
       ...FIELD,
-      value: ITEMS.slice(0, 1),
+      value: ['ja'],
       onChange,
       chosenLabel: 'Chosen',
       removeLabel: String,
@@ -160,7 +160,7 @@ describe('the fields with buttons', () => {
     key('x');
     expect(onChange).not.toHaveBeenCalled();
     key('Backspace');
-    expect(onChange.mock.calls).toEqual([[[]]]);
+    expect(onChange.mock.calls).toEqual([[[], []]]);
   });
   test('the parts of a choice are one group with a name', () => {
     const items = ['a', 'b'].map((id) => ({ id, title: id }));

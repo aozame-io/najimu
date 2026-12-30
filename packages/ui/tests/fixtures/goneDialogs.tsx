@@ -41,7 +41,7 @@ const PARTS = {
       open
       title="Commands"
       searchLabel="Find a command"
-      commands={[{ id: 'done', title: 'Done', onRun: leave }]}
+      commands={[{ id: 'done', title: 'Done', onClick: leave }]}
       onClose={leave}
     />
   ),

@@ -35,8 +35,8 @@ const meta: Meta<TabsProps> = {
       { id: 'controls', title: 'Controls' },
       { id: 'actions', title: 'Actions' },
     ],
-    selected: 'controls',
-    onSelect: fn(),
+    value: 'controls',
+    onChange: fn(),
   },
 };
 export default meta;
@@ -45,7 +45,7 @@ export const Default: StoryObj<TabsProps> = {
   play: inEnglish(async ({ canvas, userEvent, args }) => {
     await expect(canvas.getByRole('tab', { selected: true })).toHaveTextContent('Controls');
     await userEvent.click(canvas.getByRole('tab', { name: 'Actions' }));
-    await expect(args.onSelect).toHaveBeenCalledWith('actions');
+    await expect(args.onChange).toHaveBeenCalledWith('actions');
   }),
 };
 
@@ -55,8 +55,8 @@ function Views() {
   const [view, setView] = useState('first');
   return (
     <>
-      <Tabs id="views" label="Views" items={VIEWS} selected={view} onSelect={setView} />
-      <TabPanel tabs="views" selected={view}>
+      <Tabs id="views" label="Views" items={VIEWS} value={view} onChange={setView} />
+      <TabPanel tabs="views" value={view}>
         <Muted>The {view} view.</Muted>
       </TabPanel>
     </>
@@ -108,8 +108,8 @@ function SideViews() {
   const [view, setView] = useState('first');
   return (
     <Stack row align="start" style={{ alignItems: 'flex-start' }}>
-      <Tabs vertical id="side" label="Views" items={VIEWS} selected={view} onSelect={setView} />
-      <TabPanel tabs="side" selected={view}>
+      <Tabs vertical id="side" label="Views" items={VIEWS} value={view} onChange={setView} />
+      <TabPanel tabs="side" value={view}>
         <Muted>The {view} view.</Muted>
       </TabPanel>
     </Stack>

@@ -103,7 +103,7 @@ export function Heights() {
             size={size}
             aria-label={`Person, ${size}`}
             items={PEOPLE}
-            defaultValue={PEOPLE[0]}
+            defaultValue={PEOPLE[0]?.id}
           />
         </div>
       ))}

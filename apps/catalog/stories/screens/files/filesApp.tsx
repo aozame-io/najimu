@@ -121,12 +121,12 @@ function Browser({ page, onPage, storage, ...first }: BrowserProps) {
   const toTrash = (some: readonly Stored[]): void => {
     const undo = change(idsOf(some), { isDeleted: true });
     setSelected([]);
-    toast('Moved to the trash.', { action: { label: 'Undo', onPress: undo } });
+    toast('Moved to the trash.', { action: { label: 'Undo', onClick: undo } });
   };
   const move = (some: readonly Stored[], to: string | null): void => {
     const undo = change(idsOf(some), { parent: to });
     setSelected([]);
-    toast('Moved.', { action: { label: 'Undo', onPress: undo } });
+    toast('Moved.', { action: { label: 'Undo', onClick: undo } });
   };
   const restore = (some: readonly Stored[]): void => {
     change(idsOf(some), { isDeleted: false });

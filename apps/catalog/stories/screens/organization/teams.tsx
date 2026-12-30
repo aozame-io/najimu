@@ -14,7 +14,7 @@ function Editor() {
     if (kind !== 'removed') return;
     const before = org;
     toast('The department is deleted.', {
-      action: { label: 'Undo', onPress: () => setOrg(before) },
+      action: { label: 'Undo', onClick: () => setOrg(before) },
     });
   };
   return (

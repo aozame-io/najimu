@@ -38,11 +38,11 @@ export default function OrderMenu() {
 
 带有 `href` 的项目是链接：前往某个页面，也可以在新标签页中打开。会删除内容的操作请使用 `tone="danger"`。`disabled` 的项目留在列表中，键盘移动时会跳过。
 
-要用快捷键打开，请传入 `open` 和 `onToggle`。在很多行中各放一个时，请用函数传入项目，它只在该菜单即将打开时调用。`header` 是显示在各项上方的说明。
+要用快捷键打开，请传入 `open` 和 `onOpenChange`。在很多行中各放一个时，请用函数传入项目，它只在该菜单即将打开时调用。`header` 是显示在各项上方的说明。
 菜单的方向键只在项目之间移动，所以要放可点击的内容时，请使用 `Popover`。
 
 ```tsx nocheck
-<Menu label="Actions" open={isOpen} onToggle={setIsOpen} header="3 of 4 checks passed">
+<Menu label="Actions" open={isOpen} onOpenChange={setIsOpen} header="3 of 4 checks passed">
   {() => <MenuItem title="Run again" onClick={run} />}
 </Menu>
 ```
@@ -449,9 +449,9 @@ export default function Commands() {
   const [last, setLast] = useState('nothing yet');
   const run = (title: string) => () => setLast(title);
   const commands: Command[] = [
-    { id: 'new', title: 'New order', icon: <PlusIcon />, keys: 'N', onRun: run('New order') },
-    { id: 'find', title: 'Find a customer', icon: <SearchIcon />, onRun: run('Find a customer') },
-    { id: 'dark', title: 'Dark theme', icon: <MoonIcon />, onRun: run('Dark theme') },
+    { id: 'new', title: 'New order', icon: <PlusIcon />, keys: 'N', onClick: run('New order') },
+    { id: 'find', title: 'Find a customer', icon: <SearchIcon />, onClick: run('Find a customer') },
+    { id: 'dark', title: 'Dark theme', icon: <MoonIcon />, onClick: run('Dark theme') },
   ];
 
   useEffect(() => {
@@ -490,4 +490,4 @@ export default function Commands() {
 
 <!-- props: CommandPalette Command -->
 
-<!-- translated from: c4d69ddc0475 -->
+<!-- translated from: fc49378a8fab -->

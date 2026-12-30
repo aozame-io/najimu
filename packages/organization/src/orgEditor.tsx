@@ -205,7 +205,7 @@ export function OrgEditor(props: OrgEditorProps) {
               placeholder={words.findPerson}
               items={orgItems(org, 'person')}
               value={undefined}
-              onChange={(item) => find(item?.id)}
+              onChange={find}
             />
           ) : null}
           {readOnly ? null : (

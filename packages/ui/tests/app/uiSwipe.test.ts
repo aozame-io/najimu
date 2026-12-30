@@ -49,8 +49,8 @@ describe('the row', () => {
     draw(ui.SwipeActions, {
       label: 'Actions for Buy milk',
       actions: [
-        { label: 'Archive', onPress: () => pressed.push('archive') },
-        { label: 'Delete', tone: 'danger' as const, onPress: () => pressed.push('delete') },
+        { label: 'Archive', onClick: () => pressed.push('archive') },
+        { label: 'Delete', tone: 'danger' as const, onClick: () => pressed.push('delete') },
       ],
       children: 'Buy milk',
     });

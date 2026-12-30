@@ -28,25 +28,45 @@ const useWords = /* @__PURE__ */ wordsOf(enCommon);
 
 const NONE: readonly string[] = [];
 
+/** One id, several, or none, as a list. */
+const listOf = (value: string | readonly string[] | undefined): readonly string[] => {
+  if (value === undefined || value === '') return NONE;
+  return typeof value === 'string' ? [value] : value;
+};
+
+type OneProps = {
+  /** Any number of them. Else choosing one lets the other go. */
+  multiple?: false;
+  /** The id of what is chosen, and with `multiple` a list of ids. Left out, the list keeps it itself. */
+  value?: string | undefined;
+  /** What is chosen at first, where the app does not keep it. */
+  defaultValue?: string | undefined;
+  /** Called with what is chosen now: an id, and with `multiple` a list of ids. */
+  onChange?: ((value: string) => void) | undefined;
+};
+
+type SeveralProps = {
+  /** Any number of them. Else choosing one lets the other go. */
+  multiple: true;
+  /** The id of what is chosen, and with `multiple` a list of ids. Left out, the list keeps it itself. */
+  value?: readonly string[] | undefined;
+  /** What is chosen at first, where the app does not keep it. */
+  defaultValue?: readonly string[] | undefined;
+  /** Called with what is chosen now: an id, and with `multiple` a list of ids. */
+  onChange?: ((value: string[]) => void) | undefined;
+};
+
 export type ListBoxProps = LoadProps &
   FieldFocus & {
     /** What is chosen, for screen readers. */
     label: string;
     /** What can be chosen, in this order. */
     items: readonly ListItem[];
-    /** The ids of what is chosen. Left out, the list keeps them itself. */
-    value?: readonly string[];
-    /** What is chosen at first, where the app does not keep it. */
-    defaultValue?: readonly string[];
-    /** Called with all that is chosen now. */
-    onChange?: ((value: string[]) => void) | undefined;
-    /** Any number of them. Else choosing one lets the other go. */
-    multiple?: boolean;
     /** Its name in a form that is sent. */
     name?: string;
     /** What shows when there is no item, and nothing is loading or failed: `No members yet`. */
     empty?: ReactNode;
-  };
+  } & (OneProps | SeveralProps);
 
 /**
  * A list to choose from that is always open. The arrows, Home, End and letters go through it, Space
@@ -54,7 +74,19 @@ export type ListBoxProps = LoadProps &
  */
 export function ListBox(props: ListBoxProps) {
   const { label, items, multiple = false, name } = props;
-  const { value, change, ref } = useOwn<readonly string[], string[]>(props, NONE);
+  const own = useOwn<readonly string[]>(
+    {
+      ...('value' in props ? { value: listOf(props.value) } : {}),
+      defaultValue: listOf(props.defaultValue),
+    },
+    NONE,
+  );
+  const { value, ref } = own;
+  const change = (next: string[]): void => {
+    own.change(next);
+    if (props.multiple === true) props.onChange?.(next);
+    else if (next[0] !== undefined) props.onChange?.(next[0]);
+  };
   useFieldFocus(props, ref);
   const id = useId();
   const state = loadState(useWords(), props);

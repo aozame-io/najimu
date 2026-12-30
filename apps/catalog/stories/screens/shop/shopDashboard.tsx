@@ -84,7 +84,7 @@ function Overview({ isEditing: isFirstEditing }: { isEditing: boolean }) {
     setWidgets(next.map(({ id, width = 1, height = 1 }) => ({ id, width, height })));
     if (next.length < widgets.length)
       toast(translated('The widget is removed.'), {
-        action: { label: translated('Undo'), onPress: () => setWidgets(widgets) },
+        action: { label: translated('Undo'), onClick: () => setWidgets(widgets) },
       });
   };
   const add = (

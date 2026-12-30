@@ -57,7 +57,7 @@ function Plan() {
         selected={day}
         onSelect={setDay}
       />
-      <TabPanel tabs="days" selected={day}>
+      <TabPanel tabs="days" value={day}>
         <Timeline label={t.planOf(t.dayNames[day])}>
           {t.stops[day].map(({ time, title, text }, i) => (
             <TimelineItem

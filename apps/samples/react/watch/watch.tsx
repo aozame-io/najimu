@@ -43,14 +43,14 @@ export function Watch() {
         <Tabs
           id="views"
           label={t.views}
-          selected={view}
-          onSelect={setView}
+          value={view}
+          onChange={setView}
           items={(['overview', 'services', 'logs', 'requests'] as const).map((id) => ({
             id,
             title: t.view[id],
           }))}
         />
-        <TabPanel tabs="views" selected={view}>
+        <TabPanel tabs="views" value={view}>
           {view === 'overview' ? <Overview {...shown} /> : null}
           {view === 'services' ? <Services {...shown} /> : null}
           {view === 'logs' ? <Logs {...shown} query={query} onQuery={setQuery} /> : null}
