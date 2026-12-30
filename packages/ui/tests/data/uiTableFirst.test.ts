@@ -3,7 +3,7 @@ import { afterEach, describe, expect, mock, test } from 'bun:test';
 
 import { flush, setupDom } from '../../../../tests/dom';
 import { all, clear, draw, one } from '../../../../tests/stage';
-import type { Column } from '../../jsx/index';
+import type { Column, Sort } from '../../jsx/index';
 
 setupDom();
 const ui = await import('../../jsx/index');
@@ -22,6 +22,7 @@ const columns: Column<Row>[] = [
     total: (found) => String(found.reduce((sum, { size }) => sum + size, 0)),
   },
 ];
+const bySize: Sort = { column: 'size', direction: 'descending' };
 const table = { label: 'Rows', columns, rows, showFirst: 3 };
 const names = (): string[] => all('tbody th').map((el) => el.textContent);
 const buttons = (): string[] => all('button').map((el) => el.textContent);
@@ -34,7 +35,7 @@ const press = async (): Promise<void> => {
 
 describe('showFirst', () => {
   test('shows the first of all rows once they are sorted, and as many again with each press', async () => {
-    draw(ui.DataTable<Row>, { ...table, defaultSort: { column: 'size', direction: 'descending' } });
+    draw(ui.DataTable<Row>, { ...table, defaultSort: bySize });
     expect(names()).toEqual(['row6', 'row5', 'row4']);
     await press();
     expect(names()).toEqual(['row6', 'row5', 'row4', 'row3', 'row2', 'row1']);
