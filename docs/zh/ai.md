@@ -11,11 +11,12 @@ Claude Code 这样的 AI 助手本身几乎不了解 Najimu，如果不告诉它
 
 Build the screens with Najimu: `@najimu/ui` and the other `@najimu` packages.
 
-- Find what fits in https://aozame-io.github.io/najimu/alpha/llms.txt. It lists the names by what they
-  are for.
-- Before you use a component or a hook, read https://aozame-io.github.io/najimu/alpha/parts/{name}.md,
-  such as https://aozame-io.github.io/najimu/alpha/parts/DataTable.md. It has the import, examples and
-  tables of the props. Do not guess props from other libraries.
+- The guide of the installed version is in `node_modules/@najimu/ui/docs/`. Find what fits in its
+  `llms.txt`: it lists the pages with the names that they explain.
+- Before you use a component or a hook, search for its name in its page there, and read the examples
+  and the table of its props. Do not guess props from other libraries.
+- Online, one name has a short page: https://aozame-io.github.io/najimu/alpha/parts/{name}.md, such as
+  https://aozame-io.github.io/najimu/alpha/parts/DataTable.md.
 - Use no prop that is neither there nor in the types of the installed package, such as
   `node_modules/@najimu/ui/react/types/`.
 - Import from the entry of our framework only: `@najimu/ui/react`.
@@ -39,6 +40,8 @@ Build the screens with Najimu: `@najimu/ui` and the other `@najimu` packages.
 | main 分支（有些还没有发布到 npm） | <https://aozame-io.github.io/najimu/main/llms.txt>  |
 
 请提供与应用中版本相同的地址，否则它会写出你的版本里没有的属性。
+
+包里也附带英文指南：`node_modules/@najimu/ui/docs/llms.txt` 以及旁边的页面，内容始终与安装的版本一致。助手不联网也能阅读和搜索。每个组件的短页面只在网站上提供。
 
 ## 让它查询目录 {#let-it-ask-the-catalog}
 
@@ -79,4 +82,4 @@ claude mcp add najimu -- bunx --package @soroe/soroe soroe mcp https://aozame-io
 
 Claude 的 Artifact 不需要构建也能使用 Najimu。请看[Claude 的 Artifact 与无需构建的页面](./artifacts.md)。
 
-<!-- translated from: 111702cd6df7 -->
+<!-- translated from: 0b501c851bf1 -->

@@ -124,6 +124,16 @@ describe.each(FRAMEWORKS)('%s', (framework) => {
     expect(await says()).toMatchObject({ undone: 1 });
   });
 
+  test('a toast shows after a dialog that the app closed in the same step', async () => {
+    await load();
+    await press('Rename…');
+    await press('Save the name');
+    await Bun.sleep(800); // it waits a moment after the dialog, and fades in
+    expect(
+      await run<string>(`document.querySelector('#app .najimu-notice-notices').textContent`),
+    ).toBe('Renamed');
+  });
+
   test('a form sends what each control has, but not while it waits', async () => {
     await load();
     await press('Wait');

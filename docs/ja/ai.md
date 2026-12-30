@@ -12,11 +12,12 @@ Claude Code のような AI のアシスタントは、Najimu のことをほと
 
 Build the screens with Najimu: `@najimu/ui` and the other `@najimu` packages.
 
-- Find what fits in https://aozame-io.github.io/najimu/alpha/llms.txt. It lists the names by what they
-  are for.
-- Before you use a component or a hook, read https://aozame-io.github.io/najimu/alpha/parts/{name}.md,
-  such as https://aozame-io.github.io/najimu/alpha/parts/DataTable.md. It has the import, examples and
-  tables of the props. Do not guess props from other libraries.
+- The guide of the installed version is in `node_modules/@najimu/ui/docs/`. Find what fits in its
+  `llms.txt`: it lists the pages with the names that they explain.
+- Before you use a component or a hook, search for its name in its page there, and read the examples
+  and the table of its props. Do not guess props from other libraries.
+- Online, one name has a short page: https://aozame-io.github.io/najimu/alpha/parts/{name}.md, such as
+  https://aozame-io.github.io/najimu/alpha/parts/DataTable.md.
 - Use no prop that is neither there nor in the types of the installed package, such as
   `node_modules/@najimu/ui/react/types/`.
 - Import from the entry of our framework only: `@najimu/ui/react`.
@@ -42,6 +43,9 @@ Build the screens with Najimu: `@najimu/ui` and the other `@najimu` packages.
 | main ブランチ（npm にまだ無いものも） | <https://aozame-io.github.io/najimu/main/llms.txt>  |
 
 アプリに入っている版のものを渡してください。違う版を読ませると、アプリに無い props を書いてしまいます。
+
+英語のガイドは、パッケージの中にも入っています。`node_modules/@najimu/ui/docs/llms.txt` と、その隣のページです。いつもインストールした版の内容なので、
+AI はネットワークが無くても読んだり検索したりできます。部品ごとの短いページは、サイトだけにあります。
 
 ## カタログに質問させる {#let-it-ask-the-catalog}
 
@@ -84,4 +88,4 @@ Bun が入っていないパソコンでは、`bunx` を `npx` に替えても�
 
 Claude のアーティファクトでも、ビルドせずに Najimu を使えます。[Claude のアーティファクトとビルドしないページ](./artifacts.md)を見てください。
 
-<!-- translated from: 111702cd6df7 -->
+<!-- translated from: 0b501c851bf1 -->

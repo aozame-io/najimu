@@ -45,8 +45,9 @@ function openModal(): Element | null {
 }
 
 /**
- * Runs it once no modal dialog is open: at once, or a moment after the last one closed. A dialog that
- * the app takes off the page without closing it says nothing, so its place is watched too.
+ * Runs it once no modal dialog is open: at once, or a moment after the last one closed. It watches the
+ * dialog, and not its `close` event: an app that closes it with `open` never gets that event (see
+ * `closeQuietly`), and one that is taken off the page open says nothing either.
  */
 function afterModals(run: () => void): void {
   const modal = openModal();
@@ -54,15 +55,12 @@ function afterModals(run: () => void): void {
     run();
     return;
   }
-  const over = (): void => {
-    watch.disconnect();
-    modal.removeEventListener('close', over);
-    setTimeout(() => afterModals(run), AFTER_DIALOG);
-  };
   const watch = new MutationObserver(() => {
-    if (!modal.isConnected) over();
+    if (modal.isConnected && modal.hasAttribute('open')) return;
+    watch.disconnect();
+    setTimeout(() => afterModals(run), AFTER_DIALOG);
   });
-  modal.addEventListener('close', over);
+  watch.observe(modal, { attributes: true, attributeFilter: ['open'] });
   watch.observe(document, { childList: true, subtree: true });
 }
 

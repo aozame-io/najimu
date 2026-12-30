@@ -53,6 +53,7 @@ export type {
   StaticPage,
   StaticPageProps,
 } from './slots';
+export { guideTexts, type GuideTextsOptions } from './texts';
 export { themeCss } from './theme';
 export { isCurrent, stamp } from './translations';
 export type { DocsWords } from './words';
