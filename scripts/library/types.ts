@@ -2,6 +2,7 @@
 import { dirname, join, normalize, resolve } from 'node:path';
 
 import { FRAMEWORKS, SOURCES, type Framework } from './compile';
+import { namedProps } from './namedProps';
 
 const ROOT = resolve(import.meta.dir, '../../packages');
 const HERE = 'types';
@@ -80,7 +81,7 @@ export async function declarationsOf(
       .filter(([path]) => used.has(path))
       .map(([path, dts]) => [
         path,
-        dts
+        namedProps(dts)
           .replaceAll('#jsx/', `${SOURCES[framework]}/`)
           .replaceAll('/jsx-dev-runtime', '/jsx-runtime')
           // The drawing of an icon

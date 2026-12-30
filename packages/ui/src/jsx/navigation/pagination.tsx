@@ -37,12 +37,9 @@ export type PaginationProps = LookProps & {
   href?: string | ((page: number) => string) | undefined;
   /** To change the page without loading: it takes the place of following the link. */
   onChange?: (page: number) => void;
-} & PageWays;
-
-/** One of the two has to be there: without an address and without `onChange`, a press would do nothing. */
-type PageWays =
-  | { href: string | ((page: number) => string) }
-  | { onChange: (page: number) => void };
+} &
+  // Without an address and without `onChange`, a press would do nothing
+  ({ href: string | ((page: number) => string) } | { onChange: (page: number) => void });
 
 /** The ways to the other pages of a long list. */
 export function Pagination(props: PaginationProps) {
