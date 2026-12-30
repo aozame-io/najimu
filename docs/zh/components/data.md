@@ -242,6 +242,16 @@ export default function Invoices() {
   而全选的复选框只选中已显示的行
 - 在列上写 `hideable` 会在表格上方添加选择列的按钮。要记住选择，请自己保存 `hidden` 并监听 `onHide`
 
+### 行数很多的表格 {#long-tables}
+
+`DataTable` 超过 200 行时，页面上只有看得见的部分附近的行，因此有几千行也很流畅。无论是随页面滚动，还是在你自己的滚动框里滚动，都能正常工作，也不需要指定行高。排序、筛选、`total` 和全选框都针对全部行，打印时也会输出全部行。
+
+- 浏览器的查找找不到不在页面上的行。请给列加上 `filter`
+- 离得很远的行回来时会重新绘制。单元格或 `details` 自己保存的内容（例如输入框里的文字）会丢失，请保存在应用里。最后获得焦点的那一行会保留
+- `wholeUpTo` 决定多少行以内全部放在页面上。`wholeUpTo={1000}` 表示 1,000 行以内全部放置，`wholeUpTo={Infinity}` 表示始终放置所有行，`wholeUpTo={0}` 则表示行数再少也只放看得见的部分附近的行
+- 一打开就自动打印的页面，请传 `wholeUpTo={Infinity}`
+- 服务器输出的 HTML 包含全部行，以便没有脚本的页面也能阅读。有几千行时，请在浏览器中加载或分页
+
 ### 手机上的表格 {#tables-on-a-phone}
 
 在宽度不超过 760px 的窗口中，作为行名称的列至少保留窗口宽度的五分之一（4.5 到 10 个字，即 `4.5em` 到 `10em`），较长的名称会换行。其他列横向滚动时，这一列始终可见。`Table`、`DataTable` 和 `DataGrid` 都会自动这样做。
@@ -1089,4 +1099,4 @@ export default function Results() {
 
 <!-- props: Highlight -->
 
-<!-- translated from: 755b1194c005 -->
+<!-- translated from: ebd1e4050eb1 -->

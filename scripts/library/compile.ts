@@ -118,4 +118,4 @@ export const siblings = (framework: Framework): BunPlugin => ({
   },
 });
 /** For `external` of a build. */
-export const EXTERNAL = FRAMEWORKS.flatMap((name) => [name, `${name}/*`]);
+export const EXTERNAL = [...FRAMEWORKS.flatMap((name) => [name, `${name}/*`]), 'react-dom'];
