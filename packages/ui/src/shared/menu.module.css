@@ -44,6 +44,11 @@
   box-shadow: var(--najimu-shadow-m);
 }
 
+.menu-list {
+  display: grid;
+  gap: var(--najimu-space-2xs);
+}
+
 .menu-body[hidden] {
   display: none;
 }

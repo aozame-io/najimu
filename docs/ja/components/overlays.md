@@ -35,10 +35,19 @@ export default function OrderMenu() {
 `icon` を渡すと、ボタンにはアイコンが出て、ラベルはボタンの名前になります（例: `icon={<EllipsisIcon />}`）。一覧の中に置くときは、何のメニューかを
 ラベルに書いてください（例: `label={'Actions for ' + name}`）。
 
-`checked` のある項目はオンとオフを切り替え、メニューは開いたままです。値を選ぶなら [`Select`](./choosing.md) を使ってください。
+`checked` のある項目はオンとオフを切り替え、メニューは開いたままです。並べ方のように1つだけを選ぶ項目には `closesMenu` を付けると、選んだときに閉じます。値を選ぶなら [`Select`](./choosing.md) を使ってください。
 
 `href` のある項目はリンクです。ページへ移動し、新しいタブでも開けます。何かを消す操作には `tone="danger"` を付けます。`disabled` の項目は一覧に残り、
 キーでは飛ばされます。
+
+ショートカットで開くには `open` と `onToggle` を渡します。たくさんの行に1つずつ置くときは、項目を関数で渡してください。そのメニューを開く直前に
+初めて呼ばれます。`header` は項目の上に出す説明です。メニューの矢印キーは項目の間だけを動くので、押す物を入れるなら `Popover` を使ってください。
+
+```tsx nocheck
+<Menu label="Actions" open={isOpen} onToggle={setIsOpen} header="3 of 4 checks passed">
+  {() => <MenuItem title="Run again" onClick={run} />}
+</Menu>
+```
 
 <!-- props: Menu MenuItem -->
 
@@ -485,4 +494,4 @@ Esc キーか、外側を押すと閉じます。`keys` はショートカット
 
 <!-- props: CommandPalette Command -->
 
-<!-- translated from: a2700c5cf85d -->
+<!-- translated from: 02ab46eab09e -->
