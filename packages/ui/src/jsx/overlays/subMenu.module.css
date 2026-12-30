@@ -1,0 +1,28 @@
+.sub {
+  display: grid;
+}
+
+/* While its items show, it stays marked: the pointer is on them then */
+.sub > [aria-expanded="true"] {
+  background: var(--najimu-surface-hover);
+}
+
+.arrow {
+  display: inline-flex;
+  color: var(--najimu-text-muted);
+}
+
+.arrow:dir(rtl) > svg {
+  rotate: 180deg;
+}
+
+/* Above everything, so that the menu it is in, which scrolls, does not cut it off. The script puts it */
+.sub > .list {
+  position: fixed;
+  inset: auto;
+  margin: 0;
+}
+
+.sub > .list:not(:popover-open) {
+  display: none;
+}

@@ -3,27 +3,23 @@
 import { useRef } from '#jsx';
 
 import { inputOf, type FieldEvent } from '../forms/input';
-import { accepts } from '../lib/accepts';
 import { Button, type ButtonProps } from './button';
+import { openField, takeFiles, type PickFilesOptions } from './pickFiles';
 
-export type FileButtonProps = Omit<ButtonProps, 'type' | 'onClick' | 'opens' | 'closes'> & {
-  /** As in HTML: `image/*,.pdf`. */
-  accept?: string;
-  /** More than one file at a time. */
-  multiple?: boolean;
-  /** The files that were chosen. Look at them on the server too: the type comes from the name. */
-  onFiles: (files: File[]) => void;
-  /** Files that `accept` does not name, which the window of the system lets people choose. Say so. */
-  onRefuse?: (files: File[]) => void;
-};
+export type FileButtonProps = Omit<ButtonProps, 'type' | 'onClick' | 'opens' | 'closes'> &
+  PickFilesOptions;
+
+/** In small letters, and with a word in it: that is what all frameworks write. */
+const FOLDER: Record<string, string> = { webkitdirectory: 'true' };
 
 /**
  * A `Button` that asks for files: `Open…`, `Add a picture`. In a form that sends them use `FileField`,
- * and for files that are dropped `DropZone`.
+ * for files that are dropped `DropZone`, and from an item of a menu `pickFiles`.
  */
 export function FileButton({
   accept = '',
   multiple = false,
+  directory = false,
   onFiles,
   onRefuse,
   disabled,
@@ -39,17 +35,13 @@ export function FileButton({
         hidden
         accept={accept}
         multiple={multiple}
+        {...(directory ? FOLDER : {})}
         disabled={disabled}
-        onChange={(e: FieldEvent) => {
-          const input = inputOf(e);
-          const files = [...(input?.files ?? [])];
-          if (input !== null) input.value = ''; // so that the same file can be chosen again
-          const good = files.filter((file) => accepts(file, accept));
-          if (good.length > 0) onFiles(good);
-          if (good.length < files.length) onRefuse?.(files.filter((file) => !good.includes(file)));
-        }}
+        onChange={(e: FieldEvent) =>
+          takeFiles(inputOf(e), { accept, onFiles, ...(onRefuse && { onRefuse }) })
+        }
       />
-      <Button {...props} disabled={disabled} onClick={() => inputRef.current?.click()} />
+      <Button {...props} disabled={disabled} onClick={() => openField(inputRef.current, accept)} />
     </>
   );
 }

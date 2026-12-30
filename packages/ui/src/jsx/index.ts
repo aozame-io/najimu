@@ -80,6 +80,7 @@ export { ToolSelect, type ToolSelectProps } from './buttons/toolSelect';
 export { type TreeRow } from './tree/treeRowView';
 export { type TreeItem } from './tree/treeNav';
 export { type ListItem } from './select/listNav';
+export { SubMenu, type SubMenuProps } from './overlays/subMenu';
 export { ContextMenu, type ContextMenuProps } from './overlays/contextMenu';
 export { AppLayout, type AppLayoutProps } from './layout/appLayout';
 export { BottomNav, type BottomNavItem, type BottomNavProps } from './navigation/bottomNav';
@@ -273,6 +274,7 @@ export {
 } from '../drag/index';
 export { AspectRatio, type AspectRatioProps } from './layout/aspectRatio';
 export { FileButton, type FileButtonProps } from './buttons/fileButton';
+export { pickFiles, type PickFilesOptions } from './buttons/pickFiles';
 export { ButtonGroup, type ButtonGroupProps } from './buttons/buttonGroup';
 export { Highlight, type HighlightProps } from './text/highlight';
 export { Rating, type RatingProps } from './forms/rating';

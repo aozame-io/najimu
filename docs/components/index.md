@@ -57,7 +57,7 @@ also has a table of the props, made from the source.
 
 ## Open something over the page
 
-- `Dialog`, `ConfirmDialog`, `Drawer`, `Popover`, `HoverCard`, `ContextMenu`: [Menus, dialogs and popovers](./overlays.md)
+- `Dialog`, `ConfirmDialog`, `Drawer`, `Popover`, `HoverCard`, `ContextMenu`, `SubMenu`: [Menus, dialogs and popovers](./overlays.md)
 
 ## Go somewhere
 

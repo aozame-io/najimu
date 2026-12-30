@@ -238,6 +238,8 @@ export default function Templates() {
 - `onPointerDown` や `onKeyDown` など、`<button>` の属性を渡せます。ドラッグしたり、キーで動かしたりするときに使います
 - フォームの中で 1 つ選ぶなら、[`ChoiceCard`](./choosing.md#choices-as-cards) を使います
 
+160px くらいまでの狭い場所では、`size="s"` を付けると名前が多く入ります。
+
 <!-- props: PictureCard -->
 
 ## 形を保つ箱 {#a-box-that-keeps-its-shape}
@@ -286,4 +288,4 @@ export default function Cover() {
 
 アイコンは別のパッケージ `@najimu/icons` に入っています。一覧と部品での使い方は[アイコン](../icons.md)を見てください。
 
-<!-- translated from: 9472c6f4b4c9 -->
+<!-- translated from: 3218b5085786 -->

@@ -212,7 +212,15 @@ export default function AddPictures() {
 
 在窗口中也可能选到不符合 `accept` 的文件，它们会交给 `onRefuse`。
 
-<!-- props: FileButton -->
+加上 `directory` 后可以选择整个文件夹，原来的位置见每个文件的 `webkitRelativePath`。`pickFiles` 可以从菜单的项目或快捷键打开同样的窗口：
+
+```tsx nocheck
+<MenuItem title="Open…" onClick={() => pickFiles({ accept: '.csv', onFiles })} />
+```
+
+iPhone 和 iPad 上无法选择系统不认识的扩展名的文件，例如自己应用专用的扩展名。这时 Najimu 会允许选择所有文件，不符合 `accept` 的交给 `onRefuse`。
+
+<!-- props: FileButton PickFilesOptions -->
 
 ### 正在上传的文件 {#files-on-their-way}
 
@@ -268,4 +276,4 @@ export default function Attachments() {
 
 <!-- props: UploadList Upload -->
 
-<!-- translated from: cfbb41744131 -->
+<!-- translated from: 1f0596d7c147 -->

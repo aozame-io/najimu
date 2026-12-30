@@ -237,6 +237,8 @@ export default function Templates() {
 - 可以传入 `<button>` 的属性，例如 `onPointerDown` 和 `onKeyDown`，用于拖动或用键盘移动
 - 在表单中选择一项时，请使用 [`ChoiceCard`](./choosing.md#choices-as-cards)
 
+在约 160px 以内的较窄位置加上 `size="s"`，名称能放下更多文字。
+
 <!-- props: PictureCard -->
 
 ## 保持形状的盒子 {#a-box-that-keeps-its-shape}
@@ -283,4 +285,4 @@ export default function Cover() {
 
 图标在单独的包 `@najimu/icons` 中。列表以及在组件中的用法请看[图标](../icons.md)。
 
-<!-- translated from: 9472c6f4b4c9 -->
+<!-- translated from: 3218b5085786 -->

@@ -1,4 +1,4 @@
-/** The descriptions of the props in fileButton of ui. */
+/** The descriptions of the props in pickFiles of ui. */
 export default {
   'More than one file at a time.': {
     ja: '一度に 2 つ以上のファイルを選べます。',
@@ -12,4 +12,9 @@ export default {
     ja: '`accept` に合わないファイル。OS の窓では選べることがあります。使う人に知らせてください。',
     zh: '不符合 `accept` 的文件，在系统的窗口中也可能选到。请告知用户。',
   },
+  'A whole folder, with the folders in it. `webkitRelativePath` of each file says where it was. A browser that cannot do it asks for files.':
+    {
+      ja: 'フォルダごと、中のフォルダも選びます。元の場所は、各ファイルの `webkitRelativePath` で分かります。できないブラウザーでは、ファイルを選びます。',
+      zh: '选择整个文件夹，包括其中的文件夹。每个文件原来的位置见 `webkitRelativePath`。不支持的浏览器会改为选择文件。',
+    },
 };

@@ -1,11 +1,12 @@
 /** @jsxImportSource #jsx */
-import { CopyIcon, EllipsisIcon, PencilIcon } from '@najimu/icons';
+import { CopyIcon, EllipsisIcon, FolderIcon, PencilIcon } from '@najimu/icons';
 import {
   Card,
   ContextMenu,
   Menu,
   MenuItem,
   MenuSeparator,
+  SubMenu,
   type MenuProps,
 } from '@najimu/ui/preact';
 import type { Meta, StoryObj } from '@soroe/soroe';
@@ -23,13 +24,14 @@ type Args = MenuProps & { onDuplicate: () => void };
  * - Choosing an item closes it. With `checked` items it stays open, to choose more
  * - Arrow keys, Home, End and first letters move. Escape or a click outside closes
  * - With only an icon, still write the name in `label`
+ * - `SubMenu` is an item that opens more items beside it. One level is enough for most
  * - `ContextMenu` opens the same list where the context menu is asked for, such as with a right click
  */
 const meta: Meta<Args> = {
   title: 'Components/MenuButton',
   parameters: { place: 'center' },
   component: Menu,
-  subcomponents: { MenuItem, MenuSeparator, ContextMenu },
+  subcomponents: { MenuItem, MenuSeparator, SubMenu, ContextMenu },
   args: { label: 'Actions', align: 'start', onDuplicate: fn() },
   argTypes: { children: { control: false }, icon: { control: false } },
   render: ({ onDuplicate, ...args }) => (
@@ -73,6 +75,38 @@ export const Keyboard: StoryObj<Args> = {
   }),
 };
 export const IconOnly: StoryObj<Args> = { args: { icon: <EllipsisIcon /> } };
+
+/** The right arrow goes in, the left one and Escape come back. On a phone the items open below. */
+export const Nested: StoryObj<Args> = {
+  render: ({ onDuplicate, ...args }) => (
+    <div className={s['menu']}>
+      <Menu {...args}>
+        <MenuItem title="Duplicate" icon={<CopyIcon />} />
+        <SubMenu title="Move to" icon={<FolderIcon />}>
+          <MenuItem title="Work" onClick={onDuplicate} />
+          <MenuItem title="Travel" onClick={onDuplicate} />
+        </SubMenu>
+        <MenuItem title="Rename" icon={<PencilIcon />} />
+      </Menu>
+    </div>
+  ),
+  play: inEnglish(async ({ canvas, userEvent, args }) => {
+    const item = (name: string) => canvas.getByRole('menuitem', { name, hidden: true });
+    canvas.getByText('Actions').focus();
+    await userEvent.keyboard('{ArrowDown}{ArrowDown}{ArrowRight}');
+    await waitFor(() => expect(item('Work')).toHaveFocus());
+    await expect(item('Move to')).toHaveAttribute('aria-expanded', 'true');
+    await userEvent.keyboard('{ArrowLeft}');
+    await expect(item('Move to')).toHaveFocus();
+    await expect(item('Work')).not.toBeVisible();
+    await userEvent.click(item('Move to'));
+    await waitFor(() => expect(item('Travel')).toBeVisible());
+    await userEvent.click(item('Travel'));
+    await expect(args.onDuplicate).toHaveBeenCalledOnce();
+    await waitFor(() => expect(item('Duplicate')).not.toBeVisible());
+    await expect(item('Travel')).not.toBeVisible();
+  }),
+};
 
 /**
  * The same actions on a right click, a long press, Shift+F10 or the menu key. Not everybody looks

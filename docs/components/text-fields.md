@@ -216,7 +216,15 @@ export default function AddPictures() {
 
 The window lets people choose other files than those that `accept` names. They go to `onRefuse`.
 
-<!-- props: FileButton -->
+With `directory` it asks for a whole folder: `webkitRelativePath` of each file says where it was in it. `pickFiles` opens the same window from an item of a menu, or a shortcut:
+
+```tsx nocheck
+<MenuItem title="Open…" onClick={() => pickFiles({ accept: '.csv', onFiles })} />
+```
+
+An iPhone and an iPad do not let people choose files whose ending they do not know, such as one of your own app. There Najimu lets them choose all files, and those that `accept` does not name go to `onRefuse`.
+
+<!-- props: FileButton PickFilesOptions -->
 
 ### Files on their way
 
