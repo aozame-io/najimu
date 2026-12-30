@@ -82,6 +82,7 @@ export async function packLibrary(library: Library, outdir: string): Promise<voi
       'styles.css',
       ...folders,
       ...texts,
+      ...(library.more?.files ?? []),
     ],
     sideEffects: ['*.css', `./${GIVEN_STYLES}`, ...(isCore ? [`./${OLDEST}/*.js`] : [])],
     exports: {
@@ -127,6 +128,7 @@ export async function packLibrary(library: Library, outdir: string): Promise<voi
         ),
       ),
     ),
+    library.more?.write(outdir),
     ...texts.map((file) => Bun.write(join(outdir, file), Bun.file(join(dir, file)))),
     write('package.json', manifest),
     // Bun 1.5 keeps every stylesheet of the package when `sideEffects` is a list. Each folder says it

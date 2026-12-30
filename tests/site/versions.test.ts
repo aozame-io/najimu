@@ -27,6 +27,8 @@ test.each(languages)('ビルドしないページは、今の版を CDN から�
 
 test.each(languages)('AI には、今の版のガイドとカタログを渡す: %p', async (code) => {
   const text = await Bun.file(join(DOCS, code, 'ai.md')).text();
-  expect(text).toContain(`in ${home}llms.txt`);
+  // ガイドは、入れた版のものが npm の中にある。ネットの短いページは、版のアドレスで選ぶ
+  expect(text).toContain('`node_modules/@najimu/ui/docs/`');
+  expect(text).toContain(`: ${home}parts/{name}.md`);
   expect(text).toContain(`soroe mcp ${home}catalog/`);
 });

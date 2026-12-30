@@ -12,11 +12,12 @@ Put this into the `AGENTS.md` or `CLAUDE.md` of your project, and change the ent
 
 Build the screens with Najimu: `@najimu/ui` and the other `@najimu` packages.
 
-- Find what fits in https://aozame-io.github.io/najimu/alpha/llms.txt. It lists the names by what they
-  are for.
-- Before you use a component or a hook, read https://aozame-io.github.io/najimu/alpha/parts/{name}.md,
-  such as https://aozame-io.github.io/najimu/alpha/parts/DataTable.md. It has the import, examples and
-  tables of the props. Do not guess props from other libraries.
+- The guide of the installed version is in `node_modules/@najimu/ui/docs/`. Find what fits in its
+  `llms.txt`: it lists the pages with the names that they explain.
+- Before you use a component or a hook, search for its name in its page there, and read the examples
+  and the table of its props. Do not guess props from other libraries.
+- Online, one name has a short page: https://aozame-io.github.io/najimu/alpha/parts/{name}.md, such as
+  https://aozame-io.github.io/najimu/alpha/parts/DataTable.md.
 - Use no prop that is neither there nor in the types of the installed package, such as
   `node_modules/@najimu/ui/react/types/`.
 - Import from the entry of our framework only: `@najimu/ui/react`.
@@ -44,6 +45,9 @@ To hand over a single page, press **Copy page** above its title. It copies the s
 | The main branch, not all of it on npm | <https://aozame-io.github.io/najimu/main/llms.txt>  |
 
 Give it the one of the version that your app has. Otherwise it reads of props that you do not have.
+
+The package has the English guide in it too, always that of the installed version: `node_modules/@najimu/ui/docs/llms.txt` and the pages beside it.
+An assistant can read and search it without a network. The short pages are only online.
 
 ## Let it ask the catalog
 
