@@ -28,6 +28,7 @@
     "./hono": "./src/jsx/index.ts",
     "./preact": "./src/jsx/index.ts",
     "./react": "./src/jsx/index.ts",
+    "./testing": "./src/testing/index.ts",
     "./hono/internal": "./src/jsx/internal.ts",
     "./preact/internal": "./src/jsx/internal.ts",
     "./react/internal": "./src/jsx/internal.ts"
