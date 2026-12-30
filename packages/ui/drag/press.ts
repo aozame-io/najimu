@@ -30,7 +30,9 @@ export function takePresses(shared: Shared, leadOf: (item: HTMLElement) => HTMLE
   /** What the mouse went down on, for a drag of the browser, and whether that goes on now. */
   let armed: { item: HTMLElement; press: Press; disarm: () => void } | undefined;
   let isOwn = false;
-  const onDown = (e: PointerEvent): void => {
+  /** Whether the browser has told of this press already, before its `mousedown`. */
+  let isTold = false;
+  const take = (e: MouseEvent, id: number | undefined, isTouch: boolean): void => {
     const taken = e.button === 0 ? takenAt(root, e.target) : undefined;
     if (taken === undefined) return;
     end?.();
@@ -38,8 +40,7 @@ export function takePresses(shared: Shared, leadOf: (item: HTMLElement) => HTMLE
     armed = undefined;
     const isSmall = taken.byHandle && taken.byLarge !== true;
     const item = leadOf(taken.item);
-    const press = { x: e.clientX, y: e.clientY, id: e.pointerId };
-    const isTouch = e.pointerType === 'touch';
+    const press = { x: e.clientX, y: e.clientY, id };
     if (!isTouch && options().transfer !== undefined && canStartOn(e.target)) {
       armed = { item, press, disarm: arm(item) };
       return;
@@ -53,6 +54,19 @@ export function takePresses(shared: Shared, leadOf: (item: HTMLElement) => HTMLE
     };
     if (!isTouch || isSmall) start(false);
     else end = afterHold(press, () => start(true));
+  };
+  const onPointer = (e: PointerEvent): void => take(e, e.pointerId, e.pointerType === 'touch');
+  // Before the app, which may keep a press on something in an item for itself
+  const onTold = (): void => {
+    isTold = true;
+  };
+  /**
+   * After a drag of its own, WebKit takes the button for still down: the next press is a `mousedown`
+   * without a `pointerdown`. A second button that goes down looks the same, but is not alone.
+   */
+  const onMouse = (e: MouseEvent): void => {
+    if (!isTold && e.buttons === 1) take(e, undefined, false);
+    isTold = false;
   };
   /** The browser starts the drag itself, and only from an element that says it can be dragged. */
   const onStart = (e: DragEvent): void => {
@@ -74,7 +88,9 @@ export function takePresses(shared: Shared, leadOf: (item: HTMLElement) => HTMLE
   const keep = (e: Event): void => {
     if (isHeldByFinger && e.cancelable) e.preventDefault();
   };
-  root.addEventListener('pointerdown', onDown);
+  root.addEventListener('pointerdown', onTold, true);
+  root.addEventListener('pointerdown', onPointer);
+  root.addEventListener('mousedown', onMouse);
   root.addEventListener('dragstart', onStart);
   // Listened to before the finger is down: Safari asks no listener that comes later
   root.addEventListener('touchmove', keep, { passive: false });
@@ -84,7 +100,9 @@ export function takePresses(shared: Shared, leadOf: (item: HTMLElement) => HTMLE
     stop: () => {
       end?.();
       armed?.disarm();
-      root.removeEventListener('pointerdown', onDown);
+      root.removeEventListener('pointerdown', onTold, true);
+      root.removeEventListener('pointerdown', onPointer);
+      root.removeEventListener('mousedown', onMouse);
       root.removeEventListener('dragstart', onStart);
       root.removeEventListener('touchmove', keep);
       root.removeEventListener('contextmenu', keep);

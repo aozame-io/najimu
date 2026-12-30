@@ -5,11 +5,14 @@ import { setupDom, waitFor } from '../../../../tests/dom';
 import {
   areaWith,
   byId,
+  carried,
   layOut,
   listHtml,
   point,
   press,
   seen,
+  tell,
+  type Carried,
   type Told,
 } from '../../../../tests/dragPage';
 import type { DragReceived, DragTransfer } from '../../drag/index';
@@ -31,32 +34,6 @@ const TYPE = 'application/x-Test-tab';
 const LISTS =
   listHtml('a', '0,0,100,200', ['1', '2', '3']) + listHtml('b', '200,0,100,200', ['4', '5']);
 const BIN = '<div data-drop-place="bin" data-drag-label="Bin" data-at="400,0,100,100"></div>';
-
-/** What a drag carries, as the browser gives it: the kinds in small letters. */
-function carried(first: Record<string, string> = {}) {
-  const data = new Map(Object.entries(first));
-  return {
-    effectAllowed: 'uninitialized',
-    dropEffect: 'none',
-    get types() {
-      return [...data.keys()];
-    },
-    setData: (type: string, text: string) => void data.set(type.toLowerCase(), text),
-    getData: (type: string) => data.get(type.toLowerCase()) ?? '',
-  };
-}
-type Carried = ReturnType<typeof carried>;
-
-function tell(
-  kind: 'dragstart' | 'dragenter' | 'dragover' | 'dragleave' | 'drop' | 'dragend',
-  [x, y]: readonly [x: number, y: number],
-  dataTransfer: Carried,
-  on: EventTarget = document.elementFromPoint(x, y) ?? document.body,
-): Event {
-  const event = new Event(kind, { bubbles: true, cancelable: true });
-  on.dispatchEvent(Object.assign(event, { clientX: x, clientY: y, dataTransfer }));
-  return event;
-}
 
 function draw(more: Partial<DragTransfer> = {}, html = LISTS + BIN) {
   const received: DragReceived[] = [];
@@ -153,6 +130,79 @@ describe('a drag that begins here', () => {
     await point('down', [10, 5], { type: 'touch' });
     expect(document.querySelector('[draggable]')).toBeNull();
     await point('up', [10, 5], { type: 'touch' });
+  });
+});
+
+describe('after a drag of its own, WebKit tells of the next press with `mousedown` alone', () => {
+  /** The press as `mousedown`, which comes after each `pointerdown` that there is. */
+  const mouse = (id: string, buttons = 1): void => {
+    const [x, y] = [10, 5];
+    const event = new Event('mousedown', { bubbles: true, cancelable: true });
+    byId(id).dispatchEvent(Object.assign(event, { clientX: x, clientY: y, button: 0, buttons }));
+  };
+  test('which takes the item too, and the browser can drag it', () => {
+    const { moves } = draw();
+    mouse('1');
+    expect(byId('1').draggable).toBe(true);
+    const data = carried();
+    tell('dragstart', [10, 5], data, byId('1'));
+    tell('dragover', [210, 5], data);
+    tell('drop', [210, 5], data);
+    tell('dragend', [210, 5], data, byId('1'));
+    expect(moves.map(({ to }) => to)).toEqual([{ list: 'b', index: 0 }]);
+  });
+  test('and where the area follows the pointer itself, it does so', async () => {
+    told = areaWith(dragArea, LISTS);
+    mouse('1');
+    await point('move', [210, 5]);
+    await point('up', [210, 5]);
+    expect(told.moves.map(({ to }) => to)).toEqual([{ list: 'b', index: 0 }]);
+  });
+  test('a press with both is taken once', async () => {
+    draw();
+    await point('down', [10, 5]);
+    byId('1').draggable = false; // seen when it is taken again
+    mouse('1');
+    expect(byId('1').draggable).toBe(false);
+    // The next one is alone again
+    mouse('2');
+    expect([byId('1').hasAttribute('draggable'), byId('2').draggable]).toEqual([false, true]);
+  });
+  test('what the app keeps for itself, and the mouse after a tap, take nothing', async () => {
+    draw();
+    byId('1').addEventListener('pointerdown', (e) => e.stopPropagation());
+    await point('down', [10, 5]);
+    mouse('1');
+    await point('down', [10, 25], { type: 'touch' });
+    await point('up', [10, 25], { type: 'touch' });
+    mouse('2');
+    // With the right button down already
+    mouse('3', 3);
+    expect(document.querySelector('[draggable]')).toBeNull();
+  });
+});
+
+describe('over a new element, a browser may ask with `dragenter` alone', () => {
+  test('which moves an item of its own', async () => {
+    const { moves } = draw();
+    const data = await take('1', [10, 5]);
+    // WebKit does not know yet where the first one is
+    expect(tell('dragenter', [0, 0], data, document.body).defaultPrevented).toBe(false);
+    expect(own()).toBe(0);
+    const enter = tell('dragenter', [210, 5], data);
+    expect([enter.defaultPrevented, data.dropEffect]).toEqual([true, 'move']);
+    tell('drop', [210, 5], data);
+    tell('dragend', [210, 5], data, byId('1'));
+    expect(moves.map(({ to }) => to)).toEqual([{ list: 'b', index: 0 }]);
+  });
+  test('and takes what comes from another window', () => {
+    const { received } = draw();
+    const guest = carried({ 'application/x-test-tab': '["9"]' });
+    expect(tell('dragenter', [0, 0], guest, byId('1')).defaultPrevented).toBe(false);
+    expect(own()).toBe(0);
+    expect(tell('dragenter', [10, 25], guest).defaultPrevented).toBe(true);
+    tell('drop', [10, 25], guest);
+    expect(received).toEqual([{ data: '["9"]', to: { list: 'a', index: 1 } }]);
   });
 });
 
