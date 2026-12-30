@@ -5,10 +5,15 @@
 
 ```sh
 bun add @najimu/ui         # 0.2.0
-bun add @najimu/ui@alpha   # 0.2.1-alpha.8
+bun add @najimu/ui@alpha   # 0.2.1-alpha.9
 ```
 
 アプリで使う `@najimu` のパッケージは、全部同じ版にそろえてください。
+
+## 0.2.1-alpha.9 {#021-alpha9}
+
+- AI 向けの `llms.txt` に、各ページの説明と部品の名前が付きました。部品と関数には、`parts/DataTable.md` のような短いページも 1 つずつあります。`AGENTS.md` に貼る文は[AI に使わせる](./ai.md)で新しくなっています
+- 説明の無かった約 490 個の props に説明が付き、ガイドでもエディターでも読めます。ガイドには、props の型の中身と、フックに渡す設定と返り値も載りました
 
 ## 0.2.1-alpha.8 {#021-alpha8}
 
@@ -256,4 +261,4 @@ bun add @najimu/ui@alpha   # 0.2.1-alpha.8
 - [0.1.1](https://github.com/aozame-io/najimu/releases/tag/v0.1.1): `Carousel` と `EventTimeline` を直し、`ScatterChart` で日付と時刻を使えるようにしました。[ページを調べる道具](./components/page-tools.md)も入りました
 - [0.1.0](https://github.com/aozame-io/najimu/releases/tag/v0.1.0): 最初の版です
 
-<!-- translated from: 643c25c865ef -->
+<!-- translated from: aa6b3d99e01e -->
