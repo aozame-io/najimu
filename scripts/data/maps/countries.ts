@@ -3,7 +3,7 @@
  * 1:10m: the files of `packages/maps/src/data/` that ./countryList.ts lists. The borders are Natural
  * Earth's, with fewer corners.
  */
-import { encodeRings } from '../../packages/maps/src/geo/codec';
+import { encodeRings } from '../../../packages/maps/src/geo/codec';
 import type { Country } from './countryList';
 import { NAMES } from './countryNames';
 import { joinAtSeam } from './seam';
@@ -83,7 +83,7 @@ ${lines(true)}
   ],
 };
 `;
-  return `// Written by scripts/mapData.ts from Natural Earth ${version}. Not edited by hand.
+  return `// Written by scripts/data/mapData.ts from Natural Earth ${version}. Not edited by hand.
 import { shapesOf, type MapData } from '../geo/data';
 
 const SHAPES = [

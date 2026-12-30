@@ -1,8 +1,8 @@
 /** @jsxRuntime automatic */
 /** @jsxImportSource #jsx */
-import { axisOf, colorsOf, fromZero, valuesOf } from './data';
-import { Frame, type ChartProps } from './frame';
-import { Dots, Lines } from './lines';
+import { axisOf, colorsOf, fromZero, valuesOf } from '../shared/data';
+import { Frame, type ChartProps } from '../shared/frame';
+import { Dots, Lines } from '../shared/lines';
 
 export type LineChartProps = ChartProps & {
   /** A light fill from each line down to zero. Best with one series: fills of several hide each other. */

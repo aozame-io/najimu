@@ -5,7 +5,7 @@ import { Avatar, Empty, Menu, MenuItem, SearchField, UiProvider } from '@najimu/
 
 import { useState } from '#jsx';
 
-import { AppFrame, AppName } from '../appFrame';
+import { AppFrame, AppName } from '../../shared/appFrame';
 import { Conversation } from './Conversation';
 import { useTalks, type Talk } from './talks';
 

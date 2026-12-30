@@ -5,8 +5,8 @@ import { expect, waitFor } from '@soroe/soroe/test';
 
 import { useState } from '#jsx';
 
-import { inEnglish } from './language';
-import { standInReader, TEXT, ticketCamera } from './standInCamera';
+import { inEnglish } from '../shared/language';
+import { standInReader, TEXT, ticketCamera } from '../shared/standInCamera';
 
 /**
  * Reads a QR code or a barcode with the camera of the device: a ticket, a product, a parcel.

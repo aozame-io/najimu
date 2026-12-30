@@ -4,7 +4,7 @@ import { wordsOf } from '#core/internal';
 import { ChevronUpIcon, ChevronsUpDownIcon } from '#icons';
 import { useState, type ReactNode } from '#jsx';
 
-import { checkedOf, cx } from '../../src/dom';
+import { checkedOf, cx } from '../../shared/dom';
 import { Button } from '../buttons/button';
 import { Icon } from '../icons/icon';
 import { VisuallyHidden } from '../layout/layout';
@@ -29,7 +29,7 @@ import {
   type Sort,
 } from './tableRows';
 
-import t from '../../src/table.module.css';
+import t from '../../shared/table.module.css';
 import s from './dataTable.module.css';
 
 export type { Column, DataTableProps } from './dataTableProps';

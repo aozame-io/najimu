@@ -7,14 +7,14 @@ import { cp, mkdir, mkdtemp, rm, symlink } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { dirname, join } from 'node:path';
 
-import { FRAMEWORKS, type Framework } from '../scripts/library/compile';
-import { install, PACK_TIME } from './packed';
+import { FRAMEWORKS, type Framework } from '../../scripts/library/compile';
+import { install, PACK_TIME } from '../support/packed';
 
 let root: string;
 const appOf = (framework: Framework, age: 'new' | 'old'): string =>
   join(root, `${framework}-${age}`);
 const installed = (name: string): string =>
-  dirname(Bun.resolveSync(`${name}/package.json`, join(import.meta.dir, '../packages/ui')));
+  dirname(Bun.resolveSync(`${name}/package.json`, join(import.meta.dir, '../../packages/ui')));
 
 async function replace(path: string, from: string | RegExp, to: string): Promise<void> {
   const text = await Bun.file(path).text();

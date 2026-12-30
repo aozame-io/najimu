@@ -14,7 +14,7 @@ import { expect, fn, waitFor } from '@soroe/soroe/test';
 
 import { useState } from '#jsx';
 
-import { inEnglish } from './language';
+import { inEnglish } from '../shared/language';
 
 /**
  * Switch what is shown in one place. One of them is always selected.

@@ -2,13 +2,13 @@
 /** @jsxImportSource #jsx */
 import { useEffect, useId, useRef, type ReactNode } from '#jsx';
 
-import { cx } from '../../src/dom';
+import { cx } from '../../shared/dom';
 import { Button, IconButton } from '../buttons/button';
 import type { IconLike } from '../icons/icon';
 import { AUTO, closePopover, holdPopover, MANUAL } from './popup';
 import { holdTooltip } from './tooltip';
 
-import m from '../../src/motion.module.css';
+import m from '../../shared/motion.module.css';
 import s from './overlay.module.css';
 
 export type TooltipProps = {

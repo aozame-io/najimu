@@ -1,16 +1,16 @@
 /** The on-screen keyboard: typing into a field, and what each kind of key does. */
 import { afterEach, describe, expect, mock, test } from 'bun:test';
 
-import { setupDom } from '../../../../tests/dom';
-import { all, clear, draw, named } from '../../../../tests/stage';
+import { setupDom } from '../../../../tests/support/dom';
+import { all, clear, draw, named } from '../../../../tests/support/stage';
 
 setupDom();
-const ui = await import('../../jsx/index');
+const ui = await import('../../src/jsx/index');
 const { byPointer, input, keyOf, pointer, press, settle, tap, tidy } =
   await import('./keyboardStage');
-const { REPEAT_AFTER, REPEAT_EVERY } = await import('../../jsx/keyboard/keyPress');
-const { selectionOf, isTextField, typeText } = await import('../../jsx/keyboard/keyboardField');
-const { lastCharacter } = await import('../../jsx/keyboard/keyboardText');
+const { REPEAT_AFTER, REPEAT_EVERY } = await import('../../src/jsx/keyboard/keyPress');
+const { selectionOf, isTextField, typeText } = await import('../../src/jsx/keyboard/keyboardField');
+const { lastCharacter } = await import('../../src/jsx/keyboard/keyboardText');
 
 /**
  * Browsers empty a number field that is given what is no finished number (HTML, "value

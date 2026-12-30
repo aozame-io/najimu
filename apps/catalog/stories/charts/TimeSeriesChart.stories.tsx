@@ -6,8 +6,8 @@ import { expect, fn, userEvent, waitFor } from '@soroe/soroe/test';
 
 import { useState } from '#jsx';
 
-import { inEnglish } from './language';
-import { HOSTS, manyRows, MINUTES } from './timeData';
+import { inEnglish } from '../shared/language';
+import { HOSTS, manyRows, MINUTES } from '../shared/timeData';
 
 const MS = { style: 'unit', unit: 'millisecond' } as const;
 const LATENCY = [

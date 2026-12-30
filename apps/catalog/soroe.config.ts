@@ -1,6 +1,6 @@
 import { defineConfig } from '@soroe/soroe';
 
-import { FAVICON } from '../../site/logo';
+import { FAVICON } from '../site/logo';
 import { ORDER } from './order';
 import { staticDirs } from './staticDirs';
 

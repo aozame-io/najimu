@@ -1,9 +1,9 @@
 /** @jsxRuntime automatic */
 /** @jsxImportSource #jsx */
 import { CsvViewer } from './csvViewer';
-import type { FileViewer } from './fileReading';
+import type { FileViewer } from '../preview/fileReading';
 
-import s from './textViewer.module.css';
+import s from '../viewers/textViewer.module.css';
 
 /** Opens CSV and TSV files in `FilePreview` and `FileContent`. */
 export const csvFiles: FileViewer = {

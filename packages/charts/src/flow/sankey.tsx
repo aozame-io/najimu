@@ -2,16 +2,16 @@
 /** @jsxImportSource #jsx */
 import { useLocale } from '#core';
 
-import { cx, styleOf } from './cx';
-import { singleOf, writerOf, type ChartColor, type ChartFormat } from './data';
+import { cx, styleOf } from '../shared/cx';
+import { singleOf, writerOf, type ChartColor, type ChartFormat } from '../shared/data';
 import { sankeyOf, type SankeyFlowPlace } from './sankeyLayout';
-import { busyOf, isShown, stateOf, type StateProps } from './state';
-import { TAPPED } from './tapped';
-import { useQuiet } from './useQuiet';
+import { busyOf, isShown, stateOf, type StateProps } from '../shared/state';
+import { TAPPED } from '../shared/tapped';
+import { useQuiet } from '../shared/useQuiet';
 
 // The chart colors, which are no class
-import './colors.module.css';
-import chart from './chart.module.css';
+import '../shared/colors.module.css';
+import chart from '../shared/chart.module.css';
 import s from './sankey.module.css';
 
 export type SankeyFlow = {

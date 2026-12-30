@@ -6,8 +6,8 @@ import { expect } from '@soroe/soroe/test';
 
 import { useState } from '#jsx';
 
-import { inEnglish } from './language';
-import { useStandIns } from './standInCall';
+import { inEnglish } from '../shared/language';
+import { useStandIns } from '../shared/standInCall';
 
 /**
  * The screen before a call: how the person looks, whether they are heard, and the button that joins.

@@ -1,7 +1,7 @@
 /** The points of a scatter chart: where they are, which is nearest, and which comes next. */
-import { nameOf, valueOf, type ChartRow } from './data';
-import { logScaleOf, placeOf, scaleOf, type Scale } from './scale';
-import { timeOf } from './times';
+import { nameOf, valueOf, type ChartRow } from '../shared/data';
+import { logScaleOf, placeOf, scaleOf, type Scale } from '../shared/scale';
+import { timeOf } from '../time/times';
 
 export type Row = {
   /** What tells the row apart: what is under `id`, or its place in the data. */

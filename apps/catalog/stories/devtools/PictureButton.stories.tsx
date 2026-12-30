@@ -4,7 +4,7 @@ import { Card, Meter, Stack } from '@najimu/ui/preact';
 import type { Meta, StoryObj } from '@soroe/soroe';
 import { expect } from '@soroe/soroe/test';
 
-import { inEnglish } from './language';
+import { inEnglish } from '../shared/language';
 
 /**
  * Saves a part of the page as a picture, or copies it: a chart for a report, a card to share. The

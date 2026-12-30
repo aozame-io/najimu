@@ -3,8 +3,8 @@ import { Candlestick, type CandlestickProps } from '@najimu/charts/preact';
 import type { Meta, StoryObj } from '@soroe/soroe';
 import { expect } from '@soroe/soroe/test';
 
-import { PRICES } from './flowData';
-import { inEnglish } from './language';
+import { PRICES } from '../shared/flowData';
+import { inEnglish } from '../shared/language';
 
 /**
  * Where a number started, ended and went to in each span of time: prices, or the length of a queue.

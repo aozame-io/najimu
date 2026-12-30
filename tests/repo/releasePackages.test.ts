@@ -3,7 +3,7 @@ import { mkdtemp, rm } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 
-import { problemsOf, publishOrder } from '../scripts/releasePackages';
+import { problemsOf, publishOrder } from '../../scripts/releasePackages';
 
 const VERSION = '0.1.0-alpha.2';
 const OWN = ['@najimu/core', '@najimu/ui'];

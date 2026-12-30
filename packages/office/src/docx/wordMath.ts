@@ -1,5 +1,5 @@
 /** A formula of Word as one line of text: `(a+b)/2`, `x^2`. Read as it is, the parts would run together. */
-import { elements, inside, textOf, type XmlNode } from './xml';
+import { elements, inside, textOf, type XmlNode } from '../shared/xml';
 
 const grouped = (text: string): string => (/^[\p{L}\p{N}.]*$/u.test(text) ? text : `(${text})`);
 

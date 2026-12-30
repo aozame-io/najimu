@@ -1,12 +1,12 @@
 /** Reads what stands in a line of a Word file: text, links, pictures and the signs of notes. */
 import { wholeAddress } from '#core/internal';
 
-import type { Relation } from './parts';
+import type { Relation } from '../shared/parts';
 import { mathText } from './wordMath';
 import type { Inline, TextLook } from './wordModel';
 import { signOf } from './wordNumbers';
 import { lookOf, type WordStyles } from './wordStyles';
-import { deep, elements, flag, inside, numberOf, textOf, type XmlNode } from './xml';
+import { deep, elements, flag, inside, numberOf, textOf, type XmlNode } from '../shared/xml';
 
 export type InlineContext = {
   styles: WordStyles;

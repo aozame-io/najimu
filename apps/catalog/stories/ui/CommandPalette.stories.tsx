@@ -4,7 +4,7 @@ import { Button, CommandPalette, type CommandPaletteProps } from '@najimu/ui/pre
 import type { Meta, StoryObj } from '@soroe/soroe';
 import { expect, fn, waitFor } from '@soroe/soroe/test';
 
-import { inEnglish } from './language';
+import { inEnglish } from '../shared/language';
 
 type Args = CommandPaletteProps & { id: string; onRun: () => void };
 

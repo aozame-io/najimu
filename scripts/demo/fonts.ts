@@ -1,7 +1,7 @@
 /**
  * 説明動画の書体（どれも SIL OFL 1.1）。撮るときだけ読ませるもので、ガイドにもパッケージにも入らない。
  *
- * `as` は、部品と見本アプリ（samples/shared/looks.ts）の指定にある名前。
+ * `as` は、部品と見本アプリ（apps/samples/shared/looks.ts）の指定にある名前。
  */
 import { filmFonts } from '@aozame/dev-tools/film';
 
@@ -18,7 +18,7 @@ export const demoFonts = (): ReturnType<typeof filmFonts> =>
       {
         css: import.meta.resolve('@fontsource-variable/noto-sans-jp/index.css'),
         as: ['Noto Sans JP Variable', 'Noto Sans JP'],
-        // ガイドも同じ名前の書体を読む（site/japaneseFont.ts）。太さの範囲を、それにそろえる
+        // ガイドも同じ名前の書体を読む（apps/site/japaneseFont.ts）。太さの範囲を、それにそろえる
         weight: '400 700',
       },
       {

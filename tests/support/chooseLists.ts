@@ -1,5 +1,5 @@
 /** What the tests of the lists to choose from share. `setupDom()` comes first. */
-import { GlobeIcon } from '../packages/icons/src/icons';
+import { GlobeIcon } from '../../packages/icons/src/icons';
 import { flush } from './dom';
 import { jsx } from './preact';
 

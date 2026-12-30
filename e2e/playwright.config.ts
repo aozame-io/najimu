@@ -1,8 +1,8 @@
 /**
  * 部品を、本物のブラウザーで、使う人と同じように動かす試験（`mise run test:e2e`）。
  *
- * - 相手は、カタログ（packages/catalog）の見本を Preact と React で描いてビルドしたもの。
- *   samples.spec.ts と samplesA11y.spec.ts の相手は、サイトに出すサンプルアプリ（samples/）。
+ * - 相手は、カタログ（apps/catalog）の見本を Preact と React で描いてビルドしたもの。
+ *   samples.spec.ts と samplesA11y.spec.ts の相手は、サイトに出すサンプルアプリ（apps/samples/）。
  *   guide で始まる試験の相手は、ガイドのサイト（`mise run site:dev` と同じもの）。
  * - ブラウザーは Chrome（パソコンに入っているもの）。`E2E_BROWSER=webkit`（`mise run test:e2e:webkit`）で Safari のエンジンに、
  *   `E2E_BROWSER=firefox`（`mise run test:e2e:firefox`）で Firefox に替わる。
@@ -12,7 +12,7 @@
  */
 import { defineConfig, devices, type PlaywrightTestConfig } from '@playwright/test';
 
-import { EXAMPLES_DIR } from '../site/meta';
+import { EXAMPLES_DIR } from '../apps/site/meta';
 import { FRAMEWORKS, urlOf } from './catalogs';
 import { GUIDE_PORT, guideUrl } from './guide';
 import { SAMPLES_PORT, SAMPLES_URL } from './samples';
@@ -81,7 +81,7 @@ export default defineConfig({
       stderr: 'pipe' as const,
     })),
     {
-      command: 'bun scripts/siteDev.ts',
+      command: 'bun scripts/site/siteDev.ts',
       cwd: '..',
       env: { PORT: String(GUIDE_PORT) },
       // 動く見本を束ね終わるのを待つ。試験の途中で束ねると、混んだ CI でほかのページが 30 秒開かない
@@ -94,7 +94,7 @@ export default defineConfig({
     ...(hasSamples
       ? [
           {
-            command: `bun samples/serve.ts ${String(SAMPLES_PORT)}`,
+            command: `bun apps/samples/serve.ts ${String(SAMPLES_PORT)}`,
             cwd: '..',
             url: SAMPLES_URL,
             reuseExistingServer: !ci,

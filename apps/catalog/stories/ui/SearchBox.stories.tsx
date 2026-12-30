@@ -3,7 +3,7 @@ import { SearchBox, type ListItem, type SearchBoxProps } from '@najimu/ui/preact
 import type { Meta, StoryObj } from '@soroe/soroe';
 import { expect, fn, waitFor } from '@soroe/soroe/test';
 
-import { inEnglish } from './language';
+import { inEnglish } from '../shared/language';
 
 const ITEMS: ListItem[] = [
   { id: 'sencha', title: 'Sencha', group: 'Searched before' },

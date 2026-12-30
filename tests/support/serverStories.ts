@@ -1,5 +1,5 @@
 /**
- * Draws every story as a server does, without a page, and writes what came out (packages/catalog/tests/server.test.ts):
+ * Draws every story as a server does, without a page, and writes what came out (apps/catalog/tests/server.test.ts):
  * `bun --conditions=<react|hono> serverStories.ts <react|hono> <file>`. The condition is why this is a
  * process of its own. With React it then starts each story on its HTML, as a browser does.
  */
@@ -21,7 +21,7 @@ type Story = {
 };
 type Meta = Story & { component?: Part };
 
-const STORIES = join(import.meta.dir, '../packages/catalog/stories');
+const STORIES = join(import.meta.dir, '../../apps/catalog/stories');
 const [framework, out] = process.argv.slice(2);
 if (out === undefined) throw new Error('usage: serverStories.ts <react|hono> <file>');
 

@@ -5,9 +5,9 @@ import { expect } from '@soroe/soroe/test';
 
 import { useState } from '#jsx';
 
-import { inEnglish } from './language';
+import { inEnglish } from '../shared/language';
 
-import s from './layout.module.css';
+import s from '../shared/layout.module.css';
 
 /**
  * Two parts with a line between them that can be dragged, such as a list and what is chosen in it.

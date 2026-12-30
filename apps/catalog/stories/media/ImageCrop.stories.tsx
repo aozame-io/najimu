@@ -6,9 +6,9 @@ import { expect, waitFor } from '@soroe/soroe/test';
 
 import { useState } from '#jsx';
 
-import { inEnglish } from './language';
-import { HILLS, MISSING, PORTRAIT } from './pictures';
-import { WRITTEN } from './pictureWait';
+import { inEnglish } from '../shared/language';
+import { HILLS, MISSING, PORTRAIT } from '../shared/pictures';
+import { WRITTEN } from '../shared/pictureWait';
 
 type Props = Omit<ImageCropProps, 'crop'> & {
   /** A file, or an address: what `useImageCrop` reads. */

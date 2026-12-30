@@ -1,9 +1,9 @@
 /** What an assistant shows besides its answer: what it thought, the tools it used, its sources. */
 import { afterEach, describe, expect, mock, test } from 'bun:test';
 
-import { flush, setupDom } from '../../../tests/dom';
-import { jsx } from '../../../tests/preact';
-import { all, clear, draw, one } from '../../../tests/stage';
+import { flush, setupDom } from '../../../tests/support/dom';
+import { jsx } from '../../../tests/support/preact';
+import { all, clear, draw, one } from '../../../tests/support/stage';
 
 setupDom();
 const nothing = (): ReturnType<typeof mock<() => void>> => mock(() => undefined);

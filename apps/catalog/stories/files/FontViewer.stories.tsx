@@ -8,8 +8,8 @@ import {
 import type { Meta, StoryObj } from '@soroe/soroe';
 import { expect, waitFor, within } from '@soroe/soroe/test';
 
-import { inEnglish } from './language';
-import { useKept } from './sampleComments';
+import { inEnglish } from '../shared/language';
+import { useKept } from '../shared/sampleComments';
 
 /**
  * A look into a font: a text to write over in several sizes, every character it has, and what it says

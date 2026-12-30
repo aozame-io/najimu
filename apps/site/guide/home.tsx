@@ -1,5 +1,5 @@
 /** @jsxImportSource preact */
-/** トップページ。文と行き先は docs/index.md のフロントマター、ほかの言葉は site/homeTexts.ts にある。 */
+/** トップページ。文と行き先は docs/index.md のフロントマター、ほかの言葉は apps/site/homeTexts.ts にある。 */
 import type { Hero, SiteTools, StaticPageProps } from '@najimu/docs';
 import { ButtonLink, Link, Table } from '@najimu/ui/preact';
 import { renderToString } from 'preact-render-to-string';
@@ -68,7 +68,7 @@ const drawSizes = ({ sizes }: ReturnType<typeof homeTexts>) => (
         <li key={note}>{withCode(note)}</li>
       ))}
       <li>
-        <Link href={`${REPO}/blob/main/scripts/compareSizes.ts`}>{sizes.how}</Link>
+        <Link href={`${REPO}/blob/main/scripts/site/compareSizes.ts`}>{sizes.how}</Link>
       </li>
     </ul>
   </section>

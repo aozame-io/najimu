@@ -1,8 +1,8 @@
 /** Scanning a code: the camera looks until there is one, and the text goes to the app. */
 import { afterEach, beforeEach, describe, expect, mock, test } from 'bun:test';
 
-import { flush, setupDom, waitFor } from '../../../tests/dom';
-import { clear, draw, one } from '../../../tests/stage';
+import { flush, setupDom, waitFor } from '../../../tests/support/dom';
+import { clear, draw, one } from '../../../tests/support/stage';
 import {
   alert,
   button,

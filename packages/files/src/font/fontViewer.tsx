@@ -5,10 +5,10 @@ import { useId, useState, type ReactNode } from '#jsx';
 import { Link, TabPanel, Tabs, useLocale, DataList, LoadError, Loading } from '#ui';
 import { cx } from '#ui/internal';
 
-import { CommentArea } from './commentArea';
-import { CommentToggle } from './commentMarks';
-import type { Comments } from './commentTypes';
-import { formatBytes } from './files';
+import { CommentArea } from '../comments/commentArea';
+import { CommentToggle } from '../comments/commentMarks';
+import type { Comments } from '../comments/commentTypes';
+import { formatBytes } from '../browser/files';
 import { FontCharacters } from './fontCharacters';
 import type { FontInfo, Unpack } from './fontFile';
 import { FontSample } from './fontSample';

@@ -4,9 +4,9 @@ import { XlsxViewer, type XlsxPlace, type XlsxViewerProps } from '@najimu/office
 import type { Meta, StoryObj } from '@soroe/soroe';
 import { expect, waitFor } from '@soroe/soroe/test';
 
-import { JAPANESE_WORKBOOK, longWorkbook, WORKBOOK } from '../../../tests/samples/office/files';
-import { inEnglish } from './language';
-import { useKept } from './sampleComments';
+import { JAPANESE_WORKBOOK, longWorkbook, WORKBOOK } from '../../../../tests/samples/office/files';
+import { inEnglish } from '../shared/language';
+import { useKept } from '../shared/sampleComments';
 
 // Made once: the viewer opens a file again when it is given other bytes
 const LONG = longWorkbook();

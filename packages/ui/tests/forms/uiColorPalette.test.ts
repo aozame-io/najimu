@@ -1,11 +1,11 @@
 /** The parts that make colors from a color: the steps, the colors that go with it, the contrast. */
 import { afterEach, describe, expect, mock, test } from 'bun:test';
 
-import { setupDom, waitFor } from '../../../../tests/dom';
-import { all, clear, draw, named, one } from '../../../../tests/stage';
+import { setupDom, waitFor } from '../../../../tests/support/dom';
+import { all, clear, draw, named, one } from '../../../../tests/support/stage';
 
 setupDom();
-const { field, group, part, ui } = await import('../../../../tests/colorStage');
+const { field, group, part, ui } = await import('../../../../tests/support/colorStage');
 
 afterEach(clear);
 const codes = (): (string | null)[] =>

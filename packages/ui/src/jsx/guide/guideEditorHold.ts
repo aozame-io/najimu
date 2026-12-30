@@ -1,5 +1,5 @@
 /** Keeps the panel of the guide editor over the page, and tells what is done in it. */
-import { isComposing } from '../../src/keys';
+import { isComposing } from '../../shared/keys';
 import { holdLayer, ringAt } from './guideLayer';
 import { holdPick, nameOfPicked, type GuidePick } from './guidePick';
 import { findTarget } from './guideTarget';

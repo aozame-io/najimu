@@ -8,7 +8,7 @@ import { mkdtemp, rm } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 
-const ROOT = join(import.meta.dir, '..');
+const ROOT = join(import.meta.dir, '../..');
 
 /** In an app, a story or a sample: how elements are written. */
 const WRITTEN = {
@@ -76,7 +76,7 @@ beforeAll(async () => {
       ),
     );
   await write('samples', WRITTEN, (code) => `export const a = ${code};`);
-  await write('packages/ui/jsx', WRITTEN, (code) => `export const a = ${code};`);
+  await write('packages/ui/src/jsx', WRITTEN, (code) => `export const a = ${code};`);
   await write('packages/ui/src', PARTS);
   await write('packages/ui/src/fine', FINE);
   const run = Bun.spawn([process.execPath, 'lint', '--no-script', '--max-warnings=0', '.'], {
@@ -93,7 +93,7 @@ afterAll(() => rm(dir, { recursive: true, force: true }));
 const about = (at: string, name: string): string[] =>
   said.split('\n').filter((line) => line.includes(fileOf(at, name)) && OURS.test(line));
 
-describe.each(['samples', 'packages/ui/jsx'])('%s', (at) => {
+describe.each(['samples', 'packages/ui/src/jsx'])('%s', (at) => {
   test.each(Object.keys(WRITTEN))('%s is stopped', (name) => {
     expect(about(at, name).join('\n')).toContain('error');
   });

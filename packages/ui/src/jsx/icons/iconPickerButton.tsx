@@ -4,7 +4,7 @@ import { wordsOf } from '#core/internal';
 import { AppsIcon } from '#icons';
 import { useEffect, useId, useRef, useState } from '#jsx';
 
-import { cx } from '../../src/dom';
+import { cx } from '../../shared/dom';
 import { IconButton } from '../buttons/button';
 import type { Look } from '../lib/look';
 import { AUTO, holdPopover } from '../overlays/popup';
@@ -13,7 +13,7 @@ import { IconPicker, type IconPickerProps } from './iconPicker';
 import { PickedIcon } from './pickedIcon';
 import { enIcons } from './wordsIcons';
 
-import m from '../../src/motion.module.css';
+import m from '../../shared/motion.module.css';
 import e from '../emoji/emojiPicker.module.css';
 import s from './iconPicker.module.css';
 

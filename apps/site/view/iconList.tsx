@@ -1,7 +1,7 @@
 /** @jsxImportSource preact */
 /**
  * docs/icons.md の `<IconList />`。言葉で探せて、押すと import の 1 行をコピーする。
- * 絵と探し方は、Najimu のカタログの一覧（packages/catalog/stories/iconList.tsx）と同じものを使う。
+ * 絵と探し方は、Najimu のカタログの一覧（apps/catalog/stories/shared/iconList.tsx）と同じものを使う。
  */
 import type { BlockProps } from '@najimu/docs';
 import {
@@ -15,9 +15,9 @@ import {
 } from '@najimu/ui/preact';
 import { useState } from 'preact/hooks';
 
-import { listIcons } from '../../packages/icons/list' with { type: 'macro' };
-import { parts } from '../../packages/icons/parts';
-import { findIcons, importLine, STYLES, type Style } from '../../packages/icons/search';
+import { listIcons } from '../../../packages/icons/list' with { type: 'macro' };
+import { parts } from '../../../packages/icons/parts';
+import { findIcons, importLine, STYLES, type Style } from '../../../packages/icons/search';
 import { styleWords } from '../iconStyles';
 import { wordsIn } from '../locales';
 

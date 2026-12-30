@@ -4,7 +4,7 @@ import { mkdir, mkdtemp, rm, symlink } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { dirname, join } from 'node:path';
 
-import { warmChrome } from '../../../tests/chrome';
+import { warmChrome } from '../../../tests/support/chrome';
 import { packIcons } from '../pack';
 import { parts } from '../parts';
 // oxlint-disable import/no-namespace -- 全部のアイコンを見るため

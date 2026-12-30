@@ -2,8 +2,8 @@
 import type { Meta, StoryObj } from '@soroe/soroe';
 import { expect, waitFor, within } from '@soroe/soroe/test';
 
-import { inEnglish } from './language';
-import { Messenger } from './messenger/Messenger';
+import { inEnglish } from '../../shared/language';
+import { Messenger } from './Messenger';
 
 /**
  * The screen of a messaging app, to copy: the conversations at the side, and the one that is open. The answers come from a timer, and nothing leaves the page.

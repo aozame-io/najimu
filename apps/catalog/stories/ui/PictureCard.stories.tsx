@@ -5,8 +5,8 @@ import { expect, fn } from '@soroe/soroe/test';
 
 import { useState } from '#jsx';
 
-import { inEnglish } from './language';
-import { CUP, HILLS } from './pictures';
+import { inEnglish } from '../shared/language';
+import { CUP, HILLS } from '../shared/pictures';
 
 /**
  * A picture with its name below, all of which can be pressed: a template, a slide, a theme.

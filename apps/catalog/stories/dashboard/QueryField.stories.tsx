@@ -3,8 +3,8 @@ import { QueryField, type QueryFieldProps } from '@najimu/dashboard/preact';
 import type { Meta, StoryObj } from '@soroe/soroe';
 import { expect, fn, userEvent } from '@soroe/soroe/test';
 
-import { inEnglish } from './language';
-import { QUERY_KEYS } from './watchData';
+import { inEnglish } from '../shared/language';
+import { QUERY_KEYS } from '../shared/watchData';
 
 /**
  * A line to ask for logs, traces or numbers with, such as `service:web -level:debug duration:>500`.

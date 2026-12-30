@@ -9,10 +9,10 @@ import {
 import type { Meta, StoryObj } from '@soroe/soroe';
 import { expect, waitFor } from '@soroe/soroe/test';
 
-import { avatar } from '../../../tests/samples/sampleAvatar';
-import { bracket, cloud, windmill } from '../../../tests/samples/sampleModel';
-import { inEnglish } from './language';
-import { useKept } from './sampleComments';
+import { avatar } from '../../../../tests/samples/sampleAvatar';
+import { bracket, cloud, windmill } from '../../../../tests/samples/sampleModel';
+import { inEnglish } from '../shared/language';
+import { useKept } from '../shared/sampleComments';
 
 // Made once: the viewer opens a file again when it is given other bytes
 const FILES = {

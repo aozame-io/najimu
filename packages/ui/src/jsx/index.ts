@@ -242,7 +242,7 @@ export {
   type ColorInputProps,
 } from './color/colorInput';
 export { ColorPopover, type ColorPopoverProps } from './color/colorPopover';
-export { contrastOf, formatColor, parseColor, type ColorFormat } from '../src/colorSpaces';
+export { contrastOf, formatColor, parseColor, type ColorFormat } from '../shared/colorSpaces';
 export { colorHarmony, colorScale, type ColorHarmonyKind } from './color/colorPalette';
 export {
   ColorContrast,
@@ -300,7 +300,7 @@ export {
   type CurrentLocationOptions,
   type CurrentLocationState,
 } from './device/useCurrentLocation';
-export { deviceOf, type Device, type DeviceSource } from '../src/deviceOf';
+export { deviceOf, type Device, type DeviceSource } from '../shared/deviceOf';
 export { useDevice } from './device/useDevice';
 export { Guide, type GuideProps, type GuideStep } from './guide/guide';
 export { type GuideSide } from './guide/guidePlace';

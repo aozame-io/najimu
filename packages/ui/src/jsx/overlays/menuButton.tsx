@@ -2,12 +2,12 @@
 /** @jsxImportSource #jsx */
 import type { ReactNode } from '#jsx';
 
-import { cx } from '../../src/dom';
-import { sizeClass, type Size } from '../../src/look';
+import { cx } from '../../shared/dom';
+import { sizeClass, type Size } from '../../shared/look';
 import { Icon, type IconLike } from '../icons/icon';
 import { MenuBody, MenuDetails } from './menu';
 
-import b from '../../src/button.module.css';
+import b from '../../shared/button.module.css';
 import s from './menuButton.module.css';
 
 export type MenuProps = {

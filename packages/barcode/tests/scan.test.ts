@@ -1,7 +1,7 @@
 /** Reading codes, below what is drawn: which reader is taken, which code is meant, and when one counts. */
 import { afterEach, describe, expect, mock, test } from 'bun:test';
 
-import { range } from '../../../tests/range';
+import { range } from '../../../tests/support/range';
 import {
   canRead,
   codeWatch,

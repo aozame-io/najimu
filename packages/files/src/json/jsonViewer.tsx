@@ -17,10 +17,10 @@ import {
   loadState,
 } from '#ui/internal';
 
-import { CommentArea } from './commentArea';
-import { CommentToggle } from './commentMarks';
-import type { Comments } from './commentTypes';
-import { wordsIn } from './foldText';
+import { CommentArea } from '../comments/commentArea';
+import { CommentToggle } from '../comments/commentMarks';
+import type { Comments } from '../comments/commentTypes';
+import { wordsIn } from '../viewers/foldText';
 import { readJson } from './json';
 import {
   aroundOf,
@@ -34,13 +34,13 @@ import {
 import { JsonMistake } from './jsonMistake';
 import type { JsonPlace } from './jsonPlaces';
 import { jsonRow } from './jsonRow';
-import { NoText } from './noText';
+import { NoText } from '../viewers/noText';
 import { useJsonComments } from './useJsonComments';
-import { ValueBar } from './valueBar';
-import { enViewers } from './wordsViewers';
+import { ValueBar } from '../viewers/valueBar';
+import { enViewers } from '../viewers/wordsViewers';
 
 import s from './jsonViewer.module.css';
-import v from './textViewer.module.css';
+import v from '../viewers/textViewer.module.css';
 
 const useWords = /* @__PURE__ */ wordsOf(enCommon, enViewers);
 

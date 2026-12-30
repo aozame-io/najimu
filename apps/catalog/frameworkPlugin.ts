@@ -2,7 +2,7 @@ import { join } from 'node:path';
 
 import type { BunPlugin } from 'bun';
 
-const PACKAGES = join(import.meta.dir, '..');
+const PACKAGES = join(import.meta.dir, '../../packages');
 
 /** The frameworks the stories can be drawn with besides Preact, and where the JSX runtime of each is. */
 const JSX = { react: 'react', hono: 'hono/jsx' } as const;

@@ -1,14 +1,14 @@
 /**
- * Writes the English names of the icon picker of Najimu (packages/ui/jsx/icons/iconData/en.ts) from the
+ * Writes the English names of the icon picker of Najimu (packages/ui/src/jsx/icons/iconData/en.ts) from the
  * comments of packages/icons/src/icons.ts: `mise run ui:icons`. Run it after an icon was added or its
  * words were changed; a test says when it was forgotten. The Japanese and Chinese names are written by
  * hand, beside it.
  */
 import { join } from 'node:path';
 
-import { listIcons, type ListedIcon } from '../packages/icons/list';
+import { listIcons, type ListedIcon } from '../../packages/icons/list';
 
-export const FILE = join(import.meta.dir, '../packages/ui/jsx/icons/iconData/en.ts');
+export const FILE = join(import.meta.dir, '../../packages/ui/src/jsx/icons/iconData/en.ts');
 
 /** `ArrowUpDownIcon` → `Arrow up down`, `Rotate3dIcon` → `Rotate 3d`. */
 const nameOf = (component: string): string => {
@@ -33,7 +33,7 @@ export function englishNames(icons: readonly ListedIcon[]): string {
   });
   return `/**
  * The icons of the picker in their order and groups (\`# <group>\`), with the names and the search words in
- * English: \`<component without Icon>|<name>|<search word>|…\`. Written by scripts/iconNames.ts from the
+ * English: \`<component without Icon>|<name>|<search word>|…\`. Written by scripts/data/iconNames.ts from the
  * comments of packages/icons/src/icons.ts: do not edit, run \`mise run ui:icons\`.
  */
 export const NAMES = \`

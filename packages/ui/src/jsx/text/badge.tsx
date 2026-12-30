@@ -2,10 +2,10 @@
 /** @jsxImportSource #jsx */
 import type { ReactNode } from '#jsx';
 
-import type { Tone } from '../../src/badge';
-import { cx } from '../../src/dom';
+import type { Tone } from '../../shared/badge';
+import { cx } from '../../shared/dom';
 
-import s from '../../src/badge.module.css';
+import s from '../../shared/badge.module.css';
 
 const toneClass = (tone: Tone): string | false | undefined => tone !== 'neutral' && s[`is-${tone}`];
 

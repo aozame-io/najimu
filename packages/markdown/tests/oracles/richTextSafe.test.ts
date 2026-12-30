@@ -20,9 +20,9 @@ import { expect } from 'bun:test';
 
 import { constantFrom, oneof, tuple } from 'fast-check';
 
-import { setupDom } from '../../../../tests/dom';
-import { oracle } from '../../../../tests/oracle';
-import { address, text } from '../../../../tests/unsafeTexts';
+import { setupDom } from '../../../../tests/support/dom';
+import { oracle } from '../../../../tests/support/oracle';
+import { address, text } from '../../../../tests/support/unsafeTexts';
 
 setupDom();
 const { richView } = await import('../../src/richView');

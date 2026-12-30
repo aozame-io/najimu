@@ -1,8 +1,8 @@
 /** Words that a comment is about, found again after the text around them changed. */
 import { describe, expect, test } from 'bun:test';
 
-import { range } from '../../../tests/range';
-import { findQuote, quoteAt, type Quote } from '../src/quotes';
+import { range } from '../../../tests/support/range';
+import { findQuote, quoteAt, type Quote } from '../src/comments/quotes';
 
 const REPORT =
   'Orders: 12% in June. Returns: 12% in July. Orders grew over the last quarter in every shop.';

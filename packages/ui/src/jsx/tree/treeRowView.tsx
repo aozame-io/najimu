@@ -4,7 +4,7 @@
 import { ChevronRightIcon } from '#icons';
 import type { ReactNode } from '#jsx';
 
-import { cx } from '../../src/dom';
+import { cx } from '../../shared/dom';
 import { Icon } from '../icons/icon';
 import { ariaBool } from '../lib/aria';
 import type { Shown, TreeItem } from './treeNav';

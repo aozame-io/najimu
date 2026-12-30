@@ -3,8 +3,8 @@ import { HostMap, type HostMapProps } from '@najimu/charts/preact';
 import type { Meta, StoryObj } from '@soroe/soroe';
 import { expect } from '@soroe/soroe/test';
 
-import { inEnglish } from './language';
-import { LEVELS, REGIONS } from './monitorData';
+import { inEnglish } from '../shared/language';
+import { LEVELS, REGIONS } from '../shared/monitorData';
 
 /**
  * Many equal things at once, a small field for each: the hosts of a data center by how busy they are.

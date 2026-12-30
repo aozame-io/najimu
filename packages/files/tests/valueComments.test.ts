@@ -1,8 +1,8 @@
 /** Comments in the viewers of CSV and JSON: marks on cells and values, and new ones from there. */
 import { afterEach, describe, expect, mock, test } from 'bun:test';
 
-import { flush, setupDom } from '../../../tests/dom';
-import { all, clear, draw, named, one } from '../../../tests/stage';
+import { flush, setupDom } from '../../../tests/support/dom';
+import { all, clear, draw, named, one } from '../../../tests/support/stage';
 import type {
   CommentThread,
   CsvPlace,
@@ -13,7 +13,7 @@ import type {
 
 setupDom();
 const ui = await import('../src/index');
-const { typeValue } = await import('../../ui/jsx/forms/input');
+const { typeValue } = await import('../../ui/src/jsx/forms/input');
 afterEach(clear);
 
 const threadOn = <Place extends CsvPlace | JsonPlace>(

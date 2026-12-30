@@ -1,5 +1,5 @@
 /** What the fields share that change their own value, as from a button in them. */
-import type { KeyEvent } from '../../src/keys';
+import type { KeyEvent } from '../../shared/keys';
 
 /** What is used of an event, which each framework types in its own way. */
 export type FieldEvent = { currentTarget: unknown };

@@ -1,8 +1,8 @@
 /** The sound of a call: each stream once, and what a browser holds back. */
 import { afterEach, beforeEach, describe, expect, test } from 'bun:test';
 
-import { flush, setupDom } from '../../../tests/dom';
-import { all, clear, draw, one } from '../../../tests/stage';
+import { flush, setupDom } from '../../../tests/support/dom';
+import { all, clear, draw, one } from '../../../tests/support/stage';
 import { fakePlayback, fakeStream, fakeTrack } from './fakeCall';
 
 setupDom();

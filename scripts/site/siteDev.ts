@@ -6,14 +6,14 @@ import { join, resolve } from 'node:path';
 
 import { serveDocs, serveFrom } from '@najimu/docs';
 
-import { currentChannel } from '../site/channels';
-import config from '../site/docs.config';
-import { previews } from '../site/guide/previews';
-import { EXAMPLES_DIR, VIDEO_DIR } from '../site/meta';
-import { buildExamples } from '../site/ui/examples';
+import { currentChannel } from '../../apps/site/channels';
+import config from '../../apps/site/docs.config';
+import { previews } from '../../apps/site/guide/previews';
+import { EXAMPLES_DIR, VIDEO_DIR } from '../../apps/site/meta';
+import { buildExamples } from '../../apps/site/ui/examples';
 
-const root = resolve(import.meta.dir, '..');
-const cache = join(root, 'site/.build/cache');
+const root = resolve(import.meta.dir, '../..');
+const cache = join(root, 'apps/site/.build/cache');
 const { PORT = '5173' } = process.env;
 
 let examples: Promise<unknown> | undefined;
@@ -22,7 +22,7 @@ let examples: Promise<unknown> | undefined;
 async function answer(path: string, url: URL): Promise<Response | undefined> {
   if (path.startsWith(`${VIDEO_DIR}/`))
     return (
-      (await serveFrom(join(root, 'site/video'), path.slice(VIDEO_DIR.length + 1), url)) ??
+      (await serveFrom(join(root, 'apps/site/video'), path.slice(VIDEO_DIR.length + 1), url)) ??
       new Response(null, { status: 404 })
     );
   if (!path.startsWith(`${EXAMPLES_DIR}/`)) return undefined;

@@ -4,7 +4,7 @@ import { mkdtemp, rm } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 
-import type { Drawn } from '../../../tests/serverStories';
+import type { Drawn } from '../../../tests/support/serverStories';
 
 type All = Record<string, Drawn>;
 
@@ -15,7 +15,7 @@ beforeAll(async () => {
   dir = await mkdtemp(join(tmpdir(), 'najimu-server-'));
   const drawAll = async (framework: string): Promise<All> => {
     const out = join(dir, `${framework}.json`);
-    const script = join(import.meta.dir, '../../../tests/serverStories.ts');
+    const script = join(import.meta.dir, '../../../tests/support/serverStories.ts');
     await Bun.$`${process.execPath} --conditions=${framework} ${script} ${framework} ${out}`.quiet();
     return (await Bun.file(out).json()) as All;
   };

@@ -1,10 +1,10 @@
 /** The part that records when the microphone gives nothing, and recording as state. */
 import { afterEach, describe, expect, mock, test } from 'bun:test';
 
-import { flush, setupDom } from '../../../tests/dom';
-import { range } from '../../../tests/range';
-import { all, clear, draw, one } from '../../../tests/stage';
-import { standIn } from '../../../tests/standInMic';
+import { flush, setupDom } from '../../../tests/support/dom';
+import { range } from '../../../tests/support/range';
+import { all, clear, draw, one } from '../../../tests/support/stage';
+import { standIn } from '../../../tests/support/standInMic';
 import type { Capture, Recording } from '../src/index';
 
 setupDom();

@@ -3,7 +3,7 @@ import { Progress, ProgressCircle, Spinner, Stack, type ProgressProps } from '@n
 import type { Meta, StoryObj } from '@soroe/soroe';
 import { expect } from '@soroe/soroe/test';
 
-import { inEnglish } from './language';
+import { inEnglish } from '../shared/language';
 
 /**
  * For waiting: `Progress` when it is known how far it is, `Spinner` when it is not.

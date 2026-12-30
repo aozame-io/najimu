@@ -59,12 +59,12 @@
     },
     {
       // 部品の名前を並べただけのファイル。index.js はここを読んで作る（scripts/library/indexFile.ts）ので、分けない
-      "files": ["packages/ui/jsx/index.ts"],
+      "files": ["packages/ui/src/jsx/index.ts"],
       "rules": { "max-lines": "off" }
     },
     {
       // 説明のコメントを付けて出し直す。`export … from` にすると、ただの通り道に見える
-      "files": ["packages/ui/jsx/*/*Styles.ts"],
+      "files": ["packages/ui/src/jsx/*/*Styles.ts"],
       "rules": { "unicorn/prefer-export-from": "off" }
     }
   ]

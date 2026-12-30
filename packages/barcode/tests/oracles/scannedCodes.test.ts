@@ -16,7 +16,7 @@ import { expect } from 'bun:test';
 
 import { array, constantFrom, record, uniqueArray } from 'fast-check';
 
-import { oracle } from '../../../../tests/oracle';
+import { oracle } from '../../../../tests/support/oracle';
 import { codeWatch } from '../../src/scan';
 
 /** Upper case is a QR code, lower case an `itf`, which is easily misread. */

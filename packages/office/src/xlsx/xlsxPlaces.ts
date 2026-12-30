@@ -17,7 +17,7 @@ import type { SheetData } from './sheet';
 import { placeOf } from './sheetPlaces';
 import type { Workbook } from './workbook';
 import { columnName } from './xlsxLook';
-import { breather } from './xml';
+import { breather } from '../shared/xml';
 
 /** A cell of an Excel file, to be saved as JSON. Its text is kept with it, to find it in a newer file. */
 export type XlsxPlace = CommentPlace & {

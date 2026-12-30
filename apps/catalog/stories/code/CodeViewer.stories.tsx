@@ -7,9 +7,9 @@ import { expect, waitFor } from '@soroe/soroe/test';
 
 import { useState, type ReactNode } from '#jsx';
 
-import { inEnglish } from './language';
-import { ANSWER, BUTTON, manyLines } from './sampleCode';
-import { useKept } from './sampleComments';
+import { inEnglish } from '../shared/language';
+import { ANSWER, BUTTON, manyLines } from '../shared/sampleCode';
+import { useKept } from '../shared/sampleComments';
 
 /**
  * Code to read, in the colors of its language.

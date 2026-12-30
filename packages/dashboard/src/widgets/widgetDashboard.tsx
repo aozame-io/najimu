@@ -17,7 +17,7 @@ import { WidgetSide } from './widgetSide';
 import { WidgetSteps } from './widgetSteps';
 import type { WidgetDashboardProps } from './widgetTypes';
 import { drawnWith } from './widgetValues';
-import { enDashboard } from './wordsDashboard';
+import { enDashboard } from '../panels/wordsDashboard';
 
 import s from './widgetDashboard.module.css';
 

@@ -13,10 +13,10 @@ import { expect, waitFor } from '@soroe/soroe/test';
 
 import { useEffect, useRef, useState } from '#jsx';
 
-import { inEnglish } from './language';
-import { IDLE, playScript, type Scene } from './voiceScript';
+import { inEnglish } from '../shared/language';
+import { IDLE, playScript, type Scene } from '../shared/voiceScript';
 
-import s from './layout.module.css';
+import s from '../shared/layout.module.css';
 
 /**
  * A conversation by voice with an assistant or a person: who has the turn, a shape that moves with

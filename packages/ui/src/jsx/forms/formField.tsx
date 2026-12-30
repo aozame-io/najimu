@@ -3,7 +3,7 @@
 import { wordsOf } from '#core/internal';
 import { useEffect, useId, useRef, useState, type ReactNode } from '#jsx';
 
-import { cx } from '../../src/dom';
+import { cx } from '../../shared/dom';
 import { VisuallyHidden } from '../layout/layout';
 import { enCommon } from '../words/wordsCommon';
 import { enField } from '../words/wordsField';

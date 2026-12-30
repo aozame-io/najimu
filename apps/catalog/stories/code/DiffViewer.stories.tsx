@@ -4,10 +4,10 @@ import type { CommentThread } from '@najimu/files/preact';
 import type { Meta, StoryObj } from '@soroe/soroe';
 import { expect, waitFor } from '@soroe/soroe/test';
 
-import { inEnglish } from './language';
-import { BUTTON } from './sampleCode';
-import { useKept } from './sampleComments';
-import { AFTER, PATCH } from './sampleDiffs';
+import { inEnglish } from '../shared/language';
+import { BUTTON } from '../shared/sampleCode';
+import { useKept } from '../shared/sampleComments';
+import { AFTER, PATCH } from '../shared/sampleDiffs';
 
 /**
  * What changed between two texts, in the colors of the language.

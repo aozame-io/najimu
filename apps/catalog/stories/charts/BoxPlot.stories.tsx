@@ -3,7 +3,7 @@ import { BoxPlot, type BoxPlotProps } from '@najimu/charts/preact';
 import type { Meta, StoryObj } from '@soroe/soroe';
 import { expect } from '@soroe/soroe/test';
 
-import { inEnglish } from './language';
+import { inEnglish } from '../shared/language';
 
 const ROWS = [
   { label: 'Features', values: [3, 5, 6, 8, 9, 11, 12, 14, 15, 18, 22, 26, 41] },

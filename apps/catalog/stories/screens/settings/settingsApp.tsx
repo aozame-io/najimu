@@ -30,8 +30,8 @@ import {
 
 import { useEffect, useMemo, useRef, useState } from '#jsx';
 
-import { AppFrame, AppName } from '../appFrame';
-import { translated } from '../language';
+import { AppFrame, AppName } from '../../shared/appFrame';
+import { translated } from '../../shared/language';
 import { Account } from './account';
 import { Appearance } from './appearance';
 import { Billing } from './billing';

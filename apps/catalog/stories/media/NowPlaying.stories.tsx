@@ -13,9 +13,9 @@ import { expect, fn, waitFor } from '@soroe/soroe/test';
 
 import { useRef, useState } from '#jsx';
 
-import { inEnglish } from './language';
-import { sampleCover } from './sampleSound';
-import { sampleTracks } from './sampleTracks';
+import { inEnglish } from '../shared/language';
+import { sampleCover } from '../shared/sampleSound';
+import { sampleTracks } from '../shared/sampleTracks';
 
 /**
  * The large view of a music player, opened from the bar.

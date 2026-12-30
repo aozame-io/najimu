@@ -4,8 +4,8 @@ import { wordsOf } from '#core/internal';
 import { PencilIcon } from '#icons';
 import { useEffect, useId, useRef, useState, type ReactNode } from '#jsx';
 
-import { cx } from '../../src/dom';
-import { isComposing } from '../../src/keys';
+import { cx } from '../../shared/dom';
+import { isComposing } from '../../shared/keys';
 import { Spinner } from '../feedback/progress';
 import { Icon } from '../icons/icon';
 import { lookOf, type LookProps } from '../lib/look';

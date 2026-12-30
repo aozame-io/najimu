@@ -2,12 +2,12 @@
 import { wholeAddress } from '#core/internal';
 
 import { pixels, type CellLook } from './cellStyles';
-import type { Relation } from './parts';
+import type { Relation } from '../shared/parts';
 import { areaOf, MOST_COLUMNS, MOST_ROWS, placeOf, type Merge } from './sheetPlaces';
 import { rowsMeasured } from './sheetSizes';
 import { spillsOf } from './sheetSpills';
 import { apart, widthsOf, type Span } from './sheetTidy';
-import { breather, numberOf, scanCalmly, type Attrs } from './xml';
+import { breather, numberOf, scanCalmly, type Attrs } from '../shared/xml';
 
 type CellValue = number | string | boolean;
 

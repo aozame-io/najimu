@@ -14,7 +14,7 @@ export const APPS = [
 export type App = (typeof APPS)[number];
 export type AppId = App['id'];
 
-const REPO = 'https://github.com/aozame-io/najimu/tree/main/samples';
+const REPO = 'https://github.com/aozame-io/najimu/tree/main/apps/samples';
 const FOLDERS = { React: 'react', Preact: 'preact', 'hono/jsx': 'hono' } as const;
 
 /** Where the code of an app is read. */

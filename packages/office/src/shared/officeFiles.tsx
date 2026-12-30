@@ -2,8 +2,8 @@
 /** @jsxImportSource #jsx */
 import type { FileViewer } from '#files';
 
-import { DocxViewer } from './docxViewer';
-import { XlsxViewer } from './xlsxViewer';
+import { DocxViewer } from '../docx/docxViewer';
+import { XlsxViewer } from '../xlsx/xlsxViewer';
 
 import s from './office.module.css';
 

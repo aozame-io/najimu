@@ -2666,7 +2666,7 @@ Markdown で書いた文章を Najimu の見た目で表示します。CommonMar
 ## examples-sign-in-sign-in
 
 コピーして使う画面の見本です。Najimu の部品だけで組んであり、CSS は書いていません。実際のログインの処理はしません。
-元のコードは `packages/catalog/stories/auth/` にあります。
+元のコードは `apps/catalog/stories/screens/auth/` にあります。
 
 - `autoComplete` は `username` と `current-password` なので、パスワード管理ソフトが両方を入力できる。貼り付けも止めない（WCAG 3.3.8）
 - メールアドレスが違うときも、パスワードが違うときも、同じ文を出す。誰がアカウントを持っているかは、この文からは分からない

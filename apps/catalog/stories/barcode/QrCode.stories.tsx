@@ -5,8 +5,8 @@ import { Link, Stack } from '@najimu/ui/preact';
 import type { Meta, StoryObj } from '@soroe/soroe';
 import { expect } from '@soroe/soroe/test';
 
-import { CodeMaker } from './codes/codeMaker';
-import { inEnglish } from './language';
+import { CodeMaker } from './codeMaker';
+import { inEnglish } from '../shared/language';
 
 const MENU = 'https://example.com/menu';
 

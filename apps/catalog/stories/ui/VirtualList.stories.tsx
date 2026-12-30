@@ -5,7 +5,7 @@ import { expect, waitFor } from '@soroe/soroe/test';
 
 import { useState } from '#jsx';
 
-import { inEnglish } from './language';
+import { inEnglish } from '../shared/language';
 
 type Line = { id: string };
 const LINES: Line[] = Array.from({ length: 10_000 }, (_, i) => ({ id: `Line ${String(i + 1)}` }));

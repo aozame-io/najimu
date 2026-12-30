@@ -3,10 +3,10 @@
 import { safeProps, type SafeProps } from '#core/internal';
 import { useId, useLayoutEffect, useRef, type ReactNode } from '#jsx';
 
-import { cx } from '../../src/dom';
+import { cx } from '../../shared/dom';
 import { closeQuietly, useClosedLast } from './closeQuietly';
 
-import m from '../../src/motion.module.css';
+import m from '../../shared/motion.module.css';
 import s from './dialog.module.css';
 
 /** What a `Drawer` has too. */

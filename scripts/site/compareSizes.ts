@@ -1,5 +1,5 @@
 /**
- * ほかの UI ライブラリと、アプリに増える大きさを比べて site/sizes.json に書く（`bun scripts/compareSizes.ts`）。
+ * ほかの UI ライブラリと、アプリに増える大きさを比べて apps/site/sizes.json に書く（`bun scripts/site/compareSizes.ts`）。
  * トップページの表は、このファイルから作る。
  *
  * どれも npm の一番新しい版を、同じ Vite で、React を外して組む。JS と CSS を 1 つずつ gzip して足す。
@@ -182,7 +182,7 @@ try {
   const date = new Date().toISOString().slice(0, 10);
   const sizes = { date, vite: await versionOf('vite'), rows, esbuildCss: await esbuildCss() };
   await Bun.write(
-    new URL('../site/sizes.json', import.meta.url),
+    new URL('../../apps/site/sizes.json', import.meta.url),
     `${JSON.stringify(sizes, null, 2)}\n`,
   );
   console.table(rows);

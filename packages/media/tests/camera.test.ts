@@ -1,15 +1,15 @@
 /** Taking a photo: the camera is asked for, turned round, lit, looked at and let go of. */
 import { afterEach, beforeEach, describe, expect, mock, test } from 'bun:test';
 
-import { flush, setupDom, waitFor } from '../../../tests/dom';
-import { all, clear, draw, named, one } from '../../../tests/stage';
+import { flush, setupDom, waitFor } from '../../../tests/support/dom';
+import { all, clear, draw, named, one } from '../../../tests/support/stage';
 import { alert, button, fakeCamera, press, until, type FakeCamera } from './fakeCamera';
 import { fakePictures, type FakePictures } from './fakePictures';
 
 setupDom();
 const ui = await import('../src/index');
-const { cameraErrorOf, openCamera, setCameraLight } = await import('../../ui/jsx/device/camera');
-const { ja, zhHans } = await import('../../ui/jsx/index');
+const { cameraErrorOf, openCamera, setCameraLight } = await import('../../ui/src/jsx/device/camera');
+const { ja, zhHans } = await import('../../ui/src/jsx/index');
 
 let fake: FakeCamera;
 let pictures: FakePictures;

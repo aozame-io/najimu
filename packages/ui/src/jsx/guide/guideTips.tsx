@@ -2,11 +2,11 @@
 /** @jsxImportSource #jsx */
 import { useId, useLayoutEffect, useRef, type ReactNode } from '#jsx';
 
-import { cx } from '../../src/dom';
+import { cx } from '../../shared/dom';
 import { MANUAL } from '../overlays/popup';
 import { holdGuideTips } from './guideTipsHold';
 
-import m from '../../src/motion.module.css';
+import m from '../../shared/motion.module.css';
 import o from '../overlays/overlay.module.css';
 
 export type GuideTip = {

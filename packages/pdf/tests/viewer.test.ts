@@ -1,7 +1,7 @@
 /** The pages in what scrolls (src/viewer.ts), with an engine that reads no PDF: what is painted, kept and said. */
 import { describe, expect, test } from 'bun:test';
 
-import { flush, setupDom } from '../../../tests/dom';
+import { flush, setupDom } from '../../../tests/support/dom';
 import type { Viewer, ViewerOptions, ViewerState } from '../src/viewer';
 import { a4, fakeEngine, type Fake } from './fakeEngine';
 import {

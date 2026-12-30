@@ -3,7 +3,7 @@ import { Funnel, type FunnelProps } from '@najimu/charts/preact';
 import type { Meta, StoryObj } from '@soroe/soroe';
 import { expect } from '@soroe/soroe/test';
 
-import { inEnglish } from './language';
+import { inEnglish } from '../shared/language';
 
 /**
  * How many go on from step to step: from the first page to the paid order.

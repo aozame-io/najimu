@@ -8,9 +8,9 @@ import { mkdir, mkdtemp, rm, symlink } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { dirname, join } from 'node:path';
 
-import { install, PACK_TIME } from './packed';
+import { install, PACK_TIME } from '../support/packed';
 
-const ROOT = join(import.meta.dir, '..');
+const ROOT = join(import.meta.dir, '../..');
 const FRAMEWORK = ['react', '@types/react', 'csstype', 'preact', 'hono'];
 
 let app: string;

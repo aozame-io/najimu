@@ -1,14 +1,14 @@
 /** What an app is put together with: its layout, its toasts, its links, and what a form sends. */
 import { afterEach, describe, expect, mock, spyOn, test } from 'bun:test';
 
-import { flush, setupDom, waitFor } from '../../../../tests/dom';
-import { all, clear, draw, named, one } from '../../../../tests/stage';
+import { flush, setupDom, waitFor } from '../../../../tests/support/dom';
+import { all, clear, draw, named, one } from '../../../../tests/support/stage';
 import { linkOf, pageOf, type LinkClick } from '../../../core/src/follow';
-import type { ShowToast } from '../../jsx/feedback/useToast';
+import type { ShowToast } from '../../src/jsx/feedback/useToast';
 
 setupDom();
-const ui = await import('../../jsx/index');
-const { jsx } = await import('../../../../tests/preact');
+const ui = await import('../../src/jsx/index');
+const { jsx } = await import('../../../../tests/support/preact');
 
 afterEach(clear);
 

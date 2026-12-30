@@ -4,7 +4,7 @@ import { dateFormat, wordsOf, directionOf } from '#core/internal';
 import { ChevronLeftIcon, ChevronRightIcon } from '#icons';
 import { useEffect, useId, useRef, useState } from '#jsx';
 
-import { cx } from '../../src/dom';
+import { cx } from '../../shared/dom';
 import { IconButton } from '../buttons/button';
 import { ariaBool } from '../lib/aria';
 import { useLocale } from '../lib/context';

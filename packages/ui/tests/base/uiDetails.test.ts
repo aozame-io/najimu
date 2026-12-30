@@ -1,17 +1,17 @@
 /** Small promises of single components that no other test held them to. Found by planting bugs. */
 import { afterEach, beforeEach, describe, expect, mock, spyOn, test } from 'bun:test';
 
-import { standInForPopovers } from '../../../../tests/chooseLists';
-import { flush, setupDom, waitFor } from '../../../../tests/dom';
-import { all, clear, draw, named, one } from '../../../../tests/stage';
-import type { ShowToast } from '../../jsx/feedback/useToast';
-import { followDrag } from '../../jsx/lists/reorder';
+import { standInForPopovers } from '../../../../tests/support/chooseLists';
+import { flush, setupDom, waitFor } from '../../../../tests/support/dom';
+import { all, clear, draw, named, one } from '../../../../tests/support/stage';
+import type { ShowToast } from '../../src/jsx/feedback/useToast';
+import { followDrag } from '../../src/jsx/lists/reorder';
 
 setupDom();
-const { jsx } = await import('../../../../tests/preact');
-const ui = await import('../../jsx/index');
-const { holdPopover, placeFor } = await import('../../jsx/overlays/popup');
-const { numberIn } = await import('../../jsx/forms/typing');
+const { jsx } = await import('../../../../tests/support/preact');
+const ui = await import('../../src/jsx/index');
+const { holdPopover, placeFor } = await import('../../src/jsx/overlays/popup');
+const { numberIn } = await import('../../src/jsx/forms/typing');
 
 beforeEach(standInForPopovers);
 afterEach(clear);

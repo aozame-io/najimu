@@ -4,16 +4,16 @@ import { useLocale } from '#core';
 import { safeHref } from '#core/internal';
 import type { ReactElement } from '#jsx';
 
-import { cx, heightOf, styleOf, type ChartHeight } from './cx';
-import { colorOf, partOf, singleOf, writerOf, type ChartColor, type ChartFormat } from './data';
+import { cx, heightOf, styleOf, type ChartHeight } from '../shared/cx';
+import { colorOf, partOf, singleOf, writerOf, type ChartColor, type ChartFormat } from '../shared/data';
 import { squarify } from './squarify';
-import { busyOf, stateOf, type StateProps } from './state';
-import { TAPPED } from './tapped';
-import { useQuiet } from './useQuiet';
+import { busyOf, stateOf, type StateProps } from '../shared/state';
+import { TAPPED } from '../shared/tapped';
+import { useQuiet } from '../shared/useQuiet';
 
 // The chart colors, which are no class
-import './colors.module.css';
-import chart from './chart.module.css';
+import '../shared/colors.module.css';
+import chart from '../shared/chart.module.css';
 import s from './treemap.module.css';
 
 export type TreemapItem = {

@@ -1,13 +1,13 @@
 /** Rows that scroll sideways and stop at each child: the carousel, and the large pictures of a gallery. */
 import { afterEach, describe, expect, mock, test } from 'bun:test';
 
-import { flush, setupDom, waitFor } from '../../../tests/dom';
-import { all, clear, draw, named, one } from '../../../tests/stage';
+import { flush, setupDom, waitFor } from '../../../tests/support/dom';
+import { all, clear, draw, named, one } from '../../../tests/support/stage';
 import { laidOut, motion, scrolled, setupRows, underway } from './rows';
 
 setupDom();
 const ui = await import('../src/index');
-const { nearestOf, placeIn } = await import('../src/snap');
+const { nearestOf, placeIn } = await import('../src/pictures/snap');
 
 setupRows();
 afterEach(clear);

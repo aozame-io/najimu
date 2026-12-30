@@ -5,7 +5,7 @@ import { dirname, resolve } from 'node:path';
 import { type Node, parseSync, visitorKeys } from 'oxc-parser';
 import { ResolverFactory } from 'oxc-resolver';
 
-const PACKAGES = `${resolve(import.meta.dirname, '../../packages')}/`;
+const PACKAGES = `${resolve(import.meta.dirname, '../../../packages')}/`;
 
 /** React の型で読む */
 const resolver = new ResolverFactory({
@@ -64,7 +64,7 @@ const sources = new Map<string, Source>();
 function read(path: string): Source {
   const known = sources.get(path);
   if (known !== undefined) return known;
-  // oxlint-disable-next-line node/no-sync -- Markdown の変換（site/guide/markdown.ts）は、待てない
+  // oxlint-disable-next-line node/no-sync -- Markdown の変換（apps/site/guide/markdown.ts）は、待てない
   const text = readFileSync(path, 'utf8');
   // oxlint-disable-next-line node/no-sync -- 上と同じ
   const { program, comments, errors } = parseSync(path, text);

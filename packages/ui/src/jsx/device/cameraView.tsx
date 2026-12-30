@@ -5,7 +5,7 @@ import { wordsOf } from '#core/internal';
 import { CameraIcon, SyncIcon, ZapIcon } from '#icons';
 import type { ReactNode } from '#jsx';
 
-import { cx } from '../../src/dom';
+import { cx } from '../../shared/dom';
 import { Button, IconButton } from '../buttons/button';
 import { Icon } from '../icons/icon';
 import { VisuallyHidden } from '../layout/layout';

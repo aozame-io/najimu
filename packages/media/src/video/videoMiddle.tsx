@@ -5,7 +5,7 @@ import { PauseIcon, PlayIcon } from '#icons';
 import { Spinner, VisuallyHidden } from '#ui';
 import { Icon } from '#ui/internal';
 
-import { enMusic } from './wordsMusic';
+import { enMusic } from '../music/wordsMusic';
 
 import s from './video.module.css';
 

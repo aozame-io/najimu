@@ -18,7 +18,7 @@ import {
 
 import { useState } from '#jsx';
 
-import { translated } from '../language';
+import { translated } from '../../shared/language';
 import { focusOn, dialog, valueOf, type FieldEvent, type SubmitEvent } from './shared';
 
 type Role = 'owner' | 'admin' | 'member' | 'viewer';

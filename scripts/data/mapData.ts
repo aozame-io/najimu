@@ -22,9 +22,9 @@ import { mkdir } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 
-import { encodeRings } from '../packages/maps/src/geo/codec';
-import type { MapData, MapShape } from '../packages/maps/src/geo/data';
-import { isNorthernTerritory } from '../packages/maps/src/geo/northernTerritories';
+import { encodeRings } from '../../packages/maps/src/geo/codec';
+import type { MapData, MapShape } from '../../packages/maps/src/geo/data';
+import { isNorthernTerritory } from '../../packages/maps/src/geo/northernTerritories';
 import { countryFile } from './maps/countries';
 import { COUNTRIES } from './maps/countryList';
 import { japanFile } from './maps/prefectures';
@@ -34,7 +34,7 @@ import { readShapefile, sizeOf, type Feature } from './maps/shapefile';
 const VERSION = '5.1.1';
 const BUCKET = 'https://naturalearth.s3.amazonaws.com';
 const PRECISION = 2;
-const OUT = join(import.meta.dir, '../packages/maps/src/data');
+const OUT = join(import.meta.dir, '../../packages/maps/src/data');
 
 async function download(scale: '110m' | '50m' | '10m', what: string): Promise<Feature[]> {
   const name = `ne_${scale}_${what}`;
@@ -109,7 +109,7 @@ function fileOf(name: string, about: string, data: MapData): string {
   const lines = data.shapes.map(
     ({ id, region = '', name: own = '', rings }) => `    '${[id, region, own, rings].join(';')}',`,
   );
-  return `// Written by scripts/mapData.ts from Natural Earth ${VERSION}. Not edited by hand.
+  return `// Written by scripts/data/mapData.ts from Natural Earth ${VERSION}. Not edited by hand.
 import { shapesOf, type MapData } from '../geo/data';
 
 /** ${about} */
@@ -145,7 +145,7 @@ const source = `Natural Earth ${VERSION} (public domain)`;
 await Promise.all([
   Bun.write(
     join(OUT, 'northernTerritories.ts'),
-    `// Written by scripts/mapData.ts from Natural Earth ${VERSION}. Not edited by hand.
+    `// Written by scripts/data/mapData.ts from Natural Earth ${VERSION}. Not edited by hand.
 
 /** Etorofu, Kunashiri, Shikotan and three of the Habomai islands at 1:50m, to two decimals of a degree. */
 export const islands =

@@ -4,9 +4,9 @@ import { PdfViewer, type PdfEngine, type PdfPlace, type PdfViewerProps } from '@
 import type { Meta, StoryObj } from '@soroe/soroe';
 import { expect, waitFor } from '@soroe/soroe/test';
 
-import { JAPANESE, LINKED, manyPages, REPORT, samplePdf } from '../../../tests/samples/samplePdf';
-import { inEnglish } from './language';
-import { useKept } from './sampleComments';
+import { JAPANESE, LINKED, manyPages, REPORT, samplePdf } from '../../../../tests/samples/samplePdf';
+import { inEnglish } from '../shared/language';
+import { useKept } from '../shared/sampleComments';
 
 // Made once: the viewer opens a file again when it is given other bytes
 const FILES = {

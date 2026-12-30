@@ -4,7 +4,7 @@ import { useKeptFocus } from '#core/internal';
 import { EllipsisIcon } from '#icons';
 import { useEffect, useId, useRef, useState, type ReactNode } from '#jsx';
 
-import { cx } from '../../src/dom';
+import { cx } from '../../shared/dom';
 import { Button, IconButton } from '../buttons/button';
 import { Icon, type IconLike } from '../icons/icon';
 import { swipeToShow } from './swipe';

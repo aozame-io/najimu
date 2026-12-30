@@ -6,7 +6,7 @@
  */
 import { join, resolve } from 'node:path';
 
-const ROOT = resolve(import.meta.dir, '..');
+const ROOT = resolve(import.meta.dir, '../..');
 /** 部品ではないもの。アプリを包む所 */
 const NOT_COUNTED = new Set(['UiProvider']);
 
@@ -32,7 +32,7 @@ async function exportedNames(): Promise<Set<string>> {
 
 /** カタログのページの題名の、最後の 1 語（`Components/Button` の `Button`） */
 async function pageNames(): Promise<(string | undefined)[]> {
-  const stories = await filesIn('packages/catalog/stories/**/*.stories.tsx');
+  const stories = await filesIn('apps/catalog/stories/**/*.stories.tsx');
   return Promise.all(
     stories.map(async (path) => {
       const title = /\btitle: '(?<title>[^'/]+(?:\/[^'/]+)+)'/u.exec(await Bun.file(path).text());

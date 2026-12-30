@@ -1,14 +1,14 @@
 /** Reading a picture file and writing a part of it: sizes, formats, and what is told when it does not open. */
 import { afterEach, beforeEach, describe, expect, test } from 'bun:test';
 
-import { setupDom } from '../../../tests/dom';
-import { WHOLE } from '../src/cropMath';
+import { setupDom } from '../../../tests/support/dom';
+import { WHOLE } from '../src/crop/cropMath';
 import type { ImageDecode } from '../src/index';
 import { fakePictures, type FakePictures } from './fakePictures';
 
 setupDom();
-const { drawCrop, writeCrop } = await import('../src/cropPicture');
-const { formatOf, readPicture, whyNot } = await import('../../ui/jsx/pictures/readPicture');
+const { drawCrop, writeCrop } = await import('../src/crop/cropPicture');
+const { formatOf, readPicture, whyNot } = await import('../../ui/src/jsx/pictures/readPicture');
 
 let fakes: FakePictures;
 beforeEach(() => {

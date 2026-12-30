@@ -3,8 +3,8 @@ import { LineChart, type LineChartProps } from '@najimu/charts/preact';
 import type { Meta, StoryObj } from '@soroe/soroe';
 import { expect } from '@soroe/soroe/test';
 
-import { DAYS, MONTHS, THIS_WEEK } from './chartData';
-import { inEnglish } from './language';
+import { DAYS, MONTHS, THIS_WEEK } from '../shared/chartData';
+import { inEnglish } from '../shared/language';
 
 /**
  * How numbers change along an order, most often time: one line for each series.

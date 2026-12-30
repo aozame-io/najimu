@@ -3,7 +3,7 @@ import { afterEach, expect, test } from 'bun:test';
 
 import { h, type VNode } from 'preact';
 
-import { inEnglish, speak, translated } from '../stories/language';
+import { inEnglish, speak, translated } from '../stories/shared/language';
 import { browserLanguage } from '../texts/locales';
 // oxlint-disable-next-line import/no-unassigned-import -- hooks into Preact
 import '../translated';

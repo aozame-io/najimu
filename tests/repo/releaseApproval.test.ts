@@ -1,6 +1,6 @@
 import { expect, test } from 'bun:test';
 
-import { approvedPull, type Records } from '../scripts/releaseApproval';
+import { approvedPull, type Records } from '../../scripts/releaseApproval';
 
 const pull = {
   number: 7,

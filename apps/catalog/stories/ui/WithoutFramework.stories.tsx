@@ -48,10 +48,10 @@ import {
 import type { Meta, StoryObj } from '@soroe/soroe';
 import { expect, fn, screen } from '@soroe/soroe/test';
 
-import { anyColor, isOnOneLine, settings } from './domSettings';
-import { inEnglish } from './language';
+import { anyColor, isOnOneLine, settings } from '../shared/domSettings';
+import { inEnglish } from '../shared/language';
 
-import s from './layout.module.css';
+import s from '../shared/layout.module.css';
 
 type Args = { onClick: () => void; onChange: (value: unknown) => void };
 

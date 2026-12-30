@@ -4,7 +4,7 @@
 import { wordsOf } from '#core/internal';
 import { MenuIcon, PanelRightIcon } from '#icons';
 
-import { cx } from '../../src/dom';
+import { cx } from '../../shared/dom';
 import { IconButton } from '../buttons/button';
 import { NavCompactContext } from '../lib/context';
 import { SCROLLS } from '../navigation/navScroll';

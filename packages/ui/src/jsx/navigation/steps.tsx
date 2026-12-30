@@ -4,7 +4,7 @@ import { safeHref, wordsOf } from '#core/internal';
 import { CheckIcon, WarningIcon } from '#icons';
 import type { ReactNode } from '#jsx';
 
-import { cx } from '../../src/dom';
+import { cx } from '../../shared/dom';
 import { Icon } from '../icons/icon';
 import { isShown } from '../lists/moreParts';
 import { enCommon } from '../words/wordsCommon';

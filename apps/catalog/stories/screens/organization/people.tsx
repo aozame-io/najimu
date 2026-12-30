@@ -21,7 +21,7 @@ import {
 
 import { useState } from '#jsx';
 
-import { translated } from '../language';
+import { translated } from '../../shared/language';
 import { later } from '../settings/shared';
 import { INVITATIONS, MEMBERS, NOW, ROLES } from './data';
 

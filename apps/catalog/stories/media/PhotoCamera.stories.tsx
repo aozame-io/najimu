@@ -5,8 +5,8 @@ import { expect, waitFor } from '@soroe/soroe/test';
 
 import { useState } from '#jsx';
 
-import { inEnglish } from './language';
-import { landscapeCamera, refusedCamera } from './standInCamera';
+import { inEnglish } from '../shared/language';
+import { landscapeCamera, refusedCamera } from '../shared/standInCamera';
 
 /**
  * Takes a photo with the camera of the device: a receipt, a parcel, a meter.

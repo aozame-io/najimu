@@ -27,7 +27,7 @@ import {
 
 import { useEffect, useRef, useState, type ReactNode } from '#jsx';
 
-import { AppFrame, AppName } from '../appFrame';
+import { AppFrame, AppName } from '../../shared/appFrame';
 import { ChosenActions, FileActions, type Doing } from './actions';
 import { pathTo, type Stored } from './data';
 import { Details } from './details';

@@ -6,7 +6,7 @@ import { expect, waitFor } from '@soroe/soroe/test';
 
 import { useEffect, useState } from '#jsx';
 
-import { inEnglish } from './language';
+import { inEnglish } from '../shared/language';
 
 /**
  * The files that were chosen, below a `DropZone` or a `FileField`.

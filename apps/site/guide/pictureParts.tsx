@@ -41,7 +41,7 @@ import {
   TextField,
 } from '@najimu/ui/preact';
 
-import { sampleCover } from '../../packages/catalog/stories/sampleSound';
+import { sampleCover } from '../../catalog/stories/shared/sampleSound';
 
 const none = (): void => undefined;
 

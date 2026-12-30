@@ -4,7 +4,7 @@ import { wordsOf } from '#core/internal';
 import { CopyButton } from '#ui';
 
 import { copiedCells, isTooLargeToCopy, type SheetArea } from './sheetNav';
-import { enViewers } from './wordsViewers';
+import { enViewers } from '../viewers/wordsViewers';
 
 const useWords = /* @__PURE__ */ wordsOf(enViewers);
 

@@ -4,8 +4,8 @@ import { wordsOf } from '#core/internal';
 import { CloseIcon } from '#icons';
 import type { ReactNode } from '#jsx';
 
-import type { Tone } from '../../src/badge';
-import { cx } from '../../src/dom';
+import type { Tone } from '../../shared/badge';
+import { cx } from '../../shared/dom';
 import { IconButton } from '../buttons/button';
 import { enCommon } from '../words/wordsCommon';
 

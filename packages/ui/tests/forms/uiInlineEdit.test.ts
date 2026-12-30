@@ -1,11 +1,11 @@
 /** Text that turns into a field where it stands. */
 import { afterEach, describe, expect, mock, test } from 'bun:test';
 
-import { setupDom, waitFor, IN_CONVERSION } from '../../../../tests/dom';
-import { all, clear, draw, one } from '../../../../tests/stage';
+import { setupDom, waitFor, IN_CONVERSION } from '../../../../tests/support/dom';
+import { all, clear, draw, one } from '../../../../tests/support/stage';
 
 setupDom();
-const ui = await import('../../jsx/index');
+const ui = await import('../../src/jsx/index');
 
 afterEach(clear);
 

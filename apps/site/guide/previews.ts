@@ -8,7 +8,7 @@ import { join, relative, resolve } from 'node:path';
 import { h, type ComponentType } from 'preact';
 import { renderToString } from 'preact-render-to-string';
 
-import { ownIds } from '../../packages/docs/src/view/ownIds';
+import { ownIds } from '../../../packages/docs/src/view/ownIds';
 import { parseBlocks } from '../ui/blocks';
 import { exampleKey } from '../ui/markdown';
 import { PICTURES, type Picture } from './pictures';
@@ -44,7 +44,7 @@ async function writeExamples(
   const live = shown.filter(({ attrs }) => attrs.has('live')).map(({ attrs }) => attrs.get('file'));
   const chosen = wanted === undefined ? live[0] : live.find((file) => file === `src/${wanted}.tsx`);
   if (wanted !== undefined && chosen === undefined)
-    throw new Error(`${page} に動く見本 ${wanted} が無い（site/guide/pictures.ts）`);
+    throw new Error(`${page} に動く見本 ${wanted} が無い（apps/site/guide/pictures.ts）`);
   const at = (file: string): string => join(temp, exampleKey(page), file);
   await Promise.all(
     shown.map(({ attrs, body }) => Bun.write(at(attrs.get('file') ?? ''), asPreact(body))),
@@ -84,7 +84,7 @@ export async function drawPreviews(
       } catch (error) {
         // 絵を決めたページは、描けないままにしない。ほかは、絵の代わりにアイコンを出す（tileList.tsx）
         if (picture === undefined) return [];
-        throw new Error(`${page} の絵を描けない（site/guide/pictures.ts）`, { cause: error });
+        throw new Error(`${page} の絵を描けない（apps/site/guide/pictures.ts）`, { cause: error });
       }
     }),
   );
@@ -110,9 +110,9 @@ export async function drawPreviews(
   };
 }
 
-const ROOT = resolve(import.meta.dir, '../..');
-const TEMP = join(ROOT, 'site/.build/cache/previews');
-/** 絵の中の部品の CSS。リポジトリの頭から（site/docs.config.ts） */
+const ROOT = resolve(import.meta.dir, '../../..');
+const TEMP = join(ROOT, 'apps/site/.build/cache/previews');
+/** 絵の中の部品の CSS。リポジトリの頭から（apps/site/docs.config.ts） */
 export const PREVIEW_STYLES = `./${relative(ROOT, join(TEMP, 'styles.ts'))}`;
 
 let drawn: Promise<{ previews: Previews; css: string }> | undefined;

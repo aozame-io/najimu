@@ -3,7 +3,7 @@
 /** The parts of a panel beside the work, as in developer tools: its bar, and a list of what happened. */
 import type { ReactNode } from '#jsx';
 
-import s from '../../src/panel.module.css';
+import s from '../../shared/panel.module.css';
 
 type Props = { children?: ReactNode };
 

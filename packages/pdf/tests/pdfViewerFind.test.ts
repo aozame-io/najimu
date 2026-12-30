@@ -1,8 +1,8 @@
 /** The viewer as it is drawn from src/: the row that searches the file. */
 import { afterEach, describe, expect, test } from 'bun:test';
 
-import { waitFor, IN_CONVERSION } from '../../../tests/dom';
-import { all, clear, named, one } from '../../../tests/stage';
+import { waitFor, IN_CONVERSION } from '../../../tests/support/dom';
+import { all, clear, named, one } from '../../../tests/support/stage';
 import { flush, scroller, show } from './drawn';
 import { a4, fakeEngine } from './fakeEngine';
 

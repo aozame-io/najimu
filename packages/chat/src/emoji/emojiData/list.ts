@@ -1,6 +1,6 @@
 /**
  * The emoji of the picker, by group, in the order of Unicode. How to read it: ../emojiList.ts.
- * Written by scripts/emojiData.ts from Unicode data (emoji 17.0, CLDR 49.0.0): do not edit.
+ * Written by scripts/data/emojiData.ts from Unicode data (emoji 17.0, CLDR 49.0.0): do not edit.
  * © Unicode, Inc. Unicode License v3: ./LICENSE-UNICODE.txt
  */
 export const VERSIONS =

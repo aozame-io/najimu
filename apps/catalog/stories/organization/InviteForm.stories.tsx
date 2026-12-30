@@ -3,8 +3,8 @@ import { InviteForm, type InviteFormProps } from '@najimu/organization/preact';
 import type { Meta, StoryObj } from '@soroe/soroe';
 import { expect, waitFor } from '@soroe/soroe/test';
 
-import { inEnglish } from './language';
-import { ROLES } from './organization/data';
+import { inEnglish } from '../shared/language';
+import { ROLES } from '../screens/organization/data';
 
 /**
  * Invites several people at once, with one role for all.

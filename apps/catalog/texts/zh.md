@@ -2663,7 +2663,7 @@ iPhone 的照片是 HEIC，大多数浏览器打不开。把 `@najimu/heic` 的 
 ## examples-sign-in-sign-in
 
 可以复制使用的页面示例。只用 Najimu 的组件组成，没有写任何 CSS，也不会真的登录。
-源代码在 `packages/catalog/stories/auth/`。
+源代码在 `apps/catalog/stories/screens/auth/`。
 
 - `autoComplete` 是 `username` 和 `current-password`，密码管理器可以填写这两项。也不阻止粘贴（WCAG 3.3.8）
 - 邮箱地址错误和密码错误显示同一句话。从这句话看不出谁有账号

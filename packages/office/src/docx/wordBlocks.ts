@@ -1,10 +1,10 @@
 /** Reads the paragraphs, lists and tables of a Word file, in their order. */
-import { hexColor } from './colors';
+import { hexColor } from '../shared/colors';
 import { inlinesOf, type InlineContext } from './wordInline';
 import type { Block, Paragraph, Table, TableCell, TextLook } from './wordModel';
 import type { Numbers } from './wordNumbers';
 import { linedBy, paragraphOf } from './wordStyles';
-import { deep, elements, flag, inside, numberOf, type XmlNode } from './xml';
+import { deep, elements, flag, inside, numberOf, type XmlNode } from '../shared/xml';
 
 export type BlockContext = Omit<InlineContext, 'box' | 'fit' | 'place'> & {
   numbers: Numbers;

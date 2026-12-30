@@ -5,8 +5,8 @@ import { expect, waitFor } from '@soroe/soroe/test';
 
 import { useState } from '#jsx';
 
-import { inEnglish } from './language';
-import { LEVELS, refusedMic, standInMic } from './standInMic';
+import { inEnglish } from '../shared/language';
+import { LEVELS, refusedMic, standInMic } from '../shared/standInMic';
 
 /**
  * Records from the microphone: a voice message, a note, an answer to read aloud.

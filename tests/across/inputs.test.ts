@@ -1,16 +1,16 @@
 /** What is typed, files and colors that are put in, and the tool that shows what is chosen. */
 import { afterEach, describe, expect, mock, test } from 'bun:test';
 
-import { FIELD, ITEMS } from '../chooseLists';
-import { setupDom, waitFor } from '../dom';
-import { all, clear, draw, named, one } from '../stage';
+import { FIELD, ITEMS } from '../support/chooseLists';
+import { setupDom, waitFor } from '../support/dom';
+import { all, clear, draw, named, one } from '../support/stage';
 
 setupDom();
 const ui = {
-  ...(await import('../../packages/ui/jsx/index')),
+  ...(await import('../../packages/ui/src/jsx/index')),
   ...(await import('../../packages/files/src/index')),
 };
-const { toolSelect } = await import('../../packages/ui/src/toolSelect');
+const { toolSelect } = await import('../../packages/ui/src/shared/toolSelect');
 
 afterEach(clear);
 

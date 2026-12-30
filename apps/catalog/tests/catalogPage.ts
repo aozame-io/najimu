@@ -4,7 +4,7 @@ import { mkdtemp, rm } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 
-import { warmChrome } from '../../../tests/chrome';
+import { warmChrome } from '../../../tests/support/chrome';
 import { CATALOG } from './built';
 
 export type Result = { status: string; error?: string };

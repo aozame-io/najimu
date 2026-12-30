@@ -1,5 +1,5 @@
 /** What `ErrorPage` says for each kind of error, when the app gives no words of its own. */
-import type { ErrorKind } from '../../src/errorArt';
+import type { ErrorKind } from '../../shared/errorArt';
 
 export type ErrorWords = Record<ErrorKind, { title: string; text: string }>;
 

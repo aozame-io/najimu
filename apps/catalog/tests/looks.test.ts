@@ -2,10 +2,10 @@
 import { expect, test } from 'bun:test';
 import { join } from 'node:path';
 
-import { resolveToken, tokensOf } from '../../theme/readTokens';
+import { resolveToken, tokensOf } from '../../../packages/theme/readTokens';
 import { LOOKS } from '../.soroe/looks';
 
-const tokens = join(import.meta.dir, '../../theme/src/tokens');
+const tokens = join(import.meta.dir, '../../../packages/theme/src/tokens');
 const [base, purpose] = await Promise.all(
   ['base.css', 'purpose.css'].map((file) => Bun.file(join(tokens, file)).text()),
 );

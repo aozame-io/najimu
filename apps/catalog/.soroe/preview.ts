@@ -2,7 +2,7 @@ import type { Preview } from '@soroe/soroe';
 
 import '@najimu/theme/fonts.css';
 import '@najimu/theme/tokens.css';
-import { withSurface } from '../stories/withSurface';
+import { withSurface } from '../stories/shared/withSurface';
 import { LOCALES } from '../texts/locales';
 import { translate } from '../texts/translate';
 // oxlint-disable-next-line import/no-unassigned-import -- hooks into Preact

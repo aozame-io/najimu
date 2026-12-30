@@ -1,9 +1,9 @@
 /**
- * Writes the data of the emoji picker of Najimu (packages/chat/src/emojiData/): `mise run ui:emoji`.
+ * Writes the data of the emoji picker of Najimu (packages/chat/src/emoji/emojiData/): `mise run ui:emoji`.
  * Run it again when Unicode adds emoji: change the two versions below, and read the diff.
  *
  * Where the data comes from, both from the Unicode Consortium under the Unicode License v3
- * (packages/chat/src/emojiData/LICENSE-UNICODE.txt):
+ * (packages/chat/src/emoji/emojiData/LICENSE-UNICODE.txt):
  * - the list, its order, the groups and the version of each emoji: `emoji-test.txt` of UTS #51;
  * - the names and the search words in English, Japanese and Chinese: the annotations of CLDR.
  *
@@ -19,7 +19,7 @@ const cldr = (kind: 'annotations' | 'annotationsDerived', language: string): str
     kind === 'annotations' ? 'annotations-full' : 'annotations-derived-full'
   }/${kind}/${language}/annotations.json`;
 
-const OUT = join(import.meta.dir, '../packages/chat/src/emojiData');
+const OUT = join(import.meta.dir, '../../packages/chat/src/emoji/emojiData');
 /** The file of each language, by the language of CLDR. */
 const LANGUAGES = { en: 'en', ja: 'ja', zh: 'zh' } as const;
 /** In the order of emoji-test.txt. `Component` (skin tones, hair) is not a group to choose from. */
@@ -167,7 +167,7 @@ function probesOf(entries: Entry[], letters: Map<string, string>): string {
 }
 
 const header = (what: string): string =>
-  `/**\n * ${what}\n * Written by scripts/emojiData.ts from Unicode data (emoji ${EMOJI}, CLDR ${CLDR}): do not edit.\n * © Unicode, Inc. Unicode License v3: ./LICENSE-UNICODE.txt\n */\n`;
+  `/**\n * ${what}\n * Written by scripts/data/emojiData.ts from Unicode data (emoji ${EMOJI}, CLDR ${CLDR}): do not edit.\n * © Unicode, Inc. Unicode License v3: ./LICENSE-UNICODE.txt\n */\n`;
 
 const listed = listOf(await get(LIST));
 const entries = entriesOf(listed);

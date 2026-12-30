@@ -2,12 +2,12 @@
 /** @jsxImportSource #jsx */
 import { useEffect, useState, type ReactElement } from '#jsx';
 
-import { cx, styleOf } from './cx';
+import { cx, styleOf } from '../shared/cx';
 import { statOf, type TimeRow } from './timeRows';
 import type { TimeSeries, TimeStat } from './timeSeriesProps';
-import { useTimeWords } from './words';
+import { useTimeWords } from '../words';
 
-import chart from './chart.module.css';
+import chart from '../shared/chart.module.css';
 import s from './timeSeriesChart.module.css';
 
 type TimeLegendProps = {

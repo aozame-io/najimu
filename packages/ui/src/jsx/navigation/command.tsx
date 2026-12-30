@@ -3,7 +3,7 @@
 import { wordsOf } from '#core/internal';
 import { useEffect, useId, useLayoutEffect, useRef, useState } from '#jsx';
 
-import { isComposing } from '../../src/keys';
+import { isComposing } from '../../shared/keys';
 import { LoadLine } from '../feedback/loadParts';
 import { loadState, type LoadProps } from '../feedback/loadState';
 import { TextField } from '../forms/field';

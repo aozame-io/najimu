@@ -4,20 +4,20 @@
  * - 引数なし: まだ無い訳と、原文が変わって古くなった訳を並べる
  * - 引数に訳のページ（docs/ja/faq.md など）: 今の原文から訳し直した、という印を付ける
  *
- * サイトのビルド（scripts/site.ts）も、ここの検査で訳の食い違いを見る。
+ * サイトのビルド（scripts/site/site.ts）も、ここの検査で訳の食い違いを見る。
  * 訳し方の決まりは docs/_translations.md。
  */
 import { join, relative, resolve } from 'node:path';
 
 import { isCurrent, originalPages, readSidebar, stamp } from '@najimu/docs';
 
-import config from '../site/docs.config';
-import { LOCALES, translationOf } from '../site/locales';
-import { parseBlocks } from '../site/ui/blocks';
-import { DESCRIPTIONS } from '../site/ui/markdown';
-import { describeUi } from '../site/ui/props';
+import config from '../../apps/site/docs.config';
+import { LOCALES, translationOf } from '../../apps/site/locales';
+import { parseBlocks } from '../../apps/site/ui/blocks';
+import { DESCRIPTIONS } from '../../apps/site/ui/markdown';
+import { describeUi } from '../../apps/site/ui/props';
 
-const DOCS = resolve(import.meta.dir, '../docs');
+const DOCS = resolve(import.meta.dir, '../../docs');
 
 const read = (page: string): Promise<string> => Bun.file(join(DOCS, page)).text();
 
@@ -98,7 +98,7 @@ async function untranslatedProps(pages: readonly string[]): Promise<string[]> {
       .filter((text) => !(text in translated))
       .map(
         (text) =>
-          `packages/catalog/texts/props${code === 'ja' ? 'Ja' : 'Zh'}.ts に訳が無い: ${text}`,
+          `apps/catalog/texts/props${code === 'ja' ? 'Ja' : 'Zh'}.ts に訳が無い: ${text}`,
       ),
   );
 }

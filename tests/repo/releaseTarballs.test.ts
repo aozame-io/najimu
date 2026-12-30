@@ -1,7 +1,7 @@
 import { expect, test } from 'bun:test';
 import { join } from 'node:path';
 
-import { strangeFields, tarballName } from '../scripts/releaseTarballs';
+import { strangeFields, tarballName } from '../../scripts/releaseTarballs';
 
 const source = {
   name: '@najimu/pdf',
@@ -53,7 +53,7 @@ type Step = { uses?: string; run?: string; env?: object; with?: Record<string, u
 type Job = { permissions?: Record<string, string>; environment?: unknown; steps: Step[] };
 
 test('公開の権限を持つのは publish だけで、そこでは依存もビルドも動かさない', async () => {
-  const file = join(import.meta.dir, '../.github/workflows/release.yml');
+  const file = join(import.meta.dir, '../../.github/workflows/release.yml');
   const { permissions, jobs } = Bun.YAML.parse(await Bun.file(file).text()) as {
     permissions: object;
     jobs: Record<string, Job>;

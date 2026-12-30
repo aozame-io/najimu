@@ -1,7 +1,7 @@
 /** What a filter asks for, in words: for the labels of a `FilterBar`. */
 import { dateFormat, numberFormat } from '#core/internal';
 
-import type { Filter } from '../table/tableRows';
+import type { Filter } from './tableRows';
 import type { FilterWords } from '../words/wordsFilter';
 import type { FilterKind } from './tableFilter';
 

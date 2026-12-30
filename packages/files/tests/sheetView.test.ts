@@ -1,14 +1,14 @@
 /** A large table to look at: what is drawn of it, the keys, choosing and copying. */
 import { afterEach, describe, expect, mock, test } from 'bun:test';
 
-import { flush, setupDom } from '../../../tests/dom';
-import { all, clear, draw, one } from '../../../tests/stage';
+import { flush, setupDom } from '../../../tests/support/dom';
+import { all, clear, draw, one } from '../../../tests/support/stage';
 import type { SheetViewProps } from '../src/index';
-import { drawnOf, heldOf, spanOf, tracksOf } from '../src/sheetTracks';
+import { drawnOf, heldOf, spanOf, tracksOf } from '../src/sheet/sheetTracks';
 
 setupDom();
 const ui = await import('../src/index');
-const { placeForKey, scrolledTo } = await import('../src/sheetNav');
+const { placeForKey, scrolledTo } = await import('../src/sheet/sheetNav');
 
 afterEach(clear);
 
@@ -276,7 +276,7 @@ describe('the sheet', () => {
   });
   test('Enter presses the link in a cell, whose own keys and presses are its own', async () => {
     const onClick = mock((): void => undefined);
-    const { jsx } = await import('../../../tests/preact');
+    const { jsx } = await import('../../../tests/support/preact');
     await show({ cell: (text) => jsx('button', { onClick, children: text }) });
     await key('ArrowDown');
     await key('Enter');

@@ -1,22 +1,22 @@
 /**
  * 動く見本が開くファイル。見本のコードには、読む人のアプリと同じ `/files/report.pdf` のような住所を書くので、
- * サイトの見本（examples.ts）と見本の検査（scripts/docsSnippets.ts）が、同じ住所に同じものを置く。
- * 中身は、カタログと試験のために作ったもの（tests/samples、packages/catalog/stories）。
+ * サイトの見本（examples.ts）と見本の検査（scripts/docs/docsSnippets.ts）が、同じ住所に同じものを置く。
+ * 中身は、カタログと試験のために作ったもの（tests/samples、apps/catalog/stories）。
  */
 import { join, resolve } from 'node:path';
 
-import { sampleCover, sampleSound } from '../../packages/catalog/stories/sampleSound';
+import { sampleCover, sampleSound } from '../../catalog/stories/shared/sampleSound';
 import {
   SAMPLE_CAPTIONS,
   SAMPLE_MP4,
   SAMPLE_WEBM,
-} from '../../packages/catalog/stories/sampleVideo';
-import { DOCUMENT, WORKBOOK } from '../../tests/samples/office/files';
-import { windmill } from '../../tests/samples/sampleModel';
-import { REPORT, samplePdf } from '../../tests/samples/samplePdf';
-import { DARK_TOWN, TOWN } from '../../tests/samples/sampleTown';
+} from '../../catalog/stories/shared/sampleVideo';
+import { DOCUMENT, WORKBOOK } from '../../../tests/samples/office/files';
+import { windmill } from '../../../tests/samples/sampleModel';
+import { REPORT, samplePdf } from '../../../tests/samples/samplePdf';
+import { DARK_TOWN, TOWN } from '../../../tests/samples/sampleTown';
 
-const ROOT = resolve(import.meta.dir, '../..');
+const ROOT = resolve(import.meta.dir, '../../..');
 
 /** `data:` と `blob:` の住所の中身 */
 const bytesOf = async (address: string): Promise<ArrayBuffer> => {

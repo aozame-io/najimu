@@ -2,11 +2,11 @@
 /** @jsxImportSource #jsx */
 import { useEffect, useId, useRef, useState, type ReactElement } from '#jsx';
 
-import { cx } from './cx';
-import type { ChartRow } from './data';
+import { cx } from '../shared/cx';
+import type { ChartRow } from '../shared/data';
 import { inOrder, nearestOf, nextOf, type Plotted } from './points';
 
-import chart from './chart.module.css';
+import chart from '../shared/chart.module.css';
 import s from './scatterChart.module.css';
 
 /** How far from a point a mouse still means it, in pixels. A finger means the nearest at any distance. */

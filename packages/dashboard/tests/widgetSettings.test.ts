@@ -1,13 +1,13 @@
 /** The panel in which the user changes what a widget shows. */
 import { afterEach, describe, expect, mock, test } from 'bun:test';
 
-import { flush, setupDom, waitFor } from '../../../tests/dom';
-import { press } from '../../../tests/dragPage';
-import { all, clear, named, one } from '../../../tests/stage';
+import { flush, setupDom, waitFor } from '../../../tests/support/dom';
+import { press } from '../../../tests/support/dragPage';
+import { all, clear, named, one } from '../../../tests/support/stage';
 import type { WidgetDraw } from '../src/index';
 
 setupDom();
-const { jsx } = await import('../../../tests/preact');
+const { jsx } = await import('../../../tests/support/preact');
 const { cells, contentOf, edit, field, panel, said, type, widget } = await import('./widgetPage');
 
 afterEach(clear);

@@ -4,7 +4,7 @@
  */
 import { beforeEach, describe, expect, mock, test } from 'bun:test';
 
-import { setupDom } from '../../../tests/dom';
+import { setupDom } from '../../../tests/support/dom';
 import { MapError, type MapCredit, type MapOpenOptions } from '../src/engine';
 
 setupDom();

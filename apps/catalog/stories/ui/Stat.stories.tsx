@@ -3,7 +3,7 @@ import { Card, Grid, Stat, type StatProps } from '@najimu/ui/preact';
 import type { Meta, StoryObj } from '@soroe/soroe';
 import { expect } from '@soroe/soroe/test';
 
-import { inEnglish } from './language';
+import { inEnglish } from '../shared/language';
 
 /**
  * One number that matters, with its name and how it changed.

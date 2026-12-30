@@ -17,7 +17,7 @@ import { expect } from '@soroe/soroe/test';
 
 import { useState } from '#jsx';
 
-import { inEnglish } from './language';
+import { inEnglish } from '../shared/language';
 
 /**
  * One setting: what it is, what it changes, and its control at the end of the row.

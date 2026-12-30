@@ -6,7 +6,7 @@
 import { rm } from 'node:fs/promises';
 import { join, resolve } from 'node:path';
 
-import { install } from '../../tests/packed';
+import { install } from '../../tests/support/packed';
 
 const ROOT = resolve(import.meta.dir, '../..');
 const framework = process.argv[2];

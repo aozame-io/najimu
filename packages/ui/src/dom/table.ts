@@ -1,6 +1,6 @@
-import { cx, h, type Attrs, type Child } from '../src/dom';
+import { cx, h, type Attrs, type Child } from '../shared/dom';
 
-import s from '../src/table.module.css';
+import s from '../shared/table.module.css';
 
 /**
  * Rows of the same kind: a `<thead>` and `<tbody>`s, made with `h`. The first cell of a row is a

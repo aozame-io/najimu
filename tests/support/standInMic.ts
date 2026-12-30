@@ -1,7 +1,7 @@
 /** A stand-in for the microphone that a test holds, for the parts that record. */
 import { mock } from 'bun:test';
 
-import type { Capture, CaptureOptions, Recording } from '../packages/media/src/index';
+import type { Capture, CaptureOptions, Recording } from '../../packages/media/src/index';
 import { flush } from './dom';
 
 /** A microphone that the test holds: it tells levels when asked, and writes down how it ended. */

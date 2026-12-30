@@ -1,4 +1,4 @@
-/** 部品の絵（site/view/pictures.css）のクラスが、ガイドの画面のクラスと同じ名前にならない。 */
+/** 部品の絵（apps/site/view/pictures.css）のクラスが、ガイドの画面のクラスと同じ名前にならない。 */
 import { expect, test } from 'bun:test';
 import { join, resolve } from 'node:path';
 
@@ -9,7 +9,7 @@ const classesIn = (css: string): string[] =>
 
 const read = (file: string): Promise<string> => Bun.file(join(root, file)).text();
 
-const PICTURES = 'site/view/pictures.css';
+const PICTURES = 'apps/site/view/pictures.css';
 
 test('部品の絵のクラスは、ガイドの画面のクラスとぶつからない', async () => {
   const pictures = new Set(classesIn(await read(PICTURES)));

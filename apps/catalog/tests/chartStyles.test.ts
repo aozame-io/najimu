@@ -4,8 +4,8 @@
  */
 import { afterAll, beforeAll, describe, expect, test } from 'bun:test';
 
-import { warmChrome } from '../../../tests/chrome';
-import { PACK_TIME } from '../../../tests/packed';
+import { warmChrome } from '../../../tests/support/chrome';
+import { PACK_TIME } from '../../../tests/support/packed';
 import { openCharts, type ChartPage } from './chartPage';
 
 warmChrome();

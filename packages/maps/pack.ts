@@ -16,7 +16,7 @@ import {
   type Standalone,
   type Styles,
 } from '../../scripts/library/standalone';
-import { COUNTRIES } from '../../scripts/maps/countryList';
+import { COUNTRIES } from '../../scripts/data/maps/countryList';
 import own from './package.json' with { type: 'json' };
 
 /** The outlines by the name an app imports them by: the maps in each, the first with the name of its file. */

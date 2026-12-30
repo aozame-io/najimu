@@ -36,7 +36,7 @@ import {
 import { grown, limitsAt, placed } from './widgetSwap';
 import type { DashboardWidget, WidgetDashboardProps, WidgetPlace } from './widgetTypes';
 import { knownOf, sizedOf } from './widgetValues';
-import { enDashboard } from './wordsDashboard';
+import { enDashboard } from '../panels/wordsDashboard';
 
 const useWords = /* @__PURE__ */ wordsOf(enDashboard, enDrag);
 

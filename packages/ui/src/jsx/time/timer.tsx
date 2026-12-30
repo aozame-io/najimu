@@ -2,7 +2,7 @@
 /** @jsxImportSource #jsx */
 import { wordsOf } from '#core/internal';
 
-import { cx } from '../../src/dom';
+import { cx } from '../../shared/dom';
 import { Button } from '../buttons/button';
 import { Ring } from '../feedback/progress';
 import { VisuallyHidden } from '../layout/layout';

@@ -5,7 +5,7 @@ import { expect } from '@soroe/soroe/test';
 
 import { useState } from '#jsx';
 
-import { inEnglish } from './language';
+import { inEnglish } from '../shared/language';
 
 /**
  * A time of the day, or a month of a year, out of lists of the browser.

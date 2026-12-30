@@ -6,7 +6,7 @@ import { expect } from '@soroe/soroe/test';
 
 import { useState } from '#jsx';
 
-import { inEnglish } from './language';
+import { inEnglish } from '../shared/language';
 
 /**
  * A row of a list with actions behind it, as phone apps have them.

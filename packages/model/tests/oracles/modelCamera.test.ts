@@ -10,7 +10,7 @@ import { expect } from 'bun:test';
 
 import { array, constantFrom, double, oneof, record, tuple, type Arbitrary } from 'fast-check';
 
-import { oracle } from '../../../../tests/oracle';
+import { oracle } from '../../../../tests/support/oracle';
 import { moved, nearer, possible, turned, VIEWS, type Camera } from '../../src/orbit';
 
 const amount = double({ min: -1e4, max: 1e4, noNaN: true });

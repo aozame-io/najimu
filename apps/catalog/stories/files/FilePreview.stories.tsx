@@ -7,9 +7,9 @@ import { expect, fn, waitFor } from '@soroe/soroe/test';
 
 import { useState } from '#jsx';
 
-import { FIRST, type Stored } from './files/data';
-import { textFiles } from './files/textFiles';
-import { inEnglish } from './language';
+import { FIRST, type Stored } from '../screens/files/data';
+import { textFiles } from '../screens/files/textFiles';
+import { inEnglish } from '../shared/language';
 
 type Props = FilePreviewProps<Stored>;
 

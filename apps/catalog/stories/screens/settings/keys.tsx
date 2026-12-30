@@ -24,7 +24,7 @@ import {
 
 import { useState } from '#jsx';
 
-import { translated } from '../language';
+import { translated } from '../../shared/language';
 import { focusOn, dialog, later, valueOf, type FieldEvent, type SubmitEvent } from './shared';
 
 type Key = { id: string; name: string; start: string; made: string; used: string };

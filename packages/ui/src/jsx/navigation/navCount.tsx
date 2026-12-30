@@ -1,6 +1,6 @@
 /** @jsxRuntime automatic */
 /** @jsxImportSource #jsx */
-import { cx } from '../../src/dom';
+import { cx } from '../../shared/dom';
 import { VisuallyHidden } from '../layout/layout';
 
 import s from './navCount.module.css';

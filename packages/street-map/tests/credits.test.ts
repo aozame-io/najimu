@@ -1,7 +1,7 @@
 /** Whom the map names. */
 import { describe, expect, test } from 'bun:test';
 
-import { setupDom } from '../../../tests/dom';
+import { setupDom } from '../../../tests/support/dom';
 import { creditsOf, givenCredits, OPENSTREETMAP, readCredits } from '../src/credits';
 
 setupDom();

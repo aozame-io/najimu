@@ -1,14 +1,14 @@
 /** Undo and redo in a `WidgetDashboard`, and a long list of widgets. */
 import { afterEach, describe, expect, test } from 'bun:test';
 
-import { flush, setupDom, waitFor } from '../../../tests/dom';
-import { press } from '../../../tests/dragPage';
-import { all, clear, named, one } from '../../../tests/stage';
+import { flush, setupDom, waitFor } from '../../../tests/support/dom';
+import { press } from '../../../tests/support/dragPage';
+import { all, clear, named, one } from '../../../tests/support/stage';
 import type { DashboardWidget, WidgetPlace } from '../src/index';
 
 setupDom();
 const { cells, edit, FIRST, said, type } = await import('./widgetPage');
-const { typedIn } = await import('../src/useUndo');
+const { typedIn } = await import('../src/widgets/useUndo');
 
 afterEach(clear);
 

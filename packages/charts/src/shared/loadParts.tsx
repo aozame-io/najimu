@@ -3,7 +3,7 @@
 import { useKeptFocus } from '#core/internal';
 import type { ReactNode } from '#jsx';
 
-import { useWords } from './words';
+import { useWords } from '../words';
 
 import s from './chartLoad.module.css';
 

@@ -3,7 +3,7 @@ import { FileButton, type FileButtonProps } from '@najimu/ui/preact';
 import type { Meta, StoryObj } from '@soroe/soroe';
 import { expect, fn } from '@soroe/soroe/test';
 
-import { inEnglish } from './language';
+import { inEnglish } from '../shared/language';
 
 /**
  * A `Button` that asks for files.

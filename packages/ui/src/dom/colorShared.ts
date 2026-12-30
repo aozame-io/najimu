@@ -1,5 +1,5 @@
 /** What the parts of a color have in common. */
-import { parseColor } from '../src/colorSpaces';
+import { parseColor } from '../shared/colorSpaces';
 
 /** An element, and how it goes on to another color without `onChange`. */
 export type Part<El extends HTMLElement = HTMLElement> = {

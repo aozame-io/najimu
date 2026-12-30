@@ -13,10 +13,10 @@ import { expect, waitFor } from '@soroe/soroe/test';
 
 import { useState } from '#jsx';
 
-import { ShopScreen } from './deviceScreen';
-import { inEnglish } from './language';
+import { ShopScreen } from '../shared/deviceScreen';
+import { inEnglish } from '../shared/language';
 
-import s from './deviceArt.module.css';
+import s from '../shared/deviceArt.module.css';
 
 const PHONE = deviceShape('punch', { width: 412, height: 924 });
 

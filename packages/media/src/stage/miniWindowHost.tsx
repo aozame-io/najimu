@@ -17,7 +17,7 @@ import {
   type MiniWindowStore,
 } from './miniWindow';
 import { dragBox, useFocusInside, useOnScreen } from './miniWindowPlace';
-import { enMedia } from './wordsMedia';
+import { enMedia } from '../pictures/wordsMedia';
 
 import s from './miniWindow.module.css';
 

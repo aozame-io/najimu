@@ -1,13 +1,13 @@
 /** Opens a `.docx` (or a `.docm`, whose macros are never read) as blocks to draw. */
-import { invalid } from './errors';
-import { besides, mainPart, relationsOf } from './parts';
-import { picturesOf, type Pictures } from './pictures';
+import { invalid } from '../shared/errors';
+import { besides, mainPart, relationsOf } from '../shared/parts';
+import { picturesOf, type Pictures } from '../shared/pictures';
 import { blocksOf, type BlockContext } from './wordBlocks';
 import type { Block } from './wordModel';
 import { numbersOf } from './wordNumbers';
 import { stylesOf } from './wordStyles';
-import { elements, inside, parseXml, type XmlNode } from './xml';
-import { openZip, type ZipLimits } from './zip';
+import { elements, inside, parseXml, type XmlNode } from '../shared/xml';
+import { openZip, type ZipLimits } from '../shared/zip';
 
 export type WordDocument = {
   blocks: Block[];

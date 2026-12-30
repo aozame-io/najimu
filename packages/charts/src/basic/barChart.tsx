@@ -2,7 +2,7 @@
 /** @jsxImportSource #jsx */
 import { useLocale } from '#core';
 
-import { cx, markOf, styleOf } from './cx';
+import { cx, markOf, styleOf } from '../shared/cx';
 import {
   axisOf,
   colorsOf,
@@ -13,13 +13,13 @@ import {
   writerOf,
   type ChartFormat,
   type Part,
-} from './data';
-import { Frame, type ChartProps } from './frame';
-import { Dots, Lines } from './lines';
-import { rowColorsOf } from './rowColors';
-import { placeOf, type Scale } from './scale';
+} from '../shared/data';
+import { Frame, type ChartProps } from '../shared/frame';
+import { Dots, Lines } from '../shared/lines';
+import { rowColorsOf } from '../shared/rowColors';
+import { placeOf, type Scale } from '../shared/scale';
 
-import s from './chart.module.css';
+import s from '../shared/chart.module.css';
 
 export type BarChartProps = ChartProps & {
   /**

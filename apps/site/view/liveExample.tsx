@@ -1,7 +1,7 @@
 /** @jsxImportSource preact */
 /**
- * Markdown の `<LiveExample show="components-buttons-Save" height="0" />`（site/ui/markdown.ts が書く）。
- * 見本（site/ui/examples.ts）を iframe で読み込み、高さと明暗をページに合わせる。
+ * Markdown の `<LiveExample show="components-buttons-Save" height="0" />`（apps/site/ui/markdown.ts が書く）。
+ * 見本（apps/site/ui/examples.ts）を iframe で読み込み、高さと明暗をページに合わせる。
  */
 import type { BlockProps } from '@najimu/docs';
 import { useEffect, useRef } from 'preact/hooks';
@@ -28,7 +28,7 @@ function run(frame: HTMLIFrameElement, address: string): () => void {
   };
   frame.addEventListener('load', observe);
   frame.src = `${address}&theme=${shownTheme()}`;
-  // 後から変わったときは、読み直さずに中へ知らせる（site/ui/examples.ts が受け取る）
+  // 後から変わったときは、読み直さずに中へ知らせる（apps/site/ui/examples.ts が受け取る）
   const tell = (): void => {
     frame.contentWindow?.postMessage({ najimuTheme: shownTheme() }, location.origin);
   };

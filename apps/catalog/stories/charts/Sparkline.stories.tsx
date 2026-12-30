@@ -4,8 +4,8 @@ import { Card, Grid, Stat } from '@najimu/ui/preact';
 import type { Meta, StoryObj } from '@soroe/soroe';
 import { expect } from '@soroe/soroe/test';
 
-import { WEEKS } from './chartData';
-import { inEnglish } from './language';
+import { WEEKS } from '../shared/chartData';
+import { inEnglish } from '../shared/language';
 
 /**
  * The shape of a row of numbers, as small as a word: beside the number of now in a tile or a table.

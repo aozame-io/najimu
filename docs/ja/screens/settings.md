@@ -2,7 +2,7 @@
 
 アカウントとチームの設定画面です。9 ページあり、部品だけで組んであります。
 [カタログ](https://aozame-io.github.io/najimu/catalog/?path=/story/examples-account-settings--profile)で開けます。使うときは
-[`packages/catalog/stories/settings/`](https://github.com/aozame-io/najimu/tree/main/packages/catalog/stories/settings)
+[`apps/catalog/stories/screens/settings/`](https://github.com/aozame-io/najimu/tree/main/apps/catalog/stories/screens/settings)
 のファイルをコピーします。見本はどこにも何も送りません。`shared.ts` の `later` の所に、アプリのリクエストを書きます。
 権限とチームまで含めた組織の管理は、[組織](../components/organizations.md)を見てください。
 

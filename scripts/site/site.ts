@@ -1,5 +1,5 @@
 /**
- * 公開するサイト（ガイドとカタログとサンプルアプリ）を site/.build/dist に作る（`mise run site:build`）。
+ * 公開するサイト（ガイドとカタログとサンプルアプリ）を apps/site/.build/dist に作る（`mise run site:build`）。
  * main に入ると .github/workflows/site.yml がこれを GitHub Pages に出す。
  *
  * 切れたリンク、見出しの無い `#…` のリンク、目次（docs/README.md）に無いページ、訳（docs/ja・docs/zh）と
@@ -11,16 +11,16 @@ import { join, resolve } from 'node:path';
 
 import { buildDocs } from '@najimu/docs';
 
-import { buildSamples } from '../samples/build';
-import { deadCatalogLinks } from '../site/catalogLinks';
-import config from '../site/docs.config';
-import { previews } from '../site/guide/previews';
-import { linkJapaneseFont, writeJapaneseFont } from '../site/japaneseFont';
-import { APPS_DIR, BASE, CATALOG_DIR, EXAMPLES_DIR, VIDEO_DIR } from '../site/meta';
-import { buildExamples } from '../site/ui/examples';
-import { headingProblems, inspectTranslations } from './docsTranslations';
+import { buildSamples } from '../../apps/samples/build';
+import { deadCatalogLinks } from '../../apps/site/catalogLinks';
+import config from '../../apps/site/docs.config';
+import { previews } from '../../apps/site/guide/previews';
+import { linkJapaneseFont, writeJapaneseFont } from '../../apps/site/japaneseFont';
+import { APPS_DIR, BASE, CATALOG_DIR, EXAMPLES_DIR, VIDEO_DIR } from '../../apps/site/meta';
+import { buildExamples } from '../../apps/site/ui/examples';
+import { headingProblems, inspectTranslations } from '../docs/docsTranslations';
 
-const root = resolve(import.meta.dir, '..');
+const root = resolve(import.meta.dir, '../..');
 const docs = join(root, 'docs');
 
 function stopOn(found: readonly string[]): void {
@@ -35,20 +35,20 @@ translations.notices.forEach((notice) => {
   console.warn(notice);
 });
 
-// 部品の絵と、その CSS。ガイドの設定（site/docs.config.ts）が読む
+// 部品の絵と、その CSS。ガイドの設定（apps/site/docs.config.ts）が読む
 await previews();
 // 切れたリンクと、目次に無いページでも落ちる。出す所を作り直すので、カタログなどは後から入れる
 const { out: dist, channel } = await buildDocs(config, { root });
 const base = BASE + channel.path;
 stopOn(await headingProblems(translations.current, dist));
-const packed = join(root, 'site/.build/cache/ui-examples');
+const packed = join(root, 'apps/site/.build/cache/ui-examples');
 await buildExamples(docs, join(dist, EXAMPLES_DIR), packed);
 // 上で npm の形にした部品を、そのまま使う
 await buildSamples(join(dist, APPS_DIR), packed);
 await writeJapaneseFont(root, dist);
-await cp(join(root, 'site/video'), join(dist, VIDEO_DIR), { recursive: true });
+await cp(join(root, 'apps/site/video'), join(dist, VIDEO_DIR), { recursive: true });
 const catalog = join(dist, CATALOG_DIR);
-await Bun.$`bunx --bun soroe build -o ${catalog}`.cwd(join(root, 'packages/catalog'));
+await Bun.$`bunx --bun soroe build -o ${catalog}`.cwd(join(root, 'apps/catalog'));
 await linkJapaneseFont(catalog, base);
 
 // oxlint-disable-next-line typescript/no-unsafe-type-assertion -- 上の soroe build が書いた目次

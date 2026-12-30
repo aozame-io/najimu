@@ -2,7 +2,7 @@
 /** @jsxImportSource #jsx */
 import { useEffect, useRef, type ReactNode } from '#jsx';
 
-import { cx } from '../../src/dom';
+import { cx } from '../../shared/dom';
 import { lookOf, type LookProps } from '../lib/look';
 import { holdSplitter, type Split } from './splitAt';
 

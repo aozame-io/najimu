@@ -7,8 +7,8 @@ import { expect, waitFor } from '@soroe/soroe/test';
 
 import { useState } from '#jsx';
 
-import { inEnglish } from './language';
-import { CUP, HEIC, HILLS, LIGHTHOUSE, MISSING, UNKNOWN_FORMAT } from './pictures';
+import { inEnglish } from '../shared/language';
+import { CUP, HEIC, HILLS, LIGHTHOUSE, MISSING, UNKNOWN_FORMAT } from '../shared/pictures';
 
 /**
  * A picture.

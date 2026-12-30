@@ -1,4 +1,4 @@
-import { range } from '../../../tests/samples/range';
+import { range } from '../../../../tests/samples/range';
 /** A short tune made here from sine waves, so that the stories of the players carry no sound file. */
 
 const RATE = 11_025;

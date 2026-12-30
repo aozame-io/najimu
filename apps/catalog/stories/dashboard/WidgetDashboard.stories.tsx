@@ -13,7 +13,7 @@ import { expect, waitFor } from '@soroe/soroe/test';
 
 import { useState } from '#jsx';
 
-import { inEnglish } from './language';
+import { inEnglish } from '../shared/language';
 
 const DAYS = [
   { day: 'Mon', online: 120, store: 60 },

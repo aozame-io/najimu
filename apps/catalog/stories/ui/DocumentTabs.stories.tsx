@@ -16,7 +16,7 @@ import { expect, waitFor } from '@soroe/soroe/test';
 
 import { useEffect, useRef, useState } from '#jsx';
 
-import { inEnglish } from './language';
+import { inEnglish } from '../shared/language';
 
 type Args = DocumentTabsProps<DocumentTab>;
 

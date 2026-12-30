@@ -6,7 +6,7 @@ import { expect, waitFor } from '@soroe/soroe/test';
 
 import { useState } from '#jsx';
 
-import { inEnglish } from './language';
+import { inEnglish } from '../shared/language';
 
 type Item = { id: string; name: string; state: string; count: string; price: string };
 type Args = DataGridProps<Item>;

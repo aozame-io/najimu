@@ -2,11 +2,11 @@ import measured from './sizes.json';
 
 /** トップページの、docs/index.md に無い言葉。キーは locales.ts の LOCALES と同じ */
 type Texts = {
-  /** 説明動画（site/video/）。その言語で話すものが無ければ、出さない */
+  /** 説明動画（apps/site/video/）。その言語で話すものが無ければ、出さない */
   video?: { file: string; title: string };
   /** どのくらい軽いか。リンクの先は比べた表 */
   size: { text: string; link: string };
-  /** 大きな数字と、その説明。部品の数は数えて入れる（site/componentCount.ts） */
+  /** 大きな数字と、その説明。部品の数は数えて入れる（apps/site/componentCount.ts） */
   facts: readonly { value: string; text: string }[];
   sizes: {
     title: string;
@@ -49,7 +49,7 @@ type Texts = {
 export const LOOK_NAMES = ['najimu', 'latte', 'sea', 'paper', 'console', 'neon', 'pop'] as const;
 export type LookName = (typeof LOOK_NAMES)[number];
 
-/** `bun scripts/compareSizes.ts` で測り直す */
+/** `bun scripts/site/compareSizes.ts` で測り直す */
 export const SIZES = measured.rows;
 const { date: MEASURED, vite: VITE, esbuildCss: ESBUILD_CSS } = measured;
 export const kb = (size: number): string => `${String(Math.round(size))}\u00A0KB`;

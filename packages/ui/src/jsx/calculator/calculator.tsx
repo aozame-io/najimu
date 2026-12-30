@@ -4,7 +4,7 @@ import { wordsOf } from '#core/internal';
 import { BackspaceIcon } from '#icons';
 import { useRef, useState, type ReactNode } from '#jsx';
 
-import { cx } from '../../src/dom';
+import { cx } from '../../shared/dom';
 import { Button } from '../buttons/button';
 import { KeyButton, KeyPad, KeyRow, type KeyEmphasis } from '../keyboard/keyButton';
 import { VisuallyHidden } from '../layout/layout';

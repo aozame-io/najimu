@@ -38,9 +38,9 @@
 ## props の表
 
 `docs/` の `<!-- props: … -->` は、部品のソースのコメント（英語）から表になる。印は原文のまま残し、説明の訳は
-`packages/catalog/texts/` の `propsJa.ts` と `propsZh.ts` に、英語の説明をキーにして書く（カタログの表も使う）。無い説明は
+`apps/catalog/texts/` の `propsJa.ts` と `propsZh.ts` に、英語の説明をキーにして書く（カタログの表も使う）。無い説明は
 英語のまま出て、`mise run docs:translated` に並ぶ。
 
 ## 言語を足すとき
 
-`site/locales.ts` の `LOCALES` に 1 つ足し、`docs/<キー>/` に全ページの訳と `README.md`（目次）を置く。
+`apps/site/locales.ts` の `LOCALES` に 1 つ足し、`docs/<キー>/` に全ページの訳と `README.md`（目次）を置く。

@@ -4,7 +4,7 @@ import { safeHref, wordsOf, linkOf } from '#core/internal';
 import { CloseIcon } from '#icons';
 import { useEffect, useId, useRef, useState, type ComponentProps, type ReactNode } from '#jsx';
 
-import { cx } from '../../src/dom';
+import { cx } from '../../shared/dom';
 import { Button, IconButton } from '../buttons/button';
 import { isShown } from '../lists/moreParts';
 import { enCommon } from '../words/wordsCommon';

@@ -1,13 +1,13 @@
 /** The button that asks where the device is, and the same as state. */
 import { afterEach, beforeEach, describe, expect, jest, mock, test } from 'bun:test';
 
-import { flush, setupDom } from '../../../../tests/dom';
-import { all, clear, draw, one } from '../../../../tests/stage';
-import type { CurrentLocation, CurrentLocationState } from '../../jsx/index';
+import { flush, setupDom } from '../../../../tests/support/dom';
+import { all, clear, draw, one } from '../../../../tests/support/stage';
+import type { CurrentLocation, CurrentLocationState } from '../../src/jsx/index';
 
 setupDom();
-const ui = await import('../../jsx/index');
-const { locateDevice, locationErrorOf } = await import('../../jsx/device/location');
+const ui = await import('../../src/jsx/index');
+const { locateDevice, locationErrorOf } = await import('../../src/jsx/device/location');
 
 type Ask = Geolocation['getCurrentPosition'];
 const geolocation = (getCurrentPosition: Ask | undefined, isSecure = true): void => {

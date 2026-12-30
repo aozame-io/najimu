@@ -14,7 +14,7 @@ import {
   SortableList,
   Tree,
   type Column,
-} from '../../jsx/index';
+} from '../../src/jsx/index';
 
 type UseState = <T>(first: T) => [T, (next: T) => void];
 type Row = { id: string; title: string; name: string; size: number; column: string };

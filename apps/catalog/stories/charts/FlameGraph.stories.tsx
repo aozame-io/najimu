@@ -3,8 +3,8 @@ import { FlameGraph, type FlameGraphProps } from '@najimu/charts/preact';
 import type { Meta, StoryObj } from '@soroe/soroe';
 import { expect, userEvent } from '@soroe/soroe/test';
 
-import { REQUEST } from './flowData';
-import { inEnglish } from './language';
+import { REQUEST } from '../shared/flowData';
+import { inEnglish } from '../shared/language';
 
 /**
  * Where the time went: each function is as wide as what was spent in it, below the one that called it.

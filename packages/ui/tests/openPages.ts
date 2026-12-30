@@ -4,7 +4,7 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 
 import { FRAMEWORKS, type Framework } from '../../../scripts/library/compile';
-import { install } from '../../../tests/packed';
+import { install } from '../../../tests/support/packed';
 import { bundlePage } from './bundlePage';
 
 export type Pages = {

@@ -3,7 +3,7 @@ import { InvitationList, type InvitationListProps } from '@najimu/organization/p
 import { Empty } from '@najimu/ui/preact';
 import type { Meta, StoryObj } from '@soroe/soroe';
 
-import { INVITATIONS, NOW, ROLES } from './organization/data';
+import { INVITATIONS, NOW, ROLES } from '../screens/organization/data';
 
 /**
  * The invitations that nobody has answered yet. After `expires` one says `Expired`, and `onResend` sends it

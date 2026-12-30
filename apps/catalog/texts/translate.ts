@@ -3,7 +3,7 @@
  * and those of the props. English is in the stories and the components; ja.md and zh.md have the
  * descriptions by the id of the component or the story.
  */
-import { languageOf } from '../stories/language';
+import { languageOf } from '../stories/shared/language';
 import ja from './ja.md' with { type: 'text' };
 import { NAMES, TITLES } from './labels';
 import { PROPS_JA } from './propsJa';

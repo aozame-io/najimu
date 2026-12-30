@@ -14,8 +14,8 @@ import { expect, waitFor } from '@soroe/soroe/test';
 
 import { useEffect, useState } from '#jsx';
 
-import { inEnglish } from './language';
-import { SAMPLE_MP4, SAMPLE_WEBM } from './sampleVideo';
+import { inEnglish } from '../shared/language';
+import { SAMPLE_MP4, SAMPLE_WEBM } from '../shared/sampleVideo';
 
 type Line = { id: number; name: string; text: string; mine?: boolean };
 const LINES: Line[] = [

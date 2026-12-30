@@ -5,7 +5,7 @@
  */
 import { beforeAll, expect, test } from 'bun:test';
 
-import { flush, setupDom } from '../../../../tests/dom';
+import { flush, setupDom } from '../../../../tests/support/dom';
 
 setupDom('<div id="root"></div>');
 
@@ -21,7 +21,7 @@ const click = async (sel: string): Promise<void> => {
 const bar = (): unknown => JSON.parse(find('#bar').textContent);
 
 beforeAll(async () => {
-  const { jsx, render, useState } = await import('../../../../tests/preact');
+  const { jsx, render, useState } = await import('../../../../tests/support/preact');
   const { createPage } = await import('../fixtures/page');
   render(jsx(createPage(useState), {}), find('#root'));
   await flush();

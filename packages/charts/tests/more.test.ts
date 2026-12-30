@@ -1,9 +1,9 @@
 /** The charts without an axis, and the lines at a number that matters. */
 import { afterEach, describe, expect, test } from 'bun:test';
 
-import { flush, setupDom } from '../../../tests/dom';
-import { all, clear, draw, one } from '../../../tests/stage';
-import { stepOf } from '../src/data';
+import { flush, setupDom } from '../../../tests/support/dom';
+import { all, clear, draw, one } from '../../../tests/support/stage';
+import { stepOf } from '../src/shared/data';
 import type { BarListItem, BarListProps, LineChartProps } from '../src/index';
 
 setupDom();

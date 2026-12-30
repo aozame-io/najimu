@@ -30,7 +30,7 @@ import { useId, useState } from '#jsx';
 
 import s from './parts.module.css';
 
-/** The n of the logo (site/logo.ts), to compare the parts with. */
+/** The n of the logo (apps/site/logo.ts), to compare the parts with. */
 const N =
   'M4 16A12 12 0 0 1 16 4H34A26 26 0 0 1 60 30V54A6 6 0 0 1 54 60H46A6 6 0 0 1 40 54V34A8 8 0 0 0 24 34V54A6 6 0 0 1 18 60H10A6 6 0 0 1 4 54Z';
 

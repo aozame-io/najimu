@@ -3,20 +3,20 @@
 import { useLocale } from '#core';
 import type { ReactElement } from '#jsx';
 
-import { cx, heightOf, styleOf } from './cx';
-import { axisWriterOf, colorsOf, groupWordOf, knownMarks, writerOf } from './data';
-import { MarkLines, MarkTexts } from './marks';
-import { Numbers } from './numbers';
+import { cx, heightOf, styleOf } from '../shared/cx';
+import { axisWriterOf, colorsOf, groupWordOf, knownMarks, writerOf } from '../shared/data';
+import { MarkLines, MarkTexts } from '../shared/marks';
+import { Numbers } from '../shared/numbers';
 import { PointPicker } from './pointPicker';
 import { groupsOf, plottedOf, pointAxisOf, rowsOf, type Plotted, type Row } from './points';
-import { placeOf, type Scale } from './scale';
+import { placeOf, type Scale } from '../shared/scale';
 import type { ScatterChartProps, ScatterSeries } from './scatterProps';
-import { busyOf, isShown, stateOf } from './state';
-import { timeAxisWriterOf, timeScaleOf, timeWriterOf } from './times';
+import { busyOf, isShown, stateOf } from '../shared/state';
+import { timeAxisWriterOf, timeScaleOf, timeWriterOf } from '../time/times';
 
 // The chart colors, which are no class
-import './colors.module.css';
-import chart from './chart.module.css';
+import '../shared/colors.module.css';
+import chart from '../shared/chart.module.css';
 import s from './scatterChart.module.css';
 
 /** A column of the table. */

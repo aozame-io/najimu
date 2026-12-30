@@ -3,9 +3,9 @@
 import { wordsOf } from '#core/internal';
 import { createContext, useContext, useEffect, useRef, type ReactNode } from '#jsx';
 
-import { hexOf } from '../../src/color';
-import type { Hsva } from '../../src/colorSpaces';
-import { cx } from '../../src/dom';
+import { hexOf } from '../../shared/color';
+import type { Hsva } from '../../shared/colorSpaces';
+import { cx } from '../../shared/dom';
 import { inputOf, type FieldEvent, type FieldKeyEvent } from '../forms/input';
 import { useLocale } from '../lib/context';
 import { enCommon } from '../words/wordsCommon';

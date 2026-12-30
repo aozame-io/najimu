@@ -5,7 +5,7 @@ import { expect } from '@soroe/soroe/test';
 
 import { useState } from '#jsx';
 
-import { inEnglish } from './language';
+import { inEnglish } from '../shared/language';
 
 /**
  * Options to choose from: `radio` for exactly one, `checkbox` for any number.

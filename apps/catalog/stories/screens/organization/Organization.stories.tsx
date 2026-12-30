@@ -2,8 +2,8 @@
 import type { Meta, StoryObj } from '@soroe/soroe';
 import { expect } from '@soroe/soroe/test';
 
-import { inEnglish } from './language';
-import { OrganizationApp } from './organization/organizationApp';
+import { inEnglish } from '../../shared/language';
+import { OrganizationApp } from './organizationApp';
 
 /**
  * The screens on which an organization is managed: members and invitations, what each role may do, and the

@@ -4,7 +4,7 @@ import { wordsOf } from '#core/internal';
 import { CloseIcon, PanelLeftIcon, PanelRightIcon, PlusIcon } from '#icons';
 import { useLayoutEffect, useRef, useState } from '#jsx';
 
-import { cx } from '../../src/dom';
+import { cx } from '../../shared/dom';
 import { Button, IconButton } from '../buttons/button';
 import { VisuallyHidden } from '../layout/layout';
 import { withMoved } from '../lists/reorder';

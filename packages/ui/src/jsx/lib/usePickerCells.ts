@@ -4,7 +4,7 @@
  */
 import { useEffect, useRef } from '#jsx';
 
-import { isComposing } from '../../src/keys';
+import { isComposing } from '../../shared/keys';
 import { emojiMove } from '../emoji/emojiKeys';
 import { takeKey, type ListKeyEvent } from '../select/listNav';
 

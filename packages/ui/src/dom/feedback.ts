@@ -1,7 +1,7 @@
-import { cx, h, type Attrs, type Child } from '../src/dom';
+import { cx, h, type Attrs, type Child } from '../shared/dom';
 import { iconIn, type IconSource } from './icon';
 
-import s from '../src/feedback.module.css';
+import s from '../shared/feedback.module.css';
 
 /** Where there is nothing to show: what would be here, and how to get it. */
 export function empty(

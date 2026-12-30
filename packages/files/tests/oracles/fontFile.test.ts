@@ -11,8 +11,8 @@ import { join } from 'node:path';
 
 import { array, constantFrom, nat, record, tuple, uint8Array, type Arbitrary } from 'fast-check';
 
-import { oracle } from '../../../../tests/oracle';
-import { readFont } from '../../src/fontFile';
+import { oracle } from '../../../../tests/support/oracle';
+import { readFont } from '../../src/font/fontFile';
 import { cmapOf, fontOf, FONTS, format12, letters, WOFF2 } from '../fontBytes';
 
 const REAL = await Promise.all(

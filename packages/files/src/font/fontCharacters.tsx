@@ -8,7 +8,7 @@ import { enCommon, cx, emojiMove } from '#ui/internal';
 
 import { codeOf, drawnOf, findCharacters, groupCharacters, isSeen, scriptName } from './fontText';
 import type { NotedCharacters } from './useFontComments';
-import { enComments } from './wordsComments';
+import { enComments } from '../comments/wordsComments';
 import { enFont } from './wordsFont';
 
 import s from './fontViewer.module.css';

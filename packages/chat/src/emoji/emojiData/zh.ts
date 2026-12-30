@@ -1,6 +1,6 @@
 /**
  * The names and the search words of the emoji in `zh`, a line for each in the order of ./list.ts.
- * Written by scripts/emojiData.ts from Unicode data (emoji 17.0, CLDR 49.0.0): do not edit.
+ * Written by scripts/data/emojiData.ts from Unicode data (emoji 17.0, CLDR 49.0.0): do not edit.
  * © Unicode, Inc. Unicode License v3: ./LICENSE-UNICODE.txt
  */
 export const NAMES =

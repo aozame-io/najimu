@@ -3,12 +3,12 @@
 import { useLocale } from '#core';
 import { useState } from '#jsx';
 
-import { cx, heightOf, styleOf } from './cx';
-import { axisOf, axisWriterOf, colorOf, colorsOf, knownMarks, writerOf } from './data';
-import { MarkLines, MarkTexts } from './marks';
-import { Numbers } from './numbers';
-import { logScaleOf, placeOf, type Scale } from './scale';
-import { busyOf, isShown, stateOf } from './state';
+import { cx, heightOf, styleOf } from '../shared/cx';
+import { axisOf, axisWriterOf, colorOf, colorsOf, knownMarks, writerOf } from '../shared/data';
+import { MarkLines, MarkTexts } from '../shared/marks';
+import { Numbers } from '../shared/numbers';
+import { logScaleOf, placeOf, type Scale } from '../shared/scale';
+import { busyOf, isShown, stateOf } from '../shared/state';
 import { TimeCursor } from './timeCursor';
 import { TimeLegend } from './timeLegend';
 import {
@@ -24,11 +24,11 @@ import { momentWriterOf, periodScaleOf, timeAxisWriterOf } from './times';
 import type { TimeSeriesChartProps, TimeStat } from './timeSeriesProps';
 import { TimeShapes } from './timeShapes';
 import type { Happened } from './timeTip';
-import { useTimeWords } from './words';
+import { useTimeWords } from '../words';
 
 // The chart colors, which are no class
-import './colors.module.css';
-import chart from './chart.module.css';
+import '../shared/colors.module.css';
+import chart from '../shared/chart.module.css';
 import s from './timeSeriesChart.module.css';
 
 /** Up to so many rows, the table has each of them. With more, nobody reads it, and it says what they are together. */

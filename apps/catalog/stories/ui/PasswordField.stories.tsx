@@ -11,8 +11,8 @@ import { expect } from '@soroe/soroe/test';
 
 import { useState } from '#jsx';
 
-import { strengthOf } from './auth/strength';
-import { inEnglish } from './language';
+import { strengthOf } from '../screens/auth/strength';
+import { inEnglish } from '../shared/language';
 
 /**
  * A field for a password. A button shows what was typed.

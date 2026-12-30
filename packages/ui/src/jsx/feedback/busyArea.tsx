@@ -3,7 +3,7 @@
 import { wordsOf } from '#core/internal';
 import { useEffect, useRef, type ReactNode } from '#jsx';
 
-import { cx } from '../../src/dom';
+import { cx } from '../../shared/dom';
 import { Button } from '../buttons/button';
 import { VisuallyHidden } from '../layout/layout';
 import { useClosedLast } from '../overlays/closeQuietly';

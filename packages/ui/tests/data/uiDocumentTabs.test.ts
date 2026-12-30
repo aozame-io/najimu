@@ -1,15 +1,15 @@
 /** The tabs of open files: they are closed, moved, and tell what is not saved. */
 import { afterEach, describe, expect, mock, test } from 'bun:test';
 
-import { flush, setupDom } from '../../../../tests/dom';
-import { press as key } from '../../../../tests/dragPage';
-import { all, clear, draw, named, one } from '../../../../tests/stage';
-import type { DocumentTab, DocumentTabsProps } from '../../jsx/index';
+import { flush, setupDom } from '../../../../tests/support/dom';
+import { press as key } from '../../../../tests/support/dragPage';
+import { all, clear, draw, named, one } from '../../../../tests/support/stage';
+import type { DocumentTab, DocumentTabsProps } from '../../src/jsx/index';
 
 setupDom();
-const { jsx } = await import('../../../../tests/preact');
+const { jsx } = await import('../../../../tests/support/preact');
 const { useState } = await import('#jsx');
-const ui = await import('../../jsx/index');
+const ui = await import('../../src/jsx/index');
 
 afterEach(clear);
 

@@ -2,7 +2,7 @@
 /** @jsxImportSource #jsx */
 import { useMemo, useState } from '#jsx';
 
-import { cx } from '../../src/dom';
+import { cx } from '../../shared/dom';
 import { Select, type SelectProps } from '../forms/field';
 import { FormValue } from '../forms/formValue';
 import type { FieldEvent } from '../forms/input';

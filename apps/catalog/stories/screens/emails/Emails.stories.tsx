@@ -2,8 +2,8 @@
 import type { Meta, StoryObj } from '@soroe/soroe';
 import { expect, waitFor } from '@soroe/soroe/test';
 
-import { inEnglish, languageOf } from '../language';
-import { themeOf } from '../themeOf';
+import { inEnglish, languageOf } from '../../shared/language';
+import { themeOf } from '../../shared/themeOf';
 import { EmailPreview, type EmailPreviewProps } from './EmailPreview';
 
 /**

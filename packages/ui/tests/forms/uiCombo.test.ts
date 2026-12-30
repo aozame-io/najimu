@@ -12,15 +12,15 @@ import {
   standInForPopovers,
   titles,
   type,
-} from '../../../../tests/chooseLists';
-import { flush, setupDom, waitFor, IN_CONVERSION } from '../../../../tests/dom';
-import type { ComponentChildren } from '../../../../tests/preact';
-import type { Command } from '../../jsx/index';
+} from '../../../../tests/support/chooseLists';
+import { flush, setupDom, waitFor, IN_CONVERSION } from '../../../../tests/support/dom';
+import type { ComponentChildren } from '../../../../tests/support/preact';
+import type { Command } from '../../src/jsx/index';
 
 setupDom();
-const { jsx, render } = await import('../../../../tests/preact');
+const { jsx, render } = await import('../../../../tests/support/preact');
 const { useState } = await import('#jsx');
-const ui = await import('../../jsx/index');
+const ui = await import('../../src/jsx/index');
 
 beforeEach(standInForPopovers);
 afterEach(() => render(null, document.body));

@@ -2,7 +2,7 @@
 /** @jsxImportSource #jsx */
 import { useId, type ReactNode } from '#jsx';
 
-import { cx } from '../../src/dom';
+import { cx } from '../../shared/dom';
 
 import s from './fieldset.module.css';
 

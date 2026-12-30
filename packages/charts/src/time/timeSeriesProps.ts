@@ -1,7 +1,7 @@
 /** What the time series chart takes. */
-import type { ChartHeight } from './cx';
-import type { ChartColor, ChartFormat, ChartMark, ChartRow } from './data';
-import type { StateProps } from './state';
+import type { ChartHeight } from '../shared/cx';
+import type { ChartColor, ChartFormat, ChartMark, ChartRow } from '../shared/data';
+import type { StateProps } from '../shared/state';
 
 export type TimeSeries = {
   /** The key of its numbers in each row of `data`. */

@@ -1,4 +1,4 @@
-/** ガイドのうち、Najimu だけのもの（site/guide/）。ページを作る所は packages/docs/tests、画面の動きは e2e/guide.spec.ts */
+/** ガイドのうち、Najimu だけのもの（apps/site/guide/）。ページを作る所は packages/docs/tests、画面の動きは e2e/guide.spec.ts */
 import { describe, expect, test } from 'bun:test';
 import { mkdir, mkdtemp, rm } from 'node:fs/promises';
 import { join, resolve } from 'node:path';
@@ -6,10 +6,10 @@ import { join, resolve } from 'node:path';
 import { h } from 'preact';
 import { renderToString } from 'preact-render-to-string';
 
-import { breakable, withCode } from '../../site/guide/phrases';
-import { PICTURES } from '../../site/guide/pictures';
-import { drawPreviews } from '../../site/guide/previews';
-import { allTiles, componentSections } from '../../site/guide/tiles';
+import { breakable, withCode } from '../../apps/site/guide/phrases';
+import { PICTURES } from '../../apps/site/guide/pictures';
+import { drawPreviews } from '../../apps/site/guide/previews';
+import { allTiles, componentSections } from '../../apps/site/guide/tiles';
 
 const BASE = '/najimu/main/';
 const TOC = [
@@ -30,7 +30,7 @@ describe('部品の絵', () => {
     `\`\`\`tsx file=${file} live\n${body}\n\`\`\`\n`;
   const draw = async (pages: Record<string, string>) => {
     // 見本が部品を見つけられるように、リポジトリの中に置く
-    const build = resolve(import.meta.dir, '../../site/.build');
+    const build = resolve(import.meta.dir, '../../apps/site/.build');
     await mkdir(build, { recursive: true });
     const root = await mkdtemp(join(build, 'test-'));
     try {

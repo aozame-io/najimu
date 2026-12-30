@@ -2,10 +2,10 @@
 /** @jsxImportSource #jsx */
 import type { ReactNode } from '#jsx';
 
-import { cx } from '../../src/dom';
+import { cx } from '../../shared/dom';
 import { Icon, type IconLike } from '../icons/icon';
 
-import s from '../../src/feedback.module.css';
+import s from '../../shared/feedback.module.css';
 
 export type EmptyProps = {
   /** A drawing above the words: `<SearchIcon />`. It says nothing by itself. */

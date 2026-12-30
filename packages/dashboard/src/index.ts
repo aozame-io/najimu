@@ -1,7 +1,7 @@
-export { DataGrid, type DataGridProps, type GridColumn } from './dataGrid';
-export { Board, type BoardColumn, type BoardProps } from './board';
-export { Dashboard, type DashboardItem, type DashboardProps } from './dashboard';
-export { WidgetDashboard } from './widgetDashboard';
+export { DataGrid, type DataGridProps, type GridColumn } from './grid/dataGrid';
+export { Board, type BoardColumn, type BoardProps } from './board/board';
+export { Dashboard, type DashboardItem, type DashboardProps } from './panels/dashboard';
+export { WidgetDashboard } from './widgets/widgetDashboard';
 export type {
   DashboardWidget,
   WidgetCells,
@@ -12,8 +12,8 @@ export type {
   WidgetPlace,
   WidgetSettings,
   WidgetSize,
-} from './widgetTypes';
-export { Schedule, type ScheduleEvent, type ScheduleProps, type ScheduleView } from './schedule';
+} from './widgets/widgetTypes';
+export { Schedule, type ScheduleEvent, type ScheduleProps, type ScheduleView } from './schedule/schedule';
 export {
   EventTimeline,
   type EventKind,
@@ -22,16 +22,16 @@ export {
   type EventTimelineProps,
   type EventUnit,
   type TimelineEvent,
-} from './eventTimeline';
-export { Timeline, TimelineItem, type TimelineItemProps, type TimelineProps } from './timeline';
-export { AlertList, type AlertItem, type AlertListProps, type AlertState } from './alertList';
-export { LogView, type LogLevel, type LogLine, type LogViewProps } from './logView';
-export { QueryField, type QueryFieldProps } from './queryField';
-export { parseQuery, type QueryKey, type QueryTerm } from './queryText';
-export { RefreshButton, type RefreshButtonProps } from './refreshButton';
-export { ServiceGoal, type ServiceGoalProps } from './serviceGoal';
-export type { TraceSpan } from './traceRows';
-export { TraceView, type TraceViewProps } from './traceView';
-export { TimeRangePicker, type TimeRangePickerProps } from './timeRangePicker';
-export { timeRangeOf, type FixedRange, type TimeRange } from './timeRanges';
+} from './timeline/eventTimeline';
+export { Timeline, TimelineItem, type TimelineItemProps, type TimelineProps } from './timeline/timeline';
+export { AlertList, type AlertItem, type AlertListProps, type AlertState } from './watch/alertList';
+export { LogView, type LogLevel, type LogLine, type LogViewProps } from './watch/logView';
+export { QueryField, type QueryFieldProps } from './watch/queryField';
+export { parseQuery, type QueryKey, type QueryTerm } from './watch/queryText';
+export { RefreshButton, type RefreshButtonProps } from './watch/refreshButton';
+export { ServiceGoal, type ServiceGoalProps } from './watch/serviceGoal';
+export type { TraceSpan } from './watch/traceRows';
+export { TraceView, type TraceViewProps } from './watch/traceView';
+export { TimeRangePicker, type TimeRangePickerProps } from './watch/timeRangePicker';
+export { timeRangeOf, type FixedRange, type TimeRange } from './watch/timeRanges';
 export { dashboardJa, dashboardZhHans } from './words';

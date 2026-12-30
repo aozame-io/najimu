@@ -1,8 +1,8 @@
 /** The microphone and the camera of a call as state. */
 import { afterEach, beforeEach, describe, expect, test } from 'bun:test';
 
-import { flush, setupDom } from '../../../tests/dom';
-import { clear, draw } from '../../../tests/stage';
+import { flush, setupDom } from '../../../tests/support/dom';
+import { clear, draw } from '../../../tests/support/stage';
 import { fakeDevices } from './fakeCall';
 
 setupDom();

@@ -10,7 +10,7 @@ import {
 import type { Meta, StoryObj } from '@soroe/soroe';
 import { expect, waitFor } from '@soroe/soroe/test';
 
-import { inEnglish } from './language';
+import { inEnglish } from '../shared/language';
 
 /**
  * Explains the fields and buttons of a screen without changing them. The words show while the

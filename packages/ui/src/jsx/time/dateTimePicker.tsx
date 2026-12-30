@@ -3,7 +3,7 @@
 import { wordsOf } from '#core/internal';
 import { useState } from '#jsx';
 
-import { cx } from '../../src/dom';
+import { cx } from '../../shared/dom';
 import { FormValue } from '../forms/formValue';
 import type { PartLabels } from '../forms/partsField';
 import { useLocale } from '../lib/context';

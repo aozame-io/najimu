@@ -1,8 +1,8 @@
 /** Comments on the lines of a diff: each is on the text before or on the one after. */
 import { afterEach, describe, expect, test } from 'bun:test';
 
-import { waitFor } from '../../../tests/dom';
-import { all, named, one } from '../../../tests/stage';
+import { waitFor } from '../../../tests/support/dom';
+import { all, named, one } from '../../../tests/support/stage';
 import { active, card, change, diff, has, leave, pins, select, send } from './noteStage';
 
 afterEach(leave);

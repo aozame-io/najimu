@@ -8,9 +8,9 @@ import {
 import type { Meta, StoryObj } from '@soroe/soroe';
 import { expect, waitFor } from '@soroe/soroe/test';
 
-import { inEnglish } from './language';
-import { useKept } from './sampleComments';
-import { LARGE_JSON, LOG_LINES, ORDER_JSON } from './viewers/data';
+import { inEnglish } from '../shared/language';
+import { useKept } from '../shared/sampleComments';
+import { LARGE_JSON, LOG_LINES, ORDER_JSON } from './data';
 
 type Props = JsonViewerProps;
 

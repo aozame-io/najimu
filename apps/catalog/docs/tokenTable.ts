@@ -1,5 +1,5 @@
-import { resolveToken, tokensOf, type Theme } from '../../theme/readTokens';
-import { TOKENS } from '../../theme/tokenNames';
+import { resolveToken, tokensOf, type Theme } from '../../../packages/theme/readTokens';
+import { TOKENS } from '../../../packages/theme/tokenNames';
 /** The tables of the page "Tokens". The values come from the CSS, so they are never out of date. */
 import { h } from './h';
 import { tokensCss } from './tokensCss' with { type: 'macro' };

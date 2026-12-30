@@ -5,8 +5,8 @@ import { expect, userEvent } from '@soroe/soroe/test';
 
 import { useState } from '#jsx';
 
-import { inEnglish } from './language';
-import { SPANS } from './watchData';
+import { inEnglish } from '../shared/language';
+import { SPANS } from '../shared/watchData';
 
 /**
  * What a request was made of and how long each part took, below each other in time: to find the one that

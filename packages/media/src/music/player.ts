@@ -10,7 +10,7 @@ import {
   type MediaControls,
   type MediaState,
   type MediaTarget,
-} from './media';
+} from '../playback/media';
 import { useMediaSession } from './mediaSession';
 import {
   nextIn,

@@ -13,7 +13,7 @@ import { useContext, useEffect, useRef, useState, type ReactNode } from '#jsx';
 import { Button, type IconLike, Spinner } from '#ui';
 import { enCommon, cx, Icon } from '#ui/internal';
 
-import { ChatListContext } from './chatList';
+import { ChatListContext } from '../talk/chatList';
 import { enAssistant } from './wordsAssistant';
 
 import s from './chatAssistant.module.css';

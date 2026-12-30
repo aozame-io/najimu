@@ -6,7 +6,7 @@ import { expect, waitFor } from '@soroe/soroe/test';
 
 import { useState } from '#jsx';
 
-import { inEnglish } from './language';
+import { inEnglish } from '../shared/language';
 
 /**
  * Runs JavaScript that is text, such as what a user wrote or what an AI answered, away from the app, and

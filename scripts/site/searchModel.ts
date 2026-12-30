@@ -1,6 +1,6 @@
 /**
  * ガイドの検索（`@najimu/docs` の search.meaning）が使うモデルを、ブラウザーに送れる大きさにする
- * （`bun scripts/searchModel.ts <出す先のフォルダー>`）。モデルを替えるときだけ動かす。出したものは
+ * （`bun scripts/site/searchModel.ts <出す先のフォルダー>`）。モデルを替えるときだけ動かす。出したものは
  * `search-model` ブランチに commit し（main の履歴を重くしないため）、その commit と SHA-256 を
  * packages/docs/src/meaning/model.ts に書く。
  *
@@ -14,7 +14,7 @@
 import { mkdir } from 'node:fs/promises';
 import { join, resolve } from 'node:path';
 
-import { DIMENSIONS } from '../packages/docs/src/meaning/files';
+import { DIMENSIONS } from '../../packages/docs/src/meaning/files';
 
 const FROM =
   'https://huggingface.co/hotchpotch/bekko-embedding-v1-a8m/resolve/c721113d59a1d91b447450324f51c4b3332c924a/';
@@ -145,7 +145,7 @@ function withoutWords(model: Uint8Array): {
 }
 
 const out = process.argv[2];
-if (out === undefined) throw new Error('使い方: bun scripts/searchModel.ts <出す先のフォルダー>');
+if (out === undefined) throw new Error('使い方: bun scripts/site/searchModel.ts <出す先のフォルダー>');
 const [model, tokenizer] = await Promise.all([fetched(MODEL), fetched(TOKENIZER)]);
 const { encoder, tensor } = withoutWords(model);
 // oxlint-disable-next-line typescript/no-unsafe-type-assertion -- SHA-256 で決めた 1 つのファイルしか来ない

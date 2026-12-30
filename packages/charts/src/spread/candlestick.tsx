@@ -1,10 +1,10 @@
 /** @jsxRuntime automatic */
 /** @jsxImportSource #jsx */
-import { cx, styleOf } from './cx';
-import { leastOf, mostOf, singleOf, type ChartColor } from './data';
-import { useFlowWords } from './flowWords';
-import { Frame, type ChartProps } from './frame';
-import { placeOf, scaleOf } from './scale';
+import { cx, styleOf } from '../shared/cx';
+import { leastOf, mostOf, singleOf, type ChartColor } from '../shared/data';
+import { useFlowWords } from '../flow/flowWords';
+import { Frame, type ChartProps } from '../shared/frame';
+import { placeOf, scaleOf } from '../shared/scale';
 
 import s from './candlestick.module.css';
 

@@ -2,7 +2,7 @@
 import type { Meta, StoryObj } from '@soroe/soroe';
 import { expect } from '@soroe/soroe/test';
 
-import { inEnglish } from '../language';
+import { inEnglish } from '../../shared/language';
 import { nothing, PROVIDERS } from './data';
 import { Flow } from './flow';
 import { TooManyTries as Paused } from './sessions';
@@ -10,7 +10,7 @@ import { SignIn, type SignInProps } from './signIn';
 
 /**
  * Screens to copy: they are made of Najimu's components only, without any CSS, and do not sign
- * anyone in. The source is in `packages/catalog/stories/auth/`.
+ * anyone in. The source is in `apps/catalog/stories/screens/auth/`.
  *
  * - `autoComplete` is `username` and `current-password`, so a password manager fills them in, and
  *   nothing stops pasting (WCAG 3.3.8)

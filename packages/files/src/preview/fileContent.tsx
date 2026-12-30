@@ -13,8 +13,8 @@ import {
   type FileSource,
   type FileViewer,
 } from './fileReading';
-import type { FileItem } from './files';
-import { enFiles } from './wordsFiles';
+import type { FileItem } from '../browser/files';
+import { enFiles } from '../browser/wordsFiles';
 
 import s from './fileContent.module.css';
 

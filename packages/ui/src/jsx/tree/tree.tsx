@@ -2,7 +2,7 @@
 /** @jsxImportSource #jsx */
 import { useEffect, useMemo, useRef, useState, type ReactNode } from '#jsx';
 
-import { cx } from '../../src/dom';
+import { cx } from '../../shared/dom';
 import { startingWith, takeKey, type ListKeyEvent } from '../select/listNav';
 import { createTyped } from '../select/typed';
 import { treeMove, type Shown, type TreeItem } from './treeNav';

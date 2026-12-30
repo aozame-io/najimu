@@ -1,8 +1,8 @@
 import type { ReactNode } from '#jsx';
 
 import type { MoreProps } from '../lists/moreParts';
-import type { FilterKind } from '../table/tableFilter';
-import type { CellValue, Filters, Sort } from '../table/tableRows';
+import type { FilterKind } from './tableFilter';
+import type { CellValue, Filters, Sort } from './tableRows';
 
 export type Column<Row> = {
   id: string;

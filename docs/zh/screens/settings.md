@@ -2,7 +2,7 @@
 
 账号和团队的设置页面，共九页，全部由组件搭成。可以在
 [组件目录](https://aozame-io.github.io/najimu/catalog/?path=/story/examples-account-settings--profile)中打开，并从
-[`packages/catalog/stories/settings/`](https://github.com/aozame-io/najimu/tree/main/packages/catalog/stories/settings)
+[`apps/catalog/stories/screens/settings/`](https://github.com/aozame-io/najimu/tree/main/apps/catalog/stories/screens/settings)
 复制文件。示例不会向任何地方发送数据：`shared.ts` 中的 `later` 就是放置应用请求的位置。
 包含权限和团队的完整组织管理，请看[组织](../components/organizations.md)。
 

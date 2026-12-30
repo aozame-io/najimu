@@ -3,7 +3,7 @@
 import { wordsOf } from '#core/internal';
 import { useState } from '#jsx';
 
-import { cx } from '../../src/dom';
+import { cx } from '../../shared/dom';
 import { Picture } from '../pictures/picture';
 import { enCommon } from '../words/wordsCommon';
 import { initials } from './initials';

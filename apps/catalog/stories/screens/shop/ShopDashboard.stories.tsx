@@ -2,8 +2,8 @@
 import type { Meta, StoryObj } from '@soroe/soroe';
 import { expect, waitFor } from '@soroe/soroe/test';
 
-import { inEnglish } from './language';
-import { ShopApp, type ShopAppProps } from './shop/shopDashboard';
+import { inEnglish } from '../../shared/language';
+import { ShopApp, type ShopAppProps } from './shopDashboard';
 
 /**
  * The app of a small shop, to copy: a dashboard, and the orders of the day. The pages at the side reach

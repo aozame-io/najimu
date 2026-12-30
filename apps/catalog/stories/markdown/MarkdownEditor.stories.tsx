@@ -4,8 +4,8 @@ import { FormField } from '@najimu/ui/preact';
 import type { Meta, StoryObj } from '@soroe/soroe';
 import { expect, fn, userEvent } from '@soroe/soroe/test';
 
-import { inEnglish, translated } from './language';
-import { NOTE } from './markdownTexts';
+import { inEnglish, translated } from '../shared/language';
+import { NOTE } from '../shared/markdownTexts';
 
 /**
  * A field for writing Markdown, with a preview drawn by `Markdown`.

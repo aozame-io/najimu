@@ -3,14 +3,14 @@
 import { safeProps, type SafeProps } from '#core/internal';
 import { useLayoutEffect, useRef, type ReactNode } from '#jsx';
 
-import { cx } from '../../src/dom';
-import { onTabKey } from '../../src/keys';
-import { slideMark } from '../../src/motion';
+import { cx } from '../../shared/dom';
+import { onTabKey } from '../../shared/keys';
+import { slideMark } from '../../shared/motion';
 import { ariaBool } from '../lib/aria';
 import { lookOf, type Look } from '../lib/look';
 import { panelId, tabId } from './tabIds';
 
-import s from '../../src/tabs.module.css';
+import s from '../../shared/tabs.module.css';
 
 export type TabListProps = SafeProps<'div'> &
   Pick<Look, 'accent'> & {

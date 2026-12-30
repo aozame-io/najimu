@@ -8,7 +8,7 @@ import type { OnGrid, WidgetGridState } from './useWidgetGrid';
 import { NumberInput, TextInput, WidgetFieldInput } from './widgetFields';
 import type { WidgetPlace, WidgetSettings as Settings } from './widgetTypes';
 import { drawnWith } from './widgetValues';
-import { enDashboard } from './wordsDashboard';
+import { enDashboard } from '../panels/wordsDashboard';
 
 import s from './widgetDashboard.module.css';
 

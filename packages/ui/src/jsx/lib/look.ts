@@ -3,12 +3,12 @@ import type { TokenColor } from '#core';
 import { inTheme } from '#core/internal';
 import type { ComponentProps } from '#jsx';
 
-import { cx } from '../../src/dom';
-import { sizeClass, type Size } from '../../src/look';
+import { cx } from '../../shared/dom';
+import { sizeClass, type Size } from '../../shared/look';
 
-import s from '../../src/look.module.css';
+import s from '../../shared/look.module.css';
 
-export type { Size } from '../../src/look';
+export type { Size } from '../../shared/look';
 
 export type Look = {
   /** `s` for rows and narrow bars, `l` for the main thing on a page and for fingers. */

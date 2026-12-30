@@ -6,9 +6,9 @@ import { expect, waitFor } from '@soroe/soroe/test';
 
 import { useState } from '#jsx';
 
-import { inEnglish } from './language';
+import { inEnglish } from '../shared/language';
 
-import s from './layout.module.css';
+import s from '../shared/layout.module.css';
 
 type Task = { id: string; title: string; column: string; owner?: string; kind?: string };
 type Args = BoardProps<Task>;

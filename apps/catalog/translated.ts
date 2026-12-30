@@ -5,7 +5,7 @@
  */
 import { options, type VNode } from 'preact';
 
-import { elementInWords } from './stories/inWords';
+import { elementInWords } from './stories/shared/inWords';
 
 // oxlint-disable-next-line typescript/unbound-method -- a hook of Preact, which has no `this`
 const { vnode: before } = options;

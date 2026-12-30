@@ -3,7 +3,7 @@
 import { wordsOf, useKeptFocus } from '#core/internal';
 import { useEffect, useRef, useState, type ReactNode } from '#jsx';
 
-import { cx } from '../../src/dom';
+import { cx } from '../../shared/dom';
 import { Button } from '../buttons/button';
 import { Spinner } from '../feedback/progress';
 import { VisuallyHidden } from '../layout/layout';

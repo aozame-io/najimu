@@ -1,6 +1,6 @@
 /** How the cells of a workbook look: the fonts, fills, lines and number formats of its styles part. */
-import { colorOf } from './colors';
-import { elements, flag, inside, numberOf, type XmlNode } from './xml';
+import { colorOf } from '../shared/colors';
+import { elements, flag, inside, numberOf, type XmlNode } from '../shared/xml';
 
 type Side = 'top' | 'right' | 'bottom' | 'left';
 

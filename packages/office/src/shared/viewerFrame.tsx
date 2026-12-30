@@ -9,7 +9,7 @@ import type { OfficeError } from './errors';
 import type { OfficeSource } from './load';
 import { fileNameOf, saveBytes } from './save';
 import type { Opened } from './useOpened';
-import type { OfficeOwnWords, OfficeWords } from './words';
+import type { OfficeOwnWords, OfficeWords } from '../words';
 
 import s from './office.module.css';
 

@@ -13,9 +13,9 @@ import {
 import type { Meta, StoryObj } from '@soroe/soroe';
 import { expect, waitFor } from '@soroe/soroe/test';
 
-import { inEnglish } from './language';
-import { HOUSES } from './pictures';
-import { useKept } from './sampleComments';
+import { inEnglish } from '../shared/language';
+import { HOUSES } from '../shared/pictures';
+import { useKept } from '../shared/sampleComments';
 
 /** A place on a picture: from the left and the top, as parts of it. */
 type Point = CommentPlace & { x: number; y: number };

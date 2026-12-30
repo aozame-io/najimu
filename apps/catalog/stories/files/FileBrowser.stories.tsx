@@ -7,8 +7,8 @@ import { expect, fn, waitFor } from '@soroe/soroe/test';
 
 import { useState, type ReactNode } from '#jsx';
 
-import { FIRST, type Stored } from './files/data';
-import { inEnglish } from './language';
+import { FIRST, type Stored } from '../screens/files/data';
+import { inEnglish } from '../shared/language';
 
 type Props = FileBrowserProps<Stored>;
 

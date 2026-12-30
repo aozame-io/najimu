@@ -4,7 +4,7 @@ import { Breadcrumbs, NavList, SkipLink, Steps, type NavItem } from '@najimu/ui/
 import type { Meta, StoryObj } from '@soroe/soroe';
 import { expect } from '@soroe/soroe/test';
 
-import { inEnglish } from './language';
+import { inEnglish } from '../shared/language';
 
 type Args = { items: readonly NavItem[] };
 

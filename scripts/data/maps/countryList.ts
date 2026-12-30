@@ -7,7 +7,7 @@
  * first. South Korea is not here for that reason: Gwangju has a quarter of its area, Busan two fifths,
  * Daegu half, and nine islands of Incheon and Busan are in the province next to their own.
  */
-import type { MapData } from '../../packages/maps/src/geo/data';
+import type { MapData } from '../../../packages/maps/src/geo/data';
 
 export type Country = {
   /** The name an app imports it by: `@najimu/maps/united-states`. */

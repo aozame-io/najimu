@@ -10,7 +10,7 @@ import type {
   PermissionRole,
 } from '@najimu/organization/preact';
 
-import { FACE } from '../pictures';
+import { FACE } from '../../shared/pictures';
 
 export const ROLES: readonly PermissionRole[] = [
   {

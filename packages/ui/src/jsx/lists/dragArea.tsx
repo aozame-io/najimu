@@ -5,7 +5,7 @@ import { GripIcon } from '#icons';
 import { useContext, useRef, useState, type ReactNode } from '#jsx';
 
 import { dragHandle, type DragOptions, type DragTransfer } from '../../drag/index';
-import { cx } from '../../src/dom';
+import { cx } from '../../shared/dom';
 import { Icon } from '../icons/icon';
 import { VisuallyHidden } from '../layout/layout';
 import { MenuBody, MenuDetails } from '../overlays/menu';
@@ -13,7 +13,7 @@ import { DragMenu } from './dragMenu';
 import { DragContext, NOWHERE, useDragArea } from './useDragArea';
 import { enDrag } from './wordsDrag';
 
-import b from '../../src/button.module.css';
+import b from '../../shared/button.module.css';
 import s from './dragArea.module.css';
 
 const useWords = /* @__PURE__ */ wordsOf(enDrag);

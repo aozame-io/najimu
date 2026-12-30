@@ -3,7 +3,7 @@ import { Timer, type TimerProps } from '@najimu/ui/preact';
 import type { Meta, StoryObj } from '@soroe/soroe';
 import { expect, fn, waitFor } from '@soroe/soroe/test';
 
-import { inEnglish } from './language';
+import { inEnglish } from '../shared/language';
 
 /**
  * Counts down from `duration` seconds, with a ring that shows what is left.

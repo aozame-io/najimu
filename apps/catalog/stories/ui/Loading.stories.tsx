@@ -21,8 +21,8 @@ import { expect, waitFor } from '@soroe/soroe/test';
 
 import { useState } from '#jsx';
 
-import { COUNTRIES } from './countries';
-import { inEnglish } from './language';
+import { COUNTRIES } from '../shared/countries';
+import { inEnglish } from '../shared/language';
 
 /**
  * Content that is on its way, and content that did not come, inside a part of the page.

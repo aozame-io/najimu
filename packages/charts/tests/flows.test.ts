@@ -3,12 +3,12 @@ import { afterEach, describe, expect, test } from 'bun:test';
 
 import { act } from 'preact/test-utils';
 
-import { setupDom } from '../../../tests/dom';
-import { all, clear, draw, one } from '../../../tests/stage';
-import { flameOf, frameAt, shadeOf } from '../src/flameLayout';
+import { setupDom } from '../../../tests/support/dom';
+import { all, clear, draw, one } from '../../../tests/support/stage';
+import { flameOf, frameAt, shadeOf } from '../src/flow/flameLayout';
 import type { CandlestickProps, FlameGraphProps, SankeyProps, ServiceMapProps } from '../src/index';
-import { layersOf, orderedLayers } from '../src/layers';
-import { sankeyOf } from '../src/sankeyLayout';
+import { layersOf, orderedLayers } from '../src/flow/layers';
+import { sankeyOf } from '../src/flow/sankeyLayout';
 
 setupDom();
 const { Candlestick, FlameGraph, Sankey, ServiceMap } = await import('../src/index');

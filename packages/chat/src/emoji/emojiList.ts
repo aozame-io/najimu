@@ -1,5 +1,5 @@
 /**
- * Reads the data of the emoji picker (./emojiData/, written by scripts/emojiData.ts) and searches it.
+ * Reads the data of the emoji picker (./emojiData/, written by scripts/data/emojiData.ts) and searches it.
  *
  * The list is a line of entries with a space between them: `<version><tones><emoji>`. The version is
  * a letter (`a` is the oldest, in the order of `VERSIONS`). The tones are `-` for an emoji that takes no

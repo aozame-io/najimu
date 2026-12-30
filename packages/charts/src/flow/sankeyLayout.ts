@@ -1,5 +1,5 @@
 /** Where the nodes and the flows of a Sankey chart are, in percent of the plot. */
-import { partOf } from './data';
+import { partOf } from '../shared/data';
 import { layersOf, orderedLayers } from './layers';
 
 export type Flow = { from: string; to: string; value: number };

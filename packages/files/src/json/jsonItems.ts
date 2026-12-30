@@ -1,7 +1,7 @@
 /** The values of a JSON text as the items of a `Tree`, made only once the item they are in shows. */
 import type { TreeItem } from '#ui';
 
-import { foldText } from './foldText';
+import { foldText } from '../viewers/foldText';
 import { stringAt, type JsonEntry, type JsonNode } from './json';
 
 /** So many values stand under each other. More come in groups: `[0 … 99]`, `[100 … 199]`. */

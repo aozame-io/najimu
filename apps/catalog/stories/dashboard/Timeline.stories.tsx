@@ -4,7 +4,7 @@ import { CheckIcon, WarningIcon } from '@najimu/icons';
 import type { Meta, StoryObj } from '@soroe/soroe';
 import { expect } from '@soroe/soroe/test';
 
-import { inEnglish } from './language';
+import { inEnglish } from '../shared/language';
 
 /**
  * What happened, one thing after the other, along a line.

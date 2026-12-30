@@ -2,7 +2,7 @@
 /** @jsxImportSource #jsx */
 import { NEW_TAB } from '#core/internal';
 
-import { cx } from '../../src/dom';
+import { cx } from '../../shared/dom';
 import { textPartsOf } from './chatTextParts';
 
 import s from './chatText.module.css';

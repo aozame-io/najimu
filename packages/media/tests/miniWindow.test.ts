@@ -1,14 +1,14 @@
 /** The small window that keeps something playing in a corner, and its place on a page. */
 import { afterEach, beforeEach, describe, expect, mock, test } from 'bun:test';
 
-import { flush, waitFor } from '../../../tests/dom';
-import { all, clear, draw, named, one } from '../../../tests/stage';
-import type { MiniWindowState } from '../src/miniWindow';
+import { flush, waitFor } from '../../../tests/support/dom';
+import { all, clear, draw, named, one } from '../../../tests/support/stage';
+import type { MiniWindowState } from '../src/stage/miniWindow';
 import { box, FakeIntersectionObserver, press, seen, setup, tell } from './miniWindowPage';
 
 const ui = await import('../src/index');
-const { cornerAt, nextCorner } = await import('../src/miniWindow');
-const { jsx, useState } = await import('../../../tests/preact');
+const { cornerAt, nextCorner } = await import('../src/stage/miniWindow');
+const { jsx, useState } = await import('../../../tests/support/preact');
 
 beforeEach(() => {
   Object.assign(globalThis, { IntersectionObserver: FakeIntersectionObserver });

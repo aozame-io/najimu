@@ -4,8 +4,8 @@ import { FormField } from '@najimu/ui/preact';
 import type { Meta, StoryObj } from '@soroe/soroe';
 import { expect, fn, userEvent } from '@soroe/soroe/test';
 
-import { inEnglish, translated } from './language';
-import { NOTE, TABLE } from './markdownTexts';
+import { inEnglish, translated } from '../shared/language';
+import { NOTE, TABLE } from '../shared/markdownTexts';
 
 /**
  * A field for writing a text as it will look: bold is bold, a list is a list. The app gets Markdown,

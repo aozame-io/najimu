@@ -14,7 +14,7 @@ import { IconButton, MenuItem, NavList, type NavEntry } from '@najimu/ui/preact'
 
 import type { ReactNode } from '#jsx';
 
-import { AppFrame, AppName } from '../appFrame';
+import { AppFrame, AppName } from '../../shared/appFrame';
 import { TITLES, type ShopPage } from './shopPages';
 
 function pagesOf(page: ShopPage): NavEntry[] {

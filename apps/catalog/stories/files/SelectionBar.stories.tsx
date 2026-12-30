@@ -4,7 +4,7 @@ import { Button, SearchField } from '@najimu/ui/preact';
 import type { Meta, StoryObj } from '@soroe/soroe';
 import { expect, fn } from '@soroe/soroe/test';
 
-import { inEnglish } from './language';
+import { inEnglish } from '../shared/language';
 
 const quiet = { emphasis: 'quiet', size: 's' } as const;
 

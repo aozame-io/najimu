@@ -1,9 +1,9 @@
 /** @jsxRuntime automatic */
 /** @jsxImportSource #jsx */
-import { cx, styleOf } from './cx';
-import { useTimeWords } from './words';
+import { cx, styleOf } from '../shared/cx';
+import { useTimeWords } from '../words';
 
-import chart from './chart.module.css';
+import chart from '../shared/chart.module.css';
 import s from './timeSeriesChart.module.css';
 
 /** What happened, with its times as numbers. */

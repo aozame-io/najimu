@@ -4,9 +4,9 @@ import { DocxViewer, type DocxPlace, type DocxViewerProps } from '@najimu/office
 import type { Meta, StoryObj } from '@soroe/soroe';
 import { expect, waitFor } from '@soroe/soroe/test';
 
-import { DOCUMENT, JAPANESE_DOCUMENT } from '../../../tests/samples/office/files';
-import { inEnglish } from './language';
-import { useKept } from './sampleComments';
+import { DOCUMENT, JAPANESE_DOCUMENT } from '../../../../tests/samples/office/files';
+import { inEnglish } from '../shared/language';
+import { useKept } from '../shared/sampleComments';
 
 // Made once: the viewer opens a file again when it is given other bytes
 const BROKEN = new Uint8Array([137, 80, 78, 71, 13, 10, 26, 10]);

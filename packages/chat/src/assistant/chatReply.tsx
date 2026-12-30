@@ -7,7 +7,7 @@ import { Button, IconButton, VisuallyHidden } from '#ui';
 import { enCommon, cx, ariaBool, isComposing, sendKeyOf, sends, type KeyOf } from '#ui/internal';
 
 import { enAssistant } from './wordsAssistant';
-import { enChat } from './wordsChat';
+import { enChat } from '../talk/wordsChat';
 
 import s from './chatReply.module.css';
 

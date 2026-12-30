@@ -7,7 +7,7 @@ import { Button, type Sort } from '#ui';
 import { cx, dataTableStyles as d, Icon, tableStyles as t } from '#ui/internal';
 
 import type { GridColumn } from './dataGrid';
-import { enDashboard } from './wordsDashboard';
+import { enDashboard } from '../panels/wordsDashboard';
 
 import s from './dataGrid.module.css';
 

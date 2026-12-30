@@ -3,7 +3,7 @@
  * `packages/maps/src/data/japan.ts`. The borders are Natural Earth's, except for eight islands that it
  * counts in the prefecture next to their own (`MOVED`).
  */
-import { encodeRings } from '../../packages/maps/src/geo/codec';
+import { encodeRings } from '../../../packages/maps/src/geo/codec';
 import { sizeOf, type Feature, type Ring } from './shapefile';
 
 /** The corners are kept to a thousandth of a degree, about 100 m: a prefecture can fill the frame. */
@@ -119,7 +119,7 @@ export function japanFile(features: readonly Feature[], version: string): string
     ({ id, region, names, rings }) =>
       `'${[id, region, ...names, encodeRings(rings, PRECISION)].join(';')}'`,
   );
-  return `// Written by scripts/mapData.ts from Natural Earth ${version}. Not edited by hand.
+  return `// Written by scripts/data/mapData.ts from Natural Earth ${version}. Not edited by hand.
 import { shapesOf, type MapData } from '../geo/data';
 
 const HOKKAIDO =

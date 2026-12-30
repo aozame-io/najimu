@@ -11,8 +11,8 @@ import { expect, waitFor } from '@soroe/soroe/test';
 
 import { useState } from '#jsx';
 
-import { COUNTRIES } from './countries';
-import { inEnglish } from './language';
+import { COUNTRIES } from '../shared/countries';
+import { inEnglish } from '../shared/language';
 
 /**
  * A field to choose from a long list by typing. To choose several, use `MultiSelect`.

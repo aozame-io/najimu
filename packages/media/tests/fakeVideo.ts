@@ -1,7 +1,7 @@
 /** A `<video>` for the tests of the player: happy-dom plays nothing. Call `setupDom()` first. */
 import { mock } from 'bun:test';
 
-import { one } from '../../../tests/stage';
+import { one } from '../../../tests/support/stage';
 
 export type Track = { mode: string } & Partial<Pick<TextTrack, 'activeCues'>>;
 type Values = {

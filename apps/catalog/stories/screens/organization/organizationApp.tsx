@@ -14,7 +14,7 @@ import {
 
 import { useState } from '#jsx';
 
-import { AppFrame } from '../appFrame';
+import { AppFrame } from '../../shared/appFrame';
 import { ALLOWED, ORGANIZATIONS, PERMISSIONS, ROLES } from './data';
 import { People } from './people';
 import { Teams } from './teams';

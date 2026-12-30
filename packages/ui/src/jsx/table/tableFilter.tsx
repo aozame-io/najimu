@@ -4,7 +4,7 @@ import { wordsOf } from '#core/internal';
 import { ChevronDownIcon, FilterIcon } from '#icons';
 import { useEffect, useId, useState, type ReactNode } from '#jsx';
 
-import { cx } from '../../src/dom';
+import { cx } from '../../shared/dom';
 import { Button, IconButton } from '../buttons/button';
 import { Choice, Choices, TextField } from '../forms/field';
 import { FormField } from '../forms/formField';
@@ -18,7 +18,7 @@ import { enCommon } from '../words/wordsCommon';
 import { enFilter } from '../words/wordsFilter';
 import { isFiltering, type Filter } from './tableRows';
 
-import m from '../../src/motion.module.css';
+import m from '../../shared/motion.module.css';
 import s from './tableFilter.module.css';
 
 const useWords = /* @__PURE__ */ wordsOf(enCommon, enFilter);

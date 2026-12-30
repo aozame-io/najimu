@@ -3,7 +3,7 @@ import { mkdtemp, rm } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { basename, join } from 'node:path';
 
-import { install } from '../../../tests/packed';
+import { install } from '../../../tests/support/packed';
 
 const STORIES = join(import.meta.dir, '../stories');
 

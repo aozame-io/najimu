@@ -1,9 +1,9 @@
-import { cx, h, type Child } from '../src/dom';
-import { CHEVRON, drawIcon } from '../src/icons';
+import { cx, h, type Child } from '../shared/dom';
+import { CHEVRON, drawIcon } from '../shared/icons';
 import type { PartAttrs } from './icon';
 
-import k from '../src/kbd.module.css';
-import s from '../src/text.module.css';
+import k from '../shared/kbd.module.css';
+import s from '../shared/text.module.css';
 
 /** A keyboard shortcut, next to what it does. */
 export const kbd = (...children: Child[]): HTMLElement =>

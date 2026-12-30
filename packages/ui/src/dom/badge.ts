@@ -1,7 +1,7 @@
-import type { Tone } from '../src/badge';
-import { cx, h, type Child } from '../src/dom';
+import type { Tone } from '../shared/badge';
+import { cx, h, type Child } from '../shared/dom';
 
-import s from '../src/badge.module.css';
+import s from '../shared/badge.module.css';
 
 export const TONES: readonly Tone[] = ['neutral', 'accent', 'success', 'warning', 'danger'];
 

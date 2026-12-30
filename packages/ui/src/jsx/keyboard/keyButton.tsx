@@ -2,8 +2,8 @@
 /** @jsxImportSource #jsx */
 import { useEffect, useMemo, type ComponentProps, type ReactNode } from '#jsx';
 
-import { cx } from '../../src/dom';
-import type { KeyEvent } from '../../src/keys';
+import { cx } from '../../shared/dom';
+import type { KeyEvent } from '../../shared/keys';
 import { newHold, pressing, stopHold } from './keyPress';
 
 import s from './keyButton.module.css';

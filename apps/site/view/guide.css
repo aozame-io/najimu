@@ -249,7 +249,7 @@
   border-color: var(--najimu-text-muted);
 }
 
-/* 真ん中に置き、入りきらないものは頭の方を見せる。大きさは site/guide/pictures.ts */
+/* 真ん中に置き、入りきらないものは頭の方を見せる。大きさは apps/site/guide/pictures.ts */
 .g-picture > div {
   font-size: var(--najimu-text-m);
   line-height: 1.5;

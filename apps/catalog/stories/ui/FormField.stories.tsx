@@ -10,7 +10,7 @@ import {
 import type { Meta, StoryObj } from '@soroe/soroe';
 import { expect } from '@soroe/soroe/test';
 
-import { inEnglish } from './language';
+import { inEnglish } from '../shared/language';
 
 /**
  * One item of a form. It connects the label, the hint and the error with the field.

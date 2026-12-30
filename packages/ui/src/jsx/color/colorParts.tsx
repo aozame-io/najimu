@@ -3,8 +3,8 @@
 import { wordsOf } from '#core/internal';
 import type { ReactNode } from '#jsx';
 
-import { hexOf } from '../../src/color';
-import { codeOf, codeOfHsva, hsvaOf, rgbOf, type Hsva } from '../../src/colorSpaces';
+import { hexOf } from '../../shared/color';
+import { codeOf, codeOfHsva, hsvaOf, rgbOf, type Hsva } from '../../shared/colorSpaces';
 import { FormValue } from '../forms/formValue';
 import { inputOf, type FieldEvent } from '../forms/input';
 import { useLocale } from '../lib/context';
@@ -13,7 +13,7 @@ import { useOwn } from '../lib/useOwn';
 import { enCommon } from '../words/wordsCommon';
 import { ColorContext, useColor, useColorState, type OwnColor } from './colorState';
 
-import s from '../../src/colorParts.module.css';
+import s from '../../shared/colorParts.module.css';
 
 const useWords = /* @__PURE__ */ wordsOf(enCommon);
 

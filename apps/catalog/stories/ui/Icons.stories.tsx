@@ -11,11 +11,11 @@ import { Button, IconButton, NavList } from '@najimu/ui/preact';
 import type { Meta, StoryObj } from '@soroe/soroe';
 import { expect, spyOn } from '@soroe/soroe/test';
 
-import { IconList } from './iconList';
-import { inEnglish } from './language';
+import { IconList } from '../shared/iconList';
+import { inEnglish } from '../shared/language';
 
-import lines from './iconList.module.css';
-import s from './layout.module.css';
+import lines from '../shared/iconList.module.css';
+import s from '../shared/layout.module.css';
 
 /**
  * All icons of `@najimu/icons`. Search for an English word, and press an icon to copy its import.

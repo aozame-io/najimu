@@ -11,9 +11,9 @@ import { expect, fn } from '@soroe/soroe/test';
 
 import { useState } from '#jsx';
 
-import { inEnglish } from './language';
+import { inEnglish } from '../shared/language';
 
-import s from './layout.module.css';
+import s from '../shared/layout.module.css';
 
 const ITEMS: readonly Conversation[] = [
   {

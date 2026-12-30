@@ -3,7 +3,7 @@ import { TimeRangePicker, type TimeRangePickerProps } from '@najimu/dashboard/pr
 import type { Meta, StoryObj } from '@soroe/soroe';
 import { expect, userEvent } from '@soroe/soroe/test';
 
-import { inEnglish } from './language';
+import { inEnglish } from '../shared/language';
 
 /**
  * The span of time that all of a dashboard shows: the last while up to now, or from one time to another.

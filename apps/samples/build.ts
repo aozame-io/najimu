@@ -15,7 +15,7 @@ import { LOOKS } from './shared/looks';
 
 const HERE = import.meta.dir;
 
-/** `fonts/ja.css` は site/japaneseFont.ts が作る */
+/** `fonts/ja.css` は apps/site/japaneseFont.ts が作る */
 const page = (title: string, app: string, up: string, script: string, style: string): string =>
   `<!doctype html>
 <html lang="en" data-app="${app}">

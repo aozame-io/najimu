@@ -14,7 +14,7 @@ import { expect, fn, waitFor } from '@soroe/soroe/test';
 
 import { useState } from '#jsx';
 
-import { inEnglish } from './language';
+import { inEnglish } from '../shared/language';
 
 /**
  * The icons of `@najimu/icons` to choose from, with a search by name, a style and a color: for what the

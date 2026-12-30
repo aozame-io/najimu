@@ -12,7 +12,7 @@ import { expect, waitFor } from '@soroe/soroe/test';
 
 import { useState } from '#jsx';
 
-import { inEnglish } from './language';
+import { inEnglish } from '../shared/language';
 
 type File = { id: string; name: string; size: number; state: 'Pass' | 'Fail'; changed: string };
 const FILES: File[] = [

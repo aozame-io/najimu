@@ -2,7 +2,7 @@
 /** @jsxImportSource #jsx */
 import { useLocale } from '#core';
 
-import { cx, styleOf } from './cx';
+import { cx, styleOf } from '../shared/cx';
 import {
   leastOf,
   mostOf,
@@ -13,14 +13,14 @@ import {
   writerOf,
   type ChartColor,
   type ChartFormat,
-} from './data';
-import { Numbers } from './numbers';
-import { busyOf, isShown, stateOf, type StateProps } from './state';
-import { TAPPED } from './tapped';
-import { useQuiet } from './useQuiet';
+} from '../shared/data';
+import { Numbers } from '../shared/numbers';
+import { busyOf, isShown, stateOf, type StateProps } from '../shared/state';
+import { TAPPED } from '../shared/tapped';
+import { useQuiet } from '../shared/useQuiet';
 
 // The chart colors, which are no class
-import './colors.module.css';
+import '../shared/colors.module.css';
 import s from './heatmap.module.css';
 
 export type HeatmapRow = {

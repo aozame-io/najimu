@@ -3,7 +3,7 @@
 import { useLocale } from '#core';
 import type { ReactElement, ReactNode } from '#jsx';
 
-import { Columns } from './columns';
+import { Columns } from '../basic/columns';
 import { cx, heightOf, markOf, styleOf, type ChartHeight } from './cx';
 import {
   axisWriterOf,

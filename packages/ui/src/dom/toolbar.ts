@@ -1,9 +1,9 @@
-import { cx, h, toggleClass, type Attrs, type Child } from '../src/dom';
-import { hrefOf } from '../src/href';
+import { cx, h, toggleClass, type Attrs, type Child } from '../shared/dom';
+import { hrefOf } from '../shared/href';
 import { iconIn, type PartAttrs, type IconSource } from './icon';
 import { menuBody, menuCheckbox, menuDetails } from './menu';
 
-import s from '../src/toolbar.module.css';
+import s from '../shared/toolbar.module.css';
 
 type ToolLook = {
   /** Highlights a tool that has no `aria-pressed`: one that opens a menu, while something in it is on. */

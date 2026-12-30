@@ -11,8 +11,8 @@ import { expect, fn, waitFor, within } from '@soroe/soroe/test';
 
 import { useState } from '#jsx';
 
-import { Expenses } from './guideApp';
-import { inEnglish } from './language';
+import { Expenses } from '../shared/guideApp';
+import { inEnglish } from '../shared/language';
 
 /**
  * Makes the steps of a `Guide` on the screen itself, without writing code. For the people in your team

@@ -1,8 +1,8 @@
 /** Icons as DOM, from the drawings of `@najimu/icons/drawings` or from any other `<svg>`. */
-import { cx, h } from '../src/dom';
-import { drawIcon, type IconSize } from '../src/icons';
+import { cx, h } from '../shared/dom';
+import { drawIcon, type IconSize } from '../shared/icons';
 
-import s from '../src/icons.module.css';
+import s from '../shared/icons.module.css';
 
 const IN_SOLID = 'var(--najimu-icon-solid, 0)';
 const SEEN_IN_SOLID = `opacity:${IN_SOLID}`;

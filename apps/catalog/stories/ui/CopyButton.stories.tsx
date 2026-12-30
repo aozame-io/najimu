@@ -4,8 +4,8 @@ import { CopyButton, Stack, type CopyButtonProps } from '@najimu/ui/preact';
 import type { Meta, StoryObj } from '@soroe/soroe';
 import { expect } from '@soroe/soroe/test';
 
-import { inEnglish } from './language';
-import { HILLS } from './pictures';
+import { inEnglish } from '../shared/language';
+import { HILLS } from '../shared/pictures';
 
 /**
  * Puts a text or a picture on the clipboard.

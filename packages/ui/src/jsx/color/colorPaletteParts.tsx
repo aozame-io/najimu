@@ -4,7 +4,7 @@ import { wordsOf } from '#core/internal';
 import { CheckIcon, CloseIcon } from '#icons';
 import { useContext, useState } from '#jsx';
 
-import { contrastOf, inkOn, parseCode } from '../../src/colorSpaces';
+import { contrastOf, inkOn, parseCode } from '../../shared/colorSpaces';
 import { Select } from '../forms/field';
 import type { FieldEvent } from '../forms/input';
 import { Icon } from '../icons/icon';

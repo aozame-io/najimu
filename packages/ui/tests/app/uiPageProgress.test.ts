@@ -1,11 +1,11 @@
 /** The line along the top of the window while the app goes to another page. */
 import { afterEach, expect, test } from 'bun:test';
 
-import { flush, setupDom, waitFor } from '../../../../tests/dom';
-import { clear, draw, one } from '../../../../tests/stage';
+import { flush, setupDom, waitFor } from '../../../../tests/support/dom';
+import { clear, draw, one } from '../../../../tests/support/stage';
 
 setupDom();
-const ui = await import('../../jsx/index');
+const ui = await import('../../src/jsx/index');
 
 afterEach(clear);
 const said = (): string => one('[role="status"]').textContent;

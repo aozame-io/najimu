@@ -2,7 +2,7 @@
 import { describe, expect, test } from 'bun:test';
 import { join } from 'node:path';
 
-import { describeUi } from '../../../site/ui/props';
+import { describeUi } from '../../site/ui/props';
 import { GROUPS } from '../docs/componentList';
 import { COMPONENT_TITLES } from '../docs/componentTitles';
 import { NAMES, TITLES } from '../texts/labels';
@@ -46,7 +46,7 @@ describe.each(['ja', 'zh'])('%s', (language) => {
     );
     expect(texts.length).toBeGreaterThan(100);
     expect([...new Set(missing)]).toEqual([]);
-    // The tables of the guide use the same translations (site/ui/props.ts)
+    // The tables of the guide use the same translations (apps/site/ui/props.ts)
     const inGuide = [...describeUi().values()].flatMap(({ props }) =>
       props.map((p) => p.description),
     );

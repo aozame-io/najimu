@@ -5,7 +5,7 @@ import { useEffect, useRef, type ReactNode } from '#jsx';
 import { cx } from '#ui/internal';
 
 import { useMiniWindowStore, useSnapshot } from './miniWindow';
-import { enMedia } from './wordsMedia';
+import { enMedia } from '../pictures/wordsMedia';
 
 import s from './miniWindow.module.css';
 

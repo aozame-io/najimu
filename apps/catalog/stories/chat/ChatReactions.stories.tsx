@@ -24,11 +24,11 @@ import { expect, waitFor } from '@soroe/soroe/test';
 
 import { useState } from '#jsx';
 
-import { inEnglish } from './language';
-import { toggled } from './messenger/talks';
-import { HILLS } from './pictures';
+import { inEnglish } from '../shared/language';
+import { toggled } from '../screens/messenger/talks';
+import { HILLS } from '../shared/pictures';
 
-import s from './layout.module.css';
+import s from '../shared/layout.module.css';
 
 /**
  * What people need to talk with each other, around the parts of `Chat`: reactions, replies, who has

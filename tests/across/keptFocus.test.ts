@@ -1,13 +1,13 @@
 /** Where the focus goes when "Try again" goes away. */
 import { afterEach, describe, expect, test } from 'bun:test';
 
-import { flush, setupDom } from '../dom';
-import { clear, draw, one } from '../stage';
+import { flush, setupDom } from '../support/dom';
+import { clear, draw, one } from '../support/stage';
 
 setupDom();
-const { jsx, jsxs, Fragment } = await import('../preact');
+const { jsx, jsxs, Fragment } = await import('../support/preact');
 const ui = {
-  ...(await import('../../packages/ui/jsx/index')),
+  ...(await import('../../packages/ui/src/jsx/index')),
   ...(await import('../../packages/chat/src/index')),
 };
 

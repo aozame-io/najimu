@@ -8,8 +8,8 @@ import { mkdtemp, rm } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 
-import { markPure } from '../scripts/library/pure';
-import { install, PACK_TIME } from './packed';
+import { markPure } from '../../scripts/library/pure';
+import { install, PACK_TIME } from '../support/packed';
 
 const PACKAGES =
   'barcode cards charts chat code core dashboard devtools files heic icons maps markdown media model office organization pdf street-map ui'.split(

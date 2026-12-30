@@ -11,10 +11,10 @@ import {
   type ReactNode,
 } from '#jsx';
 
-import { checkedOf, cx } from '../../src/dom';
+import { checkedOf, cx } from '../../shared/dom';
 import { lookOf, type Look, type LookProps } from '../lib/look';
 
-import s from '../../src/field.module.css';
+import s from '../../shared/field.module.css';
 
 /** The kinds of `<input>` that take a line of text. The others have a component of their own, or are buttons. */
 type TextType =

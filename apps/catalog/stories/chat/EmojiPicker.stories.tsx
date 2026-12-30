@@ -15,9 +15,9 @@ import { expect, fn, waitFor } from '@soroe/soroe/test';
 
 import { useRef, useState } from '#jsx';
 
-import { inEnglish } from './language';
+import { inEnglish } from '../shared/language';
 
-import s from './layout.module.css';
+import s from '../shared/layout.module.css';
 
 /**
  * All emoji to choose from, with a search by name.

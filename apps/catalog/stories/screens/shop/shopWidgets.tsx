@@ -3,7 +3,7 @@
 import { BarList, DonutChart, Heatmap, LineChart, Sparkline } from '@najimu/charts/preact';
 import { Badge, DataTable, Stat, useLocale, type Column } from '@najimu/ui/preact';
 
-import { translated } from '../language';
+import { translated } from '../../shared/language';
 import {
   before,
   byHour,

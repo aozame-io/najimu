@@ -1,10 +1,10 @@
 /**
  * Najimu の説明動画（字幕と読み上げつきの MP4）を撮る（`mise run demo:record`）。作りは Soroe のデモにならった。
  *
- * 撮る道具は @aozame/dev-tools/film。サンプルアプリ（samples/）とガイドを今の部品で組み立て、見えない Chrome で操作しながら撮る。台本は demo/intro.ts。
+ * 撮る道具は @aozame/dev-tools/film。サンプルアプリ（apps/samples/）とガイドを今の部品で組み立て、見えない Chrome で操作しながら撮る。台本は demo/intro.ts。
  * 部品や見た目を変えたら、もう一度回せば今の画面で撮り直せる。ffmpeg が要る。
  *
- * 使い方: bun scripts/demo.ts [--voice mio|yamato] [出すファイル（既定は demo-videos/ja/about.mp4）]
+ * 使い方: bun scripts/demo/demo.ts [--voice mio|yamato] [出すファイル（既定は demo-videos/ja/about.mp4）]
  */
 import { mkdir, rm } from 'node:fs/promises';
 import { dirname, join, normalize, resolve } from 'node:path';
@@ -14,18 +14,18 @@ import { loadVoice, showPointer, startRecording } from '@aozame/dev-tools/film';
 import { currentChannel, buildDocs } from '@najimu/docs';
 import { chromium, type Page } from '@playwright/test';
 
-import { buildSamples } from '../samples/build';
-import config from '../site/docs.config';
-import { previews } from '../site/guide/previews';
-import { writeJapaneseFont } from '../site/japaneseFont';
-import { BASE } from '../site/meta';
-import { demoFonts } from './demo/fonts';
-import { intro, OPENING } from './demo/intro';
-import { appIn, drawPoster, prepareScreen, screenPage, SIZE, writeCaption } from './demo/screen';
-import { createStage } from './demo/stage';
-import { packAll } from './packAll';
+import { buildSamples } from '../../apps/samples/build';
+import config from '../../apps/site/docs.config';
+import { previews } from '../../apps/site/guide/previews';
+import { writeJapaneseFont } from '../../apps/site/japaneseFont';
+import { BASE } from '../../apps/site/meta';
+import { demoFonts } from './fonts';
+import { intro, OPENING } from './intro';
+import { appIn, drawPoster, prepareScreen, screenPage, SIZE, writeCaption } from './screen';
+import { createStage } from './stage';
+import { packAll } from '../library/packAll';
 
-const root = resolve(import.meta.dir, '..');
+const root = resolve(import.meta.dir, '../..');
 const { values, positionals } = parseArgs({
   args: process.argv.slice(2),
   allowPositionals: true,
@@ -36,7 +36,7 @@ if (voice !== 'mio' && voice !== 'yamato') throw new Error('--voice は mio | ya
 const file = resolve(positionals[0] ?? join(root, 'demo-videos/ja/about.mp4'));
 
 // react が見つかるように、リポジトリの中に置く
-const out = join(root, 'site/.build/cache/demo');
+const out = join(root, 'apps/site/.build/cache/demo');
 const site = join(out, 'site');
 const guide = join(out, 'guide');
 const packed = join(out, 'packed');
@@ -52,7 +52,7 @@ const READINGS = [
   ['開い', 'ヒライ'],
 ] as const;
 
-/** 公開するサイト（scripts/site.ts）と同じ順。buildDocs は出す先を作り直すので、書体はそのあとに置く */
+/** 公開するサイト（scripts/site/site.ts）と同じ順。buildDocs は出す先を作り直すので、書体はそのあとに置く */
 async function buildGuide(): Promise<void> {
   await previews();
   await buildDocs({ ...config, out: guide }, { root, channel: currentChannel(config, {}) });

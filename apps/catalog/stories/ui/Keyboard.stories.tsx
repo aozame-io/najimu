@@ -17,7 +17,7 @@ import { expect, fn } from '@soroe/soroe/test';
 
 import { useState } from '#jsx';
 
-import { inEnglish } from './language';
+import { inEnglish } from '../shared/language';
 
 /**
  * A keyboard on the screen, for a kiosk, a PIN, a touch screen or a game.

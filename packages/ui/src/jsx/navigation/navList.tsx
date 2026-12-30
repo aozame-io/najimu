@@ -4,8 +4,8 @@ import { safeHref, wordsOf } from '#core/internal';
 import { ChevronDownIcon } from '#icons';
 import { useContext, useEffect, useId, useRef, type ReactNode } from '#jsx';
 
-import { cx } from '../../src/dom';
-import type { KeyEvent } from '../../src/keys';
+import { cx } from '../../shared/dom';
+import type { KeyEvent } from '../../shared/keys';
 import { IconButton } from '../buttons/button';
 import { Icon } from '../icons/icon';
 import { VisuallyHidden } from '../layout/layout';

@@ -1,4 +1,4 @@
-import type { TOKENS } from '../../theme/tokenNames';
+import type { TOKENS } from '../../../packages/theme/tokenNames';
 
 export type TokenGroup = keyof typeof TOKENS;
 /** `--najimu-bg` and the others, of all groups. */

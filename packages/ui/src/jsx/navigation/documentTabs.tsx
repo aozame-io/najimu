@@ -12,8 +12,8 @@ import {
   type DragOptions,
   type DragTransfer,
 } from '../../drag/index';
-import { cx } from '../../src/dom';
-import { onTabKey, type KeyEvent } from '../../src/keys';
+import { cx } from '../../shared/dom';
+import { onTabKey, type KeyEvent } from '../../shared/keys';
 import { Icon } from '../icons/icon';
 import { VisuallyHidden } from '../layout/layout';
 import { ariaBool } from '../lib/aria';
@@ -25,7 +25,7 @@ import { showTab, wheelAlong } from './documentTabsScroll';
 import { panelId, tabId } from './tabIds';
 import { enTabs } from './wordsTabs';
 
-import b from '../../src/button.module.css';
+import b from '../../shared/button.module.css';
 import s from './documentTabs.module.css';
 
 const useWords = /* @__PURE__ */ wordsOf(enTabs);

@@ -4,13 +4,13 @@ import { NEW_TAB } from '#core/internal';
 import { SheetView } from '#files';
 import { useState, type ReactNode } from '#jsx';
 
-import { cx } from './cx';
+import { cx } from '../shared/cx';
 import type { SheetData } from './sheet';
 import type { XlsxComments } from './useXlsxComments';
 import type { Workbook } from './workbook';
 import { cellStyle, columnName } from './xlsxLook';
 
-import s from './office.module.css';
+import s from '../shared/office.module.css';
 
 export type XlsxSheetProps = {
   book: Workbook;

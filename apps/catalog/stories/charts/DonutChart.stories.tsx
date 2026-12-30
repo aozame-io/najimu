@@ -3,8 +3,8 @@ import { DonutChart, type DonutChartProps } from '@najimu/charts/preact';
 import type { Meta, StoryObj } from '@soroe/soroe';
 import { expect, fn } from '@soroe/soroe/test';
 
-import { SOURCES } from './chartData';
-import { inEnglish } from './language';
+import { SOURCES } from '../shared/chartData';
+import { inEnglish } from '../shared/language';
 
 /**
  * The parts of a whole as a ring, with the number and the share of each part beside it.

@@ -80,7 +80,7 @@ run = "bunx --bun dev-tools conventions"
 [tasks."lint:ja"]
 description = "docs/ja の文章のうち、必ず直すもの（文末のコロン・表記のゆれ・表示されない太字）を yomiyasu で調べる（python3 が要る）。ほかの見直し候補は docs:ja"
 depends = ["setup"]
-run = "bun scripts/japaneseDocs.ts --lint"
+run = "bun scripts/docs/japaneseDocs.ts --lint"
 
 [tasks."lint:actions"]
 description = "GitHub Actions のワークフローの書き間違い（arbitre）と、危ない書き方（zizmor。ネットワークを使わない検査だけ）"
@@ -97,7 +97,7 @@ description = "型チェック（Preact・React・hono のそれぞれとして�
 depends = ["setup"]
 run = [
   "bun check --no-script -p .",
-  "bun check --no-script -p packages/catalog",
+  "bun check --no-script -p apps/catalog",
   "bun scripts/typecheck.ts",
 ]
 
@@ -106,35 +106,35 @@ description = "試験（ブラウザーを使う。初回は全部のパッケ�
 depends = ["setup"]
 # check では、CPU を使い切る検査が終わってから始める。並べると、CI の 4 コアでは試験が何秒も止まる
 wait_for = ["lint", "lint:css", "lint:ja", "lint:unused", "typecheck"]
-# 時間のかかる packages/catalog/tests/a11y*.test.ts は test:a11y が回す
+# 時間のかかる apps/catalog/tests/a11y*.test.ts は test:a11y が回す
 # 制限時間は、止まってしまった試験に気づくためのもの。CI ではほかの検査と CPU を取り合い、1 秒の試験に 20 秒かかることがある
-run = "bun test --parallel --timeout 60000 --path-ignore-patterns='e2e/**' --path-ignore-patterns='packages/catalog/tests/a11y*'"
+run = "bun test --parallel --timeout 60000 --path-ignore-patterns='e2e/**' --path-ignore-patterns='apps/catalog/tests/a11y*'"
 
 [tasks."test:stories"]
 description = "カタログの全部の見本を Chrome で描いて、play と a11y を確かめる（soroe test）"
 depends = ["setup"]
-dir = "packages/catalog"
+dir = "apps/catalog"
 run = "bunx --bun soroe test"
 
 [tasks."test:stories:react"]
 description = "カタログの全部の見本を、npm に出す形の部品と React で描いて、play を確かめる。引数は soroe test に渡る（例: `mise run test:stories:react -- Dialog`）"
 depends = ["setup"]
-run = "bun packages/catalog/packed.ts react"
+run = "bun apps/catalog/packed.ts react"
 
 [tasks."test:stories:hono"]
 description = "test:stories:react と同じことを hono/jsx で"
 depends = ["setup"]
-run = "bun packages/catalog/packed.ts hono"
+run = "bun apps/catalog/packed.ts hono"
 
 [tasks."test:a11y"]
 description = "カタログの全部の見本を、ダークテーマ・ハイコントラスト・幅 320px で確かめる（axe、フォーカスの線、はみ出し）。小さい画面での小窓と、狭い場所に置いたときの幅も"
 depends = ["setup"]
-run = "bun test --parallel --timeout 20000 packages/catalog/tests/a11y"
+run = "bun test --parallel --timeout 20000 apps/catalog/tests/a11y"
 
 [tasks."test:docs"]
 description = "docs:check に加えて、ガイドの中で動く見本（live）を明暗の両方で Chrome に描いて、エラーと a11y を確かめる"
 depends = ["setup"]
-run = "bun scripts/docsSnippets.ts --test"
+run = "bun scripts/docs/docsSnippets.ts --test"
 
 [tasks."test:e2e"]
 description = "カタログの見本（小さいアプリ、ファイル一覧、アイコン）を、Preact と React の両方で、本物の Chrome で人のように動かす（Playwright）"
@@ -178,17 +178,17 @@ run = "bun e2e/screenReader/install.ts"
 [tasks."ui:icons"]
 description = "アイコンピッカーの英語の名前と検索語を、packages/icons/src/icons.ts のコメントから書き出し直す。アイコンを足したときに走らせる。日本語と中国語の名前は、隣の ja.ts と zh.ts に手で足す"
 depends = ["setup"]
-run = "bun scripts/iconNames.ts"
+run = "bun scripts/data/iconNames.ts"
 
 [tasks."ui:emoji"]
-description = "絵文字ピッカーのデータ（packages/chat/src/emojiData）を、Unicode の公式データから書き出し直す。Unicode が絵文字を足したときに、scripts/emojiData.ts の版を上げて走らせる"
+description = "絵文字ピッカーのデータ（packages/chat/src/emoji/emojiData）を、Unicode の公式データから書き出し直す。Unicode が絵文字を足したときに、scripts/data/emojiData.ts の版を上げて走らせる"
 depends = ["setup"]
-run = "bun scripts/emojiData.ts"
+run = "bun scripts/data/emojiData.ts"
 
 [tasks."maps:data"]
 description = "地図のデータ（packages/maps/src/data）を Natural Earth から作り直す。Natural Earth の版が上がったときに走らせる"
 depends = ["setup"]
-run = "bun scripts/mapData.ts"
+run = "bun scripts/data/mapData.ts"
 
 [tasks.pack]
 description = "npm に出す形を dist/<フォルダ名> に書き出して、出せる形か確かめる（pack.ts のあるパッケージ全部）"
@@ -210,65 +210,65 @@ run = "bun scripts/release.ts register"
 tools = { node = "26.15.1" }
 
 [tasks."dev:samples"]
-description = "サンプルアプリ（samples/）を npm に出す形の部品で組み立てて開く。直したら起こし直す"
-run = "bun samples/serve.ts 6317"
+description = "サンプルアプリ（apps/samples/）を npm に出す形の部品で組み立てて開く。直したら起こし直す"
+run = "bun apps/samples/serve.ts 6317"
 
 [tasks."dev:catalog"]
-description = "カタログ（packages/catalog）を Preact で開く"
+description = "カタログ（apps/catalog）を Preact で開く"
 depends = ["setup"]
-dir = "packages/catalog"
+dir = "apps/catalog"
 run = "bunx --bun soroe dev"
 
 [tasks."demo:record"]
-description = "Najimu の説明動画（字幕と読み上げつきの MP4）を demo-videos/ja/about.mp4 に撮る。サンプルアプリを今の部品で組み立てて、見えない Chrome で動かす。台本は scripts/demo/intro.ts。ガイドのトップに出すものは site/video/ にある。ffmpeg が要る。初めに声のモデル 約 10 MB を取る。再生前の静止画（WebP）も、同じ名前で書く"
+description = "Najimu の説明動画（字幕と読み上げつきの MP4）を demo-videos/ja/about.mp4 に撮る。サンプルアプリを今の部品で組み立てて、見えない Chrome で動かす。台本は scripts/demo/intro.ts。ガイドのトップに出すものは apps/site/video/ にある。ffmpeg が要る。初めに声のモデル 約 10 MB を取る。再生前の静止画（WebP）も、同じ名前で書く"
 depends = ["setup"]
-run = "bun scripts/demo.ts"
+run = "bun scripts/demo/demo.ts"
 
 [tasks."catalog:compare"]
-description = "カタログを、分かれる前の main と見くらべられる形で site/.build/preview に作る（PR では preview.yml が公開する）"
+description = "カタログを、分かれる前の main と見くらべられる形で apps/site/.build/preview に作る（PR では preview.yml が公開する）"
 depends = ["setup"]
 # 引数は比べる相手のブランチ（例: `mise run catalog:compare -- origin/main`）
-run = "bun scripts/catalogPreview.ts"
+run = "bun scripts/site/catalogPreview.ts"
 
 [tasks."catalog:compare:open"]
 description = "catalog:compare で作ったカタログを開く。変わった見本の一覧は「Review」から"
 depends = ["setup"]
-run = "bunx --bun soroe preview -o site/.build/preview"
+run = "bunx --bun soroe preview -o apps/site/.build/preview"
 
 [tasks."docs:check"]
 description = "docs/ のコードを、npm に出す形の部品に当てて型を確かめる"
 depends = ["setup"]
-run = "bun scripts/docsSnippets.ts"
+run = "bun scripts/docs/docsSnippets.ts"
 
 [tasks."docs:ja"]
 description = "main から変えた docs/ja のページを yomiyasu にかけ、読みにくい所と、意味が変わったかもしれない所を並べる（python3 が要る）。ページを名指しするなら `mise run docs:ja -- docs/ja/forms.md`"
 depends = ["setup"]
-run = "bun scripts/japaneseDocs.ts"
+run = "bun scripts/docs/japaneseDocs.ts"
 
 [tasks."docs:translated"]
 description = "無い訳と古くなった訳（docs/ja・docs/zh）を並べる。ページを渡すと「今の原文から訳した」印を付ける"
 depends = ["setup"]
-run = "bun scripts/docsTranslations.ts"
+run = "bun scripts/docs/docsTranslations.ts"
 
 [tasks."site:dev"]
 description = "ガイドのサイト（docs/ を site/ で表示）を開く。docs/ と site/ を直すと読み直す。カタログは入らない"
 depends = ["setup"]
-run = "bun --watch scripts/siteDev.ts"
+run = "bun --watch scripts/site/siteDev.ts"
 
 [tasks."site:build"]
-description = "ガイドとカタログを site/.build/dist にビルドする。切れたリンク、目次に無いページ、訳と原文の食い違いで落ちる"
+description = "ガイドとカタログを apps/site/.build/dist にビルドする。切れたリンク、目次に無いページ、訳と原文の食い違いで落ちる"
 depends = ["setup"]
-run = "bun scripts/site.ts"
+run = "bun scripts/site/site.ts"
 
 [tasks."site:channels"]
-description = "公開するサイトの全チャンネル（npm に出した版と main。site/channels.ts）を site/.build/channels にビルドする"
+description = "公開するサイトの全チャンネル（npm に出した版と main。apps/site/channels.ts）を apps/site/.build/channels にビルドする"
 depends = ["setup"]
-run = "bun scripts/siteChannels.ts"
+run = "bun scripts/site/siteChannels.ts"
 
 [tasks."site:preview"]
 description = "site:build で作ったサイトを開く"
 depends = ["setup"]
-run = "bun scripts/sitePreview.ts"
+run = "bun scripts/site/sitePreview.ts"
 
 [tasks."secrets:staged"]
 description = "コミットしようとしている差分に鍵が無いか（pre-commit）"

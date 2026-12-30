@@ -2,7 +2,7 @@
 /** @jsxImportSource #jsx */
 import { safeProps, type SafeProps } from '#core/internal';
 
-import { cx } from '../../src/dom';
+import { cx } from '../../shared/dom';
 
 import s from './heading.module.css';
 

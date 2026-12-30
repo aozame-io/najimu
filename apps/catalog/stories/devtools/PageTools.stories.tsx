@@ -4,7 +4,7 @@ import { Stack } from '@najimu/ui/preact';
 import type { Meta, StoryObj } from '@soroe/soroe';
 import { expect, waitFor } from '@soroe/soroe/test';
 
-import { inEnglish } from './language';
+import { inEnglish } from '../shared/language';
 
 const overlay = (name: string): Element | null => document.querySelector(`[data-najimu-${name}]`);
 

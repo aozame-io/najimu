@@ -1,14 +1,14 @@
 /** A drawer at the bottom: pulled down by its handle, and kept above the keyboard on the screen. */
 import { afterEach, describe, expect, test } from 'bun:test';
 
-import { flush, setupDom } from '../../../../tests/dom';
-import { clear, draw, one } from '../../../../tests/stage';
-import type { DragEnd, DragMove } from '../../jsx/lib/drag';
+import { flush, setupDom } from '../../../../tests/support/dom';
+import { clear, draw, one } from '../../../../tests/support/stage';
+import type { DragEnd, DragMove } from '../../src/jsx/lib/drag';
 
 setupDom();
-const ui = await import('../../jsx/index');
-const { followPointer } = await import('../../jsx/lib/drag');
-const { aboveKeyboard, closesAt, keyboardHeight } = await import('../../jsx/overlays/sheet');
+const ui = await import('../../src/jsx/index');
+const { followPointer } = await import('../../src/jsx/lib/drag');
+const { aboveKeyboard, closesAt, keyboardHeight } = await import('../../src/jsx/overlays/sheet');
 
 afterEach(clear);
 

@@ -1,8 +1,8 @@
 /** A value as the console of `runCode` writes it. */
 import { describe, expect, test } from 'bun:test';
 
-import { setupDom } from '../../../tests/dom';
-import { textOf } from '../src/sandboxText';
+import { setupDom } from '../../../tests/support/dom';
+import { textOf } from '../src/codeRunner/sandboxText';
 
 setupDom();
 

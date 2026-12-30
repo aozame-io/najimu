@@ -1,7 +1,7 @@
 /** アプリの書き方を新しい props に直すスクリプト（scripts/rewriteLooks.ts）。 */
 import { describe, expect, test } from 'bun:test';
 
-import { findings, rewritten } from '../scripts/rewriteLooks';
+import { findings, rewritten } from '../../scripts/rewriteLooks';
 
 describe('what it rewrites', () => {
   test.each([

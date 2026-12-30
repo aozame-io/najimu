@@ -3,8 +3,8 @@ import { TrackList, type TrackListProps } from '@najimu/media/preact';
 import type { Meta, StoryObj } from '@soroe/soroe';
 import { expect, fn } from '@soroe/soroe/test';
 
-import { inEnglish } from './language';
-import { sampleTracks } from './sampleTracks';
+import { inEnglish } from '../shared/language';
+import { sampleTracks } from '../shared/sampleTracks';
 
 /**
  * The tracks of an album or a playlist.

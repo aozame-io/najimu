@@ -1,5 +1,5 @@
 /** Reads a number format of Excel (`#,##0.00;[Red]-0.0%`, `yyyy"年"m"月"`) into its pieces. */
-import { hexColor, OLD } from './colors';
+import { hexColor, OLD } from '../shared/colors';
 
 type DateField = 'y' | 'm' | 'd' | 'h' | 'minute' | 's' | 'g' | 'e' | 'aaa';
 

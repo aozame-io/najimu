@@ -13,7 +13,7 @@ type Job = {
   steps: { run: string; env: Record<string, string> }[];
 };
 
-const file = join(import.meta.dir, '../.github/workflows/ci.yml');
+const file = join(import.meta.dir, '../../.github/workflows/ci.yml');
 const { jobs } = Bun.YAML.parse(await Bun.file(file).text()) as { jobs: Record<string, Job> };
 const step = jobs['mergeable']?.steps[0];
 const table = step?.env['JOBS'] ?? '';

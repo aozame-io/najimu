@@ -4,7 +4,7 @@ import { Card, Grid } from '@najimu/ui/preact';
 import type { Meta, StoryObj } from '@soroe/soroe';
 import { expect } from '@soroe/soroe/test';
 
-import { inEnglish } from './language';
+import { inEnglish } from '../shared/language';
 
 /**
  * How well a service keeps to its goal (an SLO), and how much of its error budget is left: what may still

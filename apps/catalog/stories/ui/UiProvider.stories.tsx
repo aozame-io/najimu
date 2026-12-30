@@ -20,9 +20,9 @@ import { expect, fn, waitFor } from '@soroe/soroe/test';
 
 import { useState } from '#jsx';
 
-import { inEnglish } from './language';
+import { inEnglish } from '../shared/language';
 
-import surface from './surface.module.css';
+import surface from '../shared/surface.module.css';
 
 /**
  * One goes around the whole app. Language, country and theme reach every component in it.

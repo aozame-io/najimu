@@ -7,15 +7,15 @@ import { useMemo, type ReactNode } from '#jsx';
 import { Button } from '#ui';
 import { Icon } from '#ui/internal';
 
-import type { CommentAreaProps } from './commentArea';
-import { CommentPin } from './commentMarks';
-import type { Comments } from './commentTypes';
+import type { CommentAreaProps } from '../comments/commentArea';
+import { CommentPin } from '../comments/commentMarks';
+import type { Comments } from '../comments/commentTypes';
 import type { JsonNode } from './json';
 import { itemWith, type JsonItem } from './jsonItems';
 import { locateValues, placeOfValue, type JsonPlace } from './jsonPlaces';
-import { useComments } from './useComments';
-import { enComments } from './wordsComments';
-import { enViewers } from './wordsViewers';
+import { useComments } from '../comments/useComments';
+import { enComments } from '../comments/wordsComments';
+import { enViewers } from '../viewers/wordsViewers';
 
 const useWords = /* @__PURE__ */ wordsOf(enComments, enViewers);
 

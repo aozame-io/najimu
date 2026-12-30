@@ -2,9 +2,9 @@
 /** @jsxImportSource #jsx */
 import type { ReactNode } from '#jsx';
 
-import { cx } from '../../src/dom';
+import { cx } from '../../shared/dom';
 
-import s from '../../src/table.module.css';
+import s from '../../shared/table.module.css';
 
 export type TableProps = {
   /** What the rows are, for screen readers. */

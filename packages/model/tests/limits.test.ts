@@ -5,7 +5,7 @@ import { describe, expect, test } from 'bun:test';
 import * as three from 'three';
 import { zipSync } from 'three/addons/libs/fflate.module.js';
 
-import { setupDom } from '../../../tests/dom';
+import { setupDom } from '../../../tests/support/dom';
 import { glb } from '../../../tests/samples/sampleGlb';
 import { bracket } from '../../../tests/samples/sampleModel';
 import type { ModelFormat } from '../src/engine';

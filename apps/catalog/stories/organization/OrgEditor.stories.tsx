@@ -11,8 +11,8 @@ import { expect, waitFor } from '@soroe/soroe/test';
 
 import { useState } from '#jsx';
 
-import { inEnglish } from './language';
-import { ORG } from './organization/data';
+import { inEnglish } from '../shared/language';
+import { ORG } from '../screens/organization/data';
 
 /**
  * The departments of an organization with the people in them, to be put in order.

@@ -5,10 +5,10 @@ import { Avatar, IconButton, LinkCard, Stack, type LinkCardProps } from '@najimu
 import type { Meta, StoryObj } from '@soroe/soroe';
 import { expect, waitFor } from '@soroe/soroe/test';
 
-import { inEnglish } from './language';
-import { CUP, HILLS } from './pictures';
+import { inEnglish } from '../shared/language';
+import { CUP, HILLS } from '../shared/pictures';
 
-import s from './layout.module.css';
+import s from '../shared/layout.module.css';
 
 /**
  * A link with what the page behind it says about itself, for where people paste links: messages, notes,

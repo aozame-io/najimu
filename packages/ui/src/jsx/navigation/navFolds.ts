@@ -1,7 +1,7 @@
 /** Which parts of a `NavList` are open, and what the arrows do in it. */
 import { useEffect, useLayoutEffect, useState } from '#jsx';
 
-import type { KeyEvent } from '../../src/keys';
+import type { KeyEvent } from '../../shared/keys';
 import { recall, remember } from '../lib/remembered';
 import { branchesOf, idOf, pathToCurrent, type NavEntry } from './navEntries';
 

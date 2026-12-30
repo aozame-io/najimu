@@ -1,6 +1,6 @@
 /** @jsxRuntime automatic */
 /** @jsxImportSource #jsx */
-import type { FileViewer } from './fileReading';
+import type { FileViewer } from '../preview/fileReading';
 import { FontViewer } from './fontViewer';
 
 import s from './fontViewer.module.css';

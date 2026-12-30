@@ -1,8 +1,8 @@
 /** The drawn viewer: comments on places of the model, and on a view of it. */
 import { afterEach, beforeEach, describe, expect, mock, test } from 'bun:test';
 
-import { waitFor } from '../../../tests/dom';
-import { all, clear, named, one } from '../../../tests/stage';
+import { waitFor } from '../../../tests/support/dom';
+import { all, clear, named, one } from '../../../tests/support/stage';
 import type { ModelViewerProps } from '../src/modelViewer';
 import type { ModelPlace } from '../src/useModelComments';
 import { box, key, press, show } from './drawn';

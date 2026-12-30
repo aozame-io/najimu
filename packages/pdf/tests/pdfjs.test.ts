@@ -7,7 +7,7 @@ import { afterAll, beforeAll, describe, expect, spyOn, test } from 'bun:test';
 
 import { createCanvas, Path2D } from '@napi-rs/canvas';
 
-import { setupDom } from '../../../tests/dom';
+import { setupDom } from '../../../tests/support/dom';
 import { REPORT, samplePdf } from '../../../tests/samples/samplePdf';
 import { PdfError, type PdfFile } from '../src/engine';
 

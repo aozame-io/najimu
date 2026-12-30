@@ -10,7 +10,7 @@ import {
 } from '#icons';
 import type { ReactNode } from '#jsx';
 
-import { cx } from '../../src/dom';
+import { cx } from '../../shared/dom';
 import { Icon } from '../icons/icon';
 import { VisuallyHidden } from '../layout/layout';
 import { enActions } from '../words/wordsActions';

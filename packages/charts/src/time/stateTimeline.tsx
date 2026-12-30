@@ -2,22 +2,22 @@
 /** @jsxImportSource #jsx */
 import { useLocale } from '#core';
 
-import { cx, styleOf } from './cx';
-import { writerOf, type ChartColor } from './data';
-import { meantColor, type ChartTone } from './levels';
-import { Numbers } from './numbers';
+import { cx, styleOf } from '../shared/cx';
+import { writerOf, type ChartColor } from '../shared/data';
+import { meantColor, type ChartTone } from '../shared/levels';
+import { Numbers } from '../shared/numbers';
 import { RowName } from './rowName';
-import { placeOf } from './scale';
-import { busyOf, isShown, stateOf, type StateProps } from './state';
+import { placeOf } from '../shared/scale';
+import { busyOf, isShown, stateOf, type StateProps } from '../shared/state';
 import { shareOfState, spansOf } from './stateSpans';
-import { TAPPED } from './tapped';
+import { TAPPED } from '../shared/tapped';
 import { momentWriterOf, periodScaleOf, timeAxisWriterOf, timeIn } from './times';
-import { useQuiet } from './useQuiet';
-import { useNumberWords } from './words';
+import { useQuiet } from '../shared/useQuiet';
+import { useNumberWords } from '../words';
 
 // The chart colors, which are no class
-import './colors.module.css';
-import chart from './chart.module.css';
+import '../shared/colors.module.css';
+import chart from '../shared/chart.module.css';
 import s from './stateTimeline.module.css';
 
 export type TimelineState = {

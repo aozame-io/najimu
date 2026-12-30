@@ -3,8 +3,8 @@ import { Gallery, type GalleryProps } from '@najimu/media/preact';
 import type { Meta, StoryObj } from '@soroe/soroe';
 import { expect, waitFor } from '@soroe/soroe/test';
 
-import { inEnglish } from './language';
-import { CACTUS, CUP, HILLS, HOUSES, LIGHTHOUSE, SAILS } from './pictures';
+import { inEnglish } from '../shared/language';
+import { CACTUS, CUP, HILLS, HOUSES, LIGHTHOUSE, SAILS } from '../shared/pictures';
 
 /**
  * Pictures in a grid.

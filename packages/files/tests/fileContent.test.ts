@@ -1,9 +1,9 @@
 /** What is in a file: the viewer for it, its bytes, and what stands there until or unless they come. */
 import { afterEach, beforeEach, describe, expect, mock, test } from 'bun:test';
 
-import { flush, setupDom, waitFor } from '../../../tests/dom';
-import { all, clear, draw, one } from '../../../tests/stage';
-import { bytesOf, TooLargeError, viewerFor } from '../src/fileReading';
+import { flush, setupDom, waitFor } from '../../../tests/support/dom';
+import { all, clear, draw, one } from '../../../tests/support/stage';
+import { bytesOf, TooLargeError, viewerFor } from '../src/preview/fileReading';
 import type { FileContentProps, FileSource, FileViewer } from '../src/index';
 
 setupDom();

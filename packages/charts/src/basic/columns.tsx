@@ -2,10 +2,10 @@
 /** @jsxImportSource #jsx */
 import { useState, type ReactElement } from '#jsx';
 
-import { cx } from './cx';
-import type { ChartRow, ChartSeries } from './data';
+import { cx } from '../shared/cx';
+import type { ChartRow, ChartSeries } from '../shared/data';
 
-import s from './chart.module.css';
+import s from '../shared/chart.module.css';
 
 type ColumnsProps = {
   label: string;

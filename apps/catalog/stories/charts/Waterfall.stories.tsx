@@ -3,7 +3,7 @@ import { Waterfall, type WaterfallProps } from '@najimu/charts/preact';
 import type { Meta, StoryObj } from '@soroe/soroe';
 import { expect } from '@soroe/soroe/test';
 
-import { inEnglish } from './language';
+import { inEnglish } from '../shared/language';
 
 /**
  * How one number became another: what was added and what was taken away since last week.

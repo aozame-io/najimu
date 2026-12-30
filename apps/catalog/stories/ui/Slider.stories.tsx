@@ -5,7 +5,7 @@ import { expect, fn } from '@soroe/soroe/test';
 
 import { useState } from '#jsx';
 
-import { inEnglish } from './language';
+import { inEnglish } from '../shared/language';
 
 /**
  * Choose a value that is about right. For an exact one use `NumberField`.

@@ -1,9 +1,9 @@
-import { cx, h, type Attrs, type Child } from '../src/dom';
-import { hrefOf } from '../src/href';
-import { sizeClass, type Size } from '../src/look';
+import { cx, h, type Attrs, type Child } from '../shared/dom';
+import { hrefOf } from '../shared/href';
+import { sizeClass, type Size } from '../shared/look';
 import { iconIn, type PartAttrs, type IconSource } from './icon';
 
-import s from '../src/button.module.css';
+import s from '../shared/button.module.css';
 
 type ButtonLook = {
   /** `strong`: the one thing to do here. `quiet`: for a bar or a row. */

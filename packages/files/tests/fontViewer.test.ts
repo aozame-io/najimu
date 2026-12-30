@@ -2,8 +2,8 @@
 import { afterEach, beforeEach, describe, expect, mock, test } from 'bun:test';
 import { join } from 'node:path';
 
-import { flush, setupDom, waitFor } from '../../../tests/dom';
-import { all, clear, draw, named, one } from '../../../tests/stage';
+import { flush, setupDom, waitFor } from '../../../tests/support/dom';
+import { all, clear, draw, named, one } from '../../../tests/support/stage';
 import type { FontViewerProps } from '../src/index';
 import { fakeFonts } from './fakeFonts';
 import { cmapOf, fontOf, FONTS, format12, WOFF2 } from './fontBytes';

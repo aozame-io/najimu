@@ -1,8 +1,8 @@
 /** What the scatter chart takes. */
-import type { ChartHeight } from './cx';
-import type { ChartColor, ChartFormat, ChartMark, ChartRow } from './data';
-import type { StateProps } from './state';
-import type { TimeFormat } from './times';
+import type { ChartHeight } from '../shared/cx';
+import type { ChartColor, ChartFormat, ChartMark, ChartRow } from '../shared/data';
+import type { StateProps } from '../shared/state';
+import type { TimeFormat } from '../time/times';
 
 export type ScatterAxis = {
   /** The key of its number in each row of `data`. */

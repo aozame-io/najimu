@@ -5,7 +5,7 @@
  */
 import { join } from 'node:path';
 
-const TOKENS = join(import.meta.dir, '../../theme/src/tokens');
+const TOKENS = join(import.meta.dir, '../../../packages/theme/src/tokens');
 
 export async function tokensCss(): Promise<string> {
   const files = await Promise.all(

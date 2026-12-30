@@ -1,8 +1,8 @@
 /** Turning the globe: by a drag, a throw, a click and the keyboard, beside zooming. */
 import { afterEach, describe, expect, spyOn, test } from 'bun:test';
 
-import { setupDom, waitFor } from '../../../tests/dom';
-import { all, clear, draw, one } from '../../../tests/stage';
+import { setupDom, waitFor } from '../../../tests/support/dom';
+import { all, clear, draw, one } from '../../../tests/support/stage';
 import { placeAt, projectionOf } from '../src/geo/project';
 import type { WorldMapProps } from '../src/index';
 import { rolling } from '../src/rolling';

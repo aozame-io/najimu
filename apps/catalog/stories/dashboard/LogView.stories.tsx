@@ -6,8 +6,8 @@ import { expect, fn, userEvent } from '@soroe/soroe/test';
 
 import { useState } from '#jsx';
 
-import { inEnglish } from './language';
-import { linesOf } from './watchData';
+import { inEnglish } from '../shared/language';
+import { linesOf } from '../shared/watchData';
 
 const LINES = linesOf(60);
 

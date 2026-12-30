@@ -7,8 +7,8 @@ import { basename } from 'node:path';
 
 import { escapeHtml } from '@najimu/docs';
 
-import { PROPS_JA } from '../../packages/catalog/texts/propsJa';
-import { PROPS_ZH } from '../../packages/catalog/texts/propsZh';
+import { PROPS_JA } from '../../catalog/texts/propsJa';
+import { PROPS_ZH } from '../../catalog/texts/propsZh';
 import { translationOf, wordsIn } from '../locales';
 import { parseBlocks } from './blocks';
 import type { Described, Prop } from './props';
@@ -61,7 +61,7 @@ function propsTable({ name, props, element }: Described, locale?: string): strin
   ].join('');
 }
 
-/** 動く見本を、コードの前の行に足す（site/view/liveExample.tsx）。`live` のコードの無いページはそのまま */
+/** 動く見本を、コードの前の行に足す（apps/site/view/liveExample.tsx）。`live` のコードの無いページはそのまま */
 function withExamples(page: string, markdown: string): string {
   const live = new Map(
     parseBlocks(page, markdown).flatMap(({ line, attrs }) => {

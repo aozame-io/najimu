@@ -4,7 +4,7 @@ import { useLocale } from '#core';
 import { safeHref } from '#core/internal';
 import type { ReactElement } from '#jsx';
 
-import { cx, styleOf } from './cx';
+import { cx, styleOf } from '../shared/cx';
 import {
   leastOf,
   mostOf,
@@ -14,15 +14,15 @@ import {
   writerOf,
   type ChartColor,
   type ChartFormat,
-} from './data';
-import { inLevels, levelOf, toneColor, type ChartLevel } from './levels';
-import { busyOf, isShown, stateOf, type StateProps } from './state';
-import { TAPPED } from './tapped';
-import { useQuiet } from './useQuiet';
+} from '../shared/data';
+import { inLevels, levelOf, toneColor, type ChartLevel } from '../shared/levels';
+import { busyOf, isShown, stateOf, type StateProps } from '../shared/state';
+import { TAPPED } from '../shared/tapped';
+import { useQuiet } from '../shared/useQuiet';
 
 // The chart colors, which are no class
-import './colors.module.css';
-import chart from './chart.module.css';
+import '../shared/colors.module.css';
+import chart from '../shared/chart.module.css';
 import s from './hostMap.module.css';
 
 export type HostMapItem = {

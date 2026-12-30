@@ -2,7 +2,7 @@
 import type { Meta, StoryObj } from '@soroe/soroe';
 import { expect } from '@soroe/soroe/test';
 
-import { inEnglish } from '../language';
+import { inEnglish } from '../../shared/language';
 import { nothing } from './data';
 import { BackupCodeStep, CodeStep, OtherWays, PasskeyStep, type CodeStepProps } from './twoSteps';
 

@@ -4,8 +4,8 @@ import { Card, Heading, Muted, Stack } from '@najimu/ui/preact';
 import type { Meta, StoryObj } from '@soroe/soroe';
 import { expect, waitFor } from '@soroe/soroe/test';
 
-import { inEnglish } from './language';
-import { CACTUS, CUP, HILLS, HOUSES, SAILS } from './pictures';
+import { inEnglish } from '../shared/language';
+import { CACTUS, CUP, HILLS, HOUSES, SAILS } from '../shared/pictures';
 
 const PICTURES = [
   { src: HILLS, alt: 'Green hills under a pale sun' },

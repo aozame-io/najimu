@@ -4,8 +4,8 @@ import { wordsOf } from '#core/internal';
 import { CloseIcon, EyeIcon, EyeOffIcon, MinusIcon, PlusIcon, SearchIcon } from '#icons';
 import { useState } from '#jsx';
 
-import { cx } from '../../src/dom';
-import { isComposing } from '../../src/keys';
+import { cx } from '../../shared/dom';
+import { isComposing } from '../../shared/keys';
 import { IconButton } from '../buttons/button';
 import { Icon } from '../icons/icon';
 import { ariaBool } from '../lib/aria';
@@ -14,7 +14,7 @@ import { enCommon } from '../words/wordsCommon';
 import { TextField, type TextFieldProps } from './field';
 import { inputOf, tellChange, typeValue, type FieldEvent, type FieldKeyEvent } from './input';
 
-import s from '../../src/textFields.module.css';
+import s from '../../shared/textFields.module.css';
 
 const useWords = /* @__PURE__ */ wordsOf(enCommon);
 

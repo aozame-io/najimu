@@ -3,7 +3,7 @@
 import { safeProps, type SafeProps } from '#core/internal';
 import type { ReactNode } from '#jsx';
 
-import { cx } from '../../src/dom';
+import { cx } from '../../shared/dom';
 import { ariaBool } from '../lib/aria';
 
 import s from './pictureCard.module.css';

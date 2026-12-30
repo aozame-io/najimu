@@ -4,7 +4,7 @@ import { describe, expect, test } from 'bun:test';
 // oxlint-disable-next-line import/no-namespace -- the engine hands all of it on
 import * as three from 'three';
 
-import { setupDom } from '../../../tests/dom';
+import { setupDom } from '../../../tests/support/dom';
 import { avatar } from '../../../tests/samples/sampleAvatar';
 import { glb } from '../../../tests/samples/sampleGlb';
 import { avatarOf } from '../src/avatar';

@@ -7,7 +7,7 @@ import { cx, Icon } from '#ui/internal';
 
 import type { JsonKind } from './json';
 import { rowText, type JsonItem } from './jsonItems';
-import type { ViewerWords } from './wordsViewers';
+import type { ViewerWords } from '../viewers/wordsViewers';
 
 import s from './jsonViewer.module.css';
 

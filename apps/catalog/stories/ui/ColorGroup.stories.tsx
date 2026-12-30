@@ -19,7 +19,7 @@ import { expect, waitFor } from '@soroe/soroe/test';
 
 import { useState, type ReactNode } from '#jsx';
 
-import { inEnglish } from './language';
+import { inEnglish } from '../shared/language';
 
 /**
  * A color picker out of the parts you put in. All parts in a group show one color and move

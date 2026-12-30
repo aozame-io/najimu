@@ -5,7 +5,7 @@
  */
 import { useEffect } from '#jsx';
 
-import type { MediaControls, MediaState } from './media';
+import type { MediaControls, MediaState } from '../playback/media';
 import type { Track } from './playQueue';
 
 type Doing = {

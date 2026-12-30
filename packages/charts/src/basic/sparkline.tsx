@@ -1,11 +1,11 @@
 /** @jsxRuntime automatic */
 /** @jsxImportSource #jsx */
-import { cx, styleOf } from './cx';
-import { singleOf, type ChartColor } from './data';
-import { areasOf, linesOf, type Point } from './path';
+import { cx, styleOf } from '../shared/cx';
+import { singleOf, type ChartColor } from '../shared/data';
+import { areasOf, linesOf, type Point } from '../shared/path';
 
 // The chart colors, which are no class
-import './colors.module.css';
+import '../shared/colors.module.css';
 import s from './sparkline.module.css';
 
 export type SparklineProps = {

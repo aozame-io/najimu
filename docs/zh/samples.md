@@ -13,7 +13,7 @@
 | [儿童问答](https://aozame-io.github.io/najimu/apps/quiz/?lang=zh)                 | React    | 波普：大而粗的字         | 一次一题、大的选项                               |
 | [图书馆活动](https://aozame-io.github.io/najimu/apps/library/zh/paper-light.html) | hono/jsx | 纸：衬线字和细线         | 不用 JavaScript 的对话框和表单                   |
 
-代码在 [`samples/`](../../samples)。React 应用和 Preact 应用的区别只在于导入的内容（`@najimu/ui/react` 或 `@najimu/ui/preact`）和 hook，
+代码在 [`apps/samples/`](../../samples)。React 应用和 Preact 应用的区别只在于导入的内容（`@najimu/ui/react` 或 `@najimu/ui/preact`）和 hook，
 组件是相同的。hono/jsx 的应用只有 HTML 和 CSS：更改外观时，链接会打开用另一种外观预先绘制的页面。
 
 ## 更改外观 {#change-the-look}

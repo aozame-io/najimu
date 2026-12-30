@@ -1,7 +1,7 @@
 /** The styles of a Word file, and what a paragraph or a piece of text takes from them. */
-import { hexColor } from './colors';
+import { hexColor } from '../shared/colors';
 import type { Paragraph, TextLook } from './wordModel';
-import { elements, flag, inside, numberOf, type XmlNode } from './xml';
+import { elements, flag, inside, numberOf, type XmlNode } from '../shared/xml';
 
 /** Twentieths of a point, which Word counts in, as CSS pixels. */
 const pixelsOf = (twentieths: number): number => twentieths / 15;

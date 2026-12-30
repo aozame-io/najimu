@@ -11,13 +11,13 @@
 import { rm } from 'node:fs/promises';
 import { basename, join, relative, resolve } from 'node:path';
 
-import { translationOf } from '../site/locales';
-import { parseBlocks, type Snippet } from '../site/ui/blocks';
-import { writeExampleFiles } from '../site/ui/exampleFiles';
-import { EXAMPLE_PAGE } from '../site/ui/examples';
-import { packAll } from './packAll';
+import { translationOf } from '../../apps/site/locales';
+import { parseBlocks, type Snippet } from '../../apps/site/ui/blocks';
+import { writeExampleFiles } from '../../apps/site/ui/exampleFiles';
+import { EXAMPLE_PAGE } from '../../apps/site/ui/examples';
+import { packAll } from '../library/packAll';
 
-const ROOT = resolve(import.meta.dir, '..');
+const ROOT = resolve(import.meta.dir, '../..');
 const DOCS = join(ROOT, 'docs');
 const OUT = join(DOCS, '.snippets');
 /** 確かめるか、確かめない理由を書くかする言語 */

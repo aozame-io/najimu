@@ -3,7 +3,7 @@
 import { MapPinIcon } from '@najimu/icons';
 import type { ComponentChildren } from 'preact';
 
-import { HILLS, HOUSES, LIGHTHOUSE, SAILS } from '../../packages/catalog/stories/pictures';
+import { HILLS, HOUSES, LIGHTHOUSE, SAILS } from '../../catalog/stories/shared/pictures';
 
 function Sheet({ children }: { children: ComponentChildren }) {
   return <div class="g-sheet">{children}</div>;

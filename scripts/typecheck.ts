@@ -1,7 +1,7 @@
 /**
  * 部品を React と hono/jsx の部品としても型チェックする（`mise run typecheck`）。Preact としては、
  * ルートの tsconfig.json で見る。設定は、それぞれのパッケージの tsconfig.react.json と tsconfig.hono.json。
- * サンプルアプリ（samples/）も、フレームワークごとの設定で見る。
+ * サンプルアプリ（apps/samples/）も、フレームワークごとの設定で見る。
  */
 import { join } from 'node:path';
 

@@ -3,7 +3,7 @@ import { DropZone, type DropZoneProps } from '@najimu/files/preact';
 import type { Meta, StoryObj } from '@soroe/soroe';
 import { expect, fn } from '@soroe/soroe/test';
 
-import { inEnglish } from './language';
+import { inEnglish } from '../shared/language';
 
 /**
  * A place to drop files.

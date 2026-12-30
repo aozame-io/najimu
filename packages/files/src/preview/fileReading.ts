@@ -2,8 +2,8 @@
 import type { ReactNode } from '#jsx';
 import { readFile, type ReadProgress } from '#ui';
 
-import { endingAt, type FileItem } from './files';
-import type { DownloadSource } from './useDownloads';
+import { endingAt, type FileItem } from '../browser/files';
+import type { DownloadSource } from '../transfer/useDownloads';
 
 /** Where the content of a file comes from: as for `useDownloads`, or the file itself. */
 export type FileSource = DownloadSource | Blob;

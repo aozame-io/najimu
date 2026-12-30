@@ -7,9 +7,9 @@ import { Card } from '@najimu/ui/preact';
 
 import type { ReactNode } from '#jsx';
 
-import { WORKBOOK } from '../../../../tests/samples/office/files';
-import { REPORT, samplePdf } from '../../../../tests/samples/samplePdf';
-import { ORDER_JSON, STOCK_CSV } from '../viewers/data';
+import { WORKBOOK } from '../../../../../tests/samples/office/files';
+import { REPORT, samplePdf } from '../../../../../tests/samples/samplePdf';
+import { ORDER_JSON, STOCK_CSV } from '../../files/data';
 import type { Stored } from './data';
 
 import s from './filesApp.module.css';

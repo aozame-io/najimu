@@ -1,6 +1,6 @@
 /**
- * サンプルアプリ（samples/）を、サイトに出す形のまま、使う人と同じように動かす。
- * 計算と言葉は samples/tests/ が、読み上げや色の濃さは samplesA11y.spec.ts が見る。
+ * サンプルアプリ（apps/samples/）を、サイトに出す形のまま、使う人と同じように動かす。
+ * 計算と言葉は apps/samples/tests/ が、読み上げや色の濃さは samplesA11y.spec.ts が見る。
  */
 import { expect, test, type Locator, type Page } from '@playwright/test';
 

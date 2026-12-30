@@ -4,7 +4,7 @@
 HTML 和纯文本，并提供英文、日文和中文。
 
 它们是可以复制的示例，不是 `@najimu/ui` 的组件。代码在
-[`packages/catalog/stories/emails`](https://github.com/aozame-io/najimu/tree/main/packages/catalog/stories/emails)
+[`apps/catalog/stories/screens/emails`](https://github.com/aozame-io/najimu/tree/main/apps/catalog/stories/screens/emails)
 中。[目录](https://aozame-io.github.io/najimu/catalog/?path=/docs/examples-account-emails--docs)中可以看到每封邮件的浅色和深色、
 宽和窄，以及纯文本版本。不需要任何包：这些文件是返回字符串的普通 TypeScript，在你的服务器能运行的地方都能运行。
 其中没有发送邮件的代码。

@@ -3,7 +3,7 @@
  * and a day `2026-12-22`: no time zone, as everywhere in Najimu. Inside they are milliseconds, as if
  * the clock were that of UTC, so that a server and every browser draw the same.
  */
-import { roundStep, type Scale } from './scale';
+import { roundStep, type Scale } from '../shared/scale';
 
 const SECOND = 1000;
 const MINUTE = 60 * SECOND;

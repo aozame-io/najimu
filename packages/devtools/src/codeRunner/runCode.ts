@@ -6,7 +6,7 @@
  * page), and the policy says where requests may go. The worker is what makes an endless loop
  * harmless: it has a thread of its own, and can be ended at any time.
  */
-import { isRecord } from './frameCalls';
+import { isRecord } from '../frame/frameCalls';
 import type { Order } from './sandboxHost';
 import { flagsOf, hostHtml, type CodeAllow } from './sandboxPolicy';
 

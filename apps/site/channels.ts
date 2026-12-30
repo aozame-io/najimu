@@ -3,7 +3,7 @@
  * packages/docs/src/channels.ts。
  *
  * npm ではなく git のタグを見る。タグは全パッケージが npm に出そろってから打たれる（scripts/release.ts）ので、
- * 公開の途中の版を拾わない。このファイルの無いタグは、サイトに載らない（scripts/siteChannels.ts）。
+ * 公開の途中の版を拾わない。このファイルの無いタグは、サイトに載らない（scripts/site/siteChannels.ts）。
  */
 import { channelEnv as envOf, currentChannel as channelIn, type Channel } from '@najimu/docs';
 

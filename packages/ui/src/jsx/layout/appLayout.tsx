@@ -4,7 +4,7 @@ import { wordsOf } from '#core/internal';
 import { ChevronLeftIcon } from '#icons';
 import { useId, useLayoutEffect, useState, type ReactNode } from '#jsx';
 
-import { cx } from '../../src/dom';
+import { cx } from '../../shared/dom';
 import { ButtonLink } from '../buttons/button';
 import { useDevice } from '../device/useDevice';
 import { SkipLink } from '../navigation/navigation';

@@ -8,7 +8,7 @@ import {
   parse,
   previousOf,
   VERSION_RE,
-} from '../scripts/releaseVersion';
+} from '../../scripts/releaseVersion';
 
 describe('VERSION_RE', () => {
   test.each(['0.0.1', '1.20.300', '0.0.2-alpha.0', '0.0.2-beta.12', '0.0.2-rc.3'])(

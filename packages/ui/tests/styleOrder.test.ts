@@ -5,8 +5,8 @@
 import { afterAll, beforeAll, expect, test } from 'bun:test';
 import { join } from 'node:path';
 
-import { warmChrome } from '../../../tests/chrome';
-import { PACK_TIME } from '../../../tests/packed';
+import { warmChrome } from '../../../tests/support/chrome';
+import { PACK_TIME } from '../../../tests/support/packed';
 import { openPages, type Pages } from './openPages';
 
 warmChrome();

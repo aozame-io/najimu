@@ -1,13 +1,13 @@
 /** Cards in columns that go to another place or column. */
 import { afterEach, beforeEach, describe, expect, mock, test } from 'bun:test';
 
-import { flush, setupDom } from '../../../tests/dom';
-import { layOut, point, press as key } from '../../../tests/dragPage';
-import { all, clear, draw, named, one } from '../../../tests/stage';
+import { flush, setupDom } from '../../../tests/support/dom';
+import { layOut, point, press as key } from '../../../tests/support/dragPage';
+import { all, clear, draw, named, one } from '../../../tests/support/stage';
 import type { BoardProps } from '../src/index';
 
 setupDom();
-const { jsx } = await import('../../../tests/preact');
+const { jsx } = await import('../../../tests/support/preact');
 const { useState } = await import('#jsx');
 const ui = await import('../src/index');
 

@@ -288,6 +288,6 @@ export default function Signs() {
 
 ## 完整的界面 {#a-whole-screen}
 
-组件目录里有一个用这些组件搭建的示例：带有上级链接的文件夹、上传、共享、移动、回收站和预览。[复制它的文件](https://github.com/aozame-io/najimu/tree/main/packages/catalog/stories/files)，并把你的请求写进 `useStorage.ts`。
+组件目录里有一个用这些组件搭建的示例：带有上级链接的文件夹、上传、共享、移动、回收站和预览。[复制它的文件](https://github.com/aozame-io/najimu/tree/main/apps/catalog/stories/screens/files)，并把你的请求写进 `useStorage.ts`。
 
 <!-- translated from: 511991a8ffe9 -->

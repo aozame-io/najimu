@@ -4,7 +4,7 @@ import { DataList } from '@najimu/ui/preact';
 import type { Meta, StoryObj } from '@soroe/soroe';
 import { expect } from '@soroe/soroe/test';
 
-import { inEnglish } from './language';
+import { inEnglish } from '../shared/language';
 
 /**
  * Turns a value into a barcode, for a scanner: products, parcels, member cards, shelves.

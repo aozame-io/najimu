@@ -3,7 +3,7 @@
 import { safeProps, type SafeProps } from '#core/internal';
 import { fieldProps, type ReactNode } from '#jsx';
 
-import { checkedOf } from '../../src/dom';
+import { checkedOf } from '../../shared/dom';
 import { lookOf, type LookProps } from '../lib/look';
 
 import s from './choiceCard.module.css';

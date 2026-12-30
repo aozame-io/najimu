@@ -6,7 +6,7 @@ import { expect, waitFor } from '@soroe/soroe/test';
 
 import { useState } from '#jsx';
 
-import { inEnglish } from './language';
+import { inEnglish } from '../shared/language';
 
 type Order = { id: string };
 const orders = (from: number, count: number): Order[] =>

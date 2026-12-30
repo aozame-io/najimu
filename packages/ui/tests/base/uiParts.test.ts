@@ -1,12 +1,12 @@
 /** What the JSX components of a small app say to a screen reader: names, roles and states. */
 import { expect, test } from 'bun:test';
 
-import { setupDom } from '../../../../tests/dom';
-import type { ComponentChildren } from '../../../../tests/preact';
+import { setupDom } from '../../../../tests/support/dom';
+import type { ComponentChildren } from '../../../../tests/support/preact';
 
 setupDom();
-const { jsx, render } = await import('../../../../tests/preact');
-const ui = await import('../../jsx/index');
+const { jsx, render } = await import('../../../../tests/support/preact');
+const ui = await import('../../src/jsx/index');
 
 function draw(view: ComponentChildren): Element {
   const box = document.createElement('div');

@@ -13,8 +13,8 @@ import { expect, waitFor } from '@soroe/soroe/test';
 
 import { useState } from '#jsx';
 
-import { inEnglish } from './language';
-import { useStandIns } from './standInCall';
+import { inEnglish } from '../shared/language';
+import { useStandIns } from '../shared/standInCall';
 
 const ADA: CallPerson = { id: 'ada', name: 'Ada', speaking: true };
 const BEN: CallPerson = { id: 'ben', name: 'Ben', muted: true };

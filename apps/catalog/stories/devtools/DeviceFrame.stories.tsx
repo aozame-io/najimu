@@ -11,8 +11,8 @@ import { expect, waitFor } from '@soroe/soroe/test';
 
 import { useState } from '#jsx';
 
-import { ShopScreen } from './deviceScreen';
-import { inEnglish } from './language';
+import { ShopScreen } from '../shared/deviceScreen';
+import { inEnglish } from '../shared/language';
 
 /**
  * A phone, a tablet, a laptop or a monitor drawn around a picture or a part of your app: for the page

@@ -8,9 +8,9 @@ import { enCommon, cx, isShown, motionStyles as m, useClosedLast } from '#ui/int
 
 import { FileContent } from './fileContent';
 import { viewerFor, type FileSource, type FileViewer } from './fileReading';
-import { kindOf, type FileItem } from './files';
-import { FileThumbnail } from './fileThumbnail';
-import { enFiles } from './wordsFiles';
+import { kindOf, type FileItem } from '../browser/files';
+import { FileThumbnail } from '../browser/fileThumbnail';
+import { enFiles } from '../browser/wordsFiles';
 
 import s from './filePreview.module.css';
 

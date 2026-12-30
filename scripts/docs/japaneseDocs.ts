@@ -12,7 +12,7 @@ import { join, relative, resolve } from 'node:path';
 
 import { $ } from 'bun';
 
-const ROOT = resolve(import.meta.dir, '..');
+const ROOT = resolve(import.meta.dir, '../..');
 const SCRIPTS = join(ROOT, '.claude/skills/yomiyasu/scripts');
 
 /**

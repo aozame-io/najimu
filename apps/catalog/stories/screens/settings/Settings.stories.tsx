@@ -2,8 +2,8 @@
 import type { Meta, StoryObj } from '@soroe/soroe';
 import { expect } from '@soroe/soroe/test';
 
-import { inEnglish } from './language';
-import { Settings } from './settings/settingsApp';
+import { inEnglish } from '../../shared/language';
+import { Settings } from './settingsApp';
 
 /**
  * The settings of an account and its team, made of the components alone: copy the files of

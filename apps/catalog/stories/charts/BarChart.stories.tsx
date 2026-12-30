@@ -3,8 +3,8 @@ import { BarChart, type BarChartProps } from '@najimu/charts/preact';
 import type { Meta, StoryObj } from '@soroe/soroe';
 import { expect, fn } from '@soroe/soroe/test';
 
-import { ANSWERED, DAYS, MONTHS, QUARTERS } from './chartData';
-import { inEnglish } from './language';
+import { ANSWERED, DAYS, MONTHS, QUARTERS } from '../shared/chartData';
+import { inEnglish } from '../shared/language';
 
 /**
  * Amounts side by side: one group of bars for each row of `data`.

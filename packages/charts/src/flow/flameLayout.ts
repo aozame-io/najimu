@@ -1,5 +1,5 @@
 /** Where the frames of a flame graph are: below the one that called them, each as wide as its share. */
-import { partOf } from './data';
+import { partOf } from '../shared/data';
 
 export type FlameFrame = {
   /** Its name, such as that of the function. */

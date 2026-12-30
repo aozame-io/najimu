@@ -7,8 +7,8 @@ import { expect, fn, waitFor } from '@soroe/soroe/test';
 
 import { useRef, useState } from '#jsx';
 
-import { inEnglish } from './language';
-import { sampleSound } from './sampleSound';
+import { inEnglish } from '../shared/language';
+import { sampleSound } from '../shared/sampleSound';
 
 /**
  * The line of a player: where a sound or a video is, and a way to move it. `MediaVolume` is its

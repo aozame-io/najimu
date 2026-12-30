@@ -11,8 +11,8 @@ import {
 import type { Meta, StoryObj } from '@soroe/soroe';
 import { expect } from '@soroe/soroe/test';
 
-import { inEnglish, translated } from './language';
-import { HILLS } from './pictures';
+import { inEnglish, translated } from '../shared/language';
+import { HILLS } from '../shared/pictures';
 
 const LOGO = `data:image/svg+xml,${encodeURIComponent(
   '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 44 44"><rect width="44" height="44" rx="10" fill="#5b5bd6"/>' +

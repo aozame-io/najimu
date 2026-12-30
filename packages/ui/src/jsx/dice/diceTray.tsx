@@ -2,7 +2,7 @@
 /** @jsxImportSource #jsx */
 import { useEffect, useLayoutEffect, useRef, type ComponentProps } from '#jsx';
 
-import { motionMs } from '../../src/motion';
+import { motionMs } from '../../shared/motion';
 import { followPointer } from '../lib/drag';
 import type { DiceRoll } from './dice';
 import { diceSolid, type Label, type SolidSides } from './diceSolids';

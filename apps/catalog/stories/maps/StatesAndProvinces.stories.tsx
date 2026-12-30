@@ -14,8 +14,8 @@ import {
   GERMANY_CUSTOMERS,
   UK_CUSTOMERS,
   US_CUSTOMERS,
-} from './countryData';
-import { inEnglish } from './language';
+} from '../shared/countryData';
+import { inEnglish } from '../shared/language';
 
 /**
  * The states, provinces or regions of one country, drawn by `WorldMap` with the outlines of that

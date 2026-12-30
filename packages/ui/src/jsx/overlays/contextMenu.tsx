@@ -2,8 +2,8 @@
 /** @jsxImportSource #jsx */
 import { useEffect, useRef, type ReactNode } from '#jsx';
 
-import { cx } from '../../src/dom';
-import { sizeClass, type Size } from '../../src/look';
+import { cx } from '../../shared/dom';
+import { sizeClass, type Size } from '../../shared/look';
 import { MenuBody } from './menu';
 import { holdContextMenu } from './menuAt';
 import { MANUAL } from './popup';

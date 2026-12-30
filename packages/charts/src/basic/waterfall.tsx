@@ -2,7 +2,7 @@
 /** @jsxImportSource #jsx */
 import { useLocale } from '#core';
 
-import { cx, styleOf } from './cx';
+import { cx, styleOf } from '../shared/cx';
 import {
   colorOf,
   leastOf,
@@ -11,13 +11,13 @@ import {
   writerOf,
   type ChartColor,
   type ChartFormat,
-} from './data';
-import { RowName } from './rowName';
-import { placeOf, scaleOf } from './scale';
-import { busyOf, isShown, stateOf, type StateProps } from './state';
+} from '../shared/data';
+import { RowName } from '../time/rowName';
+import { placeOf, scaleOf } from '../shared/scale';
+import { busyOf, isShown, stateOf, type StateProps } from '../shared/state';
 
 // The chart colors, which are no class
-import './colors.module.css';
+import '../shared/colors.module.css';
 import s from './waterfall.module.css';
 
 export type WaterfallChange = {

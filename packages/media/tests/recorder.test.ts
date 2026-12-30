@@ -1,9 +1,9 @@
 /** The part that records, with a stand-in for the microphone. */
 import { afterEach, describe, expect, mock, test } from 'bun:test';
 
-import { flush, setupDom, waitFor } from '../../../tests/dom';
-import { all, clear, draw, named, one } from '../../../tests/stage';
-import { standIn } from '../../../tests/standInMic';
+import { flush, setupDom, waitFor } from '../../../tests/support/dom';
+import { all, clear, draw, named, one } from '../../../tests/support/stage';
+import { standIn } from '../../../tests/support/standInMic';
 import type { Recording } from '../src/index';
 
 setupDom();

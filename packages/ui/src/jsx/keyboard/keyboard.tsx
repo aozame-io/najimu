@@ -4,7 +4,7 @@ import { wordsOf } from '#core/internal';
 import { ArrowUpIcon, BackspaceIcon, CornerDownLeftIcon } from '#icons';
 import { useEffect, useRef, useState, type ReactNode } from '#jsx';
 
-import type { KeyEvent } from '../../src/keys';
+import type { KeyEvent } from '../../shared/keys';
 import { changeBefore, deleteBack, isTextField, typeText, type TextField } from './keyboardField';
 import type { KeyboardKeyParts, KeyboardLayout } from './keyboardKeys';
 import { keyBeside } from './keyboardNav';

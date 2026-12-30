@@ -2,13 +2,13 @@
 /** @jsxImportSource #jsx */
 import { useLocale } from '#core';
 
-import { cx, styleOf } from './cx';
-import { partOf, singleOf, writerOf, type ChartFormat, type ChartItem } from './data';
-import { busyOf, isShown, stateOf, type StateProps } from './state';
-import { useNumberWords } from './words';
+import { cx, styleOf } from '../shared/cx';
+import { partOf, singleOf, writerOf, type ChartFormat, type ChartItem } from '../shared/data';
+import { busyOf, isShown, stateOf, type StateProps } from '../shared/state';
+import { useNumberWords } from '../words';
 
 // The chart colors, which are no class
-import './colors.module.css';
+import '../shared/colors.module.css';
 import s from './funnel.module.css';
 
 export type FunnelProps = StateProps & {

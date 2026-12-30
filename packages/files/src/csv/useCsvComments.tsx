@@ -7,16 +7,16 @@ import { useMemo, useState, type ReactNode } from '#jsx';
 import { Button } from '#ui';
 import { Icon } from '#ui/internal';
 
-import type { CommentAreaProps } from './commentArea';
-import { CommentPin } from './commentMarks';
-import type { Comments } from './commentTypes';
+import type { CommentAreaProps } from '../comments/commentArea';
+import { CommentPin } from '../comments/commentMarks';
+import type { Comments } from '../comments/commentTypes';
 import { locateCells, placeOfCell, type CsvPlace } from './csvPlaces';
 import type { CsvSheet } from './csvSheet';
-import type { SheetPlace } from './sheetNav';
-import type { SheetViewProps } from './sheetProps';
-import { useComments } from './useComments';
-import { enComments } from './wordsComments';
-import { enViewers } from './wordsViewers';
+import type { SheetPlace } from '../sheet/sheetNav';
+import type { SheetViewProps } from '../sheet/sheetProps';
+import { useComments } from '../comments/useComments';
+import { enComments } from '../comments/wordsComments';
+import { enViewers } from '../viewers/wordsViewers';
 
 const useWords = /* @__PURE__ */ wordsOf(enComments, enViewers);
 

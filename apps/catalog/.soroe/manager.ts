@@ -1,6 +1,6 @@
 import { addons } from '@soroe/soroe/manager';
 
-import { languageOf } from '../stories/language';
+import { languageOf } from '../stories/shared/language';
 import { NAMES, TITLES } from '../texts/labels';
 import { browserLanguage } from '../texts/locales';
 import { LOOKS } from './looks';

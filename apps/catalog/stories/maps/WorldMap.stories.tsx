@@ -7,7 +7,7 @@ import { expect, userEvent } from '@soroe/soroe/test';
 
 import { useState } from '#jsx';
 
-import { inEnglish } from './language';
+import { inEnglish } from '../shared/language';
 import {
   AROUND_HOKKAIDO,
   CAPTIONED,
@@ -20,7 +20,7 @@ import {
   SIDE_BY_SIDE,
   STAGES,
   USERS,
-} from './mapData';
+} from '../shared/mapData';
 
 /**
  * A map of the world whose countries are colored by what you know about them.

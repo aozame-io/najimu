@@ -12,7 +12,7 @@ import { expect, fn, waitFor } from '@soroe/soroe/test';
 
 import { useState } from '#jsx';
 
-import { inEnglish } from './language';
+import { inEnglish } from '../shared/language';
 
 /**
  * A desk calculator: the four sums, percent and the sign.

@@ -8,9 +8,9 @@ import {
 import type { Meta, StoryObj } from '@soroe/soroe';
 import { expect, waitFor } from '@soroe/soroe/test';
 
-import { inEnglish } from './language';
-import { useKept } from './sampleComments';
-import { LARGE_CSV, STOCK_CSV } from './viewers/data';
+import { inEnglish } from '../shared/language';
+import { useKept } from '../shared/sampleComments';
+import { LARGE_CSV, STOCK_CSV } from './data';
 
 type Props = CsvViewerProps;
 

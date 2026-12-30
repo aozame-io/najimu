@@ -3,9 +3,9 @@
 import type { Icon as Drawing } from '#icons';
 import type { ReactElement } from '#jsx';
 
-import { cx } from '../../src/dom';
+import { cx } from '../../shared/dom';
 
-import s from '../../src/icons.module.css';
+import s from '../../shared/icons.module.css';
 
 /** An icon of `@najimu/icons` or of any other set: `<SearchIcon />`. */
 export type IconLike = ReactElement;

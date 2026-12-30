@@ -3,15 +3,15 @@
 import { describe, expect, test } from 'bun:test';
 import { join } from 'node:path';
 
-import { resolveToken, tokensOf } from '../../theme/readTokens';
-import { email } from '../stories/emails/email';
-import { MAILS, type MailId } from '../stories/emails/mails';
-import { escapeHtml, fill, maskEmail, plain, safeUrl } from '../stories/emails/safe';
-import { BRAND, sampleData, type Language } from '../stories/emails/sample';
-import { DARK, LIGHT, SIZES, type EmailColors } from '../stories/emails/theme';
-import { en, type EmailWords } from '../stories/emails/wordsEn';
-import { ja } from '../stories/emails/wordsJa';
-import { zh } from '../stories/emails/wordsZh';
+import { resolveToken, tokensOf } from '../../../packages/theme/readTokens';
+import { email } from '../stories/screens/emails/email';
+import { MAILS, type MailId } from '../stories/screens/emails/mails';
+import { escapeHtml, fill, maskEmail, plain, safeUrl } from '../stories/screens/emails/safe';
+import { BRAND, sampleData, type Language } from '../stories/screens/emails/sample';
+import { DARK, LIGHT, SIZES, type EmailColors } from '../stories/screens/emails/theme';
+import { en, type EmailWords } from '../stories/screens/emails/wordsEn';
+import { ja } from '../stories/screens/emails/wordsJa';
+import { zh } from '../stories/screens/emails/wordsZh';
 
 const WORDS: Record<Language, EmailWords> = { en, ja, zh };
 const LANGUAGES = ['en', 'ja', 'zh'] as const;
@@ -23,7 +23,7 @@ const all = LANGUAGES.flatMap((language) =>
   }),
 );
 
-const tokens = join(import.meta.dir, '../../theme/src/tokens');
+const tokens = join(import.meta.dir, '../../../packages/theme/src/tokens');
 const css =
   (await Bun.file(join(tokens, 'base.css')).text()) +
   (await Bun.file(join(tokens, 'purpose.css')).text());

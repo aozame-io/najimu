@@ -1,8 +1,8 @@
-import { checkedOf, cx, h, type Attrs, type Child } from '../src/dom';
-import { holdMenu } from '../src/keys';
+import { checkedOf, cx, h, type Attrs, type Child } from '../shared/dom';
+import { holdMenu } from '../shared/keys';
 
-import s from '../src/menu.module.css';
-import m from '../src/motion.module.css';
+import s from '../shared/menu.module.css';
+import m from '../shared/motion.module.css';
 
 /** What a menu opens from: the button and the `menuBody`, which is placed below it. */
 export const menuAnchor = (attrs: Attrs, ...children: Child[]): HTMLElement =>

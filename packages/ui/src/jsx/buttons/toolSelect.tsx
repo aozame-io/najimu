@@ -3,12 +3,12 @@
 import { ChevronRightIcon } from '#icons';
 import type { ReactNode } from '#jsx';
 
-import { cx } from '../../src/dom';
-import { sizeClass, type Size } from '../../src/look';
-import { keepFocus, toggleSelectList, type SelectItem } from '../../src/toolSelect';
+import { cx } from '../../shared/dom';
+import { sizeClass, type Size } from '../../shared/look';
+import { keepFocus, toggleSelectList, type SelectItem } from '../../shared/toolSelect';
 import { Icon } from '../icons/icon';
 
-import s from '../../src/toolSelect.module.css';
+import s from '../../shared/toolSelect.module.css';
 
 /** What is used of a key event, which each framework types in its own way. */
 type KeyEvent = Pick<

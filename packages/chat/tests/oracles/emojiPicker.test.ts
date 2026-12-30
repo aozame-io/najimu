@@ -15,8 +15,8 @@ import { expect } from 'bun:test';
 
 import { constantFrom, integer, record, uniqueArray, type Arbitrary } from 'fast-check';
 
-import { oracle } from '../../../../tests/oracle';
-import { emojiMove } from '../../../ui/jsx/emoji/emojiKeys';
+import { oracle } from '../../../../tests/support/oracle';
+import { emojiMove } from '../../../ui/src/jsx/emoji/emojiKeys';
 import {
   ALL_DRAWN,
   bareEmoji,
@@ -24,8 +24,8 @@ import {
   recentWith,
   searchEmoji,
   type EmojiTone,
-} from '../../src/emojiList';
-import { loadEmoji } from '../../src/emojiLoad';
+} from '../../src/emoji/emojiList';
+import { loadEmoji } from '../../src/emoji/emojiLoad';
 
 const AUTHORITY =
   'docs/ui/components/emoji.md ("Keyboard", "Recently used", "Search", "Skin tones")';

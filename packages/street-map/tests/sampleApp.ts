@@ -6,7 +6,7 @@ import { mkdir, mkdtemp, rm, symlink } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { dirname, join } from 'node:path';
 
-import { install } from '../../../tests/packed';
+import { install } from '../../../tests/support/packed';
 import { DARK_TOWN, TOWN } from '../../../tests/samples/sampleTown';
 
 export const FRAMEWORKS = ['react', 'preact', 'hono'] as const;

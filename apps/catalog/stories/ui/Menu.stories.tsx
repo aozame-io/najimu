@@ -3,9 +3,9 @@ import { MenuAnchor, MenuBody, MenuDetails, MenuItem, MenuSeparator } from '@naj
 import type { Meta, StoryObj } from '@soroe/soroe';
 import { expect, fn } from '@soroe/soroe/test';
 
-import { inEnglish } from './language';
+import { inEnglish } from '../shared/language';
 
-import s from './layout.module.css';
+import s from '../shared/layout.module.css';
 
 type Args = { onClick: () => void };
 

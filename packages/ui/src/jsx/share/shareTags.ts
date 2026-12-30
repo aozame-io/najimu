@@ -6,4 +6,4 @@ export {
   type ShareInfo,
   type SharePicture,
   type ShareTag,
-} from '../../src/shareTags';
+} from '../../shared/shareTags';

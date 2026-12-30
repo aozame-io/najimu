@@ -2,7 +2,7 @@
 import type { FileItem } from '@najimu/files/preact';
 import type { TreeItem } from '@najimu/ui/preact';
 
-import { CUP, HILLS, LIGHTHOUSE } from '../pictures';
+import { CUP, HILLS, LIGHTHOUSE } from '../../shared/pictures';
 
 export type Person = { id: string; name: string; email: string; role: 'owner' | 'edit' | 'view' };
 

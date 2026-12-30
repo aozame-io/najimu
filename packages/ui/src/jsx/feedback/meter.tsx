@@ -1,6 +1,6 @@
 /** @jsxRuntime automatic */
 /** @jsxImportSource #jsx */
-import { cx } from '../../src/dom';
+import { cx } from '../../shared/dom';
 import { lookOf, type LookProps } from '../lib/look';
 
 import s from './meter.module.css';

@@ -7,9 +7,9 @@ import { expect, waitFor } from '@soroe/soroe/test';
 
 import { useEffect, useMemo, useRef, useState } from '#jsx';
 
-import { inEnglish } from './language';
+import { inEnglish } from '../shared/language';
 
-import s from './frame.module.css';
+import s from '../shared/frame.module.css';
 
 /**
  * Another page inside this one: an `<iframe>` with a safe start, a size that fits, and words for when

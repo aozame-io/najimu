@@ -4,8 +4,8 @@ import { wordsOf } from '#core/internal';
 import { PaletteIcon } from '#icons';
 import { useId } from '#jsx';
 
-import { parseCode } from '../../src/colorSpaces';
-import { cx } from '../../src/dom';
+import { parseCode } from '../../shared/colorSpaces';
+import { cx } from '../../shared/dom';
 import { ColorInput } from '../color/colorInput';
 import { ColorGroup, ColorSlider } from '../color/colorParts';
 import { ColorPlane } from '../color/colorSurface';
@@ -16,7 +16,7 @@ import { Icon } from './icon';
 import { ICON_COLORS, TEXT_COLOR } from './iconList';
 import { enIcons } from './wordsIcons';
 
-import m from '../../src/motion.module.css';
+import m from '../../shared/motion.module.css';
 import p from '../color/colorPopover.module.css';
 import s from './iconPicker.module.css';
 

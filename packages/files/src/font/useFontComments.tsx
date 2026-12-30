@@ -7,15 +7,15 @@ import { useMemo, useState, type ReactNode } from '#jsx';
 import { Button } from '#ui';
 import { Icon } from '#ui/internal';
 
-import type { CommentAreaProps } from './commentArea';
-import { CommentPin } from './commentMarks';
-import type { CommentPlace, Comments, CommentThread } from './commentTypes';
+import type { CommentAreaProps } from '../comments/commentArea';
+import { CommentPin } from '../comments/commentMarks';
+import type { CommentPlace, Comments, CommentThread } from '../comments/commentTypes';
 import type { FontInfo } from './fontFile';
 import { codeOf } from './fontText';
-import { useComments, type CommentsState } from './useComments';
-import { enComments } from './wordsComments';
+import { useComments, type CommentsState } from '../comments/useComments';
+import { enComments } from '../comments/wordsComments';
 import { enFont } from './wordsFont';
-import { enViewers } from './wordsViewers';
+import { enViewers } from '../viewers/wordsViewers';
 
 import s from './fontViewer.module.css';
 

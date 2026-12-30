@@ -11,14 +11,14 @@ import {
   parseCode,
   parseColor,
   type ColorFormat,
-} from '../../src/colorSpaces';
+} from '../../shared/colorSpaces';
 import { IconButton } from '../buttons/button';
 import { Select, TextField } from '../forms/field';
 import { inputOf, type FieldEvent } from '../forms/input';
 import { enCommon } from '../words/wordsCommon';
 import { useColor, type OwnColor } from './colorState';
 
-import s from '../../src/colorInput.module.css';
+import s from '../../shared/colorInput.module.css';
 
 const useWords = /* @__PURE__ */ wordsOf(enCommon);
 

@@ -2,16 +2,16 @@
 /** @jsxImportSource #jsx */
 import { CheckIcon } from '#icons';
 
-import { inkOn, parseCode } from '../../src/colorSpaces';
-import { cx } from '../../src/dom';
-import { radioForKey } from '../../src/keys';
-import { sizeClass, type Size } from '../../src/look';
+import { inkOn, parseCode } from '../../shared/colorSpaces';
+import { cx } from '../../shared/dom';
+import { radioForKey } from '../../shared/keys';
+import { sizeClass, type Size } from '../../shared/look';
 import type { FieldKeyEvent } from '../forms/input';
 import { Icon } from '../icons/icon';
 import { ariaBool } from '../lib/aria';
 import { useColor, type OwnColor } from './colorState';
 
-import s from '../../src/colorSwatches.module.css';
+import s from '../../shared/colorSwatches.module.css';
 
 export type ColorSwatch = { value: string; title: string };
 export type ColorSwatchesProps = OwnColor & {

@@ -3,7 +3,7 @@
 import { wordsOf } from '#core/internal';
 import { useContext, useEffect, useRef, useState, type ReactNode } from '#jsx';
 
-import { cx } from '../../src/dom';
+import { cx } from '../../shared/dom';
 import { inputOf, type FieldEvent, type FieldKeyEvent } from '../forms/input';
 import { SearchField } from '../forms/textFields';
 import { NavCompactContext, NavFilterContext } from '../lib/context';

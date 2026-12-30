@@ -25,7 +25,7 @@ import {
   UiProvider,
   useToast,
   type Column,
-} from '../../jsx/index';
+} from '../../src/jsx/index';
 
 type UseState = <T>(first: T) => [T, (next: T) => void];
 /** The three frameworks all take a function too, which the type of the page does not say. */

@@ -3,7 +3,7 @@ import { FileThumbnail, type FileThumbnailProps } from '@najimu/files/preact';
 import { Stack } from '@najimu/ui/preact';
 import type { Meta, StoryObj } from '@soroe/soroe';
 
-import { HILLS } from './pictures';
+import { HILLS } from '../shared/pictures';
 
 /**
  * What stands for a file: a small picture of it, or the sign of its kind.

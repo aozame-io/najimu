@@ -13,7 +13,7 @@ import { expect, fn, waitFor } from '@soroe/soroe/test';
 
 import { useState } from '#jsx';
 
-import { inEnglish } from './language';
+import { inEnglish } from '../shared/language';
 
 /**
  * - `Link`: a link in a sentence or a list. To make it look like a button, use `ButtonLink`

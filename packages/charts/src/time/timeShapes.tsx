@@ -2,14 +2,14 @@
 /** @jsxImportSource #jsx */
 import type { ReactElement } from '#jsx';
 
-import { cx, styleOf } from './cx';
-import type { Part } from './data';
-import { runsOf, type Point } from './path';
-import { placeOf, type Scale } from './scale';
+import { cx, styleOf } from '../shared/cx';
+import type { Part } from '../shared/data';
+import { runsOf, type Point } from '../shared/path';
+import { placeOf, type Scale } from '../shared/scale';
 import { keptRows, type TimeRow } from './timeRows';
 import type { TimeSeries } from './timeSeriesProps';
 
-import chart from './chart.module.css';
+import chart from '../shared/chart.module.css';
 import s from './timeSeriesChart.module.css';
 
 type TimeShapesProps = {

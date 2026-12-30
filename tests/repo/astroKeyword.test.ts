@@ -1,7 +1,7 @@
 import { expect, test } from 'bun:test';
 import { join, resolve } from 'node:path';
 
-const PACKAGES = resolve(import.meta.dir, '../packages');
+const PACKAGES = resolve(import.meta.dir, '../../packages');
 
 /** Astro のページに置く部品の無いもの。ガイドを作るコマンドの docs、絵だけの icons、色などの CSS だけの theme、写真を変換するだけの heic */
 const WITHOUT_PARTS = new Set(['docs', 'heic', 'icons', 'theme']);

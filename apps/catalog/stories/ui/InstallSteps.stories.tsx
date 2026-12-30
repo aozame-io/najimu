@@ -3,7 +3,7 @@ import { InstallSteps, type InstallStepsProps } from '@najimu/ui/preact';
 import type { Meta, StoryObj } from '@soroe/soroe';
 import { expect } from '@soroe/soroe/test';
 
-import { inEnglish } from './language';
+import { inEnglish } from '../shared/language';
 
 /**
  * How to put a web app on the home screen or in the Dock, where the browser has it only in a menu.

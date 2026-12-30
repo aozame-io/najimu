@@ -20,7 +20,7 @@ import {
 
 import { useState } from '#jsx';
 
-import { translated } from '../language';
+import { translated } from '../../shared/language';
 import { Orders } from './orders';
 import { ShopFrame } from './shopFrame';
 import { lastDays, lengthOf, thisMonth, TODAY, type Period } from './shopNumbers';

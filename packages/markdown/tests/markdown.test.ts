@@ -1,8 +1,8 @@
 /** Markdown as it is drawn from src/: which elements a text becomes, and what never gets on the page. */
 import { afterEach, describe, expect, test } from 'bun:test';
 
-import { setupDom } from '../../../tests/dom';
-import { all, clear, draw, one } from '../../../tests/stage';
+import { setupDom } from '../../../tests/support/dom';
+import { all, clear, draw, one } from '../../../tests/support/stage';
 
 setupDom();
 const { Markdown, MarkdownStyles } = await import('../src/index');

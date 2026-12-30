@@ -5,7 +5,7 @@ import { expect, fn, waitFor, within } from '@soroe/soroe/test';
 
 import { useState } from '#jsx';
 
-import { inEnglish } from './language';
+import { inEnglish } from '../shared/language';
 
 type Args = ScheduleProps<ScheduleEvent>;
 

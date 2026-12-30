@@ -7,8 +7,8 @@ import { expect, waitFor } from '@soroe/soroe/test';
 
 import { useState } from '#jsx';
 
-import { inEnglish } from './language';
-import { HILLS } from './pictures';
+import { inEnglish } from '../shared/language';
+import { HILLS } from '../shared/pictures';
 
 const RED = '#e5232e';
 /** What someone wrote on the photo before. */

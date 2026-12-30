@@ -15,12 +15,12 @@
   ],
   "exclude": [
     "dist",
-    // JSX を Preact で見る（packages/catalog/tsconfig.json）
-    "packages/catalog",
+    // JSX を Preact で見る（apps/catalog/tsconfig.json）
+    "apps/catalog",
     // サンプルアプリ。フレームワークごとの設定で見る（samples/*/tsconfig.json。scripts/typecheck.ts）
-    "samples/hono",
-    "samples/preact",
-    "samples/react",
+    "apps/samples/hono",
+    "apps/samples/preact",
+    "apps/samples/react",
     // 使う側のアプリ。npm の形にした部品を隣に置いて、試験（packages/ui/tests/pack.test.ts）が自分の設定で見る
     "packages/ui/tests/fixtures/reactApp"
   ]

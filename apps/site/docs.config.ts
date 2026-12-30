@@ -11,7 +11,7 @@ import { APPS_DIR, CATALOG_DIR, FONT_CSS, REPO, SITE } from './meta';
 import { withUi } from './ui/markdown';
 import { describeUi, type Described } from './ui/props';
 
-/** ガイドのページと別に作るもの（scripts/site.ts、.github/workflows/site.yml） */
+/** ガイドのページと別に作るもの（scripts/site/site.ts、.github/workflows/site.yml） */
 const FOLDERS = [CATALOG_DIR, APPS_DIR];
 
 /** 言語ごとの、上のバーの言葉 */
@@ -63,14 +63,14 @@ export default defineDocs({
   ],
   logo: `<svg viewBox="0 0 64 64" fill="currentColor"><path d="${LOGO_PATH}"/></svg>`,
   icon: FAVICON,
-  // 色は、動く見本（site/ui/examples.ts）も同じファイルを読む
+  // 色は、動く見本（apps/site/ui/examples.ts）も同じファイルを読む
   styles: [
     './site/view/colors.css',
     './site/view/guide.css',
     { file: PREVIEW_STYLES, pages: WITH_TILES },
     { file: './site/view/pictures.css', pages: WITH_TILES },
   ],
-  // 日本語の書体。scripts/site.ts がビルドの最後に作る（site:dev には無く、端末のフォントになる）
+  // 日本語の書体。scripts/site/site.ts がビルドの最後に作る（site:dev には無く、端末のフォントになる）
   head: ({ base }) => [`<link rel="stylesheet" href="${base}${FONT_CSS}">`],
   pages: { index: drawHome },
   blocks: {
@@ -86,7 +86,7 @@ export default defineDocs({
     page.for === 'ai'
       ? expandProps(describe, translationOf(page.file)?.code)(markdown)
       : withUi(page.file, markdown, describe),
-  out: 'site/.build/dist',
+  out: 'apps/site/.build/dist',
   // 前から来ている人の選んだものが、そのまま残るように。明暗は、前の版のサイト（VitePress）と同じ
   storage: {
     language: 'najimu-site-language',

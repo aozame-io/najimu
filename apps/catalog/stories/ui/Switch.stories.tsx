@@ -5,7 +5,7 @@ import { expect, fn, waitFor } from '@soroe/soroe/test';
 
 import { useState } from '#jsx';
 
-import { inEnglish } from './language';
+import { inEnglish } from '../shared/language';
 
 /** On or off, with an effect at once. In a form that is sent later, use a checkbox. */
 const meta: Meta<SwitchProps> = {

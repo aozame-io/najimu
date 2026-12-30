@@ -5,9 +5,9 @@ import { expect, fn, waitFor } from '@soroe/soroe/test';
 
 import { useState } from '#jsx';
 
-import { inEnglish } from './language';
-import { PORTRAIT } from './pictures';
-import { WRITTEN } from './pictureWait';
+import { inEnglish } from '../shared/language';
+import { PORTRAIT } from '../shared/pictures';
+import { WRITTEN } from '../shared/pictureWait';
 
 /** As a server that takes a moment. */
 const later = (): Promise<void> =>

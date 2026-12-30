@@ -2,12 +2,12 @@
 /** @jsxImportSource #jsx */
 import { useLocale } from '#core';
 
-import { cx, styleOf } from './cx';
-import { singleOf, writerOf, type ChartFormat } from './data';
-import { inLevels, levelOf, toneColor, type ChartLevel } from './levels';
+import { cx, styleOf } from '../shared/cx';
+import { singleOf, writerOf, type ChartFormat } from '../shared/data';
+import { inLevels, levelOf, toneColor, type ChartLevel } from '../shared/levels';
 
 // The chart colors, which are no class
-import './colors.module.css';
+import '../shared/colors.module.css';
 import s from './gauge.module.css';
 
 export type GaugeProps = {

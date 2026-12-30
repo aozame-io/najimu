@@ -4,7 +4,7 @@ import { mkdtemp, rm } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 
-import { nodeLoads } from './nodeLoads';
+import { nodeLoads } from '../support/nodeLoads';
 
 let dir: string;
 beforeAll(async () => {

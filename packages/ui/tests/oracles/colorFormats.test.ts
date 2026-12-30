@@ -6,10 +6,10 @@ import { expect } from 'bun:test';
 
 import { constantFrom, integer, record, tuple } from 'fast-check';
 
-import { oracle } from '../../../../tests/oracle';
-import { colorAt, pointOf, type Shape } from '../../jsx/color/colorShapes';
-import type { Hsv } from '../../src/color';
-import { formatColor, parseColor, type ColorFormat } from '../../src/colorSpaces';
+import { oracle } from '../../../../tests/support/oracle';
+import { colorAt, pointOf, type Shape } from '../../src/jsx/color/colorShapes';
+import type { Hsv } from '../../src/shared/color';
+import { formatColor, parseColor, type ColorFormat } from '../../src/shared/colorSpaces';
 
 const byte = integer({ min: 0, max: 255 });
 const two = (n: number): string => (n < 16 ? '0' : '') + n.toString(16);

@@ -2,13 +2,13 @@
 /** @jsxImportSource #jsx */
 import { safeProps, type SafeProps } from '#core/internal';
 
-import { cx } from '../../src/dom';
+import { cx } from '../../shared/dom';
 import { Icon, type IconLike } from '../icons/icon';
 import { ariaBool } from '../lib/aria';
 import { lookOf, type Look } from '../lib/look';
 import { command } from '../overlays/commandFor';
 
-import s from '../../src/button.module.css';
+import s from '../../shared/button.module.css';
 
 /** How much it stands out: a block of ink, a thin line around it, or its words alone. */
 export type ButtonEmphasis = 'strong' | 'normal' | 'quiet';

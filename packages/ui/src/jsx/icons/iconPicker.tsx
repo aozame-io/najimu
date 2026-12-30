@@ -4,7 +4,7 @@ import { wordsOf } from '#core/internal';
 import { SearchIcon } from '#icons';
 import { useEffect, useId, useMemo, useState } from '#jsx';
 
-import { cx } from '../../src/dom';
+import { cx } from '../../shared/dom';
 import { SegmentedControl } from '../buttons/toggle';
 import type { ColorSwatch } from '../color/colorSwatches';
 import { LoadLine } from '../feedback/loadParts';

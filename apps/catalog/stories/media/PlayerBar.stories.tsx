@@ -12,9 +12,9 @@ import { expect, waitFor } from '@soroe/soroe/test';
 
 import { useRef } from '#jsx';
 
-import { inEnglish } from './language';
-import { sampleCover } from './sampleSound';
-import { sampleTracks } from './sampleTracks';
+import { inEnglish } from '../shared/language';
+import { sampleCover } from '../shared/sampleSound';
+import { sampleTracks } from '../shared/sampleTracks';
 
 /**
  * The bar of a music player that stays at the bottom of an app. `usePlayer` holds the tracks and the

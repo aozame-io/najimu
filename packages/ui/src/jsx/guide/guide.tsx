@@ -4,7 +4,7 @@ import { wordsOf } from '#core/internal';
 import { CloseIcon } from '#icons';
 import { useId, useLayoutEffect, useRef, useState, type ReactNode } from '#jsx';
 
-import { cx } from '../../src/dom';
+import { cx } from '../../shared/dom';
 import { Button, IconButton } from '../buttons/button';
 import { MANUAL } from '../overlays/popup';
 import { enCommon } from '../words/wordsCommon';
@@ -13,7 +13,7 @@ import type { GuideSide } from './guidePlace';
 import { stopsIn, unfilled, type GuideTarget } from './guideTarget';
 import { enGuide } from './wordsGuide';
 
-import m from '../../src/motion.module.css';
+import m from '../../shared/motion.module.css';
 import s from './guide.module.css';
 
 const useWords = /* @__PURE__ */ wordsOf(enCommon, enGuide);

@@ -1,6 +1,6 @@
 import { describe, expect, test } from 'bun:test';
 
-import { stepsOf } from '../src/gridOnPage';
+import { stepsOf } from '../src/widgets/gridOnPage';
 import {
   arrange,
   cellsOf,
@@ -13,9 +13,9 @@ import {
   shownIn,
   sizeOf,
   type Spot,
-} from '../src/widgetGrid';
-import { grown, limitsAt, placed } from '../src/widgetSwap';
-import type { DashboardWidget } from '../src/widgetTypes';
+} from '../src/widgets/widgetGrid';
+import { grown, limitsAt, placed } from '../src/widgets/widgetSwap';
+import type { DashboardWidget } from '../src/widgets/widgetTypes';
 
 const CELL = { width: 60, height: 40 };
 const DOTS = { width: 16, height: 16 };

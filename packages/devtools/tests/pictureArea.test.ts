@@ -1,7 +1,7 @@
 /** A picture of a part of the page, looked at in a real Chrome: what is where, dialogs and scrolling included. */
 import { afterAll, beforeAll, describe, expect, test } from 'bun:test';
 
-import { warmChrome } from '../../../tests/chrome';
+import { warmChrome } from '../../../tests/support/chrome';
 import { chrome } from '../../icons/tests/page';
 
 warmChrome();
@@ -32,7 +32,7 @@ let view: Bun.WebView;
 let server: Bun.Server<undefined>;
 beforeAll(async () => {
   const { outputs } = await Bun.build({
-    entrypoints: [new URL('../picture/index.ts', import.meta.url).pathname],
+    entrypoints: [new URL('../src/picture/index.ts', import.meta.url).pathname],
     target: 'browser',
     format: 'esm',
   });

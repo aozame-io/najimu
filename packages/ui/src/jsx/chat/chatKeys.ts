@@ -1,5 +1,5 @@
 /** Which key in the field of a chat sends the message. */
-import { isInConversion } from '../../src/keys';
+import { isInConversion } from '../../shared/keys';
 
 /** What is used of a key event, which each framework types in its own way. */
 export type SendKey = {

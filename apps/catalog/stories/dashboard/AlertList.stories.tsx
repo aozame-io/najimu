@@ -4,7 +4,7 @@ import { Button, Empty as Nothing } from '@najimu/ui/preact';
 import type { Meta, StoryObj } from '@soroe/soroe';
 import { expect } from '@soroe/soroe/test';
 
-import { inEnglish } from './language';
+import { inEnglish } from '../shared/language';
 
 /**
  * What is wrong with a service, with what needs someone first.

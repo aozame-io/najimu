@@ -1,5 +1,5 @@
 /** The rows of a time series chart: which are in its period, what is drawn of them, and what is said of all. */
-import { leastOf, mostOf, stackOf, valueOf, type ChartRow, type Part } from './data';
+import { leastOf, mostOf, stackOf, valueOf, type ChartRow, type Part } from '../shared/data';
 import { timeIn } from './times';
 import type { TimeStat } from './timeSeriesProps';
 

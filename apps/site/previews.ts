@@ -1,6 +1,6 @@
 /**
  * PR ごとのカタログのプレビュー。GitHub の API の答えから、サイトに載せるものと PR に書くコメントを決める。
- * 読み書きは scripts/pages.ts がする。
+ * 読み書きは scripts/site/pages.ts がする。
  */
 import { PREVIEWS_DIR, SITE } from './meta';
 

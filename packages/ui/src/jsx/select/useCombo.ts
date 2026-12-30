@@ -1,6 +1,6 @@
 import { useId, useState } from '#jsx';
 
-import { isComposing } from '../../src/keys';
+import { isComposing } from '../../shared/keys';
 import { inputOf, type FieldEvent } from '../forms/input';
 import { ariaBool } from '../lib/aria';
 import { useOpened } from '../overlays/useOpened';

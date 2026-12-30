@@ -1,6 +1,6 @@
 /** @jsxRuntime automatic */
 /** @jsxImportSource #jsx */
-import { cx } from '../../src/dom';
+import { cx } from '../../shared/dom';
 import { TextField } from '../forms/field';
 import { inputOf, keepTyped, type FieldEvent } from '../forms/input';
 import { PartsField, type PartsProps } from '../forms/partsField';

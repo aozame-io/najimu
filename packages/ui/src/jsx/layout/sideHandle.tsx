@@ -2,7 +2,7 @@
 /** @jsxImportSource #jsx */
 import { wordsOf } from '#core/internal';
 
-import { cx } from '../../src/dom';
+import { cx } from '../../shared/dom';
 import { enCommon } from '../words/wordsCommon';
 import type { SideShape } from './appSides';
 

@@ -4,7 +4,7 @@ import { Button, FormField, Popover, TextField, type PopoverProps } from '@najim
 import type { Meta, StoryObj } from '@soroe/soroe';
 import { expect, waitFor } from '@soroe/soroe/test';
 
-import { inEnglish } from './language';
+import { inEnglish } from '../shared/language';
 
 /**
  * A small surface beside a button, for a few settings or an explanation.

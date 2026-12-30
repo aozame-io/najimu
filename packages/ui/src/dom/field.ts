@@ -1,7 +1,7 @@
-import { checkedOf, cx, h, toggleClass, type Attrs, type Child } from '../src/dom';
+import { checkedOf, cx, h, toggleClass, type Attrs, type Child } from '../shared/dom';
 
-import s from '../src/field.module.css';
-import t from '../src/textFields.module.css';
+import s from '../shared/field.module.css';
+import t from '../shared/textFields.module.css';
 
 type FieldAttrs = Attrs & {
   /** Marks a value that cannot be used, for the eye and for screen readers. `setInvalid` changes it later. */

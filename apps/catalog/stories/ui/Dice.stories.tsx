@@ -5,7 +5,7 @@ import { expect, fn, waitFor } from '@soroe/soroe/test';
 
 import { DiceTable } from './dice/diceTable';
 import { FromServer } from './dice/fromServer';
-import { inEnglish } from './language';
+import { inEnglish } from '../shared/language';
 
 /**
  * Dice that are thrown onto a tray and come to rest on what was rolled, with the total.

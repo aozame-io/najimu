@@ -1,10 +1,10 @@
 /** Dice of Najimu without a page: reading and rolling them, their shapes, and their places on the tray. */
 import { afterEach, describe, expect, mock, spyOn, test } from 'bun:test';
 
-import { range } from '../../../../tests/range';
-import { parseDice, rollDice } from '../../jsx/dice/dice';
-import { diceSolid } from '../../jsx/dice/diceSolids';
-import { piecesOf, throwsFor, trayFor } from '../../jsx/dice/diceThrow';
+import { range } from '../../../../tests/support/range';
+import { parseDice, rollDice } from '../../src/jsx/dice/dice';
+import { diceSolid } from '../../src/jsx/dice/diceSolids';
+import { piecesOf, throwsFor, trayFor } from '../../src/jsx/dice/diceThrow';
 
 afterEach(() => mock.restore());
 

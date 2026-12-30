@@ -6,17 +6,17 @@ import {
   parseCode,
   parseColor,
   type ColorFormat,
-} from '../src/colorSpaces';
-import { codeOfCss, isCssColor } from '../src/cssColor';
-import { h, toggleClass } from '../src/dom';
-import { CHECK, drawIcon } from '../src/icons';
-import { isComposing, radioForKey } from '../src/keys';
+} from '../shared/colorSpaces';
+import { codeOfCss, isCssColor } from '../shared/cssColor';
+import { h, toggleClass } from '../shared/dom';
+import { CHECK, drawIcon } from '../shared/icons';
+import { isComposing, radioForKey } from '../shared/keys';
 import { codeOf, kept, type Change, type Part } from './colorShared';
 import { setInvalid, textField } from './field';
 
-import i from '../src/colorInput.module.css';
-import p from '../src/colorParts.module.css';
-import w from '../src/colorSwatches.module.css';
+import i from '../shared/colorInput.module.css';
+import p from '../shared/colorParts.module.css';
+import w from '../shared/colorSwatches.module.css';
 
 type InputProps = Change & {
   id?: string | undefined;

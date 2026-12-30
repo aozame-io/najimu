@@ -2,9 +2,9 @@
  * The parts without a framework: `@najimu/ui/dom`. Each is a function that returns an element, with the
  * HTML and the CSS of the component of the same name. The props come first, then what is in it.
  */
-export { type Tone } from '../src/badge';
-export { deviceOf, type Device, type DeviceSource } from '../src/deviceOf';
-export { type ColorFormat } from '../src/colorSpaces';
+export { type Tone } from '../shared/badge';
+export { deviceOf, type Device, type DeviceSource } from '../shared/deviceOf';
+export { type ColorFormat } from '../shared/colorSpaces';
 export {
   checkedOf,
   cx,
@@ -14,12 +14,12 @@ export {
   valueOf,
   type Attrs,
   type Child,
-} from '../src/dom';
-export { errorArtSvg, type ErrorKind } from '../src/errorArt';
-export { type IconSize } from '../src/icons';
-export { menuItemForKey } from '../src/keys';
-export { type Size } from '../src/look';
-export { keepFocus, toggleSelectList, toolSelect, type SelectItem } from '../src/toolSelect';
+} from '../shared/dom';
+export { errorArtSvg, type ErrorKind } from '../shared/errorArt';
+export { type IconSize } from '../shared/icons';
+export { menuItemForKey } from '../shared/keys';
+export { type Size } from '../shared/look';
+export { keepFocus, toggleSelectList, toolSelect, type SelectItem } from '../shared/toolSelect';
 export { badge, dot, TONES } from './badge';
 export { button, buttonLink, iconButton } from './button';
 export { colorField, colorInput, colorSample, colorSwatches, type ColorSwatch } from './color';

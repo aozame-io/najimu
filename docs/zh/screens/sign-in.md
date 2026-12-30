@@ -4,7 +4,7 @@
 也不会真的登录：与服务器或登录服务通信的是你的应用，再把得到的回答传给页面。
 
 可以在[目录](https://aozame-io.github.io/najimu/catalog/?path=/docs/examples-sign-in-sign-in--docs)的“示例 / 登录”中查看。
-代码在 [`packages/catalog/stories/auth/`](https://github.com/aozame-io/najimu/tree/main/packages/catalog/stories/auth)。
+代码在 [`apps/catalog/stories/screens/auth/`](https://github.com/aozame-io/najimu/tree/main/apps/catalog/stories/screens/auth)。
 
 | 分组            | 页面                                                                                   | 文件                           |
 | --------------- | -------------------------------------------------------------------------------------- | ------------------------------ |

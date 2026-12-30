@@ -3,7 +3,7 @@ import { Meter, Skeleton, Spinner, Stack, type MeterProps } from '@najimu/ui/pre
 import type { Meta, StoryObj } from '@soroe/soroe';
 import { expect } from '@soroe/soroe/test';
 
-import { inEnglish } from './language';
+import { inEnglish } from '../shared/language';
 
 /**
  * How much there is now of something that has an end, such as free space or calls used.

@@ -1,6 +1,6 @@
 import { create, type ThemeVars } from '@soroe/soroe/theming';
 
-import { logoWithName } from '../../../site/logo';
+import { logoWithName } from '../../site/logo';
 
 /** The catalog around the components wears the same colors: those of packages/theme/src/tokens. */
 const COLORS = {

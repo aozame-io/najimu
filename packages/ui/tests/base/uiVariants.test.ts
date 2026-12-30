@@ -1,13 +1,13 @@
 /** What the options of the design system's JSX components change: classes, attributes and content. */
 import { describe, expect, test } from 'bun:test';
 
-import { setupDom, waitFor } from '../../../../tests/dom';
-import type { ComponentChildren } from '../../../../tests/preact';
+import { setupDom, waitFor } from '../../../../tests/support/dom';
+import type { ComponentChildren } from '../../../../tests/support/preact';
 
 setupDom();
-const { jsx, render } = await import('../../../../tests/preact');
-const ui = await import('../../jsx/index');
-const { Icon } = await import('../../jsx/icons/icon');
+const { jsx, render } = await import('../../../../tests/support/preact');
+const ui = await import('../../src/jsx/index');
+const { Icon } = await import('../../src/jsx/icons/icon');
 const { CheckIcon, EllipsisIcon } = await import('../../../icons/src/icons');
 
 function draw(view: ComponentChildren): HTMLElement {

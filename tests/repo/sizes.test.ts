@@ -7,8 +7,8 @@ import { mkdir, mkdtemp, rm } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 
-import { SIZES } from '../site/homeTexts';
-import { install, PACK_TIME } from './packed';
+import { SIZES } from '../../apps/site/homeTexts';
+import { install, PACK_TIME } from '../support/packed';
 
 let app: string;
 beforeAll(async () => {
@@ -70,7 +70,7 @@ describe('gzipped, in bytes', () => {
   });
 });
 
-// トップページの「軽量」の裏付け。離れたら `bun scripts/compareSizes.ts` で測り直す。束ねる道具が違う分は大きめに見る
+// トップページの「軽量」の裏付け。離れたら `bun scripts/site/compareSizes.ts` で測り直す。束ねる道具が違う分は大きめに見る
 const [NAJIMU] = SIZES;
 const TWELVE =
   'Button Choice Switch Dialog DialogActions Tabs TabList Tab TabPanel FormField TextField Badge Card Accordion Disclosure Avatar Progress Tooltip';

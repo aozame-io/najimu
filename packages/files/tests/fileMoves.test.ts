@@ -1,8 +1,8 @@
 /** The menu of a file, moving it into a folder, and files dropped from outside. */
 import { describe, expect, mock, test } from 'bun:test';
 
-import { flush, setupDom, waitFor } from '../../../tests/dom';
-import { all, named, one } from '../../../tests/stage';
+import { flush, setupDom, waitFor } from '../../../tests/support/dom';
+import { all, named, one } from '../../../tests/support/stage';
 import type { DroppedFile, FileItem } from '../src/index';
 import { chosen, FILES, idsIn, pointer, row, setupFiles, show } from './fileList';
 

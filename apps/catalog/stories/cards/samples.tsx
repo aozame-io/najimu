@@ -1,7 +1,7 @@
 /** @jsxImportSource #jsx */
 import { MemberCard, PaymentCard, Ticket } from '@najimu/cards/preact';
 
-import { FACE, NIGHT } from '../pictures';
+import { FACE, NIGHT } from '../shared/pictures';
 import { MemberCode, TicketCode } from './codes';
 
 /** How a card is shown: in the pocket, or taken out. */

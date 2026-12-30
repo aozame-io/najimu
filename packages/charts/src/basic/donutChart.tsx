@@ -2,12 +2,12 @@
 /** @jsxImportSource #jsx */
 import { useLocale } from '#core';
 
-import { cx, styleOf } from './cx';
-import { colorOf, partOf, writerOf, type ChartFormat, type ChartItem } from './data';
-import { busyOf, isShown, stateOf, type StateProps } from './state';
+import { cx, styleOf } from '../shared/cx';
+import { colorOf, partOf, writerOf, type ChartFormat, type ChartItem } from '../shared/data';
+import { busyOf, isShown, stateOf, type StateProps } from '../shared/state';
 
 // The chart colors, which are no class
-import './colors.module.css';
+import '../shared/colors.module.css';
 import s from './donut.module.css';
 
 export type DonutChartProps = StateProps & {

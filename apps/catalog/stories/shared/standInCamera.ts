@@ -2,7 +2,7 @@
 import type { CodeDetector } from '@najimu/barcode/preact';
 import type { CameraAsk } from '@najimu/media/preact';
 
-import { range } from '../../../tests/samples/range';
+import { range } from '../../../../tests/samples/range';
 
 /** A real QR code that says `NAJIMU-2026`, so that a browser that reads codes reads this one too. */
 const CODE = [

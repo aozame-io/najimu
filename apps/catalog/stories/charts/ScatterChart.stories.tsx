@@ -3,8 +3,8 @@ import { ScatterChart, type ScatterChartProps } from '@najimu/charts/preact';
 import type { Meta, StoryObj } from '@soroe/soroe';
 import { expect, fn, userEvent, waitFor } from '@soroe/soroe/test';
 
-import { inEnglish } from './language';
-import { BUILDS, pullRequests, PULLS } from './scatterData';
+import { inEnglish } from '../shared/language';
+import { BUILDS, pullRequests, PULLS } from '../shared/scatterData';
 
 /**
  * How two measures go together: one point for each thing, such as the size of a pull request and the

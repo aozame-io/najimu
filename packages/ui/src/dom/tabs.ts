@@ -1,8 +1,8 @@
-import { cx, h, toggleClass, type Attrs, type Child } from '../src/dom';
-import { onTabKey } from '../src/keys';
-import { slideMark } from '../src/motion';
+import { cx, h, toggleClass, type Attrs, type Child } from '../shared/dom';
+import { onTabKey } from '../shared/keys';
+import { slideMark } from '../shared/motion';
 
-import s from '../src/tabs.module.css';
+import s from '../shared/tabs.module.css';
 
 /** The row that holds tabs. Name it with `aria-label`. The tabs in it may be those of a framework (`Tab`). */
 export const tabList = (attrs: Attrs, ...children: Child[]): HTMLElement =>

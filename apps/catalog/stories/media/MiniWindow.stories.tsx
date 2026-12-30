@@ -11,7 +11,7 @@ import { expect, waitFor } from '@soroe/soroe/test';
 
 import { useEffect, useState } from '#jsx';
 
-import { inEnglish } from './language';
+import { inEnglish } from '../shared/language';
 
 /** Stands in for a video: it counts on, so it shows that nothing starts again. */
 function Counting() {

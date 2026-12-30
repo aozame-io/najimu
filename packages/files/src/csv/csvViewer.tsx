@@ -5,19 +5,19 @@ import { useMemo, useState } from '#jsx';
 import { useLocale, type LoadProps, sortRows, type Sort, SearchField } from '#ui';
 import { enCommon, cx, inputOf, type FieldEvent, LoadLine, loadState } from '#ui/internal';
 
-import { CommentArea } from './commentArea';
-import { CommentToggle } from './commentMarks';
-import type { Comments } from './commentTypes';
+import { CommentArea } from '../comments/commentArea';
+import { CommentToggle } from '../comments/commentMarks';
+import type { Comments } from '../comments/commentTypes';
 import { numberIn, parseCsv } from './csv';
 import type { CsvPlace } from './csvPlaces';
 import { csvSheet, matchingRows } from './csvSheet';
-import { wordsIn } from './foldText';
-import { NoText } from './noText';
-import { SheetView } from './sheetView';
+import { wordsIn } from '../viewers/foldText';
+import { NoText } from '../viewers/noText';
+import { SheetView } from '../sheet/sheetView';
 import { useCsvComments } from './useCsvComments';
-import { enViewers } from './wordsViewers';
+import { enViewers } from '../viewers/wordsViewers';
 
-import s from './textViewer.module.css';
+import s from '../viewers/textViewer.module.css';
 
 const useWords = /* @__PURE__ */ wordsOf(enCommon, enViewers);
 

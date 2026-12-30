@@ -1,8 +1,8 @@
 /** The `matchMedia` that the page gets while it is emulated: it answers and tells its listeners as a real one does. */
 import { beforeEach, describe, expect, test } from 'bun:test';
 
-import { setupDom } from '../../../tests/dom';
-import { emulatedMatchMedia, type EmulatedMatchMedia } from '../page/matchMedia';
+import { setupDom } from '../../../tests/support/dom';
+import { emulatedMatchMedia, type EmulatedMatchMedia } from '../src/page/matchMedia';
 
 setupDom();
 

@@ -4,7 +4,7 @@ import { wordsOf } from '#core/internal';
 import { ChevronRightIcon } from '#icons';
 import { useEffect, useId, useRef, useState } from '#jsx';
 
-import { cx } from '../../src/dom';
+import { cx } from '../../shared/dom';
 import { LoadLine } from '../feedback/loadParts';
 import { loadState, type LoadProps } from '../feedback/loadState';
 import { FormValue } from '../forms/formValue';
@@ -22,8 +22,8 @@ import { useTreeLines } from './treeLines';
 import type { TreeItem } from './treeNav';
 import { findInTree } from './treePath';
 
-import f from '../../src/field.module.css';
-import m from '../../src/motion.module.css';
+import f from '../../shared/field.module.css';
+import m from '../../shared/motion.module.css';
 import s from '../forms/choose.module.css';
 
 const useWords = /* @__PURE__ */ wordsOf(enCommon);

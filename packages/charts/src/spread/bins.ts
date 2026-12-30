@@ -1,6 +1,6 @@
 /** Numbers counted by how large they are, for the histogram. */
-import { leastOf, mostOf } from './data';
-import { scaleOf } from './scale';
+import { leastOf, mostOf } from '../shared/data';
+import { scaleOf } from '../shared/scale';
 
 export type HistogramBin = {
   /** Where it starts. A number that is just that is in it. */

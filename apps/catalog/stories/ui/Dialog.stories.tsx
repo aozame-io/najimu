@@ -3,7 +3,7 @@ import { Button, Dialog, DialogActions, Heading, Stack, type DialogProps } from 
 import type { Meta, StoryObj } from '@soroe/soroe';
 import { expect, waitFor } from '@soroe/soroe/test';
 
-import { inEnglish } from './language';
+import { inEnglish } from '../shared/language';
 
 /** Opened by a button, which names it. */
 type Args = DialogProps & { id: string };

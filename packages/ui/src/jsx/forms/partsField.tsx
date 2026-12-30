@@ -3,8 +3,8 @@
 import { directionOf } from '#core/internal';
 import { NativeSelect, useEffect, useId, useRef, useState } from '#jsx';
 
-import { cx } from '../../src/dom';
-import { isComposing } from '../../src/keys';
+import { cx } from '../../shared/dom';
+import { isComposing } from '../../shared/keys';
 import { lookOf, type LookProps } from '../lib/look';
 import { takeKey, type ListKeyEvent } from '../select/listNav';
 import { FormValue } from './formValue';

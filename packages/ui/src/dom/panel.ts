@@ -1,7 +1,7 @@
 /** The parts of a panel beside the work, as in developer tools: its bar, and a list of what happened. */
-import { h, type Child } from '../src/dom';
+import { h, type Child } from '../shared/dom';
 
-import s from '../src/panel.module.css';
+import s from '../shared/panel.module.css';
 
 /** The bar at the top of a panel, which stays while the panel scrolls: what is shown, then its actions. */
 export const panelHeader = (...children: Child[]): HTMLElement =>

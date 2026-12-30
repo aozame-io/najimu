@@ -3,7 +3,7 @@ import { Treemap, type TreemapProps } from '@najimu/charts/preact';
 import type { Meta, StoryObj } from '@soroe/soroe';
 import { expect } from '@soroe/soroe/test';
 
-import { inEnglish } from './language';
+import { inEnglish } from '../shared/language';
 
 /**
  * The parts of a whole as fields, each as large as its number: the disk by folder, the cost by service.

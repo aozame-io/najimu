@@ -14,7 +14,7 @@ import { expect, waitFor } from '@soroe/soroe/test';
 
 import { useRef, useState } from '#jsx';
 
-import { inEnglish } from './language';
+import { inEnglish } from '../shared/language';
 
 /**
  * Holds a form, or a part of the page, while what the user did is under way.

@@ -15,9 +15,9 @@ import {
 import { IconButton, MenuItem, useLocale, Menu } from '#ui';
 import { cx, enCommon } from '#ui/internal';
 
-import type { MediaControls, MediaState } from './media';
-import { MediaSeek } from './mediaSeek';
-import { MediaVolume } from './mediaVolume';
+import type { MediaControls, MediaState } from '../playback/media';
+import { MediaSeek } from '../playback/mediaSeek';
+import { MediaVolume } from '../playback/mediaVolume';
 import type { VideoTrack } from './video';
 import { enVideo } from './wordsVideo';
 

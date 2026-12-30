@@ -3,7 +3,7 @@ import { CheckIcon } from '@najimu/icons';
 import { Badge, Dot, type BadgeProps } from '@najimu/ui/preact';
 import type { Meta, StoryObj } from '@soroe/soroe';
 
-import s from './layout.module.css';
+import s from '../shared/layout.module.css';
 
 const TONES = ['neutral', 'accent', 'success', 'warning', 'danger'] as const;
 

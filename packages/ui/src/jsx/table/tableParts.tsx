@@ -4,7 +4,7 @@ import { wordsOf } from '#core/internal';
 import { ChevronRightIcon } from '#icons';
 import { useEffect, useRef, type ReactNode } from '#jsx';
 
-import { checkedOf, cx } from '../../src/dom';
+import { checkedOf, cx } from '../../shared/dom';
 import { IconButton } from '../buttons/button';
 import { ariaBool } from '../lib/aria';
 import { enCommon } from '../words/wordsCommon';

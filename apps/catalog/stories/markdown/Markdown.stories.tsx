@@ -3,8 +3,8 @@ import { Markdown, type MarkdownProps } from '@najimu/markdown/preact';
 import type { Meta, StoryObj } from '@soroe/soroe';
 import { expect } from '@soroe/soroe/test';
 
-import { inEnglish } from './language';
-import { COMMENT, GUIDE, TABLE } from './markdownTexts';
+import { inEnglish } from '../shared/language';
+import { COMMENT, GUIDE, TABLE } from '../shared/markdownTexts';
 
 /**
  * A text written in Markdown, in the look of Najimu: CommonMark, with the tables, task lists,

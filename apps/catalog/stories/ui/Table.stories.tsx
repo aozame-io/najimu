@@ -3,7 +3,7 @@ import { Badge, Table, TableSection, type TableProps } from '@najimu/ui/preact';
 import type { Meta, StoryObj } from '@soroe/soroe';
 import { expect } from '@soroe/soroe/test';
 
-import { inEnglish } from './language';
+import { inEnglish } from '../shared/language';
 
 /**
  * A table to compare things of the same kind. With only one value each, use a list.

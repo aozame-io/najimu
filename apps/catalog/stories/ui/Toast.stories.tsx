@@ -5,7 +5,7 @@ import { expect, fn, waitFor } from '@soroe/soroe/test';
 
 import { useState } from '#jsx';
 
-import { inEnglish } from './language';
+import { inEnglish } from '../shared/language';
 
 /**
  * Tells for a moment that something is done. With `Toasts` around the app, `useToast()` shows one from

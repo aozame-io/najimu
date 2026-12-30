@@ -3,8 +3,8 @@ import { Histogram, type HistogramProps } from '@najimu/charts/preact';
 import type { Meta, StoryObj } from '@soroe/soroe';
 import { expect } from '@soroe/soroe/test';
 
-import { inEnglish } from './language';
-import { TIMES } from './monitorData';
+import { inEnglish } from '../shared/language';
+import { TIMES } from '../shared/monitorData';
 
 /**
  * How often numbers of each size come: response times, sizes of orders. An average hides that most are

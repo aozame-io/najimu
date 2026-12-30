@@ -7,7 +7,7 @@
 import { cp, link, mkdir, readdir, rename, rm, stat } from 'node:fs/promises';
 import { join } from 'node:path';
 
-const ROOT = join(import.meta.dir, '..');
+const ROOT = join(import.meta.dir, '../..');
 const KEPT = join(ROOT, 'node_modules/.cache/najimu-packed');
 const DAY = 86_400_000;
 

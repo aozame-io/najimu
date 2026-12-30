@@ -308,4 +308,4 @@ export default function Signs() {
 ## A whole screen
 
 The catalog has a sample made of these components: folders with links above them, uploads, sharing, moving, a trash and a
-preview. [Copy its files](https://github.com/aozame-io/najimu/tree/main/packages/catalog/stories/files), and put your requests in `useStorage.ts`.
+preview. [Copy its files](https://github.com/aozame-io/najimu/tree/main/apps/catalog/stories/screens/files), and put your requests in `useStorage.ts`.

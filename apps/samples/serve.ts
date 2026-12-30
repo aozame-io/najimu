@@ -1,7 +1,7 @@
-/** サンプルアプリを組み立てて出す（`bun samples/serve.ts <ポート>`）。`mise run dev:samples` と e2e/ の試験が起こす。 */
+/** サンプルアプリを組み立てて出す（`bun apps/samples/serve.ts <ポート>`）。`mise run dev:samples` と e2e/ の試験が起こす。 */
 import { join, normalize } from 'node:path';
 
-import { packAll } from '../scripts/packAll';
+import { packAll } from '../../scripts/library/packAll';
 import { buildSamples } from './build';
 
 const port = Number(process.argv[2]);

@@ -1,8 +1,8 @@
 /**
  * GitHub Pages に出すものをそろえる（.github/workflows/site.yml の deploy）。
  *
- *   bun scripts/pages.ts assemble   サイトの全チャンネルと、開いている PR のプレビューを site/.build/pages に置く
- *   bun scripts/pages.ts comment    置いたプレビューの場所を、それぞれの PR にコメントで書く（出した後に）
+ *   bun scripts/site/pages.ts assemble   サイトの全チャンネルと、開いている PR のプレビューを apps/site/.build/pages に置く
+ *   bun scripts/site/pages.ts comment    置いたプレビューの場所を、それぞれの PR にコメントで書く（出した後に）
  *
  * Pages は 1 回のデプロイで全体が入れ替わる。サイトとプレビューのどちらが新しくなっても、もう片方は前に作ったもの
  * （artifact）を使って全部をそろえる。サイトが取れなければ落ちて、公開中のものが残る。プレビューは取れた分だけ載せる。
@@ -12,7 +12,7 @@
 import { mkdir, rm } from 'node:fs/promises';
 import { join, resolve } from 'node:path';
 
-import { PREVIEWS_DIR } from '../site/meta';
+import { PREVIEWS_DIR } from '../../apps/site/meta';
 import {
   artifactName,
   CHANNELS,
@@ -24,12 +24,12 @@ import {
   type Preview,
   type PullRequest,
   type Review,
-} from '../site/previews';
+} from '../../apps/site/previews';
 
-const root = resolve(import.meta.dir, '..');
-const out = join(root, 'site/.build/pages');
+const root = resolve(import.meta.dir, '../..');
+const out = join(root, 'apps/site/.build/pages');
 /** 載せたプレビュー。comment が読む */
-const LIST = join(root, 'site/.build/previews.json');
+const LIST = join(root, 'apps/site/.build/previews.json');
 
 const { GITHUB_REPOSITORY: repository = 'aozame-io/najimu', SITE_RUN: siteRun = '' } = process.env;
 const api = `repos/${repository}`;

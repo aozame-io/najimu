@@ -1,14 +1,14 @@
 /** The Word viewer as it is drawn: the document, its links and notes, and what it says when there is none. */
 import { afterEach, describe, expect, mock, spyOn, test } from 'bun:test';
 
-import { waitFor } from '../../../tests/dom';
-import { jsx } from '../../../tests/preact';
+import { waitFor } from '../../../tests/support/dom';
+import { jsx } from '../../../tests/support/preact';
 import { DOCUMENT, JAPANESE_DOCUMENT } from '../../../tests/samples/office/files';
 import { sampleDocx } from '../../../tests/samples/office/samples';
-import { all, clear, draw, named, one } from '../../../tests/stage';
-import type { DocxViewerProps } from '../src/docxViewer';
-import type { OfficeError } from '../src/errors';
-import type { OfficeStylesProps } from '../src/officeStyles';
+import { all, clear, draw, named, one } from '../../../tests/support/stage';
+import type { DocxViewerProps } from '../src/docx/docxViewer';
+import type { OfficeError } from '../src/shared/errors';
+import type { OfficeStylesProps } from '../src/shared/officeStyles';
 import { DocxViewer, OfficeStyles, settled, StyleTag, UiProvider } from './drawn';
 import { p, r } from './wordLines';
 

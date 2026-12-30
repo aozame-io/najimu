@@ -3,8 +3,8 @@ import { Gauge, type GaugeProps } from '@najimu/charts/preact';
 import type { Meta, StoryObj } from '@soroe/soroe';
 import { expect } from '@soroe/soroe/test';
 
-import { inEnglish } from './language';
-import { LEVELS } from './monitorData';
+import { inEnglish } from '../shared/language';
+import { LEVELS } from '../shared/monitorData';
 
 /**
  * One number between the least and the most it can be, as an arc: a processor in use, a pool of

@@ -3,8 +3,8 @@ import { Sankey, type SankeyProps } from '@najimu/charts/preact';
 import type { Meta, StoryObj } from '@soroe/soroe';
 import { expect } from '@soroe/soroe/test';
 
-import { VISITS } from './flowData';
-import { inEnglish } from './language';
+import { VISITS } from '../shared/flowData';
+import { inEnglish } from '../shared/language';
 
 /**
  * How much goes from where to where, over several steps: visitors from their first page to the order,

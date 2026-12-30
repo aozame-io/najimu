@@ -4,15 +4,15 @@ import { safeHref, safeProps, type SafeProps } from '#core/internal';
 import { CheckIcon } from '#icons';
 import { useEffect, useRef, type ReactNode } from '#jsx';
 
-import { checkedOf, cx } from '../../src/dom';
-import { holdMenu } from '../../src/keys';
+import { checkedOf, cx } from '../../shared/dom';
+import { holdMenu } from '../../shared/keys';
 import { Icon, type IconLike } from '../icons/icon';
 import { ariaBool } from '../lib/aria';
 import { Kbd } from '../text/kbd';
 import { command } from './commandFor';
 
-import s from '../../src/menu.module.css';
-import m from '../../src/motion.module.css';
+import s from '../../shared/menu.module.css';
+import m from '../../shared/motion.module.css';
 
 /** What a menu opens from: the button and the `MenuBody`, which is placed below it. */
 export function MenuAnchor({ className, ...props }: SafeProps<'div'>) {

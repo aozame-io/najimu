@@ -1,6 +1,6 @@
 /** @jsxRuntime automatic */
 /** @jsxImportSource #jsx */
-import { shareTags, type ShareInfo } from '../../src/shareTags';
+import { shareTags, type ShareInfo } from '../../shared/shareTags';
 
 export type ShareTagsProps = ShareInfo;
 

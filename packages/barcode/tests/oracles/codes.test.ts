@@ -3,8 +3,8 @@ import { expect } from 'bun:test';
 
 import { array, constantFrom, integer, oneof, record, string, type Arbitrary } from 'fast-check';
 
-import { readRows } from '../../../../tests/codeReader';
-import { oracle } from '../../../../tests/oracle';
+import { readRows } from '../../../../tests/support/codeReader';
+import { oracle } from '../../../../tests/support/oracle';
 import { barcodeError, barsOf, type BarcodeKind } from '../../src/barcodeBars';
 import { qrCells } from '../../src/qrCells';
 import { LAST_VERSION, LEVELS, roomIn, type QrLevel } from '../../src/qrSizes';

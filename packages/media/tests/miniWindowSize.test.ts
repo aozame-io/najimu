@@ -1,13 +1,13 @@
 /** How wide the small window is, and how it is sent to the corner. */
 import { afterEach, beforeEach, describe, expect, test } from 'bun:test';
 
-import { flush } from '../../../tests/dom';
-import { all, clear, draw, named, one } from '../../../tests/stage';
-import type { MiniWindowState } from '../src/miniWindow';
+import { flush } from '../../../tests/support/dom';
+import { all, clear, draw, named, one } from '../../../tests/support/stage';
+import type { MiniWindowState } from '../src/stage/miniWindow';
 import { box, FakeIntersectionObserver, press, setup } from './miniWindowPage';
 
 const ui = await import('../src/index');
-const { jsx } = await import('../../../tests/preact');
+const { jsx } = await import('../../../tests/support/preact');
 
 beforeEach(() => {
   Object.assign(globalThis, { IntersectionObserver: FakeIntersectionObserver });

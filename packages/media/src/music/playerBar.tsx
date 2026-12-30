@@ -15,8 +15,8 @@ import { Button, IconButton, type LookProps, VisuallyHidden } from '#ui';
 import { enCommon, cx, lookOf, percent } from '#ui/internal';
 
 import { Cover } from './cover';
-import { MediaSeek } from './mediaSeek';
-import { MediaVolume } from './mediaVolume';
+import { MediaSeek } from '../playback/mediaSeek';
+import { MediaVolume } from '../playback/mediaVolume';
 import type { Player } from './player';
 import { repeatAfter } from './playQueue';
 import { enMusic } from './wordsMusic';

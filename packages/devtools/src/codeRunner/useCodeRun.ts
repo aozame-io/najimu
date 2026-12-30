@@ -1,6 +1,6 @@
 import { useEffect, useLayoutEffect, useMemo, useRef, useState } from '#jsx';
 
-import { htmlWith, themeText } from './frameInject';
+import { htmlWith, themeText } from '../frame/frameInject';
 import {
   runCode,
   type CodeLine,

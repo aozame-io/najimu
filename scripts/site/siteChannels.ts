@@ -1,22 +1,22 @@
 /**
- * 公開するサイトの全チャンネル（site/channels.ts）を site/.build/channels に作る（`mise run site:channels`）。
+ * 公開するサイトの全チャンネル（apps/site/channels.ts）を apps/site/.build/channels に作る（`mise run site:channels`）。
  * GitHub Pages は 1 回のデプロイでサイト全体を置き換えるので、毎回全部をそろえる。
  *
- * 版のチャンネルは、そのタグの作業ツリーを別に作り、そのタグの scripts/site.ts でビルドする
- * （いまの main の道具で昔のソースを組み立てない）。site/channels.ts が入る前のタグは載せない。
+ * 版のチャンネルは、そのタグの作業ツリーを別に作り、そのタグの scripts/site/site.ts でビルドする
+ * （いまの main の道具で昔のソースを組み立てない）。apps/site/channels.ts が入る前のタグは載せない。
  */
 import { cp, rm } from 'node:fs/promises';
 import { join, resolve } from 'node:path';
 
-import { withNajimuIcon } from '../site/catalogIcon';
-import { channelEnv, channels } from '../site/channels';
-import { CATALOG_DIR } from '../site/meta';
+import { withNajimuIcon } from '../../apps/site/catalogIcon';
+import { channelEnv, channels } from '../../apps/site/channels';
+import { CATALOG_DIR } from '../../apps/site/meta';
 import { withTrees } from './worktree';
 
-const root = resolve(import.meta.dir, '..');
-const out = join(root, 'site/.build/channels');
+const root = resolve(import.meta.dir, '../..');
+const out = join(root, 'apps/site/.build/channels');
 /** ビルドの出力。0.2.0-alpha.4 までのタグは、サイトを VitePress で作っていた */
-const DISTS = ['site/.build/dist', 'site/.vitepress/dist'];
+const DISTS = ['apps/site/.build/dist', 'apps/site/.vitepress/dist'];
 
 const git = Bun.$.cwd(root);
 
@@ -26,7 +26,7 @@ async function buildableVersions(): Promise<string[]> {
   const tags = listed.split('\n').filter((tag) => tag !== '');
   const checked = await Promise.all(
     tags.map(async (tag) => {
-      const { exitCode } = await git`git cat-file -e ${`${tag}:site/channels.ts`}`
+      const { exitCode } = await git`git cat-file -e ${`${tag}:apps/site/channels.ts`}`
         .quiet()
         .nothrow();
       return exitCode === 0 ? [tag.slice(1)] : [];
@@ -50,7 +50,7 @@ await withTrees(async ({ at, env }) => {
   for (const channel of plan) {
     console.log(`\n■ /${channel.path} ← ${channel.version ?? 'main'}`);
     const dir = channel.version === undefined ? root : await at(`v${channel.version}`);
-    await Bun.$`bun scripts/site.ts`.cwd(dir).env({ ...env, ...channelEnv(channel, plan) });
+    await Bun.$`bun scripts/site/site.ts`.cwd(dir).env({ ...env, ...channelEnv(channel, plan) });
     const dist = await firstBuilt(DISTS.map((path) => join(dir, path)));
     if (dist === undefined) throw new Error(`${dir}: サイトの出力が無い`);
     await cp(dist, join(out, channel.path), { recursive: true });

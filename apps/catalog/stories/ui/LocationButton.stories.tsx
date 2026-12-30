@@ -5,7 +5,7 @@ import { expect } from '@soroe/soroe/test';
 
 import { useState } from '#jsx';
 
-import { inEnglish } from './language';
+import { inEnglish } from '../shared/language';
 
 /** Tokyo Station, in place of where the reader is. */
 const standIn = (): Promise<CurrentLocation> =>

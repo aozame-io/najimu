@@ -2,14 +2,14 @@
 /** @jsxImportSource #jsx */
 import { useId } from '#jsx';
 
-import { parseCode } from '../../src/colorSpaces';
-import { cx } from '../../src/dom';
+import { parseCode } from '../../shared/colorSpaces';
+import { cx } from '../../shared/dom';
 import { useOwn } from '../lib/useOwn';
 import { AUTO } from '../overlays/popup';
 import { usePopover } from '../overlays/usePopover';
 import { ColorGroup, type ColorGroupProps } from './colorParts';
 
-import m from '../../src/motion.module.css';
+import m from '../../shared/motion.module.css';
 import s from './colorPopover.module.css';
 
 export type ColorPopoverProps = Omit<ColorGroupProps, 'className' | 'style'> & {

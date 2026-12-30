@@ -3,7 +3,7 @@
 import { wordsOf } from '#core/internal';
 import { useEffect, useId, useLayoutEffect, useMemo, useRef, useState, type ReactNode } from '#jsx';
 
-import { isInConversion } from '../../src/keys';
+import { isInConversion } from '../../shared/keys';
 import { Options } from '../forms/options';
 import { VisuallyHidden } from '../layout/layout';
 import { keepFocus } from '../overlays/popup';

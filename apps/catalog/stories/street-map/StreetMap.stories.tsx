@@ -5,8 +5,8 @@ import type { Meta, StoryObj } from '@soroe/soroe';
 import { expect, waitFor } from '@soroe/soroe/test';
 import worker from 'maplibre-gl/dist/maplibre-gl-worker.mjs' with { type: 'file' };
 
-import { at, DARK_TOWN, SHOPS, TOWN } from '../../../tests/samples/sampleTown';
-import { inEnglish } from './language';
+import { at, DARK_TOWN, SHOPS, TOWN } from '../../../../tests/samples/sampleTown';
+import { inEnglish } from '../shared/language';
 
 /** MapLibre is loaded and started first, which takes a busy computer more than the second one waits by default. */
 const SOON = { timeout: 10_000 };

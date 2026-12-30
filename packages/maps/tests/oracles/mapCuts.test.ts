@@ -16,7 +16,7 @@ import { expect } from 'bun:test';
 
 import { array, constant, constantFrom, integer, oneof, tuple, uniqueArray } from 'fast-check';
 
-import { oracle } from '../../../../tests/oracle';
+import { oracle } from '../../../../tests/support/oracle';
 import { decodeRings, encodeRings, type Point } from '../../src/geo/codec';
 import { placeRing } from '../../src/geo/cut';
 

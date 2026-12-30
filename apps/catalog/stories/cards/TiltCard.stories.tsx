@@ -4,9 +4,9 @@ import { Stack } from '@najimu/ui/preact';
 import type { Meta, StoryObj } from '@soroe/soroe';
 import { expect } from '@soroe/soroe/test';
 
-import { inEnglish } from './language';
+import { inEnglish } from '../shared/language';
 
-import s from './cards/cards.module.css';
+import s from './cards.module.css';
 
 const FINISHES: readonly { finish: CardFinish; name: string; color: string }[] = [
   { finish: 'gloss', name: 'Gloss', color: '#5a1846' },

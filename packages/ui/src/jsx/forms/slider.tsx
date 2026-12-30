@@ -2,7 +2,7 @@
 /** @jsxImportSource #jsx */
 import { wordsOf, safeProps, type SafeProps } from '#core/internal';
 
-import { cx } from '../../src/dom';
+import { cx } from '../../shared/dom';
 import { useLocale } from '../lib/context';
 import { lookOf, type LookProps } from '../lib/look';
 import { useOwn } from '../lib/useOwn';

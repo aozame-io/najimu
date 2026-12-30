@@ -1,7 +1,7 @@
 /**
  * ガイド（docs/）に出す props の表。部品のソース（packages/）の型・既定値・コメントから作るので、
  * ページには `<!-- props: Button IconButton -->` とだけ書く。GitHub ではただのコメントなので見えない。
- * 説明の訳は packages/catalog/texts/ の propsJa.ts・propsZh.ts にあり、無いものは英語のまま出る。
+ * 説明の訳は apps/catalog/texts/ の propsJa.ts・propsZh.ts にあり、無いものは英語のまま出る。
  */
 import { join, resolve } from 'node:path';
 
@@ -10,7 +10,7 @@ import type { Function as FunctionNode, Node } from 'oxc-parser';
 import { choicesOf, type Member, membersOf, targetOf, typeOf, writtenOf } from './shapes';
 import { childrenOf, exportsOf, nameOf, type Place, textOf } from './source';
 
-const ROOT = resolve(import.meta.dirname, '../../packages');
+const ROOT = resolve(import.meta.dirname, '../../../packages');
 
 /** 部品のあるパッケージが出しているものの入口。typesRich.ts は @najimu/markdown/<fw>/rich のもの */
 const files = await Array.fromAsync(new Bun.Glob('*/types{,Rich}.ts').scan(ROOT));

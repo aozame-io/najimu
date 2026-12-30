@@ -3,8 +3,8 @@ import { Heatmap, type HeatmapProps } from '@najimu/charts/preact';
 import type { Meta, StoryObj } from '@soroe/soroe';
 import { expect } from '@soroe/soroe/test';
 
-import { BUSY, HOURS } from './chartData';
-import { inEnglish } from './language';
+import { BUSY, HOURS } from '../shared/chartData';
+import { inEnglish } from '../shared/language';
 
 /**
  * Where two things meet, by color: orders by weekday and hour, or how many came back in which week.

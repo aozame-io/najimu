@@ -1,5 +1,5 @@
 /** The spans of a state timeline, within its period. */
-import type { Scale } from './scale';
+import type { Scale } from '../shared/scale';
 import type { StateSpan } from './stateTimeline';
 import { timeIn } from './times';
 

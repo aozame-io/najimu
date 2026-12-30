@@ -1,10 +1,10 @@
 /** The cards that are turned by hand: which side is there, and how they follow the hand. */
 import { afterEach, beforeEach, describe, expect, jest, mock, test } from 'bun:test';
 
-import { flush } from '../../../tests/dom';
-import { jsx } from '../../../tests/preact';
-import { range } from '../../../tests/range';
-import { all, draw, one } from '../../../tests/stage';
+import { flush } from '../../../tests/support/dom';
+import { jsx } from '../../../tests/support/preact';
+import { range } from '../../../tests/support/range';
+import { all, draw, one } from '../../../tests/support/stage';
 import {
   angle,
   area,

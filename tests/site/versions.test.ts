@@ -3,11 +3,11 @@ import { expect, test } from 'bun:test';
 import { join, resolve } from 'node:path';
 
 import { version } from '../../package.json';
-import { LOCALES } from '../../site/locales';
-import { SITE } from '../../site/meta';
+import { LOCALES } from '../../apps/site/locales';
+import { SITE } from '../../apps/site/meta';
 
 const DOCS = resolve(import.meta.dir, '../../docs');
-/** プレリリースのガイドは `alpha/` などに、正式版は直下に出る（site/channels.ts） */
+/** プレリリースのガイドは `alpha/` などに、正式版は直下に出る（apps/site/channels.ts） */
 const tag = /-(?<tag>[a-z]+)/u.exec(version)?.groups?.['tag'];
 const home = tag === undefined ? SITE : `${SITE}${tag}/`;
 

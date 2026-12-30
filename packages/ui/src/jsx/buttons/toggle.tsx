@@ -2,8 +2,8 @@
 /** @jsxImportSource #jsx */
 import { useId, useLayoutEffect, type ReactNode } from '#jsx';
 
-import { cx } from '../../src/dom';
-import { slideMark } from '../../src/motion';
+import { cx } from '../../shared/dom';
+import { slideMark } from '../../shared/motion';
 import { ariaBool } from '../lib/aria';
 import { lookOf, type LookProps } from '../lib/look';
 import { useOwn } from '../lib/useOwn';

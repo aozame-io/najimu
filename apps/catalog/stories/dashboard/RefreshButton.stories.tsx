@@ -3,7 +3,7 @@ import { RefreshButton, type RefreshButtonProps } from '@najimu/dashboard/preact
 import type { Meta, StoryObj } from '@soroe/soroe';
 import { expect, fn, userEvent } from '@soroe/soroe/test';
 
-import { inEnglish } from './language';
+import { inEnglish } from '../shared/language';
 
 /**
  * Fetches the numbers of a dashboard again, for a press or by itself.

@@ -5,8 +5,8 @@ import { expect, waitFor } from '@soroe/soroe/test';
 
 import { useState } from '#jsx';
 
-import { inEnglish } from './language';
-import { SAMPLE_CAPTIONS, SAMPLE_MP4, SAMPLE_WEBM } from './sampleVideo';
+import { inEnglish } from '../shared/language';
+import { SAMPLE_CAPTIONS, SAMPLE_MP4, SAMPLE_WEBM } from '../shared/sampleVideo';
 
 /**
  * A video with its own buttons, the same in every browser.

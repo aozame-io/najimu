@@ -3,7 +3,7 @@ import type { ComponentChildren, FunctionComponent } from './preact';
 import { draw, named } from './stage';
 
 const { jsx } = await import('./preact');
-const ui = await import('../packages/ui/jsx/index');
+const ui = await import('../../packages/ui/src/jsx/index');
 
 export { ui };
 export const SWATCHES = [

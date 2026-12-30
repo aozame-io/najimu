@@ -1,12 +1,12 @@
 /** The color of a cover in Najimu: which color a picture is mostly of, and reading it in a browser. */
 import { afterEach, describe, expect, test } from 'bun:test';
 
-import { flush, setupDom } from '../../../tests/dom';
-import { clear, draw } from '../../../tests/stage';
+import { flush, setupDom } from '../../../tests/support/dom';
+import { clear, draw } from '../../../tests/support/stage';
 
 setupDom();
 const ui = await import('../src/index');
-const { backdropOf, contrast, cssOf, luminance, mainColor } = await import('../src/coverColor');
+const { backdropOf, contrast, cssOf, luminance, mainColor } = await import('../src/music/coverColor');
 
 afterEach(clear);
 

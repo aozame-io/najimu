@@ -4,17 +4,17 @@ import { CommentArea, CommentToggle, type Comments } from '#files';
 import { useEffect, useState } from '#jsx';
 import { Spinner, Tabs, useLocale } from '#ui';
 
-import { officeError } from './errors';
+import { officeError } from '../shared/errors';
 import type { SheetData } from './sheet';
-import { useOpened } from './useOpened';
+import { useOpened } from '../shared/useOpened';
 import { useXlsxComments } from './useXlsxComments';
-import { ViewerFrame, type OfficeViewerProps } from './viewerFrame';
-import { wordsOf } from './words';
+import { ViewerFrame, type OfficeViewerProps } from '../shared/viewerFrame';
+import { wordsOf } from '../words';
 import { openWorkbook, type Workbook } from './workbook';
 import type { XlsxPlace } from './xlsxPlaces';
 import { XlsxSheet } from './xlsxSheet';
 
-import s from './office.module.css';
+import s from '../shared/office.module.css';
 
 export type XlsxViewerProps = OfficeViewerProps & {
   /** The sheet to show, by its name. When it changes, the viewer goes there. Left out, the one that was open when the file was saved. */

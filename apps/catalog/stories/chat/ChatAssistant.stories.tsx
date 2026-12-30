@@ -15,11 +15,11 @@ import { expect, waitFor } from '@soroe/soroe/test';
 
 import { useState } from '#jsx';
 
-import { AssistantScreen } from './assistantScreen';
-import { SOURCES, TRAP } from './assistantScript';
-import { inEnglish } from './language';
+import { AssistantScreen } from '../shared/assistantScreen';
+import { SOURCES, TRAP } from '../shared/assistantScript';
+import { inEnglish } from '../shared/language';
 
-import s from './layout.module.css';
+import s from '../shared/layout.module.css';
 
 /**
  * What a chat with an assistant shows besides the messages. They go into a `ChatMessage`.

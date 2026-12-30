@@ -4,9 +4,9 @@ import { cp, mkdir, mkdtemp, rm, symlink } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { dirname, join } from 'node:path';
 
-import { warmChrome } from '../../../tests/chrome';
-import { nodeLoads } from '../../../tests/nodeLoads';
-import { install, PACK_TIME } from '../../../tests/packed';
+import { warmChrome } from '../../../tests/support/chrome';
+import { nodeLoads } from '../../../tests/support/nodeLoads';
+import { install, PACK_TIME } from '../../../tests/support/packed';
 import { info, search } from '../../icons/src/drawings';
 import { openView, small, TWICE } from './packedPage';
 

@@ -11,8 +11,8 @@ import { expect } from '@soroe/soroe/test';
 
 import { useState } from '#jsx';
 
-import { inEnglish } from './language';
-import { ORG } from './organization/data';
+import { inEnglish } from '../shared/language';
+import { ORG } from '../screens/organization/data';
 
 /**
  * One person, department or title out of an organization, found by typing.

@@ -5,7 +5,7 @@ import { expect, waitFor } from '@soroe/soroe/test';
 
 import { useEffect, useState } from '#jsx';
 
-import { inEnglish } from './language';
+import { inEnglish } from '../shared/language';
 
 /**
  * A line along the top of the window while the app goes to another page.

@@ -4,7 +4,7 @@ import { wordsOf } from '#core/internal';
 import { ChevronDownIcon, PlusIcon } from '#icons';
 import { useEffect, useRef, useState, type ReactNode } from '#jsx';
 
-import { cx } from '../../src/dom';
+import { cx } from '../../shared/dom';
 import { IconButton } from '../buttons/button';
 import { LoadLine } from '../feedback/loadParts';
 import { loadState, retryOf, type LoadProps } from '../feedback/loadState';
@@ -21,7 +21,7 @@ import type { ListItem } from './listNav';
 import { Tags } from './tags';
 import { useCombo } from './useCombo';
 
-import m from '../../src/motion.module.css';
+import m from '../../shared/motion.module.css';
 import s from '../forms/choose.module.css';
 
 const useWords = /* @__PURE__ */ wordsOf(enCommon, enField);

@@ -1,13 +1,13 @@
 /** Dice of Najimu: the tray with its button, and the dice on their way. ./uiDiceShapes.test.ts has the rest. */
 import { afterEach, beforeEach, describe, expect, mock, spyOn, test } from 'bun:test';
 
-import { flush, setupDom } from '../../../../tests/dom';
-import { all, clear, draw, one } from '../../../../tests/stage';
-import type { DiceRoll } from '../../jsx/index';
+import { flush, setupDom } from '../../../../tests/support/dom';
+import { all, clear, draw, one } from '../../../../tests/support/stage';
+import type { DiceRoll } from '../../src/jsx/index';
 
 setupDom();
-const ui = await import('../../jsx/index');
-const { ja, zhHans } = await import('../../jsx/words/words');
+const ui = await import('../../src/jsx/index');
+const { ja, zhHans } = await import('../../src/jsx/words/words');
 
 /** Until Preact has drawn and run the effects. */
 const SETTLED = 60;

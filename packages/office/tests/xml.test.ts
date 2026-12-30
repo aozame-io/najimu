@@ -11,7 +11,7 @@ import {
   scanCalmly,
   textOf,
   type Attrs,
-} from '../src/xml';
+} from '../src/shared/xml';
 
 test('names lose their prefix, and texts and attributes their escapes', async () => {
   const root = await parseXml(

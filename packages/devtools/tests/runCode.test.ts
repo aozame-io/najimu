@@ -1,7 +1,7 @@
 /** `runCode` seen from the app: what it makes of the messages from the sandbox, which nobody vouches for. */
 import { afterAll, afterEach, beforeAll, describe, expect, mock, spyOn, test } from 'bun:test';
 
-import { setupDom, waitFor } from '../../../tests/dom';
+import { setupDom, waitFor } from '../../../tests/support/dom';
 import type { CodeLine, CodeRun, RunCodeOptions } from '../src/index';
 
 setupDom();

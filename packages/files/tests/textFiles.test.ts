@@ -1,9 +1,9 @@
 /** The viewers for CSV and JSON where `FilePreview` and `FileContent` open them. */
 import { afterEach, describe, expect, test } from 'bun:test';
 
-import { flush, setupDom, waitFor } from '../../../tests/dom';
-import { all, clear, draw, one } from '../../../tests/stage';
-import { viewerFor } from '../src/fileReading';
+import { flush, setupDom, waitFor } from '../../../tests/support/dom';
+import { all, clear, draw, one } from '../../../tests/support/stage';
+import { viewerFor } from '../src/preview/fileReading';
 
 setupDom();
 const ui = await import('../src/index');

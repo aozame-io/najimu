@@ -3,8 +3,8 @@ import { StateTimeline, type StateTimelineProps } from '@najimu/charts/preact';
 import type { Meta, StoryObj } from '@soroe/soroe';
 import { expect } from '@soroe/soroe/test';
 
-import { inEnglish } from './language';
-import { SERVICES, STATES } from './monitorData';
+import { inEnglish } from '../shared/language';
+import { SERVICES, STATES } from '../shared/monitorData';
 
 /**
  * Which state each of several things was in, and when: services that were up or down, a job that ran or

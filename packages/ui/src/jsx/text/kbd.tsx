@@ -2,7 +2,7 @@
 /** @jsxImportSource #jsx */
 import type { ReactNode } from '#jsx';
 
-import s from '../../src/kbd.module.css';
+import s from '../../shared/kbd.module.css';
 
 /** A keyboard shortcut, next to what it does. */
 export function Kbd({ children }: { children?: ReactNode }) {

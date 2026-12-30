@@ -1,7 +1,7 @@
 /** A microphone for the stories of `Recorder`: it gives levels and an empty file, and hears nothing. */
 import type { Capture, CaptureOptions } from '@najimu/media/preact';
 
-import { range } from '../../../tests/samples/range';
+import { range } from '../../../../tests/samples/range';
 
 /** A voice that says a few words, as levels from 0 to 1. */
 export const LEVELS: number[] = Array.from({ length: 96 }, (_, at) => {

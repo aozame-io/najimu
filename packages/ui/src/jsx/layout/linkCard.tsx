@@ -3,7 +3,7 @@
 import { textAddress } from '#core/internal';
 import type { ReactNode } from '#jsx';
 
-import { cx } from '../../src/dom';
+import { cx } from '../../shared/dom';
 import { Skeleton } from '../feedback/skeleton';
 import { useLoading } from '../pictures/imageLoading';
 

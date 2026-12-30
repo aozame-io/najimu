@@ -1,4 +1,4 @@
-import { menuItemForKey } from '../../src/keys';
+import { menuItemForKey } from '../../shared/keys';
 
 const EDGE = 6;
 const within = (start: number, size: number, room: number): number =>

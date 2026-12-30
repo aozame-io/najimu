@@ -1,6 +1,6 @@
 /** What the tests of the on-screen keyboard share: a field on the page, and fingers on the keys. Import it after `setupDom()`. */
-import { flush } from '../../../../tests/dom';
-import { all, clear, one } from '../../../../tests/stage';
+import { flush } from '../../../../tests/support/dom';
+import { all, clear, one } from '../../../../tests/support/stage';
 
 type Field = HTMLInputElement | HTMLTextAreaElement;
 let field: Field | undefined;

@@ -4,7 +4,7 @@ import { Stack, TextField, type TextFieldProps } from '@najimu/ui/preact';
 import type { Meta, StoryObj } from '@soroe/soroe';
 import { expect } from '@soroe/soroe/test';
 
-import { inEnglish } from './language';
+import { inEnglish } from '../shared/language';
 
 /**
  * A field with one line. Name it with a `<label>` and an `id`, or with an `aria-label`.

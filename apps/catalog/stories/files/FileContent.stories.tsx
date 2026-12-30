@@ -3,8 +3,8 @@ import { FileContent, type FileContentProps } from '@najimu/files/preact';
 import type { Meta, StoryObj } from '@soroe/soroe';
 import { expect } from '@soroe/soroe/test';
 
-import { textFiles } from './files/textFiles';
-import { inEnglish } from './language';
+import { textFiles } from '../screens/files/textFiles';
+import { inEnglish } from '../shared/language';
 
 const NOTES = 'The shelves come on Monday.\nWe open on March 6.';
 

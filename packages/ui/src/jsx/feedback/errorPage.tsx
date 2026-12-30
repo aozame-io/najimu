@@ -3,8 +3,8 @@
 import { wordsOf } from '#core/internal';
 import type { ReactNode } from '#jsx';
 
-import { cx } from '../../src/dom';
-import { ART_HEIGHT, ART_PAINT, ART_WIDTH, ERROR_ART, type ErrorKind } from '../../src/errorArt';
+import { cx } from '../../shared/dom';
+import { ART_HEIGHT, ART_PAINT, ART_WIDTH, ERROR_ART, type ErrorKind } from '../../shared/errorArt';
 import { Heading } from '../text/heading';
 import { enCommon } from '../words/wordsCommon';
 import { errorsEn } from './wordsErrors';
@@ -13,7 +13,7 @@ import s from './errorPage.module.css';
 
 const useWords = /* @__PURE__ */ wordsOf(enCommon, { errors: errorsEn });
 
-export type { ErrorKind } from '../../src/errorArt';
+export type { ErrorKind } from '../../shared/errorArt';
 
 /** The drawing of a kind of error. Only for the eye: the words beside it say what happened. */
 export function ErrorArt({ kind }: { kind: ErrorKind }) {

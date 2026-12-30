@@ -2,7 +2,7 @@
 /** @jsxImportSource #jsx */
 import type { ReactNode } from '#jsx';
 
-import { cx } from '../../src/dom';
+import { cx } from '../../shared/dom';
 
 import s from './aspectRatio.module.css';
 

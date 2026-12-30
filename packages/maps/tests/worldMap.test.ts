@@ -1,8 +1,8 @@
 /** The map as it is drawn from src/: what is on the page, in which colors, and what is read. */
 import { afterEach, describe, expect, test } from 'bun:test';
 
-import { setupDom, waitFor } from '../../../tests/dom';
-import { all, clear, draw, one } from '../../../tests/stage';
+import { setupDom, waitFor } from '../../../tests/support/dom';
+import { all, clear, draw, one } from '../../../tests/support/stage';
 import type { MapStylesProps, WorldMapProps } from '../src/index';
 
 setupDom();

@@ -1,11 +1,11 @@
 /** How the maps of one country are made from Natural Earth: which shape a part is in, and with which corners. */
 import { describe, expect, test } from 'bun:test';
 
-import { countryFile } from '../../../scripts/maps/countries';
-import { COUNTRIES, type Country } from '../../../scripts/maps/countryList';
-import { NAMES } from '../../../scripts/maps/countryNames';
-import { sizeOf, type Feature, type Ring } from '../../../scripts/maps/shapefile';
-import { merged, simplified } from '../../../scripts/maps/topology';
+import { countryFile } from '../../../scripts/data/maps/countries';
+import { COUNTRIES, type Country } from '../../../scripts/data/maps/countryList';
+import { NAMES } from '../../../scripts/data/maps/countryNames';
+import { sizeOf, type Feature, type Ring } from '../../../scripts/data/maps/shapefile';
+import { merged, simplified } from '../../../scripts/data/maps/topology';
 
 const countryOf = (file: string): Country => {
   const found = COUNTRIES.find((country) => country.file === file);

@@ -2,8 +2,8 @@
 import { Ticket, type TicketProps } from '@najimu/cards/preact';
 import type { Meta, StoryObj } from '@soroe/soroe';
 
-import { TicketCode } from './cards/codes';
-import { NIGHT } from './pictures';
+import { TicketCode } from './codes';
+import { NIGHT } from '../shared/pictures';
 
 /**
  * A ticket for an event, a train or a flight, with a stub that is torn off at the gate.

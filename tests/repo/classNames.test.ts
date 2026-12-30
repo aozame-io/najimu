@@ -5,9 +5,9 @@
 import { expect, test } from 'bun:test';
 import { basename, join, resolve } from 'node:path';
 
-import { fixNames, readCss } from '../scripts/library/compile';
+import { fixNames, readCss } from '../../scripts/library/compile';
 
-const PACKAGES = resolve(import.meta.dir, '../packages');
+const PACKAGES = resolve(import.meta.dir, '../../packages');
 
 test('no two packages give the same class to different things', async () => {
   const paths = [...new Bun.Glob('*/{src,jsx}/**/*.module.css').scanSync(PACKAGES)];

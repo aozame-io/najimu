@@ -4,7 +4,7 @@
  */
 import { findQuote, quoteAt, type CommentPlace, type CommentThread } from '#files';
 
-import { breather } from './xml';
+import { breather } from '../shared/xml';
 
 /**
  * A place in a Word file, to be saved as JSON. With `quote`, words of the text; without, the whole paragraph,

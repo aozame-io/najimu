@@ -3,14 +3,14 @@
 import { safeProps, type SafeProps } from '#core/internal';
 import type { ReactNode } from '#jsx';
 
-import { cx } from '../../src/dom';
-import { sizeClass, type Size } from '../../src/look';
+import { cx } from '../../shared/dom';
+import { sizeClass, type Size } from '../../shared/look';
 import { Icon, type IconLike } from '../icons/icon';
 import { ariaBool } from '../lib/aria';
 import { command } from '../overlays/commandFor';
 import { MenuBody, MenuCheckbox, MenuDetails } from '../overlays/menu';
 
-import s from '../../src/toolbar.module.css';
+import s from '../../shared/toolbar.module.css';
 
 /** The icon of a tool: the smaller tool has room around it too. */
 const iconSize = (size: Size | undefined): 's' | 'l' => (size === 's' ? 's' : 'l');

@@ -1,12 +1,12 @@
 /** One item out of a tree that opens below a field. */
 import { afterEach, beforeEach, describe, expect, mock, test } from 'bun:test';
 
-import { flush, setupDom } from '../../../../tests/dom';
-import { all, clear, draw, one } from '../../../../tests/stage';
+import { flush, setupDom } from '../../../../tests/support/dom';
+import { all, clear, draw, one } from '../../../../tests/support/stage';
 
 setupDom();
-const { findInTree } = await import('../../jsx/tree/treePath');
-const ui = await import('../../jsx/index');
+const { findInTree } = await import('../../src/jsx/tree/treePath');
+const ui = await import('../../src/jsx/index');
 
 afterEach(() => {
   clear();

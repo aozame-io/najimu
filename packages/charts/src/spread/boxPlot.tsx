@@ -2,7 +2,7 @@
 /** @jsxImportSource #jsx */
 import { useLocale } from '#core';
 
-import { cx, styleOf } from './cx';
+import { cx, styleOf } from '../shared/cx';
 import {
   axisWriterOf,
   leastOf,
@@ -11,20 +11,20 @@ import {
   writerOf,
   type ChartColor,
   type ChartFormat,
-} from './data';
-import { Numbers } from './numbers';
-import { RowName } from './rowName';
-import { logScaleOf, placeOf, scaleOf, type Scale } from './scale';
+} from '../shared/data';
+import { Numbers } from '../shared/numbers';
+import { RowName } from '../time/rowName';
+import { logScaleOf, placeOf, scaleOf, type Scale } from '../shared/scale';
 import { spreadOf, type Spread } from './spread';
 import { useSpreadWords } from './spreadWords';
-import { busyOf, isShown, stateOf, type StateProps } from './state';
-import { TAPPED } from './tapped';
-import { useQuiet } from './useQuiet';
+import { busyOf, isShown, stateOf, type StateProps } from '../shared/state';
+import { TAPPED } from '../shared/tapped';
+import { useQuiet } from '../shared/useQuiet';
 
 // The chart colors, which are no class
-import './colors.module.css';
+import '../shared/colors.module.css';
 import s from './boxPlot.module.css';
-import chart from './chart.module.css';
+import chart from '../shared/chart.module.css';
 
 export type BoxPlotRow = {
   /** What the numbers are of. */

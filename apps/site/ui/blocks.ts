@@ -1,4 +1,4 @@
-/** docs/ の Markdown にあるコードを拾う。サイトの見本（examples.ts）と、コードの検査（scripts/docsSnippets.ts）が使う。 */
+/** docs/ の Markdown にあるコードを拾う。サイトの見本（examples.ts）と、コードの検査（scripts/docs/docsSnippets.ts）が使う。 */
 type Block = { page: string; line: number; lang: string; attrs: Map<string, string> };
 export type Snippet = Block & { body: string };
 

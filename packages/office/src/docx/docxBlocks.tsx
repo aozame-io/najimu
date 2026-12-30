@@ -1,11 +1,11 @@
 /** @jsxRuntime automatic */
 /** @jsxImportSource #jsx */
-import { cx } from './cx';
+import { cx } from '../shared/cx';
 import { placeId } from './docxIds';
 import { Inlines, type DocxView } from './docxText';
 import type { Block, Paragraph, Table } from './wordModel';
 
-import s from './office.module.css';
+import s from '../shared/office.module.css';
 
 /** The place of a block in the file, by which something outside can point to it. */
 type At = { at?: number | undefined };

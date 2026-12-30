@@ -19,8 +19,8 @@ import type { SheetViewProps } from './sheetProps';
 import { drawnOf, heldOf, spanOf, tracksOf, type SheetMerge } from './sheetTracks';
 import { cellId, HEAD, NUMBERS, type SheetCells } from './sheetTypes';
 import { SEEN_STEP, useSheetSeen } from './useSheetSeen';
-import { ValueBar } from './valueBar';
-import { enViewers } from './wordsViewers';
+import { ValueBar } from '../viewers/valueBar';
+import { enViewers } from '../viewers/wordsViewers';
 
 import s from './sheetView.module.css';
 

@@ -7,7 +7,7 @@
 import { rm } from 'node:fs/promises';
 import { join } from 'node:path';
 
-import { packAll } from '../../scripts/packAll';
+import { packAll } from '../../../scripts/library/packAll';
 import { translationOf } from '../locales';
 import { parseBlocks } from './blocks';
 import { withFilesBeside, writeExampleFiles } from './exampleFiles';
@@ -28,7 +28,7 @@ const literal = (value: string): string =>
 const siteColors = await Bun.file(join(import.meta.dir, '../view/colors.css')).text();
 const COLORS = siteColors.replace(':root[data-najimu-theme]', '[data-najimu-theme]');
 
-/** 見本を出すページの見た目。見本の検査（scripts/docsSnippets.ts）も、同じ背景と字の色で見る */
+/** 見本を出すページの見た目。見本の検査（scripts/docs/docsSnippets.ts）も、同じ背景と字の色で見る */
 export const EXAMPLE_PAGE = `${COLORS}body {
   padding: 24px;
   margin: 0;
@@ -94,7 +94,7 @@ export async function buildExamples(docs: string, outdir: string, temp: string):
 
   const shown = new Map<string, string>();
   const found = await Array.fromAsync(new Bun.Glob('**/*.md').scan({ cwd: docs }));
-  // 訳のコードは原文と同じ（scripts/docsTranslations.ts が見る）
+  // 訳のコードは原文と同じ（scripts/docs/docsTranslations.ts が見る）
   const pages = found.filter((page) => translationOf(page) === undefined);
   const texts = await Promise.all(pages.map((page) => Bun.file(join(docs, page)).text()));
   const files = pages.flatMap((page, i) => {

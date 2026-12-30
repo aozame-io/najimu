@@ -3,9 +3,9 @@ import { Guide, type GuideProps } from '@najimu/ui/preact';
 import type { Meta, StoryObj } from '@soroe/soroe';
 import { expect, waitFor, within } from '@soroe/soroe/test';
 
-import { Expenses } from './guideApp';
-import { EXPENSE_GUIDE } from './guideSteps';
-import { inEnglish } from './language';
+import { Expenses } from '../shared/guideApp';
+import { EXPENSE_GUIDE } from '../shared/guideSteps';
+import { inEnglish } from '../shared/language';
 
 /**
  * Walks a person through a task on the screen itself. A card points at one thing after the other.

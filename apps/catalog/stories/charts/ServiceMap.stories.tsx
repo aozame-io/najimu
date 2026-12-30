@@ -3,8 +3,8 @@ import { ServiceMap, type ServiceMapProps } from '@najimu/charts/preact';
 import type { Meta, StoryObj } from '@soroe/soroe';
 import { expect } from '@soroe/soroe/test';
 
-import { SERVICE_LINKS, SERVICE_NODES } from './flowData';
-import { inEnglish } from './language';
+import { SERVICE_LINKS, SERVICE_NODES } from '../shared/flowData';
+import { inEnglish } from '../shared/language';
 
 /**
  * Which service calls which, from left to right: to see what a slow one holds up.

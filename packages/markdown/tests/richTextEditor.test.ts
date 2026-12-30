@@ -1,8 +1,8 @@
 /** The rich text editor as it is drawn from src/: its field, its buttons, and the Markdown the app gets. */
 import { afterEach, describe, expect, mock, test } from 'bun:test';
 
-import { setupDom, waitFor } from '../../../tests/dom';
-import { all, clear, draw, named, one } from '../../../tests/stage';
+import { setupDom, waitFor } from '../../../tests/support/dom';
+import { all, clear, draw, named, one } from '../../../tests/support/stage';
 
 setupDom();
 const { RichTextEditor } = await import('../src/rich');

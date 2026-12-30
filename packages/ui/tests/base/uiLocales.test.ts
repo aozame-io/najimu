@@ -1,15 +1,15 @@
 /** Dates and times typed as a country writes them: order, digits, eras, direction. */
 import { afterEach, describe, expect, mock, test } from 'bun:test';
 
-import { get, press } from '../../../../tests/chooseLists';
-import { flush, setupDom } from '../../../../tests/dom';
-import type { ComponentChildren } from '../../../../tests/preact';
+import { get, press } from '../../../../tests/support/chooseLists';
+import { flush, setupDom } from '../../../../tests/support/dom';
+import type { ComponentChildren } from '../../../../tests/support/preact';
 
 setupDom();
-const { jsx, render } = await import('../../../../tests/preact');
+const { jsx, render } = await import('../../../../tests/support/preact');
 const { useState } = await import('#jsx');
-const ui = await import('../../jsx/index');
-const { typedDate } = await import('../../jsx/time/dateParts');
+const ui = await import('../../src/jsx/index');
+const { typedDate } = await import('../../src/jsx/time/dateParts');
 
 afterEach(() => render(null, document.body));
 const draw = async (view: ComponentChildren): Promise<void> => {

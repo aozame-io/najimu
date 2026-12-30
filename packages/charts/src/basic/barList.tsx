@@ -3,12 +3,12 @@
 import { useLocale } from '#core';
 import type { ReactElement, ReactNode } from '#jsx';
 
-import { cx, styleOf } from './cx';
-import { singleOf, partOf, writerOf, type ChartColor, type ChartFormat } from './data';
-import { busyOf, isShown, stateOf, type StateProps } from './state';
+import { cx, styleOf } from '../shared/cx';
+import { singleOf, partOf, writerOf, type ChartColor, type ChartFormat } from '../shared/data';
+import { busyOf, isShown, stateOf, type StateProps } from '../shared/state';
 
 // The chart colors, which are no class
-import './colors.module.css';
+import '../shared/colors.module.css';
 import s from './barList.module.css';
 
 export type BarListItem = {

@@ -13,7 +13,7 @@ import {
 import type { Meta, StoryObj } from '@soroe/soroe';
 import { expect } from '@soroe/soroe/test';
 
-import { inEnglish } from './language';
+import { inEnglish } from '../shared/language';
 
 const KINDS: readonly ErrorKind[] = [
   'notFound',

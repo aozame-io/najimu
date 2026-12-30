@@ -3,16 +3,16 @@
 import { safeHref } from '#core/internal';
 import { useId, useState, type ReactElement } from '#jsx';
 
-import { cx, styleOf } from './cx';
-import { mostOf } from './data';
+import { cx, styleOf } from '../shared/cx';
+import { mostOf } from '../shared/data';
 import { useFlowWords } from './flowWords';
 import { layersOf, orderedLayers } from './layers';
-import { toneColor, type ChartTone } from './levels';
-import { busyOf, isShown, stateOf, type StateProps } from './state';
+import { toneColor, type ChartTone } from '../shared/levels';
+import { busyOf, isShown, stateOf, type StateProps } from '../shared/state';
 
 // The chart colors, which are no class
-import './colors.module.css';
-import chart from './chart.module.css';
+import '../shared/colors.module.css';
+import chart from '../shared/chart.module.css';
 import s from './serviceMap.module.css';
 
 export type ServiceNode = {

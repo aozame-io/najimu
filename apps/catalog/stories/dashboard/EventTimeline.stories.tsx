@@ -3,8 +3,8 @@ import { EventTimeline, type EventTimelineProps } from '@najimu/dashboard/preact
 import type { Meta, StoryObj } from '@soroe/soroe';
 import { expect } from '@soroe/soroe/test';
 
-import { busyDays, busyPeriods, events, kinds, outage, redHours, shortOutages } from './eventData';
-import { inEnglish } from './language';
+import { busyDays, busyPeriods, events, kinds, outage, redHours, shortOutages } from '../shared/eventData';
+import { inEnglish } from '../shared/language';
 
 /**
  * Many events, one row for each hour, day or week.

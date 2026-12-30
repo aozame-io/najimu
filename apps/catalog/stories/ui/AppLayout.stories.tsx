@@ -22,8 +22,8 @@ import {
 import type { Meta, StoryObj } from '@soroe/soroe';
 import { expect } from '@soroe/soroe/test';
 
-import { inEnglish } from './language';
-import { TeamApp } from './teamApp';
+import { inEnglish } from '../shared/language';
+import { TeamApp } from '../shared/teamApp';
 
 /**
  * The page around an app. One of it in `UiProvider` gives the background, the text, the bar at the top

@@ -14,7 +14,7 @@ import { Button } from '#ui';
 
 import type { SheetData } from './sheet';
 import { placeOf } from './sheetPlaces';
-import type { OfficeWords } from './words';
+import type { OfficeWords } from '../words';
 import type { Workbook } from './workbook';
 import {
   cellName,

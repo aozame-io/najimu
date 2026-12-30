@@ -1,11 +1,11 @@
 /**
  * The Enter that takes a Japanese, Chinese or Korean word is not for the field. Safari tells of it only
- * with the key code, so each field asks `isComposing` of packages/ui/src/keys.ts, which knows that.
+ * with the key code, so each field asks `isComposing` of packages/ui/src/shared/keys.ts, which knows that.
  */
 import { expect, test } from 'bun:test';
 import { join, resolve } from 'node:path';
 
-const PACKAGES = resolve(import.meta.dir, '../packages');
+const PACKAGES = resolve(import.meta.dir, '../../packages');
 /** The one place, what hands on the event of each framework to it, and what has its own reason. */
 const ALLOWED = new Set([
   'ui/src/keys.ts',

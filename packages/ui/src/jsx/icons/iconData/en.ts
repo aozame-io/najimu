@@ -1,6 +1,6 @@
 /**
  * The icons of the picker in their order and groups (`# <group>`), with the names and the search words in
- * English: `<component without Icon>|<name>|<search word>|…`. Written by scripts/iconNames.ts from the
+ * English: `<component without Icon>|<name>|<search word>|…`. Written by scripts/data/iconNames.ts from the
  * comments of packages/icons/src/icons.ts: do not edit, run `mise run ui:icons`.
  */
 export const NAMES = `

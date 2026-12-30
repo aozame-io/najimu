@@ -15,11 +15,11 @@ import { expect, waitFor } from '@soroe/soroe/test';
 
 import { useState } from '#jsx';
 
-import { History } from './chatHistory';
-import { FIRST, useReply, type Message } from './chatReply';
-import { inEnglish } from './language';
+import { History } from '../shared/chatHistory';
+import { FIRST, useReply, type Message } from '../shared/chatReply';
+import { inEnglish } from '../shared/language';
 
-import s from './layout.module.css';
+import s from '../shared/layout.module.css';
 
 /**
  * A conversation, as with an assistant or with other people: the messages, and the field below.

@@ -14,7 +14,7 @@ import { expect, waitFor } from '@soroe/soroe/test';
 
 import { useState } from '#jsx';
 
-import { inEnglish } from './language';
+import { inEnglish } from '../shared/language';
 
 /**
  * The colors made from one color, for building a theme: `ColorScale` gives its lighter and darker

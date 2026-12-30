@@ -1,17 +1,17 @@
 /** The calendars and the fields for dates and times: what the keys and the pointer do. */
 import { afterEach, describe, expect, mock, test } from 'bun:test';
 
-import { get, press, standInForPopovers } from '../../../../tests/chooseLists';
-import { flush, setupDom } from '../../../../tests/dom';
-import { togglePopover } from '../../../../tests/popovers';
-import type { ComponentChildren } from '../../../../tests/preact';
+import { get, press, standInForPopovers } from '../../../../tests/support/chooseLists';
+import { flush, setupDom } from '../../../../tests/support/dom';
+import { togglePopover } from '../../../../tests/support/popovers';
+import type { ComponentChildren } from '../../../../tests/support/preact';
 
 setupDom();
-const { jsx, render } = await import('../../../../tests/preact');
+const { jsx, render } = await import('../../../../tests/support/preact');
 const { useState } = await import('#jsx');
-const ui = await import('../../jsx/index');
-const dates = await import('../../jsx/time/dates');
-const calendars = await import('../../jsx/time/calendars');
+const ui = await import('../../src/jsx/index');
+const dates = await import('../../src/jsx/time/dates');
+const calendars = await import('../../src/jsx/time/calendars');
 
 afterEach(() => render(null, document.body));
 const draw = async (view: ComponentChildren): Promise<void> => {
