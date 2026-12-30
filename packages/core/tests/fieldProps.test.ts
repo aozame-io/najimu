@@ -5,7 +5,7 @@ import { useState } from 'hono/jsx';
 import { createRoot } from 'hono/jsx/dom/client';
 import { Fragment, jsx, jsxs } from 'hono/jsx/jsx-runtime';
 
-import { flush, setupDom } from '../../../tests/dom';
+import { flush, setupDom } from '../../../tests/support/dom';
 import { fieldProps, NativeSelect, textAreaProps } from '../src/runtime.hono';
 
 describe('on a server', () => {

@@ -6,9 +6,9 @@ import { expect } from 'bun:test';
 
 import { array, boolean, constantFrom, integer, record, string } from 'fast-check';
 
-import { oracle } from '../../../../tests/oracle';
-import { parseCsv } from '../../src/csv';
-import { copiedCells } from '../../src/sheetNav';
+import { oracle } from '../../../../tests/support/oracle';
+import { parseCsv } from '../../src/csv/csv';
+import { copiedCells } from '../../src/sheet/sheetNav';
 
 type Written = { rows: string[][]; separator: string; line: string; all: boolean; end: boolean };
 

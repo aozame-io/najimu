@@ -1,13 +1,13 @@
 /** What people need to talk with each other: the list of conversations, reactions, quotes, who read it. */
 import { afterEach, describe, expect, mock, test } from 'bun:test';
 
-import { flush, setupDom } from '../../../tests/dom';
-import { jsx } from '../../../tests/preact';
-import { all, clear, draw, named, one } from '../../../tests/stage';
+import { flush, setupDom } from '../../../tests/support/dom';
+import { jsx } from '../../../tests/support/preact';
+import { all, clear, draw, named, one } from '../../../tests/support/stage';
 
 setupDom();
 const ui = await import('../src/index');
-const { ja: uiJa, zhHans: uiZhHans } = await import('../../ui/jsx/index');
+const { ja: uiJa, zhHans: uiZhHans } = await import('../../ui/src/jsx/index');
 const { CheckIcon } = await import('../../icons/src/icons');
 const { en, chatJa, chatZhHans } = await import('../src/words');
 

@@ -1,8 +1,8 @@
 /** What the pointer, the keyboard and the fingers do on the map. */
 import { afterEach, describe, expect, test } from 'bun:test';
 
-import { flush, setupDom, waitFor } from '../../../tests/dom';
-import { all, clear, draw, one } from '../../../tests/stage';
+import { flush, setupDom, waitFor } from '../../../tests/support/dom';
+import { all, clear, draw, one } from '../../../tests/support/stage';
 import type { WorldMapProps } from '../src/index';
 
 setupDom();

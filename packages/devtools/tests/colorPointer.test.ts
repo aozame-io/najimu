@@ -1,8 +1,8 @@
 /** Picking a color by pointing, for browsers without an eyedropper: which color, and the label (happy-dom). */
 import { afterEach, beforeAll, beforeEach, describe, expect, test } from 'bun:test';
 
-import { setupDom } from '../../../tests/dom';
-import { startPointing, type Picked } from '../page/pointer';
+import { setupDom } from '../../../tests/support/dom';
+import { startPointing, type Picked } from '../src/page/pointer';
 
 setupDom();
 

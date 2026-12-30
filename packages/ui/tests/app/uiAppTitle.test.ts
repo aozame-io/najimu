@@ -1,12 +1,12 @@
 /** Where the layout of an app shows its name: over the pages, or in the bar. */
 import { afterEach, describe, expect, test } from 'bun:test';
 
-import { flush, setupDom } from '../../../../tests/dom';
-import { all, clear, draw, one } from '../../../../tests/stage';
+import { flush, setupDom } from '../../../../tests/support/dom';
+import { all, clear, draw, one } from '../../../../tests/support/stage';
 
 setupDom();
-const ui = await import('../../jsx/index');
-const { jsx } = await import('../../../../tests/preact');
+const ui = await import('../../src/jsx/index');
+const { jsx } = await import('../../../../tests/support/preact');
 
 afterEach(clear);
 

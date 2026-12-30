@@ -1,9 +1,9 @@
 /** `DrawArea`, and the drawing over an area of `@najimu/devtools/draw` below it: what is told, kept and shown. */
 import { afterEach, beforeEach, describe, expect, spyOn, test } from 'bun:test';
 
-import { flush, setupDom, IN_CONVERSION } from '../../../tests/dom';
-import { jsx, useState } from '../../../tests/preact';
-import { all, clear, draw, named, one } from '../../../tests/stage';
+import { flush, setupDom, IN_CONVERSION } from '../../../tests/support/dom';
+import { jsx, useState } from '../../../tests/support/preact';
+import { all, clear, draw, named, one } from '../../../tests/support/stage';
 import type { DrawAreaProps, DrawShape as Shape } from '../src/index';
 
 setupDom();

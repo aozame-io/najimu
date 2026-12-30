@@ -1,13 +1,13 @@
 /** The line and the volume of a player in Najimu, and how its times are written and said. */
 import { afterEach, describe, expect, mock, test } from 'bun:test';
 
-import { flush, setupDom } from '../../../tests/dom';
-import { all, clear, draw, named } from '../../../tests/stage';
+import { flush, setupDom } from '../../../tests/support/dom';
+import { all, clear, draw, named } from '../../../tests/support/stage';
 
 setupDom();
-const { jsx } = await import('../../../tests/preact');
-const ui = { ...(await import('../../ui/jsx/index')), ...(await import('../src/index')) };
-const { formatTime, spokenTime, NO_TIME } = await import('../../ui/jsx/pictures/mediaTime');
+const { jsx } = await import('../../../tests/support/preact');
+const ui = { ...(await import('../../ui/src/jsx/index')), ...(await import('../src/index')) };
+const { formatTime, spokenTime, NO_TIME } = await import('../../ui/src/jsx/pictures/mediaTime');
 
 afterEach(clear);
 

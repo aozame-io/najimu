@@ -4,11 +4,11 @@ import { describe, expect, test } from 'bun:test';
 import { WORKBOOK } from '../../../tests/samples/office/files';
 import { sampleDocx, sampleXlsx, type SampleBook } from '../../../tests/samples/office/samples';
 import { zipOf } from '../../../tests/samples/office/zip';
-import { colorOf, hexColor, tinted } from '../src/colors';
-import { MOST_CELLS, type SheetData } from '../src/sheet';
-import { placeOf } from '../src/sheetPlaces';
-import { openWorkbook, type Workbook } from '../src/workbook';
-import { cellStyle, columnName } from '../src/xlsxLook';
+import { colorOf, hexColor, tinted } from '../src/shared/colors';
+import { MOST_CELLS, type SheetData } from '../src/xlsx/sheet';
+import { placeOf } from '../src/xlsx/sheetPlaces';
+import { openWorkbook, type Workbook } from '../src/xlsx/workbook';
+import { cellStyle, columnName } from '../src/xlsx/xlsxLook';
 
 type Read = { book: Workbook; data: SheetData; row: (at: number) => string[] };
 

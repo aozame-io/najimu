@@ -1,13 +1,13 @@
 /** `page={false}`: a few parts of Najimu in a page that has a theme of its own. Nothing outside of them changes. */
 import { afterEach, expect, test } from 'bun:test';
 
-import { get } from '../chooseLists';
-import { flush, setupDom } from '../dom';
-import type { ComponentChildren } from '../preact';
+import { get } from '../support/chooseLists';
+import { flush, setupDom } from '../support/dom';
+import type { ComponentChildren } from '../support/preact';
 
 setupDom();
-const { jsx, render } = await import('../preact');
-const ui = await import('../../packages/ui/jsx/index');
+const { jsx, render } = await import('../support/preact');
+const ui = await import('../../packages/ui/src/jsx/index');
 const { TurnPad, devtoolsJa } = await import('../../packages/devtools/src/index');
 
 const page = (): HTMLElement => document.documentElement;

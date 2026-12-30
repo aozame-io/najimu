@@ -1,12 +1,12 @@
 /** The looks a button can have besides its tone, and what a choice passes on to its input. */
 import { describe, expect, test } from 'bun:test';
 
-import { setupDom } from '../../../../tests/dom';
-import type { ComponentChildren } from '../../../../tests/preact';
+import { setupDom } from '../../../../tests/support/dom';
+import type { ComponentChildren } from '../../../../tests/support/preact';
 
 setupDom();
-const { jsx, render } = await import('../../../../tests/preact');
-const ui = await import('../../jsx/index');
+const { jsx, render } = await import('../../../../tests/support/preact');
+const ui = await import('../../src/jsx/index');
 
 function draw(view: ComponentChildren): HTMLElement {
   const box = document.createElement('div');

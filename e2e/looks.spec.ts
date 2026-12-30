@@ -1,10 +1,10 @@
 /**
- * 見た目を変えても読めて、見分けがつくか。相手はサンプルアプリ（samples/）で、角・字の大きさ・色は URL で決める。
+ * 見た目を変えても読めて、見分けがつくか。相手はサンプルアプリ（apps/samples/）で、角・字の大きさ・色は URL で決める。
  * 色は、ブラウザーが実際に塗った色を読んで比べる。
  */
 import { expect, test, type Page } from '@playwright/test';
 
-import { LOOK_IDS } from '../samples/shared/looks';
+import { LOOK_IDS } from '../apps/samples/shared/looks';
 import { sampleUrl } from './samples';
 
 const open = async (page: Page, path: string): Promise<void> => {

@@ -1,13 +1,13 @@
 /** BusyArea: what it stops while what the user did is under way, what it lets through, and the page form. */
 import { afterEach, describe, expect, mock, test } from 'bun:test';
 
-import { flush, setupDom } from '../../../../tests/dom';
-import { all, clear, draw, one } from '../../../../tests/stage';
+import { flush, setupDom } from '../../../../tests/support/dom';
+import { all, clear, draw, one } from '../../../../tests/support/stage';
 
 setupDom();
-const { jsx } = await import('../../../../tests/preact');
-const ui = await import('../../jsx/index');
-const { BLOCKED, keepsWorking } = await import('../../jsx/feedback/busyEvents');
+const { jsx } = await import('../../../../tests/support/preact');
+const ui = await import('../../src/jsx/index');
+const { BLOCKED, keepsWorking } = await import('../../src/jsx/feedback/busyEvents');
 
 afterEach(clear);
 

@@ -3,9 +3,9 @@ import { expect } from 'bun:test';
 
 import { constantFrom, integer, jsonValue, oneof, record, string, tuple } from 'fast-check';
 
-import { oracle } from '../../../../tests/oracle';
-import { readJson, stringAt, type JsonNode } from '../../src/json';
-import { aroundOf, itemWith, jsonHits, jsonItems } from '../../src/jsonItems';
+import { oracle } from '../../../../tests/support/oracle';
+import { readJson, stringAt, type JsonNode } from '../../src/json/json';
+import { aroundOf, itemWith, jsonHits, jsonItems } from '../../src/json/jsonItems';
 
 /** The value that a node stands for, put together from its parts. */
 function valueOf(text: string, node: JsonNode): unknown {

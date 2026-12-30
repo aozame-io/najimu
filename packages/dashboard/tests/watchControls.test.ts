@@ -12,10 +12,10 @@ import {
 
 import { act } from 'preact/test-utils';
 
-import { setupDom } from '../../../tests/dom';
-import { all, clear, draw, named, one } from '../../../tests/stage';
+import { setupDom } from '../../../tests/support/dom';
+import { all, clear, draw, named, one } from '../../../tests/support/stage';
 import type { TimeRange } from '../src/index';
-import { askedAt, filledIn, parseQuery, quoted } from '../src/queryText';
+import { askedAt, filledIn, parseQuery, quoted } from '../src/watch/queryText';
 import {
   besideRange,
   durationMs,
@@ -24,7 +24,7 @@ import {
   timeRangeOf,
   wallTime,
   widerRange,
-} from '../src/timeRanges';
+} from '../src/watch/timeRanges';
 
 setupDom();
 // The browser of these tests has no popovers

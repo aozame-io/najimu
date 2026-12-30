@@ -1,13 +1,13 @@
 /** The screens around a call: its buttons, the check before it, the devices, and somebody who calls. */
 import { afterEach, beforeEach, describe, expect, mock, test } from 'bun:test';
 
-import { flush, setupDom } from '../../../tests/dom';
-import { all, clear, draw, named, one } from '../../../tests/stage';
+import { flush, setupDom } from '../../../tests/support/dom';
+import { all, clear, draw, named, one } from '../../../tests/support/stage';
 import { fakeDevices, fakePlayback, fakeStream, fakeTrack } from './fakeCall';
 
 setupDom();
 const ui = await import('../src/index');
-const { enCall, jaCall, zhHansCall } = await import('../src/wordsCall');
+const { enCall, jaCall, zhHansCall } = await import('../src/calls/wordsCall');
 
 let playback: ReturnType<typeof fakePlayback>;
 beforeEach(() => {

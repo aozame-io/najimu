@@ -1,12 +1,12 @@
 /** Copying pictures, and what shows when nothing was copied. Copying a text is in uiData.test.ts. */
 import { afterEach, beforeEach, describe, expect, mock, spyOn, test } from 'bun:test';
 
-import { flush, setupDom } from '../../../../tests/dom';
-import { all, clear, draw, one } from '../../../../tests/stage';
-import type { CopyContent, CopyState } from '../../jsx/index';
+import { flush, setupDom } from '../../../../tests/support/dom';
+import { all, clear, draw, one } from '../../../../tests/support/stage';
+import type { CopyContent, CopyState } from '../../src/jsx/index';
 
 setupDom();
-const ui = await import('../../jsx/index');
+const ui = await import('../../src/jsx/index');
 
 type Item = Record<string, Blob | Promise<Blob>>;
 /** What was written, each picture and text as the browser would wait for it. */

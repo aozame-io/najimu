@@ -10,9 +10,9 @@ import { expect } from 'bun:test';
 
 import { dictionary, integer, record, string, uint8Array } from 'fast-check';
 
-import { oracle } from '../../../../tests/oracle';
-import { OfficeError } from '../../src/errors';
-import { openZip } from '../../src/zip';
+import { oracle } from '../../../../tests/support/oracle';
+import { OfficeError } from '../../src/shared/errors';
+import { openZip } from '../../src/shared/zip';
 import { packedZip } from '../packed';
 
 const name = string({ minLength: 1, maxLength: 12 }).filter(

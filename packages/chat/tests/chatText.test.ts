@@ -1,10 +1,10 @@
 /** The text of a message, and the name that is being written after an `@`. */
 import { afterEach, describe, expect, test } from 'bun:test';
 
-import { setupDom } from '../../../tests/dom';
-import { all, clear, draw, one } from '../../../tests/stage';
-import { textPartsOf } from '../../ui/jsx/chat/chatTextParts';
-import { mentionAt } from '../../ui/jsx/chat/mentionAt';
+import { setupDom } from '../../../tests/support/dom';
+import { all, clear, draw, one } from '../../../tests/support/stage';
+import { textPartsOf } from '../../ui/src/jsx/chat/chatTextParts';
+import { mentionAt } from '../../ui/src/jsx/chat/mentionAt';
 
 setupDom();
 const ui = await import('../src/index');

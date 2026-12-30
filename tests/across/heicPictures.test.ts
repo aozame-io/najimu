@@ -3,8 +3,8 @@ import { afterEach, describe, expect, mock, test } from 'bun:test';
 
 import { h, type ComponentType, type VNode } from 'preact';
 
-import { flush, setupDom, waitFor } from '../dom';
-import { all, clear, draw } from '../stage';
+import { flush, setupDom, waitFor } from '../support/dom';
+import { all, clear, draw } from '../support/stage';
 
 setupDom();
 const [ui, media, files, chat, cards] = await Promise.all([

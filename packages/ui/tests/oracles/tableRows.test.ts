@@ -15,8 +15,8 @@ import { expect } from 'bun:test';
 
 import { array, constantFrom, integer, option, record, string, tuple } from 'fast-check';
 
-import { oracle } from '../../../../tests/oracle';
-import { filterRows, sortRows } from '../../jsx/table/tableRows';
+import { oracle } from '../../../../tests/support/oracle';
+import { filterRows, sortRows } from '../../src/jsx/table/tableRows';
 
 type Row = { id: number; size: number | undefined };
 const AUTHORITY = 'docs/ui/components/data.md, "Sorting and filtering"';

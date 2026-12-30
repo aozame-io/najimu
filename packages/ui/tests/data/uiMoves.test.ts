@@ -1,15 +1,15 @@
 /** What moves and what is moved: the tree, the list in order, long lists, tooltips. */
 import { afterEach, beforeEach, describe, expect, mock, test } from 'bun:test';
 
-import { open, standInForPopovers } from '../../../../tests/chooseLists';
-import { setupDom, waitFor } from '../../../../tests/dom';
-import { all, clear, draw, named, one } from '../../../../tests/stage';
-import { followDrag, gapAt } from '../../jsx/lists/reorder';
-import type { TreeItem } from '../../jsx/tree/treeNav';
+import { open, standInForPopovers } from '../../../../tests/support/chooseLists';
+import { setupDom, waitFor } from '../../../../tests/support/dom';
+import { all, clear, draw, named, one } from '../../../../tests/support/stage';
+import { followDrag, gapAt } from '../../src/jsx/lists/reorder';
+import type { TreeItem } from '../../src/jsx/tree/treeNav';
 
 setupDom();
-const ui = await import('../../jsx/index');
-const { holdTooltip } = await import('../../jsx/overlays/tooltip');
+const ui = await import('../../src/jsx/index');
+const { holdTooltip } = await import('../../src/jsx/overlays/tooltip');
 
 beforeEach(standInForPopovers);
 afterEach(clear);

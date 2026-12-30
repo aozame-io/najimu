@@ -1,13 +1,13 @@
 /** Calculator of Najimu: its keys, the keyboard, and what it hands to the app. */
 import { afterEach, describe, expect, mock, test } from 'bun:test';
 
-import { flush, setupDom } from '../../../../tests/dom';
-import { all, clear, draw, one } from '../../../../tests/stage';
+import { flush, setupDom } from '../../../../tests/support/dom';
+import { all, clear, draw, one } from '../../../../tests/support/stage';
 import { pointer } from './keyboardStage';
 
 setupDom();
-const ui = await import('../../jsx/index');
-const { REPEAT_AFTER, REPEAT_EVERY } = await import('../../jsx/keyboard/keyPress');
+const ui = await import('../../src/jsx/index');
+const { REPEAT_AFTER, REPEAT_EVERY } = await import('../../src/jsx/keyboard/keyPress');
 
 /** Until Preact has drawn and run the effects. */
 const SETTLED = 60;

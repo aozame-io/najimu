@@ -1,8 +1,8 @@
 /** The microphone and the loudness of a voice as state. */
 import { afterEach, describe, expect, mock, test } from 'bun:test';
 
-import { flush, setupDom, waitFor } from '../../../tests/dom';
-import { clear, draw } from '../../../tests/stage';
+import { flush, setupDom, waitFor } from '../../../tests/support/dom';
+import { clear, draw } from '../../../tests/support/stage';
 
 setupDom();
 const ui = await import('../src/index');

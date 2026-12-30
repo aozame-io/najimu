@@ -1,14 +1,14 @@
 /** Files that are downloaded: read piece by piece, kept as state, and drawn. */
 import { afterEach, describe, expect, mock, spyOn, test } from 'bun:test';
 
-import { flush, setupDom } from '../../../tests/dom';
-import { jsx } from '../../../tests/preact';
-import { all, clear, draw, named, one } from '../../../tests/stage';
-import type { ReadProgress } from '../../ui/jsx/index';
+import { flush, setupDom } from '../../../tests/support/dom';
+import { jsx } from '../../../tests/support/preact';
+import { all, clear, draw, named, one } from '../../../tests/support/stage';
+import type { ReadProgress } from '../../ui/src/jsx/index';
 import type { Download, DownloadsOptions, DownloadsState } from '../src/index';
 
 setupDom();
-const ui = { ...(await import('../../ui/jsx/index')), ...(await import('../src/index')) };
+const ui = { ...(await import('../../ui/src/jsx/index')), ...(await import('../src/index')) };
 
 afterEach(clear);
 

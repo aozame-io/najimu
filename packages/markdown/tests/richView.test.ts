@@ -1,7 +1,7 @@
 /** The editing surface of the rich text editor: what typing and the keys do, and when the app's text comes in. */
 import { afterEach, describe, expect, mock, test } from 'bun:test';
 
-import { setupDom } from '../../../tests/dom';
+import { setupDom } from '../../../tests/support/dom';
 
 setupDom();
 const { TextSelection } = await import('../src/pm');

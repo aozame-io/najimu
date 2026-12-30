@@ -10,7 +10,7 @@ import {
   type Shape,
   type Stroke,
   touches,
-} from '../draw/shapes';
+} from '../src/draw/shapes';
 
 const at = (x: number, y: number): Point => ({ x, y });
 const stroke = (kind: Stroke['kind'], ...points: Point[]): Stroke => ({

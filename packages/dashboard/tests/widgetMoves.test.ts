@@ -1,9 +1,9 @@
 /** Widgets of a `WidgetDashboard` that are dragged and pulled, or moved with the keys. */
 import { afterEach, describe, expect, mock, test } from 'bun:test';
 
-import { flush, setupDom } from '../../../tests/dom';
-import { layOut, point, press } from '../../../tests/dragPage';
-import { all, clear, named, one } from '../../../tests/stage';
+import { flush, setupDom } from '../../../tests/support/dom';
+import { layOut, point, press } from '../../../tests/support/dragPage';
+import { all, clear, named, one } from '../../../tests/support/stage';
 
 setupDom();
 const { cells, edit, said, widget } = await import('./widgetPage');

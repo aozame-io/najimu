@@ -1,11 +1,11 @@
 /** LinkCard: what a page says about itself, shown where its link was pasted. None of it can be trusted. */
 import { afterEach, describe, expect, test } from 'bun:test';
 
-import { flush, setupDom } from '../../../../tests/dom';
-import { all, clear, draw, one } from '../../../../tests/stage';
+import { flush, setupDom } from '../../../../tests/support/dom';
+import { all, clear, draw, one } from '../../../../tests/support/stage';
 
 setupDom();
-const ui = await import('../../jsx/index');
+const ui = await import('../../src/jsx/index');
 
 afterEach(clear);
 

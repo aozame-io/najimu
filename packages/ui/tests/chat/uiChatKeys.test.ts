@@ -1,9 +1,9 @@
 /** Which key sends a message, and how a list follows its end. */
 import { describe, expect, mock, spyOn, test } from 'bun:test';
 
-import { flush, setupDom } from '../../../../tests/dom';
-import { END_SLACK, followEnd, isAtEnd } from '../../jsx/chat/chatFollow';
-import { sendKeyOf, sends, typesOnScreen, type SendKey } from '../../jsx/chat/chatKeys';
+import { flush, setupDom } from '../../../../tests/support/dom';
+import { END_SLACK, followEnd, isAtEnd } from '../../src/jsx/chat/chatFollow';
+import { sendKeyOf, sends, typesOnScreen, type SendKey } from '../../src/jsx/chat/chatKeys';
 
 setupDom();
 const nothing = (): ReturnType<typeof mock<() => void>> => mock(() => undefined);

@@ -16,9 +16,9 @@ import { expect } from 'bun:test';
 
 import { array, constantFrom, tuple } from 'fast-check';
 
-import { setupDom } from '../../../../tests/dom';
-import { oracle } from '../../../../tests/oracle';
-import { clear, draw } from '../../../../tests/stage';
+import { setupDom } from '../../../../tests/support/dom';
+import { oracle } from '../../../../tests/support/oracle';
+import { clear, draw } from '../../../../tests/support/stage';
 
 setupDom();
 const { Markdown } = await import('../../src/index');

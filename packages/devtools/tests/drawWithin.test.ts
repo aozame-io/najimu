@@ -1,10 +1,10 @@
 /** Drawing on one part of a page, with the rest of it beside it: `within` of the layer (happy-dom). */
 import { afterEach, expect, test } from 'bun:test';
 
-import { setupDom } from '../../../tests/dom';
-import { type Hands, takeHands } from '../draw/hands';
-import { createLayer } from '../draw/layer';
-import { historyKey } from '../draw/pen';
+import { setupDom } from '../../../tests/support/dom';
+import { type Hands, takeHands } from '../src/draw/hands';
+import { createLayer } from '../src/draw/layer';
+import { historyKey } from '../src/draw/pen';
 
 setupDom('<button id="tool">Dark mode</button><input id="field" /><div id="part"></div>');
 

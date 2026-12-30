@@ -1,4 +1,4 @@
-/** ガイドのサイト（site/）を開く所。 */
+/** ガイドのサイト（apps/site/）を開く所。 */
 export const GUIDE_PORT = 6318;
 const GUIDE_URL = `http://localhost:${String(GUIDE_PORT)}/najimu/`;
 

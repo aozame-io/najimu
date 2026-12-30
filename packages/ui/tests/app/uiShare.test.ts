@@ -2,13 +2,13 @@
 import { afterEach, describe, expect, test } from 'bun:test';
 import { join } from 'node:path';
 
-import { setupDom } from '../../../../tests/dom';
-import { all, clear, draw, one } from '../../../../tests/stage';
+import { setupDom } from '../../../../tests/support/dom';
+import { all, clear, draw, one } from '../../../../tests/support/stage';
 
 setupDom();
-const ui = await import('../../jsx/index');
-const { SHARE_ACCENTS, SHARE_COLORS } = await import('../../jsx/share/shareColors');
-const { fitText, linesOf } = await import('../../jsx/share/shareText');
+const ui = await import('../../src/jsx/index');
+const { SHARE_ACCENTS, SHARE_COLORS } = await import('../../src/jsx/share/shareColors');
+const { fitText, linesOf } = await import('../../src/jsx/share/shareText');
 
 afterEach(clear);
 

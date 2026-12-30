@@ -14,7 +14,7 @@ import {
   tiltOf,
   WHOLE,
   widest,
-} from '../src/cropMath';
+} from '../src/crop/cropMath';
 
 const WIDE = { width: 400, height: 200 };
 const MOST = 5;

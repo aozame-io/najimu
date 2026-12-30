@@ -1,13 +1,19 @@
 /** What a menu, a popover, the palette and a toast can do beyond the usual. */
 import { afterEach, beforeEach, describe, expect, mock, test } from 'bun:test';
 
-import { open, press, standInForPopovers, titles, type } from '../../../../tests/chooseLists';
-import { flush, setupDom, waitFor } from '../../../../tests/dom';
-import { all, clear, draw, one } from '../../../../tests/stage';
+import {
+  open,
+  press,
+  standInForPopovers,
+  titles,
+  type,
+} from '../../../../tests/support/chooseLists';
+import { flush, setupDom, waitFor } from '../../../../tests/support/dom';
+import { all, clear, draw, one } from '../../../../tests/support/stage';
 
 setupDom();
-const { jsx } = await import('../../../../tests/preact');
-const ui = await import('../../jsx/index');
+const { jsx } = await import('../../../../tests/support/preact');
+const ui = await import('../../src/jsx/index');
 
 beforeEach(standInForPopovers);
 afterEach(clear);

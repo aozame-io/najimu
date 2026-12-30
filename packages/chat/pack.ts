@@ -6,7 +6,7 @@ import own from './package.json' with { type: 'json' };
 export const chat: Library = {
   dir: import.meta.dir,
   own,
-  data: { emojiData: 'emoji' },
+  data: { 'emoji/emojiData': 'emoji' },
 };
 
 export const packChat = (outdir: string): Promise<void> => packLibrary(chat, outdir);

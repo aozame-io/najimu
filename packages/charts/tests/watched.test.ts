@@ -1,11 +1,11 @@
 /** The charts of what is watched: gauge, state timeline and host map. */
 import { afterEach, describe, expect, test } from 'bun:test';
 
-import { setupDom } from '../../../tests/dom';
-import { all, clear, draw, one } from '../../../tests/stage';
+import { setupDom } from '../../../tests/support/dom';
+import { all, clear, draw, one } from '../../../tests/support/stage';
 import type { ChartLevel, GaugeProps, HostMapProps, StateTimelineProps } from '../src/index';
-import { levelOf } from '../src/levels';
-import { shareOfState, spansOf } from '../src/stateSpans';
+import { levelOf } from '../src/shared/levels';
+import { shareOfState, spansOf } from '../src/time/stateSpans';
 
 setupDom();
 const { Gauge, HostMap, StateTimeline } = await import('../src/index');

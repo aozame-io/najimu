@@ -1,9 +1,9 @@
 /** What the tests of the comments share: a small viewer with three threads, and its parts by name. */
 import { mock } from 'bun:test';
 
-import { flush, setupDom } from '../../../tests/dom';
-import { jsx } from '../../../tests/preact';
-import { all, draw, named, one } from '../../../tests/stage';
+import { flush, setupDom } from '../../../tests/support/dom';
+import { jsx } from '../../../tests/support/preact';
+import { all, draw, named, one } from '../../../tests/support/stage';
 
 setupDom();
 export const ui = await import('../src/index');

@@ -1,10 +1,10 @@
 /** The charts of how numbers are spread and what changed them: box plot and waterfall. */
 import { afterEach, describe, expect, test } from 'bun:test';
 
-import { setupDom } from '../../../tests/dom';
-import { all, clear, draw, one } from '../../../tests/stage';
+import { setupDom } from '../../../tests/support/dom';
+import { all, clear, draw, one } from '../../../tests/support/stage';
 import type { BoxPlotProps, WaterfallProps } from '../src/index';
-import { spreadOf } from '../src/spread';
+import { spreadOf } from '../src/spread/spread';
 
 setupDom();
 const { BoxPlot, Waterfall } = await import('../src/index');

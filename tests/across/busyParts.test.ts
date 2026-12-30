@@ -2,14 +2,14 @@
 import { afterEach, describe, expect, mock, test } from 'bun:test';
 
 import { SearchIcon } from '../../packages/icons/src/icons';
-import type { ConfirmDialogProps, InlineEditProps } from '../../packages/ui/jsx/index';
-import { flush, setupDom, waitFor } from '../dom';
-import { jsx } from '../preact';
-import { all, clear, draw, named, one } from '../stage';
+import type { ConfirmDialogProps, InlineEditProps } from '../../packages/ui/src/jsx/index';
+import { flush, setupDom, waitFor } from '../support/dom';
+import { jsx } from '../support/preact';
+import { all, clear, draw, named, one } from '../support/stage';
 
 setupDom();
 const ui = {
-  ...(await import('../../packages/ui/jsx/index')),
+  ...(await import('../../packages/ui/src/jsx/index')),
   ...(await import('../../packages/files/src/index')),
 };
 

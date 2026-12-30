@@ -1,10 +1,10 @@
 /** What a `DropZone` takes, and what it says about the rest. */
 import { afterEach, beforeEach, expect, mock, test } from 'bun:test';
 
-import { flush, setupDom } from '../../../tests/dom';
+import { flush, setupDom } from '../../../tests/support/dom';
 
 setupDom();
-const { jsx, render } = await import('../../../tests/preact');
+const { jsx, render } = await import('../../../tests/support/preact');
 const { DropZone } = await import('../src/index');
 
 afterEach(() => render(null, document.body));

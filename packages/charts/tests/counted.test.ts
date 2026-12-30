@@ -1,11 +1,11 @@
 /** The charts of what is counted: histogram, treemap and funnel. */
 import { afterEach, describe, expect, test } from 'bun:test';
 
-import { setupDom } from '../../../tests/dom';
-import { all, clear, draw, one } from '../../../tests/stage';
-import { binsOf, percentileInBins, percentileOf, placeInBins } from '../src/bins';
+import { setupDom } from '../../../tests/support/dom';
+import { all, clear, draw, one } from '../../../tests/support/stage';
 import type { FunnelProps, HistogramProps, TreemapProps } from '../src/index';
-import { squarify } from '../src/squarify';
+import { binsOf, percentileInBins, percentileOf, placeInBins } from '../src/spread/bins';
+import { squarify } from '../src/spread/squarify';
 
 setupDom();
 const { Funnel, Histogram, Treemap } = await import('../src/index');

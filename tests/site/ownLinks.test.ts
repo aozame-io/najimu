@@ -8,22 +8,22 @@ import { join } from 'node:path';
 
 import { LLMS_FILE, slugify } from '@najimu/docs';
 
-import { samplePages } from '../../samples/build';
-import { APPS_DIR, CATALOG_DIR, REPO, SITE } from '../../site/meta';
+import { samplePages } from '../../apps/samples/build';
+import { APPS_DIR, CATALOG_DIR, REPO, SITE } from '../../apps/site/meta';
 
 const ROOT = join(import.meta.dir, '../..');
 
 /** サイトのパスの元になる docs/ のページ */
 function pageOf(page: string): string {
-  if (page === LLMS_FILE) return 'site/llms.ts';
+  if (page === LLMS_FILE) return 'apps/site/llms.ts';
   return `docs/${page === '' || page.endsWith('/') ? `${page}index` : page.replace(/\.html$/u, '')}.md`;
 }
 
 /** サンプルアプリのページ。書き出すファイルに無ければ、無いファイルの名前を返す */
 const appOf = (page: string): string =>
   samplePages().includes(page === '' || page.endsWith('/') ? `${page}index.html` : page)
-    ? 'samples'
-    : `samples/${page}`;
+    ? 'apps/samples'
+    : `apps/samples/${page}`;
 
 /** リンクの行き先のファイルかフォルダ（リポジトリからのパス）。自分たちのものでなければ undefined */
 function targetOf(url: string): string | undefined {
@@ -31,7 +31,7 @@ function targetOf(url: string): string | undefined {
   if (path.startsWith(SITE)) {
     // `main/` や `alpha/` はまだ正式に出していない版の置き場所で、中は直下と同じ
     const page = path.slice(SITE.length).replace(/^(?:main|alpha|beta|rc)\//u, '');
-    if (page.startsWith(`${CATALOG_DIR}/`)) return 'packages/catalog';
+    if (page.startsWith(`${CATALOG_DIR}/`)) return 'apps/catalog';
     if (page.startsWith(`${APPS_DIR}/`)) return appOf(page.slice(APPS_DIR.length + 1));
     return pageOf(page);
   }

@@ -34,6 +34,7 @@ export function indexOf(
   const lines = [...Map.groupBy(given, ({ path }) => path)].map(([path, names]) => {
     const file = `${basename(path)}.js`;
     const place = outside(path) ?? `./${file}`;
+    if (place === `./${name}`) throw new Error(`${name} would take ${path} from itself`);
     if (place === `./${file}`) {
       const own = new Set(exportsOf(files.get(file) ?? ''));
       names.forEach(({ from }) => {

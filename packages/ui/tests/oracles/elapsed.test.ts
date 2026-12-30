@@ -1,5 +1,5 @@
 /**
- * The time of a stopwatch in Najimu (packages/ui/jsx/time/elapsed.ts) is never counted in ticks: it
+ * The time of a stopwatch in Najimu (packages/ui/src/jsx/time/elapsed.ts) is never counted in ticks: it
  * is worked out from the moments it was started and paused.
  *
  *   start at 1000, pause at 4000, start at 9000, read at 9500  → 3500 ms
@@ -17,7 +17,7 @@ import { expect } from 'bun:test';
 
 import { array, constantFrom, integer, record, type Arbitrary } from 'fast-check';
 
-import { oracle } from '../../../../tests/oracle';
+import { oracle } from '../../../../tests/support/oracle';
 import {
   elapsedAt,
   formatElapsed,
@@ -28,7 +28,7 @@ import {
   started,
   type Precision,
   type Run,
-} from '../../jsx/time/elapsed';
+} from '../../src/jsx/time/elapsed';
 
 type Press = { what: 'start' | 'pause' | 'lap'; after: number };
 type Asked = { presses: Press[]; readAfter: number };
@@ -52,7 +52,7 @@ const press = (run: Run, what: Press['what'], at: number): Run => {
 oracle<Asked>({
   law: 'for every order of presses, the time of a stopwatch is the sum of the stretches it ran, and its laps add up to the time of the last lap',
   authority:
-    'docs/ui/components/time.md ("How the time is kept") and the comment at the top of packages/ui/jsx/time/elapsed.ts',
+    'docs/ui/components/time.md ("How the time is kept") and the comment at the top of packages/ui/src/jsx/time/elapsed.ts',
   inputs: asked,
   edges: [
     { presses: [], readAfter: 5 },
@@ -124,7 +124,7 @@ function read(written: string): number {
 oracle<Written>({
   law: 'for every time of a stopwatch, the written time reads back as the time cut to the digits that are shown, never more',
   authority:
-    'docs/ui/components/time.md ("Stopwatch") and the comment on formatElapsed in packages/ui/jsx/time/elapsed.ts',
+    'docs/ui/components/time.md ("Stopwatch") and the comment on formatElapsed in packages/ui/src/jsx/time/elapsed.ts',
   inputs: record({
     ms: integer({ min: 0, max: 400_000_000 }),
     precision: constantFrom<Precision>('second', 'tenth', 'centisecond'),

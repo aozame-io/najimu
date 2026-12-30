@@ -1,8 +1,8 @@
 /** The scale of a picture: as asked for, unless the browser or the file cannot hold that many pixels. */
 import { afterEach, expect, spyOn, test } from 'bun:test';
 
-import { setupDom } from '../../../tests/dom';
-import { scaleOf } from '../picture/size';
+import { setupDom } from '../../../tests/support/dom';
+import { scaleOf } from '../src/picture/size';
 
 setupDom();
 

@@ -1,12 +1,12 @@
 /** Events of a schedule that are moved: with Shift and an arrow key, or dragged with a mouse. */
 import { afterEach, describe, expect, test } from 'bun:test';
 
-import { flush, setupDom } from '../../../tests/dom';
-import { all, clear, draw, one } from '../../../tests/stage';
+import { flush, setupDom } from '../../../tests/support/dom';
+import { all, clear, draw, one } from '../../../tests/support/stage';
 import type { ScheduleEvent, ScheduleProps } from '../src/index';
 
 setupDom();
-const { jsx } = await import('../../../tests/preact');
+const { jsx } = await import('../../../tests/support/preact');
 const { useState } = await import('#jsx');
 const ui = await import('../src/index');
 

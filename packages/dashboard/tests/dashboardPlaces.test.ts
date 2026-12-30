@@ -1,7 +1,7 @@
 /** Where a key or a pointer takes a widget of a dashboard, and which sizes it can have. */
 import { describe, expect, test } from 'bun:test';
 
-import { sizeAfter, sizeOf, stepForArrow } from '../src/dashboardPlaces';
+import { sizeAfter, sizeOf, stepForArrow } from '../src/panels/dashboardPlaces';
 
 describe('the size of a widget', () => {
   test('is whole numbers from 1 to 4, whatever was saved', () => {

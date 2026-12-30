@@ -4,10 +4,10 @@ import { join } from 'node:path';
 
 import { constantFrom, integer, tuple } from 'fast-check';
 
-import { setupDom } from '../../../tests/dom';
-import { oracle } from '../../../tests/oracle';
-import { all, clear, draw, one } from '../../../tests/stage';
-import { timeAxisWriterOf, timeOf, timeScaleOf } from '../src/times';
+import { setupDom } from '../../../tests/support/dom';
+import { oracle } from '../../../tests/support/oracle';
+import { all, clear, draw, one } from '../../../tests/support/stage';
+import { timeAxisWriterOf, timeOf, timeScaleOf } from '../src/time/times';
 
 setupDom();
 const { ScatterChart } = await import('../src/index');

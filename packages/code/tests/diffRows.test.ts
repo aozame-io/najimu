@@ -1,7 +1,7 @@
 /** What changed, as rows: worked out from two texts, and read from a patch. */
 import { describe, expect, test } from 'bun:test';
 
-import { cpuTime } from '../../../tests/cpuTime';
+import { cpuTime } from '../../../tests/support/cpuTime';
 import { pairsOf } from '../src/diffPairs';
 import { diffOf, patchOf, piecesOf, type FileDiff, type Row } from '../src/diffRows';
 

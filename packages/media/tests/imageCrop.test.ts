@@ -1,8 +1,8 @@
 /** A picture behind a frame: its buttons, sliders and keys, what is said, and the steps that are taken back. */
 import { afterEach, beforeEach, describe, expect, setSystemTime, test } from 'bun:test';
 
-import { flush, setupDom, waitFor } from '../../../tests/dom';
-import { all, clear, named, one } from '../../../tests/stage';
+import { flush, setupDom, waitFor } from '../../../tests/support/dom';
+import { all, clear, named, one } from '../../../tests/support/stage';
 import { cropStage, off } from './cropStage';
 import { fakePictures, type FakePictures } from './fakePictures';
 

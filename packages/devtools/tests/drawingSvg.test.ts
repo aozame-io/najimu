@@ -1,11 +1,11 @@
 /** `drawingSvg` of `@najimu/devtools/draw`: the picture of a drawing, also of one that others saved. */
 import { expect, test } from 'bun:test';
 
-import { setupDom } from '../../../tests/dom';
+import { setupDom } from '../../../tests/support/dom';
 import type { DrawShape as Shape } from '../src/index';
 
 setupDom();
-const { drawingSvg } = await import('../draw/svg');
+const { drawingSvg } = await import('../src/draw/svg');
 
 const LINE: Shape = {
   kind: 'line',

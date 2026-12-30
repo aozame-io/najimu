@@ -7,8 +7,8 @@ import { afterAll, beforeAll, describe, expect, test } from 'bun:test';
 
 import { openPages, type Pages } from '../../packages/ui/tests/openPages';
 import { FRAMEWORKS } from '../../scripts/library/compile';
-import { warmChrome } from '../chrome';
-import { PACK_TIME } from '../packed';
+import { warmChrome } from '../support/chrome';
+import { PACK_TIME } from '../support/packed';
 
 warmChrome();
 

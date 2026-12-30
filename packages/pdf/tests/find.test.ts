@@ -1,7 +1,7 @@
 /** Searching a file: comparing texts (src/search.ts), marking a page (src/marks.ts), and the viewer going from one found place to the next (src/finder.ts). */
 import { afterEach, describe, expect, test } from 'bun:test';
 
-import { flush, setupDom } from '../../../tests/dom';
+import { flush, setupDom } from '../../../tests/support/dom';
 import { rangesOf } from '../src/marks';
 import { findAll, fold } from '../src/search';
 import { a4, fakeEngine } from './fakeEngine';

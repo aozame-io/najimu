@@ -8,6 +8,7 @@ import { join } from 'node:path';
 
 import type { BunPlugin } from 'bun';
 
+import { COUNTRIES } from '../../scripts/data/maps/countryList';
 import { outputs } from '../../scripts/library/compile';
 import { packTo } from '../../scripts/library/pack';
 import {
@@ -16,7 +17,6 @@ import {
   type Standalone,
   type Styles,
 } from '../../scripts/library/standalone';
-import { COUNTRIES } from '../../scripts/maps/countryList';
 import own from './package.json' with { type: 'json' };
 
 /** The outlines by the name an app imports them by: the maps in each, the first with the name of its file. */

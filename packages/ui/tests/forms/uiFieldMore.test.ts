@@ -1,12 +1,12 @@
 /** An icon or a unit in a text field, an icon in a badge, tags with a color, a stack in the middle. */
 import { afterEach, describe, expect, test } from 'bun:test';
 
-import { setupDom } from '../../../../tests/dom';
-import { all, clear, draw, one } from '../../../../tests/stage';
+import { setupDom } from '../../../../tests/support/dom';
+import { all, clear, draw, one } from '../../../../tests/support/stage';
 
 setupDom();
-const { jsx } = await import('../../../../tests/preact');
-const ui = await import('../../jsx/index');
+const { jsx } = await import('../../../../tests/support/preact');
+const ui = await import('../../src/jsx/index');
 
 afterEach(clear);
 

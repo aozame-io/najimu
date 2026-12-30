@@ -1,7 +1,7 @@
 /** Tabs, tables, details and files of `@najimu/ui/dom`: what they do. Their HTML is in uiDomSame.test.ts. */
 import { afterEach, describe, expect, mock, test } from 'bun:test';
 
-import { setupDom } from '../../../../tests/dom';
+import { setupDom } from '../../../../tests/support/dom';
 
 setupDom();
 
@@ -16,7 +16,7 @@ const {
   tab,
   tableSection,
   tabList,
-} = await import('../../dom/index');
+} = await import('../../src/dom/index');
 
 const put = <El extends HTMLElement>(el: El): El => {
   document.body.append(el);

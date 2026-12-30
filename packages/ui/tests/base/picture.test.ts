@@ -3,12 +3,12 @@ import { afterEach, beforeEach, describe, expect, mock, test } from 'bun:test';
 
 import { h, type ComponentType } from 'preact';
 
-import { flush, setupDom } from '../../../../tests/dom';
-import { all, clear, draw, one } from '../../../../tests/stage';
+import { flush, setupDom } from '../../../../tests/support/dom';
+import { all, clear, draw, one } from '../../../../tests/support/stage';
 
 setupDom();
-const ui = await import('../../jsx/index');
-const { Picture } = await import('../../jsx/internal');
+const ui = await import('../../src/jsx/index');
+const { Picture } = await import('../../src/jsx/internal');
 const { UiProvider } = await import('@najimu/core/preact');
 
 const settle = (): Promise<void> => flush(60);

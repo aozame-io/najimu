@@ -1,8 +1,8 @@
 /** The field for several email addresses, and the form around it. */
 import { afterEach, describe, expect, mock, test } from 'bun:test';
 
-import { flush as wait, setupDom } from '../../../tests/dom';
-import { all, clear, draw, named, one } from '../../../tests/stage';
+import { flush as wait, setupDom } from '../../../tests/support/dom';
+import { all, clear, draw, named, one } from '../../../tests/support/stage';
 import type { EmailsFieldProps, Invite, InviteFormProps } from '../src/index';
 
 setupDom();

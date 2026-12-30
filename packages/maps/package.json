@@ -21,7 +21,7 @@
     "url": "git+https://github.com/aozame-io/najimu.git",
     "directory": "packages/maps"
   },
-  "//": "npm に出す形は pack.ts が作る。ここは元のファイルで、exports はこのリポジトリのカタログと試験が読む。地図のデータ（src/data/）は Natural Earth から scripts/mapData.ts が作る。色と文字は @najimu/theme のトークン、言葉と国は @najimu/core の UiProvider から取る",
+  "//": "npm に出す形は pack.ts が作る。ここは元のファイルで、exports はこのリポジトリのカタログと試験が読む。地図のデータ（src/data/）は Natural Earth から scripts/data/mapData.ts が作る。色と文字は @najimu/theme のトークン、言葉と国は @najimu/core の UiProvider から取る",
   "type": "module",
   "exports": {
     "./detailed": "./src/data/detailed.ts",

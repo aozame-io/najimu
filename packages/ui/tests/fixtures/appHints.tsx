@@ -1,5 +1,5 @@
 /** @jsxImportSource #jsx */
-import { Button } from '../../jsx/index';
+import { Button } from '../../src/jsx/index';
 /** The hints of an installable web app, which the catalog has as samples to copy. */
 import { InstallHint, OfflineHint, UpdateHint } from './samples/appHints';
 

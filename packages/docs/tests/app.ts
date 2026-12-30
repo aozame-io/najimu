@@ -4,8 +4,8 @@ import { cp, mkdir, rm, symlink } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { dirname, join, resolve } from 'node:path';
 
-import { warmChrome } from '../../../tests/chrome';
-import { install, PACK_TIME } from '../../../tests/packed';
+import { warmChrome } from '../../../tests/support/chrome';
+import { install, PACK_TIME } from '../../../tests/support/packed';
 
 export const app = join(tmpdir(), `najimu-docs-app-${crypto.randomUUID()}`);
 let view: Bun.WebView | undefined;

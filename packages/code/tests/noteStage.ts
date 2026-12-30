@@ -1,6 +1,6 @@
 /** Draws a viewer with comments, and finds and does what a person would. */
-import { setupDom, waitFor } from '../../../tests/dom';
-import { all, clear, draw, one } from '../../../tests/stage';
+import { setupDom, waitFor } from '../../../tests/support/dom';
+import { all, clear, draw, one } from '../../../tests/support/stage';
 
 setupDom();
 const { CodeViewer, DiffViewer } = await import('../src/index');

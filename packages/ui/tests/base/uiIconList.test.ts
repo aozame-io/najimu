@@ -1,11 +1,11 @@
 /** The data of the icon picker: that it has every icon of `@najimu/icons`, and its search, styles and colors. */
 import { describe, expect, test } from 'bun:test';
 
-import { englishNames, FILE } from '../../../../scripts/iconNames';
+import { englishNames, FILE } from '../../../../scripts/data/iconNames';
 import { listIcons } from '../../../icons/list';
-import { NAMES as EN } from '../../jsx/icons/iconData/en';
-import { NAMES as JA } from '../../jsx/icons/iconData/ja';
-import { NAMES as ZH } from '../../jsx/icons/iconData/zh';
+import { NAMES as EN } from '../../src/jsx/icons/iconData/en';
+import { NAMES as JA } from '../../src/jsx/icons/iconData/ja';
+import { NAMES as ZH } from '../../src/jsx/icons/iconData/zh';
 import {
   drawingOf,
   ICON_COLORS,
@@ -13,10 +13,10 @@ import {
   iconStyleVars,
   readIcons,
   searchIcons,
-} from '../../jsx/icons/iconList';
-import { loadIcons } from '../../jsx/icons/iconLoad';
-import { en } from '../../jsx/words/words';
-import { contrastOf } from '../../src/colorSpaces';
+} from '../../src/jsx/icons/iconList';
+import { loadIcons } from '../../src/jsx/icons/iconLoad';
+import { en } from '../../src/jsx/words/words';
+import { contrastOf } from '../../src/shared/colorSpaces';
 
 const listed = await listIcons();
 const names = (text: string): string[] =>
@@ -34,7 +34,7 @@ describe('the data has every icon', () => {
   test.each([
     ['ja', JA],
     ['zh', ZH],
-  ])('%s has a name for each, in packages/ui/jsx/icons/iconData', (_, text) => {
+  ])('%s has a name for each, in packages/ui/src/jsx/icons/iconData', (_, text) => {
     const own = names(text);
     const all = names(EN);
     expect({

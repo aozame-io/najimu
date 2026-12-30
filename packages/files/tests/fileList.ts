@@ -3,9 +3,9 @@ import { afterEach, beforeEach, mock, spyOn } from 'bun:test';
 
 import { useState } from '#jsx';
 
-import { flush } from '../../../tests/dom';
-import { jsx } from '../../../tests/preact';
-import { all, clear, draw, one } from '../../../tests/stage';
+import { flush } from '../../../tests/support/dom';
+import { jsx } from '../../../tests/support/preact';
+import { all, clear, draw, one } from '../../../tests/support/stage';
 import { FileBrowser, type FileBrowserProps, type FileItem } from '../src/index';
 
 type Props = FileBrowserProps<FileItem>;

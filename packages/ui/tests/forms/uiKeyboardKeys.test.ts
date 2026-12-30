@@ -1,14 +1,14 @@
 /** The on-screen keyboard: where the keys stand, mixing them, and going through them with the arrows. */
 import { afterEach, describe, expect, test } from 'bun:test';
 
-import { setupDom } from '../../../../tests/dom';
-import { all, draw, named } from '../../../../tests/stage';
+import { setupDom } from '../../../../tests/support/dom';
+import { all, draw, named } from '../../../../tests/support/stage';
 
 setupDom();
-const ui = await import('../../jsx/index');
+const ui = await import('../../src/jsx/index');
 const { input, keyOf, lastField, press, settle, tidy } = await import('./keyboardStage');
-const { rowsOf, columnsOf } = await import('../../jsx/keyboard/keyboardRows');
-const { keyBeside } = await import('../../jsx/keyboard/keyboardNav');
+const { rowsOf, columnsOf } = await import('../../src/jsx/keyboard/keyboardRows');
+const { keyBeside } = await import('../../src/jsx/keyboard/keyboardNav');
 
 afterEach(tidy);
 

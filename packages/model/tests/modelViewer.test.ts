@@ -1,8 +1,8 @@
 /** The drawn viewer: its buttons, its keys, what it tells and how it fails. */
 import { afterEach, beforeEach, describe, expect, mock, test } from 'bun:test';
 
-import { waitFor } from '../../../tests/dom';
-import { all, clear, draw, named } from '../../../tests/stage';
+import { waitFor } from '../../../tests/support/dom';
+import { all, clear, draw, named } from '../../../tests/support/stage';
 import { ModelError, type ModelErrorKind, type ModelInfo } from '../src/engine';
 import type { ModelStylesProps } from '../src/modelStyles';
 import type { ModelViewerProps } from '../src/modelViewer';

@@ -1,7 +1,7 @@
 /** The field that asks for a place: by the map, by a search and by numbers. */
 import { afterEach, describe, expect, mock, test } from 'bun:test';
 
-import { all, clear, named, one } from '../../../tests/stage';
+import { all, clear, named, one } from '../../../tests/support/stage';
 import type { FoundPlace, GeoPoint, PlaceSearch } from '../src/index';
 import { isTaken, key, names, press, settle, showField, texts } from './mapStage';
 

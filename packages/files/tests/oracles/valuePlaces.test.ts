@@ -13,11 +13,11 @@ import { expect } from 'bun:test';
 
 import { array, constantFrom, integer, tuple, type Arbitrary } from 'fast-check';
 
-import { oracle } from '../../../../tests/oracle';
-import { locateCells, placeOfCell } from '../../src/csvPlaces';
-import type { CsvSheet } from '../../src/csvSheet';
-import { readJson } from '../../src/json';
-import { locateValues, placeOfValue } from '../../src/jsonPlaces';
+import { oracle } from '../../../../tests/support/oracle';
+import { locateCells, placeOfCell } from '../../src/csv/csvPlaces';
+import type { CsvSheet } from '../../src/csv/csvSheet';
+import { readJson } from '../../src/json/json';
+import { locateValues, placeOfValue } from '../../src/json/jsonPlaces';
 
 type Rows = string[][];
 type Input = [old: Rows, before: Rows, after: Rows, row: number, column: number];

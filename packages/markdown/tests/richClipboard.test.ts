@@ -1,7 +1,7 @@
 /** Copying and pasting in the rich text editor: what a text keeps on the way, and what comes in from other pages. */
 import { afterEach, expect, mock, test } from 'bun:test';
 
-import { setupDom } from '../../../tests/dom';
+import { setupDom } from '../../../tests/support/dom';
 
 setupDom();
 const { TextSelection } = await import('../src/pm');

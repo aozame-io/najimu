@@ -1,12 +1,12 @@
 /** How a color is written and read, and how a shape of a color picker takes the pointer and the keys. */
 import { afterEach, describe, expect, mock, test } from 'bun:test';
 
-import { setupDom } from '../../../../tests/dom';
+import { setupDom } from '../../../../tests/support/dom';
 
 setupDom();
-const { holdFace, stepFor } = await import('../../jsx/color/colorDrag');
-const { faceOf, isOnRing } = await import('../../jsx/color/colorShapes');
-const { inkOn, parseColor, formatColor } = await import('../../src/colorSpaces');
+const { holdFace, stepFor } = await import('../../src/jsx/color/colorDrag');
+const { faceOf, isOnRing } = await import('../../src/jsx/color/colorShapes');
+const { inkOn, parseColor, formatColor } = await import('../../src/shared/colorSpaces');
 
 describe('the written forms of a color', () => {
   test('are read whichever way they are written', () => {

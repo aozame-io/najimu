@@ -15,7 +15,7 @@ import { expect } from 'bun:test';
 
 import { array, constantFrom, double, integer, record, tuple } from 'fast-check';
 
-import { oracle } from '../../../../tests/oracle';
+import { oracle } from '../../../../tests/support/oracle';
 import { readPoint, writePoint } from '../../src/coordinates';
 import { groupsOf, NEAR } from '../../src/groups';
 import { placeIn, pointOf, viewOf, worldOf, type GeoPoint } from '../../src/point';

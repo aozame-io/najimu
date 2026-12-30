@@ -5,7 +5,7 @@ Each one is a subject, the line that the list of mails shows after it, HTML and 
 Chinese.
 
 They are a sample to copy, not a part of `@najimu/ui`. The code is in
-[`packages/catalog/stories/emails`](https://github.com/aozame-io/najimu/tree/main/packages/catalog/stories/emails),
+[`apps/catalog/stories/screens/emails`](https://github.com/aozame-io/najimu/tree/main/apps/catalog/stories/screens/emails),
 and the [catalog](https://aozame-io.github.io/najimu/catalog/?path=/docs/examples-account-emails--docs) shows every mail in
 light and dark colors, wide and narrow, and as text. It needs no package: the files are plain TypeScript that returns
 strings, and run wherever your server runs. Nothing in them sends a mail.

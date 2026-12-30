@@ -1,8 +1,8 @@
 /** The viewer as it is drawn from src/: comments on words, on places and on whole pages. */
 import { afterEach, describe, expect, mock, spyOn, test } from 'bun:test';
 
-import { waitFor } from '../../../tests/dom';
-import { all, clear, named, one } from '../../../tests/stage';
+import { waitFor } from '../../../tests/support/dom';
+import { all, clear, named, one } from '../../../tests/support/stage';
 import type { PdfPlace } from '../src/commentPlaces';
 import type { PdfViewerProps } from '../src/pdfViewer';
 import { field, flush, scroller, show } from './drawn';

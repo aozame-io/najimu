@@ -1,7 +1,7 @@
 /** Recording from the microphone, below what is drawn. */
 import { afterEach, describe, expect, mock, test } from 'bun:test';
 
-import { flush, setupDom } from '../../../../tests/dom';
+import { flush, setupDom } from '../../../../tests/support/dom';
 import {
   barsOf,
   canRecord,
@@ -12,7 +12,7 @@ import {
   micErrorOf,
   quietly,
   recordingType,
-} from '../../jsx/device/recording';
+} from '../../src/jsx/device/recording';
 
 setupDom();
 

@@ -1,9 +1,9 @@
 /** 動画の画面。上にアプリか札、下に字幕の帯を置いた 1 枚のページで、アプリは iframe で中に入れる。 */
 import type { FrameLocator, Page } from '@playwright/test';
 
-import { SIZES } from '../../site/homeTexts';
-import { LOGO_PATH } from '../../site/logo';
-import { BASE } from '../../site/meta';
+import { SIZES } from '../../apps/site/homeTexts';
+import { LOGO_PATH } from '../../apps/site/logo';
+import { BASE } from '../../apps/site/meta';
 
 export const SIZE = { width: 1280, height: 720 };
 /** 字幕の帯の高さ（ピクセル）。アプリはその上に置くので、字幕が画面を隠さない */
@@ -25,7 +25,7 @@ const FRAMEWORKS = [
 
 /** 軽さの札。ガイドのトップの表（#sizes）と同じ数字を使う */
 const [NAJIMU] = SIZES;
-if (NAJIMU?.name !== 'Najimu') throw new Error('site/sizes.json の 1 行目が Najimu でない');
+if (NAJIMU?.name !== 'Najimu') throw new Error('apps/site/sizes.json の 1 行目が Najimu でない');
 export const BUTTON = Math.round(NAJIMU.button);
 export const KINDS = Math.round(NAJIMU.kinds);
 const CARDS = [

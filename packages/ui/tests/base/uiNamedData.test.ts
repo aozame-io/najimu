@@ -1,9 +1,9 @@
 /** What the emoji picker and the icon picker share: loading their data once, and searching it by name. */
 import { describe, expect, mock, test } from 'bun:test';
 
-import { loadIcons } from '../../jsx/icons/iconLoad';
-import { loadOnce } from '../../jsx/lib/loadOnce';
-import { fold, searchNamed } from '../../jsx/lib/namedSearch';
+import { loadIcons } from '../../src/jsx/icons/iconLoad';
+import { loadOnce } from '../../src/jsx/lib/loadOnce';
+import { fold, searchNamed } from '../../src/jsx/lib/namedSearch';
 
 describe('data that is loaded once', () => {
   test('is read once for each key, also while it is on its way', async () => {

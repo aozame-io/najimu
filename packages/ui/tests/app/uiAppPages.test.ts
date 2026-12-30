@@ -1,12 +1,12 @@
 /** The pages at the start of the layout of an app: folded to icons, and with an edge to drag. */
 import { afterEach, describe, expect, mock, test } from 'bun:test';
 
-import { flush, setupDom } from '../../../../tests/dom';
-import { all, clear, draw, named, one } from '../../../../tests/stage';
+import { flush, setupDom } from '../../../../tests/support/dom';
+import { all, clear, draw, named, one } from '../../../../tests/support/stage';
 
 setupDom();
-const ui = await import('../../jsx/index');
-const { jsx } = await import('../../../../tests/preact');
+const ui = await import('../../src/jsx/index');
+const { jsx } = await import('../../../../tests/support/preact');
 
 afterEach(clear);
 

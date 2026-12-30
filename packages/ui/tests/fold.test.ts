@@ -6,7 +6,7 @@ import { join } from 'node:path';
 
 import { FRAMEWORKS } from '../../../scripts/library/compile';
 import { fold } from '../../../scripts/library/fold';
-import { install, PACK_TIME } from '../../../tests/packed';
+import { install, PACK_TIME } from '../../../tests/support/packed';
 
 let modules: string;
 let dir: string;

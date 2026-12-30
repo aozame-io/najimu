@@ -32,16 +32,24 @@ export default {
           counted: false,
           patterns: [
             /^docs\/(?:ja|zh)\//u,
-            /^packages\/catalog\/texts\/(?:(?:ja|zh)\.md|props(?:Ja|Zh)\.ts)$/u,
+            /^(?:apps|packages)\/catalog\/texts\/(?:(?:ja|zh)\.md|props(?:Ja|Zh)\.ts)$/u,
           ],
         },
-        { name: 'ドキュメント', counted: true, patterns: [/^(?:docs|site)\//u, /^[^/]+\.md$/u] },
+        {
+          name: 'ドキュメント',
+          counted: true,
+          patterns: [/^(?:docs|site|apps\/site)\//u, /^[^/]+\.md$/u],
+        },
         {
           name: 'テスト・計測',
           counted: true,
           patterns: [/(?:^|\/)(?:tests|e2e)\//u, /\.(?:test|spec)\.[a-z]+$/u],
         },
-        { name: '見本', counted: true, patterns: [/^(?:samples|packages\/catalog)\//u] },
+        {
+          name: '見本',
+          counted: true,
+          patterns: [/^(?:samples|apps\/(?:samples|catalog)|packages\/catalog)\//u],
+        },
         { name: '製品コード', counted: true, patterns: [/^packages\//u] },
       ],
     },

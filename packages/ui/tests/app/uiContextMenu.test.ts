@@ -1,14 +1,14 @@
 /** What opens where it is asked for or pointed at: the context menu and the card of a link. */
 import { afterEach, beforeEach, describe, expect, mock, test } from 'bun:test';
 
-import { open, standInForPopovers } from '../../../../tests/chooseLists';
-import { flush, setupDom, waitFor } from '../../../../tests/dom';
-import { all, clear, draw, one } from '../../../../tests/stage';
+import { open, standInForPopovers } from '../../../../tests/support/chooseLists';
+import { flush, setupDom, waitFor } from '../../../../tests/support/dom';
+import { all, clear, draw, one } from '../../../../tests/support/stage';
 
 setupDom();
-const { jsx } = await import('../../../../tests/preact');
-const ui = await import('../../jsx/index');
-const { placeAt } = await import('../../jsx/overlays/menuAt');
+const { jsx } = await import('../../../../tests/support/preact');
+const ui = await import('../../src/jsx/index');
+const { placeAt } = await import('../../src/jsx/overlays/menuAt');
 
 beforeEach(() => {
   standInForPopovers();

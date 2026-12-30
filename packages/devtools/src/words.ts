@@ -1,9 +1,9 @@
 /** What the components of this package say themselves, beside the words of `@najimu/ui`. */
-import { jaCode, zhHansCode, type CodeWords } from './wordsCode';
-import { jaDevice, zhHansDevice, type DeviceWords } from './wordsDevice';
-import { jaDraw, zhHansDraw, type DrawWords } from './wordsDraw';
-import { jaPage, zhHansPage, type PageToolWords } from './wordsPage';
-import { jaPicture, zhHansPicture, type PictureWords } from './wordsPicture';
+import { jaCode, zhHansCode, type CodeWords } from './codeRunner/wordsCode';
+import { jaDevice, zhHansDevice, type DeviceWords } from './device/wordsDevice';
+import { jaDraw, zhHansDraw, type DrawWords } from './drawArea/wordsDraw';
+import { jaPage, zhHansPage, type PageToolWords } from './pageTools/wordsPage';
+import { jaPicture, zhHansPicture, type PictureWords } from './pictureButton/wordsPicture';
 
 type OwnWords = CodeWords & DeviceWords & DrawWords & PageToolWords & PictureWords;
 

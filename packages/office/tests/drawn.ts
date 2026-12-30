@@ -1,11 +1,11 @@
 /** What the tests of the drawn viewers share: the page, and a wait until it has settled. */
-import { setupDom, waitFor } from '../../../tests/dom';
+import { setupDom, waitFor } from '../../../tests/support/dom';
 
 setupDom();
-export const { UiProvider } = await import('../../ui/jsx/index');
+export const { UiProvider } = await import('../../ui/src/jsx/index');
 export const { DocxViewer, OfficeStyles, XlsxViewer, docxFiles, xlsxFiles } =
   await import('../src/index');
-export const { StyleTag } = await import('../src/styleTag');
+export const { StyleTag } = await import('../src/shared/styleTag');
 
 /** How often the page is looked at while it settles, and how many looks alike say that it has. */
 const [LOOK, ALIKE, LOOKS] = [20, 4, 250];

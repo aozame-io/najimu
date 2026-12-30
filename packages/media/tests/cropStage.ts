@@ -1,6 +1,6 @@
-import { flush } from '../../../tests/dom';
-import { jsx } from '../../../tests/preact';
-import { all, draw, named } from '../../../tests/stage';
+import { flush } from '../../../tests/support/dom';
+import { jsx } from '../../../tests/support/preact';
+import { all, draw, named } from '../../../tests/support/stage';
 /** A picture that is cut, drawn for a test: the part, what its hook gives, and the picture fakes. */
 import type {
   ImageCrop,

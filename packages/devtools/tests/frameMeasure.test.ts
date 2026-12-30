@@ -1,8 +1,8 @@
 /** Following the height of a page that may run no scripts, as Safari and Firefox do it. */
 import { expect, test } from 'bun:test';
 
-import { flush, setupDom } from '../../../tests/dom';
-import { watchHeight } from '../src/frameMeasure';
+import { flush, setupDom } from '../../../tests/support/dom';
+import { watchHeight } from '../src/frame/frameMeasure';
 
 setupDom();
 

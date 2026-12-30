@@ -1,9 +1,9 @@
 /** Where a comment is in the text of a Word file, and where the same words are in a newer one. */
 import { afterEach, describe, expect, test } from 'bun:test';
 
-import { cpuTime } from '../../../tests/cpuTime';
-import { setupDom } from '../../../tests/dom';
-import { findQuote, quoteAt } from '../../files/src/quotes';
+import { cpuTime } from '../../../tests/support/cpuTime';
+import { setupDom } from '../../../tests/support/dom';
+import { findQuote, quoteAt } from '../../files/src/comments/quotes';
 import {
   locateAll,
   placeUnder,
@@ -12,7 +12,7 @@ import {
   type DocxPlace,
   type DocxText,
   type Located,
-} from '../src/docxPlaces';
+} from '../src/docx/docxPlaces';
 
 setupDom();
 afterEach(() => {

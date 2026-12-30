@@ -1,16 +1,16 @@
 /** `DragArea` and `DragHandle`: the drag of `@najimu/ui/drag` with the words and the menu of Najimu. */
 import { afterEach, beforeEach, describe, expect, test } from 'bun:test';
 
-import { standInForPopovers } from '../../../../tests/chooseLists';
-import { setupDom, waitFor } from '../../../../tests/dom';
-import { layOut, point, press } from '../../../../tests/dragPage';
-import { jsx, useState } from '../../../../tests/preact';
-import { all, clear, draw, named, one } from '../../../../tests/stage';
+import { standInForPopovers } from '../../../../tests/support/chooseLists';
+import { setupDom, waitFor } from '../../../../tests/support/dom';
+import { layOut, point, press } from '../../../../tests/support/dragPage';
+import { jsx, useState } from '../../../../tests/support/preact';
+import { all, clear, draw, named, one } from '../../../../tests/support/stage';
 
 setupDom();
-const ui = await import('../../jsx/index');
-const { zhHans } = await import('../../jsx/words/wordsZhHans');
-const { ja } = await import('../../jsx/words/wordsJa');
+const ui = await import('../../src/jsx/index');
+const { zhHans } = await import('../../src/jsx/words/wordsZhHans');
+const { ja } = await import('../../src/jsx/words/wordsJa');
 const { DragArea, DragHandle, dragItem, dragList, dropPlace, moveBetween, UiProvider } = ui;
 
 let undo = (): void => undefined;

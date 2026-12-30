@@ -1,7 +1,7 @@
 /** Drag and drop without a framework (`@najimu/ui/drag`): with other windows, in the way of the browser. */
 import { afterEach, beforeEach, describe, expect, mock, test } from 'bun:test';
 
-import { setupDom, waitFor } from '../../../../tests/dom';
+import { setupDom, waitFor } from '../../../../tests/support/dom';
 import {
   areaWith,
   byId,
@@ -14,11 +14,11 @@ import {
   tell,
   type Carried,
   type Told,
-} from '../../../../tests/dragPage';
-import type { DragReceived, DragTransfer } from '../../drag/index';
+} from '../../../../tests/support/dragPage';
+import type { DragReceived, DragTransfer } from '../../src/drag/index';
 
 setupDom();
-const { dragArea } = await import('../../drag/index');
+const { dragArea } = await import('../../src/drag/index');
 
 let told: Told | undefined;
 let undo = (): void => undefined;

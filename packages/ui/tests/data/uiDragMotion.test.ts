@@ -1,7 +1,7 @@
 /** What is seen of a drag on its way: `animate` and scrolling are stood in for, as happy-dom has none. */
 import { afterEach, beforeEach, describe, expect, spyOn, test } from 'bun:test';
 
-import { flush, setupDom, waitFor } from '../../../../tests/dom';
+import { flush, setupDom, waitFor } from '../../../../tests/support/dom';
 import {
   areaWith,
   byId,
@@ -10,12 +10,12 @@ import {
   point,
   press,
   type Told,
-} from '../../../../tests/dragPage';
+} from '../../../../tests/support/dragPage';
 
 setupDom();
-const { dragArea } = await import('../../drag/index');
-const { comeFrom, restingBox, seenBox } = await import('../../drag/boxes');
-const { edgeScroll } = await import('../../drag/edges');
+const { dragArea } = await import('../../src/drag/index');
+const { comeFrom, restingBox, seenBox } = await import('../../src/drag/boxes');
+const { edgeScroll } = await import('../../src/drag/edges');
 
 type Played = {
   el: HTMLElement;

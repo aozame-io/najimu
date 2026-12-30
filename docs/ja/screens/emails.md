@@ -4,7 +4,7 @@
 どのメールにも件名、メールの一覧で件名のあとに出る一文、HTML 形式、テキスト形式があり、英語、日本語、中国語で書いてあります。
 
 `@najimu/ui` の部品ではなく、コピーして使う見本です。コードは
-[`packages/catalog/stories/emails`](https://github.com/aozame-io/najimu/tree/main/packages/catalog/stories/emails)
+[`apps/catalog/stories/screens/emails`](https://github.com/aozame-io/najimu/tree/main/apps/catalog/stories/screens/emails)
 にあります。[カタログ](https://aozame-io.github.io/najimu/catalog/?path=/docs/examples-account-emails--docs)ではすべてのメールを
 明るい色と暗い色、広い幅と狭い幅、テキスト形式で見られます。パッケージは要りません。文字列を返すだけの TypeScript なので、
 サーバーが動く場所ならどこでも動きます。メールを送るコードは入っていません。
@@ -138,4 +138,4 @@ CSS を書いてツールで `style` 属性に移す方法は、パッケージ�
 上に書いたメールソフトの動きはそれぞれのドキュメントと、対応の状況をまとめた公開の表によるものです。
 人に送る前に自分に送り、利用者がメールを読む場所で見てください。中国語は、母語の人が読んでいません。
 
-<!-- translated from: 8dec3b65391a -->
+<!-- translated from: bb86000f6016 -->

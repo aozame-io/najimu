@@ -1,13 +1,13 @@
 /** A tree with content of its own in the rows, and one with thousands of them. */
 import { afterEach, describe, expect, mock, test } from 'bun:test';
 
-import { setupDom, waitFor } from '../../../../tests/dom';
-import { all, clear, draw, one } from '../../../../tests/stage';
-import type { TreeItem, TreeRow } from '../../jsx/index';
+import { setupDom, waitFor } from '../../../../tests/support/dom';
+import { all, clear, draw, one } from '../../../../tests/support/stage';
+import type { TreeItem, TreeRow } from '../../src/jsx/index';
 
 setupDom();
-const { jsx } = await import('../../../../tests/preact');
-const ui = await import('../../jsx/index');
+const { jsx } = await import('../../../../tests/support/preact');
+const ui = await import('../../src/jsx/index');
 
 afterEach(clear);
 

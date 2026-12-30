@@ -4,8 +4,8 @@ import { mkdtemp, rm } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 
-import { nodeLoads } from '../../../tests/nodeLoads';
-import { install, PACK_TIME } from '../../../tests/packed';
+import { nodeLoads } from '../../../tests/support/nodeLoads';
+import { install, PACK_TIME } from '../../../tests/support/packed';
 import { activity } from '../../icons/src/drawings';
 
 let dir: string;

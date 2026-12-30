@@ -1,11 +1,11 @@
 /** What the components show of their state: to the eye with a class, to a screen reader with ARIA. */
 import { afterEach, describe, expect, mock, spyOn, test } from 'bun:test';
 
-import { setupDom, waitFor } from '../../../../tests/dom';
-import { all, clear, draw, named, one } from '../../../../tests/stage';
+import { setupDom, waitFor } from '../../../../tests/support/dom';
+import { all, clear, draw, named, one } from '../../../../tests/support/stage';
 
 setupDom();
-const ui = await import('../../jsx/index');
+const ui = await import('../../src/jsx/index');
 const drawings = await import('../../../icons/src/drawings');
 
 afterEach(clear);

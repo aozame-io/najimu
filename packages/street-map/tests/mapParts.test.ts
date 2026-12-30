@@ -1,7 +1,7 @@
 /** What there is besides the pins: their list, where the person is, a press, and what shows without a map. */
 import { afterEach, describe, expect, mock, test } from 'bun:test';
 
-import { all, clear, named, one } from '../../../tests/stage';
+import { all, clear, named, one } from '../../../tests/support/stage';
 import { MapError } from '../src/engine';
 import type { GeoPoint } from '../src/point';
 import { fakeMap } from './fakeMap';

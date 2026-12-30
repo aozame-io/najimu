@@ -1,8 +1,8 @@
 /** The viewer as it is drawn from src/: the bar, the pages, and saving the file. */
 import { afterEach, describe, expect, mock, spyOn, test } from 'bun:test';
 
-import { waitFor } from '../../../tests/dom';
-import { all, clear, draw, named, one } from '../../../tests/stage';
+import { waitFor } from '../../../tests/support/dom';
+import { all, clear, draw, named, one } from '../../../tests/support/stage';
 import type { PdfZoom } from '../src/layout';
 import { disabled, field, flush, list, options, PdfViewer, scroller, show, SRC } from './drawn';
 import { a4, fakeEngine } from './fakeEngine';

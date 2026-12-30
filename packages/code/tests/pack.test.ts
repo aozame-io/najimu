@@ -4,7 +4,7 @@ import { mkdir, mkdtemp, rm, symlink } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { basename, dirname, join } from 'node:path';
 
-import { install, PACK_TIME } from '../../../tests/packed';
+import { install, PACK_TIME } from '../../../tests/support/packed';
 import { LANGUAGES } from '../src/languages';
 
 const FRAMEWORKS = ['react', 'preact', 'hono'] as const;

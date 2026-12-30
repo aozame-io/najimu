@@ -1,7 +1,7 @@
 /** A layout for rows that scroll sideways: happy-dom lays nothing out, so each child of a row is 100 wide here. */
 import { beforeEach } from 'bun:test';
 
-import { one } from '../../../tests/stage';
+import { one } from '../../../tests/support/stage';
 
 const WIDE = 100;
 /** How far each row was scrolled. happy-dom lays nothing out, so the rows get a layout here: each child is 100 wide. */
