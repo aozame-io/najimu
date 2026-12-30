@@ -2,13 +2,14 @@
 /** @jsxImportSource #jsx */
 import { typedText, useEffect, useId, useRef, useState } from '#editing';
 import { Tool, useLocale } from '#ui';
+import { isComposing } from '#ui/internal';
 
 import { cx } from './cx';
 import type { DrawingName } from './drawings';
 import { EditorIcon } from './editorIcons';
 import { editorWordsOf, type MarkdownEditorWords } from './editorWords';
 import { coded, continued, led, linked, marked, type Edit, type Typed } from './edits';
-import { edit, isApple, isComposing, shortcutOf, typedOf, type FieldKeyEvent } from './field';
+import { edit, isApple, shortcutOf, typedOf, type FieldKeyEvent } from './field';
 import { Markdown, type MarkdownProps } from './markdown';
 import { onBarKey } from './toolbarKeys';
 

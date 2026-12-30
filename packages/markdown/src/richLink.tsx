@@ -1,9 +1,10 @@
 /** @jsxRuntime automatic */
 /** @jsxImportSource #jsx */
 import { Button, TextField } from '#ui';
+import { isComposing } from '#ui/internal';
 
 import type { RichTextEditorWords } from './editorWords';
-import { isComposing, type FieldKeyEvent } from './field';
+import type { FieldKeyEvent } from './field';
 
 import s from './richTextEditor.module.css';
 

@@ -1,7 +1,7 @@
 /** `DrawArea`, and the drawing over an area of `@najimu/devtools/draw` below it: what is told, kept and shown. */
 import { afterEach, beforeEach, describe, expect, spyOn, test } from 'bun:test';
 
-import { flush, setupDom } from '../../../tests/dom';
+import { flush, setupDom, IN_CONVERSION } from '../../../tests/dom';
 import { jsx, useState } from '../../../tests/preact';
 import { all, clear, draw, named, one } from '../../../tests/stage';
 import type { DrawAreaProps, DrawShape as Shape } from '../src/index';
@@ -253,6 +253,9 @@ describe('with the keys', () => {
     expect(field?.ariaLabel).toBe('文字');
     if (field === null) return;
     field.value = '山';
+    // The Enter that takes the word, as Safari tells of it
+    expect(key(field, 'Enter', IN_CONVERSION).defaultPrevented).toBe(false);
+    expect(root().querySelector('textarea')).toBe(field);
     key(field, 'Enter');
     await flush(1);
     expect(root().querySelector('.board .text')?.textContent).toBe('山');

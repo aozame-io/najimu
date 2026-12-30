@@ -54,6 +54,11 @@
       "react": "@najimu/ui/react",
       "hono": "@najimu/ui/hono",
       "default": "@najimu/ui/preact"
+    },
+    "#ui/internal": {
+      "react": "@najimu/ui/react/internal",
+      "hono": "@najimu/ui/hono/internal",
+      "default": "@najimu/ui/preact/internal"
     }
   },
   "dependencies": {

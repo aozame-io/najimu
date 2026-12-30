@@ -100,11 +100,5 @@ export function takeKey(e: ListKeyEvent): void {
   e.stopPropagation();
 }
 
-/** Whether the key is for the input method: Enter then takes a Japanese word, not an item. */
-export function isComposing(e: object): boolean {
-  const event = 'nativeEvent' in e ? e.nativeEvent : e;
-  return event instanceof KeyboardEvent && event.isComposing;
-}
-
 export const ARROWS: Partial<Record<string, Move>> = { ArrowDown: 'next', ArrowUp: 'previous' };
 export const LIST_MOVES: Partial<Record<string, Move>> = { ...ARROWS, Home: 'first', End: 'last' };

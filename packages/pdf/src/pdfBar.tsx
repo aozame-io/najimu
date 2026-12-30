@@ -11,6 +11,7 @@ import {
 } from '#icons';
 import { NativeSelect, useEffect, useRef, type ReactNode } from '#jsx';
 import { ToolButton, ToolSeparator } from '#ui';
+import { isComposing } from '#ui/internal';
 
 import { styleOf } from './cx';
 import { MAX_SCALE, MIN_SCALE, type PdfZoom } from './layout';
@@ -119,7 +120,7 @@ export function PdfBar(props: PdfBarProps) {
           disabled={!ready}
           onBlur={typed}
           onKeyDown={(event: KeyEvent) => {
-            if (event.key !== 'Enter') return;
+            if (event.key !== 'Enter' || isComposing(event)) return;
             event.preventDefault();
             typed(event);
           }}
