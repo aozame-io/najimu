@@ -5,10 +5,16 @@
 
 ```sh
 bun add @najimu/ui         # 0.2.0
-bun add @najimu/ui@alpha   # 0.2.1-alpha.3
+bun add @najimu/ui@alpha   # 0.2.1-alpha.4
 ```
 
 应用中所有 `@najimu` 包都要使用相同的版本。
+
+## 0.2.1-alpha.4 {#021-alpha4}
+
+- 新增 `SubMenu`：在 `Menu` 和 `ContextMenu` 的项目旁边打开更多项目。`pickFiles` 可以从菜单的项目或快捷键打开选择文件的窗口，`FileButton` 加上 `directory` 可以选择整个文件夹，`PictureCard` 新增 `size="s"`。在 iPhone 和 iPad 上也能选择自定义扩展名的文件
+- 在手机上，`WidgetDashboard` 的列表覆盖在仪表盘上，有足够的空间搜索。从中拖动时，列表会让开。打开列表时，也可以把小组件一直放到右端
+- 图表悬停时显示的数字不再超出图表的宽度：在手机或较窄的面板中，数字不会被截断，面板也不会横向滚动
 
 ## 0.2.1-alpha.3 {#021-alpha3}
 
@@ -202,4 +208,4 @@ bun add @najimu/ui@alpha   # 0.2.1-alpha.3
 - [0.1.1](https://github.com/aozame-io/najimu/releases/tag/v0.1.1)：修正了 `Carousel` 和 `EventTimeline`，`ScatterChart` 可以使用日期和时间，并加入了[检查页面的工具](./components/page-tools.md)
 - [0.1.0](https://github.com/aozame-io/najimu/releases/tag/v0.1.0)：第一个版本
 
-<!-- translated from: 56a9d84c83ef -->
+<!-- translated from: b80763063738 -->

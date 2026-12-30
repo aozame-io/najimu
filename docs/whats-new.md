@@ -5,10 +5,16 @@ in the [releases on GitHub](https://github.com/aozame-io/najimu/releases).
 
 ```sh
 bun add @najimu/ui         # 0.2.0
-bun add @najimu/ui@alpha   # 0.2.1-alpha.3
+bun add @najimu/ui@alpha   # 0.2.1-alpha.4
 ```
 
 All `@najimu` packages of an app need the same version.
+
+## 0.2.1-alpha.4
+
+- `SubMenu` is an item of a `Menu` or a `ContextMenu` that opens more items beside it. `pickFiles` asks for files from an item of a menu or a shortcut, `FileButton` takes `directory` for a whole folder, and `PictureCard` takes `size="s"`. On an iPhone and an iPad, files with an ending of your own can be chosen
+- On a phone the list of `WidgetDashboard` is over the dashboard, with room to search in it. It makes way for what is dragged out of it. And what is added while the list is open can go to the right end, as without the list
+- The numbers that show on hover in a chart stay within its width: on a phone or in a narrow panel they are no longer cut off, and the panel is not scrolled to the side
 
 ## 0.2.1-alpha.3
 
