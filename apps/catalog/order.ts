@@ -134,6 +134,7 @@ export const ORDER: StorySortOrder = [
     'SortableList',
     'VirtualList',
     'Tree',
+    'TreeHeadings',
     'Tags',
     'Stat',
     // Plans and time
