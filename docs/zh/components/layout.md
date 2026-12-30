@@ -32,6 +32,7 @@ export default function Shop() {
 - 在窄窗口中，页面列表会收进菜单按钮。点击其中的链接后菜单会关闭
 - 你的内容位于 `<main>` 中。第一次按 Tab 键时，会出现跳到那里的链接
 - `width="s"` 和 `center` 可以把一个小东西放在中间，例如登录表单。不写 `title`、`actions` 和 `nav` 时，不会出现顶部栏
+- 打印时只有内容，与纸张同宽：顶部栏、页面列表、`aside` 和 `tabs` 不会打印
 - 面向手机，可以把放在底部的主要页面栏传给 `tabs`，把回到上一级的链接传给 `back`，见[手机和平板](../phones.md#the-main-pages-at-the-bottom)
 
 ### 末端一侧的侧边栏 {#a-side-panel-at-the-end}
@@ -193,6 +194,51 @@ export default function Members() {
 
 <!-- props: Card -->
 
+## 可以按的图片 {#pictures-to-press}
+
+`PictureCard` 上方是图片，下方是名称，整张卡片都可以按。用于模板、幻灯片、主题等。
+
+```tsx file=src/Templates.tsx live
+import { Grid, PictureCard } from '@najimu/ui/react';
+import { useState } from 'react';
+
+const TEMPLATES = [
+  { id: 'letter', title: 'Letter', color: '#bcd7f5' },
+  { id: 'poster', title: 'Poster', color: '#f5d9bc' },
+  { id: 'menu', title: 'Menu', color: '#c9e7d3' },
+];
+
+export default function Templates() {
+  const [chosen, setChosen] = useState('letter');
+  return (
+    <Grid column="s">
+      {TEMPLATES.map(({ id, title, color }) => (
+        <PictureCard
+          key={id}
+          title={title}
+          pressed={id === chosen}
+          onClick={() => setChosen(id)}
+          picture={
+            <svg viewBox="0 0 160 90">
+              <rect width="160" height="90" fill={color} />
+              <path d="M56 28h48M56 45h48M56 62h30" stroke="#334" strokeWidth="5" />
+            </svg>
+          }
+        />
+      ))}
+    </Grid>
+  );
+}
+```
+
+- `current` 标出当前显示的那一项，`pressed` 标出选中的项。两者周围的线都会变粗
+- 屏幕阅读器只读文字，因此图片之间的区别也要写在标题中
+- `ratio` 是图片的宽高比。`<img>` 会填满它，超出的边缘会被裁掉
+- 可以传入 `<button>` 的属性，例如 `onPointerDown` 和 `onKeyDown`，用于拖动或用键盘移动
+- 在表单中选择一项时，请使用 [`ChoiceCard`](./choosing.md#choices-as-cards)
+
+<!-- props: PictureCard -->
+
 ## 保持形状的盒子 {#a-box-that-keeps-its-shape}
 
 `AspectRatio` 在任何宽度下都保持图片、视频或地图的形状，内容加载出来时页面不会跳动。里面的内容会填满盒子，超出的部分被裁掉。
@@ -223,6 +269,8 @@ export default function Cover() {
 `Separator` 是两部分之间的线。很多时候留白或标题效果更好。在其中放入文字
 （`<Separator>or</Separator>`），它就成了做同一件事的两种方式之间的分隔。
 
+`level={4}` 比周围的文字小，用于较窄面板中的标题。
+
 <!-- props: Heading -->
 
 ## 辅助文字 {#supporting-text}
@@ -235,4 +283,4 @@ export default function Cover() {
 
 图标在单独的包 `@najimu/icons` 中。列表以及在组件中的用法请看[图标](../icons.md)。
 
-<!-- translated from: c9667a132d79 -->
+<!-- translated from: 9472c6f4b4c9 -->

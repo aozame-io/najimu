@@ -237,9 +237,11 @@ export default function Invoices() {
 }
 ```
 
-- 列に `total` を付けると、最後に合計の行が付きます。表示されている行を受け取るので、絞り込みに合わせて変わります。行の一部しか無いときは、
+- 列に `total` を付けると、最後に合計の行が付きます。絞り込みに合う行を受け取ります。行の一部しか無いときは、
   サーバーで数えた値を出してください
 - `details` を渡すと、各行の先頭にボタンが付き、行の下に詳しい内容が開きます。行が開いている間だけ呼ばれるので、中身を取ってくる部品も置けます
+- `showFirst={20}` を渡すと、初めは 20 行だけを出し、下のボタンで 20 行ずつ増やせます。並べ替え、絞り込み、`total` は、出していない行も含めた全部の行にかかります。
+  全部を選ぶチェックボックスで選ばれるのは、出ている行だけです
 - 列に `hideable` を付けると、表の上に、出す列を選ぶボタンが付きます。選んだ列を覚えておくなら、`hidden` を自分で持ち、`onHide` で受け取ります
 
 ### スマホで見る表 {#tables-on-a-phone}
@@ -566,6 +568,49 @@ export default function Tasks() {
 ```
 
 <!-- props: List -->
+
+### 押せる行 {#rows-to-press}
+
+`RowButton` は、全体を押せる行です。ページ、レイヤー、コメントなどに使います。幅は置いた場所いっぱいで、中に書いたものが 2 行目になります。
+
+```tsx file=src/Pages.tsx live
+import { FileIcon, TrashIcon } from '@najimu/icons/react';
+import { IconButton, List, RowButton } from '@najimu/ui/react';
+import { useState } from 'react';
+
+const PAGES = [
+  { id: 'cover', title: 'Cover', changed: 'Changed today' },
+  { id: 'prices', title: 'Prices for the summer', changed: 'Changed yesterday' },
+  { id: 'contact', title: 'How to find us', changed: 'Changed in May' },
+];
+
+export default function Pages() {
+  const [current, setCurrent] = useState('cover');
+  return (
+    <List label="Pages" items={PAGES}>
+      {({ id, title, changed }) => (
+        <RowButton
+          icon={<FileIcon />}
+          title={title}
+          current={id === current}
+          onClick={() => setCurrent(id)}
+          actions={<IconButton icon={<TrashIcon />} label={`Delete ${title}`} />}
+        >
+          {changed}
+        </RowButton>
+      )}
+    </List>
+  );
+}
+```
+
+- いま表示しているものには `current` を、もう一度押すまでオンのままにするものには `pressed` を付けます。どちらも読み上げで伝わります
+- `actions` には、行の終わりに置く別のボタンを渡します。このボタンを押しても、行を押したことにはなりません
+- 長い題名は次の行に続きます。`truncate` を付けると「…」で終わり、全体はツールチップに出ます
+- 狭いパネルでは `size="s"` を使います。指で使う画面では、行は高めのままです
+- ほかのページへ移る行はリンクです。[`NavList`](./navigation.md) を使ってください
+
+<!-- props: RowButton -->
 
 ## 何千もの行 {#thousands-of-rows}
 
@@ -1033,4 +1078,4 @@ export default function Results() {
 
 <!-- props: Highlight -->
 
-<!-- translated from: 64f8c3d73f60 -->
+<!-- translated from: 72e0bc59b71c -->

@@ -14,6 +14,16 @@
   border-bottom: 1px solid var(--najimu-border);
 }
 
+/* A `RowButton` brings its own room, and its color fills the row */
+.item:has(> [data-row-button]) {
+  padding: var(--najimu-space-2xs) 0;
+}
+
+.item > [data-row-button] {
+  flex: 1;
+  min-width: 0;
+}
+
 /*
  * Right in a `Card` the rows begin where its title does, and the last one needs no line: the edge of
  * the card, or the line of its footer, comes next. The rows that stand in while it loads are in the box itself

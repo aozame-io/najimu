@@ -1,0 +1,61 @@
+.waterfall {
+  min-width: 0;
+  font-size: var(--najimu-text-s);
+  color: var(--najimu-text-muted);
+}
+
+/* The names and the numbers take what they need, the bars share the rest */
+.steps {
+  display: grid;
+  grid-template-columns: fit-content(40%) minmax(0, 1fr) auto;
+  column-gap: var(--najimu-space-l);
+  padding: 0;
+  margin: 0;
+  list-style: none;
+}
+
+.step {
+  display: grid;
+  grid-template-columns: subgrid;
+  grid-column: 1 / -1;
+  align-items: center;
+  break-inside: avoid;
+}
+
+/* Numbers go to the right in every language, as in the other charts */
+.strip {
+  position: relative;
+  height: 32px;
+  direction: ltr;
+}
+
+.bar {
+  position: absolute;
+  inset-block: 6px;
+  min-width: 2px;
+  print-color-adjust: exact;
+  background: var(--mark);
+  border-radius: calc(var(--najimu-radius-s) / 2);
+}
+
+/* It does not start at zero, and is longer than what is seen of it */
+.bar.is-cut {
+  mask-image: linear-gradient(90deg, transparent, var(--mark) 32px);
+}
+
+/* From the end of a bar down to where the next begins */
+.link {
+  position: absolute;
+  inset-block: calc(100% - 6px) -6px;
+  border-inline-start: 1px solid var(--najimu-text-muted);
+}
+
+.value {
+  font-variant-numeric: tabular-nums;
+  color: var(--najimu-text);
+  text-align: end;
+}
+
+.is-whole > .value {
+  font-weight: var(--najimu-weight-bold);
+}

@@ -50,6 +50,7 @@ path.is-stacked {
 
 .event::before,
 .flag {
+  print-color-adjust: exact;
   background: var(--mark, var(--najimu-text-muted));
   clip-path: polygon(0 0, 100% 0, 50% 100%);
 }
@@ -64,6 +65,7 @@ path.is-stacked {
 }
 
 .event.is-span {
+  print-color-adjust: exact;
   background: color-mix(in srgb, var(--mark) 14%, transparent);
   border-inline-end: 1px solid var(--mark);
 }
@@ -95,6 +97,7 @@ path.is-stacked {
   inset-inline-start: 0;
   width: var(--najimu-space-m);
   height: var(--najimu-space-m);
+  print-color-adjust: exact;
   background: var(--mark);
   border-radius: 50%;
   box-shadow: 0 0 0 2px var(--najimu-surface);

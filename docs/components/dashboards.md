@@ -212,17 +212,21 @@ While `editing`:
 - **To move and to resize it**, drag the widget, and any of its edges and corners. Over another widget, the two change places. Between two widgets there is always a little room, and one that gets larger pushes those below it down. Let go beside the dashboard, a widget goes to the nearest edge. <kbd>Esc</kbd> cancels
 - **To change what it shows**, press it. A panel opens with its title, your `fields`, its place and its size. There, `Duplicate` adds one more with the same settings, and another button removes it
 - **With the keyboard**, the arrow keys on a widget move it, and on its corner they resize it. <kbd>Enter</kbd> opens its panel, and <kbd>Delete</kbd> removes it
+- **To take something back**, press `Undo` above the dashboard, or <kbd>Ctrl</kbd>+<kbd>Z</kbd> (<kbd>⌘</kbd>+<kbd>Z</kbd>). `Redo` does it again. What is typed in one go is one step, and the steps are kept until `editing` ends
 
 The list and the panel can be made wider by their edge, and closed. They stay at the sides in a narrow place too: the
-list has small cards on a phone, and the panel is over the dashboard. Give `remember` a name, and the browser keeps their width.
+list is closed at first on a phone and has small cards, and the panel is over the dashboard. Give `remember` a name, and the browser keeps their width.
 
 ### Your widgets
 
 A widget has a title, a few words for the list, and `draw`, which can return any component: one of Najimu, or your own that loads its data.
 Its picture in the list is the widget itself, small. Give it a `picture` when drawing it costs a request.
+Widgets with the same `group` are together in the list, and with more than 12 of them it can be searched.
 
 - `fields` are what people can set. For each you get a control in the panel, and its value in `settings` of `draw`. When `text`, `number`, `switch` and `select` are not enough, `editor` puts your own controls below them
+- `settings` hold texts, numbers and switches. For lists and objects there is `data`: `draw` and `editor` get it, and `editor` changes both with `onChange(settings, data)`. The `data` of the widget is what it starts with. It is saved with the place, so it has to be possible to write it as JSON, and a new version of your app has to read what an old one saved
 - `minSize` and `maxSize` are the least and the most it can be, in steps. The same in both, and it cannot be resized
+- `grows` is for what is longer on some days, such as a table. It gets as high as what is in it, up to its `maxSize`, and the widgets below make way. That is only shown and not saved, and `editing` shows the size that the user gave it
 - A widget has the size that the user gave it. So give a chart or a `BarList` [`height="fill"`](../charts.md#as-high-as-its-place)
 
 ### From a `Dashboard`
@@ -265,7 +269,7 @@ dashboard, the more of them there are. Places and sizes count in these steps.
 `cells={{ width: 160, height: 140 }}` makes larger ones: that is quicker to arrange, and gives fewer sizes.
 
 Where the dashboard is too narrow for what was arranged, the widgets follow each other in the order in which they are read, on a phone one below
-the other. That is only shown and not saved, so they come back to their places with the room. While `editing`, the arrangement always stays, and
+the other, each as high as what is in it, up to its `maxSize`. That is only shown and not saved, so they come back to their places with the room. While `editing`, the arrangement always stays, and
 its columns get narrower. Only beside the open list is a small dashboard scrolled to the side.
 
 ### Saving it
@@ -274,7 +278,7 @@ its columns get narrower. Only beside the open list is a small dashboard scrolle
 hand it back as `items`. A widget that your app no longer has is left out, and one without a `column` and a `row` gets the first room there is. Places count in steps, so
 change the saved ones too if you change `cells` later.
 
-<!-- props: WidgetDashboardProps DashboardWidget WidgetPlace WidgetCells WidgetDraw -->
+<!-- props: WidgetDashboardProps DashboardWidget WidgetPlace WidgetCells WidgetDraw WidgetEdit -->
 
 ## A widget over the whole page
 

@@ -188,6 +188,35 @@ export default function Resume() {
 
 <!-- props: DropZone FileField RefusedFile -->
 
+### ファイルを選ぶボタン {#a-button-that-asks-for-files}
+
+`FileButton` は、ファイルを選ぶ窓を開く `Button` です。ツールバーの中や、ほかのボタンの横に置きます。選んだファイルは `onFiles` に渡すだけで、自分では持ちません。フォームで送るときは `FileField` を使います。
+
+```tsx file=src/AddPictures.tsx live
+import { FileButton, Stack } from '@najimu/ui/react';
+import { useState } from 'react';
+
+export default function AddPictures() {
+  const [names, setNames] = useState<string[]>([]);
+  return (
+    <Stack>
+      <FileButton
+        accept="image/*"
+        multiple
+        onFiles={(files) => setNames(files.map(({ name }) => name))}
+      >
+        Add pictures…
+      </FileButton>
+      {names.length > 0 ? <span>{names.join(', ')}</span> : null}
+    </Stack>
+  );
+}
+```
+
+`accept` に合わないファイルも、窓の中では選べることがあります。そのファイルは `onRefuse` に渡ります。
+
+<!-- props: FileButton -->
+
 ### 送っている途中のファイル {#files-on-their-way}
 
 `UploadList` は選ばれたファイルの一覧です。それぞれがどこまで届いたか、どれが失敗したかを見せます。止める、やり直す、
@@ -242,4 +271,4 @@ export default function Attachments() {
 
 <!-- props: UploadList Upload -->
 
-<!-- translated from: 2801795f8b22 -->
+<!-- translated from: cfbb41744131 -->

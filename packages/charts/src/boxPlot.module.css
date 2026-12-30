@@ -1,0 +1,144 @@
+/* The names and the medians take what they need, the boxes share the rest */
+.rows {
+  display: grid;
+  grid-template-columns: fit-content(30%) minmax(0, 1fr) auto;
+  column-gap: var(--najimu-space-l);
+}
+
+.row {
+  display: grid;
+  grid-template-columns: subgrid;
+  grid-column: 1 / -1;
+  align-items: center;
+}
+
+/* Numbers go to the right in every language, as in the other charts */
+.strip {
+  position: relative;
+  height: 36px;
+  direction: ltr;
+}
+
+.strip:hover {
+  background: color-mix(in srgb, var(--najimu-text) 5%, transparent);
+}
+
+/* From row to row, one line from top to bottom */
+.rule {
+  position: absolute;
+  inset-block: 0;
+  border-inline-start: 1px solid var(--najimu-border);
+}
+
+/* From the smallest to the largest that is not far away, with a short stroke at both ends */
+.line {
+  position: absolute;
+  inset-block: 13px;
+  border-inline: 1.5px solid var(--mark);
+}
+
+.line::before {
+  position: absolute;
+  inset-block-start: calc(50% - 0.75px);
+  inset-inline: 0;
+  content: "";
+  border-block-start: 1.5px solid var(--mark);
+}
+
+/* Lighter than the line at the median, which is what to look at */
+.box {
+  position: absolute;
+  inset-block: 8px;
+  box-sizing: border-box;
+  min-width: 2px;
+  print-color-adjust: exact;
+  background: color-mix(in srgb, var(--mark) 28%, var(--najimu-surface));
+  border: 1.5px solid var(--mark);
+  border-radius: calc(var(--najimu-radius-s) / 2);
+}
+
+.middle {
+  position: absolute;
+  inset-block: 8px;
+  width: 4px;
+  print-color-adjust: exact;
+  background: var(--mark);
+  translate: -50%;
+}
+
+/* Hollow, so that points that are near each other can be told apart */
+.point {
+  position: absolute;
+  inset-block-start: calc(50% - 3.5px);
+  box-sizing: border-box;
+  width: 7px;
+  height: 7px;
+  border: 1.5px solid var(--mark);
+  border-radius: 50%;
+  translate: -50%;
+}
+
+.value {
+  font-weight: var(--najimu-weight-bold);
+  font-variant-numeric: tabular-nums;
+  color: var(--najimu-text);
+  text-align: end;
+}
+
+.what {
+  text-align: end;
+}
+
+.axis {
+  position: relative;
+  height: 1lh;
+  margin-block-start: var(--najimu-space-xs);
+  font-variant-numeric: tabular-nums;
+  direction: ltr;
+}
+
+.tick {
+  position: absolute;
+  white-space: nowrap;
+  transform: translateX(-50%);
+}
+
+/* The ends stay above the boxes, away from the names and the medians */
+.tick:first-child {
+  transform: none;
+}
+
+.tick:last-child {
+  transform: translateX(-100%);
+}
+
+/* In `em`, as larger text needs more room. The medians are written, so the two ends are enough */
+@container (max-width: 40em) {
+  .tick:not(:first-child, :last-child) {
+    visibility: hidden;
+  }
+}
+
+.strip .tip {
+  inset-block: calc(100% + var(--najimu-space-xs)) auto;
+  inset-inline-start: 0;
+}
+
+.strip .tip.is-end {
+  inset-inline: auto 0;
+}
+
+.strip:hover .tip {
+  display: grid;
+}
+
+.tip-row {
+  display: flex;
+  gap: var(--najimu-space-l);
+  justify-content: space-between;
+}
+
+.tip-row > b {
+  font-weight: var(--najimu-weight-bold);
+  font-variant-numeric: tabular-nums;
+}

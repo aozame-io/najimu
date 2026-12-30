@@ -33,6 +33,7 @@ export default function Shop() {
 - In a narrow window the pages move behind a menu button. Following a link closes the menu
 - Your content is in `<main>`. The first press of Tab offers a link that skips to it
 - `width="s"` and `center` put one small thing in the middle, such as a form to sign in. Leave `title`, `actions` and `nav` out, and there is no bar
+- On paper there is only the content, as wide as the sheet: the bar, the pages, `aside` and `tabs` are not printed
 - For phones, `tabs` takes a bar of the main pages for the bottom, and `back` a link to the level above; see [Phones and tablets](../phones.md#the-main-pages-at-the-bottom)
 
 ### A side panel at the end
@@ -196,6 +197,51 @@ export default function Members() {
 
 <!-- props: Card -->
 
+## Pictures to press
+
+`PictureCard` has a picture at the top and its name below, and is pressed as a whole: a template, a slide, a theme.
+
+```tsx file=src/Templates.tsx live
+import { Grid, PictureCard } from '@najimu/ui/react';
+import { useState } from 'react';
+
+const TEMPLATES = [
+  { id: 'letter', title: 'Letter', color: '#bcd7f5' },
+  { id: 'poster', title: 'Poster', color: '#f5d9bc' },
+  { id: 'menu', title: 'Menu', color: '#c9e7d3' },
+];
+
+export default function Templates() {
+  const [chosen, setChosen] = useState('letter');
+  return (
+    <Grid column="s">
+      {TEMPLATES.map(({ id, title, color }) => (
+        <PictureCard
+          key={id}
+          title={title}
+          pressed={id === chosen}
+          onClick={() => setChosen(id)}
+          picture={
+            <svg viewBox="0 0 160 90">
+              <rect width="160" height="90" fill={color} />
+              <path d="M56 28h48M56 45h48M56 62h30" stroke="#334" strokeWidth="5" />
+            </svg>
+          }
+        />
+      ))}
+    </Grid>
+  );
+}
+```
+
+- `current` marks the one that is shown now, and `pressed` one that is chosen. Both have a thicker line around them
+- Screen readers hear only the words, so what tells the pictures apart has to be in the title
+- `ratio` is the shape of the picture. An `<img>` fills it and is cut at the edges
+- It takes the attributes of a `<button>`, such as `onPointerDown` and `onKeyDown`, to drag it or to move it with the keys
+- To choose one in a form, use a [`ChoiceCard`](./choosing.md#choices-as-cards)
+
+<!-- props: PictureCard -->
+
 ## A box that keeps its shape
 
 `AspectRatio` keeps the shape of a picture, a video or a map at any width, so that the page does not jump when it arrives. What is
@@ -223,7 +269,7 @@ export default function Cover() {
 ## Headings and lines
 
 The size of a `Heading` follows from its `level`. Choose the level by where it is in the page, not by how large it should be. One
-`level={1}` on each page, and none skipped.
+`level={1}` on each page, and none skipped. `level={4}` is smaller than the text around it: for the parts of a narrow panel.
 
 `Separator` is a line between two parts. Often space, or a heading, does it better. With a word in it
 (`<Separator>or</Separator>`), it stands between two ways to do the same thing.

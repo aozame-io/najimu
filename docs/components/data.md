@@ -237,10 +237,12 @@ export default function Invoices() {
 }
 ```
 
-- `total` on a column adds a last row. It gets the rows that are shown, so it follows the filters. When only some of the rows are there, take the
+- `total` on a column adds a last row. It gets the rows that pass the filters. When only some of the rows are there, take the
   number from your server
 - `details` puts a button before each row, which opens more about it below. It is called while the row is open, so it can also draw something that
   fetches its content
+- `showFirst={20}` shows the first 20 rows of a long table, with a button below for 20 more. Sorting, the filters and `total` still go over all rows, and
+  the box that chooses all takes only those that show
 - `hideable` on a column adds a button over the table to choose the columns. To remember them, keep `hidden` yourself and listen to `onHide`
 
 ### Tables on a phone
@@ -567,6 +569,49 @@ export default function Tasks() {
 ```
 
 <!-- props: List -->
+
+### Rows to press
+
+`RowButton` is a row that is pressed as a whole: a page, a layer, a comment. It is as wide as its place, and what stands in it is its second line.
+
+```tsx file=src/Pages.tsx live
+import { FileIcon, TrashIcon } from '@najimu/icons/react';
+import { IconButton, List, RowButton } from '@najimu/ui/react';
+import { useState } from 'react';
+
+const PAGES = [
+  { id: 'cover', title: 'Cover', changed: 'Changed today' },
+  { id: 'prices', title: 'Prices for the summer', changed: 'Changed yesterday' },
+  { id: 'contact', title: 'How to find us', changed: 'Changed in May' },
+];
+
+export default function Pages() {
+  const [current, setCurrent] = useState('cover');
+  return (
+    <List label="Pages" items={PAGES}>
+      {({ id, title, changed }) => (
+        <RowButton
+          icon={<FileIcon />}
+          title={title}
+          current={id === current}
+          onClick={() => setCurrent(id)}
+          actions={<IconButton icon={<TrashIcon />} label={`Delete ${title}`} />}
+        >
+          {changed}
+        </RowButton>
+      )}
+    </List>
+  );
+}
+```
+
+- `current` marks the one that is shown now, and `pressed` one that stays on until it is pressed again. Screen readers hear both
+- `actions` are buttons of their own at the end. A press on them is none on the row
+- A long title goes on in the next line. With `truncate` it ends with dots, and the whole of it is in the tooltip
+- `size="s"` is for a narrow panel. Under a finger the rows stay higher
+- Rows that lead to other pages are links: use a [`NavList`](./navigation.md)
+
+<!-- props: RowButton -->
 
 ## Thousands of rows
 

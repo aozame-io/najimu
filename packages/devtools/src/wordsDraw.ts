@@ -12,7 +12,6 @@ export type DrawWords = {
   drawTool: Record<Tool, string>;
   drawColors: Record<'red' | 'yellow' | 'green' | 'blue' | 'black' | 'white', string>;
   drawWidths: Record<'thin' | 'medium' | 'thick', string>;
-  redo: string;
   eraseAll: string;
 };
 
@@ -42,7 +41,6 @@ export const enDraw: DrawWords = {
     white: 'White',
   },
   drawWidths: { thin: 'Thin', medium: 'Medium', thick: 'Thick' },
-  redo: 'Redo',
   eraseAll: 'Erase everything',
 };
 
@@ -65,7 +63,6 @@ export const jaDraw: DrawWords = {
   },
   drawColors: { red: '赤', yellow: '黄', green: '緑', blue: '青', black: '黒', white: '白' },
   drawWidths: { thin: '細い', medium: '中くらい', thick: '太い' },
-  redo: 'やり直す',
   eraseAll: 'すべて消す',
 };
 
@@ -95,6 +92,5 @@ export const zhHansDraw: DrawWords = {
     white: '白色',
   },
   drawWidths: { thin: '细', medium: '中', thick: '粗' },
-  redo: '重做',
   eraseAll: '全部擦除',
 };

@@ -198,6 +198,41 @@ export default function Sources() {
 }
 ```
 
+### 柱子上方的线 {#a-line-over-the-bars}
+
+带有 `shape: 'line'` 的系列画成柱子上方的线：用于最近几天的平均值或计划值。它与柱子共用数值轴，因此应是同一类数字。
+使用 `stacked` 时，它不计入柱子。图表不会自行计算平均值，请把它放进你的数据行。
+
+```tsx file=src/DailyOrders.tsx live=330
+import { BarChart } from '@najimu/charts/react';
+
+const counts = [4, 7, 3, 9, 12, 1, 0, 6, 8, 11, 5, 9, 2, 1];
+const days = counts.map((orders, at) => {
+  const week = counts.slice(at - 6, at + 1);
+  return {
+    day: `12/${at + 1}`,
+    orders,
+    // The first days have no whole week before them
+    mean: at < 6 ? null : week.reduce((sum, count) => sum + count, 0) / 7,
+  };
+});
+
+export default function DailyOrders() {
+  return (
+    <BarChart
+      label="Orders by day"
+      data={days}
+      x="day"
+      format={{ maximumFractionDigits: 1 }}
+      series={[
+        { key: 'orders', label: 'Orders' },
+        { key: 'mean', label: 'Mean of 7 days', shape: 'line' },
+      ]}
+    />
+  );
+}
+```
+
 ## 折线图 {#lines}
 
 `LineChart` 显示数字沿某个顺序（通常是时间）的变化。指针所在的位置会显示所有系列的数字。除上面的属性外，它还接受 `area`：
@@ -353,6 +388,36 @@ export default function ResponseTimes() {
 由 `bins` 得出的百分位数，假定区间内的数字均匀分布。区间越细，结果越准确。
 
 <!-- props: HistogramProps HistogramBin -->
+
+### 各类数字的分布 {#how-several-kinds-are-spread}
+
+`BoxPlot` 比较几类数字各自的分布。把每一类的全部数字交给它，其余由图表算出。箱子包含中间一半的数字，其中的粗线是中位数，
+中位数也写在每行末尾。细线延伸到距箱子不超过 1.5 倍箱长的数字，更远的数字各显示为一个点。
+
+```tsx file=src/MergeTimes.tsx live=260
+import { BoxPlot } from '@najimu/charts/react';
+
+const rows = [
+  { label: 'Features', values: [3, 5, 6, 8, 9, 11, 12, 14, 15, 18, 22, 26, 41] },
+  { label: 'Fixes', values: [0.5, 0.8, 1, 1.2, 1.5, 2, 2.2, 3, 3.5, 4, 6, 13, 19] },
+  { label: 'Documents', values: [1, 2, 2.5, 4, 5, 6, 7.5, 9, 9, 12] },
+];
+
+export default function MergeTimes() {
+  return (
+    <BoxPlot
+      label="Hours until it was merged"
+      rows={rows}
+      format={{ style: 'unit', unit: 'hour', maximumFractionDigits: 1 }}
+      xLabel="Kind"
+    />
+  );
+}
+```
+
+数字少于五个的类别没有箱子，因为箱子会给人超出已知信息的印象，所以每个数字各显示为一个点。某一类比其他类小得多时，加上 `log` 两者都能看清。
+
+<!-- props: BoxPlotProps BoxPlotRow -->
 
 ### 什么时间处于什么状态 {#which-state-it-was-in}
 
@@ -629,6 +694,37 @@ export default function Checkout() {
 ```
 
 <!-- props: FunnelProps ChartItem -->
+
+### 什么增加了，什么减少了 {#what-made-it-more-or-less}
+
+`Waterfall` 显示一个数字如何变成另一个数字：增加了什么，减少了什么。每根柱子从前一根结束的地方开始。最后一根的数字由 `start` 和 `changes` 算出，
+因此总是与各项增减一致。
+
+```tsx file=src/SizeChanges.tsx live=280
+import { Waterfall } from '@najimu/charts/react';
+
+export default function SizeChanges() {
+  return (
+    <Waterfall
+      label="Size of the files"
+      start={{ label: 'Last week', value: 182.4 }}
+      changes={[
+        { label: 'packages/charts', value: 6.2 },
+        { label: 'packages/ui', value: 3.1 },
+        { label: 'packages/icons', value: -5.5 },
+        { label: 'Others', value: 0.6 },
+      ]}
+      end="This week"
+      format={{ style: 'unit', unit: 'kilobyte', maximumFractionDigits: 1 }}
+    />
+  );
+}
+```
+
+与较大的数字相比，很小的增减会看不清。这时柱子不从零开始，第一根和最后一根在截断处渐隐，请不要比较这两根的长度。传入 `min={0}` 则总是从零开始。
+增加不一定是好事，可以用 `rising` 和 `falling` 更换颜色。每项增减都带有加号或减号。
+
+<!-- props: WaterfallProps WaterfallChange -->
 
 ### 从哪里到哪里 {#from-where-to-where}
 
@@ -909,10 +1005,10 @@ export default function Profit() {
 
 ## 看不见图表时 {#without-seeing-the-chart}
 
-- 柱状图、折线图和热力图下方的“数据表”可以把数字展开为表格。屏幕阅读器读的是这个表格；绘图区对它们隐藏。`table={false}`
+- 柱状图、折线图、箱形图和热力图下方的“数据表”可以把数字展开为表格。屏幕阅读器读的是这个表格；绘图区对它们隐藏。`table={false}`
   去掉这个链接，但保留给屏幕阅读器的表格。
 - `label` 是图表的名称，也是表格的标题。`xLabel` 是表格第一列的表头。
-- 对屏幕阅读器来说，`DonutChart`、`BarList`、`Treemap`、`Funnel`、`Sankey`、`HostMap` 和 `ServiceMap` 是列表，每个数字都写了出来。`Gauge` 是仪表，`FlameGraph` 是树。
+- 对屏幕阅读器来说，`DonutChart`、`BarList`、`Treemap`、`Funnel`、`Waterfall`、`Sankey`、`HostMap` 和 `ServiceMap` 是列表，每个数字都写了出来。`Gauge` 是仪表，`FlameGraph` 是树。
 - 散点图的点同时也是一个列表，用方向键从一个点到下一个点。表格中有全部的点。
 - `TimeSeriesChart` 是沿时间移动的滑块，会朗读该处的数字。`events` 的内容在表格之前朗读。
 - `marks` 的名称和数字在表格之前朗读。
@@ -953,9 +1049,14 @@ export const style = `<style>${css.join('\n')}</style>`;
 - `@najimu/core/styles.css` 也要放一次，其中有所有图表都使用的 `--najimu-` 变量。
 - **用打包工具构建的应用不要使用这些文件。** 图表会自己带上样式，再加这些文件就会重复。
 
+## 打印到纸上 {#on-paper}
+
+即使浏览器不打印背景，柱子、颜色和图例的标记也会出现在纸上。图表不会被分到两页。
+收起的表格的链接不会打印；要同时打印数字，请先展开表格。
+
 ## 这里没有的 {#what-is-not-here}
 
 任何有两条数值轴的图表。这类图表请使用图表库，并把上面的图表颜色交给它。
 世界地图在 [`@najimu/maps`](./maps.md) 中。
 
-<!-- translated from: f5cbcfd9f631 -->
+<!-- translated from: f046b84b59b9 -->

@@ -1,7 +1,7 @@
 /** The microphone and the loudness of a voice as state. */
 import { afterEach, describe, expect, mock, test } from 'bun:test';
 
-import { flush, setupDom } from '../../../tests/dom';
+import { flush, setupDom, waitFor } from '../../../tests/dom';
 import { clear, draw } from '../../../tests/stage';
 
 setupDom();
@@ -90,7 +90,8 @@ describe('how loud a voice is', () => {
   test('with a stream it follows the sound, and stops measuring when the stream goes', async () => {
     const { done } = browser();
     draw(Level, { stream: {} as MediaStream });
-    await flush(130);
+    // Measured by a timer, which is late on a busy machine
+    await waitFor(() => level > 0);
     expect(level).toBe(0.5);
     expect(done).toEqual(['connected']);
     draw(Level, { stream: undefined });

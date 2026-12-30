@@ -1,0 +1,88 @@
+.card {
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  padding: 0;
+  overflow: hidden;
+  font: inherit;
+  color: inherit;
+  text-align: start;
+  cursor: pointer;
+  background: var(--najimu-surface-raised);
+  border: 1px solid var(--najimu-border);
+  border-radius: var(--najimu-radius-m);
+}
+
+.card:where(:enabled):hover {
+  border-color: var(--najimu-input-border);
+}
+
+.card:focus-visible {
+  outline: 2px solid var(--najimu-accent-text);
+  outline-offset: 3px;
+}
+
+.card:disabled {
+  cursor: default;
+  opacity: 0.5;
+}
+
+/* A thicker line, as around the chosen `ChoiceCard`: a color over the picture would change it */
+.card:is([aria-current], [aria-pressed="true"]) {
+  border-color: var(--najimu-accent-mark);
+  box-shadow: 0 0 0 1px var(--najimu-accent-mark);
+}
+
+.picture {
+  position: relative;
+  display: block;
+  flex: none;
+  width: 100%;
+  overflow: hidden;
+  border-bottom: 1px solid var(--najimu-border);
+}
+
+.picture > * {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+:where(.picture > img) {
+  object-fit: cover;
+}
+
+.words {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  padding: var(--najimu-space-m) var(--najimu-space-l);
+  overflow-wrap: anywhere;
+}
+
+.title {
+  font-weight: var(--najimu-weight-medium);
+}
+
+.card[aria-current] .title {
+  font-weight: var(--najimu-weight-bold);
+  color: var(--najimu-accent-text);
+}
+
+.more {
+  font-size: var(--najimu-text-s);
+  color: var(--najimu-text-muted);
+}
+
+@media (forced-colors: active) {
+  .card:is([aria-current], [aria-pressed="true"]) {
+    outline: 2px solid Highlight;
+    border-color: Highlight;
+  }
+
+  .card:focus-visible {
+    outline: 3px solid CanvasText;
+  }
+}

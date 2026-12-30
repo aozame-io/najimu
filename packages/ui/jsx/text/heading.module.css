@@ -12,3 +12,7 @@
 .heading.is-2 {
   font-size: var(--najimu-text-l);
 }
+
+.heading.is-4 {
+  font-size: var(--najimu-text-s);
+}

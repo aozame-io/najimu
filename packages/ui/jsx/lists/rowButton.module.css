@@ -1,0 +1,87 @@
+/* The color is on the whole row, with the buttons after it, as in a `NavList` */
+.row {
+  display: flex;
+  align-items: center;
+  border-radius: var(--najimu-radius-s);
+}
+
+.press {
+  box-sizing: border-box;
+  display: flex;
+  flex: 1;
+  gap: var(--najimu-space-m);
+  align-items: center;
+  min-width: 0;
+
+  /* Not under what a finger or a shaky hand can hit (WCAG 2.5.8), in a dense look too */
+  min-height: max(24px, var(--najimu-control-m));
+  padding: var(--najimu-space-2xs) var(--najimu-space-m);
+  font: inherit;
+  color: inherit;
+  text-align: start;
+  cursor: pointer;
+  background: none;
+  border: 0;
+  border-radius: var(--najimu-radius-s);
+}
+
+.press:disabled {
+  cursor: default;
+  opacity: 0.5;
+}
+
+.press:focus-visible {
+  outline: 2px solid var(--najimu-accent-text);
+  outline-offset: -2px;
+}
+
+.words {
+  display: grid;
+  flex: 1;
+  grid-template-columns: minmax(0, 1fr);
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.words[data-truncate] > * {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.more {
+  font-size: var(--najimu-text-s);
+  color: var(--najimu-text-muted);
+}
+
+.actions {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+}
+
+.row:has(> .press:where(:enabled):hover) {
+  background: var(--najimu-surface-hover);
+}
+
+/* The same gray as the chosen page of a `NavList`: no other one for this */
+.row:has(> .press:is([aria-current], [aria-pressed="true"])) {
+  background: var(--najimu-accent-soft);
+}
+
+.press[aria-current] .title {
+  font-weight: var(--najimu-weight-bold);
+  color: var(--najimu-accent-text);
+}
+
+@media (forced-colors: active) {
+  .press:is([aria-current], [aria-pressed="true"]) {
+    color: HighlightText;
+    forced-color-adjust: none;
+    background: Highlight;
+  }
+
+  .press:is([aria-current], [aria-pressed="true"]) :is(.title, .more) {
+    color: inherit;
+  }
+}

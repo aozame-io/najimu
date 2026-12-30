@@ -39,6 +39,12 @@ export type DashboardWords = {
   removeWidget: string;
   /** Said after it was taken away. */
   removed: (title: string) => string;
+  /** Said after `undo` and `redo`. */
+  undone: string;
+  redone: string;
+  /** Above a long list of widgets, and what stands there when none fits. */
+  findWidget: string;
+  noSuchWidget: string;
 };
 
 export const enDashboard: DashboardWords = {
@@ -67,6 +73,10 @@ export const enDashboard: DashboardWords = {
   copyWidget: 'Duplicate',
   removeWidget: 'Remove from the dashboard',
   removed: (title) => `${title} removed`,
+  undone: 'Undone',
+  redone: 'Done again',
+  findWidget: 'Find a widget',
+  noSuchWidget: 'No widget fits. Try another word.',
 };
 
 export const jaDashboard: DashboardWords = {
@@ -96,6 +106,10 @@ export const jaDashboard: DashboardWords = {
   copyWidget: '複製',
   removeWidget: 'ダッシュボードから外す',
   removed: (title) => `${title}を外しました`,
+  undone: '元に戻しました',
+  redone: 'やり直しました',
+  findWidget: 'ウィジェットを探す',
+  noSuchWidget: '当てはまるウィジェットがありません。別の言葉で探してください。',
 };
 
 export const zhHansDashboard: DashboardWords = {
@@ -124,4 +138,8 @@ export const zhHansDashboard: DashboardWords = {
   copyWidget: '复制一份',
   removeWidget: '从仪表盘移除',
   removed: (title) => `已移除${title}`,
+  undone: '已撤销',
+  redone: '已重做',
+  findWidget: '查找小组件',
+  noSuchWidget: '没有符合的小组件。请换个词试试。',
 };

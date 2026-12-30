@@ -207,18 +207,22 @@ export default function MyDashboard() {
 - **移动和调整大小**：拖动小组件来移动，拖动任意一条边或一个角来调整大小。放到另一个小组件上时，两者交换位置。小组件之间总会留出一点空隙。变大时挡住位置的小组件会下移。在仪表盘外松开时，会放到最近的边缘。按 <kbd>Esc</kbd> 取消
 - **更改显示的内容**：点按小组件，会打开一个面板，其中有标题、你的 `fields`、位置和大小。点按面板中的“复制一份”，会再添加一个设置相同的小组件。移除按钮也在那里
 - **用键盘**：在小组件上按方向键移动，在角上按方向键调整大小。<kbd>Enter</kbd> 打开面板，<kbd>Delete</kbd> 移除
+- **撤销**：点按仪表盘上方的“撤销”，或按 <kbd>Ctrl</kbd>+<kbd>Z</kbd>（<kbd>⌘</kbd>+<kbd>Z</kbd>），回到上一步。“重做”会再做一次。连续输入的文字算一步，在 `editing` 结束之前都可以撤销
 
 列表和面板都可以拖动边缘来改变宽度，也可以关闭。在狭窄的地方，两者也在侧面：
-在手机上，列表的卡片变小，面板覆盖在仪表盘上。
+在手机上，列表一开始是关闭的，卡片也变小，面板覆盖在仪表盘上。
 给 `remember` 一个名称，浏览器就会记住宽度。
 
 ### 你的小组件 {#your-widgets}
 
 每个小组件有标题、列表中的简短说明和 `draw`。`draw` 可以返回任何组件：Najimu 的组件，或自己加载数据的组件。列表中的图片就是缩小的小组件本身。
 如果绘制它需要发出请求，请给它 `picture`。
+`group` 相同的小组件在列表中排在一起。超过 12 个时，列表可以搜索。
 
 - `fields` 是用户可以设置的项目。每一项在面板中有一个控件，它的值在 `draw` 的 `settings` 中。`text`、`number`、`switch` 和 `select` 不够用时，`editor` 可以在下方放置你自己的控件
+- `settings` 只能存放文字、数字和开关。数组和对象放在 `data` 中：`draw` 和 `editor` 都会收到它，`editor` 用 `onChange(settings, data)` 一次更改两者。初始值写在小组件的 `data` 中。它与位置一起保存，所以必须能写成 JSON；应用更新之后，也会收到旧版本保存的值
 - `minSize` 和 `maxSize` 是最小和最大的大小，以圆点的间距计算。两者相同时，不能调整大小
+- `grows` 用于表格等每天长度不同的内容。高度随内容增加，最多到 `maxSize`，下方的小组件会让出位置。这只是显示方式，不会保存；`editing` 期间显示用户设定的大小
 - 小组件的大小由用户决定。因此请给图表和 `BarList` 加上 [`height="fill"`](../charts.md#as-high-as-its-place)
 
 ### 从 `Dashboard` 迁移 {#from-a-dashboard}
@@ -260,7 +264,7 @@ export function widgetsFrom(items: readonly DashboardItem[]): WidgetPlace[] {
 位置和大小以这个间距计算。
 `cells={{ width: 160, height: 140 }}` 会让间距更大：排列更快，可选的大小更少。
 
-当仪表盘太窄、无法按原样显示时，小组件按阅读顺序依次排列，在手机上排成一列。这只是显示方式，不会保存，所以空间恢复后它们会回到原来的位置。
+当仪表盘太窄、无法按原样显示时，小组件按阅读顺序依次排列，在手机上排成一列。此时高度随内容增加，最多到 `maxSize`。这只是显示方式，不会保存，所以空间恢复后它们会回到原来的位置。
 在 `editing` 期间，排列始终不变，列会变窄。只有在较小的仪表盘上打开列表时，才可以横向滚动。
 
 ### 保存 {#saving-it}
@@ -268,7 +272,7 @@ export function widgetsFrom(items: readonly DashboardItem[]): WidgetPlace[] {
 `onChange` 给出的是普通数据：哪个小组件、列和行、大小，以及用户更改过的标题和设置。请原样保存，下次作为 `items` 传回。
 应用中已不存在的小组件不会显示；没有 `column` 和 `row` 的小组件会放到第一个空位。位置以圆点的间距计算，所以以后更改 `cells` 时，也要修改已保存的位置。
 
-<!-- props: WidgetDashboardProps DashboardWidget WidgetPlace WidgetCells WidgetDraw -->
+<!-- props: WidgetDashboardProps DashboardWidget WidgetPlace WidgetCells WidgetDraw WidgetEdit -->
 
 ## 放大小组件 {#a-widget-over-the-whole-page}
 
@@ -539,4 +543,4 @@ export default function Health() {
 Najimu 的目录中，“Examples / Shop overview”是一个完成的页面：顶部是时间段，下面是八个小组件，还可以添加、撤销和恢复最初的排列。
 它的源代码在 `packages/catalog/stories/shop` 中。
 
-<!-- translated from: 73775d2f21a5 -->
+<!-- translated from: a06cd93ba6a3 -->

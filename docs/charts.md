@@ -206,6 +206,41 @@ export default function Sources() {
 }
 ```
 
+### A line over the bars
+
+A series with `shape: 'line'` is a line over the bars: the mean of the last days, or a plan. It has the same value axis as the bars, so its numbers are of the same
+kind. With `stacked` it is no part of the bar. The chart does not work out a mean itself: put it in your rows.
+
+```tsx file=src/DailyOrders.tsx live=330
+import { BarChart } from '@najimu/charts/react';
+
+const counts = [4, 7, 3, 9, 12, 1, 0, 6, 8, 11, 5, 9, 2, 1];
+const days = counts.map((orders, at) => {
+  const week = counts.slice(at - 6, at + 1);
+  return {
+    day: `12/${at + 1}`,
+    orders,
+    // The first days have no whole week before them
+    mean: at < 6 ? null : week.reduce((sum, count) => sum + count, 0) / 7,
+  };
+});
+
+export default function DailyOrders() {
+  return (
+    <BarChart
+      label="Orders by day"
+      data={days}
+      x="day"
+      format={{ maximumFractionDigits: 1 }}
+      series={[
+        { key: 'orders', label: 'Orders' },
+        { key: 'mean', label: 'Mean of 7 days', shape: 'line' },
+      ]}
+    />
+  );
+}
+```
+
 ## Lines
 
 `LineChart` shows how numbers change along an order, most often time. The numbers of all series show for the place
@@ -365,6 +400,36 @@ export default function ResponseTimes() {
 From `bins`, a percentile is worked out as if the numbers of a bin were spread evenly in it. It is as exact as the bins are fine.
 
 <!-- props: HistogramProps HistogramBin -->
+
+### How several kinds are spread
+
+`BoxPlot` compares how the numbers of several kinds are spread. Give it all the numbers of each kind; it works out the rest. The box holds the middle half of them, and the thick line in it is the
+median, which also stands at the end of the row. The thin lines reach the numbers that are at most 1.5 boxes away, and each number farther away is a point.
+
+```tsx file=src/MergeTimes.tsx live=260
+import { BoxPlot } from '@najimu/charts/react';
+
+const rows = [
+  { label: 'Features', values: [3, 5, 6, 8, 9, 11, 12, 14, 15, 18, 22, 26, 41] },
+  { label: 'Fixes', values: [0.5, 0.8, 1, 1.2, 1.5, 2, 2.2, 3, 3.5, 4, 6, 13, 19] },
+  { label: 'Documents', values: [1, 2, 2.5, 4, 5, 6, 7.5, 9, 9, 12] },
+];
+
+export default function MergeTimes() {
+  return (
+    <BoxPlot
+      label="Hours until it was merged"
+      rows={rows}
+      format={{ style: 'unit', unit: 'hour', maximumFractionDigits: 1 }}
+      xLabel="Kind"
+    />
+  );
+}
+```
+
+A kind with fewer than five numbers has no box, which would say more than is known: each of its numbers is a point. When one kind is far smaller than another, `log` makes room for both.
+
+<!-- props: BoxPlotProps BoxPlotRow -->
 
 ### Which state it was in
 
@@ -644,6 +709,37 @@ export default function Checkout() {
 ```
 
 <!-- props: FunnelProps ChartItem -->
+
+### What made it more or less
+
+`Waterfall` shows how one number became another: what was added and what was taken away. Each bar begins where the one before ended. The last one is worked out from `start` and the `changes`,
+so it always fits them.
+
+```tsx file=src/SizeChanges.tsx live=280
+import { Waterfall } from '@najimu/charts/react';
+
+export default function SizeChanges() {
+  return (
+    <Waterfall
+      label="Size of the files"
+      start={{ label: 'Last week', value: 182.4 }}
+      changes={[
+        { label: 'packages/charts', value: 6.2 },
+        { label: 'packages/ui', value: 3.1 },
+        { label: 'packages/icons', value: -5.5 },
+        { label: 'Others', value: 0.6 },
+      ]}
+      end="This week"
+      format={{ style: 'unit', unit: 'kilobyte', maximumFractionDigits: 1 }}
+    />
+  );
+}
+```
+
+Next to a large number, small changes could not be seen. The bars then do not start at zero, and the first and the last fade out where they are cut off, so do not compare their lengths. With
+`min={0}` they always start at zero. More is not always better: `rising` and `falling` take other colors, and a plus or a minus stands at every change.
+
+<!-- props: WaterfallProps WaterfallChange -->
 
 ### From where to where
 
@@ -938,10 +1034,10 @@ Red and green do not mean bad and good here. They are two series like the others
 
 ## Without seeing the chart
 
-- Under a bar chart, a line chart and a heatmap, "Data table" opens the numbers as a table. That table is what screen readers read; the plot is
+- Under a bar chart, a line chart, a box plot and a heatmap, "Data table" opens the numbers as a table. That table is what screen readers read; the plot is
   hidden from them. `table={false}` takes the link away and keeps the table for screen readers.
 - `label` is the name of the chart and the caption of the table. `xLabel` is the heading of its first column.
-- `DonutChart`, `BarList`, `Treemap`, `Funnel`, `Sankey`, `HostMap` and `ServiceMap` are lists for screen readers, with every number written out. A `Gauge` is a meter, and a `FlameGraph` a tree.
+- `DonutChart`, `BarList`, `Treemap`, `Funnel`, `Waterfall`, `Sankey`, `HostMap` and `ServiceMap` are lists for screen readers, with every number written out. A `Gauge` is a meter, and a `FlameGraph` a tree.
 - The points of a scatter chart are also a list, where the arrow keys go from one to the next. The table has all of them.
 - A `TimeSeriesChart` is a slider along the time that says the numbers there. What happened, its `events`, is read before the table.
 - The names and numbers of `marks` are read before the table.
@@ -982,6 +1078,11 @@ export const style = `<style>${css.join('\n')}</style>`;
   compression takes most of it away again. With many different charts on a page, `styles.css` can be the smaller one: compare the two.
 - `@najimu/core/styles.css` goes along once. It has the `--najimu-` variables that all of them use.
 - **Not in an app that a bundler builds.** There the charts bring their styles themselves, and these files would add them a second time.
+
+## On paper
+
+The bars, the colors and the marks of the legend are printed also where the browser leaves out backgrounds. A chart is not cut in two between pages, and
+the link to a table that is closed is left out: open the table to print its numbers too.
 
 ## What is not here
 

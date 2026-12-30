@@ -2,9 +2,12 @@
   display: inline-grid;
   flex: none;
   place-items: center;
-  width: var(--najimu-control-m);
+  min-width: var(--najimu-control-m);
   height: var(--najimu-control-m);
-  padding: 0;
+
+  /* For one with text: an icon is as narrow as the tool is high, with it too */
+  padding: 0 var(--najimu-space-xs);
+  font: inherit;
   color: var(--najimu-bar-text);
   cursor: pointer;
   background: none;

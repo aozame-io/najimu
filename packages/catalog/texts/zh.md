@@ -1022,6 +1022,10 @@
 
 像服务器那样，由应用来排序：列没有 `value`。
 
+## components-datatable--show-first
+
+`showFirst` 会先隐藏长表格的其余行。排序、筛选和合计仍然针对全部行。
+
 ## components-datatable--totals-and-details
 
 合计行、可展开的行和可隐藏的列。
@@ -2369,12 +2373,17 @@ iPhone 的照片是 HEIC，大多数浏览器打不开。把 `@najimu/heic` 的 
 
 - `ToolButton` 只有图标。在 `label` 中也写上快捷键（`Zoom in [⌥ +]`）
 - 选择一个用 `ToolSelect`，选择多个用 `ToolMenu`。用 `MenuField` 可以在复选框下方放输入框
-- 需要 `ToolButton` 没有的属性（`aria-expanded` 等）时用 `Tool`。大小相同，里面只放图标
+- 需要 `ToolButton` 没有的属性（`aria-expanded` 等）时用 `Tool`。高度相同，里面放图标或简短的文字
+- 较窄的工具栏使用 `size="s"`。用手指操作时，工具仍然较高
 - 只在作用不同的分组之间放 `ToolSeparator`
 
 ## components-toolbar--fields
 
 在复选框下方放输入框。选择后不会关闭，可以连续改变多项。
+
+## components-toolbar--small
+
+用于较窄的工具栏，或放在行的末尾。
 
 ## components-toolbar--icon-only
 
@@ -2578,6 +2587,10 @@ iPhone 的照片是 HEIC，大多数浏览器打不开。把 `@najimu/heic` 的 
 ## charts-barchart--stacked
 
 加上 `stacked` 后，各系列成为一根柱子的各个部分，柱子的高度是它们的总和。
+
+## charts-barchart--line-over
+
+带有 `shape: 'line'` 的系列画成柱子上方的线，与柱子共用数值轴，也不计入堆叠。这里是 7 天的平均值。
 
 ## charts-barchart--below-zero
 
@@ -3129,6 +3142,29 @@ VRM 是人物的文件。通过 `vrm` 传入 `@pixiv/three-vrm` 后，人物会�
 ## charts-histogram--counted
 
 使用服务器已经统计好的数字。各区间的大小可以不同。
+
+## charts-boxplot
+
+比较几类数字各自的分布情况，例如不同类型的请求到合并为止所用的小时数。
+
+- 箱子包含中间一半的数字，其中的粗线是中位数
+- 细线延伸到距箱子不超过 1.5 倍箱长的数字，更远的数字显示为点
+- 数字少于五个的类别没有箱子，每个数字各显示为一个点
+
+## charts-boxplot--logarithmic
+
+数字较小的类别也能互相比较：相同的距离表示相同的倍数。
+
+## charts-waterfall
+
+显示一个数字如何变成另一个数字，例如与上周相比增加了什么、减少了什么。
+
+- 每根柱子从前一根结束的地方开始，最后一根是全部相加的结果
+- 每项增减都带有加号或减号，因此不只靠颜色区分
+
+## charts-waterfall--small-changes
+
+与较大的数字相比增减很小时，柱子不从零开始：第一根和最后一根在截断处渐隐。
 
 ## charts-hostmap
 
@@ -4012,6 +4048,10 @@ VRM 是人物的文件。通过 `vrm` 传入 `@pixiv/three-vrm` 后，人物会�
 
 `cells` 可以把格子变大，让仪表盘的调整更简单。每个小组件也可以有最小和最大的大小。
 
+## components-widgetdashboard--long-lists
+
+空间不足以按原样显示时，小组件依次排列，高度随内容增加。每天行数不同的表格也不会被截断。更适合滚动的列表，可以用 `maxSize` 限制高度。加上 `grows` 后，在宽的地方也会变高，下方的小组件会让出位置。
+
 ## components-widgetdashboard--own-editor
 
 `editor` 在 `fields` 下方放置你自己的控件。
@@ -4019,3 +4059,60 @@ VRM 是人物的文件。通过 `vrm` 传入 `@pixiv/three-vrm` 后，人物会�
 ## components-widgetdashboard--no-widgets
 
 没有小组件时显示 `empty`。
+
+## components-rowbutton
+
+整行都可以按的行，与所在位置同宽。
+
+- `current` 是当前显示的项，`pressed` 是保持开启的项。屏幕阅读器都会读出
+- 较长的标题会换行。加上 `truncate` 后以省略号结尾
+- `actions` 是行末尾的独立按钮
+- `onPointerDown` 等 `<button>` 的属性会传给其中的按钮
+- 数量多时放在 `List` 中。通往页面的行请使用 `NavList`
+
+## components-rowbutton--in-a-list
+
+带第二行，末尾有独立的按钮。按一行即可转到那里。
+
+## components-rowbutton--truncated
+
+较长的标题以省略号结尾，完整内容在工具提示中。
+
+## components-rowbutton--pressed
+
+每一项在再按一次之前都保持开启。
+
+## components-rowbutton--small
+
+用于较窄的面板。用手指操作时，行比用鼠标时更高。
+
+## components-picturecard
+
+上方是图片，下方是名称，整张卡片都可以按。用于模板、幻灯片、主题等。
+
+- `current` 是当前显示的项，`pressed` 是选中的项。两者的线都会变粗
+- 图片只给眼睛看，它表示什么也要写在文字中
+- 可以传入 `onPointerDown`、`onKeyDown` 等 `<button>` 的属性，用于拖动
+- 与所在位置同宽，请放在 `Grid` 中
+- 在表单中选择一项时，请使用 `ChoiceCard`
+
+## components-picturecard--current
+
+按一张即可转到那里。
+
+## components-picturecard--pressed
+
+选中的一张保持按下。
+
+## components-filebutton
+
+打开文件选择窗口的 `Button`。
+
+- `onFiles` 得到符合 `accept` 的文件，其余的交给 `onRefuse`：请用 `Notice` 告知
+- 务必在服务器上再检查一次。类型只由文件名决定
+- 外观与 `Button` 相同，也可以使用 `emphasis`、`size` 和 `busy`
+- 在表单中提交文件时使用 `FileField`，需要拖放文件时使用 `DropZone`
+
+## components-dialog--fullscreen
+
+占满整个窗口，用于播放或演示。标题只给屏幕阅读器。

@@ -41,8 +41,8 @@ export function DataTable<Row extends { id: string }>(props: DataTableProps<Row>
   const { label, columns: all, onSort, onFilter, selected = [], onSelect, empty } = props;
   const { details, onExpand, onHide } = props;
   const { onLoadMore, more, loading, error, onRetry, noMore } = props;
-  const parts: MoreProps = { onLoadMore, more, loading, error, onRetry, noMore };
-  const isWaiting = isBusy(parts) || isShown(error);
+  const given: MoreProps = { onLoadMore, more, loading, error, onRetry, noMore };
+  const isWaiting = isBusy(given) || isShown(error);
   const words = useWords();
   const locale = useLocale(props.locale);
   const { selectAllLabel = words.selectAll, selectLabel = ({ id }) => id } = props;
@@ -59,7 +59,11 @@ export function DataTable<Row extends { id: string }>(props: DataTableProps<Row>
   const columns = all.filter((column) => !(canHide.includes(column) && hidden.includes(column.id)));
   const sort = props.sort === undefined ? ownSort : props.sort;
   const filters = props.filters ?? ownFilters;
-  const rows = sortRows(filterRows(props.rows, all, filters), all, sort, locale);
+  const found = sortRows(filterRows(props.rows, all, filters), all, sort, locale);
+  const [parts, setParts] = useState(1);
+  const most = props.showFirst === undefined ? Infinity : Math.max(1, props.showFirst) * parts;
+  /** Those that show. What is chosen by "all" is among them: nobody chooses a row without seeing it. */
+  const rows = found.slice(0, most);
   const isFiltered = all.some(({ id }) => isFiltering(filters[id]));
   const chosen = new Set(selected);
   const open = new Set(expanded);
@@ -149,6 +153,11 @@ export function DataTable<Row extends { id: string }>(props: DataTableProps<Row>
   /** What the cells have from their columns. */
   const shape = columns.map((column) => `${column.id} ${cellClass(column) ?? ''}`).join('\n');
   const kept = useKept();
+  // The app is asked for more only once all that are here show
+  const ending: MoreProps =
+    found.length > rows.length && !isWaiting
+      ? { onLoadMore: () => setParts(parts + 1), more: 'button' }
+      : given;
   const table = (
     <Table label={label}>
       <thead>
@@ -239,12 +248,12 @@ export function DataTable<Row extends { id: string }>(props: DataTableProps<Row>
         ) : null}
       </tbody>
       {rows.length === 0 ? null : (
-        <Totals columns={columns} rows={rows} extra={extra} classOf={classOf} />
+        <Totals columns={columns} rows={found} extra={extra} classOf={classOf} />
       )}
     </Table>
   );
   return (
-    <div className={s['data']} aria-busy={isBusy(parts) ? 'true' : undefined}>
+    <div className={s['data']} aria-busy={isBusy(given) ? 'true' : undefined}>
       {canHide.length === 0 ? null : (
         <div className={s['tools']}>
           <ColumnChoice
@@ -260,7 +269,7 @@ export function DataTable<Row extends { id: string }>(props: DataTableProps<Row>
       {table}
       {isFiltered ? (
         <div className={s['found']}>
-          <span aria-hidden="true">{words.found(rows.length)}</span>
+          <span aria-hidden="true">{words.found(found.length)}</span>
           <Button emphasis="quiet" size="s" onClick={clearFilters}>
             {words.clearFilters}
           </Button>
@@ -268,9 +277,9 @@ export function DataTable<Row extends { id: string }>(props: DataTableProps<Row>
       ) : null}
       {/* What was done last: the new order, or how many rows a filter left */}
       <VisuallyHidden status>
-        {said === '' && isFiltered ? words.found(rows.length) : said}
+        {said === '' && isFiltered ? words.found(found.length) : said}
       </VisuallyHidden>
-      <MoreRow {...parts} count={props.rows.length} />
+      <MoreRow {...ending} count={Math.min(most, props.rows.length)} />
     </div>
   );
 }

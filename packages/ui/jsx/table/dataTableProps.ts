@@ -25,8 +25,8 @@ export type Column<Row> = {
   /** Keeps it on one line. For short values, which a narrow window would break, Japanese ones most of all. */
   nowrap?: boolean;
   /**
-   * What stands below the column, in a last row: `(rows) => sum(rows)`. It gets the rows that are
-   * shown, after the filters. Of rows that come in pages these are only some: let your server count.
+   * What stands below the column, in a last row: `(rows) => sum(rows)`. It gets the rows that
+   * pass the filters, also those that `showFirst` holds back. Of rows that come in pages these are only some: let your server count.
    */
   total?: ((rows: readonly Row[]) => ReactNode) | undefined;
   /** The user can hide it, with a button over the table. The first column always shows. */
@@ -43,6 +43,11 @@ export type DataTableProps<Row extends { id: string }> = MoreProps & {
    * shown as given: sorting and filtering it is up to you, or to your server.
    */
   rows: readonly Row[];
+  /**
+   * How many rows show at first, of a long table. A button below shows as many again. The table sorts,
+   * filters and adds up all of `rows` before, so the first ones are the first of all.
+   */
+  showFirst?: number | undefined;
   /** Left out, the table keeps the order the user asks for. `null`: none, and you keep it. */
   sort?: Sort | null | undefined;
   /** The order at first, while the table keeps it. */

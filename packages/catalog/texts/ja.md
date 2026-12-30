@@ -1023,6 +1023,10 @@ HTML 形式、テキスト形式があり、1 つの中身から書き出しま�
 
 サーバーがするように、アプリが並べ替える例です。列に `value` はありません。
 
+## components-datatable--show-first
+
+`showFirst` を渡すと、行が多い表の残りを初めは出しません。並べ替え、絞り込み、合計は全部の行にかかります。
+
 ## components-datatable--totals-and-details
 
 合計の行、開く行、隠せる列。
@@ -2372,12 +2376,17 @@ Web アプリをホーム画面や Dock に追加する手順です。追加の�
 
 - `ToolButton` はアイコンだけ。`label` にはショートカットも添える（`Zoom in [⌥ +]`）
 - 1 つ選ぶなら `ToolSelect`、いくつも選ぶなら `ToolMenu`。`MenuField` で、チェックボックスの下に欄を置ける
-- `ToolButton` に無い属性（`aria-expanded` など）が要るときは `Tool`。大きさは同じで、中身はアイコンだけ
+- `ToolButton` に無い属性（`aria-expanded` など）が要るときは `Tool`。高さは同じで、中身はアイコンか短い言葉
+- 狭いバーでは `size="s"`。指で使う画面では高めのまま
 - 役割の違うまとまりの間にだけ `ToolSeparator` を置く
 
 ## components-toolbar--fields
 
 チェックボックスの下に欄を並べるとき。選んでも閉じないので、いくつも続けて変えられる。
+
+## components-toolbar--small
+
+狭いバーや、行の終わりに置くとき。
 
 ## components-toolbar--icon-only
 
@@ -2581,6 +2590,10 @@ Web アプリをホーム画面や Dock に追加する手順です。追加の�
 ## charts-barchart--stacked
 
 `stacked` を付けると、系列は 1 本の棒の部分になります。棒の高さは合計です。
+
+## charts-barchart--line-over
+
+`shape: 'line'` を付けた系列は、棒の上に線で描きます。軸は棒と同じで、積み上げには入りません。ここでは 7 日の平均です。
 
 ## charts-barchart--below-zero
 
@@ -3133,6 +3146,29 @@ Excel のものではないファイルです。もう一度試しても同じ�
 ## charts-histogram--counted
 
 サーバーがすでに数えた数を使います。区切りの幅はそろっていなくてもかまいません。
+
+## charts-boxplot
+
+いくつかの種類の数がどう散らばっているかを、並べて比べます。依頼の種類ごとの、マージされるまでの時間などです。
+
+- 箱には真ん中の半分の数が入る。箱の中の太い線が中央値
+- 細い線は、箱の長さの 1.5 倍までにある数に届く。それより遠い数は点で出る
+- 数が 5 つより少ない種類には箱を描かず、数を 1 つずつ点で出す
+
+## charts-boxplot--logarithmic
+
+数の小さい種類どうしも比べられます。同じ幅が、同じ倍率を表します。
+
+## charts-waterfall
+
+ある数が別の数になるまでに、何が増えて何が減ったかを見せます。先週からの変化などです。
+
+- どの棒も、前の棒が終わった所から始まる。最後の棒は全部を足した結果
+- 増減には必ずプラスかマイナスが付くので、色を見分けられなくても読める
+
+## charts-waterfall--small-changes
+
+大きい数に対して増減が小さいと、棒は 0 から始まりません。最初と最後の棒は、切れている端がぼやけます。
 
 ## charts-hostmap
 
@@ -4018,6 +4054,10 @@ JSON ではないファイルです。誤りの場所を出します。
 
 `cells` でマスを大きくすると、調整が大まかになります。ウィジェットごとに、最小と最大の大きさも決められます。
 
+## components-widgetdashboard--long-lists
+
+並べたとおりに出す幅が無い所では、ウィジェットは順番に並び、高さは中身に合わせて伸びます。行の数が日によって変わる表も、途中で切れません。スクロールさせたい一覧には `maxSize` を付けると、そこで止まります。`grows` を付けると、広い所でも伸びて、下のものがその分ずれます。
+
 ## components-widgetdashboard--own-editor
 
 `editor` で、自分で作った入力欄を `fields` の下に出せます。
@@ -4025,3 +4065,60 @@ JSON ではないファイルです。誤りの場所を出します。
 ## components-widgetdashboard--no-widgets
 
 ウィジェットが無いときは `empty` が出ます。
+
+## components-rowbutton
+
+全体を押せる行です。幅は置いた場所いっぱいになります。
+
+- `current` はいま表示しているもの、`pressed` はオンのままのもの。どちらも読み上げで伝わる
+- 長い題名は次の行に続く。`truncate` を付けると「…」で終わる
+- `actions` は、行の終わりに置く別のボタン
+- `onPointerDown` など `<button>` の属性は、中のボタンに渡る
+- たくさん並べるなら `List` の中に置く。ページへ移る行は `NavList`
+
+## components-rowbutton--in-a-list
+
+2 行目と、行の終わりの別のボタン。行を押すと、そこへ移ります。
+
+## components-rowbutton--truncated
+
+長い題名は「…」で終わり、全体はツールチップに出ます。
+
+## components-rowbutton--pressed
+
+もう一度押すまで、それぞれオンのままです。
+
+## components-rowbutton--small
+
+狭いパネルのとき。指で使う画面では、マウスのときより行が高くなります。
+
+## components-picturecard
+
+上に絵、下に名前があり、全体を押せるカードです。ひな形、スライド、テーマなどに使います。
+
+- `current` はいま表示しているもの、`pressed` は選んだもの。どちらも線が太くなる
+- 絵は目で見る人のためだけのもの。何の絵かは言葉でも書く
+- `onPointerDown` や `onKeyDown` など `<button>` の属性を渡せる。ドラッグするときに使う
+- 幅は置いた場所いっぱい。`Grid` の中に並べる
+- フォームで 1 つ選ぶなら `ChoiceCard`
+
+## components-picturecard--current
+
+押すと、そこへ移ります。
+
+## components-picturecard--pressed
+
+選んだものは、押したままになります。
+
+## components-filebutton
+
+ファイルを選ぶ窓を開く `Button` です。
+
+- `onFiles` には `accept` に合うものが渡る。合わないものは `onRefuse` へ。`Notice` で知らせる
+- サーバーでも必ず確かめる。種類はファイルの名前から決まるだけ
+- 見た目は `Button` と同じで、`emphasis`、`size`、`busy` も使える
+- フォームで送るなら `FileField`、ファイルを落とす場所なら `DropZone`
+
+## components-dialog--fullscreen
+
+画面いっぱいに出します。再生や発表に使います。題名は読み上げだけに伝わります。

@@ -236,8 +236,10 @@ export default function Invoices() {
 }
 ```
 
-- 在列上写 `total` 会添加最后一行。它得到的是显示的行，因此会随筛选变化。如果只加载了部分行，请使用服务器计算的数值
+- 在列上写 `total` 会添加最后一行。它得到的是符合筛选的行。如果只加载了部分行，请使用服务器计算的数值
 - `details` 会在每行前加一个按钮，在该行下方展开更多内容。它只在行展开时调用，因此也可以放置自行获取内容的组件
+- `showFirst={20}` 开始只显示长表格的前 20 行，按下方的按钮再显示 20 行。排序、筛选和 `total` 仍然针对全部行，
+  而全选的复选框只选中已显示的行
 - 在列上写 `hideable` 会在表格上方添加选择列的按钮。要记住选择，请自己保存 `hidden` 并监听 `onHide`
 
 ### 手机上的表格 {#tables-on-a-phone}
@@ -563,6 +565,49 @@ export default function Tasks() {
 ```
 
 <!-- props: List -->
+
+### 可以按的行 {#rows-to-press}
+
+`RowButton` 是整行都可以按的行，用于页面、图层、评论等。它与所在位置同宽，写在其中的内容是第二行。
+
+```tsx file=src/Pages.tsx live
+import { FileIcon, TrashIcon } from '@najimu/icons/react';
+import { IconButton, List, RowButton } from '@najimu/ui/react';
+import { useState } from 'react';
+
+const PAGES = [
+  { id: 'cover', title: 'Cover', changed: 'Changed today' },
+  { id: 'prices', title: 'Prices for the summer', changed: 'Changed yesterday' },
+  { id: 'contact', title: 'How to find us', changed: 'Changed in May' },
+];
+
+export default function Pages() {
+  const [current, setCurrent] = useState('cover');
+  return (
+    <List label="Pages" items={PAGES}>
+      {({ id, title, changed }) => (
+        <RowButton
+          icon={<FileIcon />}
+          title={title}
+          current={id === current}
+          onClick={() => setCurrent(id)}
+          actions={<IconButton icon={<TrashIcon />} label={`Delete ${title}`} />}
+        >
+          {changed}
+        </RowButton>
+      )}
+    </List>
+  );
+}
+```
+
+- `current` 标出当前显示的那一项，`pressed` 用于再按一次之前保持开启的项。屏幕阅读器都会读出
+- `actions` 是行末尾的独立按钮，按它们不算按下这一行
+- 较长的标题会换行。加上 `truncate` 后以省略号结尾，完整内容在工具提示中
+- 较窄的面板使用 `size="s"`。用手指操作时，行仍然较高
+- 通往其他页面的行是链接，请使用 [`NavList`](./navigation.md)
+
+<!-- props: RowButton -->
 
 ## 成千上万行 {#thousands-of-rows}
 
@@ -1024,4 +1069,4 @@ export default function Results() {
 
 <!-- props: Highlight -->
 
-<!-- translated from: 64f8c3d73f60 -->
+<!-- translated from: 72e0bc59b71c -->

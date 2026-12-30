@@ -7,6 +7,7 @@ export type {
   WidgetCells,
   WidgetDashboardProps,
   WidgetDraw,
+  WidgetEdit,
   WidgetField,
   WidgetPlace,
   WidgetSettings,

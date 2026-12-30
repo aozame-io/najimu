@@ -185,6 +185,35 @@ export default function Resume() {
 
 <!-- props: DropZone FileField RefusedFile -->
 
+### 选择文件的按钮 {#a-button-that-asks-for-files}
+
+`FileButton` 是打开文件选择窗口的 `Button`，用于工具栏或放在其他按钮旁边。它把文件交给 `onFiles`，自己不保留，因此不适合用来提交文件的表单，那时请使用 `FileField`。
+
+```tsx file=src/AddPictures.tsx live
+import { FileButton, Stack } from '@najimu/ui/react';
+import { useState } from 'react';
+
+export default function AddPictures() {
+  const [names, setNames] = useState<string[]>([]);
+  return (
+    <Stack>
+      <FileButton
+        accept="image/*"
+        multiple
+        onFiles={(files) => setNames(files.map(({ name }) => name))}
+      >
+        Add pictures…
+      </FileButton>
+      {names.length > 0 ? <span>{names.join(', ')}</span> : null}
+    </Stack>
+  );
+}
+```
+
+在窗口中也可能选到不符合 `accept` 的文件，它们会交给 `onRefuse`。
+
+<!-- props: FileButton -->
+
 ### 正在上传的文件 {#files-on-their-way}
 
 `UploadList` 显示选中的文件：每个文件上传了多少、哪些失败了，以及停止、重试和移除的按钮。它本身不发送任何内容，发送由你的代码完成，
@@ -239,4 +268,4 @@ export default function Attachments() {
 
 <!-- props: UploadList Upload -->
 
-<!-- translated from: 2801795f8b22 -->
+<!-- translated from: cfbb41744131 -->

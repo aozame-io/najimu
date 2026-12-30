@@ -10,7 +10,7 @@ const HAIR = 2;
 type Side = keyof Size;
 
 /** How much of what is in it does not fit, in px. */
-function overOf(content: HTMLElement): Size {
+export function overOf(content: HTMLElement): Size {
   const width = content.scrollWidth - content.clientWidth;
   const height = content.scrollHeight - content.clientHeight;
   return { width: width > HAIR ? width : 0, height: height > HAIR ? height : 0 };

@@ -15,7 +15,7 @@ const variables = (body = ''): Map<string, string> =>
     ]),
   );
 
-/** 入れ子と @ 規則は tokens/ に無いので扱わない */
+/** セレクターの入れ子は tokens/ に無いので扱わない。@media の中の宣言は、外のものと同じに読む */
 export function parseBlocks(css: string): Block[] {
   return Array.from(css.replaceAll(COMMENT, '').matchAll(BLOCK), ({ groups }) => ({
     selectors: (groups?.['selectors'] ?? '').split(',').map((x) => x.trim()),

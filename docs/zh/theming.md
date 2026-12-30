@@ -6,7 +6,7 @@ Najimu 的每种颜色、尺寸和字体都是以 `--najimu-` 开头的 CSS 变�
 
 ## 浅色和深色 {#light-and-dark}
 
-默认是浅色主题。要更改时，给 `UiProvider` 传入 `dark`，或传入 `system` 以跟随设备的设置。在其内部的任何地方都可以用 `useUi` 更改，
+默认是浅色主题。要更改时，给 `UiProvider` 传入 `dark`，或传入 `system` 以跟随设备的设置。打印到纸上时始终是浅色。在其内部的任何地方都可以用 `useUi` 更改，
 并在 `onChange` 中保存选择：
 
 ```tsx file=src/ThemedApp.tsx
@@ -320,4 +320,4 @@ export default function OwnButtons() {
 
 不要针对组件自己的类名（`najimu-button-btn` 等）编写 CSS。它们属于内部细节，任何版本都可能改变。
 
-<!-- translated from: f102ce52a287 -->
+<!-- translated from: 1f2dc4fbe2ff -->

@@ -4,6 +4,7 @@ import { ChevronRightIcon } from '#icons';
 import { useEffect, useLayoutEffect, useRef, type ReactNode } from '#jsx';
 
 import { cx } from '../../src/dom';
+import { sizeClass, type Size } from '../../src/look';
 import { Icon } from '../icons/icon';
 
 import s from '../../src/text.module.css';
@@ -18,6 +19,8 @@ export type DisclosureProps = {
   open?: boolean;
   /** Told when the reader opens or closes it, not when `open` does. */
   onToggle?: ((open: boolean) => void) | undefined;
+  /** Of its title: `s` for a narrow panel. What is in it stays as it is. */
+  size?: Size | undefined;
   /** For its place on the page. */
   className?: string | undefined;
   children: ReactNode;
@@ -30,6 +33,7 @@ export function Disclosure({
   name,
   open = false,
   onToggle,
+  size,
   className,
   children,
 }: DisclosureProps) {
@@ -71,7 +75,7 @@ export function Disclosure({
   }, []);
   return (
     <details ref={ref} className={cx(s['disclosure'], className)} name={name} open={open}>
-      <summary>
+      <summary className={sizeClass(size)}>
         <Icon name={ChevronRightIcon} />
         <Title>{title}</Title>
       </summary>

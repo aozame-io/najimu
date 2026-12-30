@@ -11,7 +11,7 @@ import type { Edge, Pointer } from './useSizing';
 import type { OnGrid, WidgetGridState } from './useWidgetGrid';
 import type { Spot } from './widgetGrid';
 import type { DashboardWidget } from './widgetTypes';
-import { settingsOf } from './widgetValues';
+import { drawnWith } from './widgetValues';
 import { enDashboard } from './wordsDashboard';
 
 import s from './widgetDashboard.module.css';
@@ -155,7 +155,7 @@ export function WidgetOnGrid(props: WidgetProps) {
             {head}
             {/* While it is edited, a press is for the widget and not for what is in it */}
             <div className={s['content']} data-widget-content="" inert={isEditing}>
-              {widget.draw({ title, settings: settingsOf(widget, place.settings), place: 'board' })}
+              {widget.draw(drawnWith(widget, title, 'board', place))}
             </div>
           </Card>
           {/* Over all of it, and not around it: else its name would have to be all that is written in it */}
@@ -200,11 +200,7 @@ export function WidgetComing({
                   </div>
                 )}
                 <div className={s['content']}>
-                  {widget.draw({
-                    title: widget.title,
-                    settings: settingsOf(widget),
-                    place: 'board',
-                  })}
+                  {widget.draw(drawnWith(widget, widget.title, 'board'))}
                 </div>
               </Card>
             </div>
