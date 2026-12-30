@@ -37,14 +37,14 @@ test('a form field ties the control to its label, hint and error', () => {
     );
   const names = ['id', 'aria-describedby', 'aria-invalid', 'required'];
   expect(attributes(field({}).querySelector('input'), ...names)).toEqual(['x', null, null, null]);
-  const wrong = field({ hint: 'Short', error: 'Empty', required: 'Required' });
+  const wrong = field({ hint: 'Short', error: 'Empty', required: 'Needed' });
   expect(attributes(wrong.querySelector('input'), ...names)).toEqual([
     'x',
     'x-hint x-error',
     'true',
     '',
   ]);
-  expect(wrong.querySelector('label')?.textContent).toBe('NameRequired');
+  expect(wrong.querySelector('label')?.textContent).toBe('NameNeeded');
   expect(wrong.querySelector('#x-hint')?.textContent).toBe('Short');
   expect(wrong.querySelector('#x-error')?.textContent).toBe('Empty');
   // There before the error is, or it would not be read

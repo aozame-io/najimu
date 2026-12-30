@@ -219,6 +219,15 @@ describe('a 3MF', () => {
   test('that doubles forty times is too large', async () => {
     await refused('large', '3mf', mf(objects(mesh, ...many(40, (i) => of(i, i)))));
   });
+  test('that is put on the plate too many times is too large', async () => {
+    const plate = (times: number): string =>
+      objects(mesh, ...many(10, (i) => of(i, i))).replace(
+        /<build>.*/u,
+        `<build>${'<item objectid="10"/>'.repeat(times)}</build>`,
+      );
+    // 1,024 meshes each time, of which 100,000 may be there
+    await refused('large', '3mf', mf(plate(100)));
+  });
   test('of an object made of itself, or of one that is not there, is damage', async () => {
     await refused('invalid', '3mf', mf(objects(of(1), of(0))));
     await refused('invalid', '3mf', mf(objects(of(7))));

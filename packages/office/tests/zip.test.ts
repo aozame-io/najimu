@@ -96,6 +96,17 @@ describe('a file that is not what it should be', () => {
     expect([...kinds].toSorted()).toEqual(['invalid', 'large', 'nothing went wrong', 'password']);
   });
 
+  test('a part with a password is told from the flag, whatever other flags it has', async () => {
+    const zip = zipOf({ a: 'secret' });
+    const view = new DataView(zip.buffer);
+    const list = view.getUint32(zip.length - 22 + 16, true);
+    // The names in UTF-8, as many tools say, with and without the password
+    view.setUint16(list + 8, 0x08_01, true);
+    expect(await kindOf(() => openZip(zip).bytes('a'))).toBe('password');
+    view.setUint16(list + 8, 0x08_00, true);
+    expect(await openZip(zip).text('a')).toBe('secret');
+  });
+
   test('an old file and one with a password are in another container, and are told apart', async () => {
     const start = [0xd0, 0xcf, 0x11, 0xe0, 0xa1, 0xb1, 0x1a, 0xe1];
     expect(await kindOf(() => openZip(new Uint8Array(start)))).toBe('old');

@@ -120,6 +120,7 @@ describe('a trace', () => {
   });
   test('has round times above it', () => {
     expect(traceTicks(250)).toEqual([0, 100, 200]);
+    expect(traceTicks(400)).toEqual([0, 100, 200, 300, 400]);
     expect(traceTicks(1000)).toEqual([0, 500, 1000]);
     expect(traceTicks(0)).toEqual([0]);
   });

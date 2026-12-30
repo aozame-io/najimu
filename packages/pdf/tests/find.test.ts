@@ -86,6 +86,14 @@ describe('searching a file', () => {
     expect(found()).toBe('3 of 6');
   });
 
+  test('one place on a page is enough to go there', async () => {
+    const once = (page: number): string => ([2, 5, 9].includes(page) ? 'An apple' : 'Nothing');
+    const viewer = await openOn(stage, fakeEngine(a4(10), { words: once }), { page: 4 });
+    viewer.find('apple');
+    await flush(60);
+    expect(found()).toBe('2 of 3');
+  });
+
   test('steps go on through the file and around its ends', async () => {
     const viewer = await openOn(stage, fakeEngine(a4(10), { words }));
     viewer.find('apple');
