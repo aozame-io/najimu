@@ -252,8 +252,9 @@ export const OwnEditor: StoryObj<WidgetDashboardProps> = {
 };
 
 /**
- * On a phone one widget is below the other, and each is as high as what is in it: a table that has other
- * lines every day is not cut off there. `maxSize` holds that back, for a list that is better scrolled.
+ * Where there is no room for what was arranged, the widgets follow each other, and each is as high as what
+ * is in it: a table that has other lines every day is not cut off there. `maxSize` holds that back, for a
+ * list that is better scrolled.
  */
 export const LongLists: StoryObj<WidgetDashboardProps> = {
   args: {

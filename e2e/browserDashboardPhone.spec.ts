@@ -50,6 +50,11 @@ test('a widget on a phone should be as high as what is in it, up to the most it 
     [1, 2, 3].forEach(() => el.querySelector('tbody')?.lastElementChild?.remove()),
   );
   await expect.poll(() => rows('latest')).toBe(before);
+  // Two beside each other do not lie over the next one, on a tablet
+  await page.setViewportSize({ width: 600, height: 900 });
+  await expect.poll(() => cutOff('latest')).toBeLessThanOrEqual(2);
+  const [latest, short] = [await boxOf(widget(page, 'latest')), await boxOf(widget(page, 'short'))];
+  expect(short.y).toBeGreaterThanOrEqual(latest.y + latest.height);
   // With the room for it, the sizes are the ones that were arranged
   await page.setViewportSize({ width: 1300, height: 900 });
   await expect.poll(() => rows('latest')).toBe(11);

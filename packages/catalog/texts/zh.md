@@ -4003,6 +4003,10 @@ VRM 是人物的文件。通过 `vrm` 传入 `@pixiv/three-vrm` 后，人物会�
 
 `cells` 可以把格子变大，让仪表盘的调整更简单。每个小组件也可以有最小和最大的大小。
 
+## components-widgetdashboard--long-lists
+
+空间不足以按原样显示时，小组件依次排列，高度随内容增加。每天行数不同的表格也不会被截断。更适合滚动的列表，可以用 `maxSize` 限制高度。
+
 ## components-widgetdashboard--own-editor
 
 `editor` 在 `fields` 下方放置你自己的控件。
