@@ -3,9 +3,11 @@
 export type SheetMerge = {
   /** The cell at its beginning, which has the text. From 0. */
   row: number;
+  /** The column of that cell. From 0. */
   column: number;
   /** How many rows and columns it goes over. */
   rows: number;
+  /** How many columns it goes over. */
   columns: number;
 };
 

@@ -86,6 +86,8 @@ For files in a [`FilePreview`](./files.md#with-viewers), give `comments` where t
 The [viewers for Excel and Word](../office.md#comments) take `comments` too, with places of their own, and so does the
 [viewer for fonts](./fonts.md#comments).
 
+<!-- props: CsvPlace JsonPlace -->
+
 ## What the app gives
 
 `comments` has the `threads` and a function for each thing that people can do. A function that is left out takes
@@ -216,6 +218,15 @@ const newer = 'A short summary. Orders grew by 12% in June.';
 export const found = place.quote && findQuote(newer, place.quote); // [32, 35]
 ```
 
+For values, such as the cells of a table of your own, there are the functions of the viewers for CSV and JSON. `valueQuote` gives what to
+save of a value: the value itself, and `{ at, count, text }` for its place in the row, how many there are, and the text of any of them. `seekValues` looks for several of them in one pass: hand each value of the newer file to its `offer`, with where it is and a function that gives the same three,
+and `found()` gives where they are, in your order, with `undefined` for one that is gone. `isSameQuote` says whether two quotes are the
+same, so that a press on a value can find the thread it has already.
+
+<!-- props: Sought -->
+
+<!-- props: CommentsState -->
+
 ## Words and screen readers
 
 The words of the list are in English unless `UiProvider` has others: `words={{ ja }}`, as for the other components
@@ -226,7 +237,7 @@ the list there, and the keyboard goes on in it. What was added, resolved or dele
 
 ## Props of CommentArea
 
-<!-- props: CommentArea -->
+<!-- props: CommentArea Comments CommentThread CommentEntry Quote -->
 
 ## Props of CommentPin
 

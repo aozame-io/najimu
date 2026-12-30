@@ -40,8 +40,11 @@ export type PartsProps = LookProps & {
   value?: string | undefined;
   /** The value at first, where the app does not keep it. */
   defaultValue?: string | undefined;
+  /** Called with the value once all of it is typed, and with `undefined` while a part is missing. */
   onChange?: ((value: string | undefined) => void) | undefined;
+  /** The first value that can be given, written as the value is. */
   min?: string | undefined;
+  /** The last value that can be given, written as the value is. */
   max?: string | undefined;
   /** The names of the parts for screen readers. Else the browser's words in that language. */
   partLabels?: PartLabels;
@@ -58,7 +61,6 @@ type OwnProps = Omit<PartsProps, 'value' | 'defaultValue' | 'onChange'> & {
   digits: (n: number, length: number) => string;
   autoFill?: Partial<Record<PartName, string>> | undefined;
 };
-
 type Control = HTMLInputElement | HTMLSelectElement;
 const controlsIn = (group: Element | null): Control[] =>
   group === null ? [] : [...group.querySelectorAll<Control>('[data-part]')];

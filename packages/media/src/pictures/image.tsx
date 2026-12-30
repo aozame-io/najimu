@@ -23,6 +23,7 @@ import s from './image.module.css';
 const useWords = /* @__PURE__ */ wordsOf(enCommon);
 
 export type ImageProps = {
+  /** The address of the file. */
   src: string;
   /** What the picture shows, in words: `Two cups on a table`. `''` only where it adds nothing to the text beside it. */
   alt: string;
@@ -32,6 +33,7 @@ export type ImageProps = {
   fit?: 'cover' | 'contain';
   /** The size of the file in pixels. With both, the room is kept without a `ratio`, and nothing is cut. */
   width?: number;
+  /** The height of the file in pixels. */
   height?: number;
   /**
    * The same picture in other formats, the best first: `[{ src: 'hills.avif', type: 'image/avif' }]`.
@@ -54,7 +56,9 @@ export type ImageProps = {
   fallback?: ReactNode;
   /** For formats the browser cannot show, as HEIC or TIFF: asked only when the picture failed, it gives a file the browser can show. In place of `decodeImage` of the `UiProvider`. */
   decode?: ImageDecode;
+  /** The picture is there. */
   onLoad?: () => void;
+  /** The picture could not be loaded. */
   onError?: () => void;
   /** With it, a button under the `alt` tries the same file again, and tells the app. */
   onRetry?: () => void;

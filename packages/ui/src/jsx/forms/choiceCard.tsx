@@ -13,6 +13,7 @@ export type ChoiceCardProps = Omit<
   'type' | 'role' | 'checked' | 'onChange' | 'className' | 'size' | 'style' | 'title' | 'children'
 > &
   Omit<LookProps, 'size'> & {
+    /** `radio` for one of several, `checkbox` for any number of them. */
     type: 'radio' | 'checkbox';
     /** The choice, in a few words. */
     title: ReactNode;
@@ -22,6 +23,7 @@ export type ChoiceCardProps = Omit<
     icon?: ReactNode;
     /** Left out, the browser keeps it: read it from the form, and start it with `defaultChecked`. */
     checked?: boolean | undefined;
+    /** Called with whether it is on now. */
     onChange?: ((checked: boolean) => void) | undefined;
   };
 

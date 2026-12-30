@@ -102,7 +102,7 @@ export default function TriangleColor() {
 }
 ```
 
-<!-- props: ColorPlane -->
+<!-- props: ColorPlane ColorDisc ColorTriangle -->
 
 <!-- props: ColorWheel -->
 
@@ -316,4 +316,4 @@ export default function ThemeColor() {
 - 如果要在颜色上放文字，请确认文字清晰可读：`ColorContrast` 会告诉你。`ColorSwatches` 对自己的对勾是这样做的
 - 如果只是在几个带颜色、有名称的选项中选择，`Choices` 或 `ListBox` 表达得更清楚
 
-<!-- translated from: 2111e3964259 -->
+<!-- translated from: 7071d283b8ff -->

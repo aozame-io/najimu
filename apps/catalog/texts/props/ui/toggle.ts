@@ -16,4 +16,14 @@ export default {
     ja: '何を選ぶのか。読み上げソフト用です。',
     zh: '选择的是什么，供屏幕阅读器使用。',
   },
+  'Whether it is on.': { ja: 'オンになっているか。', zh: '是否处于开启状态。' },
+  'It was pressed. Called with whether it is on now.': {
+    ja: '押されました。これからオンにするかを渡します。',
+    zh: '按下了按钮。传入现在是否开启。',
+  },
+  'What can be chosen, in this order.': {
+    ja: '選べるもの。この順に並びます。',
+    zh: '可以选择的内容，按此顺序排列。',
+  },
+  'Something else was chosen.': { ja: '別のものが選ばれました。', zh: '选择了其他内容。' },
 };

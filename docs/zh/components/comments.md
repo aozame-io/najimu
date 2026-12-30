@@ -79,6 +79,8 @@ export default function Prices({ text }: { text: string }) {
 
 [Excel 和 Word 查看器](../office.md#comments)和[字体查看器](./fonts.md#comments)也接受 `comments`，各有自己的位置形式。
 
+<!-- props: CsvPlace JsonPlace -->
+
 ## 应用提供什么 {#what-the-app-gives}
 
 `comments` 包含 `threads`，以及用户每种操作对应的函数。省略某个函数，对应的按钮就不会出现；只有 `threads` 时，评论只能阅读。
@@ -194,6 +196,12 @@ const newer = 'A short summary. Orders grew by 12% in June.';
 export const found = place.quote && findQuote(newer, place.quote); // [32, 35]
 ```
 
+对于值（例如你自己的表格中的单元格），可以使用 CSV 和 JSON 查看器所用的函数。`valueQuote` 根据值以及它在行中的位置、个数和各项文字（`{ at, count, text }`）给出要保存的数据。`seekValues` 一次遍历即可查找多个值：把新文件中的每个值连同其位置和返回上述三项的函数传给 `offer`，`found()` 就会按你的顺序返回它们的位置，已经不存在的为 `undefined`。`isSameQuote` 判断两个引用是否相同，这样按下某个值时就能找到它已有的讨论串。
+
+<!-- props: Sought -->
+
+<!-- props: CommentsState -->
+
 ## 文字与屏幕阅读器 {#words-and-screen-readers}
 
 列表中的文字默认是英语。与其他组件一样，为 `UiProvider` 传入 `words={{ 'zh-Hans': zhHans }}` 后会变为中文（[语言](../languages.md)）。在 `PdfViewer` 中也是如此，即使查看器有自己的 `locale`。
@@ -202,7 +210,7 @@ export const found = place.quote && findQuote(newer, place.quote); // [32, 35]
 
 ## CommentArea 的 props {#props-of-commentarea}
 
-<!-- props: CommentArea -->
+<!-- props: CommentArea Comments CommentThread CommentEntry Quote -->
 
 ## CommentPin 的 props {#props-of-commentpin}
 
@@ -231,4 +239,4 @@ export default function Offer() {
 
 <!-- props: CommentOffer -->
 
-<!-- translated from: fc75ed6a3fc0 -->
+<!-- translated from: 3c9dd8072eb9 -->

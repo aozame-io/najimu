@@ -33,8 +33,11 @@ import s from './memberList.module.css';
 const useWords = /* @__PURE__ */ wordsOf(enCommon, enMembers);
 
 export type Member = {
+  /** Tells the people apart. */
   id: string;
+  /** The name of the person. */
   name: string;
+  /** The address of the person, below the name. */
   email?: string;
   /** The picture. Without one the first letters of the name show. */
   src?: string;
@@ -54,6 +57,7 @@ export type Member = {
 
 /** What the user looks for. */
 export type MemberSearch = {
+  /** What was typed into the search. */
   text: string;
   /** The id of the role that is looked at. `undefined`: all. */
   role: string | undefined;
@@ -63,7 +67,9 @@ export type MemberListProps<T extends Member = Member> = Omit<
   ListProps<T>,
   'items' | 'children' | 'actions'
 > & {
+  /** The people to show. */
   members: readonly T[];
+  /** The roles there are, for their names. */
   roles: readonly Role[];
   /** The id of the member who looks at it: `You` stands beside the name. */
   you?: string;

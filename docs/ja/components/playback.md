@@ -60,6 +60,8 @@ export default function Player({ src }: { src: string }) {
 
 ページが替わっても音を止めたくないときは、`<audio>` をアプリの根元に置きます。描き直される所の外に置き、ref を下へ渡してください。同じ要素を、いくつもの部品が `useMedia` に渡せます。
 
+<!-- props: MediaState MediaControls -->
+
 ## 再生位置の線 {#the-line-of-a-player}
 
 ```tsx file=src/Position.tsx live
@@ -130,4 +132,4 @@ formatTime(-30); // '-0:30', what is left
 formatTime(NaN); // '-:--', not known
 ```
 
-<!-- translated from: ed7e063401af -->
+<!-- translated from: 0ecefe5c10a0 -->

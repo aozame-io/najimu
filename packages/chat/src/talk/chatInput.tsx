@@ -38,6 +38,7 @@ export type ChatInputProps = Omit<LookProps, 'size'> & {
   onChange?: (value: string) => void;
   /** A reply is coming in: nothing is sent, and with `onStop` the button stops the reply. */
   busy?: boolean;
+  /** The button was pressed that stops the reply. */
   onStop?: () => void;
   disabled?: boolean;
   /**
@@ -55,7 +56,9 @@ export type ChatInputProps = Omit<LookProps, 'size'> & {
   tools?: ReactNode;
   /** The names of the buttons: `Send`, `Stop`, `Attach files`. */
   sendLabel?: string;
+  /** The name of the button that stops the reply. */
   stopLabel?: string;
+  /** The name of the button for files. */
   attachLabel?: string;
 };
 

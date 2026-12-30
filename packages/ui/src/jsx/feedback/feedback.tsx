@@ -37,6 +37,7 @@ export function Empty({ icon, title, children, actions }: EmptyProps) {
 export type MutedProps = {
   /** `s` is one step smaller than plain text: a date, a count, a hint. Else it is as large as the text around it. */
   size?: 's' | 'm';
+  /** The text. */
   children?: ReactNode;
 };
 

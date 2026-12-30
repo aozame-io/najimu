@@ -55,7 +55,7 @@ export default function FirstExpense() {
 - 手順が始まると、フォーカスがカードに移り、読み上げソフトが内容を読みます。Tab で説明している場所へ進み、Shift+Tab でカードに戻ります。開いているメニューの中を説明するときは、フォーカスを項目に残します
 - ガイドがあっても、使いにくい画面が使いやすくなるわけではありません。全員にガイドが要るなら、画面のほうを直してください
 
-<!-- props: Guide -->
+<!-- props: Guide GuideStep -->
 
 ## 次の手順に進むきっかけ {#what-takes-the-person-on}
 
@@ -180,7 +180,7 @@ export default function GuideMaker() {
 
 `<iframe>` と Shadow DOM の中は選べません。
 
-<!-- props: GuideEditor -->
+<!-- props: GuideEditor GuideDraft -->
 
 ## 欄を 1 つずつ説明する {#explain-single-fields}
 
@@ -208,6 +208,6 @@ export default function CostCenter() {
 - `Guide` が開いている間は出ません
 - 欄を自分で書くなら、いつも見えている [`FormField`](../forms.md) の `hint` のほうが向いています
 
-<!-- props: GuideTips -->
+<!-- props: GuideTips GuideTip -->
 
-<!-- translated from: 5ea5a9ad2714 -->
+<!-- translated from: 8936ce4b8d91 -->

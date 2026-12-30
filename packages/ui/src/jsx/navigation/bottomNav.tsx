@@ -11,6 +11,7 @@ import s from './bottomNav.module.css';
 export type BottomNavItem = Counted & {
   /** One or two words: it is always shown below the icon. */
   title: ReactNode;
+  /** The address of the page. */
   href: string;
   icon: IconLike;
   /** The page that is shown. */

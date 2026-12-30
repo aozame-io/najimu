@@ -141,6 +141,8 @@ export default function CopyRow() {
 }
 ```
 
+<!-- props: CopyOptions CopyState -->
+
 ## Buttons that belong together
 
 `ButtonGroup` joins buttons for one thing into one shape, such as back and forward. `label` says what they share. To choose one of

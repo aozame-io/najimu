@@ -5,6 +5,7 @@ import type { ReactNode } from '#jsx';
 import s from './data.module.css';
 
 export type DataListProps = {
+  /** The facts, each with its name. */
   items: readonly { name: string; value: ReactNode }[];
 };
 
@@ -23,7 +24,7 @@ export function DataList({ items }: DataListProps) {
 }
 
 /** A name from code in a text. From the left in every language. */
-export function Code({ children }: { children: ReactNode }) {
+export function Code({ children }: { /** The name from the code. */ children: ReactNode }) {
   return (
     <code className={s['code']} dir="ltr">
       {children}
@@ -34,6 +35,7 @@ export function Code({ children }: { children: ReactNode }) {
 export type CodeBlockProps = {
   /** What it is, for screen readers: a long one is scrolled with the keyboard. */
   label: string;
+  /** The code. */
   children: string;
 };
 

@@ -23,6 +23,7 @@ import s from './treeItems.module.css';
 export type TreeProps<T extends TreeItem = TreeItem> = {
   /** What is in it, for screen readers. */
   label: string;
+  /** The items at the top, each with those below it. */
   items: readonly T[];
   /** The ids of the items that are open. */
   expanded: readonly string[];

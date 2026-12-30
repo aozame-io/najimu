@@ -35,6 +35,7 @@ export type EmailsFieldProps = LookProps & {
   value?: readonly string[];
   /** The addresses at first, where the app does not keep them. */
   defaultValue?: readonly string[];
+  /** Called with all the addresses, after each one that is added or taken away. */
   onChange?: ((emails: string[]) => void) | undefined;
   /**
    * Why an address cannot be taken, in words for the user: `Already a member`. `undefined`: it can.

@@ -310,6 +310,10 @@ export default function OneDownload() {
 
 <!-- props: DownloadList DownloadStatus Download -->
 
+<!-- props: DownloadsOptions DownloadsState -->
+
+<!-- props: ReadProgress -->
+
 ## How much there is
 
 `Meter` measures something with an end, such as storage. `text` is what is read out, so say there what the color says:
@@ -486,7 +490,7 @@ export default function Members() {
 }
 ```
 
-<!-- props: Loading LoadError -->
+<!-- props: Loading LoadError LoadProps -->
 
 Components that show fetched content take the same props, so you do not put anything around them:
 

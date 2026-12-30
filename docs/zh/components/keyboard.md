@@ -174,11 +174,11 @@ export default function Moves() {
 按 Tab 时，整个键盘只占一个停留位置；方向键在按键之间移动，和游戏手柄或遥控器一样。Enter 或空格按下该键。在任何语言中，
 按键都从左到右排列。
 
-<!-- props: Keyboard -->
+<!-- props: Keyboard KeyboardLayout KeyboardKeyParts -->
 
 ## 其他形式 {#other-shapes}
 
 - 带增减按钮的数字：[`NumberField`](./text-fields.md)
 - 在文字中显示的快捷键：[`Kbd`](./data.md)
 
-<!-- translated from: a12b34b10c39 -->
+<!-- translated from: 53c2ab2e84d4 -->

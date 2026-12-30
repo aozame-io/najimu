@@ -229,6 +229,8 @@ The styles come with the viewer when a bundler builds the app. A page that hono/
 bundler for CSS puts `<PdfStyles />` on the page once. A page without a build links `@najimu/pdf/styles.css` after
 `@najimu/ui/styles.css`.
 
+<!-- props: PdfStylesProps -->
+
 ## Not here yet
 
 Forms, notes that are saved inside the file, the outline of a file (its bookmarks) and printing. A file behind a password opens when the app
@@ -236,4 +238,4 @@ passes `password`; the viewer does not ask for it.
 
 ## Props
 
-<!-- props: PdfViewerProps -->
+<!-- props: PdfViewerProps PdfPlace -->

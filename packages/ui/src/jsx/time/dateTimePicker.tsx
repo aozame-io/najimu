@@ -30,9 +30,11 @@ export type DateTimePickerProps = Omit<
   value?: string | undefined;
   /** The day and the time at first, where the app does not keep them. */
   defaultValue?: string | undefined;
+  /** Called with the day and the time, or with `undefined` while a part is missing. */
   onChange?: ((value: string | undefined) => void) | undefined;
   /** The first and the last that can be chosen: `2026-12-22T09:00`, or a day for all of it. */
   min?: string | undefined;
+  /** The last that can be chosen, as in `min`. */
   max?: string | undefined;
   /** How far apart the times are, in seconds. Under 60, there are seconds in the field too. */
   step?: number;

@@ -20,4 +20,12 @@ export default {
     ja: '題名の大きさ。狭いパネルでは `s`。中身の大きさは変わりません。',
     zh: '标题的大小。较窄的面板使用 `s`。其中内容的大小不变。',
   },
+  'The `Disclosure` elements.': {
+    ja: '`Disclosure` を並べます。',
+    zh: '其中的各个 `Disclosure`。',
+  },
+  'The line that opens and closes it.': {
+    ja: '開いたり閉じたりする行。',
+    zh: '用来展开和收起的一行。',
+  },
 };

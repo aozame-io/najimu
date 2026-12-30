@@ -12,4 +12,8 @@ export default {
     ja: '項目が無く、読み込み中でもエラーでもないときに出すもの。例: `No members yet`',
     zh: '没有项目，并且既没有加载也没有出错时显示的内容，例如 `No members yet`。',
   },
+  'Called with all that is chosen now.': {
+    ja: '今選ばれているものを全部渡します。',
+    zh: '传入当前所有选中的内容。',
+  },
 };

@@ -108,4 +108,9 @@ export default {
       ja: 'CSS の色なら何でも使えます。例: `var(--najimu-danger)`。省くとアクセントの色です。色が何を表すかは、`title` か `text` にも書いてください。',
       zh: '任意 CSS 颜色，例如 `var(--najimu-danger)`。省略时为强调色。颜色代表什么，也请写在 `title` 或 `text` 里。',
     },
+  'Tells the pins apart.': { ja: 'ピンを見分けるもの。', zh: '用来区分各个图钉。' },
+  'It is right to so many meters: drawn as a circle.': {
+    ja: '誤差（メートル）。円で描きます。',
+    zh: '误差（米）：以圆圈绘制。',
+  },
 };

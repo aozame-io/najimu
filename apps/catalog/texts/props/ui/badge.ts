@@ -12,4 +12,5 @@ export default {
     ja: '言葉の前に置くアイコン。色は言葉と同じです。例: `<CheckIcon />`',
     zh: '放在文字前的图标，颜色与文字相同：`<CheckIcon />`。',
   },
+  'A word or two.': { ja: '1 語か 2 語の言葉。', zh: '一两个词。' },
 };

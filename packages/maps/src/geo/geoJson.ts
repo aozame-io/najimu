@@ -7,7 +7,9 @@ type Polygon = readonly (readonly Position[])[];
 
 /** A feature of GeoJSON with a `Polygon` or a `MultiPolygon`; anything else is left out. */
 export type GeoJsonFeature = {
+  /** What the file says of it, which `id` and `name` read. */
   properties?: Readonly<Record<string, unknown>> | null;
+  /** Its outline. Only a `Polygon` and a `MultiPolygon` are drawn. */
   geometry?: {
     type: string;
     /** For a `Polygon` its rings, for a `MultiPolygon` the rings of each polygon. */

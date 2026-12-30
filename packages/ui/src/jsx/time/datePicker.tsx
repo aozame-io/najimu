@@ -105,6 +105,7 @@ export type DatePickerProps = MonthProps &
     value?: string | undefined;
     /** The date at first, where the app does not keep it. */
     defaultValue?: string | undefined;
+    /** Called with the day, or with `undefined` when it is empty or not typed to its end. */
     onChange?: ((value: string | undefined) => void) | undefined;
     /** Its name in a form that is sent. */
     name?: string;
@@ -173,6 +174,7 @@ export type DateRangePickerProps = MonthProps &
   OwnProps & {
     /** The names of the two fields: `['From', 'To']`. */
     endLabels?: readonly [string, string];
+    /** A few words below each of the two fields. */
     hints?: readonly [string, string];
     /** The names of the two fields in a form that is sent: `['from', 'to']`. */
     names?: readonly [string, string];
@@ -180,6 +182,7 @@ export type DateRangePickerProps = MonthProps &
     value?: DateRange;
     /** The dates at first, where the app does not keep them. */
     defaultValue?: DateRange;
+    /** Called with both days. One that is missing is `undefined`. */
     onChange?: ((value: DateRange) => void) | undefined;
     /** Periods to choose with one press, beside the calendar: `Last 7 days`, `This month`. */
     presets?: readonly RangePreset[];

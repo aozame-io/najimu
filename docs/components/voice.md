@@ -155,6 +155,8 @@ the voice of the answer: the stream of a call, or of an `<audio>` element throug
 To record a turn and send it as a file, in place of a stream, use `useRecorder` from
 [Recorder](./recorder.md#your-own-recorder).
 
+<!-- props: MicrophoneOptions MicrophoneState -->
+
 ## The shape alone
 
 `VoiceOrb` is the shape without the rest: beside a name in a list of people, or in a screen of your

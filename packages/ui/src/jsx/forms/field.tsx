@@ -163,6 +163,7 @@ export type SwitchProps = Omit<
   LookProps & {
     /** Left out, the browser keeps it: read it from the form, and start it with `defaultChecked`. */
     checked?: boolean | undefined;
+    /** Called with whether it is on now. */
     onChange?: ((checked: boolean) => void) | undefined;
     /** The label. Left out only where something else names it, as the title of a `SettingRow`. */
     children?: ReactNode;
@@ -229,11 +230,13 @@ export type ChoiceProps = Omit<
   'type' | 'role' | 'checked' | 'onChange' | 'className' | 'size' | 'style'
 > &
   LookProps & {
+    /** `radio` for one of several, `checkbox` for any number of them. */
     type: 'radio' | 'checkbox';
     /** The label. */
     children: ReactNode;
     /** Left out, the browser keeps it: read it from the form, and start it with `defaultChecked`. */
     checked?: boolean | undefined;
+    /** Called with whether it is on now. */
     onChange?: ((checked: boolean) => void) | undefined;
   };
 
@@ -271,6 +274,7 @@ export type ChoicesProps = {
   label?: string;
   /** Next to each other instead of below. */
   inline?: boolean;
+  /** The `Choice` elements. */
   children: ReactNode;
 };
 

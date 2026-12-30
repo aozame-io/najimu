@@ -10,6 +10,7 @@ import { Icon } from '../icons/icon';
 import s from '../../shared/text.module.css';
 
 export type DisclosureProps = {
+  /** The line that opens and closes it. */
   title: ReactNode;
   /** Makes the title a heading, so that screen readers can go from one to the next. */
   level?: 2 | 3 | 4;
@@ -23,6 +24,7 @@ export type DisclosureProps = {
   size?: Size | undefined;
   /** For its place on the page. */
   className?: string | undefined;
+  /** What is in it. */
   children: ReactNode;
 };
 
@@ -87,6 +89,7 @@ export function Disclosure({
 export type AccordionProps = {
   /** For its place on the page. */
   className?: string | undefined;
+  /** The `Disclosure` elements. */
   children: ReactNode;
 };
 

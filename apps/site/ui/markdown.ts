@@ -11,6 +11,7 @@ import { PROPS } from '../../catalog/texts/props';
 import { translationOf, wordsIn } from '../locales';
 import { parseBlocks } from './blocks';
 import type { Described, Prop } from './props';
+import { noteLines, type TypeNotes } from './typeNotes';
 
 /** 説明の訳。英語の説明 → 訳 */
 export const DESCRIPTIONS = PROPS;
@@ -83,6 +84,7 @@ export function withUi(
   file: string,
   markdown: string,
   described: () => ReadonlyMap<string, Described>,
+  types?: TypeNotes,
 ): string {
   const { code: language, source = file } = translationOf(file) ?? {};
   return withExamples(source, markdown).replaceAll(
@@ -93,7 +95,10 @@ export function withUi(
         .map((name) => {
           const found = described().get(name);
           if (found === undefined) throw new Error(`docs/${file}: ${name} は Najimu に無い`);
-          return propsTable(found, language);
+          const notes = noteLines(types, file, name);
+          const table = propsTable(found, language);
+          // 型のリンクも、本文のリンクと同じに解決されるように、Markdown のまま渡す
+          return notes === '' ? table : `${table}\n${notes}\n\n`;
         })
         .join(''),
   );

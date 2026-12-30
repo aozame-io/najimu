@@ -82,4 +82,4 @@ export default function SharedDice() {
 No sound, no dice that are kept or rolled again one by one, and none of the special rules of a game, such as the higher of two
 dice. `onRoll` gives each value, so your app can work those out.
 
-<!-- props: Dice -->
+<!-- props: Dice DiceRoll -->

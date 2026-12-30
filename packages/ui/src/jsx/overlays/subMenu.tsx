@@ -13,7 +13,9 @@ import m from '../../shared/menu.module.css';
 import s from './subMenu.module.css';
 
 export type SubMenuProps = {
+  /** The words of the item. */
   title: string;
+  /** Before the words. */
   icon?: IconLike | undefined;
   /** It cannot be opened now, and the keys pass it by. Say why in another place. */
   disabled?: boolean | undefined;

@@ -22,6 +22,7 @@ export type CameraOptions = {
   side?: CameraSide | undefined;
   /** The size of the picture to ask for, in pixels: 1,920 by 1,080. The browser gives the nearest it has. */
   width?: number | undefined;
+  /** The height of the picture to ask for, in pixels. */
   height?: number | undefined;
   /** Told why there is no camera. */
   onError?: ((error: CameraError) => void) | undefined;
@@ -48,9 +49,11 @@ export type CameraState = {
   light: boolean | undefined;
   /** Turns it on. Call it from a press, so that the person knows why the browser asks. */
   start: () => void;
+  /** Turns it off. */
   stop: () => void;
   /** Goes to the other camera: from the back to the front, or to the next one of a computer. */
   flip: () => void;
+  /** Turns the light on or off. */
   setLight: (isOn: boolean) => void;
   /** What it sees now, as a file. Undefined while it is off. */
   take: (options?: PhotoOptions) => Promise<Photo | undefined>;

@@ -34,4 +34,18 @@ export default {
     ja: '行の中で目立たせる言葉。検索した言葉を渡します。',
     zh: '在各行中标出的词，即搜索的词。',
   },
+  'How serious the line is. It gives the line its color.': {
+    ja: 'その行の重さ。行の色が決まります。',
+    zh: '这一行的严重程度，决定它的颜色。',
+  },
+  'Tells the lines apart.': { ja: '行を見分ける id。', zh: '用于区分各行。' },
+  'When, as a clock on the wall shows it: `2026-12-22T09:30:15.120`.': {
+    ja: '日時。その場所の時計で見たままに書きます。`2026-12-22T09:30:15.120` など。',
+    zh: '时间，按当地时钟显示的写法：`2026-12-22T09:30:15.120`。',
+  },
+  'The line as it was written.': { ja: '書かれたままの行。', zh: '原样写下的行。' },
+  'What is known beside the text. The line can be opened to read it.': {
+    ja: '文のほかにわかっていること。行を開くと読めます。',
+    zh: '除文字外的其他信息。展开该行即可阅读。',
+  },
 };

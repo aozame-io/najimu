@@ -15,6 +15,7 @@ export type Upload = Transfer;
 export type UploadListProps<T extends Upload = Upload> = {
   /** What the files are, for screen readers: `Attachments`. */
   label: string;
+  /** The files to show. */
   items: readonly T[];
   /** With it, a file that is on its way can be stopped. */
   onCancel?: (item: T) => void;

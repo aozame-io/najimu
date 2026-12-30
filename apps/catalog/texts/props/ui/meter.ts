@@ -12,4 +12,10 @@ export default {
     ja: '足りているか、多すぎるか、少なすぎるか。',
     zh: '是否足够、过多或过少。',
   },
+  'The number that is shown.': { ja: '見せる数字。', zh: '要显示的数值。' },
+  'The number where the bar is empty.': { ja: 'バーが空になる数字。', zh: '进度条为空时的数值。' },
+  'The number where the bar is full.': {
+    ja: 'バーがいっぱいになる数字。',
+    zh: '进度条填满时的数值。',
+  },
 };

@@ -51,6 +51,7 @@ export type VideoProps = {
   ratio?: number | string | undefined;
   /** Starts by itself. Browsers allow that only without sound: give `muted` too. */
   autoPlay?: boolean | undefined;
+  /** Starts without sound. */
   muted?: boolean | undefined;
   /** Starts over at the end. */
   loop?: boolean | undefined;
@@ -72,6 +73,7 @@ export type VideoProps = {
   onRetry?: (() => void) | undefined;
   /** Called when it cannot be played, with why. */
   onError?: ((kind: MediaErrorKind) => void) | undefined;
+  /** It has played to the end. */
   onEnded?: (() => void) | undefined;
   className?: string | undefined;
 };

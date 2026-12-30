@@ -4,7 +4,12 @@ import { plain } from '../select/listNav';
 /** What a cell is sorted and filtered by. A day is `2026-12-22`, with or without a time behind it. */
 export type CellValue = string | number | null | undefined;
 
-export type Sort = { column: string; direction: 'ascending' | 'descending' };
+export type Sort = {
+  /** The `id` of the column. */
+  column: string;
+  /** From the smallest on, or from the largest on. */
+  direction: 'ascending' | 'descending';
+};
 
 /**
  * What a column is narrowed to: text that has every word of `text`, one of `values`, a number from

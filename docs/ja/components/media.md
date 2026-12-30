@@ -94,7 +94,7 @@ export default function Portrait({ src, onRetry }: { src: string; onRetry: () =>
 
 `onRetry` を渡すと、`alt` の下に、同じファイルをもう一度読み込むボタンが出ます。`src` が変わったときも、新しいファイルを読み込み直します。`onLoad` と `onError` でアプリに伝わります。
 
-<!-- props: Image -->
+<!-- props: Image ImageSource -->
 
 ## たくさんの画像 {#many-pictures}
 
@@ -130,7 +130,7 @@ export default function Trip() {
 - `thumb` には格子用の小さいファイルを書きます。大きいファイルは、開いたときにだけ読み込まれるようになります
 - `column` で格子の中の画像の最小の幅を、`ratio` で形を決めます
 
-<!-- props: Gallery -->
+<!-- props: Gallery GalleryPicture -->
 
 ## スライド {#slides}
 
@@ -232,7 +232,7 @@ export default function Lesson() {
 | 0〜9        | 動画の 10 分のいくつかの位置へ                 |
 | `<`、`>`    | 遅くする、速くする                             |
 
-<!-- props: Video -->
+<!-- props: Video VideoSource VideoTrack -->
 
 ### 動画の形式 {#video-formats}
 
@@ -500,10 +500,12 @@ export default function App() {
 
 <!-- props: MiniWindowSlot -->
 
+<!-- props: MiniWindowState MiniWindowContent -->
+
 ## ほかの形 {#other-shapes}
 
 - 名前のある顔やロゴ: [`Avatar`](./data.md)
 - 使う人が切り抜いたり回したりする画像、プロフィール画像: [切り抜きとプロフィール画像](./cropping.md)
 - 形を保ちたい動画、地図、フレーム: [`AspectRatio`](./layout.md#a-box-that-keeps-its-shape)
 
-<!-- translated from: 518778e17d7d -->
+<!-- translated from: 824bcc193155 -->

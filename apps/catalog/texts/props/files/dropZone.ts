@@ -29,4 +29,17 @@ export default {
       ja: 'ファイルを送っている途中です。終わるまで、ほかのファイルを足せません。足せるようにするときは省き、ファイルを `UploadList` で見せます。',
       zh: '文件正在上传，结束之前不能再添加。如果允许添加，请省略它，并用 `UploadList` 显示每个文件。',
     },
+  'The file that was not taken.': { ja: '受け取らなかったファイル。', zh: '未被接收的文件。' },
+  'What it does not fit: `accept`, `maxFileSize` or `maxFiles`.': {
+    ja: '合わなかった条件。順に `accept`、`maxFileSize`、`maxFiles` です。',
+    zh: '不符合的条件，依次为 `accept`、`maxFileSize`、`maxFiles`。',
+  },
+  'Takes several files at a time.': {
+    ja: '一度にいくつものファイルを受け取ります。',
+    zh: '一次可接收多个文件。',
+  },
+  'The files that were dropped or chosen, without those that do not fit.': {
+    ja: '落とされたか選ばれたファイル。条件に合わないものは入りません。',
+    zh: '拖入或选择的文件，不含不符合条件的文件。',
+  },
 };

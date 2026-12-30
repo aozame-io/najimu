@@ -423,7 +423,7 @@ const items: TreeItem[] = [
 
 显示的行超过 2,000 行时，为了保持流畅，页面上只有看得见的部分附近的行。其余的行用浏览器的查找找不到，打印时也不会出现，请为树加一个筛选栏。按键可以到达所有行，用 `selected` 选中的行也始终在页面上。在 `DragArea` 中，无论有多少行，都会全部放在页面上。如果绘制一行很慢，或者应用在指针每次移动时都重新绘制树，请调低这个数，例如 `wholeUpTo={100}`。使用 `wholeUpTo={Infinity}` 时，始终放置所有行。
 
-<!-- props: Tree TreeItem -->
+<!-- props: Tree TreeItem TreeRow -->
 
 ### 打开时才获取内容的文件夹 {#folders-that-are-fetched-when-they-are-opened}
 
@@ -1089,4 +1089,4 @@ export default function Results() {
 
 <!-- props: Highlight -->
 
-<!-- translated from: b52b234b5b5a -->
+<!-- translated from: 755b1194c005 -->

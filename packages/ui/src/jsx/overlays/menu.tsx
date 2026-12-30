@@ -30,7 +30,9 @@ export function MenuBody({ className, ...props }: SafeProps<'div'>) {
 }
 
 export type MenuItemProps = {
+  /** The words of the item. */
   title: string;
+  /** The item was pressed. */
   onClick?: () => void;
   /** The id of a `Dialog` to open, as in `Button`. */
   opens?: string | undefined;
@@ -47,6 +49,7 @@ export type MenuItemProps = {
    * nobody turns on a second one.
    */
   closesMenu?: boolean | undefined;
+  /** Before the words. */
   icon?: IconLike | undefined;
   /** The shortcut, already formatted for the platform. */
   keys?: string | undefined;

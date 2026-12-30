@@ -15,9 +15,11 @@ import s from './deviceFrame.module.css';
 export type OwnDevice = {
   /** Its screen in CSS pixels, upright for a phone or a tablet. */
   width: number;
+  /** The height of its screen in CSS pixels. */
   height: number;
   /** What it is drawn as. Left out, the size decides. */
   kind?: DeviceKind;
+  /** What the device is called. */
   name?: string;
 };
 

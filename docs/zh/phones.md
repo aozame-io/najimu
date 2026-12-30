@@ -82,7 +82,7 @@ export default function PhoneShop() {
 - 它们是链接。用 `current` 标出当前显示的页面
 - `back` 会在顶部栏的开头放一个链接，用于位于另一个页面之下的页面。它的 `label` 写明去哪里
 
-<!-- props: BottomNav -->
+<!-- props: BottomNav BottomNavItem -->
 
 ## 区分手机、平板和电脑 {#a-phone-a-tablet-or-a-computer}
 
@@ -155,6 +155,8 @@ export const deviceOfRequest = (request: Request): Device =>
 
 在这里 iPad 是 Mac，到浏览器中会变成 `tablet`。
 
+<!-- props: DeviceSource -->
+
 ## 行背后的操作 {#actions-behind-a-row}
 
 手机应用把对列表中一行的操作放在这一行的背后：用手指把行推到一边就会出现。`SwipeActions` 就是这样的行：
@@ -195,7 +197,7 @@ export default function Inbox() {
   或者先执行并在 `Toast` 里提供“撤销”
 - 滑到底也不会自动执行操作：只是显示它们
 
-<!-- props: SwipeActions -->
+<!-- props: SwipeActions SwipeAction -->
 
 ## 自己决定高度 {#your-own-height}
 
@@ -244,4 +246,4 @@ export default function Inbox() {
 
 **尚未检查：** 真正的 iPhone 和 Android 手机。没有真机就无法试设备的边缘和屏幕键盘。
 
-<!-- translated from: 21370c85fac7 -->
+<!-- translated from: 542bf3129f1e -->

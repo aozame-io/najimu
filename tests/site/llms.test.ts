@@ -59,12 +59,12 @@ const described = new Map([
   ],
 ]);
 /** 頭の `---` から後ろだけを返す */
-function bodyOf(markdown: string, file = 'components/buttons.md', code?: string): string {
+function bodyOf(markdown: string, file = 'components/buttons.md'): string {
   const text = pageMarkdown(docs, {
     file,
     title: 'Buttons',
     markdown,
-    expand: expandProps(() => described, code),
+    expand: expandProps(() => described, file),
     home: HOME,
     url: `${HOME}components/buttons`,
     version: '0.2.0',
@@ -107,7 +107,7 @@ test('props の印は、サイトの表と同じ中身の Markdown の表にな�
 });
 
 test('訳のページでは、表もその言語になる', () => {
-  const text = bodyOf('# ボタン\n\n<!-- props: Button -->\n', 'ja/components/buttons.md', 'ja');
+  const text = bodyOf('# ボタン\n\n<!-- props: Button -->\n', 'ja/components/buttons.md');
   expect(text).toContain('`Button` のプロップ:');
   expect(text).toContain('| プロップ | 型 | 既定値 | 説明 |');
   expect(text).toContain('`label` (必須)');

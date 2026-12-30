@@ -25,7 +25,7 @@ export default function Letter() {
 - `src` 是页面的地址。`html` 是你手里的 HTML 文本：它会成为一个独立的页面，样式不会影响你的应用，脚本不会运行，也读不到你的页面
 - 页面在接近屏幕时才加载。`loading="eager"` 会让它和你的页面一起加载
 
-<!-- props: Frame -->
+<!-- props: Frame FrameLink FrameLinkEvents -->
 
 ## 内嵌框架的大小 {#the-size-of-a-frame}
 
@@ -195,7 +195,11 @@ field?.addEventListener('change', () => void parent.remote.save(field.value));
   内嵌框架里跳转到的页面同样可以打招呼。不要向这样的内嵌框架发送任何秘密的内容，`methods` 里只列出里面的任何人都可以调用的函数
 - 任何一方写 `origin: '*'` 都会关闭来源检查。只在谁都可以调用你所列函数的页面上使用
 
-不用 `Frame` 组件时，`@najimu/devtools/frame` 的 `connectFrame(iframe, options)` 可以为页面上已有的 `<iframe>` 建立同样的连接。
+不用 `Frame` 组件时，`@najimu/devtools/frame` 的 `connectFrame(iframe, options)` 可以为页面上已有的 `<iframe>` 建立同样的连接。`frameLink(options)` 可以在 iframe 出现之前先创建连接，之后再用 `link.attach(iframe)` 接上。
+
+<!-- props: FrameLinkOptions -->
+
+<!-- props: ParentLinkOptions ParentLink -->
 
 ## 往里面的页面放东西 {#putting-things-into-the-page-inside}
 
@@ -272,4 +276,4 @@ connectParent({ origin: 'https://app.example', takes: ['css', 'theme'] });
 - 字符串里的 TypeScript 不会在浏览器里被转成 JavaScript。请把函数写在应用里
 - 不能把组件画进里面的页面
 
-<!-- translated from: b0777ba59cfc -->
+<!-- translated from: 7445620c0eee -->

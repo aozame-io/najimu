@@ -41,4 +41,16 @@ export default {
     ja: '`Send` と `Cancel` の代わりに使うボタンの名前。',
     zh: '按钮的名称，代替 `Send` 和 `Cancel`。',
   },
+  'The name of the button that changes nothing, in place of `Cancel`.': {
+    ja: '何も変えずに閉じるボタンの名前。`Cancel` の代わりに出します。',
+    zh: '不做任何更改的按钮的名称，用来代替 `Cancel`。',
+  },
+  'The name of the button for a good reply.': {
+    ja: 'よい返答だと伝えるボタンの名前。',
+    zh: '表示回复好的按钮的名称。',
+  },
+  'The name of the button for a bad reply.': {
+    ja: 'よくない返答だと伝えるボタンの名前。',
+    zh: '表示回复不好的按钮的名称。',
+  },
 };

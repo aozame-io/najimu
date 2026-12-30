@@ -47,7 +47,9 @@ That is all there is to it, also for the larger ones below:
 
 Whether the items stand below each other, side by side or in a grid is read from your CSS.
 
-<!-- props: DragArea -->
+<!-- props: DragArea DragTransfer DragDrop -->
+
+<!-- props: DragItemOptions DragListOptions -->
 
 ## Several lists
 

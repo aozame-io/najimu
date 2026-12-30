@@ -91,4 +91,18 @@ export default {
       ja: '折り返さずに 1 行で見せます。狭い画面で折り返されると困る短い値に使います。日本語では特に役立ちます。',
       zh: '保持在一行。用于在窄窗口中会被折断的短值，中文和日文尤其如此。',
     },
+  'Draws the cell of a row.': { ja: '行のセルを描きます。', zh: '绘制某一行的单元格。' },
+  'The person changed what the rows are narrowed to.': {
+    ja: '利用者が絞り込みを変えました。',
+    zh: '用户更改了筛选条件。',
+  },
+  'A row was opened or closed. Called with the ids of all that are open now, and with the id of that row.':
+    {
+      ja: '行が開いたか閉じました。今開いている行すべての id と、その行の id を渡します。',
+      zh: '某一行已展开或收起。传入当前所有展开行的 id，以及该行的 id。',
+    },
+  'A column was hidden or shown again. Called with the ids of all that are hidden now.': {
+    ja: '列を隠したか、また出しました。今隠れている列すべての id を渡します。',
+    zh: '隐藏或重新显示了某一列。传入当前所有隐藏列的 id。',
+  },
 };

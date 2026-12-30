@@ -28,6 +28,7 @@ type ColorName =
 export type Tokens = Partial<Record<ColorName, TokenColor>> & {
   /** The corners of buttons and fields in px. Boxes around them get one and a half of it. */
   radius?: number;
+  /** The typeface of the text, as `font-family` in CSS. */
   font?: string;
   /** For code and values. */
   fontMono?: string;

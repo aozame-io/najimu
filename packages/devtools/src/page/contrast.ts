@@ -1,4 +1,5 @@
 /** Contrast of an element's text against what is behind it (WCAG 2), like the DevTools inspector. */
+/** A color as its red, green and blue from 0 to 255, and how solid it is from 0 to 1. */
 export type Rgba = [r: number, g: number, b: number, a: number];
 
 let context: CanvasRenderingContext2D | null | undefined;

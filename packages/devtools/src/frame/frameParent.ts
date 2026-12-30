@@ -39,6 +39,7 @@ export type ParentLink<Theirs extends FrameMethods = FrameMethods> = {
    * frame, the page around does not listen, or its origin is not allowed), and with `close`.
    */
   readonly ready: Promise<void>;
+  /** Ends the link. */
   close: () => void;
 };
 

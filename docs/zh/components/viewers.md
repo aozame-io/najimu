@@ -42,11 +42,13 @@ export default function Stock() {
 
 复制多个单元格时，单元格之间用制表符分隔，因此可以作为单元格粘贴到电子表格中。超过 500 万个单元格时无法复制，表格下方会给出提示。单元格放不下的文字会被截断，所选单元格的全部内容显示在表格下方。
 
-如果应用要使用这些数据，`parseCsv` 会按行返回文本数组。`numberIn` 返回单元格中的数字：`1,200.5` 就是 1200.5。
+如果应用要使用这些数据，`parseCsv` 会按行返回文本数组。`numberIn` 返回单元格中的数字：`1,200.5` 就是 1200.5。`columnLetters` 返回与电子表格相同的列名：`columnLetters(27)` 就是 `AB`。
 
 传入 `comments` 后，可以对单元格发表评论：[对文件的评论](./comments.md#in-the-viewers-for-csv-and-json)。
 
 <!-- props: CsvViewer -->
+
+<!-- props: CsvTable -->
 
 ## JSON 树 {#a-tree-of-json}
 
@@ -135,6 +137,6 @@ export default function Numbers() {
 
 要编辑单元格，请用 [`DataGrid`](./data.md#a-table-to-edit)；较短的列表请用 [`DataTable`](./data.md#sorting-and-filtering)。
 
-<!-- props: SheetView -->
+<!-- props: SheetView SheetColumn SheetMerge -->
 
-<!-- translated from: 085289d33fb3 -->
+<!-- translated from: 59c1f6c64687 -->

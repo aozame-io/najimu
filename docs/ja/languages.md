@@ -42,6 +42,8 @@ export default function Languages() {
 
 `<html>` 要素にも `lang` を付けてください。ブラウザーは `lang` を見て漢字の字形を選びます。
 
+<!-- props: Ui -->
+
 ## 言葉 {#words}
 
 アイコンだけのボタンの名前のように、部品が自分で持っている言葉が少しあります。何も渡さなければ英語です。日本語（`ja`）と簡体字中国語（`zhHans`）は、
@@ -114,6 +116,9 @@ export default function Typed() {
 }
 ```
 
+自分で作った部品では、`useLocale(locale)` で同じロケールが分かります。部品に渡されたもの、`UiProvider` のもの、ページの `lang` の順に使います。
+返ってきた値は `Intl` に渡せます。
+
 `NumberField` はブラウザーの欄なので、小数点の書き方はブラウザーに合います。
 
 ほかの部品は[日付と時刻](./components/dates.md)にあります。
@@ -146,4 +151,4 @@ export default function RightToLeft() {
 
 自分の CSS では `margin-left` の代わりに `margin-inline-start` を使うと、一緒に向きが変わります。
 
-<!-- translated from: 0b8c433a1dd2 -->
+<!-- translated from: ff1cba0900e1 -->

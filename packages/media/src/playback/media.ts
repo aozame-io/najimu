@@ -18,6 +18,7 @@ export type MediaState = {
   buffered: number;
   /** From 0 to 1. */
   volume: number;
+  /** Whether the sound is off. */
   muted: boolean;
   /** 1 is the normal speed. */
   rate: number;
@@ -32,14 +33,18 @@ export type MediaState = {
   seeking: boolean;
   /** There is something to show or to hear at this time: the first picture of a video is there. */
   ready: boolean;
+  /** It has played to the end. */
   ended: boolean;
+  /** Why it cannot be played. */
   error: MediaErrorKind | undefined;
 };
 
 export type MediaControls = {
   /** Where the browser does not let a page start by itself, nothing happens and `playing` stays false. */
   play: () => void;
+  /** Stops it where it is. */
   pause: () => void;
+  /** Plays it when it is stopped, and stops it when it plays. */
   toggle: () => void;
   /** Goes to a time in seconds. What is outside is brought to the nearest end. */
   seek: (time: number) => void;
@@ -47,6 +52,7 @@ export type MediaControls = {
   skip: (seconds: number) => void;
   /** From 0 to 1. Any volume above 0 also ends being muted. */
   setVolume: (volume: number) => void;
+  /** Turns the sound off, or on again. */
   setMuted: (muted: boolean) => void;
   /** Any speed above 0. */
   setRate: (rate: number) => void;

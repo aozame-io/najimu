@@ -9,4 +9,6 @@ export default {
     zh: '整组的问题。单个字段的问题请用它的 `FormField` 的 `error`。',
   },
   'Turns all of them off.': { ja: '中の欄を全部使えなくします。', zh: '禁用其中所有控件。' },
+  'A few more words below the legend.': { ja: '見出しの下の補足。', zh: '标题下方的补充说明。' },
+  'The fields.': { ja: '中に入れる欄。', zh: '其中的各个字段。' },
 };

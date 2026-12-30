@@ -41,6 +41,7 @@ export type MonthProps = Omit<LookProps, 'size'> & {
   nextLabel?: string;
   /** The first and the last day that can be chosen: `2026-12-22`. */
   min?: string | undefined;
+  /** The last day that can be chosen. */
   max?: string | undefined;
   /** Whether a day cannot be chosen, such as one that is taken. */
   isOff?: ((day: string) => boolean) | undefined;

@@ -1,16 +1,19 @@
 /** Najimu のガイドの設定。ガイドを作る仕組みは packages/docs にある。 */
+import { resolve } from 'node:path';
+
 import { defineDocs } from '@najimu/docs';
 
 import { drawHome } from './guide/home';
 import { PREVIEW_STYLES } from './guide/previews';
 import { drawTiles } from './guide/tiles';
 import { expandProps } from './llms';
-import { ENGLISH, LOCALES, translationOf } from './locales';
+import { ENGLISH, LOCALES } from './locales';
 import { FAVICON, LOGO_PATH } from './logo';
 import { APPS_DIR, CATALOG_DIR, FONT_CSS, REPO, SITE } from './meta';
 import { partsWith } from './parts';
 import { withUi } from './ui/markdown';
 import { describeUi, type Described } from './ui/props';
+import { createTypeNotes, readPages } from './ui/typeNotes';
 
 /** ガイドのページと別に作るもの（scripts/site/site.ts、.github/workflows/site.yml） */
 const FOLDERS = [CATALOG_DIR, APPS_DIR];
@@ -24,6 +27,11 @@ const nav = (of: (words: typeof ENGLISH.nav) => string): Record<string, string> 
 // 型を読むのに 1 秒ほどかかるので、表のあるページまで待つ
 let described: ReadonlyMap<string, Described> | undefined;
 const describe = (): ReadonlyMap<string, Described> => (described ??= describeUi());
+
+const TYPES = createTypeNotes(
+  describe,
+  await readPages(resolve(import.meta.dirname, '../../docs')),
+);
 
 /** 部品の絵のあるページ */
 const WITH_TILES = ['index.md', 'components/index.md'];
@@ -86,8 +94,8 @@ export default defineDocs({
   parts: partsWith(describe),
   expand: (markdown, page) =>
     page.for === 'ai'
-      ? expandProps(describe, translationOf(page.file)?.code)(markdown)
-      : withUi(page.file, markdown, describe),
+      ? expandProps(describe, page.file, TYPES)(markdown)
+      : withUi(page.file, markdown, describe, TYPES),
   out: 'apps/site/.build/dist',
   // 前から来ている人の選んだものが、そのまま残るように。明暗は、前の版のサイト（VitePress）と同じ
   storage: {

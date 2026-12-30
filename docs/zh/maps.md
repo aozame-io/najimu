@@ -43,7 +43,7 @@ Preact 从 `@najimu/maps/preact` 导入，hono/jsx 从 `@najimu/maps/hono` 导�
 国家名称不在包里。浏览器有这些名称（`Intl.DisplayNames`），并按 `UiProvider` 的语言给出：“Japan”“日本”“Japon”。
 要为某个代码指定自己的名称，请传入 `names`。
 
-<!-- props: WorldMapProps -->
+<!-- props: WorldMapProps MapData MapShape -->
 
 ## 颜色 {#colors}
 
@@ -422,6 +422,8 @@ export function Regions({ rows }) {
 `encodeRings` 和 `decodeRings` 写入和读取轮廓的文本，并把每个角保持在数据的精度上。
 精细的文件请先简化再传入：地图会绘制它收到的每一个角。
 
+<!-- props: GeoJsonOptions GeoJsonFeature -->
+
 ## 样式 {#styles}
 
 打包工具构建应用时，样式随地图一起加入，和 Najimu 的组件一样。有两种情况需要加一行：
@@ -436,4 +438,4 @@ export function Regions({ rows }) {
 城市、道路、河流以及街道地图上的其他内容；在地图上放自己的点和线；上面没有列出的国家的州和省的数据（请传入自己的数据）。
 要找路的地图，请使用地图服务。
 
-<!-- translated from: 928c567e97c8 -->
+<!-- translated from: da46aad1b565 -->

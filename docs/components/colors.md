@@ -106,7 +106,7 @@ export default function TriangleColor() {
 }
 ```
 
-<!-- props: ColorPlane -->
+<!-- props: ColorPlane ColorDisc ColorTriangle -->
 
 <!-- props: ColorWheel -->
 

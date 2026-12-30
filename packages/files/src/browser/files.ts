@@ -21,7 +21,9 @@ export type FileKind =
 
 /** A file or a folder, as the app has it. Put more in it for columns of your own. */
 export type FileItem = {
+  /** Tells the files apart. */
   id: string;
+  /** The name of the file with its ending: `report.pdf`. */
   name: string;
   /** Left out, it is told from the end of the name. A folder has to say `folder`. */
   kind?: FileKind | undefined;

@@ -95,7 +95,9 @@ export type ConfirmDialogProps = {
   description: ReactNode;
   /** What the button does, not `OK` or `Yes`: `Delete`. */
   confirmLabel: string;
+  /** The name of the button that changes nothing, in place of `Cancel`. */
   cancelLabel?: string;
+  /** The person said yes. */
   onConfirm?: () => void;
   /** The user said no: with the button, with Escape, or with the back of a phone. */
   onCancel?: (() => void) | undefined;

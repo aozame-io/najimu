@@ -44,6 +44,7 @@ export type ChartSeries = {
 
 /** A number that matters, as a line across the plot. */
 export type ChartMark = {
+  /** Where the line is, in the numbers of the axis. */
   value: number;
   /** What it is, written on the line: `Goal`. */
   label: string;
@@ -59,6 +60,7 @@ export const knownMarks = (marks: readonly ChartMark[] = []): ChartMark[] =>
 export type ChartItem = {
   /** Its name. */
   label: string;
+  /** Its number, which decides its size. */
   value: number;
   /** One of the eight chart colors by its number, or any CSS color. */
   color?: ChartColor;

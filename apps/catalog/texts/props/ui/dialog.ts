@@ -14,4 +14,12 @@ export default {
       ja: '枠も余白もなく、画面いっぱいに出します。再生や発表に使います。題名は読み上げだけに伝わります。スマホには Escape が無いので、`closes` を付けたボタンを中に置いてください。',
       zh: '占满整个窗口，没有边框和留白，用于播放或演示。这时标题只给屏幕阅读器。手机没有 Escape，请在其中放一个带 `closes` 的按钮。',
     },
+  'What it is about, at its top. It is also its name for screen readers.': {
+    ja: '上に出る題名。読み上げソフトに伝わる名前にもなります。',
+    zh: '顶部的标题，也是供屏幕阅读器使用的名称。',
+  },
+  'More room, for a table or a form with columns.': {
+    ja: '幅を広げます。表や、列のあるフォーム向けです。',
+    zh: '更宽，适合表格或分栏的表单。',
+  },
 };

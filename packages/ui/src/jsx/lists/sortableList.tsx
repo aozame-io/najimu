@@ -19,6 +19,7 @@ const useWords = /* @__PURE__ */ wordsOf(enDrag);
 export type SortableListProps<T extends { id: string; title: string }> = {
   /** What is in it, for screen readers. */
   label: string;
+  /** The items, in this order. */
   items: readonly T[];
   /** Called with all of them, in the new order. */
   onOrder: (items: T[]) => void;

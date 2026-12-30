@@ -51,7 +51,7 @@ export default function TryCamera() {
 }
 ```
 
-<!-- props: PhotoCamera -->
+<!-- props: PhotoCamera Photo CameraAsk -->
 
 `Photo` 包含 `blob` 以及它的 `width` 和 `height`。它是从视频中取出的一帧，相机支持时为 1,920 × 1,080 像素，不包含拍摄地点。如果需要手机相机的全部像素，请使用 `<input type="file" accept="image/*" capture="environment">`，它会打开手机的相机应用。
 
@@ -106,7 +106,7 @@ export default function TryScanner() {
 }
 ```
 
-<!-- props: CodeScanner -->
+<!-- props: CodeScanner ScannedCode -->
 
 ### 读到的内容 {#what-was-read}
 
@@ -162,6 +162,8 @@ export default function TicketFile({ loadDetector }: Pick<ReadOptions, 'loadDete
 }
 ```
 
+<!-- props: ReadOptions -->
+
 ## 没有相机时 {#when-there-is-no-camera}
 
 原因和接下来该做什么会作为警告显示在画面下方。`onError` 会收到下面的一个词，`errors` 可以换成别的文字：
@@ -210,4 +212,6 @@ export default function Mirror({ onPhoto }: { onPhoto: (picture: Blob) => void }
 
 此外还有 `flip` 和 `canFlip`、`setLight` 和 `light`（没有补光灯时为 `undefined`）、当前相机的 `side`，以及画面的 `size`。`source` 可以用别的画面代替相机：测试中画布上的图画，或应用所在外壳提供的相机。
 
-<!-- translated from: 79667e18c1b6 -->
+<!-- props: CameraOptions CameraState PhotoOptions -->
+
+<!-- translated from: 78d15eb6b8f5 -->

@@ -100,4 +100,9 @@ export default {
       ja: "中のページが届いたときに、そこで動かす関数。それぞれ `frameScript(fn, ...args)` で作ります。`html` では `sandbox` に `allow-scripts` があるときだけ動きます。別のオリジンのページは受け取ると書いている必要があります（`takes: ['scripts']`）。",
       zh: "里面的页面到来后在其中运行的函数，每个都由 `frameScript(fn, ...args)` 生成。在 `html` 中，只有 `sandbox` 含有 `allow-scripts` 时才会运行；其他来源的页面必须接受它们（`takes: ['scripts']`）。",
     },
+  'How much of the address of your page the page inside is told, as in HTML.': {
+    ja: '中のページに、あなたのページのアドレスをどこまで知らせるか。HTML と同じです。',
+    zh: '告诉内部页面多少关于你的页面地址的信息，与 HTML 相同。',
+  },
+  'The page inside has loaded.': { ja: '中のページが読み込まれました。', zh: '内部页面已加载。' },
 };

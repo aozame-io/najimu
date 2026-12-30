@@ -21,6 +21,7 @@ const useWords = /* @__PURE__ */ wordsOf(enCommon);
 export type InlineEditProps = LookProps & {
   /** What the text is, for screen readers: `Title`. */
   label: string;
+  /** The text as it is saved. */
   value: string;
   /** Told the new text on Enter and when the focus leaves the field. Not on Escape, nor when nothing changed. */
   onSave: (value: string) => void;

@@ -45,6 +45,7 @@ export type MarkdownEditorProps = {
   name?: string;
   /** The Markdown, kept by the app. Left out, the editor keeps it, beginning with `defaultValue`. */
   value?: string;
+  /** The Markdown at first, where the app does not keep it. */
   defaultValue?: string;
   /** Called with the whole text at every change: typing, a button, a shortcut. */
   onChange?: (text: string) => void;

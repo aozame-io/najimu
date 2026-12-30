@@ -95,7 +95,7 @@ export default function Patch() {
 }
 ```
 
-<!-- props: DiffViewerProps -->
+<!-- props: DiffViewerProps CodePlace DiffPlace -->
 
 ## 在聊天和 Markdown 中 {#markdown}
 
@@ -210,4 +210,4 @@ Shell、C、C++、C#、CSS、Dart、Dockerfile、Elixir、Go、GraphQL、Haskell
 
 [highlight.js](https://highlightjs.org)（BSD-3-Clause）读取各种语言，[jsdiff](https://github.com/kpdecker/jsdiff)（BSD-3-Clause）比较文本。两者都在包内，无需再安装其他东西。
 
-<!-- translated from: b46b98af7be5 -->
+<!-- translated from: 0b164f2e8377 -->

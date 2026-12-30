@@ -13,7 +13,9 @@ import s from './orgSwitcher.module.css';
 const useWords = /* @__PURE__ */ wordsOf(enTeams);
 
 export type Organization = {
+  /** Tells the organizations apart. */
   id: string;
+  /** The name of the organization. */
   name: string;
   /** The logo. Without one the first letters of the name show. */
   src?: string;
@@ -22,6 +24,7 @@ export type Organization = {
 };
 
 export type OrgSwitcherProps = {
+  /** The organizations the person is in. */
   organizations: readonly Organization[];
   /** The id of the one that is open. */
   selected: string;

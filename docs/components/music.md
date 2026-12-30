@@ -68,6 +68,8 @@ sound by itself. `onTrackChange` is called when another track begins, to keep it
 A `Track` has an `id` and a `title`, and may have `artist`, `album`, `artwork`, `duration` in seconds, `src` and `disabled`. A
 `disabled` track is shown in lists and passed over when playing, such as one that is not out yet.
 
+<!-- props: PlayerOptions -->
+
 ## Shuffle and repeat
 
 - With shuffle on, the track that plays goes on, and the others follow in a mixed order, each once. Off again, the order is that
@@ -88,7 +90,7 @@ title become a button that opens your larger view with the rest.
 - `actions` puts your buttons before the volume, and `noVolume` leaves the volume out, as on a phone
 - Shuffle and repeat that are on have the accent color and a dot, and say their state to screen readers
 
-<!-- props: PlayerBar -->
+<!-- props: PlayerBar Player -->
 
 ## A list of tracks
 
@@ -123,7 +125,7 @@ export default function Album() {
 - `loading`, `error` with `onRetry`, and `empty` are the same states as in the other lists. Tracks that are there stay while more
   are fetched
 
-<!-- props: TrackList -->
+<!-- props: TrackList Track -->
 
 ## Covers
 
@@ -191,7 +193,7 @@ export default function Listening() {
 - The corners are round, for a view placed in a page or a dialog. `fill` is for a view that takes all of the screen: it is as
   tall as what holds it and its corners are square
 
-<!-- props: NowPlaying -->
+<!-- props: NowPlaying LyricLine -->
 
 ## Lyrics
 
@@ -216,6 +218,7 @@ export default function Words() {
 - While the pointer or the focus is in the box, it does not move by itself, so that the words can be read and scrolled
 - A screen reader is not told each line as it is sung: that would talk over the song. The lines can be read like any text
 - Give the box a height, or let `NowPlaying` do it
+- To draw the lines yourself, `lineAt(lines, time)` says which one is sung: its place in the list, or `-1` before the first
 
 <!-- props: Lyrics -->
 

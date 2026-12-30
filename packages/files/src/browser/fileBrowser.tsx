@@ -42,6 +42,7 @@ export type FileBrowserProps<T extends FileItem> = MoreProps & {
   onOpen?: ((item: T) => void) | undefined;
   /** The ids of the chosen files. With `onSelect`, each one has a checkbox. */
   selected?: readonly string[];
+  /** Called with the ids of all that are chosen now. */
   onSelect?: ((selected: string[]) => void) | undefined;
   /** The columns of the list after the name. */
   columns?: readonly FileColumn<T>[];
@@ -49,6 +50,7 @@ export type FileBrowserProps<T extends FileItem> = MoreProps & {
   sort?: Sort | null | undefined;
   /** The order at first, while the browser keeps it: by name when it is left out. */
   defaultSort?: Sort;
+  /** The person asked for another order. */
   onSort?: ((sort: Sort) => void) | undefined;
   /**
    * The actions for a file: `MenuItem`s. They open with the button at its end and with a right click.

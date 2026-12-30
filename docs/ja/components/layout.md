@@ -273,6 +273,8 @@ export default function Cover() {
 `Separator` は 2 つの部分の間に引く線です。余白や見出しのほうがよいことも多いです。言葉を入れると
 （`<Separator>or</Separator>`）、同じことをする 2 つの方法の間に置く線になります。
 
+<!-- props: Separator -->
+
 `level={4}` はまわりの文字より小さく、狭いパネルの中の見出しに使います。
 
 <!-- props: Heading -->
@@ -288,4 +290,4 @@ export default function Cover() {
 
 アイコンは別のパッケージ `@najimu/icons` に入っています。一覧と部品での使い方は[アイコン](../icons.md)を見てください。
 
-<!-- translated from: 3218b5085786 -->
+<!-- translated from: 98b5d7fda1dc -->

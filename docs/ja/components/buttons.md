@@ -134,6 +134,8 @@ export default function CopyRow() {
 }
 ```
 
+<!-- props: CopyOptions CopyState -->
+
 ## ひとまとまりのボタン {#buttons-that-belong-together}
 
 `ButtonGroup` は戻ると進むのように 1 つのことのためのボタンを 1 つの形につなげます。`label` には、何のボタンかを書きます。いくつかから 1 つを選ぶなら
@@ -154,4 +156,4 @@ export default function History() {
 
 <!-- props: ButtonGroup -->
 
-<!-- translated from: 469fe1286925 -->
+<!-- translated from: e24436bbb62f -->

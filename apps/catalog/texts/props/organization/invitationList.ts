@@ -26,4 +26,14 @@ export default {
     ja: 'もう一度送っているか、取り消している間です。行の中は何も押せません。',
     zh: '正在重新发送或撤回，该行的任何控件都不能按。',
   },
+  'Tells the invitations apart.': { ja: '招待を見分けるもの。', zh: '用来区分各个邀请。' },
+  'The address it was sent to.': { ja: '送り先のメールアドレス。', zh: '邀请发往的邮箱地址。' },
+  'The invitations that nobody has answered yet.': {
+    ja: 'まだ返事のない招待。',
+    zh: '尚未得到答复的邀请。',
+  },
+  'The roles there are, for their names.': {
+    ja: '使える役割。名前を出すのに使います。',
+    zh: '现有的角色，用来显示名称。',
+  },
 };

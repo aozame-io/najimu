@@ -19,6 +19,7 @@ import s from './guide.module.css';
 const useWords = /* @__PURE__ */ wordsOf(enCommon, enGuide);
 
 export type GuideStep = {
+  /** What the step is about, in a few words. */
   title: string;
   /**
    * What to do here, and why. To read, not to press: with React, an `onClick` in it is not heard while
@@ -42,11 +43,13 @@ export type GuideStep = {
 export type GuideProps = {
   /** One after the other. All but `text` with markup and `target` functions can be kept as JSON. */
   steps: readonly GuideStep[];
+  /** Whether the guide shows. */
   open: boolean;
   /** It is over: `done` after the last step, `closed` when the person had enough. With the step they were at. */
   onEnd: (how: 'done' | 'closed', step: number) => void;
   /** The step to show, from 0, for an app that keeps it, such as over a new page. Else the guide keeps it. */
   step?: number | undefined;
+  /** The person went to another step. Called with its number, from 0. */
   onStep?: (step: number) => void;
   /** What a step is about is not on the screen: the page has changed, and the guide has not. */
   onMissing?: (step: number) => void;

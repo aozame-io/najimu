@@ -1,7 +1,12 @@
 /** Places on the earth and where they are on a flat map (Web Mercator, as the tiles of the web are cut). */
 
 /** A place, in degrees. South of the equator and west of Greenwich are below 0. */
-export type GeoPoint = { latitude: number; longitude: number };
+export type GeoPoint = {
+  /** In degrees. South of the equator it is below 0. */
+  latitude: number;
+  /** In degrees. West of Greenwich it is below 0. */
+  longitude: number;
+};
 
 /** What the map shows: the place in its middle, and how near it is. 0 is the whole world, 18 a street corner. */
 export type MapView = { center: GeoPoint; zoom: number };

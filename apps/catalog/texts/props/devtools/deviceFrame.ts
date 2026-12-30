@@ -34,4 +34,17 @@ export default {
       ja: '使う人がドラッグか矢印キーで向きを変えられるようにします。新しい `angle` を渡して呼ばれます。渡している間は、端末を押すと向きが変わり、画面の中のものは押せません。',
       zh: '让用户通过拖动或方向键转动它，调用时传入新的 `angle`。传入期间，按住设备会转动它，无法点到屏幕上的内容。',
     },
+  'The height of its screen in CSS pixels.': {
+    ja: '画面の高さ。CSS ピクセルで書きます。',
+    zh: '屏幕的高度，以 CSS 像素为单位。',
+  },
+  'What the device is called.': { ja: '機器の名前。', zh: '设备的名称。' },
+  'Its screen in CSS pixels, upright for a phone or a tablet.': {
+    ja: '画面の大きさ（CSS ピクセル）。スマホとタブレットは縦向きの値です。',
+    zh: '屏幕大小（CSS 像素），手机和平板为竖屏时的值。',
+  },
+  'What it is drawn as. Left out, the size decides.': {
+    ja: '何の形で描くか。省くと大きさで決まります。',
+    zh: '绘制成哪种设备。省略时由大小决定。',
+  },
 };

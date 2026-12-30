@@ -72,4 +72,12 @@ export default {
       ja: '日付、サイズ、並び順の言語。例: `ja`。省くと `UiProvider` の言語です。',
       zh: '日期、大小和排序所用的语言，例如 `ja`。省略时使用 `UiProvider` 的语言。',
     },
+  'Called with the ids of all that are chosen now.': {
+    ja: '今選ばれているものすべての id を渡します。',
+    zh: '传入当前所有已选项的 id。',
+  },
+  'The person asked for another order.': {
+    ja: '利用者が別の並び順を求めました。',
+    zh: '用户要求换一种顺序。',
+  },
 };

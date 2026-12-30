@@ -13,8 +13,9 @@ import { piecesOf } from './marks';
 export type PdfPlace = CommentPlace & {
   /** From 1. */
   page: number;
-  /** From the left and from the top of the page, each as a part of it: 0 to 1. */
+  /** From the left of the page, as a part of its width: 0 to 1. */
   x?: number;
+  /** From the top of the page, as a part of its height: 0 to 1. */
   y?: number;
 };
 

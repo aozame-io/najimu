@@ -37,4 +37,10 @@ export default {
     ja: '絵文字の下に置くもの。もっと選べるように、全部の絵文字のピッカーなどを入れます。',
     zh: '放在表情下方的内容，用于更多选择：包含全部表情的选择器。',
   },
+  'The emoji itself.': { ja: '絵文字そのもの。', zh: '表情本身。' },
+  'How many people reacted with it.': { ja: 'その絵文字で反応した人数。', zh: '用它回应的人数。' },
+  'The reactions so far, one for each emoji.': {
+    ja: 'これまでの反応。絵文字ごとに 1 つです。',
+    zh: '目前的回应，每个表情一项。',
+  },
 };

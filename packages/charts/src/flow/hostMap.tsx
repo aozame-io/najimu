@@ -37,6 +37,7 @@ export type HostMapItem = {
 export type HostMapGroup = {
   /** What these have in common: `Tokyo`. */
   label: string;
+  /** The hosts in this group. */
   items: readonly HostMapItem[];
 };
 

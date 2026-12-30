@@ -93,7 +93,7 @@ export default function Inbox() {
 - 圆点和图标的含义也会以文字告诉读屏软件
 - 获取对话期间传入 `loading`，没有获取到时传入 `error` 和 `onRetry`。已有的对话会保留，文字显示在它们下方。`empty` 用于一个对话都没有的时候
 
-<!-- props: ConversationList -->
+<!-- props: ConversationList Conversation -->
 
 ## 连续的消息 {#messages-that-belong-together}
 
@@ -129,7 +129,7 @@ export default function Day() {
 
 `ReactionButton` 会打开几个可选的表情。放在消息的 `tools` 中时，指针或焦点在消息上就会显示在气泡旁边，在触摸屏上始终显示。
 
-<!-- props: ChatReactions ReactionButton -->
+<!-- props: ChatReactions ReactionButton Reaction -->
 
 ## 回复 {#replies}
 
@@ -296,6 +296,6 @@ export default function Mentions() {
 - 只有以 `http://` 和 `https://` 开头的地址会成为链接，并在新标签页中打开
 - `@Adam` 和 `mail@Ada` 中的 `@Ada` 不算提及。全角的 `＠` 也可以使用
 
-<!-- props: ChatMentions ChatText -->
+<!-- props: ChatMentions ChatText MentionPerson -->
 
-<!-- translated from: f3409521b261 -->
+<!-- translated from: 730c42c9bac0 -->

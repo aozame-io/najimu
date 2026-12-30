@@ -38,7 +38,7 @@ export default function Nearby() {
 - ブラウザーが尋ねている間と調べている間、ボタンは待ちます。見つかったことは読み上げソフトにも伝わります
 - 上の例の欄のように、ほかの方法もいつも用意します。断る人は多く、パソコンでは何キロメートルもずれることがよくあります
 
-<!-- props: LocationButton -->
+<!-- props: LocationButton CurrentLocation LocateOptions -->
 
 ## アプリに渡るもの {#what-the-app-gets}
 
@@ -87,4 +87,6 @@ export default function WhereAmI() {
 
 `source` を渡すと、ブラウザーの代わりに別の方法で現在地を調べます。テストで決まった場所を返すときや、アプリを動かしている枠の位置情報を使うときに渡します。
 
-<!-- translated from: eef0830f7066 -->
+<!-- props: CurrentLocationOptions CurrentLocationState -->
+
+<!-- translated from: 82409d8b3c5f -->

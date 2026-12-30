@@ -1,9 +1,13 @@
 /** The order that tracks play in: what comes next, shuffle and repeat. Nothing here plays anything. */
 
 export type Track = {
+  /** Tells the tracks apart. */
   id: string;
+  /** The name of the track. */
   title: string;
+  /** Who plays it. */
   artist?: string;
+  /** The album it is from. */
   album?: string;
   /** The address of its cover. Without one, a note is drawn. */
   artwork?: string;

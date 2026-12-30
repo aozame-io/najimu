@@ -60,6 +60,7 @@ export function Ring({ value, max, thin = false }: { value: number; max: number;
 export type ProgressCircleProps = Omit<LookProps, 'size'> & {
   /** What is going on, for screen readers. */
   label: string;
+  /** How much is done. */
   value: number;
   /** What `value` is when all is done. */
   max?: number;
@@ -98,7 +99,10 @@ export function ProgressCircle({
   );
 }
 
-export type SpinnerProps = LookProps & { label?: string };
+export type SpinnerProps = LookProps & {
+  /** What is going on, for screen readers. Leave it out beside a text that says it. */
+  label?: string;
+};
 
 /** Something is going on. With `label` it speaks for itself; leave it out next to text that says it. */
 export function Spinner({ label, ...look }: SpinnerProps) {

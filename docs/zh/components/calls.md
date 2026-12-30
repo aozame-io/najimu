@@ -129,7 +129,7 @@ export default function TryCall() {
 }
 ```
 
-<!-- props: VideoCall -->
+<!-- props: VideoCall CallPerson -->
 
 ## 参加的人 {#the-people}
 
@@ -319,6 +319,8 @@ export default function Lobby() {
 
 <!-- props: CallDevices -->
 
+<!-- props: CallMediaOptions CallMediaState -->
+
 ## 来电 {#somebody-calls}
 
 `IncomingCall` 显示是谁来电。它出现时会被朗读，焦点仍留在用户正在操作的地方。播放铃声、放在页面上方、对方放弃时移除它，都由应用来做。
@@ -360,4 +362,8 @@ export default function Ringing() {
 
 `useCallDevices` 返回设备列表，用于自己制作的界面。
 
-<!-- translated from: 59363cfab2c2 -->
+<!-- props: CallDevicesState CallDevice -->
+
+<!-- props: ScreenShareState -->
+
+<!-- translated from: 9facaf17133a -->

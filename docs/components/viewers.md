@@ -49,11 +49,13 @@ are not copied: the line below the table says so. A cell that is too narrow
 for its text cuts it: the whole text of the chosen cell shows below the table.
 
 `parseCsv` gives the rows as lists of texts, for what your app does with them. `numberIn` tells the number that a cell
-holds: `1,200.5` is 1200.5.
+holds: `1,200.5` is 1200.5. `columnLetters` names a column as spreadsheets do: `columnLetters(27)` is `AB`.
 
 Give it `comments`, and people can comment on its cells: [Comments on files](./comments.md#in-the-viewers-for-csv-and-json).
 
 <!-- props: CsvViewer -->
+
+<!-- props: CsvTable -->
 
 ## A tree of JSON
 
@@ -148,4 +150,4 @@ export default function Numbers() {
 To change cells use a [`DataGrid`](./data.md#a-table-to-edit), and for a short list of things a
 [`DataTable`](./data.md#sorting-and-filtering).
 
-<!-- props: SheetView -->
+<!-- props: SheetView SheetColumn SheetMerge -->

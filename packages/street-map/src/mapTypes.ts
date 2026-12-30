@@ -7,6 +7,7 @@ import type { MapOwnWords } from './words';
 
 /** A pin: a place with a name. */
 export type MapPin = GeoPoint & {
+  /** Tells the pins apart. */
   id: string;
   /** The name of the place: that of its pin, and what the list and the bubble say. */
   title: string;

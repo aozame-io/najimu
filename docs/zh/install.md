@@ -19,28 +19,28 @@ bun add @najimu/ui
 `@najimu/ui` 包含每个应用都会用到的组件，其余按用途分在各个软件包中。请只把需要的与 `@najimu/ui` 一起安装。所有软件包的版本相同，
 更新时请一起更新。
 
-| 软件包                 | 内容                                               |
-| ---------------------- | -------------------------------------------------- |
-| `@najimu/ui`           | 按钮、输入框、对话框、菜单、表格、日期、颜色、布局 |
-| `@najimu/icons`        | 图标                                               |
-| `@najimu/chat`         | 消息、助手回复、回应、表情、语音、视频通话         |
-| `@najimu/media`        | 图片、视频、音乐、录音、相机、裁剪                 |
-| `@najimu/heic`         | 在打不开 HEIC 的浏览器中显示 iPhone 的照片         |
-| `@najimu/files`        | 文件列表、上传、预览、CSV 和 JSON、字体、批注      |
-| `@najimu/dashboard`    | 仪表盘、看板、日程、可编辑的表格                   |
-| `@najimu/organization` | 成员、邀请、角色与权限、团队、组织切换             |
-| `@najimu/cards`        | 会员卡、支付卡、票券                               |
-| `@najimu/barcode`      | 二维码和条形码的显示与读取                         |
-| `@najimu/devtools`     | 运行代码、框架、设备外框、页面工具                 |
-| `@najimu/docs`         | 用 Markdown 生成的文档网站                         |
-| `@najimu/charts`       | 图表                                               |
-| `@najimu/maps`         | 世界和国家地图                                     |
-| `@najimu/street-map`   | 可看到街道的地图                                   |
-| `@najimu/markdown`     | Markdown 的显示与编辑器                            |
-| `@najimu/code`         | 代码与变更                                         |
-| `@najimu/pdf`          | PDF 文件                                           |
-| `@najimu/office`       | Excel 和 Word 文件                                 |
-| `@najimu/model`        | 3D 模型                                            |
+| 软件包                 | 内容                                                                                      |
+| ---------------------- | ----------------------------------------------------------------------------------------- |
+| `@najimu/ui`           | 按钮、输入框、对话框、菜单、表格、日期、颜色、布局                                        |
+| `@najimu/icons`        | 图标                                                                                      |
+| `@najimu/chat`         | 消息、助手回复、回应、表情、语音、视频通话                                                |
+| `@najimu/media`        | 图片、视频、音乐、录音、相机、裁剪                                                        |
+| `@najimu/heic`         | 在打不开 HEIC 的浏览器中显示 iPhone 的照片                                                |
+| `@najimu/files`        | 文件列表、上传、预览、CSV 和 JSON、字体、批注                                             |
+| `@najimu/dashboard`    | 仪表盘、看板、日程、可编辑的表格                                                          |
+| `@najimu/organization` | 成员、邀请、角色与权限、团队、组织切换                                                    |
+| `@najimu/cards`        | 会员卡、支付卡、票券                                                                      |
+| `@najimu/barcode`      | 二维码和条形码的显示与读取                                                                |
+| `@najimu/devtools`     | 运行代码、框架、设备外框、页面工具                                                        |
+| `@najimu/docs`         | [用 Markdown 生成的文档网站](https://github.com/aozame-io/najimu/tree/main/packages/docs) |
+| `@najimu/charts`       | 图表                                                                                      |
+| `@najimu/maps`         | 世界和国家地图                                                                            |
+| `@najimu/street-map`   | 可看到街道的地图                                                                          |
+| `@najimu/markdown`     | Markdown 的显示与编辑器                                                                   |
+| `@najimu/code`         | 代码与变更                                                                                |
+| `@najimu/pdf`          | PDF 文件                                                                                  |
+| `@najimu/office`       | Excel 和 Word 文件                                                                        |
+| `@najimu/model`        | 3D 模型                                                                                   |
 
 `@najimu/theme`（颜色、尺寸和字体的 CSS）和 `@najimu/core`（`UiProvider`）会自动一起安装。
 
@@ -66,7 +66,7 @@ createRoot(document.querySelector('#root')!).render(
 
 样式随组件一起引入：打包工具只会加入你用到的组件的样式。为此，请按名称导入组件。使用 `import * as ui` 或 `export *` 时，Bun 会加入所有组件的样式；esbuild 则无论怎么写都会全部加入。由 Hono 在服务器上绘制页面时，`UiProvider` 会把样式写进页面。
 
-<!-- props: UiProvider -->
+<!-- props: UiProvider Tokens -->
 
 页面本身可以使用 [`AppLayout`](./components/layout.md#the-page-around-an-app)，它带有顶部栏和侧边的页面列表，也会设置文字和背景。不使用它时，请写在你自己的 CSS 中：
 
@@ -155,10 +155,10 @@ export default function Hello() {
 
 Najimu 面向最新的 Chrome、Edge、Firefox 和 Safari。对于更早的浏览器，请在应用之前加载 invoker commands 的 polyfill，或者用自己的状态保存 `Dialog` 的 `open`。
 
-自动测试只在 Chrome 中运行。
+自动测试在 Chrome 中运行。其中操作组件的测试也在 Firefox 和 Safari 的引擎 WebKit 中运行。
 
 ## 确认是否生效 {#check-that-it-works}
 
 渲染一个 `Button`。如果它看起来是浏览器的原生按钮，说明缺少样式：使用 Hono 时请检查 `UiProvider`，其他情况请检查打包工具能否处理包所导入的 CSS。如果深色主题下页面仍是白色，说明缺少 `body` 的规则。
 
-<!-- translated from: c503b41fc8df -->
+<!-- translated from: 343a791b8bef -->

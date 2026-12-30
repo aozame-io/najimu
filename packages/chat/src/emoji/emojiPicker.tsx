@@ -48,9 +48,11 @@ export type EmojiPickerProps = Omit<LookProps, 'size'> & {
   /** The skin tone: 0 as the emoji are, 1 (light) to 5 (dark). With it, change it in `onToneChange`. */
   tone?: EmojiTone;
   defaultTone?: EmojiTone;
+  /** Another skin tone was chosen. */
   onToneChange?: (tone: EmojiTone) => void;
   /** The emoji used lately, the newest first. With it, keep the list that `onRecentChange` gives. */
   recent?: readonly string[];
+  /** The emoji used lately at first, where the app does not keep the list. */
   defaultRecent?: readonly string[];
   /** Called after a choice with the new list, to keep it: in the browser, on a server. */
   onRecentChange?: (recent: string[]) => void;

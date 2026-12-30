@@ -49,7 +49,7 @@ on the map is left out of the map and stays in the table.
 The names of the countries are not in the package. The browser has them (`Intl.DisplayNames`), in the language of
 `UiProvider`: "Japan", "日本", "Japon". Give `names` to say a name of your own for a code.
 
-<!-- props: WorldMapProps -->
+<!-- props: WorldMapProps MapData MapShape -->
 
 ## Colors
 
@@ -458,6 +458,8 @@ A shape whose code is not a country has the name the data gives it, or the one y
 each corner to two decimals of a degree, about a kilometer, which `precision` changes; `encodeRings` and
 `decodeRings` write and read the text of the outlines and keep each corner to the precision of the data.
 Simplify a detailed file before you give it: the map draws every corner it gets.
+
+<!-- props: GeoJsonOptions GeoJsonFeature -->
 
 ## Styles
 

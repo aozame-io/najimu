@@ -17,7 +17,9 @@ export type ToggleButtonProps = Omit<
 > & {
   /** As in `Button`, while it is not pressed. */
   emphasis?: 'normal' | 'quiet';
+  /** Whether it is on. */
   pressed: boolean;
+  /** It was pressed. Called with whether it is on now. */
   onChange: (pressed: boolean) => void;
 };
 
@@ -36,11 +38,13 @@ export function ToggleButton({ pressed, onChange, className, ...props }: ToggleB
 export type SegmentedControlProps<Id extends string = string> = LookProps & {
   /** What is chosen, for screen readers. */
   label: string;
+  /** What can be chosen, in this order. */
   items: readonly { id: Id; title: ReactNode; disabled?: boolean }[];
   /** The id of what is chosen. Left out, the control keeps it itself. */
   value?: Id | undefined;
   /** What is chosen at first, where the app does not keep it. */
   defaultValue?: Id | undefined;
+  /** Something else was chosen. */
   onChange?: ((value: Id) => void) | undefined;
   /** The name in the form that is sent. Without one it is not sent. */
   name?: string;

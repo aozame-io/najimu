@@ -250,10 +250,12 @@ The styles come with the viewer when a bundler builds the app. A page that hono/
 CSS puts `<ModelStyles />` on the page once. A page without a build links `@najimu/model/styles.css` after
 `@najimu/ui/styles.css`.
 
+<!-- props: ModelStylesProps -->
+
 ## Not here yet
 
 Measuring, cutting through a model, shadows, AR, FBX and USDZ.
 
 ## Props
 
-<!-- props: ModelViewerProps -->
+<!-- props: ModelViewerProps ModelPlace ModelInfo ModelAvatar ModelTerms -->

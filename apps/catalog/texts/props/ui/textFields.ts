@@ -13,4 +13,8 @@ export default {
     ja: '欄を空にするボタンの名前。例: `Clear`',
     zh: '清空输入框的按钮的名称：`Clear`。',
   },
+  'The name of the button that adds, in place of `Increase`.': {
+    ja: '増やすボタンの名前。`Increase` の代わりに出します。',
+    zh: '增加按钮的名称，用来代替 `Increase`。',
+  },
 };

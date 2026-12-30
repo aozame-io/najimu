@@ -19,6 +19,7 @@ export type CalendarProps = MonthProps &
   WidthProps & {
     /** The day that is chosen: `2026-12-22`. */
     value: string | undefined;
+    /** A day was chosen. */
     onChange: (day: string) => void;
   };
 
@@ -31,7 +32,12 @@ export function Calendar({ value, onChange, ...props }: CalendarProps) {
 }
 
 /** While it is typed, one end or both may be missing. */
-export type DateRange = { start: string | undefined; end: string | undefined };
+export type DateRange = {
+  /** The first day: `2026-12-22`. */
+  start: string | undefined;
+  /** The last day. It belongs to the range. */
+  end: string | undefined;
+};
 
 export type RangeCalendarProps = MonthProps &
   WidthProps & {

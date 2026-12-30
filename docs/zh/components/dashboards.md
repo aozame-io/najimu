@@ -453,7 +453,9 @@ export default function ShopLogs() {
 `fields` 是该行的其他信息，展开时显示。传入 `onFind` 后，每一项都有按钮，用来查找相同的值。使用 `follow` 时会保持在最新的行，直到读者滚动离开。
 所有行都在页面上，因此浏览器的搜索能找到它们：请最多显示几千行，并让用户缩短时间范围。
 
-<!-- props: LogView QueryField -->
+<!-- props: LogView QueryField LogLine QueryKey -->
+
+<!-- props: QueryTerm -->
 
 ## 一个请求的组成 {#the-parts-of-one-request}
 
@@ -489,7 +491,7 @@ export default function Checkout() {
 `start` 和 `duration` 以毫秒为单位。`start` 可以从任何时刻算起，例如纪元：最早的一个在轴上为 0。
 `parent` 尚未到达的处理显示在最上层，因此不完整的追踪也能阅读。要汇总许多请求，请使用 [`FlameGraph`](../charts.md#where-the-time-went)。
 
-<!-- props: TraceView -->
+<!-- props: TraceView TraceSpan -->
 
 ## 出了什么问题，以及目标 {#what-is-wrong-and-the-goal}
 
@@ -536,11 +538,11 @@ export default function Health() {
 
 `target` 和 `actual` 是比例而不是百分比：99.9% 写成 `0.999`。数字不会向上取整，因此 99.89% 不会看起来像达成了 99.9%。
 
-<!-- props: AlertList ServiceGoal -->
+<!-- props: AlertList ServiceGoal AlertItem -->
 
 ## 可以复制的完整页面 {#a-whole-page-to-copy}
 
 Najimu 的目录中，“Examples / Shop overview”是一个完成的页面：顶部是时间段，下面是八个小组件，还可以添加、撤销和恢复最初的排列。
 它的源代码在 `apps/catalog/stories/screens/shop` 中。
 
-<!-- translated from: a06cd93ba6a3 -->
+<!-- translated from: 231f7217bb07 -->

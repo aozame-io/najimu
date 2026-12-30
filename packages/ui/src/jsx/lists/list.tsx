@@ -11,6 +11,7 @@ import s from './list.module.css';
 export type ListProps<T extends { id: string }> = MoreProps & {
   /** What is in it, for screen readers. */
   label: string;
+  /** The items, in this order. */
   items: readonly T[];
   /** Draws an item: a line of text, or a row of your own. */
   children: (item: T, index: number) => ReactNode;

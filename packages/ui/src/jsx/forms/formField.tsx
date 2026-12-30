@@ -23,6 +23,7 @@ export type FormControl = {
 export type FormFieldProps = {
   /** The id of the control. Left out, it gets one of its own. */
   id?: string;
+  /** The name of the field, above it. */
   label: ReactNode;
   /** Has to be filled in: `Required` stands after the label. A text says it in other words. */
   required?: boolean | string;

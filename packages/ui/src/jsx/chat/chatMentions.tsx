@@ -23,6 +23,7 @@ export type MentionPerson = {
   name: string;
   /** A second line: what they do, or whom `everyone` reaches. */
   detail?: string;
+  /** The picture of the person. */
   src?: string;
   /** Other words that find them: how the name is read, a short name. */
   keywords?: string;

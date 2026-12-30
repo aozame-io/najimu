@@ -117,7 +117,7 @@ and then what became of it.
 for them. A model can write any address. Only one of the web (`https:`, `http:`) or of the site
 itself becomes a link, and the rest is shown as text. With `newTab` the conversation stays open.
 
-<!-- props: ChatSources -->
+<!-- props: ChatSources ChatSource -->
 
 ## Below a reply
 

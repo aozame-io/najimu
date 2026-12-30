@@ -21,4 +21,12 @@ export default {
     ja: '2 つ目の部分。残りの広さを取ります。',
     zh: '第二部分，占据其余空间。',
   },
+  'The line was moved. Called with the new `value`.': {
+    ja: '境目が動きました。新しい `value` を渡します。',
+    zh: '移动了分隔线。传入新的 `value`。',
+  },
+  'The most the first part takes, in percent.': {
+    ja: '1 つ目の部分の広さの上限。パーセントで書きます。',
+    zh: '第一部分最多占用的比例，以百分比表示。',
+  },
 };

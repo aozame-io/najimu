@@ -105,7 +105,7 @@ export default function TriangleColor() {
 }
 ```
 
-<!-- props: ColorPlane -->
+<!-- props: ColorPlane ColorDisc ColorTriangle -->
 
 <!-- props: ColorWheel -->
 
@@ -324,4 +324,4 @@ export default function ThemeColor() {
 - 色の上に文字を置くなら、読めるかどうかを確かめてください。`ColorContrast` が示します。`ColorSwatches` は自分のチェックの印についてはそうしています
 - 色の付いた、名前のある数個から選ぶだけなら、`Choices` か `ListBox` のほうがよく伝わります
 
-<!-- translated from: 2111e3964259 -->
+<!-- translated from: 7071d283b8ff -->

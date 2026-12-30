@@ -13,7 +13,9 @@ export type Candle = {
   label: string;
   /** The first number of the time. */
   open: number;
+  /** The highest number of the time. */
   high: number;
+  /** The lowest number of the time. */
   low: number;
   /** The last number of the time. */
   close: number;

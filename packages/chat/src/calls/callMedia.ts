@@ -18,11 +18,13 @@ export type CallMediaValues = {
   microphoneError: MicError | undefined;
   /** Why there is no picture. Turning the camera on again tries again. */
   cameraError: CameraError | undefined;
+  /** Whether the microphone is muted. */
   muted: boolean;
   /** Off, the camera is let go: its light goes out. */
   cameraOff: boolean;
   /** The device in use, or the one that was chosen. */
   microphoneId: string | undefined;
+  /** The camera in use, or the one that was chosen. */
   cameraId: string | undefined;
 };
 
@@ -31,10 +33,13 @@ export type CallMediaCalls = {
   start: () => void;
   /** Lets both go. */
   stop: () => void;
+  /** Mutes the microphone, or turns it on again. */
   setMuted: (muted: boolean) => void;
+  /** Turns the camera off, or on again. */
   setCameraOff: (off: boolean) => void;
   /** Goes to another device: an id of `useCallDevices`. */
   setMicrophoneId: (id: string) => void;
+  /** Goes to another camera: an id of `useCallDevices`. */
   setCameraId: (id: string) => void;
 };
 

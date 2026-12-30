@@ -40,7 +40,7 @@ const PageTools = lazy(() => import('./PageTools'));
 }
 ```
 
-<!-- props: PageTools -->
+<!-- props: PageTools PickedColor -->
 
 ## フレームワークを使わない場合 {#without-a-framework}
 
@@ -131,4 +131,4 @@ export const seeAs = (el: HTMLElement, vision: Vision) => {
 - 別のオリジンのスタイルシートは、ブラウザーがページに読ませません。そこにある変数とメディアクエリは対象になりません
 - `<iframe>` の中は調べません
 
-<!-- translated from: 8cff98aeb774 -->
+<!-- translated from: 5eb9654156eb -->

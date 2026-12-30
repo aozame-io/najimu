@@ -120,7 +120,7 @@ export default function Own() {
 }
 ```
 
-<!-- props: DeviceFrame -->
+<!-- props: DeviceFrame OwnDevice -->
 
 ## 由应用自己放置屏幕 {#a-screen-that-your-app-places-itself}
 
@@ -177,6 +177,8 @@ export default function OwnScreen() {
 - `deviceTilt` 返回某个角度对应的 CSS `transform`。`tilted` 会画出从侧面看到的设备厚度
 - `TurnPad` 覆盖外层的整个元素，让用户转动设备。`deviceAngles` 包含有名称的角度的数值，`deviceAngleId` 查找某个角度的名称，可用于角度菜单。在有自己主题的页面中，请用 [`page={false}` 的 `UiProvider`](../theming.md#in-a-page-with-a-theme-of-its-own) 传入文字
 
-<!-- props: DeviceArt TurnPad -->
+<!-- props: DeviceArt TurnPad DeviceShape -->
 
-<!-- translated from: b79ec1ca91a5 -->
+<!-- props: DeviceAbout -->
+
+<!-- translated from: 4115d541d3f3 -->

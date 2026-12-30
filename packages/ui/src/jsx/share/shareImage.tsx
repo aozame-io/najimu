@@ -38,6 +38,7 @@ export type ShareImageProps = {
   picture?: string;
   /** `cover` fills the box and cuts the edges, `contain` shows all of the picture. */
   fit?: 'cover' | 'contain';
+  /** Light or dark colors. */
   theme?: 'light' | 'dark';
   /** Your own color for the line above the title: `#0a7d55`. */
   accent?: string;

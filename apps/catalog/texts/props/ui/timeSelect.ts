@@ -50,4 +50,10 @@ export default {
     ja: '月の名前と、年を先に置くかどうかを決める言語。',
     zh: '决定月份名称以及年份是否在前的语言。',
   },
+  'The last time of the list.': { ja: '一覧の最後の時刻。', zh: '列表中的最后一个时间。' },
+  'Called with the month, `2026-12`, or with `undefined` while a part is missing.': {
+    ja: '月を `2026-12` の形で渡します。足りない所がある間は `undefined` です。',
+    zh: '传入月份 `2026-12`，缺少某部分时传入 `undefined`。',
+  },
+  'The last month to choose.': { ja: '選べる最後の月。', zh: '可以选择的最后一个月。' },
 };

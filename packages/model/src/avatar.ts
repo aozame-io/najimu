@@ -12,12 +12,17 @@ export type ModelTerms = {
   commercial?: 'no' | 'personal' | 'yes';
   /** Changing it: not at all, for oneself, or also to pass on. */
   changes?: 'no' | 'own' | 'yes';
+  /** Whether the file may be passed on. */
   redistribution?: boolean;
   /** Whether its author has to be named. */
   credit?: boolean;
+  /** Whether it may be used to show violence. */
   violent?: boolean;
+  /** Whether it may be used to show sexual acts. */
   sexual?: boolean;
+  /** Whether it may be used for politics or religion. */
   political?: boolean;
+  /** Whether it may be used for antisocial or hateful things. */
   antisocial?: boolean;
   /** The name of a license, or the address of one. */
   license?: string;
@@ -27,7 +32,9 @@ export type ModelTerms = {
 export type ModelAvatar = {
   /** Which VRM it is: `0.x` or `1.0`. */
   version: '0.x' | '1.0';
+  /** The name of the person. */
   name: string;
+  /** Who made it. */
   authors: readonly string[];
   terms: ModelTerms;
 };

@@ -6,6 +6,7 @@ import type { Quote } from './quotes';
 
 /** One text in a thread: the comment itself, or a reply to it. */
 export type CommentEntry = {
+  /** Tells the entries apart. */
   id: string;
   /** Who wrote it. */
   name: string;
@@ -28,7 +29,9 @@ export type CommentEntry = {
 export type CommentPlace = { quote?: Quote };
 
 export type CommentThread<Place extends CommentPlace = CommentPlace> = {
+  /** Tells the threads apart. */
   id: string;
+  /** What in the file it is about. */
   place: Place;
   /** The comment, and the replies to it in order. */
   entries: readonly CommentEntry[];
@@ -42,9 +45,11 @@ export type CommentThread<Place extends CommentPlace = CommentPlace> = {
  * is rejected the viewer says so and keeps what was written.
  */
 export type Comments<Place extends CommentPlace = CommentPlace> = LoadProps & {
+  /** The comments, one thread for each place. */
   threads: readonly CommentThread<Place>[];
   /** Somebody commented on a place. Save it and add a thread. */
   onAdd?: (text: string, place: Place) => unknown;
+  /** Somebody replied to a thread. Save it and add it to its `entries`. */
   onReply?: (text: string, thread: CommentThread<Place>) => unknown;
   /** A thread was dealt with, or with `false` opened again. */
   onResolve?: (thread: CommentThread<Place>, resolved: boolean) => unknown;

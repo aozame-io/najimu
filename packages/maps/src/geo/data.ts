@@ -42,6 +42,7 @@ export type MapData = {
    * column of the table. Left out, `Country`.
    */
   heading?: Readonly<Record<string, string>>;
+  /** The outlines, one for each country or part. */
   shapes: readonly MapShape[];
 };
 

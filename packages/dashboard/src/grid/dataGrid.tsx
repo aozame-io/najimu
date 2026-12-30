@@ -26,7 +26,9 @@ import s from './dataGrid.module.css';
 const useWords = /* @__PURE__ */ wordsOf(enCommon);
 
 export type GridColumn<Row> = {
+  /** Tells the columns apart. */
   id: string;
+  /** The words at the top of the column. */
   title: string;
   /** The text of the cell: what is edited, and what is handed back changed. */
   value: (row: Row) => string;
@@ -48,6 +50,7 @@ export type DataGridProps<Row extends { id: string }> = LoadProps & {
   label: string;
   /** The first one names the row. */
   columns: readonly GridColumn<Row>[];
+  /** The rows, from top to bottom. */
   rows: readonly Row[];
   /** A cell was changed: put the text into the row, or refuse it by leaving the row as it is. */
   onEdit: (row: Row, column: string, value: string) => void;

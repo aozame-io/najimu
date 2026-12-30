@@ -33,4 +33,16 @@ export default {
     ja: 'カレンダーの横に並ぶ、1 回押すだけで選べる期間。`Last 7 days` や `This month` など。',
     zh: '日历旁边一按即选的时间段，如 `Last 7 days`、`This month`。',
   },
+  'Called with the day, or with `undefined` when it is empty or not typed to its end.': {
+    ja: '日を渡します。空か、入力の途中なら `undefined` です。',
+    zh: '传入日期，为空或未输入完时传入 `undefined`。',
+  },
+  'A few words below each of the two fields.': {
+    ja: '2 つの欄それぞれの下に出る補足。',
+    zh: '两个字段各自下方的说明。',
+  },
+  'Called with both days. One that is missing is `undefined`.': {
+    ja: '両方の日を渡します。まだ無いほうは `undefined` です。',
+    zh: '传入两个日期，缺少的一个为 `undefined`。',
+  },
 };

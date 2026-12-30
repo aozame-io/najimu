@@ -465,7 +465,9 @@ text apart into terms: `key`, `operator`, `value`, and `not` for a `-` before it
 With `follow` it stays at the newest line until the reader scrolls away. All lines are on the page, so the search of the browser finds
 them: show some thousand at most, and let people ask for a shorter time.
 
-<!-- props: LogView QueryField -->
+<!-- props: LogView QueryField LogLine QueryKey -->
+
+<!-- props: QueryTerm -->
 
 ## The parts of one request
 
@@ -502,7 +504,7 @@ export default function Checkout() {
 A span whose `parent` is not there is shown at the top, so a trace that is not complete yet can be read too. To add up many requests, use
 a [`FlameGraph`](../charts.md#where-the-time-went).
 
-<!-- props: TraceView -->
+<!-- props: TraceView TraceSpan -->
 
 ## What is wrong, and the goal
 
@@ -552,7 +554,7 @@ The states are `firing`, `pending`, `silenced` and `resolved`. The list says not
 `target` and `actual` are shares, not percentages: `0.999` is 99.9%. The number is never rounded up, so 99.89% does not look like a goal
 of 99.9% that was kept.
 
-<!-- props: AlertList ServiceGoal -->
+<!-- props: AlertList ServiceGoal AlertItem -->
 
 ## A whole page to copy
 

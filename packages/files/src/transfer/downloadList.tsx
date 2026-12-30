@@ -27,6 +27,7 @@ type DownloadCalls<T extends Download> = {
 export type DownloadListProps<T extends Download = Download> = DownloadCalls<T> & {
   /** What the list is, for screen readers: `Downloads`. */
   label: string;
+  /** The downloads to show. */
   items: readonly T[];
 };
 

@@ -18,6 +18,7 @@ export type CodeKind =
 
 /** What was read. Anyone can print a code: check the text before you act on it. */
 export type ScannedCode = {
+  /** What the code says. */
   text: string;
   /** One of `CodeKind`, or `unknown`. Some browsers read a `upc_a` as an `ean_13` that begins with 0. */
   kind: string;

@@ -13,4 +13,12 @@ export default {
     ja: '選べる最初と最後。`2026-12-22T09:00` の形か、その日全部なら日付だけ。',
     zh: '可选的最早和最晚时间：`2026-12-22T09:00`，或只写日期表示整天。',
   },
+  'Called with the day and the time, or with `undefined` while a part is missing.': {
+    ja: '日と時刻を渡します。足りない所がある間は `undefined` です。',
+    zh: '传入日期和时间，缺少某部分时传入 `undefined`。',
+  },
+  'The last that can be chosen, as in `min`.': {
+    ja: '選べる最後の日時。`min` と同じ書き方です。',
+    zh: '可以选择的最晚时间，写法与 `min` 相同。',
+  },
 };

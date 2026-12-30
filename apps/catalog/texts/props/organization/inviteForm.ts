@@ -38,4 +38,5 @@ export default {
     ja: '全員に付ける役割の id。',
     zh: '所有人得到的角色的 id。',
   },
+  'The addresses to invite.': { ja: '招待するメールアドレス。', zh: '要邀请的邮箱地址。' },
 };
