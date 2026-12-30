@@ -55,7 +55,7 @@ export default function Booking() {
 
 <!-- props: DatePicker DateField TimeField DateRangePicker DateRange -->
 
-## 带时间的日期 {#a-day-with-a-time}
+## 带时间的日期（DateTimePicker） {#a-day-with-a-time}
 
 `DateTimePicker` 用一个值表示两者：`2026-12-22T09:30`。两者齐全之前为 `undefined`。
 
@@ -80,7 +80,7 @@ export default function Publish() {
 
 <!-- props: DateTimePicker -->
 
-## 从列表中选择时间或月份 {#a-time-or-a-month-from-a-list}
+## 从列表中选择时间或月份（TimeSelect、MonthSelect） {#a-time-or-a-month-from-a-list}
 
 `TimeSelect` 在浏览器的列表里列出从 `min` 到 `max`、每隔 `step` 分钟的时间，用于营业时间或预约时段。`MonthSelect` 是一个月份列表和一个年份列表，用于不含日期的月份，例如卡片的到期月份。
 
@@ -339,4 +339,4 @@ export default function MovableSchedule() {
 
 <!-- props: Schedule ScheduleEvent -->
 
-<!-- translated from: 85ebd620d627 -->
+<!-- translated from: a0be22fdd2de -->

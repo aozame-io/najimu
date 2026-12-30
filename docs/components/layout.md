@@ -84,7 +84,7 @@ export default function Orders() {
 
 <!-- props: AppLayout -->
 
-## Beside and below
+## Beside and below (Stack) {#beside-and-below}
 
 `Stack` puts things below each other, and with `row` beside each other. No component has a margin of its own, so the space
 always comes from here.
@@ -109,7 +109,7 @@ A row goes on to the next line when there is no room, so it also works on a phon
 
 <!-- props: Stack -->
 
-## Columns
+## Columns (Grid) {#columns}
 
 `Grid` makes as many columns as fit. `Card` is a box around things that belong together.
 
@@ -140,7 +140,7 @@ export default function Products() {
 
 <!-- props: Grid Card -->
 
-## Two parts with a line to drag
+## Two parts with a line to drag (Splitter) {#two-parts-with-a-line-to-drag}
 
 `Splitter` puts a line between two parts that people drag to give one of them more room: a list and what is chosen in it, an editor and its preview. `value` is the share of the first part in percent, and the app keeps it.
 
@@ -197,7 +197,7 @@ export default function Members() {
 
 <!-- props: Card -->
 
-## Pictures to press
+## Pictures to press (PictureCard) {#pictures-to-press}
 
 `PictureCard` has a picture at the top and its name below, and is pressed as a whole: a template, a slide, a theme.
 
@@ -244,7 +244,7 @@ In a narrow place, up to about 160px, give it `size="s"`: more of the name has r
 
 <!-- props: PictureCard -->
 
-## A box that keeps its shape
+## A box that keeps its shape (AspectRatio) {#a-box-that-keeps-its-shape}
 
 `AspectRatio` keeps the shape of a picture, a video or a map at any width, so that the page does not jump when it arrives. What is
 in it fills the box and is cut at the edges.
@@ -268,7 +268,7 @@ export default function Cover() {
 
 <!-- props: AspectRatio -->
 
-## Headings and lines
+## Headings and lines (Heading, Separator) {#headings-and-lines}
 
 The size of a `Heading` follows from its `level`. Choose the level by where it is in the page, not by how large it should be. One
 `level={1}` on each page, and none skipped. `level={4}` is smaller than the text around it: for the parts of a narrow panel.
@@ -280,7 +280,7 @@ The size of a `Heading` follows from its `level`. Choose the level by where it i
 
 <!-- props: Heading -->
 
-## Supporting text
+## Supporting text (Muted, VisuallyHidden) {#supporting-text}
 
 `Muted` is for text that supports the text next to it, and `size="s"` makes it small. `VisuallyHidden` is read by screen readers and not shown. Use it where the eye sees something from the place
 or from a picture.

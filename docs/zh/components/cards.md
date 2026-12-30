@@ -138,7 +138,7 @@ export default function Concert() {
 
 <!-- props: Ticket -->
 
-## 你自己的卡片 {#your-own-card}
+## 你自己的卡片（TiltCard） {#your-own-card}
 
 `TiltCard` 是没有任何内容的卡片：正面和 `back` 都可以放任何内容。没有背面时，它会倾斜并弹回，但不会翻面。
 
@@ -159,4 +159,4 @@ export default function Library() {
 
 <!-- props: TiltCard -->
 
-<!-- translated from: 5f2ae9ac9b8d -->
+<!-- translated from: 77830f5bf31d -->

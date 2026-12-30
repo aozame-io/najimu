@@ -45,7 +45,7 @@ export default function Assistant() {
 
 <!-- props: Chat ChatMessages -->
 
-## 消息 {#messages}
+## 消息（ChatMessage） {#messages}
 
 `ChatMessage` 需要写消息的人的 `name`。屏幕阅读器会在正文之前读出它；在两人以上的对话中，加上 `named` 后名字会显示在消息上方。`mine` 把屏幕前的人的消息放到另一侧。`plain` 去掉气泡，用于包含标题、列表和代码的长回答。
 
@@ -103,7 +103,7 @@ export default function Streaming({ question, answer, isArriving, onAsk, onStop 
 正在加载更早的消息时，给 `ChatMessages` 传入 `loading`；没有加载成功时，传入 `error` 和 `onRetry`。它们显示在其他消息的上方。
 之后到达的更早消息不会像新消息那样被朗读。加载更早消息的按钮作为第一个子元素放入。
 
-## 输入框 {#the-field}
+## 输入框（ChatInput） {#the-field}
 
 `ChatInput` 随文字增高，最多十二行。
 
@@ -121,7 +121,7 @@ export default function Streaming({ question, answer, isArriving, onAsk, onStop 
 
 <!-- props: ChatInput -->
 
-## 文件 {#files}
+## 文件（ChatAttachment） {#files}
 
 传入 `onFiles` 后，输入框会出现文件按钮，也能接收粘贴或拖放到它上面的文件。文件由应用保存，上传到应用想要的地方，并在消息发送之前通过 `attachments` 显示。有 `attachments` 时，没有文字的消息也可以发送。
 
@@ -187,7 +187,7 @@ export default function Attached() {
 
 <!-- props: ChatAttachment -->
 
-## 建议 {#suggestions}
+## 建议（ChatSuggestions） {#suggestions}
 
 `ChatSuggestions` 用按钮显示用户可以说的话：用在对话开始时，或一次回答之后。`onChoose` 会收到被按下的那一条。可以立即发送，也可以通过 `value` 填入输入框。
 
@@ -213,4 +213,4 @@ export default function Suggestions() {
 
 <!-- props: ChatSuggestions -->
 
-<!-- translated from: 0c6ae4f7abf7 -->
+<!-- translated from: 3f8bacf6f8b6 -->

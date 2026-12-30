@@ -40,7 +40,7 @@ also has tables of the props, made from the source, with the types they need bel
 
 [Choosing](./choosing.md) says which one fits.
 
-- `Choice`, `Choices`, `ChoiceCard`, `Switch`, `SegmentedControl`: a few things, all in sight
+- `Checkbox`, `Radio`, `Choice`, `Choices`, `ChoiceCard`, `Switch`, `SegmentedControl`: a few things, all in sight
 - `Select`, `RichSelect`, `ListBox`, `ComboBox`, `MultiSelect`, `TreeSelect`: out of a list or a tree
 - `Slider`, `RangeSlider`, `Rating`: a value
 - `ColorPicker`, and `ColorGroup` with `ColorWheel`, `ColorPlane`, `ColorDisc`, `ColorTriangle`, `ColorSlider`, `ColorSwatches`, `ColorInput`, `ColorSample`, `ColorEyeDropper`, `ColorPopover`: [Colors](./colors.md)

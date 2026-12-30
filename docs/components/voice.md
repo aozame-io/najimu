@@ -157,7 +157,7 @@ To record a turn and send it as a file, in place of a stream, use `useRecorder` 
 
 <!-- props: MicrophoneOptions MicrophoneState -->
 
-## The shape alone
+## The shape alone (VoiceOrb) {#the-shape-alone}
 
 `VoiceOrb` is the shape without the rest: beside a name in a list of people, or in a screen of your
 own. Give it a `label` where no text beside it says the state.

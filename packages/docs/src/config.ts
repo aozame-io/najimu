@@ -131,6 +131,12 @@ export type DocsConfig = {
      * reader's question that needs it loads about 18 MB in the background, once, and not when the browser saves data.
      */
     meaning?: boolean | MeaningOptions;
+    /**
+     * Other words that readers type for a page or a heading, by its address in the original language:
+     * `{ 'components#a-dialog': ['modal', 'モーダル'] }`. They count in every language as the heading itself does. One
+     * for a heading that is not there stops the build.
+     */
+    synonyms?: Readonly<Record<string, readonly string[]>>;
   };
   /**
    * What the pages explain by its name, such as the components of a package. `llms.txt` then says which page has which, and
@@ -213,6 +219,7 @@ export type Docs = Readonly<{
   blocks: Readonly<Record<string, string | StaticBlock>>;
   isWide: (page: string) => boolean;
   searchMore: string | undefined;
+  synonyms: Readonly<Record<string, readonly string[]>>;
   /** Whether a page can be found by its meaning. Not there where that is off. */
   hasMeaning: ((page: string) => boolean) | undefined;
   /** The keys of the languages whose readers can find it so. */

@@ -130,7 +130,7 @@ A guide gets old when the screen changes. Three things help:
 
 A selector that is not valid finds nothing. It does not take the page down.
 
-## Make guides on the screen
+## Make guides on the screen (GuideEditor) {#make-guides-on-the-screen}
 
 `GuideEditor` makes the steps on the screen itself, for the people in your team who write guides and not code. `Guide` does not need it: an app that only shows guides leaves it out.
 
@@ -182,7 +182,7 @@ What is in an `<iframe>` or a shadow root cannot be chosen.
 
 <!-- props: GuideEditor GuideDraft -->
 
-## Explain single fields
+## Explain single fields (GuideTips) {#explain-single-fields}
 
 `GuideTips` shows a few words while the pointer or the focus is on something. Once on the page is enough:
 

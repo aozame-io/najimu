@@ -1,5 +1,5 @@
 /** @jsxImportSource #jsx */
-import { Choice, ChoiceCard, Choices, type ChoicesProps } from '@najimu/ui/preact';
+import { Checkbox, Choice, ChoiceCard, Choices, type ChoicesProps, Radio } from '@najimu/ui/preact';
 import type { Meta, StoryObj } from '@soroe/soroe';
 import { expect } from '@soroe/soroe/test';
 
@@ -12,6 +12,7 @@ import { inEnglish } from '../shared/language';
  *
  * - Group them in `Choices` and write the question in `label`. Every `radio` gets the same `name`
  * - For more than six options use `Select`; for on and off that works at once, `Switch`
+ * - `Checkbox` and `Radio` are `Choice` with its `type` set
  * - `ChoiceCard` is the same as a card, for a few choices that need a line of explanation each
  */
 const meta: Meta<ChoicesProps> = {
@@ -19,7 +20,7 @@ const meta: Meta<ChoicesProps> = {
   id: 'components-choice',
   parameters: { place: 'center' },
   component: Choices,
-  subcomponents: { Choice, ChoiceCard },
+  subcomponents: { Choice, Checkbox, Radio, ChoiceCard },
   args: { inline: false },
   argTypes: { children: { control: false } },
 };

@@ -6,7 +6,7 @@ import { renderToString } from 'preact-render-to-string';
 import { useId } from 'preact/hooks';
 
 import { excerpt, searchIn, tokenize } from '../src/search';
-import { searchEntries } from '../src/searchEntries';
+import { searchEntries, withSynonyms } from '../src/searchEntries';
 import { isNear } from '../src/view/navigation';
 import { ownIds } from '../src/view/ownIds';
 import type { Page } from '../src/view/page';
@@ -54,6 +54,19 @@ describe('検索', () => {
   test('1 文字でも当たる。漢字やかなは、似た別の語には当たらない', () => {
     expect(search('時').map(({ id }) => id)).toEqual(['ja/dates', 'ja/dates#range']);
     expect(search('予算')).toEqual([]);
+  });
+
+  test('本文に無い呼び名でも当たり、ぴったり同じなら先頭に来る', () => {
+    const entries = [
+      { id: 'ja/models', title: 'Model', text: 'model model model' },
+      { id: 'ja/overlays#a-dialog', title: 'ダイアログ', page: '重なり', text: '確かめる' },
+    ];
+    const synonyms = { 'overlays#a-dialog': ['modal', 'モーダル'] };
+    const named = searchIn(withSynonyms(entries, synonyms, 'ja')).withWords;
+    expect(named('modal')[0]?.id).toBe('ja/overlays#a-dialog');
+    expect(named('Moda')[0]?.id).toBe('ja/overlays#a-dialog');
+    expect(named('モーダル')[0]?.title).toBe('ダイアログ');
+    expect(searchIn(withSynonyms(entries, synonyms, undefined)).withWords('モーダル')).toEqual([]);
   });
 
   test('打った言葉とぴったり同じ題のページが、よく当たるほかのページより先に来る', () => {

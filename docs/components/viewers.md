@@ -5,7 +5,7 @@ Beside `@najimu/ui`, the code on this page needs `@najimu/files`; see [Packages]
 They show a file that is text, and never change it. Give them the text itself, not its address. For a PDF there is the
 [`PdfViewer`](../pdf.md), and for Markdown the [`Markdown`](../markdown.md) component.
 
-## A table as a spreadsheet shows it
+## A table as a spreadsheet shows it (CsvViewer) {#a-table-as-a-spreadsheet-shows-it}
 
 `CsvViewer` shows a CSV or TSV file: sorted by a press on a title, searched, and copied from.
 
@@ -57,7 +57,7 @@ Give it `comments`, and people can comment on its cells: [Comments on files](./c
 
 <!-- props: CsvTable -->
 
-## A tree of JSON
+## A tree of JSON (JsonViewer) {#a-tree-of-json}
 
 `JsonViewer` shows JSON as a tree that opens and closes.
 
@@ -115,7 +115,7 @@ export default function StoredFiles({ files, open, onOpen }: Props) {
 - `csvFiles` opens `.csv` and `.tsv`; `jsonFiles` opens `.json`, `.jsonl`, `.ndjson`, `.geojson` and `.webmanifest`
 - For other endings or props write your own with the same parts: `{ ...csvFiles, endings: ['txt'] }`
 
-## Rows from elsewhere
+## Rows from elsewhere (SheetView) {#rows-from-elsewhere}
 
 `SheetView` is the table of `CsvViewer` alone, without the search. Use it for rows that come from a database or a
 spreadsheet. `rows` are lists of texts, or how many rows there are and a function that gives the text of a cell.

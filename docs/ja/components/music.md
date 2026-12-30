@@ -72,7 +72,7 @@ export default function App({ children }: { children?: ReactNode }) {
   次の曲のボタンはどの設定でも別の曲へ進みます
 - 前の曲のボタンは曲の頭に戻します。曲が始まって 3 秒以内に押すと、1 つ前の曲へ移ります
 
-## バー {#the-bar}
+## バー（PlayerBar） {#the-bar}
 
 `PlayerBar` は、ジャケットと曲名、ボタン、再生位置の線、音量を表示します。幅が 640px より狭い所では、曲名、再生、次の曲だけになり、上の細い線で進み具合を示します。狭い所で使うときは `onOpen` を渡してください。ジャケットと曲名がボタンになり、残りの操作があるアプリの大きな画面を開けます。
 
@@ -83,7 +83,7 @@ export default function App({ children }: { children?: ReactNode }) {
 
 <!-- props: PlayerBar Player -->
 
-## 曲のリスト {#a-list-of-tracks}
+## 曲のリスト（TrackList） {#a-list-of-tracks}
 
 ```tsx file=src/Album.tsx live
 import { TrackList, type Track } from '@najimu/media/react';
@@ -136,7 +136,7 @@ export default function Covers() {
 
 <!-- props: Cover -->
 
-## 大きな画面 {#the-large-view}
+## 大きな画面（NowPlaying） {#the-large-view}
 
 `NowPlaying` はバーから開く画面です。ジャケット、曲名、再生位置の線、すべてのボタンが並び、その横に歌詞と次に再生する曲が出ます。幅が狭い所では 1 列になります。何も再生していない間は、ジャケットが少し小さくなります。
 
@@ -206,7 +206,7 @@ export default function Words() {
 
 <!-- props: Lyrics -->
 
-## アルバムのカード {#album-cards}
+## アルバムのカード（AlbumCard） {#album-cards}
 
 `AlbumCard` はアルバム、プレイリスト、アーティストのカードです。グリッドや横の列に並べて使います。
 
@@ -245,4 +245,4 @@ export default function Albums() {
 - 曲と曲の間には、次のファイルを読む分の短い間が空きます。切れ目なく再生することと、曲を重ねながら次へ移ることは、まだできません
 - `Lyrics` は行ごとに進みます。1 語ずつは追いません
 
-<!-- translated from: 8775a2e82efc -->
+<!-- translated from: 8889e373dd11 -->

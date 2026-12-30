@@ -31,7 +31,7 @@ A `Button` does not send a form unless it has `type="submit"`.
 
 <!-- props: Button IconButton -->
 
-## A link that looks like a button
+## A link that looks like a button (ButtonLink) {#a-link-that-looks-like-a-button}
 
 `ButtonLink` goes to another address. For all other links, use [`Link`](./navigation.md#links).
 
@@ -49,7 +49,7 @@ export default function GetStarted() {
 
 <!-- props: ButtonLink -->
 
-## On and off
+## On and off (ToggleButton) {#on-and-off}
 
 `ToggleButton` stays pressed. Its label is the same in both states: a screen reader says "Bold, pressed".
 
@@ -143,7 +143,7 @@ export default function CopyRow() {
 
 <!-- props: CopyOptions CopyState -->
 
-## Buttons that belong together
+## Buttons that belong together (ButtonGroup) {#buttons-that-belong-together}
 
 `ButtonGroup` joins buttons for one thing into one shape, such as back and forward. `label` says what they share. To choose one of
 several, use a [`SegmentedControl`](./choosing.md#one-of-a-few).

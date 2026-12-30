@@ -30,7 +30,7 @@ export default function Links() {
 
 <!-- props: Link -->
 
-## アプリのページ {#the-pages-of-an-app}
+## アプリのページ（NavList） {#the-pages-of-an-app}
 
 `NavList` はページへのリンクを並べ、ページの下に別のページを置くこともできます。開いているページには `current` を付けます。
 
@@ -145,7 +145,7 @@ export default function ShopSidebar() {
 
 <!-- props: Sidebar -->
 
-## 今いる場所 {#where-the-page-is}
+## 今いる場所（Breadcrumbs） {#where-the-page-is}
 
 ```tsx file=src/Crumbs.tsx live
 import { Breadcrumbs } from '@najimu/ui/react';
@@ -168,7 +168,7 @@ export default function Crumbs() {
 
 <!-- props: Breadcrumbs -->
 
-## 長い一覧のページ送り {#pages-of-a-long-list}
+## 長い一覧のページ送り（Pagination） {#pages-of-a-long-list}
 
 `href` でページごとのアドレスを作るので、JavaScript が読み込まれる前からリンクが使えます。`onChange` を渡すと、アプリが自分でページを切り替えます。
 
@@ -220,7 +220,7 @@ export default function Checkout() {
 
 <!-- props: Steps Step -->
 
-## 1 ページの中の切り替え {#views-of-one-page}
+## 1 ページの中の切り替え（Tabs） {#views-of-one-page}
 
 `Tabs` の `id` と `TabPanel` の `tabs` を同じにすると、中身とタブが結び付きます。
 
@@ -314,7 +314,7 @@ export default function OwnTabs() {
 
 <!-- props: TabList Tab -->
 
-## 開いているファイル {#files-that-are-open}
+## 開いているファイル（DocumentTabs） {#files-that-are-open}
 
 `DocumentTabs` は、エディターのファイルやノートのページなど、使う人が開いたものをタブで並べます。タブは 1 つずつ閉じられ、並べ替えもできます。
 
@@ -391,7 +391,7 @@ export default function OpenFiles() {
 
 <!-- props: DocumentTabs DocumentTab -->
 
-## 開閉 {#open-and-close}
+## 開閉（Accordion、Disclosure） {#open-and-close}
 
 `Disclosure` は、読みたい人だけが読む詳しい説明を隠します。`Accordion` は `Disclosure` を並べます。`name` を同じにすると、開くのは 1 つだけになります。読む人が開け閉めすると `onToggle` が呼ばれます。
 どちらも JavaScript が無くても動きます。
@@ -415,4 +415,4 @@ export default function Questions() {
 
 <!-- props: Disclosure Accordion -->
 
-<!-- translated from: 6d5249de8992 -->
+<!-- translated from: 729849ddb1d8 -->

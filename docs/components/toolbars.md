@@ -84,7 +84,7 @@ All tools take `size="s"`, for a narrow bar or the end of a row. Under a finger 
 
 <!-- props: ToolButton ToolLink ToolMenu MenuField Tool -->
 
-## One value in a bar
+## One value in a bar (ToolSelect) {#one-value-in-a-bar}
 
 `ToolSelect` is a tool that shows the chosen value and opens the list of values. `ToolMenu` turns several things on and off.
 

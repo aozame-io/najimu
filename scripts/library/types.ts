@@ -2,6 +2,7 @@
 import { dirname, join, normalize, resolve } from 'node:path';
 
 import { FRAMEWORKS, SOURCES, type Framework } from './compile';
+import { namedProps } from './namedProps';
 
 const ROOT = resolve(import.meta.dir, '../../packages');
 const HERE = 'types';
@@ -80,7 +81,8 @@ export async function declarationsOf(
       .filter(([path]) => used.has(path))
       .map(([path, dts]) => [
         path,
-        dts
+        // Preact and hono/jsx type some elements with an `or`, which an interface cannot be made from
+        (framework === 'react' ? namedProps(dts) : dts)
           .replaceAll('#jsx/', `${SOURCES[framework]}/`)
           .replaceAll('/jsx-dev-runtime', '/jsx-runtime')
           // The drawing of an icon

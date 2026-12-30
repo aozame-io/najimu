@@ -11,7 +11,7 @@
 
 どれも Escape で閉じ、フォーカスは元の場所に戻ります。
 
-## 操作の一覧 {#a-list-of-actions}
+## 操作の一覧（Menu） {#a-list-of-actions}
 
 ```tsx file=src/OrderMenu.tsx live=240
 import { LinkIcon, TrashIcon } from '@najimu/icons/react';
@@ -51,7 +51,7 @@ export default function OrderMenu() {
 
 <!-- props: Menu MenuItem -->
 
-### メニューの中のメニュー {#a-menu-in-a-menu}
+### メニューの中のメニュー（SubMenu） {#a-menu-in-a-menu}
 
 `SubMenu` は、横にさらに項目を開く項目です。右の矢印キーで中に入り、左の矢印キーか Escape で戻ります。
 
@@ -78,7 +78,7 @@ export default function PhotoMenu() {
 
 <!-- props: SubMenu -->
 
-## 自分で作ったものから開くメニュー {#a-menu-from-something-of-your-own}
+## 自分で作ったものから開くメニュー（MenuDetails） {#a-menu-from-something-of-your-own}
 
 `Menu` は自分のボタンを持っています。画像の付いた名前など、ほかのものから同じ一覧を開くには、`MenuDetails` に自分の `<summary>` と
 `MenuBody` を入れます。キー操作、Escape、外側のクリックは `Menu` と同じように動きます。
@@ -125,7 +125,7 @@ export default function SortMenu() {
 
 <!-- props: MenuDetails -->
 
-## 同じ操作を右クリックで {#the-same-actions-on-a-right-click}
+## 同じ操作を右クリックで（ContextMenu） {#the-same-actions-on-a-right-click}
 
 `ContextMenu` は、コンテキストメニューを求めた場所に `MenuItem` の一覧を開きます。右クリック、長押し、Shift+F10、メニューキーで開きます。
 
@@ -156,7 +156,7 @@ export default function FileCard() {
 
 <!-- props: ContextMenu -->
 
-## ダイアログ {#a-dialog}
+## ダイアログ（Dialog） {#a-dialog}
 
 ダイアログに `id` を付けます。同じ `opens` のボタンが開き、同じ `closes` のボタンが閉じます。状態を持つ必要はありません。
 
@@ -226,7 +226,7 @@ export default function Present() {
 
 <!-- props: Dialog -->
 
-## 消す前に確かめる {#ask-before-you-delete}
+## 消す前に確かめる（ConfirmDialog） {#ask-before-you-delete}
 
 `ConfirmDialog` は、何もしないほうのボタンにフォーカスがある状態で開きます。
 
@@ -307,7 +307,7 @@ export default function DeleteReport() {
 
 <!-- props: ConfirmDialog -->
 
-## 画面の端に出す {#at-the-side}
+## 画面の端に出す（Drawer） {#at-the-side}
 
 `Drawer` は、ウィンドウの端に出る `Dialog` です。
 
@@ -337,7 +337,7 @@ export default function OrderDetails() {
 
 <!-- props: Drawer -->
 
-## 小さい面 {#a-small-panel}
+## 小さい面（Popover） {#a-small-panel}
 
 ```tsx file=src/ViewSettings.tsx live=220
 import { Popover, Stack, Switch } from '@najimu/ui/react';
@@ -406,7 +406,7 @@ export default function NoteButton() {
 
 <!-- props: Popover -->
 
-## 短い補足 {#a-few-words-more}
+## 短い補足（Tooltip） {#a-few-words-more}
 
 ```tsx file=src/PublishHint.tsx live=140
 import { Button, Tooltip } from '@najimu/ui/react';
@@ -424,7 +424,7 @@ export default function PublishHint() {
 
 <!-- props: Tooltip -->
 
-## リンクの下のカード {#a-card-below-a-link}
+## リンクの下のカード（HoverCard） {#a-card-below-a-link}
 
 `HoverCard` は、ポインターかキーボードのフォーカスがリンクにある間、カードを出します。どんな人か、何のページかを書きます。
 
@@ -455,7 +455,7 @@ export default function OwnerLink() {
 
 <!-- props: HoverCard -->
 
-## すべての操作を名前で探す {#all-actions-by-name}
+## すべての操作を名前で探す（CommandPalette） {#all-actions-by-name}
 
 `CommandPalette` では、名前を打って操作を探します。ボタンと、アプリのショートカットで開けるようにします。
 
@@ -510,4 +510,4 @@ Esc キーか、外側を押すと閉じます。`keys` はショートカット
 
 <!-- props: CommandPalette Command -->
 
-<!-- translated from: 805b6ebab044 -->
+<!-- translated from: eea521208d23 -->
