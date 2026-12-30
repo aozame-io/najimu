@@ -2,6 +2,7 @@
 import { wordsOf } from '#core/internal';
 
 import type { FlowWords } from './flowWords';
+import type { SpreadWords } from './spreadWords';
 
 type Words = { loading: string; retry: string };
 
@@ -56,7 +57,7 @@ export const useTimeWords = /* @__PURE__ */ wordsOf(enTime);
 export const useNumberWords = /* @__PURE__ */ wordsOf(enNumbers);
 
 /** The words of this package in Japanese: `words={{ ja: chartsJa }}` on the provider. */
-export const chartsJa: Words & TimeWords & NumberWords & FlowWords = {
+export const chartsJa: Words & TimeWords & NumberWords & FlowWords & SpreadWords = {
   loading: '読み込み中',
   retry: 'やり直す',
   chartTime: '時刻',
@@ -77,9 +78,13 @@ export const chartsJa: Words & TimeWords & NumberWords & FlowWords = {
   chartHigh: '高値',
   chartLow: '安値',
   chartClose: '終値',
+  chartLowQuarter: '25% 点',
+  chartMedian: '中央値',
+  chartHighQuarter: '75% 点',
+  chartFar: '外れ値',
 };
 /** The words of this package in Simplified Chinese. */
-export const chartsZhHans: Words & TimeWords & NumberWords & FlowWords = {
+export const chartsZhHans: Words & TimeWords & NumberWords & FlowWords & SpreadWords = {
   loading: '正在加载',
   retry: '重试',
   chartTime: '时间',
@@ -100,4 +105,8 @@ export const chartsZhHans: Words & TimeWords & NumberWords & FlowWords = {
   chartHigh: '最高',
   chartLow: '最低',
   chartClose: '收盘',
+  chartLowQuarter: '下四分位数',
+  chartMedian: '中位数',
+  chartHighQuarter: '上四分位数',
+  chartFar: '离群值',
 };

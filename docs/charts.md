@@ -401,6 +401,36 @@ From `bins`, a percentile is worked out as if the numbers of a bin were spread e
 
 <!-- props: HistogramProps HistogramBin -->
 
+### How several kinds are spread
+
+`BoxPlot` compares how the numbers of several kinds are spread. Give it all the numbers of each kind; it works out the rest. The box holds the middle half of them, and the thick line in it is the
+median, which also stands at the end of the row. The thin lines reach the numbers that are at most 1.5 boxes away, and each number farther away is a point.
+
+```tsx file=src/MergeTimes.tsx live=260
+import { BoxPlot } from '@najimu/charts/react';
+
+const rows = [
+  { label: 'Features', values: [3, 5, 6, 8, 9, 11, 12, 14, 15, 18, 22, 26, 41] },
+  { label: 'Fixes', values: [0.5, 0.8, 1, 1.2, 1.5, 2, 2.2, 3, 3.5, 4, 6, 13, 19] },
+  { label: 'Documents', values: [1, 2, 2.5, 4, 5, 6, 7.5, 9, 9, 12] },
+];
+
+export default function MergeTimes() {
+  return (
+    <BoxPlot
+      label="Hours until it was merged"
+      rows={rows}
+      format={{ style: 'unit', unit: 'hour', maximumFractionDigits: 1 }}
+      xLabel="Kind"
+    />
+  );
+}
+```
+
+A kind with fewer than five numbers has no box, which would say more than is known: each of its numbers is a point. When one kind is far smaller than another, `log` makes room for both.
+
+<!-- props: BoxPlotProps BoxPlotRow -->
+
 ### Which state it was in
 
 `StateTimeline` shows when each of several things was in which state. A span without a `to` goes on until the next one starts. Where no span is, nothing is known, and that
@@ -679,6 +709,37 @@ export default function Checkout() {
 ```
 
 <!-- props: FunnelProps ChartItem -->
+
+### What made it more or less
+
+`Waterfall` shows how one number became another: what was added and what was taken away. Each bar begins where the one before ended. The last one is worked out from `start` and the `changes`,
+so it always fits them.
+
+```tsx file=src/SizeChanges.tsx live=280
+import { Waterfall } from '@najimu/charts/react';
+
+export default function SizeChanges() {
+  return (
+    <Waterfall
+      label="Size of the files"
+      start={{ label: 'Last week', value: 182.4 }}
+      changes={[
+        { label: 'packages/charts', value: 6.2 },
+        { label: 'packages/ui', value: 3.1 },
+        { label: 'packages/icons', value: -5.5 },
+        { label: 'Others', value: 0.6 },
+      ]}
+      end="This week"
+      format={{ style: 'unit', unit: 'kilobyte', maximumFractionDigits: 1 }}
+    />
+  );
+}
+```
+
+Next to a large number, small changes could not be seen. The bars then do not start at zero, and the first and the last fade out where they are cut off, so do not compare their lengths. With
+`min={0}` they always start at zero. More is not always better: `rising` and `falling` take other colors, and a plus or a minus stands at every change.
+
+<!-- props: WaterfallProps WaterfallChange -->
 
 ### From where to where
 
@@ -973,10 +1034,10 @@ Red and green do not mean bad and good here. They are two series like the others
 
 ## Without seeing the chart
 
-- Under a bar chart, a line chart and a heatmap, "Data table" opens the numbers as a table. That table is what screen readers read; the plot is
+- Under a bar chart, a line chart, a box plot and a heatmap, "Data table" opens the numbers as a table. That table is what screen readers read; the plot is
   hidden from them. `table={false}` takes the link away and keeps the table for screen readers.
 - `label` is the name of the chart and the caption of the table. `xLabel` is the heading of its first column.
-- `DonutChart`, `BarList`, `Treemap`, `Funnel`, `Sankey`, `HostMap` and `ServiceMap` are lists for screen readers, with every number written out. A `Gauge` is a meter, and a `FlameGraph` a tree.
+- `DonutChart`, `BarList`, `Treemap`, `Funnel`, `Waterfall`, `Sankey`, `HostMap` and `ServiceMap` are lists for screen readers, with every number written out. A `Gauge` is a meter, and a `FlameGraph` a tree.
 - The points of a scatter chart are also a list, where the arrow keys go from one to the next. The table has all of them.
 - A `TimeSeriesChart` is a slider along the time that says the numbers there. What happened, its `events`, is read before the table.
 - The names and numbers of `marks` are read before the table.

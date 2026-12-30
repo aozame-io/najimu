@@ -3,6 +3,7 @@
 export const MONITOR_JA: Readonly<Record<string, string>> = {
   Incident: '障害の印',
   Bars: '棒',
+  'Small Changes': '小さい増減',
   Logarithmic: '対数の軸',
   Together: 'カーソルをそろえる',
   Many: '十万個の数',
@@ -22,6 +23,7 @@ export const MONITOR_JA: Readonly<Record<string, string>> = {
 export const MONITOR_ZH: Readonly<Record<string, string>> = {
   Incident: '故障标记',
   Bars: '柱子',
+  'Small Changes': '小的增减',
   Logarithmic: '对数轴',
   Together: '光标联动',
   Many: '十万个数字',
