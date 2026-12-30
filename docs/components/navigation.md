@@ -30,7 +30,7 @@ export default function Links() {
 
 <!-- props: Link -->
 
-## The pages of an app
+## The pages of an app (NavList) {#the-pages-of-an-app}
 
 `NavList` shows them, with pages below pages. Mark the open one with `current`.
 
@@ -146,7 +146,7 @@ export default function ShopSidebar() {
 
 <!-- props: Sidebar -->
 
-## Where the page is
+## Where the page is (Breadcrumbs) {#where-the-page-is}
 
 ```tsx file=src/Crumbs.tsx live
 import { Breadcrumbs } from '@najimu/ui/react';
@@ -169,7 +169,7 @@ With more levels than `max`, those in the middle fold into a button that lists t
 
 <!-- props: Breadcrumbs -->
 
-## Pages of a long list
+## Pages of a long list (Pagination) {#pages-of-a-long-list}
 
 `href` makes the address of each page, so the links work before your JavaScript does. With `onChange`, your app
 changes the page itself.
@@ -224,7 +224,7 @@ export default function Checkout() {
 
 <!-- props: Steps Step -->
 
-## Views of one page
+## Views of one page (Tabs) {#views-of-one-page}
 
 The `id` of `Tabs` and the `tabs` of `TabPanel` are the same. That ties the view to its tab:
 
@@ -318,7 +318,7 @@ export default function OwnTabs() {
 
 <!-- props: TabList Tab -->
 
-## Files that are open
+## Files that are open (DocumentTabs) {#files-that-are-open}
 
 `DocumentTabs` has what the user opened: the files of an editor, the pages of a notebook. Each tab can be closed and put in another place.
 
@@ -397,7 +397,7 @@ Tabs can also go to other windows: see [Drag and drop](./drag-and-drop.md#other-
 
 <!-- props: DocumentTabs DocumentTab -->
 
-## Open and close
+## Open and close (Accordion, Disclosure) {#open-and-close}
 
 `Disclosure` hides details that only some readers want. `Accordion` puts several of them together. With the same
 `name`, the browser keeps only one of them open. Both work without JavaScript. `onToggle` says when the reader opens or closes one.

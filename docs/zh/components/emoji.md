@@ -83,7 +83,7 @@ export default function Remembered({ onSelect }: { onSelect: (emoji: string) => 
 
 每个表情符号都是带名称的按钮，每个分组都有标题。搜索时会读出找到的数量。
 
-## 打开选择器的按钮 {#button}
+## 打开选择器的按钮（EmojiButton） {#button}
 
 `EmojiButton` 在按下时把选择器绘制在弹出层里，焦点位于搜索框。选择后关闭，按 Escape 或点击别处也会关闭。加上 `keepOpen` 后，选择之后仍保持打开，可以连续选择。`label` 是按钮的名称，要写明它的用途。
 
@@ -129,4 +129,4 @@ export function AddReaction({ onReact }: { onReact: (emoji: string) => void }) {
 
 尚未提供的有：这三种语言以外的名称、繁体中文名称（`zh-Hant` 的区域设置会得到简体名称），以及应用自己的表情符号。
 
-<!-- translated from: 8581dbc2525b -->
+<!-- translated from: 3caf2d80da70 -->

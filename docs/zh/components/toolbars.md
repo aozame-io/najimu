@@ -83,7 +83,7 @@ export default function ViewTools() {
 
 <!-- props: ToolButton ToolLink ToolMenu MenuField Tool -->
 
-## 在工具栏中选一个值 {#one-value-in-a-bar}
+## 在工具栏中选一个值（ToolSelect） {#one-value-in-a-bar}
 
 `ToolSelect` 是显示已选值并打开值列表的工具。要开关多项，请用 `ToolMenu`。
 
@@ -108,4 +108,4 @@ export default function ZoomTool() {
 
 <!-- props: ToolSelect -->
 
-<!-- translated from: efa186f0ad9e -->
+<!-- translated from: fd06d92352ab -->

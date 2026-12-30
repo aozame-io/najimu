@@ -83,7 +83,7 @@ export default function Orders() {
 
 <!-- props: AppLayout -->
 
-## 横と縦に並べる {#beside-and-below}
+## 横と縦に並べる（Stack） {#beside-and-below}
 
 `Stack` は縦に、`row` を付けると横に並べます。どの部品も自分の余白（margin）を持たないので、間隔はいつも `Stack` で決まります。
 
@@ -107,7 +107,7 @@ export default function PageHead() {
 
 <!-- props: Stack -->
 
-## 列に並べる {#columns}
+## 列に並べる（Grid） {#columns}
 
 `Grid` は、入るだけの列を作ります。`Card` は、まとまりを囲む箱です。
 
@@ -138,7 +138,7 @@ export default function Products() {
 
 <!-- props: Grid Card -->
 
-## ドラッグできる線で分ける {#two-parts-with-a-line-to-drag}
+## ドラッグできる線で分ける（Splitter） {#two-parts-with-a-line-to-drag}
 
 `Splitter` は 2 つの部分の間に線を置きます。使う人は線をドラッグして片方を広げられます。一覧とそこで選んだもの、エディターとプレビューのような組み合わせに使います。`value` は最初の部分が取る広さをパーセントで書いた値で、アプリの側で持ちます。
 
@@ -195,7 +195,7 @@ export default function Members() {
 
 <!-- props: Card -->
 
-## 押せる絵 {#pictures-to-press}
+## 押せる絵（PictureCard） {#pictures-to-press}
 
 `PictureCard` は、上に絵、下に名前があり、全体を押せるカードです。ひな形、スライド、テーマなどに使います。
 
@@ -242,7 +242,7 @@ export default function Templates() {
 
 <!-- props: PictureCard -->
 
-## 形を保つ箱 {#a-box-that-keeps-its-shape}
+## 形を保つ箱（AspectRatio） {#a-box-that-keeps-its-shape}
 
 `AspectRatio` は写真・動画・地図の形をどの幅でも保ちます。読み込んだときにページが動きません。中のものは箱いっぱいに広がり、はみ出た分は切れます。
 
@@ -265,7 +265,7 @@ export default function Cover() {
 
 <!-- props: AspectRatio -->
 
-## 見出しと線 {#headings-and-lines}
+## 見出しと線（Heading、Separator） {#headings-and-lines}
 
 `Heading` の大きさは `level` で決まります。`level` は、見た目の大きさではなくページの中での位置で選んでください。`level={1}` は 1 ページに 1 つで、
 途中を飛ばしません。
@@ -279,7 +279,7 @@ export default function Cover() {
 
 <!-- props: Heading -->
 
-## 補足の文字 {#supporting-text}
+## 補足の文字（Muted、VisuallyHidden） {#supporting-text}
 
 `Muted` は隣の文字を補う文字です。`size="s"` で小さくなります。`VisuallyHidden` は、読み上げソフトだけが読み、画面には出ません。目で見れば場所や絵から分かることを、
 言葉にするときに使います。
@@ -290,4 +290,4 @@ export default function Cover() {
 
 アイコンは別のパッケージ `@najimu/icons` に入っています。一覧と部品での使い方は[アイコン](../icons.md)を見てください。
 
-<!-- translated from: 98b5d7fda1dc -->
+<!-- translated from: fe2dcd428d8c -->

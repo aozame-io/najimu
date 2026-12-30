@@ -2,7 +2,7 @@
 
 Beside `@najimu/ui`, the code on this page needs `@najimu/files`; see [Packages](../install.md#packages).
 
-## A message in the page
+## A message in the page (Notice) {#a-message-in-the-page}
 
 `Notice` is a sentence that the user should not miss, at the place it is about. It stays.
 
@@ -49,7 +49,7 @@ export default function PlanEnds() {
 
 <!-- props: Notice -->
 
-## A message that goes away
+## A message that goes away (Toast) {#a-message-that-goes-away}
 
 A toast says that something is done. Put `Toasts` around your app, inside `UiProvider`, and call `useToast` anywhere in it:
 
@@ -142,7 +142,7 @@ export default function OwnMessages() {
 
 <!-- props: ToastOptions Toast NoticeArea -->
 
-## Waiting
+## Waiting (Spinner, Skeleton, Progress) {#waiting}
 
 - `Progress`: you know how much is done
 - `Spinner`: you do not. Under a second, show nothing at all
@@ -173,7 +173,7 @@ With `text`, a `Progress` shows its label and the value in words over the bar: `
 
 <!-- props: Progress Spinner Skeleton -->
 
-## Progress as a ring
+## Progress as a ring (ProgressCircle) {#progress-as-a-ring}
 
 `ProgressCircle` is a `Progress` for places where a bar has no room, such as a card or a row. A large one can show a few
 characters in its middle. They are for the eye: screen readers get the value itself.
@@ -197,7 +197,7 @@ export default function Uploading() {
 
 <!-- props: ProgressCircle -->
 
-## Between pages
+## Between pages (PageProgress) {#between-pages}
 
 `PageProgress` is a line that runs along the top of the window while the app goes to another page. Put it once in the layout, and set `busy` from
 your router: with React Router it is `useNavigation().state !== 'idle'`.
@@ -240,7 +240,7 @@ export default function GoOn() {
 
 <!-- props: PageProgress -->
 
-## Downloads
+## Downloads (DownloadList) {#downloads}
 
 `useDownloads` fetches files, lets the browser save them, and keeps how far each one is. `DownloadList` shows them, with buttons to stop,
 to try again and to take away.
@@ -314,7 +314,7 @@ export default function OneDownload() {
 
 <!-- props: ReadProgress -->
 
-## How much there is
+## How much there is (Meter) {#how-much-there-is}
 
 `Meter` measures something with an end, such as storage. `text` is what is read out, so say there what the color says:
 
@@ -330,7 +330,7 @@ export default function Storage() {
 
 <!-- props: Meter -->
 
-## A state in a word
+## A state in a word (Badge) {#a-state-in-a-word}
 
 ```tsx file=src/States.tsx live
 import { Badge, Dot, Stack } from '@najimu/ui/react';
@@ -354,7 +354,7 @@ A `Dot` is only a color, so there is always a word next to it. `icon` puts an ic
 
 <!-- props: Badge Dot -->
 
-## Nothing, or an error
+## Nothing, or an error (Empty, ErrorBox) {#nothing-or-an-error}
 
 `Empty` stands where a list would be. Say what will be there, and how to get it: `title` says what is missing, the text says why or
 what to do, and `actions` holds the button that does it. An `icon` above them is only for the eye. `ErrorBox` shows a technical message in full, with
@@ -377,7 +377,7 @@ export default function NoOrders() {
 
 <!-- props: Empty ErrorBox -->
 
-## A page that cannot be shown
+## A page that cannot be shown (ErrorPage) {#a-page-that-cannot-be-shown}
 
 `ErrorPage` stands for a whole page that cannot be shown: the address leads nowhere, the reader may not see it, the server failed, the
 connection is gone. `kind` picks the drawing and the words, and the words come in the language of the `UiProvider`.
@@ -415,7 +415,7 @@ those who report the error or look into it. `details` stay folded until someone 
 
 <!-- props: ErrorPage -->
 
-## A part of a page that failed
+## A part of a page that failed (ErrorArt) {#a-part-of-a-page-that-failed}
 
 When only one part fails, the rest of the page still works. Keep the rest, and put a `compact` `ErrorPage` where the part would be. Its title is
 a `level` below the title of the page. With `alert`, a screen reader reads it when it appears: use that when it follows something the user did.
@@ -557,7 +557,7 @@ Components whose content you write yourself take none of these props: `Card`, `T
 `Timeline`, `Stat`. Put a `Loading`, a `LoadError` or a `Skeleton` inside them. A `Skeleton` says nothing, so one `VisuallyHidden` with
 `status` beside it says the words.
 
-## A form that is being saved
+## A form that is being saved (BusyArea) {#a-form-that-is-being-saved}
 
 While what the user did is under way, the form has to stay as it is: a second press must not send it twice, and a change made now would
 be lost or sent half. `BusyArea` goes around the form, or around the part of the page that waits.

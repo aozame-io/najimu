@@ -84,7 +84,7 @@ export default function Parcel() {
 
 屏幕阅读器不会把它们和输入框的名称一起读出，所以标签里也要写上单位。`after` 里还可以放一个小按钮，点击时只有按钮起作用。
 
-## 就地修改的文字 {#text-that-is-changed-where-it-stands}
+## 就地修改的文字（InlineEdit） {#text-that-is-changed-where-it-stands}
 
 `InlineEdit` 显示会变成输入框的文字，例如页面的标题或行里的名称。点击或按 Enter 开始编辑。按 Enter 或焦点离开输入框时保存，按 Escape 恢复原来的文字。
 
@@ -185,7 +185,7 @@ export default function Resume() {
 
 <!-- props: DropZone FileField RefusedFile -->
 
-### 选择文件的按钮 {#a-button-that-asks-for-files}
+### 选择文件的按钮（FileButton） {#a-button-that-asks-for-files}
 
 `FileButton` 是打开文件选择窗口的 `Button`，用于工具栏或放在其他按钮旁边。它把文件交给 `onFiles`，自己不保留，因此不适合用来提交文件的表单，那时请使用 `FileField`。
 
@@ -222,7 +222,7 @@ iPhone 和 iPad 上无法选择系统不认识的扩展名的文件，例如自�
 
 <!-- props: FileButton PickFilesOptions -->
 
-### 正在上传的文件 {#files-on-their-way}
+### 正在上传的文件（UploadList） {#files-on-their-way}
 
 `UploadList` 显示选中的文件：每个文件上传了多少、哪些失败了，以及停止、重试和移除的按钮。它本身不发送任何内容，发送由你的代码完成，
 并通过 `busy`、`progress`、`done` 和 `error` 告诉它状态。
@@ -276,4 +276,4 @@ export default function Attachments() {
 
 <!-- props: UploadList Upload -->
 
-<!-- translated from: 79dab3f006cb -->
+<!-- translated from: 97db5e213106 -->

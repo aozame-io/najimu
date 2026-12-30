@@ -361,7 +361,7 @@ export default function Sections() {
 
 <!-- props: DataTable Column Sort Table TableSection -->
 
-## 編集できる表 {#a-table-to-edit}
+## 編集できる表（DataGrid） {#a-table-to-edit}
 
 `DataGrid` は表計算のように使う表です。矢印キーでセルからセルへ動きます。Enter、F2、ダブルクリックのどれか、または文字を打つだけでセルを編集できます。Enter で変更を確定して下のセルへ、Tab で確定して隣のセルへ動き、Escape で変更を取り消します。
 
@@ -412,7 +412,7 @@ export default function StockGrid() {
 
 <!-- props: DataGrid GridColumn -->
 
-## 1 つのものの項目と値 {#facts-about-one-thing}
+## 1 つのものの項目と値（DataList） {#facts-about-one-thing}
 
 ```tsx file=src/Customer.tsx live
 import { DataList, Link } from '@najimu/ui/react';
@@ -432,7 +432,7 @@ export default function Customer() {
 
 <!-- props: DataList -->
 
-## フォルダ {#folders}
+## フォルダ（Tree） {#folders}
 
 ```tsx file=src/Files.tsx live
 import { FolderIcon } from '@najimu/icons/react';
@@ -619,7 +619,7 @@ export default function OrderList({ first, load }: Props) {
 
 行の一部しか持たない表は、並べ替えも絞り込みもできません。[サーバーに任せ](#when-your-server-sorts-and-filters)、並び順や絞り込みが変わったら最初の分から読み直します。
 
-### 行の中のボタン {#buttons-in-the-rows}
+### 行の中のボタン（List） {#buttons-in-the-rows}
 
 `actions` で、行の右端にボタンや `Menu` を置けます。文が長いと折り返し、ボタンは右端に残ります。`SortableList` でも使えます。スクリーンリーダーで区別できるように、ボタンの名前には行の名前を入れてください。
 
@@ -656,7 +656,7 @@ export default function Tasks() {
 
 <!-- props: List -->
 
-### 押せる行 {#rows-to-press}
+### 押せる行（RowButton） {#rows-to-press}
 
 `RowButton` は、全体を押せる行です。ページ、レイヤー、コメントなどに使います。幅は置いた場所いっぱいで、中に書いたものが 2 行目になります。
 
@@ -699,7 +699,7 @@ export default function Pages() {
 
 <!-- props: RowButton -->
 
-## 何千もの行 {#thousands-of-rows}
+## 何千もの行（VirtualList） {#thousands-of-rows}
 
 `VirtualList` は見えている行だけを描きます。行の高さはどれも同じです。
 
@@ -722,7 +722,7 @@ export default function VisitLog() {
 
 <!-- props: VirtualList -->
 
-## 自分で決める順番 {#an-order-of-the-users-own}
+## 自分で決める順番（SortableList） {#an-order-of-the-users-own}
 
 ```tsx file=src/Playlist.tsx live
 import { SortableList } from '@najimu/ui/react';
@@ -742,7 +742,7 @@ export default function Playlist() {
 
 <!-- props: SortableList -->
 
-## 列に並べたカード {#cards-in-columns}
+## 列に並べたカード（Board） {#cards-in-columns}
 
 `Board` は状態ごとに分けたタスクのように、カードを列に並べて見せます。カードはアプリの状態に 1 つの一覧として持ち、それぞれに列の id を書きます。同じ列のカードは一覧の順に並びます。
 
@@ -797,7 +797,7 @@ export default function Filters() {
 
 <!-- props: Tags -->
 
-## 人、コード、キー {#people-code-and-keys}
+## 人、コード、キー（Avatar、CodeBlock、Kbd） {#people-code-and-keys}
 
 ```tsx file=src/Small.tsx live
 import { Avatar, Code, CodeBlock, Kbd, Stack } from '@najimu/ui/react';
@@ -822,7 +822,7 @@ export default function Small() {
 
 <!-- props: Avatar CodeBlock Kbd Code -->
 
-## 何人かの人 {#several-people}
+## 何人かの人（AvatarGroup） {#several-people}
 
 `AvatarGroup` は何人かを狭い所に並べます。`max` を超えた分は数になり、読み上げソフトには言葉で伝わります。写真を読み込めなかった `Avatar` には
 頭文字が出ます。`square` はチームやプロジェクトに使います。
@@ -850,7 +850,7 @@ export default function Team() {
 
 <!-- props: AvatarGroup -->
 
-## 大事な数字 {#numbers-that-matter}
+## 大事な数字（Stat） {#numbers-that-matter}
 
 `Stat` は数字を 1 つ、名前と変化と一緒に見せます。`value` は読む人の国の書き方で書きます。`trend` の矢印は読み上げないので、向きは `change` の
 言葉で伝えます。増えるのがいつも良いとは限らないので、変化が良いか悪いかは `tone` で伝えます。
@@ -906,7 +906,7 @@ export default function LeadTime() {
 
 <!-- props: Stat -->
 
-## 起きたことと、その時刻 {#what-happened-and-when}
+## 起きたことと、その時刻（Timeline） {#what-happened-and-when}
 
 `Timeline` は起きたことを線に沿って並べる、順序のあるリストです。`tone` と `icon` は目で見るためのものなので、同じことを `title` の言葉でも伝えます。
 `RelativeTime` はある時刻を今からどれだけ離れているかで書きます。言葉はその言語のもので、指すと正確な日時が出ます。`now` を渡すとその時刻から数え、
@@ -940,7 +940,7 @@ export default function OrderHistory() {
 
 <!-- props: Timeline TimelineItem RelativeTime -->
 
-## 多くの出来事 {#many-events}
+## 多くの出来事（EventTimeline） {#many-events}
 
 `EventTimeline` は数百件の出来事に使います。1 行が 1 時間を表し、`unit` で 1 日か 1 週間にもできます。行の中の出来事は横に並ぶ点になり、行を
 押すと開いて言葉で出ます。何も起きなかった時間や日や週は 1 行にまとまります。
@@ -1036,7 +1036,7 @@ export default function Jobs() {
 
 <!-- props: EventTimeline TimelineEvent EventKind EventPeriod EventSpan -->
 
-## 検索と絞り込み {#searching-and-filtering}
+## 検索と絞り込み（FilterBar） {#searching-and-filtering}
 
 `FilterBar` は、一覧、カードのページ、地図など、表でないものも絞り込めます。`fields` の 1 つずつにボタンが付き、効いている条件は下に並んで、
 1 つずつ外せます。残った数は `count` で伝えます。`SearchField` は中に入れてください。
@@ -1110,7 +1110,7 @@ export default function Orders() {
 
 <!-- props: FilterBar FilterField FilterOption -->
 
-### 打っている間の候補 {#suggestions-while-typing}
+### 打っている間の候補（SearchBox） {#suggestions-while-typing}
 
 `SearchBox` は、検索する言葉の候補を出します。Enter を押すと、一覧にあってもなくても、打った言葉で検索します。一覧からだけ選んでもらうなら
 [`ComboBox`](./choosing.md#find-by-typing) を使ってください。
@@ -1141,7 +1141,7 @@ export default function ShopSearch() {
 
 <!-- props: SearchBox -->
 
-## 検索した言葉 {#words-that-were-searched-for}
+## 検索した言葉（Highlight） {#words-that-were-searched-for}
 
 `Highlight` は文の中の検索した言葉に印を付けます。大文字と小文字は区別しません。
 
@@ -1165,4 +1165,4 @@ export default function Results() {
 
 <!-- props: Highlight -->
 
-<!-- translated from: f879bb708cb5 -->
+<!-- translated from: b6a503bee1a3 -->

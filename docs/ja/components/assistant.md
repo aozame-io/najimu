@@ -73,7 +73,7 @@ export default function Reply() {
 - モデルは `Select` か `Menu` で選び、チャットの一覧は `NavList` で作る
 - 返事を書き直すボタンは `IconButton` で作り、`actions` の `CopyButton` の横に置く
 
-## アシスタントが考えたこと {#what-the-assistant-thought}
+## アシスタントが考えたこと（ChatReasoning） {#what-the-assistant-thought}
 
 `ChatReasoning` は考えたことを 1 行の下に折りたたみます。`streaming` を付けると開いていて、行には `Thinking` と出ます。届き終わると閉じます。ただし、使う人が自分で開け閉めしたあとは、そのままにします。かかった時間は `label` で伝えます。
 
@@ -91,7 +91,7 @@ export default function Reply() {
 
 渡したものと返ってきたものは children に入れます。ツールを押すまでは折りたたまれています。
 
-### 先に聞く {#asking-first}
+### 先に聞く（ChatTool） {#asking-first}
 
 `waiting` のツールに `onAllow` と `onDeny` を渡すと、`question` の下にボタンが 2 つ出ます。部品は何も動かさず、答えも持ちません。アプリがモデルに答えを伝え、次の `state` を決めます。元に戻せないこと、ほかの人に何かを送ること、お金がかかることは、動かす前に聞いてください。
 
@@ -99,7 +99,7 @@ export default function Reply() {
 
 <!-- props: ChatTool -->
 
-## 出典 {#sources}
+## 出典（ChatSources） {#sources}
 
 `ChatSources` は答えのもとになったページを並べます。順番は、答えの中で使う番号の順です。モデルはどんなアドレスでも書けます。リンクになるのはウェブ（`https:`、`http:`）かそのサイト自身のアドレスだけで、ほかは文字として出ます。`newTab` を付けると会話を開いたままにできます。
 
@@ -111,7 +111,7 @@ export default function Reply() {
 
 <!-- props: ChatBranch ChatFeedback -->
 
-## 質問を書き直す {#changing-a-question}
+## 質問を書き直す（ChatEdit） {#changing-a-question}
 
 `ChatEdit` は使う人のメッセージを書き直す間、そのメッセージの場所に置きます。フォーカスは入力欄から始まります。Ctrl か ⌘ を押しながら Enter で送り、Escape で元のままにします。`onSave` では、たいていアプリがそのメッセージよりあとを消して、モデルにもう一度聞きます。
 
@@ -210,4 +210,4 @@ export default function Parts({ parts, onAnswer }: Props) {
 
 文字が届いている間は、まわりの `ChatMessage` に `streaming` を付けます。読み上げソフトには、返事の全体が終わったときに 1 回だけ伝わります。
 
-<!-- translated from: cd196e226fb7 -->
+<!-- translated from: 49e9654ebfc0 -->

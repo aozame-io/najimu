@@ -2,7 +2,7 @@
 
 このページのコードには、`@najimu/ui` のほかに `@najimu/files` も要ります。[パッケージ](../install.md#packages)を見てください。
 
-## ページの中のお知らせ {#a-message-in-the-page}
+## ページの中のお知らせ（Notice） {#a-message-in-the-page}
 
 `Notice` は、見落としてほしくない文を関係のある場所に出します。時間がたっても消えません。
 
@@ -49,7 +49,7 @@ export default function PlanEnds() {
 
 <!-- props: Notice -->
 
-## 消えるお知らせ {#a-message-that-goes-away}
+## 消えるお知らせ（Toast） {#a-message-that-goes-away}
 
 トーストは終わったことを伝えます。`UiProvider` の中に `Toasts` を置いてアプリを囲むと、中のどこからでも `useToast` で出せます。
 
@@ -141,7 +141,7 @@ export default function OwnMessages() {
 
 <!-- props: ToastOptions Toast NoticeArea -->
 
-## 待っているとき {#waiting}
+## 待っているとき（Spinner、Skeleton、Progress） {#waiting}
 
 - `Progress`: どこまで進んだかが分かる
 - `Spinner`: どこまで進んだかが分からない。1 秒かからないなら、何も出さないほうがよいです
@@ -172,7 +172,7 @@ export default function Waiting() {
 
 <!-- props: Progress Spinner Skeleton -->
 
-## 輪で見せる進み具合 {#progress-as-a-ring}
+## 輪で見せる進み具合（ProgressCircle） {#progress-as-a-ring}
 
 `ProgressCircle` はカードや行のように棒を置く幅が無い所で使う `Progress` です。大きいものは真ん中に数文字を書けます。この文字は目で見るための
 もので、読み上げソフトには値そのものが伝わります。
@@ -196,7 +196,7 @@ export default function Uploading() {
 
 <!-- props: ProgressCircle -->
 
-## ページの間 {#between-pages}
+## ページの間（PageProgress） {#between-pages}
 
 `PageProgress` は、アプリが別のページへ移る間、ウィンドウの上端を走る線です。レイアウトに 1 つだけ置き、ルーターの状態を `busy` に渡します。
 React Router なら `useNavigation().state !== 'idle'` です。
@@ -239,7 +239,7 @@ export default function GoOn() {
 
 <!-- props: PageProgress -->
 
-## ダウンロード {#downloads}
+## ダウンロード（DownloadList） {#downloads}
 
 `useDownloads` はファイルを取ってきてブラウザーに保存させ、それぞれの進み具合を持ちます。`DownloadList` はその一覧で、止める、やり直す、
 一覧から外すためのボタンが付きます。
@@ -310,7 +310,7 @@ export default function OneDownload() {
 
 <!-- props: ReadProgress -->
 
-## どれだけあるか {#how-much-there-is}
+## どれだけあるか（Meter） {#how-much-there-is}
 
 `Meter` は、保存容量のように上限のある量を表します。読み上げられるのは `text` なので、色で伝えていることも `text` に書いてください。
 
@@ -326,7 +326,7 @@ export default function Storage() {
 
 <!-- props: Meter -->
 
-## 状態を一言で {#a-state-in-a-word}
+## 状態を一言で（Badge） {#a-state-in-a-word}
 
 ```tsx file=src/States.tsx live
 import { Badge, Dot, Stack } from '@najimu/ui/react';
@@ -350,7 +350,7 @@ export default function States() {
 
 <!-- props: Badge Dot -->
 
-## 空のときとエラー {#nothing-or-an-error}
+## 空のときとエラー（Empty、ErrorBox） {#nothing-or-an-error}
 
 `Empty` は、一覧に何も無いときに代わりに置きます。何が出る場所なのか、どうすれば出るのかを書いてください。`title` には何が無いのかを、文には理由かすることを書き、
 それをするボタンは `actions` に置きます。上に出す `icon` は目で見るためだけのものです。`ErrorBox` は、技術的なメッセージを改行も含めて全部
@@ -373,7 +373,7 @@ export default function NoOrders() {
 
 <!-- props: Empty ErrorBox -->
 
-## 出せないページ {#a-page-that-cannot-be-shown}
+## 出せないページ（ErrorPage） {#a-page-that-cannot-be-shown}
 
 `ErrorPage` は、ページ全体を出せないときに代わりに出します。アドレスの先に何も無い、読む人に見る権限が無い、サーバーが失敗した、接続が切れた、
 といった場合です。`kind` で絵と文が決まり、文は `UiProvider` の言語で出ます。
@@ -411,7 +411,7 @@ export default function Missing() {
 
 <!-- props: ErrorPage -->
 
-## ページの一部が失敗したとき {#a-part-of-a-page-that-failed}
+## ページの一部が失敗したとき（ErrorArt） {#a-part-of-a-page-that-failed}
 
 一部だけが失敗したなら、ページのほかの所は動いています。ほかの所は残し、失敗した部分の場所に `compact` の `ErrorPage` を置きます。題の `level` は
 ページの題より 1 つ下にします。`alert` を付けると、出たときに読み上げソフトが読み上げます。使う人の操作のあとに出るときに付けてください。
@@ -552,7 +552,7 @@ export function MemberList({ members, failed, reload }: Props) {
 中に `Loading`、`LoadError`、`Skeleton` のどれかを置いてください。`Skeleton` は何も読み上げないので、横に `status` 付きの `VisuallyHidden` を
 1 つ置き、そこに言葉を入れます。
 
-## 保存している間のフォーム {#a-form-that-is-being-saved}
+## 保存している間のフォーム（BusyArea） {#a-form-that-is-being-saved}
 
 使う人がした操作が続いている間は、フォームをそのままに保つ必要があります。もう一度押されると同じものが 2 回送られ、途中で変えた内容は消えるか、
 半分だけ送られるからです。`BusyArea` でフォームを囲みます。ページの一部を待たせるときは、その部分を囲みます。
@@ -636,4 +636,4 @@ await Bun.write('public/offline.html', `<!doctype html>${page.toString()}`);
 従います。ファイルは全部の部品のスタイルを含むので、100 KB ほどになります。500 のときはサーバーがこのファイルを送り、オフラインのときのためには
 サービスワーカーに持たせておきます。
 
-<!-- translated from: 688fbc0af1c8 -->
+<!-- translated from: c73cb297ad16 -->

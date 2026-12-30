@@ -146,7 +146,7 @@ export default function Concert() {
 
 <!-- props: Ticket -->
 
-## Your own card
+## Your own card (TiltCard) {#your-own-card}
 
 `TiltCard` is the card with nothing on it: put anything on its front, and on its `back`. Without a back it leans and
 swings back, but does not turn over.

@@ -82,7 +82,7 @@ export default function Orders() {
 
 <!-- props: AppLayout -->
 
-## 横向和纵向排列 {#beside-and-below}
+## 横向和纵向排列（Stack） {#beside-and-below}
 
 `Stack` 把内容纵向排列，加上 `row` 则横向排列。组件自身都没有外边距，所以间距始终由这里决定。
 
@@ -106,7 +106,7 @@ export default function PageHead() {
 
 <!-- props: Stack -->
 
-## 分列 {#columns}
+## 分列（Grid） {#columns}
 
 `Grid` 会放下尽可能多的列。`Card` 是把相关内容框在一起的盒子。
 
@@ -137,7 +137,7 @@ export default function Products() {
 
 <!-- props: Grid Card -->
 
-## 用可拖动的线分开 {#two-parts-with-a-line-to-drag}
+## 用可拖动的线分开（Splitter） {#two-parts-with-a-line-to-drag}
 
 `Splitter` 在两个部分之间放一条线，用户拖动它可以让其中一部分更宽：例如列表和其中选中的内容，编辑器和预览。`value` 是第一部分所占的百分比，由应用保存。
 
@@ -194,7 +194,7 @@ export default function Members() {
 
 <!-- props: Card -->
 
-## 可以按的图片 {#pictures-to-press}
+## 可以按的图片（PictureCard） {#pictures-to-press}
 
 `PictureCard` 上方是图片，下方是名称，整张卡片都可以按。用于模板、幻灯片、主题等。
 
@@ -241,7 +241,7 @@ export default function Templates() {
 
 <!-- props: PictureCard -->
 
-## 保持形状的盒子 {#a-box-that-keeps-its-shape}
+## 保持形状的盒子（AspectRatio） {#a-box-that-keeps-its-shape}
 
 `AspectRatio` 在任何宽度下都保持图片、视频或地图的形状，内容加载出来时页面不会跳动。里面的内容会填满盒子，超出的部分被裁掉。
 
@@ -264,7 +264,7 @@ export default function Cover() {
 
 <!-- props: AspectRatio -->
 
-## 标题和线条 {#headings-and-lines}
+## 标题和线条（Heading、Separator） {#headings-and-lines}
 
 `Heading` 的大小由 `level` 决定。请根据它在页面中的位置选择级别，而不是想要的大小。每个页面一个 `level={1}`，并且不要跳级。
 
@@ -277,7 +277,7 @@ export default function Cover() {
 
 <!-- props: Heading -->
 
-## 辅助文字 {#supporting-text}
+## 辅助文字（Muted、VisuallyHidden） {#supporting-text}
 
 `Muted` 用于补充旁边文字的文字，`size="s"` 会让它变小。`VisuallyHidden` 只由屏幕阅读器朗读，不会显示。当眼睛可以从位置或图片看出意思时，用它来写成文字。
 
@@ -287,4 +287,4 @@ export default function Cover() {
 
 图标在单独的包 `@najimu/icons` 中。列表以及在组件中的用法请看[图标](../icons.md)。
 
-<!-- translated from: 98b5d7fda1dc -->
+<!-- translated from: fe2dcd428d8c -->

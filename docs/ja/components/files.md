@@ -59,7 +59,7 @@ export default function MyFiles() {
 
 フォルダが先に並びます。列の見出しを押すとその列で並び、もう一度押すと逆の順になります。サーバーで並べ替えるときなど、並び順をアプリで持つには `sort` と `onSort` を渡します。`sort={null}` では、渡した順のまま出ます。
 
-## 移動とアップロード {#moving-and-uploading}
+## 移動とアップロード（FileBrowser） {#moving-and-uploading}
 
 `onMove` を渡すと、ファイルをリストの中のフォルダへドラッグできます。指ではドラッグにならず、スクロールします。ドラッグできない人もいるので、`menu` にも「移動」を入れ、フォルダの [`Tree`](./data.md) を入れた `Dialog` を開きます。
 
@@ -86,7 +86,7 @@ export default function Upload({ files, send }: Props) {
 
 <!-- props: FileBrowser DroppedFile -->
 
-## 選んだもの {#what-is-chosen}
+## 選んだもの（SelectionBar） {#what-is-chosen}
 
 `SelectionBar` には、選んだ数と、選んだものにできる操作が出ます。何も選んでいない間も置いたままにします。高さが変わらないのでリストが動かず、その間は `idle` が出ます。`DataTable` とも一緒に使えます。スマホで 1 行に入るのは短い操作 2 つくらいで、それより多いとバーが高くなります。残りは `Menu` に入れます。
 
@@ -127,7 +127,7 @@ export default function ChosenFiles() {
 
 <!-- props: SelectionBar -->
 
-## 中身を見る {#a-look-inside}
+## 中身を見る（FilePreview） {#a-look-inside}
 
 `FilePreview` はファイルをウィンドウいっぱいに見せます。ボタンと矢印キーで、ほかのファイルに移れます。部品が描くのは枠です。ファイルの中身は、アプリが種類に合わせて渡します。[`Image`](./media.md)、[`PdfViewer`](../pdf.md)、[`Markdown`](../markdown.md) などです。
 
@@ -260,7 +260,7 @@ export default function Details() {
 
 <!-- props: FileContent FileItem -->
 
-## サイズ {#sizes}
+## サイズ（FileThumbnail） {#sizes}
 
 `formatBytes` は、サイズをその言語の書き方にします。例: `1.8 MB`。Mac やディスクの表示と同じく、1 kB は 1,000 バイトです。Windows は 1,024 で数えるので、同じファイルでも少し小さい数になります。`fileKind` は名前から種類を決めます。`sortFiles` はファイルをリストと同じ順に並べます。プレビューで順に見ていくときに使います。
 
@@ -290,4 +290,4 @@ export default function Signs() {
 
 カタログに、ここの部品で作った見本の画面があります。上のフォルダへのリンク、アップロード、共有、移動、ゴミ箱、プレビューがそろっています。[ファイルをコピーし](https://github.com/aozame-io/najimu/tree/main/apps/catalog/stories/screens/files)、サーバーへのリクエストを `useStorage.ts` に書きます。
 
-<!-- translated from: 102eae11c537 -->
+<!-- translated from: 02a562b9177a -->

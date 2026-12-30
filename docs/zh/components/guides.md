@@ -130,7 +130,7 @@ export default function PageGuide({ steps }: { steps: GuideStep[] }) {
 
 无效的选择器只会被当作找不到，不会让页面崩溃。
 
-## 在屏幕上制作引导 {#make-guides-on-the-screen}
+## 在屏幕上制作引导（GuideEditor） {#make-guides-on-the-screen}
 
 `GuideEditor` 让团队中不写代码的人直接在屏幕上制作步骤。`Guide` 不依赖它：只显示引导的应用可以不使用它。
 
@@ -182,7 +182,7 @@ export default function GuideMaker() {
 
 <!-- props: GuideEditor GuideDraft -->
 
-## 说明单个输入框 {#explain-single-fields}
+## 说明单个输入框（GuideTips） {#explain-single-fields}
 
 `GuideTips` 在指针或焦点停留时显示简短的说明。每个页面放一个就够了：
 
@@ -210,4 +210,4 @@ export default function CostCenter() {
 
 <!-- props: GuideTips GuideTip -->
 
-<!-- translated from: 8936ce4b8d91 -->
+<!-- translated from: 8bacbf86018a -->

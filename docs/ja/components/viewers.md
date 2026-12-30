@@ -4,7 +4,7 @@
 
 テキストのファイルを見せる部品です。ファイルは変えません。ファイルのアドレスではなく、中身のテキストを渡します。PDF には [`PdfViewer`](../pdf.md)、Markdown には [`Markdown`](../markdown.md) があります。
 
-## 表計算ソフトのような表 {#a-table-as-a-spreadsheet-shows-it}
+## 表計算ソフトのような表（CsvViewer） {#a-table-as-a-spreadsheet-shows-it}
 
 `CsvViewer` は CSV と TSV のファイルを表で見せます。見出しを押すと並べ替えられ、検索とコピーもできます。
 
@@ -50,7 +50,7 @@ export default function Stock() {
 
 <!-- props: CsvTable -->
 
-## JSON のツリー {#a-tree-of-json}
+## JSON のツリー（JsonViewer） {#a-tree-of-json}
 
 `JsonViewer` は JSON を開閉できるツリーで見せます。
 
@@ -106,7 +106,7 @@ export default function StoredFiles({ files, open, onOpen }: Props) {
 - `csvFiles` は `.csv` と `.tsv` を、`jsonFiles` は `.json`、`.jsonl`、`.ndjson`、`.geojson`、`.webmanifest` を開きます
 - ほかの拡張子や props で使うときは、同じ部品で自分のビューアーを書きます。例: `{ ...csvFiles, endings: ['txt'] }`
 
-## ほかから来た行 {#rows-from-elsewhere}
+## ほかから来た行（SheetView） {#rows-from-elsewhere}
 
 `SheetView` は `CsvViewer` の表だけの部品で、検索はありません。データベースや表計算ソフトから来た行に使います。`rows` には、文字の配列を行ごとに渡すか、行の数と、セルの文字を返す関数を渡します。
 
@@ -139,4 +139,4 @@ export default function Numbers() {
 
 <!-- props: SheetView SheetColumn SheetMerge -->
 
-<!-- translated from: 59c1f6c64687 -->
+<!-- translated from: 6b3a1bfb73a3 -->

@@ -8,6 +8,7 @@ Najimu 是一套用于 React、Preact 和 hono/jsx 的组件，图标在 `@najim
 
 - [什么是 Najimu](./introduction.md): 它是什么、如何工作，以及什么时候别的更合适
 - [安装](./install.md): 各个包、`UiProvider`、与 Tailwind CSS 等重置样式的配合、浏览器
+- [从其他组件库迁移](./from-another-library.md): `Modal`、`Checkbox`、`variant` 等在 Najimu 中对应什么
 - [新增内容](./whats-new.md): 每个版本新增的内容
 - [升级](./upgrading.md): 升级到新版本时应用需要修改的地方
 
@@ -130,4 +131,4 @@ Najimu 是一套用于 React、Preact 和 hono/jsx 的组件，图标在 `@najim
 
 - [常见问题](./faq.md): 关于体积、浏览器和许可证等的简短回答
 
-<!-- translated from: cb3ca1f532ad -->
+<!-- translated from: 4409cdda64fa -->

@@ -64,7 +64,7 @@ a tap chooses.
 Folders come first. A press on the head of a column sorts by it, and a second press turns the order. To keep the order
 yourself, for example to ask the server for it, give `sort` and `onSort`. `sort={null}` leaves the files as they come.
 
-## Moving and uploading
+## Moving and uploading (FileBrowser) {#moving-and-uploading}
 
 With `onMove`, files are dragged onto a folder in the list. A finger scrolls instead, and not everyone can drag, so offer
 "Move" in the `menu` as well: a `Dialog` with a [`Tree`](./data.md) of the folders.
@@ -95,7 +95,7 @@ cannot be opened or moved.
 
 <!-- props: FileBrowser DroppedFile -->
 
-## What is chosen
+## What is chosen (SelectionBar) {#what-is-chosen}
 
 `SelectionBar` says how many are chosen, and has the actions for them. Leave it there while nothing is chosen: it keeps
 its height, so the list does not jump, and `idle` stands in it. It works with a `DataTable` too. On a
@@ -138,7 +138,7 @@ export default function ChosenFiles() {
 
 <!-- props: SelectionBar -->
 
-## A look inside
+## A look inside (FilePreview) {#a-look-inside}
 
 `FilePreview` shows a file over the whole window, and goes to the others with the buttons and the arrow keys. It draws
 the frame. What is in the file is yours, by its kind: an [`Image`](./media.md), a [`PdfViewer`](../pdf.md), a
@@ -277,7 +277,7 @@ export default function Details() {
 
 <!-- props: FileContent FileItem -->
 
-## Sizes
+## Sizes (FileThumbnail) {#sizes}
 
 `formatBytes` writes a size in the language: `1.8 MB`. 1 kB is 1,000 bytes, as on a Mac and on the label of a disk.
 Windows counts 1,024, so it says a little less for the same file. `fileKind` tells the kind from a name, and

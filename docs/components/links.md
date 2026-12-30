@@ -22,7 +22,7 @@ export default function Note() {
 }
 ```
 
-## What your page says
+## What your page says (ShareTags) {#what-your-page-says}
 
 Give `ShareTags` the title and the whole address of the page. It has to be in the `<head>` of the HTML that
 your **server sends**: the sites that read it run no JavaScript, so tags that an app adds in the browser are
@@ -88,7 +88,7 @@ signed-in people may read, from the title, the description and the picture.
 
 <!-- props: ShareInfo -->
 
-## The picture
+## The picture (ShareImage) {#the-picture}
 
 `ShareImage` draws a picture of 1200 by 630 pixels, the size that fits most sites. The words choose their own
 size, and what is too long is cut. Sites want a PNG or a JPEG, so something has to make one of it. With
@@ -136,7 +136,7 @@ export default function SharePicture() {
 
 <!-- props: ShareImage -->
 
-## The card in your app
+## The card in your app (LinkCard) {#the-card-in-your-app}
 
 `LinkCard` draws what it is given and asks nobody. The app asks for the page, on its server: a browser can
 seldom read the pages of other sites. While it waits, `loading` keeps the place, and the address can be followed
