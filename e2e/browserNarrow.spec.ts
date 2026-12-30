@@ -1,5 +1,5 @@
 /**
- * 狭い所で、お知らせと設定の行のボタンが、文字を細く押しつぶさないか。
+ * 狭い所で、お知らせと設定の行のボタンが、文字を細く押しつぶさないか。期間を選ぶ欄が 1 行に収まるか。
  * 折り返すかどうかは、中身の幅の決め方（割合の min-width を持つ中身）で決まるので、3 つのブラウザーで見る。
  */
 import { expect, test, type Locator } from '@playwright/test';
@@ -71,5 +71,38 @@ test.describe('the row of a setting in a window of 390px', () => {
     const [words, pressed] = [await boxOf(row), await boxOf(change)];
     expect(pressed.x).toBeGreaterThanOrEqual(words.x + words.width);
     expect(words.width).toBeGreaterThanOrEqual(128);
+  });
+});
+
+// A finger has larger text and a larger button than a mouse
+[true, false].forEach((hasTouch) => {
+  [360, 390].forEach((width) => {
+    test.describe(`a period in a window of ${String(width)}px, ${hasTouch ? 'touch' : 'mouse'}`, () => {
+      test.use({ viewport: { width, height: 700 }, hasTouch });
+
+      test('has both dates and the button in one row', async ({ page }) => {
+        await openStory(page, 'components-datepicker--from-to');
+        const from = page.getByRole('group', { name: 'From', exact: true });
+        // The room that is left in a phone, with 16px on both sides
+        await page.getByRole('group', { name: 'Your stay' }).evaluate((el, room) => {
+          el.style.width = `${String(room)}px`;
+        }, width - 32);
+        const [start, end, opener] = [
+          await boxOf(from),
+          await boxOf(page.getByRole('group', { name: 'To', exact: true })),
+          await boxOf(button(page, 'Open the calendar')),
+        ];
+        expect(end.x).toBeGreaterThanOrEqual(start.x + start.width);
+        // The ring of its focus is 4px wide with its gap, and does not touch the date
+        expect(opener.x).toBeGreaterThanOrEqual(end.x + end.width + 8);
+        expect(opener.y).toBeLessThan(start.y + start.height);
+        // Safari zooms the page into a field with smaller text
+        const size = await from
+          .getByRole('textbox')
+          .first()
+          .evaluate((el) => Number.parseFloat(getComputedStyle(el).fontSize));
+        expect(size).toBeGreaterThanOrEqual(16);
+      });
+    });
   });
 });

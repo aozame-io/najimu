@@ -99,6 +99,8 @@ export default {
       ignoreDependencies: ['@soroe/addon-a11y', '@soroe/addon-mdx'],
       project: part.project,
     },
+    // worker.ts は、convert.ts が URL で起こす
+    'packages/heic': { entry: ['pack.ts', 'src/worker.ts'], project: part.project },
     ...Object.fromEntries(PARTS.map((name) => [`packages/${name}`, part])),
   },
 } satisfies KnipConfig;

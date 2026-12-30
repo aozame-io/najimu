@@ -145,6 +145,7 @@ export function WidgetOnGrid(props: WidgetProps) {
         s['widget'],
         board.sizing?.spot.id === spot.id && s['is-sized'],
         isPicked && s['is-picked'],
+        isEditing && board.arrived === spot.id && s['is-new'],
       )}
       style={styleOf(spot)}
     >

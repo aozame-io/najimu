@@ -15,17 +15,20 @@ Najimu は 1 枚の HTML ファイルでも動きます。バンドラーも、�
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>Orders</title>
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@najimu/ui@0.2.0/styles.css" />
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/@najimu/ui@0.2.1-alpha.1/styles.css"
+    />
     <script type="importmap">
       {
         "imports": {
           "preact": "https://cdn.jsdelivr.net/npm/preact@11.3.0/dist/preact.mjs",
           "preact/hooks": "https://cdn.jsdelivr.net/npm/preact@11.3.0/hooks/dist/hooks.mjs",
           "preact/jsx-runtime": "https://cdn.jsdelivr.net/npm/preact@11.3.0/jsx-runtime/dist/jsxRuntime.mjs",
-          "@najimu/core/preact": "https://cdn.jsdelivr.net/npm/@najimu/core@0.2.0/preact.server.js",
-          "@najimu/core/preact/internal": "https://cdn.jsdelivr.net/npm/@najimu/core@0.2.0/preact.whole.js",
-          "@najimu/ui/preact": "https://cdn.jsdelivr.net/npm/@najimu/ui@0.2.0/preact.server.js",
-          "@najimu/icons/preact": "https://cdn.jsdelivr.net/npm/@najimu/icons@0.2.0/preact.js"
+          "@najimu/core/preact": "https://cdn.jsdelivr.net/npm/@najimu/core@0.2.1-alpha.1/preact.server.js",
+          "@najimu/core/preact/internal": "https://cdn.jsdelivr.net/npm/@najimu/core@0.2.1-alpha.1/preact.whole.js",
+          "@najimu/ui/preact": "https://cdn.jsdelivr.net/npm/@najimu/ui@0.2.1-alpha.1/preact.server.js",
+          "@najimu/icons/preact": "https://cdn.jsdelivr.net/npm/@najimu/icons@0.2.1-alpha.1/preact.js"
         }
       }
     </script>
@@ -79,7 +82,7 @@ Najimu は 1 枚の HTML ファイルでも動きます。バンドラーも、�
 
 - **スタイルシートは自分でリンクします。** `styles.css` には、すべての部品のスタイルと `--najimu-` の変数が入っています。リンクしないと
   部品は素の HTML の見た目になります
-- **バージョンは最後まで書きます。** `@najimu/ui` や `@latest` ではなく、`@najimu/ui@0.2.0` と書きます。1.0 まではバージョンによって props が変わることがあり、
+- **バージョンは最後まで書きます。** `@najimu/ui` や `@latest` ではなく、`@najimu/ui@0.2.1-alpha.1` と書きます。1.0 まではバージョンによって props が変わることがあり、
   ビルドし直さないページは動き続けなければならないからです。いちばん新しいバージョンは [npm](https://www.npmjs.com/package/@najimu/ui) で確かめられます。
   `@najimu` のパッケージのバージョンは、どれも同じです
 - **JSX の代わりに `h()` を使います。** JSX にはビルドが要ります。`<Button emphasis="strong">Save</Button>` は、ビルドすると
@@ -154,7 +157,7 @@ Build this page with Najimu (@najimu/ui), in one HTML file without a build step.
   stylesheet links (styles and typeface) and import map, with exact versions, and Preact's `h()`
   instead of JSX.
 - Every component has a page with examples and a table of its props. They are listed in
-  https://aozame-io.github.io/najimu/llms.txt. Read the page before using a component, and use
+  https://aozame-io.github.io/najimu/alpha/llms.txt. Read the page before using a component, and use
   no prop that is not in it.
 - Use the components for everything they cover (layout with Stack, Grid and Card; Heading; Button;
   FormField with TextField, Select, Switch; DataTable; Tabs; Dialog; Notice; Stat; Badge) and write
@@ -169,4 +172,4 @@ Build this page with Najimu (@najimu/ui), in one HTML file without a build step.
 - **オフライン。** ページは開くたびに CDN を必要とします
 - **型。** 書いた props は何にも検査されません。間違った prop はエラーにならずに無視されます
 
-<!-- translated from: 63f72290d85e -->
+<!-- translated from: 59ee8c763b8f -->

@@ -14,7 +14,6 @@ export type DashboardWords = {
   resized: (title: string, width: number, height: number) => string;
   /** Said when it should get smaller than what is in it. */
   smallest: (title: string) => string;
-  /** Shown at a widget that is pulled further than that. */
   /** Said after it came to other cells of a `WidgetDashboard`: `Orders, column 2, row 1`. */
   placed: (title: string, column: number, row: number) => string;
   /** The widgets that an app has, in a list beside the dashboard. */
@@ -35,6 +34,8 @@ export type DashboardWords = {
   widgetRow: string;
   widgetWidth: string;
   widgetHeight: string;
+  /** The button that adds one more like it. */
+  copyWidget: string;
   removeWidget: string;
   /** Said after it was taken away. */
   removed: (title: string) => string;
@@ -63,6 +64,7 @@ export const enDashboard: DashboardWords = {
   widgetRow: 'Row',
   widgetWidth: 'Width',
   widgetHeight: 'Height',
+  copyWidget: 'Duplicate',
   removeWidget: 'Remove from the dashboard',
   removed: (title) => `${title} removed`,
 };
@@ -91,6 +93,7 @@ export const jaDashboard: DashboardWords = {
   widgetRow: '上から',
   widgetWidth: '幅',
   widgetHeight: '高さ',
+  copyWidget: '複製',
   removeWidget: 'ダッシュボードから外す',
   removed: (title) => `${title}を外しました`,
 };
@@ -118,6 +121,7 @@ export const zhHansDashboard: DashboardWords = {
   widgetRow: '行',
   widgetWidth: '宽',
   widgetHeight: '高',
+  copyWidget: '复制一份',
   removeWidget: '从仪表盘移除',
   removed: (title) => `已移除${title}`,
 };

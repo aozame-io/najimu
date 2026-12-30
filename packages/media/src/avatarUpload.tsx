@@ -17,6 +17,7 @@ import {
 import { Camera, type Shutter } from './avatarCamera';
 import { ImageCrop } from './imageCrop';
 import { pickFiles, type StopEvent } from './pickFiles';
+import { useAccept } from './useAccept';
 import { useImageCrop } from './useImageCrop';
 import { enCrop } from './wordsCrop';
 
@@ -41,11 +42,11 @@ export type AvatarUploadProps = {
   type?: PictureType | readonly PictureType[];
   /** From 0 to 1, for WebP and JPEG. */
   quality?: number;
-  /** The files that can be chosen, as in HTML: `image/png,image/jpeg`. */
+  /** The files that can be chosen, as in HTML: `image/png,image/jpeg`. Left out, every picture, with HEIC where there is a decoder. */
   accept?: string;
   /** The largest file that is taken, in bytes. Photos are made smaller in the browser, so few apps need it. */
   maxFileSize?: number;
-  /** For a file the browser cannot show, such as HEIC: gets its address and gives the address or the bytes of a picture the browser can. It is asked only after the browser failed. */
+  /** For a file the browser cannot show, such as HEIC: gets its address and gives the address or the bytes of a picture the browser can. It is asked only after the browser failed. In place of `decodeImage` of the `UiProvider`. */
   decode?: ImageDecode | undefined;
   /** A button that takes a photo with the camera of the device, where it has one. */
   camera?: boolean;
@@ -68,8 +69,9 @@ type Shown = { over: string | undefined; address: string | undefined };
  * the new, small picture, without the place and the time a photo carries.
  */
 export function AvatarUpload(props: AvatarUploadProps) {
-  const { name, src, square = false, onSave, onRemove, size = 512, accept = 'image/*' } = props;
+  const { name, src, square = false, onSave, onRemove, size = 512 } = props;
   const { camera = false, disabled = false, maxFileSize } = props;
+  const accept = useAccept(props.accept, props.decode);
   const words = useWords();
   const locale = useLocale(undefined);
   const id = useId();
@@ -125,11 +127,8 @@ export function AvatarUpload(props: AvatarUploadProps) {
     if (!type.startsWith('image/') || !accepts({ name: picked.name, type }, accept)) {
       refuse(words.cannotRead);
     } else if (maxFileSize !== undefined && picked.size > maxFileSize) {
-      const most = new Intl.NumberFormat(locale, {
-        style: 'unit',
-        unit: 'megabyte',
-        maximumFractionDigits: 1,
-      });
+      const inMega = { style: 'unit', unit: 'megabyte', maximumFractionDigits: 1 } as const;
+      const most = new Intl.NumberFormat(locale, inMega);
       refuse(words.tooLarge(most.format(maxFileSize / MEGA)));
     } else {
       cut(picked);

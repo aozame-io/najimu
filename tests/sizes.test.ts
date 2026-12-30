@@ -46,6 +46,7 @@ describe('gzipped, in bytes', () => {
   /**
    * About a tenth above what it was on 2026-12-26. When one is over because the component can do more
    * now, raise it. When it only changed inside, look at what else came along.
+   * Every picture can ask the decoder of the app: some 800 with `Avatar`, 500 with `Image`.
    * About 100 of each are the check of the framework's version (scripts/library/oldest.ts)
    */
   const LIMITS = [
@@ -54,13 +55,13 @@ describe('gzipped, in bytes', () => {
     { what: 'Notice', from: 'ui', limit: 4000 },
     { what: 'ComboBox', from: 'ui', limit: 8800 },
     { what: 'DataTable', from: 'ui', limit: 16_200 },
-    { what: 'a usual app', from: 'ui', names: [...FORM, ...PAGE, ...OVER], limit: 29_500 },
+    { what: 'a usual app', from: 'ui', names: [...FORM, ...PAGE, ...OVER], limit: 30_600 },
     { what: 'BarChart', from: 'charts', limit: 6600 },
     { what: 'TimeSeriesChart', from: 'charts', limit: 10_600 },
     { what: 'Chat', from: 'chat', limit: 700 },
     { what: 'Schedule', from: 'dashboard', limit: 13_300 },
-    { what: 'FileBrowser', from: 'files', limit: 17_000 },
-    { what: 'Image', from: 'media', limit: 5500 },
+    { what: 'FileBrowser', from: 'files', limit: 17_600 },
+    { what: 'Image', from: 'media', limit: 6200 },
   ];
   test.each(LIMITS)('$what', async ({ what, from, names = [what], limit }) => {
     const size = zipped(await script(from, names));

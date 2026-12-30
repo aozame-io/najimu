@@ -3,7 +3,7 @@
 import { wordsOf } from '#core/internal';
 import { CheckIcon, CloseIcon, FileIcon } from '#icons';
 import { Button, IconButton, useLocale, VisuallyHidden, Progress, Spinner } from '#ui';
-import { enCommon, enActions, cx, Icon, isShown } from '#ui/internal';
+import { enCommon, enActions, cx, Icon, isShown, Picture } from '#ui/internal';
 
 import { useEnded, type Transfer, type TransferCalls, type TransferWords } from './transfer';
 
@@ -43,7 +43,7 @@ export function TransferRow<T extends Transfer>(props: RowProps<T>) {
           )}
         </span>
       ) : (
-        <img className={s['sign']} src={src} alt="" />
+        <Picture className={s['sign']} src={src} alt="" />
       )}
       <span className={s['text']}>
         <span className={s['name']}>{name}</span>

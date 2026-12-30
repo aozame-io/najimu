@@ -42,6 +42,7 @@ jobs:
       - run: mise run check
       # npm に出す形を全部作ってみる（公開のときに初めて落ちないように）
       - run: mise run pack
+      - run: bun scripts/release.ts tarballs
 
   examples:
     name: 見本を Chrome で動かす（${{ matrix.name }}）

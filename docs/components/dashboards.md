@@ -210,7 +210,7 @@ While `editing`:
 
 - **To add a widget**, drag its card from the list to where it should go: over the dashboard, the card turns into the widget. Or press the card: it then gets the first room there is. The same widget can be there several times
 - **To move and to resize it**, drag the widget, and any of its edges and corners. Over another widget, the two change places. Between two widgets there is always a little room, and one that gets larger pushes those below it down. Let go beside the dashboard, a widget goes to the nearest edge. <kbd>Esc</kbd> cancels
-- **To change what it shows**, press it. A panel opens with its title, your `fields`, its place and its size
+- **To change what it shows**, press it. A panel opens with its title, your `fields`, its place and its size. There, `Duplicate` adds one more with the same settings, and another button removes it
 - **With the keyboard**, the arrow keys on a widget move it, and on its corner they resize it. <kbd>Enter</kbd> opens its panel, and <kbd>Delete</kbd> removes it
 
 The list and the panel can be made wider by their edge, and closed. They stay at the sides in a narrow place too: the
@@ -224,6 +224,29 @@ Its picture in the list is the widget itself, small. Give it a `picture` when dr
 - `fields` are what people can set. For each you get a control in the panel, and its value in `settings` of `draw`. When `text`, `number`, `switch` and `select` are not enough, `editor` puts your own controls below them
 - `minSize` and `maxSize` are the least and the most it can be, in steps. The same in both, and it cannot be resized
 - A widget has the size that the user gave it. So give a chart or a `BarList` [`height="fill"`](../charts.md#as-high-as-its-place)
+
+### From a `Dashboard`
+
+What was saved with a [`Dashboard`](#arranging-the-widgets) counts in columns and rows, and here it counts in steps. This keeps the order, and makes a column 15 steps wide:
+
+```ts file=src/fromDashboard.ts
+import type { DashboardItem, WidgetPlace } from '@najimu/dashboard/react';
+
+export function widgetsFrom(items: readonly DashboardItem[]): WidgetPlace[] {
+  let [column, row, below] = [1, 1, 1];
+  return items.map(({ id, width = 1, height = 1 }) => {
+    const size = { width: width * 15, height: height * 10 };
+    // No room in this row: on to the next one
+    if (column + size.width > 61) [column, row] = [1, below];
+    const place = { id, widget: id, column, row, ...size };
+    column += size.width;
+    below = Math.max(below, row + size.height);
+    return place;
+  });
+}
+```
+
+`widget` is the name of the widget in `widgets`: here that is the `id` it had.
 
 ### A small widget shows less
 

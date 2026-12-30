@@ -4,6 +4,7 @@ import { wordsOf } from '#core/internal';
 import { useState } from '#jsx';
 
 import { cx } from '../../src/dom';
+import { Picture } from '../pictures/picture';
 import { enCommon } from '../words/wordsCommon';
 import { initials } from './initials';
 
@@ -30,11 +31,11 @@ export function Avatar({ name, src, size = 'm', square = false, isNamed = false 
   const className = cx(s['avatar'], size !== 'm' && s[`is-${size}`], square && s['is-square']);
   if (src !== undefined && failed !== src) {
     return (
-      <img
+      <Picture
         className={className}
         src={src}
         alt={isNamed ? '' : name}
-        onError={() => setFailed(src)}
+        onFail={() => setFailed(src)}
       />
     );
   }
