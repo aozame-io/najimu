@@ -63,6 +63,8 @@ export default function App({ children }: { children?: ReactNode }) {
 
 `Track` 有 `id` 和 `title`，还可以有 `artist`、`album`、`artwork`、`duration`（秒）、`src` 和 `disabled`。`disabled` 的曲子会显示在列表里，播放时会被跳过，例如尚未发布的曲子。
 
+<!-- props: PlayerOptions -->
+
 ## 随机播放和循环 {#shuffle-and-repeat}
 
 - 打开随机播放后，正在播放的曲子继续，其余曲子以打乱的顺序各播一次。关闭后，恢复列表的顺序
@@ -78,7 +80,7 @@ export default function App({ children }: { children?: ReactNode }) {
 - `actions` 把你的按钮放在音量之前；`noVolume` 不显示音量，用于手机
 - 打开的随机播放和循环带有强调色和一个点，并把状态告诉屏幕阅读器
 
-<!-- props: PlayerBar -->
+<!-- props: PlayerBar Player -->
 
 ## 曲目列表 {#a-list-of-tracks}
 
@@ -111,7 +113,7 @@ export default function Album() {
 - `actions` 给每一行放上你自己的按钮，例如菜单
 - `loading`、`error` 和 `onRetry`、`empty` 表示的状态与其他列表相同。继续获取时，已有的曲目会保留
 
-<!-- props: TrackList -->
+<!-- props: TrackList Track -->
 
 ## 封面 {#covers}
 
@@ -173,7 +175,7 @@ export default function Listening() {
 - `lyrics`、`actions`、`error`、`noVolume` 和 `noQueue` 决定里面显示什么。`onClose` 在顶部加一个返回的按钮
 - 四角是圆角，适合放在页面或对话框里。占满整个屏幕时传入 `fill`：它与所在容器一样高，四角为直角
 
-<!-- props: NowPlaying -->
+<!-- props: NowPlaying LyricLine -->
 
 ## 歌词 {#lyrics}
 
@@ -197,6 +199,7 @@ export default function Words() {
 - 指针或焦点在框内时，它不会自己移动，这样可以阅读和滚动歌词
 - 屏幕阅读器不会逐行读出正在唱的歌词：那会盖过歌曲。这些行可以像普通文字一样阅读
 - 请给框一个高度，或者由 `NowPlaying` 来设置
+- 如果要自己绘制歌词，`lineAt(lines, time)` 会告诉你正在唱第几行（从 0 开始），第一行之前为 `-1`
 
 <!-- props: Lyrics -->
 
@@ -239,4 +242,4 @@ export default function Albums() {
 - 曲子之间有读取下一个文件所需的短暂停顿。无缝播放和曲子之间的交叉淡化尚未实现
 - `Lyrics` 按行前进，不是按单个词
 
-<!-- translated from: 442fea078cd4 -->
+<!-- translated from: 8775a2e82efc -->

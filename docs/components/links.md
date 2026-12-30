@@ -84,7 +84,9 @@ export default function ShareButton() {
 Anyone who has the link sees the card, also in places where the link was passed on. Leave out what only
 signed-in people may read, from the title, the description and the picture.
 
-<!-- props: ShareTags -->
+<!-- props: ShareTags SharePicture -->
+
+<!-- props: ShareInfo -->
 
 ## The picture
 

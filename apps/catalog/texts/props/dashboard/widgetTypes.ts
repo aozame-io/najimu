@@ -132,4 +132,12 @@ export default {
       ja: '描く場所。ダッシュボードの上、ページ全体（`enlargeable`）、一覧の小さい画像のどれかです。',
       zh: '绘制的位置：仪表盘上、整个页面上（`enlargeable`），或列表中的小图片。',
     },
+  'What the widget keeps beside its `settings`, such as a list.': {
+    ja: 'ウィジェットが `settings` のほかに持つもの。リストなどです。',
+    zh: '小组件在 `settings` 之外保存的内容，例如列表。',
+  },
+  'How high it is when it is added, in cells.': {
+    ja: '足したときの高さ。マスで数えます。',
+    zh: '添加时的高度，以格为单位。',
+  },
 };

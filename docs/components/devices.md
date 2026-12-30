@@ -126,7 +126,7 @@ export default function Own() {
 }
 ```
 
-<!-- props: DeviceFrame -->
+<!-- props: DeviceFrame OwnDevice -->
 
 ## A screen that your app places itself
 
@@ -187,4 +187,6 @@ export default function OwnScreen() {
   `deviceAngleId` finds the name of an angle, for a menu of them. In a page with a theme of its own, it gets its words from a
   [`UiProvider` with `page={false}`](../theming.md#in-a-page-with-a-theme-of-its-own)
 
-<!-- props: DeviceArt TurnPad -->
+<!-- props: DeviceArt TurnPad DeviceShape -->
+
+<!-- props: DeviceAbout -->

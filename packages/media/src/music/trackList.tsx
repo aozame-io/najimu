@@ -24,6 +24,7 @@ import s from './trackList.module.css';
 const useWords = /* @__PURE__ */ wordsOf(enCommon, enMusic);
 
 export type TrackListProps = LookProps & {
+  /** The tracks, in the order of the list. */
   tracks: readonly Track[];
   /** The name of the list for screen readers: the title of the album or the playlist. */
   label: string;

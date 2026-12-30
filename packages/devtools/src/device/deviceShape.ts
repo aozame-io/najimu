@@ -14,11 +14,13 @@ export type DeviceKind =
 type Insets = { top: number; right: number; bottom: number; left: number };
 
 export type DeviceShape = {
+  /** What the device is drawn as. */
   kind: DeviceKind;
   /** The screen as it is seen: wider than high for a phone on its side. */
   screen: Size;
   /** The whole device, with what is around the screen. */
   width: number;
+  /** The height of the whole device. */
   height: number;
   /** A phone or a tablet on its side: drawn upright, then turned to the left. */
   isTurned: boolean;

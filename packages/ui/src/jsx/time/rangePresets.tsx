@@ -15,6 +15,7 @@ const useWords = /* @__PURE__ */ wordsOf(enActions);
 export type RangePreset = {
   /** `Last 7 days` */
   label: string;
+  /** The first and the last day of the period. */
   value: { start: string; end: string };
 };
 

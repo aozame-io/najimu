@@ -76,7 +76,9 @@ export default function ShareButton() {
 
 任何拿到链接的人都能看到卡片，链接被转发到的地方也一样。只有登录用户才能阅读的内容，不要写进标题、说明和图片。
 
-<!-- props: ShareTags -->
+<!-- props: ShareTags SharePicture -->
+
+<!-- props: ShareInfo -->
 
 ## 图片 {#the-picture}
 
@@ -165,4 +167,4 @@ export default function Attached() {
 
 <!-- props: LinkCard -->
 
-<!-- translated from: 6384c8f83e8b -->
+<!-- translated from: 6c6a08fe8047 -->

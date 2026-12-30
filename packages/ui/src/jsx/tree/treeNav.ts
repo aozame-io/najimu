@@ -5,7 +5,9 @@ import type { IconLike } from '../icons/icon';
 import { LIST_MOVES, moved } from '../select/listNav';
 
 export type TreeItem = {
+  /** Tells the items apart. */
   id: string;
+  /** The words that show. */
   title: string;
   icon?: IconLike;
   /** What is in it. An empty list is a folder with nothing in it. */

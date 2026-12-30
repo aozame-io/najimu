@@ -25,4 +25,12 @@ export default {
     ja: '候補が選ばれたとき。省くと、その題名を打ったのと同じように検索します。',
     zh: '选中了建议。省略时，会像输入了它的标题一样进行搜索。',
   },
+  'The words at first, while the field keeps them.': {
+    ja: 'はじめに入っている言葉。欄が値を持つときに使います。',
+    zh: '由字段自己保存时的初始文字。',
+  },
+  'Called with the words, each time they change.': {
+    ja: '言葉が変わるたびに、それを渡します。',
+    zh: '文字每次变化时传入。',
+  },
 };

@@ -5,11 +5,14 @@ import { selectorFor } from './guideSelector';
 
 /** A step that can be kept as JSON. A `Guide` takes it as it is. */
 export type GuideDraft = {
+  /** What the step is about, in a few words. */
   title: string;
+  /** What to do here, and why. */
   text?: string;
   /** A CSS selector. */
   target?: string;
   side?: GuideSide;
+  /** What the person has to do before the guide goes on: press the `target`, or fill it in. */
   action?: 'press' | 'fill';
 };
 

@@ -26,4 +26,8 @@ export default {
     ja: '狭いバーや行の終わりでは `s`。指で使う画面では高めです。',
     zh: '较窄的工具栏或行的末尾使用 `s`。用手指操作时会更高。',
   },
+  'What is chosen with it: its name for screen readers.': {
+    ja: '何を選ぶものか。読み上げソフトに伝わる名前です。',
+    zh: '用来选择什么：供屏幕阅读器使用的名称。',
+  },
 };

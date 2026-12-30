@@ -84,7 +84,7 @@ export default function Upload({ files, send }: Props) {
 
 正在上传的文件请立即放进 `items`，带上 `busy` 和从 0 到 1 的 `progress`。带有 `busy` 时，它不能被打开或移动。
 
-<!-- props: FileBrowser -->
+<!-- props: FileBrowser DroppedFile -->
 
 ## 所选内容 {#what-is-chosen}
 
@@ -258,7 +258,7 @@ export default function Details() {
 }
 ```
 
-<!-- props: FileContent -->
+<!-- props: FileContent FileItem -->
 
 ## 大小 {#sizes}
 
@@ -290,4 +290,4 @@ export default function Signs() {
 
 组件目录里有一个用这些组件搭建的示例：带有上级链接的文件夹、上传、共享、移动、回收站和预览。[复制它的文件](https://github.com/aozame-io/najimu/tree/main/apps/catalog/stories/screens/files)，并把你的请求写进 `useStorage.ts`。
 
-<!-- translated from: 51ba6e4734cd -->
+<!-- translated from: 102eae11c537 -->

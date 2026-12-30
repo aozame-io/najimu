@@ -17,4 +17,9 @@ export default {
       ja: "選べる枠の形。例: `[{ title: 'Square', ratio: 1 }, { title: '16:9', ratio: 16 / 9 }]`",
       zh: "可供选择的框的形状，例如 `[{ title: 'Square', ratio: 1 }, { title: '16:9', ratio: 16 / 9 }]`。",
     },
+  'Its name: `Square`, `16:9`.': {
+    ja: '名前。`Square` や `16:9` など。',
+    zh: '名称：`Square`、`16:9`。',
+  },
+  'Width by height.': { ja: '幅と高さの比。', zh: '宽高比。' },
 };

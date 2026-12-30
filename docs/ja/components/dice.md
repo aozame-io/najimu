@@ -75,6 +75,6 @@ export default function SharedDice() {
 
 音は鳴りません。一部のダイスを残すことや、1 個だけ振り直すこともできません。2 個のうち大きいほうを使うといった、ゲームごとのルールも入っていません。`onRoll` で 1 個ずつの目を受け取れるので、アプリで計算できます。
 
-<!-- props: Dice -->
+<!-- props: Dice DiceRoll -->
 
-<!-- translated from: 52cebaa0323c -->
+<!-- translated from: 96c3426923b0 -->

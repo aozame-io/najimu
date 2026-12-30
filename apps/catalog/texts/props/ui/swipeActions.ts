@@ -18,4 +18,8 @@ export default {
     zh: '一到三个，最常用的放在最后：它在边上。',
   },
   'The row itself.': { ja: '行そのもの。', zh: '行本身。' },
+  'The button was pressed. The row then goes back.': {
+    ja: 'ボタンが押されました。そのあと行は元の位置に戻ります。',
+    zh: '按下了按钮。之后该行会回到原位。',
+  },
 };

@@ -38,7 +38,7 @@ export default function Nearby() {
 - 浏览器询问和测量期间，按钮会等待。找到位置时，屏幕阅读器会读出来
 - 请始终留有别的办法，例如上面的输入框：很多人会拒绝，而电脑上的位置常常会差几公里
 
-<!-- props: LocationButton -->
+<!-- props: LocationButton CurrentLocation LocateOptions -->
 
 ## 应用得到什么 {#what-the-app-gets}
 
@@ -87,4 +87,6 @@ export default function WhereAmI() {
 
 `source` 可以用别的方式代替浏览器来获取位置：测试中的固定地点，或应用所在外壳提供的位置。
 
-<!-- translated from: eef0830f7066 -->
+<!-- props: CurrentLocationOptions CurrentLocationState -->
+
+<!-- translated from: 82409d8b3c5f -->

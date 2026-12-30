@@ -10,6 +10,7 @@ type Words = Pick<FilterWords, 'sinceDay' | 'untilDay'>;
 export type FilterField = {
   /** As the `id` of a column of a `DataTable`, or of what `filterRows` gets. */
   id: string;
+  /** The name of the field. */
   title: string;
   /** How it is filtered: a text, a range of numbers or of days, or choices to tick. */
   filter: FilterKind;

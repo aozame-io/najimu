@@ -84,7 +84,7 @@ export default function Upload({ files, send }: Props) {
 
 送っている途中のファイルもすぐに `items` に入れます。`busy` と、0 から 1 の `progress` を付けます。`busy` の間は、開くことも移動することもできません。
 
-<!-- props: FileBrowser -->
+<!-- props: FileBrowser DroppedFile -->
 
 ## 選んだもの {#what-is-chosen}
 
@@ -258,7 +258,7 @@ export default function Details() {
 }
 ```
 
-<!-- props: FileContent -->
+<!-- props: FileContent FileItem -->
 
 ## サイズ {#sizes}
 
@@ -290,4 +290,4 @@ export default function Signs() {
 
 カタログに、ここの部品で作った見本の画面があります。上のフォルダへのリンク、アップロード、共有、移動、ゴミ箱、プレビューがそろっています。[ファイルをコピーし](https://github.com/aozame-io/najimu/tree/main/apps/catalog/stories/screens/files)、サーバーへのリクエストを `useStorage.ts` に書きます。
 
-<!-- translated from: 51ba6e4734cd -->
+<!-- translated from: 102eae11c537 -->

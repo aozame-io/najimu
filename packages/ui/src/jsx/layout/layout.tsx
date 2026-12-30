@@ -35,6 +35,7 @@ export function Separator({ children }: SeparatorProps) {
 }
 
 export type VisuallyHiddenProps = {
+  /** What only screen readers get. */
   children: ReactNode;
   /** What changes in it is read at once. Keep it on the page while it is empty. */
   status?: boolean;

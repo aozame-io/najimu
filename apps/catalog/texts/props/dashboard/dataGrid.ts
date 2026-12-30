@@ -50,4 +50,5 @@ export default {
     ja: '題名がボタンになり、押すと `onSort` が呼ばれます。',
     zh: '标题变成按钮，按下会调用 `onSort`。',
   },
+  'The rows, from top to bottom.': { ja: '上から順に並ぶ行。', zh: '从上到下的各行。' },
 };

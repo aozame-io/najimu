@@ -22,6 +22,7 @@ export type RefreshButtonProps = {
   value?: string | null;
   /** The same at first, where the app does not keep it. Left out, never. */
   defaultValue?: string | null;
+  /** Another interval was chosen: `null` for never. */
   onChange?: ((value: string | null) => void) | undefined;
   /** What there is to choose. Left out, from 10 seconds to 15 minutes. */
   intervals?: readonly string[];

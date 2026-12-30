@@ -23,6 +23,7 @@ export type IncomingCallProps = LookProps & {
   onAnswer: () => void;
   /** With it, a button answers without the camera. */
   onAnswerWithoutCamera?: (() => void) | undefined;
+  /** The call was declined. */
   onDecline: () => void;
 };
 

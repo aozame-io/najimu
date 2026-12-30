@@ -88,7 +88,7 @@ export default function PhoneShop() {
 - They are links. Mark the page that is shown with `current`
 - `back` puts a link at the start of the bar on top, for a page that lies below another one. Its `label` says where it goes
 
-<!-- props: BottomNav -->
+<!-- props: BottomNav BottomNavItem -->
 
 ## A phone, a tablet or a computer
 
@@ -166,6 +166,8 @@ export const deviceOfRequest = (request: Request): Device =>
 
 An iPad is a Mac there, and becomes a `tablet` in the browser.
 
+<!-- props: DeviceSource -->
+
 ## Actions behind a row
 
 A phone app keeps what you do with a row of a list behind the row: a finger pushes the row aside. `SwipeActions` is such a
@@ -208,7 +210,7 @@ export default function Inbox() {
   [`ConfirmDialog`](./components/overlays.md#ask-before-you-delete), or do it and offer Undo in a `Toast`
 - A full swipe does not run an action by itself: it only shows them
 
-<!-- props: SwipeActions -->
+<!-- props: SwipeActions SwipeAction -->
 
 ## Your own height
 

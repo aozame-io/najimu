@@ -14,7 +14,9 @@ const useWords = /* @__PURE__ */ wordsOf(enTeams);
 
 /** A team, a department, or one person with the people who report to them. */
 export type OrgUnit = {
+  /** Tells the units apart. */
   id: string;
+  /** The name of the team, the department or the person. */
   title: string;
   /** Who leads it. */
   lead?: {

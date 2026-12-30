@@ -24,6 +24,7 @@ export type ColorPickerProps = {
   value?: string;
   /** The color at first, where the app does not keep it. Left out, black, as in HTML. */
   defaultValue?: string;
+  /** Another color was chosen. Called with it as `#rrggbb`, and with two more digits when it is not solid. */
   onChange?: ((value: string) => void) | undefined;
   /** The names of the parts: `{ h: 'Hue', s: 'Saturation', v: 'Brightness', hex: 'Hex' }`. */
   partLabels?: { h: string; s: string; v: string; hex: string };

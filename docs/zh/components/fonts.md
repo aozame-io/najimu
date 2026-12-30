@@ -88,6 +88,6 @@ export default function CommentedFont() {
 
 没有对应字符的字形（例如连字和小型大写字母）不会出现在列表中，也没有切换字体特性的开关。特性的名称列在详细信息里。
 
-<!-- props: FontViewer -->
+<!-- props: FontViewer FontInfo -->
 
-<!-- translated from: 7773b19a8a75 -->
+<!-- translated from: 168360d17c81 -->

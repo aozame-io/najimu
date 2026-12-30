@@ -76,7 +76,9 @@ export default function ShareButton() {
 
 カードはリンクを知っている人なら誰でも見られます。リンクが転送された先でも同じです。ログインした人だけに見せる内容は、題名、説明、画像に入れないでください。
 
-<!-- props: ShareTags -->
+<!-- props: ShareTags SharePicture -->
+
+<!-- props: ShareInfo -->
 
 ## 共有用の画像 {#the-picture}
 
@@ -165,4 +167,4 @@ export default function Attached() {
 
 <!-- props: LinkCard -->
 
-<!-- translated from: 6384c8f83e8b -->
+<!-- translated from: 6c6a08fe8047 -->

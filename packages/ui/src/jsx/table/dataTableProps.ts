@@ -5,8 +5,11 @@ import type { FilterKind } from './tableFilter';
 import type { CellValue, Filters, Sort } from './tableRows';
 
 export type Column<Row> = {
+  /** Tells the columns apart. */
   id: string;
+  /** The words at the top of the column. */
   title: string;
+  /** Draws the cell of a row. */
   cell: (row: Row) => ReactNode;
   /**
    * What the column is sorted and filtered by: a text, a number, or a day as `2026-12-22`. With it
@@ -52,16 +55,19 @@ export type DataTableProps<Row extends { id: string }> = MoreProps & {
   sort?: Sort | null | undefined;
   /** The order at first, while the table keeps it. */
   defaultSort?: Sort;
+  /** The person asked for another order. */
   onSort?: (sort: Sort) => void;
   /** Left out, the table keeps what the user filters by. */
   filters?: Filters | undefined;
   /** The filters at first, while the table keeps them. */
   defaultFilters?: Filters;
+  /** The person changed what the rows are narrowed to. */
   onFilter?: (filters: Filters) => void;
   /** The language whose order the text is sorted in: `ja`. Left out, it is that of the provider. */
   locale?: string;
   /** The ids of the chosen rows. With `onSelect`, each row has a checkbox. */
   selected?: readonly string[];
+  /** Called with the ids of all that are chosen now. */
   onSelect?: (selected: string[]) => void;
   /** `Choose all` */
   selectAllLabel?: string;
@@ -78,11 +84,13 @@ export type DataTableProps<Row extends { id: string }> = MoreProps & {
   expanded?: readonly string[] | undefined;
   /** Those that are open at first, while the table keeps them. */
   defaultExpanded?: readonly string[];
+  /** A row was opened or closed. Called with the ids of all that are open now, and with the id of that row. */
   onExpand?: ((expanded: string[], id: string) => void) | undefined;
   /** The ids of the columns that are hidden. Left out, the table keeps them. See `hideable`. */
   hidden?: readonly string[] | undefined;
   /** Those that are hidden at first, while the table keeps them. */
   defaultHidden?: readonly string[];
+  /** A column was hidden or shown again. Called with the ids of all that are hidden now. */
   onHide?: ((hidden: string[]) => void) | undefined;
   /** Shown when there are no rows: an `Empty`. */
   empty?: ReactNode;

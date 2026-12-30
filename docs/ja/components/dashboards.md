@@ -459,7 +459,9 @@ export default function ShopLogs() {
 `follow` を付けると、読む人がスクロールして離れるまで一番新しい行を見せ続けます。全部の行がページにあるので、ブラウザーの検索で見つかります。
 その分、出すのは多くても数千行にして、期間を短くして探してもらいます。
 
-<!-- props: LogView QueryField -->
+<!-- props: LogView QueryField LogLine QueryKey -->
+
+<!-- props: QueryTerm -->
 
 ## 1 つのリクエストの中身 {#the-parts-of-one-request}
 
@@ -496,7 +498,7 @@ export default function Checkout() {
 `parent` の処理がまだ届いていないものは一番上の段に出るので、途中のトレースも読めます。たくさんのリクエストを合計して見るときは
 [`FlameGraph`](../charts.md#where-the-time-went) を使います。
 
-<!-- props: TraceView -->
+<!-- props: TraceView TraceSpan -->
 
 ## 起きている問題と、目標 {#what-is-wrong-and-the-goal}
 
@@ -545,11 +547,11 @@ export default function Health() {
 
 `target` と `actual` はパーセントではなく割合です。99.9% は `0.999` と書きます。数は切り上げないので、99.89% が、守れた 99.9% のように見えることはありません。
 
-<!-- props: AlertList ServiceGoal -->
+<!-- props: AlertList ServiceGoal AlertItem -->
 
 ## 写して使えるページ {#a-whole-page-to-copy}
 
 Najimu のカタログの「Examples / Shop overview」に、出来上がったページがあります。上に期間、その下に 8 つのウィジェットがあり、足す、元に戻す、最初に戻す操作もできます。
 ソースは `apps/catalog/stories/screens/shop` にあります。
 
-<!-- translated from: a06cd93ba6a3 -->
+<!-- translated from: 231f7217bb07 -->

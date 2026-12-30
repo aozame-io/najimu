@@ -43,6 +43,8 @@ For a few parts in a page that has a theme of its own, see [`page={false}`](./th
 
 Set `lang` on the `<html>` element too. Browsers choose the shapes of Chinese and Japanese characters by it.
 
+<!-- props: Ui -->
+
 ## Words
 
 Some components say a few words themselves, for example the name of a button with only an icon. They are in English. Japanese (`ja`) and
@@ -118,6 +120,9 @@ export default function Typed() {
   );
 }
 ```
+
+A component of your own learns the same locale from `useLocale(locale)`: its own when it is given one, else that of `UiProvider`, else the
+`lang` of the page. Give the answer to `Intl`.
 
 `NumberField` is a field of the browser, so its decimal point follows the browser.
 

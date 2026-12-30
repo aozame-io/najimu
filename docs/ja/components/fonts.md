@@ -88,6 +88,6 @@ export default function CommentedFont() {
 
 合字やスモールキャピタルのように、対応する文字を持たない字形は一覧に出ません。フォントの機能を切り替えるスイッチもありません。機能の名前は詳細に並びます。
 
-<!-- props: FontViewer -->
+<!-- props: FontViewer FontInfo -->
 
-<!-- translated from: 7773b19a8a75 -->
+<!-- translated from: 168360d17c81 -->

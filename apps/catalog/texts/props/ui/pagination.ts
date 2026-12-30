@@ -21,4 +21,12 @@ export default {
       ja: "ページごとのアドレス。`(page) => '/orders?page=' + page` か、サーバーコンポーネントからも渡せる `/orders?page={page}`。リンクはクライアントの JavaScript より先に使えて、新しいタブでも開けます。",
       zh: "每一页的地址：`(page) => '/orders?page=' + page`，或服务器组件也能传递的 `/orders?page={page}`。链接在客户端 JavaScript 加载之前就能使用，也能在新标签页中打开。",
     },
+  'The name of the button to the page before, in place of `Previous page`.': {
+    ja: '前のページへ行くボタンの名前。`Previous page` の代わりに出します。',
+    zh: '前往上一页的按钮的名称，用来代替 `Previous page`。',
+  },
+  'The name of the button to the page after, in place of `Next page`.': {
+    ja: '次のページへ行くボタンの名前。`Next page` の代わりに出します。',
+    zh: '前往下一页的按钮的名称，用来代替 `Next page`。',
+  },
 };

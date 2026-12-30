@@ -41,6 +41,7 @@ export type ServiceLink = {
 export type ServiceMapProps = StateProps & {
   /** What the map shows, in a few words: its name for screen readers. */
   label: string;
+  /** The services, one for each box. */
   nodes: readonly ServiceNode[];
   /** Which calls which. Those between keys that are not in `nodes` are left out. */
   links: readonly ServiceLink[];

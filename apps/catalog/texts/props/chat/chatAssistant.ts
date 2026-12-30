@@ -62,4 +62,29 @@ export default {
     ja: 'リンクを新しいタブで開き、会話を残します。',
     zh: '在新标签页中打开链接，让对话保留。',
   },
+  'The person said no to a `waiting` tool.': {
+    ja: '`waiting` のツールを、利用者が断りました。',
+    zh: '用户拒绝了处于 `waiting` 的工具。',
+  },
+  'The name of the button that allows it.': {
+    ja: '許可するボタンの名前。',
+    zh: '允许按钮的名称。',
+  },
+  'The name of the button that says no.': { ja: '断るボタンの名前。', zh: '拒绝按钮的名称。' },
+  'The title of the page or the file.': {
+    ja: 'ページやファイルの題名。',
+    zh: '页面或文件的标题。',
+  },
+  'Whether the list is open at first.': {
+    ja: '一覧をはじめから開いておくか。',
+    zh: '列表一开始是否展开。',
+  },
+  'Where it is. Only an address of the web or of the site itself becomes a link.': {
+    ja: '出典の場所。リンクになるのは、Web のアドレスかサイト自身のアドレスだけです。',
+    zh: '来源的位置。只有网页地址或本站地址才会变成链接。',
+  },
+  'The name of the site, after the title: `example.com`.': {
+    ja: 'サイトの名前。題の後ろに出ます。`example.com` など。',
+    zh: '网站名称，显示在标题之后：`example.com`。',
+  },
 };

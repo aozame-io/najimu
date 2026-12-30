@@ -1,13 +1,16 @@
 import { useEffect, useMemo, useState } from '#jsx';
 
 export type CallDevice = {
+  /** The id the browser gives the device. */
   id: string;
   /** As the browser calls it. Empty where it does not say. */
   name: string;
 };
 
 export type CallDevicesState = {
+  /** The microphones there are now. */
   microphones: readonly CallDevice[];
+  /** The cameras there are now. */
   cameras: readonly CallDevice[];
   /** Empty too where the browser cannot send sound to another one, as on Android. */
   speakers: readonly CallDevice[];

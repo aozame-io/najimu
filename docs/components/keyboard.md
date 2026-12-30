@@ -176,7 +176,7 @@ export default function Moves() {
 Tab reaches the keyboard as one stop, and the arrow keys go from key to key, as a game pad or a remote control does. Enter or Space
 presses the key. The keys go from left to right in every language.
 
-<!-- props: Keyboard -->
+<!-- props: Keyboard KeyboardLayout KeyboardKeyParts -->
 
 ## Other shapes
 

@@ -12,6 +12,7 @@ export type CameraAsk = {
   side: CameraSide;
   /** The size of the picture, in pixels, for a device that is held sideways. */
   width: number;
+  /** The height of the picture, in pixels. */
   height: number;
   /** One camera and no other, by the name the browser gave it. */
   deviceId?: string | undefined;
@@ -23,6 +24,7 @@ export type Photo = {
   blob: Blob;
   /** In pixels. */
   width: number;
+  /** The height of the picture, in pixels. */
   height: number;
 };
 

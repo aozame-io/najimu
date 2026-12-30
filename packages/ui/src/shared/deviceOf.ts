@@ -9,6 +9,7 @@ export type Device =
 
 /** What tells the device: `navigator` itself, or on a server the `User-Agent` of the request. */
 export type DeviceSource = {
+  /** The `User-Agent` of the request, or `navigator.userAgent`. */
   readonly userAgent: string;
   /** An iPad says that it is a Mac. The fingers that it can feel at once tell them apart. */
   readonly maxTouchPoints?: number | undefined;

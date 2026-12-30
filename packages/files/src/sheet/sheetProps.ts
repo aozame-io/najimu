@@ -9,6 +9,7 @@ import type { SheetColumn, SheetStyle } from './sheetTypes';
 export type SheetViewProps = {
   /** What is in it, for screen readers. */
   label: string;
+  /** The columns, from left to right. */
   columns: readonly SheetColumn[];
   /** The texts of the cells, row by row; or how many rows there are and a function that gives a text. */
   rows:

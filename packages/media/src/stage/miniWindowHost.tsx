@@ -31,6 +31,7 @@ const useWords = /* @__PURE__ */ wordsOf(enCommon, enMedia);
 export type MiniWindowHostProps = {
   /** The corner the small window starts in. The person can move it. */
   corner?: MiniWindowCorner | undefined;
+  /** The app, with the places where the player can be. */
   children?: ReactNode;
 };
 

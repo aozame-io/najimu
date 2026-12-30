@@ -24,4 +24,10 @@ export default {
     ja: 'その部署での役職。「営業責任者」など。',
     zh: '在该部门的职位，例如“销售负责人”。',
   },
+  'Tells the departments apart.': { ja: '部署を見分けるもの。', zh: '用来区分各个部门。' },
+  'The name of the department.': { ja: '部署の名前。', zh: '部门的名称。' },
+  'The people, each with the department they are in.': {
+    ja: '人。それぞれに、入っている部署を書きます。',
+    zh: '人员，各自写明所属的部门。',
+  },
 };

@@ -17,4 +17,9 @@ export default {
     ja: 'そのボタンの名前。例: `(count) => count + " more levels"`',
     zh: '该按钮的名称：`(count) => count + " more levels"`。',
   },
+  'The words of the link: `Skip to the content`.': {
+    ja: 'リンクの言葉。`Skip to the content` など。',
+    zh: '链接的文字：`Skip to the content`。',
+  },
+  'The id of the content.': { ja: '本文の要素の id。', zh: '正文元素的 id。' },
 };

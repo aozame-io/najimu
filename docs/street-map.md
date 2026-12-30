@@ -422,7 +422,7 @@ network.
 
 ### StreetMap
 
-<!-- props: StreetMapProps -->
+<!-- props: StreetMapProps MapLocation -->
 
 A pin:
 
@@ -438,4 +438,4 @@ A pin:
 
 ### PlaceField
 
-<!-- props: PlaceFieldProps -->
+<!-- props: PlaceFieldProps FoundPlace -->

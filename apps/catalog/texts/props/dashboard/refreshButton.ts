@@ -26,4 +26,8 @@ export default {
     ja: '選べる間隔。省くと 10 秒から 15 分までです。',
     zh: '可选的间隔。省略时从 10 秒到 15 分钟。',
   },
+  'Another interval was chosen: `null` for never.': {
+    ja: '別の間隔が選ばれました。`null` なら自動では更新しません。',
+    zh: '选择了另一个间隔：`null` 表示从不。',
+  },
 };

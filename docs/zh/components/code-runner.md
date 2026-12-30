@@ -22,7 +22,7 @@ export default function Example() {
 - 只运行 JavaScript。不会把 TypeScript 和 JSX 转换成 JavaScript
 - 这个组件不显示代码。请在它上面放一个 `CodeBlock`，代码可以修改时放一个 `TextArea`
 
-<!-- props: CodeRunner -->
+<!-- props: CodeRunner CodeAllow CodeResult -->
 
 ## 在 Worker 中，还是在页面中 {#in-a-worker-or-in-a-page}
 
@@ -114,4 +114,6 @@ export async function check(code: string): Promise<boolean> {
 - `run.stop()` 结束仍在运行的东西：定时器，或 `html` 的页面
 - 只能在浏览器中使用，不能在服务器上使用
 
-<!-- translated from: b2b37bad64fc -->
+<!-- props: RunCodeOptions CodeRun -->
+
+<!-- translated from: 651ee12c1810 -->

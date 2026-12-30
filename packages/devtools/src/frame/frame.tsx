@@ -57,6 +57,7 @@ export type FrameProps = Pick<LookProps, 'className'> & {
   sandbox?: readonly FrameSandbox[] | false;
   /** The device features the page inside may use, as the `allow` attribute: `fullscreen; clipboard-write`. */
   allow?: string;
+  /** How much of the address of your page the page inside is told, as in HTML. */
   referrerPolicy?: ReferrerPolicy;
   /** `eager` loads it with the page. Otherwise it loads when it comes near the screen. */
   loading?: 'lazy' | 'eager';
@@ -95,6 +96,7 @@ export type FrameProps = Pick<LookProps, 'className'> & {
   awaitLink?: boolean;
   /** The words when the page did not come, instead of the frame's own. */
   fallback?: ReactNode;
+  /** The page inside has loaded. */
   onLoad?: () => void;
   /** The page did not come in time. */
   onError?: () => void;

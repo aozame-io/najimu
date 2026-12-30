@@ -93,4 +93,12 @@ export default {
       ja: "バーの始まりに置く、1 つ上へ戻るリンク。例: `{ href: '/orders', label: 'Orders' }`",
       zh: "放在栏开头、回到上一级的链接：`{ href: '/orders', label: 'Orders' }`。",
     },
+  'The pages at the side were opened or closed. Called with whether they are open now.': {
+    ja: '横のページの一覧が開いたか閉じました。今開いているかを渡します。',
+    zh: '侧边的页面列表已打开或关闭。传入现在是否打开。',
+  },
+  'The edge was moved. Called with the width in pixels.': {
+    ja: '境目が動きました。幅をピクセルで渡します。',
+    zh: '移动了边缘。传入以像素为单位的宽度。',
+  },
 };

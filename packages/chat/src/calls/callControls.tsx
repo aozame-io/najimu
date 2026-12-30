@@ -25,9 +25,11 @@ const useWords = /* @__PURE__ */ wordsOf(enCall);
 export type CallSwitches = {
   /** The microphone is muted. With `onMuteChange`, a button changes it. */
   muted?: boolean | undefined;
+  /** The microphone button was pressed. Called with whether it is to be muted now. */
   onMuteChange?: ((muted: boolean) => void) | undefined;
   /** The camera is off. With `onCameraOffChange`, a button changes it. */
   cameraOff?: boolean | undefined;
+  /** The camera button was pressed. Called with whether it is to be off now. */
   onCameraOffChange?: ((cameraOff: boolean) => void) | undefined;
 };
 
@@ -37,9 +39,11 @@ export type CallControlsProps = Omit<LookProps, 'size'> &
     label: string;
     /** The person shares a screen. With `onSharingChange`, a button changes it. */
     sharing?: boolean | undefined;
+    /** The button for sharing the screen was pressed. Called with whether to share now. */
     onSharingChange?: ((sharing: boolean) => void) | undefined;
     /** The person raised a hand. With `onHandRaisedChange`, a button changes it. */
     handRaised?: boolean | undefined;
+    /** The button with the hand was pressed. Called with whether the hand is up now. */
     onHandRaisedChange?: ((handRaised: boolean) => void) | undefined;
     /** What a button with a gear opens: `CallDevices`. */
     devices?: ReactNode;

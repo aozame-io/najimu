@@ -124,7 +124,7 @@ export default function Own() {
 }
 ```
 
-<!-- props: DeviceFrame -->
+<!-- props: DeviceFrame OwnDevice -->
 
 ## 画面の位置をアプリで決める {#a-screen-that-your-app-places-itself}
 
@@ -181,6 +181,8 @@ export default function OwnScreen() {
 - `deviceTilt` は、角度に合う CSS の `transform` を返します。`tilted` を付けると、横から見える端末の厚みも描きます
 - `TurnPad` は外側の要素全体に重なり、使う人が端末の向きを変えられるようにします。名前の付いた角度の値は `deviceAngles` にあります。`deviceAngleId` は角度から名前を探すので、角度を選ぶメニューに使えます。独自のテーマがあるページでは、[`page={false}` の `UiProvider`](../theming.md#in-a-page-with-a-theme-of-its-own) で言葉を渡してください
 
-<!-- props: DeviceArt TurnPad -->
+<!-- props: DeviceArt TurnPad DeviceShape -->
 
-<!-- translated from: b79ec1ca91a5 -->
+<!-- props: DeviceAbout -->
+
+<!-- translated from: 4115d541d3f3 -->

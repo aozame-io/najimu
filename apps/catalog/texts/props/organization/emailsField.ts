@@ -22,4 +22,8 @@ export default {
     ja: 'フォームで送るときの名前。アドレスごとに値を 1 つ送ります。',
     zh: '表单发送时的名称，每个地址对应一个值。',
   },
+  'Called with all the addresses, after each one that is added or taken away.': {
+    ja: 'アドレスを足すか外すたびに、全部のアドレスを渡します。',
+    zh: '每次添加或移除地址后，传入全部地址。',
+  },
 };

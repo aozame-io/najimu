@@ -17,6 +17,7 @@ export type SwipeAction = {
   icon?: IconLike;
   /** `danger` for what takes something away. */
   tone?: 'neutral' | 'danger';
+  /** The button was pressed. The row then goes back. */
   onPress: () => void;
 };
 

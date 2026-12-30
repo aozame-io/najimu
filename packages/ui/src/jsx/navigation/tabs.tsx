@@ -33,7 +33,10 @@ export function TabList({ accent, vertical = false, className, style, ...props }
   );
 }
 
-export type TabProps = SafeProps<'button'> & { selected: boolean };
+export type TabProps = SafeProps<'button'> & {
+  /** Whether this is the tab that shows. */
+  selected: boolean;
+};
 
 /** One tab. The Tab key goes to the selected one; the arrows, Home and End go to the others. */
 export function Tab({ selected, className, ...props }: TabProps) {
@@ -63,7 +66,9 @@ export type TabsProps<Id extends string = string> = Pick<Look, 'accent'> & {
   label: string;
   /** A tab with `disabled` is in the row, and can be neither chosen nor reached with the keys. */
   items: readonly { id: Id; title: ReactNode; disabled?: boolean }[];
+  /** The id of the tab that shows. */
   selected: Id | undefined;
+  /** Another tab was chosen. Called with its id. */
   onSelect: (id: Id) => void;
   /**
    * One below the other, at the side of the view: the up and down arrows go through them then. For a few
@@ -112,6 +117,7 @@ export type TabPanelProps = {
   tabs: string;
   /** The selected tab, which names the view. */
   selected: string;
+  /** The view of the selected tab. */
   children: ReactNode;
 };
 

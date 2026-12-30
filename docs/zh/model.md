@@ -226,6 +226,6 @@ export default function Files({ files, open, onOpen }: Props) {
 
 ## Props {#props}
 
-<!-- props: ModelViewerProps -->
+<!-- props: ModelViewerProps ModelInfo ModelAvatar ModelTerms -->
 
-<!-- translated from: 28333cf93ef7 -->
+<!-- translated from: 771b83d4a7ce -->

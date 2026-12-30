@@ -11,7 +11,9 @@ import { isWholeDay, type ScheduleView, type Times } from './scheduleTimes';
 import s from './schedule.module.css';
 
 export type ScheduleEvent = {
+  /** Tells the events apart. */
   id: string;
+  /** What it is, in a few words. */
   title: string;
   /**
    * `2026-12-22T09:30`, as the clock on the wall shows it, or `2026-12-22` for whole days. Both ends

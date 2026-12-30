@@ -306,6 +306,10 @@ export default function OneDownload() {
 
 <!-- props: DownloadList DownloadStatus Download -->
 
+<!-- props: DownloadsOptions DownloadsState -->
+
+<!-- props: ReadProgress -->
+
 ## どれだけあるか {#how-much-there-is}
 
 `Meter` は、保存容量のように上限のある量を表します。読み上げられるのは `text` なので、色で伝えていることも `text` に書いてください。
@@ -482,7 +486,7 @@ export default function Members() {
 }
 ```
 
-<!-- props: Loading LoadError -->
+<!-- props: Loading LoadError LoadProps -->
 
 取ってきた中身を見せる部品は同じ prop を受け取るので、まわりに何かを置く必要はありません。
 
@@ -632,4 +636,4 @@ await Bun.write('public/offline.html', `<!doctype html>${page.toString()}`);
 従います。ファイルは全部の部品のスタイルを含むので、100 KB ほどになります。500 のときはサーバーがこのファイルを送り、オフラインのときのためには
 サービスワーカーに持たせておきます。
 
-<!-- translated from: d03888f9a97f -->
+<!-- translated from: 688fbc0af1c8 -->

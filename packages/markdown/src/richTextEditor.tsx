@@ -32,6 +32,7 @@ export type RichTextEditorProps = {
   name?: string;
   /** The Markdown, kept by the app. Left out, the editor keeps it, beginning with `defaultValue`. */
   value?: string;
+  /** The Markdown at first, where the app does not keep it. */
   defaultValue?: string;
   /** Called with the whole text as Markdown at every change. */
   onChange?: (markdown: string) => void;

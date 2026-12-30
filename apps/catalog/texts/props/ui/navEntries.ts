@@ -18,4 +18,9 @@ export default {
     ja: '`expanded` の中でほかと見分ける印。書かなければ `href` を使います。',
     zh: '在 `expanded` 中与其他项区分的标识。不写时使用 `href`。',
   },
+  'The address of the page.': { ja: 'ページのアドレス。', zh: '页面的地址。' },
+  'The name of the page or the folder.': {
+    ja: 'ページやフォルダの名前。',
+    zh: '页面或文件夹的名称。',
+  },
 };

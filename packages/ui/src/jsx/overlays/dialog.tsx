@@ -19,8 +19,11 @@ export type DialogBase = Omit<SafeProps<'dialog'>, 'id' | 'title' | 'open'> & {
    * the `opens` of a `Button`.
    */
   open?: boolean | undefined;
+  /** What it is about, at its top. It is also its name for screen readers. */
   title: string;
+  /** A few words more, below the title. */
   description?: ReactNode;
+  /** More room, for a table or a form with columns. */
   wide?: boolean;
 };
 

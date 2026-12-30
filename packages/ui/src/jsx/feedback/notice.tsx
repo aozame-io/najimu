@@ -33,9 +33,11 @@ const ICONS: Record<NoticeTone, Drawing> = {
 };
 
 export type NoticeProps = {
+  /** What kind of news it is. It decides the color and the icon. */
   tone?: NoticeTone;
   /** A few words in bold above the text, when the text is longer than a sentence. */
   title?: ReactNode;
+  /** The text. */
   children: ReactNode;
   /** After the text: a `Button` that does something about it, or closes it. */
   actions?: ReactNode;
@@ -105,6 +107,11 @@ export function Notice({
  * Where a `Notice` appears for a while, over the page: what was just done. Keep it on the page while
  * it is empty, too: screen readers only read what appears in an element they already know.
  */
-export function NoticeArea({ children }: { children?: ReactNode }) {
+export function NoticeArea({
+  children,
+}: {
+  /** The `Notice`, when there is one. */
+  children?: ReactNode;
+}) {
   return <div {...AREA}>{children}</div>;
 }

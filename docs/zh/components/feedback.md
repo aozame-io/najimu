@@ -301,6 +301,10 @@ export default function OneDownload() {
 
 <!-- props: DownloadList DownloadStatus Download -->
 
+<!-- props: DownloadsOptions DownloadsState -->
+
+<!-- props: ReadProgress -->
+
 ## 有多少 {#how-much-there-is}
 
 `Meter` 用来度量有上限的东西，如存储空间。朗读的是 `text`，所以请把颜色表达的意思也写进去：
@@ -472,7 +476,7 @@ export default function Members() {
 }
 ```
 
-<!-- props: Loading LoadError -->
+<!-- props: Loading LoadError LoadProps -->
 
 显示所取内容的组件接受相同的 prop，所以不需要在它们外面再包一层：
 
@@ -611,4 +615,4 @@ await Bun.write('public/offline.html', `<!doctype html>${page.toString()}`);
 加上 `fill` 后，页面和窗口一样高，并且会绘制背景。`theme="system"` 不需要 JavaScript 就能跟随设备的浅色或深色设置。这个文件包含所有组件的样式，
 大约 100 KB。出现 500 时让服务器发送它，并让 Service Worker 保存它，以便设备离线时使用。
 
-<!-- translated from: d03888f9a97f -->
+<!-- translated from: 688fbc0af1c8 -->

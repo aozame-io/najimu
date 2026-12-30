@@ -15,7 +15,9 @@ import s from './permissionTable.module.css';
 const useWords = /* @__PURE__ */ wordsOf(enTeams);
 
 export type Permission = {
+  /** Tells the permissions apart. */
   id: string;
+  /** What it allows, in a few words. */
   title: string;
   /** What it lets people do, below the title. */
   description?: string;
@@ -34,8 +36,11 @@ export type PermissionRole = Role & {
 };
 
 export type PermissionChange = {
+  /** The id of the role. */
   role: string;
+  /** The id of the permission. */
   permission: string;
+  /** Whether the role has it now. */
   allowed: boolean;
   /** The others that changed along with it, because of `needs`. */
   also: string[];

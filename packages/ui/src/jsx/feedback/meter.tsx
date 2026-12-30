@@ -8,8 +8,11 @@ import s from './meter.module.css';
 export type MeterProps = Omit<LookProps, 'size'> & {
   /** What is measured, for screen readers. */
   label: string;
+  /** The number that is shown. */
   value: number;
+  /** The number where the bar is empty. */
   min?: number;
+  /** The number where the bar is full. */
   max?: number;
   /** The value in words: `3 of 5 GB`. Say there, too, what the color says. */
   text: string;

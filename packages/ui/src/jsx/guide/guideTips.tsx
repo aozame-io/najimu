@@ -16,7 +16,10 @@ export type GuideTip = {
   text: ReactNode;
 };
 
-export type GuideTipsProps = { tips: readonly GuideTip[] };
+export type GuideTipsProps = {
+  /** The tips, one for each thing on the page. */
+  tips: readonly GuideTip[];
+};
 
 /**
  * Explains fields and buttons of a screen without changing them: the words show while the pointer or

@@ -368,7 +368,7 @@ export default function Find() {
 
 ### StreetMap {#streetmap}
 
-<!-- props: StreetMapProps -->
+<!-- props: StreetMapProps MapLocation -->
 
 ピンの中身は次のとおりです。
 
@@ -384,6 +384,6 @@ export default function Find() {
 
 ### PlaceField {#placefield}
 
-<!-- props: PlaceFieldProps -->
+<!-- props: PlaceFieldProps FoundPlace -->
 
-<!-- translated from: 50ee3ab5908b -->
+<!-- translated from: 4512ed1ad872 -->

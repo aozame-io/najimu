@@ -4,6 +4,7 @@
  */
 
 export type Quote = {
+  /** The words that were selected. */
   text: string;
   /** What stood right before it, up to 32 characters. Left out at the start of the text. */
   before?: string;

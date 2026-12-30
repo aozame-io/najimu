@@ -23,7 +23,7 @@ export default function Example() {
 - Only JavaScript runs. TypeScript and JSX are not turned into JavaScript
 - The part shows no code. Put a `CodeBlock` above it, or a `TextArea` for code that can be changed
 
-<!-- props: CodeRunner -->
+<!-- props: CodeRunner CodeAllow CodeResult -->
 
 ## In a worker, or in a page
 
@@ -124,3 +124,5 @@ export async function check(code: string): Promise<boolean> {
 - `onLine` gets each line of the console
 - `run.stop()` ends what still runs: timers, or the page of `html`
 - It works in a browser only, not on a server
+
+<!-- props: RunCodeOptions CodeRun -->

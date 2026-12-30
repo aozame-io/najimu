@@ -45,4 +45,8 @@ export default {
     ja: 'フォームで送るときの名前。選んだものの `id` が送られます。',
     zh: '发送表单时的名称，值是所选项的 `id`。',
   },
+  'The name of the button that takes one away: `Remove Tokyo`.': {
+    ja: '1 つ外すボタンの名前。`Remove Tokyo` など。',
+    zh: '移除某一项的按钮的名称：`Remove Tokyo`。',
+  },
 };

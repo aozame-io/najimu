@@ -109,8 +109,11 @@ export type ChatToolProps = {
   question?: ReactNode;
   /** With these, a `waiting` tool shows the buttons. The app then sets the next `state`. */
   onAllow?: () => void;
+  /** The person said no to a `waiting` tool. */
   onDeny?: () => void;
+  /** The name of the button that allows it. */
   allowLabel?: string;
+  /** The name of the button that says no. */
   denyLabel?: string;
   /** Whether what went in and what came out starts open. */
   open?: boolean;
@@ -233,6 +236,7 @@ export function ChatTool({
 }
 
 export type ChatSource = {
+  /** The title of the page or the file. */
   title: string;
   /** Where it is. Only an address of the web or of the site itself becomes a link. */
   href: string;
@@ -245,6 +249,7 @@ export type ChatSourcesProps = {
   items: readonly ChatSource[];
   /** The line that opens them, in place of `3 sources`. */
   label?: ReactNode;
+  /** Whether the list is open at first. */
   open?: boolean;
   /** Links open in a new tab, so that the conversation stays. */
   newTab?: boolean;

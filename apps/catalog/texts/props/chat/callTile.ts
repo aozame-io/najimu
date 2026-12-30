@@ -43,4 +43,21 @@ export default {
     ja: '映像の上の端に足すもの。`Badge` や `Menu` など。',
     zh: '画面顶部的其他内容：`Badge`、`Menu`。',
   },
+  'The button was pressed. Called with whether it is to be large now.': {
+    ja: 'ボタンが押されました。これから大きくするかを渡します。',
+    zh: '按下了按钮。传入接下来是否放大。',
+  },
+  'The name of the person, below the picture.': {
+    ja: '映像の下に出る、その人の名前。',
+    zh: '显示在画面下方的人名。',
+  },
+  'Their microphone is muted.': {
+    ja: 'マイクをミュートにしています。',
+    zh: '此人的麦克风已静音。',
+  },
+  'They raised a hand.': { ja: '手を挙げています。', zh: '此人举了手。' },
+  'The same as long as they are there. A shared screen has one of its own: `ada-screen`.': {
+    ja: '参加している間は変わらない id。画面共有には別の id を付けます。`ada-screen` など。',
+    zh: '在通话期间保持不变的 id。共享的屏幕有自己的 id：`ada-screen`。',
+  },
 };

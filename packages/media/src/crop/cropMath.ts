@@ -3,6 +3,7 @@
  * to them. Nothing here knows the screen: lengths on it are given in widths of the frame.
  */
 
+/** Which part of a picture its frame shows. */
 export type Crop = {
   /** The point of the picture at the middle of the frame, from 0 to 1 of its width. */
   x: number;

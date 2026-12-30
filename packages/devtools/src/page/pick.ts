@@ -10,6 +10,7 @@ export type PickedColor = {
   color: Rgba;
   /** What the element uses it for, when it was read from an element. */
   use?: Picked['use'];
+  /** The element it was read from. */
   element?: Element;
 };
 

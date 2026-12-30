@@ -87,4 +87,10 @@ export default {
       ja: 'HEIC や TIFF のようにブラウザーが表示できない形式のための関数。画像の表示に失敗したときだけ呼ばれ、ブラウザーが表示できるファイルを返します。`UiProvider` の `decodeImage` の代わりに使います。',
       zh: '用于浏览器无法显示的格式，例如 HEIC 或 TIFF：只有在图片显示失败时才调用，并返回浏览器能显示的文件。代替 `UiProvider` 的 `decodeImage`。',
     },
+  'The height of the file in pixels.': {
+    ja: 'ファイルの高さ。ピクセルです。',
+    zh: '文件的高度，以像素为单位。',
+  },
+  'The picture is there.': { ja: '画像が表示されました。', zh: '图片已显示。' },
+  'The picture could not be loaded.': { ja: '画像を読み込めませんでした。', zh: '图片无法加载。' },
 };

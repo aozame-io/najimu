@@ -38,7 +38,12 @@ import s from './board.module.css';
 
 const useWords = /* @__PURE__ */ wordsOf(enCommon, enDrag);
 
-export type BoardColumn = { id: string; title: string };
+export type BoardColumn = {
+  /** Tells the columns apart. */
+  id: string;
+  /** The words at the top of the column. */
+  title: string;
+};
 
 export type BoardProps<T extends { id: string; title: string; column: string }> = LoadProps & {
   /** What is on it, for screen readers. */

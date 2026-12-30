@@ -407,7 +407,7 @@ export default function Files() {
 
 開いている行が 2,000 を超えると、速さを保つために、見えている所の近くの行だけをページに置きます。残りの行は、ブラウザーの検索でも印刷でも出ないので、絞り込む欄を付けてください。キーではどの行にも行けて、`selected` で選んだ行はいつもページにあります。`DragArea` の中では、何行あっても全部を置きます。行を描くのが重いときや、ポインターを動かすたびに木を描き直すアプリでは、`wholeUpTo={100}` のように、この数を下げてください。`wholeUpTo={Infinity}` なら、いつも全部を置きます。
 
-<!-- props: Tree TreeItem -->
+<!-- props: Tree TreeItem TreeRow -->
 
 ### 開いたときに中身を取ってくるフォルダ {#folders-that-are-fetched-when-they-are-opened}
 
@@ -1080,4 +1080,4 @@ export default function Results() {
 
 <!-- props: Highlight -->
 
-<!-- translated from: d0aa6496a191 -->
+<!-- translated from: c50731164de6 -->

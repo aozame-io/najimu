@@ -32,27 +32,35 @@ export type Player = {
   track: Track | undefined;
   /** What plays after it, in order. */
   upcoming: readonly Track[];
+  /** What the player is doing, as `useMedia` tells it. */
   state: MediaState;
+  /** What starts, stops and moves it, as in `useMedia`. */
   controls: MediaControls;
+  /** Whether the tracks play in a random order. */
   shuffle: boolean;
   repeat: Repeat;
   /** Whether the button for the next track leads anywhere. */
   hasNext: boolean;
   /** Plays a track from its start. */
   playTrack: (id: string) => void;
+  /** Plays the next track. */
   next: () => void;
   /** Back to the start of the track. In its first seconds, to the track before it. */
   previous: () => void;
+  /** Turns the random order on or off. */
   setShuffle: (shuffle: boolean) => void;
+  /** Changes what is repeated: nothing, all tracks, or this one. */
   setRepeat: (repeat: Repeat) => void;
   /** Puts a track right after the one that is playing. */
   playNext: (id: string) => void;
 };
 
 export type PlayerOptions = {
+  /** The tracks, in the order of the list. */
   tracks: readonly Track[];
   /** The id of the track that is ready when the page opens. Nothing plays until the user asks. */
   startAt?: string;
+  /** Begins with the tracks in a random order. */
   shuffle?: boolean;
   repeat?: Repeat;
   /** Called when another track is chosen or begins, to keep it for the next visit. */

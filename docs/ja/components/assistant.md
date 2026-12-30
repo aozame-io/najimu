@@ -103,7 +103,7 @@ export default function Reply() {
 
 `ChatSources` は答えのもとになったページを並べます。順番は、答えの中で使う番号の順です。モデルはどんなアドレスでも書けます。リンクになるのはウェブ（`https:`、`http:`）かそのサイト自身のアドレスだけで、ほかは文字として出ます。`newTab` を付けると会話を開いたままにできます。
 
-<!-- props: ChatSources -->
+<!-- props: ChatSources ChatSource -->
 
 ## 返答の下 {#below-a-reply}
 
@@ -210,4 +210,4 @@ export default function Parts({ parts, onAnswer }: Props) {
 
 文字が届いている間は、まわりの `ChatMessage` に `streaming` を付けます。読み上げソフトには、返事の全体が終わったときに 1 回だけ伝わります。
 
-<!-- translated from: a50cf2d5b322 -->
+<!-- translated from: cd196e226fb7 -->

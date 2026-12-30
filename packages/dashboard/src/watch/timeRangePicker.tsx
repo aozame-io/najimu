@@ -37,6 +37,7 @@ export type TimeRangePickerProps = {
   value?: TimeRange;
   /** The span at first, where the app does not keep it. Left out, the last hour. */
   defaultValue?: TimeRange;
+  /** Another span was chosen. */
   onChange?: ((value: TimeRange) => void) | undefined;
   /** The spans up to now to choose with one press, as durations of ISO 8601. Left out, from 15 minutes to 30 days. */
   lasts?: readonly string[];

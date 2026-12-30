@@ -26,7 +26,7 @@ export default function Letter() {
   アプリのページを読めない
 - ページは画面に近づいたときに読み込まれる。`loading="eager"` にすると、アプリのページと一緒に読み込まれる
 
-<!-- props: Frame -->
+<!-- props: Frame FrameLink FrameLinkEvents -->
 
 ## フレームの大きさ {#the-size-of-a-frame}
 
@@ -208,7 +208,11 @@ field?.addEventListener('change', () => void parent.remote.save(field.value));
 - どちらの側でも、`origin: '*'` はオリジンの確認を止める。並べた関数を誰が呼んでもよいページでだけ使う
 
 `Frame` を使わないときは、`@najimu/devtools/frame` の `connectFrame(iframe, options)` で、すでにページにある `<iframe>` と同じように
-つなげます。
+つなげます。`frameLink(options)` を使うと、iframe がまだ無いうちに作っておき、後から `link.attach(iframe)` でつなげます。
+
+<!-- props: FrameLinkOptions -->
+
+<!-- props: ParentLinkOptions ParentLink -->
 
 ## 中のページに入れる {#putting-things-into-the-page-inside}
 
@@ -285,4 +289,4 @@ connectParent({ origin: 'https://app.example', takes: ['css', 'theme'] });
 - 文字列の TypeScript を、ブラウザーで JavaScript に変えることはしない。関数はアプリの中に書く
 - 部品を中のページに描くことはできない
 
-<!-- translated from: b0777ba59cfc -->
+<!-- translated from: 7445620c0eee -->

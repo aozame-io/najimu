@@ -20,7 +20,9 @@ export type PaginationProps = LookProps & {
   label: string;
   /** For the digits of the pages: `ar-EG`. Left out, those of the provider. */
   locale?: string;
+  /** The name of the button to the page before, in place of `Previous page`. */
   previousLabel?: string;
+  /** The name of the button to the page after, in place of `Next page`. */
   nextLabel?: string;
   /** The page that is open, from 1. */
   page: number;

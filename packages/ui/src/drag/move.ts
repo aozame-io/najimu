@@ -13,7 +13,9 @@ export type DragMove = {
 };
 
 export type DragDrop = {
+  /** What was moved. */
   ids: string[];
+  /** Where it was before. */
   from: DragPlace | undefined;
   /** The id of the `dropPlace`. */
   onto: string;

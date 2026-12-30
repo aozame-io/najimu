@@ -13,6 +13,7 @@ export type Ui = {
   theme: Theme;
   /** Changes it for everything in the provider. */
   setLocale: (locale: string) => void;
+  /** Changes the theme for everything in the provider. */
   setTheme: (theme: Theme) => void;
 };
 

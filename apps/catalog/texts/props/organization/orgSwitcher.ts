@@ -17,4 +17,7 @@ export default {
     ja: '名前の下に出すもの。プランや、使う人のそこでの役割など。',
     zh: '显示在名称下方的内容，例如套餐，或用户在其中的角色。',
   },
+  'Tells the organizations apart.': { ja: '組織を見分けるもの。', zh: '用来区分各个组织。' },
+  'The name of the organization.': { ja: '組織の名前。', zh: '组织的名称。' },
+  'The organizations the person is in.': { ja: 'その人が入っている組織。', zh: '此人所属的组织。' },
 };

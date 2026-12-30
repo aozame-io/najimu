@@ -46,4 +46,5 @@ export default {
     ja: 'ラベル。省くのは、`SettingRow` の題名のように、ほかのものが名前を付けるときだけです。',
     zh: '标签。仅当有其他内容为它命名时才省略，例如 `SettingRow` 的标题。',
   },
+  'The `Choice` elements.': { ja: '`Choice` を並べます。', zh: '其中的各个 `Choice`。' },
 };

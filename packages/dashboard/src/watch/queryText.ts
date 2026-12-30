@@ -5,6 +5,7 @@ export type QueryTerm = {
   key?: string;
   /** `=` where only `key:value` was written. */
   operator: '=' | '>' | '>=' | '<' | '<=';
+  /** What it is compared with. */
   value: string;
   /** With a `-` before it: those that are not so. */
   not: boolean;

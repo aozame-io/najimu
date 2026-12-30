@@ -31,6 +31,7 @@ export type LogLine = {
   id: string;
   /** When, as a clock on the wall shows it: `2026-12-22T09:30:15.120`. */
   at: string;
+  /** How serious the line is. It gives the line its color. */
   level?: LogLevel;
   /** The line as it was written. */
   text: string;

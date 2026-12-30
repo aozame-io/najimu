@@ -3,13 +3,16 @@ import type { IconLike } from '../icons/icon';
 
 /** One thing to choose. Keep items of one `group` next to each other. */
 export type ListItem = {
+  /** Tells the items apart. */
   id: string;
+  /** The words that show. */
   title: string;
   /** A second line, smaller. */
   description?: string;
   icon?: IconLike;
   /** Other words that find it. */
   keywords?: string;
+  /** The heading it is under. Keep those of one group next to each other. */
   group?: string;
   disabled?: boolean;
 };

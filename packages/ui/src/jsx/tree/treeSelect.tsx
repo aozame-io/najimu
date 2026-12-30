@@ -45,6 +45,7 @@ export type TreeSelectProps = LookProps &
     value?: string | undefined;
     /** What is chosen at first, where the app does not keep it. */
     defaultValue?: string | undefined;
+    /** Something else was chosen. */
     onChange?: ((value: string) => void) | undefined;
     /** Gets what is open then, and the item that was opened or closed: to fetch what is in it. */
     onExpand?: ((expanded: string[], id: string) => void) | undefined;

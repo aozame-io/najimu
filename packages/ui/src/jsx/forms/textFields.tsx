@@ -157,6 +157,7 @@ export function CodeField({ length = 6, className, ...props }: CodeFieldProps) {
 export type NumberFieldProps = FieldProps & {
   /** The names of the buttons: `Decrease` and `Increase`. */
   decreaseLabel?: string;
+  /** The name of the button that adds, in place of `Increase`. */
   increaseLabel?: string;
 };
 

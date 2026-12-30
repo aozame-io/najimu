@@ -29,6 +29,7 @@ export type ChatEventProps = {
   children: ReactNode;
   /** Before the words: `<UserPlusIcon />`. */
   icon?: IconLike;
+  /** When it happened. */
   time?: ReactNode;
 };
 

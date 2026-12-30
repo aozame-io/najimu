@@ -27,4 +27,8 @@ export default {
     ja: 'リンク。または、カードが詳しく説明する名前。',
     zh: '链接，或者卡片要进一步说明的名称。',
   },
+  'Which side of the button the panel lines up with.': {
+    ja: 'パネルをボタンのどちら側にそろえるか。',
+    zh: '面板与按钮的哪一侧对齐。',
+  },
 };

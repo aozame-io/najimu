@@ -19,4 +19,12 @@ export default {
   },
   'The first number of the time.': { ja: 'その期間の最初の数。', zh: '该时间段的第一个数字。' },
   'The last number of the time.': { ja: 'その期間の最後の数。', zh: '该时间段的最后一个数字。' },
+  'The highest number of the time.': {
+    ja: 'その期間のいちばん高い値。',
+    zh: '这段时间内的最高值。',
+  },
+  'The lowest number of the time.': {
+    ja: 'その期間のいちばん低い値。',
+    zh: '这段时间内的最低值。',
+  },
 };

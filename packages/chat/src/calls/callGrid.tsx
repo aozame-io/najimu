@@ -25,6 +25,7 @@ export type CallGridProps = Omit<LookProps, 'size'> & {
    * that is shared is large until the person chooses something else.
    */
   pinned?: string | null | undefined;
+  /** Somebody was made large, or small again. Called with their id, or `null` for nobody. */
   onPinnedChange?: ((pinned: string | null) => void) | undefined;
   /** The most tiles at once, 9 if left out. The others are behind a button, and are still heard. */
   max?: number | undefined;

@@ -67,7 +67,9 @@ export type ChatFeedbackProps = {
   value?: ChatRating | undefined;
   /** Told the choice. Pressing the chosen one again takes it back: `undefined`. */
   onChange: (value: ChatRating | undefined) => void;
+  /** The name of the button for a good reply. */
   goodLabel?: string;
+  /** The name of the button for a bad reply. */
   badLabel?: string;
 };
 
@@ -103,6 +105,7 @@ export type ChatEditProps = {
   onCancel: () => void;
   /** The names of the buttons, in place of `Send` and `Cancel`. */
   saveLabel?: string;
+  /** The name of the button that changes nothing, in place of `Cancel`. */
   cancelLabel?: string;
 };
 

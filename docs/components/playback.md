@@ -63,6 +63,8 @@ an `error`: the user presses play.
 To keep the sound playing while the pages change, put the `<audio>` at the root of the app, outside what is drawn again, and
 hand its ref down. Several components may call `useMedia` with the same element.
 
+<!-- props: MediaState MediaControls -->
+
 ## The line of a player
 
 ```tsx file=src/Position.tsx live

@@ -83,7 +83,7 @@ export default function PhoneShop() {
 - 中身はリンクです。表示しているページには `current` を付けます
 - `back` を渡すと、上のバーの始まりにリンクが付きます。別のページの下にあるページで使います。`label` には行き先を書きます
 
-<!-- props: BottomNav -->
+<!-- props: BottomNav BottomNavItem -->
 
 ## スマホ、タブレット、パソコンを見分ける {#a-phone-a-tablet-or-a-computer}
 
@@ -159,6 +159,8 @@ export const deviceOfRequest = (request: Request): Device =>
 
 ここでは iPad は Mac になり、ブラウザーで `tablet` に変わります。
 
+<!-- props: DeviceSource -->
+
 ## 行の後ろに置く操作 {#actions-behind-a-row}
 
 スマホのアプリはリストの行にする操作を行の後ろに置きます。指で行を横へ押すと操作が出ます。`SwipeActions` はその行です。
@@ -199,7 +201,7 @@ export default function Inbox() {
   先に実行して `Toast` に「元に戻す」を置きます
 - 端まで押しても操作は実行されません。操作が出るだけです
 
-<!-- props: SwipeActions -->
+<!-- props: SwipeActions SwipeAction -->
 
 ## 自分で高さを決める {#your-own-height}
 
@@ -248,4 +250,4 @@ CSS で変数を書きます。
 
 **まだ確かめていないこと:** 本物の iPhone と Android のスマホでは試していません。端末の端と画面のキーボードは、実機が無いと試せません。
 
-<!-- translated from: 21370c85fac7 -->
+<!-- translated from: 542bf3129f1e -->

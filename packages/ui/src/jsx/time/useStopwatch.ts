@@ -23,10 +23,13 @@ export type StopwatchOptions = {
 export type StopwatchState = {
   /** How long it has run, in milliseconds. */
   elapsed: number;
+  /** Whether it runs now. */
   running: boolean;
   /** How long each lap took, in milliseconds, the oldest first. */
   laps: number[];
+  /** Starts it, or goes on after `pause`. */
   start: () => void;
+  /** Stops it where it is. */
   pause: () => void;
   /** Back to zero, standing still, with no laps. */
   reset: () => void;

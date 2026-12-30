@@ -52,7 +52,7 @@ export default function TryRecorder() {
 }
 ```
 
-<!-- props: Recorder -->
+<!-- props: Recorder Recording CaptureOptions Capture -->
 
 ## What the app gets
 
@@ -144,3 +144,5 @@ export default function HoldToTalk({ onVoice }: { onVoice: (voice: Blob) => void
   spoken, or to give it to a recognizer
 - `capture` puts another source in place of the microphone: a test, or a recorder of your own that
   writes another format
+
+<!-- props: RecorderOptions RecorderState -->

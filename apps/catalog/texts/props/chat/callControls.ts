@@ -33,4 +33,20 @@ export default {
     ja: '何のボタンか。読み上げソフト用で、通話の名前を渡します。',
     zh: '这些按钮用于什么。供屏幕阅读器使用：通话的名称。',
   },
+  'The microphone button was pressed. Called with whether it is to be muted now.': {
+    ja: 'マイクのボタンが押されました。これからミュートにするかを渡します。',
+    zh: '按下了麦克风按钮。传入接下来是否静音。',
+  },
+  'The camera button was pressed. Called with whether it is to be off now.': {
+    ja: 'カメラのボタンが押されました。これからオフにするかを渡します。',
+    zh: '按下了摄像头按钮。传入接下来是否关闭。',
+  },
+  'The button for sharing the screen was pressed. Called with whether to share now.': {
+    ja: '画面共有のボタンが押されました。これから共有するかを渡します。',
+    zh: '按下了共享屏幕按钮。传入接下来是否共享。',
+  },
+  'The button with the hand was pressed. Called with whether the hand is up now.': {
+    ja: '手を挙げるボタンが押されました。これから手を挙げるかを渡します。',
+    zh: '按下了举手按钮。传入接下来是否举手。',
+  },
 };

@@ -30,4 +30,9 @@ export default {
     ja: '読み上げソフト用の名前。省くと、変える値の名前になります。',
     zh: '供屏幕阅读器使用的名称。省略时为该值的名称。',
   },
+  'Another color was chosen. Called with it as `#rrggbb`, and with two more digits when it is not solid.':
+    {
+      ja: '別の色が選ばれました。`#rrggbb` の形で渡します。透けている色なら 2 桁増えます。',
+      zh: '选择了另一种颜色。以 `#rrggbb` 的形式传入，半透明时多两位。',
+    },
 };

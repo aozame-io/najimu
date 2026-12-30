@@ -29,4 +29,9 @@ export default {
     ja: 'ピッカーが表示されたときに検索欄へフォーカスを置きます。アプリが自分で作るポップアップで使います。',
     zh: '选择器显示时把焦点放到搜索框，用在应用自己的弹出层里。',
   },
+  'Another skin tone was chosen.': { ja: '別の肌の色が選ばれました。', zh: '选择了另一种肤色。' },
+  'The emoji used lately at first, where the app does not keep the list.': {
+    ja: '最近使った絵文字のはじめの一覧。アプリが覚えないときに使います。',
+    zh: '最近使用的表情的初始列表，用于应用不保存列表时。',
+  },
 };

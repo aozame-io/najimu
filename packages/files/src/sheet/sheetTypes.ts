@@ -10,7 +10,9 @@ export const NUMBERS = 56;
 export const HEAD = 32;
 
 export type SheetColumn = {
+  /** Tells the columns apart. */
   id: string;
+  /** The words at the top of the column. */
   title: string;
   /** For numbers: at the end, so that the digits stand under each other. */
   end?: boolean;

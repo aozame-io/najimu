@@ -1,6 +1,7 @@
 /** Reads what was dropped from the computer, with what is in its folders. */
 
 export type DroppedFile = {
+  /** The file itself. */
   file: File;
   /** Where it was in the folder that was dropped: `Photos/2026/sea.jpg`. Else its name. */
   path: string;

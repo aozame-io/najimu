@@ -24,4 +24,8 @@ export default {
     ja: '何人まで見せるか。残りは `+3` のような数になります。',
     zh: '显示多少人。其余的显示为数字，例如 `+3`。',
   },
+  'How large the pictures are, as in `Avatar`.': {
+    ja: '画像の大きさ。`Avatar` と同じです。',
+    zh: '图片的大小，与 `Avatar` 相同。',
+  },
 };

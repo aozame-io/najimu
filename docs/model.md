@@ -256,4 +256,4 @@ Measuring, cutting through a model, shadows, AR, FBX and USDZ.
 
 ## Props
 
-<!-- props: ModelViewerProps -->
+<!-- props: ModelViewerProps ModelInfo ModelAvatar ModelTerms -->

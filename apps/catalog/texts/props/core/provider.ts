@@ -46,4 +46,5 @@ export default {
       ja: 'アプリの別のページへ、読み込み直さずに移動します。例: `navigate={router.push}`。中のリンクの `href` を受け取ります。ほかのサイトや新しいタブへのリンクと、`rel="external"` の付いたリンクはブラウザーに任せます。',
       zh: '不重新加载就前往应用的另一个页面：`navigate={router.push}`。它会收到内部链接的 `href`。指向其他网站、在新标签页中打开或带有 `rel="external"` 的链接仍由浏览器处理。',
     },
+  'Your app.': { ja: 'あなたのアプリ。', zh: '你的应用。' },
 };

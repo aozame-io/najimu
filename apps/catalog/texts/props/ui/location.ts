@@ -13,4 +13,25 @@ export default {
     ja: 'この秒数より新しい位置があれば、調べ直さずに使います。省くと 0 です。',
     zh: '如果已有不早于这个秒数的位置，就直接使用，不再重新测量：0。',
   },
+  'In degrees, north of the equator. South of it is below 0.': {
+    ja: '北緯（度）。赤道より南は 0 より小さくなります。',
+    zh: '以度为单位的北纬。赤道以南小于 0。',
+  },
+  'In degrees, east of Greenwich. West of it is below 0.': {
+    ja: '東経（度）。グリニッジより西は 0 より小さくなります。',
+    zh: '以度为单位的东经。格林尼治以西小于 0。',
+  },
+  'It is right to so many meters: about 10 outdoors on a phone, a kilometer and more on some computers.':
+    {
+      ja: '誤差（メートル）。屋外のスマホで約 10、パソコンでは 1 キロ以上のこともあります。',
+      zh: '误差（米）：户外手机约为 10，有些电脑可达一公里以上。',
+    },
+  'In meters, where the device can tell.': {
+    ja: '高度（メートル）。端末がわかるときだけ入ります。',
+    zh: '海拔（米），仅在设备能提供时才有。',
+  },
+  'When it was measured, in milliseconds as `Date.now()`.': {
+    ja: '測った日時。`Date.now()` と同じミリ秒です。',
+    zh: '测量时间，与 `Date.now()` 相同的毫秒数。',
+  },
 };

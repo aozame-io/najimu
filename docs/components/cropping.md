@@ -110,6 +110,8 @@ export default function CoverCrop() {
 - `toBlob` takes `width` in pixels (left out: every pixel that is in the frame), `type`, `quality` from 0 to 1, and `background`,
   the color behind a JPEG, which has no clear pixels
 
+<!-- props: ImageCropOptions -->
+
 ### Pictures the browser does not know
 
 A photo of an iPhone is often HEIC, which most browsers do not open. With `decodeHeic` of `@najimu/heic` on the `UiProvider`,
@@ -161,4 +163,4 @@ export default function Photo({ save }: { save: (picture: Blob) => Promise<void>
 `zoom` is 1 when as much as fits is shown, `rotation` is in degrees. `state.tilt` is the part of that which
 `tiltTo` set, from -45 to 45: the value for a slider of your own. Keep `state.crop`, and give it back as `start` to go on later.
 
-<!-- props: ImageCrop -->
+<!-- props: ImageCrop ImageCropHandle ImageCropRatio ImageCropState ImageCropControls Crop CropOutput -->

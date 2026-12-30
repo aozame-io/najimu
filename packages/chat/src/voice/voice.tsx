@@ -87,6 +87,7 @@ export type VoiceCallProps = Omit<LookProps, 'accent'> & {
   caption?: ReactNode;
   /** The microphone is muted. With `onMuteChange`, a button changes it. */
   muted?: boolean;
+  /** The microphone button was pressed. Called with whether it is to be muted now. */
   onMuteChange?: (muted: boolean) => void;
   /** Starts the conversation: the button that shows while the state is `idle`. */
   onStart?: () => void;

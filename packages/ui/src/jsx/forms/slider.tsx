@@ -31,8 +31,11 @@ type RangeProps = Omit<
   | 'step'
 > &
   LookProps & {
+    /** The number at the start of the line. Left out, 0. */
     min?: number;
+    /** The number at the end of the line. Left out, 100. */
     max?: number;
+    /** How far one step goes. Left out, 1. */
     step?: number;
     /** The value in words, with its unit: `(value) => value + ' px'`. Shown, and read. */
     format?: (value: number) => string;
@@ -67,6 +70,7 @@ export type SliderProps = RangeProps & {
   value?: number;
   /** The value at first, where the app does not keep it. Left out, the middle, as in HTML. */
   defaultValue?: number;
+  /** It was moved. Called with the value. */
   onChange?: ((value: number) => void) | undefined;
   /** Given by a `FormField`. */
   invalid?: boolean;
@@ -115,6 +119,7 @@ export type RangeSliderProps = Omit<RangeProps, 'id' | 'aria-label'> & {
   value?: readonly [number, number];
   /** The two ends at first, where the app does not keep them. Left out, all of it. */
   defaultValue?: readonly [number, number];
+  /** One of the ends was moved. Called with both. */
   onChange?: ((value: [number, number]) => void) | undefined;
 };
 

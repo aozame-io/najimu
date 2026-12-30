@@ -3,6 +3,7 @@ import { createContext, useContext, type ReactNode } from '#jsx';
 import type { NoticeTone } from './notice';
 
 export type ToastOptions = {
+  /** What kind of news it is. It decides the color and the icon. */
   tone?: NoticeTone;
   /** A few words in bold above the text, when the text is longer than a sentence. */
   title?: ReactNode;

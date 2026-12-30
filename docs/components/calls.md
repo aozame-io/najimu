@@ -136,7 +136,7 @@ export default function TryCall() {
 }
 ```
 
-<!-- props: VideoCall -->
+<!-- props: VideoCall CallPerson -->
 
 ## The people
 
@@ -335,6 +335,8 @@ on Android.
 
 <!-- props: CallDevices -->
 
+<!-- props: CallMediaOptions CallMediaState -->
+
 ## Somebody calls
 
 `IncomingCall` says who calls. Screen readers hear it when it comes, and the focus stays where the person is
@@ -384,3 +386,7 @@ Android: leave the button out there. It also ends when the person ends it in the
 list without choosing is no `error`.
 
 `useCallDevices` gives the lists of devices for a screen of your own.
+
+<!-- props: CallDevicesState CallDevice -->
+
+<!-- props: ScreenShareState -->

@@ -14,6 +14,7 @@ import s from './inviteForm.module.css';
 const useWords = /* @__PURE__ */ wordsOf(enMembers);
 
 export type Invite = {
+  /** The addresses to invite. */
   emails: string[];
   /** The id of the role that all of them get. */
   role: string;

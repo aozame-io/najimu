@@ -216,6 +216,13 @@ const newer = 'A short summary. Orders grew by 12% in June.';
 export const found = place.quote && findQuote(newer, place.quote); // [32, 35]
 ```
 
+For values, such as the cells of a table of your own, there are the functions of the viewers for CSV and JSON. `valueQuote` gives what to
+save of a value and its neighbours. `seekValues` looks for several of them in one pass: hand each value of the newer file to its `offer`,
+and `found()` gives where they are, in your order, with `undefined` for one that is gone. `isSameQuote` says whether two quotes are the
+same, so that a press on a value can find the thread it has already.
+
+<!-- props: CommentsState -->
+
 ## Words and screen readers
 
 The words of the list are in English unless `UiProvider` has others: `words={{ ja }}`, as for the other components
@@ -226,7 +233,7 @@ the list there, and the keyboard goes on in it. What was added, resolved or dele
 
 ## Props of CommentArea
 
-<!-- props: CommentArea -->
+<!-- props: CommentArea Comments CommentThread CommentEntry Quote -->
 
 ## Props of CommentPin
 

@@ -44,7 +44,7 @@ const PageTools = lazy(() => import('./PageTools'));
 }
 ```
 
-<!-- props: PageTools -->
+<!-- props: PageTools PickedColor -->
 
 ## Without a framework
 

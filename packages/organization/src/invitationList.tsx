@@ -15,7 +15,9 @@ const useWords = /* @__PURE__ */ wordsOf(enMembers);
 type Moment = Date | number | string;
 
 export type Invitation = {
+  /** Tells the invitations apart. */
   id: string;
+  /** The address it was sent to. */
   email: string;
   /** The id of the role that they get. */
   role: string;
@@ -31,7 +33,9 @@ export type InvitationListProps<T extends Invitation = Invitation> = Omit<
   ListProps<T>,
   'items' | 'children' | 'actions'
 > & {
+  /** The invitations that nobody has answered yet. */
   invitations: readonly T[];
+  /** The roles there are, for their names. */
   roles: readonly Role[];
   /** Sends it again, with a new time to answer. Left out, there is no button for it. */
   onResend?: ((invitation: T) => void) | undefined;

@@ -46,4 +46,9 @@ export default {
       ja: "`rowColor` のそれぞれの色の意味。`{ color: 2, label: '遅れ' }` のように書きます。凡例と、マウスを乗せたときの数の横と、表に出ます。",
       zh: "`rowColor` 中每种颜色的含义，例如 `{ color: 2, label: '延迟' }`。显示在图例、悬停时的数字旁和表格中。",
     },
+  'Where the line is, in the numbers of the axis.': {
+    ja: '線を引く位置。軸の数字で書きます。',
+    zh: '线所在的位置，用坐标轴上的数值表示。',
+  },
+  'Its number, which decides its size.': { ja: '大きさを決める数字。', zh: '决定其大小的数值。' },
 };

@@ -20,28 +20,28 @@ React と Preact はアプリが動き始めたときに止まります。
 `@najimu/ui` に入っているのは、どのアプリでも使う部品です。ほかは用途ごとのパッケージに分かれているので、使うものだけを `@najimu/ui` と
 一緒にインストールしてください。バージョンは全部同じなので、更新するときはそろえます。
 
-| パッケージ             | 入っているもの                                                            |
-| ---------------------- | ------------------------------------------------------------------------- |
-| `@najimu/ui`           | ボタン、入力欄、ダイアログ、メニュー、表、日付、色、レイアウト            |
-| `@najimu/icons`        | アイコン                                                                  |
-| `@najimu/chat`         | メッセージ、アシスタントの返事、リアクション、絵文字、音声、ビデオ通話    |
-| `@najimu/media`        | 画像、動画、音楽、録音、カメラ、切り抜き                                  |
-| `@najimu/heic`         | iPhone の写真（HEIC）を、開けないブラウザーでも表示する変換               |
-| `@najimu/files`        | ファイルの一覧、アップロード、プレビュー、CSV と JSON、フォント、コメント |
-| `@najimu/dashboard`    | ダッシュボード、ボード、予定表、編集できる表                              |
-| `@najimu/organization` | メンバー、招待、役割と権限、チーム、組織の切り替え                        |
-| `@najimu/cards`        | 会員証、支払いカード、チケット                                            |
-| `@najimu/barcode`      | QR コードとバーコードの表示と読み取り                                     |
-| `@najimu/devtools`     | コードの実行、フレーム、端末の枠、ページを調べるツール                    |
-| `@najimu/docs`         | Markdown から作るドキュメントのサイト                                     |
-| `@najimu/charts`       | グラフ                                                                    |
-| `@najimu/maps`         | 世界と国の地図                                                            |
-| `@najimu/street-map`   | 道まで見られる地図                                                        |
-| `@najimu/markdown`     | Markdown の表示とエディター                                               |
-| `@najimu/code`         | コードと変更点                                                            |
-| `@najimu/pdf`          | PDF ファイル                                                              |
-| `@najimu/office`       | Excel と Word のファイル                                                  |
-| `@najimu/model`        | 3D モデル                                                                 |
+| パッケージ             | 入っているもの                                                                                       |
+| ---------------------- | ---------------------------------------------------------------------------------------------------- |
+| `@najimu/ui`           | ボタン、入力欄、ダイアログ、メニュー、表、日付、色、レイアウト                                       |
+| `@najimu/icons`        | アイコン                                                                                             |
+| `@najimu/chat`         | メッセージ、アシスタントの返事、リアクション、絵文字、音声、ビデオ通話                               |
+| `@najimu/media`        | 画像、動画、音楽、録音、カメラ、切り抜き                                                             |
+| `@najimu/heic`         | iPhone の写真（HEIC）を、開けないブラウザーでも表示する変換                                          |
+| `@najimu/files`        | ファイルの一覧、アップロード、プレビュー、CSV と JSON、フォント、コメント                            |
+| `@najimu/dashboard`    | ダッシュボード、ボード、予定表、編集できる表                                                         |
+| `@najimu/organization` | メンバー、招待、役割と権限、チーム、組織の切り替え                                                   |
+| `@najimu/cards`        | 会員証、支払いカード、チケット                                                                       |
+| `@najimu/barcode`      | QR コードとバーコードの表示と読み取り                                                                |
+| `@najimu/devtools`     | コードの実行、フレーム、端末の枠、ページを調べるツール                                               |
+| `@najimu/docs`         | [Markdown から作るドキュメントのサイト](https://github.com/aozame-io/najimu/tree/main/packages/docs) |
+| `@najimu/charts`       | グラフ                                                                                               |
+| `@najimu/maps`         | 世界と国の地図                                                                                       |
+| `@najimu/street-map`   | 道まで見られる地図                                                                                   |
+| `@najimu/markdown`     | Markdown の表示とエディター                                                                          |
+| `@najimu/code`         | コードと変更点                                                                                       |
+| `@najimu/pdf`          | PDF ファイル                                                                                         |
+| `@najimu/office`       | Excel と Word のファイル                                                                             |
+| `@najimu/model`        | 3D モデル                                                                                            |
 
 `@najimu/theme`（色、大きさ、書体の CSS）と `@najimu/core`（`UiProvider`）は、自動で一緒に入ります。
 
@@ -70,7 +70,7 @@ createRoot(document.querySelector('#root')!).render(
 ください。`import * as ui` や `export *` で読み込むと、Bun は全部の部品のスタイルを足します。esbuild は、どう書いても全部を足します。Hono がサーバーでページを描くときは、
 `UiProvider` がスタイルをページに書きます。
 
-<!-- props: UiProvider -->
+<!-- props: UiProvider Tokens -->
 
 ページそのものには [`AppLayout`](./components/layout.md#the-page-around-an-app) があります。上のバーと横のメニューが付いていて、文字と背景も決めてくれます。使わないときは、
 自分の CSS に書いてください。
@@ -168,11 +168,11 @@ React や Preact をサーバーだけで描き、ブラウザー向けのバン
 Najimu は最新の Chrome、Edge、Firefox、Safari に向けて作っています。これより古いブラウザーでは、invoker commands のポリフィルをアプリより先に
 読み込むか、`Dialog` の `open` を自分の状態で持ってください。
 
-自動テストは Chrome だけで実行しています。
+自動テストは Chrome で実行しています。部品を操作する試験は、Firefox と、Safari のエンジンの WebKit でも実行しています。
 
 ## 動いているか確かめる {#check-that-it-works}
 
 `Button` を 1 つ描いてみてください。ブラウザーの素のボタンに見えるなら、スタイルが入っていません。Hono なら `UiProvider` があるか、
 ほかのフレームワークなら、パッケージが読み込む CSS をバンドラーが扱えるかを見てください。ダークテーマでページが白いままなら、`body` の指定がありません。
 
-<!-- translated from: c503b41fc8df -->
+<!-- translated from: 343a791b8bef -->

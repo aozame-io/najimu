@@ -95,7 +95,7 @@ export default function Portrait({ src, onRetry }: { src: string; onRetry: () =>
 
 传入 `onRetry` 后，`alt` 下方会出现一个重新加载同一个文件的按钮。换一个 `src` 也会重新尝试。`onLoad` 和 `onError` 会通知应用。
 
-<!-- props: Image -->
+<!-- props: Image ImageSource -->
 
 ## 多张图片 {#many-pictures}
 
@@ -131,7 +131,7 @@ export default function Trip() {
 - `thumb` 指定网格中使用的较小文件。这样大文件只在需要时才加载
 - `column` 设定网格中图片的最小宽度，`ratio` 设定形状
 
-<!-- props: Gallery -->
+<!-- props: Gallery GalleryPicture -->
 
 ## 幻灯片 {#slides}
 
@@ -230,7 +230,7 @@ export default function Lesson() {
 | 0 到 9   | 跳到视频的十分之几处                  |
 | `<`、`>` | 减慢或加快                            |
 
-<!-- props: Video -->
+<!-- props: Video VideoSource VideoTrack -->
 
 ### 视频格式 {#video-formats}
 
@@ -486,10 +486,12 @@ export default function App() {
 
 <!-- props: MiniWindowSlot -->
 
+<!-- props: MiniWindowState MiniWindowContent -->
+
 ## 其他形状 {#other-shapes}
 
 - 带名字的头像或标志：[`Avatar`](./data.md)
 - 由用户裁剪或旋转的图片、头像：[裁剪和头像](./cropping.md)
 - 需要保持形状的视频、地图或框架：[`AspectRatio`](./layout.md#a-box-that-keeps-its-shape)
 
-<!-- translated from: 518778e17d7d -->
+<!-- translated from: 824bcc193155 -->

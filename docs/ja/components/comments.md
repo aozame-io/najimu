@@ -194,6 +194,13 @@ const newer = 'A short summary. Orders grew by 12% in June.';
 export const found = place.quote && findQuote(newer, place.quote); // [32, 35]
 ```
 
+自分で作った表のセルのような値には、CSV と JSON のビューアーが使っている関数があります。`valueQuote` は、値とその隣から、保存しておく
+ものを作ります。`seekValues` は、いくつもの値を 1 回の走査で探します。新しいファイルの値を順に `offer` へ渡すと、`found()` が
+渡した順に場所を返し、無くなったものは `undefined` になります。`isSameQuote` は 2 つの引用が同じかを答えるので、押された値に
+もうあるスレッドを探せます。
+
+<!-- props: CommentsState -->
+
 ## 言葉と読み上げ {#words-and-screen-readers}
 
 一覧の言葉は英語です。ほかの部品と同じく、`UiProvider` に `words={{ ja }}` を渡すと日本語になります（[言語](../languages.md)）。`PdfViewer` でも同じで、ビューアーに `locale` を渡しただけでは変わりません。
@@ -202,7 +209,7 @@ export const found = place.quote && findQuote(newer, place.quote); // [32, 35]
 
 ## CommentArea の props {#props-of-commentarea}
 
-<!-- props: CommentArea -->
+<!-- props: CommentArea Comments CommentThread CommentEntry Quote -->
 
 ## CommentPin の props {#props-of-commentpin}
 
@@ -231,4 +238,4 @@ export default function Offer() {
 
 <!-- props: CommentOffer -->
 
-<!-- translated from: fc75ed6a3fc0 -->
+<!-- translated from: 69f275448ac0 -->

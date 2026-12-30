@@ -14,10 +14,13 @@ import s from './treeItems.module.css';
 
 /** What there is to know about a row when you draw its content. */
 export type TreeRow<T extends TreeItem = TreeItem> = {
+  /** The item of the row. */
   item: T;
   /** How deep it is, from 1. */
   level: number;
+  /** Whether the items below it show. */
   open: boolean;
+  /** Whether it is the chosen one. */
   selected: boolean;
   /** Whether the Tab key comes to this row. Give the buttons in the others `tabIndex={-1}`. */
   current: boolean;

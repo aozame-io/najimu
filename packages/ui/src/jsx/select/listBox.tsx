@@ -30,11 +30,13 @@ const NONE: readonly string[] = [];
 export type ListBoxProps = LoadProps & {
   /** What is chosen, for screen readers. */
   label: string;
+  /** What can be chosen, in this order. */
   items: readonly ListItem[];
   /** The ids of what is chosen. Left out, the list keeps them itself. */
   value?: readonly string[];
   /** What is chosen at first, where the app does not keep it. */
   defaultValue?: readonly string[];
+  /** Called with all that is chosen now. */
   onChange?: ((value: string[]) => void) | undefined;
   /** Any number of them. Else choosing one lets the other go. */
   multiple?: boolean;

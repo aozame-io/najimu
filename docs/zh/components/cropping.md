@@ -96,6 +96,8 @@ export default function CoverCrop() {
 - `state.status` 是 `'empty'`、`'loading'`、`'ready'` 或 `'failed'`。为 `'failed'` 时，`state.error.kind` 说明原因：带有 `format` 的 `'unsupported'`，或者 `'unreadable'`。`ImageCrop` 把两者都显示在框内，对于地址还会显示“重试”
 - `toBlob` 接受以像素为单位的 `width`（不传时写出框内的全部像素）、`type`、0 到 1 的 `quality`，以及 `background`，即 JPEG 背后的颜色，因为 JPEG 没有透明像素
 
+<!-- props: ImageCropOptions -->
+
 ### 浏览器不认识的图片 {#pictures-the-browser-does-not-know}
 
 iPhone 的照片常常是 HEIC，而大多数浏览器打不开它。把 `@najimu/heic` 的 `decodeHeic` 传给 `UiProvider` 后，`AvatarUpload` 和 `useImageCrop` 也能使用它，参见 [iPhone 的照片](./media.md#photos-of-an-iphone)。对于其他格式，`AvatarUpload` 的 `decode` 和 `useImageCrop` 选项中的 `decode`，与 [`Image`](./media.md#formats-the-browser-does-not-know) 上的是同一个函数：它拿到文件的地址，返回浏览器能显示的图片的地址，或者 PNG、JPEG、WebP 的 `Blob`：
@@ -137,6 +139,6 @@ export default function Photo({ save }: { save: (picture: Blob) => Promise<void>
 
 `ImageCrop` 只是其中一种画法。它做的一切都在 `controls` 里：以框的宽度为单位的 `moveBy(x, y)`、`zoomBy(times)`、`zoomTo(zoom)`、每次旋转 90 度的 `turn(1)` 和 `turn(-1)`、`tiltTo(degrees)`、`flip()`、`setRatio(ratio)`、`undo()`、`reset()` 和 `retry()`。`state.crop` 是当前的调整：`x` 和 `y` 表示位于框中央的图片上的点，取 0 到 1；`zoom` 在显示尽可能多的内容时为 1；`rotation` 以度为单位。`state.tilt` 是其中由 `tiltTo` 设置的部分，取 -45 到 45，可用作自制滑块的值。保存 `state.crop`，并作为 `start` 传回，就可以以后继续。
 
-<!-- props: ImageCrop -->
+<!-- props: ImageCrop ImageCropHandle ImageCropRatio ImageCropState ImageCropControls Crop CropOutput -->
 
-<!-- translated from: b4b4dd8b4882 -->
+<!-- translated from: e3a13bdb41f8 -->

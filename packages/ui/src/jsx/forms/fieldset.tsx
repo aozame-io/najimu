@@ -9,11 +9,13 @@ import s from './fieldset.module.css';
 export type FieldsetProps = {
   /** What the fields have in common, or the question that the choices answer. */
   legend: ReactNode;
+  /** A few more words below the legend. */
   hint?: ReactNode;
   /** What is wrong with them together. For one field, use the `error` of its `FormField`. */
   error?: ReactNode;
   /** Turns all of them off. */
   disabled?: boolean;
+  /** The fields. */
   children: ReactNode;
 };
 

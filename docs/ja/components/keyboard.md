@@ -177,11 +177,11 @@ export default function Moves() {
 Tab を押すと、フォーカスはキーボードの中の 1 つのキーに入ります。そこから矢印キーでキーからキーへ動けます。ゲームパッドやリモコンと
 同じ動きです。Enter か Space でキーを押します。キーはどの言語でも左から右へ並びます。
 
-<!-- props: Keyboard -->
+<!-- props: Keyboard KeyboardLayout KeyboardKeyParts -->
 
 ## ほかの形 {#other-shapes}
 
 - 増やすボタンと減らすボタンの付いた数: [`NumberField`](./text-fields.md)
 - 文章の中で見せるショートカットのキー: [`Kbd`](./data.md)
 
-<!-- translated from: a12b34b10c39 -->
+<!-- translated from: 53c2ab2e84d4 -->

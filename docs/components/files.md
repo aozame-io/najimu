@@ -93,7 +93,7 @@ export default function Upload({ files, send }: Props) {
 Put a file that is being sent into `items` at once, with `busy` and with `progress` from 0 to 1. While it is `busy` it
 cannot be opened or moved.
 
-<!-- props: FileBrowser -->
+<!-- props: FileBrowser DroppedFile -->
 
 ## What is chosen
 
@@ -275,7 +275,7 @@ export default function Details() {
 }
 ```
 
-<!-- props: FileContent -->
+<!-- props: FileContent FileItem -->
 
 ## Sizes
 

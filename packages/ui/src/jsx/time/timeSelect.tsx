@@ -28,6 +28,7 @@ export type TimeSelectProps = Omit<
   onChange?: ((value: string | undefined) => void) | undefined;
   /** The first and the last time of the list: `09:00`, `18:00`. */
   min?: string;
+  /** The last time of the list. */
   max?: string;
   /** How far apart the times are, in minutes. */
   step?: number;
@@ -86,9 +87,11 @@ export type MonthSelectProps = LookProps & {
   value?: string | undefined;
   /** The month that is chosen at first, where the app does not keep it. */
   defaultValue?: string | undefined;
+  /** Called with the month, `2026-12`, or with `undefined` while a part is missing. */
   onChange?: ((value: string | undefined) => void) | undefined;
   /** The first and the last month to choose: `2020-01`, `2030-12`. Their years are the list of years. */
   min: string;
+  /** The last month to choose. */
   max: string;
   /** The language that says the names of the months, and whether the year comes first. */
   locale?: string;
