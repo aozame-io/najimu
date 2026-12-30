@@ -191,6 +191,48 @@ export default function Delivery() {
 
 ## 与表单库一起使用 {#with-a-form-library}
 
-只要能提供值、错误和通知变化的方法，任何库都可以使用。把错误传给 `FormField`，把值和处理函数传给控件。组件不会保存表单库必须知道的状态。
+只要能提供值、错误和通知变化的方法，任何库都可以使用。把错误传给 `FormField`，把值和处理函数传给控件。组件不会保存表单库必须知道的状态。使用 React Hook Form 时这样写。
 
-<!-- translated from: 44b58d9ff41f -->
+```tsx
+import { Button, FormField, RichSelect, Stack, TextField } from '@najimu/ui/react';
+import { Controller, useForm } from 'react-hook-form';
+
+const PLANS = [
+  { id: 'free', title: 'Free' },
+  { id: 'team', title: 'Team' },
+];
+
+export default function Plan({ save }: { save: (to: { name: string; plan: string }) => void }) {
+  const { register, control, handleSubmit, formState } = useForm({
+    defaultValues: { name: '', plan: '' },
+  });
+  return (
+    <form noValidate onSubmit={handleSubmit(save)}>
+      <Stack>
+        <FormField label="Name" error={formState.errors.name?.message}>
+          {(given) => <TextField {...given} {...register('name', { required: 'Enter a name' })} />}
+        </FormField>
+        <Controller
+          name="plan"
+          control={control}
+          rules={{ required: 'Choose a plan' }}
+          render={({ field, fieldState }) => (
+            <FormField label="Plan" error={fieldState.error?.message}>
+              {(given) => <RichSelect {...given} {...field} items={PLANS} />}
+            </FormField>
+          )}
+        />
+        <Button type="submit">Save</Button>
+      </Stack>
+    </form>
+  );
+}
+```
+
+- `TextField`、`TextArea`、`Select` 等浏览器自身的输入框可以用 `register`。它们的 `onChange` 收到的是事件
+- `RichSelect`、`ComboBox`、`DatePicker` 等直接给出值的组件，放在 `Controller` 里
+- `ref` 是获得焦点的元素，所以表单库可以跳到第一个出错的字段
+- 焦点离开整个控件时才调用 `onBlur`，在控件内部移动时不调用
+- `data-testid` 等 `data-…` 属性加在最外层的元素上
+
+<!-- translated from: 07f5e5ce5b73 -->

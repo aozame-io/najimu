@@ -197,6 +197,48 @@ export default function Delivery() {
 ## フォームのライブラリと使う {#with-a-form-library}
 
 値、エラー、変更の通知を扱えるライブラリなら、どれとも組み合わせられます。エラーを `FormField` に、値とハンドラーを入力欄に
-渡してください。部品は、ライブラリが知らないと困るような状態を持ちません。
+渡してください。部品は、ライブラリが知らないと困るような状態を持ちません。React Hook Form では次のように書きます。
 
-<!-- translated from: 44b58d9ff41f -->
+```tsx
+import { Button, FormField, RichSelect, Stack, TextField } from '@najimu/ui/react';
+import { Controller, useForm } from 'react-hook-form';
+
+const PLANS = [
+  { id: 'free', title: 'Free' },
+  { id: 'team', title: 'Team' },
+];
+
+export default function Plan({ save }: { save: (to: { name: string; plan: string }) => void }) {
+  const { register, control, handleSubmit, formState } = useForm({
+    defaultValues: { name: '', plan: '' },
+  });
+  return (
+    <form noValidate onSubmit={handleSubmit(save)}>
+      <Stack>
+        <FormField label="Name" error={formState.errors.name?.message}>
+          {(given) => <TextField {...given} {...register('name', { required: 'Enter a name' })} />}
+        </FormField>
+        <Controller
+          name="plan"
+          control={control}
+          rules={{ required: 'Choose a plan' }}
+          render={({ field, fieldState }) => (
+            <FormField label="Plan" error={fieldState.error?.message}>
+              {(given) => <RichSelect {...given} {...field} items={PLANS} />}
+            </FormField>
+          )}
+        />
+        <Button type="submit">Save</Button>
+      </Stack>
+    </form>
+  );
+}
+```
+
+- `TextField`、`TextArea`、`Select` など、ブラウザーの入力欄そのものには `register` を使えます。`onChange` はイベントを受け取ります
+- `RichSelect`、`ComboBox`、`DatePicker` など、値そのものを渡す部品は `Controller` に入れます
+- `ref` には、フォーカスが当たる要素が入ります。ライブラリは、エラーのある最初の欄へ移動できます
+- `onBlur` は、フォーカスが部品の外へ出たときに呼ばれます。部品の中を移るだけでは呼ばれません
+- `data-testid` などの `data-…` は、いちばん外側の要素に付きます
+
+<!-- translated from: 07f5e5ce5b73 -->
