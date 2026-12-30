@@ -1,6 +1,6 @@
 {
   "name": "@najimu/heic",
-  "version": "0.2.0-alpha.9",
+  "version": "0.2.0",
   "private": true,
   "description": "Shows HEIC photos of an iPhone in every browser, with or without the components of Najimu",
   "keywords": [

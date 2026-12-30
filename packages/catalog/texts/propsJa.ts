@@ -3229,6 +3229,11 @@ export const PROPS_JA: Readonly<Record<string, string>> = {
     '`s` はふつうの文字より 1 段小さい。日付、件数、説明に。省くと周りの文字と同じ大きさ',
   'What they are for, for screen readers: the name of the call.':
     '何のボタンか。読み上げソフト用で、通話の名前を渡します。',
+  'Its name, such as that of the file. A long one ends with dots, and the tooltip has all of it.':
+    '名前。ファイルの名前など。長いときは「…」で縮め、全体はツールチップに出ます。',
+  'Before the title.': '名前の前に置くもの。',
+  'Marks it with a dot: closing it now would lose something.':
+    '点の印を付けます。いま閉じると失われるものがあるときに。',
   'The height of the plot in pixels, without the names below it. Left out, 200. `fill` takes the height of what the chart is in, which has to have one, as a widget of a dashboard does.':
     '描く領域の高さ（ピクセル）。下の名前は含みません。省くと 200 です。`fill` で、置いた所の高さに合わせます。置く所には、ダッシュボードのウィジェットのように決まった高さが要ります。',
   'The height in pixels. Left out, 260. `fill` takes the height of what the chart is in, which has to have one, as a widget of a dashboard does.':
