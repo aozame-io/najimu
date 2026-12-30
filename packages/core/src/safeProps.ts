@@ -17,8 +17,13 @@ const ADDRESSES = new Set(['href', 'xlinkhref', 'xlink:href', 'action', 'formact
  * Whether an address runs a script when it is followed. Read as a browser does, which leaves out spaces
  * and controls before it, and tabs and line ends anywhere.
  */
-const runs = (address: string): boolean =>
-  /^[\0-\u0020]*javascript:/iu.test(address.replaceAll(/[\t\n\r]/gu, ''));
+const runs = (address: unknown): boolean =>
+  // As the text that ends up in the page: data can hold more than the types say
+  /^[\0-\u0020]*javascript:/iu.test(String(address).replaceAll(/[\t\n\r]/gu, ''));
+
+/** What no element takes as text: a handler, the action of a form in React, and a prop that is not set. */
+const isNoText = (value: unknown): boolean =>
+  typeof value === 'function' || value === undefined || value === null || value === false;
 
 /**
  * The `href` of a link that the app gives, to spread: any address but `javascript:`, with which there is
@@ -31,13 +36,13 @@ export const safeHref = (address: string): { href?: string } =>
 function isUnsafe(name: string, value: unknown): boolean {
   const key = name.toLowerCase();
   if (HTML.has(key)) return true;
-  if (typeof value !== 'string') return false;
+  if (isNoText(value)) return false;
   // `onclick="…"` is a script in the page, which a content security policy is there to stop
   return key.startsWith('on') || (ADDRESSES.has(key) && runs(value));
 }
 
 /**
- * The props for an element, without HTML as a string, handlers written as a string and addresses that
+ * The props for an element, without HTML as a string, handlers that are no function and addresses that
  * run a script. The types keep them out already. This is for props that come from data, as
  * `{...settings}` does.
  */

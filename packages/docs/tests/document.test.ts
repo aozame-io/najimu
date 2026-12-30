@@ -116,6 +116,32 @@ describe('アドレス', () => {
     await rm(folder, { recursive: true });
   });
 
+  test('フォルダーの外のファイルは渡さない', async () => {
+    const top = await mkdtemp(join(tmpdir(), 'najimu-docs-'));
+    const folder = join(top, 'docs');
+    await Promise.all(
+      ['docs/a..b.txt', 'docs/in/index.html', 'docs-other/a.txt', 'a.txt', 'out/index.html'].map(
+        (file) => Bun.write(join(top, file), file),
+      ),
+    );
+    const at = async (address: string) => {
+      const url = new URL(`http://x/${address}`);
+      const found = await serveFrom(folder, pathIn('/', url) ?? '', url);
+      return found === null ? null : found.text();
+    };
+    const outside = ['..%2fa.txt', '..%2Fout', '..%2fout%2f', '..%2fdocs-other%2fa.txt'];
+    const deeper = ['in%2f..%2f..%2fa.txt', '%2f..%2fa.txt', `${'..%2f'.repeat(20)}etc%2fhostname`];
+    expect(await Promise.all([...outside, ...deeper].map(at))).toEqual(
+      Array.from({ length: 7 }, () => null),
+    );
+    expect(await Promise.all(['a..b.txt', 'in/', 'in%2f..%2fa..b.txt'].map(at))).toEqual([
+      'docs/a..b.txt',
+      'docs/in/index.html',
+      'docs/a..b.txt',
+    ]);
+    await rm(top, { recursive: true });
+  });
+
   test('sitemap は、3 つの言語の同じページを並べる', () => {
     const xml = sitemapOf(example(), [{ code: 'ja', path: 'ja/forms', updated: '2026-12-29' }]);
     expect(xml).toContain(
