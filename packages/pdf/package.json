@@ -70,7 +70,7 @@
   "devDependencies": {
     "@najimu/icons": "workspace:*",
     "@napi-rs/canvas": "1.2.1",
-    "hono": "5.0.3",
+    "hono": "5.0.6",
     "pdfjs-dist": "6.5.438",
     "preact": "11.3.0",
     "react": "19.3.1"

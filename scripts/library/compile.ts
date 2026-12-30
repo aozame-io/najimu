@@ -3,6 +3,7 @@ import { basename, dirname } from 'node:path';
 
 import type { BunPlugin } from 'bun';
 
+import { withCheck } from './oldest';
 import { markPure } from './pure';
 
 /** The condition of `#jsx` in package.json → where the framework's JSX runtime is. */
@@ -87,10 +88,10 @@ export async function outputs(config: Bun.BuildConfig): Promise<Map<string, stri
     await Promise.all(
       files.map(async (file): Promise<[string, string]> => {
         const text = await file.text();
-        return [
-          basename(file.path),
-          file.path.endsWith('.js') ? await markPure(onlyUsedHooks(text)) : text,
-        ];
+        if (!file.path.endsWith('.js')) return [basename(file.path), text];
+        const js = await markPure(onlyUsedHooks(text));
+        // A single file gets the check from the core that it imports
+        return [basename(file.path), config.splitting === true ? withCheck(js) : js];
       }),
     ),
   );

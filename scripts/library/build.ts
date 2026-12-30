@@ -12,6 +12,7 @@
  *   CDN: a browser cannot read `imports`
  * - `styles.css`: all the CSS in one file, to link by hand
  * - `dom/` and `dom.server.js`: the same two for the parts that need no framework
+ * - In core, `oldest/`: what stops an app with a framework that is too old (oldest.ts)
  * - A folder for data that a component loads when it shows, and a script for what needs no framework
  *
  * The framework and the other packages of Najimu stay imports. pack.ts says what of it an app gets.
@@ -34,6 +35,7 @@ import {
 import { fold } from './fold';
 import { indexOf } from './indexFile';
 import { shortName, type Library } from './library';
+import { checkOf, oldestFiles } from './oldest';
 import { find, ownCss, pieces, sourceOf, themeCss } from './styles';
 
 /** How the CSS gets to the page: components import theirs, by a path or by a name, or they do not. */
@@ -214,7 +216,8 @@ export async function buildLibrary(library: Library, outdir: string): Promise<vo
     const js = files.get('all.js') ?? '';
     if (entries.length === 1) return write(`${framework}.server.js`, js);
     // The names for the other packages are in the one file, and an app does not get them from its entry
-    await write(`${framework}.${WHOLE}`, js);
+    // In core also the check of the framework: a page that takes this from a CDN names each file it loads
+    await write(`${framework}.${WHOLE}`, isCore ? checkOf(framework) + js : js);
     const index = await compile(framework, 'none', ['index.ts']);
     const names = new Bun.Transpiler({ loader: 'js' })
       .scan(index.get('index.js') ?? '')
@@ -275,6 +278,7 @@ export async function buildLibrary(library: Library, outdir: string): Promise<vo
     ...css.map(([name, text]) => write(`styles/${name}.css`, layer(text))),
     write(GIVEN_STYLES, given(library, isCore ? theme + own : own)),
     write(`react/${NO_STYLE}`, 'export {};\n'),
+    ...(isCore ? oldestFiles().map(([name, js]) => write(name, js)) : []),
     ...SINGLE.map(singleFile),
     ...FRAMEWORKS.map(folder),
   ]);

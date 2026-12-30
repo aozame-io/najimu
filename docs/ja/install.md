@@ -12,6 +12,9 @@ npm、pnpm、Yarn でも入ります（例: `npm install @najimu/ui`）。
 - `@najimu/ui/preact`: Preact 11 以上
 - `@najimu/ui/hono`: Hono 5 以上
 
+これより古いバージョンでは、エラーで止まります。npm では一緒にインストールできません。Bun ではインストールできますが、Hono はビルドのときに、
+React と Preact はアプリが動き始めたときに止まります。
+
 ## パッケージ {#packages}
 
 `@najimu/ui` に入っているのは、どのアプリでも使う部品です。ほかは用途ごとのパッケージに分かれているので、使うものだけを `@najimu/ui` と
@@ -171,4 +174,4 @@ Najimu は最新の Chrome、Edge、Firefox、Safari に向けて作っていま
 `Button` を 1 つ描いてみてください。ブラウザーの素のボタンに見えるなら、スタイルが入っていません。Hono なら `UiProvider` があるか、
 ほかのフレームワークなら、パッケージが読み込む CSS をバンドラーが扱えるかを見てください。ダークテーマでページが白いままなら、`body` の指定がありません。
 
-<!-- translated from: ddc176c4ed85 -->
+<!-- translated from: 2f981b69045e -->
