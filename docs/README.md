@@ -10,6 +10,7 @@ Najimu is a set of components for React, Preact and hono/jsx, with `@najimu/icon
 
 - [What is Najimu](./introduction.md): What it is, how it works, and when something else fits better
 - [Install](./install.md): The packages, `UiProvider`, resets such as Tailwind CSS, and browsers
+- [From another library](./from-another-library.md): What `Modal`, `Checkbox`, `variant` and others are called here
 - [What's new](./whats-new.md): What each version adds
 - [Upgrading](./upgrading.md): What an app has to change for a new version
 

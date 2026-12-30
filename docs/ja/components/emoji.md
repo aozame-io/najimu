@@ -83,7 +83,7 @@ export default function Remembered({ onSelect }: { onSelect: (emoji: string) => 
 
 絵文字は 1 つずつが名前の付いたボタンで、種類ごとに見出しがあります。検索すると、見つかった数が読み上げられます。
 
-## 開くボタン {#button}
+## 開くボタン（EmojiButton） {#button}
 
 `EmojiButton` は、押すとポップアップにピッカーを描き、検索欄にフォーカスを置きます。絵文字を選ぶと閉じ、Escape やほかの場所を押しても閉じます。`keepOpen` を付けると、選んだあとも開いたままになり、続けて選べます。`label` はボタンの名前です。何のためのボタンかを書きます。
 
@@ -129,4 +129,4 @@ export function AddReaction({ onReact }: { onReact: (emoji: string) => void }) {
 
 まだないものは次の 3 つです。この 3 言語のほかの言語の名前、繁体字中国語の名前（`zh-Hant` のロケールには簡体字の名前が出ます）、アプリ独自の絵文字です。
 
-<!-- translated from: 8581dbc2525b -->
+<!-- translated from: 3caf2d80da70 -->

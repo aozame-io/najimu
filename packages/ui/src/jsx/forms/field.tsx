@@ -225,13 +225,11 @@ export function Switch({
   );
 }
 
-export type ChoiceProps = Omit<
+export type CheckboxProps = Omit<
   SafeProps<'input'>,
   'type' | 'role' | 'checked' | 'onChange' | 'className' | 'size' | 'style'
 > &
   LookProps & {
-    /** `radio` for one of several, `checkbox` for any number of them. */
-    type: 'radio' | 'checkbox';
     /** The label. */
     children: ReactNode;
     /** Left out, the browser keeps it: read it from the form, and start it with `defaultChecked`. */
@@ -239,6 +237,10 @@ export type ChoiceProps = Omit<
     /** Called with whether it is on now. */
     onChange?: ((checked: boolean) => void) | undefined;
   };
+export type ChoiceProps = CheckboxProps & {
+  /** `radio` for one of several, `checkbox` for any number of them. */
+  type: 'radio' | 'checkbox';
+};
 
 /** A radio button or a checkbox with its label. Radio buttons of one question share a `name`. */
 export function Choice({

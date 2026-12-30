@@ -292,7 +292,7 @@ export default function Sections() {
 
 <!-- props: DataTable Column Sort Table TableSection -->
 
-## 可以编辑的表格 {#a-table-to-edit}
+## 可以编辑的表格（DataGrid） {#a-table-to-edit}
 
 `DataGrid` 是像电子表格一样使用的表格。方向键在单元格之间移动。按 Enter、F2、双击，或者直接输入文字，都可以编辑单元格。Enter 保留修改并移到下方，Tab 保留修改并移到旁边，Escape 放弃修改。
 
@@ -343,7 +343,7 @@ export default function StockGrid() {
 
 <!-- props: DataGrid GridColumn -->
 
-## 一件东西的信息 {#facts-about-one-thing}
+## 一件东西的信息（DataList） {#facts-about-one-thing}
 
 ```tsx file=src/Customer.tsx live
 import { DataList, Link } from '@najimu/ui/react';
@@ -363,7 +363,7 @@ export default function Customer() {
 
 <!-- props: DataList -->
 
-## 文件夹 {#folders}
+## 文件夹（Tree） {#folders}
 
 ```tsx file=src/Files.tsx live
 import { FolderIcon } from '@najimu/icons/react';
@@ -549,7 +549,7 @@ export default function OrderList({ first, load }: Props) {
 
 只有一部分行的表格无法排序或筛选：请[交给服务器](#when-your-server-sorts-and-filters)，并在顺序或筛选改变时从第一批重新开始。
 
-### 行里的按钮 {#buttons-in-the-rows}
+### 行里的按钮（List） {#buttons-in-the-rows}
 
 `actions` 在每一行末端放按钮或 `Menu`。长文字会换行，按钮仍留在末端。`SortableList` 也可以使用。请在按钮的名称里写上所在行的名称，让屏幕阅读器能够区分。
 
@@ -586,7 +586,7 @@ export default function Tasks() {
 
 <!-- props: List -->
 
-### 可以按的行 {#rows-to-press}
+### 可以按的行（RowButton） {#rows-to-press}
 
 `RowButton` 是整行都可以按的行，用于页面、图层、评论等。它与所在位置同宽，写在其中的内容是第二行。
 
@@ -629,7 +629,7 @@ export default function Pages() {
 
 <!-- props: RowButton -->
 
-## 成千上万行 {#thousands-of-rows}
+## 成千上万行（VirtualList） {#thousands-of-rows}
 
 `VirtualList` 只绘制看得见的部分。所有行高度相同。
 
@@ -651,7 +651,7 @@ export default function VisitLog() {
 
 <!-- props: VirtualList -->
 
-## 用户自己的顺序 {#an-order-of-the-users-own}
+## 用户自己的顺序（SortableList） {#an-order-of-the-users-own}
 
 ```tsx file=src/Playlist.tsx live
 import { SortableList } from '@najimu/ui/react';
@@ -671,7 +671,7 @@ export default function Playlist() {
 
 <!-- props: SortableList -->
 
-## 分列排放的卡片 {#cards-in-columns}
+## 分列排放的卡片（Board） {#cards-in-columns}
 
 `Board` 把卡片分列显示，例如按状态划分的任务。卡片在应用的状态里是一个列表，每张卡片写明所在列的 id。同一列的卡片按列表中的顺序排列。
 
@@ -726,7 +726,7 @@ export default function Filters() {
 
 <!-- props: Tags -->
 
-## 人、代码和按键 {#people-code-and-keys}
+## 人、代码和按键（Avatar、CodeBlock、Kbd） {#people-code-and-keys}
 
 ```tsx file=src/Small.tsx live
 import { Avatar, Code, CodeBlock, Kbd, Stack } from '@najimu/ui/react';
@@ -750,7 +750,7 @@ export default function Small() {
 
 <!-- props: Avatar CodeBlock Kbd Code -->
 
-## 多个人 {#several-people}
+## 多个人（AvatarGroup） {#several-people}
 
 `AvatarGroup` 在很小的地方显示多个人。超过 `max` 的部分显示为数字，屏幕阅读器会用文字读出。图片无法加载的 `Avatar` 显示名字的首字母，
 `square` 用于团队或项目。
@@ -778,7 +778,7 @@ export default function Team() {
 
 <!-- props: AvatarGroup -->
 
-## 重要的数字 {#numbers-that-matter}
+## 重要的数字（Stat） {#numbers-that-matter}
 
 `Stat` 显示一个数字，连同它的名称和变化。`value` 按读者所在国家的格式书写。`trend` 的箭头不会被读出，所以方向要用 `change` 的文字说明。
 上升不一定是好事：用 `tone` 表明变化是好是坏。
@@ -834,7 +834,7 @@ export default function LeadTime() {
 
 <!-- props: Stat -->
 
-## 发生了什么，以及何时发生 {#what-happened-and-when}
+## 发生了什么，以及何时发生（Timeline） {#what-happened-and-when}
 
 `Timeline` 是沿着一条线列出已发生事件的有序列表。`tone` 和 `icon` 是给眼睛看的，所以同样的意思也要写在 `title` 中。
 `RelativeTime` 用距离现在多久来表示一个时刻，措辞随语言而定，指向它时显示准确的时间。传入 `now` 时从那个时刻算起，服务器与浏览器写出的内容相同；
@@ -868,7 +868,7 @@ export default function OrderHistory() {
 
 <!-- props: Timeline TimelineItem RelativeTime -->
 
-## 大量事件 {#many-events}
+## 大量事件（EventTimeline） {#many-events}
 
 `EventTimeline` 适用于数百个事件：一行代表一小时，也可以用 `unit` 改为一天或一周。同一行的事件是并排的圆点，按下该行即可展开，用文字显示。没有
 事件的小时、日期或星期合并为一行。
@@ -961,7 +961,7 @@ export default function Jobs() {
 
 <!-- props: EventTimeline TimelineEvent EventKind EventPeriod EventSpan -->
 
-## 搜索和筛选 {#searching-and-filtering}
+## 搜索和筛选（FilterBar） {#searching-and-filtering}
 
 `FilterBar` 也可以筛选表格以外的内容：列表、卡片页面、地图。`fields` 的每一项都有一个按钮，生效的条件列在下方，可以逐个移除，`count` 说明还剩多少。
 `SearchField` 放在它的内容中。
@@ -1035,7 +1035,7 @@ export default function Orders() {
 
 <!-- props: FilterBar FilterField FilterOption -->
 
-### 输入时的建议 {#suggestions-while-typing}
+### 输入时的建议（SearchBox） {#suggestions-while-typing}
 
 `SearchBox` 会建议要搜索的内容。按 Enter 时，无论列表中是否有，都会用输入的文字搜索。只能从列表中选择时，请用
 [`ComboBox`](./choosing.md#find-by-typing)。
@@ -1065,7 +1065,7 @@ export default function ShopSearch() {
 
 <!-- props: SearchBox -->
 
-## 搜索的词 {#words-that-were-searched-for}
+## 搜索的词（Highlight） {#words-that-were-searched-for}
 
 `Highlight` 在文字中标出搜索的词，不区分大小写。
 
@@ -1089,4 +1089,4 @@ export default function Results() {
 
 <!-- props: Highlight -->
 
-<!-- translated from: 755b1194c005 -->
+<!-- translated from: 579134a21c15 -->

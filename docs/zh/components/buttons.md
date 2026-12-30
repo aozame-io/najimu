@@ -29,7 +29,7 @@ export default function Buttons() {
 
 <!-- props: Button IconButton -->
 
-## 看起来像按钮的链接 {#a-link-that-looks-like-a-button}
+## 看起来像按钮的链接（ButtonLink） {#a-link-that-looks-like-a-button}
 
 `ButtonLink` 会前往另一个地址。其他链接请使用 [`Link`](./navigation.md#links)。
 
@@ -47,7 +47,7 @@ export default function GetStarted() {
 
 <!-- props: ButtonLink -->
 
-## 开和关 {#on-and-off}
+## 开和关（ToggleButton） {#on-and-off}
 
 `ToggleButton` 会保持按下状态。两种状态下标签相同，屏幕阅读器会读作“粗体，已按下”。
 
@@ -135,7 +135,7 @@ export default function CopyRow() {
 
 <!-- props: CopyOptions CopyState -->
 
-## 成组的按钮 {#buttons-that-belong-together}
+## 成组的按钮（ButtonGroup） {#buttons-that-belong-together}
 
 `ButtonGroup` 把后退和前进这类为同一件事服务的按钮连成一个形状。在 `label` 中写明它们的共同用途。要从几项中选一项，请用
 [`SegmentedControl`](./choosing.md#one-of-a-few)。
@@ -155,4 +155,4 @@ export default function History() {
 
 <!-- props: ButtonGroup -->
 
-<!-- translated from: e24436bbb62f -->
+<!-- translated from: 768c3ff788c0 -->

@@ -62,7 +62,7 @@ export default function Team() {
 
 目录中的 `Examples/Messaging app` 有一个可以复制的完整界面：对话列表和打开的对话并排，在手机上只显示其中一个。
 
-## 对话列表 {#the-list-of-conversations}
+## 对话列表（ConversationList） {#the-list-of-conversations}
 
 `ConversationList` 为每个对话显示一行。对方正在输入（`typing`）或有未发送的草稿（`draft`）时，会代替最后一条消息（`text`）显示。
 
@@ -131,7 +131,7 @@ export default function Day() {
 
 <!-- props: ChatReactions ReactionButton Reaction -->
 
-## 回复 {#replies}
+## 回复（ChatReplies） {#replies}
 
 `ChatQuote` 简短地显示另一条消息。在回复的消息中，把它放在正文的开头。放在消息和输入框之间并传入 `onRemove` 时，它表示正在回复哪条消息。
 
@@ -220,7 +220,7 @@ export default function Replies() {
 
 <!-- props: ChatQuote ChatReplies -->
 
-## 已读和正在输入 {#read-and-writing}
+## 已读和正在输入（ChatReceipt、ChatTyping） {#read-and-writing}
 
 `ChatReceipt` 说明自己的消息到了哪一步：`sent`、`delivered` 或 `read`。在群组中，传入已读人数（`count`）或已读的人（`people`）。在最后一条消息下方放一个就够了。
 
@@ -247,7 +247,7 @@ export default function Typing() {
 
 <!-- props: ChatReceipt ChatTyping -->
 
-## 提及和链接 {#mentions-and-links}
+## 提及和链接（ChatMentions、ChatText） {#mentions-and-links}
 
 用 `ChatMentions` 包住 `ChatInput`。输入 `@` 会打开人员列表：用方向键移动，Enter 或 Tab 选定，Escape 关闭。列表打开时，Enter 不会发送消息。
 
@@ -298,4 +298,4 @@ export default function Mentions() {
 
 <!-- props: ChatMentions ChatText MentionPerson -->
 
-<!-- translated from: 730c42c9bac0 -->
+<!-- translated from: 9803a1d15961 -->

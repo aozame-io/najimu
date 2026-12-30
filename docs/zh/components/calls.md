@@ -6,7 +6,7 @@
 
 只有语音的对话，见[语音对话](./voice.md)。
 
-## 通话 {#a-call}
+## 通话（VideoCall） {#a-call}
 
 `VideoCall` 会占满给定的高度。通话中的每个人都放在 `people` 里，屏幕前的本人也一样，并加上 `mine`。
 
@@ -131,7 +131,7 @@ export default function TryCall() {
 
 <!-- props: VideoCall CallPerson -->
 
-## 参加的人 {#the-people}
+## 参加的人（CallGrid） {#the-people}
 
 关于一个人的信息显示在其画面上：`muted`、`handRaised`，以及为 `weak` 或 `lost` 的 `connection`。加上 `speaking` 时周围有边框。大多数通话服务会告诉你谁在说话；人数不多时，可以用[语音对话](./voice.md#the-microphone-and-the-level)中的 `useVoiceLevel` 测量。
 
@@ -265,7 +265,7 @@ export default function CallWithChat({ call, messages, onSend }: Props) {
 
 要在用户打开其他页面时让通话留在角落，请把 `VideoCall` 交给 `useMiniWindow().show()`，加上 `4 / 3` 这样的 `ratio`，并让 `title` 与通话的 `label` 不同。详见[小窗口的说明](./media.md#a-small-window-that-keeps-playing)。
 
-## 通话之前 {#before-the-call}
+## 通话之前（CallLobby） {#before-the-call}
 
 `CallLobby` 让用户在别人看到之前，先看看自己的样子，并确认麦克风能否听到声音。
 
@@ -321,7 +321,7 @@ export default function Lobby() {
 
 <!-- props: CallMediaOptions CallMediaState -->
 
-## 来电 {#somebody-calls}
+## 来电（IncomingCall） {#somebody-calls}
 
 `IncomingCall` 显示是谁来电。它出现时会被朗读，焦点仍留在用户正在操作的地方。播放铃声、放在页面上方、对方放弃时移除它，都由应用来做。
 
@@ -366,4 +366,4 @@ export default function Ringing() {
 
 <!-- props: ScreenShareState -->
 
-<!-- translated from: 9facaf17133a -->
+<!-- translated from: c7eb5adf5ffd -->

@@ -9,7 +9,7 @@ and gives the stream of each person.
 
 For a conversation by voice alone, see [Voice conversation](./voice.md).
 
-## A call
+## A call (VideoCall) {#a-call}
 
 `VideoCall` fills the height that it is given. Everyone in the call is one of the `people`, and so is the
 person at the screen, with `mine`.
@@ -138,7 +138,7 @@ export default function TryCall() {
 
 <!-- props: VideoCall CallPerson -->
 
-## The people
+## The people (CallGrid) {#the-people}
 
 What is known of a person stands on their tile: `muted`, `handRaised`, and a `connection` that is `weak` or
 `lost`. With `speaking` a line goes around them. Most services for calls tell who speaks; for a few people,
@@ -279,7 +279,7 @@ To keep the call in a corner while the person opens other pages, give the `Video
 `4 / 3` and a `title` other than the `label` of the call. See
 [A small window that keeps playing](./media.md#a-small-window-that-keeps-playing).
 
-## Before the call
+## Before the call (CallLobby) {#before-the-call}
 
 `CallLobby` shows how the person looks and whether the microphone hears them, before anybody else does.
 
@@ -337,7 +337,7 @@ on Android.
 
 <!-- props: CallMediaOptions CallMediaState -->
 
-## Somebody calls
+## Somebody calls (IncomingCall) {#somebody-calls}
 
 `IncomingCall` says who calls. Screen readers hear it when it comes, and the focus stays where the person is
 working. The app rings, puts it over the page, and takes it away when the caller gives up.

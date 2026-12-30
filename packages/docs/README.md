@@ -158,6 +158,20 @@ defineDocs({
 - `write: (name, markdown) => …` changes that Markdown, for example to say first how the name is imported.
 - A name that is on no page stops the build. `exclude` is for pages that only mention them, such as news.
 
+## Other words for the search
+
+The search finds the words of your pages. Readers often type another name, such as that of the same thing in another library:
+
+```ts
+defineDocs({
+  // …
+  search: { synonyms: { 'components#a-dialog': ['modal', 'popup'] } },
+});
+```
+
+The key is the address of a page or a heading in the original language, and the words count in every language as the heading does. An address that is
+not there stops the build.
+
 ## Search by meaning
 
 The search finds the words that were typed. With `search.meaning` it also understands a sentence: "how do I show a friend

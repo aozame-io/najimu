@@ -71,7 +71,7 @@ export default function App({ children }: { children?: ReactNode }) {
 - 循环是 `'off'`、`'all'` 或 `'one'`。一首曲子播完时，`'one'` 再播一次，`'all'` 在最后一首之后从头开始。下一首按钮总是前往另一首曲子
 - 上一首按钮回到曲子的开头。在曲子开始后的 3 秒内按下，则跳到上一首
 
-## 播放条 {#the-bar}
+## 播放条（PlayerBar） {#the-bar}
 
 `PlayerBar` 显示封面和曲名、按钮、播放位置的滑轨和音量。宽度小于 640px 时，只显示曲名、播放和下一首，上方的细线表示播放进度。在窄的地方请传入 `onOpen`：封面和曲名会成为按钮，用来打开你自己的、带有其余操作的大画面。
 
@@ -82,7 +82,7 @@ export default function App({ children }: { children?: ReactNode }) {
 
 <!-- props: PlayerBar Player -->
 
-## 曲目列表 {#a-list-of-tracks}
+## 曲目列表（TrackList） {#a-list-of-tracks}
 
 ```tsx file=src/Album.tsx live
 import { TrackList, type Track } from '@najimu/media/react';
@@ -135,7 +135,7 @@ export default function Covers() {
 
 <!-- props: Cover -->
 
-## 大画面 {#the-large-view}
+## 大画面（NowPlaying） {#the-large-view}
 
 `NowPlaying` 是从播放条打开的画面：封面、曲名、播放位置的滑轨和全部按钮，旁边是歌词和接下来播放的曲目。宽度窄时只有一列。没有播放时，封面略微变小。
 
@@ -203,7 +203,7 @@ export default function Words() {
 
 <!-- props: Lyrics -->
 
-## 专辑卡片 {#album-cards}
+## 专辑卡片（AlbumCard） {#album-cards}
 
 `AlbumCard` 是专辑、播放列表或艺人的卡片，用于网格或横排。
 
@@ -242,4 +242,4 @@ export default function Albums() {
 - 曲子之间有读取下一个文件所需的短暂停顿。无缝播放和曲子之间的交叉淡化尚未实现
 - `Lyrics` 按行前进，不是按单个词
 
-<!-- translated from: 8775a2e82efc -->
+<!-- translated from: 8889e373dd11 -->

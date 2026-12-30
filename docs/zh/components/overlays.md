@@ -11,7 +11,7 @@
 
 按 Escape 可以关闭所有这些，焦点会回到原来的位置。
 
-## 操作列表 {#a-list-of-actions}
+## 操作列表（Menu） {#a-list-of-actions}
 
 ```tsx file=src/OrderMenu.tsx live=240
 import { LinkIcon, TrashIcon } from '@najimu/icons/react';
@@ -49,7 +49,7 @@ export default function OrderMenu() {
 
 <!-- props: Menu MenuItem -->
 
-### 菜单中的菜单 {#a-menu-in-a-menu}
+### 菜单中的菜单（SubMenu） {#a-menu-in-a-menu}
 
 `SubMenu` 是在旁边打开更多项目的项目。右方向键进入，左方向键或 Escape 返回。
 
@@ -76,7 +76,7 @@ export default function PhotoMenu() {
 
 <!-- props: SubMenu -->
 
-## 从自己的元素打开菜单 {#a-menu-from-something-of-your-own}
+## 从自己的元素打开菜单（MenuDetails） {#a-menu-from-something-of-your-own}
 
 `Menu` 自带按钮。要从其他元素（例如带图片的名称）打开同样的列表，请把自己的 `<summary>` 和 `MenuBody` 放进 `MenuDetails`。
 键盘操作、Escape 和点击外部都与 `Menu` 相同。
@@ -123,7 +123,7 @@ export default function SortMenu() {
 
 <!-- props: MenuDetails -->
 
-## 右键点击时的同样操作 {#the-same-actions-on-a-right-click}
+## 右键点击时的同样操作（ContextMenu） {#the-same-actions-on-a-right-click}
 
 `ContextMenu` 在请求上下文菜单的位置打开一个 `MenuItem` 列表：右键点击、长按、Shift+F10 或菜单键。
 
@@ -154,7 +154,7 @@ export default function FileCard() {
 
 <!-- props: ContextMenu -->
 
-## 对话框 {#a-dialog}
+## 对话框（Dialog） {#a-dialog}
 
 给对话框一个 `id`。`opens` 与之相同的按钮打开它，`closes` 与之相同的按钮关闭它。不需要保存状态：
 
@@ -224,7 +224,7 @@ export default function Present() {
 
 <!-- props: Dialog -->
 
-## 删除之前先询问 {#ask-before-you-delete}
+## 删除之前先询问（ConfirmDialog） {#ask-before-you-delete}
 
 `ConfirmDialog` 打开时，焦点在什么都不做的按钮上。
 
@@ -303,7 +303,7 @@ export default function DeleteReport() {
 
 <!-- props: ConfirmDialog -->
 
-## 在侧边 {#at-the-side}
+## 在侧边（Drawer） {#at-the-side}
 
 `Drawer` 是位于窗口边缘的 `Dialog`。
 
@@ -333,7 +333,7 @@ export default function OrderDetails() {
 
 <!-- props: Drawer -->
 
-## 小面板 {#a-small-panel}
+## 小面板（Popover） {#a-small-panel}
 
 ```tsx file=src/ViewSettings.tsx live=220
 import { Popover, Stack, Switch } from '@najimu/ui/react';
@@ -386,7 +386,7 @@ export default function NoteButton() {
 
 <!-- props: Popover -->
 
-## 补充几个字 {#a-few-words-more}
+## 补充几个字（Tooltip） {#a-few-words-more}
 
 ```tsx file=src/PublishHint.tsx live=140
 import { Button, Tooltip } from '@najimu/ui/react';
@@ -404,7 +404,7 @@ export default function PublishHint() {
 
 <!-- props: Tooltip -->
 
-## 链接下方的卡片 {#a-card-below-a-link}
+## 链接下方的卡片（HoverCard） {#a-card-below-a-link}
 
 指针或键盘焦点位于链接上时，`HoverCard` 会显示一张卡片：这个人是谁，这个页面讲什么。
 
@@ -435,7 +435,7 @@ export default function OwnerLink() {
 
 <!-- props: HoverCard -->
 
-## 按名称查找所有操作 {#all-actions-by-name}
+## 按名称查找所有操作（CommandPalette） {#all-actions-by-name}
 
 `CommandPalette` 通过输入查找操作。请用按钮和应用的快捷键打开它：
 
@@ -490,4 +490,4 @@ export default function Commands() {
 
 <!-- props: CommandPalette Command -->
 
-<!-- translated from: 02ab46eab09e -->
+<!-- translated from: c4d69ddc0475 -->

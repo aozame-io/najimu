@@ -29,7 +29,7 @@ export default function Buttons() {
 
 <!-- props: Button IconButton -->
 
-## ボタンに見えるリンク {#a-link-that-looks-like-a-button}
+## ボタンに見えるリンク（ButtonLink） {#a-link-that-looks-like-a-button}
 
 `ButtonLink` は別のアドレスに移動します。ふつうのリンクには [`Link`](./navigation.md#links) を使ってください。
 
@@ -47,7 +47,7 @@ export default function GetStarted() {
 
 <!-- props: ButtonLink -->
 
-## オンとオフ {#on-and-off}
+## オンとオフ（ToggleButton） {#on-and-off}
 
 `ToggleButton` は押したままになります。ラベルはどちらの状態でも同じにします。読み上げソフトは「太字、オン」のように状態を足して読みます。
 
@@ -136,7 +136,7 @@ export default function CopyRow() {
 
 <!-- props: CopyOptions CopyState -->
 
-## ひとまとまりのボタン {#buttons-that-belong-together}
+## ひとまとまりのボタン（ButtonGroup） {#buttons-that-belong-together}
 
 `ButtonGroup` は戻ると進むのように 1 つのことのためのボタンを 1 つの形につなげます。`label` には、何のボタンかを書きます。いくつかから 1 つを選ぶなら
 [`SegmentedControl`](./choosing.md#one-of-a-few) を使います。
@@ -156,4 +156,4 @@ export default function History() {
 
 <!-- props: ButtonGroup -->
 
-<!-- translated from: e24436bbb62f -->
+<!-- translated from: 768c3ff788c0 -->

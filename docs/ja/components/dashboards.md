@@ -312,7 +312,7 @@ export function restore(all: ReadonlyMap<string, DashboardItem>, first: Dashboar
 データはウィジェットごとに読み込みます。待っている間は `Skeleton` を、失敗したら `LoadError` を中に置きます。`LoadError` の `onRetry` でやり直せます。こうすると、遅い数が 1 つあってもほかのウィジェットは待たされません。
 [知らせる](./feedback.md#waiting)を見てください。
 
-## 画面全体の期間 {#the-time-that-all-of-it-shows}
+## 画面全体の期間（TimeRangePicker） {#the-time-that-all-of-it-shows}
 
 `TimeRangePicker` で、ダッシュボード全体が表す期間を選びます。今までの一定時間か、ある時刻から別の時刻までです。`RefreshButton` は、押したときか決まった間隔で
 数を取り直します。
@@ -374,7 +374,7 @@ export default function Watched() {
 
 <!-- props: TimeRangePicker RefreshButton -->
 
-## ログと、その検索 {#logs-and-a-search-for-them}
+## ログと、その検索（LogView、QueryField） {#logs-and-a-search-for-them}
 
 `LogView` はサービスが書いた行を見せ、`QueryField` はそれを絞り込みます。
 
@@ -463,7 +463,7 @@ export default function ShopLogs() {
 
 <!-- props: QueryTerm -->
 
-## 1 つのリクエストの中身 {#the-parts-of-one-request}
+## 1 つのリクエストの中身（TraceView） {#the-parts-of-one-request}
 
 `TraceView` は、リクエストの中の処理と、それぞれにかかった時間を見せます。ほかの処理を待たせている長いものが目に入ります。
 
@@ -500,7 +500,7 @@ export default function Checkout() {
 
 <!-- props: TraceView TraceSpan -->
 
-## 起きている問題と、目標 {#what-is-wrong-and-the-goal}
+## 起きている問題と、目標（AlertList、ServiceGoal） {#what-is-wrong-and-the-goal}
 
 `AlertList` は、起きている問題を、対応が要るものから順に並べます。`ServiceGoal` は、サービスが目標（SLO）をどれくらい守れているかと、
 目標を割るまでにあとどれだけ失敗してよいかを見せます。
@@ -554,4 +554,4 @@ export default function Health() {
 Najimu のカタログの「Examples / Shop overview」に、出来上がったページがあります。上に期間、その下に 8 つのウィジェットがあり、足す、元に戻す、最初に戻す操作もできます。
 ソースは `apps/catalog/stories/screens/shop` にあります。
 
-<!-- translated from: 231f7217bb07 -->
+<!-- translated from: e034ae788f9f -->

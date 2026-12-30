@@ -16,7 +16,7 @@ Which one fits depends on how many things there are, and on when the choice take
 
 If two fit, take the plainer one. Everyone knows how a `Select` works, and phones show their own list for it.
 
-## On or off
+## On or off (Switch) {#on-or-off}
 
 ```tsx file=src/Settings.tsx live
 import { Stack, Switch } from '@najimu/ui/react';
@@ -40,44 +40,55 @@ keeps the focus.
 
 <!-- props: Switch -->
 
-## Radio buttons and checkboxes
+## Radio buttons and checkboxes (Checkbox, Radio, Choice) {#radio-buttons-and-checkboxes}
 
-`Choice` is one of them, `Choices` puts them together. Give the group its name with a [`Fieldset`](../forms.md#several-controls-one-question).
+`Checkbox` and `Radio` are one of them, `Choices` puts them together. `Choice` is the same with the kind as its `type`. Give the group its name with a [`Fieldset`](../forms.md#several-controls-one-question).
 
 ```tsx file=src/Toppings.tsx live
-import { Choice, Choices, Fieldset } from '@najimu/ui/react';
+import { Checkbox, Choices, Fieldset, Radio, Stack } from '@najimu/ui/react';
 import { useState } from 'react';
 
 const TOPPINGS = ['Cheese', 'Mushrooms', 'Olives'];
+const SIZES = ['Small', 'Large'];
 
 export default function Toppings() {
   const [chosen, setChosen] = useState(['Cheese']);
   return (
-    <Fieldset legend="Toppings">
-      <Choices inline>
-        {TOPPINGS.map((name) => (
-          <Choice
-            key={name}
-            type="checkbox"
-            name="topping"
-            value={name}
-            checked={chosen.includes(name)}
-            onChange={(on) =>
-              setChosen((all) => (on ? [...all, name] : all.filter((other) => other !== name)))
-            }
-          >
-            {name}
-          </Choice>
-        ))}
-      </Choices>
-    </Fieldset>
+    <Stack>
+      <Fieldset legend="Toppings">
+        <Choices inline>
+          {TOPPINGS.map((name) => (
+            <Checkbox
+              key={name}
+              name="topping"
+              value={name}
+              checked={chosen.includes(name)}
+              onChange={(on) =>
+                setChosen((all) => (on ? [...all, name] : all.filter((other) => other !== name)))
+              }
+            >
+              {name}
+            </Checkbox>
+          ))}
+        </Choices>
+      </Fieldset>
+      <Fieldset legend="Size">
+        <Choices inline>
+          {SIZES.map((name) => (
+            <Radio key={name} name="size" value={name} defaultChecked={name === 'Small'}>
+              {name}
+            </Radio>
+          ))}
+        </Choices>
+      </Fieldset>
+    </Stack>
   );
 }
 ```
 
-<!-- props: Choice Choices -->
+<!-- props: Choice Checkbox Radio Choices -->
 
-## Choices as cards
+## Choices as cards (ChoiceCard) {#choices-as-cards}
 
 `ChoiceCard` is a radio button or a checkbox as a card, for a few choices that need a line of explanation each. The whole card can be pressed, and the keys are those of the control in it.
 
@@ -116,7 +127,7 @@ export default function Plans() {
 
 <!-- props: ChoiceCard -->
 
-## One of a few
+## One of a few (SegmentedControl) {#one-of-a-few}
 
 ```tsx file=src/Period.tsx live
 import { SegmentedControl } from '@najimu/ui/react';
@@ -138,7 +149,7 @@ To switch between views of a page, use [`Tabs`](./navigation.md#views-of-one-pag
 
 <!-- props: SegmentedControl -->
 
-## One out of a list
+## One out of a list (Select, RichSelect) {#one-out-of-a-list}
 
 `Select` takes `<option>`s, as in HTML. `RichSelect` takes items, which can have an icon, a second line and a group.
 
@@ -184,7 +195,7 @@ export default function Plan() {
 
 <!-- props: Select RichSelect ListItem -->
 
-## One out of a tree
+## One out of a tree (TreeSelect) {#one-out-of-a-tree}
 
 `TreeSelect` is a field that opens a tree: a folder to move a file to, a category with categories in it. The way to what is chosen is open, and the keys are those of [`Tree`](./data.md#folders). With `leavesOnly`, an item that holds others only opens and closes.
 
@@ -228,7 +239,7 @@ Folders can be fetched when they are opened, with `onExpand`, `onRetryItem` and 
 
 <!-- props: TreeSelect -->
 
-## A list that is always open
+## A list that is always open (ListBox) {#a-list-that-is-always-open}
 
 ```tsx file=src/Views.tsx live
 import { FileTextIcon, GridIcon, MapPinIcon } from '@najimu/icons/react';
@@ -249,7 +260,7 @@ export default function Views() {
 
 <!-- props: ListBox -->
 
-## Find by typing
+## Find by typing (ComboBox, MultiSelect) {#find-by-typing}
 
 `ComboBox` finds one item, `MultiSelect` finds several. Full-width and half-width, capital and small letters are the same to
 them, and they wait while a Japanese or Chinese word is being converted.

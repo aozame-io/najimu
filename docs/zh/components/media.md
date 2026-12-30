@@ -97,7 +97,7 @@ export default function Portrait({ src, onRetry }: { src: string; onRetry: () =>
 
 <!-- props: Image ImageSource -->
 
-## 多张图片 {#many-pictures}
+## 多张图片（Gallery） {#many-pictures}
 
 `Gallery` 把图片排成网格，能放下几列就排几列。点击后放大显示一张，之后可以用
 按钮、左右方向键或手指切换到其他图片。按 Escape、点击角落的按钮或图片旁边即可关闭。
@@ -133,7 +133,7 @@ export default function Trip() {
 
 <!-- props: Gallery GalleryPicture -->
 
-## 幻灯片 {#slides}
+## 幻灯片（Carousel） {#slides}
 
 `Carousel` 并排显示幻灯片，滚动着一张张看。用手指或滚轮可以移动，按钮和圆点也可以；
 这一行获得焦点时，方向键也可以。没有任何操作必须靠滑动才能完成。
@@ -368,7 +368,7 @@ export default function Live() {
 | HEIC                          | 只有 Safari 17。其他情况使用 [`@najimu/heic`](#photos-of-an-iphone) |
 | TIFF                          | 只有 Safari。其他情况通过 `decode` 使用解码器                       |
 
-## 视频和旁边的聊天 {#a-video-with-a-chat-beside-it}
+## 视频和旁边的聊天（StageLayout） {#a-video-with-a-chat-beside-it}
 
 `StageLayout` 把一个大的内容和一个窄的内容并排放置，就像直播视频的页面。`stage` 是大的部分，`aside` 在它旁边，子元素在下方。这个例子
 还用到 `@najimu/chat`。
@@ -433,7 +433,7 @@ export default function LiveVideo() {
 
 <!-- props: StageLayout -->
 
-## 持续播放的小窗口 {#a-small-window-that-keeps-playing}
+## 持续播放的小窗口（MiniWindowHost） {#a-small-window-that-keeps-playing}
 
 使用者继续向下滚动或打开其他页面时，`MiniWindowHost` 让视频、播放器或通话在角落里继续。它在 `UiProvider` 之内把所有页面包起来，
 只用一次。用 `useMiniWindow().show()` 交给它要播放的内容，用 `MiniWindowSlot` 标出该内容在页面中的位置。
@@ -494,4 +494,4 @@ export default function App() {
 - 由用户裁剪或旋转的图片、头像：[裁剪和头像](./cropping.md)
 - 需要保持形状的视频、地图或框架：[`AspectRatio`](./layout.md#a-box-that-keeps-its-shape)
 
-<!-- translated from: 824bcc193155 -->
+<!-- translated from: 498d743e21fe -->

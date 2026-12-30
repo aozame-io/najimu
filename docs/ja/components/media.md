@@ -96,7 +96,7 @@ export default function Portrait({ src, onRetry }: { src: string; onRetry: () =>
 
 <!-- props: Image ImageSource -->
 
-## たくさんの画像 {#many-pictures}
+## たくさんの画像（Gallery） {#many-pictures}
 
 `Gallery` は画像を格子に並べます。列は入るだけできます。押すと 1 枚が大きく表示され、そこからはボタン、左右の矢印キー、指でほかの画像に
 移れます。Escape、隅のボタン、画像の外を押すと閉じます。
@@ -132,7 +132,7 @@ export default function Trip() {
 
 <!-- props: Gallery GalleryPicture -->
 
-## スライド {#slides}
+## スライド（Carousel） {#slides}
 
 `Carousel` は横に並んだスライドを、スクロールして見ていく部品です。指やホイールで動き、ボタンと点でも、行にフォーカスがある間は
 矢印キーでも動きます。スワイプでしかできない操作はありません。
@@ -377,7 +377,7 @@ export default function Live() {
 | HEIC                          | Safari 17 だけ。ほかは [`@najimu/heic`](#photos-of-an-iphone) を使う |
 | TIFF                          | Safari だけ。ほかは、`decode` に変換の関数を渡す                     |
 
-## 動画とその横のチャット {#a-video-with-a-chat-beside-it}
+## 動画とその横のチャット（StageLayout） {#a-video-with-a-chat-beside-it}
 
 `StageLayout` は、大きいものの横に細いものを並べます。ライブ動画のページのような形です。`stage` が大きいほう、`aside` がその横で、
 子要素は下に来ます。この例では `@najimu/chat` も使います。
@@ -444,7 +444,7 @@ export default function LiveVideo() {
 
 <!-- props: StageLayout -->
 
-## 再生を続ける小さいウィンドウ {#a-small-window-that-keeps-playing}
+## 再生を続ける小さいウィンドウ（MiniWindowHost） {#a-small-window-that-keeps-playing}
 
 `MiniWindowHost` は、使う人がスクロールして先を読んでも、ほかのページを開いても、動画やプレイヤーや通話を隅で続けます。
 `UiProvider` の中で、ページ全体を 1 回だけ囲みます。`useMiniWindow().show()` で再生するものを渡し、`MiniWindowSlot` で
@@ -508,4 +508,4 @@ export default function App() {
 - 使う人が切り抜いたり回したりする画像、プロフィール画像: [切り抜きとプロフィール画像](./cropping.md)
 - 形を保ちたい動画、地図、フレーム: [`AspectRatio`](./layout.md#a-box-that-keeps-its-shape)
 
-<!-- translated from: 824bcc193155 -->
+<!-- translated from: 498d743e21fe -->

@@ -29,7 +29,7 @@ export default function FolderIcon() {
 
 <!-- props: IconPicker IconValue -->
 
-## 绘制选中的图标 {#drawing}
+## 绘制选中的图标（PickedIcon） {#drawing}
 
 `PickedIcon` 接收这个值并绘制图标，大小与周围的文字相同，也可以用 `size` 指定。图形在第一个图标显示时加载，在此之前它的位置是空的。图标单独表达含义时请传入 `label`；否则屏幕阅读器会跳过它。
 
@@ -77,7 +77,7 @@ export default function LabelIcon() {
 
 名称和搜索词有英语、日语和中文，依次由选择器的 `locale`、[`UiProvider`](../languages.md) 或页面的语言决定。其他语言使用英语。在日语和中文中，用英语单词也能找到图标，用 `StarIcon` 这样的组件名称也可以。
 
-## 打开选择器的按钮 {#button}
+## 打开选择器的按钮（IconPickerButton） {#button}
 
 `IconPickerButton` 显示所选的图标，并在弹出层中打开选择器，焦点放在搜索框。按下图标后关闭。更改样式和颜色时不会关闭。`label` 是按钮的名称：请写明图标的用途。
 
@@ -124,4 +124,4 @@ export function ServerIcon({ name, color }: { name: string; color: string }) {
 
 **尚未支持**：应用自己的图标，以及最近使用的图标列表。
 
-<!-- translated from: 2c70e804292b -->
+<!-- translated from: 5d1a2af37411 -->

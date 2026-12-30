@@ -6,7 +6,7 @@ import { currentChannel, type CurrentChannel } from '../channels';
 import type { Docs } from '../config';
 import { filesFor, pathIn, serveFrom } from '../files';
 import { translationOf } from '../pages';
-import { searchEntries } from '../searchEntries';
+import { searchEntries, withSynonyms } from '../searchEntries';
 import { cacheOf } from './build';
 import { bundle } from './bundle';
 import { createPages, searchFile } from './pages';
@@ -89,7 +89,9 @@ export async function serveDocs(docs: Docs, options: ServeOptions = {}): Promise
       return pages.build(file);
     });
     return Response.json(
-      built.flatMap(({ page, text }) => searchEntries(page.path, page.title, text)),
+      built.flatMap(({ page, text }) =>
+        withSynonyms(searchEntries(page.path, page.title, text), docs.synonyms, page.code),
+      ),
     );
   }
 

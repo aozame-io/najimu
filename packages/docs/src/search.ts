@@ -12,6 +12,8 @@ export type Entry = {
   /** The title of the page. Not there for the text on top of it. */
   page?: string;
   text: string;
+  /** What readers also call it: `search.synonyms` of the config. */
+  synonyms?: readonly string[];
 };
 
 type Found = { id: string; title: string; description: string; group: string };
@@ -74,10 +76,16 @@ export function excerpt(text: string, words: string): string {
 
 export function searchIn(entries: readonly Entry[]): Search {
   const index = new MiniSearch<Entry>({
-    fields: ['title', 'page', 'text'],
+    fields: ['title', 'synonyms', 'page', 'text'],
+    extractField: ({ synonyms = [], page = '', ...entry }, field) =>
+      ({ ...entry, page, synonyms: synonyms.join('\n') })[field] ?? '',
     tokenize,
     processTerm: kept,
-    searchOptions: { fuzzy: slips, prefix: true, boost: { title: 4, text: 2, page: 1 } },
+    searchOptions: {
+      fuzzy: slips,
+      prefix: true,
+      boost: { title: 4, synonyms: 4, text: 2, page: 1 },
+    },
   });
   index.addAll(entries);
   const byId = new Map(entries.map((entry) => [entry.id, entry]));
@@ -90,8 +98,8 @@ export function searchIn(entries: readonly Entry[]): Search {
     const entriesOf = hits.flatMap(({ id }) => byId.get(String(id)) ?? []);
     // What is called just so comes first, a page before a heading. Many rows of another page would push it down
     const asked = flat(words);
-    const rankOf = ({ title, page }: Entry): number => {
-      if (flat(title) !== asked) return 2;
+    const rankOf = ({ title, page, synonyms = [] }: Entry): number => {
+      if (![title, ...synonyms].some((name) => flat(name) === asked)) return 2;
       return page === undefined ? 0 : 1;
     };
     const sorted = entriesOf.toSorted((one, other) => rankOf(one) - rankOf(other));
