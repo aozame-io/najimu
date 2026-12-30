@@ -30,7 +30,8 @@ const columns: Column<Row>[] = [
   { id: 'title', title: 'Title', value: ({ title }) => title, cell: ({ title }) => title },
   { id: 'size', title: 'Size', value: ({ size }) => size, cell: ({ size }) => size },
 ];
-const table = { label: 'Rows', columns, rows: ROWS, locale: 'en' };
+// All of them are on the page: what one that changes costs. `longTable.test.ts` has the tables that leave some out
+const table = { label: 'Rows', columns, rows: ROWS, locale: 'en', wholeUpTo: Infinity };
 const texts = (): string[] => all('tbody tr').map((row) => row.textContent);
 
 describe('what is kept from the last time', () => {
