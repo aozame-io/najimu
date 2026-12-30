@@ -125,6 +125,11 @@
   transform: translateX(-50%);
 }
 
+/* The last one stays in the chart */
+.number:last-child {
+  transform: translateX(-100%);
+}
+
 /* In `em`, as larger numbers need more room: 480px where the app has not changed the size of the text */
 @container (max-width: 40em) {
   .number.is-extra {

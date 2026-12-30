@@ -212,6 +212,33 @@ export function namedEvery(count: number, most: number): number {
   return Math.max(1, Math.ceil(count / most));
 }
 
+/**
+ * How many places on each side of a name near the end belong to it: it may be as wide as all of them, and
+ * a wider one ends with the plot, or the page could be scrolled to the side. `null` for the names farther
+ * from the end than `reach`, which have room enough.
+ */
+export function sideOf(at: number, count: number, reach: number): number | null {
+  const after = count - 1 - at;
+  return after < reach ? Math.min(at, after) : null;
+}
+
+/** With more long names than this below a narrow plot, there is no room to move the last one. */
+const LOOSE = 4;
+
+/**
+ * The last name below a narrow plot, when it would end with the plot and run into the one before. It is
+ * left out then: the names go on with the same distance, as where no row is under the last of them.
+ */
+export function crowdedOf(count: number, every: number, everyNarrow: number): number | null {
+  const seen = Array.from({ length: count }, (_, at) => at).filter(
+    (at) => at % every === 0 && at % everyNarrow === 0,
+  );
+  const last = seen.at(-1) ?? 0;
+  const apart = seen[1] ?? count;
+  const isCrowded = count / apart > LOOSE && (count - 1 - last) * 2 + 1 < apart;
+  return isCrowded ? last : null;
+}
+
 /** A number that can be a share of a whole: what is below zero, or no number, is none of it. */
 export const partOf = (value: number): number => (Number.isFinite(value) && value > 0 ? value : 0);
 

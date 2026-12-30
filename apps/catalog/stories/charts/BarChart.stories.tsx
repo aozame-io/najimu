@@ -190,6 +190,20 @@ export const ManyRows: StoryObj<BarChartProps> = {
   },
 };
 
+/** Long names are written over the edges of their place. The last one ends with the plot. */
+export const LongNames: StoryObj<BarChartProps> = {
+  args: {
+    label: 'Merged by day',
+    data: Array.from({ length: 13 }, (_, at) => ({
+      day: `June ${at + 1}, 2026`,
+      merged: (at % 7) + 3,
+    })),
+    x: 'day',
+    xLabel: 'Day',
+    series: [{ key: 'merged', label: 'Merged' }],
+  },
+};
+
 /**
  * While the numbers are on their way, `loading` says so where the plot will be, as high as it.
  * Rows that are already there stay, and the words are below them.
