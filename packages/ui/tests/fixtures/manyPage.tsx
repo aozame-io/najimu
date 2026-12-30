@@ -5,6 +5,7 @@ import { TrackList } from '../../../media/src/index';
 /** One kind of part at a time, very many of it. `many.test.ts` measures what a change to one costs. */
 import {
   Accordion,
+  AppLayout,
   DataTable,
   DatePicker,
   Disclosure,
@@ -12,6 +13,7 @@ import {
   ListBox,
   Menu,
   MenuItem,
+  NavList,
   SortableList,
   SwipeActions,
   Tree,
@@ -206,6 +208,16 @@ const PARTS = {
         </SwipeActions>
       )}
     </List>
+  ),
+  /** The rows are plain ones: `many.test.ts` puts another beside them. */
+  layout: () => (
+    <AppLayout title="x" nav={<NavList label="Pages" items={[{ href: '#x', title: 'x' }]} />}>
+      {MANY.map(({ id, title }) => (
+        <p key={id}>
+          <b>{title}</b> <i>{id}</i> <span>{title}</span> <span>{id}</span>
+        </p>
+      ))}
+    </AppLayout>
   ),
   board: (times: number) => (
     <Board label="x" columns={LANES} items={changed(SOME, times)} onMove={noop} />
