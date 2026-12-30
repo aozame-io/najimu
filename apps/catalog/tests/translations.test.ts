@@ -74,6 +74,48 @@ describe.each(['ja', 'zh'])('%s', (language) => {
   });
 });
 
+test('the descriptions stand beside their stories, in both languages', async () => {
+  const files = await Array.fromAsync(
+    new Bun.Glob('**/*.{ja,zh}.md').scan(join(catalog, 'stories')),
+  );
+  const homes = new Map(
+    entries.flatMap((e) => [
+      [e.id, e.importPath] as const,
+      [e.id.replace(/--.*$/u, ''), e.importPath] as const,
+    ]),
+  );
+  const wrong = await Promise.all(
+    files.map(async (file) => {
+      const text = await Bun.file(join(catalog, 'stories', file)).text();
+      const home = `./stories/${file.replace(/\.(?:ja|zh)\.md$/u, '.stories.tsx')}`;
+      return Object.keys(sectionsOf(text)).filter((id) => homes.get(id) !== home);
+    }),
+  );
+  expect(files.length).toBeGreaterThan(100);
+  expect(wrong.flat()).toEqual([]);
+});
+
+test('no text has two translations', async () => {
+  const twice = await Promise.all(
+    ['props', 'names'].map(async (folder) => {
+      const at = join(catalog, 'texts', folder);
+      const files = await Array.fromAsync(
+        new Bun.Glob('**/*.ts').scan({ cwd: at, absolute: true }),
+      );
+      const all = await Promise.all(
+        files.map(async (file) => {
+          const { default: texts } = (await import(file)) as { default: Record<string, unknown> };
+          return Object.entries(texts);
+        }),
+      );
+      return [...Map.groupBy(all.flat(), ([text]) => text)]
+        .filter(([, same]) => new Set(same.map(([, said]) => JSON.stringify(said))).size > 1)
+        .map(([text]) => text);
+    }),
+  );
+  expect(twice.flat()).toEqual([]);
+});
+
 test('English is what the stories say', () => {
   const globals = { locale: 'en-US' };
   expect(translate({ kind: 'title', id: '', text: 'Icons' }, { globals })).toBeUndefined();

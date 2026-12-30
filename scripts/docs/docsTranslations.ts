@@ -96,9 +96,7 @@ async function untranslatedProps(pages: readonly string[]): Promise<string[]> {
   return Object.entries(DESCRIPTIONS).flatMap(([code, translated]) =>
     [...all]
       .filter((text) => !(text in translated))
-      .map(
-        (text) => `apps/catalog/texts/props${code === 'ja' ? 'Ja' : 'Zh'}.ts に訳が無い: ${text}`,
-      ),
+      .map((text) => `apps/catalog/texts/props/ に ${code} の訳が無い: ${text}`),
   );
 }
 

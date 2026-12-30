@@ -7,17 +7,13 @@ import { basename } from 'node:path';
 
 import { escapeHtml } from '@najimu/docs';
 
-import { PROPS_JA } from '../../catalog/texts/propsJa';
-import { PROPS_ZH } from '../../catalog/texts/propsZh';
+import { PROPS } from '../../catalog/texts/props';
 import { translationOf, wordsIn } from '../locales';
 import { parseBlocks } from './blocks';
 import type { Described, Prop } from './props';
 
 /** 説明の訳。英語の説明 → 訳 */
-export const DESCRIPTIONS: Record<string, Readonly<Record<string, string>>> = {
-  ja: PROPS_JA,
-  zh: PROPS_ZH,
-};
+export const DESCRIPTIONS = PROPS;
 
 /** 見本の名前。`components/buttons.md` の `src/Save.tsx` → `components-buttons-Save` */
 export const exampleKey = (page: string, file?: string): string =>
