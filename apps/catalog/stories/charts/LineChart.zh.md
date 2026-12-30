@@ -21,3 +21,7 @@
 ## charts-linechart--before
 
 带 `dashed` 的系列画成虚线：这里是用来和本周比较的上周。
+
+## charts-linechart--happened
+
+`events` 用带名称的竖线标出某一行发生的事。位置不够的名称会被截断，离得太近时只留下三角标记。名称在悬停时与数值一起显示，表格里也有。

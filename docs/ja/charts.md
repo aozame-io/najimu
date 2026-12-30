@@ -626,6 +626,43 @@ export default function Goal() {
 
 <!-- props: ChartMark -->
 
+### その日に起きたこと {#what-happened-on-a-day}
+
+`events` は、棒グラフと折れ線グラフの行に、リリースや新しい料金のような出来事を示します。`at` には、その行の `x` の値を書きます。その位置に縦の線を棒の後ろに引き、
+名前をグラフの上に書きます。場所が足りない名前は途中で切るか、三角の印だけを残します。名前の全体は、触れたときの数と一緒に出て、表にもあります。
+`data` に無い行の出来事は出しません。
+
+```tsx file=src/Releases.tsx live=330
+import { BarChart } from '@najimu/charts/react';
+
+const days = [
+  { day: 'Dec 1', tasks: 18 },
+  { day: 'Dec 2', tasks: 21 },
+  { day: 'Dec 3', tasks: 17 },
+  { day: 'Dec 4', tasks: 26 },
+  { day: 'Dec 5', tasks: 31 },
+  { day: 'Dec 6', tasks: 29 },
+  { day: 'Dec 7', tasks: 34 },
+];
+
+export default function Releases() {
+  return (
+    <BarChart
+      label="Tasks done by day"
+      data={days}
+      x="day"
+      series={[{ key: 'tasks', label: 'Tasks' }]}
+      events={[
+        { at: 'Dec 4', label: 'New tool' },
+        { at: 'Dec 7', label: 'Release 2.0' },
+      ]}
+    />
+  );
+}
+```
+
+<!-- props: ChartEvent -->
+
 ## 全体の内訳 {#parts-of-a-whole}
 
 `DonutChart` は全体の内訳を輪で見せ、横にそれぞれの数と割合を書きます。合計に意味があり、部分が少ないときに使います。6 つくらいを超えたら、
@@ -1024,7 +1061,7 @@ export default function Profit() {
 - `DonutChart`、`BarList`、`Treemap`、`Funnel`、`Waterfall`、`Sankey`、`HostMap`、`ServiceMap` はスクリーンリーダーに一覧として伝わります。数はすべて文字で書いてあります。`Gauge` はメーター、`FlameGraph` はツリーとして伝わります。
 - 散布図の点は一覧にもなっていて、矢印キーで次の点へ進めます。すべての点は表にあります。
 - `TimeSeriesChart` は時間に沿って動かすスライダーで、その時刻の数を読み上げます。`events` の内容は表の前に読み上げられます。
-- `marks` の名前と数は、表の前に読み上げられます。
+- `marks` の名前と数は、表の前に読み上げられます。棒グラフと折れ線グラフの `events` も同じです。こちらは表の中でも、行の名前の後ろに入ります。
 - ポインターを重ねたときの数は表と同じです。<kbd>Esc</kbd> を押すと、ポインターを動かさなくても消えます。
 - 指でタップしても、その場所の数が出ます。そのために、チャートはタップやクリックでフォーカスを受け取ります。<kbd>Tab</kbd> キーでは止まりません。
 - スパークラインは 1 枚の絵です。何を表すかは `label` が伝えます。
@@ -1072,4 +1109,4 @@ export const style = `<style>${css.join('\n')}</style>`;
 値の軸が 2 本あるチャートはありません。それにはチャートのライブラリを使い、上のチャートの色を渡してください。
 世界地図は [`@najimu/maps`](./maps.md) にあります。
 
-<!-- translated from: f046b84b59b9 -->
+<!-- translated from: 8fa83e3b25fa -->

@@ -632,6 +632,43 @@ export default function Goal() {
 
 <!-- props: ChartMark -->
 
+### What happened on a day
+
+`events` says what happened at a row of a bar or line chart: a release, a new price. `at` is the value of that row under
+`x`. A line goes down at its place, behind the bars, with the name above the plot. A name without enough room is cut, or only its
+flag stays. The whole name is always with the numbers on hover, and in the table. An event whose row is not in `data` is left out.
+
+```tsx file=src/Releases.tsx live=330
+import { BarChart } from '@najimu/charts/react';
+
+const days = [
+  { day: 'Dec 1', tasks: 18 },
+  { day: 'Dec 2', tasks: 21 },
+  { day: 'Dec 3', tasks: 17 },
+  { day: 'Dec 4', tasks: 26 },
+  { day: 'Dec 5', tasks: 31 },
+  { day: 'Dec 6', tasks: 29 },
+  { day: 'Dec 7', tasks: 34 },
+];
+
+export default function Releases() {
+  return (
+    <BarChart
+      label="Tasks done by day"
+      data={days}
+      x="day"
+      series={[{ key: 'tasks', label: 'Tasks' }]}
+      events={[
+        { at: 'Dec 4', label: 'New tool' },
+        { at: 'Dec 7', label: 'Release 2.0' },
+      ]}
+    />
+  );
+}
+```
+
+<!-- props: ChartEvent -->
+
 ## Parts of a whole
 
 `DonutChart` shows the parts of a whole as a ring, with the number and the share of each part beside it. It is for a few parts
@@ -1040,7 +1077,7 @@ Red and green do not mean bad and good here. They are two series like the others
 - `DonutChart`, `BarList`, `Treemap`, `Funnel`, `Waterfall`, `Sankey`, `HostMap` and `ServiceMap` are lists for screen readers, with every number written out. A `Gauge` is a meter, and a `FlameGraph` a tree.
 - The points of a scatter chart are also a list, where the arrow keys go from one to the next. The table has all of them.
 - A `TimeSeriesChart` is a slider along the time that says the numbers there. What happened, its `events`, is read before the table.
-- The names and numbers of `marks` are read before the table.
+- The names and numbers of `marks` are read before the table. So are the `events` of a bar or line chart, which are in the table too, after the name of their row.
 - The numbers on hover are the same as in the table. <kbd>Esc</kbd> puts them away while the pointer stays.
 - A tap on a place shows its numbers too. For that the chart takes the focus of a tap or a click. It is no stop for the <kbd>Tab</kbd> key.
 - A sparkline is one picture: its `label` says what it shows.

@@ -52,7 +52,7 @@ export function TimeTip({ left, time, happened, series, colors, textOf }: TimeTi
       {happened.map(({ label, from, color }) => (
         <div key={`${from} ${label}`} className={s['row']}>
           <span
-            className={s['flag']}
+            className={chart['flag']}
             style={color === undefined ? undefined : styleOf({ '--mark': color })}
           />
           {label}

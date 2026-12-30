@@ -1,6 +1,7 @@
 /** @jsxRuntime automatic */
 /** @jsxImportSource #jsx */
 import { tableWordOf, type ChartSeries } from './data';
+import { labelsOf, type ChartEvent } from './events';
 
 import s from './chart.module.css';
 
@@ -8,6 +9,8 @@ type NumbersProps = {
   label: string;
   xLabel: string | undefined;
   names: readonly string[];
+  /** What happened at each row, after its name. */
+  events?: readonly (readonly ChartEvent[])[];
   series: readonly Pick<ChartSeries, 'key' | 'label'>[];
   /** A text is written as it is. */
   values: readonly (readonly (number | string | null)[])[];
@@ -17,8 +20,14 @@ type NumbersProps = {
   write: (value: number, at: number) => string;
 };
 
+function Happened({ events }: { events: readonly ChartEvent[] | undefined }) {
+  return events === undefined || events.length === 0 ? null : (
+    <span className={s['note']}>{` ${labelsOf(events)}`}</span>
+  );
+}
+
 /** The numbers of the chart, for those who do not see the plot or want to read exact values. */
-function DataTable({ label, xLabel, names, series, values, notes, write }: NumbersProps) {
+function DataTable({ label, xLabel, names, events, series, values, notes, write }: NumbersProps) {
   return (
     <table className={s['table']}>
       <caption className={s['hidden']}>{label}</caption>
@@ -41,7 +50,10 @@ function DataTable({ label, xLabel, names, series, values, notes, write }: Numbe
         {names.map((name, row) => (
           // oxlint-disable-next-line react/no-array-index-key -- two rows may have the same name
           <tr key={row}>
-            <th scope="row">{name}</th>
+            <th scope="row">
+              {name}
+              <Happened events={events?.[row]} />
+            </th>
             {series.map(({ key }, at) => {
               const value = values[row]?.[at] ?? null;
               const note = notes?.[row]?.[at] ?? '';
