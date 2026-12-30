@@ -65,8 +65,10 @@ export const PROPS_JA: Readonly<Record<string, string>> = {
     '`multiple` のときに、1 回で受け取る数。多いときは、先のものから受け取ります。',
   'Files that were not taken, and why each was not. Say so, with a `Notice`.':
     '受け取らなかったファイルと、それぞれの理由。`Notice` で伝えてください。',
-  'What stands below the column, in a last row: `(rows) => sum(rows)`. It gets the rows that are shown, after the filters. Of rows that come in pages these are only some: let your server count.':
-    '最後の行で、この列の下に出すもの。例: `(rows) => sum(rows)`。絞り込んだあとの、表示されている行を受け取ります。ページに分けた行では一部だけになるので、合計はサーバーで数えてください。',
+  'What stands below the column, in a last row: `(rows) => sum(rows)`. It gets the rows that pass the filters, also those that `showFirst` holds back. Of rows that come in pages these are only some: let your server count.':
+    '最後の行で、この列の下に出すもの。例: `(rows) => sum(rows)`。絞り込みに合う行を受け取ります。`showFirst` でまだ出していない行も入ります。ページに分けた行では一部だけになるので、合計はサーバーで数えてください。',
+  'How many rows show at first, of a long table. A button below shows as many again. The table sorts, filters and adds up all of `rows` before, so the first ones are the first of all.':
+    '行が多い表で、初めに出す行の数。下のボタンを押すと、同じ数ずつ増えます。並べ替え、絞り込み、合計は、先に `rows` の全部にかけます。出るのは、全部の行の中で上から順の行です。',
   'The user can hide it, with a button over the table. The first column always shows.':
     '表の上のボタンで、使う人がこの列を隠せます。最初の列はいつも出ます。',
   'More about a row, which opens below it with a button at its start. `null` for a row that has none. It is only asked for while the row is open.':
@@ -1962,8 +1964,10 @@ export const PROPS_JA: Readonly<Record<string, string>> = {
     '`Stat` のように自分で題名を出すもののため。題名は `editing` の間だけ見えます。',
   'Periods to choose with one press, beside the calendar: `Last 7 days`, `This month`.':
     'カレンダーの横に並ぶ、1 回押すだけで選べる期間。`Last 7 days` や `This month` など。',
-  'In a line chart, a broken line: for what is not measured now, such as last month or a forecast.':
-    '折れ線グラフで破線にします。先月の数や予測など、今測ったものではない数のため。',
+  'In a bar chart, `line` draws it as a line over the bars, on the same axis: the mean of the last days, or a plan. It is no part of a stack. With `stacked="share"` its numbers are shares, such as `0.5`.':
+    '棒グラフで `line` にすると、棒の上に線で描きます。軸は棒と同じです。直近の数日の平均や、計画の数に使います。積み上げには入りません。`stacked="share"` のとき、数は `0.5` のような割合で書きます。',
+  'For a line, a broken one: for what is not measured now, such as last month or a forecast.':
+    '線を破線にします。先月の数や予測など、今測ったものではない数のため。',
   'The key of a few words about each of its numbers, such as `of 4 calls` beside a share. They show after the number on hover and in the table. A row without them has only its number.':
     'それぞれの数に添える短い言葉のキー。割合の横の「4 件のうち」など。ポインターを重ねたときと表で、数の後ろに出ます。言葉の無い行は数だけです。',
   'What it is, written on the line: `Goal`.': '何の線か。線の上に書きます。`Goal` など。',
@@ -3303,4 +3307,32 @@ export const PROPS_JA: Readonly<Record<string, string>> = {
     '描く場所。ダッシュボードの上、ページ全体（`enlargeable`）、一覧の小さい画像のどれかです。',
   '`fill`: as high as what the list is in, with as many rows as fit into it, from the top. It has to have a height, as a widget of a dashboard does. Screen readers get all rows. Left out, all of them show.':
     '`fill` にすると、置いた所と同じ高さになり、上から入る行だけを出します。置く所には、ダッシュボードのウィジェットのように決まった高さが要ります。スクリーンリーダーは全部の行を読みます。省くと全部の行を出します。',
+  'One for each kind that is compared, in the order they are shown.':
+    '比べる種類ごとに 1 つ。この順に並びます。',
+  'What the numbers are of.': '何の数か。',
+  'All of its numbers, in any order. The chart works out the rest.':
+    'その種類の数を全部。順番は自由です。中央値などはチャートが求めます。',
+  'The address of its page: the name is then a link.':
+    'そのページのアドレス。渡すと名前がリンクになります。',
+  'A logarithmic value axis, for numbers from very small to very large, such as waiting times. Those not above zero are at its start.':
+    '値の軸を対数にします。待ち時間のように、とても小さい数からとても大きい数まである場合に使います。0 以下の数は軸の始まりに置きます。',
+  'The heading of the first column of the table: what the rows are, such as `Kind`.':
+    '表の最初の列の見出し。行が何かを表す言葉。`種類` など。',
+  'What changed.': '何が変わったか。',
+  'By how much: above zero for more, below zero for less.':
+    'どれだけ変わったか。増えたら正の数、減ったら負の数。',
+  "What it was before: `{ label: 'Last week', value: 120 }`. Left out, the changes start at zero.":
+    "変わる前の数: `{ label: '先週', value: 120 }`。省くと、増減は 0 から始まります。",
+  'The changes, in the order they are shown. Up to about ten; put the small ones together.':
+    '増減を、見せる順に。10 個くらいまでにし、小さいものは 1 つにまとめてください。',
+  'The name of the last bar, such as `This week`. Its number is the start and all changes together.':
+    '最後の棒の名前。`今週` など。数は、最初の数にすべての増減を足したものになります。',
+  'How numbers are written: options of `Intl.NumberFormat`, or a function. Changes get a plus or a minus.':
+    '数の書き方。`Intl.NumberFormat` のオプションか関数。増減にはプラスかマイナスが付きます。',
+  'The number where the bars start. Left out, zero, unless the changes would then be too small to see. The first and the last bar fade out where they are cut off.':
+    '棒が始まる数。省くと 0 です。ただし、それでは増減が小さすぎて見えないときは、途中の数から始めます。最初と最後の棒は、切れている端がぼやけます。',
+  'The color of what got more. Left out, the first of the chart colors.':
+    '増えたものの色。省くと、チャートの 1 番目の色。',
+  'The color of what got less. Left out, the second of the chart colors.':
+    '減ったものの色。省くと、チャートの 2 番目の色。',
 };

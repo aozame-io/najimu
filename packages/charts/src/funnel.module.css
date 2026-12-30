@@ -43,11 +43,13 @@
   justify-content: center;
   height: 20px;
   margin-block-start: var(--najimu-space-xs);
+  print-color-adjust: exact;
   background: var(--najimu-track);
   border-radius: var(--najimu-radius-s);
 }
 
 .bar {
+  print-color-adjust: exact;
   background: var(--mark);
   border-radius: var(--najimu-radius-s);
 }

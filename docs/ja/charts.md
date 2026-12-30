@@ -203,6 +203,41 @@ export default function Sources() {
 }
 ```
 
+### 棒に重ねる線 {#a-line-over-the-bars}
+
+`shape: 'line'` を付けた系列は、棒の上に線で描きます。直近の数日の平均や、計画の数に使います。値の軸は棒と同じなので、棒と同じ種類の数を渡します。
+`stacked` のとき、線は積み上げに入りません。平均はグラフでは計算しないので、行のデータに入れてください。
+
+```tsx file=src/DailyOrders.tsx live=330
+import { BarChart } from '@najimu/charts/react';
+
+const counts = [4, 7, 3, 9, 12, 1, 0, 6, 8, 11, 5, 9, 2, 1];
+const days = counts.map((orders, at) => {
+  const week = counts.slice(at - 6, at + 1);
+  return {
+    day: `12/${at + 1}`,
+    orders,
+    // The first days have no whole week before them
+    mean: at < 6 ? null : week.reduce((sum, count) => sum + count, 0) / 7,
+  };
+});
+
+export default function DailyOrders() {
+  return (
+    <BarChart
+      label="Orders by day"
+      data={days}
+      x="day"
+      format={{ maximumFractionDigits: 1 }}
+      series={[
+        { key: 'orders', label: 'Orders' },
+        { key: 'mean', label: 'Mean of 7 days', shape: 'line' },
+      ]}
+    />
+  );
+}
+```
+
 ## 折れ線 {#lines}
 
 `LineChart` は数が順番（多くは時間）に沿ってどう変わるかを見せます。ポインターのある場所について、すべての系列の数が出ます。
@@ -359,6 +394,37 @@ export default function ResponseTimes() {
 `bins` から求めるパーセンタイルは、区切りの中に数が均等に散らばっているとみなした値です。区切りが細かいほど正確になります。
 
 <!-- props: HistogramProps HistogramBin -->
+
+### 種類ごとの散らばり {#how-several-kinds-are-spread}
+
+`BoxPlot` は、いくつかの種類の数がどう散らばっているかを比べます。種類ごとに数を全部渡せば、残りはチャートが求めます。箱には真ん中の半分の数が入り、
+中の太い線が中央値です。中央値は行の端にも数で出ます。細い線は、箱の長さの 1.5 倍までにある数に届きます。それより遠い数は、1 つずつ点で出ます。
+
+```tsx file=src/MergeTimes.tsx live=260
+import { BoxPlot } from '@najimu/charts/react';
+
+const rows = [
+  { label: 'Features', values: [3, 5, 6, 8, 9, 11, 12, 14, 15, 18, 22, 26, 41] },
+  { label: 'Fixes', values: [0.5, 0.8, 1, 1.2, 1.5, 2, 2.2, 3, 3.5, 4, 6, 13, 19] },
+  { label: 'Documents', values: [1, 2, 2.5, 4, 5, 6, 7.5, 9, 9, 12] },
+];
+
+export default function MergeTimes() {
+  return (
+    <BoxPlot
+      label="Hours until it was merged"
+      rows={rows}
+      format={{ style: 'unit', unit: 'hour', maximumFractionDigits: 1 }}
+      xLabel="Kind"
+    />
+  );
+}
+```
+
+数が 5 つより少ない種類には、箱を描きません。わかっている以上のことを言ってしまうためで、数を 1 つずつ点で出します。ある種類の数がほかよりずっと小さいときは、
+`log` を付けるとどちらも読めます。
+
+<!-- props: BoxPlotProps BoxPlotRow -->
 
 ### いつどの状態だったか {#which-state-it-was-in}
 
@@ -636,6 +702,37 @@ export default function Checkout() {
 ```
 
 <!-- props: FunnelProps ChartItem -->
+
+### 何が増えて何が減ったか {#what-made-it-more-or-less}
+
+`Waterfall` は、ある数が別の数になるまでに、何が増えて何が減ったかを見せます。どの棒も、前の棒が終わった所から始まります。最後の棒の数は `start` と `changes` から
+求めるので、増減と食い違うことはありません。
+
+```tsx file=src/SizeChanges.tsx live=280
+import { Waterfall } from '@najimu/charts/react';
+
+export default function SizeChanges() {
+  return (
+    <Waterfall
+      label="Size of the files"
+      start={{ label: 'Last week', value: 182.4 }}
+      changes={[
+        { label: 'packages/charts', value: 6.2 },
+        { label: 'packages/ui', value: 3.1 },
+        { label: 'packages/icons', value: -5.5 },
+        { label: 'Others', value: 0.6 },
+      ]}
+      end="This week"
+      format={{ style: 'unit', unit: 'kilobyte', maximumFractionDigits: 1 }}
+    />
+  );
+}
+```
+
+大きい数に対して増減が小さいと、そのままでは見えません。そのときは棒が 0 から始まらず、最初と最後の棒は切れている端がぼやけます。この 2 本の長さは比べないでください。
+`min={0}` を渡すと、いつも 0 から始まります。増えるのが良いこととは限らないので、色は `rising` と `falling` で変えられます。増減には必ずプラスかマイナスが付きます。
+
+<!-- props: WaterfallProps WaterfallChange -->
 
 ### どこからどこへ {#from-where-to-where}
 
@@ -921,10 +1018,10 @@ export default function Profit() {
 
 ## チャートが見えなくても {#without-seeing-the-chart}
 
-- 棒グラフ、折れ線グラフ、ヒートマップの下には「データの表」があり、開くと数が表で出ます。スクリーンリーダーが読むのはこの表で、描く領域はスクリーンリーダーから隠してあります。
+- 棒グラフ、折れ線グラフ、箱ひげ図、ヒートマップの下には「データの表」があり、開くと数が表で出ます。スクリーンリーダーが読むのはこの表で、描く領域はスクリーンリーダーから隠してあります。
   `table={false}` はこのリンクを消し、スクリーンリーダー向けの表は残します。
 - `label` はチャートの名前で、表のキャプションにもなります。`xLabel` は表の最初の列の見出しです。
-- `DonutChart`、`BarList`、`Treemap`、`Funnel`、`Sankey`、`HostMap`、`ServiceMap` はスクリーンリーダーに一覧として伝わります。数はすべて文字で書いてあります。`Gauge` はメーター、`FlameGraph` はツリーとして伝わります。
+- `DonutChart`、`BarList`、`Treemap`、`Funnel`、`Waterfall`、`Sankey`、`HostMap`、`ServiceMap` はスクリーンリーダーに一覧として伝わります。数はすべて文字で書いてあります。`Gauge` はメーター、`FlameGraph` はツリーとして伝わります。
 - 散布図の点は一覧にもなっていて、矢印キーで次の点へ進めます。すべての点は表にあります。
 - `TimeSeriesChart` は時間に沿って動かすスライダーで、その時刻の数を読み上げます。`events` の内容は表の前に読み上げられます。
 - `marks` の名前と数は、表の前に読み上げられます。
@@ -965,9 +1062,14 @@ export const style = `<style>${css.join('\n')}</style>`;
 - `@najimu/core/styles.css` も 1 回入れます。どのチャートも使う `--najimu-` の変数が入っています。
 - **バンドラーでビルドするアプリでは使いません。** チャートが自分のスタイルを持ってくるので、同じスタイルが 2 回入ります。
 
+## 紙に印刷するとき {#on-paper}
+
+ブラウザーが背景を印刷しない設定でも、棒、色、凡例の印は紙に出ます。グラフは 2 ページに分かれません。
+閉じた表を開くリンクは紙に出ません。表の数も印刷するときは、表を開いておきます。
+
 ## ここに無いもの {#what-is-not-here}
 
 値の軸が 2 本あるチャートはありません。それにはチャートのライブラリを使い、上のチャートの色を渡してください。
 世界地図は [`@najimu/maps`](./maps.md) にあります。
 
-<!-- translated from: f5cbcfd9f631 -->
+<!-- translated from: f046b84b59b9 -->

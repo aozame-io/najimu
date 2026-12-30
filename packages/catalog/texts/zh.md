@@ -1022,6 +1022,10 @@
 
 像服务器那样，由应用来排序：列没有 `value`。
 
+## components-datatable--show-first
+
+`showFirst` 会先隐藏长表格的其余行。排序、筛选和合计仍然针对全部行。
+
 ## components-datatable--totals-and-details
 
 合计行、可展开的行和可隐藏的列。
@@ -2574,6 +2578,10 @@ iPhone 的照片是 HEIC，大多数浏览器打不开。把 `@najimu/heic` 的 
 
 加上 `stacked` 后，各系列成为一根柱子的各个部分，柱子的高度是它们的总和。
 
+## charts-barchart--line-over
+
+带有 `shape: 'line'` 的系列画成柱子上方的线，与柱子共用数值轴，也不计入堆叠。这里是 7 天的平均值。
+
 ## charts-barchart--below-zero
 
 小于零的数从零线向下延伸。这里用 `format` 把数值写成金额。
@@ -3124,6 +3132,29 @@ VRM 是人物的文件。通过 `vrm` 传入 `@pixiv/three-vrm` 后，人物会�
 ## charts-histogram--counted
 
 使用服务器已经统计好的数字。各区间的大小可以不同。
+
+## charts-boxplot
+
+比较几类数字各自的分布情况，例如不同类型的请求到合并为止所用的小时数。
+
+- 箱子包含中间一半的数字，其中的粗线是中位数
+- 细线延伸到距箱子不超过 1.5 倍箱长的数字，更远的数字显示为点
+- 数字少于五个的类别没有箱子，每个数字各显示为一个点
+
+## charts-boxplot--logarithmic
+
+数字较小的类别也能互相比较：相同的距离表示相同的倍数。
+
+## charts-waterfall
+
+显示一个数字如何变成另一个数字，例如与上周相比增加了什么、减少了什么。
+
+- 每根柱子从前一根结束的地方开始，最后一根是全部相加的结果
+- 每项增减都带有加号或减号，因此不只靠颜色区分
+
+## charts-waterfall--small-changes
+
+与较大的数字相比增减很小时，柱子不从零开始：第一根和最后一根在截断处渐隐。
 
 ## charts-hostmap
 

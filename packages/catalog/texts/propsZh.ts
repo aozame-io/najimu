@@ -65,8 +65,10 @@ export const PROPS_ZH: Readonly<Record<string, string>> = {
     '使用 `multiple` 时一次可接受的数量。超出时接受靠前的文件。',
   'Files that were not taken, and why each was not. Say so, with a `Notice`.':
     '未被接受的文件，以及各自的原因。请用 `Notice` 告知。',
-  'What stands below the column, in a last row: `(rows) => sum(rows)`. It gets the rows that are shown, after the filters. Of rows that come in pages these are only some: let your server count.':
-    '最后一行中显示在该列下方的内容：`(rows) => sum(rows)`。它得到筛选后显示的行。分页加载时这些只是一部分，请由服务器计算。',
+  'What stands below the column, in a last row: `(rows) => sum(rows)`. It gets the rows that pass the filters, also those that `showFirst` holds back. Of rows that come in pages these are only some: let your server count.':
+    '最后一行中显示在该列下方的内容：`(rows) => sum(rows)`。它得到符合筛选的行，包括 `showFirst` 尚未显示的行。分页加载时这些只是一部分，请由服务器计算。',
+  'How many rows show at first, of a long table. A button below shows as many again. The table sorts, filters and adds up all of `rows` before, so the first ones are the first of all.':
+    '行数很多时，开始显示多少行。按下方的按钮会再显示同样多的行。表格先对 `rows` 的全部行排序、筛选和合计，因此显示的是全部行中最前面的行。',
   'The user can hide it, with a button over the table. The first column always shows.':
     '用户可以用表格上方的按钮隐藏该列。第一列始终显示。',
   'More about a row, which opens below it with a button at its start. `null` for a row that has none. It is only asked for while the row is open.':
@@ -1885,8 +1887,10 @@ export const PROPS_ZH: Readonly<Record<string, string>> = {
     '用于自己会显示标题的内容，如 `Stat`：标题只在 `editing` 时显示。',
   'Periods to choose with one press, beside the calendar: `Last 7 days`, `This month`.':
     '日历旁边一按即选的时间段，如 `Last 7 days`、`This month`。',
-  'In a line chart, a broken line: for what is not measured now, such as last month or a forecast.':
-    '在折线图中画成虚线：用于不是当前测得的数据，如上个月或预测。',
+  'In a bar chart, `line` draws it as a line over the bars, on the same axis: the mean of the last days, or a plan. It is no part of a stack. With `stacked="share"` its numbers are shares, such as `0.5`.':
+    '在柱状图中，`line` 把它画成柱子上方的线，与柱子共用数值轴：用于最近几天的平均值或计划值。它不计入堆叠。使用 `stacked="share"` 时，它的数字写成 `0.5` 这样的比例。',
+  'For a line, a broken one: for what is not measured now, such as last month or a forecast.':
+    '把线画成虚线：用于不是当前测得的数据，如上个月或预测。',
   'The key of a few words about each of its numbers, such as `of 4 calls` beside a share. They show after the number on hover and in the table. A row without them has only its number.':
     '每个数字的简短说明所在的键，例如比例旁边的“共 4 个电话”。悬停时和表格中显示在数字之后。没有说明的行只有数字。',
   'What it is, written on the line: `Goal`.': '这条线是什么，写在线上，如 `Goal`。',
@@ -3179,4 +3183,30 @@ export const PROPS_ZH: Readonly<Record<string, string>> = {
     '绘制的位置：仪表盘上、整个页面上（`enlargeable`），或列表中的小图片。',
   '`fill`: as high as what the list is in, with as many rows as fit into it, from the top. It has to have a height, as a widget of a dashboard does. Screen readers get all rows. Left out, all of them show.':
     '`fill`：与所在位置同高，从上往下只显示放得下的行。该位置必须有高度，例如仪表盘的小组件。屏幕阅读器可以读到所有行。省略时显示所有行。',
+  'One for each kind that is compared, in the order they are shown.':
+    '每个要比较的类别一项，按此顺序显示。',
+  'What the numbers are of.': '是什么的数字。',
+  'All of its numbers, in any order. The chart works out the rest.':
+    '该类别的全部数字，顺序不限。其余由图表算出。',
+  'The address of its page: the name is then a link.': '其页面的地址。传入后名称会成为链接。',
+  'A logarithmic value axis, for numbers from very small to very large, such as waiting times. Those not above zero are at its start.':
+    '数值轴使用对数刻度，适合等待时间等从很小到很大的数字。不大于零的数字放在轴的起点。',
+  'The heading of the first column of the table: what the rows are, such as `Kind`.':
+    '表格第一列的标题：各行是什么，例如 `种类`。',
+  'What changed.': '什么发生了变化。',
+  'By how much: above zero for more, below zero for less.': '变化了多少：增加为正数，减少为负数。',
+  "What it was before: `{ label: 'Last week', value: 120 }`. Left out, the changes start at zero.":
+    "变化之前的数字：`{ label: '上周', value: 120 }`。省略时从零开始。",
+  'The changes, in the order they are shown. Up to about ten; put the small ones together.':
+    '各项增减，按显示顺序排列。最多十项左右，较小的请合并成一项。',
+  'The name of the last bar, such as `This week`. Its number is the start and all changes together.':
+    '最后一根柱子的名称，例如 `本周`。其数字是起始数字与全部增减之和。',
+  'How numbers are written: options of `Intl.NumberFormat`, or a function. Changes get a plus or a minus.':
+    '数字的写法：`Intl.NumberFormat` 的选项或函数。增减会带上加号或减号。',
+  'The number where the bars start. Left out, zero, unless the changes would then be too small to see. The first and the last bar fade out where they are cut off.':
+    '柱子起始处的数字。省略时为零，但若增减会因此小到看不清，则从中间的数字开始。第一根和最后一根柱子在截断处渐隐。',
+  'The color of what got more. Left out, the first of the chart colors.':
+    '增加部分的颜色。省略时为第一种图表颜色。',
+  'The color of what got less. Left out, the second of the chart colors.':
+    '减少部分的颜色。省略时为第二种图表颜色。',
 };

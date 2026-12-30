@@ -182,6 +182,18 @@ export const LoadMoreButton: StoryObj<Args> = {
   }),
 };
 
+/** `showFirst` holds back the rest of a long table. Sorting, the filters and the totals still go over all rows. */
+export const ShowFirst: StoryObj<Args> = {
+  args: { columns: MORE, showFirst: 2, defaultSort: { column: 'size', direction: 'descending' } },
+  render: (args) => <Files {...args} />,
+  play: inEnglish(async ({ canvas, userEvent }) => {
+    await expect(names(canvas)).toEqual(['Dialog.tsx', 'Menu.tsx', 'Total']);
+    await expect(canvas.getByRole('cell', { name: '9434' })).toBeVisible();
+    await userEvent.click(canvas.getByRole('button', { name: 'Load more' }));
+    await waitFor(() => expect(names(canvas)).toHaveLength(5));
+  }),
+};
+
 /** A last row, rows that open, and a column that can be hidden. */
 export const TotalsAndDetails: StoryObj<Args> = {
   args: {

@@ -1,12 +1,8 @@
 /** @jsxRuntime automatic */
 /** @jsxImportSource #jsx */
-import { cx, markOf, styleOf } from './cx';
 import { axisOf, colorsOf, fromZero, valuesOf } from './data';
 import { Frame, type ChartProps } from './frame';
-import { areasOf, linesOf, type Point } from './path';
-import { placeOf } from './scale';
-
-import s from './chart.module.css';
+import { Dots, Lines } from './lines';
 
 export type LineChartProps = ChartProps & {
   /** A light fill from each line down to zero. Best with one series: fills of several hide each other. */
@@ -25,52 +21,14 @@ export function LineChart({ area = false, min, max, ...props }: LineChartProps) 
   const values = valuesOf(data, series);
   const colors = colorsOf(series);
   const scale = axisOf(values.map(fromZero), { min, max, marks: props.marks });
-  // Each place is the middle of its column, so that the points are above their names
-  const pointsOf = (at: number): (Point | null)[] =>
-    values.map((row, index) => {
-      const value = row[at] ?? null;
-      return value === null
-        ? null
-        : { x: ((index + 0.5) / values.length) * 100, y: 100 - placeOf(scale, value) };
-    });
-  const zero = 100 - placeOf(scale, 0);
-  const isAlone = (row: number, at: number): boolean =>
-    (values[row - 1]?.[at] ?? null) === null && (values[row + 1]?.[at] ?? null) === null;
+  const lines = { values, series, colors, scale };
   return (
     <Frame
       {...props}
       scale={scale}
       mark="line"
-      under={
-        <svg className={s['lines']} viewBox="0 0 100 100" preserveAspectRatio="none">
-          {series.map(({ key, dashed = false }, at) => {
-            const points = pointsOf(at);
-            return (
-              <g key={key} style={markOf(colors[at] ?? '', at)}>
-                {area ? <path className={s['area']} d={areasOf(points, zero)} /> : null}
-                <path className={cx(s['line'], dashed && s['is-dashed'])} d={linesOf(points)} />
-              </g>
-            );
-          })}
-        </svg>
-      }
-      renderColumn={(row) => (
-        <>
-          {series.map(({ key }, at) => {
-            const value = values[row]?.[at] ?? null;
-            return value === null ? null : (
-              <span
-                key={key}
-                className={cx(s['dot'], isAlone(row, at) && s['is-alone'])}
-                style={styleOf({
-                  bottom: `${placeOf(scale, value)}%`,
-                  ...markOf(colors[at] ?? '', at),
-                })}
-              />
-            );
-          })}
-        </>
-      )}
+      under={<Lines {...lines} hasArea={area} />}
+      renderColumn={(row) => <Dots {...lines} row={row} />}
     />
   );
 }

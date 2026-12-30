@@ -15,6 +15,7 @@ import {
   type Part,
 } from './data';
 import { Frame, type ChartProps } from './frame';
+import { Dots, Lines } from './lines';
 import { rowColorsOf } from './rowColors';
 import { placeOf, type Scale } from './scale';
 
@@ -56,7 +57,7 @@ function boxOf(scale: Scale, part: Part, isOnAnother: boolean) {
 /**
  * Amounts side by side, one group of bars for each row of `data`: sales by month, people by team.
  * With `stacked`, the series of a row are parts of one bar, and its height is their sum, or the whole
- * for `share`.
+ * for `share`. A series with `shape: 'line'` is a line over the bars.
  *
  * The numbers show when the pointer is on a group. They are always in the table below, which is also
  * what screen readers get.
@@ -66,10 +67,23 @@ export function BarChart({ stacked = false, min, max, ...props }: BarChartProps)
   const writeShare = writerOf(useLocale(props.locale), SHARE);
   const isShare = stacked === 'share';
   const isStack = stacked !== false;
+  const isLine = (at: number): boolean => series[at]?.shape === 'line';
+  const hasLines = series.some((_, at) => isLine(at));
   const values = valuesOf(data, series);
-  const shares = isShare ? values.map(sharesOf) : [];
-  const rows = (isShare ? shares : values).map((row) => (isStack ? stackOf(row) : fromZero(row)));
-  const scale = axisOf(rows, { min, max: max ?? (isShare ? 1 : undefined), marks: props.marks });
+  // A line is no bar, and no part of a stack or of a whole
+  const bars = hasLines
+    ? values.map((row) => row.map((value, at) => (isLine(at) ? null : value)))
+    : values;
+  const shares = isShare ? bars.map(sharesOf) : [];
+  const rows = (isShare ? shares : bars).map((row) => (isStack ? stackOf(row) : fromZero(row)));
+  const lineParts = hasLines
+    ? values.map((row) => fromZero(row.filter((_, at) => isLine(at))))
+    : [];
+  const scale = axisOf([...rows, ...lineParts], {
+    min,
+    max: max ?? (isShare ? 1 : undefined),
+    marks: props.marks,
+  });
   // The part of a stack that is farthest from zero has the round end
   const isEnd = (parts: readonly (Part | null)[], at: number): boolean => {
     const part = parts[at];
@@ -102,12 +116,15 @@ export function BarChart({ stacked = false, min, max, ...props }: BarChartProps)
       />
     );
   };
+  const lines = { values, series, colors, scale, isLine };
   return (
     <Frame
       {...props}
       scale={scale}
       mark="bar"
       axisFormat={isShare ? SHARE : undefined}
+      formatOf={(at) => (isShare && isLine(at) ? SHARE : undefined)}
+      over={hasLines ? <Lines {...lines} isOverBars /> : undefined}
       noteOf={(row, at) => {
         const share = shares[row]?.[at] ?? null;
         return share === null ? '' : writeShare(share);
@@ -115,13 +132,18 @@ export function BarChart({ stacked = false, min, max, ...props }: BarChartProps)
       renderColumn={(row) => {
         const parts = rows[row] ?? [];
         return (
-          <div className={s['bars']}>
-            {isStack ? (
-              <span>{parts.map((_, at) => bar(parts, at, row))}</span>
-            ) : (
-              parts.map((_, at) => <span key={series[at]?.key}>{bar(parts, at, row)}</span>)
-            )}
-          </div>
+          <>
+            <div className={s['bars']}>
+              {isStack ? (
+                <span>{parts.map((_, at) => bar(parts, at, row))}</span>
+              ) : (
+                parts.map((_, at) =>
+                  isLine(at) ? null : <span key={series[at]?.key}>{bar(parts, at, row)}</span>,
+                )
+              )}
+            </div>
+            {hasLines ? <Dots {...lines} row={row} /> : null}
+          </>
         );
       }}
     />

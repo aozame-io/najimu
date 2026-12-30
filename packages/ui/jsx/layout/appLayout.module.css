@@ -462,3 +462,21 @@ body:has(.app-layout) {
     grid-column: -2 / -1;
   }
 }
+
+/* On paper there is nothing to press: the content alone, as wide as the sheet, which has its own margins */
+@media print {
+  .app-layout {
+    display: block;
+    min-height: 0;
+    background: none;
+  }
+
+  .app-layout > :is(.bar, .side, .aside, .tabs) {
+    display: none;
+  }
+
+  .app-layout > .content {
+    max-width: none;
+    padding: 0;
+  }
+}
