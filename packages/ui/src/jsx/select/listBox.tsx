@@ -8,6 +8,7 @@ import { loadState, type LoadProps } from '../feedback/loadState';
 import { FormValue } from '../forms/formValue';
 import { Options } from '../forms/options';
 import { VisuallyHidden } from '../layout/layout';
+import { dataOf, useFieldFocus, type FieldFocus } from '../lib/fieldFocus';
 import { useOwn } from '../lib/useOwn';
 import { enCommon } from '../words/wordsCommon';
 import {
@@ -27,24 +28,25 @@ const useWords = /* @__PURE__ */ wordsOf(enCommon);
 
 const NONE: readonly string[] = [];
 
-export type ListBoxProps = LoadProps & {
-  /** What is chosen, for screen readers. */
-  label: string;
-  /** What can be chosen, in this order. */
-  items: readonly ListItem[];
-  /** The ids of what is chosen. Left out, the list keeps them itself. */
-  value?: readonly string[];
-  /** What is chosen at first, where the app does not keep it. */
-  defaultValue?: readonly string[];
-  /** Called with all that is chosen now. */
-  onChange?: ((value: string[]) => void) | undefined;
-  /** Any number of them. Else choosing one lets the other go. */
-  multiple?: boolean;
-  /** Its name in a form that is sent. */
-  name?: string;
-  /** What shows when there is no item, and nothing is loading or failed: `No members yet`. */
-  empty?: ReactNode;
-};
+export type ListBoxProps = LoadProps &
+  FieldFocus & {
+    /** What is chosen, for screen readers. */
+    label: string;
+    /** What can be chosen, in this order. */
+    items: readonly ListItem[];
+    /** The ids of what is chosen. Left out, the list keeps them itself. */
+    value?: readonly string[];
+    /** What is chosen at first, where the app does not keep it. */
+    defaultValue?: readonly string[];
+    /** Called with all that is chosen now. */
+    onChange?: ((value: string[]) => void) | undefined;
+    /** Any number of them. Else choosing one lets the other go. */
+    multiple?: boolean;
+    /** Its name in a form that is sent. */
+    name?: string;
+    /** What shows when there is no item, and nothing is loading or failed: `No members yet`. */
+    empty?: ReactNode;
+  };
 
 /**
  * A list to choose from that is always open. The arrows, Home, End and letters go through it, Space
@@ -53,6 +55,7 @@ export type ListBoxProps = LoadProps & {
 export function ListBox(props: ListBoxProps) {
   const { label, items, multiple = false, name } = props;
   const { value, change, ref } = useOwn<readonly string[], string[]>(props, NONE);
+  useFieldFocus(props, ref);
   const id = useId();
   const state = loadState(useWords(), props);
   const isEmpty = items.length === 0 && state.said === null && props.empty !== undefined;
@@ -83,7 +86,7 @@ export function ListBox(props: ListBoxProps) {
   return (
     <>
       <FormValue name={name} value={value} />
-      <div ref={ref} className={s['list-box']}>
+      <div ref={ref} {...dataOf(props)} className={s['list-box']}>
         <Options
           id={id}
           className={s['list']}

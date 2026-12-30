@@ -11,6 +11,7 @@ import { inputOf, type FieldEvent } from '../forms/input';
 import { Options } from '../forms/options';
 import { SearchField } from '../forms/textFields';
 import { VisuallyHidden } from '../layout/layout';
+import { dataOf, useFieldFocus, type FieldFocus } from '../lib/fieldFocus';
 import { lookOf, type LookProps } from '../lib/look';
 import { useOwn } from '../lib/useOwn';
 import { keepFocus, MANUAL, showBeside } from '../overlays/popup';
@@ -24,6 +25,7 @@ import s from '../forms/choose.module.css';
 const useWords = /* @__PURE__ */ wordsOf(enCommon);
 
 export type SearchBoxProps<T extends ListItem = ListItem> = LookProps &
+  FieldFocus &
   LoadProps & {
     /** Given by a `FormField`. */
     id?: string;
@@ -61,6 +63,7 @@ export function SearchBox<T extends ListItem>(props: SearchBoxProps<T>) {
   const { size, accent, className, style } = props;
   const words = useWords();
   const { value, change, ref } = useOwn<string>(props, '');
+  useFieldFocus(props, ref);
   const field = useRef<HTMLSpanElement>(null);
   const popup = useRef<HTMLDivElement>(null);
   const submit = (text: string): void => {
@@ -89,7 +92,7 @@ export function SearchBox<T extends ListItem>(props: SearchBoxProps<T>) {
   useEffect(() => (isShown ? showBeside(popup.current, field.current) : undefined), [isShown]);
   const { onInput, onKeyDown, ...input } = combo.input;
   return (
-    <span ref={ref} {...lookOf(s['choose'], { size, accent, className, style })}>
+    <span ref={ref} {...dataOf(props)} {...lookOf(s['choose'], { size, accent, className, style })}>
       <span ref={field}>
         <SearchField
           {...input}

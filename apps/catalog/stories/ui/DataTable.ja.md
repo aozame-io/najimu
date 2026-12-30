@@ -24,6 +24,10 @@
 
 `showFirst` を渡すと、行が多い表の残りを初めは出しません。並べ替え、絞り込み、合計は全部の行にかかります。
 
+## components-datatable--many-rows
+
+1 万行のうち、見えている所の近くの行だけをページに置きます。何行までなら全部を置くかは `wholeUpTo` で決めます。
+
 ## components-datatable--totals-and-details
 
 合計の行、開く行、隠せる列。

@@ -5,16 +5,17 @@ import { NativeSelect, useEffect, useId, useRef, useState } from '#jsx';
 
 import { cx } from '../../shared/dom';
 import { isComposing } from '../../shared/keys';
+import { dataOf, useFieldFocus, type FieldFocus } from '../lib/fieldFocus';
 import { lookOf, type LookProps } from '../lib/look';
 import { takeKey, type ListKeyEvent } from '../select/listNav';
 import { FormValue } from './formValue';
 import type { FieldEvent } from './input';
+import { controlOf, controlsIn, partOf, type Control } from './partControls';
 import { hintOf } from './partHint';
 import {
   NUMBER_PARTS,
   digitsOf,
   isFull,
-  partNamed,
   stepped,
   type Limits,
   type PartName,
@@ -26,29 +27,30 @@ import {
 import s from './partsField.module.css';
 
 export type PartLabels = Partial<Record<PartName, string>>;
-export type PartsProps = LookProps & {
-  /** Given by a `FormField`, whose label then names every part. */
-  id?: string;
-  'aria-label'?: string | undefined;
-  'aria-describedby'?: string | undefined;
-  invalid?: boolean;
-  required?: boolean;
-  disabled?: boolean;
-  /** Its name in a form that is sent, with the value as in `value`. */
-  name?: string;
-  /** `undefined` while it is not complete. Left out, the control keeps it itself. */
-  value?: string | undefined;
-  /** The value at first, where the app does not keep it. */
-  defaultValue?: string | undefined;
-  /** Called with the value once all of it is typed, and with `undefined` while a part is missing. */
-  onChange?: ((value: string | undefined) => void) | undefined;
-  /** The first value that can be given, written as the value is. */
-  min?: string | undefined;
-  /** The last value that can be given, written as the value is. */
-  max?: string | undefined;
-  /** The names of the parts for screen readers. Else the browser's words in that language. */
-  partLabels?: PartLabels;
-};
+export type PartsProps = LookProps &
+  FieldFocus & {
+    /** Given by a `FormField`, whose label then names every part. */
+    id?: string;
+    'aria-label'?: string | undefined;
+    'aria-describedby'?: string | undefined;
+    invalid?: boolean;
+    required?: boolean;
+    disabled?: boolean;
+    /** Its name in a form that is sent, with the value as in `value`. */
+    name?: string;
+    /** `undefined` while it is not complete. Left out, the control keeps it itself. */
+    value?: string | undefined;
+    /** The value at first, where the app does not keep it. */
+    defaultValue?: string | undefined;
+    /** Called with the value once all of it is typed, and with `undefined` while a part is missing. */
+    onChange?: ((value: string | undefined) => void) | undefined;
+    /** The first value that can be given, written as the value is. */
+    min?: string | undefined;
+    /** The last value that can be given, written as the value is. */
+    max?: string | undefined;
+    /** The names of the parts for screen readers. Else the browser's words in that language. */
+    partLabels?: PartLabels;
+  };
 
 type OwnProps = Omit<PartsProps, 'value' | 'defaultValue' | 'onChange'> & {
   value: string | undefined;
@@ -61,14 +63,6 @@ type OwnProps = Omit<PartsProps, 'value' | 'defaultValue' | 'onChange'> & {
   digits: (n: number, length: number) => string;
   autoFill?: Partial<Record<PartName, string>> | undefined;
 };
-type Control = HTMLInputElement | HTMLSelectElement;
-const controlsIn = (group: Element | null): Control[] =>
-  group === null ? [] : [...group.querySelectorAll<Control>('[data-part]')];
-const partOf = (control: Control): PartName => partNamed(control.dataset['part']) ?? 'day';
-const controlOf = (e: FieldEvent): Control | undefined =>
-  e.currentTarget instanceof HTMLInputElement || e.currentTarget instanceof HTMLSelectElement
-    ? e.currentTarget
-    : undefined;
 const isInMethod = (e: object): boolean => {
   const event = 'nativeEvent' in e ? e.nativeEvent : e;
   return event instanceof InputEvent && event.isComposing;
@@ -88,6 +82,7 @@ export function PartsField(props: OwnProps) {
     'aria-label': label,
   } = props;
   const { size, accent, className, style } = props;
+  useFieldFocus(props, groupRef);
   const ownId = useId();
   const id = given ?? ownId;
   /** What is typed so far, and the value it comes to. Another value from outside takes its place. */
@@ -279,6 +274,7 @@ export function PartsField(props: OwnProps) {
   return (
     <span
       ref={groupRef}
+      {...dataOf(props)}
       {...lookOf(
         cx(s['parts'], (invalid || isWrong) && s['is-invalid'], disabled && s['is-disabled']),
         { size, accent, className, style },
