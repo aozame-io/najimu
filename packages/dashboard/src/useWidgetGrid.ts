@@ -23,6 +23,7 @@ import {
   arrange,
   extentOf,
   fitting,
+  LAST,
   flowed,
   limitsOf,
   nameFor,
@@ -140,16 +141,15 @@ export function useWidgetGrid(rootRef: ElementRef, stageRef: ElementRef, given: 
     const size = from ?? (widget && sizeIn(widget));
     if (size === undefined) return undefined;
     const pitch = pitchOf(grid, columns, cell);
-    const wide = Math.min(size.width, columns);
     // From the right, the corner that counts is the one at the other side
-    const taken = widgetOf(rootRef.current, id)?.offsetWidth ?? wide * pitch.width;
+    const taken = widgetOf(rootRef.current, id)?.offsetWidth ?? size.width * pitch.width;
     const x = isRtl(grid) ? grid.getBoundingClientRect().width - at.x - taken : at.x;
     const bounds = {
       columns,
       rows: Math.round((grid.getBoundingClientRect().height + pitch.gap.height) / pitch.height),
     };
-    const spot = cellAt({ x, y: at.y }, { width: wide, height: size.height }, bounds, pitch, from);
-    return { id, width: wide, height: size.height, ...spot };
+    const spot = cellAt({ x, y: at.y }, size, bounds, pitch, from);
+    return { id, width: size.width, height: size.height, ...spot };
   };
   const droppedRef = useRef('');
   const lastRef = useRef('');
@@ -212,7 +212,7 @@ export function useWidgetGrid(rootRef: ElementRef, stageRef: ElementRef, given: 
       id,
       ...size,
       column: Math.max(1, Math.min(columns + 1 - size.width, Math.round(next.column) || 1)),
-      row: Math.max(1, Math.round(next.row) || 1),
+      row: Math.max(1, Math.min(LAST.row, Math.round(next.row) || 1)),
     };
     const isMoved = spot.column !== from.column || spot.row !== from.row;
     if (!isMoved && size.width === from.width && size.height === from.height) {

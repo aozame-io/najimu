@@ -50,6 +50,19 @@ describe('what was saved', () => {
     ];
     expect(seen(arrange(items, 4))).toBe('a 1,1 | b 3,1 | c 1,3 | d 3,3');
   });
+  test('is not put where no dashboard reaches, and nothing breaks', () => {
+    const none = { width: 2, height: 2 };
+    const far = [1e10, 5e7, Number.MAX_VALUE, Number.POSITIVE_INFINITY, 1001];
+    far.forEach((to) => {
+      const items = [at('a', 1, 1), { id: 'b', ...none }, { id: 'c', ...none, column: to, row: 1 }];
+      expect(extentOf(items)).toBe(2);
+      expect(seen(arrange(items, 4))).toBe('a 1,1 | b 3,1 | c 1,3');
+    });
+    const below = [{ id: 'a', ...none, column: 1, row: 1e10 }, at('b', 1, 1)];
+    expect(seen(arrange(below, 4))).toBe('b 1,1 | a 3,1');
+    // As far as it goes, it stays where it was put
+    expect(seen(arrange([at('a', 999, 10_000)], 4))).toBe('a 999,10000');
+  });
   test('is no wider than the dashboard where it has no place, and nothing lies over another', () => {
     expect(arrange([{ id: 'a', width: 30, height: 2 }], 10)[0]?.width).toBe(10);
     expect(seen(arrange([at('a', 1, 1), at('b', 2, 2)], 10))).toBe('a 1,1 | b 2,3');

@@ -17,6 +17,8 @@ const STEP = 16;
 /** Before the page has said how wide it is, and nothing is on it. */
 const COLUMNS = 60;
 const MOST = 200;
+/** The last cell that a widget can be put in. What was saved further away is a mistake, and as good as no place. */
+export const LAST: Cell = { column: 1000, row: 10_000 };
 
 const whole = (value: number, least: number, most: number): number =>
   Number.isFinite(value) ? Math.min(most, Math.max(least, Math.round(value))) : least;
@@ -73,8 +75,8 @@ export const isOver = (a: Cell & Size, b: Cell & Size): boolean =>
   b.row < a.row + a.height;
 const inReading = (a: Cell, b: Cell): number => a.row - b.row || a.column - b.column;
 export const readSpots = (spots: readonly Spot[]): Spot[] => spots.toSorted(inReading);
-const isCell = (value: number | undefined): value is number =>
-  value !== undefined && Number.isFinite(value) && value >= 1;
+const isCell = (value: number | undefined, last: number): value is number =>
+  value !== undefined && value >= 1 && value <= last;
 
 /** The row below the last widget. */
 export const rowAfter = (spots: readonly (Cell & Size)[]): number =>
@@ -83,7 +85,10 @@ export const rowAfter = (spots: readonly (Cell & Size)[]): number =>
 export const extentOf = (
   items: readonly { column?: number | undefined; width: number }[],
 ): number =>
-  Math.max(0, ...items.map(({ column, width }) => (isCell(column) ? column + width - 1 : 0)));
+  Math.max(
+    0,
+    ...items.map(({ column, width }) => (isCell(column, LAST.column) ? column + width - 1 : 0)),
+  );
 
 /** Where `one` goes when the others stay: down, until nothing is in its way. */
 function sunk(one: Spot, others: readonly Spot[]): Spot {
@@ -125,7 +130,7 @@ export function arrange(items: readonly Known[], columns: number): Spot[] {
   const [known, others]: [Spot[], Known[]] = [[], []];
   items.forEach((item) => {
     const { id, column, row, width, height } = item;
-    if (isCell(column) && isCell(row))
+    if (isCell(column, LAST.column) && isCell(row, LAST.row))
       known.push({ id, column: Math.round(column), row: Math.round(row), width, height });
     else others.push(item);
   });
