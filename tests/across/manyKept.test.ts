@@ -7,7 +7,7 @@ import { afterEach, beforeEach, describe, expect, mock, test } from 'bun:test';
 import { h, type ComponentType } from 'preact';
 
 import { flush, setupDom } from '../support/dom';
-import { countDrawn } from '../support/drawn';
+import { countDrawn, drawnOut } from '../support/drawn';
 import { all, clear, draw } from '../support/stage';
 
 setupDom();
@@ -172,7 +172,7 @@ describe.each(PARTS)('$name with many rows', ({ view, item, changed, rows, press
   test('one that changes is the only one that is drawn', async () => {
     const items = made();
     show(view(items, none));
-    await flush(60);
+    await drawnOut();
     const before = all(rows);
     expect(before).toHaveLength(MANY);
     const next = items.with(1, { ...item(1), ...changed });

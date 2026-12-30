@@ -12,8 +12,11 @@ Put this into the `AGENTS.md` or `CLAUDE.md` of your project, and change the ent
 
 Build the screens with Najimu: `@najimu/ui` and the other `@najimu` packages.
 
-- Before you use a component, find its page in https://aozame-io.github.io/najimu/alpha/llms.txt and
-  read it. It has examples and a table of the props.
+- Find what fits in https://aozame-io.github.io/najimu/alpha/llms.txt. It lists the names by what they
+  are for.
+- Before you use a component or a hook, read https://aozame-io.github.io/najimu/alpha/parts/{name}.md,
+  such as https://aozame-io.github.io/najimu/alpha/parts/DataTable.md. It has the import, examples and
+  tables of the props. Do not guess props from other libraries.
 - Use no prop that is neither there nor in the types of the installed package, such as
   `node_modules/@najimu/ui/react/types/`.
 - Import from the entry of our framework only: `@najimu/ui/react`.
@@ -24,8 +27,13 @@ Build the screens with Najimu: `@najimu/ui` and the other `@najimu` packages.
 
 ## The guide as text
 
-[llmstxt.org](https://llmstxt.org) describes the file `llms.txt`: a list of all pages, for an assistant to begin with. Its links lead to the pages as
-Markdown, with the tables of the props. The other languages have their own, such as `ja/llms.txt`.
+[llmstxt.org](https://llmstxt.org) describes the file `llms.txt`: a list of all pages, for an assistant to begin with. It says what each page is about
+and which components and functions it explains. Its links lead to the pages as Markdown, with the tables of the props. The other languages have their
+own, such as `ja/llms.txt`.
+
+A page can be long. Every component and every function also has a short one of its own, `parts/{name}.md`: how to import it, its examples, its props
+and the types in them. An example is
+<https://aozame-io.github.io/najimu/alpha/parts/DataTable.md>.
 
 To hand over a single page, press **Copy page** above its title. It copies the same Markdown, with the address and the version of the page.
 

@@ -6,7 +6,12 @@ import { join, posix } from 'node:path';
 
 import type { Docs } from './config';
 
-type SidebarItem = { text: string; link: string };
+type SidebarItem = {
+  text: string;
+  link: string;
+  /** What is on the page, from behind its link: `- [Data](./data.md): Tables, lists and trees`. */
+  about?: string;
+};
 export type SidebarSection = { text: string; collapsed: boolean; items: SidebarItem[] };
 
 /** `ja/faq.md` is `faq.md` in the language `ja`. Undefined for a page of the original. */
@@ -34,6 +39,25 @@ export async function originalPages(docs: Docs, folder: string): Promise<string[
     .toSorted();
 }
 
+const LINK = /\[([^[\]]+)\]\(\.\/([^()#]+)\)/gu;
+
+/** A line that goes on with the item above it */
+const goesOn = (line: string): boolean =>
+  /^[ \t]/u.test(line) && line.trim() !== '' && !/^[-*+] /u.test(line.trim());
+
+/**
+ * What follows a link after a colon, up to the next item. More links behind a link are pages below it, and no words
+ * about it.
+ */
+function aboutAt(section: string, end: number): { about?: string } {
+  if (!/^:[ \t]/u.test(section.slice(end, end + 2))) return {};
+  const [first = '', ...rest] = section.slice(end + 1).split('\n');
+  const next = rest.findIndex((line) => !goesOn(line));
+  const lines = [first, ...(next === -1 ? rest : rest.slice(0, next))];
+  const about = lines.map((line) => line.trim()).join(' ');
+  return about.trim() === '' || about.includes('](') ? {} : { about: about.trim() };
+}
+
 /** The `##` headings with the links below them. With only a few of them, all start open. */
 export function sidebarFromReadme(
   docs: Docs,
@@ -46,11 +70,11 @@ export function sidebarFromReadme(
   const sections = readme.split(/^## /mu).slice(1);
   return sections.flatMap((section, index) => {
     const heading = section.slice(0, section.indexOf('\n')).trim();
-    const items = [...section.matchAll(/\[([^[\]]+)\]\(\.\/([^()#]+)\)/gu)].flatMap(
-      ([, text = '', path = '']) =>
+    const items = [...section.matchAll(LINK)].flatMap(
+      ({ 0: link, 1: text = '', 2: path = '', index: at }) =>
         !path.endsWith('.md') || docs.isExcluded(within + path)
           ? []
-          : [{ text, link: `${base}${path}` }],
+          : [{ text, link: `${base}${path}`, ...aboutAt(section, at + link.length) }],
     );
     return items.length === 0
       ? []

@@ -11,8 +11,11 @@ Claude Code 这样的 AI 助手本身几乎不了解 Najimu，如果不告诉它
 
 Build the screens with Najimu: `@najimu/ui` and the other `@najimu` packages.
 
-- Before you use a component, find its page in https://aozame-io.github.io/najimu/alpha/llms.txt and
-  read it. It has examples and a table of the props.
+- Find what fits in https://aozame-io.github.io/najimu/alpha/llms.txt. It lists the names by what they
+  are for.
+- Before you use a component or a hook, read https://aozame-io.github.io/najimu/alpha/parts/{name}.md,
+  such as https://aozame-io.github.io/najimu/alpha/parts/DataTable.md. It has the import, examples and
+  tables of the props. Do not guess props from other libraries.
 - Use no prop that is neither there nor in the types of the installed package, such as
   `node_modules/@najimu/ui/react/types/`.
 - Import from the entry of our framework only: `@najimu/ui/react`.
@@ -23,7 +26,9 @@ Build the screens with Najimu: `@najimu/ui` and the other `@najimu` packages.
 
 ## 纯文本的指南 {#the-guide-as-text}
 
-`llms.txt` 是给 AI 最先阅读的全部页面列表（[llmstxt.org](https://llmstxt.org)）。其中的链接指向 Markdown 格式的页面，并附有属性表。中文版在 `zh/llms.txt`。
+`llms.txt` 是给 AI 最先阅读的全部页面列表（[llmstxt.org](https://llmstxt.org)）。它说明每个页面的内容，以及其中介绍了哪些组件和函数。其中的链接指向 Markdown 格式的页面，并附有属性表。中文版在 `zh/llms.txt`。
+
+有些页面很长，所以每个组件和函数还有自己的短页面 `parts/{name}.md`：导入方式、示例、属性以及其中出现的类型。例如 <https://aozame-io.github.io/najimu/alpha/parts/DataTable.md>。
 
 只想交给它一个页面时，请按标题上方的“复制页面”。复制的是同样的 Markdown，并附有页面的 URL 和版本。
 
@@ -74,4 +79,4 @@ claude mcp add najimu -- bunx --package @soroe/soroe soroe mcp https://aozame-io
 
 Claude 的 Artifact 不需要构建也能使用 Najimu。请看[Claude 的 Artifact 与无需构建的页面](./artifacts.md)。
 
-<!-- translated from: af2c7d791129 -->
+<!-- translated from: 111702cd6df7 -->

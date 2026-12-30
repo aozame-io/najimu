@@ -22,3 +22,14 @@ export async function countDrawn(change: () => unknown): Promise<number> {
   }
   return count;
 }
+
+/**
+ * Waits until nothing is drawn any more. What a part does after its first draw, such as reading the clock, comes later
+ * on a busy machine than any fixed wait, and would be counted with the change.
+ */
+export async function drawnOut(tries = 20): Promise<void> {
+  const drawn = await countDrawn(() => undefined);
+  if (drawn === 0) return;
+  if (tries <= 1) throw new Error(`Still drawing: ${drawn} in the last wait`);
+  await drawnOut(tries - 1);
+}

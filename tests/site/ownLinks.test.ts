@@ -10,6 +10,7 @@ import { LLMS_FILE, slugify } from '@najimu/docs';
 
 import { samplePages } from '../../apps/samples/build';
 import { APPS_DIR, CATALOG_DIR, REPO, SITE } from '../../apps/site/meta';
+import { exportedParts } from '../../apps/site/parts';
 
 const ROOT = join(import.meta.dir, '../..');
 
@@ -33,6 +34,10 @@ function targetOf(url: string): string | undefined {
     const page = path.slice(SITE.length).replace(/^(?:main|alpha|beta|rc)\//u, '');
     if (page.startsWith(`${CATALOG_DIR}/`)) return 'apps/catalog';
     if (page.startsWith(`${APPS_DIR}/`)) return appOf(page.slice(APPS_DIR.length + 1));
+    const part = /^(?:(?:ja|zh)\/)?parts\/(?<name>.+)\.md$/u.exec(page)?.groups?.['name'];
+    // AI が 1 つずつ引くページ（tests/site/parts.test.ts）。`{name}` は、名前を入れる所
+    if (part === '{name}' || (part !== undefined && exportedParts().has(part)))
+      return 'apps/site/parts.ts';
     return pageOf(page);
   }
   return new RegExp(`^${RegExp.escape(REPO)}/(?:blob|tree)/main/(?<file>.+)`, 'u').exec(path)
@@ -70,6 +75,7 @@ test.each([
   [`${SITE}ja/no-such-page`],
   [`${SITE}install#no-such-heading`],
   [`${SITE}apps/no-such-app/`],
+  [`${SITE}alpha/parts/NoSuchPart.md`],
   [`${REPO}/blob/main/docs/ui/street-map.md`],
 ])('行き先の無いリンクを挙げる: %s', async (url) => {
   expect(await deadLinks(`See [the guide](${url}), or <${url}>.`)).toEqual([url, url]);
@@ -81,6 +87,8 @@ test.each([
   [`${SITE}ja/components/`],
   [`${SITE}main/theming#light-and-dark`],
   [`${SITE}alpha/llms.txt`],
+  [`${SITE}alpha/parts/{name}.md`],
+  [`${SITE}ja/parts/DataTable.md`],
   [`${SITE}alpha/catalog/`],
   [`${SITE}ja/install#with-tailwind-css`],
   [`${SITE}catalog/?path=/docs/a`],

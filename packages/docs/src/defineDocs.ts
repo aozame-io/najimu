@@ -1,5 +1,13 @@
 /** Checks the config of a project, and fills in what it left out. */
-import type { Docs, DocsConfig, FullLanguage, Language, MeaningOptions } from './config';
+import type {
+  Docs,
+  DocsConfig,
+  FullLanguage,
+  Language,
+  MeaningOptions,
+  PartsOptions,
+} from './config';
+import { PARTS } from './parts';
 import { wordsFor } from './words';
 
 const stop = (what: string): never => {
@@ -56,13 +64,30 @@ function matcher(globs: readonly string[]): (page: string) => boolean {
 }
 
 /** The top pages say a little of everything. */
+const topPages = (guides: readonly string[]): string[] =>
+  ['', ...guides.map((guide) => `${guide}/`)].map((folder) => `${folder}index.md`);
+
+function partsFor(given: PartsOptions | undefined, guides: readonly string[]): Docs['parts'] {
+  if (given === undefined) return undefined;
+  const { names, isAbout = () => false, write = (_, markdown) => markdown, exclude = [] } = given;
+  const isLeftOut = matcher([...topPages(guides), ...exclude]);
+  return {
+    names: typeof names === 'function' ? names : () => names,
+    isAbout,
+    write,
+    canHave: (page) => !isLeftOut(page),
+  };
+}
+
 function meaningOf(
   given: boolean | MeaningOptions | undefined,
   guides: readonly string[],
 ): Docs['hasMeaning'] {
   if (given === undefined || given === false) return undefined;
-  const tops = ['', ...guides.map((guide) => `${guide}/`)].map((folder) => `${folder}index.md`);
-  const isLeftOut = matcher([...tops, ...((given === true ? {} : given).exclude ?? [])]);
+  const isLeftOut = matcher([
+    ...topPages(guides),
+    ...((given === true ? {} : given).exclude ?? []),
+  ]);
   return (page) => !isLeftOut(page);
 }
 
@@ -72,12 +97,17 @@ export function defineDocs(config: DocsConfig): Docs {
   const [first, ...others] = Object.entries(languages);
   if (first === undefined) return stop('languages needs at least one');
   const { guides = {} } = config;
-  const names = [...folders, ...others.map(([code]) => code), ...Object.keys(guides)];
+  const names = [
+    ...folders,
+    ...others.map(([code]) => code),
+    ...Object.keys(guides),
+    ...(config.parts === undefined ? [] : [PARTS]),
+  ];
   const wrong = names.find((one) => !FOLDER.test(one));
   if (wrong !== undefined) return stop(`${wrong} cannot be the name of a folder`);
   const twice = names.find((one, i) => names.indexOf(one) !== i);
   if (twice !== undefined)
-    return stop(`${twice} is there twice among the languages, guides and folders`);
+    return stop(`${twice} is there twice among the languages, guides, folders and parts`);
   const key = name
     .toLowerCase()
     .replaceAll(/[^\p{L}\p{N}]+/gu, '-')
@@ -144,6 +174,7 @@ export function defineDocs(config: DocsConfig): Docs {
     searchMore: config.search?.more,
     hasMeaning: meaningOf(meaning, Object.keys(guides)),
     meaningIn,
+    parts: partsFor(config.parts, Object.keys(guides)),
     expand: config.expand ?? ((markdown) => markdown),
     isOutdated: config.isOutdated,
     codeLanguages: config.codeLanguages ?? [],

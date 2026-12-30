@@ -14,6 +14,7 @@ import {
   translationOf,
   type SidebarSection,
 } from '../pages';
+import { partPath, partsOf, type Part } from '../parts';
 import { pathOf } from '../paths';
 import { proseEntries, searchEntries } from '../searchEntries';
 import { sitemapOf } from '../sitemap';
@@ -100,11 +101,49 @@ const linked = (
 ): SidebarSection[] =>
   sections.map(({ items, ...section }) => ({
     ...section,
-    items: items.map(({ text, link }) => ({
-      text,
+    items: items.map(({ link, ...item }) => ({
+      ...item,
       link: texts.has(link.slice(1)) ? link : `/${pathOf(link.slice(1))}`,
     })),
   }));
+
+/** The parts of one language with their page. */
+type Parts = readonly { part: Part; built: Built }[];
+
+/** In every language, the same names. */
+function partsIn(docs: Docs, all: readonly Built[]): ReadonlyMap<string | undefined, Parts> {
+  const { parts } = docs;
+  if (parts === undefined) return new Map();
+  const sourceOf = ({ file }: Built): string =>
+    (translationOf(docs, file)?.source ?? file).replace(/\.html$/u, '.md');
+  const pages = all.filter((one) => !one.page.isFront && parts.canHave(sourceOf(one)));
+  const languages = [...Map.groupBy(pages, ({ page }) => page.code)].map(([code, own]) => {
+    const built = new Map(own.map((one) => [one.file, one]));
+    const found = partsOf(parts, new Map(own.map(({ file, source }) => [file, source])));
+    const names = new Set(found.map(({ name }) => name));
+    const lost = parts.names().filter((name) => !names.has(name));
+    if (lost.length > 0)
+      throw new Error(
+        `parts: no page${code === undefined ? '' : ` in ${code}`} has ${lost.join(', ')}`,
+      );
+    return [
+      code,
+      found.flatMap((part) => {
+        const one = built.get(part.page);
+        return one === undefined ? [] : [{ part, built: one }];
+      }),
+    ] as const;
+  });
+  return new Map(languages);
+}
+
+/** The names by the link of their page in the table of contents. */
+const namesByLink = (parts: Parts): Map<string, string[]> =>
+  new Map(
+    [...Map.groupBy(parts, ({ built }) => `/${markdownPath(built.page.path)}`)].map(
+      ([link, own]) => [link, own.map(({ part }) => part.name)],
+    ),
+  );
 
 /** The lists for an AI, one for each language. */
 const writeLlms = (
@@ -113,6 +152,7 @@ const writeLlms = (
   out: string,
   home: string,
   texts: ReadonlyMap<string, string>,
+  parts: ReadonlyMap<string | undefined, Parts>,
 ): Promise<unknown> =>
   Promise.all(
     [undefined, ...Object.keys(docs.translations)].map(async (code) => {
@@ -124,17 +164,18 @@ const writeLlms = (
         href: `${home}${posix.join(code ?? '', key, LLMS_FILE)}`,
       }));
       const table = await Bun.file(join(folder, 'README.md')).exists();
+      const own = { names: namesByLink(parts.get(code) ?? []), code };
       const sections = table || guides.length === 0 ? await readSidebar(docs, folder, code) : [];
       await Promise.all([
         Bun.write(
           join(out, code ?? '', LLMS_FILE),
-          llmsText(docs, home, language?.description ?? '', linked(sections, texts), guides),
+          llmsText(docs, home, language?.description ?? '', linked(sections, texts), guides, own),
         ),
         ...guides.map(async ({ key, name, summary }) => {
-          const own = await readSidebar(docs, folder, code, key);
+          const pages = await readSidebar(docs, folder, code, key);
           await Bun.write(
             join(out, code ?? '', key, LLMS_FILE),
-            llmsText({ name }, home, summary, linked(own, texts)),
+            llmsText({ name }, home, summary, linked(pages, texts), [], own),
           );
         }),
       ]);
@@ -194,15 +235,21 @@ export async function buildDocs(docs: Docs, options: BuildOptions = {}): Promise
       return text === undefined ? [] : [[markdownPath(page.path), text] as const];
     }),
   );
+  const parts = partsIn(docs, built);
+  const partTexts = new Map(
+    [...parts].flatMap(([code, own]) =>
+      own.map(({ part, built: page }) => [partPath(part.name, code), page.part(part)] as const),
+    ),
+  );
   const home = docs.url + channel.path;
   await Promise.all([
-    ...[...drawn, ...texts, ['404.html', pages.missing(assets)] as const].map(([file, text]) =>
-      Bun.write(join(out, file), text),
+    ...[...drawn, ...texts, ...partTexts, ['404.html', pages.missing(assets)] as const].map(
+      ([file, text]) => Bun.write(join(out, file), text),
     ),
     ...[undefined, ...Object.keys(docs.translations)].map((code) =>
       Bun.write(join(out, searchFile(docs, code)), searchIn(code, built)),
     ),
-    writeLlms(docs, folder, out, home, texts),
+    writeLlms(docs, folder, out, home, texts, parts),
     copyFiles(docs, folder, out, built),
     ...(docs.hasMeaning === undefined
       ? []
@@ -225,7 +272,7 @@ export async function buildDocs(docs: Docs, options: BuildOptions = {}): Promise
   const lists = built.map(({ page }) => topOf({ ...page, base: '' }) + LLMS_FILE);
   const dead = [
     ...deadLinks(docs, drawn, docs.base + channel.path, [...texts.keys(), ...lists]),
-    ...deadMarkdown(texts, home),
+    ...deadMarkdown(new Map([...texts, ...partTexts]), home),
   ];
   if (dead.length > 0)
     throw new Error(dead.map(({ page, href }) => `${page}: ${href} leads nowhere`).join('\n'));
