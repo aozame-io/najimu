@@ -11,14 +11,16 @@ import { VisuallyHidden } from '../layout/layout';
 import { useLocale } from '../lib/context';
 import { MoreRow } from '../lists/loadMore';
 import { isBusy, isShown, type MoreProps } from '../lists/moreParts';
-import { useKept, useNow } from '../lists/useKept';
+import { useNow } from '../lists/useKept';
 import { enCommon } from '../words/wordsCommon';
 import { enFilter } from '../words/wordsFilter';
+import { DataRows } from './dataRows';
 import type { Column, DataTableProps } from './dataTableProps';
-import { Table } from './table';
+import { MANY } from './rowWindow';
+import { TableFrame } from './table';
 import { ColumnChoice } from './tableColumns';
 import { ColumnFilter, type FilterKind } from './tableFilter';
-import { AllBox, Opener, Totals } from './tableParts';
+import { AllBox, Cols, NoRows, Opener, Totals } from './tableParts';
 import {
   filterRows,
   isFiltering,
@@ -64,6 +66,7 @@ export function DataTable<Row extends { id: string }>(props: DataTableProps<Row>
   const most = props.showFirst === undefined ? Infinity : Math.max(1, props.showFirst) * parts;
   /** Those that show. What is chosen by "all" is among them: nobody chooses a row without seeing it. */
   const rows = found.slice(0, most);
+  const isMany = rows.length > (props.wholeUpTo ?? MANY);
   const isFiltered = all.some(({ id }) => isFiltering(filters[id]));
   const chosen = new Set(selected);
   const open = new Set(expanded);
@@ -152,16 +155,17 @@ export function DataTable<Row extends { id: string }>(props: DataTableProps<Row>
   const extra = (onSelect === undefined ? 0 : 1) + (details === undefined ? 0 : 1);
   /** What the cells have from their columns. */
   const shape = columns.map((column) => `${column.id} ${cellClass(column) ?? ''}`).join('\n');
-  const kept = useKept();
+  const hasTotals = columns.some(({ total }) => total !== undefined);
   // The app is asked for more only once all that are here show
   const ending: MoreProps =
     found.length > rows.length && !isWaiting
       ? { onLoadMore: () => setParts(parts + 1), more: 'button' }
       : given;
   const table = (
-    <Table label={label}>
+    <TableFrame label={label} rowCount={isMany ? rows.length + (hasTotals ? 2 : 1) : undefined}>
+      {isMany ? <Cols extra={extra} columns={columns} /> : null}
       <thead>
-        <tr>
+        <tr aria-rowindex={isMany ? 1 : undefined}>
           {onSelect === undefined ? null : (
             <th scope="col" className={s['box']}>
               <AllBox
@@ -182,18 +186,30 @@ export function DataTable<Row extends { id: string }>(props: DataTableProps<Row>
           {columns.map(head)}
         </tr>
       </thead>
-      <tbody>
-        {rows.map((row) => {
+      <DataRows
+        rows={rows}
+        isMany={isMany}
+        empty={
+          isEmpty ? (
+            <NoRows cells={columns.length + extra}>{isFiltered ? undefined : empty}</NoRows>
+          ) : null
+        }
+      >
+        {(row, kept, at) => {
           const isSelected = chosen.has(row.id);
           const boxLabel = onSelect === undefined ? undefined : selectLabel(row);
           const cells = columns.map((column) => column.cell(row));
           const isOpen = details !== undefined && open.has(row.id);
           const inside = isOpen ? details(row) : undefined;
           const openerLabel = details === undefined ? undefined : detailsLabel(row);
-          const from = [shape, isSelected, boxLabel, isOpen, inside, openerLabel, ...cells];
+          const from = [shape, isSelected, boxLabel, isOpen, inside, openerLabel, at, ...cells];
           return kept(row.id, from, () => {
             const line = (
-              <tr className={cx(isSelected && s['is-selected'], isShown(inside) && s['is-open'])}>
+              <tr
+                className={cx(isSelected && s['is-selected'], isShown(inside) && s['is-open'])}
+                data-row={at}
+                aria-rowindex={at === undefined ? undefined : at + 2}
+              >
                 {onSelect === undefined ? null : (
                   <td className={s['box']}>
                     <input
@@ -238,19 +254,18 @@ export function DataTable<Row extends { id: string }>(props: DataTableProps<Row>
               </>
             );
           });
-        })}
-        {isEmpty ? (
-          <tr>
-            <td colSpan={columns.length + extra}>
-              {isFiltered ? <p className={s['none']}>{words.found(0)}</p> : empty}
-            </td>
-          </tr>
-        ) : null}
-      </tbody>
+        }}
+      </DataRows>
       {rows.length === 0 ? null : (
-        <Totals columns={columns} rows={found} extra={extra} classOf={classOf} />
+        <Totals
+          columns={columns}
+          rows={found}
+          extra={extra}
+          classOf={classOf}
+          rowIndex={isMany ? rows.length + 2 : undefined}
+        />
       )}
-    </Table>
+    </TableFrame>
   );
   return (
     <div className={s['data']} aria-busy={isBusy(given) ? 'true' : undefined}>

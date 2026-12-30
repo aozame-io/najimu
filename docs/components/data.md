@@ -245,6 +245,16 @@ export default function Invoices() {
   the box that chooses all takes only those that show
 - `hideable` on a column adds a button over the table to choose the columns. To remember them, keep `hidden` yourself and listen to `onHide`
 
+### Long tables
+
+A `DataTable` with more than 200 rows only has those near what is in sight on the page, so that thousands of them stay fast. It scrolls with the page, or with a box of yours around it, and needs no height for its rows. Sorting, the filters, `total` and the box that chooses all go over all rows, and so does a printed page.
+
+- The search of the browser does not find rows that are not there. Give the columns a `filter`
+- A row that comes back is drawn anew: what a cell or `details` keeps by itself, such as text in a field, is lost once the row is far away. Keep it in your app. The row that had the focus last stays
+- `wholeUpTo` says from how many rows on this is. `wholeUpTo={1000}` leaves out rows only of tables with more than 1,000, `wholeUpTo={0}` of every table, and with `wholeUpTo={Infinity}` all rows are always there
+- A page that prints itself as soon as it opens, without a press, needs `wholeUpTo={Infinity}`
+- The HTML of a server has all rows, for a page without a script. For thousands of rows, load them in the browser or in pages
+
 ### Tables on a phone
 
 In a window of up to 760px, the column that names the rows keeps at least a fifth of the width of the window, from 4.5 to 10 characters (`4.5em` to `10em`). Longer names wrap. The column stays in sight while the other columns scroll sideways. `Table`, `DataTable` and `DataGrid` do this by themselves.

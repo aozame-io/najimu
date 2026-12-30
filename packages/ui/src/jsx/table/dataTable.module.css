@@ -185,3 +185,9 @@ tr.is-open > * {
 .opener.is-open > * {
   rotate: 90deg;
 }
+
+/* Room for the rows that are not on the page */
+.data .gap > td {
+  padding: 0;
+  border: 0;
+}
