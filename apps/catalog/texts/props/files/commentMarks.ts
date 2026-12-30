@@ -8,4 +8,13 @@ export default {
     ja: '選んだ文字の終わりの横の位置。',
     zh: '选中文字末尾旁边的位置。',
   },
+  'The comments of this place.': { ja: 'この場所のコメント。', zh: '这个位置的评论。' },
+  'What `useComments` gives.': {
+    ja: '`useComments` が返すもの。',
+    zh: '`useComments` 返回的内容。',
+  },
+  'The person wants to comment on what is selected.': {
+    ja: '利用者が、選んだ所にコメントしようとしています。',
+    zh: '用户想对选中的内容发表评论。',
+  },
 };

@@ -55,7 +55,7 @@ export default function TryCamera() {
 }
 ```
 
-<!-- props: PhotoCamera -->
+<!-- props: PhotoCamera Photo CameraAsk -->
 
 A `Photo` has the `blob`, its `width` and its `height`. It is a picture out of the video, 1,920 by 1,080 pixels where the camera
 gives that much, and says nothing of where it was taken. When you need every pixel of a phone's camera, use
@@ -116,7 +116,7 @@ export default function TryScanner() {
 }
 ```
 
-<!-- props: CodeScanner -->
+<!-- props: CodeScanner ScannedCode -->
 
 ### What was read
 
@@ -175,6 +175,8 @@ export default function TicketFile({ loadDetector }: Pick<ReadOptions, 'loadDete
 }
 ```
 
+<!-- props: ReadOptions -->
+
 ## When there is no camera
 
 The reason shows below the picture as an alert, with what to do next. `onError` gets it as one of these words, and `errors`
@@ -226,3 +228,5 @@ export default function Mirror({ onPhoto }: { onPhoto: (picture: Blob) => void }
 It also has `flip` with `canFlip`, `setLight` with `light` (`undefined` when there is none), the `side` that is on, and the `size` of
 the picture. `source` puts another picture in place of the camera: a drawing on a canvas in a test, or the camera of the
 shell your app runs in.
+
+<!-- props: CameraOptions CameraState PhotoOptions -->

@@ -32,7 +32,7 @@ go into a database as it is.
 Before there is an icon, the picker keeps the style and the color for the one that comes. Pass
 `value={null}` while nothing is chosen.
 
-<!-- props: IconPicker -->
+<!-- props: IconPicker IconValue -->
 
 ## Drawing the chosen icon {#drawing}
 

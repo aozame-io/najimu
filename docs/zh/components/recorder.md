@@ -46,7 +46,7 @@ export default function TryRecorder() {
 }
 ```
 
-<!-- props: Recorder -->
+<!-- props: Recorder Recording CaptureOptions Capture -->
 
 ## 应用得到什么 {#what-the-app-gets}
 
@@ -125,4 +125,6 @@ export default function HoldToTalk({ onVoice }: { onVoice: (voice: Blob) => void
 - `onStream` 在录音开始时收到 `MediaStream`：用于边说边把声音发送出去，或交给语音识别
 - `capture` 用别的来源代替麦克风：用于测试，或你自己的、写出其他格式的录音
 
-<!-- translated from: 0e7a48506582 -->
+<!-- props: RecorderOptions RecorderState -->
+
+<!-- translated from: 816edd0a01e0 -->

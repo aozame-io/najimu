@@ -20,4 +20,18 @@ export default {
     ja: '終わった段階の題の後ろで読まれる言葉。例: `Done`',
     zh: '在已完成步骤的标题之后朗读的文字：`Done`。',
   },
+  'Tells the steps apart.': { ja: 'ステップを見分けるもの。', zh: '用来区分各个步骤。' },
+  'The name of the step.': { ja: 'ステップの名前。', zh: '步骤的名称。' },
+  'What the steps lead to, for screen readers.': {
+    ja: '何のためのステップか。読み上げソフトのための言葉です。',
+    zh: '这些步骤的目的，供屏幕阅读器使用。',
+  },
+  'The steps, in this order.': {
+    ja: 'ステップ。この順に進みます。',
+    zh: '各个步骤，按此顺序进行。',
+  },
+  'The id of the step the person is at. Those before it are done.': {
+    ja: '今いるステップの id。その前のものは済んだことになります。',
+    zh: '当前步骤的 id。它之前的步骤视为已完成。',
+  },
 };

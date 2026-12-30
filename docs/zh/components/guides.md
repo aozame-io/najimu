@@ -55,7 +55,7 @@ export default function FirstExpense() {
 - 每一步开始时，焦点移到卡片上，屏幕阅读器会读出内容。按 Tab 前往所说明的位置，按 Shift+Tab 返回卡片。说明已打开菜单中的项目时，焦点留在该项目上
 - 引导不能弥补难用的屏幕。如果每个人都需要引导，请改进屏幕本身
 
-<!-- props: Guide -->
+<!-- props: Guide GuideStep -->
 
 ## 如何进入下一步 {#what-takes-the-person-on}
 
@@ -180,7 +180,7 @@ export default function GuideMaker() {
 
 `<iframe>` 和 Shadow DOM 中的内容无法选择。
 
-<!-- props: GuideEditor -->
+<!-- props: GuideEditor GuideDraft -->
 
 ## 说明单个输入框 {#explain-single-fields}
 
@@ -208,6 +208,6 @@ export default function CostCenter() {
 - `Guide` 打开时不显示这些说明
 - 如果输入框由你自己编写，始终可见的 [`FormField`](../forms.md) 的 `hint` 更合适
 
-<!-- props: GuideTips -->
+<!-- props: GuideTips GuideTip -->
 
-<!-- translated from: 5ea5a9ad2714 -->
+<!-- translated from: 8936ce4b8d91 -->

@@ -72,4 +72,9 @@ export default {
     ja: '1 つも無く、読み込み中でもエラーでもないときに出すもの。`Empty` を渡します。',
     zh: '没有对话，并且既不在加载也没有失败时显示的内容：`Empty`。',
   },
+  'Whether the person is there now: a dot at the picture.': {
+    ja: 'その人が今いるか。画像に点が付きます。',
+    zh: '此人现在是否在线：头像旁显示一个圆点。',
+  },
+  'Tells the conversations apart.': { ja: '会話を見分けるもの。', zh: '用来区分各个会话。' },
 };

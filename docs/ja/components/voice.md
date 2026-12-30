@@ -141,6 +141,8 @@ export default function WithSoFar({ state, level, turns, onEnd }: Props) {
 
 ストリームの代わりに、1 回の発言を録音してファイルで送るなら、[録音](./recorder.md#your-own-recorder)の `useRecorder` を使います。
 
+<!-- props: MicrophoneOptions MicrophoneState -->
+
 ## 形だけを使う {#the-shape-alone}
 
 `VoiceOrb` は形だけの部品です。人の一覧で名前の横に置くときや、自分で作る画面に使います。横に状態を書いた文字が無い所では `label` を付けます。
@@ -171,4 +173,4 @@ export default function Orbs() {
 
 <!-- props: VoiceOrb -->
 
-<!-- translated from: 57e48aed2502 -->
+<!-- translated from: a3e8158b3a44 -->

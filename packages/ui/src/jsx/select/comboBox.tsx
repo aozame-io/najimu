@@ -214,6 +214,7 @@ export function ComboBox<T extends ListItem>(props: ComboBoxProps<T>) {
 export type MultiSelectProps<T extends ListItem = ListItem> = FieldProps<T> & {
   /** The name of the list of what is chosen: `Chosen`. */
   chosenLabel?: string;
+  /** The name of the button that takes one away: `Remove Tokyo`. */
   removeLabel?: (title: string) => string;
   /** How many can be chosen. Then the others are off, until one is taken away. */
   max?: number;
@@ -221,6 +222,7 @@ export type MultiSelectProps<T extends ListItem = ListItem> = FieldProps<T> & {
   value?: readonly T[];
   /** What is chosen at first, where the app does not keep it. */
   defaultValue?: readonly T[];
+  /** Called with all that is chosen now. */
   onChange?: ((value: T[]) => void) | undefined;
 };
 

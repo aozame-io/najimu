@@ -41,4 +41,6 @@ export default {
     ja: '列のカードの下に置くもの。カードを足すボタンや、残りの件数などです。',
     zh: '放在一列卡片下方的内容：添加卡片的按钮，或剩余的数量。',
   },
+  'Tells the columns apart.': { ja: '列を見分けるもの。', zh: '用来区分各列。' },
+  'The words at the top of the column.': { ja: '列の頭に出る言葉。', zh: '列顶部的文字。' },
 };

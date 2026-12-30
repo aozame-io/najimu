@@ -17,20 +17,29 @@ export type FontAxis = { tag: string; name: string; min: number; default: number
 export type FontStyle = { name: string; values: Readonly<Record<string, number>> };
 
 export type FontInfo = {
+  /** The format of the file. */
   format: 'ttf' | 'otf' | 'woff' | 'woff2';
   /**
    * Whether the file could be looked into. `false` for a WOFF2 in a browser that cannot unpack it for a
    * page, and without `unpack`: its text is drawn, but all that follows is empty.
    */
   read: boolean;
+  /** The name of the family: `Noto Sans`. */
   family?: string | undefined;
   style?: string | undefined;
+  /** The version, as the file says it. */
   version?: string | undefined;
+  /** Who drew it. */
   designer?: string | undefined;
+  /** Who published it. */
   maker?: string | undefined;
+  /** The copyright notice. */
   copyright?: string | undefined;
+  /** What the file says of its license. */
   license?: string | undefined;
+  /** The address of the license. */
   licenseUrl?: string | undefined;
+  /** How many glyphs it has. */
   glyphs?: number | undefined;
   /** What it has a drawing for, as numbers in Unicode, in rising order. */
   characters: readonly number[];

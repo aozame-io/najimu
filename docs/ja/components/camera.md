@@ -51,7 +51,7 @@ export default function TryCamera() {
 }
 ```
 
-<!-- props: PhotoCamera -->
+<!-- props: PhotoCamera Photo CameraAsk -->
 
 `Photo` の中身は、`blob` と、その `width` と `height` です。映像から取り出した 1 枚で、カメラが出せれば 1,920 × 1,080 ピクセルになります。撮った場所の情報は入りません。スマートフォンのカメラの画素をすべて使いたいときは、カメラのアプリが開く `<input type="file" accept="image/*" capture="environment">` を使います。
 
@@ -106,7 +106,7 @@ export default function TryScanner() {
 }
 ```
 
-<!-- props: CodeScanner -->
+<!-- props: CodeScanner ScannedCode -->
 
 ### 読み取ったもの {#what-was-read}
 
@@ -162,6 +162,8 @@ export default function TicketFile({ loadDetector }: Pick<ReadOptions, 'loadDete
 }
 ```
 
+<!-- props: ReadOptions -->
+
 ## カメラを使えないとき {#when-there-is-no-camera}
 
 理由と次にすることが、映像の下にアラートで出ます。`onError` には、理由が次のどれかの語で渡ります。`errors` に文を渡すと、その文に変わります。
@@ -210,4 +212,6 @@ export default function Mirror({ onPhoto }: { onPhoto: (picture: Blob) => void }
 
 ほかに、`flip` と `canFlip`、`setLight` と `light`（ライトが無ければ `undefined`）、映しているカメラの `side`、映像の `size` があります。`source` を渡すと、カメラの代わりに別の映像を使います。テストでキャンバスの絵を映すときや、アプリを動かしている枠のカメラを使うときに渡します。
 
-<!-- translated from: 79667e18c1b6 -->
+<!-- props: CameraOptions CameraState PhotoOptions -->
+
+<!-- translated from: 78d15eb6b8f5 -->

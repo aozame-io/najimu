@@ -55,7 +55,7 @@ export default function FirstExpense() {
 - When a step starts, the focus goes to the card, so that screen readers read it. Tab goes on to what the card is about, and Shift+Tab back. In an open menu the focus stays at the item
 - A guide does not make up for a screen that is hard to use. If everybody needs it, change the screen
 
-<!-- props: Guide -->
+<!-- props: Guide GuideStep -->
 
 ## What takes the person on
 
@@ -180,7 +180,7 @@ It names a place by its `id`, by `data-guide-target`, `data-testid`, `data-test`
 
 What is in an `<iframe>` or a shadow root cannot be chosen.
 
-<!-- props: GuideEditor -->
+<!-- props: GuideEditor GuideDraft -->
 
 ## Explain single fields
 
@@ -208,4 +208,4 @@ export default function CostCenter() {
 - While a `Guide` is open, the tips keep quiet
 - Where you write the field yourself, the `hint` of [`FormField`](../forms.md) is always in sight, and better
 
-<!-- props: GuideTips -->
+<!-- props: GuideTips GuideTip -->

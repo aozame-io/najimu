@@ -29,9 +29,10 @@ Najimu の目標は、**WCAG 2.2 の AA** と、AAA のうちの 4 つです。�
 ## 確かめてあること {#what-is-checked}
 
 部品のストーリーはすべて axe で調べています。キーボードでの操作も、ライト、ダーク、ハイコントラスト、幅 320px、広い字間で確かめています。
-使っているブラウザーは Chrome です。
+使っているブラウザーは Chrome で、キーボードの試験は Firefox と、Safari のエンジンの WebKit でも動かしています。さらに毎日、一部の部品を本物の
+読み上げソフト（Windows の NVDA と Linux の Orca）に読ませて確かめています。
 
-**まだ確かめていないこと:** すべての部品を本物の読み上げソフト（NVDA、VoiceOver）や音声操作、Safari、Firefox で試した人は、まだいません。自動テストで
+**まだ確かめていないこと:** すべての部品を本物の読み上げソフト（特に VoiceOver）や音声操作、Mac や iPhone の Safari そのもので試した人は、まだいません。自動テストで
 見つかるのは、問題の一部だけです。法律で決まった基準を満たす必要があるアプリでは、読み上げソフトや音声操作をふだん使っている人に試してもらってください。
 
 問題を見つけたら、ブラウザーと読み上げソフトの名前を添えて、[Issue](https://github.com/aozame-io/najimu/issues) で教えてください。
@@ -41,4 +42,4 @@ Najimu の目標は、**WCAG 2.2 の AA** と、AAA のうちの 4 つです。�
 画面ごとにストーリーを書いて、Soroe で axe を実行します。[アクセシビリティテスト](https://aozame-io.github.io/soroe/writing-tests/accessibility-testing)を見てください。
 キー操作とフォーカスは、[play 関数](https://aozame-io.github.io/soroe/writing-stories/play-function)で確かめます。
 
-<!-- translated from: c8c8e8ef4037 -->
+<!-- translated from: 84335af1dda0 -->

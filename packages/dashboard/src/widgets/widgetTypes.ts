@@ -64,6 +64,7 @@ export type WidgetEdit = {
   /** Which one on the dashboard it is. */
   id: string;
   settings: WidgetSettings;
+  /** What the widget keeps beside its `settings`, such as a list. */
   data?: unknown;
   /** Both at once. Without `data`, that stays as it is. */
   onChange: (settings: WidgetSettings, data?: unknown) => void;
@@ -83,6 +84,7 @@ export type DashboardWidget = {
   picture?: ReactNode;
   /** How large it is when it is added, in cells. */
   width?: number;
+  /** How high it is when it is added, in cells. */
   height?: number;
   /** The least it can be. */
   minSize?: WidgetSize;

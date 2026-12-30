@@ -45,4 +45,14 @@ export default {
     ja: '`needs` によって、一緒に変わったほかの権限。',
     zh: '由于 `needs` 而一起更改的其他权限。',
   },
+  'Tells the permissions apart.': { ja: '権限を見分けるもの。', zh: '用来区分各项权限。' },
+  'What it allows, in a few words.': {
+    ja: '何ができる権限かを短く書いたもの。',
+    zh: '用几个字说明允许做什么。',
+  },
+  'The id of the permission.': { ja: '権限の id。', zh: '权限的 id。' },
+  'Whether the role has it now.': {
+    ja: 'その役割に今この権限があるか。',
+    zh: '该角色现在是否拥有此权限。',
+  },
 };

@@ -75,6 +75,7 @@ export type PopoverProps = {
   icon?: IconLike;
   /** The name of the panel. */
   title: string;
+  /** Which side of the button the panel lines up with. */
   align?: 'start' | 'center' | 'end';
   /** What is in it. A function gets what closes it: `(close) => <Button onClick={close}>Done</Button>`. */
   children: ReactNode | ((close: () => void) => ReactNode);

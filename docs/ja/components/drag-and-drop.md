@@ -42,7 +42,9 @@ export default function Songs() {
 
 項目が縦に並ぶか、横に並ぶか、格子になるかは、CSS から読み取ります。
 
-<!-- props: DragArea -->
+<!-- props: DragArea DragTransfer DragDrop -->
+
+<!-- props: DragItemOptions DragListOptions -->
 
 ## 複数の一覧 {#several-lists}
 
@@ -269,4 +271,4 @@ area.stop();
 - ほかのアプリとのあいだでは動かせません。端末からのファイルは [`DropZone`](./files.md) で受け取ります
 - ドラッグしているあいだ、動きを縦か横だけに絞ることや、格子に合わせることはできません
 
-<!-- translated from: 16a3697e1aea -->
+<!-- translated from: cf447a8bd90d -->

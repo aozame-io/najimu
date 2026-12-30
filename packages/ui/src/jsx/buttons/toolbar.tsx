@@ -40,6 +40,7 @@ export type ToolButtonProps = {
   icon: IconLike;
   /** The accessible name and the tooltip, with the shortcut: `Zoom in [⌥ +]`. */
   label: string;
+  /** The tool was pressed. */
   onClick?: (() => void) | undefined;
   /** The id of a `Dialog` or a `Drawer` to open, as in `Button`. */
   opens?: string;
@@ -85,6 +86,7 @@ export type ToolLinkProps = SafeProps<'a'> & {
   icon: IconLike;
   /** The accessible name and the tooltip. */
   label: string;
+  /** The address it goes to. */
   href: string;
   /** `s` for a narrow bar or the end of a row. A finger gets a higher one. */
   size?: Size | undefined;
@@ -111,8 +113,11 @@ export function ToolSeparator() {
 
 export type ToolMenuProps = {
   icon: IconLike;
+  /** The accessible name and the tooltip. */
   label: string;
+  /** What is in the menu. */
   items: readonly MenuItem[];
+  /** An item with a check mark was pressed. Called with its id, and whether it is on now. */
   onToggle: (id: string, checked: boolean) => void;
   disabled?: boolean;
   /** `s` for a narrow bar or the end of a row. A finger gets a higher one. */

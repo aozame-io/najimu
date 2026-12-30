@@ -141,6 +141,8 @@ export default function WithSoFar({ state, level, turns, onEnd }: Props) {
 
 如果不用流，而是把一次发言录下来作为文件发送，请使用[录音](./recorder.md#your-own-recorder)中的 `useRecorder`。
 
+<!-- props: MicrophoneOptions MicrophoneState -->
+
 ## 只用图形 {#the-shape-alone}
 
 `VoiceOrb` 是单独的图形：放在人员列表中名字的旁边，或用在你自己的界面里。旁边没有文字说明状态时，请加上 `label`。
@@ -171,4 +173,4 @@ export default function Orbs() {
 
 <!-- props: VoiceOrb -->
 
-<!-- translated from: 57e48aed2502 -->
+<!-- translated from: a3e8158b3a44 -->

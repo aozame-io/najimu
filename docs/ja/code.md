@@ -95,7 +95,7 @@ export default function Patch() {
 }
 ```
 
-<!-- props: DiffViewerProps -->
+<!-- props: DiffViewerProps CodePlace DiffPlace -->
 
 ## チャットと Markdown の中で {#markdown}
 
@@ -210,4 +210,4 @@ CSS をまとめるバンドラーを使わずに、hono/jsx がサーバーで�
 
 言語を読むのは [highlight.js](https://highlightjs.org)（BSD-3-Clause）、文章を比べるのは [jsdiff](https://github.com/kpdecker/jsdiff)（BSD-3-Clause）です。どちらもパッケージの中に入っているので、ほかに入れるものはありません。
 
-<!-- translated from: b46b98af7be5 -->
+<!-- translated from: 0b164f2e8377 -->

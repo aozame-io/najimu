@@ -6,6 +6,7 @@ import { fold } from '../lib/namedSearch';
 import type { Counted } from './navCount';
 
 type NavRow = Counted & {
+  /** The name of the page or the folder. */
   title: ReactNode;
   icon?: IconLike;
   /** At the end of the row, a part of it: a `Badge`, an icon that says how it went. */
@@ -18,6 +19,7 @@ type NavRow = Counted & {
 
 /** A page, with a link to it. */
 export type NavItem = NavRow & {
+  /** The address of the page. */
   href: string;
   /** What tells it from the others in `expanded`. Left out, the `href` does. */
   id?: string;

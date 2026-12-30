@@ -30,10 +30,12 @@ Components can only do a part of it. A page made of accessible components can st
 ## What is checked
 
 Every story of the components is checked with axe. The tests also go through the components with the keyboard, in light, in dark and with high contrast,
-at a width of 320px, and with wide letter spacing. They run in Chrome.
+at a width of 320px, and with wide letter spacing. They run in Chrome,
+and those with the keyboard also in Firefox and in WebKit, the engine of Safari. Every day a few of the components are read by two real screen readers:
+NVDA on Windows and Orca on Linux.
 
-**Not checked yet:** nobody has tried all the components with a real screen reader (NVDA, VoiceOver), with voice control, or in Safari
-and Firefox. Automatic tests find only a part of the problems. If your app has to meet a legal requirement, test it with people who use these tools.
+**Not checked yet:** nobody has tried all the components with a real screen reader, VoiceOver above all, with voice control, or in Safari
+itself on a Mac or an iPhone. Automatic tests find only a part of the problems. If your app has to meet a legal requirement, test it with people who use these tools.
 
 Found a problem? [Open an issue](https://github.com/aozame-io/najimu/issues), with the browser and the screen reader.
 

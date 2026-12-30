@@ -46,4 +46,16 @@ export default {
     ja: 'ボタンの名前。例: `Send`、`Stop`、`Attach files`',
     zh: '按钮的名称：`Send`、`Stop`、`Attach files`。',
   },
+  'The button was pressed that stops the reply.': {
+    ja: '返答を止めるボタンが押されました。',
+    zh: '按下了停止回复的按钮。',
+  },
+  'The name of the button that stops the reply.': {
+    ja: '返答を止めるボタンの名前。',
+    zh: '停止回复的按钮的名称。',
+  },
+  'The name of the button for files.': {
+    ja: 'ファイルを付けるボタンの名前。',
+    zh: '添加文件的按钮的名称。',
+  },
 };

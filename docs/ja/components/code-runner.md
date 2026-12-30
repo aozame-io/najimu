@@ -22,7 +22,7 @@ export default function Example() {
 - 動くのは JavaScript だけです。TypeScript と JSX は JavaScript に変換しません
 - この部品はコードを表示しません。上に `CodeBlock` を置くか、書き換えられるコードなら `TextArea` を置きます
 
-<!-- props: CodeRunner -->
+<!-- props: CodeRunner CodeAllow CodeResult -->
 
 ## Worker で動かすか、ページで動かすか {#in-a-worker-or-in-a-page}
 
@@ -114,4 +114,6 @@ export async function check(code: string): Promise<boolean> {
 - `run.stop()` は、タイマーや `html` のページなど、まだ動いているものを終了します
 - ブラウザーでだけ動きます。サーバーでは動きません
 
-<!-- translated from: b2b37bad64fc -->
+<!-- props: RunCodeOptions CodeRun -->
+
+<!-- translated from: 651ee12c1810 -->

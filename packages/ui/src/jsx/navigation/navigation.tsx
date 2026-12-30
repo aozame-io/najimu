@@ -15,7 +15,15 @@ import s from './navigation.module.css';
 const useWords = /* @__PURE__ */ wordsOf(enCommon);
 
 /** The first thing on a page: past what every page has, to its content. Seen only with the focus. */
-export function SkipLink({ to, children }: { to: string; children: ReactNode }) {
+export function SkipLink({
+  to,
+  children,
+}: {
+  /** The id of the content. */
+  to: string;
+  /** The words of the link: `Skip to the content`. */
+  children: ReactNode;
+}) {
   return (
     <a className={s['skip']} href={`#${to}`}>
       {children}

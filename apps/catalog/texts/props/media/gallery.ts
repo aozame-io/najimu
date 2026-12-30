@@ -28,4 +28,6 @@ export default {
     ja: '格子の中の画像の横と縦の比。画像はこの形に切られます。',
     zh: '网格中每张图片的宽高比。图片会按它裁剪。',
   },
+  'The address of the file.': { ja: 'ファイルのアドレス。', zh: '文件的地址。' },
+  'The pictures, in this order.': { ja: 'この順に並べる画像。', zh: '按此顺序排列的图片。' },
 };

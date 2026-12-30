@@ -55,4 +55,7 @@ export default {
     ja: '使う人が開け閉めしたときに呼ばれます。`open` で変えたときは呼ばれません。',
     zh: '用户打开或关闭时调用。通过 `open` 改变时不会调用。',
   },
+  'The words of the item.': { ja: '項目の言葉。', zh: '项目的文字。' },
+  'The item was pressed.': { ja: '項目が押されました。', zh: '按下了该项目。' },
+  'Before the words.': { ja: '言葉の前に出るアイコン。', zh: '显示在文字前的图标。' },
 };

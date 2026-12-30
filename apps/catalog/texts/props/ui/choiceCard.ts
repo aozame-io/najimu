@@ -13,4 +13,12 @@ export default {
     ja: '言葉の前に置くアイコンや絵。',
     zh: '放在文字前面：图标、图片。',
   },
+  '`radio` for one of several, `checkbox` for any number of them.': {
+    ja: 'いくつかから 1 つなら `radio`、いくつでも選べるなら `checkbox`。',
+    zh: '多选一用 `radio`，可选任意多个用 `checkbox`。',
+  },
+  'Called with whether it is on now.': {
+    ja: 'これからオンになるかを渡します。',
+    zh: '传入现在是否开启。',
+  },
 };

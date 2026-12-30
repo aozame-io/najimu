@@ -24,6 +24,7 @@ export type StageLayoutProps = {
   asideOpen?: boolean | undefined;
   /** Whether it is open at first, where the app does not keep that. Open unless this is `false`. */
   defaultAsideOpen?: boolean | undefined;
+  /** The side was opened or closed. Called with whether it is open now. */
   onAsideOpenChange?: ((open: boolean) => void) | undefined;
   /** Theater view: the stage takes all the width there is, up to the height of the window. */
   wide?: boolean | undefined;

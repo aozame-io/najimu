@@ -87,4 +87,8 @@ export default function SaveCode({ value = 'https://example.com/menu' }: { value
 
 QR Code 是株式会社电装波（DENSO WAVE INCORPORATED）的注册商标。
 
-<!-- translated from: 61ec44b04165 -->
+<!-- props: BarcodeOptions -->
+
+<!-- props: QrCodeOptions -->
+
+<!-- translated from: 8c6f8e0a26f1 -->

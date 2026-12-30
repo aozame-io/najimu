@@ -13,4 +13,16 @@ export default {
       ja: 'スピーカーの id。`onSpeakerChange` を渡すと、音の出し先を変えられるブラウザーでは一覧が出ます。同じ id を `CallGrid` か `VideoCall` にも渡します。',
       zh: '扬声器的 id。传入 `onSpeakerChange` 时，在可以切换声音输出的浏览器中会有列表。请把同一个 id 也传给 `CallGrid` 或 `VideoCall`。',
     },
+  'Another microphone was chosen. Called with its id.': {
+    ja: '別のマイクが選ばれました。その id を渡します。',
+    zh: '选择了另一个麦克风。传入它的 id。',
+  },
+  'Another camera was chosen. Called with its id.': {
+    ja: '別のカメラが選ばれました。その id を渡します。',
+    zh: '选择了另一个摄像头。传入它的 id。',
+  },
+  'Another speaker was chosen. Called with its id.': {
+    ja: '別のスピーカーが選ばれました。その id を渡します。',
+    zh: '选择了另一个扬声器。传入它的 id。',
+  },
 };

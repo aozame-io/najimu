@@ -135,4 +135,8 @@ formatElapsed(65_320, 'tenth'); // '1:05.3'
 formatElapsed(3_600_000, 'second'); // '1:00:00'
 ```
 
-<!-- translated from: 0157f8eb5e53 -->
+<!-- props: StopwatchOptions StopwatchState -->
+
+<!-- props: TimerOptions TimerState -->
+
+<!-- translated from: d3ada6ebe072 -->

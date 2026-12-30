@@ -26,7 +26,7 @@ export default function Letter() {
   your app, its scripts do not run, and it cannot read your page
 - The page loads when it comes near the screen. `loading="eager"` loads it with your page
 
-<!-- props: Frame -->
+<!-- props: Frame FrameLink FrameLinkEvents -->
 
 ## The size of a frame
 
@@ -208,7 +208,11 @@ What it does not do:
 - `origin: '*'` on either side switches the origin check off. Use it only for pages where anyone may call the functions you list
 
 Without the `Frame` component, `connectFrame(iframe, options)` from `@najimu/devtools/frame` is the same link for an `<iframe>` that is
-already on the page.
+already on the page. `frameLink(options)` makes the link before there is an iframe: give it to it later with `link.attach(iframe)`.
+
+<!-- props: FrameLinkOptions -->
+
+<!-- props: ParentLinkOptions ParentLink -->
 
 ## Putting things into the page inside
 

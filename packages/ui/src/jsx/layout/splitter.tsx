@@ -13,9 +13,11 @@ export type SplitterProps = Omit<LookProps, 'size'> & {
   label: string;
   /** How much of the room the first part takes, in percent. */
   value: number;
+  /** The line was moved. Called with the new `value`. */
   onChange: (value: number) => void;
   /** The least and the most the first part takes, in percent. */
   min?: number;
+  /** The most the first part takes, in percent. */
   max?: number;
   /** One part above the other. */
   vertical?: boolean;

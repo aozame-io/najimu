@@ -271,6 +271,8 @@ export default function Cover() {
 `Separator` 是两部分之间的线。很多时候留白或标题效果更好。在其中放入文字
 （`<Separator>or</Separator>`），它就成了做同一件事的两种方式之间的分隔。
 
+<!-- props: Separator -->
+
 `level={4}` 比周围的文字小，用于较窄面板中的标题。
 
 <!-- props: Heading -->
@@ -285,4 +287,4 @@ export default function Cover() {
 
 图标在单独的包 `@najimu/icons` 中。列表以及在组件中的用法请看[图标](../icons.md)。
 
-<!-- translated from: 3218b5085786 -->
+<!-- translated from: 98b5d7fda1dc -->

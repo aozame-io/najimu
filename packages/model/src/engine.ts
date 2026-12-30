@@ -45,7 +45,9 @@ export type ModelPoint = readonly [x: number, y: number, z: number];
 
 /** What there is to know about a model. */
 export type ModelInfo = {
+  /** The format of the file. */
   format: ModelFormat;
+  /** How many triangles are drawn. */
   triangles: number;
   /** Corners of the triangles, or the points of a cloud. */
   points: number;

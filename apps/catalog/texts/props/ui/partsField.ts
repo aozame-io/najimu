@@ -20,4 +20,16 @@ export default {
     ja: '部分ごとの名前。読み上げソフト用です。省くと、その言語でのブラウザーの言葉になります。',
     zh: '各部分的名称，供屏幕阅读器使用。省略时使用浏览器在该语言中的说法。',
   },
+  'Called with the value once all of it is typed, and with `undefined` while a part is missing.': {
+    ja: '全部入力されたら値を渡し、足りない所がある間は `undefined` を渡します。',
+    zh: '全部输入后传入值，缺少某部分时传入 `undefined`。',
+  },
+  'The first value that can be given, written as the value is.': {
+    ja: '入れられる最初の値。値と同じ書き方です。',
+    zh: '可以输入的最早的值，写法与值相同。',
+  },
+  'The last value that can be given, written as the value is.': {
+    ja: '入れられる最後の値。値と同じ書き方です。',
+    zh: '可以输入的最晚的值，写法与值相同。',
+  },
 };

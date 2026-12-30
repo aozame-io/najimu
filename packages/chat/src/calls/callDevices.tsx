@@ -14,15 +14,18 @@ const useWords = /* @__PURE__ */ wordsOf(enCall);
 export type CallDevicesProps = LookProps & {
   /** The id of the microphone in use. With `onMicrophoneChange` there is a list of them. */
   microphone?: string | undefined;
+  /** Another microphone was chosen. Called with its id. */
   onMicrophoneChange?: ((id: string) => void) | undefined;
   /** The id of the camera in use. With `onCameraChange` there is a list of them. */
   camera?: string | undefined;
+  /** Another camera was chosen. Called with its id. */
   onCameraChange?: ((id: string) => void) | undefined;
   /**
    * The id of the speaker. With `onSpeakerChange` there is a list of them, where the browser can send sound to
    * another one. Give the id to `CallGrid` or `VideoCall` too.
    */
   speaker?: string | undefined;
+  /** Another speaker was chosen. Called with its id. */
   onSpeakerChange?: ((id: string) => void) | undefined;
 };
 

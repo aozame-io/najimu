@@ -31,6 +31,7 @@ import s from './command.module.css';
 const useWords = /* @__PURE__ */ wordsOf(enCommon);
 
 export type Command = ListItem & {
+  /** Does it. The palette has closed by then. */
   onRun: () => void;
   /** Its shortcut, written for the platform. */
   keys?: string;

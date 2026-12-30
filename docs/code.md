@@ -106,7 +106,7 @@ export default function Patch() {
 }
 ```
 
-<!-- props: DiffViewerProps -->
+<!-- props: DiffViewerProps CodePlace DiffPlace -->
 
 ## In a chat and in Markdown {#markdown}
 

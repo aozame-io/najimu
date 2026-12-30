@@ -17,7 +17,9 @@ const useWords = /* @__PURE__ */ wordsOf(enComments);
 export type CommentSpot = { left: string; top: string };
 
 export type CommentPinProps<Place extends CommentPlace = CommentPlace> = {
+  /** The comments of this place. */
   thread: CommentThread<Place>;
+  /** What `useComments` gives. */
   state: CommentsState<Place>;
   /** Where the tip of the pin points. Left out, it stands in the line, as beside a line of code. */
   at?: CommentSpot;
@@ -45,6 +47,7 @@ export function CommentPin<Place extends CommentPlace>(props: CommentPinProps<Pl
 
 export type CommentToggleProps<Place extends CommentPlace = CommentPlace> = {
   comments: Comments<Place>;
+  /** What `useComments` gives. */
   state: CommentsState<Place>;
   disabled?: boolean;
 };
@@ -76,6 +79,7 @@ export function CommentToggle<Place extends CommentPlace>(props: CommentTogglePr
 export type CommentOfferProps = {
   /** Beside the end of the selected text. */
   at: CommentSpot;
+  /** The person wants to comment on what is selected. */
   onPress: () => void;
 };
 

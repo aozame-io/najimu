@@ -173,14 +173,16 @@ export default function Preview({ files, open, onOpen }: Props) {
 バンドラーでアプリをビルドするなら、スタイルはビューアーと一緒に入ります。hono/jsx がサーバーで描くページで、CSS をバンドラーに通さないなら、`<OfficeStyles />` をページに 1 回置きます。
 ビルドをしないページでは `@najimu/ui/styles.css` のあとに `@najimu/office/styles.css` をリンクします。
 
+<!-- props: OfficeStylesProps -->
+
 ## Props {#props}
 
 ### XlsxViewer {#xlsxviewer}
 
-<!-- props: XlsxViewerProps -->
+<!-- props: XlsxViewerProps XlsxPlace -->
 
 ### DocxViewer {#docxviewer}
 
-<!-- props: DocxViewerProps -->
+<!-- props: DocxViewerProps DocxPlace -->
 
-<!-- translated from: 5725e7762c57 -->
+<!-- translated from: 159139883cf0 -->

@@ -28,4 +28,24 @@ export default {
     ja: "両端の名前。例: `['From', 'To']`",
     zh: "两端的名称：`['From', 'To']`。",
   },
+  'One of the ends was moved. Called with both.': {
+    ja: 'どちらかの端が動きました。両端の値を渡します。',
+    zh: '移动了其中一端。传入两端的值。',
+  },
+  'The number at the start of the line. Left out, 0.': {
+    ja: '線の始まりの数字。省くと 0 です。',
+    zh: '滑轨起点的数值。省略时为 0。',
+  },
+  'The number at the end of the line. Left out, 100.': {
+    ja: '線の終わりの数字。省くと 100 です。',
+    zh: '滑轨终点的数值。省略时为 100。',
+  },
+  'How far one step goes. Left out, 1.': {
+    ja: '1 目盛りの大きさ。省くと 1 です。',
+    zh: '每一步的大小。省略时为 1。',
+  },
+  'It was moved. Called with the value.': {
+    ja: 'つまみが動きました。その値を渡します。',
+    zh: '移动了滑块。传入它的值。',
+  },
 };

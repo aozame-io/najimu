@@ -58,6 +58,8 @@ export default function Player({ src }: { src: string }) {
 
 想在切换页面时不中断声音，请把 `<audio>` 放在应用的根部，放在会被重新绘制的部分之外，再把它的 ref 传下去。多个组件可以对同一个元素调用 `useMedia`。
 
+<!-- props: MediaState MediaControls -->
+
 ## 播放位置的滑轨 {#the-line-of-a-player}
 
 ```tsx file=src/Position.tsx live
@@ -128,4 +130,4 @@ formatTime(-30); // '-0:30', what is left
 formatTime(NaN); // '-:--', not known
 ```
 
-<!-- translated from: ed7e063401af -->
+<!-- translated from: 0ecefe5c10a0 -->

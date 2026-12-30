@@ -27,7 +27,7 @@ export default function FolderIcon() {
 
 按下图标时，以及所选图标的样式或颜色改变时，会调用 `onChange`。在选择图标之前，选择器会记住样式和颜色，并用于之后选中的图标。尚未选择时传入 `value={null}`。
 
-<!-- props: IconPicker -->
+<!-- props: IconPicker IconValue -->
 
 ## 绘制选中的图标 {#drawing}
 
@@ -124,4 +124,4 @@ export function ServerIcon({ name, color }: { name: string; color: string }) {
 
 **尚未支持**：应用自己的图标，以及最近使用的图标列表。
 
-<!-- translated from: 76993a35fb2f -->
+<!-- translated from: 2c70e804292b -->

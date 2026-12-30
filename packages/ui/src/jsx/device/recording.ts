@@ -5,6 +5,7 @@ export type MicError = 'denied' | 'missing' | 'busy' | 'unsupported' | 'failed';
 
 /** What was recorded. Nothing is sent anywhere: the app uploads the `blob` where it wants. */
 export type Recording = {
+  /** The recording as a file. */
   blob: Blob;
   /** The type the browser wrote, which differs: `audio/webm;codecs=opus`, `audio/mp4` on an iPhone. */
   type: string;

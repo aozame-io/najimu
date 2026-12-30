@@ -41,6 +41,7 @@ export type AppLayoutProps = {
   navOpen?: boolean;
   /** Whether they are open at first, where the app does not keep that. Open unless this is `false`. */
   defaultNavOpen?: boolean;
+  /** The pages at the side were opened or closed. Called with whether they are open now. */
   onNavOpenChange?: (open: boolean) => void;
   /**
    * What a narrow window of a computer does with the pages. They stay at the side there, and only phones,
@@ -58,6 +59,7 @@ export type AppLayoutProps = {
   navWidth?: number;
   /** How wide they are at first: 220px. */
   defaultNavWidth?: number;
+  /** The edge was moved. Called with the width in pixels. */
   onNavWidthChange?: (width: number) => void;
   /**
    * Beside the content, at the end: the details of what is chosen, settings, the headings of the
@@ -71,6 +73,7 @@ export type AppLayoutProps = {
   asideOpen?: boolean;
   /** Whether it is open at first, where the app does not keep that. Open unless this is `false`. */
   defaultAsideOpen?: boolean;
+  /** The side was opened or closed. Called with whether it is open now. */
   onAsideOpenChange?: (open: boolean) => void;
   /** The edge of `aside` can be dragged, and moved with the arrow keys: from 240px to 640px. */
   asideResizable?: boolean;
@@ -78,6 +81,7 @@ export type AppLayoutProps = {
   asideWidth?: number;
   /** How wide it is at first: 320px. */
   defaultAsideWidth?: number;
+  /** The edge was moved. Called with the width in pixels. */
   onAsideWidthChange?: (width: number) => void;
   /**
    * The few main pages, as a `BottomNav`: a bar at the bottom of a narrow window, as phone apps have

@@ -25,6 +25,7 @@ import s from './dashboard.module.css';
 const useWords = /* @__PURE__ */ wordsOf(enCommon, enDashboard);
 
 export type DashboardItem = {
+  /** Tells the panels apart. */
   id: string;
   /** What it shows. A heading, and the name of its handle. */
   title: string;

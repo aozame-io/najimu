@@ -103,7 +103,7 @@ export default function Reply() {
 
 `ChatSources` 列出回答所依据的网页，顺序与回答中使用的编号一致。模型可能写出任何地址。只有网页地址（`https:`、`http:`）或本站地址会成为链接，其余只显示为文字。加上 `newTab` 后，对话会保持打开。
 
-<!-- props: ChatSources -->
+<!-- props: ChatSources ChatSource -->
 
 ## 回复下方 {#below-a-reply}
 
@@ -210,4 +210,4 @@ export default function Parts({ parts, onAnswer }: Props) {
 
 文字到达期间，给外面的 `ChatMessage` 加上 `streaming`。这样屏幕阅读器会在回复结束时一次读到完整的回复。
 
-<!-- translated from: a50cf2d5b322 -->
+<!-- translated from: cd196e226fb7 -->

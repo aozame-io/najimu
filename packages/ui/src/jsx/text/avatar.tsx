@@ -13,6 +13,7 @@ import s from './avatar.module.css';
 const useWords = /* @__PURE__ */ wordsOf(enCommon);
 
 export type AvatarProps = {
+  /** The name of the person. */
   name: string;
   /** The picture. Without one, or when it cannot be loaded, the first letters of the name show. */
   src?: string;
@@ -57,6 +58,7 @@ export type AvatarGroupProps = {
   people: readonly Pick<AvatarProps, 'name' | 'src'>[];
   /** How many are shown. The rest is a number: `+3`. */
   max?: number;
+  /** How large the pictures are, as in `Avatar`. */
   size?: AvatarProps['size'];
 };
 

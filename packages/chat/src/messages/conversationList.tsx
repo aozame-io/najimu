@@ -13,6 +13,7 @@ import s from './conversationList.module.css';
 const useWords = /* @__PURE__ */ wordsOf(enCommon, enMessages);
 
 export type Conversation = {
+  /** Tells the conversations apart. */
   id: string;
   /** The person, or the name of the group. */
   name: string;
@@ -32,6 +33,7 @@ export type Conversation = {
   muted?: boolean;
   /** Kept at the top. The app puts it there. */
   pinned?: boolean;
+  /** Whether the person is there now: a dot at the picture. */
   online?: boolean;
   /** The other person is writing. Said in place of the last message. */
   typing?: boolean;

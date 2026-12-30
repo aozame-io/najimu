@@ -35,4 +35,22 @@ export default {
     ja: 'ページの oEmbed の応答のアドレス。ページそのものを埋め込んで見せる場所のためのもの。',
     zh: '页面 oEmbed 响应的地址，用于直接嵌入页面的网站。',
   },
+  'The file, as PNG or JPEG: many sites show no SVG. An address without a host is taken from that of the page.':
+    {
+      ja: 'PNG か JPEG のファイル。SVG を出さないサイトが多くあります。ホストの無いアドレスは、ページのホストを使います。',
+      zh: 'PNG 或 JPEG 文件：许多网站不显示 SVG。没有主机的地址会使用页面的主机。',
+    },
+  'What the picture shows, in words, for those who do not see it.': {
+    ja: '見えない人のために、画像の内容を言葉で書きます。',
+    zh: '用文字说明图片内容，供看不到的人使用。',
+  },
+  'The size of the file in pixels. With both, a site has the right room for it at the first share.':
+    {
+      ja: 'ファイルの大きさ（ピクセル）。幅と高さの両方があると、最初に共有したときから正しい大きさの場所が取られます。',
+      zh: '文件大小（像素）。两者都有时，网站在首次分享时就能留出合适的空间。',
+    },
+  'The format of the file: `image/png`.': {
+    ja: 'ファイルの形式。`image/png` など。',
+    zh: '文件格式：`image/png`。',
+  },
 };

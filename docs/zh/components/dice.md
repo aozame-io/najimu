@@ -75,6 +75,6 @@ export default function SharedDice() {
 
 没有声音，不能保留部分骰子或只重掷其中一个，也不包含各种游戏的特殊规则，例如取两个骰子中较大的一个。`onRoll` 会给出每个点数，应用可以自行计算。
 
-<!-- props: Dice -->
+<!-- props: Dice DiceRoll -->
 
-<!-- translated from: 52cebaa0323c -->
+<!-- translated from: 96c3426923b0 -->

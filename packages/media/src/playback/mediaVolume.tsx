@@ -21,7 +21,9 @@ const useWords = /* @__PURE__ */ wordsOf(enCommon);
 export type MediaVolumeProps = LookProps & {
   /** From 0 to 1. */
   volume: number;
+  /** Whether the sound is off. */
   muted?: boolean;
+  /** The slider was moved. Called with the volume, from 0 to 1. */
   onVolumeChange: (volume: number) => void;
   /** With it there is a button that turns the sound off and on again. */
   onMutedChange?: (muted: boolean) => void;

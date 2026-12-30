@@ -25,9 +25,9 @@ Najimu 的目标是 **WCAG 2.2 AA 级**，以及 AAA 级中的四项：文字对
 
 ## 已经检查的内容 {#what-is-checked}
 
-组件的每个故事都用 axe 检查。测试还会用键盘操作各组件，涵盖浅色、深色、高对比度、320px 宽度和较大的字间距。测试在 Chrome 中运行。
+组件的每个故事都用 axe 检查。测试还会用键盘操作各组件，涵盖浅色、深色、高对比度、320px 宽度和较大的字间距。测试在 Chrome 中运行，键盘测试也在 Firefox 和 Safari 的引擎 WebKit 中运行。此外，每天还会用真正的屏幕阅读器（Windows 的 NVDA 和 Linux 的 Orca）朗读其中一部分组件。
 
-**尚未检查：** 还没有人用真正的屏幕阅读器（NVDA、VoiceOver）、语音控制，或在 Safari 和 Firefox 中试用过所有组件。自动测试只能发现一部分问题。如果你的应用必须满足法律要求，请让平时使用这些工具的人来测试。
+**尚未检查：** 还没有人用真正的屏幕阅读器（尤其是 VoiceOver）、语音控制，或在 Mac 和 iPhone 的 Safari 中试用过所有组件。自动测试只能发现一部分问题。如果你的应用必须满足法律要求，请让平时使用这些工具的人来测试。
 
 发现问题时，请[提交 Issue](https://github.com/aozame-io/najimu/issues)，并注明浏览器和屏幕阅读器。
 
@@ -35,4 +35,4 @@ Najimu 的目标是 **WCAG 2.2 AA 级**，以及 AAA 级中的四项：文字对
 
 为每个界面编写故事，让 Soroe 对它运行 axe。请看[无障碍测试](https://aozame-io.github.io/soroe/writing-tests/accessibility-testing)。按键和焦点请用 [play 函数](https://aozame-io.github.io/soroe/writing-stories/play-function)检查。
 
-<!-- translated from: c8c8e8ef4037 -->
+<!-- translated from: 84335af1dda0 -->

@@ -20,15 +20,18 @@ export type ImageCropOptions = {
 export type ImageCropState = {
   /** `empty` without a picture, then `loading` until it is `ready` or has `failed`. */
   status: 'empty' | 'loading' | 'ready' | 'failed';
+  /** Why the picture could not be opened, when it has `failed`. */
   error: PictureError | undefined;
   crop: Crop;
   /** The part of `crop.rotation` on top of the quarter turns, from -45 to 45: what `tiltTo` set. */
   tilt: number;
   /** Width by height of the frame, as it is now. */
   ratio: number;
+  /** The most that `zoom` can be for this picture. */
   maxZoom: number;
   /** The size of the picture that is cut from, in pixels, after it was made smaller. */
   width: number;
+  /** The height of that picture, in pixels. */
   height: number;
   /** There is a step to take back. */
   canUndo: boolean;
@@ -43,6 +46,7 @@ export type ImageCropControls = {
   moveBy: (x: number, y: number) => void;
   /** Times as large, around a point of the frame (from its middle, in widths of the frame). */
   zoomBy: (times: number, at?: Point) => void;
+  /** Sets how large the picture is, up to `maxZoom`. */
   zoomTo: (zoom: number) => void;
   /** Degrees more, clockwise, around a point of the frame. */
   turnBy: (degrees: number, at?: Point) => void;
@@ -50,8 +54,11 @@ export type ImageCropControls = {
   turn: (quarters: 1 | -1) => void;
   /** The small turn that sets a horizon straight, from -45 to 45, on top of the quarter turns. */
   tiltTo: (degrees: number) => void;
+  /** Turns the picture as in a mirror. */
   flip: () => void;
+  /** Gives the frame another shape, its width by its height. */
   setRatio: (ratio: number) => void;
+  /** Goes to a crop that was kept before. */
   set: (crop: Crop) => void;
   /** A step back. Moves that follow each other closely count as one. */
   undo: () => void;
@@ -64,7 +71,9 @@ export type ImageCropControls = {
 };
 
 export type ImageCropHandle = {
+  /** How the picture is cut now. */
   state: ImageCropState;
+  /** What changes it. */
   controls: ImageCropControls;
   /** For `ImageCrop`: what it draws from. */
   source: ReadPicture | undefined;

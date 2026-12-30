@@ -36,6 +36,7 @@ export type CodeResult = {
    * function. The code decides what this is: check it before use.
    */
   value?: unknown;
+  /** What the code threw, when it `failed`. */
   error?: CodeError;
   /** How long it took, in milliseconds. */
   ms: number;
@@ -75,7 +76,9 @@ export type CodeRun = {
    * worker until `timeout`, in a page until `stop()`, or until the page answers no more (`timeout`).
    */
   readonly ended: Promise<CodeStatus>;
+  /** The frame the code runs in. Put it on the page to see what `html` draws. */
   readonly frame: HTMLIFrameElement;
+  /** Ends the run. */
   stop: () => void;
 };
 

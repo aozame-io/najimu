@@ -129,7 +129,7 @@ export default function TryCall() {
 }
 ```
 
-<!-- props: VideoCall -->
+<!-- props: VideoCall CallPerson -->
 
 ## 参加者 {#the-people}
 
@@ -319,6 +319,8 @@ export default function Lobby() {
 
 <!-- props: CallDevices -->
 
+<!-- props: CallMediaOptions CallMediaState -->
+
 ## 着信 {#somebody-calls}
 
 `IncomingCall` は、だれからの電話かを伝えます。出てきたときに読み上げられ、フォーカスは作業していた所から動きません。音を鳴らす、ページの上に置く、相手があきらめたら片付ける、の 3 つはアプリがします。
@@ -360,4 +362,8 @@ export default function Ringing() {
 
 `useCallDevices` は、機器の一覧を返します。自分で画面を作るときに使います。
 
-<!-- translated from: 59363cfab2c2 -->
+<!-- props: CallDevicesState CallDevice -->
+
+<!-- props: ScreenShareState -->
+
+<!-- translated from: 9facaf17133a -->

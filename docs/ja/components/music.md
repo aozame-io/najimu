@@ -63,6 +63,8 @@ export default function App({ children }: { children?: ReactNode }) {
 
 `Track` には `id` と `title` が要ります。`artist`、`album`、`artwork`、`duration`（秒）、`src`、`disabled` も持てます。`disabled` の曲はリストに表示され、再生のときは飛ばされます。まだ公開されていない曲に使います。
 
+<!-- props: PlayerOptions -->
+
 ## シャッフルとリピート {#shuffle-and-repeat}
 
 - シャッフルを入れると、再生中の曲はそのまま続き、ほかの曲が混ざった順で 1 回ずつ続きます。切ると、リストの順に戻ります
@@ -79,7 +81,7 @@ export default function App({ children }: { children?: ReactNode }) {
 - `actions` は音量の手前にアプリのボタンを置きます。`noVolume` は音量を出しません。スマートフォン向けです
 - シャッフルとリピートは、入っている間アクセントの色と点が付き、読み上げソフトにも状態が伝わります
 
-<!-- props: PlayerBar -->
+<!-- props: PlayerBar Player -->
 
 ## 曲のリスト {#a-list-of-tracks}
 
@@ -112,7 +114,7 @@ export default function Album() {
 - `actions` は行ごとにアプリのボタンを置きます。メニューなどに使います
 - `loading`、`error` と `onRetry`、`empty` は、ほかのリストと同じ状態を表します。続きを取得している間も、すでにある曲は残ります
 
-<!-- props: TrackList -->
+<!-- props: TrackList Track -->
 
 ## ジャケット {#covers}
 
@@ -176,7 +178,7 @@ export default function Listening() {
 - `lyrics`、`actions`、`error`、`noVolume`、`noQueue` で中に出すものを選びます。`onClose` を渡すと、上に戻るボタンが付きます
 - 角は丸く、ページやダイアログの中に置く画面に向きます。画面いっぱいに出すときは `fill` を渡します。置いた場所と同じ高さになり、角は四角になります
 
-<!-- props: NowPlaying -->
+<!-- props: NowPlaying LyricLine -->
 
 ## 歌詞 {#lyrics}
 
@@ -200,6 +202,7 @@ export default function Words() {
 - ポインターかフォーカスが枠の中にある間は、ひとりでに動きません。歌詞を読んだりスクロールしたりできます
 - 歌にかぶってしまうので、読み上げソフトには歌っている行をそのつど伝えません。行はふつうの文章と同じように読めます
 - 枠には高さを付けてください。`NowPlaying` の中では `NowPlaying` が付けます
+- 自分で行を描くときは、`lineAt(lines, time)` で、歌っている行が一覧の何番目か（0 から）が分かります。最初の行より前なら `-1` です
 
 <!-- props: Lyrics -->
 
@@ -242,4 +245,4 @@ export default function Albums() {
 - 曲と曲の間には、次のファイルを読む分の短い間が空きます。切れ目なく再生することと、曲を重ねながら次へ移ることは、まだできません
 - `Lyrics` は行ごとに進みます。1 語ずつは追いません
 
-<!-- translated from: 442fea078cd4 -->
+<!-- translated from: 8775a2e82efc -->

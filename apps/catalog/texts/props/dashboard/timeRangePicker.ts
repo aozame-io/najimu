@@ -17,4 +17,5 @@ export default {
     ja: '時刻のタイムゾーン。`Asia/Tokyo` など。省くとブラウザーのものです。',
     zh: '时间所属的时区，例如 `Asia/Tokyo`。省略时用浏览器的时区。',
   },
+  'Another span was chosen.': { ja: '別の期間が選ばれました。', zh: '选择了另一段时间。' },
 };

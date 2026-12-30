@@ -31,6 +31,7 @@ export type MicrophoneState = {
   stream: MediaStream | undefined;
   /** Why there is no sound, until the next start. */
   error: MicError | undefined;
+  /** Whether the microphone is muted. */
   muted: boolean;
   /** Call it from a press: browsers give the microphone only then. */
   start: () => void;

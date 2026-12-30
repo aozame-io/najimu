@@ -25,7 +25,9 @@ const useWords = /* @__PURE__ */ wordsOf(enCommon, enFilter);
 
 /** One thing to tick in a filter. `id` is what the `value` of the column gives. */
 export type FilterOption = {
+  /** What the rows have as their `value`. */
   id: string;
+  /** The words that show for it. */
   title: string;
   /** How many there are of it, where you know. */
   count?: number;

@@ -87,4 +87,8 @@ export default function SaveCode({ value = 'https://example.com/menu' }: { value
 
 QR コードは株式会社デンソーウェーブの登録商標です。
 
-<!-- translated from: 61ec44b04165 -->
+<!-- props: BarcodeOptions -->
+
+<!-- props: QrCodeOptions -->
+
+<!-- translated from: 8c6f8e0a26f1 -->

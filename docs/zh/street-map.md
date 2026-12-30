@@ -360,6 +360,8 @@ export default function Find() {
 
 服务器绘制地图的外框，地图本身在浏览器中出现。用打包工具构建应用时，样式随组件一起提供。hono/jsx 在没有 CSS 打包工具的服务器上绘制的页面，需要放一个 `<StreetMapStyles />`。不经构建的页面，在 `@najimu/ui/styles.css` 之后链接 `@najimu/street-map/styles.css`。
 
+<!-- props: StreetMapStylesProps -->
+
 ## 尚未提供 {#not-here-yet}
 
 你自己的线和面（路线、配送区域）、地图的旋转和倾斜，以及离线使用的地图。
@@ -368,7 +370,7 @@ export default function Find() {
 
 ### StreetMap {#streetmap}
 
-<!-- props: StreetMapProps -->
+<!-- props: StreetMapProps GeoPoint MapLocation -->
 
 图钉：
 
@@ -384,6 +386,6 @@ export default function Find() {
 
 ### PlaceField {#placefield}
 
-<!-- props: PlaceFieldProps -->
+<!-- props: PlaceFieldProps FoundPlace -->
 
-<!-- translated from: 50ee3ab5908b -->
+<!-- translated from: 62241e412c0e -->

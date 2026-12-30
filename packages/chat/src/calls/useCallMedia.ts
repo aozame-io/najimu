@@ -11,6 +11,7 @@ export type CallMediaOptions = {
   defaultCameraOff?: boolean | undefined;
   /** The devices of the last call, as the app keeps them. One that is gone gives way to another. */
   defaultMicrophoneId?: string | undefined;
+  /** The camera of the last call, as the app keeps it. */
   defaultCameraId?: string | undefined;
   /** More that is asked of the microphone. Echo and noise are taken out without it. */
   microphone?: MediaTrackConstraints | undefined;
@@ -101,6 +102,7 @@ export type ScreenShareState = {
   supported: boolean;
   /** Call it from a press: browsers let the person choose only then. */
   start: () => void;
+  /** Ends the sharing. */
   stop: () => void;
 };
 

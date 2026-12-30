@@ -39,10 +39,13 @@ export type { ScheduleView } from './scheduleTimes';
 export type ScheduleProps<E extends ScheduleEvent> = LoadProps & {
   /** Whose schedule it is, for screen readers. */
   label: string;
+  /** What is in the schedule. */
   events: readonly E[];
   /** A day that is shown, `2026-12-22`: with its month, with its week, or alone. */
   day: string;
+  /** The person went to another day. Give it back as `day`. */
   onDayChange: (day: string) => void;
+  /** What shows at once: a month, a week or a day. */
   view: ScheduleView;
   /** With it, there is a switch between the views, and the number of a day leads to that day. */
   onViewChange?: (view: ScheduleView) => void;

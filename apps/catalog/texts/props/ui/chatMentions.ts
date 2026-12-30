@@ -25,4 +25,5 @@ export default {
     zh: '传入被选中的人。名字已经写入文本。',
   },
   'The `ChatInput`.': { ja: '`ChatInput` を入れます。', zh: '放入 `ChatInput`。' },
+  'The picture of the person.': { ja: 'その人の画像。', zh: '此人的图片。' },
 };

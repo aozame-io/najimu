@@ -5,7 +5,7 @@ import type { ReactNode } from '#jsx';
 
 import s from '../../shared/panel.module.css';
 
-type Props = { children?: ReactNode };
+type Props = { /** What is in it. */ children?: ReactNode };
 
 /** The bar at the top of a panel, which stays while the panel scrolls: what is shown, then its actions. */
 export function PanelHeader({ children }: Props) {

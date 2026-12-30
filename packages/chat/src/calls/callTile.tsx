@@ -16,6 +16,7 @@ const useWords = /* @__PURE__ */ wordsOf(enCall);
 export type CallPerson = {
   /** The same as long as they are there. A shared screen has one of its own: `ada-screen`. */
   id: string;
+  /** The name of the person, below the picture. */
   name: string;
   /** The picture and the sound, as they come from the connection of the app. */
   stream?: MediaStream | null | undefined;
@@ -25,6 +26,7 @@ export type CallPerson = {
   mine?: boolean | undefined;
   /** It is a screen that `name` shares: shown whole, and large. */
   screen?: boolean | undefined;
+  /** Their microphone is muted. */
   muted?: boolean | undefined;
   /**
    * The camera is off. Left out, it is seen from the `stream`, which the browser of the others may only tell
@@ -33,6 +35,7 @@ export type CallPerson = {
   cameraOff?: boolean | undefined;
   /** Whether their voice is heard now: a line goes around them. */
   speaking?: boolean | undefined;
+  /** They raised a hand. */
   handRaised?: boolean | undefined;
   /** Said only when it is not `good`. */
   connection?: 'good' | 'weak' | 'lost' | undefined;
@@ -136,6 +139,7 @@ export type CallTileProps = Omit<CallPerson, 'id'> &
   LookProps & {
     /** Whether it is shown large. With `onPinnedChange`, a button changes it. */
     pinned?: boolean | undefined;
+    /** The button was pressed. Called with whether it is to be large now. */
     onPinnedChange?: ((pinned: boolean) => void) | undefined;
     /** More over the picture, at its top: a `Badge`, a `Menu`. */
     children?: ReactNode;

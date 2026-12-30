@@ -133,6 +133,8 @@ export default function CopyRow() {
 }
 ```
 
+<!-- props: CopyOptions CopyState -->
+
 ## 成组的按钮 {#buttons-that-belong-together}
 
 `ButtonGroup` 把后退和前进这类为同一件事服务的按钮连成一个形状。在 `label` 中写明它们的共同用途。要从几项中选一项，请用
@@ -153,4 +155,4 @@ export default function History() {
 
 <!-- props: ButtonGroup -->
 
-<!-- translated from: 469fe1286925 -->
+<!-- translated from: e24436bbb62f -->

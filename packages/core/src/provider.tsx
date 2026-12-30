@@ -64,6 +64,7 @@ export type UiProviderProps = {
   nonce?: string;
   /** `false` leaves the styles out, for a page that links the `styles.css` of the packages. */
   styles?: boolean;
+  /** Your app. */
   children?: ReactNode;
 };
 

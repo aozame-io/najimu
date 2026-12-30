@@ -95,7 +95,7 @@ export default function Portrait({ src, onRetry }: { src: string; onRetry: () =>
 
 With `onRetry`, a button under the `alt` tries the same file again. Another `src` gets its own try. `onLoad` and `onError` tell the app.
 
-<!-- props: Image -->
+<!-- props: Image ImageSource -->
 
 ## Many pictures
 
@@ -131,7 +131,7 @@ export default function Trip() {
 - `thumb` names a smaller file for the grid. The large files then load only when they are asked for
 - `column` sets the least width of a picture in the grid, and `ratio` its shape
 
-<!-- props: Gallery -->
+<!-- props: Gallery GalleryPicture -->
 
 ## Slides
 
@@ -233,7 +233,7 @@ The keys work while the focus is in the player, and not while it is in the volum
 | 0 to 9      | To that tenth of the video            |
 | `<`, `>`    | Slower or faster                      |
 
-<!-- props: Video -->
+<!-- props: Video VideoSource VideoTrack -->
 
 ### Video formats
 
@@ -503,6 +503,8 @@ of the page that scrolls.
 <!-- props: MiniWindowHost -->
 
 <!-- props: MiniWindowSlot -->
+
+<!-- props: MiniWindowState MiniWindowContent -->
 
 ## Other shapes
 

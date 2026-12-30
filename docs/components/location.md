@@ -40,7 +40,7 @@ export default function Nearby() {
 - The button waits while the browser asks and measures. Screen readers hear when the location is found
 - Always leave another way, such as the field above: many people say no, and a computer is often wrong by kilometers
 
-<!-- props: LocationButton -->
+<!-- props: LocationButton CurrentLocation LocateOptions -->
 
 ## What the app gets
 
@@ -95,3 +95,5 @@ export default function WhereAmI() {
 
 `source` puts another way to find the location in place of the browser: a fixed place in a test, or the location of the
 shell your app runs in.
+
+<!-- props: CurrentLocationOptions CurrentLocationState -->

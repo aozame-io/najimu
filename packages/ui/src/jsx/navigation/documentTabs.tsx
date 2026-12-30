@@ -31,6 +31,7 @@ import s from './documentTabs.module.css';
 const useWords = /* @__PURE__ */ wordsOf(enTabs);
 
 export type DocumentTab = {
+  /** Tells the tabs apart. */
   id: string;
   /** Its name, such as that of the file. A long one ends with dots, and the tooltip has all of it. */
   title: string;
@@ -45,8 +46,11 @@ export type DocumentTabsProps<T extends DocumentTab> = {
   id: string;
   /** What is open in it, for screen readers: `Open files`. */
   label: string;
+  /** What is open, in the order of the tabs. */
   items: readonly T[];
+  /** The id of the tab that shows. */
   selected: string | undefined;
+  /** Another tab was chosen. Called with its id. */
   onSelect: (id: string) => void;
   /**
    * Called when a tab should close: ask first when it is `unsaved`. `next` is the tab to select then,

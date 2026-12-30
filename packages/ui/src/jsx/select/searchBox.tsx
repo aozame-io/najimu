@@ -37,7 +37,9 @@ export type SearchBoxProps<T extends ListItem = ListItem> = LookProps &
     name?: string;
     /** The words. Left out, the field keeps them itself. */
     value?: string;
+    /** The words at first, while the field keeps them. */
     defaultValue?: string;
+    /** Called with the words, each time they change. */
     onChange?: ((value: string) => void) | undefined;
     /** What is suggested: words that were searched before, pages, people. With `onSearch`, what was found. */
     items: readonly T[];

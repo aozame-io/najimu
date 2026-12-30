@@ -73,7 +73,8 @@ export function Button({
   );
 }
 
-export type ButtonLinkProps = SafeProps<'a'> & ButtonLook & { href: string };
+export type ButtonLinkProps = SafeProps<'a'> &
+  ButtonLook & { /** The address it goes to. */ href: string };
 
 /** A link that looks like a button: it leads somewhere, where a `Button` does something. */
 export function ButtonLink({

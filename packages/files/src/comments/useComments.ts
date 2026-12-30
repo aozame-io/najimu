@@ -27,6 +27,7 @@ export type CommentsState<Place extends CommentPlace = CommentPlace> = {
   stop: () => void;
   /** The person was asked to point at a place: the next press on the file is for `start`. */
   isPicking: boolean;
+  /** Asks the person to point at a place, or ends that. */
   pick: (isPicking: boolean) => void;
   /** The name of the mark of a thread, for screen readers: `Comment by Ada: Is this right?` */
   nameOf: (thread: CommentThread<Place>) => string;

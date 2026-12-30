@@ -96,6 +96,8 @@ export default function CoverCrop() {
 - `state.status` は `'empty'`、`'loading'`、`'ready'`、`'failed'` のどれかです。`'failed'` のときは `state.error.kind` に理由が入ります。`'unsupported'` には `format` が付き、もう 1 つは `'unreadable'` です。`ImageCrop` はどちらも枠の中に出し、アドレスから読んだ画像には「やり直す」も出します
 - `toBlob` にはピクセルで表した `width`（渡さなければ、枠の中にあるピクセルをすべて書き出します）、`type`、0 から 1 までの `quality`、`background` を渡せます。`background` は JPEG の後ろに塗る色です。JPEG には透明なピクセルがありません
 
+<!-- props: ImageCropOptions -->
+
 ### ブラウザーが知らない形式の画像 {#pictures-the-browser-does-not-know}
 
 iPhone の写真は HEIC であることが多く、ほとんどのブラウザーは HEIC を開けません。`UiProvider` に `@najimu/heic` の `decodeHeic` を渡すと、`AvatarUpload` と `useImageCrop` でも使えるようになります（[iPhone の写真](./media.md#photos-of-an-iphone)）。ほかの形式には、`AvatarUpload` の `decode` か、`useImageCrop` のオプションの `decode` に、[`Image`](./media.md#formats-the-browser-does-not-know) と同じ関数を渡せます。ファイルの場所を受け取り、ブラウザーが表示できる画像の場所か、PNG・JPEG・WebP の `Blob` を返す関数です。
@@ -137,6 +139,6 @@ export default function Photo({ save }: { save: (picture: Blob) => Promise<void>
 
 `ImageCrop` は描き方の 1 つです。`ImageCrop` がすることは、すべて `controls` にあります。枠の幅を単位にした `moveBy(x, y)`、`zoomBy(times)`、`zoomTo(zoom)`、90 度ずつ回す `turn(1)` と `turn(-1)`、`tiltTo(degrees)`、`flip()`、`setRatio(ratio)`、`undo()`、`reset()`、`retry()` です。`state.crop` は今の合わせ方です。`x` と `y` は枠の真ん中に来る画像の点を 0 から 1 で表し、`zoom` は入るだけ全部を見せているときが 1、`rotation` の単位は度です。`state.tilt` はそのうち `tiltTo` で決めた分で、-45 から 45 までの値です。自分でスライダーを作るときの値に使います。`state.crop` を取っておいて `start` に渡すと、あとで続きから始められます。
 
-<!-- props: ImageCrop -->
+<!-- props: ImageCrop ImageCropHandle ImageCropRatio ImageCropState ImageCropControls Crop CropOutput -->
 
-<!-- translated from: b4b4dd8b4882 -->
+<!-- translated from: e3a13bdb41f8 -->

@@ -17,11 +17,13 @@ type KeyEvent = Pick<
 >;
 
 export type ToolSelectProps = {
+  /** What is chosen with it: its name for screen readers. */
   label: string;
   /** An item with the value '' resets the choice. */
   items: readonly SelectItem[];
   /** Matched against the items' values. */
   value: string | undefined;
+  /** Something else was chosen. */
   onChange: (value: string) => void;
   /** An icon before the value. */
   prefix?: ReactNode;

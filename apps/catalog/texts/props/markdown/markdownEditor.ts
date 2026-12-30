@@ -46,4 +46,8 @@ export default {
     ja: 'ボタンの言葉を差し替えます。省くと、ロケールに合わせて英語、日本語、中国語のどれかになります。',
     zh: '按钮的其他文字。省略时按区域设置使用英语、日语或中文。',
   },
+  'The Markdown at first, where the app does not keep it.': {
+    ja: 'はじめに入っている Markdown。アプリが値を持たないときに使います。',
+    zh: '初始的 Markdown，用于应用不保存值时。',
+  },
 };

@@ -45,7 +45,7 @@ Preact では `@najimu/maps/preact` から、hono/jsx では `@najimu/maps/hono`
 国の名前はパッケージに入っていません。ブラウザーが持っていて（`Intl.DisplayNames`）、`UiProvider` の言語で出します。「Japan」「日本」「Japon」のようになります。
 コードに自分で決めた名前を付けるときは `names` を渡します。
 
-<!-- props: WorldMapProps -->
+<!-- props: WorldMapProps MapData MapShape -->
 
 ## 色 {#colors}
 
@@ -433,6 +433,8 @@ export function Regions({ rows }) {
 `precision` で変えられます。`encodeRings` と `decodeRings` は輪郭のテキストを書いたり読んだりし、角をデータの精度まで保ちます。
 細かいファイルは渡す前に間引いてください。地図は受け取った角をすべて描きます。
 
+<!-- props: GeoJsonOptions GeoJsonFeature -->
+
 ## スタイル {#styles}
 
 スタイルは、バンドラーがアプリをビルドするときに地図と一緒に入ります。Najimu の部品と同じです。次の 2 つの場合は 1 行が要ります。
@@ -447,4 +449,4 @@ export function Regions({ rows }) {
 都市、道路、川など、街の地図にあるものはありません。地図の上に自分の点や線を置くこともできません。上に挙げていない国の州や省のデータも入っていません（自分のデータを渡します）。
 道を調べるための地図には、地図のサービスを使ってください。
 
-<!-- translated from: 928c567e97c8 -->
+<!-- translated from: da46aad1b565 -->

@@ -13,9 +13,11 @@ import s from './chatReactions.module.css';
 const useWords = /* @__PURE__ */ wordsOf(enMessages);
 
 export type Reaction = {
+  /** The emoji itself. */
   emoji: string;
   /** What screen readers call it: `Thumbs up`. Left out, they read the emoji in their own words. */
   label?: string;
+  /** How many people reacted with it. */
   count: number;
   /** The person at the screen is one of them. */
   mine?: boolean;
@@ -24,6 +26,7 @@ export type Reaction = {
 };
 
 export type ChatReactionsProps = {
+  /** The reactions so far, one for each emoji. */
   items: readonly Reaction[];
   /** Told the emoji that is pressed: put it there, or take it back if it is `mine`. Without it they only show. */
   onToggle?: (emoji: string) => void;

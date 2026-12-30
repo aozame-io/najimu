@@ -29,4 +29,8 @@ export default {
     ja: 'アプリの側で持たないときに、最初に開いているかどうか。`false` でなければ開いています。',
     zh: '应用不自己保存时，最初是否打开。不是 `false` 就是打开的。',
   },
+  'The side was opened or closed. Called with whether it is open now.': {
+    ja: '横の欄が開いたか閉じました。今開いているかを渡します。',
+    zh: '侧栏已打开或关闭。传入现在是否打开。',
+  },
 };

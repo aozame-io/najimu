@@ -91,6 +91,8 @@ export default function CommentedFont() {
 
 What else `comments` takes is in [Comments](./comments.md#what-the-app-gives).
 
+<!-- props: FontPlace -->
+
 ## In a file preview
 
 `fontFiles` opens fonts in a [`FilePreview`](./files.md#with-viewers), up to 50 MB: `viewers={[fontFiles]}`.
@@ -100,4 +102,4 @@ What else `comments` takes is in [Comments](./comments.md#what-the-app-gives).
 It does not show the drawings that have no character of their own, such as ligatures and small capitals, and has no switches
 for the features of a font. It lists their names in the details.
 
-<!-- props: FontViewer -->
+<!-- props: FontViewer FontInfo -->

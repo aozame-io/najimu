@@ -29,4 +29,8 @@ export default {
     zh: '点击了某个项目，或在上面按了 Enter 或空格。',
   },
   'The id of the chosen item.': { ja: '選んだ項目の id。', zh: '已选项目的 id。' },
+  'The items at the top, each with those below it.': {
+    ja: 'いちばん上の項目。それぞれが下の項目を持ちます。',
+    zh: '最上层的项目，各自带有下级项目。',
+  },
 };

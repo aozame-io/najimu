@@ -97,3 +97,7 @@ export default function SaveCode({ value = 'https://example.com/menu' }: { value
 ```
 
 QR Code is a registered trademark of DENSO WAVE INCORPORATED.
+
+<!-- props: BarcodeOptions -->
+
+<!-- props: QrCodeOptions -->

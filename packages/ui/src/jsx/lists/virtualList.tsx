@@ -11,11 +11,13 @@ import s from './virtualList.module.css';
 export type VirtualListProps<T extends { id: string }> = MoreProps & {
   /** What is in it, for screen readers. */
   label: string;
+  /** The items, in this order. */
   items: readonly T[];
   /** The height of each item, in pixels. All of them have the same. */
   itemHeight: number;
   /** The height of the part that shows, in pixels. */
   height: number;
+  /** Draws one item. */
   children: (item: T, index: number) => ReactNode;
 };
 

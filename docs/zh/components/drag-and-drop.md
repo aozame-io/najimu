@@ -42,7 +42,9 @@ export default function Songs() {
 
 项目是上下排列、左右排列还是网格，从你的 CSS 中读取。
 
-<!-- props: DragArea -->
+<!-- props: DragArea DragTransfer DragDrop -->
+
+<!-- props: DragItemOptions DragListOptions -->
 
 ## 多个列表 {#several-lists}
 
@@ -269,4 +271,4 @@ area.stop();
 - 不能移到其他应用。来自设备的文件请用 [`DropZone`](./files.md)
 - 拖动时不能限制在一个方向上，也不能对齐网格
 
-<!-- translated from: 16a3697e1aea -->
+<!-- translated from: cf447a8bd90d -->

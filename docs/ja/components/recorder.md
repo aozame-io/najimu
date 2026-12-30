@@ -46,7 +46,7 @@ export default function TryRecorder() {
 }
 ```
 
-<!-- props: Recorder -->
+<!-- props: Recorder Recording CaptureOptions Capture -->
 
 ## アプリに渡るもの {#what-the-app-gets}
 
@@ -125,4 +125,6 @@ export default function HoldToTalk({ onVoice }: { onVoice: (voice: Blob) => void
 - `onStream` には、録音が始まったときに `MediaStream` が渡ります。話している間に音を送るときや、音声認識に渡すときに使います
 - `capture` を渡すと、マイクの代わりに別のものから録音します。テストや、別の形式で書き出す自分の録音に使います
 
-<!-- translated from: 0e7a48506582 -->
+<!-- props: RecorderOptions RecorderState -->
+
+<!-- translated from: 816edd0a01e0 -->

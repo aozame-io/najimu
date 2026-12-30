@@ -11,6 +11,7 @@ export type SharePicture = {
   alt: string;
   /** The size of the file in pixels. With both, a site has the right room for it at the first share. */
   width?: number;
+  /** The height of the file in pixels. */
   height?: number;
   /** The format of the file: `image/png`. */
   type?: string;

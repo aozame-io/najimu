@@ -27,7 +27,7 @@ export default function FolderIcon() {
 
 `onChange` は、アイコンが押されたときと、選んだアイコンのスタイルか色が変わったときに呼ばれます。アイコンを選ぶ前に決めたスタイルと色はピッカーが覚えておき、次に選ぶアイコンに付けます。何も選ばれていない間は `value={null}` を渡します。
 
-<!-- props: IconPicker -->
+<!-- props: IconPicker IconValue -->
 
 ## 選んだアイコンを描く {#drawing}
 
@@ -124,4 +124,4 @@ export function ServerIcon({ name, color }: { name: string; color: string }) {
 
 **未対応**: アプリが自分で用意したアイコン、最近使ったアイコンの一覧。
 
-<!-- translated from: 76993a35fb2f -->
+<!-- translated from: 2c70e804292b -->

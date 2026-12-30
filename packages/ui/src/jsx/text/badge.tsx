@@ -14,6 +14,7 @@ export type BadgeProps = {
   tone?: Tone;
   /** Before the words, in their color: `<CheckIcon />`. */
   icon?: ReactNode;
+  /** A word or two. */
   children: ReactNode;
 };
 

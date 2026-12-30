@@ -196,12 +196,14 @@ The styles come with the viewers when a bundler builds the app. A page that hono
 for CSS puts `<OfficeStyles />` on the page once. A page without a build links `@najimu/office/styles.css` after
 `@najimu/ui/styles.css`.
 
+<!-- props: OfficeStylesProps -->
+
 ## Props
 
 ### XlsxViewer
 
-<!-- props: XlsxViewerProps -->
+<!-- props: XlsxViewerProps XlsxPlace -->
 
 ### DocxViewer
 
-<!-- props: DocxViewerProps -->
+<!-- props: DocxViewerProps DocxPlace -->

@@ -43,11 +43,13 @@ export type RichSelectProps = LookProps &
     invalid?: boolean;
     required?: boolean;
     disabled?: boolean;
+    /** What can be chosen, in this order. */
     items: readonly ListItem[];
     /** The id of what is chosen. Left out, the control keeps it itself. */
     value?: string | undefined;
     /** What is chosen at first, where the app does not keep it. */
     defaultValue?: string | undefined;
+    /** Something else was chosen. */
     onChange?: ((value: string) => void) | undefined;
     /** Shown while nothing is chosen, in place of `Choose`. */
     placeholder?: string;

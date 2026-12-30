@@ -12,9 +12,11 @@ export type DiceSet = { dice: DieSides[]; modifier: number };
 
 /** What came up. Plain data, so a server can send it. */
 export type DiceRoll = {
+  /** Each die, with its sides and what it shows. */
   dice: { sides: DieSides; value: number }[];
   /** What is added to the dice, or taken away when it is less than 0. */
   modifier: number;
+  /** All dice and the `modifier` together. */
   total: number;
 };
 

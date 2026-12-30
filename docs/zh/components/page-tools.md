@@ -40,7 +40,7 @@ const PageTools = lazy(() => import('./PageTools'));
 }
 ```
 
-<!-- props: PageTools -->
+<!-- props: PageTools PickedColor -->
 
 ## 不使用框架 {#without-a-framework}
 
@@ -131,4 +131,4 @@ export const seeAs = (el: HTMLElement, vision: Vision) => {
 - 浏览器不允许页面读取其他来源的样式表，因此其中的变量和媒体查询不在范围内
 - 不检查 `<iframe>` 里面的内容
 
-<!-- translated from: 8cff98aeb774 -->
+<!-- translated from: 5eb9654156eb -->

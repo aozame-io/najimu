@@ -193,12 +193,14 @@ Tab 依次经过工具栏中的按钮和输入框，工具栏是一个有名称�
 用打包工具构建应用时，样式会随查看器一起带上。由 hono/jsx 在服务器上绘制、又没有用打包工具处理 CSS 的页面，在页面上放一次 `<PdfStyles />`。
 不经构建的页面，在 `@najimu/ui/styles.css` 之后链接 `@najimu/pdf/styles.css`。
 
+<!-- props: PdfStylesProps -->
+
 ## 尚未提供 {#not-here-yet}
 
 表单、保存在 PDF 内部的批注、文件的大纲（书签）和打印。受密码保护的文件，在应用传入 `password` 时可以打开；查看器不会询问密码。
 
 ## Props {#props}
 
-<!-- props: PdfViewerProps -->
+<!-- props: PdfViewerProps PdfPlace -->
 
-<!-- translated from: d9a4006b452c -->
+<!-- translated from: 05da2907cfe2 -->

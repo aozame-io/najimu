@@ -2,14 +2,18 @@
 import type { OrgUnit } from './orgChart';
 
 export type OrgDepartment = {
+  /** Tells the departments apart. */
   id: string;
+  /** The name of the department. */
   name: string;
   /** The id of the department it is in. Left out, it is at the top. */
   parent?: string;
 };
 
 export type OrgMember = {
+  /** Tells the people apart. */
   id: string;
+  /** The name of the person. */
   name: string;
   /** It tells people of the same name apart, and finds them. */
   email?: string;
@@ -25,6 +29,7 @@ export type OrgMember = {
 export type OrgData = {
   /** Those of one department stand in this order. */
   units: readonly OrgDepartment[];
+  /** The people, each with the department they are in. */
   members: readonly OrgMember[];
   /** The titles there are, in the order to choose from. Others that members have come after them. */
   titles?: readonly string[];

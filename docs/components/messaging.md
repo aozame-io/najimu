@@ -98,7 +98,7 @@ export default function Inbox() {
 - What the dot and the icons mean is also there as words, for screen readers
 - While they are fetched, give it `loading`, and `error` with `onRetry` when they did not come. Conversations that are there stay, and the words go below them. `empty` is for when there are none
 
-<!-- props: ConversationList -->
+<!-- props: ConversationList Conversation -->
 
 ## Messages that belong together
 
@@ -138,7 +138,7 @@ back: `onToggle` gets the emoji, and the app changes the `count` and `mine`. `na
 `ReactionButton` opens a few emoji to choose from. In the `tools` of a message it shows beside the
 bubble while the pointer or the focus is on the message, and always on a touch screen.
 
-<!-- props: ChatReactions ReactionButton -->
+<!-- props: ChatReactions ReactionButton Reaction -->
 
 ## Replies
 
@@ -313,4 +313,4 @@ export default function Mentions() {
 - Only `http://` and `https://` addresses become links. They open in a new tab
 - `@Ada` is not found in `@Adam` or in `mail@Ada`. The full-width `＠` works too
 
-<!-- props: ChatMentions ChatText -->
+<!-- props: ChatMentions ChatText MentionPerson -->

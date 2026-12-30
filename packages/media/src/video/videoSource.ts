@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from '#jsx';
 
 export type VideoSource = {
+  /** The address of the file. */
   src: string;
   /** Its format, as `video/webm`. With it the browser skips a file it cannot play without loading it. */
   type?: string | undefined;

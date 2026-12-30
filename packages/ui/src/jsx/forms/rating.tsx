@@ -19,6 +19,7 @@ export type RatingProps = LookProps & {
   value?: number;
   /** The stars it starts with, where the browser keeps the value: a form without client JavaScript. */
   defaultValue?: number;
+  /** Called with the number of stars. */
   onChange?: (value: number) => void;
   /** How many stars there are. */
   max?: number;

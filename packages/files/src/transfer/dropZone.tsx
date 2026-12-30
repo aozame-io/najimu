@@ -7,7 +7,14 @@ import { cx, accepts, inputOf, type FieldEvent } from '#ui/internal';
 import s from './dropZone.module.css';
 
 /** A file that was not taken, and what it does not fit: `accept`, `maxFileSize` or `maxFiles`. */
-export type RefusedFile = { file: File; reason: 'type' | 'size' | 'count' };
+export type RefusedFile = {
+  /** The file that was not taken. */
+  file: File;
+  /** What it does not fit: `accept`, `maxFileSize` or `maxFiles`. */ reason:
+    | 'type'
+    | 'size'
+    | 'count';
+};
 
 export type DropZoneProps = {
   /** What to put in it: `Drop pictures here, or choose them`. */
@@ -16,6 +23,7 @@ export type DropZoneProps = {
   hint?: ReactNode;
   /** As in HTML: `image/*,.pdf`. */
   accept?: string;
+  /** Takes several files at a time. */
   multiple?: boolean;
   /** The largest file that is taken, in bytes: `5_000_000` is 5 MB. Check it on the server too. */
   maxFileSize?: number;
@@ -27,6 +35,7 @@ export type DropZoneProps = {
    * out and show each file in an `UploadList`.
    */
   busy?: boolean;
+  /** The files that were dropped or chosen, without those that do not fit. */
   onFiles: (files: File[]) => void;
   /** Files that were not taken, and why each was not. Say so, with a `Notice`. */
   onRefuse?: (files: File[], refused: RefusedFile[]) => void;

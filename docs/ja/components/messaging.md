@@ -93,7 +93,7 @@ export default function Inbox() {
 - 丸とアイコンの意味は、読み上げソフトには言葉で伝わります
 - 会話を取ってきている間は `loading` を、取ってこられなかったときは `error` と `onRetry` を渡します。すでにある会話は残り、言葉はその下に出ます。会話が 1 つも無いときの表示は `empty` に渡します
 
-<!-- props: ConversationList -->
+<!-- props: ConversationList Conversation -->
 
 ## 続いているメッセージ {#messages-that-belong-together}
 
@@ -129,7 +129,7 @@ export default function Day() {
 
 `ReactionButton` を押すと、少しの絵文字から選べます。メッセージの `tools` に入れると、ポインターかフォーカスがメッセージにある間、吹き出しの横に出ます。タッチ画面ではいつも出ます。
 
-<!-- props: ChatReactions ReactionButton -->
+<!-- props: ChatReactions ReactionButton Reaction -->
 
 ## 返信 {#replies}
 
@@ -296,6 +296,6 @@ export default function Mentions() {
 - リンクになるのは `http://` と `https://` で始まるアドレスだけです。新しいタブで開きます
 - `@Adam` や `mail@Ada` の中の `@Ada` は、メンションになりません。全角の `＠` も使えます
 
-<!-- props: ChatMentions ChatText -->
+<!-- props: ChatMentions ChatText MentionPerson -->
 
-<!-- translated from: f3409521b261 -->
+<!-- translated from: 730c42c9bac0 -->

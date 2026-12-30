@@ -17,4 +17,10 @@ export default {
     ja: 'チェックボックスの下に置くもの。`MenuField` を並べます。',
     zh: '放在复选框下面的内容：若干个 `MenuField`。',
   },
+  'What is in the menu.': { ja: 'メニューの中身。', zh: '菜单中的内容。' },
+  'An item with a check mark was pressed. Called with its id, and whether it is on now.': {
+    ja: 'チェックの付く項目が押されました。その id と、これからオンにするかを渡します。',
+    zh: '按下了带勾选标记的项目。传入它的 id，以及现在是否开启。',
+  },
+  'The tool was pressed.': { ja: 'ツールが押されました。', zh: '按下了工具。' },
 };

@@ -15,6 +15,7 @@ import s from './gallery.module.css';
 const useWords = /* @__PURE__ */ wordsOf(enCommon, enMedia);
 
 export type GalleryPicture = {
+  /** The address of the file. */
   src: string;
   /** What the picture shows, in words. Every picture needs its own. */
   alt: string;
@@ -29,6 +30,7 @@ export type GalleryPicture = {
 export type GalleryProps = {
   /** What the pictures are, for screen readers: `Photos of the shop`. */
   label: string;
+  /** The pictures, in this order. */
   pictures: readonly GalleryPicture[];
   /** The least width of a picture in the grid: as many columns as fit. */
   column?: 's' | 'm' | 'l';

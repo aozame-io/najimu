@@ -42,11 +42,13 @@ export default function Stock() {
 
 いくつかのセルをコピーするとタブ区切りになり、表計算ソフトにセルとして貼り付けられます。500 万個を超えるセルはコピーできず、表の下にそう出ます。セルに入りきらない文字は途中で切れますが、選んだセルの全文が表の下に出ます。
 
-アプリの中で値を使うときは `parseCsv` で行ごとの文字の配列にします。`numberIn` はセルに入っている数を返します。`1,200.5` なら 1200.5 です。
+アプリの中で値を使うときは `parseCsv` で行ごとの文字の配列にします。`numberIn` はセルに入っている数を返します。`1,200.5` なら 1200.5 です。`columnLetters` は表計算ソフトと同じ列の名前を返します。`columnLetters(27)` なら `AB` です。
 
 `comments` を渡すと、セルにコメントを付けられます。詳しくは[ファイルへのコメント](./comments.md#in-the-viewers-for-csv-and-json)を見てください。
 
 <!-- props: CsvViewer -->
+
+<!-- props: CsvTable -->
 
 ## JSON のツリー {#a-tree-of-json}
 
@@ -135,6 +137,6 @@ export default function Numbers() {
 
 セルを編集するなら [`DataGrid`](./data.md#a-table-to-edit)、短い一覧なら [`DataTable`](./data.md#sorting-and-filtering) を使います。
 
-<!-- props: SheetView -->
+<!-- props: SheetView SheetColumn SheetMerge -->
 
-<!-- translated from: 085289d33fb3 -->
+<!-- translated from: 59c1f6c64687 -->

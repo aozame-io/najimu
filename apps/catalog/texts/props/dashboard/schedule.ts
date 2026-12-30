@@ -80,4 +80,13 @@ export default {
     ja: '予定を動かしたあとと、長さを変えたあとに読み上げる言葉。例: `(title, when) => title + ", " + when`',
     zh: '移动日程或改变长度后朗读的文字：`(title, when) => title + ", " + when`。',
   },
+  'What is in the schedule.': { ja: 'スケジュールに入れる予定。', zh: '日程中的各项安排。' },
+  'The person went to another day. Give it back as `day`.': {
+    ja: '利用者が別の日へ移りました。その日を `day` に渡します。',
+    zh: '用户切换到了另一天。请把它传回 `day`。',
+  },
+  'What shows at once: a month, a week or a day.': {
+    ja: '一度に見せる長さ。月、週、日のどれかです。',
+    zh: '一次显示的范围：月、周或日。',
+  },
 };

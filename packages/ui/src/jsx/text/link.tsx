@@ -6,7 +6,8 @@ import { lookOf, type Look } from '../lib/look';
 
 import s from './link.module.css';
 
-export type LinkProps = SafeProps<'a'> & Pick<Look, 'accent'> & { href: string };
+export type LinkProps = SafeProps<'a'> &
+  Pick<Look, 'accent'> & { /** The address it goes to. */ href: string };
 
 /** A link in a text or a list. One that starts something important may be a `ButtonLink`. */
 export function Link({ accent, className, style, children, ...props }: LinkProps) {

@@ -14,7 +14,9 @@ import s from './steps.module.css';
 const useWords = /* @__PURE__ */ wordsOf(enCommon);
 
 export type Step = {
+  /** Tells the steps apart. */
   id: string;
+  /** The name of the step. */
   title: ReactNode;
   /** A few words more, below the title. */
   description?: ReactNode;
@@ -25,8 +27,11 @@ export type Step = {
 };
 
 export type StepsProps = {
+  /** What the steps lead to, for screen readers. */
   label: string;
+  /** The steps, in this order. */
   items: readonly Step[];
+  /** The id of the step the person is at. Those before it are done. */
   current: string;
   /** Said after the title of a step that is behind: `Done`. */
   doneLabel?: string;

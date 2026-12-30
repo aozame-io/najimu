@@ -3,6 +3,7 @@
 export type LyricLine = {
   /** When the line begins, in seconds. */
   time: number;
+  /** The words of the line. */
   text: string;
 };
 

@@ -1,6 +1,8 @@
 /** A role that people of an organization can have. It also fits the `items` of a `RichSelect`. */
 export type Role = {
+  /** Tells the roles apart. */
   id: string;
+  /** The name of the role. */
   title: string;
   /** What people with it can do, in one line. It shows where a role is chosen for new members. */
   description?: string;

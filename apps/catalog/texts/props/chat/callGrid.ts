@@ -21,4 +21,8 @@ export default {
     ja: '声を出すスピーカー。`useCallDevices` の id です。',
     zh: '播放声音的扬声器：`useCallDevices` 中的 id。',
   },
+  'Somebody was made large, or small again. Called with their id, or `null` for nobody.': {
+    ja: 'だれかを大きくしたか、元に戻しました。その人の id か、だれもいなければ `null` を渡します。',
+    zh: '放大了某个人，或恢复了原样。传入那个人的 id，没有人时传入 `null`。',
+  },
 };

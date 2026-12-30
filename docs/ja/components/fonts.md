@@ -80,6 +80,8 @@ export default function CommentedFont() {
 
 `comments` に渡せるほかのものは、[コメント](./comments.md#what-the-app-gives)のページにあります。
 
+<!-- props: FontPlace -->
+
 ## ファイルのプレビューで開く {#in-a-file-preview}
 
 `fontFiles` を使うと、[`FilePreview`](./files.md#with-viewers) で 50 MB までのフォントを開けます。例: `viewers={[fontFiles]}`
@@ -88,6 +90,6 @@ export default function CommentedFont() {
 
 合字やスモールキャピタルのように、対応する文字を持たない字形は一覧に出ません。フォントの機能を切り替えるスイッチもありません。機能の名前は詳細に並びます。
 
-<!-- props: FontViewer -->
+<!-- props: FontViewer FontInfo -->
 
-<!-- translated from: 7773b19a8a75 -->
+<!-- translated from: 42196238140e -->

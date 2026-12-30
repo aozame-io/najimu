@@ -11,7 +11,9 @@ export type GuideEditorProps = {
   steps: readonly GuideDraft[];
   /** Called with every change, also while somebody types. Keeping it is up to the app. */
   onChange: (steps: GuideDraft[]) => void;
+  /** Whether the editor shows. */
   open: boolean;
+  /** The editor was closed. */
   onClose: () => void;
 };
 

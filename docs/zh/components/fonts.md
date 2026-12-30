@@ -80,6 +80,8 @@ export default function CommentedFont() {
 
 `comments` 的其他内容见[评论](./comments.md#what-the-app-gives)。
 
+<!-- props: FontPlace -->
+
 ## 在文件预览中 {#in-a-file-preview}
 
 `fontFiles` 可以在 [`FilePreview`](./files.md#with-viewers) 中打开最大 50 MB 的字体：`viewers={[fontFiles]}`。
@@ -88,6 +90,6 @@ export default function CommentedFont() {
 
 没有对应字符的字形（例如连字和小型大写字母）不会出现在列表中，也没有切换字体特性的开关。特性的名称列在详细信息里。
 
-<!-- props: FontViewer -->
+<!-- props: FontViewer FontInfo -->
 
-<!-- translated from: 7773b19a8a75 -->
+<!-- translated from: 42196238140e -->

@@ -37,4 +37,9 @@ export default {
     ja: '何のキーボードか。読み上げソフト用です。',
     zh: '说明它是什么，供屏幕阅读器使用。',
   },
+  'Tells the units apart.': { ja: 'チームや部署を見分けるもの。', zh: '用来区分各个团队或部门。' },
+  'The name of the team, the department or the person.': {
+    ja: 'チーム、部署、人の名前。',
+    zh: '团队、部门或人员的名称。',
+  },
 };

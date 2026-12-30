@@ -3,6 +3,7 @@ import { useEffect, useRef, useState, type ReactNode } from '#jsx';
 
 /** A file: only chosen, on its way (`busy`), arrived (`done`), or not arrived (`error`). */
 export type Transfer = {
+  /** Tells the files apart. */
   id: string;
   /** The name of the file. */
   name: string;

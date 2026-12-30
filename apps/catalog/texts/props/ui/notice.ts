@@ -30,4 +30,12 @@ export default {
       ja: '閉じるボタンが出て、押されたときに呼ばれます。ここで `NoticeArea` から取り除きます。時間が過ぎたときにも呼ばれます。',
       zh: '会显示关闭按钮，按下时被调用。在这里把它从 `NoticeArea` 中移除；时间已到时也会调用。',
     },
+  'The `Notice`, when there is one.': {
+    ja: '出すときの `Notice`。',
+    zh: '需要显示时放入的 `Notice`。',
+  },
+  'What kind of news it is. It decides the color and the icon.': {
+    ja: '知らせの種類。色とアイコンが決まります。',
+    zh: '消息的类型，决定颜色和图标。',
+  },
 };

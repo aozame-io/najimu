@@ -16,10 +16,13 @@ export type TimerState = {
   remaining: number;
   /** The whole time, with what was added, in milliseconds. */
   total: number;
+  /** Whether it runs now. */
   running: boolean;
   /** The time is up. `start` begins again from the whole time. */
   done: boolean;
+  /** Starts it, or goes on after `pause`. */
   start: () => void;
+  /** Stops it where it is. */
   pause: () => void;
   /** Back to the whole time it was given, standing still. */
   reset: () => void;

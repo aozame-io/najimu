@@ -33,4 +33,14 @@ export default {
     ja: '点の印を付けます。いま閉じると失われるものがあるときに。',
     zh: '加上圆点标记：现在关闭会丢失内容。',
   },
+  'Tells the tabs apart.': { ja: 'タブを見分けるもの。', zh: '用来区分各个标签页。' },
+  'What is open, in the order of the tabs.': {
+    ja: '開いているもの。タブの順に並べます。',
+    zh: '已打开的内容，按标签页的顺序排列。',
+  },
+  'The id of the tab that shows.': { ja: '見せているタブの id。', zh: '当前显示的标签页的 id。' },
+  'Another tab was chosen. Called with its id.': {
+    ja: '別のタブが選ばれました。その id を渡します。',
+    zh: '选择了另一个标签页。传入它的 id。',
+  },
 };

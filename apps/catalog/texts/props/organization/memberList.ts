@@ -57,4 +57,14 @@ export default {
     ja: '絞り込む役割の id。`undefined` なら全部です。',
     zh: '筛选的角色 id。`undefined` 表示全部。',
   },
+  'Tells the people apart.': { ja: '人を見分けるもの。', zh: '用来区分各个人员。' },
+  'The address of the person, below the name.': {
+    ja: '名前の下に出るメールアドレス。',
+    zh: '显示在姓名下方的邮箱地址。',
+  },
+  'What was typed into the search.': {
+    ja: '検索欄に入力された言葉。',
+    zh: '在搜索框中输入的文字。',
+  },
+  'The people to show.': { ja: '見せる人。', zh: '要显示的人员。' },
 };
