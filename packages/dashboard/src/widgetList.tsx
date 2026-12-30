@@ -5,7 +5,7 @@ import { dragItem } from '#ui';
 import { dragHandle } from '#ui/internal';
 
 import { isPress, type KeyPress } from './gridOnPage';
-import { newId } from './useWidgetGrid';
+import { newId } from './newWidget';
 import { gapOf, sizeOf, type Size } from './widgetGrid';
 import type { DashboardWidget } from './widgetTypes';
 import { settingsOf } from './widgetValues';

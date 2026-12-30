@@ -6,11 +6,11 @@ import { useId, useRef, useState } from '#jsx';
 import { Button, Dialog, DialogActions, dropPlace, VisuallyHidden } from '#ui';
 import { ariaBool, cx, enCommon, useSide } from '#ui/internal';
 
-import { handleOf, styleOf, varsOf } from './gridOnPage';
+import { handleOf, varsOf } from './gridOnPage';
 import { useWidgetGrid } from './useWidgetGrid';
 import { cellsFor, cellsOf, gapOf, rowAfter } from './widgetGrid';
 import { WidgetList } from './widgetList';
-import { WidgetOnGrid } from './widgetOnGrid';
+import { WidgetComing, WidgetOnGrid } from './widgetOnGrid';
 import { WidgetSettings } from './widgetSettings';
 import { WidgetSide } from './widgetSide';
 import type { WidgetDashboardProps } from './widgetTypes';
@@ -148,10 +148,9 @@ export function WidgetDashboard(props: WidgetDashboardProps) {
               />
             ))}
             {dragged === undefined || onGrid.some(({ spot }) => spot.id === dragged.id) ? null : (
-              <li
-                className={s['target']}
-                style={styleOf(seenSpots.find(({ id: one }) => one === dragged.id) ?? dragged)}
-                aria-hidden="true"
+              <WidgetComing
+                widget={board.coming}
+                spot={seenSpots.find(({ id: one }) => one === dragged.id) ?? dragged}
               />
             )}
           </ul>

@@ -9,6 +9,8 @@ import { ariaBool, cx, dragHandle, type ListKeyEvent, takeKey } from '#ui/intern
 import { isPress, styleOf } from './gridOnPage';
 import type { Edge, Pointer } from './useSizing';
 import type { OnGrid, WidgetGridState } from './useWidgetGrid';
+import type { Spot } from './widgetGrid';
+import type { DashboardWidget } from './widgetTypes';
 import { settingsOf } from './widgetValues';
 import { enDashboard } from './wordsDashboard';
 
@@ -172,6 +174,42 @@ export function WidgetOnGrid(props: WidgetProps) {
         </div>
         {isEditing ? <Edges one={one} board={board} /> : null}
       </div>
+    </li>
+  );
+}
+
+/** The place of one that is dragged out of the list. In it, unseen, what the card turns into on the way. */
+export function WidgetComing({
+  widget,
+  spot,
+}: {
+  widget: DashboardWidget | undefined;
+  spot: Spot;
+}) {
+  return (
+    <li className={s['target']} style={styleOf(spot)} aria-hidden="true">
+      {widget === undefined ? null : (
+        <div className={s['coming']} data-widget-coming="" inert>
+          <div className={s['frame']} data-widget-frame="">
+            <div className={s['item']}>
+              <Card className={s['card']}>
+                {widget.titleHidden === true ? null : (
+                  <div className={s['head']}>
+                    <div className={s['title']}>{widget.title}</div>
+                  </div>
+                )}
+                <div className={s['content']}>
+                  {widget.draw({
+                    title: widget.title,
+                    settings: settingsOf(widget),
+                    place: 'board',
+                  })}
+                </div>
+              </Card>
+            </div>
+          </div>
+        </div>
+      )}
     </li>
   );
 }

@@ -2,6 +2,7 @@
 import { comeFrom, restingBox, seenBox, type Box, type Gap, type Point } from './boxes';
 import { ITEM } from './names';
 import { allIn, boxOf } from './page';
+import type { DragPicture } from './types';
 
 const OWN = 'data-drag-own';
 /** What a drag puts in the page itself, which no app has drawn. */
@@ -37,6 +38,8 @@ function copyOf(item: HTMLElement): HTMLElement {
 export type Preview = {
   to: (point: Point) => void;
   refuse: (isRefused: boolean) => void;
+  /** Turns into something else, held at the same part of it. Undefined: into the item again. */
+  become: (picture: DragPicture | undefined, duration: number) => void;
   /** Goes to a box and is gone then. */
   land: (box: Box | undefined, duration: number, landed: () => void) => void;
   remove: () => void;
@@ -65,6 +68,31 @@ export type Held = {
   chip: string | undefined;
 };
 
+const sizesOf = (box: Box): Record<'left' | 'top' | 'width' | 'height', string> => ({
+  left: `${box.left}px`,
+  top: `${box.top}px`,
+  width: `${box.right - box.left}px`,
+  height: `${box.bottom - box.top}px`,
+});
+/** A box of another size, with the point `at` in the same part of it. */
+function heldAt(at: Point, from: Box, { width, height }: DragPicture): Box {
+  const left = at.x - ((at.x - from.left) / (from.right - from.left || 1)) * width;
+  const top = at.y - ((at.y - from.top) / (from.bottom - from.top || 1)) * height;
+  return { left, top, right: left + width, bottom: top + height };
+}
+/** Fills the box that follows the pointer. */
+function filling(copy: HTMLElement): HTMLElement {
+  Object.assign(copy.style, {
+    position: 'static',
+    width: '100%',
+    height: '100%',
+    margin: '0',
+    boxSizing: 'border-box',
+    listStyle: 'none',
+  });
+  return copy;
+}
+
 /** The item under the pointer, held where it was taken. Over everything else, so no box cuts it off. */
 export function showPreview(root: HTMLElement, { item, at, count, chip }: Held): Preview {
   const from =
@@ -79,10 +107,8 @@ export function showPreview(root: HTMLElement, { item, at, count, chip }: Held):
   Object.assign(host.style, {
     position: 'fixed',
     inset: 'auto',
-    left: `${from.left}px`,
-    top: `${from.top}px`,
-    width: chip === undefined ? `${from.right - from.left}px` : 'max-content',
-    height: chip === undefined ? `${from.bottom - from.top}px` : 'auto',
+    ...sizesOf(from),
+    ...(chip === undefined ? {} : { width: 'max-content', height: 'auto' }),
     boxSizing: 'border-box',
     margin: '0',
     padding: '0',
@@ -91,21 +117,21 @@ export function showPreview(root: HTMLElement, { item, at, count, chip }: Held):
     overflow: 'visible',
     pointerEvents: 'none',
   });
-  const copy = chip === undefined ? copyOf(item) : chipOf(chip);
-  Object.assign(copy.style, {
-    position: 'static',
-    width: '100%',
-    height: '100%',
-    margin: '0',
-    boxSizing: 'border-box',
-    listStyle: 'none',
-  });
+  const copy = filling(chip === undefined ? copyOf(item) : chipOf(chip));
   host.append(copy);
   root.append(host);
   // Not in every DOM, whatever the types say
   if ('showPopover' in host) host.showPopover();
   let by = { x: 0, y: 0 };
-  const remove = (): void => host.remove();
+  let box = from;
+  let worn: HTMLElement | undefined;
+  const wear = (): void => host.replaceChildren(worn === undefined ? copy : filling(copyOf(worn)));
+  // It is drawn a little later than it is there: a chart measures its place first
+  const redrawn = new MutationObserver(wear);
+  const remove = (): void => {
+    redrawn.disconnect();
+    host.remove();
+  };
   return {
     to: ({ x, y }) => {
       by = { x: x - at.x, y: y - at.y };
@@ -114,9 +140,33 @@ export function showPreview(root: HTMLElement, { item, at, count, chip }: Held):
     refuse: (isRefused) => {
       host.toggleAttribute('data-drag-refused', isRefused);
     },
-    corner: () => ({ x: from.left + by.x, y: from.top + by.y }),
+    become: (picture, duration) => {
+      if (chip !== undefined) return;
+      const next = picture === undefined ? from : heldAt(at, from, picture);
+      const [now, then] = [sizesOf(box), sizesOf(next)];
+      if (now.width !== then.width || now.height !== then.height) {
+        box = next;
+        host.style.transition = ['left', 'top', 'width', 'height']
+          .map((name) => `${name} ${duration}ms ease-out`)
+          .join(', ');
+        Object.assign(host.style, then);
+      }
+      if (worn === picture?.element) return;
+      worn = picture?.element;
+      redrawn.disconnect();
+      wear();
+      if (worn !== undefined)
+        redrawn.observe(worn, {
+          attributes: true,
+          characterData: true,
+          childList: true,
+          subtree: true,
+        });
+    },
+    corner: () => ({ x: box.left + by.x, y: box.top + by.y }),
     remove,
-    land: (box, duration, landed) => {
+    land: (to, duration, landed) => {
+      redrawn.disconnect();
       const end = (): void => {
         remove();
         landed();
@@ -127,13 +177,13 @@ export function showPreview(root: HTMLElement, { item, at, count, chip }: Held):
       }
       host.dataset['dragLanding'] = '';
       const last: Keyframe =
-        box === undefined || chip !== undefined
+        to === undefined || chip !== undefined
           ? { opacity: 0, scale: 0.8 }
           : {
-              translate: `${box.left - from.left}px ${box.top - from.top}px`,
+              translate: `${to.left - box.left}px ${to.top - box.top}px`,
               // As wide as it is there: a card may land in a wider column
-              width: `${box.right - box.left}px`,
-              height: `${box.bottom - box.top}px`,
+              width: sizesOf(to).width,
+              height: sizesOf(to).height,
             };
       host.animate([last], { duration, easing: 'ease-out', fill: 'forwards' });
       // Not `finished`: in a tab that is not seen the clock of animations may stand still
@@ -219,8 +269,10 @@ export function makeRoom(root: HTMLElement, item: HTMLElement, duration: () => n
   };
 }
 
-/** A line where the item would go, for lists that make no room. */
-export function markLine(list: HTMLElement, gap: Gap): void {
-  if (gap.beside === undefined) list.dataset['dragLine'] = 'into';
-  else if (gap.beside instanceof HTMLElement) gap.beside.dataset['dragLine'] = gap.side;
+/** A line where the item would go, for lists that make no room. Returns what has it. */
+export function markLine(list: HTMLElement, gap: Gap): HTMLElement {
+  const isInto = !(gap.beside instanceof HTMLElement);
+  const el = gap.beside instanceof HTMLElement ? gap.beside : list;
+  if (!isInto || gap.beside === undefined) el.dataset['dragLine'] = isInto ? 'into' : gap.side;
+  return el;
 }

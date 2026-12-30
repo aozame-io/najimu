@@ -6,6 +6,7 @@ import {
   cellsOf,
   extentOf,
   flowed,
+  gapOf,
   limitsOf,
   nameFor,
   shownIn,
@@ -17,7 +18,6 @@ import type { DashboardWidget } from '../src/widgetTypes';
 
 const CELL = { width: 60, height: 40 };
 const DOTS = { width: 16, height: 16 };
-const NO_PAD = { width: 0, height: 0 };
 const ONE = { width: 1, height: 1 };
 const at = (id: string, column: number, row: number, width = 2, height = 2): Spot => ({
   id,
@@ -36,7 +36,7 @@ const isOver = (a: Spot, b: Spot): boolean =>
 
 describe('what was saved', () => {
   test('stays where it is, with its gaps, in the order in which it is read', () => {
-    expect(seen(arrange([at('b', 9, 4), at('a', 1, 4), at('c', 5, 9)], 12, NO_PAD))).toBe(
+    expect(seen(arrange([at('b', 9, 4), at('a', 1, 4), at('c', 5, 9)], 12))).toBe(
       'a 1,4 | b 9,4 | c 5,9',
     );
   });
@@ -48,11 +48,11 @@ describe('what was saved', () => {
       { id: 'c', ...none, column: Number.NaN, row: 1 },
       { id: 'd', ...none, column: 0, row: 3 },
     ];
-    expect(seen(arrange(items, 4, NO_PAD))).toBe('a 1,1 | b 3,1 | c 1,3 | d 3,3');
+    expect(seen(arrange(items, 4))).toBe('a 1,1 | b 3,1 | c 1,3 | d 3,3');
   });
   test('is no wider than the dashboard where it has no place, and nothing lies over another', () => {
-    expect(arrange([{ id: 'a', width: 30, height: 2 }], 10, NO_PAD)[0]?.width).toBe(10);
-    expect(seen(arrange([at('a', 1, 1), at('b', 2, 2)], 10, NO_PAD))).toBe('a 1,1 | b 2,3');
+    expect(arrange([{ id: 'a', width: 30, height: 2 }], 10)[0]?.width).toBe(10);
+    expect(seen(arrange([at('a', 1, 1), at('b', 2, 2)], 10))).toBe('a 1,1 | b 2,3');
   });
 });
 
@@ -89,7 +89,7 @@ describe('a move', () => {
     const spots = Array.from({ length: 12 }, (_, i) =>
       at(String(i), 1 + ((i * 5) % 11), 1 + ((i * 3) % 7), 1 + (i % 4), 1 + ((i * 2) % 3)),
     );
-    const first = arrange(spots, 16, NO_PAD);
+    const first = arrange(spots, 16);
     first.forEach((one) => {
       [1, 4, 9].forEach((to) => {
         (['pointer', 'keys'] as const).forEach((by) => {
@@ -123,18 +123,6 @@ describe('another size', () => {
   });
 });
 
-test('what nobody has put anywhere gets a cell of room around it', () => {
-  const none = { width: 2, height: 2 };
-  const items = [
-    { id: 'a', ...none },
-    { id: 'b', ...none },
-    { id: 'c', ...none },
-  ];
-  expect(seen(arrange(items, 6, ONE))).toBe('a 1,1 | b 4,1 | c 1,4');
-  // What was put right beside each other stays so
-  expect(seen(arrange([at('a', 1, 1), at('b', 3, 1)], 6, ONE))).toBe('a 1,1 | b 3,1');
-});
-
 describe('how many columns there are', () => {
   const show = (width: number | undefined, extent: number, isEditing = false) => {
     const { columns, how } = shownIn(width, extent, CELL, isEditing);
@@ -161,22 +149,21 @@ describe('how many columns there are', () => {
       '20 whole',
     ]);
   });
-  test('with small cells there is no room between them', () => {
-    expect(shownIn(320, 0, DOTS, true).columns).toBe(20);
-    expect(shownIn(335, 0, DOTS, true).columns).toBe(20);
+  test('between two there is always some room: with small cells, half of one', () => {
+    expect([8, 16, 32, 60].map(gapOf)).toEqual([4, 8, 16, 16]);
+    expect(shownIn(312, 0, DOTS, true).columns).toBe(20);
+    expect(shownIn(311, 0, DOTS, true).columns).toBe(19);
   });
   test('is a guess before the page is there', () => {
     expect([show(undefined, 0), show(undefined, 72)]).toEqual(['60 whole', '72 whole']);
   });
   test('they follow each other where there is no room, and nothing of it is changed', () => {
     const spots = [at('a', 1, 1, 6), at('b', 9, 1, 6), at('c', 1, 3, 20)];
-    expect(seen(flowed(spots, { columns: 13, how: 'flowing' }, NO_PAD))).toBe(
-      'a 1,1 | b 7,1 | c 1,3',
-    );
-    const narrow = flowed(spots, { columns: 6, how: 'stacked' }, NO_PAD);
+    expect(seen(flowed(spots, { columns: 13, how: 'flowing' }))).toBe('a 1,1 | b 7,1 | c 1,3');
+    const narrow = flowed(spots, { columns: 6, how: 'stacked' });
     expect(seen(narrow)).toBe('a 1,1 | b 1,3 | c 1,5');
     expect(narrow.map(({ width }) => width)).toEqual([6, 6, 6]);
-    expect(flowed(spots, { columns: 20, how: 'whole' }, NO_PAD)).toEqual(spots);
+    expect(flowed(spots, { columns: 20, how: 'whole' })).toEqual(spots);
     expect(extentOf(spots)).toBe(20);
   });
 });
@@ -188,15 +175,15 @@ describe('the size of a widget', () => {
     ...more,
   });
   test('has room for its title where the app does not say it', () => {
-    expect(limitsOf(widget(), DOTS).min).toEqual({ width: 3, height: 2 });
-    expect(sizeOf(widget(), {}, DOTS)).toEqual({ width: 15, height: 9 });
+    expect(limitsOf(widget(), DOTS).min).toEqual({ width: 4, height: 3 });
+    expect(sizeOf(widget(), {}, DOTS)).toEqual({ width: 15, height: 10 });
     // As large in px, with other cells
     expect(sizeOf(widget(), {}, { width: 250, height: 160 })).toEqual({ width: 1, height: 1 });
   });
   test('is within what the app allows, whatever was saved', () => {
     const one = widget({ minSize: { width: 4 }, maxSize: { width: 8, height: 3 } });
     expect(sizeOf(one, { width: 99, height: 99 }, CELL)).toEqual({ width: 8, height: 3 });
-    expect(sizeOf(one, { width: 1, height: Number.NaN }, DOTS)).toEqual({ width: 4, height: 2 });
+    expect(sizeOf(one, { width: 1, height: Number.NaN }, DOTS)).toEqual({ width: 4, height: 3 });
     // A most that is less than what fits its title
     expect(limitsOf(widget({ maxSize: { width: 1 } }), CELL).min.width).toBe(1);
     expect(limitsOf(widget({ minSize: { width: 6 }, maxSize: { width: 2 } }), CELL).max.width).toBe(

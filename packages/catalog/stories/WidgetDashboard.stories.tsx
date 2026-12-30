@@ -120,8 +120,8 @@ const WIDGETS: Readonly<Record<string, DashboardWidget>> = {
 };
 const FIRST: readonly WidgetPlace[] = [
   { id: 'orders', widget: 'orders', column: 1, row: 1, width: 14, height: 7 },
-  { id: 'week', widget: 'week', column: 16, row: 1, width: 31, height: 16 },
-  { id: 'products', widget: 'products', column: 16, row: 18, width: 31, height: 11 },
+  { id: 'week', widget: 'week', column: 15, row: 1, width: 32, height: 16 },
+  { id: 'products', widget: 'products', column: 15, row: 17, width: 32, height: 11 },
 ];
 
 /**

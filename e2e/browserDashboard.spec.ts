@@ -81,6 +81,59 @@ test.describe('a dashboard to put together', () => {
     await expect(widget(page, 'notes-2')).toHaveCount(0);
   });
 
+  test('should turn a card into the widget over the dashboard, and end where it is let go', async ({
+    page,
+  }) => {
+    const card = await boxOf(button(page, 'Add Notes'));
+    const from = await middleOf(button(page, 'Add Notes'));
+    const { x, y, height } = await boxOf(widget(page, 'orders'));
+    const preview = page.locator('[data-drag-preview]');
+    await page.mouse.move(from.x, from.y);
+    await page.mouse.down();
+    await page.mouse.move(from.x + 10, from.y + 10, { steps: 3 });
+    await expect(preview).toContainText('A few words of your own');
+    await page.mouse.move(x + 160, y + height + 120, { steps: 8 });
+    await expect(preview).toContainText('Two bags of the house blend');
+    await expect(preview).not.toContainText('A few words of your own');
+    const wide = await widthOf(page.locator('[data-widget-coming]'));
+    await expect.poll(() => widthOf(preview)).toBeCloseTo(wide, 0);
+    // Where it is on each picture from now on: never on its way back to the list
+    await page.evaluate(() => {
+      const seen: number[] = [];
+      Object.assign(globalThis, { seen });
+      const look = (): void => {
+        const box = document.querySelector('[data-drag-preview]')?.getBoundingClientRect();
+        if (box === undefined) return;
+        seen.push(box.x);
+        requestAnimationFrame(look);
+      };
+      look();
+    });
+    await page.mouse.up();
+    await expect(preview).toHaveCount(0);
+    const seen = await page.evaluate(() => {
+      const places: unknown = Reflect.get(globalThis, 'seen');
+      return Array.isArray(places) ? places.map(Number) : [];
+    });
+    expect(Math.min(...seen)).toBeGreaterThan(card.x + card.width);
+    await expect(widget(page, 'notes')).toBeVisible();
+  });
+
+  test('should leave some room between two widgets', async ({ page }) => {
+    const [orders, week] = [await boxOf(widget(page, 'orders')), await boxOf(widget(page, 'week'))];
+    expect(Math.round(week.x - orders.x - orders.width)).toBe(8);
+    // Pulled towards the other one as far as it goes
+    const { x, y, width } = orders;
+    await drag(page, { x: x + width - 4, y: y + 60 }, 7, 0);
+    await expect
+      .poll(async () => {
+        const [a, b] = [await boxOf(widget(page, 'orders')), await boxOf(widget(page, 'week'))];
+        const isBelow = b.y >= a.y + a.height + 7;
+        return isBelow || b.x - a.x - a.width >= 7;
+      })
+      .toBe(true);
+  });
+
   test('should open the settings with a press and not with a drag', async ({ page }) => {
     const middle = await middleOf(button(page, 'Edit Orders today'));
     await drag(page, middle, 0, 160);
@@ -118,10 +171,10 @@ test.describe('a dashboard to put together', () => {
     const off = async (id: string): Promise<number> => {
       const { x, y, width, height } = await boxOf(widget(page, id).locator('[data-widget-frame]'));
       const dots = [
-        (x - grid.x) / wide,
-        (x + width - grid.x) / wide,
+        (x - grid.x) / (wide + 8),
+        (x + width + 8 - grid.x) / (wide + 8),
         (y - grid.y) / 16,
-        (y + height - grid.y) / 16,
+        (y + height + 8 - grid.y) / 16,
       ];
       return Math.max(...dots.map((at) => Math.abs(at - Math.round(at))));
     };

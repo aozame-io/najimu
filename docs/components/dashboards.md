@@ -208,8 +208,8 @@ export default function MyDashboard() {
 
 While `editing`:
 
-- **To add a widget**, drag its card from the list to where it should go, or press the card: it then gets the first room there is. The same widget can be there several times
-- **To move and to resize it**, drag the widget, and any of its edges and corners. Over another widget, the two change places. Widgets can touch each other, and one that gets larger pushes those below it down. Let go beside the dashboard, a widget goes to the nearest edge. <kbd>Esc</kbd> cancels
+- **To add a widget**, drag its card from the list to where it should go: over the dashboard, the card turns into the widget. Or press the card: it then gets the first room there is. The same widget can be there several times
+- **To move and to resize it**, drag the widget, and any of its edges and corners. Over another widget, the two change places. Between two widgets there is always a little room, and one that gets larger pushes those below it down. Let go beside the dashboard, a widget goes to the nearest edge. <kbd>Esc</kbd> cancels
 - **To change what it shows**, press it. A panel opens with its title, your `fields`, its place and its size
 - **With the keyboard**, the arrow keys on a widget move it, and on its corner they resize it. <kbd>Enter</kbd> opens its panel, and <kbd>Delete</kbd> removes it
 
@@ -237,7 +237,7 @@ When nothing more can go, the widget gets no smaller.
 
 ### Dots instead of columns
 
-There is no fixed number of columns. While `editing`, the dashboard has a dot every 16 px, and every side of a widget is on the dots. The wider the
+There is no fixed number of columns. While `editing`, the dashboard has dots, and every side of a widget is on them. A widget moves in steps of 16 px, and there are always 8 px between two of them. The wider the
 dashboard, the more of them there are. Places and sizes count in these steps.
 `cells={{ width: 160, height: 140 }}` makes larger ones: that is quicker to arrange, and gives fewer sizes.
 

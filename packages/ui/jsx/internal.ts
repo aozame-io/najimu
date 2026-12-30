@@ -1,7 +1,7 @@
 /** For the other packages of Najimu, which are of the same version. It may change in any release. */
 export { type Box, comeFrom, seenBox } from '../drag/boxes';
 export { edgeScroll } from '../drag/edges';
-export { type DragDrop, type DragStep, dragHandle } from '../drag/index';
+export { type DragDrop, type DragPicture, type DragStep, dragHandle } from '../drag/index';
 export { ariaBool } from './lib/aria';
 export { useClosedLast } from './overlays/closeQuietly';
 export { command } from './overlays/commandFor';

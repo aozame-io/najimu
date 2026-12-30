@@ -14,8 +14,6 @@ type Known = { id: string; column?: number | undefined; row?: number | undefined
 
 /** From one dot to the next, in px, where the app does not say it. */
 const STEP = 16;
-/** Up to here widgets can touch each other: how much room is between them is up to the user. */
-const FINE = 24;
 /** Before the page has said how wide it is, and nothing is on it. */
 const COLUMNS = 60;
 const MOST = 200;
@@ -27,13 +25,8 @@ export const cellsOf = (given: WidgetCells | undefined): Size => ({
   width: whole(given?.width ?? STEP, 8, 1000),
   height: whole(given?.height ?? STEP, 8, 1000),
 });
-/** The room between two cells, in px. */
-export const gapOf = (step: number): number => (step <= FINE ? 0 : STEP);
-/** How many cells are left free beside a widget that nobody has put where it is. */
-export const padOf = (cell: Size): Size => ({
-  width: cell.width <= FINE ? 1 : 0,
-  height: cell.height <= FINE ? 1 : 0,
-});
+/** The room between two cells, in px: widgets never touch. Of small cells it is half of one, so the dots are even. */
+export const gapOf = (step: number): number => Math.min(STEP, Math.round(step / 2));
 /** How many cells take so many px. */
 export const cellsFor = (px: number, step: number, gap = gapOf(step)): number =>
   Math.ceil((px + gap) / step - 0.01);
@@ -106,37 +99,29 @@ export function settled(first: readonly Spot[], others: readonly Spot[]): Spot[]
   return readSpots(done);
 }
 
-const padded = <T extends Size>(one: T, pad: Size): T => ({
-  ...one,
-  width: one.width + pad.width,
-  height: one.height + pad.height,
-});
 /** The first cell with enough room, from `from` on. */
-export function roomFrom(
-  from: Cell,
-  size: Size,
-  others: readonly Spot[],
-  { columns, pad }: { columns: number; pad: Size },
-): Cell {
+export function roomFrom(from: Cell, size: Size, others: readonly Spot[], columns: number): Cell {
   const { row, column } = from;
   const ends = others.map((other) => other.row + other.height).filter((end) => end > row);
   const free = Array.from({ length: Math.max(1, columns + 1 - size.width) }, (_, at) => at + 1)
     .filter((at) => at >= column)
     .find((at) => {
-      const here = padded({ column: at, row, width: size.width, height: size.height }, pad);
-      return !others.some((other) => isOver(here, padded(other, pad)));
+      const here = { column: at, row, width: size.width, height: size.height };
+      return !others.some((other) => isOver(here, other));
     });
   if (free !== undefined) return { column: free, row };
   // From the first column on, there is no more room before one of the others ends
   const next = column > 1 ? row + 1 : Math.min(...ends);
-  return roomFrom({ column: 1, row: Number.isFinite(next) ? next : row + 1 }, size, others, {
+  return roomFrom(
+    { column: 1, row: Number.isFinite(next) ? next : row + 1 },
+    size,
+    others,
     columns,
-    pad,
-  });
+  );
 }
 
 /** Where the widgets are, whatever was saved. One without a place gets the first room that is free. */
-export function arrange(items: readonly Known[], columns: number, pad: Size): Spot[] {
+export function arrange(items: readonly Known[], columns: number): Spot[] {
   const [known, others]: [Spot[], Known[]] = [[], []];
   items.forEach((item) => {
     const { id, column, row, width, height } = item;
@@ -147,7 +132,7 @@ export function arrange(items: readonly Known[], columns: number, pad: Size): Sp
   const spots = settled([], known);
   others.forEach(({ id, width, height }) => {
     const size = { width: Math.min(width, Math.max(columns, extentOf(spots))), height };
-    spots.push({ id, ...roomFrom({ column: 1, row: 1 }, size, spots, { columns, pad }), ...size });
+    spots.push({ id, ...roomFrom({ column: 1, row: 1 }, size, spots, columns), ...size });
   });
   return readSpots(spots);
 }
@@ -184,13 +169,13 @@ export function shownIn(
 }
 
 /** Where there is no room for the arrangement: one after the other, as they are read in it. */
-export function flowed(spots: readonly Spot[], { columns, how }: Shown, pad: Size): Spot[] {
+export function flowed(spots: readonly Spot[], { columns, how }: Shown): Spot[] {
   if (how === 'whole') return [...spots];
   const done: Spot[] = [];
   let next: Cell = { column: 1, row: 1 };
   spots.forEach(({ id, width, height }) => {
     const size = { width: how === 'stacked' ? columns : Math.min(width, columns), height };
-    next = roomFrom(next, size, done, { columns, pad });
+    next = roomFrom(next, size, done, columns);
     done.push({ id, ...next, ...size });
   });
   return done;

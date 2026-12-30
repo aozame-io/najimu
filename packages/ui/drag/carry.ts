@@ -5,7 +5,7 @@ import { edgeScroll } from './edges';
 import { dress, hold, skipClick } from './elements';
 import { follow, type Press } from './follow';
 import type { FollowNative } from './native';
-import { lastPlace, overTeller } from './over';
+import { disguise, lastPlace, marks, overTeller, pointIn } from './over';
 import {
   attribute,
   isInItem,
@@ -23,7 +23,7 @@ import {
 } from './page';
 import { isByApp, makeRoom, markLine, MOST, showPreview, type Preview, type Room } from './show';
 import { gapIn } from './spot';
-import type { Shared, Target } from './types';
+import type { DragPicture, Shared, Target } from './types';
 
 /** How long an app has to draw what was dropped, before it goes back, in ms. */
 const DRAWN_WITHIN = 120;
@@ -55,22 +55,12 @@ export function carry(
   const undo: (() => void)[] = [];
   let preview: Preview | undefined;
   let room: Room | undefined;
-  let marked: HTMLElement[] = [];
   let found: Found = { target: undefined, refused: false };
   let point: Point = press;
+  const look = disguise(shared, ids, () => preview);
   let isUp = false;
-  const unmark = (): void => {
-    marked.forEach((el) => {
-      delete el.dataset['dragLine'];
-      delete el.dataset['dragOver'];
-      delete el.dataset['dragRefused'];
-    });
-    marked = [];
-  };
-  const mark = (el: HTMLElement, name: 'dragOver' | 'dragRefused'): void => {
-    el.dataset[name] = '';
-    marked.push(el);
-  };
+  let isPlaced = false;
+  const { mark, unmark } = marks();
 
   /** The items of each list the drag has been over: to read ten thousand on each move takes too long. */
   const known = new Map<HTMLElement, HTMLElement[]>();
@@ -80,7 +70,10 @@ export function carry(
     return items;
   };
   const changes = new MutationObserver((records) => {
-    if (isByApp(records)) known.clear();
+    if (!isByApp(records)) return;
+    known.clear();
+    // The app may have drawn by now what it is there
+    if (found.target !== undefined && 'place' in found.target) look.on();
   });
 
   /** What goes along leaves its place. */
@@ -139,12 +132,8 @@ export function carry(
     return { target: { list, index }, gap, shown, refused: false };
   };
   const onPlace = (place: HTMLElement): Found => {
-    const box = place.getBoundingClientRect();
-    const corner = preview?.corner() ?? point;
-    const at = {
-      x: Math.round(corner.x - box.left - place.clientLeft + place.scrollLeft),
-      y: Math.round(corner.y - box.top - place.clientTop + place.scrollTop),
-    };
+    look.on();
+    const at = pointIn(place, preview?.corner() ?? point);
     return { target: { place, at }, refused: false };
   };
   const last = lastPlace(item, ids, options);
@@ -197,14 +186,13 @@ export function carry(
     const { target, gap, shown = [], refused } = found;
     preview?.refuse(refused);
     if (target !== undefined && 'list' in target) {
+      look.off();
       mark(target.list, 'dragOver');
       if (room !== undefined) room.put(target.list, shown, target.index);
-      else if (gap !== undefined) {
-        markLine(target.list, gap);
-        if (gap.beside instanceof HTMLElement) marked.push(gap.beside);
-      }
+      else if (gap !== undefined) mark(markLine(target.list, gap));
     } else {
-      if (target !== undefined) mark(target.place, 'dragOver');
+      if (target === undefined) look.off();
+      else mark(target.place, 'dragOver');
       room?.back();
     }
     tellOver(target);
@@ -219,18 +207,22 @@ export function carry(
       back();
     });
   };
-  const land = (): void => {
+  const land = (made: DragPicture | undefined): void => {
     const now = itemWith(root, ids[0] ?? '') ?? (item.isConnected ? item : undefined);
-    const lead = itemWith(root, attribute(item, 'drag-item')) ?? now;
+    const home = itemWith(root, attribute(item, 'drag-item')) ?? now;
+    const lead = made === undefined ? home : made.element;
     const box: Box | undefined = lead && restingBox(lead);
     // Only a picture of it lands on it: the title of a row fades where it is
     const isPictured = lead !== undefined && preview !== undefined && !isTable;
     const show = isPictured && duration() > 0 ? dress(lead, { opacity: '0' }) : undefined;
     preview?.land(box, duration(), () => show?.());
   };
-  const done = (): boolean => {
+  const done = (isLast: boolean): boolean => {
+    // A card of a palette does not go back to it: something came of it
+    const made = isPlaced ? look.picture() : undefined;
+    if (made !== undefined && made.element === undefined && !isLast) return false;
     clear();
-    land();
+    land(made);
     return true;
   };
   const finish = (isDropped: boolean): void => {
@@ -248,16 +240,18 @@ export function carry(
     delete root.dataset['dragActive'];
     const { target } = found;
     let isWaiting = false;
+    if (!isDropped) look.off();
     preview?.refuse(false);
     if (!isDropped || target === undefined) room?.back();
     if (isDropped && target !== undefined) {
       // The room stays until the app has drawn the item there, else the list would jump
       const stop = whenDrawn(root, DRAWN_WITHIN, done);
+      isPlaced = 'place' in target;
       isWaiting = shared.commit(item, ids, target);
       if (!isWaiting) stop();
     }
     tellOver(undefined);
-    if (!isWaiting) done();
+    if (!isWaiting) done(true);
     ended();
   };
   addEventListener('dragstart', hold, true);

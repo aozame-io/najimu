@@ -16,6 +16,7 @@ import {
   widgetsOf,
   type ElementRef,
 } from './gridOnPage';
+import { nameIn, useNewWidget } from './newWidget';
 import { useSizing, type Edge, type Pointer } from './useSizing';
 import { settled, useGrowing } from './widgetFit';
 import {
@@ -25,7 +26,6 @@ import {
   flowed,
   limitsOf,
   nameFor,
-  padOf,
   roomFrom,
   shownIn,
   sizeOf,
@@ -39,9 +39,6 @@ import { enDashboard } from './wordsDashboard';
 
 const useWords = /* @__PURE__ */ wordsOf(enDashboard, enDrag);
 
-/** What is dragged out of the list has this before its name: it is not on the dashboard yet. */
-const NEW = 'new:';
-export const newId = (widget: string): string => `${NEW}${widget}`;
 const keyOf = (spots: readonly Spot[]): string =>
   JSON.stringify(spots.map(({ id, column, row }) => [id, column, row]));
 
@@ -57,7 +54,6 @@ type Given = Pick<WidgetDashboardProps, 'widgets' | 'items'> & {
 export function useWidgetGrid(rootRef: ElementRef, stageRef: ElementRef, given: Given) {
   const { widgets, items, onChange, cell, isEditing } = given;
   const words = useWords();
-  const pad = padOf(cell);
   const width = useWidth(rootRef);
   // Without the panels beside it: with one more of them, there are fewer cells, and none gets narrower
   const room = useWidth(stageRef);
@@ -83,8 +79,10 @@ export function useWidgetGrid(rootRef: ElementRef, stageRef: ElementRef, given: 
   const extent = extentOf(sized);
   const shown = shownIn(room, extent, cell, isEditing);
   const { columns } = shown;
-  const spots = arrange(sized, Math.max(columns, extent), pad);
+  const spots = arrange(sized, Math.max(columns, extent));
 
+  const news = useNewWidget(rootRef, { columns, cell }, widgetWith);
+  const { calledRef, widgetIn, sizeIn, picture } = news;
   const [picked, setPicked] = useState<string | undefined>(undefined);
   const [dragged, setDragged] = useState<Spot | undefined>(undefined);
   const { mark: markGlide, beforeRef } = useGlide(rootRef);
@@ -93,7 +91,7 @@ export function useWidgetGrid(rootRef: ElementRef, stageRef: ElementRef, given: 
   /** With what the pointer does right now. */
   const seen = (): Spot[] => {
     if (dragged !== undefined) return placed(spots, dragged, { columns, by: 'pointer' });
-    return sizing ? grown(spots, sizing.spot) : flowed(spots, shown, pad);
+    return sizing ? grown(spots, sizing.spot) : flowed(spots, shown);
   };
   const seenSpots = seen();
   useCellGlide(rootRef, beforeRef, keyOf(seenSpots));
@@ -138,8 +136,8 @@ export function useWidgetGrid(rootRef: ElementRef, stageRef: ElementRef, given: 
     const grid = gridOf(rootRef.current);
     if (grid === undefined) return undefined;
     const from = spots.find((one) => one.id === id);
-    const widget = id.startsWith(NEW) ? widgetWith(id.slice(NEW.length)) : undefined;
-    const size = from ?? (widget && sizeOf(widget, {}, cell));
+    const widget = widgetIn(id);
+    const size = from ?? (widget && sizeIn(widget));
     if (size === undefined) return undefined;
     const pitch = pitchOf(grid, columns, cell);
     const wide = Math.min(size.width, columns);
@@ -158,6 +156,7 @@ export function useWidgetGrid(rootRef: ElementRef, stageRef: ElementRef, given: 
   const put = (name: string, spot: Omit<Spot, 'id'>): void => {
     const id = nameFor(name, items);
     grows(id);
+    calledRef.current = id;
     const next = placed(spots, { ...spot, id }, { columns, by: 'pointer' });
     tell(next, new Map([[id, { id, widget: name }]]));
   };
@@ -168,23 +167,24 @@ export function useWidgetGrid(rootRef: ElementRef, stageRef: ElementRef, given: 
       const now = spot === undefined ? '' : keyOf([spot]);
       if (now === lastRef.current) return;
       lastRef.current = now;
+      if (spot !== undefined) calledRef.current = undefined;
       markGlide();
       setDragged(spot);
     },
     onDrop: (drop) => {
       const spot = spotFor(drop);
       if (spot === undefined) return;
-      const isNew = spot.id.startsWith(NEW);
-      const name = spot.id.slice(NEW.length);
-      const title = isNew ? (widgetWith(name)?.title ?? '') : titleOf(spot.id);
+      const name = nameIn(spot.id);
+      const title = widgetIn(spot.id)?.title ?? titleOf(spot.id);
       const next = placed(spots, spot, { columns, by: 'pointer' });
       droppedRef.current = sayPlace(title, next.find((one) => one.id === spot.id) ?? spot);
-      if (isNew) put(name, spot);
+      if (name !== undefined) put(name, spot);
       else if (keyOf(next) !== key) tell(next, NONE);
     },
     // Let go a little beside the dashboard, it goes to the edge there. A new one can be put back
     staysNear: ([id = ''], under) =>
-      !id.startsWith(NEW) || under?.closest('[data-widget-list]') === null,
+      nameIn(id) === undefined || under?.closest('[data-widget-list]') === null,
+    picture,
     onPush: ({ ids: [id = ''], x, y }) =>
       change(id, (spot) => ({
         ...spot,
@@ -238,9 +238,8 @@ export function useWidgetGrid(rootRef: ElementRef, stageRef: ElementRef, given: 
   const add = (name: string): void => {
     const widget = widgetWith(name);
     if (widget === undefined) return;
-    const size = sizeOf(widget, {}, cell);
-    const wide = { ...size, width: Math.min(size.width, columns) };
-    put(name, { ...wide, ...roomFrom({ column: 1, row: 1 }, wide, spots, { columns, pad }) });
+    const size = sizeIn(widget);
+    put(name, { ...size, ...roomFrom({ column: 1, row: 1 }, size, spots, columns) });
     say(words.added(widget.title));
   };
   const remove = (id: string): void => {
@@ -282,6 +281,8 @@ export function useWidgetGrid(rootRef: ElementRef, stageRef: ElementRef, given: 
     seenSpots,
     onGrid,
     dragged,
+    /** The widget that a card from the list is about to be. */
+    coming: dragged && widgetIn(dragged.id),
     sizing,
     said,
     picked: isEditing && picked !== undefined && known.has(picked) ? picked : undefined,
