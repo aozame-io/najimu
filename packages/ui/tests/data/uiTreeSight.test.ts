@@ -53,8 +53,7 @@ describe('more than two thousand rows', () => {
   });
   afterEach(() => Object.assign(globalThis, { IntersectionObserver: real }));
   /** The browser says that these rows of a gap are in sight. Each row is 10px high. */
-  const see = async (from: number, to: number): Promise<void> => {
-    const before = watches.length;
+  const tell = (from: number, to: number): void => {
     const watch = watches.findLast(({ isOn }) => isOn);
     const entries = (watch?.gaps ?? []).map((target) => {
       const [first = 0, count = 0] = target.dataset['gap']?.split(' ').map(Number) ?? [];
@@ -67,7 +66,11 @@ describe('more than two thousand rows', () => {
       };
     });
     watch?.tell(entries as unknown as IntersectionObserverEntry[], {} as IntersectionObserver);
-    // What is drawn then is watched anew
+  };
+  /** The same, and waits: what is drawn then is watched anew. */
+  const see = async (from: number, to: number): Promise<void> => {
+    const before = watches.length;
+    tell(from, to);
     await waitFor(() => watches.length > before);
   };
   const has = (id: string): boolean => all(`[data-item="${id}"]`).length === 1;
@@ -117,7 +120,8 @@ describe('more than two thousand rows', () => {
       });
     draw(Area, {});
     await waitFor(() => watches.length > 0);
-    void see(0, 0);
+    // Then nothing is left out, and so nothing is watched anew
+    tell(0, 0);
     await waitFor(() => rows().length === COUNT, 20_000);
   }, 30_000);
 });
