@@ -95,10 +95,10 @@ describe('a heatmap', () => {
     expect(all('.najimu-field').map((el) => el.className)).toEqual([
       'najimu-field is-1',
       'najimu-field is-3',
-      'najimu-field is-5 is-end',
+      'najimu-field is-5',
       'najimu-field is-gap',
       'najimu-field is-1',
-      'najimu-field is-gap is-end',
+      'najimu-field is-gap',
     ]);
     expect(texts('.najimu-tip')).toEqual([
       'Mon, 90',

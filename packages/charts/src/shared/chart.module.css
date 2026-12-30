@@ -235,6 +235,9 @@
 
 /* The pointer goes through it to the next place: the numbers follow the pointer */
 .tip {
+  /* The padding and the border are not in a width */
+  --edges: calc(2 * var(--najimu-space-m) + 2px);
+
   position: absolute;
   inset-block-start: 0;
   inset-inline-start: calc(50% + var(--najimu-space-m));
@@ -242,7 +245,7 @@
   display: none;
   gap: var(--najimu-space-2xs);
   width: max-content;
-  max-width: 260px;
+  max-width: min(260px, 100cqi - var(--edges));
   padding: var(--najimu-space-s) var(--najimu-space-m);
   color: var(--najimu-text);
   pointer-events: none;
@@ -252,16 +255,57 @@
   box-shadow: var(--najimu-shadow-m);
 }
 
+/*
+ * As wide as the plot, with the numbers in it. The room before them, `--from`, gives way where they would
+ * reach out of the plot: they stop at its end, and nothing is cut off or scrolled to the side.
+ */
+.tip-line {
+  position: absolute;
+  z-index: var(--najimu-layer-raised);
+  display: none;
+  align-items: flex-start;
+  pointer-events: none;
+}
+
+.tip-line.is-end {
+  flex-direction: row-reverse;
+}
+
+.tip-line::before {
+  flex: 0 1 var(--from);
+  content: "";
+}
+
+.tip-line > .tip {
+  position: relative;
+  inset: auto;
+  display: grid;
+  flex: none;
+  max-width: min(260px, 100% - var(--edges));
+}
+
+/* A little less than all columns together, whose widths are rounded */
+.column > .tip-line {
+  --from: calc((var(--at) + 0.5) / var(--columns) * 100% + var(--najimu-space-m));
+
+  inset-block-start: 0;
+  inset-inline-start: calc(var(--at) * -100%);
+  width: calc(var(--columns) * 100% - 2px);
+}
+
+.column > .tip-line.is-end {
+  --from: calc((var(--columns) - var(--at) - 0.5) / var(--columns) * 100% + var(--najimu-space-m));
+}
+
 /* In a column, the name of the place and below it a line for each series */
 .column .tip {
   color: var(--najimu-text-muted);
 }
 
-.column.is-end .tip {
-  inset-inline: auto calc(50% + var(--najimu-space-m));
+.column:hover > .tip-line {
+  display: flex;
 }
 
-.column:hover .tip,
 .tip.is-shown {
   display: grid;
 }
@@ -271,8 +315,8 @@ figure.chart.is-quiet .tip {
   display: none;
 }
 
-.chart:not(.is-quiet) .column:has(.press:focus-visible) .tip {
-  display: grid;
+.chart:not(.is-quiet) .column:has(.press:focus-visible) > .tip-line {
+  display: flex;
 }
 
 .tip-row,

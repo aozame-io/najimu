@@ -17,7 +17,9 @@
   inset: 1px;
   display: flex;
   flex-direction: column;
-  padding: var(--najimu-space-xs) var(--najimu-space-s);
+
+  /* In a field that is narrower than its padding, no wider than the field */
+  padding: var(--najimu-space-xs) min(var(--najimu-space-s), 50% - 1px);
   container-type: size;
   overflow: hidden;
   color: var(--najimu-text);
@@ -71,19 +73,17 @@
   }
 }
 
-.field .tip {
-  inset-block: calc(100% + var(--najimu-space-xs)) auto;
-  inset-inline-start: 0;
+/* As wide as the whole chart, which is `--all` of the field */
+.field > .tip-line {
+  inset-block-start: calc(100% + var(--najimu-space-xs));
+  inset-inline-start: var(--before);
+  width: calc(var(--all) - 2px);
 }
 
-.field.is-low .tip {
+.field.is-low > .tip-line {
   inset-block: auto calc(100% + var(--najimu-space-xs));
 }
 
-.field.is-end .tip {
-  inset-inline: auto 0;
-}
-
-.field:is(:hover, :focus-within) .tip {
-  display: grid;
+.field:is(:hover, :focus-within) > .tip-line {
+  display: flex;
 }

@@ -141,13 +141,14 @@ export function StateTimeline({
           <div key={row} className={s['row']}>
             <RowName name={name} href={href} />
             <div className={s['strip']} aria-hidden="true">
-              {spans.map((span) => {
+              {spans.flatMap((span) => {
                 const { name: what, color } = lookOf(span.state);
                 const [left, right] = [placeOf(across, span.from), placeOf(across, span.to)];
-                return (
+                const isEnd = left > 50;
+                return [
                   <span
                     key={span.from}
-                    className={cx(s['span'], left > 50 && s['is-end'])}
+                    className={s['span']}
                     style={styleOf({
                       left: `${left}%`,
                       width: `${Number((right - left).toFixed(3))}%`,
@@ -155,12 +156,20 @@ export function StateTimeline({
                     })}
                   >
                     <span className={s['state']}>{what}</span>
-                    <span className={cx(chart['tip'], s['tip'])}>
+                  </span>,
+                  <span
+                    key={`${span.from} tip`}
+                    className={cx(chart['tip-line'], s['tip-line'], isEnd && chart['is-end'])}
+                    style={styleOf({
+                      '--from': `${isEnd ? Number((100 - right).toFixed(3)) : left}%`,
+                    })}
+                  >
+                    <span className={chart['tip']}>
                       <b>{what}</b>
                       <span>{`${writeTime(span.from)} – ${writeTime(span.to)}`}</span>
                     </span>
-                  </span>
-                );
+                  </span>,
+                ];
               })}
             </div>
             {share === undefined ? null : (

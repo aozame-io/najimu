@@ -145,7 +145,7 @@ export function Treemap({
           <li
             // oxlint-disable-next-line react/no-array-index-key -- two parts may have the same name
             key={at}
-            className={cx(s['field'], left > 50 && s['is-end'], top > 50 && s['is-low'])}
+            className={cx(s['field'], top > 50 && s['is-low'])}
             style={styleOf({
               left: `${short(left)}%`,
               top: `${short(top)}%`,
@@ -161,12 +161,22 @@ export function Treemap({
                 {wordsOf(item, group)}
               </a>
             )}
-            <span className={cx(chart['tip'], s['tip'])} aria-hidden="true">
-              <b>{item.label}</b>
-              <span>
-                {[hasGroups ? group : '', write(item.value), writeShare(item.value / all)]
-                  .filter((text) => text !== '')
-                  .join(' · ')}
+            <span
+              className={cx(chart['tip-line'], s['tip-line'], left > 50 && chart['is-end'])}
+              style={styleOf({
+                '--before': `${short((-left / width) * 100)}%`,
+                '--all': `${short(10_000 / width)}%`,
+                '--from': `${short(left > 50 ? 100 - left - width : left)}%`,
+              })}
+              aria-hidden="true"
+            >
+              <span className={chart['tip']}>
+                <b>{item.label}</b>
+                <span>
+                  {[hasGroups ? group : '', write(item.value), writeShare(item.value / all)]
+                    .filter((text) => text !== '')
+                    .join(' · ')}
+                </span>
               </span>
             </span>
           </li>
