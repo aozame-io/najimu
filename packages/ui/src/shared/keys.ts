@@ -201,7 +201,11 @@ export function holdMenu(details: HTMLDetailsElement, floats?: 'start' | 'end'):
     const list = menu();
     if (list === null || !(e.target instanceof Element)) return;
     if (list.contains(e.target)) {
-      if (e.target.closest(MENU_ACTION) !== null) closeToButton();
+      if (e.target.closest(MENU_ACTION) === null) return;
+      // The action may have led on already, to a field or into a dialog: the focus stays there
+      const { activeElement: now } = document;
+      if (now === null || now === document.body || details.contains(now)) closeToButton();
+      else details.open = false;
     } else if (e.detail === 0 && !details.open && !e.defaultPrevented) {
       // Opened with Enter, Space or a screen reader: on to the first action
       e.preventDefault();

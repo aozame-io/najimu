@@ -1,0 +1,15 @@
+name: Idea / ほしいもの
+description: A component, a prop or a page of the guide that is missing. / 足りない部品、props、ガイドのページ
+labels: [enhancement]
+body:
+  - type: textarea
+    id: goal
+    attributes:
+      label: What do you want to do? / やりたいこと
+      description: The screen or the task, before how it should look in code. / コードの形より先に、画面や作業を書いてください。
+    validations:
+      required: true
+  - type: textarea
+    id: now
+    attributes:
+      label: How do you do it now? / 今はどうしているか
