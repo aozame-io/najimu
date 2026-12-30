@@ -1,30 +1,25 @@
 /**
- * Writes the viewer as the package for npm: `bun packages/code/pack.ts <folder>`. The scripts and
- * the stylesheet are those of build.ts, with type declarations for each framework. The shape is that
- * of `@najimu/ui` (../../scripts/library/manifest.ts says why each condition of `exports` is where it is).
+ * Writes this package as it goes to npm: `bun packages/code/pack.ts <folder>`. `highlight/` has highlight.js,
+ * once for the three folders and the three files: `core.js`, and a script for each language, which the viewer
+ * fetches with an `import()` when a text in it shows. What draws comments (`notedCode.js`, `notedDiff.js`) is
+ * fetched like a language, by an app that has some.
  */
-import { dirname, join } from 'node:path';
+import { basename, dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
-import { FRAMEWORKS, type Framework } from '../../scripts/library/compile';
-import { needs, where } from '../../scripts/library/manifest';
-import { writeTypes } from '../../scripts/library/types';
-import { buildCode } from './build';
+import type { BunPlugin } from 'bun';
+
+import { outputs } from '../../scripts/library/compile';
+import { packTo } from '../../scripts/library/pack';
+import {
+  packStandalone,
+  type Built,
+  type Standalone,
+  type Styles,
+} from '../../scripts/library/standalone';
 import own from './package.json' with { type: 'json' };
+import { LANGUAGES } from './src/languages';
 
-const HERE = import.meta.dir;
-
-/** Which script runs where: as in `@najimu/ui`, so that both read the same provider. */
-const entry = (framework: Framework): Record<string, string> => {
-  const styled = `./${framework}/index.js`;
-  const server = `./${framework}.server.js`;
-  return {
-    types: `./${framework}.d.ts`,
-    ...where(framework, styled, server),
-  };
-};
-
-const TEXTS = ['README.md', 'LICENSE'];
 const NOTICES = 'THIRD_PARTY_NOTICES.md';
 
 async function licenseOf(name: string): Promise<string> {
@@ -54,53 +49,46 @@ ${diff}
 `;
 }
 
-export async function packCode(outdir: string): Promise<void> {
-  await buildCode(outdir);
-  await writeTypes(HERE, outdir, { '': 'types.ts' });
-  const { name, version, description, keywords, license, homepage, bugs, repository } = own;
-  const manifest = {
-    name,
-    version,
-    description,
-    keywords,
-    license,
-    type: 'module',
-    homepage,
-    bugs,
-    repository,
-    files: [
-      ...FRAMEWORKS.flatMap((f) => [f, `${f}.server.js`, `${f}.d.ts`]),
-      'highlight',
-      'styles',
-      'styles.css',
-      ...TEXTS,
-      NOTICES,
-    ],
-    sideEffects: ['*.css'],
-    exports: {
-      ...Object.fromEntries(FRAMEWORKS.map((f) => [`./${f}`, entry(f)])),
-      './styles.css': './styles.css',
-      './package.json': './package.json',
-    },
-    publishConfig: { access: 'public' },
-    ...needs(own),
-  };
-  await Promise.all([
-    ...TEXTS.map((file) => Bun.write(join(outdir, file), Bun.file(join(HERE, file)))),
-    Bun.write(join(outdir, NOTICES), await notices()),
-  ]);
-  const write = (file: string, value: object): Promise<number> =>
-    Bun.write(join(outdir, file), `${JSON.stringify(value, null, 2)}\n`);
-  await Promise.all([
-    write('package.json', manifest),
-    // As in @najimu/ui: Bun 1.5 keeps every stylesheet when `sideEffects` is a list, so each folder says it
-    ...FRAMEWORKS.map((f) => write(`${f}/package.json`, { type: 'module', sideEffects: false })),
-    write('styles/package.json', { sideEffects: true }),
+const fetchedLater = (styles: Styles): BunPlugin => ({
+  name: 'fetched-later',
+  setup(build) {
+    build.onResolve({ filter: /^highlight\.js\//u }, ({ path }) => ({
+      path: `${styles === 'import' ? '..' : '.'}/highlight/${basename(path)}.js`,
+      external: true,
+    }));
+    // What draws comments is a file of its own, which stays an `import()`: Bun would add addresses to load
+    // before it, and these are wrong once the app's bundler has moved the files
+    build.onResolve({ filter: /^\.\/noted(?:Code|Diff)$/u }, ({ path, kind }) =>
+      styles === 'import' && kind === 'dynamic-import'
+        ? { path: `${path}.js`, external: true }
+        : undefined,
+    );
+  },
+});
+
+async function writeHighlight({ write }: Built): Promise<unknown> {
+  const highlight = await outputs({
+    entrypoints: ['core', ...Object.keys(LANGUAGES).map((name) => `languages/${name}`)].map(
+      (name) => fileURLToPath(import.meta.resolve(`highlight.js/lib/${name}`)),
+    ),
+    minify: true,
+    naming: '[name].[ext]',
+  });
+  return Promise.all([
+    write(NOTICES, await notices()),
+    ...Array.from(highlight, ([name, js]) => write(`highlight/${name}`, js)),
   ]);
 }
 
-if (import.meta.main) {
-  const outdir = process.argv[2];
-  if (outdir === undefined) throw new Error('usage: bun packages/code/pack.ts <folder>');
-  await packCode(outdir);
-}
+const code: Standalone = {
+  dir: import.meta.dir,
+  own,
+  stylesText: 'codeStylesText',
+  sources: ['languageOf.ts'],
+  plugin: fetchedLater,
+  files: ['highlight'],
+  notices: [NOTICES],
+  extra: writeHighlight,
+};
+
+if (import.meta.main) await packTo((outdir) => packStandalone(code, outdir));
