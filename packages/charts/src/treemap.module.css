@@ -22,6 +22,7 @@
   overflow: hidden;
   color: var(--najimu-text);
   text-decoration: none;
+  print-color-adjust: exact;
   background: color-mix(in srgb, var(--mark) 22%, var(--najimu-surface));
   border-radius: calc(var(--najimu-radius-s) / 2);
 }

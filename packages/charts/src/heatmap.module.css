@@ -40,6 +40,7 @@
 
 .field,
 .sample {
+  print-color-adjust: exact;
   background: color-mix(in srgb, var(--mark) var(--strength), var(--najimu-surface-raised));
   border-radius: calc(var(--najimu-radius-s) / 2);
 }
@@ -156,4 +157,11 @@
 .tip-value {
   font-weight: var(--najimu-weight-bold);
   font-variant-numeric: tabular-nums;
+}
+
+/* Not cut in two on paper */
+@media print {
+  .heatmap {
+    break-inside: avoid;
+  }
 }

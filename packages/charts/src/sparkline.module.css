@@ -43,6 +43,7 @@
   height: var(--najimu-space-s);
   margin-block-end: calc(var(--najimu-space-s) / -2);
   margin-inline-start: calc(var(--najimu-space-s) / -2);
+  print-color-adjust: exact;
   background: var(--mark);
   border-radius: 50%;
   box-shadow: 0 0 0 1.5px var(--najimu-surface);

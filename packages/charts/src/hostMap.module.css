@@ -43,6 +43,7 @@
 
 .field,
 .sample {
+  print-color-adjust: exact;
   background: color-mix(in srgb, var(--mark) var(--strength, 100%), var(--najimu-surface));
   border-radius: calc(var(--najimu-radius-s) / 2);
 }

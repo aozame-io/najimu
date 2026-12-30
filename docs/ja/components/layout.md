@@ -33,6 +33,7 @@ export default function Shop() {
 - 狭い画面では横のメニューが隠れ、ボタンで開きます。リンクで移動すると閉じます
 - 中身は `<main>` に入ります。Tab キーを最初に押すと、そこへ飛ぶリンクが出ます
 - `width="s"` と `center` で、ログインのフォームのような小さいもの 1 つを真ん中に置けます。`title`、`actions`、`nav` を書かなければ、バーは出ません
+- 印刷すると、中身だけが紙の幅いっぱいに出ます。バー、横のメニュー、`aside`、`tabs` は印刷しません
 - スマホ向けに、下に出す主なページのバーを `tabs` に、1 つ上へ戻るリンクを `back` に渡せます。[スマホとタブレット](../phones.md#the-main-pages-at-the-bottom)で説明します
 
 ### 終わりの側のサイドパネル {#a-side-panel-at-the-end}
@@ -285,4 +286,4 @@ export default function Cover() {
 
 アイコンは別のパッケージ `@najimu/icons` に入っています。一覧と部品での使い方は[アイコン](../icons.md)を見てください。
 
-<!-- translated from: 9ed2be82c0e8 -->
+<!-- translated from: 9472c6f4b4c9 -->

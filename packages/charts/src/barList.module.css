@@ -35,6 +35,7 @@
   grid-column: 1 / -1;
   height: var(--najimu-space-s);
   overflow: hidden;
+  print-color-adjust: exact;
   background: var(--najimu-surface-hover);
   border-radius: var(--najimu-radius-full);
 }
@@ -42,6 +43,7 @@
 .bar {
   display: block;
   height: 100%;
+  print-color-adjust: exact;
   background: var(--mark);
   border-radius: var(--najimu-radius-full);
 }
