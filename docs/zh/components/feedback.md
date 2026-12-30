@@ -2,7 +2,7 @@
 
 除 `@najimu/ui` 外，本页的代码还需要 `@najimu/files`。请看[软件包](../install.md#packages)。
 
-## 页面中的消息 {#a-message-in-the-page}
+## 页面中的消息（Notice） {#a-message-in-the-page}
 
 `Notice` 是用户不应错过的一句话，显示在与它相关的位置，不会消失。
 
@@ -48,7 +48,7 @@ export default function PlanEnds() {
 
 <!-- props: Notice -->
 
-## 会消失的消息 {#a-message-that-goes-away}
+## 会消失的消息（Toast） {#a-message-that-goes-away}
 
 轻提示（toast）告知某件事已完成。在 `UiProvider` 内用 `Toasts` 包住应用，就可以在其中任何地方调用 `useToast`：
 
@@ -139,7 +139,7 @@ export default function OwnMessages() {
 
 <!-- props: ToastOptions Toast NoticeArea -->
 
-## 等待 {#waiting}
+## 等待（Spinner、Skeleton、Progress） {#waiting}
 
 - `Progress`：你知道完成了多少
 - `Spinner`：你不知道。如果不到一秒，最好什么都不显示
@@ -170,7 +170,7 @@ export default function Waiting() {
 
 <!-- props: Progress Spinner Skeleton -->
 
-## 环形进度 {#progress-as-a-ring}
+## 环形进度（ProgressCircle） {#progress-as-a-ring}
 
 `ProgressCircle` 是用于卡片或行内这类放不下进度条的地方的 `Progress`。大号的中间可以写几个字符。这些字符是给眼睛看的，
 屏幕阅读器得到的是数值本身。
@@ -194,7 +194,7 @@ export default function Uploading() {
 
 <!-- props: ProgressCircle -->
 
-## 页面之间 {#between-pages}
+## 页面之间（PageProgress） {#between-pages}
 
 `PageProgress` 是应用切换到另一个页面期间，沿窗口顶部移动的线。在布局中只放一个，并把路由的状态传给 `busy`：
 React Router 中是 `useNavigation().state !== 'idle'`。
@@ -236,7 +236,7 @@ export default function GoOn() {
 
 <!-- props: PageProgress -->
 
-## 下载 {#downloads}
+## 下载（DownloadList） {#downloads}
 
 `useDownloads` 获取文件，让浏览器保存，并记录每个文件的进度。`DownloadList` 显示它们，带有停止、重试和移除的按钮。
 
@@ -305,7 +305,7 @@ export default function OneDownload() {
 
 <!-- props: ReadProgress -->
 
-## 有多少 {#how-much-there-is}
+## 有多少（Meter） {#how-much-there-is}
 
 `Meter` 用来度量有上限的东西，如存储空间。朗读的是 `text`，所以请把颜色表达的意思也写进去：
 
@@ -321,7 +321,7 @@ export default function Storage() {
 
 <!-- props: Meter -->
 
-## 用一个词表示状态 {#a-state-in-a-word}
+## 用一个词表示状态（Badge） {#a-state-in-a-word}
 
 ```tsx file=src/States.tsx live
 import { Badge, Dot, Stack } from '@najimu/ui/react';
@@ -345,7 +345,7 @@ export default function States() {
 
 <!-- props: Badge Dot -->
 
-## 空状态和错误 {#nothing-or-an-error}
+## 空状态和错误（Empty、ErrorBox） {#nothing-or-an-error}
 
 `Empty` 放在本应是列表的位置。请说明这里会有什么，以及如何得到它：`title` 写缺少什么，正文写原因或该怎么做，执行这个操作的按钮放在 `actions` 中。
 上方的 `icon` 只是给眼睛看的。`ErrorBox` 完整显示技术信息，包括换行。对不写代码的人来说，用 `Notice` 写一句通俗的话更好。
@@ -367,7 +367,7 @@ export default function NoOrders() {
 
 <!-- props: Empty ErrorBox -->
 
-## 无法显示的页面 {#a-page-that-cannot-be-shown}
+## 无法显示的页面（ErrorPage） {#a-page-that-cannot-be-shown}
 
 整个页面无法显示时，用 `ErrorPage` 代替：地址没有对应的内容、读者无权查看、服务器出错、连接断开。`kind` 决定插图和文字，文字按 `UiProvider` 的语言显示。
 
@@ -403,7 +403,7 @@ export default function Missing() {
 
 <!-- props: ErrorPage -->
 
-## 页面的一部分失败时 {#a-part-of-a-page-that-failed}
+## 页面的一部分失败时（ErrorArt） {#a-part-of-a-page-that-failed}
 
 只有一部分失败时，页面的其他地方仍然可用。保留其他地方，在失败部分的位置放一个 `compact` 的 `ErrorPage`。它的标题 `level` 比页面的标题低一级。
 加上 `alert` 后，它出现时屏幕阅读器会读出来：当它出现在用户的操作之后时使用。
@@ -539,7 +539,7 @@ export function MemberList({ members, failed, reload }: Props) {
 内容由你自己编写的组件不接受这些 prop：`Card`、`Tabs`、`Accordion`、`Dialog`、`Table`、`DataList`、`Timeline`、`Stat`。请在里面放一个 `Loading`、
 `LoadError` 或 `Skeleton`。`Skeleton` 不会被朗读，所以在旁边放一个带 `status` 的 `VisuallyHidden` 来说出文字。
 
-## 正在保存的表单 {#a-form-that-is-being-saved}
+## 正在保存的表单（BusyArea） {#a-form-that-is-being-saved}
 
 用户的操作正在进行时，表单必须保持原样：再按一次不能发送两次，这时做的修改要么丢失，要么只发送一半。用 `BusyArea` 包住表单，或包住页面中需要等待的部分。
 
@@ -615,4 +615,4 @@ await Bun.write('public/offline.html', `<!doctype html>${page.toString()}`);
 加上 `fill` 后，页面和窗口一样高，并且会绘制背景。`theme="system"` 不需要 JavaScript 就能跟随设备的浅色或深色设置。这个文件包含所有组件的样式，
 大约 100 KB。出现 500 时让服务器发送它，并让 Service Worker 保存它，以便设备离线时使用。
 
-<!-- translated from: 688fbc0af1c8 -->
+<!-- translated from: c73cb297ad16 -->

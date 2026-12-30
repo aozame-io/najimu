@@ -45,7 +45,7 @@ export default function Assistant() {
 
 <!-- props: Chat ChatMessages -->
 
-## メッセージ {#messages}
+## メッセージ（ChatMessage） {#messages}
 
 `ChatMessage` には書いた人の `name` を渡します。読み上げソフトは文字の前に名前を読みます。3 人以上が書く会話では `named` を付けると、メッセージの上に名前が出ます。`mine` を付けると、画面の前の人のメッセージとして反対側に出ます。`plain` は吹き出しを外します。見出しや箇条書きやコードのある長い答えに使います。
 
@@ -104,7 +104,7 @@ export default function Streaming({ question, answer, isArriving, onAsk, onStop 
 ほかのメッセージの上に出ます。あとから届いた古いメッセージは、新しいメッセージのようには読み上げられません。古いメッセージを読み込むボタンは、
 最初の子として入れます。
 
-## 入力欄 {#the-field}
+## 入力欄（ChatInput） {#the-field}
 
 `ChatInput` は文字に合わせて 12 行まで伸びます。
 
@@ -122,7 +122,7 @@ export default function Streaming({ question, answer, isArriving, onAsk, onStop 
 
 <!-- props: ChatInput -->
 
-## ファイル {#files}
+## ファイル（ChatAttachment） {#files}
 
 `onFiles` を渡すと、欄にファイルのボタンが出て、貼り付けたファイルとドロップしたファイルも受け取ります。ファイルはアプリが持ち、好きな所へアップロードし、メッセージを送るまで `attachments` で見せます。`attachments` があるときは文字の無いメッセージも送れます。
 
@@ -188,7 +188,7 @@ export default function Attached() {
 
 <!-- props: ChatAttachment -->
 
-## 提案 {#suggestions}
+## 提案（ChatSuggestions） {#suggestions}
 
 `ChatSuggestions` は、言えることをボタンで見せます。会話の始めや、答えのあとに使います。`onChoose` には押されたものが渡されます。そのまま送るか、`value` で欄に入れます。
 
@@ -214,4 +214,4 @@ export default function Suggestions() {
 
 <!-- props: ChatSuggestions -->
 
-<!-- translated from: 0c6ae4f7abf7 -->
+<!-- translated from: 3f8bacf6f8b6 -->

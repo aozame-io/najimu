@@ -59,7 +59,7 @@ export default function MyFiles() {
 
 文件夹排在前面。点击列标题会按该列排序，再次点击则反转顺序。如果要自己保存顺序，例如由服务器排序，请传入 `sort` 和 `onSort`。`sort={null}` 会保持传入的顺序。
 
-## 移动和上传 {#moving-and-uploading}
+## 移动和上传（FileBrowser） {#moving-and-uploading}
 
 传入 `onMove` 后，可以把文件拖到列表中的文件夹上。用手指则是滚动，而且并非每个人都能拖动，因此请在 `menu` 里也提供“移动”：打开一个带有文件夹 [`Tree`](./data.md) 的 `Dialog`。
 
@@ -86,7 +86,7 @@ export default function Upload({ files, send }: Props) {
 
 <!-- props: FileBrowser DroppedFile -->
 
-## 所选内容 {#what-is-chosen}
+## 所选内容（SelectionBar） {#what-is-chosen}
 
 `SelectionBar` 显示选择了多少个，以及可以对它们做的操作。没有选择时也请保留它：高度不变，列表就不会跳动，这时里面显示 `idle`。它也可以和 `DataTable` 一起使用。在手机上一行只放得下两个简短的操作，再多就会变高，其余的请放进 `Menu`。
 
@@ -127,7 +127,7 @@ export default function ChosenFiles() {
 
 <!-- props: SelectionBar -->
 
-## 查看内容 {#a-look-inside}
+## 查看内容（FilePreview） {#a-look-inside}
 
 `FilePreview` 在整个窗口中显示文件，并用按钮和方向键切换到其他文件。它只绘制外框。文件的内容由你按种类提供：[`Image`](./media.md)、[`PdfViewer`](../pdf.md)、[`Markdown`](../markdown.md)。
 
@@ -260,7 +260,7 @@ export default function Details() {
 
 <!-- props: FileContent FileItem -->
 
-## 大小 {#sizes}
+## 大小（FileThumbnail） {#sizes}
 
 `formatBytes` 按语言写出大小，例如 `1.8 MB`。1 kB 是 1,000 字节，与 Mac 和磁盘标签上的写法相同。Windows 按 1,024 计算，因此同一个文件显示的数字会小一些。`fileKind` 根据名称判断种类，`sortFiles` 按列表的顺序排列文件，用于依次查看它们的预览。
 
@@ -290,4 +290,4 @@ export default function Signs() {
 
 组件目录里有一个用这些组件搭建的示例：带有上级链接的文件夹、上传、共享、移动、回收站和预览。[复制它的文件](https://github.com/aozame-io/najimu/tree/main/apps/catalog/stories/screens/files)，并把你的请求写进 `useStorage.ts`。
 
-<!-- translated from: 102eae11c537 -->
+<!-- translated from: 02a562b9177a -->

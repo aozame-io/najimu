@@ -13,7 +13,7 @@ together, and an app carries only the parts it imports.
 - All of it behind a small button: `ColorPopover`
 - The colors made from one color, for a theme: `ColorScale`, `ColorHarmony`, `ColorContrast`
 
-## The ready-made picker
+## The ready-made picker (ColorPicker) {#the-ready-made-picker}
 
 ```tsx file=src/BrandColor.tsx live
 import { ColorPicker } from '@najimu/ui/react';
@@ -33,7 +33,7 @@ export default function BrandColor() {
 
 <!-- props: ColorPicker -->
 
-## A picker out of parts
+## A picker out of parts (ColorGroup) {#a-picker-out-of-parts}
 
 The group holds the color; the parts take nothing. Their order is the order on the page, and anything
 may go between them: a `Stack`, a heading, your own preview.
@@ -138,7 +138,7 @@ export default function OverlayColor() {
 
 <!-- props: ColorSample -->
 
-## Only a few colors
+## Only a few colors (ColorSwatches) {#only-a-few-colors}
 
 `ColorSwatches` also works without a group: give it `value` and `onChange` itself. Every color needs a
 name. The chosen one has a check mark, not only another border, and the arrow keys go through the colors.
@@ -165,7 +165,7 @@ Every other part works alone in the same way, for a single slider or a single fi
 
 <!-- props: ColorSwatches -->
 
-## The color as text
+## The color as text (ColorInput) {#the-color-as-text}
 
 `ColorInput` shows the color as `hex`, `rgb`, `hsl` or `oklch`, and reads all of them whichever it
 shows, so a color copied from a stylesheet can be pasted as it is. With `formats` it has a list to change
@@ -203,7 +203,7 @@ export default function CodeColor() {
 
 <!-- props: ColorEyeDropper -->
 
-## Behind a button
+## Behind a button (ColorPopover) {#behind-a-button}
 
 `ColorPopover` takes the place of the group: a small button with the color and its code, which opens
 the parts beside it. Use it in a form or a row of settings.
@@ -226,7 +226,7 @@ export default function CompactColor() {
 
 <!-- props: ColorPopover -->
 
-## Lighter and darker steps
+## Lighter and darker steps (ColorScale) {#lighter-and-darker-steps}
 
 `ColorScale` shows the steps of a color from the lightest to the darkest, each with its code: the
 colors a theme needs around one color. The color itself is one of the steps, at the place that fits how
@@ -246,7 +246,7 @@ is a button that takes its color. `colorScale('#5b5bd6', 11)` gives the same cod
 
 <!-- props: ColorScale -->
 
-## Colors that go together
+## Colors that go together (ColorHarmony) {#colors-that-go-together}
 
 `ColorHarmony` shows the colors that go with a color: the same saturation and brightness at other places
 on the wheel of hues, the one that `ColorWheel` shows. The color itself comes first. A gray has no hue,
@@ -277,7 +277,7 @@ without a screen.
 
 <!-- props: ColorHarmony -->
 
-## Whether text can be read
+## Whether text can be read (ColorContrast) {#whether-text-can-be-read}
 
 `ColorContrast` says whether text in a color can be read on the color in `against`: the contrast as
 WCAG 2.2 counts it, (L1 + 0.05) / (L2 + 0.05) with L1 the lighter of the two, from `1:1` for the same

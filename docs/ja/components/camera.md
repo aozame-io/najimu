@@ -4,7 +4,7 @@
 
 `PhotoCamera` は写真を撮り、`CodeScanner` は QR コードとバーコードを読み取ります。どちらもブラウザーの中で動き、写真も読み取った文字もアプリに渡すだけで、どこにも送りません。
 
-## 写真を撮る {#take-a-photo}
+## 写真を撮る（PhotoCamera） {#take-a-photo}
 
 ```tsx file=src/ReceiptPhoto.tsx
 import { PhotoCamera, type Photo } from '@najimu/media/react';
@@ -57,7 +57,7 @@ export default function TryCamera() {
 
 人の画像には [`AvatarUpload`](./cropping.md) を使います。カメラが付いていて、写真の切り抜きもできます。
 
-## コードを読み取る {#read-a-code}
+## コードを読み取る（CodeScanner） {#read-a-code}
 
 自分でコードを読み取れるブラウザーは一部だけで、Android の Chrome と、Mac の Chrome と Edge です。Windows の Chrome と Edge、Firefox、iPhone のすべてのブラウザーは読み取れません。そうしたブラウザーのために、読み取りのライブラリを読み込みます。次の例では [barcode-detector](https://github.com/Sec-ant/barcode-detector)（MIT）を使います。約 1 MB の WebAssembly が付いてきます。
 
@@ -214,4 +214,4 @@ export default function Mirror({ onPhoto }: { onPhoto: (picture: Blob) => void }
 
 <!-- props: CameraOptions CameraState PhotoOptions -->
 
-<!-- translated from: 78d15eb6b8f5 -->
+<!-- translated from: 0152d22725b0 -->

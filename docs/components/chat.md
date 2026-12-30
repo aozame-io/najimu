@@ -49,7 +49,7 @@ scrolls inside it, and the `ChatInput` stays below.
 
 <!-- props: Chat ChatMessages -->
 
-## Messages
+## Messages (ChatMessage) {#messages}
 
 A `ChatMessage` has the `name` of who wrote it. Screen readers say it before the text; it shows
 above the message with `named`, where more than two people write. `mine` puts the message of the
@@ -119,7 +119,7 @@ Older messages that are on their way go above the others: give `ChatMessages` `l
 `onRetry` when they did not come. They are not read to screen readers as new ones are. A button that asks for
 them goes in as its first child.
 
-## The field
+## The field (ChatInput) {#the-field}
 
 `ChatInput` grows with its text, up to twelve lines.
 
@@ -142,7 +142,7 @@ On a phone, the keyboard takes half of the screen:
 
 <!-- props: ChatInput -->
 
-## Files
+## Files (ChatAttachment) {#files}
 
 With `onFiles`, the field gets a button for files, and takes files that are pasted or dropped on it.
 The app keeps them, uploads them where it wants, and shows them in `attachments` until the message
@@ -210,7 +210,7 @@ export default function Attached() {
 
 <!-- props: ChatAttachment -->
 
-## Suggestions
+## Suggestions (ChatSuggestions) {#suggestions}
 
 `ChatSuggestions` shows things the person could say, as buttons: at the start of a conversation, or
 after an answer. `onChoose` gets the one that is pressed. Send it at once, or put it into the field

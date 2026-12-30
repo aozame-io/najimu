@@ -155,7 +155,7 @@ export default function Photo({ save }: { save: (picture: Blob) => Promise<void>
 - `Flip` mirrors it, `Undo` takes back one step, and `Reset` goes back to how it started
 - Screen readers hear what a change did: how large the picture is and how far it is turned
 
-### Your own buttons
+### Your own buttons (ImageCrop) {#your-own-buttons}
 
 `ImageCrop` is one way to draw it. `controls` has everything it does: `moveBy(x, y)` in widths of the frame, `zoomBy(times)`,
 `zoomTo(zoom)`, `turn(1)` and `turn(-1)` for quarter turns, `tiltTo(degrees)`, `flip()`, `setRatio(ratio)`, `undo()`, `reset()` and

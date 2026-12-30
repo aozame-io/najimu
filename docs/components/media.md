@@ -97,7 +97,7 @@ With `onRetry`, a button under the `alt` tries the same file again. Another `src
 
 <!-- props: Image ImageSource -->
 
-## Many pictures
+## Many pictures (Gallery) {#many-pictures}
 
 `Gallery` puts pictures in a grid, as many columns as fit. A press shows one large, and from there the others follow: with the
 buttons, the left and right arrow keys, or a finger. Escape, the button in the corner, or a press beside the picture closes it.
@@ -133,7 +133,7 @@ export default function Trip() {
 
 <!-- props: Gallery GalleryPicture -->
 
-## Slides
+## Slides (Carousel) {#slides}
 
 `Carousel` shows slides side by side that are scrolled through. A finger or the wheel moves it, and so do the buttons, the dots, and
 the arrow keys while the row has the focus. Nothing in it needs a swipe.
@@ -377,7 +377,7 @@ The same holds for pictures. As of December 2026:
 | HEIC                          | Safari 17 only. Elsewhere [with `@najimu/heic`](#photos-of-an-iphone) |
 | TIFF                          | Safari only. Elsewhere with a decoder, through `decode`               |
 
-## A video with a chat beside it
+## A video with a chat beside it (StageLayout) {#a-video-with-a-chat-beside-it}
 
 `StageLayout` puts something large beside something narrow, as on the page of a live video. `stage` is the large part, `aside` the one
 beside it, and the children go below. This one uses `@najimu/chat` too.
@@ -444,7 +444,7 @@ export default function LiveVideo() {
 
 <!-- props: StageLayout -->
 
-## A small window that keeps playing
+## A small window that keeps playing (MiniWindowHost) {#a-small-window-that-keeps-playing}
 
 `MiniWindowHost` keeps a video, a player or a call going in a corner while the person scrolls on or opens another page. It goes once
 around the pages, inside `UiProvider`. `useMiniWindow().show()` gives it what plays, and `MiniWindowSlot` marks the place of that

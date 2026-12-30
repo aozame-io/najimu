@@ -79,7 +79,7 @@ A `Track` has an `id` and a `title`, and may have `artist`, `album`, `artwork`, 
 - The button for the previous track goes back to the start of the track. Pressed in its first 3 seconds, it goes to the track
   before
 
-## The bar
+## The bar (PlayerBar) {#the-bar}
 
 `PlayerBar` shows the cover and the title, the buttons, the line of the track and the volume. Where it is narrower than 640px it
 shows the title, play and the next track, over a thin line of how far the track is. Give it `onOpen` there: the cover and the
@@ -92,7 +92,7 @@ title become a button that opens your larger view with the rest.
 
 <!-- props: PlayerBar Player -->
 
-## A list of tracks
+## A list of tracks (TrackList) {#a-list-of-tracks}
 
 ```tsx file=src/Album.tsx live
 import { TrackList, type Track } from '@najimu/media/react';
@@ -148,7 +148,7 @@ export default function Covers() {
 
 <!-- props: Cover -->
 
-## The large view
+## The large view (NowPlaying) {#the-large-view}
 
 `NowPlaying` is what the bar opens: the cover, the title, the line of the track and all buttons, and beside them the words of the
 song and what plays next. Where it is narrow, it is one column. The cover is a little smaller while nothing plays.
@@ -222,7 +222,7 @@ export default function Words() {
 
 <!-- props: Lyrics -->
 
-## Album cards
+## Album cards (AlbumCard) {#album-cards}
 
 `AlbumCard` is the card of an album, a playlist or an artist, for a grid or a row of them.
 

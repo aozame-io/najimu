@@ -29,7 +29,7 @@ export default function Links() {
 
 <!-- props: Link -->
 
-## 应用的页面 {#the-pages-of-an-app}
+## 应用的页面（NavList） {#the-pages-of-an-app}
 
 `NavList` 显示各个页面，页面之下还可以有页面。请用 `current` 标记当前打开的页面。
 
@@ -143,7 +143,7 @@ export default function ShopSidebar() {
 
 <!-- props: Sidebar -->
 
-## 当前位置 {#where-the-page-is}
+## 当前位置（Breadcrumbs） {#where-the-page-is}
 
 ```tsx file=src/Crumbs.tsx live
 import { Breadcrumbs } from '@najimu/ui/react';
@@ -166,7 +166,7 @@ export default function Crumbs() {
 
 <!-- props: Breadcrumbs -->
 
-## 长列表的分页 {#pages-of-a-long-list}
+## 长列表的分页（Pagination） {#pages-of-a-long-list}
 
 `href` 生成每一页的地址，所以链接在 JavaScript 加载之前就能使用。传入 `onChange` 后，由应用自己切换页面。
 
@@ -220,7 +220,7 @@ export default function Checkout() {
 
 <!-- props: Steps Step -->
 
-## 同一页面的不同视图 {#views-of-one-page}
+## 同一页面的不同视图（Tabs） {#views-of-one-page}
 
 `Tabs` 的 `id` 与 `TabPanel` 的 `tabs` 相同，这样视图就与它的标签关联起来：
 
@@ -314,7 +314,7 @@ export default function OwnTabs() {
 
 <!-- props: TabList Tab -->
 
-## 已打开的文件 {#files-that-are-open}
+## 已打开的文件（DocumentTabs） {#files-that-are-open}
 
 `DocumentTabs` 用标签页列出用户打开的内容，例如编辑器中的文件、笔记本中的页面。每个标签页都可以关闭，也可以调整顺序。
 
@@ -391,7 +391,7 @@ export default function OpenFiles() {
 
 <!-- props: DocumentTabs DocumentTab -->
 
-## 展开和收起 {#open-and-close}
+## 展开和收起（Accordion、Disclosure） {#open-and-close}
 
 `Disclosure` 隐藏只有部分读者需要的细节。`Accordion` 把几个放在一起。使用相同的 `name` 时，浏览器只让其中一个保持打开。两者都不需要 JavaScript。读者打开或关闭时会调用 `onToggle`。
 
@@ -414,4 +414,4 @@ export default function Questions() {
 
 <!-- props: Disclosure Accordion -->
 
-<!-- translated from: d2ba2b150f4f -->
+<!-- translated from: 2616824b4ea9 -->

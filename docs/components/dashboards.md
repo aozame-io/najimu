@@ -318,7 +318,7 @@ export function restore(all: ReadonlyMap<string, DashboardItem>, first: Dashboar
 Each widget loads its own data. Put a `Skeleton` in it while it waits and a `LoadError` when it fails, whose `onRetry` tries again.
 That way one slow number does not hold back the others. See [Feedback](./feedback.md#waiting).
 
-## The time that all of it shows
+## The time that all of it shows (TimeRangePicker) {#the-time-that-all-of-it-shows}
 
 `TimeRangePicker` chooses the time of a whole dashboard: the last while up to now, or from one time to another. `RefreshButton`
 fetches the numbers again, for a press or by itself.
@@ -380,7 +380,7 @@ For whole days, such as in a report, use [`DateRangePicker`](./dates.md#periods-
 
 <!-- props: TimeRangePicker RefreshButton -->
 
-## Logs and a search for them
+## Logs and a search for them (LogView, QueryField) {#logs-and-a-search-for-them}
 
 `LogView` shows the lines that a service writes, and `QueryField` asks for them.
 
@@ -469,7 +469,7 @@ them: show some thousand at most, and let people ask for a shorter time.
 
 <!-- props: QueryTerm -->
 
-## The parts of one request
+## The parts of one request (TraceView) {#the-parts-of-one-request}
 
 `TraceView` shows what a request was made of, and how long each part took. The long one that the others waited for stands out.
 
@@ -506,7 +506,7 @@ a [`FlameGraph`](../charts.md#where-the-time-went).
 
 <!-- props: TraceView TraceSpan -->
 
-## What is wrong, and the goal
+## What is wrong, and the goal (AlertList, ServiceGoal) {#what-is-wrong-and-the-goal}
 
 `AlertList` shows what is wrong, with what needs someone first. `ServiceGoal` shows how well a service keeps to its goal (an SLO), and
 how much may still go wrong until it is missed.

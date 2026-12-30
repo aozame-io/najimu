@@ -16,7 +16,7 @@
 
 2 つ合うなら、単純なほうにしてください。`Select` の使い方はだれでも知っていて、スマートフォンでは端末の一覧が出ます。
 
-## オンかオフか {#on-or-off}
+## オンかオフか（Switch） {#on-or-off}
 
 ```tsx file=src/Settings.tsx live
 import { Stack, Switch } from '@najimu/ui/react';
@@ -40,44 +40,55 @@ export default function Settings() {
 
 <!-- props: Switch -->
 
-## ラジオボタンとチェックボックス {#radio-buttons-and-checkboxes}
+## ラジオボタンとチェックボックス（Checkbox、Radio、Choice） {#radio-buttons-and-checkboxes}
 
-`Choice` が 1 つ分で、`Choices` がそれを並べます。まとまりの名前は [`Fieldset`](../forms.md#several-controls-one-question) で付けます。
+`Checkbox` と `Radio` が 1 つ分で、`Choices` がそれを並べます。種類を `type` で渡す `Choice` も同じものです。まとまりの名前は [`Fieldset`](../forms.md#several-controls-one-question) で付けます。
 
 ```tsx file=src/Toppings.tsx live
-import { Choice, Choices, Fieldset } from '@najimu/ui/react';
+import { Checkbox, Choices, Fieldset, Radio, Stack } from '@najimu/ui/react';
 import { useState } from 'react';
 
 const TOPPINGS = ['Cheese', 'Mushrooms', 'Olives'];
+const SIZES = ['Small', 'Large'];
 
 export default function Toppings() {
   const [chosen, setChosen] = useState(['Cheese']);
   return (
-    <Fieldset legend="Toppings">
-      <Choices inline>
-        {TOPPINGS.map((name) => (
-          <Choice
-            key={name}
-            type="checkbox"
-            name="topping"
-            value={name}
-            checked={chosen.includes(name)}
-            onChange={(on) =>
-              setChosen((all) => (on ? [...all, name] : all.filter((other) => other !== name)))
-            }
-          >
-            {name}
-          </Choice>
-        ))}
-      </Choices>
-    </Fieldset>
+    <Stack>
+      <Fieldset legend="Toppings">
+        <Choices inline>
+          {TOPPINGS.map((name) => (
+            <Checkbox
+              key={name}
+              name="topping"
+              value={name}
+              checked={chosen.includes(name)}
+              onChange={(on) =>
+                setChosen((all) => (on ? [...all, name] : all.filter((other) => other !== name)))
+              }
+            >
+              {name}
+            </Checkbox>
+          ))}
+        </Choices>
+      </Fieldset>
+      <Fieldset legend="Size">
+        <Choices inline>
+          {SIZES.map((name) => (
+            <Radio key={name} name="size" value={name} defaultChecked={name === 'Small'}>
+              {name}
+            </Radio>
+          ))}
+        </Choices>
+      </Fieldset>
+    </Stack>
   );
 }
 ```
 
-<!-- props: Choice Choices -->
+<!-- props: Choice Checkbox Radio Choices -->
 
-## カードの形の選択肢 {#choices-as-cards}
+## カードの形の選択肢（ChoiceCard） {#choices-as-cards}
 
 `ChoiceCard` は、ラジオボタンやチェックボックスをカードの形にしたものです。数が少なく、それぞれに 1 行の説明が要る選択肢に使います。カードのどこを押しても選べます。キーは中にある部品のキーと同じです。
 
@@ -116,7 +127,7 @@ export default function Plans() {
 
 <!-- props: ChoiceCard -->
 
-## 少しの中から 1 つ {#one-of-a-few}
+## 少しの中から 1 つ（SegmentedControl） {#one-of-a-few}
 
 ```tsx file=src/Period.tsx live
 import { SegmentedControl } from '@najimu/ui/react';
@@ -138,7 +149,7 @@ export default function Period() {
 
 <!-- props: SegmentedControl -->
 
-## 一覧から 1 つ {#one-out-of-a-list}
+## 一覧から 1 つ（Select、RichSelect） {#one-out-of-a-list}
 
 `Select` は、HTML と同じように `<option>` を受け取ります。`RichSelect` は項目のデータを受け取り、アイコン、2 行目、グループを付けられます。
 
@@ -184,7 +195,7 @@ export default function Plan() {
 
 <!-- props: Select RichSelect ListItem -->
 
-## ツリーから 1 つ {#one-out-of-a-tree}
+## ツリーから 1 つ（TreeSelect） {#one-out-of-a-tree}
 
 `TreeSelect` は、ツリーを開いて選ぶ欄です。ファイルの移動先のフォルダや、中にカテゴリーを持つカテゴリーを選ぶときに使います。選ばれているものまでの道は開いた状態で出ます。キーは [`Tree`](./data.md#folders) と同じです。`leavesOnly` を付けると、中にほかの項目を持つ項目は開閉するだけになります。
 
@@ -228,7 +239,7 @@ export default function MoveTo() {
 
 <!-- props: TreeSelect -->
 
-## いつも開いている一覧 {#a-list-that-is-always-open}
+## いつも開いている一覧（ListBox） {#a-list-that-is-always-open}
 
 ```tsx file=src/Views.tsx live
 import { FileTextIcon, GridIcon, MapPinIcon } from '@najimu/icons/react';
@@ -249,7 +260,7 @@ export default function Views() {
 
 <!-- props: ListBox -->
 
-## 打って探す {#find-by-typing}
+## 打って探す（ComboBox、MultiSelect） {#find-by-typing}
 
 `ComboBox` は 1 つ、`MultiSelect` はいくつも選べます。全角と半角、大文字と小文字は区別しません。日本語や中国語の変換中は、決まるまで待ちます。
 
@@ -434,4 +445,4 @@ export default function Review() {
 
 <!-- props: Rating -->
 
-<!-- translated from: 67c66bd52e3c -->
+<!-- translated from: 24e74a6b3768 -->
