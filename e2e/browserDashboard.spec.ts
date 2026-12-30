@@ -119,6 +119,22 @@ test.describe('a dashboard to put together', () => {
     await expect(widget(page, 'notes')).toBeVisible();
   });
 
+  test('should bring into sight what a press added, and show which one it is', async ({ page }) => {
+    await page.setViewportSize({ width: 1500, height: 420 });
+    await button(page, 'Add Notes').click();
+    const notes = widget(page, 'notes');
+    await expect(notes).toBeInViewport({ ratio: 0.95 });
+    const edge = (id: string): Promise<string> =>
+      widget(page, id)
+        .locator('[data-widget-content]')
+        .evaluate((el) => getComputedStyle(el.parentElement ?? el).borderTopColor);
+    const quiet = await edge('week');
+    await button(page, 'Add Notes').click();
+    await expect(widget(page, 'notes-2')).toBeInViewport({ ratio: 0.95 });
+    expect(await edge('notes-2')).not.toBe(quiet);
+    await expect.poll(() => edge('notes-2')).toBe(quiet);
+  });
+
   test('should leave some room between two widgets', async ({ page }) => {
     const [orders, week] = [await boxOf(widget(page, 'orders')), await boxOf(widget(page, 'week'))];
     expect(Math.round(week.x - orders.x - orders.width)).toBe(8);

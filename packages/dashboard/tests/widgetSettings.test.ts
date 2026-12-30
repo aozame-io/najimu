@@ -7,7 +7,7 @@ import { all, clear, named, one } from '../../../tests/stage';
 
 setupDom();
 const { jsx } = await import('../../../tests/preact');
-const { cells, contentOf, edit, field, panel, said, type } = await import('./widgetPage');
+const { cells, contentOf, edit, field, panel, said, type, widget } = await import('./widgetPage');
 
 afterEach(clear);
 
@@ -47,6 +47,24 @@ describe('the panel of a widget', () => {
     named('Edit Clock').click();
     await flush();
     expect(all('label').map((el) => el.textContent)).toEqual(['Title', 'Column', 'Row']);
+  });
+  test('adds one more like it, beside it, which is the one that is edited then', async () => {
+    const { last } = edit([
+      { id: 'a', widget: 'orders', title: 'Mine', column: 1, row: 1, settings: { days: 3 } },
+    ]);
+    named('Edit Mine').click();
+    await flush();
+    all('button')
+      .find((el) => el.textContent === 'Duplicate')
+      ?.click();
+    await flush();
+    expect(cells()).toEqual(['a 1,1 3x3', 'orders 4,1 3x3']);
+    expect(last()[1]).toMatchObject({ title: 'Mine', widget: 'orders', settings: { days: 3 } });
+    expect(said()).toBe('Mine added');
+    // The page draws it first
+    await waitFor(() => document.activeElement?.closest('[data-widget]') === widget('orders'));
+    await type('Title', 'Another');
+    expect(last().map(({ title }) => title)).toEqual(['Mine', 'Another']);
   });
   test('shows controls of the app too', async () => {
     const { last } = edit([{ id: 'm', widget: 'map', settings: { zoom: 2 } }], {

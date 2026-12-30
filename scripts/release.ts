@@ -9,21 +9,22 @@
  *   bun scripts/release.ts step-main          origin/main の版と比べて step する（lint:deps。npm を読めなければ飛ばす）
  *   bun scripts/release.ts published          今の版が npm に全部出ているか（yes / no。ci.yml）
  *   bun scripts/release.ts pack               出す形を dist/ に作り、出せる形か確かめる（mise run pack）
+ *   bun scripts/release.ts tarballs           pack が作ったものを tarball にして release-tarballs/ に置く（npm を使う）
  *   bun scripts/release.ts plan               今の版が npm にまだ無いかを見る（GITHUB_OUTPUT に publish）
  *   bun scripts/release.ts approved           正式版なら、その版の PR を人が承認したか確かめる（gh を使う）
- *   bun scripts/release.ts publish            まだ出ていないパッケージを npm に出す（先に pack しておく）
+ *   bun scripts/release.ts publish            まだ出ていないパッケージの tarball を npm に出す（先に tarballs で作っておく）
  *   bun scripts/release.ts release            タグ v<版> と GitHub のリリースを作る（無ければ。gh を使う）
  *   bun scripts/release.ts register           npm に無い名前を作り、release.yml を信頼させる（人が手元で）
  *
  * publish と release は「npm やタグの今の状態」を見て足りない分だけを行うので、途中で落ちても続きからやり直せる。
- * 依存のパッケージは使わない（release.yml の version・release ジョブは bun だけを入れて、bun install をしない）。
+ * 依存のパッケージは使わない（release.yml の version・publish・release ジョブは bun install をしない）。
  */
 /* oxlint-disable no-await-in-loop, no-restricted-syntax -- パッケージは 1 つずつ順に作って出す（並べると、どこで落ちたか読めない） */
 import { appendFile } from 'node:fs/promises';
 import { join, resolve } from 'node:path';
 
 import { approved } from './releaseApproval';
-import { pack, packed } from './releasePack';
+import { pack } from './releasePack';
 import {
   annotate,
   mainVersion,
@@ -33,6 +34,7 @@ import {
   versionsOf,
 } from './releasePackages';
 import { register } from './releaseRegister';
+import { checkedTarballs, makeTarballs } from './releaseTarballs';
 import { allowedNext, distTag, nextVersion, previousOf, VERSION_RE } from './releaseVersion';
 
 process.chdir(resolve(import.meta.dir, '..'));
@@ -198,20 +200,18 @@ async function publish(): Promise<boolean> {
   // 公開の直前にもう一度確かめる（だめなら、どれも出さない）
   const state = await published();
   if (!(await check()) || !(await mayPublish(state))) return false;
-  const order = await packed();
+  const order = await checkedTarballs();
   if (order === undefined) return false;
   // 来歴の証明（どのコミット・どのワークフローから作ったか）。npm は非公開リポジトリからのものを受け付けず、
   // 付けると公開ごと落ちるので、公開リポジトリのときだけ付ける（REPO_PRIVATE は release.yml が渡す）
   const provenance = process.env['REPO_PRIVATE'] === 'false' ? ['--provenance'] : [];
-  for (const { output, pkg } of order) {
-    if (!state.missing.includes(pkg.name)) {
-      console.log(`${pkg.name}@${pkg.version} は公開済み`);
+  const { version } = await manifest('.');
+  for (const { name, tarball } of order) {
+    if (!state.missing.includes(name)) {
+      console.log(`${name}@${version} は公開済み`);
       continue;
     }
-    const tag = distTag(pkg.version);
-    await Bun.$`npm publish --access public --ignore-scripts --tag ${tag} ${provenance}`.cwd(
-      output,
-    );
+    await Bun.$`npm publish ${tarball} --access public --ignore-scripts --tag ${distTag(version)} ${provenance}`;
   }
   return true;
 }
@@ -260,6 +260,7 @@ const commands: Record<string, ((arg: string | undefined) => Promise<boolean>) |
   'step-main': stepMain,
   published: isPublished,
   pack,
+  tarballs: makeTarballs,
   plan,
   approved,
   publish,
