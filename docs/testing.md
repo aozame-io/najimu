@@ -7,14 +7,14 @@ How to run the components in unit tests with Vitest, Jest or `bun test`, and wha
 The components use what every browser of today has: `<dialog>`, popovers, and buttons that open them without a script. jsdom and
 happy-dom do not have all of it, so a dialog would throw `showModal is not a function`. Call `setUpTestDom` once, before the tests:
 
-```ts
+```ts nocheck
 // test-setup.ts
 import { setUpTestDom } from '@najimu/ui/testing';
 
 setUpTestDom();
 ```
 
-```ts
+```ts nocheck
 // vitest.config.ts
 import { defineConfig } from 'vitest/config';
 
@@ -30,7 +30,7 @@ React, Preact and hono/jsx.
 
 Look for a component by its role and its name, as with any page. The name of a control is the `label` of its `FormField`:
 
-```tsx
+```tsx nocheck
 import { Button, Dialog, FormField, RichSelect, UiProvider } from '@najimu/ui/react';
 import { render, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';

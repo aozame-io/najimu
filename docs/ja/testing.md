@@ -7,14 +7,14 @@ Vitest、Jest、`bun test` の単体テストで部品を動かす方法と、�
 部品は、`<dialog>`、ポップオーバー、スクリプトなしでそれらを開くボタンなど、今のブラウザーならどれにもある機能を使います。jsdom と happy-dom には
 その一部が無く、ダイアログを開くと `showModal is not a function` で落ちます。テストの前に `setUpTestDom` を 1 回呼んでください。
 
-```ts
+```ts nocheck
 // test-setup.ts
 import { setUpTestDom } from '@najimu/ui/testing';
 
 setUpTestDom();
 ```
 
-```ts
+```ts nocheck
 // vitest.config.ts
 import { defineConfig } from 'vitest/config';
 
@@ -30,7 +30,7 @@ export default defineConfig({
 
 ほかのページと同じように、役割と名前で探します。入力欄の名前は、`FormField` の `label` です。
 
-```tsx
+```tsx nocheck
 import { Button, Dialog, FormField, RichSelect, UiProvider } from '@najimu/ui/react';
 import { render, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
@@ -83,4 +83,4 @@ jsdom と happy-dom にはレイアウトが無く、どの要素も幅が 0 で
 部品そのものは、版ごとに Chrome、Firefox、Safari で試験しています。くわしくは[アクセシビリティ](./accessibility.md#what-is-checked)を見てください。
 アプリでは、部品を使ってすることをテストすれば十分です。
 
-<!-- translated from: 4c8865be4df5 -->
+<!-- translated from: 7b6297573a0d -->

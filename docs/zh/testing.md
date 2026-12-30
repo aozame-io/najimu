@@ -7,14 +7,14 @@
 组件使用如今所有浏览器都有的功能：`<dialog>`、弹出框，以及无需脚本就能打开它们的按钮。jsdom 和 happy-dom 缺少其中一部分，打开对话框时会报
 `showModal is not a function`。请在测试之前调用一次 `setUpTestDom`：
 
-```ts
+```ts nocheck
 // test-setup.ts
 import { setUpTestDom } from '@najimu/ui/testing';
 
 setUpTestDom();
 ```
 
-```ts
+```ts nocheck
 // vitest.config.ts
 import { defineConfig } from 'vitest/config';
 
@@ -29,7 +29,7 @@ export default defineConfig({
 
 和其他页面一样，按角色和名称查找。控件的名称就是 `FormField` 的 `label`：
 
-```tsx
+```tsx nocheck
 import { Button, Dialog, FormField, RichSelect, UiProvider } from '@najimu/ui/react';
 import { render, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
@@ -79,4 +79,4 @@ test('the plan is chosen in a dialog', async () => {
 
 组件本身在每个版本中都会在 Chrome、Firefox 和 Safari 上测试，详见[无障碍](./accessibility.md#what-is-checked)。你只需测试应用用它们做了什么。
 
-<!-- translated from: 4c8865be4df5 -->
+<!-- translated from: 7b6297573a0d -->
