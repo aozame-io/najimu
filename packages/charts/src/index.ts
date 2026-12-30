@@ -4,6 +4,7 @@
  */
 export { BarChart, type BarChartProps } from './barChart';
 export { BarList, type BarListItem, type BarListProps } from './barList';
+export { BoxPlot, type BoxPlotProps, type BoxPlotRow } from './boxPlot';
 export { Candlestick, type Candle, type CandlestickProps } from './candlestick';
 export { ChartStyles, type ChartStylesProps } from './chartStyles';
 export type { ChartColor, ChartFormat, ChartItem, ChartMark, ChartRow, ChartSeries } from './data';
@@ -46,4 +47,5 @@ export type {
   TimeStat,
 } from './timeSeriesProps';
 export { Treemap, type TreemapItem, type TreemapProps } from './treemap';
+export { Waterfall, type WaterfallChange, type WaterfallProps } from './waterfall';
 export { chartsJa, chartsZhHans } from './words';

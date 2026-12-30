@@ -3164,4 +3164,30 @@ export const PROPS_ZH: Readonly<Record<string, string>> = {
     '绘制的位置：仪表盘上、整个页面上（`enlargeable`），或列表中的小图片。',
   '`fill`: as high as what the list is in, with as many rows as fit into it, from the top. It has to have a height, as a widget of a dashboard does. Screen readers get all rows. Left out, all of them show.':
     '`fill`：与所在位置同高，从上往下只显示放得下的行。该位置必须有高度，例如仪表盘的小组件。屏幕阅读器可以读到所有行。省略时显示所有行。',
+  'One for each kind that is compared, in the order they are shown.':
+    '每个要比较的类别一项，按此顺序显示。',
+  'What the numbers are of.': '是什么的数字。',
+  'All of its numbers, in any order. The chart works out the rest.':
+    '该类别的全部数字，顺序不限。其余由图表算出。',
+  'The address of its page: the name is then a link.': '其页面的地址。传入后名称会成为链接。',
+  'A logarithmic value axis, for numbers from very small to very large, such as waiting times. Those not above zero are at its start.':
+    '数值轴使用对数刻度，适合等待时间等从很小到很大的数字。不大于零的数字放在轴的起点。',
+  'The heading of the first column of the table: what the rows are, such as `Kind`.':
+    '表格第一列的标题：各行是什么，例如 `种类`。',
+  'What changed.': '什么发生了变化。',
+  'By how much: above zero for more, below zero for less.': '变化了多少：增加为正数，减少为负数。',
+  "What it was before: `{ label: 'Last week', value: 120 }`. Left out, the changes start at zero.":
+    "变化之前的数字：`{ label: '上周', value: 120 }`。省略时从零开始。",
+  'The changes, in the order they are shown. Up to about ten; put the small ones together.':
+    '各项增减，按显示顺序排列。最多十项左右，较小的请合并成一项。',
+  'The name of the last bar, such as `This week`. Its number is the start and all changes together.':
+    '最后一根柱子的名称，例如 `本周`。其数字是起始数字与全部增减之和。',
+  'How numbers are written: options of `Intl.NumberFormat`, or a function. Changes get a plus or a minus.':
+    '数字的写法：`Intl.NumberFormat` 的选项或函数。增减会带上加号或减号。',
+  'The number where the bars start. Left out, zero, unless the changes would then be too small to see. The first and the last bar fade out where they are cut off.':
+    '柱子起始处的数字。省略时为零，但若增减会因此小到看不清，则从中间的数字开始。第一根和最后一根柱子在截断处渐隐。',
+  'The color of what got more. Left out, the first of the chart colors.':
+    '增加部分的颜色。省略时为第一种图表颜色。',
+  'The color of what got less. Left out, the second of the chart colors.':
+    '减少部分的颜色。省略时为第二种图表颜色。',
 };

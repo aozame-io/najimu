@@ -3288,4 +3288,32 @@ export const PROPS_JA: Readonly<Record<string, string>> = {
     '描く場所。ダッシュボードの上、ページ全体（`enlargeable`）、一覧の小さい画像のどれかです。',
   '`fill`: as high as what the list is in, with as many rows as fit into it, from the top. It has to have a height, as a widget of a dashboard does. Screen readers get all rows. Left out, all of them show.':
     '`fill` にすると、置いた所と同じ高さになり、上から入る行だけを出します。置く所には、ダッシュボードのウィジェットのように決まった高さが要ります。スクリーンリーダーは全部の行を読みます。省くと全部の行を出します。',
+  'One for each kind that is compared, in the order they are shown.':
+    '比べる種類ごとに 1 つ。この順に並びます。',
+  'What the numbers are of.': '何の数か。',
+  'All of its numbers, in any order. The chart works out the rest.':
+    'その種類の数を全部。順番は自由です。中央値などはチャートが求めます。',
+  'The address of its page: the name is then a link.':
+    'そのページのアドレス。渡すと名前がリンクになります。',
+  'A logarithmic value axis, for numbers from very small to very large, such as waiting times. Those not above zero are at its start.':
+    '値の軸を対数にします。待ち時間のように、とても小さい数からとても大きい数まである場合に使います。0 以下の数は軸の始まりに置きます。',
+  'The heading of the first column of the table: what the rows are, such as `Kind`.':
+    '表の最初の列の見出し。行が何かを表す言葉。`種類` など。',
+  'What changed.': '何が変わったか。',
+  'By how much: above zero for more, below zero for less.':
+    'どれだけ変わったか。増えたら正の数、減ったら負の数。',
+  "What it was before: `{ label: 'Last week', value: 120 }`. Left out, the changes start at zero.":
+    "変わる前の数: `{ label: '先週', value: 120 }`。省くと、増減は 0 から始まります。",
+  'The changes, in the order they are shown. Up to about ten; put the small ones together.':
+    '増減を、見せる順に。10 個くらいまでにし、小さいものは 1 つにまとめてください。',
+  'The name of the last bar, such as `This week`. Its number is the start and all changes together.':
+    '最後の棒の名前。`今週` など。数は、最初の数にすべての増減を足したものになります。',
+  'How numbers are written: options of `Intl.NumberFormat`, or a function. Changes get a plus or a minus.':
+    '数の書き方。`Intl.NumberFormat` のオプションか関数。増減にはプラスかマイナスが付きます。',
+  'The number where the bars start. Left out, zero, unless the changes would then be too small to see. The first and the last bar fade out where they are cut off.':
+    '棒が始まる数。省くと 0 です。ただし、それでは増減が小さすぎて見えないときは、途中の数から始めます。最初と最後の棒は、切れている端がぼやけます。',
+  'The color of what got more. Left out, the first of the chart colors.':
+    '増えたものの色。省くと、チャートの 1 番目の色。',
+  'The color of what got less. Left out, the second of the chart colors.':
+    '減ったものの色。省くと、チャートの 2 番目の色。',
 };
