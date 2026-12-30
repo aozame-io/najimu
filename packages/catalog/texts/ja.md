@@ -2250,6 +2250,11 @@ Web アプリをホーム画面や Dock に追加する手順です。追加の�
 - 選んだタブの中身は `TabPanel` に入れ、`Tabs` の `id` を `tabs` に渡して結ぶ
 - Tab キーで行くのは選んだタブだけ。左右の矢印・Home・End で、ほかのタブを選ぶ
 - 幅が足りなければ横にスクロールする
+- `vertical` を付けると、中身の横に縦に並ぶ
+
+## components-tabs--vertical
+
+中身の横に縦に並べる。上下の矢印キーで動く。
 
 ## components-tabs--disabled
 

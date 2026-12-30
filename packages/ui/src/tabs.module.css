@@ -61,6 +61,31 @@
   background: var(--najimu-bar-selected);
 }
 
+/* One below the other: the line is on the side of the view, and so is the one of the chosen tab */
+.tabs[aria-orientation="vertical"] {
+  flex-direction: column;
+  padding: 0;
+  overflow: hidden auto;
+  overscroll-behavior: contain auto;
+  border-inline-end: 1px solid var(--najimu-border);
+  border-bottom: 0;
+}
+
+[aria-orientation="vertical"] > .tab {
+  height: auto;
+  min-height: var(--najimu-control-m);
+  padding-block: var(--najimu-space-2xs);
+  padding-inline-end: var(--najimu-space-l);
+  text-align: start;
+}
+
+[aria-orientation="vertical"] > .tab.is-active::after {
+  inset-block: 0;
+  inset-inline: auto 0;
+  width: 3px;
+  height: auto;
+}
+
 /* High contrast: backgrounds are not drawn */
 @media (forced-colors: active) {
   .tab.is-active::after {

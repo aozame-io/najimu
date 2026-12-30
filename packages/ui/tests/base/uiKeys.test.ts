@@ -27,7 +27,7 @@ const focused = (): string => document.activeElement?.textContent ?? '';
 
 describe('tabs', () => {
   const chosen: string[] = [];
-  const row = (style = ''): HTMLElement => {
+  const row = (style = '', orientation?: 'vertical'): HTMLElement => {
     chosen.length = 0;
     const tab = (title: string, disabled = false): HTMLElement =>
       h(
@@ -44,7 +44,14 @@ describe('tabs', () => {
         },
         title,
       );
-    const el = h('div', { role: 'tablist', style }, tab('A'), tab('B', true), tab('C'), tab('D'));
+    const el = h(
+      'div',
+      { role: 'tablist', 'aria-orientation': orientation, style },
+      tab('A'),
+      tab('B', true),
+      tab('C'),
+      tab('D'),
+    );
     document.body.append(el);
     el.querySelector('button')?.focus();
     return el;
@@ -72,6 +79,18 @@ describe('tabs', () => {
     expect(chosen).toEqual(['C']);
     press('ArrowRight');
     expect(chosen).toEqual(['C', 'A']);
+  });
+
+  test('one below the other, the up and down arrows go on, and the others are left to the page', () => {
+    row('', 'vertical');
+    ['ArrowDown', 'ArrowDown', 'ArrowDown', 'ArrowUp', 'Home'].forEach((key) => {
+      press(key);
+    });
+    expect(chosen).toEqual(['C', 'D', 'A', 'D', 'A']);
+    expect([press('ArrowRight'), press('ArrowLeft')]).toEqual([true, true]);
+    row();
+    expect([press('ArrowDown'), press('ArrowUp')]).toEqual([true, true]);
+    expect(chosen).toEqual([]);
   });
 
   test('other keys and shortcuts are left to the page', () => {

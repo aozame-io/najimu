@@ -250,6 +250,33 @@ export default function OrderTabs() {
 
 `disabled: true` の項目は並びに残りますが、選べません。矢印キーはその項目を飛ばします。
 
+`vertical` を付けると、タブは中身の横に縦に並びます。上下の矢印キーで動き、縦の並びであることは読み上げでも伝わります。スマホでは横に中身を置く幅が足りないので、`vertical` を外してください。
+
+```tsx file=src/SideTabs.tsx live
+import { Stack, TabPanel, Tabs } from '@najimu/ui/react';
+import { useState } from 'react';
+
+const PARTS = [
+  { id: 'general', title: 'General' },
+  { id: 'opening', title: 'Opening hours' },
+  { id: 'payment', title: 'Payment' },
+] as const;
+
+type Part = (typeof PARTS)[number]['id'];
+
+export default function SideTabs() {
+  const [part, setPart] = useState<Part>('general');
+  return (
+    <Stack row align="start" gap="l" style={{ alignItems: 'flex-start' }}>
+      <Tabs vertical id="shop" label="Shop" items={PARTS} selected={part} onSelect={setPart} />
+      <TabPanel tabs="shop" selected={part}>
+        {PARTS.find(({ id }) => id === part)?.title}
+      </TabPanel>
+    </Stack>
+  );
+}
+```
+
 <!-- props: Tabs TabPanel -->
 
 `TabList` と `Tab` は、タブの並びと 1 つのタブです。タブの中に自分で描いたものを入れるときなど、`Tabs` の props では足りないときに使います。どれを選んでいるかとパネルは、アプリが受け持ちます。
@@ -388,4 +415,4 @@ export default function Questions() {
 
 <!-- props: Disclosure Accordion -->
 
-<!-- translated from: 627f8d705f75 -->
+<!-- translated from: 6d5249de8992 -->

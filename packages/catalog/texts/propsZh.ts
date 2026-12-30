@@ -3150,6 +3150,8 @@ export const PROPS_ZH: Readonly<Record<string, string>> = {
   'Its name, such as that of the file. A long one ends with dots, and the tooltip has all of it.':
     '名称，例如文件名。过长时以“…”缩短，完整内容显示在工具提示中。',
   'Before the title.': '放在名称前面的内容。',
+  'One below the other, at the side of the view: the up and down arrows go through them then. For a few views with longer names, where the window is wide.':
+    '在内容旁边纵向排列，用上下方向键移动。适合在较宽的窗口中切换几个名称较长的视图。',
   'Marks it with a dot: closing it now would lose something.': '加上圆点标记：现在关闭会丢失内容。',
   'The height of the plot in pixels, without the names below it. Left out, 200. `fill` takes the height of what the chart is in, which has to have one, as a widget of a dashboard does.':
     '绘图区的高度（像素），不含下方的名称。省略时为 200。`fill` 会占满所在位置的高度，该位置必须有自己的高度，例如仪表盘的小组件。',
