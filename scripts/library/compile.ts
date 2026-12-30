@@ -80,9 +80,11 @@ const SMALLER = {
   emitDCEAnnotations: true,
 } satisfies Partial<Bun.BuildConfig>;
 
+/** Bun would put its own value here. Whether an app is in development only the bundler of the app knows. */
+const LEFT_TO_THE_APP = { 'process.env.NODE_ENV': 'process.env.NODE_ENV' };
 /** The files of a build: name → text. */
 export async function outputs(config: Bun.BuildConfig): Promise<Map<string, string>> {
-  const { outputs: files } = await Bun.build({ ...SMALLER, ...config });
+  const { outputs: files } = await Bun.build({ ...SMALLER, define: LEFT_TO_THE_APP, ...config });
   if (files.length === 0) throw new Error('nothing was built');
   return new Map(
     await Promise.all(

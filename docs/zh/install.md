@@ -64,6 +64,16 @@ createRoot(document.querySelector('#root')!).render(
 
 应用的[语言和地区](./languages.md)以及[主题](./theming.md#light-and-dark)也传给它。不传时，组件使用英文和浅色主题。
 
+日文或中文的应用还要用 `words` 传入文字。只传 `locale` 时，变化的只有日期和数字，组件仍会用英文显示 `Required` 等文字。
+
+```tsx
+import { ja, UiProvider } from '@najimu/ui/react';
+
+<UiProvider locale="ja-JP" words={{ ja }}>
+```
+
+忘记传入时，开发期间控制台会给出提示。
+
 样式随组件一起引入：打包工具只会加入你用到的组件的样式。为此，请按名称导入组件。使用 `import * as ui` 或 `export *` 时，Bun 会加入所有组件的样式；esbuild 则无论怎么写都会全部加入。由 Hono 在服务器上绘制页面时，`UiProvider` 会把样式写进页面。
 
 <!-- props: UiProvider Tokens -->
@@ -161,4 +171,4 @@ Najimu 面向最新的 Chrome、Edge、Firefox 和 Safari。对于更早的浏�
 
 渲染一个 `Button`。如果它看起来是浏览器的原生按钮，说明缺少样式：使用 Hono 时请检查 `UiProvider`，其他情况请检查打包工具能否处理包所导入的 CSS。如果深色主题下页面仍是白色，说明缺少 `body` 的规则。
 
-<!-- translated from: 343a791b8bef -->
+<!-- translated from: 69d8998ac3dd -->
