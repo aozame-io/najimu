@@ -3,7 +3,9 @@
 import { CheckIcon } from '#icons';
 
 import { inkOn, parseCode } from '../../src/colorSpaces';
+import { cx } from '../../src/dom';
 import { radioForKey } from '../../src/keys';
+import { sizeClass, type Size } from '../../src/look';
 import type { FieldKeyEvent } from '../forms/input';
 import { Icon } from '../icons/icon';
 import { ariaBool } from '../lib/aria';
@@ -17,6 +19,8 @@ export type ColorSwatchesProps = OwnColor & {
   label: string;
   /** The colors, each with a name that is said and shown on hover: `{ value: '#0f7b4d', title: 'Green' }`. */
   swatches: readonly ColorSwatch[];
+  /** `s` for a narrow bar. A finger gets larger ones. */
+  size?: Size | undefined;
 };
 
 /**
@@ -24,7 +28,7 @@ export type ColorSwatchesProps = OwnColor & {
  * is chosen has a check mark. The Tab key comes to it once, the arrow keys go through the colors.
  * Alone, it is the whole picker; in a `ColorGroup` the other parts go on from the color taken.
  */
-export function ColorSwatches({ label, swatches, ...given }: ColorSwatchesProps) {
+export function ColorSwatches({ label, swatches, size, ...given }: ColorSwatchesProps) {
   const { code, setCode } = useColor(given);
   const chosen = swatches.findIndex((swatch) => parseCode(swatch.value) === code);
   const onKey = (e: FieldKeyEvent): void => {
@@ -32,7 +36,7 @@ export function ColorSwatches({ label, swatches, ...given }: ColorSwatchesProps)
     if (next !== undefined) setCode(swatches[next]?.value ?? code);
   };
   return (
-    <span className={s['swatches']} role="radiogroup" aria-label={label}>
+    <span className={cx(s['swatches'], sizeClass(size))} role="radiogroup" aria-label={label}>
       {swatches.map((swatch, i) => (
         <button
           key={swatch.value}

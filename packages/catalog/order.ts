@@ -108,6 +108,7 @@ export const ORDER: StorySortOrder = [
     'TimeSelect',
     // Files, and things to drag
     'DropZone',
+    'FileButton',
     'UploadList',
     'DragArea',
     // Colors, emoji and icons
@@ -128,6 +129,7 @@ export const ORDER: StorySortOrder = [
     'DataGrid',
     'FilterBar',
     'List',
+    'RowButton',
     'DataList',
     'SortableList',
     'VirtualList',
@@ -195,6 +197,7 @@ export const ORDER: StorySortOrder = [
     'QrCode',
     'Barcode',
     'LinkCard',
+    'PictureCard',
     'ShareImage',
   ],
   'Files and documents',

@@ -2363,12 +2363,17 @@ Web アプリをホーム画面や Dock に追加する手順です。追加の�
 
 - `ToolButton` はアイコンだけ。`label` にはショートカットも添える（`Zoom in [⌥ +]`）
 - 1 つ選ぶなら `ToolSelect`、いくつも選ぶなら `ToolMenu`。`MenuField` で、チェックボックスの下に欄を置ける
-- `ToolButton` に無い属性（`aria-expanded` など）が要るときは `Tool`。大きさは同じで、中身はアイコンだけ
+- `ToolButton` に無い属性（`aria-expanded` など）が要るときは `Tool`。高さは同じで、中身はアイコンか短い言葉
+- 狭いバーでは `size="s"`。指で使う画面では高めのまま
 - 役割の違うまとまりの間にだけ `ToolSeparator` を置く
 
 ## components-toolbar--fields
 
 チェックボックスの下に欄を並べるとき。選んでも閉じないので、いくつも続けて変えられる。
+
+## components-toolbar--small
+
+狭いバーや、行の終わりに置くとき。
 
 ## components-toolbar--icon-only
 
@@ -4016,3 +4021,60 @@ JSON ではないファイルです。誤りの場所を出します。
 ## components-widgetdashboard--no-widgets
 
 ウィジェットが無いときは `empty` が出ます。
+
+## components-rowbutton
+
+全体を押せる行です。幅は置いた場所いっぱいになります。
+
+- `current` はいま表示しているもの、`pressed` はオンのままのもの。どちらも読み上げで伝わる
+- 長い題名は次の行に続く。`truncate` を付けると「…」で終わる
+- `actions` は、行の終わりに置く別のボタン
+- `onPointerDown` など `<button>` の属性は、中のボタンに渡る
+- たくさん並べるなら `List` の中に置く。ページへ移る行は `NavList`
+
+## components-rowbutton--in-a-list
+
+2 行目と、行の終わりの別のボタン。行を押すと、そこへ移ります。
+
+## components-rowbutton--truncated
+
+長い題名は「…」で終わり、全体はツールチップに出ます。
+
+## components-rowbutton--pressed
+
+もう一度押すまで、それぞれオンのままです。
+
+## components-rowbutton--small
+
+狭いパネルのとき。指で使う画面では、マウスのときより行が高くなります。
+
+## components-picturecard
+
+上に絵、下に名前があり、全体を押せるカードです。ひな形、スライド、テーマなどに使います。
+
+- `current` はいま表示しているもの、`pressed` は選んだもの。どちらも線が太くなる
+- 絵は目で見る人のためだけのもの。何の絵かは言葉でも書く
+- `onPointerDown` や `onKeyDown` など `<button>` の属性を渡せる。ドラッグするときに使う
+- 幅は置いた場所いっぱい。`Grid` の中に並べる
+- フォームで 1 つ選ぶなら `ChoiceCard`
+
+## components-picturecard--current
+
+押すと、そこへ移ります。
+
+## components-picturecard--pressed
+
+選んだものは、押したままになります。
+
+## components-filebutton
+
+ファイルを選ぶ窓を開く `Button` です。
+
+- `onFiles` には `accept` に合うものが渡る。合わないものは `onRefuse` へ。`Notice` で知らせる
+- サーバーでも必ず確かめる。種類はファイルの名前から決まるだけ
+- 見た目は `Button` と同じで、`emphasis`、`size`、`busy` も使える
+- フォームで送るなら `FileField`、ファイルを落とす場所なら `DropZone`
+
+## components-dialog--fullscreen
+
+画面いっぱいに出します。再生や発表に使います。題名は読み上げだけに伝わります。

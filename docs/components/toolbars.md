@@ -80,6 +80,8 @@ export default function ViewTools() {
 }
 ```
 
+All tools take `size="s"`, for a narrow bar or the end of a row. Under a finger they stay large enough to hit.
+
 <!-- props: ToolButton ToolLink ToolMenu MenuField Tool -->
 
 ## One value in a bar

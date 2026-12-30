@@ -3162,4 +3162,39 @@ export const PROPS_ZH: Readonly<Record<string, string>> = {
     '绘制的位置：仪表盘上、整个页面上（`enlargeable`），或列表中的小图片。',
   '`fill`: as high as what the list is in, with as many rows as fit into it, from the top. It has to have a height, as a widget of a dashboard does. Screen readers get all rows. Left out, all of them show.':
     '`fill`：与所在位置同高，从上往下只显示放得下的行。该位置必须有高度，例如仪表盘的小组件。屏幕阅读器可以读到所有行。省略时显示所有行。',
+  'More than one file at a time.': '一次可以选择多个文件。',
+  'The files that were chosen. Look at them on the server too: the type comes from the name.':
+    '选中的文件。请在服务器上也检查一次：类型只由文件名决定。',
+  'Files that `accept` does not name, which the window of the system lets people choose. Say so.':
+    '不符合 `accept` 的文件，在系统的窗口中也可能选到。请告知用户。',
+  'Of its title: `s` for a narrow panel. What is in it stays as it is.':
+    '标题的大小。较窄的面板使用 `s`。其中内容的大小不变。',
+  'The name of what the row stands for.': '这一行所代表的内容的名称。',
+  'A second line, smaller: when it was changed, how much is in it.':
+    '较小的第二行：修改时间、内容多少等。',
+  'Before the words: an icon or a small picture.': '文字前面的图标或小图片。',
+  'The one that is shown or worked on now.': '当前显示或正在处理的项。',
+  'On or off, for a row that stays pressed. Leave it out for one that only does something.':
+    '开或关，用于保持按下的行。只执行操作的行请省略。',
+  'Ends a long title and second line with dots. Left out, they go on in the next line.':
+    '较长的标题和第二行以省略号结尾。省略时会换行。',
+  'Buttons of their own at the end of the row: an `IconButton`, a `Menu`.':
+    '行末尾的独立按钮：`IconButton`、`Menu` 等。',
+  '`s` makes the button and the items lower, for a narrow bar. A finger gets higher ones.':
+    '`s` 会让按钮和各项变矮，用于较窄的工具栏。用手指操作时会更高。',
+  '`s` makes the items lower. A finger gets higher ones.': '`s` 会让各项变矮。用手指操作时会更高。',
+  '`s` for a narrow bar. A finger gets larger ones.': '较窄的工具栏使用 `s`。用手指操作时会更大。',
+  'All of the window, without a frame or space around what is in it: to play something, to present. The title is for screen readers alone then. Phones have no Escape: put a button with `closes` in it.':
+    '占满整个窗口，没有边框和留白，用于播放或演示。这时标题只给屏幕阅读器。手机没有 Escape，请在其中放一个带 `closes` 的按钮。',
+  'What it looks like: an `<img alt="">`, an `<svg>`. Screen readers hear only the words.':
+    '表示外观的图片：`<img alt="">`、`<svg>` 等。屏幕阅读器只读文字。',
+  'Its name, below the picture.': '图片下方的名称。',
+  'A second line, smaller: when it was changed, how many pages it has.':
+    '较小的第二行：修改时间、页数等。',
+  'The shape of the picture, its width by its height: `4 / 3`. `16 / 9`, unless it is given.':
+    '图片的宽高比（宽 ÷ 高），例如 `4 / 3`。省略时为 `16 / 9`。',
+  'On or off, for one that stays chosen. Leave it out for one that only does something.':
+    '开或关，用于保持选中的项。只执行操作的项请省略。',
+  '`s` for a narrow bar or the end of a row. A finger gets a higher one.':
+    '较窄的工具栏或行的末尾使用 `s`。用手指操作时会更高。',
 };

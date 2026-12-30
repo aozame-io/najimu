@@ -16,7 +16,7 @@ also has a table of the props, made from the source.
 ## Type something
 
 - `TextField`, `TextArea`, `NumberField`, `SearchField`, `SearchBox`, `PasswordField`, `CodeField`, `InlineEdit`: [Text and numbers](./text-fields.md)
-- `FileField`, `DropZone`, `UploadList`: [Text and numbers](./text-fields.md#files)
+- `FileField`, `FileButton`, `DropZone`, `UploadList`: [Text and numbers](./text-fields.md#files)
 - `DateField`, `TimeField`, `TimeSelect`, `MonthSelect`, `DatePicker`, `DateRangePicker`, `DateTimePicker`, `Calendar`, `RangeCalendar`: [Dates and times](./dates.md)
 - `FormField`, `Fieldset`, labels, hints and errors: [Forms](../forms.md)
 - `Chat`, `ChatMessages`, `ChatMessage`, `ChatInput`, `ChatAttachment`, `ChatSuggestions`: [Chat](./chat.md)
@@ -66,7 +66,7 @@ also has a table of the props, made from the source.
 
 ## Show data
 
-- `Table`, `DataTable`, `FilterBar`, `DataGrid`, `DataList`, `Tree`, `VirtualList`, `SortableList`, `Board`, `Tags`, `Stat`, `Timeline`, `EventTimeline`: [Data](./data.md)
+- `Table`, `DataTable`, `FilterBar`, `DataGrid`, `DataList`, `Tree`, `VirtualList`, `SortableList`, `RowButton`, `Board`, `Tags`, `Stat`, `Timeline`, `EventTimeline`: [Data](./data.md)
 - `FileBrowser`, `FilePreview`, `FileContent`, `FileThumbnail`, `SelectionBar`: [Files](./files.md)
 - `FontViewer`: [Fonts](./fonts.md)
 - `CsvViewer`, `JsonViewer`, `SheetView`: [Viewers for CSV and JSON](./viewers.md)
@@ -87,7 +87,7 @@ also has a table of the props, made from the source.
 
 ## Arrange the page
 
-- `AppLayout`, `Splitter`, `Stack`, `Grid`, `Card`, `AspectRatio`, `Heading`, `Separator`, `Muted`, `VisuallyHidden`: [Layout](./layout.md)
+- `AppLayout`, `Splitter`, `Stack`, `Grid`, `Card`, `PictureCard`, `AspectRatio`, `Heading`, `Separator`, `Muted`, `VisuallyHidden`: [Layout](./layout.md)
 - `Frame`, `useFrameLink`, `connectParent`: [Frames](./frames.md)
 - `DeviceFrame`, `DeviceArt`, `TurnPad`, `devices`: [Device frames](./devices.md)
 - `CodeRunner`, `runCode`: [Running code](./code-runner.md)

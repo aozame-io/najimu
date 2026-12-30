@@ -568,6 +568,49 @@ export default function Tasks() {
 
 <!-- props: List -->
 
+### Rows to press
+
+`RowButton` is a row that is pressed as a whole: a page, a layer, a comment. It is as wide as its place, and what stands in it is its second line.
+
+```tsx file=src/Pages.tsx live
+import { FileIcon, TrashIcon } from '@najimu/icons/react';
+import { IconButton, List, RowButton } from '@najimu/ui/react';
+import { useState } from 'react';
+
+const PAGES = [
+  { id: 'cover', title: 'Cover', changed: 'Changed today' },
+  { id: 'prices', title: 'Prices for the summer', changed: 'Changed yesterday' },
+  { id: 'contact', title: 'How to find us', changed: 'Changed in May' },
+];
+
+export default function Pages() {
+  const [current, setCurrent] = useState('cover');
+  return (
+    <List label="Pages" items={PAGES}>
+      {({ id, title, changed }) => (
+        <RowButton
+          icon={<FileIcon />}
+          title={title}
+          current={id === current}
+          onClick={() => setCurrent(id)}
+          actions={<IconButton icon={<TrashIcon />} label={`Delete ${title}`} />}
+        >
+          {changed}
+        </RowButton>
+      )}
+    </List>
+  );
+}
+```
+
+- `current` marks the one that is shown now, and `pressed` one that stays on until it is pressed again. Screen readers hear both
+- `actions` are buttons of their own at the end. A press on them is none on the row
+- A long title goes on in the next line. With `truncate` it ends with dots, and the whole of it is in the tooltip
+- `size="s"` is for a narrow panel. Under a finger the rows stay higher
+- Rows that lead to other pages are links: use a [`NavList`](./navigation.md)
+
+<!-- props: RowButton -->
+
 ## Thousands of rows
 
 `VirtualList` only draws what is in sight. All rows have the same height.

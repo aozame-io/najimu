@@ -162,6 +162,32 @@ export default function Rename() {
 - It may also be on the page only while it is open: `{open && <Dialog title="Rename the file" open onClose={() => setOpen(false)}>…</Dialog>}`. The focus goes back all the same
 - The button that goes on is the last one in `DialogActions`
 
+### All of the window
+
+With `fullscreen` a dialog fills the window, without a frame or space around what is in it: to play something, or to present.
+
+```tsx file=src/Present.tsx live
+import { Button, Dialog, Heading, Stack } from '@najimu/ui/react';
+
+export default function Present() {
+  return (
+    <>
+      <Button opens="slides">Present</Button>
+      <Dialog id="slides" title="Slides" fullscreen>
+        <Stack>
+          <Button closes="slides">End</Button>
+          <Heading level={2}>From the farm to the cup</Heading>
+        </Stack>
+      </Dialog>
+    </>
+  );
+}
+```
+
+- The `title` and the `description` are not shown then. Screen readers still hear them
+- Phones have no Escape key. Put a button with `closes` in it
+- What is in it stays clear of the notch of a phone and of the bar at its bottom
+
 <!-- props: Dialog -->
 
 ## Ask before you delete

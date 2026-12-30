@@ -15,7 +15,7 @@
 ## 输入 {#type-something}
 
 - `TextField`、`TextArea`、`NumberField`、`SearchField`、`SearchBox`、`PasswordField`、`CodeField`、`InlineEdit`：[文本和数字](./text-fields.md)
-- `FileField`、`DropZone`、`UploadList`：[文本和数字](./text-fields.md#files)
+- `FileField`、`FileButton`、`DropZone`、`UploadList`：[文本和数字](./text-fields.md#files)
 - `DateField`、`TimeField`、`TimeSelect`、`MonthSelect`、`DatePicker`、`DateRangePicker`、`DateTimePicker`、`Calendar`、`RangeCalendar`：[日期和时间](./dates.md)
 - `FormField`、`Fieldset`、标签、提示和错误：[表单](../forms.md)
 - `Chat`、`ChatMessages`、`ChatMessage`、`ChatInput`、`ChatAttachment`、`ChatSuggestions`：[聊天](./chat.md)
@@ -63,7 +63,7 @@
 
 ## 显示数据 {#show-data}
 
-- `Table`、`DataTable`、`FilterBar`、`DataGrid`、`DataList`、`Tree`、`VirtualList`、`SortableList`、`Board`、`Tags`、`Stat`、`Timeline`、`EventTimeline`：[数据](./data.md)
+- `Table`、`DataTable`、`FilterBar`、`DataGrid`、`DataList`、`Tree`、`VirtualList`、`SortableList`、`RowButton`、`Board`、`Tags`、`Stat`、`Timeline`、`EventTimeline`：[数据](./data.md)
 - `FileBrowser`、`FilePreview`、`FileContent`、`FileThumbnail`、`SelectionBar`：[文件](./files.md)
 - `FontViewer`：[字体](./fonts.md)
 - `CsvViewer`、`JsonViewer`、`SheetView`：[CSV 和 JSON 查看器](./viewers.md)
@@ -84,7 +84,7 @@
 
 ## 组织页面 {#arrange-the-page}
 
-- `AppLayout`、`Splitter`、`Stack`、`Grid`、`Card`、`AspectRatio`、`Heading`、`Separator`、`Muted`、`VisuallyHidden`：[布局](./layout.md)
+- `AppLayout`、`Splitter`、`Stack`、`Grid`、`Card`、`PictureCard`、`AspectRatio`、`Heading`、`Separator`、`Muted`、`VisuallyHidden`：[布局](./layout.md)
 - `Frame`、`useFrameLink`、`connectParent`：[内嵌框架](./frames.md)
 - `DeviceFrame`、`DeviceArt`、`TurnPad`、`devices`：[设备边框](./devices.md)
 - `CodeRunner`、`runCode`：[运行代码](./code-runner.md)
@@ -109,4 +109,4 @@
 
 - `Dice`、`rollDice`、`parseDice`：[骰子](./dice.md)
 
-<!-- translated from: 902e6388e6f5 -->
+<!-- translated from: e68122069820 -->

@@ -564,6 +564,49 @@ export default function Tasks() {
 
 <!-- props: List -->
 
+### 可以按的行 {#rows-to-press}
+
+`RowButton` 是整行都可以按的行，用于页面、图层、评论等。它与所在位置同宽，写在其中的内容是第二行。
+
+```tsx file=src/Pages.tsx live
+import { FileIcon, TrashIcon } from '@najimu/icons/react';
+import { IconButton, List, RowButton } from '@najimu/ui/react';
+import { useState } from 'react';
+
+const PAGES = [
+  { id: 'cover', title: 'Cover', changed: 'Changed today' },
+  { id: 'prices', title: 'Prices for the summer', changed: 'Changed yesterday' },
+  { id: 'contact', title: 'How to find us', changed: 'Changed in May' },
+];
+
+export default function Pages() {
+  const [current, setCurrent] = useState('cover');
+  return (
+    <List label="Pages" items={PAGES}>
+      {({ id, title, changed }) => (
+        <RowButton
+          icon={<FileIcon />}
+          title={title}
+          current={id === current}
+          onClick={() => setCurrent(id)}
+          actions={<IconButton icon={<TrashIcon />} label={`Delete ${title}`} />}
+        >
+          {changed}
+        </RowButton>
+      )}
+    </List>
+  );
+}
+```
+
+- `current` 标出当前显示的那一项，`pressed` 用于再按一次之前保持开启的项。屏幕阅读器都会读出
+- `actions` 是行末尾的独立按钮，按它们不算按下这一行
+- 较长的标题会换行。加上 `truncate` 后以省略号结尾，完整内容在工具提示中
+- 较窄的面板使用 `size="s"`。用手指操作时，行仍然较高
+- 通往其他页面的行是链接，请使用 [`NavList`](./navigation.md)
+
+<!-- props: RowButton -->
+
 ## 成千上万行 {#thousands-of-rows}
 
 `VirtualList` 只绘制看得见的部分。所有行高度相同。
@@ -1024,4 +1067,4 @@ export default function Results() {
 
 <!-- props: Highlight -->
 
-<!-- translated from: 64f8c3d73f60 -->
+<!-- translated from: ae9f48b0f4fe -->

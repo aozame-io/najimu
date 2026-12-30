@@ -162,6 +162,32 @@ export default function Rename() {
 - 開いている間だけ画面に置いても動きます。`{open && <Dialog title="Rename the file" open onClose={() => setOpen(false)}>…</Dialog>}` のように書きます。フォーカスは同じように戻ります
 - 先に進むボタンは、`DialogActions` の最後に置きます
 
+### 画面いっぱいに出す {#all-of-the-window}
+
+`fullscreen` を付けたダイアログは、枠も余白もなく、画面いっぱいに広がります。何かを再生するときや、発表するときに使います。
+
+```tsx file=src/Present.tsx live
+import { Button, Dialog, Heading, Stack } from '@najimu/ui/react';
+
+export default function Present() {
+  return (
+    <>
+      <Button opens="slides">Present</Button>
+      <Dialog id="slides" title="Slides" fullscreen>
+        <Stack>
+          <Button closes="slides">End</Button>
+          <Heading level={2}>From the farm to the cup</Heading>
+        </Stack>
+      </Dialog>
+    </>
+  );
+}
+```
+
+- `title` と `description` は画面には出ません。読み上げでは伝わります
+- スマホには Escape キーがありません。`closes` を付けたボタンを中に置いてください
+- 中身は、スマホの画面の切り欠きや下のバーに重なりません
+
 <!-- props: Dialog -->
 
 ## 消す前に確かめる {#ask-before-you-delete}
@@ -432,4 +458,4 @@ Esc キーか、外側を押すと閉じます。`keys` はショートカット
 
 <!-- props: CommandPalette Command -->
 
-<!-- translated from: c1305cdd6aea -->
+<!-- translated from: e0bd11047c20 -->
