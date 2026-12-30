@@ -28,6 +28,14 @@ export const ui: Library = {
   ],
   // With this one file a page without a bundler has all that the components need
   linked: [core],
+  more: {
+    files: ['docs'],
+    // Only when it is packed: the packages beside it read this file too, for what `ui` has
+    write: async (outdir) => {
+      const { writeGuide } = await import('../../scripts/library/guide');
+      await writeGuide(outdir, own.version);
+    },
+  },
 };
 
 export const packUi = (outdir: string): Promise<void> => packLibrary(ui, outdir);

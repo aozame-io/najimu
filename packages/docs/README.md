@@ -158,6 +158,18 @@ defineDocs({
 - `write: (name, markdown) => …` changes that Markdown, for example to say first how the name is imported.
 - A name that is on no page stops the build. `exclude` is for pages that only mention them, such as news.
 
+An app that installs your package can have the guide of its own version, for an AI that is not online. `guideTexts` gives the same Markdown in the
+original language, with links from file to file, to write into the package:
+
+```ts
+import { guideTexts } from '@najimu/docs';
+
+const texts = await guideTexts(docs, { version: '1.2.0', url: 'https://example.com/' });
+await Promise.all(Array.from(texts, ([file, text]) => Bun.write(`dist/docs/${file}`, text)));
+```
+
+It has `llms.txt` with the names, and the pages. `url` is where this version is online: links to what is not a page lead there.
+
 ## Search by meaning
 
 The search finds the words that were typed. With `search.meaning` it also understands a sentence: "how do I show a friend

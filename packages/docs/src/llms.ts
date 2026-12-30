@@ -38,6 +38,8 @@ export type LlmsParts = {
   /** The names by the `link` of their page. */
   names: ReadonlyMap<string, readonly string[]>;
   code: string | undefined;
+  /** The parts have no files of their own. */
+  isInPages?: boolean;
 };
 const NO_PARTS: LlmsParts = { names: new Map(), code: undefined };
 
@@ -51,7 +53,7 @@ export function llmsText(
   summary: string,
   sections: readonly SidebarSection[],
   guides: readonly LlmsGuide[] = [],
-  { names, code }: LlmsParts = NO_PARTS,
+  { names, code, isInPages = false }: LlmsParts = NO_PARTS,
 ): string {
   const blocks = sections.map(({ text, items }) =>
     [
@@ -81,11 +83,16 @@ export function llmsText(
       : [
           'Every link below is a page of the documentation as Markdown.',
           '',
-          ...partsLine(
-            home,
-            code,
-            sections.flatMap(({ items }) => items.flatMap(({ link }) => names.get(link) ?? [])),
-          ),
+          ...(isInPages && names.size > 0
+            ? [
+                'The names in code are what a page explains. Search in that page for one of them.',
+                '',
+              ]
+            : partsLine(
+                home,
+                code,
+                sections.flatMap(({ items }) => items.flatMap(({ link }) => names.get(link) ?? [])),
+              )),
           blocks.join('\n\n'),
           '',
         ]),
@@ -147,12 +154,16 @@ const partsOf = (markdown: string): string[] =>
 export const outsideCode = (markdown: string): string[] =>
   partsOf(markdown).filter((_, i) => i % 2 === 0);
 
+/** Changes what is not code. */
+export const mapProse = (markdown: string, change: (text: string) => string): string =>
+  partsOf(markdown)
+    .map((part, i) => (i % 2 === 1 ? part : change(part)))
+    .join('');
+
 /** A page as Markdown. Its head says which page of which guide and version it is. */
 export function pageMarkdown(docs: Docs, source: MarkdownSource): string {
   const { title, url, version, guide, markdown, whole } = source;
-  const body = partsOf(markdown)
-    .map((part, i) => (i % 2 === 1 ? part : proseOf(docs, part, source)))
-    .join('')
+  const body = mapProse(markdown, (part) => proseOf(docs, part, source))
     .replaceAll(/\n{3,}/gu, '\n\n')
     .trim();
   return [
