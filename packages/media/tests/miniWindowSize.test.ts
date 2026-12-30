@@ -1,7 +1,7 @@
 /** How wide the small window is, and how it is sent to the corner. */
 import { afterEach, beforeEach, describe, expect, test } from 'bun:test';
 
-import { flush } from '../../../tests/support/dom';
+import { flush, waitFor } from '../../../tests/support/dom';
 import { all, clear, draw, named, one } from '../../../tests/support/stage';
 import type { MiniWindowState } from '../src/stage/miniWindow';
 import { box, FakeIntersectionObserver, press, setup } from './miniWindowPage';
@@ -26,8 +26,10 @@ describe('a mini window', () => {
       '320',
     ]);
     const key = async (name: string): Promise<string> => {
+      const { width } = box().style;
       edge.dispatchEvent(new KeyboardEvent('keydown', { key: name, bubbles: true }));
-      await flush(120);
+      // A busy machine takes longer than any fixed time
+      await waitFor(() => box().style.width !== width);
       return box().style.width;
     };
     // At the end of the window it grows to the left
