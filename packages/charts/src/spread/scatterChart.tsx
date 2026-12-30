@@ -7,12 +7,12 @@ import { cx, heightOf, styleOf } from '../shared/cx';
 import { axisWriterOf, colorsOf, groupWordOf, knownMarks, writerOf } from '../shared/data';
 import { MarkLines, MarkTexts } from '../shared/marks';
 import { Numbers } from '../shared/numbers';
-import { PointPicker } from './pointPicker';
-import { groupsOf, plottedOf, pointAxisOf, rowsOf, type Plotted, type Row } from './points';
 import { placeOf, type Scale } from '../shared/scale';
-import type { ScatterChartProps, ScatterSeries } from './scatterProps';
 import { busyOf, isShown, stateOf } from '../shared/state';
 import { timeAxisWriterOf, timeScaleOf, timeWriterOf } from '../time/times';
+import { PointPicker } from './pointPicker';
+import { groupsOf, plottedOf, pointAxisOf, rowsOf, type Plotted, type Row } from './points';
+import type { ScatterChartProps, ScatterSeries } from './scatterProps';
 
 // The chart colors, which are no class
 import '../shared/colors.module.css';

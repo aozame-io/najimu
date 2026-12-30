@@ -2,9 +2,14 @@
 import { en as enUi, type Words as UiWords } from '#ui';
 
 import { enCrop, jaCrop, zhHansCrop, type CropWords } from './crop/wordsCrop';
-import { enMedia, jaMedia, zhHansMedia, type MediaWords } from './pictures/wordsMedia';
 import { enMusic, jaMusic, zhHansMusic, type MusicWords } from './music/wordsMusic';
-import { enRecorder, jaRecorder, zhHansRecorder, type RecorderWords } from './recorder/wordsRecorder';
+import { enMedia, jaMedia, zhHansMedia, type MediaWords } from './pictures/wordsMedia';
+import {
+  enRecorder,
+  jaRecorder,
+  zhHansRecorder,
+  type RecorderWords,
+} from './recorder/wordsRecorder';
 import { enVideo, jaVideo, zhHansVideo, type VideoWords } from './video/wordsVideo';
 
 type OwnWords = CropWords & MediaWords & MusicWords & RecorderWords & VideoWords;

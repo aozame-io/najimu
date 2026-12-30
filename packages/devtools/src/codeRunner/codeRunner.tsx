@@ -6,10 +6,10 @@ import { useLayoutEffect, useRef } from '#jsx';
 import { Button, type LookProps } from '#ui';
 import { enActions, cx, Icon, isAtEnd } from '#ui/internal';
 
+import { useFrameFocus } from '../frame/useFrameFocus';
 import { MAX_LINES, type CodeLine, type CodeResult } from './runCode';
 import type { CodeAllow } from './sandboxPolicy';
 import { useCodeRun, type Shown } from './useCodeRun';
-import { useFrameFocus } from '../frame/useFrameFocus';
 import { enCode, type CodeWords } from './wordsCode';
 
 import s from './codeRunner.module.css';

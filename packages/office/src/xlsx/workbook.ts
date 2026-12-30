@@ -1,12 +1,12 @@
-/** Opens an `.xlsx` (or an `.xlsm`, whose macros are never read): its sheets, and what they share. */
-import { looksOf, PLAIN, type CellLook } from './cellStyles';
 import { themeColors } from '../shared/colors';
 import { invalid } from '../shared/errors';
-import { builtIn, formatNumber, formatText, type Formatted } from './formats';
 import { besides, mainPart, relationsOf } from '../shared/parts';
-import { plainText, readSheet, type Cell, type SheetData } from './sheet';
 import { elements, inside, numberOf, scanCalmly } from '../shared/xml';
 import { openZip, type ZipLimits } from '../shared/zip';
+/** Opens an `.xlsx` (or an `.xlsm`, whose macros are never read): its sheets, and what they share. */
+import { looksOf, PLAIN, type CellLook } from './cellStyles';
+import { builtIn, formatNumber, formatText, type Formatted } from './formats';
+import { plainText, readSheet, type Cell, type SheetData } from './sheet';
 
 export type Workbook = {
   /** The names of the sheets, without the hidden ones. */

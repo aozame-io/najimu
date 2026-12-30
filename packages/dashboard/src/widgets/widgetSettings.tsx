@@ -4,11 +4,11 @@ import { wordsOf } from '#core/internal';
 import { CopyIcon, TrashIcon } from '#icons';
 import { Button } from '#ui';
 
+import { enDashboard } from '../panels/wordsDashboard';
 import type { OnGrid, WidgetGridState } from './useWidgetGrid';
 import { NumberInput, TextInput, WidgetFieldInput } from './widgetFields';
 import type { WidgetPlace, WidgetSettings as Settings } from './widgetTypes';
 import { drawnWith } from './widgetValues';
-import { enDashboard } from '../panels/wordsDashboard';
 
 import s from './widgetDashboard.module.css';
 

@@ -9,6 +9,7 @@ import { MarkLines, MarkTexts } from '../shared/marks';
 import { Numbers } from '../shared/numbers';
 import { logScaleOf, placeOf, type Scale } from '../shared/scale';
 import { busyOf, isShown, stateOf } from '../shared/state';
+import { useTimeWords } from '../words';
 import { TimeCursor } from './timeCursor';
 import { TimeLegend } from './timeLegend';
 import {
@@ -24,7 +25,6 @@ import { momentWriterOf, periodScaleOf, timeAxisWriterOf } from './times';
 import type { TimeSeriesChartProps, TimeStat } from './timeSeriesProps';
 import { TimeShapes } from './timeShapes';
 import type { Happened } from './timeTip';
-import { useTimeWords } from '../words';
 
 // The chart colors, which are no class
 import '../shared/colors.module.css';

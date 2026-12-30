@@ -5,16 +5,12 @@
  */
 import { join, resolve } from 'node:path';
 
-import { sampleCover, sampleSound } from '../../catalog/stories/shared/sampleSound';
-import {
-  SAMPLE_CAPTIONS,
-  SAMPLE_MP4,
-  SAMPLE_WEBM,
-} from '../../catalog/stories/shared/sampleVideo';
 import { DOCUMENT, WORKBOOK } from '../../../tests/samples/office/files';
 import { windmill } from '../../../tests/samples/sampleModel';
 import { REPORT, samplePdf } from '../../../tests/samples/samplePdf';
 import { DARK_TOWN, TOWN } from '../../../tests/samples/sampleTown';
+import { sampleCover, sampleSound } from '../../catalog/stories/shared/sampleSound';
+import { SAMPLE_CAPTIONS, SAMPLE_MP4, SAMPLE_WEBM } from '../../catalog/stories/shared/sampleVideo';
 
 const ROOT = resolve(import.meta.dir, '../../..');
 

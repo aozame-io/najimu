@@ -6,7 +6,8 @@ import { clear, draw } from '../../../tests/support/stage';
 
 setupDom();
 const ui = await import('../src/index');
-const { backdropOf, contrast, cssOf, luminance, mainColor } = await import('../src/music/coverColor');
+const { backdropOf, contrast, cssOf, luminance, mainColor } =
+  await import('../src/music/coverColor');
 
 afterEach(clear);
 

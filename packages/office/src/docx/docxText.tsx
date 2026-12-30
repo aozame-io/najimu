@@ -3,10 +3,10 @@
 import { NEW_TAB } from '#core/internal';
 import { useEffect, useState, type ReactNode } from '#jsx';
 
+import type { OfficeWords } from '../words';
 import type { WordDocument } from './document';
 import { noteId, placeId, signId } from './docxIds';
 import type { Inline, TextLook } from './wordModel';
-import type { OfficeWords } from '../words';
 
 import s from '../shared/office.module.css';
 

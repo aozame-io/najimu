@@ -6,6 +6,7 @@ import { useId, useRef, useState } from '#jsx';
 import { Button, Dialog, DialogActions, dropPlace, VisuallyHidden } from '#ui';
 import { ariaBool, cx, enCommon, useSide } from '#ui/internal';
 
+import { enDashboard } from '../panels/wordsDashboard';
 import { handleOf, varsOf } from './gridOnPage';
 import { useStepKeys, useUndo } from './useUndo';
 import { useWidgetGrid } from './useWidgetGrid';
@@ -17,7 +18,6 @@ import { WidgetSide } from './widgetSide';
 import { WidgetSteps } from './widgetSteps';
 import type { WidgetDashboardProps } from './widgetTypes';
 import { drawnWith } from './widgetValues';
-import { enDashboard } from '../panels/wordsDashboard';
 
 import s from './widgetDashboard.module.css';
 

@@ -5,11 +5,18 @@ import { safeHref } from '#core/internal';
 import type { ReactElement } from '#jsx';
 
 import { cx, heightOf, styleOf, type ChartHeight } from '../shared/cx';
-import { colorOf, partOf, singleOf, writerOf, type ChartColor, type ChartFormat } from '../shared/data';
-import { squarify } from './squarify';
+import {
+  colorOf,
+  partOf,
+  singleOf,
+  writerOf,
+  type ChartColor,
+  type ChartFormat,
+} from '../shared/data';
 import { busyOf, stateOf, type StateProps } from '../shared/state';
 import { TAPPED } from '../shared/tapped';
 import { useQuiet } from '../shared/useQuiet';
+import { squarify } from './squarify';
 
 // The chart colors, which are no class
 import '../shared/colors.module.css';

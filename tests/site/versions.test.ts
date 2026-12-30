@@ -2,9 +2,9 @@
 import { expect, test } from 'bun:test';
 import { join, resolve } from 'node:path';
 
-import { version } from '../../package.json';
 import { LOCALES } from '../../apps/site/locales';
 import { SITE } from '../../apps/site/meta';
+import { version } from '../../package.json';
 
 const DOCS = resolve(import.meta.dir, '../../docs');
 /** プレリリースのガイドは `alpha/` などに、正式版は直下に出る（apps/site/channels.ts） */

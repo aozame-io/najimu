@@ -24,7 +24,8 @@ beforeAll(async () => {
 afterAll(() => rm(dir, { recursive: true, force: true }));
 
 /** Stories that are no part of an app: they make elements of the page, or ask Soroe for its state. */
-const NOT_FOR_SERVERS = /^(?:WithoutFramework|emails\/Emails) |^Frame Inside$/u;
+const NOT_FOR_SERVERS =
+  /^(?:ui\/WithoutFramework|screens\/emails\/Emails) |^devtools\/Frame Inside$/u;
 
 test('every story is drawn without a page', () => {
   expect(Object.keys(react).length).toBeGreaterThan(700);

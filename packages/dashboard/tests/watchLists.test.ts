@@ -5,8 +5,8 @@ import { act } from 'preact/test-utils';
 
 import { setupDom } from '../../../tests/support/dom';
 import { all, clear, draw, one } from '../../../tests/support/stage';
-import { budgetLeft } from '../src/watch/goalBudget';
 import type { AlertListProps, LogViewProps, TraceSpan } from '../src/index';
+import { budgetLeft } from '../src/watch/goalBudget';
 import { traceRows, traceTicks, traceTimes } from '../src/watch/traceRows';
 
 setupDom();

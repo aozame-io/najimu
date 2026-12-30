@@ -8,14 +8,14 @@ import { enCommon, cx, inputOf, type FieldEvent, LoadLine, loadState } from '#ui
 import { CommentArea } from '../comments/commentArea';
 import { CommentToggle } from '../comments/commentMarks';
 import type { Comments } from '../comments/commentTypes';
+import { SheetView } from '../sheet/sheetView';
+import { wordsIn } from '../viewers/foldText';
+import { NoText } from '../viewers/noText';
+import { enViewers } from '../viewers/wordsViewers';
 import { numberIn, parseCsv } from './csv';
 import type { CsvPlace } from './csvPlaces';
 import { csvSheet, matchingRows } from './csvSheet';
-import { wordsIn } from '../viewers/foldText';
-import { NoText } from '../viewers/noText';
-import { SheetView } from '../sheet/sheetView';
 import { useCsvComments } from './useCsvComments';
-import { enViewers } from '../viewers/wordsViewers';
 
 import s from '../viewers/textViewer.module.css';
 

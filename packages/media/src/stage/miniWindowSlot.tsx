@@ -4,8 +4,8 @@ import { wordsOf } from '#core/internal';
 import { useEffect, useRef, type ReactNode } from '#jsx';
 import { cx } from '#ui/internal';
 
-import { useMiniWindowStore, useSnapshot } from './miniWindow';
 import { enMedia } from '../pictures/wordsMedia';
+import { useMiniWindowStore, useSnapshot } from './miniWindow';
 
 import s from './miniWindow.module.css';
 

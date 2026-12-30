@@ -6,8 +6,8 @@ import { expect } from '@soroe/soroe/test';
 
 import { useState } from '#jsx';
 
-import { inEnglish } from '../shared/language';
 import { MEMBERS, ROLES } from '../screens/organization/data';
+import { inEnglish } from '../shared/language';
 
 /**
  * The people of an organization, with the role of each and a menu of what else can be done.

@@ -1,9 +1,22 @@
 /** What the components of this package say themselves, beside the words of `@najimu/ui`. */
 import { en as enUi, type Words as UiWords } from '#ui';
 
-import { enDashboard, jaDashboard, zhHansDashboard, type DashboardWords } from './panels/wordsDashboard';
+import {
+  enDashboard,
+  jaDashboard,
+  zhHansDashboard,
+  type DashboardWords,
+} from './panels/wordsDashboard';
 import { enEvents, jaEvents, zhHansEvents, type EventWords } from './timeline/wordsEvents';
-import { enAlerts, enGoal, enLogs, enTrace, jaLogs, zhHansLogs, type LogsWords } from './watch/wordsLogs';
+import {
+  enAlerts,
+  enGoal,
+  enLogs,
+  enTrace,
+  jaLogs,
+  zhHansLogs,
+  type LogsWords,
+} from './watch/wordsLogs';
 import {
   enQuery,
   enRefresh,

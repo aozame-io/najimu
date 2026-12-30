@@ -21,8 +21,8 @@ import { array, constantFrom, double, integer, oneof, option, tuple } from 'fast
 
 import { oracle } from '../../../tests/support/oracle';
 import { stackOf } from '../src/shared/data';
-import { nextOf, type Plotted } from '../src/spread/points';
 import { logScaleOf, placeOf, scaleOf } from '../src/shared/scale';
+import { nextOf, type Plotted } from '../src/spread/points';
 
 const amount = oneof(
   integer({ min: -1_000_000, max: 1_000_000 }),

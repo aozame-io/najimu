@@ -6,14 +6,14 @@ import { cx, styleOf } from '../shared/cx';
 import { writerOf, type ChartColor } from '../shared/data';
 import { meantColor, type ChartTone } from '../shared/levels';
 import { Numbers } from '../shared/numbers';
-import { RowName } from './rowName';
 import { placeOf } from '../shared/scale';
 import { busyOf, isShown, stateOf, type StateProps } from '../shared/state';
-import { shareOfState, spansOf } from './stateSpans';
 import { TAPPED } from '../shared/tapped';
-import { momentWriterOf, periodScaleOf, timeAxisWriterOf, timeIn } from './times';
 import { useQuiet } from '../shared/useQuiet';
 import { useNumberWords } from '../words';
+import { RowName } from './rowName';
+import { shareOfState, spansOf } from './stateSpans';
+import { momentWriterOf, periodScaleOf, timeAxisWriterOf, timeIn } from './times';
 
 // The chart colors, which are no class
 import '../shared/colors.module.css';

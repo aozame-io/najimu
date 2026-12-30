@@ -6,13 +6,13 @@ import type { ReactNode } from '#jsx';
 import { Card, dragItem, IconButton } from '#ui';
 import { ariaBool, cx, dragHandle, type ListKeyEvent, takeKey } from '#ui/internal';
 
+import { enDashboard } from '../panels/wordsDashboard';
 import { isPress, styleOf } from './gridOnPage';
 import type { Edge, Pointer } from './useSizing';
 import type { OnGrid, WidgetGridState } from './useWidgetGrid';
 import type { Spot } from './widgetGrid';
 import type { DashboardWidget } from './widgetTypes';
 import { drawnWith } from './widgetValues';
-import { enDashboard } from '../panels/wordsDashboard';
 
 import s from './widgetDashboard.module.css';
 

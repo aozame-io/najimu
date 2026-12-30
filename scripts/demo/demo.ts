@@ -19,11 +19,11 @@ import config from '../../apps/site/docs.config';
 import { previews } from '../../apps/site/guide/previews';
 import { writeJapaneseFont } from '../../apps/site/japaneseFont';
 import { BASE } from '../../apps/site/meta';
+import { packAll } from '../library/packAll';
 import { demoFonts } from './fonts';
 import { intro, OPENING } from './intro';
 import { appIn, drawPoster, prepareScreen, screenPage, SIZE, writeCaption } from './screen';
 import { createStage } from './stage';
-import { packAll } from '../library/packAll';
 
 const root = resolve(import.meta.dir, '../..');
 const { values, positionals } = parseArgs({

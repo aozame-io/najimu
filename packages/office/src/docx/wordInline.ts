@@ -2,11 +2,11 @@
 import { wholeAddress } from '#core/internal';
 
 import type { Relation } from '../shared/parts';
+import { deep, elements, flag, inside, numberOf, textOf, type XmlNode } from '../shared/xml';
 import { mathText } from './wordMath';
 import type { Inline, TextLook } from './wordModel';
 import { signOf } from './wordNumbers';
 import { lookOf, type WordStyles } from './wordStyles';
-import { deep, elements, flag, inside, numberOf, textOf, type XmlNode } from '../shared/xml';
 
 export type InlineContext = {
   styles: WordStyles;

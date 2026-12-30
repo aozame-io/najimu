@@ -17,7 +17,7 @@
  *
  * The framework and the other packages of Najimu stay imports. pack.ts says what of it an app gets.
  */
-import { basename, dirname, join } from 'node:path';
+import { basename, dirname, join, normalize } from 'node:path';
 
 import type { BunPlugin } from 'bun';
 
@@ -36,7 +36,7 @@ import { fold } from './fold';
 import { indexOf } from './indexFile';
 import { shortName, type Library } from './library';
 import { checkOf, oldestFiles } from './oldest';
-import { find, ownCss, pieces, sourceOf, themeCss } from './styles';
+import { find, ownCss, pieces, scriptsOf, sourceOf, themeCss } from './styles';
 
 /** How the CSS gets to the page: components import theirs, by a path or by a name, or they do not. */
 type Styles = 'import' | 'named' | 'none';
@@ -147,7 +147,7 @@ export async function buildLibrary(library: Library, outdir: string): Promise<vo
   const entries = ['index', ...(library.hasInternal === true ? ['internal'] : [])];
   const [css, found, data, theme, plain, alone, linked] = await Promise.all([
     pieces(library),
-    find(from, library.scripts ?? ['*.{ts,tsx}']),
+    scriptsOf(library),
     dataFiles(library),
     themeCss(),
     Promise.all(
@@ -206,7 +206,7 @@ export async function buildLibrary(library: Library, outdir: string): Promise<vo
       if (path.startsWith('#'))
         return path.replace(/^#(?<name>\w+)/u, `@najimu/$<name>/${framework}`);
       const plainName = Object.entries(library.plain ?? {}).find(
-        ([, entry]) => entry === `${path}.ts`,
+        ([, entry]) => entry === `${normalize(path)}.ts`,
       )?.[0];
       return plainName === undefined ? undefined : `../${plainName}.js`;
     };

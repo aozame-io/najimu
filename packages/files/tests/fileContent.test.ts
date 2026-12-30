@@ -3,8 +3,8 @@ import { afterEach, beforeEach, describe, expect, mock, test } from 'bun:test';
 
 import { flush, setupDom, waitFor } from '../../../tests/support/dom';
 import { all, clear, draw, one } from '../../../tests/support/stage';
-import { bytesOf, TooLargeError, viewerFor } from '../src/preview/fileReading';
 import type { FileContentProps, FileSource, FileViewer } from '../src/index';
+import { bytesOf, TooLargeError, viewerFor } from '../src/preview/fileReading';
 
 setupDom();
 const ui = await import('../src/index');

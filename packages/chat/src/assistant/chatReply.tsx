@@ -6,8 +6,8 @@ import { textAreaProps, useEffect, useRef, useState, type ReactElement } from '#
 import { Button, IconButton, VisuallyHidden } from '#ui';
 import { enCommon, cx, ariaBool, isComposing, sendKeyOf, sends, type KeyOf } from '#ui/internal';
 
-import { enAssistant } from './wordsAssistant';
 import { enChat } from '../talk/wordsChat';
+import { enAssistant } from './wordsAssistant';
 
 import s from './chatReply.module.css';
 

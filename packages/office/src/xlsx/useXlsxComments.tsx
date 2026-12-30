@@ -12,9 +12,9 @@ import {
 import { useEffect, useMemo, useRef, useState, type ReactNode } from '#jsx';
 import { Button } from '#ui';
 
+import type { OfficeWords } from '../words';
 import type { SheetData } from './sheet';
 import { placeOf } from './sheetPlaces';
-import type { OfficeWords } from '../words';
 import type { Workbook } from './workbook';
 import {
   cellName,

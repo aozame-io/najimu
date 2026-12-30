@@ -1,9 +1,15 @@
 /** Where in a JSON file a comment is, and where that value is in a newer file. */
 import type { CommentPlace, CommentThread } from '../comments/commentTypes';
+import type { Quote } from '../comments/quotes';
+import {
+  isSameQuote,
+  seekValues,
+  valueQuote,
+  type Beside,
+  type Sought,
+} from '../comments/valueQuotes';
 import type { JsonEntry, JsonNode } from './json';
 import { copiedText, visitJson } from './jsonItems';
-import type { Quote } from '../comments/quotes';
-import { isSameQuote, seekValues, valueQuote, type Beside, type Sought } from '../comments/valueQuotes';
 
 /** A value in a JSON file, to be saved as JSON. Its text is kept with it, to find it in a newer file. */
 export type JsonPlace = CommentPlace & {

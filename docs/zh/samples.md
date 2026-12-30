@@ -27,4 +27,4 @@
 
 这些主题都没有针对组件编写 CSS。各个 token 的说明见[主题](./theming.md)。
 
-<!-- translated from: 8775b47bf288 -->
+<!-- translated from: 01db6f7346a2 -->

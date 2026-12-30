@@ -1,7 +1,13 @@
 /** What a menu, a popover, the palette and a toast can do beyond the usual. */
 import { afterEach, beforeEach, describe, expect, mock, test } from 'bun:test';
 
-import { open, press, standInForPopovers, titles, type } from '../../../../tests/support/chooseLists';
+import {
+  open,
+  press,
+  standInForPopovers,
+  titles,
+  type,
+} from '../../../../tests/support/chooseLists';
 import { flush, setupDom, waitFor } from '../../../../tests/support/dom';
 import { all, clear, draw, one } from '../../../../tests/support/stage';
 

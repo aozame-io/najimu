@@ -3,8 +3,8 @@
 import { wordsOf } from '#core/internal';
 import { CopyButton } from '#ui';
 
-import { copiedCells, isTooLargeToCopy, type SheetArea } from './sheetNav';
 import { enViewers } from '../viewers/wordsViewers';
+import { copiedCells, isTooLargeToCopy, type SheetArea } from './sheetNav';
 
 const useWords = /* @__PURE__ */ wordsOf(enViewers);
 

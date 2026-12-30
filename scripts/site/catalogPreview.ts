@@ -30,7 +30,10 @@ await Bun.$`bunx --bun soroe build -o ${out} --compare ${`${title}=./before`} --
 );
 await withTrees(async ({ at, env }) => {
   const tree = await at(base.trim());
-  await Bun.$`bunx --bun soroe build -o ${before}`.cwd(join(tree, CATALOG)).env(env);
+  // カタログは、0.2.1-alpha.1 の後まで packages/ にあった
+  const isMoved = await Bun.file(join(tree, CATALOG, 'package.json')).exists();
+  const catalog = join(tree, isMoved ? CATALOG : 'packages/catalog');
+  await Bun.$`bunx --bun soroe build -o ${before}`.cwd(catalog).env(env);
 });
 // 書体は公開中の main のものを借りる。両側で同じ字になり、1 つにつき 5 MB 軽い
 await Promise.all([out, before].map((catalog) => linkJapaneseFont(catalog, `${SITE}main/`)));

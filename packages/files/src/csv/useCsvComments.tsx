@@ -10,13 +10,13 @@ import { Icon } from '#ui/internal';
 import type { CommentAreaProps } from '../comments/commentArea';
 import { CommentPin } from '../comments/commentMarks';
 import type { Comments } from '../comments/commentTypes';
-import { locateCells, placeOfCell, type CsvPlace } from './csvPlaces';
-import type { CsvSheet } from './csvSheet';
-import type { SheetPlace } from '../sheet/sheetNav';
-import type { SheetViewProps } from '../sheet/sheetProps';
 import { useComments } from '../comments/useComments';
 import { enComments } from '../comments/wordsComments';
+import type { SheetPlace } from '../sheet/sheetNav';
+import type { SheetViewProps } from '../sheet/sheetProps';
 import { enViewers } from '../viewers/wordsViewers';
+import { locateCells, placeOfCell, type CsvPlace } from './csvPlaces';
+import type { CsvSheet } from './csvSheet';
 
 const useWords = /* @__PURE__ */ wordsOf(enComments, enViewers);
 

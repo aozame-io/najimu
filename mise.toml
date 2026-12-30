@@ -25,7 +25,13 @@ postinstall = "{% if env.SKIP_DEPS is defined %}true{% else %}bun install{% if e
 [tasks.setup]
 description = "ツールと依存関係をインストールする（各タスクから自動で呼ばれる）"
 run = "mise install"
-sources = ["package.json", "packages/*/package.json", "bun.lock", "mise.toml"]
+sources = [
+  "package.json",
+  "apps/*/package.json",
+  "packages/*/package.json",
+  "bun.lock",
+  "mise.toml",
+]
 outputs = ["node_modules/.bin/knip"]
 
 [tasks.fmt]
@@ -251,7 +257,7 @@ depends = ["setup"]
 run = "bun scripts/docs/docsTranslations.ts"
 
 [tasks."site:dev"]
-description = "ガイドのサイト（docs/ を site/ で表示）を開く。docs/ と site/ を直すと読み直す。カタログは入らない"
+description = "ガイドのサイト（docs/ を apps/site/ で表示）を開く。docs/ と apps/site/ を直すと読み直す。カタログは入らない"
 depends = ["setup"]
 run = "bun --watch scripts/site/siteDev.ts"
 

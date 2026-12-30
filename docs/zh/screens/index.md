@@ -6,4 +6,4 @@
 - [设置页面](./settings.md)：账号和团队的设置页面，共九页
 - [账号邮件](./emails.md)：账号发出的邮件，包括 HTML 和纯文本
 
-<!-- translated from: 83caab7a0945 -->
+<!-- translated from: ae914348015d -->

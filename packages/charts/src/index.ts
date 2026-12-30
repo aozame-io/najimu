@@ -7,7 +7,14 @@ export { BarList, type BarListItem, type BarListProps } from './basic/barList';
 export { BoxPlot, type BoxPlotProps, type BoxPlotRow } from './spread/boxPlot';
 export { Candlestick, type Candle, type CandlestickProps } from './spread/candlestick';
 export { ChartStyles, type ChartStylesProps } from './shared/chartStyles';
-export type { ChartColor, ChartFormat, ChartItem, ChartMark, ChartRow, ChartSeries } from './shared/data';
+export type {
+  ChartColor,
+  ChartFormat,
+  ChartItem,
+  ChartMark,
+  ChartRow,
+  ChartSeries,
+} from './shared/data';
 export { DonutChart, type DonutChartProps } from './basic/donutChart';
 export type { ChartProps } from './shared/frame';
 export type { HistogramBin } from './spread/bins';
@@ -29,7 +36,12 @@ export type {
   ScatterTimeAxis,
 } from './spread/scatterProps';
 export { Sankey, type SankeyFlow, type SankeyProps } from './flow/sankey';
-export { ServiceMap, type ServiceLink, type ServiceMapProps, type ServiceNode } from './flow/serviceMap';
+export {
+  ServiceMap,
+  type ServiceLink,
+  type ServiceMapProps,
+  type ServiceNode,
+} from './flow/serviceMap';
 export { Sparkline, type SparklineProps } from './basic/sparkline';
 export {
   StateTimeline,

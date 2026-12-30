@@ -4,7 +4,16 @@
  */
 import { afterEach, beforeEach, describe, expect, mock, test } from 'bun:test';
 
-import { FIELD, get, input, ITEMS, press, standInForPopovers, titles, type } from '../support/chooseLists';
+import {
+  FIELD,
+  get,
+  input,
+  ITEMS,
+  press,
+  standInForPopovers,
+  titles,
+  type,
+} from '../support/chooseLists';
 import { flush, setupDom } from '../support/dom';
 import type { ComponentChildren } from '../support/preact';
 

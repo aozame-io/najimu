@@ -1,6 +1,6 @@
+import { elements, inside, numberOf, type XmlNode } from '../shared/xml';
 /** The numbers and bullets in front of the paragraphs of a Word file, which the file only describes. */
 import { paragraphOf } from './wordStyles';
-import { elements, inside, numberOf, type XmlNode } from '../shared/xml';
 
 const ROMAN = [
   [1000, 'm'],

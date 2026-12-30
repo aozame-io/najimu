@@ -419,4 +419,4 @@ export default function Switcher() {
 [Examples / Manage an organization](https://aozame-io.github.io/najimu/catalog/?path=/story/examples-manage-an-organization--people)
 に、組み上げた画面があります。メンバーと招待、役割、部署と所属する人の 3 つです。ソースは `apps/catalog/stories/screens/organization` にあります。
 
-<!-- translated from: 993078aca681 -->
+<!-- translated from: a8bbdf1ec9b0 -->

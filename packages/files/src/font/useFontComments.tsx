@@ -10,12 +10,12 @@ import { Icon } from '#ui/internal';
 import type { CommentAreaProps } from '../comments/commentArea';
 import { CommentPin } from '../comments/commentMarks';
 import type { CommentPlace, Comments, CommentThread } from '../comments/commentTypes';
-import type { FontInfo } from './fontFile';
-import { codeOf } from './fontText';
 import { useComments, type CommentsState } from '../comments/useComments';
 import { enComments } from '../comments/wordsComments';
-import { enFont } from './wordsFont';
 import { enViewers } from '../viewers/wordsViewers';
+import type { FontInfo } from './fontFile';
+import { codeOf } from './fontText';
+import { enFont } from './wordsFont';
 
 import s from './fontViewer.module.css';
 

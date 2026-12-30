@@ -94,7 +94,7 @@ async function bundle(dir: string, files: readonly string[]): Promise<string> {
 export async function openCharts(): Promise<ChartPage> {
   const dir = await mkdtemp(join(tmpdir(), 'najimu-chart-page-'));
   await install(join(dir, 'node_modules'), 'charts', 'ui');
-  const found = await Array.fromAsync(new Bun.Glob('*.stories.tsx').scan(STORIES));
+  const found = await Array.fromAsync(new Bun.Glob('**/*.stories.tsx').scan(STORIES));
   const texts = await Promise.all(
     found
       .toSorted()

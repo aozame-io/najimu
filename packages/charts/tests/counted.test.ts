@@ -3,8 +3,8 @@ import { afterEach, describe, expect, test } from 'bun:test';
 
 import { setupDom } from '../../../tests/support/dom';
 import { all, clear, draw, one } from '../../../tests/support/stage';
-import { binsOf, percentileInBins, percentileOf, placeInBins } from '../src/spread/bins';
 import type { FunnelProps, HistogramProps, TreemapProps } from '../src/index';
+import { binsOf, percentileInBins, percentileOf, placeInBins } from '../src/spread/bins';
 import { squarify } from '../src/spread/squarify';
 
 setupDom();

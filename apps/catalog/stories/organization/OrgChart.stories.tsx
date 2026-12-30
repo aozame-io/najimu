@@ -5,8 +5,8 @@ import { expect } from '@soroe/soroe/test';
 
 import { useState } from '#jsx';
 
-import { inEnglish } from '../shared/language';
 import { UNITS } from '../screens/organization/data';
+import { inEnglish } from '../shared/language';
 
 /**
  * The teams of an organization: which one is in which, who leads it and how many people it has.

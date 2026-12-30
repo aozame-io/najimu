@@ -14,7 +14,7 @@ const PICTURES = 'apps/site/view/pictures.css';
 test('部品の絵のクラスは、ガイドの画面のクラスとぶつからない', async () => {
   const pictures = new Set(classesIn(await read(PICTURES)));
   const files = await Array.fromAsync(
-    new Bun.Glob('{site,packages}/**/view/*.css').scan({ cwd: root }),
+    new Bun.Glob('{apps,packages}/**/view/*.css').scan({ cwd: root }),
   );
   const others = await Promise.all(files.filter((file) => file !== PICTURES).map(read));
   const guide = classesIn(others.join('\n'));

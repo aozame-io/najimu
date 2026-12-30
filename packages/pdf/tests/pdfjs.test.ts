@@ -7,8 +7,8 @@ import { afterAll, beforeAll, describe, expect, spyOn, test } from 'bun:test';
 
 import { createCanvas, Path2D } from '@napi-rs/canvas';
 
-import { setupDom } from '../../../tests/support/dom';
 import { REPORT, samplePdf } from '../../../tests/samples/samplePdf';
+import { setupDom } from '../../../tests/support/dom';
 import { PdfError, type PdfFile } from '../src/engine';
 
 // The server of this test answers with Bun's own Response, not the one happy-dom puts in its place

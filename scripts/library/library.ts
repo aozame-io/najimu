@@ -21,7 +21,7 @@ export type Library = {
   /** Where `index.ts` is, and `internal.ts` with what only the packages beside it take. */
   source?: string;
   hasInternal?: boolean;
-  /** The scripts and the CSS Modules, seen from `source`. */
+  /** The scripts and the CSS Modules, seen from `source`: else all there, also one folder down. */
   scripts?: readonly string[];
   styles?: readonly string[];
   /** Folders with data that is loaded when it is needed, seen from `source` → their names in the package. */

@@ -128,4 +128,4 @@ await send({ to: user.email, subject: mail.subject, html: mail.html, text: mail.
 也没有查看客户端为深色模式自行改变颜色时的效果。上文关于它们的说明来自它们的文档，以及公开的支持情况表。
 在发给别人之前，请先发给自己，并在你的用户阅读邮件的地方查看。中文尚未经过母语者审阅。
 
-<!-- translated from: 8dec3b65391a -->
+<!-- translated from: bb86000f6016 -->

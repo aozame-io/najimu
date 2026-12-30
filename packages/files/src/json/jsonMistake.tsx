@@ -3,8 +3,8 @@
 import { wordsOf } from '#core/internal';
 import { LoadError } from '#ui';
 
-import type { JsonMistake as Mistake } from './json';
 import { enViewers } from '../viewers/wordsViewers';
+import type { JsonMistake as Mistake } from './json';
 
 import s from './jsonViewer.module.css';
 

@@ -19,7 +19,11 @@ export {
 } from './draw/index';
 export { PageTools, type PageTool, type PageToolsProps } from './pageTools/pageTools';
 export { type PickedColor } from './page/index';
-export { PictureButton, type PictureAction, type PictureButtonProps } from './pictureButton/pictureButton';
+export {
+  PictureButton,
+  type PictureAction,
+  type PictureButtonProps,
+} from './pictureButton/pictureButton';
 export { type PictureFormat, type PictureOptions } from './picture/index';
 export { Frame, type FrameProps } from './frame/frame';
 export { type FrameSandbox } from './frame/frameParts';

@@ -5,9 +5,9 @@ import type { ReactNode } from '#jsx';
 import { type TreeRow, Highlight } from '#ui';
 import { cx, Icon } from '#ui/internal';
 
+import type { ViewerWords } from '../viewers/wordsViewers';
 import type { JsonKind } from './json';
 import { rowText, type JsonItem } from './jsonItems';
-import type { ViewerWords } from '../viewers/wordsViewers';
 
 import s from './jsonViewer.module.css';
 

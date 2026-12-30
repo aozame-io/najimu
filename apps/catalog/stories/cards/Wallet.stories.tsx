@@ -2,8 +2,8 @@
 import type { Meta, StoryObj } from '@soroe/soroe';
 import { expect } from '@soroe/soroe/test';
 
-import { Wallet } from './wallet';
 import { inEnglish } from '../shared/language';
+import { Wallet } from './wallet';
 
 /**
  * Cards in a pocket: press one, and it comes out to be turned in the hand. Made with `PaymentCard`,

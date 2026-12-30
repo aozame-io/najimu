@@ -24,8 +24,8 @@ import { expect, waitFor } from '@soroe/soroe/test';
 
 import { useState } from '#jsx';
 
-import { inEnglish } from '../shared/language';
 import { toggled } from '../screens/messenger/talks';
+import { inEnglish } from '../shared/language';
 import { HILLS } from '../shared/pictures';
 
 import s from '../shared/layout.module.css';

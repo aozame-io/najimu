@@ -3,8 +3,8 @@ import { wordsOf } from '#core/internal';
 import { useEffect, useRef, useState, type ReactNode } from '#jsx';
 import { useLocale, readFile, saveFile, type ReadProgress } from '#ui';
 
-import type { Download } from './downloadList';
 import { formatBytes } from '../browser/files';
+import type { Download } from './downloadList';
 import { enDownloads } from './wordsDownloads';
 
 const useWords = /* @__PURE__ */ wordsOf(enDownloads);

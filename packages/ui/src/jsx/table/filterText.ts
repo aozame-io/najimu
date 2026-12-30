@@ -1,9 +1,9 @@
 /** What a filter asks for, in words: for the labels of a `FilterBar`. */
 import { dateFormat, numberFormat } from '#core/internal';
 
-import type { Filter } from './tableRows';
 import type { FilterWords } from '../words/wordsFilter';
 import type { FilterKind } from './tableFilter';
+import type { Filter } from './tableRows';
 
 type Words = Pick<FilterWords, 'sinceDay' | 'untilDay'>;
 

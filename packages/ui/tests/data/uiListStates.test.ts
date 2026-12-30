@@ -1,7 +1,13 @@
 /** What the lists to choose from show, and the keys that they leave to others. */
 import { afterEach, beforeEach, describe, expect, mock, spyOn, test } from 'bun:test';
 
-import { activeText, FIELD, ITEMS, open, standInForPopovers } from '../../../../tests/support/chooseLists';
+import {
+  activeText,
+  FIELD,
+  ITEMS,
+  open,
+  standInForPopovers,
+} from '../../../../tests/support/chooseLists';
 import { setupDom, waitFor, IN_CONVERSION } from '../../../../tests/support/dom';
 import { all, clear, draw, named, one } from '../../../../tests/support/stage';
 import type { Command } from '../../src/jsx/index';

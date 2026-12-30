@@ -5,11 +5,11 @@ import { useEffect, useState } from '#jsx';
 import { Spinner, Tabs, useLocale } from '#ui';
 
 import { officeError } from '../shared/errors';
-import type { SheetData } from './sheet';
 import { useOpened } from '../shared/useOpened';
-import { useXlsxComments } from './useXlsxComments';
 import { ViewerFrame, type OfficeViewerProps } from '../shared/viewerFrame';
 import { wordsOf } from '../words';
+import type { SheetData } from './sheet';
+import { useXlsxComments } from './useXlsxComments';
 import { openWorkbook, type Workbook } from './workbook';
 import type { XlsxPlace } from './xlsxPlaces';
 import { XlsxSheet } from './xlsxSheet';

@@ -1,8 +1,14 @@
 /** Where in a table a comment is, and where that cell is in a newer file. */
 import type { CommentPlace, CommentThread } from '../comments/commentTypes';
-import type { CsvSheet } from './csvSheet';
+import {
+  isSameQuote,
+  seekValues,
+  valueQuote,
+  type Beside,
+  type Sought,
+} from '../comments/valueQuotes';
 import type { SheetPlace } from '../sheet/sheetNav';
-import { isSameQuote, seekValues, valueQuote, type Beside, type Sought } from '../comments/valueQuotes';
+import type { CsvSheet } from './csvSheet';
 
 /** A cell of a table, to be saved as JSON. Its text is kept with it, to find it in a newer file. */
 export type CsvPlace = CommentPlace & {

@@ -1,11 +1,21 @@
 /** What the components of this package say themselves, beside the words of `@najimu/ui`. */
 import { en as enUi, type Words as UiWords } from '#ui';
 
-import { enAssistant, jaAssistant, zhHansAssistant, type AssistantWords } from './assistant/wordsAssistant';
+import {
+  enAssistant,
+  jaAssistant,
+  zhHansAssistant,
+  type AssistantWords,
+} from './assistant/wordsAssistant';
 import { enCall, jaCall, zhHansCall, type CallWords } from './calls/wordsCall';
-import { enChat, jaChat, zhHansChat, type ChatWords } from './talk/wordsChat';
 import { enEmoji, jaEmoji, zhHansEmoji, type EmojiWords } from './emoji/wordsEmoji';
-import { enMessages, jaMessages, zhHansMessages, type MessagesWords } from './messages/wordsMessages';
+import {
+  enMessages,
+  jaMessages,
+  zhHansMessages,
+  type MessagesWords,
+} from './messages/wordsMessages';
+import { enChat, jaChat, zhHansChat, type ChatWords } from './talk/wordsChat';
 import { enVoice, jaVoice, zhHansVoice, type VoiceWords } from './voice/wordsVoice';
 
 type OwnWords = AssistantWords & CallWords & ChatWords & EmojiWords & MessagesWords & VoiceWords;

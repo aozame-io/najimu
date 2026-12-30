@@ -2,8 +2,8 @@
 import { MemberCard, type MemberCardProps } from '@najimu/cards/preact';
 import type { Meta, StoryObj } from '@soroe/soroe';
 
-import { MemberCode } from './codes';
 import { FACE } from '../shared/pictures';
+import { MemberCode } from './codes';
 
 /**
  * The card of a member, a student or an employee.

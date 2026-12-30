@@ -65,19 +65,19 @@ export default defineDocs({
   icon: FAVICON,
   // 色は、動く見本（apps/site/ui/examples.ts）も同じファイルを読む
   styles: [
-    './site/view/colors.css',
-    './site/view/guide.css',
+    './apps/site/view/colors.css',
+    './apps/site/view/guide.css',
     { file: PREVIEW_STYLES, pages: WITH_TILES },
-    { file: './site/view/pictures.css', pages: WITH_TILES },
+    { file: './apps/site/view/pictures.css', pages: WITH_TILES },
   ],
   // 日本語の書体。scripts/site/site.ts がビルドの最後に作る（site:dev には無く、端末のフォントになる）
   head: ({ base }) => [`<link rel="stylesheet" href="${base}${FONT_CSS}">`],
   pages: { index: drawHome },
   blocks: {
     ComponentTiles: drawTiles,
-    IconList: './site/view/iconList.tsx',
-    LiveExample: './site/view/liveExample.tsx',
-    Stage: './site/view/stage.tsx',
+    IconList: './apps/site/view/iconList.tsx',
+    LiveExample: './apps/site/view/liveExample.tsx',
+    Stage: './apps/site/view/stage.tsx',
   },
   wide: ['components/index.md'],
   // 友だちに聞くような文でも見つかる。知らせのページは、どの文にも少しずつ近いので出さない

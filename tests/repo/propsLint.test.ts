@@ -75,7 +75,7 @@ beforeAll(async () => {
         Bun.write(fileOf(join(dir, at), name), `${wrap(code)}\n`),
       ),
     );
-  await write('samples', WRITTEN, (code) => `export const a = ${code};`);
+  await write('apps/samples', WRITTEN, (code) => `export const a = ${code};`);
   await write('packages/ui/src/jsx', WRITTEN, (code) => `export const a = ${code};`);
   await write('packages/ui/src', PARTS);
   await write('packages/ui/src/fine', FINE);
@@ -93,7 +93,7 @@ afterAll(() => rm(dir, { recursive: true, force: true }));
 const about = (at: string, name: string): string[] =>
   said.split('\n').filter((line) => line.includes(fileOf(at, name)) && OURS.test(line));
 
-describe.each(['samples', 'packages/ui/src/jsx'])('%s', (at) => {
+describe.each(['apps/samples', 'packages/ui/src/jsx'])('%s', (at) => {
   test.each(Object.keys(WRITTEN))('%s is stopped', (name) => {
     expect(about(at, name).join('\n')).toContain('error');
   });

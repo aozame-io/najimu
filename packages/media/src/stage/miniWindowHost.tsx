@@ -6,6 +6,7 @@ import { useEffect, useMemo, useRef, useState, type ReactNode } from '#jsx';
 import { IconButton } from '#ui';
 import { enCommon, cx, holdSideWidth, type SideSize } from '#ui/internal';
 
+import { enMedia } from '../pictures/wordsMedia';
 import {
   cornerAt,
   createMiniWindowStore,
@@ -17,7 +18,6 @@ import {
   type MiniWindowStore,
 } from './miniWindow';
 import { dragBox, useFocusInside, useOnScreen } from './miniWindowPlace';
-import { enMedia } from '../pictures/wordsMedia';
 
 import s from './miniWindow.module.css';
 

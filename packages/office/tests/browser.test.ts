@@ -4,9 +4,9 @@
  */
 import { afterAll, beforeAll, describe, expect, test } from 'bun:test';
 
-import { warmChrome } from '../../../tests/support/chrome';
 import { DOCUMENT, longWorkbook, WORKBOOK } from '../../../tests/samples/office/files';
 import { sampleDocx } from '../../../tests/samples/office/samples';
+import { warmChrome } from '../../../tests/support/chrome';
 import { FRAMEWORKS, sampleApp, type SampleApp } from './sampleApp';
 
 warmChrome();

@@ -2,15 +2,15 @@
 /** @jsxImportSource #jsx */
 import { useEffect, useRef, useState } from '#jsx';
 
-import { joinGroup, tellGroup } from './cursorGroups';
 import { cx, styleOf } from '../shared/cx';
 import type { Part } from '../shared/data';
 import { placeOf, type Scale } from '../shared/scale';
+import { useTimeWords } from '../words';
+import { joinGroup, tellGroup } from './cursorGroups';
 import { nearestRow, partsOf, type TimeRow } from './timeRows';
 import { timeText } from './times';
 import type { TimeSeries, TimeSpan } from './timeSeriesProps';
 import { TimeTip, type Happened } from './timeTip';
-import { useTimeWords } from '../words';
 
 import s from './timeSeriesChart.module.css';
 

@@ -6,11 +6,11 @@ import { useEffect, useRef, type ReactNode } from '#jsx';
 import { IconButton, VisuallyHidden } from '#ui';
 import { enCommon, cx, isShown, motionStyles as m, useClosedLast } from '#ui/internal';
 
-import { FileContent } from './fileContent';
-import { viewerFor, type FileSource, type FileViewer } from './fileReading';
 import { kindOf, type FileItem } from '../browser/files';
 import { FileThumbnail } from '../browser/fileThumbnail';
 import { enFiles } from '../browser/wordsFiles';
+import { FileContent } from './fileContent';
+import { viewerFor, type FileSource, type FileViewer } from './fileReading';
 
 import s from './filePreview.module.css';
 

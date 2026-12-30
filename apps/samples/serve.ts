@@ -8,7 +8,7 @@ const port = Number(process.argv[2]);
 if (!Number.isInteger(port)) throw new Error('usage: serve.ts <port>');
 
 // react が見つかるように、リポジトリの中に置く
-const out = join(import.meta.dir, '../e2e/.out/samples');
+const out = join(import.meta.dir, '../../e2e/.out/samples');
 const packed = join(out, 'packed');
 const site = join(out, 'site');
 await packAll(packed);

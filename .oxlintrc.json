@@ -11,8 +11,29 @@
   ],
   "overrides": [
     {
+      // コマンドとして起こすもの。すぐ下の scripts/*.ts は、共通の決まりが同じことをする
+      "files": ["scripts/{site,docs,data,demo}/*.ts"],
+      "rules": { "no-console": "off", "unicorn/no-process-exit": "off" }
+    },
+    {
+      // 共通の決まりが packages/*/tests でゆるめているものを、apps/ の試験でも同じにする
+      "files": ["apps/*/tests/**"],
+      "rules": {
+        "require-await": "off",
+        "no-empty-function": "off",
+        "typescript/no-unsafe-type-assertion": "off",
+        "typescript/consistent-type-assertions": [
+          "error",
+          { "assertionStyle": "as", "objectLiteralTypeAssertions": "allow" }
+        ],
+        "unicorn/consistent-function-scoping": "off",
+        "node/no-sync": "off",
+        "react/only-export-components": "off"
+      }
+    },
+    {
       // 部品の props の決まり。どのリポジトリでも使う JSX の決まりは @aozame/dev-tools の `jsx-safety/`
-      "files": ["packages/*/{src,jsx}/**/*.tsx"],
+      "files": ["packages/*/src/**/*.tsx"],
       "rules": {
         // Preact の `onChange` は DOM の change（欄を離れたとき）。打つたびに動かすなら `onInput` と書く
         "jsx-safety/text-field-on-input": ["error", { "components": ["TextField"] }],

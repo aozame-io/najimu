@@ -28,4 +28,4 @@ Najimu で作った 7 つの小さなアプリです。見た目は 1 つずつ�
 
 どのテーマも、部品に向けた CSS は書いていません。トークンの説明は[テーマ](./theming.md)にあります。
 
-<!-- translated from: 8775b47bf288 -->
+<!-- translated from: 01db6f7346a2 -->

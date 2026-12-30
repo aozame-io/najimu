@@ -5,10 +5,10 @@ import { useId, useState, type ReactElement } from '#jsx';
 
 import { cx, styleOf } from '../shared/cx';
 import { mostOf } from '../shared/data';
-import { useFlowWords } from './flowWords';
-import { layersOf, orderedLayers } from './layers';
 import { toneColor, type ChartTone } from '../shared/levels';
 import { busyOf, isShown, stateOf, type StateProps } from '../shared/state';
+import { useFlowWords } from './flowWords';
+import { layersOf, orderedLayers } from './layers';
 
 // The chart colors, which are no class
 import '../shared/colors.module.css';

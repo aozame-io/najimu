@@ -4,8 +4,8 @@ import { Button, ButtonGroup, ButtonLink, IconButton, type ButtonProps } from '@
 import type { Meta, StoryObj } from '@soroe/soroe';
 import { expect, fn } from '@soroe/soroe/test';
 
-import { Dense, Heights, InUse, Kinds } from './buttons/kinds';
 import { inEnglish } from '../shared/language';
+import { Dense, Heights, InUse, Kinds } from './buttons/kinds';
 
 /**
  * A button for an action. Its label is a verb that says what will happen.

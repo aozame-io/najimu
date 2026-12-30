@@ -3,9 +3,9 @@ import { Dice, type DiceProps } from '@najimu/ui/preact';
 import type { Meta, StoryObj } from '@soroe/soroe';
 import { expect, fn, waitFor } from '@soroe/soroe/test';
 
+import { inEnglish } from '../shared/language';
 import { DiceTable } from './dice/diceTable';
 import { FromServer } from './dice/fromServer';
-import { inEnglish } from '../shared/language';
 
 /**
  * Dice that are thrown onto a tray and come to rest on what was rolled, with the total.

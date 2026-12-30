@@ -4,6 +4,8 @@ import { wordsOf } from '#core/internal';
 import { useEffect, useId, useMemo, useRef, useState } from '#jsx';
 import { cx, takeKey, type ListKeyEvent } from '#ui/internal';
 
+import { ValueBar } from '../viewers/valueBar';
+import { enViewers } from '../viewers/wordsViewers';
 import { SheetHead, SheetRow } from './sheetCells';
 import { SheetCopy } from './sheetCopy';
 import {
@@ -19,8 +21,6 @@ import type { SheetViewProps } from './sheetProps';
 import { drawnOf, heldOf, spanOf, tracksOf, type SheetMerge } from './sheetTracks';
 import { cellId, HEAD, NUMBERS, type SheetCells } from './sheetTypes';
 import { SEEN_STEP, useSheetSeen } from './useSheetSeen';
-import { ValueBar } from '../viewers/valueBar';
-import { enViewers } from '../viewers/wordsViewers';
 
 import s from './sheetView.module.css';
 

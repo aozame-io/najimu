@@ -2,13 +2,13 @@
 /** @jsxImportSource #jsx */
 import { useLocale } from '#core';
 
-import { binsOf, percentileInBins, percentileOf, placeInBins, type HistogramBin } from './bins';
 import type { ChartHeight } from '../shared/cx';
 import { axisOf, rangeWriterOf, writerOf, type ChartColor, type ChartFormat } from '../shared/data';
 import { Frame } from '../shared/frame';
 import { placeOf } from '../shared/scale';
 import type { StateProps } from '../shared/state';
 import { useNumberWords } from '../words';
+import { binsOf, percentileInBins, percentileOf, placeInBins, type HistogramBin } from './bins';
 
 import chart from '../shared/chart.module.css';
 import s from './histogram.module.css';

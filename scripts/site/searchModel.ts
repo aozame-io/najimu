@@ -145,7 +145,8 @@ function withoutWords(model: Uint8Array): {
 }
 
 const out = process.argv[2];
-if (out === undefined) throw new Error('使い方: bun scripts/site/searchModel.ts <出す先のフォルダー>');
+if (out === undefined)
+  throw new Error('使い方: bun scripts/site/searchModel.ts <出す先のフォルダー>');
 const [model, tokenizer] = await Promise.all([fetched(MODEL), fetched(TOKENIZER)]);
 const { encoder, tensor } = withoutWords(model);
 // oxlint-disable-next-line typescript/no-unsafe-type-assertion -- SHA-256 で決めた 1 つのファイルしか来ない

@@ -3,13 +3,13 @@ import { DragArea, DragHandle } from '@najimu/ui/preact';
 import type { Meta, StoryObj } from '@soroe/soroe';
 import { expect, waitFor } from '@soroe/soroe/test';
 
+import { inEnglish } from '../shared/language';
 import { Canvas } from './drag/canvas';
 import { FolderTree, type Page } from './drag/folderTree';
 import { NestedBoard } from './drag/nestedBoard';
 import { Photos } from './drag/photos';
 import { Playlist } from './drag/playlist';
 import { Sheet } from './drag/sheet';
-import { inEnglish } from '../shared/language';
 
 /**
  * Drag and drop for your own elements. Mark the lists with `dragList`, the items with `dragItem` and

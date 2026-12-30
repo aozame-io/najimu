@@ -1,13 +1,13 @@
 /** Reads one sheet of a workbook. The page stays alive meanwhile: a large one is read a piece at a time. */
 import { wholeAddress } from '#core/internal';
 
-import { pixels, type CellLook } from './cellStyles';
 import type { Relation } from '../shared/parts';
+import { breather, numberOf, scanCalmly, type Attrs } from '../shared/xml';
+import { pixels, type CellLook } from './cellStyles';
 import { areaOf, MOST_COLUMNS, MOST_ROWS, placeOf, type Merge } from './sheetPlaces';
 import { rowsMeasured } from './sheetSizes';
 import { spillsOf } from './sheetSpills';
 import { apart, widthsOf, type Span } from './sheetTidy';
-import { breather, numberOf, scanCalmly, type Attrs } from '../shared/xml';
 
 type CellValue = number | string | boolean;
 

@@ -1,7 +1,7 @@
+import type { SheetColumn } from '../sheet/sheetTypes';
+import { foldText } from '../viewers/foldText';
 /** What a `SheetView` shows of the rows of a CSV text. */
 import { numberIn } from './csv';
-import { foldText } from '../viewers/foldText';
-import type { SheetColumn } from '../sheet/sheetTypes';
 
 export type CsvSheet = { columns: SheetColumn[]; rows: string[][] };
 

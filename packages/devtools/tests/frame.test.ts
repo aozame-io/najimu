@@ -14,7 +14,8 @@ afterAll(() => {
   mock.restore();
 });
 const ui = await import('../src/index');
-const { sandboxOf, isOwnPage, isWeb, isThere, documentIn } = await import('../src/frame/frameParts');
+const { sandboxOf, isOwnPage, isWeb, isThere, documentIn } =
+  await import('../src/frame/frameParts');
 
 afterEach(clear);
 

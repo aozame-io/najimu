@@ -3,8 +3,8 @@ import { PermissionTable, type PermissionTableProps } from '@najimu/organization
 import type { Meta, StoryObj } from '@soroe/soroe';
 import { expect } from '@soroe/soroe/test';
 
-import { inEnglish } from '../shared/language';
 import { ALLOWED, PERMISSIONS, ROLES } from '../screens/organization/data';
+import { inEnglish } from '../shared/language';
 
 /**
  * What each role may do: a row for each permission and a column for each role.

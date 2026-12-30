@@ -3,8 +3,8 @@ import { PaymentCard, type PaymentCardProps } from '@najimu/cards/preact';
 import type { Meta, StoryObj } from '@soroe/soroe';
 import { expect } from '@soroe/soroe/test';
 
-import { PayForm } from './payForm';
 import { inEnglish } from '../shared/language';
+import { PayForm } from './payForm';
 
 /**
  * A credit or debit card: the one that is kept, or the one that is being typed.

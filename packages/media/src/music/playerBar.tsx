@@ -14,9 +14,9 @@ import type { ReactNode } from '#jsx';
 import { Button, IconButton, type LookProps, VisuallyHidden } from '#ui';
 import { enCommon, cx, lookOf, percent } from '#ui/internal';
 
-import { Cover } from './cover';
 import { MediaSeek } from '../playback/mediaSeek';
 import { MediaVolume } from '../playback/mediaVolume';
+import { Cover } from './cover';
 import type { Player } from './player';
 import { repeatAfter } from './playQueue';
 import { enMusic } from './wordsMusic';

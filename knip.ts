@@ -31,7 +31,10 @@ export default {
   ignoreDependencies: ['@najimu/theme', 'preact'],
   // `#jsx/*` は、JSX の変換が jsx-runtime を引くときに使う。knip はそこまで追えない
   ignoreIssues: Object.fromEntries(
-    [...PARTS, 'catalog', 'ui'].map((name) => [`packages/${name}/package.json`, ['subpaths']]),
+    ['apps/catalog', ...[...PARTS, 'ui'].map((name) => `packages/${name}`)].map((folder) => [
+      `${folder}/package.json`,
+      ['subpaths'],
+    ]),
   ),
   workspaces: {
     '.': {
@@ -45,6 +48,7 @@ export default {
         // 開発レポートの設定。site.yml が、別に取ってくる Sodatsu に読ませる
         'sodatsu.config.ts',
         'scripts/*.ts',
+        'scripts/{site,docs,data,demo}/*.ts',
         'scripts/data/maps/*.ts',
         'tests/samples/**/*.ts',
         // ブラウザーで操作する試験。読み上げの試験も
@@ -73,9 +77,9 @@ export default {
       project: part.project,
     },
     // サイト。scripts/site/site.ts から読む。view/ の部品は、docs.config.ts がファイルの名前で渡す
-    site: { entry: ['view/*.tsx'], project: ['**/*.{ts,tsx}'] },
+    'apps/site': { entry: ['view/*.tsx'], project: ['**/*.{ts,tsx}'] },
     // サンプルアプリ。入口は build.ts が名前で束ねる。hono のアプリは、写してから読む
-    samples: {
+    'apps/samples': {
       entry: ['{react,preact,hono}/*/main.tsx', 'preact/barMain.tsx'],
       // react-dom は束ねるときに要る。core は build.ts が写す先で、ほかの部品が読む
       project: part.project,

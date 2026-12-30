@@ -21,8 +21,7 @@ on:
     paths: &paths
       - 'docs/**'
       - 'packages/**'
-      - 'samples/**'
-      - 'site/**'
+      - 'apps/**'
       - 'scripts/**'
       - 'bun.lock'
       - 'mise.toml'

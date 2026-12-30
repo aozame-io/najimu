@@ -1,8 +1,8 @@
 /** A player as `usePlayer` gives it, for the tests of the parts that show one. Call `setupDom()` first. */
 import { mock } from 'bun:test';
 
-import { NO_MEDIA } from '../src/playback/media';
 import type { Player } from '../src/music/player';
+import { NO_MEDIA } from '../src/playback/media';
 
 export const tracks = [
   { id: 'a', title: 'Paper Boats', artist: 'Mio', album: 'Small Hours', duration: 65 },

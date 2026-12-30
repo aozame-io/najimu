@@ -13,7 +13,12 @@ export type {
   WidgetSettings,
   WidgetSize,
 } from './widgets/widgetTypes';
-export { Schedule, type ScheduleEvent, type ScheduleProps, type ScheduleView } from './schedule/schedule';
+export {
+  Schedule,
+  type ScheduleEvent,
+  type ScheduleProps,
+  type ScheduleView,
+} from './schedule/schedule';
 export {
   EventTimeline,
   type EventKind,
@@ -23,7 +28,12 @@ export {
   type EventUnit,
   type TimelineEvent,
 } from './timeline/eventTimeline';
-export { Timeline, TimelineItem, type TimelineItemProps, type TimelineProps } from './timeline/timeline';
+export {
+  Timeline,
+  TimelineItem,
+  type TimelineItemProps,
+  type TimelineProps,
+} from './timeline/timeline';
 export { AlertList, type AlertItem, type AlertListProps, type AlertState } from './watch/alertList';
 export { LogView, type LogLevel, type LogLine, type LogViewProps } from './watch/logView';
 export { QueryField, type QueryFieldProps } from './watch/queryField';

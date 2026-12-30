@@ -9,6 +9,7 @@ name: Preview
 on:
   pull_request:
     paths:
+      - 'apps/catalog/**'
       - 'packages/**'
       - 'tests/samples/**'
       - 'bun.lock'

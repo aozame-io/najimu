@@ -5,12 +5,13 @@ import { join } from 'node:path';
 import { GROUPS } from '../docs/componentList';
 import { buildCatalog, CATALOG } from './built';
 
+const PACKAGES = join(CATALOG, '../../packages');
 const all = Object.values(GROUPS).flat();
 
 /** The names that the packages hand on, such as `Button`. Types are not among them. */
 async function publicNames(): Promise<string[]> {
-  const files = await Array.fromAsync(new Bun.Glob('*/*/index.ts').scan(join(CATALOG, '..')));
-  const texts = await Promise.all(files.map((file) => Bun.file(join(CATALOG, '..', file)).text()));
+  const files = await Array.fromAsync(new Bun.Glob('*/src/**/index.ts').scan(PACKAGES));
+  const texts = await Promise.all(files.map((file) => Bun.file(join(PACKAGES, file)).text()));
   return [...texts.join('\n').matchAll(/export \{(?<list>[^}]*)\}/gu)].flatMap((found) =>
     (found.groups?.['list'] ?? '')
       .split(',')

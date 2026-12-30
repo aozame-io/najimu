@@ -5,9 +5,9 @@ import { useRef, useState } from '#jsx';
 
 import { cx, styleOf } from '../shared/cx';
 import { singleOf, writerOf, type ChartColor, type ChartFormat } from '../shared/data';
+import { busyOf, isShown, stateOf, type StateProps } from '../shared/state';
 import { FlameDetail } from './flameDetail';
 import { flameOf, frameAt, shadeOf, type FlameFrame, type FlamePlace } from './flameLayout';
-import { busyOf, isShown, stateOf, type StateProps } from '../shared/state';
 
 // The chart colors, which are no class
 import '../shared/colors.module.css';

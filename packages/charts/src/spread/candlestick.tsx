@@ -1,8 +1,8 @@
 /** @jsxRuntime automatic */
 /** @jsxImportSource #jsx */
+import { useFlowWords } from '../flow/flowWords';
 import { cx, styleOf } from '../shared/cx';
 import { leastOf, mostOf, singleOf, type ChartColor } from '../shared/data';
-import { useFlowWords } from '../flow/flowWords';
 import { Frame, type ChartProps } from '../shared/frame';
 import { placeOf, scaleOf } from '../shared/scale';
 

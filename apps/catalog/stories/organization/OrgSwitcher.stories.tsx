@@ -7,8 +7,8 @@ import { expect } from '@soroe/soroe/test';
 
 import { useState } from '#jsx';
 
-import { inEnglish } from '../shared/language';
 import { ORGANIZATIONS } from '../screens/organization/data';
+import { inEnglish } from '../shared/language';
 
 /**
  * The organization that is open, as a button that opens the list of the others. Put it at the start of the

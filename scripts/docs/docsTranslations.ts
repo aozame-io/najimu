@@ -97,8 +97,7 @@ async function untranslatedProps(pages: readonly string[]): Promise<string[]> {
     [...all]
       .filter((text) => !(text in translated))
       .map(
-        (text) =>
-          `apps/catalog/texts/props${code === 'ja' ? 'Ja' : 'Zh'}.ts に訳が無い: ${text}`,
+        (text) => `apps/catalog/texts/props${code === 'ja' ? 'Ja' : 'Zh'}.ts に訳が無い: ${text}`,
       ),
   );
 }

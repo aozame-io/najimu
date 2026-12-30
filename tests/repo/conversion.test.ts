@@ -8,18 +8,16 @@ import { join, resolve } from 'node:path';
 const PACKAGES = resolve(import.meta.dir, '../../packages');
 /** The one place, what hands on the event of each framework to it, and what has its own reason. */
 const ALLOWED = new Set([
-  'ui/src/keys.ts',
-  'ui/jsx/chat/chatKeys.ts',
+  'ui/src/shared/keys.ts',
+  'ui/src/jsx/chat/chatKeys.ts',
   // Of an `input` event, which has no key
-  'ui/jsx/forms/partsField.tsx',
+  'ui/src/jsx/forms/partsField.tsx',
   // Runs in any page, without the other packages
-  'devtools/draw/textField.ts',
+  'devtools/src/draw/textField.ts',
 ]);
 
 test('whether a key belongs to a conversion is asked in one place', async () => {
-  const paths = [
-    ...new Bun.Glob('*/{src,jsx,dom,drag,draw,page}/**/*.{ts,tsx}').scanSync(PACKAGES),
-  ];
+  const paths = [...new Bun.Glob('*/src/**/*.{ts,tsx}').scanSync(PACKAGES)];
   expect(paths.length).toBeGreaterThan(500);
   const own = await Promise.all(
     paths.map(async (path) =>

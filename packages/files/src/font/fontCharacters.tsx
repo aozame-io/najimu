@@ -6,9 +6,9 @@ import { useEffect, useLayoutEffect, useMemo, useRef, useState } from '#jsx';
 import { IconButton, Select, TextField, CopyButton, DataList } from '#ui';
 import { enCommon, cx, emojiMove } from '#ui/internal';
 
+import { enComments } from '../comments/wordsComments';
 import { codeOf, drawnOf, findCharacters, groupCharacters, isSeen, scriptName } from './fontText';
 import type { NotedCharacters } from './useFontComments';
-import { enComments } from '../comments/wordsComments';
 import { enFont } from './wordsFont';
 
 import s from './fontViewer.module.css';

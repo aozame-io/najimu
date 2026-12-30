@@ -412,4 +412,4 @@ export default function Switcher() {
 [Examples / Manage an organization](https://aozame-io.github.io/najimu/catalog/?path=/story/examples-manage-an-organization--people)
 有组合好的页面：成员与邀请、角色，以及部门和其中的人员。文件在 `apps/catalog/stories/screens/organization` 中。
 
-<!-- translated from: 993078aca681 -->
+<!-- translated from: a8bbdf1ec9b0 -->

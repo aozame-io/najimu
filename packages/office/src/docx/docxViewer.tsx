@@ -5,15 +5,15 @@ import { useId, useMemo, useRef } from '#jsx';
 import { useLocale } from '#ui';
 
 import { cx } from '../shared/cx';
+import { useOpened } from '../shared/useOpened';
+import { ViewerFrame, type OfficeViewerProps } from '../shared/viewerFrame';
+import { wordsOf } from '../words';
 import { openDocument, type WordDocument } from './document';
 import { Blocks } from './docxBlocks';
 import { noteId, signId } from './docxIds';
 import type { DocxPlace } from './docxPlaces';
 import { PlaceLink, type DocxView } from './docxText';
 import { useDocxComments, type DocxComments } from './useDocxComments';
-import { useOpened } from '../shared/useOpened';
-import { ViewerFrame, type OfficeViewerProps } from '../shared/viewerFrame';
-import { wordsOf } from '../words';
 
 import s from '../shared/office.module.css';
 

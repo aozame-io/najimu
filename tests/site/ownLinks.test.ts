@@ -22,8 +22,8 @@ function pageOf(page: string): string {
 /** サンプルアプリのページ。書き出すファイルに無ければ、無いファイルの名前を返す */
 const appOf = (page: string): string =>
   samplePages().includes(page === '' || page.endsWith('/') ? `${page}index.html` : page)
-    ? 'samples'
-    : `samples/${page}`;
+    ? 'apps/samples'
+    : `apps/samples/${page}`;
 
 /** リンクの行き先のファイルかフォルダ（リポジトリからのパス）。自分たちのものでなければ undefined */
 function targetOf(url: string): string | undefined {

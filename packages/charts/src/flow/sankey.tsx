@@ -4,10 +4,10 @@ import { useLocale } from '#core';
 
 import { cx, styleOf } from '../shared/cx';
 import { singleOf, writerOf, type ChartColor, type ChartFormat } from '../shared/data';
-import { sankeyOf, type SankeyFlowPlace } from './sankeyLayout';
 import { busyOf, isShown, stateOf, type StateProps } from '../shared/state';
 import { TAPPED } from '../shared/tapped';
 import { useQuiet } from '../shared/useQuiet';
+import { sankeyOf, type SankeyFlowPlace } from './sankeyLayout';
 
 // The chart colors, which are no class
 import '../shared/colors.module.css';

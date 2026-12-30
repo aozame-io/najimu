@@ -12,9 +12,9 @@ import {
   type ChartColor,
   type ChartFormat,
 } from '../shared/data';
-import { RowName } from '../time/rowName';
 import { placeOf, scaleOf } from '../shared/scale';
 import { busyOf, isShown, stateOf, type StateProps } from '../shared/state';
+import { RowName } from '../time/rowName';
 
 // The chart colors, which are no class
 import '../shared/colors.module.css';

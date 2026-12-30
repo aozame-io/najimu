@@ -1,7 +1,7 @@
 /** @jsxRuntime automatic */
 /** @jsxImportSource #jsx */
-import { CsvViewer } from './csvViewer';
 import type { FileViewer } from '../preview/fileReading';
+import { CsvViewer } from './csvViewer';
 
 import s from '../viewers/textViewer.module.css';
 

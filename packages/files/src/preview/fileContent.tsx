@@ -5,6 +5,8 @@ import { useEffect, useMemo, useRef, useState, type ReactNode } from '#jsx';
 import { useLocale, LoadError, Loading, Progress, type ReadProgress } from '#ui';
 import { enCommon } from '#ui/internal';
 
+import type { FileItem } from '../browser/files';
+import { enFiles } from '../browser/wordsFiles';
 import {
   bytesOf,
   decodeText,
@@ -13,8 +15,6 @@ import {
   type FileSource,
   type FileViewer,
 } from './fileReading';
-import type { FileItem } from '../browser/files';
-import { enFiles } from '../browser/wordsFiles';
 
 import s from './fileContent.module.css';
 

@@ -2,9 +2,9 @@
 import type { Meta, StoryObj } from '@soroe/soroe';
 import { expect, waitFor } from '@soroe/soroe/test';
 
+import { inEnglish } from '../../shared/language';
 import { FIRST } from './data';
 import { FilesApp, type FilesProps } from './filesApp';
-import { inEnglish } from '../../shared/language';
 
 /**
  * A storage for files, made of the components alone: folders, uploads, a preview, sharing and a

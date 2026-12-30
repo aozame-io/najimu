@@ -552,4 +552,4 @@ export default function Health() {
 Najimu のカタログの「Examples / Shop overview」に、出来上がったページがあります。上に期間、その下に 8 つのウィジェットがあり、足す、元に戻す、最初に戻す操作もできます。
 ソースは `apps/catalog/stories/screens/shop` にあります。
 
-<!-- translated from: a06cd93ba6a3 -->
+<!-- translated from: c0080d13bd89 -->

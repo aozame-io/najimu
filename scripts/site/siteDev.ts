@@ -1,5 +1,5 @@
 /**
- * ガイドを開く（`mise run site:dev`）。ページは開くたびに docs/ から描く。docs/ を直すとページが、site/ や部品を
+ * ガイドを開く（`mise run site:dev`）。ページは開くたびに docs/ から描く。docs/ を直すとページが、apps/site/ や部品を
  * 直すとサーバーごと（`bun --watch`）読み直される。動く見本は、初めて見たときに 1 回だけ束ねる。
  */
 import { join, resolve } from 'node:path';

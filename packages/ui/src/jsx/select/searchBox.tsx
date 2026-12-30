@@ -14,9 +14,9 @@ import { VisuallyHidden } from '../layout/layout';
 import { lookOf, type LookProps } from '../lib/look';
 import { useOwn } from '../lib/useOwn';
 import { keepFocus, MANUAL, showBeside } from '../overlays/popup';
+import { enCommon } from '../words/wordsCommon';
 import type { ListItem, ListKeyEvent } from './listNav';
 import { useCombo } from './useCombo';
-import { enCommon } from '../words/wordsCommon';
 
 import m from '../../shared/motion.module.css';
 import s from '../forms/choose.module.css';

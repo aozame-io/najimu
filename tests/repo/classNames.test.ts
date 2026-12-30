@@ -10,7 +10,7 @@ import { fixNames, readCss } from '../../scripts/library/compile';
 const PACKAGES = resolve(import.meta.dir, '../../packages');
 
 test('no two packages give the same class to different things', async () => {
-  const paths = [...new Bun.Glob('*/{src,jsx}/**/*.module.css').scanSync(PACKAGES)];
+  const paths = [...new Bun.Glob('*/src/**/*.module.css').scanSync(PACKAGES)];
   const all = await Promise.all(
     paths.map(async (path) => {
       const css = await readCss(join(PACKAGES, path));

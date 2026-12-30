@@ -6,11 +6,11 @@ import type { ReactNode } from '#jsx';
 import { IconButton, type LookProps } from '#ui';
 import { enCommon, cx, lookOf } from '#ui/internal';
 
+import { MediaSeek } from '../playback/mediaSeek';
+import { MediaVolume } from '../playback/mediaVolume';
 import { Cover } from './cover';
 import type { LyricLine } from './lyrics';
 import { Lyrics } from './lyricsView';
-import { MediaSeek } from '../playback/mediaSeek';
-import { MediaVolume } from '../playback/mediaVolume';
 import type { Player } from './player';
 import { PlayerStatus, Transport } from './playerBar';
 import { TrackList } from './trackList';

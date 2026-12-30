@@ -15,7 +15,8 @@ import {
 } from '../../../../tests/support/dragPage';
 
 setupDom();
-const { dragArea, dragHandle, dragItem, dragList, dropPlace } = await import('../../src/drag/index');
+const { dragArea, dragHandle, dragItem, dragList, dropPlace } =
+  await import('../../src/drag/index');
 
 let told: Told | undefined;
 let undo = (): void => undefined;

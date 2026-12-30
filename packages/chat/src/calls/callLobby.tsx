@@ -6,10 +6,10 @@ import type { ReactNode } from '#jsx';
 import { Button, type LookProps } from '#ui';
 import { Icon, lookOf } from '#ui/internal';
 
+import { useVoiceLevel } from '../voice/useVoice';
 import { CallControls, type CallSwitches } from './callControls';
 import { CallProblems, type CallProblemsProps } from './callProblems';
 import { CallTile, type CallPerson } from './callTile';
-import { useVoiceLevel } from '../voice/useVoice';
 import { enCall } from './wordsCall';
 
 import s from './videoCall.module.css';

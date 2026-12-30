@@ -36,7 +36,7 @@ export default {
   overrides: [
     {
       // 値はトークンで、スタイルは CSS Modules で書く。右から左に書く言葉（アラビア語など）のアプリでも使われる
-      files: ['packages/**/*.css'],
+      files: ['apps/catalog/**/*.css', 'packages/**/*.css'],
       rules: {
         'selector-pseudo-class-no-unknown': [true, { ignorePseudoClasses: ['global'] }],
         'najimu/token-values': true,

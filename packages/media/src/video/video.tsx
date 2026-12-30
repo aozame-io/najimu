@@ -6,9 +6,9 @@ import { useContext, useEffect, useRef, useState, type ReactNode } from '#jsx';
 import { Button } from '#ui';
 import { enCommon, cx, Icon } from '#ui/internal';
 
+import { useChange } from '../pictures/useChange';
 import { useMedia, type MediaErrorKind } from '../playback/media';
 import { DockContext } from '../stage/miniWindow';
-import { useChange } from '../pictures/useChange';
 import { VideoBar } from './videoBar';
 import { actionOf, formatOf, placeOf, rateFrom, type VideoAction } from './videoKeys';
 import { VideoMiddle } from './videoMiddle';

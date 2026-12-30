@@ -4,12 +4,12 @@ import { DownloadIcon } from '#icons';
 import type { ReactNode } from '#jsx';
 import { Button, Spinner, ToolButton } from '#ui';
 
+import type { OfficeOwnWords, OfficeWords } from '../words';
 import { cx } from './cx';
 import type { OfficeError } from './errors';
 import type { OfficeSource } from './load';
 import { fileNameOf, saveBytes } from './save';
 import type { Opened } from './useOpened';
-import type { OfficeOwnWords, OfficeWords } from '../words';
 
 import s from './office.module.css';
 

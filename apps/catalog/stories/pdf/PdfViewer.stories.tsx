@@ -4,7 +4,13 @@ import { PdfViewer, type PdfEngine, type PdfPlace, type PdfViewerProps } from '@
 import type { Meta, StoryObj } from '@soroe/soroe';
 import { expect, waitFor } from '@soroe/soroe/test';
 
-import { JAPANESE, LINKED, manyPages, REPORT, samplePdf } from '../../../../tests/samples/samplePdf';
+import {
+  JAPANESE,
+  LINKED,
+  manyPages,
+  REPORT,
+  samplePdf,
+} from '../../../../tests/samples/samplePdf';
 import { inEnglish } from '../shared/language';
 import { useKept } from '../shared/sampleComments';
 

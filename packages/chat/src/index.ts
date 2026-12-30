@@ -69,7 +69,12 @@ export {
   type ChatReceiptProps,
   type ChatTypingProps,
 } from './messages/chatMarks';
-export { ChatQuote, ChatReplies, type ChatQuoteProps, type ChatRepliesProps } from './messages/chatQuote';
+export {
+  ChatQuote,
+  ChatReplies,
+  type ChatQuoteProps,
+  type ChatRepliesProps,
+} from './messages/chatQuote';
 export {
   ChatReactions,
   ReactionButton,

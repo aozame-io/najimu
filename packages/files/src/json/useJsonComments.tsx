@@ -10,12 +10,12 @@ import { Icon } from '#ui/internal';
 import type { CommentAreaProps } from '../comments/commentArea';
 import { CommentPin } from '../comments/commentMarks';
 import type { Comments } from '../comments/commentTypes';
-import type { JsonNode } from './json';
-import { itemWith, type JsonItem } from './jsonItems';
-import { locateValues, placeOfValue, type JsonPlace } from './jsonPlaces';
 import { useComments } from '../comments/useComments';
 import { enComments } from '../comments/wordsComments';
 import { enViewers } from '../viewers/wordsViewers';
+import type { JsonNode } from './json';
+import { itemWith, type JsonItem } from './jsonItems';
+import { locateValues, placeOfValue, type JsonPlace } from './jsonPlaces';
 
 const useWords = /* @__PURE__ */ wordsOf(enComments, enViewers);
 

@@ -57,6 +57,12 @@ export {
   type CommentThread,
 } from './comments/commentTypes';
 export { findQuote, quoteAt, type Quote } from './comments/quotes';
-export { isSameQuote, seekValues, valueQuote, type Beside, type Sought } from './comments/valueQuotes';
+export {
+  isSameQuote,
+  seekValues,
+  valueQuote,
+  type Beside,
+  type Sought,
+} from './comments/valueQuotes';
 export { useComments, type CommentsState } from './comments/useComments';
 export { filesJa, filesZhHans } from './words';

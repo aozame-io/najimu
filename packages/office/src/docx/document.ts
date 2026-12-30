@@ -2,12 +2,12 @@
 import { invalid } from '../shared/errors';
 import { besides, mainPart, relationsOf } from '../shared/parts';
 import { picturesOf, type Pictures } from '../shared/pictures';
+import { elements, inside, parseXml, type XmlNode } from '../shared/xml';
+import { openZip, type ZipLimits } from '../shared/zip';
 import { blocksOf, type BlockContext } from './wordBlocks';
 import type { Block } from './wordModel';
 import { numbersOf } from './wordNumbers';
 import { stylesOf } from './wordStyles';
-import { elements, inside, parseXml, type XmlNode } from '../shared/xml';
-import { openZip, type ZipLimits } from '../shared/zip';
 
 export type WordDocument = {
   blocks: Block[];

@@ -13,18 +13,18 @@ import {
   type ChartFormat,
 } from '../shared/data';
 import { Numbers } from '../shared/numbers';
-import { RowName } from '../time/rowName';
 import { logScaleOf, placeOf, scaleOf, type Scale } from '../shared/scale';
-import { spreadOf, type Spread } from './spread';
-import { useSpreadWords } from './spreadWords';
 import { busyOf, isShown, stateOf, type StateProps } from '../shared/state';
 import { TAPPED } from '../shared/tapped';
 import { useQuiet } from '../shared/useQuiet';
+import { RowName } from '../time/rowName';
+import { spreadOf, type Spread } from './spread';
+import { useSpreadWords } from './spreadWords';
 
 // The chart colors, which are no class
 import '../shared/colors.module.css';
-import s from './boxPlot.module.css';
 import chart from '../shared/chart.module.css';
+import s from './boxPlot.module.css';
 
 export type BoxPlotRow = {
   /** What the numbers are of. */

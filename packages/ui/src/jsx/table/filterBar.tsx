@@ -13,11 +13,11 @@ import { useLocale } from '../lib/context';
 import { DialogActions } from '../overlays/dialog';
 import { Drawer } from '../overlays/modals';
 import { Tags } from '../select/tags';
-import { isFiltering, type Filter, type Filters } from './tableRows';
 import { enCommon } from '../words/wordsCommon';
 import { enFilter } from '../words/wordsFilter';
 import { filterText, type FilterField } from './filterText';
 import { ColumnFilter, FilterFields } from './tableFilter';
+import { isFiltering, type Filter, type Filters } from './tableRows';
 
 import s from './filterBar.module.css';
 

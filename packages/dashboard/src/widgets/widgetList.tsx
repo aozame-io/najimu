@@ -5,12 +5,12 @@ import { useId, useState } from '#jsx';
 import { dragItem, SearchField } from '#ui';
 import { dragHandle, fold } from '#ui/internal';
 
+import { enDashboard } from '../panels/wordsDashboard';
 import { isPress, type KeyPress } from './gridOnPage';
 import { newId } from './newWidget';
 import { gapOf, sizeOf, type Size } from './widgetGrid';
 import type { DashboardWidget } from './widgetTypes';
 import { drawnWith } from './widgetValues';
-import { enDashboard } from '../panels/wordsDashboard';
 
 import s from './widgetDashboard.module.css';
 
