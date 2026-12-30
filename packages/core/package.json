@@ -1,6 +1,6 @@
 {
   "name": "@najimu/core",
-  "version": "0.2.1-alpha.6",
+  "version": "0.2.1-alpha.7",
   "private": true,
   "description": "What the packages of Najimu share: the provider for the language, the theme and the look of an app, for React, Preact and hono/jsx",
   "keywords": [

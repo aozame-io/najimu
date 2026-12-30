@@ -1,6 +1,6 @@
 {
   "name": "@najimu/barcode",
-  "version": "0.2.1-alpha.6",
+  "version": "0.2.1-alpha.7",
   "private": true,
   "description": "QR codes and barcodes for React, Preact and hono/jsx: drawn, and read with the camera",
   "keywords": [

@@ -17,7 +17,7 @@ For an app of your own, [install the package](./install.md) instead. A bundler t
     <title>Orders</title>
     <link
       rel="stylesheet"
-      href="https://cdn.jsdelivr.net/npm/@najimu/ui@0.2.1-alpha.6/styles.css"
+      href="https://cdn.jsdelivr.net/npm/@najimu/ui@0.2.1-alpha.7/styles.css"
     />
     <script type="importmap">
       {
@@ -25,10 +25,10 @@ For an app of your own, [install the package](./install.md) instead. A bundler t
           "preact": "https://cdn.jsdelivr.net/npm/preact@11.3.0/dist/preact.mjs",
           "preact/hooks": "https://cdn.jsdelivr.net/npm/preact@11.3.0/hooks/dist/hooks.mjs",
           "preact/jsx-runtime": "https://cdn.jsdelivr.net/npm/preact@11.3.0/jsx-runtime/dist/jsxRuntime.mjs",
-          "@najimu/core/preact": "https://cdn.jsdelivr.net/npm/@najimu/core@0.2.1-alpha.6/preact.server.js",
-          "@najimu/core/preact/internal": "https://cdn.jsdelivr.net/npm/@najimu/core@0.2.1-alpha.6/preact.whole.js",
-          "@najimu/ui/preact": "https://cdn.jsdelivr.net/npm/@najimu/ui@0.2.1-alpha.6/preact.server.js",
-          "@najimu/icons/preact": "https://cdn.jsdelivr.net/npm/@najimu/icons@0.2.1-alpha.6/preact.js"
+          "@najimu/core/preact": "https://cdn.jsdelivr.net/npm/@najimu/core@0.2.1-alpha.7/preact.server.js",
+          "@najimu/core/preact/internal": "https://cdn.jsdelivr.net/npm/@najimu/core@0.2.1-alpha.7/preact.whole.js",
+          "@najimu/ui/preact": "https://cdn.jsdelivr.net/npm/@najimu/ui@0.2.1-alpha.7/preact.server.js",
+          "@najimu/icons/preact": "https://cdn.jsdelivr.net/npm/@najimu/icons@0.2.1-alpha.7/preact.js"
         }
       }
     </script>
@@ -82,7 +82,7 @@ What differs from an app with a bundler:
 
 - **The stylesheet is yours to link.** `styles.css` has the styles of all components and the `--najimu-` variables. Without it the
   components look like plain HTML
-- **Write the versions out.** `@najimu/ui@0.2.1-alpha.6`, not `@najimu/ui` or `@latest`: until 1.0, props can change between versions, and
+- **Write the versions out.** `@najimu/ui@0.2.1-alpha.7`, not `@najimu/ui` or `@latest`: until 1.0, props can change between versions, and
   a page nobody builds again should keep working. The newest version is on [npm](https://www.npmjs.com/package/@najimu/ui).
   All `@najimu` packages have the same version numbers
 - **`h()` instead of JSX.** JSX needs a build step. `h(Button, { emphasis: 'strong' }, 'Save')` is what
