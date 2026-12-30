@@ -5,10 +5,20 @@ in the [releases on GitHub](https://github.com/aozame-io/najimu/releases).
 
 ```sh
 bun add @najimu/ui         # 0.2.0
-bun add @najimu/ui@alpha   # 0.2.1-alpha.1
+bun add @najimu/ui@alpha   # 0.2.1-alpha.2
 ```
 
 All `@najimu` packages of an app need the same version.
+
+## 0.2.1-alpha.2
+
+- `RowButton` is a row that is pressed as a whole, `PictureCard` a picture with its name below, and `FileButton` a `Button` that asks for files. `Dialog` has `fullscreen`, `Heading` has `level={4}`, and the tools, `Menu`, `ContextMenu`, `ColorSwatches` and `Disclosure` take `size`. A `Tool` with text is as wide as its text now
+- `WidgetDashboard`: `Undo` and `Redo` while `editing` (Ctrl+Z), `group` for the list of widgets and a search in a long one, `data` for lists and objects that an `editor` keeps, and `grows` for a widget that gets as high as what is in it. See [Your widgets](./components/dashboards.md#your-widgets)
+- Where a `WidgetDashboard` is too narrow for its arrangement, each widget is as high as what is in it, up to its `maxSize`. On a phone, the list of widgets is closed at first, and a dashboard with many columns is no longer scrolled to the side while `editing`
+- Two new charts: `BoxPlot` compares [how several kinds are spread](./charts.md#how-several-kinds-are-spread), and `Waterfall` shows [what made a number more or less](./charts.md#what-made-it-more-or-less)
+- In `BarChart`, a series with `shape: 'line'` is a line over the bars: [A line over the bars](./charts.md#a-line-over-the-bars)
+- On paper, `AppLayout` prints only the content, the charts keep their bars and colors, and the dark theme is light. CSS of your own that hid the sides for print can go
+- `showFirst` of `DataTable` shows only the first rows, with a button for more. Sorting, filters and totals are of all rows
 
 ## 0.2.1-alpha.1
 
