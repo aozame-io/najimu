@@ -42,6 +42,8 @@ export type Library = {
   dom?: readonly [index: string, ...scripts: string[]];
   /** Texts of the package beside `README.md` and `LICENSE`. */
   texts?: readonly string[];
+  /** More files or folders, seen from the package, and what writes them. */
+  more?: { files: readonly string[]; write: (outdir: string) => Promise<void> };
   /** Whose CSS is in `styles.css` too, for a page that links it by hand. */
   linked?: readonly Library[];
 };
