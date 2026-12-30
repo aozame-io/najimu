@@ -35,6 +35,7 @@ Najimu is a set of components for React, Preact and hono/jsx, with `@najimu/icon
 - [Icons](./icons.md): `@najimu/icons`: all icons with their names, sizes and styles
 - [Languages and countries](./languages.md): Translations, dates and numbers of a country, right to left
 - [Accessibility](./accessibility.md): What the components do for the keyboard and screen readers, and what you do
+- [Testing your app](./testing.md): Unit tests in jsdom and happy-dom with Vitest or Jest, and what needs a real browser
 - [Phones and tablets](./phones.md): Touch sizes, sheets from the bottom, a tab bar, swipe actions, safe areas, and which device it is
 - [Installable web apps](./installable.md): What a PWA says: install it, a new version, no connection
 
