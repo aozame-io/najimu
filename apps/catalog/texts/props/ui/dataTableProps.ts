@@ -5,7 +5,6 @@ export default {
       ja: '1 ページの行の数。ほかのページへの移動が、表の下に出ます。並べ替えと絞り込みは、先に `rows` の全部にかけます。ページをサーバーが分けるときは省き、下に `Pagination` を置きます。',
       zh: '每页的行数。前往其他页的按钮显示在表格下方，表格先对 `rows` 的全部行排序和筛选。由服务器分页时请省略，并在下方放置 `Pagination`。',
     },
-  'What tells a row from the others.': { ja: '行どうしを見分けるもの。', zh: '用来区分各行。' },
   'With more rows than this, only those near what is in sight are on the page. The search of the browser then does not find the others. 200, unless it is given. `Infinity`: always all of them.':
     {
       ja: '行がこの数を超えると、見えている所の近くの行だけをページに置きます。ほかの行は、ブラウザーの検索では見つかりません。省くと 200 です。`Infinity` なら、いつも全部を置きます。',
