@@ -11,8 +11,10 @@
 # 流れ（どれかが落ちたら後ろは走らない）:
 #   1. version: 版がそろっているか、数字を飛ばさずに 1 段だけ進んでいるか、npm にまだ無いかを見る。あれば何もせずに終わる。
 #      正式版（x.y.z）なら、その PR を人が承認した記録（ci.yml の「リリースの承認」）があるかも見て、無ければ落とす
-#   2. publish: 環境 npm で、全パッケージを npm に公開する（Trusted Publishing。トークンを置かない）
-#   3. release: タグ v<版> と GitHub のリリースを作る
+#   2. pack: 依存を入れて、公開する tarball を全部作る。依存とビルドのコードが動くので、公開の権限は渡さない
+#   3. publish: 環境 npm で、受け取った tarball を npm に公開する（Trusted Publishing。トークンを置かない）。
+#      依存を入れず、tarball の package.json がソースと合うかを確かめてから出す
+#   4. release: タグ v<版> と GitHub のリリースを作る
 #
 # 落ちたときは、その実行の画面の **Re-run failed jobs** で続きから行う。公開済みのパッケージは飛ばし、足りないものと
 # タグ・リリースだけを作る。同じ commit で動くので、1 つの版に違う commit のものが混ざらない。
@@ -78,24 +80,18 @@ jobs:
           RELEASE_SHA: ${{ github.event.workflow_run.head_sha }}
         run: bun scripts/release.ts approved
 
-  publish:
-    name: npm に公開
+  pack:
+    name: 公開する tarball を作る
     needs: version
     if: needs.version.outputs.publish == 'true'
-    # npm の Trusted Publishing は GitHub ホストのランナーだけが対象
     runs-on: ubuntu-24.04
-    timeout-minutes: 30
-    # 公開は必ず環境 npm で行う（npmjs.com の信頼の設定もこの環境名を指定する。承認者などの保護もここに掛けられる）。
-    environment:
-      name: npm
-      url: https://www.npmjs.com/org/najimu
+    timeout-minutes: 15
+    # 依存とビルドのコードが動くので、**id-token も環境 npm も付けない**（付けると、混ざった悪いコードが npm に公開できる）
     permissions:
       contents: read
-      # npm の Trusted Publishing と provenance（来歴の証明）の署名に使う OIDC トークン
-      id-token: write
-    env:
+    env: &node
       # npm のための Node。`bun publish` は Trusted Publishing も来歴の証明もできない。mise.toml には無いので、
-      # このジョブの全部のステップで効くようにここで足す（抜けると、ランナーに元からある古い npm が使われる）
+      # ジョブの全部のステップで効くようにここで足す（抜けると、ランナーに元からある古い npm が使われる）
       MISE_NODE_VERSION: 26.15.1
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -108,10 +104,54 @@ jobs:
           version: 2026.12.13
           # 依存は mise の postinstall が入れる
           install_args: node bun
-          # 公開するジョブではキャッシュを読まない（ほかのジョブが書いたキャッシュを信じない）
+          # 公開の流れではキャッシュを読まない（ほかのジョブが書いたキャッシュを信じない）
           cache: false
-      - name: npm に出す形を作る
-        run: bun scripts/release.ts pack
+      - run: bun scripts/release.ts pack
+      - run: bun scripts/release.ts tarballs
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: release-tarballs
+          path: release-tarballs/*.tgz
+          if-no-files-found: error
+          # 全部のジョブを起動し直したとき、前の回のものと名前がぶつからないようにする
+          overwrite: true
+          # 落ちた publish を、あとから起動し直せるあいだだけ残す
+          retention-days: 7
+
+  publish:
+    name: npm に公開
+    needs: pack
+    # npm の Trusted Publishing は GitHub ホストのランナーだけが対象
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    # 公開は必ず環境 npm で行う（npmjs.com の信頼の設定もこの環境名を指定する。承認者などの保護もここに掛けられる）。
+    environment:
+      name: npm
+      url: https://www.npmjs.com/org/najimu
+    permissions:
+      contents: read
+      # npm の Trusted Publishing と provenance（来歴の証明）の署名に使う OIDC トークン。
+      # **このジョブでは、依存を入れず、ビルドもしない**（それは pack ジョブ。tests/releaseTarballs.test.ts が見張る）
+      id-token: write
+    env: *node
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ github.event.workflow_run.head_sha }}
+          persist-credentials: false
+      - name: node と bun（依存は入れない）
+        uses: jdx/mise-action@409a78585f16b1cb5a75497118d8054c35839b01 # v5.6.2
+        env:
+          # mise.toml の postinstall（bun install など）を飛ばす
+          SKIP_DEPS: '1'
+        with:
+          version: 2026.12.13
+          install_args: node bun
+          cache: false
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: release-tarballs
+          path: release-tarballs
       - name: npm に公開
         env:
           # 非公開リポジトリでは来歴の証明を付けない（npm が受け付けない）
