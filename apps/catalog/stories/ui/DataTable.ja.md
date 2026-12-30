@@ -1,3 +1,7 @@
+## components-datatable--in-pages
+
+`pageSize` を書くと、全部の行をページに分けます。並べ替えると 1 ページ目に戻ります。
+
 ## components-datatable--load-more-button
 
 行を少しずつ読み込む表です。ここではボタンで読み込みます。こういう表の並べ替えと絞り込みは、サーバーでします。
