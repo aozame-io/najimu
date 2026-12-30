@@ -10,6 +10,19 @@
   align-items: center;
 }
 
+/*
+ * Two dates and the button in one row of a phone. 16px is the smallest text that Safari does not zoom into.
+ * The variables are read by ../forms/partsField.module.css.
+ */
+@media (width <= 480px) {
+  .is-range {
+    --part-space: var(--najimu-space-2xs);
+    --part-text: max(16px, 1em);
+
+    gap: var(--najimu-space-xs);
+  }
+}
+
 .popup {
   position: fixed;
   inset: auto;

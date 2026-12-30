@@ -45,8 +45,11 @@ function WithCalendar({
   renderCalendar,
   look,
   outer,
+  isRange = false,
 }: {
   look: LookProps;
+  /** Two dates, which are drawn closer together on a phone. */
+  isRange?: boolean;
   outer: { current: HTMLSpanElement | null };
   openLabel: string | undefined;
   disabled: boolean;
@@ -68,7 +71,7 @@ function WithCalendar({
   const opener: Record<string, string> = { command: 'toggle-popover', commandfor: id };
   return (
     <span ref={outer} {...lookOf(s['picker'], look)}>
-      <span className={s['fields']}>
+      <span className={cx(s['fields'], isRange && s['is-range'])}>
         {children}
         <IconButton
           size="s"
@@ -220,6 +223,7 @@ export function DateRangePicker(props: DateRangePickerProps) {
   );
   return (
     <WithCalendar
+      isRange
       outer={ref}
       look={{ size, accent, className, style }}
       openLabel={openLabel}

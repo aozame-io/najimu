@@ -36,7 +36,7 @@
   box-sizing: content-box;
   min-width: 2ch;
   height: var(--najimu-control-s);
-  padding: 0 var(--najimu-space-xs);
+  padding: 0 var(--part-space, var(--najimu-space-xs));
   font: inherit;
   font-variant-numeric: inherit;
   color: inherit;
@@ -53,7 +53,7 @@ select.part {
 /* Safari on phones and tablets zooms the page into a field with smaller text, and stays there */
 @media (pointer: coarse) {
   .part {
-    font-size: var(--najimu-text-l);
+    font-size: var(--part-text, var(--najimu-text-l));
   }
 }
 
