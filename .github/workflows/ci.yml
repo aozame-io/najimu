@@ -1,5 +1,8 @@
 # すべての PR と main への push で検査を回す。`uses:` はコミットの SHA で固定する（後ろのコメントが版）
 # main への push で通ったら、Release（release.yml）がそれを受けて動く
+#
+# main のルールセットの必須チェックは「マージしてよいか」（mergeable ジョブ）の 1 つだけ。ほかのジョブの結果をまとめて判定する。
+# `needs` はワークフローをまたげないので、版の検査とリリースの承認もこのファイルに置いている
 name: CI
 
 on:
@@ -120,3 +123,139 @@ jobs:
             playwright-report/
             test-results/
           retention-days: 7
+
+  # ここから下は PR だけ。main への push では飛ばす（Release は main の CI の結果を合図に動くので、そこに条件を足さない）。
+  # 仕組みは soroe と同じ。設定の手順は docs/RELEASE.md
+  #
+  # 版の検査: PR をマージすると公開されるか（version を変える、またはその版がまだ npm に無い）を見て、ラベルを付け直す。
+  # 正式版（x.y.z）なら `release`、プレリリース（x.y.z-alpha.N / -beta.N / -rc.N）なら `prerelease`、公開されないならどちらも外す。
+  # 版を変えるなら、main の版と npm に出ている版の次に出してよい版かも確かめて、だめなら落とす
+  version:
+    name: version を変える PR か
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 3
+    permissions:
+      contents: read
+      pull-requests: write
+    defaults:
+      run:
+        # 明示の bash は pipefail つき（既定は -e だけ）。`gh api … | jq` の gh が落ちたら、
+        # 空の版どうしを比べて「版は変わっていない」と通さずに、ここで落とす
+        shell: bash
+    outputs:
+      # 正式版に上げる PR なら true、それ以外なら false
+      release: ${{ steps.check.outputs.release }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+          ref: ${{ github.event.pull_request.head.sha }}
+      - name: bun（scripts/release.ts を動かすだけ。依存は入れない）
+        uses: jdx/mise-action@409a78585f16b1cb5a75497118d8054c35839b01 # v5.6.2
+        env:
+          # mise.toml の postinstall（bun install など）を飛ばす。scripts/release.ts は依存を使わない
+          SKIP_DEPS: '1'
+        with:
+          version: 2026.12.13
+          install_args: bun
+          cache: true
+      - id: check
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          PR: ${{ github.event.pull_request.number }}
+          BASE_SHA: ${{ github.event.pull_request.base.sha }}
+          HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+          SAME_REPO: ${{ github.event.pull_request.head.repo.full_name == github.repository }}
+        run: |
+          version_at() {
+            gh api "repos/$GH_REPO/contents/package.json?ref=$1" --jq .content | base64 -d | jq -r .version
+          }
+          base=$(version_at "$BASE_SHA")
+          head=$(version_at "$HEAD_SHA")
+          # main に入れると公開されるかで決める: 版を変えたか、版が同じでもまだ npm に無い（最初の版など）
+          published=$(bun scripts/release.ts published)
+          if [[ $head == "$base" && $published == yes ]]; then
+            kind=none
+          elif [[ $head == *-* ]]; then
+            kind=prerelease
+          else
+            kind=release
+          fi
+          # 版を飛ばしたり戻したりしていないか（決まりは docs/RELEASE.md）。落ちたらマージしない
+          if [[ $head != "$base" ]]; then
+            bun scripts/release.ts step "$base"
+          fi
+          case $kind in
+            release) echo "version: $base → $head（正式版。マージには承認が要る）" | tee -a "$GITHUB_STEP_SUMMARY" ;;
+            prerelease) echo "version: $base → $head（プレリリース。承認なしでマージできる）" | tee -a "$GITHUB_STEP_SUMMARY" ;;
+          esac
+          echo "release=$([[ $kind == release ]] && echo true || echo false)" >>"$GITHUB_OUTPUT"
+          # ラベルは目印だけ（マージを止めるのは approval と mergeable）。フォークの PR はトークンが読み取りだけなので付けない
+          if [[ $SAME_REPO == true ]]; then
+            for label in release prerelease; do
+              if [[ $label == "$kind" ]]; then
+                gh api "repos/$GH_REPO/issues/$PR/labels" -f "labels[]=$label" >/dev/null ||
+                  echo "::warning::ラベル $label を付けられなかった（目印だけなので続ける）"
+              else
+                # 付いていなければ 404 になるので無視する
+                gh api -X DELETE "repos/$GH_REPO/issues/$PR/labels/$label" >/dev/null 2>&1 || true
+              fi
+            done
+          fi
+
+  # 正式版に上げる PR は、人が GitHub の画面で承認するまでマージできないようにする。プレリリースと普通の PR では飛ばす。
+  # 環境 release-approval の Required reviewers が Approve するまで、このジョブは始まらない。却下すると失敗になる。
+  # Claude はこの承認をせず、正式版の PR もマージしない。承認の後に push すると、もう一度承認が要る
+  approval:
+    name: リリースの承認
+    # ほかのジョブが通ってから承認を待つ。先に待たせると、試験が落ちたときに、承認を片付けるまで落ちたジョブを回し直せない
+    needs: [version, check, examples, e2e]
+    # 環境に Required reviewers を設定したら、リポジトリの変数 RELEASE_APPROVAL を true にする。それまでは動かさない
+    # （保護の無い環境だと承認なしで通ってしまい、「承認された」と見えて紛らわしいため）。
+    # 動かないまま正式版に上げる PR は、下の「マージしてよいか」が落とす
+    if: >-
+      ${{ !cancelled() && !contains(needs.*.result, 'failure') && !contains(needs.*.result, 'cancelled')
+      && needs.version.outputs.release == 'true' && vars.RELEASE_APPROVAL == 'true' }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 1
+    environment: release-approval
+    permissions: {}
+    steps:
+      - run: echo "正式版のリリースの PR のマージが承認された"
+
+  # main のルールセットの必須チェックは、これ 1 つ。ジョブを足したら needs と JOBS に足す（tests/mergeCheck.test.ts が見張る）。
+  # スキップは必須チェックとして通る扱いなので、前のジョブが落ちても取り消されても必ず動かして（always）、自分で落とす。
+  # 承認待ちのあいだは始まらず、チェックは保留のまま（マージできない）
+  mergeable:
+    name: マージしてよいか
+    needs: [check, examples, e2e, version, approval]
+    if: ${{ always() && github.event_name == 'pull_request' }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 2
+    permissions: {}
+    steps:
+      - name: 全部のジョブが成功か
+        env:
+          # 1 行に「ジョブ 結果 飛ばしてよいか」。3 つ目が無いジョブは、スキップを通さない
+          JOBS: |
+            check ${{ needs.check.result }}
+            examples ${{ needs.examples.result }}
+            e2e ${{ needs.e2e.result }}
+            version ${{ needs.version.result }}
+            approval ${{ needs.approval.result }} ${{ needs.version.outputs.release == 'false' }}
+        run: |
+          bad=0
+          while read -r job result unneeded; do
+            if [[ $result == success || ($result == skipped && $unneeded == true) ]]; then
+              echo "通る: $job（$result）"
+            else
+              echo "::error::$job が $result なので、マージできない"
+              bad=1
+              if [[ $job == approval && $result == skipped ]]; then
+                echo "正式版に上げる PR は承認が要る。ほかのジョブが通っているのに承認待ちにならないときは、変数 RELEASE_APPROVAL を見る（docs/RELEASE.md）"
+              fi
+            fi
+          done <<<"${JOBS%$'\n'}"
+          exit "$bad"

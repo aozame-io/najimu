@@ -9,7 +9,8 @@
 # 公開するのは CI が通った commit そのもの（workflow_run.head_sha）で、その後に main へ入った commit ではない。
 #
 # 流れ（どれかが落ちたら後ろは走らない）:
-#   1. version: 版がそろっているか、数字を飛ばさずに 1 段だけ進んでいるか、npm にまだ無いかを見る。あれば何もせずに終わる
+#   1. version: 版がそろっているか、数字を飛ばさずに 1 段だけ進んでいるか、npm にまだ無いかを見る。あれば何もせずに終わる。
+#      正式版（x.y.z）なら、その PR を人が承認した記録（ci.yml の「リリースの承認」）があるかも見て、無ければ落とす
 #   2. publish: 環境 npm で、全パッケージを npm に公開する（Trusted Publishing。トークンを置かない）
 #   3. release: タグ v<版> と GitHub のリリースを作る
 #
@@ -45,6 +46,9 @@ jobs:
     timeout-minutes: 5
     permissions:
       contents: read
+      # 正式版の PR と、その承認の記録を読む
+      pull-requests: read
+      actions: read
     outputs:
       publish: ${{ steps.plan.outputs.publish }}
     steps:
@@ -66,6 +70,13 @@ jobs:
           cache: false
       - id: plan
         run: bun scripts/release.ts plan
+      - name: 正式版なら、人が承認したか
+        if: steps.plan.outputs.publish == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          RELEASE_SHA: ${{ github.event.workflow_run.head_sha }}
+        run: bun scripts/release.ts approved
 
   publish:
     name: npm に公開
