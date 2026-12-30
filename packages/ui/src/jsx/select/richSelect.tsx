@@ -12,6 +12,7 @@ import { Options } from '../forms/options';
 import { Icon } from '../icons/icon';
 import { VisuallyHidden } from '../layout/layout';
 import { ariaBool } from '../lib/aria';
+import { dataOf, useFieldFocus, type FieldFocus } from '../lib/fieldFocus';
 import { lookOf, type LookProps } from '../lib/look';
 import { useOwn } from '../lib/useOwn';
 import { keepFocus, MANUAL, showBeside } from '../overlays/popup';
@@ -35,6 +36,7 @@ import s from '../forms/choose.module.css';
 const useWords = /* @__PURE__ */ wordsOf(enCommon);
 
 export type RichSelectProps = LookProps &
+  FieldFocus &
   LoadProps & {
     /** Given by a `FormField`. */
     id?: string;
@@ -64,6 +66,7 @@ export type RichSelectProps = LookProps &
 export function RichSelect(props: RichSelectProps) {
   const words = useWords();
   const { value, change, ref } = useOwn<string | undefined, string>(props, undefined);
+  useFieldFocus(props, ref);
   const {
     id,
     items,
@@ -119,7 +122,7 @@ export function RichSelect(props: RichSelectProps) {
     takeKey(e);
   };
   return (
-    <span ref={ref} {...lookOf(s['choose'], { size, accent, className, style })}>
+    <span ref={ref} {...dataOf(props)} {...lookOf(s['choose'], { size, accent, className, style })}>
       <button
         ref={button}
         className={cx(f['input'], s['button'], invalid && f['is-invalid'])}

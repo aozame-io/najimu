@@ -2,8 +2,9 @@
 /** @jsxImportSource #jsx */
 import { wordsOf } from '#core/internal';
 import { StarIcon } from '#icons';
-import { fieldProps, useId } from '#jsx';
+import { fieldProps, useId, useRef } from '#jsx';
 
+import { dataOf, useFieldFocus, type FieldFocus } from '../lib/fieldFocus';
 import { lookOf, type LookProps } from '../lib/look';
 import { enCommon } from '../words/wordsCommon';
 import { inputOf, type FieldEvent } from './input';
@@ -12,23 +13,24 @@ import s from './rating.module.css';
 
 const useWords = /* @__PURE__ */ wordsOf(enCommon);
 
-export type RatingProps = LookProps & {
-  /** What is rated, for screen readers: `Your rating`. */
-  label: string;
-  /** How many stars are chosen. In a view that only shows it, halves and the like are drawn too. */
-  value?: number;
-  /** The stars it starts with, where the browser keeps the value: a form without client JavaScript. */
-  defaultValue?: number;
-  /** Called with the number of stars. */
-  onChange?: (value: number) => void;
-  /** How many stars there are. */
-  max?: number;
-  /** The name it is sent under in a form. Without one it is not sent. */
-  name?: string;
-  /** Only shows a rating, as one picture with its value in words. */
-  readOnly?: boolean;
-  disabled?: boolean;
-};
+export type RatingProps = LookProps &
+  FieldFocus & {
+    /** What is rated, for screen readers: `Your rating`. */
+    label: string;
+    /** How many stars are chosen. In a view that only shows it, halves and the like are drawn too. */
+    value?: number;
+    /** The stars it starts with, where the browser keeps the value: a form without client JavaScript. */
+    defaultValue?: number;
+    /** Called with the number of stars. */
+    onChange?: (value: number) => void;
+    /** How many stars there are. */
+    max?: number;
+    /** The name it is sent under in a form. Without one it is not sent. */
+    name?: string;
+    /** Only shows a rating, as one picture with its value in words. */
+    readOnly?: boolean;
+    disabled?: boolean;
+  };
 
 const countUp = (max: number): number[] => Array.from({ length: max }, (_, i) => i + 1);
 
@@ -52,6 +54,8 @@ export function Rating({
 }: RatingProps) {
   const words = useWords();
   const ownName = useId();
+  const outer = useRef<HTMLSpanElement>(null);
+  useFieldFocus(look, outer);
   if (readOnly) {
     const now = Math.min(Math.max(value ?? defaultValue ?? 0, 0), max);
     return (
@@ -72,7 +76,13 @@ export function Rating({
     );
   }
   return (
-    <span {...lookOf(s['rating'], look)} role="radiogroup" aria-label={label}>
+    <span
+      ref={outer}
+      {...dataOf(look)}
+      {...lookOf(s['rating'], look)}
+      role="radiogroup"
+      aria-label={label}
+    >
       {countUp(max).map((n) => (
         <label key={n} className={s['star']}>
           <input
