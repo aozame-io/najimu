@@ -3294,6 +3294,8 @@ export const PROPS_JA: Readonly<Record<string, string>> = {
     '両方を一度に変えます。`data` を省くと、`data` は変わりません。',
   'For what is longer on some days, such as a table: it gets as high as what is in it, up to `maxSize`, and those below make way. Only while it is shown: `editing`, it is as high as the user made it.':
     '表のように、日によって長さが変わるものに付けます。高さが中身に合わせて `maxSize` まで伸び、下のものがずれます。`editing` の間は、使う人が決めた高さです。',
+  'Where it belongs in the list: those of a group are together, below its name.':
+    '一覧での分類。同じ名前のものが、その下にまとまります。',
   'The title that it has now.': '今の題名。',
   'Where it is drawn: on the dashboard, over the whole page (`enlargeable`), or as the small picture of itself in the list.':
     '描く場所。ダッシュボードの上、ページ全体（`enlargeable`）、一覧の小さい画像のどれかです。',

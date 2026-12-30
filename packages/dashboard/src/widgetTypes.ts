@@ -75,6 +75,8 @@ export type DashboardWidget = {
   title: string;
   /** A few words on it, in the list. */
   description?: string;
+  /** Where it belongs in the list: those of a group are together, below its name. */
+  group?: string;
   /** For what says its title itself, such as a `Stat`: the title shows only while `editing`. */
   titleHidden?: boolean;
   /** Its picture in the list. Left out, it is drawn there itself, small. */

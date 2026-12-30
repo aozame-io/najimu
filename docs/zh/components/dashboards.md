@@ -207,6 +207,7 @@ export default function MyDashboard() {
 - **移动和调整大小**：拖动小组件来移动，拖动任意一条边或一个角来调整大小。放到另一个小组件上时，两者交换位置。小组件之间总会留出一点空隙。变大时挡住位置的小组件会下移。在仪表盘外松开时，会放到最近的边缘。按 <kbd>Esc</kbd> 取消
 - **更改显示的内容**：点按小组件，会打开一个面板，其中有标题、你的 `fields`、位置和大小。点按面板中的“复制一份”，会再添加一个设置相同的小组件。移除按钮也在那里
 - **用键盘**：在小组件上按方向键移动，在角上按方向键调整大小。<kbd>Enter</kbd> 打开面板，<kbd>Delete</kbd> 移除
+- **撤销**：点按仪表盘上方的“撤销”，或按 <kbd>Ctrl</kbd>+<kbd>Z</kbd>（<kbd>⌘</kbd>+<kbd>Z</kbd>），回到上一步。“重做”会再做一次。连续输入的文字算一步，在 `editing` 结束之前都可以撤销
 
 列表和面板都可以拖动边缘来改变宽度，也可以关闭。在狭窄的地方，两者也在侧面：
 在手机上，列表一开始是关闭的，卡片也变小，面板覆盖在仪表盘上。
@@ -216,6 +217,7 @@ export default function MyDashboard() {
 
 每个小组件有标题、列表中的简短说明和 `draw`。`draw` 可以返回任何组件：Najimu 的组件，或自己加载数据的组件。列表中的图片就是缩小的小组件本身。
 如果绘制它需要发出请求，请给它 `picture`。
+`group` 相同的小组件在列表中排在一起。超过 12 个时，列表可以搜索。
 
 - `fields` 是用户可以设置的项目。每一项在面板中有一个控件，它的值在 `draw` 的 `settings` 中。`text`、`number`、`switch` 和 `select` 不够用时，`editor` 可以在下方放置你自己的控件
 - `settings` 只能存放文字、数字和开关。数组和对象放在 `data` 中：`draw` 和 `editor` 都会收到它，`editor` 用 `onChange(settings, data)` 一次更改两者。初始值写在小组件的 `data` 中。它与位置一起保存，所以必须能写成 JSON；应用更新之后，也会收到旧版本保存的值
@@ -541,4 +543,4 @@ export default function Health() {
 Najimu 的目录中，“Examples / Shop overview”是一个完成的页面：顶部是时间段，下面是八个小组件，还可以添加、撤销和恢复最初的排列。
 它的源代码在 `packages/catalog/stories/shop` 中。
 
-<!-- translated from: 93f2b126548b -->
+<!-- translated from: a06cd93ba6a3 -->

@@ -1,4 +1,5 @@
 /** What is set in a widget. */
+import { sizeOf, type Size } from './widgetGrid';
 import type {
   DashboardWidget,
   WidgetDraw,
@@ -49,3 +50,10 @@ export const knownOf = (
       return widget === undefined ? [] : [[place.id, { place, widget }] as const];
     }),
   );
+
+/** Where each was saved, and how large it is. */
+export const sizedOf = (known: ReturnType<typeof knownOf>, cell: Size) =>
+  [...known.values()].map(({ place, widget }) => {
+    const { width, height } = sizeOf(widget, place, cell);
+    return { id: place.id, column: place.column, row: place.row, width, height };
+  });

@@ -7,12 +7,14 @@ import { Button, Dialog, DialogActions, dropPlace, VisuallyHidden } from '#ui';
 import { ariaBool, cx, enCommon, useSide } from '#ui/internal';
 
 import { handleOf, varsOf } from './gridOnPage';
+import { useStepKeys, useUndo } from './useUndo';
 import { useWidgetGrid } from './useWidgetGrid';
 import { cellsFor, cellsOf, gapIn, gapOf, rowAfter } from './widgetGrid';
 import { WidgetList } from './widgetList';
 import { WidgetComing, WidgetOnGrid } from './widgetOnGrid';
 import { WidgetSettings } from './widgetSettings';
 import { WidgetSide } from './widgetSide';
+import { WidgetSteps } from './widgetSteps';
 import type { WidgetDashboardProps } from './widgetTypes';
 import { drawnWith } from './widgetValues';
 import { enDashboard } from './wordsDashboard';
@@ -46,10 +48,11 @@ export function WidgetDashboard(props: WidgetDashboardProps) {
   const settingsRef = useRef<HTMLDivElement>(null);
   const stageRef = useRef<HTMLDivElement>(null);
   const cell = cellsOf(props.cells);
+  const { change, ...steps } = useUndo(items, onChange, editing);
   const board = useWidgetGrid(rootRef, stageRef, {
     widgets,
     items,
-    onChange,
+    onChange: change,
     cell,
     isEditing: editing,
   });
@@ -80,6 +83,16 @@ export function WidgetDashboard(props: WidgetDashboardProps) {
     board.pick(undefined);
     if (from && closed !== undefined) handleOf(rootRef.current, closed)?.focus();
   };
+  const step = (go: (() => void) | undefined, said: string) =>
+    go &&
+    ((): void => {
+      board.markGlide();
+      go();
+      board.say(said);
+    });
+  const undo = step(steps.undo, words.undone);
+  const redo = step(steps.redo, words.redone);
+  useStepKeys(rootRef, { undo, redo }, editing);
   const rows = rowAfter(seenSpots) - 1;
   const lines = (px: number): number => cellsFor(px, cell.height);
   return (
@@ -108,16 +121,19 @@ export function WidgetDashboard(props: WidgetDashboardProps) {
       tabIndex={-1}
     >
       {editing ? (
-        <span ref={buttonRef} className={s['opener']}>
-          <Button
-            aria-expanded={ariaBool(isListOpen)}
-            aria-controls={`${id}-list`}
-            onClick={() => setListOpen(!isListOpen)}
-          >
-            <PanelLeftIcon />
-            {words.widgetList}
-          </Button>
-        </span>
+        <div className={s['tools']}>
+          <span ref={buttonRef}>
+            <Button
+              aria-expanded={ariaBool(isListOpen)}
+              aria-controls={`${id}-list`}
+              onClick={() => setListOpen(!isListOpen)}
+            >
+              <PanelLeftIcon />
+              {words.widgetList}
+            </Button>
+          </span>
+          <WidgetSteps undo={undo} redo={redo} />
+        </div>
       ) : null}
       <div className={s['parts']}>
         {editing ? (

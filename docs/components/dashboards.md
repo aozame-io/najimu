@@ -212,6 +212,7 @@ While `editing`:
 - **To move and to resize it**, drag the widget, and any of its edges and corners. Over another widget, the two change places. Between two widgets there is always a little room, and one that gets larger pushes those below it down. Let go beside the dashboard, a widget goes to the nearest edge. <kbd>Esc</kbd> cancels
 - **To change what it shows**, press it. A panel opens with its title, your `fields`, its place and its size. There, `Duplicate` adds one more with the same settings, and another button removes it
 - **With the keyboard**, the arrow keys on a widget move it, and on its corner they resize it. <kbd>Enter</kbd> opens its panel, and <kbd>Delete</kbd> removes it
+- **To take something back**, press `Undo` above the dashboard, or <kbd>Ctrl</kbd>+<kbd>Z</kbd> (<kbd>⌘</kbd>+<kbd>Z</kbd>). `Redo` does it again. What is typed in one go is one step, and the steps are kept until `editing` ends
 
 The list and the panel can be made wider by their edge, and closed. They stay at the sides in a narrow place too: the
 list is closed at first on a phone and has small cards, and the panel is over the dashboard. Give `remember` a name, and the browser keeps their width.
@@ -220,6 +221,7 @@ list is closed at first on a phone and has small cards, and the panel is over th
 
 A widget has a title, a few words for the list, and `draw`, which can return any component: one of Najimu, or your own that loads its data.
 Its picture in the list is the widget itself, small. Give it a `picture` when drawing it costs a request.
+Widgets with the same `group` are together in the list, and with more than 12 of them it can be searched.
 
 - `fields` are what people can set. For each you get a control in the panel, and its value in `settings` of `draw`. When `text`, `number`, `switch` and `select` are not enough, `editor` puts your own controls below them
 - `settings` hold texts, numbers and switches. For lists and objects there is `data`: `draw` and `editor` get it, and `editor` changes both with `onChange(settings, data)`. The `data` of the widget is what it starts with. It is saved with the place, so it has to be possible to write it as JSON, and a new version of your app has to read what an old one saved

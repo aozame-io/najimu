@@ -29,14 +29,13 @@ import {
   nameFor,
   roomFrom,
   shownIn,
-  sizeOf,
   type Limits,
   type Size,
   type Spot,
 } from './widgetGrid';
 import { grown, limitsAt, placed } from './widgetSwap';
 import type { DashboardWidget, WidgetDashboardProps, WidgetPlace } from './widgetTypes';
-import { knownOf } from './widgetValues';
+import { knownOf, sizedOf } from './widgetValues';
 import { enDashboard } from './wordsDashboard';
 
 const useWords = /* @__PURE__ */ wordsOf(enDashboard, enDrag);
@@ -48,7 +47,8 @@ const keyOf = (spots: readonly Spot[]): string =>
 export type OnGrid = { place: WidgetPlace; widget: DashboardWidget; title: string; spot: Spot };
 
 type Given = Pick<WidgetDashboardProps, 'widgets' | 'items'> & {
-  onChange: WidgetDashboardProps['onChange'] | undefined;
+  /** `follows`: it only makes room for what was just changed. */
+  onChange: (items: WidgetPlace[], follows: boolean) => void;
   cell: Size;
   isEditing: boolean;
 };
@@ -62,16 +62,7 @@ export function useWidgetGrid(rootRef: ElementRef, stageRef: ElementRef, given: 
   const widgetWith = (name: string): DashboardWidget | undefined =>
     Object.hasOwn(widgets, name) ? widgets[name] : undefined;
   const known = knownOf(items, widgetWith);
-  const sized = [...known.values()].map(({ place, widget }) => {
-    const size = sizeOf(widget, place, cell);
-    return {
-      id: place.id,
-      column: place.column,
-      row: place.row,
-      width: size.width,
-      height: size.height,
-    };
-  });
+  const sized = sizedOf(known, cell);
   const extent = extentOf(sized);
   const shown = shownIn(room, extent, cell, isEditing);
   const { columns } = shown;
@@ -98,13 +89,18 @@ export function useWidgetGrid(rootRef: ElementRef, stageRef: ElementRef, given: 
   const { arrived, focusOn, show } = useArrival(rootRef, key);
 
   /** Tells the app where all of them are, and what else changed of them. */
-  const tell = (next: readonly Spot[], changed: ReadonlyMap<string, WidgetPlace>): void => {
+  const tell = (
+    next: readonly Spot[],
+    changed: ReadonlyMap<string, WidgetPlace>,
+    follows = false,
+  ): void => {
     markGlide();
-    onChange?.(
+    onChange(
       next.flatMap((spot) => {
         const place = changed.get(spot.id) ?? known.get(spot.id)?.place;
         return place === undefined ? [] : [{ ...place, ...spot }];
       }),
+      follows,
     );
   };
   const NONE: ReadonlyMap<string, WidgetPlace> = new Map();
@@ -113,7 +109,7 @@ export function useWidgetGrid(rootRef: ElementRef, stageRef: ElementRef, given: 
     if (spot === undefined || one === undefined) return;
     const most = limitsOf(one.widget, cell).max.height;
     const height = Math.min(most, spot.height + Math.ceil(px / cell.height));
-    if (height > spot.height) tell(grown(spots, { ...spot, height }), NONE);
+    if (height > spot.height) tell(grown(spots, { ...spot, height }), NONE, true);
   });
   const titleOf = (id: string): string => {
     const one = known.get(id);
@@ -283,6 +279,8 @@ export function useWidgetGrid(rootRef: ElementRef, stageRef: ElementRef, given: 
     coming: dragged && widgetIn(dragged.id),
     sizing,
     said,
+    say,
+    markGlide,
     picked: isEditing && picked !== undefined && known.has(picked) ? picked : undefined,
     pick: setPicked,
     limitsFor,
