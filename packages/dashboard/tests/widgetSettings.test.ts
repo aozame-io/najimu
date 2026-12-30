@@ -61,7 +61,8 @@ describe('the panel of a widget', () => {
     expect(cells()).toEqual(['a 1,1 3x3', 'orders 4,1 3x3']);
     expect(last()[1]).toMatchObject({ title: 'Mine', widget: 'orders', settings: { days: 3 } });
     expect(said()).toBe('Mine added');
-    expect(document.activeElement?.closest('[data-widget]')).toBe(widget('orders'));
+    // The page draws it first
+    await waitFor(() => document.activeElement?.closest('[data-widget]') === widget('orders'));
     await type('Title', 'Another');
     expect(last().map(({ title }) => title)).toEqual(['Mine', 'Another']);
   });
