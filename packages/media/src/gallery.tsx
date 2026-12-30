@@ -4,7 +4,7 @@ import { wordsOf } from '#core/internal';
 import { ChevronLeftIcon, ChevronRightIcon, CloseIcon, ImageIcon } from '#icons';
 import { useRef, useState, type ReactNode } from '#jsx';
 import { IconButton } from '#ui';
-import { enCommon, cx, Icon, motionStyles as m, useClosedLast } from '#ui/internal';
+import { enCommon, cx, Icon, motionStyles as m, Picture, useClosedLast } from '#ui/internal';
 
 import type { ImageSource } from './image';
 import { useSnap } from './snap';
@@ -85,12 +85,12 @@ export function Gallery({ label, pictures, column = 'm', ratio = 1, className }:
                     {picture.alt}
                   </span>
                 ) : (
-                  <img
+                  <Picture
                     src={file}
                     alt=""
                     loading="lazy"
                     decoding="async"
-                    onError={() => setFailed((before) => [...before, file])}
+                    onFail={() => setFailed((before) => [...before, file])}
                   />
                 )}
               </button>
@@ -147,7 +147,7 @@ export function Gallery({ label, pictures, column = 'm', ratio = 1, className }:
                   />
                 ))}
                 {/* Not loaded before it is near: what is not drawn waits */}
-                <img src={picture.src} alt={picture.alt} loading="lazy" />
+                <Picture src={picture.src} alt={picture.alt} loading="lazy" />
               </picture>
               {picture.caption === undefined ? null : (
                 <p className={s['caption']}>{picture.caption}</p>

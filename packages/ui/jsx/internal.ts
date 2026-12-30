@@ -23,8 +23,10 @@ export { type KeyOf, type SendOn, sendKeyOf, sends, typesOnScreen } from './chat
 export { ChatMentions, type ChatMentionsProps, type MentionPerson } from './chat/chatMentions';
 export { ChatText, type ChatTextProps } from './chat/chatText';
 export { copyErrorOf, writeClipboard } from './buttons/clipboard';
+export { type ImageDecode, useImageDecode } from '#core/internal';
+export { Picture, type PictureProps } from './pictures/picture';
+export { useDecoded } from './pictures/useDecoded';
 export {
-  type ImageDecode,
   type PictureError,
   type PictureFile,
   type PictureType,

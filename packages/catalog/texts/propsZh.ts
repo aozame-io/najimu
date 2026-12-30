@@ -259,6 +259,8 @@ export const PROPS_ZH: Readonly<Record<string, string>> = {
     '`system` 跟随设备的设置。省略时为浅色，或与外层的 provider 相同。',
   'What the components say themselves, by language: `{ ja }`, or `{ ja: [ja, chatJa] }` with those of more packages. Else it is English.':
     '组件自带的文字，按语言传入：`{ ja }`；要加上其他包的文字，写成 `{ ja: [ja, chatJa] }`。没有时为英文。',
+  'Shows pictures the browser does not know, in all components: `decodeImage={decodeHeic}` with `@najimu/heic`, for the photos of an iPhone. It is asked only for a picture that failed. A provider inside keeps it.':
+    '在所有组件中显示浏览器不认识的图片。iPhone 的照片使用 `@najimu/heic` 的 `decodeImage={decodeHeic}`。只有显示失败的图片才会调用。内层的 provider 会沿用它。',
   '`false` writes nothing outside of it, for a few parts in a page with a theme of its own. Else the outermost provider gives its theme and its tokens to `<html>` too, and the page does not bounce at its top and bottom. Without a `theme`, the parts then have the one that is around them.':
     '`false` 时不在 provider 外面写入任何内容，用于在有自己主题的页面中放入少量组件。默认情况下，最外层的 provider 会把主题和 `tokens` 也写到 `<html>`，页面在顶部和底部不再回弹。为 `false` 且省略 `theme` 时，使用周围的主题。',
   'Called when the app changed one with `useUi`, to keep it for the next visit.':
@@ -1970,8 +1972,8 @@ export const PROPS_ZH: Readonly<Record<string, string>> = {
   'What to show when it cannot be played, in place of the message and the download link.':
     '无法播放时显示的内容，代替提示和下载链接。',
   'Called when it cannot be played, with why.': '无法播放时调用，并传入原因。',
-  'For formats the browser cannot show, as HEIC or TIFF: asked only when the picture failed, it gives a file the browser can show.':
-    '用于浏览器无法显示的格式，例如 HEIC 或 TIFF：只有在图片显示失败时才调用，并返回浏览器能显示的文件。',
+  'For formats the browser cannot show, as HEIC or TIFF: asked only when the picture failed, it gives a file the browser can show. In place of `decodeImage` of the `UiProvider`.':
+    '用于浏览器无法显示的格式，例如 HEIC 或 TIFF：只有在图片显示失败时才调用，并返回浏览器能显示的文件。代替 `UiProvider` 的 `decodeImage`。',
   "For streams the browser cannot play itself, as HLS or DASH: asked only then, it feeds the video with the app's own library.":
     '用于浏览器自己无法播放的流，例如 HLS 或 DASH：只有那时才调用，用应用自己的库来播放视频。',
   'The content is on its way. `true` says `Loading`, a text says that instead: `Searching`. It shows after 0.3 seconds, so that a quick answer does not flicker. What is already there stays.':
@@ -2198,12 +2200,12 @@ export const PROPS_ZH: Readonly<Record<string, string>> = {
   'Its format, or several, the best first: a browser that cannot write one takes the next.':
     '保存的格式。可以传入多个，按优先顺序排列：浏览器无法写出某个格式时，使用下一个。',
   'From 0 to 1, for WebP and JPEG.': 'WebP 和 JPEG 的质量，取 0 到 1。',
-  'The files that can be chosen, as in HTML: `image/png,image/jpeg`.':
-    '可以选择的文件，写法与 HTML 相同，例如 `image/png,image/jpeg`。',
+  'The files that can be chosen, as in HTML: `image/png,image/jpeg`. Left out, every picture, with HEIC where there is a decoder.':
+    '可以选择的文件，写法与 HTML 相同，例如 `image/png,image/jpeg`。不传时可以选择所有图片；有解码函数时也包括 HEIC。',
   'The largest file that is taken, in bytes. Photos are made smaller in the browser, so few apps need it.':
     '接收的文件大小上限，单位为字节。照片会在浏览器中缩小，所以很少有应用需要它。',
-  'For a file the browser cannot show, such as HEIC: gets its address and gives the address or the bytes of a picture the browser can. It is asked only after the browser failed.':
-    '用于浏览器无法显示的文件，例如 HEIC：拿到文件的地址，返回浏览器能显示的图片的地址或内容。只在浏览器显示失败之后才会调用。',
+  'For a file the browser cannot show, such as HEIC: gets its address and gives the address or the bytes of a picture the browser can. It is asked only after the browser failed. In place of `decodeImage` of the `UiProvider`.':
+    '用于浏览器无法显示的文件，例如 HEIC：拿到文件的地址，返回浏览器能显示的图片的地址或内容。只在浏览器显示失败之后才会调用。代替 `UiProvider` 的 `decodeImage`。',
   'A button that takes a photo with the camera of the device, where it has one.':
     '显示一个用设备的相机拍照的按钮，仅在有相机的设备上出现。',
   'A line below the buttons: `PNG, JPEG or WebP`.':

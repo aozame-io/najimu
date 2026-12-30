@@ -4,6 +4,7 @@ import { useContext, useEffect, useMemo, useRef, useState, type ReactNode } from
 
 import {
   AllWordsContext,
+  ImageDecodeContext,
   LocaleContext,
   localeTag,
   NO_PROVIDER,
@@ -12,6 +13,7 @@ import {
   UiContext,
   useUi,
   WordsContext,
+  type ImageDecode,
   type Theme,
   type Ui,
 } from './context';
@@ -53,6 +55,11 @@ export type UiProviderProps = {
    * links in it. Those to other sites, to a new tab or with `rel="external"` stay with the browser.
    */
   navigate?: ((href: string) => void) | undefined;
+  /**
+   * Shows pictures the browser does not know, in all components: `decodeImage={decodeHeic}` with
+   * `@najimu/heic`, for the photos of an iPhone. It is asked only for a picture that failed. A provider inside keeps it.
+   */
+  decodeImage?: ImageDecode | undefined;
   /** For a page with a strict Content-Security-Policy: the nonce of its `style-src`. */
   nonce?: string;
   /** `false` leaves the styles out, for a page that links the `styles.css` of the packages. */
@@ -73,6 +80,7 @@ export function UiProvider({
   page = true,
   onChange,
   navigate,
+  decodeImage,
   nonce,
   styles = true,
   children,
@@ -82,6 +90,7 @@ export function UiProvider({
   const outerAll = useContext(AllWordsContext);
   const outerStyle = useContext(TokensContext);
   const outerPageTheme = useContext(PageThemeContext);
+  const outerDecode = useContext(ImageDecodeContext);
   const isOutermost = outer === NO_PROVIDER;
   const writesPage = isOutermost && page;
   const given = {
@@ -176,7 +185,9 @@ export function UiProvider({
                     // oxlint-disable-next-line react/no-danger -- the design system's own CSS, put in by the build
                     <style nonce={nonce} dangerouslySetInnerHTML={{ __html: css }} />
                   )}
-                  {children}
+                  <ImageDecodeContext.Provider value={decodeImage ?? outerDecode}>
+                    {children}
+                  </ImageDecodeContext.Provider>
                 </div>
               </PageThemeContext.Provider>
             </TokensContext.Provider>
