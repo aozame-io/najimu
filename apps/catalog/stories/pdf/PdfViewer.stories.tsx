@@ -69,9 +69,15 @@ type Story = StoryObj<PdfViewerProps>;
 
 export const Default: Story = {
   play: inEnglish(async ({ canvas }) => {
-    await waitFor(() => expect(canvas.getByRole('group', { name: 'Page 1' })).toBeVisible());
+    await waitFor(
+      () => expect(canvas.getByRole('group', { name: 'Page 1' })).toBeVisible(),
+      OPENING,
+    );
     // The bar follows a moment after the pages are there
-    await waitFor(() => expect(canvas.getByRole('textbox', { name: 'Page' })).toHaveValue('1'));
+    await waitFor(
+      () => expect(canvas.getByRole('textbox', { name: 'Page' })).toHaveValue('1'),
+      OPENING,
+    );
     await expect(canvas.getByRole('button', { name: 'Previous page' })).toBeDisabled();
   }),
 };
@@ -98,8 +104,8 @@ export const LongFile: Story = { args: { src: FILES.long, label: 'A long book', 
 export const Thumbnails: Story = {
   args: { src: FILES.long, label: 'A long book', thumbnails: 'open' },
   play: inEnglish(async ({ canvas }) => {
-    const pages = await canvas.findByRole('navigation', { name: 'Pages' });
-    await waitFor(() => expect(pages.querySelector('canvas')).not.toBeNull());
+    const pages = await canvas.findByRole('navigation', { name: 'Pages' }, OPENING);
+    await waitFor(() => expect(pages.querySelector('canvas')).not.toBeNull(), OPENING);
     await expect(pages.querySelectorAll('button')).toHaveLength(500);
   }),
 };
@@ -110,10 +116,13 @@ export const Thumbnails: Story = {
  */
 export const Search: Story = {
   play: inEnglish(async ({ canvas, userEvent }) => {
-    await waitFor(() => expect(canvas.getByRole('textbox', { name: 'Page' })).toHaveValue('1'));
+    await waitFor(
+      () => expect(canvas.getByRole('textbox', { name: 'Page' })).toHaveValue('1'),
+      OPENING,
+    );
     await userEvent.click(canvas.getByRole('button', { name: 'Find in the file' }));
     await userEvent.type(canvas.getByRole('searchbox', { name: 'Text to find' }), 'report');
-    await waitFor(() => expect(canvas.getByRole('search')).toHaveTextContent(/1 of \d+/u));
+    await waitFor(() => expect(canvas.getByRole('search')).toHaveTextContent(/1 of \d+/u), OPENING);
   }),
 };
 
@@ -125,7 +134,7 @@ export const Search: Story = {
 export const Links: Story = {
   args: { src: FILES.linked, label: 'Quarterly report' },
   play: inEnglish(async ({ canvas, userEvent }) => {
-    await userEvent.click(await canvas.findByRole('link', { name: 'Go to page 4' }));
+    await userEvent.click(await canvas.findByRole('link', { name: 'Go to page 4' }, OPENING));
     await waitFor(() => expect(canvas.getByRole('textbox', { name: 'Page' })).toHaveValue('4'));
     // A page that is painted anew, as when the width of the window changes, has no links for a moment
     await expect(await canvas.findByRole('link', { name: 'https://example.com/' })).toHaveAttribute(
