@@ -11,8 +11,10 @@ import { SAMPLE_CAPTIONS, SAMPLE_MP4, SAMPLE_WEBM } from './sampleVideo';
 /**
  * A video with its own buttons, the same in every browser.
  *
- * - The buttons stay below the picture: play, back and on by 10 seconds, the line of the time, the volume,
- *   the speed, and full screen. Captions, the browser's small window and the theater view come when they apply
+ * - The buttons lie over the foot of the picture: play, back and on by 10 seconds, the line of the time, the
+ *   volume, the speed, and full screen. Captions, the browser's small window and the theater view come when they apply
+ * - While it plays they go out of sight. The mouse, a tap or the keyboard brings them back. A tap does not pause
+ * - While it loads it says so in the middle, and the line shows how far it is loaded
  * - The keys are the ones of video sites: Space or K, J and L, the arrows, M, F, C, the digits, `<` and `>`
  * - Give `sources` in several formats and the browser plays the first it can. When it can play none, the
  *   player says which formats they were and offers the file to download
@@ -33,6 +35,7 @@ const meta: Meta<VideoProps> = {
     sources: { control: false },
     tracks: { control: false },
     fallback: { control: false },
+    attach: { control: false },
   },
   decorators: [(Story) => <div style={{ maxWidth: '560px' }}>{Story()}</div>],
 };
@@ -73,6 +76,19 @@ export const Theater: StoryObj<VideoProps> = {
     await expect(button).toHaveAttribute('aria-pressed', 'false');
     await userEvent.click(button);
     await expect(button).toHaveAttribute('aria-pressed', 'true');
+  }),
+};
+
+/** While data is on its way. Here a library took the file over and never brings it. */
+export const Loading: StoryObj<VideoProps> = {
+  args: {
+    sources: [{ src: 'data:video/x-msvideo;base64,AAAA', type: 'video/x-msvideo' }],
+    attach: () => () => undefined,
+  },
+  play: inEnglish(async ({ canvasElement }) => {
+    await waitFor(() =>
+      expect(canvasElement.querySelector('[role="status"]')).toHaveTextContent('Loading…'),
+    );
   }),
 };
 

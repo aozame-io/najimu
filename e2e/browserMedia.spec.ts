@@ -20,6 +20,62 @@ test.describe('a video', () => {
     await expect.poll(async () => Math.abs((await time()) / length - 0.75)).toBeLessThan(0.05);
   });
 
+  test('should hide its bar while it plays, and give it back to the mouse and the keyboard', async ({
+    page,
+  }) => {
+    await openStory(page, 'components-video--captions');
+    const player = page.getByRole('region', { name: 'A square on its way' });
+    const bar = player.locator('[class*="bar"]').first();
+    await expect(bar).toHaveCSS('opacity', '1');
+    // It is over in 8 seconds
+    await page.locator('video').evaluate((el: HTMLVideoElement) => {
+      el.loop = true;
+    });
+    const box = await boxOf(page.locator('video'));
+    await page.mouse.click(box.x + box.width / 2, box.y + box.height / 4);
+    await expect(bar).toHaveCSS('opacity', '0', { timeout: 10_000 });
+    await page.mouse.move(box.x + 20, box.y + 20);
+    await expect(bar).toHaveCSS('opacity', '1');
+    // Beside the player it goes at once
+    await page.mouse.move(box.x + box.width / 2, box.y + box.height + 200);
+    await expect(bar).toHaveCSS('opacity', '0', { timeout: 1000 });
+    await page.keyboard.press('k');
+    await expect(bar).toHaveCSS('opacity', '1');
+    await expect(page.locator('video')).toHaveJSProperty('paused', true);
+  });
+
+  test.describe('with a finger', () => {
+    test.use({ hasTouch: true });
+    test('should show and hide its bar with a tap, and pause with the large button', async ({
+      page,
+    }) => {
+      await openStory(page, 'components-video--captions');
+      const video = page.locator('video');
+      await video.evaluate((el: HTMLVideoElement) => {
+        el.loop = true;
+      });
+      const bar = page.locator('section [class*="bar"]').first();
+      const box = await boxOf(video);
+      const corner = [box.x + 30, box.y + 30] as const;
+      const big = page.locator('section [class*="big"]');
+      const middle = await middleOf(big);
+      await page.touchscreen.tap(middle.x, middle.y);
+      await expect(video).toHaveJSProperty('paused', false);
+      await expect(big).toBeVisible();
+      // Apart in time: two fast taps go back
+      await page.waitForTimeout(600);
+      await page.touchscreen.tap(...corner);
+      await expect(bar).toHaveCSS('opacity', '0');
+      await expect(video).toHaveJSProperty('paused', false);
+      await page.waitForTimeout(600);
+      await page.touchscreen.tap(...corner);
+      await expect(bar).toHaveCSS('opacity', '1');
+      await expect(video).toHaveJSProperty('paused', false);
+      await page.touchscreen.tap(middle.x, middle.y);
+      await expect(video).toHaveJSProperty('paused', true);
+    });
+  });
+
   test('should lie on its place, and in the corner once that is out of sight', async ({ page }) => {
     await page.setViewportSize({ width: 800, height: 600 });
     await openStory(page, 'components-stagelayout--small-window');
