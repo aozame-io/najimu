@@ -1,13 +1,21 @@
 /** @jsxRuntime automatic */
 /** @jsxImportSource #jsx */
-import { useEffect, useMemo, useRef, useState, type ReactNode } from '#jsx';
+import { useEffect, useId, useMemo, useRef, useState, type ReactNode } from '#jsx';
 
 import { cx } from '../../shared/dom';
 import { startingWith, takeKey, type ListKeyEvent } from '../select/listNav';
 import { createTyped } from '../select/typed';
+import { isInActions, watchTabKey } from './treeButtons';
 import { treeMove, type Shown, type TreeItem } from './treeNav';
 import { createTreeRows, isGap, type Part, type Seen } from './treeRows';
-import { failedView, loadingView, rowView, type TreeLines, type TreeRow } from './treeRowView';
+import {
+  failedView,
+  loadingView,
+  rowView,
+  sectionView,
+  type TreeLines,
+  type TreeRow,
+} from './treeRowView';
 import { createGapWatch } from './treeSight';
 
 import s from './treeItems.module.css';
@@ -61,7 +69,9 @@ const partView = (part: Part<ReactNode>, i: number): ReactNode =>
       key={`gap ${String(i)}`}
       role="none"
       data-gap={`${String(part.from)} ${String(part.gap)}`}
-      style={{ height: `calc(${String(part.gap)} * var(--row-h, var(--najimu-control-m)))` }}
+      style={{
+        height: `calc(${String(part.gap)} * var(--row-h, var(--najimu-control-m)) + ${String(part.heads)} * var(--najimu-control-m))`,
+      }}
     />
   ) : (
     part
@@ -93,6 +103,7 @@ export function TreeRows<T extends TreeItem>(
 ) {
   const { label, items, expanded, onExpand, selected, onSelect, letters = true } = props;
   const { children, nameId, wholeUpTo, className, lines } = props;
+  const treeId = useId();
   const treeRef = useRef<HTMLUListElement>(null);
   const typedRef = useRef(createTyped());
   const rows = useRef(createTreeRows<T, ReactNode>()).current;
@@ -148,6 +159,8 @@ export function TreeRows<T extends TreeItem>(
     };
   }, [rows]);
 
+  useEffect(() => (treeRef.current === null ? undefined : watchTabKey(treeRef.current)), []);
+
   const goTo = (id: string | undefined): void => {
     if (id === undefined) return;
     const row = rowFor(id);
@@ -160,8 +173,10 @@ export function TreeRows<T extends TreeItem>(
     onExpand?.(open.has(id) ? expanded.filter((one) => one !== id) : [...expanded, id], id);
 
   const press = (e: ListKeyEvent & Partial<MouseEventInit>, from: string): void => {
-    const own = rowFor(from)?.querySelector('a, button');
-    if (own === null || own === undefined) {
+    const own = [...(rowFor(from)?.querySelectorAll('a, button') ?? [])].find(
+      (one) => !isInActions(one),
+    );
+    if (own === undefined) {
       if (rowAt(from)?.failed !== true) onSelect?.(from);
     } else {
       const { ctrlKey, metaKey, shiftKey } = e;
@@ -170,6 +185,7 @@ export function TreeRows<T extends TreeItem>(
     }
   };
   const onKeyDown = (e: ListKeyEvent & { currentTarget: unknown; target: unknown }): void => {
+    if (isInActions(e.target)) return;
     const row = rowOf(e.target);
     // Where the last key went, also when that row is not there yet
     const from = wantedRef.current ?? row?.dataset['item'] ?? at;
@@ -199,7 +215,7 @@ export function TreeRows<T extends TreeItem>(
   const onClick = (e: { target: unknown }): void => {
     const row = rowOf(e.target);
     const id = row?.dataset['item'];
-    if (row === null || id === undefined) return;
+    if (row === null || id === undefined || isInActions(e.target)) return;
     const own = e.target instanceof Element ? e.target.closest('a, button') : null;
     const from = rowAt(id);
     if (from?.failed === true) {
@@ -223,10 +239,16 @@ export function TreeRows<T extends TreeItem>(
     at,
     by,
     group: groupView,
+    section: (item, inside) => sectionView(item, treeId, inside.map(partView)),
     row: (from, state) =>
       from.failed === true
         ? failedView(from, state.current, lines)
-        : rowView(from, state, { children, nameId, lines }),
+        : rowView(from, state, {
+            children,
+            nameId,
+            lines,
+            treeId: props.opensByArrow === true ? undefined : treeId,
+          }),
     line: (from) =>
       lines?.isLoading(from.item) === true && from.item.children !== undefined
         ? loadingView(from, lines)

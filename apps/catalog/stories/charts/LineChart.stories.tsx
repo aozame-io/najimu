@@ -88,3 +88,26 @@ export const Before: StoryObj<LineChartProps> = {
     ],
   },
 };
+
+/**
+ * `events` marks what happened at a row with a line and its name. A name without enough room is cut, and of two that are
+ * too close only the flag stays. The names are with the numbers on hover, and in the table.
+ */
+export const Happened: StoryObj<LineChartProps> = {
+  args: {
+    label: 'Visits by day',
+    data: DAYS,
+    x: 'day',
+    xLabel: 'Day',
+    series: [{ key: 'visits', label: 'Visits' }],
+    events: [
+      { at: '8', label: 'New home page' },
+      { at: '11', label: 'New prices' },
+      { at: '12', label: 'Newsletter' },
+      { at: '26', label: 'Release 2.0', color: 2 },
+    ],
+  },
+  play: inEnglish(async ({ canvas }) => {
+    await expect(canvas.getByRole('table', { hidden: true })).toHaveTextContent('26 Release 2.0');
+  }),
+};

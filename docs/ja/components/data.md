@@ -403,7 +403,25 @@ export default function Files() {
 
 右の矢印でフォルダが開き、左の矢印で閉じます。文字を打つと、その文字で始まる次の項目に移ります。
 
-行にリンクやバッジなどを足すときは、`children` で中身を描きます。行で Enter を押すと、中の最初のリンクかボタンが押されます。項目は何千あってもかまいません。見える分を先に出し、残りをすぐ後から足すので、ブラウザーの検索でも全部見つかります。
+項目には `NavList` と同じ物を渡せます。`href` で題がリンクになり、`mark` は行の終わりに出る行の一部、`actions` はその後に並ぶボタンです。
+`section: true` を付けると、題が `children` の上の小さい見出しになります。
+
+```tsx nocheck
+const items: TreeItem[] = [
+  {
+    id: 'reports',
+    title: 'Reports',
+    section: true,
+    children: [
+      { id: 'july', title: 'July', href: '/july', mark: <Badge>New</Badge>, actions: <JulyMenu /> },
+    ],
+  },
+];
+```
+
+行で Enter を押すとリンクが開き、Tab で行からボタンへ移ります。矢印キーは見出しを飛ばします。マウスでは、乗せている行のボタンだけが見えます。
+
+行の中身を自分で描くときは `children` を使います。行で Enter を押すと、中の最初のリンクかボタンが押されます。項目は何千あってもかまいません。見える分を先に出し、残りをすぐ後から足すので、ブラウザーの検索でも全部見つかります。
 
 開いている行が 2,000 を超えると、速さを保つために、見えている所の近くの行だけをページに置きます。残りの行は、ブラウザーの検索でも印刷でも出ないので、絞り込む欄を付けてください。キーではどの行にも行けて、`selected` で選んだ行はいつもページにあります。`DragArea` の中では、何行あっても全部を置きます。行を描くのが重いときや、ポインターを動かすたびに木を描き直すアプリでは、`wholeUpTo={100}` のように、この数を下げてください。`wholeUpTo={Infinity}` なら、いつも全部を置きます。
 
@@ -1080,4 +1098,4 @@ export default function Results() {
 
 <!-- props: Highlight -->
 
-<!-- translated from: d0aa6496a191 -->
+<!-- translated from: b52b234b5b5a -->

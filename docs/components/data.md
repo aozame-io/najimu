@@ -404,7 +404,26 @@ export default function Files() {
 
 The right arrow opens a folder, the left one closes it, and letters go to the next item that starts with them.
 
-To put more in a row, such as a link or a badge, draw it with `children`. Enter on the row presses the first link or button in it. Thousands of items are fine: those in sight come first and the others right after, so the search of the browser finds them all.
+An item takes the same as one in a [`NavList`](./navigation.md): `href` makes its title a link, `mark` is a part of the row at its end, and `actions`
+are buttons after it. With `section: true` its title is a small heading over its `children`.
+
+```tsx nocheck
+const items: TreeItem[] = [
+  {
+    id: 'reports',
+    title: 'Reports',
+    section: true,
+    children: [
+      { id: 'july', title: 'July', href: '/july', mark: <Badge>New</Badge>, actions: <JulyMenu /> },
+    ],
+  },
+];
+```
+
+Enter on the row opens the link, and Tab goes from the row to its buttons. The arrows pass the headings by. A mouse sees the buttons on the row it
+is over.
+
+To draw a row in your own way, use `children`. Enter on the row presses the first link or button in it. Thousands of items are fine: those in sight come first and the others right after, so the search of the browser finds them all.
 
 When more than 2,000 rows show, only those near what is in sight are on the page, so that it stays fast. The search of the browser and
 a printed page then do not have the others: give the tree a field that filters. The keys reach all rows, and a row that you choose with

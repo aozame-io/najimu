@@ -26,6 +26,86 @@
   background: var(--najimu-surface-hover);
 }
 
+.text {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+.mark,
+.actions {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+}
+
+.link {
+  display: flex;
+  flex: 1;
+  gap: var(--najimu-space-s);
+  align-items: center;
+  min-width: 0;
+  min-height: inherit;
+  color: inherit;
+  text-decoration: none;
+}
+
+/* The whole row leads there, but for the arrow and the buttons, which lie above it */
+.item:has(> .link) {
+  position: relative;
+}
+
+.link::after {
+  position: absolute;
+  inset: 0;
+  content: "";
+}
+
+.link ~ .actions {
+  z-index: var(--najimu-layer-raised);
+}
+
+/*
+ * A mouse sees the buttons on the row it is over, and the keys find them on the row they are on. Hidden,
+ * and not only clear: the Tab key would stop on those of every row otherwise.
+ */
+@media (hover: hover) {
+  .item:not(:hover, :focus-within, :has(> .actions [open], > .actions [aria-expanded="true"]))
+    > .actions {
+    position: absolute;
+    visibility: hidden;
+  }
+}
+
+/* So also where a finger sees all of them, and under a mouse that rests, once someone uses the Tab key */
+.tree[data-keys]
+  .item:not(:focus-within, :has(> .actions [open], > .actions [aria-expanded="true"]))
+  > .actions {
+  position: absolute;
+  visibility: hidden;
+}
+
+/* What opens from a button would end at the edge of the row */
+.item:has(> .actions [open]) {
+  content-visibility: visible;
+}
+
+/* A small heading over its rows, which are not indented */
+.section:not(:first-child) {
+  margin-block-start: var(--najimu-space-l);
+}
+
+.heading {
+  display: flex;
+  gap: var(--najimu-space-s);
+  align-items: center;
+  min-height: var(--najimu-control-m);
+  padding-inline: var(--najimu-space-m);
+  font-size: var(--najimu-text-s);
+  font-weight: var(--najimu-weight-bold);
+  color: var(--najimu-text-muted);
+  overflow-wrap: anywhere;
+}
+
 /* The words in an open item while its content is on its way, or did not come */
 .item.is-line,
 .item.is-line:hover {
@@ -54,6 +134,7 @@
 /* A press from the edge of the row up to the title is one on the arrow: a finger is not exact */
 .arrow[data-arrow] {
   position: relative;
+  z-index: var(--najimu-layer-raised);
 }
 
 .arrow[data-arrow]::before {

@@ -81,31 +81,61 @@
     overflow-wrap: anywhere;
   }
 
+  /*
+   * What `:has()` finds is said to the cells with variables: with `.table:has(…) th` the browser would style the
+   * whole table again for each row that comes or goes. They are set only where the cell is not to stay. Each
+   * table says all of them, as it may lie in a cell of another one.
+   */
+  .table {
+    --row-place: initial;
+    --row-none: initial;
+    --head-place: static;
+    --head-none: none;
+  }
+
+  .table:has([rowspan], [colspan]) {
+    --row-place: static;
+    --row-none: none;
+  }
+
+  .table:has(tbody th:first-child):not(:has([rowspan], [colspan])) {
+    --head-place: initial;
+    --head-none: initial;
+  }
+
+  .table thead {
+    --row-place: var(--head-place);
+    --row-none: var(--head-none);
+  }
+
   .name,
-  .table:not(:has([rowspan], [colspan])) tbody th:first-child,
-  .table:not(:has([rowspan], [colspan])):has(tbody th:first-child) thead th:first-child {
-    position: sticky;
+  .table :is(tbody, thead) th:first-child:not(.name) {
+    position: var(--row-place, sticky);
     inset-inline-start: 0;
     z-index: var(--najimu-layer-raised);
-    background: var(--table-row-tint, none) var(--najimu-surface-raised);
+    background: var(--row-none, var(--table-row-tint, none) var(--najimu-surface-raised));
   }
 
   /* Where they end. A border of the cell itself would scroll away with the table */
   .name::after,
-  .table:not(:has([rowspan], [colspan])) tbody th:first-child::after,
-  .table:not(:has([rowspan], [colspan])):has(tbody th:first-child) thead th:first-child::after {
+  .table :is(tbody, thead) th:first-child:not(.name)::after {
     position: absolute;
     inset-block: 0;
     inset-inline-end: 0;
-    content: "";
+    content: var(--row-none, "");
     border-inline-end: 1px solid var(--najimu-border);
+  }
+
+  /* `DataTable` and `DataGrid` say it themselves, also where cells are merged */
+  .name {
+    --row-place: initial;
+    --row-none: initial;
   }
 
   /* Where the browser can tell, only while something is below them: the page may have another color */
   @supports (animation-timeline: scroll()) {
     .name,
-    .table:not(:has([rowspan], [colspan])) tbody th:first-child,
-    .table:not(:has([rowspan], [colspan])):has(tbody th:first-child) thead th:first-child {
+    .table :is(tbody, thead) th:first-child:not(.name) {
       background: none;
       animation: over linear both;
       animation-timeline: scroll(inline);
@@ -113,8 +143,7 @@
     }
 
     .name::after,
-    .table:not(:has([rowspan], [colspan])) tbody th:first-child::after,
-    .table:not(:has([rowspan], [colspan])):has(tbody th:first-child) thead th:first-child::after {
+    .table :is(tbody, thead) th:first-child:not(.name)::after {
       /* A table with room for everything has no scrolling to go with, and no line */
       opacity: 0;
       animation: shown linear both;
@@ -126,7 +155,7 @@
 
 @keyframes over {
   to {
-    background: var(--table-row-tint, none) var(--najimu-surface-raised);
+    background: var(--row-none, var(--table-row-tint, none) var(--najimu-surface-raised));
   }
 }
 
