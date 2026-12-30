@@ -97,10 +97,23 @@ export function holdPopover(
     letGo = isOpen ? holdBeside(panel, anchor, { side: 'below', align }) : undefined;
     onToggle?.(isOpen);
   };
+  /**
+   * A press in a frame, such as a preview, is an event of its page and not of this one: the browser leaves
+   * the panel open. Here only the window loses the focus, as it also does to a dialog that picks a file.
+   */
+  const blurred = (): void => {
+    setTimeout(() => {
+      const { activeElement: now } = document;
+      if (now?.tagName === 'IFRAME' && !panel.contains(now) && panel.matches(':popover-open'))
+        panel.hidePopover();
+    });
+  };
+  addEventListener('blur', blurred);
   panel.addEventListener('toggle', toggled);
   // The browser opens it without a script, so also before this one listens: a quick press, a slow page
   if (panel.matches(':popover-open')) toggled();
   return () => {
+    removeEventListener('blur', blurred);
     panel.removeEventListener('toggle', toggled);
     letGo?.();
   };
