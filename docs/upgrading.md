@@ -5,7 +5,9 @@ What an app has to change when it takes a new version. A version that is not lis
 
 ## New in 0.2.1
 
-Two small things to rewrite, both of which TypeScript shows:
+Take all `@najimu` packages of your app to 0.2.1 at once. If you have an alpha of it, take the `@alpha` off: from 0.2.1-alpha.11 there is nothing to rewrite.
+
+From 0.2.0 there are two small things to rewrite, both of which TypeScript shows:
 
 - `onFocus` and `onBlur` of a `TimeSelect` get an event with only `target` and `relatedTarget`. Read `e.target` where you read `e.currentTarget`
 - In words of your own, `redo` is now with those of `@najimu/ui`, beside `undo`, and no longer with those of `@najimu/devtools`
@@ -18,8 +20,10 @@ the page. See [Long tables](./components/data.md#long-tables).
 - Code of yours that counts the `<tr>`, or takes one by its number, gets others. `aria-rowindex` on a row says its place, and the head is 1
 - Rows are printed as before, all of them
 
-Two smaller ones, also with **no error**:
+Some smaller ones, also with **no error**:
 
+- A `Tree` with more than 2,000 open rows only has those near what is in sight, too. The others are not printed either. `wholeUpTo` changes the number
+- A `Tool` with text is as wide as its text
 - What a `Popover` gets as a function is not on the page before it opens for the first time. In a test, press its button first
 - A `Popover`, and a field with a panel such as `DatePicker`, closes when an `<iframe>` of the page is pressed
 

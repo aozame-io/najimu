@@ -14,20 +14,17 @@ Claude 作为 Artifact 编写的正是这种页面：一份报告、一个仪表
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>Orders</title>
-    <link
-      rel="stylesheet"
-      href="https://cdn.jsdelivr.net/npm/@najimu/ui@0.2.1-alpha.11/styles.css"
-    />
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@najimu/ui@0.2.1/styles.css" />
     <script type="importmap">
       {
         "imports": {
           "preact": "https://cdn.jsdelivr.net/npm/preact@11.3.0/dist/preact.mjs",
           "preact/hooks": "https://cdn.jsdelivr.net/npm/preact@11.3.0/hooks/dist/hooks.mjs",
           "preact/jsx-runtime": "https://cdn.jsdelivr.net/npm/preact@11.3.0/jsx-runtime/dist/jsxRuntime.mjs",
-          "@najimu/core/preact": "https://cdn.jsdelivr.net/npm/@najimu/core@0.2.1-alpha.11/preact.server.js",
-          "@najimu/core/preact/internal": "https://cdn.jsdelivr.net/npm/@najimu/core@0.2.1-alpha.11/preact.whole.js",
-          "@najimu/ui/preact": "https://cdn.jsdelivr.net/npm/@najimu/ui@0.2.1-alpha.11/preact.server.js",
-          "@najimu/icons/preact": "https://cdn.jsdelivr.net/npm/@najimu/icons@0.2.1-alpha.11/preact.js"
+          "@najimu/core/preact": "https://cdn.jsdelivr.net/npm/@najimu/core@0.2.1/preact.server.js",
+          "@najimu/core/preact/internal": "https://cdn.jsdelivr.net/npm/@najimu/core@0.2.1/preact.whole.js",
+          "@najimu/ui/preact": "https://cdn.jsdelivr.net/npm/@najimu/ui@0.2.1/preact.server.js",
+          "@najimu/icons/preact": "https://cdn.jsdelivr.net/npm/@najimu/icons@0.2.1/preact.js"
         }
       }
     </script>
@@ -80,7 +77,7 @@ Claude 作为 Artifact 编写的正是这种页面：一份报告、一个仪表
 与使用打包工具的应用相比，有以下不同：
 
 - **样式表需要你自己链接。** `styles.css` 包含所有组件的样式和 `--najimu-` 变量。不链接它，组件看起来就是普通的 HTML
-- **写出完整的版本号。** 写 `@najimu/ui@0.2.1-alpha.11`，而不是 `@najimu/ui` 或 `@latest`：在 1.0 之前，props 可能随版本变化，而一个不再重新构建的页面
+- **写出完整的版本号。** 写 `@najimu/ui@0.2.1`，而不是 `@najimu/ui` 或 `@latest`：在 1.0 之前，props 可能随版本变化，而一个不再重新构建的页面
   应当一直能用。最新版本可以在 [npm](https://www.npmjs.com/package/@najimu/ui) 上查看。所有 `@najimu` 包的版本号都相同
 - **用 `h()` 代替 JSX。** JSX 需要构建步骤。`<Button emphasis="strong">Save</Button>` 构建后就是
   `h(Button, { emphasis: 'strong' }, 'Save')`。以函数作为子元素的组件也用同样的方式传入函数：
@@ -152,8 +149,8 @@ Build this page with Najimu (@najimu/ui), in one HTML file without a build step.
   stylesheet links (styles and typeface) and import map, with exact versions, and Preact's `h()`
   instead of JSX.
 - Every component has a page with examples and a table of its props. They are listed in
-  https://aozame-io.github.io/najimu/alpha/llms.txt. Before using one, read
-  https://aozame-io.github.io/najimu/alpha/parts/{name}.md, and use no prop that is not in it.
+  https://aozame-io.github.io/najimu/llms.txt. Before using one, read
+  https://aozame-io.github.io/najimu/parts/{name}.md, and use no prop that is not in it.
 - Use the components for everything they cover (layout with Stack, Grid and Card; Heading; Button;
   FormField with TextField, Select, Switch; DataTable; Tabs; Dialog; Notice; Stat; Badge) and write
   no CSS for them. For what is left, use the `--najimu-` variables: no colors or sizes of your own.
@@ -167,4 +164,4 @@ Build this page with Najimu (@najimu/ui), in one HTML file without a build step.
 - **离线。** 页面每次打开都需要 CDN
 - **类型。** 没有任何东西检查你写的 props。写错的 prop 会被忽略，不会报错
 
-<!-- translated from: 4f88c69e5bd2 -->
+<!-- translated from: 0a21cdc75302 -->

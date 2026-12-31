@@ -4,11 +4,25 @@
 [GitHub 上的发布页](https://github.com/aozame-io/najimu/releases)。
 
 ```sh
-bun add @najimu/ui         # 0.2.0
-bun add @najimu/ui@alpha   # 0.2.1-alpha.11
+bun add @najimu/ui   # 0.2.1
 ```
 
 应用中所有 `@najimu` 包都要使用相同的版本。
+
+## 0.2.1 {#021}
+
+0.2.0 之后的主要变化。有两处小的改写，另有几处行为不同，安装之前请先阅读[升级](./upgrading.md#new-in-021)。详细内容见下面各个 alpha 版的部分。
+
+- 超过 200 行的 `DataTable` 和超过 2,000 行的 `Tree` 只把看得见的部分附近的行放在页面上，一万行也保持流畅。参见[行数很多的表格](./components/data.md#long-tables)
+- `DataTable` 新增用于[分页](./components/data.md#pages-of-a-table)的 `pageSize`，以及只显示最前面若干行的 `showFirst`
+- `Tree` 的行可以带链接、按钮、标记和 `menu`，小标题可以折叠。`Menu` 新增 `SubMenu`，`Menu` 和 `Popover` 可以用 `open` 由应用打开
+- 新增组件 `Checkbox`、`Radio`、`RowButton`、`PictureCard`、`FileButton`，以及从菜单等处选择文件的 `pickFiles`。`Tabs` 可以用 `vertical` 纵向排列
+- 新增图表 `BoxPlot` 和 `Waterfall`。`BarChart` 可以有[柱子上方的线](./charts.md#a-line-over-the-bars)，并可用 `events` 以竖线标出发生的事
+- `WidgetDashboard` 新增撤销、重做、复制，以及列表的分组和搜索
+- 新的软件包 `@najimu/heic` 让每种浏览器都能显示 [iPhone 的照片](./components/media.md#photos-of-an-iphone)
+- 输入组件可以配合 React Hook Form 使用。`setUpTestDom()` 让 jsdom 和 happy-dom 可以用于[测试](./testing.md)
+- `@najimu/ui` 附带英文指南，每个组件也有自己的短页面。参见[让 AI 使用 Najimu](./ai.md)
+- 打印时，`AppLayout` 只以浅色打印内容
 
 ## 0.2.1-alpha.11 {#021-alpha11}
 
@@ -252,4 +266,4 @@ bun add @najimu/ui@alpha   # 0.2.1-alpha.11
 - [0.1.1](https://github.com/aozame-io/najimu/releases/tag/v0.1.1)：修正了 `Carousel` 和 `EventTimeline`，`ScatterChart` 可以使用日期和时间，并加入了[检查页面的工具](./components/page-tools.md)
 - [0.1.0](https://github.com/aozame-io/najimu/releases/tag/v0.1.0)：第一个版本
 
-<!-- translated from: 8d4c31c6f81a -->
+<!-- translated from: 161e08ff1693 -->

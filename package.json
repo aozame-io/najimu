@@ -1,6 +1,6 @@
 {
   "name": "najimu",
-  "version": "0.2.1-alpha.11",
+  "version": "0.2.1",
   "private": true,
   "description": "Najimu - UI components for React, Preact, and Hono",
   "type": "module",

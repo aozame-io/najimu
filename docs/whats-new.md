@@ -4,11 +4,25 @@ What each version adds, the newest first. What your app has to change for a new 
 in the [releases on GitHub](https://github.com/aozame-io/najimu/releases).
 
 ```sh
-bun add @najimu/ui         # 0.2.0
-bun add @najimu/ui@alpha   # 0.2.1-alpha.11
+bun add @najimu/ui   # 0.2.1
 ```
 
 All `@najimu` packages of an app need the same version.
+
+## 0.2.1
+
+Most of what is new since 0.2.0. There are two small things to rewrite, and a few things behave in another way: read [Upgrading](./upgrading.md#new-in-021) before you take it. The sections of the alphas below have all of it.
+
+- A `DataTable` with more than 200 rows and a `Tree` with more than 2,000 only have the rows near what is in sight on the page, and stay fast with 10,000. See [Long tables](./components/data.md#long-tables)
+- `DataTable` has [pages](./components/data.md#pages-of-a-table) with `pageSize`, and `showFirst` for only the first rows
+- A `Tree` takes links, buttons, marks and headings that fold, and a `menu` for its rows. A `Menu` has a `SubMenu`, and the app can open a `Menu` and a `Popover` with `open`
+- New components: `Checkbox`, `Radio`, `RowButton`, `PictureCard` and `FileButton`, with `pickFiles` for a menu or a shortcut. `Tabs` can be `vertical`
+- New charts: `BoxPlot` and `Waterfall`. `BarChart` can have [a line over the bars](./charts.md#a-line-over-the-bars), and with `events` a line where something happened
+- `WidgetDashboard` can undo and redo, and has widgets in groups, a search and a "Duplicate" button
+- The new package `@najimu/heic` shows the [photos of an iPhone](./components/media.md#photos-of-an-iphone) in every browser
+- Fields work with React Hook Form, and `setUpTestDom()` prepares jsdom and happy-dom for your [tests](./testing.md)
+- For AI assistants, `@najimu/ui` has the English guide in it, and each component a short page: [Work with an AI assistant](./ai.md)
+- On paper only the content of an `AppLayout` is printed, in light colors
 
 ## 0.2.1-alpha.11
 
