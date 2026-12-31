@@ -188,6 +188,8 @@ export default function Pages() {
 }
 ```
 
+页码不在地址中时，请省略 `href`。这时各页是按钮，`onChange` 必填。
+
 Next.js 的服务器组件不能传递函数，请写成 `href="?page={page}"`。
 
 <!-- props: Pagination -->
@@ -412,4 +414,4 @@ export default function Questions() {
 
 <!-- props: Disclosure Accordion -->
 
-<!-- translated from: 729849ddb1d8 -->
+<!-- translated from: 2616824b4ea9 -->

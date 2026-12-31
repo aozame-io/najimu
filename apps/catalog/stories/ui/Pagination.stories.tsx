@@ -42,6 +42,19 @@ export const Default: StoryObj<PaginationProps> = {
     await expect(canvas.getByRole('link', { name: '6' })).toHaveAttribute('aria-current', 'page');
   }),
 };
+/** For a list whose page is not in the address: without `href` the pages are buttons. */
+export const WithoutAddresses: StoryObj<PaginationProps> = {
+  render: ({ label, page, count }) => (
+    <Pages label={label} page={page} count={count} onChange={() => undefined} />
+  ),
+  play: inEnglish(async ({ canvas, userEvent }) => {
+    await userEvent.click(canvas.getByRole('button', { name: 'Next page' }));
+    await expect(await canvas.findByRole('button', { name: '6' })).toHaveAttribute(
+      'aria-current',
+      'page',
+    );
+  }),
+};
 export const FirstPage: StoryObj<PaginationProps> = {
   args: { page: 1, count: 3 },
   play: inEnglish(async ({ canvas }) => {

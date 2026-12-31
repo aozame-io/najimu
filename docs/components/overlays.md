@@ -392,6 +392,22 @@ export default function NoteButton() {
 }
 ```
 
+A function is not called before the panel opens for the first time, which suits a panel on each of many rows. To open it from a
+shortcut, give `open` and `onToggle`. `active` marks the button while something in the panel is in effect, such as a filter. Only eyes
+see that, so say it in the label too. A press in an `<iframe>` of the page closes the panel as well.
+
+```tsx nocheck
+<Popover
+  label={`Filter (${count})`}
+  title="Filter"
+  active={count > 0}
+  open={isOpen}
+  onToggle={setIsOpen}
+>
+  {(close) => <TagFilter onDone={close} />}
+</Popover>
+```
+
 <!-- props: Popover -->
 
 ## A few words more (Tooltip) {#a-few-words-more}

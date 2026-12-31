@@ -1,5 +1,10 @@
 /** The descriptions of the props in dataTableProps of ui. */
 export default {
+  'How many rows stand on a page. Ways to the other pages show below the table, which sorts and filters all of `rows` before. When your server keeps the pages, leave it out and put a `Pagination` below.':
+    {
+      ja: '1 ページの行の数。ほかのページへの移動が、表の下に出ます。並べ替えと絞り込みは、先に `rows` の全部にかけます。ページをサーバーが分けるときは省き、下に `Pagination` を置きます。',
+      zh: '每页的行数。前往其他页的按钮显示在表格下方，表格先对 `rows` 的全部行排序和筛选。由服务器分页时请省略，并在下方放置 `Pagination`。',
+    },
   'With more rows than this, only those near what is in sight are on the page. The search of the browser then does not find the others. 200, unless it is given. `Infinity`: always all of them.':
     {
       ja: '行がこの数を超えると、見えている所の近くの行だけをページに置きます。ほかの行は、ブラウザーの検索では見つかりません。省くと 200 です。`Infinity` なら、いつも全部を置きます。',
@@ -44,10 +49,10 @@ export default {
     ja: '表が自分で持つとき、最初に隠しておく列。',
     zh: '由表格自己保存时，最初隐藏的列。',
   },
-  'The table sorts and filters them by the `value` of a column. For a column without one they are shown as given: sorting and filtering it is up to you, or to your server.':
+  "The table sorts and filters them by the `value` of a column. For a column without one they are shown as given: sorting and filtering it is up to you, or to your server. The `id` of a row can be a number; `selected` and `expanded` hold it as a text: `'12'`.":
     {
-      ja: '表が、列の `value` で並べ替えて絞り込みます。`value` の無い列については渡したとおりに表示するので、並べ替えと絞り込みはアプリかサーバーがします。',
-      zh: '表格按列的 `value` 对它们排序和筛选。没有 `value` 的列按给出的样子显示：排序和筛选由你的应用或服务器完成。',
+      ja: "表が、列の `value` で並べ替えて絞り込みます。`value` の無い列については渡したとおりに表示するので、並べ替えと絞り込みはアプリかサーバーがします。行の `id` は数でもよく、`selected` と `expanded` では `'12'` のような文字になります。",
+      zh: "表格按列的 `value` 对它们排序和筛选。没有 `value` 的列按给出的样子显示：排序和筛选由你的应用或服务器完成。行的 `id` 可以是数字；在 `selected` 和 `expanded` 中是文本：`'12'`。",
     },
   'Left out, the table keeps the order the user asks for. `null`: none, and you keep it.': {
     ja: '省くと、使う人が求めた並び順を表が覚えます。`null` は並び順なしで、並び順はアプリが持ちます。',

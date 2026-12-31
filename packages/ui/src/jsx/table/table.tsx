@@ -40,7 +40,7 @@ export function TableFrame(props: TableFrameProps) {
       // oxlint-disable-next-line jsx-a11y/no-noninteractive-tabindex -- 横に長い表を、キーボードでも動かせるように
       tabIndex={0}
     >
-      <table className={s['table']} aria-rowcount={rowCount}>
+      <table className={s['table']} aria-label={label} aria-rowcount={rowCount}>
         {children}
       </table>
     </div>

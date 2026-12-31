@@ -36,14 +36,18 @@ export type Column<Row> = {
   hideable?: boolean;
 };
 
-export type DataTableProps<Row extends { id: string }> = MoreProps & {
+/** What tells a row from the others. */
+export type RowId = string | number;
+
+export type DataTableProps<Row extends { id: RowId }> = MoreProps & {
   /** What the rows are, for screen readers. */
   label: string;
   /** The first one names the row. */
   columns: readonly Column<Row>[];
   /**
    * The table sorts and filters them by the `value` of a column. For a column without one they are
-   * shown as given: sorting and filtering it is up to you, or to your server.
+   * shown as given: sorting and filtering it is up to you, or to your server. The `id` of a row can be a
+   * number; `selected` and `expanded` hold it as a text: `'12'`.
    */
   rows: readonly Row[];
   /**
@@ -51,6 +55,11 @@ export type DataTableProps<Row extends { id: string }> = MoreProps & {
    * filters and adds up all of `rows` before, so the first ones are the first of all.
    */
   showFirst?: number | undefined;
+  /**
+   * How many rows stand on a page. Ways to the other pages show below the table, which sorts and filters
+   * all of `rows` before. When your server keeps the pages, leave it out and put a `Pagination` below.
+   */
+  pageSize?: number | undefined;
   /**
    * With more rows than this, only those near what is in sight are on the page. The search of the
    * browser then does not find the others. 200, unless it is given. `Infinity`: always all of them.

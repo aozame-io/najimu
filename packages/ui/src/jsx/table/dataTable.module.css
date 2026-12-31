@@ -186,6 +186,13 @@ tr.is-open > * {
   rotate: 90deg;
 }
 
+/* The ways to the other pages, below the end of the table */
+.pages {
+  display: flex;
+  justify-content: end;
+  padding: var(--najimu-space-s);
+}
+
 /* Room for the rows that are not on the page */
 .data .gap > td {
   padding: 0;
