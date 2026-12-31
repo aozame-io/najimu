@@ -262,10 +262,8 @@ iPhone の写真は HEIC で保存されます。HEIC を開けるブラウザ�
 画像を表示するどの部品でも HEIC を表示できます。使う人が選んだばかりの写真も同じです。
 
 ```sh
-bun add @najimu/heic@alpha
+bun add @najimu/heic
 ```
-
-0.2.1 が出るまでは `@alpha` を付けてください。付けないと、中身の無いパッケージが入ります。アプリで使うほかの `@najimu` のパッケージも、`@alpha` にそろえます。
 
 ```tsx nocheck
 import { decodeHeic } from '@najimu/heic';
@@ -508,4 +506,4 @@ export default function App() {
 - 使う人が切り抜いたり回したりする画像、プロフィール画像: [切り抜きとプロフィール画像](./cropping.md)
 - 形を保ちたい動画、地図、フレーム: [`AspectRatio`](./layout.md#a-box-that-keeps-its-shape)
 
-<!-- translated from: 498d743e21fe -->
+<!-- translated from: caa17e05939d -->

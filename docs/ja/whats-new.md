@@ -4,11 +4,25 @@
 [GitHub のリリース](https://github.com/aozame-io/najimu/releases)で見られます。
 
 ```sh
-bun add @najimu/ui         # 0.2.0
-bun add @najimu/ui@alpha   # 0.2.1-alpha.11
+bun add @najimu/ui   # 0.2.1
 ```
 
 アプリで使う `@najimu` のパッケージは、全部同じ版にそろえてください。
+
+## 0.2.1 {#021}
+
+0.2.0 のあとの、おもな変更です。小さい書き直しが 2 つと、動きの変わる所が少しあります。入れる前に[版を上げる](./upgrading.md#new-in-021)を読んでください。くわしくは、下のアルファ版の節にあります。
+
+- 行が 200 を超える `DataTable` と、2,000 を超える `Tree` は、見えている所の近くの行だけをページに置きます。1 万行でも速いままです。[行の多い表](./components/data.md#long-tables)を見てください
+- `DataTable` に、[ページ送り](./components/data.md#pages-of-a-table)の `pageSize` と、上の行だけを出す `showFirst` が付きました
+- `Tree` の行にリンク、ボタン、印、`menu` を付けられ、見出しは畳めます。`Menu` には入れ子の `SubMenu` が付き、`Menu` と `Popover` は `open` でアプリから開けます
+- `Checkbox`、`Radio`、`RowButton`、`PictureCard`、`FileButton` と、メニューなどからファイルを選ぶ `pickFiles` が増えました。`Tabs` は `vertical` で縦に並びます
+- グラフに `BoxPlot` と `Waterfall` が増えました。`BarChart` には[棒に重ねる線](./charts.md#a-line-over-the-bars)と、起きたことを縦の線で示す `events` が付きました
+- `WidgetDashboard` に、元に戻す、やり直す、複製、一覧のまとまりと検索が付きました
+- 新しいパッケージ `@najimu/heic` で、[iPhone の写真](./components/media.md#photos-of-an-iphone)をどのブラウザーでも表示できます
+- 入力の部品が React Hook Form でも使えます。`setUpTestDom()` は、jsdom と happy-dom を[テスト](./testing.md)で使えるようにします
+- `@najimu/ui` に英語のガイドが入り、部品ごとの短いページもできました。[AI に使わせる](./ai.md)を見てください
+- 印刷すると、`AppLayout` は中身だけを、明るい色で出します
 
 ## 0.2.1-alpha.11 {#021-alpha11}
 
@@ -278,4 +292,4 @@ bun add @najimu/ui@alpha   # 0.2.1-alpha.11
 - [0.1.1](https://github.com/aozame-io/najimu/releases/tag/v0.1.1): `Carousel` と `EventTimeline` を直し、`ScatterChart` で日付と時刻を使えるようにしました。[ページを調べる道具](./components/page-tools.md)も入りました
 - [0.1.0](https://github.com/aozame-io/najimu/releases/tag/v0.1.0): 最初の版です
 
-<!-- translated from: 8d4c31c6f81a -->
+<!-- translated from: 161e08ff1693 -->

@@ -6,11 +6,8 @@ Shows HEIC, the format of the photos of an iPhone, in the browsers that do not o
 This is an early version: names and props can still change.
 
 ```sh
-bun add @najimu/heic@alpha   # or npm i, pnpm add, yarn add
+bun add @najimu/heic   # or npm i, pnpm add, yarn add
 ```
-
-Until 0.2.1 is out, `@alpha` is needed: without it an empty package is installed. Take all other `@najimu` packages of the app
-with `@alpha` too.
 
 ```tsx
 import { decodeHeic } from '@najimu/heic';

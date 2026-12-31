@@ -4,7 +4,9 @@
 
 ## 0.2.1 {#new-in-021}
 
-需要改写的地方有两处，TypeScript 都会指出：
+请把应用使用的所有 `@najimu` 软件包一起升级到 0.2.1。如果正在使用 0.2.1 的 alpha 版，请去掉 `@alpha` 重新安装。从 0.2.1-alpha.11 升级时，没有需要改写的地方。
+
+从 0.2.0 升级时，需要改写的地方有两处，TypeScript 都会指出：
 
 - `TimeSelect` 的 `onFocus` 和 `onBlur` 收到的事件只有 `target` 和 `relatedTarget`。读取 `e.currentTarget` 的地方请改为 `e.target`
 - 如果使用自己准备的文字，请把 `redo` 从 `@najimu/devtools` 的文字移到 `@najimu/ui` 的文字中，与 `undo` 放在一起
@@ -16,8 +18,10 @@
 - 统计 `<tr>` 数量或按序号取行的代码会得到不同的结果。行的位置可以从 `aria-rowindex` 得知（表头为 1）
 - 打印时仍与以前一样输出全部行
 
-还有两处较小的变化，同样**不会报错**：
+还有一些较小的变化，同样**不会报错**：
 
+- 展开的行超过 2,000 行的 `Tree` 也只把看得见的部分附近的行放在页面上，其余的行也不会打印。可以用 `wholeUpTo` 更改这个数
+- 带文字的 `Tool` 与文字同宽
 - 用函数传给 `Popover` 的内容，在第一次打开之前不在页面上。在测试中请先按下它的按钮
 - 点击页面中的 `<iframe>` 时，`Popover` 以及 `DatePicker` 等会打开面板的栏会关闭
 
@@ -162,4 +166,4 @@ export default function SizesOfBefore() {
 
 不需要改写。只有一处外观不同：只有一种颜色的图表和地图会使用主题的 `accent`。在系列上写 `color: 1` 就会恢复原来的颜色。
 
-<!-- translated from: 586a1303af98 -->
+<!-- translated from: b666a07d4f0f -->
