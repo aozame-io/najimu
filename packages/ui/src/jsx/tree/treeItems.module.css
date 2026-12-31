@@ -65,23 +65,28 @@
 }
 
 /*
- * A mouse sees the buttons on the row it is over, and the keys find them on the row they are on. Hidden,
- * and not only clear: the Tab key would stop on those of every row otherwise.
+ * A mouse sees the buttons on the row it is over, and the keys find them on the row they are on. Not
+ * only clear: the Tab key would stop on those of every row otherwise.
  */
 @media (hover: hover) {
-  .item:not(:hover, :focus-within, :has(> .actions [open], > .actions [aria-expanded="true"]))
+  .item:not(
+      :hover,
+      :focus-within,
+      :has(> .actions [open], > .actions [aria-expanded="true"], > .actions :popover-open)
+    )
     > .actions {
-    position: absolute;
-    visibility: hidden;
+    display: none;
   }
 }
 
 /* So also where a finger sees all of them, and under a mouse that rests, once someone uses the Tab key */
 .tree[data-keys]
-  .item:not(:focus-within, :has(> .actions [open], > .actions [aria-expanded="true"]))
+  .item:not(
+    :focus-within,
+    :has(> .actions [open], > .actions [aria-expanded="true"], > .actions :popover-open)
+  )
   > .actions {
-  position: absolute;
-  visibility: hidden;
+  display: none;
 }
 
 /* What opens from a button would end at the edge of the row */
@@ -89,21 +94,26 @@
   content-visibility: visible;
 }
 
-/* A small heading over its rows, which are not indented */
-.section:not(:first-child) {
-  margin-block-start: var(--najimu-space-l);
-}
-
+/* A small heading over its rows, which are not indented. One that opens and closes is a row too */
 .heading {
   display: flex;
   gap: var(--najimu-space-s);
   align-items: center;
   min-height: var(--najimu-control-m);
   padding-inline: var(--najimu-space-m);
+}
+
+.heading,
+.item.is-heading {
   font-size: var(--najimu-text-s);
   font-weight: var(--najimu-weight-bold);
   color: var(--najimu-text-muted);
   overflow-wrap: anywhere;
+}
+
+.section:not(:first-child),
+.item.is-heading:not(:first-child) {
+  margin-block-start: var(--najimu-space-l);
 }
 
 /* The words in an open item while its content is on its way, or did not come */
@@ -150,4 +160,12 @@
 
 .arrow.is-open > svg {
   rotate: 90deg;
+}
+
+/* Three dots, as wide as the icon would be. A gradient also shows in high contrast */
+.menu::before {
+  width: var(--najimu-icon-s);
+  height: calc(var(--najimu-icon-s) / 3);
+  content: "";
+  background: radial-gradient(circle, currentcolor 1px, transparent 1.6px) 0 0 / calc(100% / 3) 100%;
 }
