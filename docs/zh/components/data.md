@@ -242,6 +242,63 @@ export default function Invoices() {
   而全选的复选框只选中已显示的行
 - 在列上写 `hideable` 会在表格上方添加选择列的按钮。要记住选择，请自己保存 `hidden` 并监听 `onHide`
 
+### 表格的分页 {#pages-of-a-table}
+
+行已全部加载的表格，可以用 `pageSize` 分页。排序、筛选和 `total` 针对所有行，改变顺序或筛选后会回到第一页。全选框只选择当前页的行，在其他页选中的行保持选中。
+
+```tsx file=src/Customers.tsx live
+import { Button, DataTable, Link, type Column } from '@najimu/ui/react';
+import { useState } from 'react';
+
+type Customer = { id: number; name: string; orders: number };
+
+const CUSTOMERS: Customer[] = Array.from({ length: 23 }, (_, at) => ({
+  id: at + 1,
+  name: `Customer ${at + 1}`,
+  orders: (at * 7) % 12,
+}));
+
+export default function Customers() {
+  const [writing, setWriting] = useState('');
+  const columns: Column<Customer>[] = [
+    {
+      id: 'name',
+      title: 'Name',
+      sortable: true,
+      value: ({ name }) => name,
+      cell: ({ id, name }) => <Link href={`#customer-${id}`}>{name}</Link>,
+    },
+    {
+      id: 'orders',
+      title: 'Orders',
+      sortable: true,
+      end: true,
+      value: ({ orders }) => orders,
+      cell: ({ orders }) => orders,
+    },
+    {
+      id: 'write',
+      title: 'Message',
+      cell: ({ name }) => (
+        <Button size="s" aria-label={`Write to ${name}`} onClick={() => setWriting(name)}>
+          Write
+        </Button>
+      ),
+    },
+  ];
+  return (
+    <>
+      <DataTable label="Customers" columns={columns} rows={CUSTOMERS} pageSize={5} />
+      <p>{writing === '' ? 'No message yet.' : `A message to ${writing}`}</p>
+    </>
+  );
+}
+```
+
+- `cell` 可以绘制任何内容。要从某一行打开内容时，在单元格中放一个 `Link` 或 `Button`：它有名称，也能用键盘操作，而点击整行则做不到
+- 行的 `id` 可以是数字。在 `selected`、`onSelect`、`expanded` 和 `onExpand` 中，它是文本，如 `'12'`
+- 由服务器分页时，省略 `pageSize`，传入一页的行，并在表格下方放置 [`Pagination`](./navigation.md#pages-of-a-long-list)
+
 ### 行数很多的表格 {#long-tables}
 
 `DataTable` 超过 200 行时，页面上只有看得见的部分附近的行，因此有几千行也很流畅。无论是随页面滚动，还是在你自己的滚动框里滚动，都能正常工作，也不需要指定行高。排序、筛选、`total` 和全选框都针对全部行，打印时也会输出全部行。
@@ -1099,4 +1156,4 @@ export default function Results() {
 
 <!-- props: Highlight -->
 
-<!-- translated from: 0808ad035f0c -->
+<!-- translated from: b6a503bee1a3 -->

@@ -192,6 +192,8 @@ export default function Pages() {
 }
 ```
 
+Where the page is not in the address, leave `href` out. The pages are buttons then, and `onChange` is needed.
+
 A server component of Next.js cannot give a function: write `href="?page={page}"` there.
 
 <!-- props: Pagination -->

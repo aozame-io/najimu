@@ -39,7 +39,7 @@ export function table(
         attrs['class'],
       ),
     },
-    h('table', { class: s['table'] }, ...children),
+    h('table', { class: s['table'], 'aria-label': label }, ...children),
   );
 }
 

@@ -1,3 +1,7 @@
+## components-datatable--in-pages
+
+`pageSize` 把全部行分成多页。重新排序后回到第一页。
+
 ## components-datatable--load-more-button
 
 行分批到达，这里用按钮加载。这样的表格请在服务器上排序和筛选。

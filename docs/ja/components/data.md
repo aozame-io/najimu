@@ -244,6 +244,63 @@ export default function Invoices() {
   全部を選ぶチェックボックスで選ばれるのは、出ている行だけです
 - 列に `hideable` を付けると、表の上に、出す列を選ぶボタンが付きます。選んだ列を覚えておくなら、`hidden` を自分で持ち、`onHide` で受け取ります
 
+### 表のページ送り {#pages-of-a-table}
+
+行が全部そろっている表は、`pageSize` でページに分けられます。並べ替え、絞り込み、`total` は全部の行にかかり、並び順や絞り込みを変えると最初のページに戻ります。全部を選ぶチェックボックスが選ぶのは、出ているページの行です。ほかのページで選んだ行は、選んだままです。
+
+```tsx file=src/Customers.tsx live
+import { Button, DataTable, Link, type Column } from '@najimu/ui/react';
+import { useState } from 'react';
+
+type Customer = { id: number; name: string; orders: number };
+
+const CUSTOMERS: Customer[] = Array.from({ length: 23 }, (_, at) => ({
+  id: at + 1,
+  name: `Customer ${at + 1}`,
+  orders: (at * 7) % 12,
+}));
+
+export default function Customers() {
+  const [writing, setWriting] = useState('');
+  const columns: Column<Customer>[] = [
+    {
+      id: 'name',
+      title: 'Name',
+      sortable: true,
+      value: ({ name }) => name,
+      cell: ({ id, name }) => <Link href={`#customer-${id}`}>{name}</Link>,
+    },
+    {
+      id: 'orders',
+      title: 'Orders',
+      sortable: true,
+      end: true,
+      value: ({ orders }) => orders,
+      cell: ({ orders }) => orders,
+    },
+    {
+      id: 'write',
+      title: 'Message',
+      cell: ({ name }) => (
+        <Button size="s" aria-label={`Write to ${name}`} onClick={() => setWriting(name)}>
+          Write
+        </Button>
+      ),
+    },
+  ];
+  return (
+    <>
+      <DataTable label="Customers" columns={columns} rows={CUSTOMERS} pageSize={5} />
+      <p>{writing === '' ? 'No message yet.' : `A message to ${writing}`}</p>
+    </>
+  );
+}
+```
+
+- `cell` には何でも描けます。行から何かを開くときは、セルに `Link` か `Button` を置きます。名前が付き、キーボードでも使えます。行全体を押せるようにすると、どちらもできません
+- 行の `id` は数でもかまいません。`selected`、`onSelect`、`expanded`、`onExpand` では、`'12'` のような文字になります
+- ページをサーバーが分けるときは、`pageSize` を書かずに 1 ページ分の行を渡し、表の下に [`Pagination`](./navigation.md#pages-of-a-long-list) を置きます
+
 ### 行の多い表 {#long-tables}
 
 `DataTable` は、行が 200 を超えると、見えている所の近くの行だけをページに置きます。何千行あっても速さは変わりません。ページごとスクロールする場合も、アプリが用意した枠の中でスクロールする場合も同じように動き、行の高さを渡す必要はありません。並べ替え、絞り込み、`total`、全部を選ぶチェックボックスは、全部の行にかかります。印刷にも全部の行が出ます。
@@ -1108,4 +1165,4 @@ export default function Results() {
 
 <!-- props: Highlight -->
 
-<!-- translated from: 0808ad035f0c -->
+<!-- translated from: b6a503bee1a3 -->
