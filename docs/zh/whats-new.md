@@ -5,10 +5,16 @@
 
 ```sh
 bun add @najimu/ui         # 0.2.0
-bun add @najimu/ui@alpha   # 0.2.1-alpha.10
+bun add @najimu/ui@alpha   # 0.2.1-alpha.11
 ```
 
 应用中所有 `@najimu` 包都要使用相同的版本。
+
+## 0.2.1-alpha.11 {#021-alpha11}
+
+- `DataTable` 新增 `pageSize`，先对所有行排序和筛选，再分页。行的 `id` 可以是数字，`<table>` 也有名称。`Pagination` 有 `onChange` 时可以省略 `href`。参见[表格的分页](./components/data.md#pages-of-a-table)
+- `Tree` 的小标题加上 `collapsible` 可以折叠，给树传入 `menu` 后，每行都有一个打开时才生成的菜单。行可以有自己的 `label` 和 `name`
+- `Popover` 可以用 `open` 由应用打开，用 `active` 表示其中有内容生效，点击 `<iframe>` 时也会关闭。用函数传入的内容现在在第一次打开时才调用。如果测试要在打开前查找内容，请看[升级](./upgrading.md)
 
 ## 0.2.1-alpha.10 {#021-alpha10}
 
@@ -246,4 +252,4 @@ bun add @najimu/ui@alpha   # 0.2.1-alpha.10
 - [0.1.1](https://github.com/aozame-io/najimu/releases/tag/v0.1.1)：修正了 `Carousel` 和 `EventTimeline`，`ScatterChart` 可以使用日期和时间，并加入了[检查页面的工具](./components/page-tools.md)
 - [0.1.0](https://github.com/aozame-io/najimu/releases/tag/v0.1.0)：第一个版本
 
-<!-- translated from: ca04586c6855 -->
+<!-- translated from: 8d4c31c6f81a -->
