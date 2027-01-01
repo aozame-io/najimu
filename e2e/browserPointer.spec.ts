@@ -30,18 +30,21 @@ test.describe('what opens over the page', () => {
     });
   });
 
-  // Safari goes on from where the press was: from an icon in the button it would pass the panel by
+  // Safari goes on from where the press was: from an icon in the button it would pass the panel by. Not for
+  // a calendar or the emoji, which take the focus themselves
   (
     [
-      ['the emoji', 'components-emojipicker--in-a-chat-field', 'Emoji'],
-      ['a calendar', 'components-datepicker--default', 'Open the calendar'],
+      ['the icon of a button', 'components-popover--open', 'Size'],
       ['the words of a button', 'components-timerangepicker--default', /^Time range: /u],
     ] as const
   ).forEach(([what, story, name]) => {
     test(`should go into the panel with Tab after a press on ${what}`, async ({ page }) => {
       await openStory(page, story);
-      await page.getByRole('button', { name }).click();
       const opened = page.getByRole('dialog');
+      // One of the stories has opened it already
+      await page.keyboard.press('Escape');
+      await expect(opened).toBeHidden();
+      await page.getByRole('button', { name }).click();
       await expect(opened).toBeInViewport({ ratio: 1 });
       await page.keyboard.press('Tab');
       await expect(opened.locator(':focus')).toHaveCount(1);
