@@ -142,6 +142,7 @@ export const WithPanel: StoryObj<TreeProps> = {
     await waitFor(() => expect(canvas.queryByRole('dialog')).toBeNull());
     await expect(canvas.getByRole('treeitem', { name: 'Text field, new' })).toHaveFocus();
     await userEvent.click(canvas.getByTitle('Actions for Text field'));
-    await expect(await canvas.findByText('Text field: 12 passed')).toBeVisible();
+    // It is on the page a moment before it opens
+    await waitFor(() => expect(canvas.getByText('Text field: 12 passed')).toBeVisible());
   }),
 };
