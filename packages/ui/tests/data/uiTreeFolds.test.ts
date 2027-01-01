@@ -155,3 +155,26 @@ describe('the menu of a row', () => {
     expect(all('[role="menu"], [data-menu]')).toEqual([]);
   });
 });
+
+describe('Enter and Space on a row with rows in it', () => {
+  const lists = [{ id: 'a', title: 'A', children: [{ id: 'a1', title: 'A1' }] }];
+  test('choose it and open it, as a press does', () => {
+    const { onSelect, onExpand } = show({ items: lists, expanded: [] });
+    row('a').focus();
+    key(row('a'), 'Enter');
+    key(row('a'), ' ');
+    row('a').click();
+    expect(onSelect.mock.calls).toEqual([['a'], ['a'], ['a']]);
+    expect(onExpand.mock.calls).toEqual([
+      [['a'], 'a'],
+      [['a'], 'a'],
+      [['a'], 'a'],
+    ]);
+  });
+  test('only go to the page of a row with a link', () => {
+    const items = [{ id: 'a', title: 'A', href: '#a', children: [] }];
+    const { onSelect, onExpand } = show({ items, expanded: [] });
+    key(row('a'), 'Enter');
+    expect([onSelect.mock.calls, onExpand.mock.calls]).toEqual([[], []]);
+  });
+});

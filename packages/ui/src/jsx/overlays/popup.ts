@@ -4,6 +4,17 @@
 export const AUTO: Record<string, string> = { popover: 'auto' };
 export const MANUAL: Record<string, string> = { popover: 'manual' };
 
+/**
+ * For the button that opens and closes a `popover`. The mark is for the CSS (../../shared/motion.module.css):
+ * Safari only goes on into the panel with Tab where the press was on the button itself, and not on an icon or
+ * the words in it.
+ */
+export const toggles = (id: string): Record<string, string> => ({
+  command: 'toggle-popover',
+  commandfor: id,
+  'data-toggles': '',
+});
+
 const GAP = 6;
 const px = (n: number): string => `${String(Math.round(n))}px`;
 

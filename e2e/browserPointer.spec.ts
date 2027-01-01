@@ -30,6 +30,24 @@ test.describe('what opens over the page', () => {
     });
   });
 
+  // Safari goes on from where the press was: from an icon in the button it would pass the panel by
+  (
+    [
+      ['the emoji', 'components-emojipicker--in-a-chat-field', 'Emoji'],
+      ['a calendar', 'components-datepicker--default', 'Open the calendar'],
+      ['the words of a button', 'components-timerangepicker--default', /^Time range: /u],
+    ] as const
+  ).forEach(([what, story, name]) => {
+    test(`should go into the panel with Tab after a press on ${what}`, async ({ page }) => {
+      await openStory(page, story);
+      await page.getByRole('button', { name }).click();
+      const opened = page.getByRole('dialog');
+      await expect(opened).toBeInViewport({ ratio: 1 });
+      await page.keyboard.press('Tab');
+      await expect(opened.locator(':focus')).toHaveCount(1);
+    });
+  });
+
   test('should close the commands with a tap beside them, not with marking the text of the field', async ({
     page,
   }) => {

@@ -20,13 +20,13 @@ import {
   type TreeRow,
 } from './treeRowView';
 import { createGapWatch } from './treeSight';
-import { useRowMenu } from './useRowMenu';
+import { useRowMenu, type TreeMenuProps } from './useRowMenu';
 
 import s from './treeItems.module.css';
 
 const useWords = /* @__PURE__ */ wordsOf(enCommon);
 
-export type TreeProps<T extends TreeItem = TreeItem> = {
+export type TreeProps<T extends TreeItem = TreeItem> = TreeMenuProps<T> & {
   /** What is in it, for screen readers. */
   label: string;
   /** The items at the top, each with those below it. */
@@ -47,11 +47,6 @@ export type TreeProps<T extends TreeItem = TreeItem> = {
    * nothing changes, and the rows are not drawn again.
    */
   children?: ((row: TreeRow<T>) => ReactNode) | undefined;
-  /**
-   * The `MenuItem`s for a row, behind a button at its end. It is only called for the one that is open, so
-   * thousands of rows can have one. Not with `children`.
-   */
-  menu?: ((item: T) => ReactNode) | undefined;
   /** The id of what names a row, when `children` puts more in it than its name. */
   nameId?: ((item: T) => string) | undefined;
   /**
@@ -85,7 +80,7 @@ export function TreeRows<T extends TreeItem>(
   props: TreeProps<T> & Inner & { 'aria-busy'?: 'true' | undefined },
 ) {
   const { label, items, expanded, onExpand, selected, onSelect, letters = true } = props;
-  const { children, nameId, menu, wholeUpTo, className, lines } = props;
+  const { children, nameId, menu, panel, wholeUpTo, className, lines } = props;
   const { actionsFor } = useWords();
   const treeId = useId();
   const treeRef = useRef<HTMLUListElement>(null);
@@ -153,7 +148,12 @@ export function TreeRows<T extends TreeItem>(
     setLast({ id, selected });
   };
   const rowAt = (id: string): Shown<T> | undefined => list[placeOf(id) ?? -1];
-  const rowMenu = useRowMenu(menu, (id) => rowAt(id)?.item);
+  const rowMenu = useRowMenu(props, {
+    at,
+    itemOf: (id) => rowAt(id)?.item,
+    rowOf: rowFor,
+    goTo,
+  });
   const toggle = (id: string): void =>
     onExpand?.(open.has(id) ? expanded.filter((one) => one !== id) : [...expanded, id], id);
 
@@ -163,8 +163,10 @@ export function TreeRows<T extends TreeItem>(
     );
     if (own === undefined) {
       const { failed, item } = rowAt(from) ?? {};
-      if (item?.section === true) toggle(from);
-      else if (failed !== true) onSelect?.(from);
+      if (item === undefined || failed === true) return;
+      // As a press does. Where a choice closes the tree, only the arrow keys open
+      if (item.section !== true) onSelect?.(from);
+      if (item.children !== undefined && props.opensByArrow !== true) toggle(from);
     } else {
       const { ctrlKey, metaKey, shiftKey } = e;
       const more = { ctrlKey, metaKey, shiftKey };
@@ -222,8 +224,12 @@ export function TreeRows<T extends TreeItem>(
     if (from?.item.children !== undefined) toggle(id);
   };
 
-  const menuName = menu === undefined ? undefined : actionsFor;
-  const by = useMemo(() => [children, lines, menuName], [children, lines, menuName]);
+  const menuName = menu === undefined && panel === undefined ? undefined : actionsFor;
+  const menuRole = panel === undefined ? 'menu' : 'dialog';
+  const by = useMemo(
+    () => [children, lines, menuName, menuRole],
+    [children, lines, menuName, menuRole],
+  );
   const { parts, next } = rows.draw(shown, {
     seen,
     all: isAll,
@@ -241,6 +247,7 @@ export function TreeRows<T extends TreeItem>(
             nameId,
             lines,
             menuName,
+            menuRole,
             treeId: props.opensByArrow === true ? undefined : treeId,
           }),
     line: (from) =>

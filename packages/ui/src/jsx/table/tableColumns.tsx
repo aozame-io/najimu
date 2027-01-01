@@ -7,7 +7,7 @@ import { useEffect, useId, type ReactNode } from '#jsx';
 import { cx } from '../../shared/dom';
 import { IconButton } from '../buttons/button';
 import { Choice, Choices } from '../forms/field';
-import { AUTO } from '../overlays/popup';
+import { AUTO, toggles } from '../overlays/popup';
 import { usePopover } from '../overlays/usePopover';
 import { enCommon } from '../words/wordsCommon';
 import { enFilter } from '../words/wordsFilter';
@@ -32,7 +32,7 @@ export function ColumnChoice({ columns, hidden, onHide }: ColumnChoiceProps): Re
   useEffect(() => {
     if (isOpen) ref.current?.querySelector('input')?.focus();
   }, [isOpen, ref]);
-  const opener: Record<string, string> = { command: 'toggle-popover', commandfor: id };
+  const opener = toggles(id);
   return (
     <span className={s['anchor']}>
       <IconButton size="s" {...opener} icon={<ColumnsIcon />} label={words.columns} />

@@ -1,5 +1,20 @@
 /** The descriptions of the props in tree of ui. */
 export default {
+  'What is above the items of the `menu`, or there without one: a button that runs the tests of the row, and how they went. It is called as `menu` is, and also gets what closes it.':
+    {
+      ja: '`menu` の項目の上に置くもの。`menu` が無くても使えます。その行の試験を動かすボタンや、その結果など。`menu` と同じときに呼ばれ、閉じる関数も受け取ります。',
+      zh: '放在 `menu` 的项目上方的内容，没有 `menu` 时也可以使用：运行这一行测试的按钮，以及测试结果。调用时机与 `menu` 相同，还会收到用来关闭的函数。',
+    },
+  'Opens the `menu` or the `panel` of the row with this id from the app, for a shortcut. `true` is the row that the focus is or was on, or else the chosen one. Give it `onMenuToggle` too, and keep what that says. Left out, only the buttons open them.':
+    {
+      ja: 'この id の行の `menu` か `panel` を、アプリから開きます。ショートカット用です。`true` は、フォーカスがある（あった）行か、無ければ選んだ行です。`onMenuToggle` も渡して、受け取った値を持っておきます。省くと、ボタンからだけ開きます。',
+      zh: '由应用打开这个 id 的行的 `menu` 或 `panel`，用于快捷键。`true` 表示焦点所在（或曾在）的行，没有时为已选的行。请同时传入 `onMenuToggle`，并保存它给出的值。省略时只能用按钮打开。',
+    },
+  'Gets the id of the row whose menu the user opened, and nothing when it closes. Not told what `menuOpen` does.':
+    {
+      ja: '使う人がメニューを開いた行の id を受け取ります。閉じたときは `undefined` です。`menuOpen` で開け閉めしたときは呼ばれません。',
+      zh: '接收用户打开菜单的那一行的 id，关闭时为 `undefined`。用 `menuOpen` 打开或关闭时不会调用。',
+    },
   'The `MenuItem`s for a row, behind a button at its end. It is only called for the one that is open, so thousands of rows can have one. Not with `children`.':
     {
       ja: '行の終わりのボタンから開く `MenuItem`。開いている行の分だけ呼ばれるので、何千行あっても使えます。`children` とは一緒に使えません。',

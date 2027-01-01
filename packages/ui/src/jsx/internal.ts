@@ -65,7 +65,7 @@ export { type MoreProps, isBusy, isShown } from './lists/moreParts';
 export { fold, searchNamed } from './lib/namedSearch';
 export { percent } from './forms/percent';
 export { type PickerLanguage, pickerLanguage } from './lib/pickerLanguage';
-export { AUTO, holdPopover, keepFocus } from './overlays/popup';
+export { AUTO, holdPopover, keepFocus, toggles } from './overlays/popup';
 export {
   type Capture,
   type CaptureOptions,

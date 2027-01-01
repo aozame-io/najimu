@@ -23,6 +23,9 @@ Two smaller ones, also with **no error**:
 - What a `Popover` gets as a function is not on the page before it opens for the first time. In a test, press its button first
 - A `Popover`, and a field with a panel such as `DatePicker`, closes when an `<iframe>` of the page is pressed
 
+If your app replaces `preact` with a file of its own, as a tool that ships Preact in one bundle does, export `options` from that file too. Without it
+the build stops, as `@najimu/ui/preact` now reads it.
+
 ## New in 0.2.0
 
 Take all `@najimu` packages of your app to 0.2.0 at once, so that they have the same version. If you have an alpha of it, take the `@alpha` off:

@@ -90,10 +90,11 @@ export function App() {
 - **文字の入力は `onInput` で受け取ります。** Preact の `onChange` は、欄から離れるまで呼ばれません
 - **フォームには `onSubmit` を渡し**、`event.preventDefault()` を呼びます。`action` に関数を渡せるのは React の機能です
 - このガイドの例は React で書いてあります。部品は `@najimu/ui/preact` から、フックは `preact/hooks` から読み込んでください
+- **1 つのページは、1 回の `render()` で描きます。** Preact の `useId` は `render()` ごとに最初から数えるので、何か所かを別々の `render()` で描くと id が重なり、ボタンを押すとほかの `Popover` が開きます。ページの別の場所に描くときは、`preact` の `createPortal` を使ってください
 
 ## うまくいかないとき {#if-something-is-wrong}
 
 - **ボタンの枠や余白がない**: リセット CSS か Tailwind が部品より優先されています。[Tailwind CSS と一緒に使う](../install.md#with-tailwind-css)を見てください
 - **サーバーだけで描いたページにスタイルがない**: スタイルを読み込む仕組みがありません。[バンドラーを通らないページ](../install.md#pages-without-a-bundler)を見てください
 
-<!-- translated from: e1db1aea7062 -->
+<!-- translated from: 1ad95424d0cd -->

@@ -21,6 +21,11 @@
   }
 }
 
+/* What is in the button of a panel is no place of its own to press (`toggles` in ../jsx/overlays/popup.ts) */
+[data-toggles] > * {
+  pointer-events: none;
+}
+
 /*
  * A `<dialog>` and what is behind it. A part that comes from somewhere else, such as an edge of the
  * window, sets `--away`, and `--faint: 1` when it does not fade.

@@ -470,6 +470,7 @@ export default function Files() {
 ```
 
 The right arrow opens a folder, the left one closes it, and letters go to the next item that starts with them.
+Enter and Space do what a press does: they choose the row, and open or close a folder.
 
 An item takes the same as one in a [`NavList`](./navigation.md): `href` makes its title a link, `mark` is a part of the row at its end, and `actions`
 are buttons after it. With `section: true` its title is a small heading over its `children`.
@@ -505,6 +506,24 @@ For a menu on each row, give the tree a `menu`. It is only called for the row wh
   onExpand={setExpanded}
   menu={(item) => <MenuItem title="Rename" onClick={() => rename(item.id)} />}
 />
+```
+
+A menu only holds items. For a button that runs something, or a result, give the tree a `panel` too: it is above the items, and the arrows and Tab go
+through all of it. To open either from a shortcut, set `menuOpen` to the `id` of a row, or to `true` for the row with the focus, or else the chosen one.
+
+```tsx nocheck
+const [menuOpen, setMenuOpen] = useState<string | true>();
+
+<Tree
+  label="Parts"
+  items={items}
+  expanded={expanded}
+  onExpand={setExpanded}
+  panel={(item, close) => <TestRun id={item.id} onDone={close} />}
+  menu={(item) => <MenuItem title="Rename" onClick={() => rename(item.id)} />}
+  menuOpen={menuOpen}
+  onMenuToggle={setMenuOpen}
+/>;
 ```
 
 To draw a row in your own way, use `children`. Enter on the row presses the first link or button in it. Thousands of items are fine: those in sight come first and the others right after, so the search of the browser finds them all.

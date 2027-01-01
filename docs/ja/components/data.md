@@ -469,6 +469,7 @@ export default function Files() {
 ```
 
 右の矢印でフォルダが開き、左の矢印で閉じます。文字を打つと、その文字で始まる次の項目に移ります。
+Enter と Space は、行を押したときと同じです。行を選び、フォルダなら開け閉めします。
 
 項目には `NavList` と同じ物を渡せます。`href` で題がリンクになり、`mark` は行の終わりに出る行の一部、`actions` はその後に並ぶボタンです。
 `section: true` を付けると、題が `children` の上の小さい見出しになります。
@@ -503,6 +504,24 @@ const items: TreeItem[] = [
   onExpand={setExpanded}
   menu={(item) => <MenuItem title="Rename" onClick={() => rename(item.id)} />}
 />
+```
+
+メニューに入れられるのは項目だけです。何かを動かすボタンや、その結果も出したいときは、`panel` も渡します。項目の上に出て、矢印キーと Tab で
+全部を回れます。ショートカットから開くには、`menuOpen` に行の `id` を渡します。`true` を渡すと、フォーカスのある行か、無ければ選んだ行で開きます。
+
+```tsx nocheck
+const [menuOpen, setMenuOpen] = useState<string | true>();
+
+<Tree
+  label="Parts"
+  items={items}
+  expanded={expanded}
+  onExpand={setExpanded}
+  panel={(item, close) => <TestRun id={item.id} onDone={close} />}
+  menu={(item) => <MenuItem title="Rename" onClick={() => rename(item.id)} />}
+  menuOpen={menuOpen}
+  onMenuToggle={setMenuOpen}
+/>;
 ```
 
 行の中身を自分で描くときは `children` を使います。行で Enter を押すと、中の最初のリンクかボタンが押されます。項目は何千あってもかまいません。見える分を先に出し、残りをすぐ後から足すので、ブラウザーの検索でも全部見つかります。
@@ -1182,4 +1201,4 @@ export default function Results() {
 
 <!-- props: Highlight -->
 
-<!-- translated from: f9365129422f -->
+<!-- translated from: 38b6dbe25fdd -->

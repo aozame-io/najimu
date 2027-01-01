@@ -467,6 +467,7 @@ export default function Files() {
 ```
 
 向右键打开文件夹，向左键关闭，输入字母会跳到下一个以它开头的项目。
+Enter 和空格与点击该行相同：选中该行，如果是文件夹则展开或折叠。
 
 项目可以使用与 `NavList` 相同的内容：`href` 让标题成为链接，`mark` 是行尾属于该行的部分，`actions` 是其后的按钮。加上 `section: true` 后，标题会成为
 `children` 上方的小标题。
@@ -499,6 +500,23 @@ const items: TreeItem[] = [
   onExpand={setExpanded}
   menu={(item) => <MenuItem title="Rename" onClick={() => rename(item.id)} />}
 />
+```
+
+菜单里只能放项目。如果还想放运行某个操作的按钮或它的结果，请同时传入 `panel`：它显示在项目上方，用方向键和 Tab 可以走遍全部内容。要用快捷键打开，请把 `menuOpen` 设为某一行的 `id`；设为 `true` 时，会在焦点所在的行打开，没有时则在已选的行打开。
+
+```tsx nocheck
+const [menuOpen, setMenuOpen] = useState<string | true>();
+
+<Tree
+  label="Parts"
+  items={items}
+  expanded={expanded}
+  onExpand={setExpanded}
+  panel={(item, close) => <TestRun id={item.id} onDone={close} />}
+  menu={(item) => <MenuItem title="Rename" onClick={() => rename(item.id)} />}
+  menuOpen={menuOpen}
+  onMenuToggle={setMenuOpen}
+/>;
 ```
 
 要自己绘制行的内容，请用 `children`。在行上按 Enter 会按下其中第一个链接或按钮。有几千个项目也没问题：先显示看得见的部分，其余随后补上，所以浏览器的查找也能找到全部项目。
@@ -1171,4 +1189,4 @@ export default function Results() {
 
 <!-- props: Highlight -->
 
-<!-- translated from: f9365129422f -->
+<!-- translated from: 38b6dbe25fdd -->

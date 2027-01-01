@@ -89,10 +89,11 @@ export function App() {
 - **用 `onInput` 监听输入。** 在 Preact 中，`onChange` 要等用户离开输入框才会触发
 - **表单使用 `onSubmit`**，并调用 `event.preventDefault()`。在 `action` 中传入函数是 React 的功能
 - 本指南的示例用 React 编写。请从 `@najimu/ui/preact` 导入组件，从 `preact/hooks` 导入 Hook
+- **一个页面只用一次 `render()` 绘制。** Preact 的 `useId` 在每次 `render()` 时从头计数，所以分别用 `render()` 绘制的几处会得到相同的 id，按下按钮时会打开另一个 `Popover`。要绘制到页面的其他位置，请在其中使用 `preact` 的 `createPortal`
 
 ## 遇到问题时 {#if-something-is-wrong}
 
 - **按钮没有边框或内边距**：重置样式或 Tailwind 覆盖了组件的样式。请看[与 Tailwind CSS 一起使用](../install.md#with-tailwind-css)
 - **只在服务器上绘制的页面没有样式**：没有东西把样式带到那里。请看[不经过打包工具的页面](../install.md#pages-without-a-bundler)
 
-<!-- translated from: e1db1aea7062 -->
+<!-- translated from: 1ad95424d0cd -->

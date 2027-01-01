@@ -5,7 +5,7 @@ import { useEffect, useId, useRef, type ReactNode } from '#jsx';
 import { cx } from '../../shared/dom';
 import { Button, IconButton } from '../buttons/button';
 import type { IconLike } from '../icons/icon';
-import { AUTO, closePopover, MANUAL } from './popup';
+import { AUTO, closePopover, MANUAL, toggles } from './popup';
 import { holdTooltip } from './tooltip';
 import { usePopover } from './usePopover';
 
@@ -109,7 +109,7 @@ export function Popover(props: PopoverProps) {
   // The browser gives the focus back to the button
   const close = (): void => closePopover(id);
   // The browser opens it, gives the focus back, and tells screen readers that the button opens it
-  const opener: Record<string, string> = { command: 'toggle-popover', commandfor: id };
+  const opener = toggles(id);
   const look = { className: active ? b['is-on'] : undefined };
   return (
     <span className={s['anchor']}>

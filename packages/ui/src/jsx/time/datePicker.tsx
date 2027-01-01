@@ -11,7 +11,7 @@ import { useLocale } from '../lib/context';
 import { dataOf, useFieldFocus, type FieldFocus } from '../lib/fieldFocus';
 import { lookOf, type LookProps } from '../lib/look';
 import { useOwn } from '../lib/useOwn';
-import { AUTO, closePopover } from '../overlays/popup';
+import { AUTO, closePopover, toggles } from '../overlays/popup';
 import { usePopover } from '../overlays/usePopover';
 import { enCommon } from '../words/wordsCommon';
 import { Calendar, RangeCalendar, type DateRange } from './calendar';
@@ -72,7 +72,7 @@ function WithCalendar({
     return () => setOpened((count) => count + 1);
   }, [isOpen, popupRef]);
   const close = (): void => closePopover(id);
-  const opener: Record<string, string> = { command: 'toggle-popover', commandfor: id };
+  const opener = toggles(id);
   return (
     <span ref={outer} {...data} {...lookOf(s['picker'], look)}>
       <span className={cx(s['fields'], isRange && s['is-range'])}>

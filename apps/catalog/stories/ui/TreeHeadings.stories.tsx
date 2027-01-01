@@ -1,6 +1,6 @@
 /** @jsxImportSource #jsx */
 import { ComponentIcon, FileIcon } from '@najimu/icons';
-import { MenuItem, Tree, type TreeProps } from '@najimu/ui/preact';
+import { Button, MenuItem, Muted, Stack, Tree, type TreeProps } from '@najimu/ui/preact';
 import type { Meta, StoryObj } from '@soroe/soroe';
 import { expect, waitFor } from '@soroe/soroe/test';
 
@@ -15,6 +15,7 @@ import { inEnglish } from '../shared/language';
  *   starts closed
  * - `menu` gives each row a button for a menu. Only the one that is open is made
  * - `label` draws the title of a row in another way, and `name` is what a screen reader says for it
+ * - A `panel` is above the items of the menu and can have buttons in it. `menuOpen` opens it from the app
  */
 const meta: Meta<TreeProps> = {
   title: 'Data/TreeHeadings',
@@ -64,12 +65,13 @@ const meta: Meta<TreeProps> = {
       </>
     ),
   },
-  argTypes: { items: { control: false }, menu: { control: false } },
+  argTypes: { items: { control: false }, menu: { control: false }, panel: { control: false } },
   render: (args) => <Files {...args} />,
 };
 export default meta;
 
-function Files({ expanded: first, selected: chosen, ...props }: TreeProps) {
+function Files({ expanded: first, selected: chosen, menuOpen: atFirst, ...props }: TreeProps) {
+  const [menuOpen, setMenuOpen] = useState(atFirst);
   const [expanded, setExpanded] = useState([...first]);
   const [selected, setSelected] = useState(chosen);
   return (
@@ -79,6 +81,8 @@ function Files({ expanded: first, selected: chosen, ...props }: TreeProps) {
       onExpand={setExpanded}
       selected={selected}
       onSelect={setSelected}
+      menuOpen={menuOpen}
+      onMenuToggle={setMenuOpen}
     />
   );
 }
@@ -114,5 +118,30 @@ export const Default: StoryObj<TreeProps> = {
     await waitFor(() => expect(canvas.queryByRole('menuitem')).toBeNull());
     await userEvent.click(canvas.getByText('Forms'));
     await waitFor(() => expect(item('Forms')).toHaveAttribute('aria-expanded', 'false'));
+  }),
+};
+
+export const WithPanel: StoryObj<TreeProps> = {
+  args: {
+    menuOpen: true,
+    panel: ({ title }, close) => (
+      <Stack gap="s">
+        <Button size="s" onClick={close}>
+          Run the tests
+        </Button>
+        <Muted>{title}: 12 passed</Muted>
+      </Stack>
+    ),
+  },
+  play: inEnglish(async ({ canvas, userEvent }) => {
+    const run = await canvas.findByRole('button', { name: 'Run the tests' });
+    await waitFor(() => expect(run).toHaveFocus());
+    await userEvent.keyboard('{ArrowDown}');
+    await expect(canvas.getByRole('menuitem', { name: 'Rename Text field' })).toHaveFocus();
+    await userEvent.keyboard('{Escape}');
+    await waitFor(() => expect(canvas.queryByRole('dialog')).toBeNull());
+    await expect(canvas.getByRole('treeitem', { name: 'Text field, new' })).toHaveFocus();
+    await userEvent.click(canvas.getByTitle('Actions for Text field'));
+    await expect(await canvas.findByText('Text field: 12 passed')).toBeVisible();
   }),
 };
