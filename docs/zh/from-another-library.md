@@ -30,16 +30,16 @@
 
 ## props {#props}
 
-| 你要找的                           | 在 Najimu 中                                                                                   |
-| ---------------------------------- | ---------------------------------------------------------------------------------------------- |
-| `variant="primary"`, `"contained"` | `Button` 的 `emphasis="strong"`                                                                |
-| `variant="ghost"`, `"text"`        | `Button` 的 `emphasis="quiet"`                                                                 |
-| `color="red"`, `"destructive"`     | `tone="danger"`                                                                                |
-| `loading`                          | `busy`                                                                                         |
-| `onOpenChange`                     | 在 `Disclosure` 和 `Menu` 中相同。`Dialog` 的 `onClose`。浏览器关闭后调用，应用随后更新 `open` |
-| `isDisabled`, `isInvalid`          | `disabled`, `invalid`                                                                          |
-| `asChild`, `as`, `component`       | 每种情况有各自的组件，例如看起来像按钮的链接用 `ButtonLink`                                    |
-| `sx`, `css`, `p={4}`               | `className`、`style` 和 [CSS 变量](./theming.md)                                               |
+| 你要找的                           | 在 Najimu 中                                                                                              |
+| ---------------------------------- | --------------------------------------------------------------------------------------------------------- |
+| `variant="primary"`, `"contained"` | `Button` 的 `emphasis="strong"`                                                                           |
+| `variant="ghost"`, `"text"`        | `Button` 的 `emphasis="quiet"`                                                                            |
+| `color="red"`, `"destructive"`     | `tone="danger"`                                                                                           |
+| `loading`                          | `busy`                                                                                                    |
+| `onOpenChange`                     | 在 `Disclosure`、`Menu` 和 `Popover` 中相同。`Dialog` 的 `onClose`。浏览器关闭后调用，应用随后更新 `open` |
+| `isDisabled`, `isInvalid`          | `disabled`, `invalid`                                                                                     |
+| `asChild`, `as`, `component`       | 每种情况有各自的组件，例如看起来像按钮的链接用 `ButtonLink`                                               |
+| `sx`, `css`, `p={4}`               | `className`、`style` 和 [CSS 变量](./theming.md)                                                          |
 
 ## 所有组件中相同的名称 {#the-same-names-everywhere}
 
@@ -48,7 +48,7 @@
 | `value`、`defaultValue`、`onChange` | 控件保存的值，以及值的改变。用于选择时，值是所选项的 `id`                          |
 | `selected`、`onSelect`              | 不只用于选择的列表中被标记的内容，如 `Tree`、`DataTable`                           |
 | `onClick`                           | 按钮被按下，包括以数据形式传给 toast、菜单或 `CommandPalette` 的按钮               |
-| `open`、`onOpenChange`              | 用户在页面中打开和关闭的内容：`Disclosure`、`Menu`                                 |
+| `open`、`onOpenChange`              | 用户在页面中打开和关闭的内容：`Disclosure`、`Menu`、`Popover`                      |
 | `open`、`onClose`                   | 用户只会关闭的内容：`Dialog`、`CommandPalette`                                     |
 | `label`                             | 控件或部分的名称。在按钮和输入框上会显示；在表格、列表和标签页中只供屏幕阅读器使用 |
 | `title`                             | 某一部分顶部的标题，以及列表中每一项的文字                                         |
@@ -60,4 +60,4 @@
 - 列表的内容通过 `items` 传入，是带有 `id` 和 `title` 的数据，而不是子元素
 - 控件的标签、提示和错误写在它的 [`FormField`](./forms.md) 上
 
-<!-- translated from: d30e1096b1d6 -->
+<!-- translated from: 7e8fb804ce97 -->

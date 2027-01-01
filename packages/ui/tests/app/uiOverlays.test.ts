@@ -177,3 +177,67 @@ test('a drawer and a question are dialogs, and each button says what it does', (
   buttons.at(-1)?.click();
   expect(done).toBe(1);
 });
+
+describe('a Popover that the app opens', () => {
+  const panel = (): HTMLElement | null => document.querySelector('[role="dialog"]');
+  /** happy-dom does not know `:popover-open`. */
+  beforeEach(() => {
+    Object.assign(HTMLElement.prototype, {
+      matches(this: HTMLElement, selector: string) {
+        return selector === ':popover-open'
+          ? open.has(this)
+          : Element.prototype.matches.call(this, selector);
+      },
+    });
+  });
+  afterEach(() => void Reflect.deleteProperty(HTMLElement.prototype, 'matches'));
+  const says = async (isOpen: boolean): Promise<void> => {
+    const el = panel();
+    if (el === null) return;
+    if (isOpen) open.add(el);
+    else open.delete(el);
+    fire(el, new Event('toggle'));
+    await flush(60);
+  };
+
+  test('is told what the user does, and not what it did', async () => {
+    const told: boolean[] = [];
+    const show = async (isOpen?: boolean): Promise<void> => {
+      const onOpenChange = (now: boolean): void => void told.push(now);
+      const props = { label: 'Size…', title: 'Size', open: isOpen, onOpenChange };
+      draw(jsx(ui.Popover, { ...props, children: () => jsx('button', { children: 'Done' }) }));
+      await flush(60);
+    };
+    await show(false);
+    expect(panel()?.textContent).toBe('');
+    await show(true);
+    await says(true);
+    expect([open.size, document.activeElement?.textContent, told]).toEqual([1, 'Done', []]);
+    await says(false);
+    expect(told).toEqual([false]);
+    await show(false);
+    await show(true);
+    await show(false);
+    expect([open.size, told]).toEqual([0, [false]]);
+    // What was made stays
+    expect(panel()?.textContent).toBe('Done');
+  });
+
+  test('closes when a frame beside it takes the focus, and not for another window', async () => {
+    draw([
+      jsx(ui.Popover, { label: 'Size…', title: 'Size', children: 'x' }),
+      jsx('iframe', { title: 'Preview' }),
+    ]);
+    await flush(60);
+    await says(true);
+    fire(globalThis, new Event('blur'));
+    await flush(60);
+    expect(open.size).toBe(1);
+    const frame = document.querySelector('iframe');
+    Object.defineProperty(document, 'activeElement', { configurable: true, get: () => frame });
+    fire(globalThis, new Event('blur'));
+    await flush(60);
+    Reflect.deleteProperty(document, 'activeElement');
+    expect(open.size).toBe(0);
+  });
+});

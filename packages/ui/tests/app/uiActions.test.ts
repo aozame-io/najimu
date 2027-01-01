@@ -9,6 +9,7 @@ import {
   type,
 } from '../../../../tests/support/chooseLists';
 import { flush, setupDom, waitFor } from '../../../../tests/support/dom';
+import { togglePopover } from '../../../../tests/support/popovers';
 import { all, clear, draw, one } from '../../../../tests/support/stage';
 
 setupDom();
@@ -66,7 +67,7 @@ describe('an item of a menu', () => {
   });
 });
 
-test('what is in a popover can close it', () => {
+test('what is in a popover can close it', async () => {
   draw(ui.Popover, {
     label: 'Rename',
     title: 'Rename',
@@ -75,6 +76,7 @@ test('what is in a popover can close it', () => {
   const panel = one('[popover]');
   panel.showPopover();
   expect(open.has(panel)).toBe(true);
+  await togglePopover(panel);
   one('#done').click();
   expect(open.has(panel)).toBe(false);
 });

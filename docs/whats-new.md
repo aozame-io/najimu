@@ -5,10 +5,16 @@ in the [releases on GitHub](https://github.com/aozame-io/najimu/releases).
 
 ```sh
 bun add @najimu/ui         # 0.2.0
-bun add @najimu/ui@alpha   # 0.2.1-alpha.10
+bun add @najimu/ui@alpha   # 0.2.1-alpha.11
 ```
 
 All `@najimu` packages of an app need the same version.
+
+## 0.2.1-alpha.11
+
+- `DataTable` takes `pageSize`, which sorts and filters all rows before it splits them into pages. The `id` of a row can be a number, and the `<table>` has the name too. `Pagination` needs no `href` when it has `onChange`. See [Pages of a table](./components/data.md#pages-of-a-table)
+- A heading of a `Tree` can fold with `collapsible`, and a `menu` of the tree gives each row a menu that is only made when it opens. A row can have a `label` and a `name` of its own
+- A `Popover` can be opened by the app with `open`, shows with `active` that something in it is in effect, and closes when an `<iframe>` is pressed. A function as its content is now called when it first opens. See [Upgrading](./upgrading.md) if your tests look for the content before that
 
 ## 0.2.1-alpha.10
 

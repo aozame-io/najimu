@@ -77,6 +77,20 @@
   background: var(--najimu-accent-soft);
 }
 
+/* What it opens has something in effect, as the tool of a bar that is `active` */
+.btn.is-on,
+.btn.is-on:hover:not(:disabled) {
+  color: var(--najimu-accent-text);
+  background: var(--najimu-accent-soft);
+  border-color: var(--najimu-accent-text);
+}
+
+.icon-btn.is-on,
+.icon-btn.is-on:hover:not(:disabled) {
+  color: var(--najimu-accent-text);
+  background: var(--najimu-accent-soft);
+}
+
 /* It takes something away */
 .btn.is-danger {
   color: var(--najimu-danger);
@@ -172,6 +186,8 @@
 
 /* High contrast: backgrounds are not drawn */
 @media (forced-colors: active) {
+  .btn.is-on,
+  .icon-btn.is-on,
   .icon-btn.is-toggle[aria-pressed="true"] {
     color: HighlightText;
     forced-color-adjust: none;

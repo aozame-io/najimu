@@ -17,7 +17,7 @@
 | `<Tabs selected={x} onSelect={f}>`                      | `<Tabs value={x} onChange={f}>`                                                          | 它保存并改变一个值，与 `SegmentedControl` 一样                                          |
 | `<TabPanel selected={x}>`                               | `<TabPanel value={x}>`                                                                   | 同上                                                                                    |
 | `<DocumentTabs selected={x} onSelect={f}>`              | `<DocumentTabs value={x} onChange={f}>`                                                  | 同上                                                                                    |
-| `<Disclosure onToggle={f}>`, `<Menu onToggle={f}>`      | `onOpenChange={f}`                                                                       | 打开和关闭时都会调用，与 `onAsideOpenChange` 的说法一致                                 |
+| `Disclosure`、`Menu`、`Popover` 的 `onToggle={f}`       | `onOpenChange={f}`                                                                       | 打开和关闭时都会调用，与 `onAsideOpenChange` 的说法一致                                 |
 | `CommandPalette` 的 `{ id, title, onRun: f }`           | `{ id, title, onClick: f }`                                                              | 它是按钮，所以用按钮的名称                                                              |
 | `toast(text, { action: { label, onPress: f } })`        | `{ label, onClick: f }`                                                                  | 它是按钮，所以用按钮的名称                                                              |
 | `SwipeActions` 的 `{ label, onPress: f }`               | `{ label, onClick: f }`                                                                  | 它是按钮，所以用按钮的名称                                                              |
@@ -38,6 +38,11 @@
 - 浏览器的查找找不到不在页面上的行。如果用户会用到查找，请给列加上 `filter`，或调高 `wholeUpTo`
 - 统计 `<tr>` 数量或按序号取行的代码会得到不同的结果。行的位置可以从 `aria-rowindex` 得知（表头为 1）
 - 打印时仍与以前一样输出全部行
+
+还有两处较小的变化，同样**不会报错**：
+
+- 用函数传给 `Popover` 的内容，在第一次打开之前不在页面上。在测试中请先按下它的按钮
+- 点击页面中的 `<iframe>` 时，`Popover` 以及 `DatePicker` 等会打开面板的栏会关闭
 
 ## 0.2.0 {#new-in-020}
 
@@ -180,4 +185,4 @@ export default function SizesOfBefore() {
 
 不需要改写。只有一处外观不同：只有一种颜色的图表和地图会使用主题的 `accent`。在系列上写 `color: 1` 就会恢复原来的颜色。
 
-<!-- translated from: d3bb87aa76f8 -->
+<!-- translated from: 481b873200b8 -->

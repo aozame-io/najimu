@@ -79,6 +79,7 @@ export const zhHans: Words = {
   more: (count) => `另外 ${String(count)} 人`,
   levels: (count) => `另外 ${String(count)} 级`,
   edit: (label) => `编辑${label}`,
+  actionsFor: (title) => `${title}的操作`,
   details: '详情',
   seek: '播放位置',
   timeOf: (time, total) => `${time}，共 ${total}`,

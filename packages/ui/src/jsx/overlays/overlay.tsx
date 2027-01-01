@@ -5,9 +5,11 @@ import { useEffect, useId, useRef, type ReactNode } from '#jsx';
 import { cx } from '../../shared/dom';
 import { Button, IconButton } from '../buttons/button';
 import type { IconLike } from '../icons/icon';
-import { AUTO, closePopover, holdPopover, MANUAL } from './popup';
+import { AUTO, closePopover, MANUAL } from './popup';
 import { holdTooltip } from './tooltip';
+import { usePopover } from './usePopover';
 
+import b from '../../shared/button.module.css';
 import m from '../../shared/motion.module.css';
 import s from './overlay.module.css';
 
@@ -77,28 +79,55 @@ export type PopoverProps = {
   title: string;
   /** Which side of the button the panel lines up with. */
   align?: 'start' | 'center' | 'end';
-  /** What is in it. A function gets what closes it: `(close) => <Button onClick={close}>Done</Button>`. */
+  /**
+   * Highlights the button while something in it is in effect: a filter that is on. Only eyes see that, so
+   * say it in the `label` too: `Filter (2)`.
+   */
+  active?: boolean | undefined;
+  /**
+   * Opens and closes it from the app, for a shortcut: the focus goes to the first control in it. Give it
+   * `onOpenChange` too, and keep what that says. Left out, only the button opens it.
+   */
+  open?: boolean | undefined;
+  /** Told when the user opens or closes it, not when `open` does. */
+  onOpenChange?: ((open: boolean) => void) | undefined;
+  /**
+   * What is in it. A function gets what closes it: `(close) => <Button onClick={close}>Done</Button>`. It is
+   * not called before the panel opens for the first time.
+   */
   children: ReactNode | ((close: () => void) => ReactNode);
 };
 
 /**
  * A button that opens a small panel beside it: some settings, more about a word. The page stays in
- * reach. Escape or a click elsewhere closes it. For actions use `Menu`, for what has to be answered `Dialog`.
+ * reach. Escape or a press elsewhere, also in a frame, closes it. For actions use `Menu`, for what has to be answered `Dialog`.
  */
-export function Popover({ label, icon, title, align = 'start', children }: PopoverProps) {
+export function Popover(props: PopoverProps) {
+  const {
+    label,
+    icon,
+    title,
+    align = 'start',
+    active = false,
+    open,
+    onOpenChange,
+    children,
+  } = props;
   const id = useId();
-  const ref = useRef<HTMLDivElement>(null);
-  useEffect(() => (ref.current === null ? undefined : holdPopover(ref.current, align)), [align]);
+  const { ref, wasOpen } = usePopover(align, { open, onOpenChange });
   // The browser gives the focus back to the button
   const close = (): void => closePopover(id);
   // The browser opens it, gives the focus back, and tells screen readers that the button opens it
   const opener: Record<string, string> = { command: 'toggle-popover', commandfor: id };
+  const look = { className: active ? b['is-on'] : undefined };
   return (
     <span className={s['anchor']}>
       {icon === undefined ? (
-        <Button {...opener}>{label}</Button>
+        <Button {...opener} {...look}>
+          {label}
+        </Button>
       ) : (
-        <IconButton size="s" {...opener} icon={icon} label={label} />
+        <IconButton size="s" {...opener} {...look} icon={icon} label={label} />
       )}
       <div
         {...AUTO}
@@ -108,7 +137,7 @@ export function Popover({ label, icon, title, align = 'start', children }: Popov
         role="dialog"
         aria-label={title}
       >
-        {typeof children === 'function' ? children(close) : children}
+        {typeof children === 'function' ? wasOpen && children(close) : children}
       </div>
     </span>
   );

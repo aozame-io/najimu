@@ -17,7 +17,7 @@
 | `<Tabs selected={x} onSelect={f}>`                      | `<Tabs value={x} onChange={f}>`                                                          | `SegmentedControl` と同じく、値を持って変えるものです                                                    |
 | `<TabPanel selected={x}>`                               | `<TabPanel value={x}>`                                                                   | 同じ                                                                                                     |
 | `<DocumentTabs selected={x} onSelect={f}>`              | `<DocumentTabs value={x} onChange={f}>`                                                  | 同じ                                                                                                     |
-| `<Disclosure onToggle={f}>`, `<Menu onToggle={f}>`      | `onOpenChange={f}`                                                                       | 開いたときにも閉じたときにも呼ばれます。`onAsideOpenChange` と同じ言い方です                             |
+| `Disclosure`、`Menu`、`Popover` の `onToggle={f}`       | `onOpenChange={f}`                                                                       | 開いたときにも閉じたときにも呼ばれます。`onAsideOpenChange` と同じ言い方です                             |
 | `CommandPalette` の `{ id, title, onRun: f }`           | `{ id, title, onClick: f }`                                                              | ボタンなので、ボタンと同じ名前にしました                                                                 |
 | `toast(text, { action: { label, onPress: f } })`        | `{ label, onClick: f }`                                                                  | ボタンなので、ボタンと同じ名前にしました                                                                 |
 | `SwipeActions` の `{ label, onPress: f }`               | `{ label, onClick: f }`                                                                  | ボタンなので、ボタンと同じ名前にしました                                                                 |
@@ -38,6 +38,11 @@
 - ブラウザーの検索では、ページに置いていない行が見つかりません。検索を使う画面では、列に `filter` を付けるか、`wholeUpTo` を上げてください
 - `<tr>` を数えるコードや、番号で取るコードは、結果が変わります。行の位置は `aria-rowindex` で分かります（見出しが 1）
 - 印刷では、これまでどおり全部の行が出ます
+
+小さい変化も 2 つあります。これも**エラーは出ません**。
+
+- `Popover` に関数で渡した中身は、初めて開くまでページにありません。テストでは、先にボタンを押してください
+- `Popover` や、`DatePicker` など面が開く欄は、ページの中の `<iframe>` を押すと閉じます
 
 ## 0.2.0 {#new-in-020}
 
@@ -193,4 +198,4 @@ export default function SizesOfBefore() {
 
 書き直すところはありません。見た目が 1 つ変わります。1 色のグラフと地図は、テーマの `accent` の色になります。系列に `color: 1` と書くと、前の色に戻ります。
 
-<!-- translated from: d3bb87aa76f8 -->
+<!-- translated from: 481b873200b8 -->

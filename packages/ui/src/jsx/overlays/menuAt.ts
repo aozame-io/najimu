@@ -1,4 +1,5 @@
 import { MENU_ACTION, menuItemForKey } from '../../shared/keys';
+import { holdBeside } from './popup';
 
 const EDGE = 6;
 const within = (start: number, size: number, room: number): number =>
@@ -11,6 +12,76 @@ export function placeAt(
   { width, height }: { width: number; height: number },
 ): { left: number; top: number } {
   return { left: within(point.x, menu.width, width), top: within(point.y, menu.height, height) };
+}
+
+const FIRST = '[role^="menuitem"]:not(:disabled)';
+
+/**
+ * What an open menu does in a `popover="manual"`: the keys move in it, and an action closes it, as do
+ * Escape, Tab, another window and a press elsewhere, but for one on its own `button`. Returns what takes
+ * the listeners away.
+ */
+function holdKeys(popup: HTMLElement, close: () => void, button?: Element): () => void {
+  const onKey = (e: KeyboardEvent): void => {
+    if (e.key === 'Tab') {
+      close(); // and on from where the focus was
+      return;
+    }
+    const next = e.key === 'Escape' ? undefined : menuItemForKey(popup, e);
+    if (e.key !== 'Escape' && next === undefined) return;
+    // Only the menu, not also the dialog it is in
+    e.preventDefault();
+    e.stopPropagation();
+    if (next === undefined) close();
+    else next.focus();
+  };
+  const onClick = (e: MouseEvent): void => {
+    if (e.target instanceof Element && e.target.closest(MENU_ACTION) !== null) close();
+  };
+  const onPress = ({ target }: Event): void => {
+    const isOwn = target instanceof Node && (popup.contains(target) || button?.contains(target));
+    if (isOwn !== true) close();
+  };
+  popup.addEventListener('keydown', onKey);
+  popup.addEventListener('click', onClick);
+  document.addEventListener('pointerdown', onPress, true);
+  addEventListener('blur', close);
+  return () => {
+    popup.removeEventListener('keydown', onKey);
+    popup.removeEventListener('click', onClick);
+    document.removeEventListener('pointerdown', onPress, true);
+    removeEventListener('blur', close);
+  };
+}
+
+/**
+ * Opens the menu in `popup` under a button that many menus share. `onClose` is told once it is closed.
+ * Returns what closes it.
+ */
+export function openMenuUnder(
+  popup: HTMLElement,
+  button: HTMLElement,
+  onClose: () => void,
+): () => void {
+  let isOpen = true;
+  const close = (): void => {
+    if (!isOpen) return;
+    isOpen = false;
+    letGo();
+    stop();
+    // While the button still says that it is open: the row may hide it then
+    if (popup.contains(document.activeElement)) button.focus();
+    popup.hidePopover();
+    button.setAttribute('aria-expanded', 'false');
+    // The action may still have to be told: React does so last, and only what is on the page
+    setTimeout(onClose);
+  };
+  popup.showPopover();
+  const letGo = holdBeside(popup, button, { side: 'below', align: 'end' });
+  const stop = holdKeys(popup, close, button);
+  button.setAttribute('aria-expanded', 'true');
+  popup.querySelector<HTMLElement>(FIRST)?.focus();
+  return close;
 }
 
 /**
@@ -56,43 +127,18 @@ export function holdContextMenu(area: HTMLElement): () => void {
     );
     popup.style.left = `${String(Math.round(left))}px`;
     popup.style.top = `${String(Math.round(top))}px`;
-    popup.querySelector<HTMLElement>('[role^="menuitem"]:not(:disabled)')?.focus();
-  };
-  const onKey = (e: KeyboardEvent): void => {
-    if (e.key === 'Tab') {
-      close(); // and on from where the focus was
-      return;
-    }
-    const next = e.key === 'Escape' ? undefined : menuItemForKey(popup, e);
-    if (e.key !== 'Escape' && next === undefined) return;
-    // Only the menu, not also the dialog it is in
-    e.preventDefault();
-    e.stopPropagation();
-    if (next === undefined) close();
-    else next.focus();
-  };
-  const onClick = (e: MouseEvent): void => {
-    if (e.target instanceof Element && e.target.closest(MENU_ACTION) !== null) close();
-  };
-  const onPress = (e: Event): void => {
-    if (!(e.target instanceof Node && popup.contains(e.target))) close();
+    popup.querySelector<HTMLElement>(FIRST)?.focus();
   };
   area.addEventListener('contextmenu', onAsk);
-  popup.addEventListener('keydown', onKey);
-  popup.addEventListener('click', onClick);
-  document.addEventListener('pointerdown', onPress, true);
-  // What is under the menu moves away from it; another window or the canvas takes the focus
+  const letGo = holdKeys(popup, close);
+  // What is under the menu moves away from it
   addEventListener('scroll', close, true);
   addEventListener('resize', close);
-  addEventListener('blur', close);
   return () => {
     area.removeEventListener('contextmenu', onAsk);
-    popup.removeEventListener('keydown', onKey);
-    popup.removeEventListener('click', onClick);
-    document.removeEventListener('pointerdown', onPress, true);
+    letGo();
     removeEventListener('scroll', close, true);
     removeEventListener('resize', close);
-    removeEventListener('blur', close);
     close();
   };
 }

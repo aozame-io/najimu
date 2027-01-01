@@ -1,13 +1,16 @@
 /** @jsxRuntime automatic */
 /** @jsxImportSource #jsx */
+import { wordsOf } from '#core/internal';
 import { useEffect, useId, useMemo, useRef, useState, type ReactNode } from '#jsx';
 
 import { cx } from '../../shared/dom';
 import { startingWith, takeKey, type ListKeyEvent } from '../select/listNav';
 import { createTyped } from '../select/typed';
+import { enCommon } from '../words/wordsCommon';
 import { isInActions, watchTabKey } from './treeButtons';
 import { treeMove, type Shown, type TreeItem } from './treeNav';
-import { createTreeRows, isGap, type Part, type Seen } from './treeRows';
+import { groupView, partView } from './treeParts';
+import { createTreeRows, type Seen } from './treeRows';
 import {
   failedView,
   loadingView,
@@ -17,8 +20,11 @@ import {
   type TreeRow,
 } from './treeRowView';
 import { createGapWatch } from './treeSight';
+import { useRowMenu } from './useRowMenu';
 
 import s from './treeItems.module.css';
+
+const useWords = /* @__PURE__ */ wordsOf(enCommon);
 
 export type TreeProps<T extends TreeItem = TreeItem> = {
   /** What is in it, for screen readers. */
@@ -41,6 +47,11 @@ export type TreeProps<T extends TreeItem = TreeItem> = {
    * nothing changes, and the rows are not drawn again.
    */
   children?: ((row: TreeRow<T>) => ReactNode) | undefined;
+  /**
+   * The `MenuItem`s for a row, behind a button at its end. It is only called for the one that is open, so
+   * thousands of rows can have one. Not with `children`.
+   */
+  menu?: ((item: T) => ReactNode) | undefined;
   /** The id of what names a row, when `children` puts more in it than its name. */
   nameId?: ((item: T) => string) | undefined;
   /**
@@ -63,35 +74,6 @@ const ROW = '[role="treeitem"]';
 const rowOf = (target: unknown): HTMLElement | null =>
   target instanceof Element ? target.closest<HTMLElement>(ROW) : null;
 
-/** A row or a group, or the room of the rows that are still to come, so that nothing jumps. */
-const partView = (part: Part<ReactNode>, i: number): ReactNode =>
-  isGap(part) ? (
-    <li
-      key={`gap ${String(i)}`}
-      role="none"
-      data-gap={`${String(part.from)} ${String(part.gap)}`}
-      style={{
-        height: `calc(${String(part.gap)} * var(--row-h, var(--najimu-control-m)) + ${String(part.heads)} * var(--najimu-control-m))`,
-      }}
-    />
-  ) : (
-    part
-  );
-
-/** What is in an open item. A component, because Preact goes through the same element again otherwise. */
-function Group({ children }: { children: ReactNode }) {
-  return (
-    <li role="none">
-      <ul className={s['tree']} role="none">
-        {children}
-      </ul>
-    </li>
-  );
-}
-const groupView = (id: string, parts: Part<ReactNode>[]): ReactNode => (
-  <Group key={`in ${id}`}>{parts.map(partView)}</Group>
-);
-
 /**
  * Things inside of things, such as folders. The arrows go through it: to the side they open and
  * close. For two levels that always show, a `NavList` with headings is easier. Thousands of items
@@ -103,7 +85,8 @@ export function TreeRows<T extends TreeItem>(
   props: TreeProps<T> & Inner & { 'aria-busy'?: 'true' | undefined },
 ) {
   const { label, items, expanded, onExpand, selected, onSelect, letters = true } = props;
-  const { children, nameId, wholeUpTo, className, lines } = props;
+  const { children, nameId, menu, wholeUpTo, className, lines } = props;
+  const { actionsFor } = useWords();
   const treeId = useId();
   const treeRef = useRef<HTMLUListElement>(null);
   const typedRef = useRef(createTyped());
@@ -170,6 +153,7 @@ export function TreeRows<T extends TreeItem>(
     setLast({ id, selected });
   };
   const rowAt = (id: string): Shown<T> | undefined => list[placeOf(id) ?? -1];
+  const rowMenu = useRowMenu(menu, (id) => rowAt(id)?.item);
   const toggle = (id: string): void =>
     onExpand?.(open.has(id) ? expanded.filter((one) => one !== id) : [...expanded, id], id);
 
@@ -178,7 +162,9 @@ export function TreeRows<T extends TreeItem>(
       (one) => !isInActions(one),
     );
     if (own === undefined) {
-      if (rowAt(from)?.failed !== true) onSelect?.(from);
+      const { failed, item } = rowAt(from) ?? {};
+      if (item?.section === true) toggle(from);
+      else if (failed !== true) onSelect?.(from);
     } else {
       const { ctrlKey, metaKey, shiftKey } = e;
       const more = { ctrlKey, metaKey, shiftKey };
@@ -216,7 +202,11 @@ export function TreeRows<T extends TreeItem>(
   const onClick = (e: { target: unknown }): void => {
     const row = rowOf(e.target);
     const id = row?.dataset['item'];
-    if (row === null || id === undefined || isInActions(e.target)) return;
+    if (row === null || id === undefined) return;
+    if (isInActions(e.target)) {
+      rowMenu.press(e.target, id);
+      return;
+    }
     const own = e.target instanceof Element ? e.target.closest('a, button') : null;
     const from = rowAt(id);
     if (from?.failed === true) {
@@ -227,11 +217,13 @@ export function TreeRows<T extends TreeItem>(
     setLast({ id, selected });
     if (own !== null && row.contains(own)) return;
     const isArrow = e.target instanceof Element && e.target.closest('[data-arrow]') !== null;
-    if (!isArrow || props.opensByArrow !== true) onSelect?.(id);
+    const isHeading = from?.item.section === true;
+    if (!isHeading && (!isArrow || props.opensByArrow !== true)) onSelect?.(id);
     if (from?.item.children !== undefined) toggle(id);
   };
 
-  const by = useMemo(() => [children, lines], [children, lines]);
+  const menuName = menu === undefined ? undefined : actionsFor;
+  const by = useMemo(() => [children, lines, menuName], [children, lines, menuName]);
   const { parts, next } = rows.draw(shown, {
     seen,
     all: isAll,
@@ -248,6 +240,7 @@ export function TreeRows<T extends TreeItem>(
             children,
             nameId,
             lines,
+            menuName,
             treeId: props.opensByArrow === true ? undefined : treeId,
           }),
     line: (from) =>
@@ -273,16 +266,19 @@ export function TreeRows<T extends TreeItem>(
 
   // Next to an item, not in it, is what it holds: its name is then its own words only
   return (
-    <ul
-      ref={treeRef}
-      className={cx(s['tree'], className)}
-      role="tree"
-      aria-label={label}
-      aria-busy={next === 'round' ? 'true' : props['aria-busy']}
-      onKeyDown={onKeyDown}
-      onClick={onClick}
-    >
-      {parts.map(partView)}
-    </ul>
+    <>
+      <ul
+        ref={treeRef}
+        className={cx(s['tree'], className)}
+        role="tree"
+        aria-label={label}
+        aria-busy={next === 'round' ? 'true' : props['aria-busy']}
+        onKeyDown={onKeyDown}
+        onClick={onClick}
+      >
+        {parts.map(partView)}
+      </ul>
+      {rowMenu.view}
+    </>
   );
 }

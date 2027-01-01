@@ -1,6 +1,6 @@
 {
   "name": "@najimu/docs",
-  "version": "0.2.1-alpha.10",
+  "version": "0.2.1-alpha.11",
   "private": true,
   "description": "A documentation site from a folder of Markdown, in the look of Najimu and in your own theme",
   "keywords": [

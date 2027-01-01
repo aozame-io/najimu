@@ -1,5 +1,10 @@
 /** The descriptions of the props in tree of ui. */
 export default {
+  'The `MenuItem`s for a row, behind a button at its end. It is only called for the one that is open, so thousands of rows can have one. Not with `children`.':
+    {
+      ja: '行の終わりのボタンから開く `MenuItem`。開いている行の分だけ呼ばれるので、何千行あっても使えます。`children` とは一緒に使えません。',
+      zh: '通过行尾的按钮打开的 `MenuItem`。只为打开的那一行调用，所以几千行也可以使用。不能与 `children` 一起使用。',
+    },
   'With more open rows than this, only those near what is in sight are on the page. Lower it where drawing a row takes long. The search of the browser, and a printed page, then do not have the others. 2,000, unless it is given.':
     {
       ja: '開いている行がこの数を超えると、見えている所の近くの行だけをページに置きます。行を描くのが重いときは下げてください。残りの行は、ブラウザーの検索にも印刷にも出ません。省くと 2,000 です。',

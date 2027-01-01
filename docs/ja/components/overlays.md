@@ -388,6 +388,22 @@ export default function NoteButton() {
 }
 ```
 
+関数は、初めて開くときまで呼ばれません。たくさんの行に1つずつ置くときに向いています。ショートカットで開くには `open` と `onOpenChange` を渡します。
+`active` は、絞り込みなど中の何かが効いている間、ボタンに印を付けます。目で見る人にしか伝わらないので、ラベルにも書いてください。ページの中の
+`<iframe>` を押したときも、面は閉じます。
+
+```tsx nocheck
+<Popover
+  label={`Filter (${count})`}
+  title="Filter"
+  active={count > 0}
+  open={isOpen}
+  onOpenChange={setIsOpen}
+>
+  {(close) => <TagFilter onDone={close} />}
+</Popover>
+```
+
 <!-- props: Popover -->
 
 ## 短い補足（Tooltip） {#a-few-words-more}
@@ -494,4 +510,4 @@ Esc キーか、外側を押すと閉じます。`keys` はショートカット
 
 <!-- props: CommandPalette Command -->
 
-<!-- translated from: fc49378a8fab -->
+<!-- translated from: 669ca1d4f9be -->

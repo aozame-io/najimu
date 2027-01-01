@@ -5,10 +5,16 @@
 
 ```sh
 bun add @najimu/ui         # 0.2.0
-bun add @najimu/ui@alpha   # 0.2.1-alpha.10
+bun add @najimu/ui@alpha   # 0.2.1-alpha.11
 ```
 
 アプリで使う `@najimu` のパッケージは、全部同じ版にそろえてください。
+
+## 0.2.1-alpha.11 {#021-alpha11}
+
+- `DataTable` に `pageSize` を足しました。全部の行を並べ替えて絞り込んでから、ページに分けます。行の `id` に数も使え、`<table>` にも名前が付きます。`Pagination` は `onChange` があれば `href` を省けます。[表のページ送り](./components/data.md#pages-of-a-table)を見てください
+- `Tree` の見出しは `collapsible` で畳めます。木に `menu` を渡すと、開いたときだけ作るメニューが各行に付きます。行には `label` と `name` を付けられます
+- `Popover` は `open` でアプリから開けて、中の何かが効いていることを `active` で示し、`<iframe>` を押しても閉じます。中身を関数で渡すと、初めて開くときに呼ばれるようになりました。開く前の中身を探すテストの直し方は、[版を上げる](./upgrading.md)を見てください
 
 ## 0.2.1-alpha.10 {#021-alpha10}
 
@@ -272,4 +278,4 @@ bun add @najimu/ui@alpha   # 0.2.1-alpha.10
 - [0.1.1](https://github.com/aozame-io/najimu/releases/tag/v0.1.1): `Carousel` と `EventTimeline` を直し、`ScatterChart` で日付と時刻を使えるようにしました。[ページを調べる道具](./components/page-tools.md)も入りました
 - [0.1.0](https://github.com/aozame-io/najimu/releases/tag/v0.1.0): 最初の版です
 
-<!-- translated from: ca04586c6855 -->
+<!-- translated from: 8d4c31c6f81a -->

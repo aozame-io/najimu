@@ -19,7 +19,7 @@ JavaScript app, look for the names of the first column.
 | `<Tabs selected={x} onSelect={f}>`                      | `<Tabs value={x} onChange={f}>`                                                          | It holds a value and changes it, as `SegmentedControl` does                                             |
 | `<TabPanel selected={x}>`                               | `<TabPanel value={x}>`                                                                   | The same                                                                                                |
 | `<DocumentTabs selected={x} onSelect={f}>`              | `<DocumentTabs value={x} onChange={f}>`                                                  | The same                                                                                                |
-| `<Disclosure onToggle={f}>`, `<Menu onToggle={f}>`      | `onOpenChange={f}`                                                                       | It is called for both ways, as `onAsideOpenChange` is                                                   |
+| `onToggle={f}` of `Disclosure`, `Menu`, `Popover`       | `onOpenChange={f}`                                                                       | It is called for both ways, as `onAsideOpenChange` is                                                   |
 | `{ id, title, onRun: f }` in `CommandPalette`           | `{ id, title, onClick: f }`                                                              | It is a button, and has the name of one                                                                 |
 | `toast(text, { action: { label, onPress: f } })`        | `{ label, onClick: f }`                                                                  | It is a button, and has the name of one                                                                 |
 | `{ label, onPress: f }` in `SwipeActions`               | `{ label, onClick: f }`                                                                  | It is a button, and has the name of one                                                                 |
@@ -42,6 +42,11 @@ the page. See [Long tables](./components/data.md#long-tables).
 - The search of the browser does not find the rows that are not there. Where people use it, give the columns a `filter`, or raise `wholeUpTo`
 - Code of yours that counts the `<tr>`, or takes one by its number, gets others. `aria-rowindex` on a row says its place, and the head is 1
 - Rows are printed as before, all of them
+
+Two smaller ones, also with **no error**:
+
+- What a `Popover` gets as a function is not on the page before it opens for the first time. In a test, press its button first
+- A `Popover`, and a field with a panel such as `DatePicker`, closes when an `<iframe>` of the page is pressed
 
 ## New in 0.2.0
 

@@ -384,6 +384,21 @@ export default function NoteButton() {
 }
 ```
 
+在面板第一次打开之前，不会调用这个函数，适合在很多行上各放一个的情况。要用快捷键打开，请传入 `open` 和 `onOpenChange`。`active`
+会在面板中有内容生效时（例如筛选）给按钮加上标记。这只有看得见的人才能知道，所以标签里也请写明。点击页面中的 `<iframe>` 也会关闭面板。
+
+```tsx nocheck
+<Popover
+  label={`Filter (${count})`}
+  title="Filter"
+  active={count > 0}
+  open={isOpen}
+  onOpenChange={setIsOpen}
+>
+  {(close) => <TagFilter onDone={close} />}
+</Popover>
+```
+
 <!-- props: Popover -->
 
 ## 补充几个字（Tooltip） {#a-few-words-more}
@@ -490,4 +505,4 @@ export default function Commands() {
 
 <!-- props: CommandPalette Command -->
 
-<!-- translated from: fc49378a8fab -->
+<!-- translated from: 669ca1d4f9be -->

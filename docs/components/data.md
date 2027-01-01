@@ -490,6 +490,23 @@ const items: TreeItem[] = [
 Enter on the row opens the link, and Tab goes from the row to its buttons. The arrows pass the headings by. A mouse sees the buttons on the row it
 is over.
 
+With `collapsible: true` a heading opens and closes as a folder does, and starts closed unless its `id` is in `expanded`. The arrows then
+come to it, and it can have `actions` too. A `label` is drawn in place of the title, for example with the part that was searched
+for in bold, and `name` is what a screen reader says for the row.
+
+For a menu on each row, give the tree a `menu`. It is only called for the row whose menu opens, which is much lighter than a `Menu` in the
+`actions` of thousands of rows. An item with `menu: false` has no button.
+
+```tsx nocheck
+<Tree
+  label="Reports"
+  items={items}
+  expanded={expanded}
+  onExpand={setExpanded}
+  menu={(item) => <MenuItem title="Rename" onClick={() => rename(item.id)} />}
+/>
+```
+
 To draw a row in your own way, use `children`. Enter on the row presses the first link or button in it. Thousands of items are fine: those in sight come first and the others right after, so the search of the browser finds them all.
 
 When more than 2,000 rows show, only those near what is in sight are on the page, so that it stays fast. The search of the browser and
