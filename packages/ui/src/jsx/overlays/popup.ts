@@ -1,4 +1,5 @@
 /** Puts a popup beside what it belongs to, where there is room, and keeps it there. */
+import '../../shared/motion.module.css';
 
 /** `popover`, which the types of the frameworks do not agree on. */
 export const AUTO: Record<string, string> = { popover: 'auto' };
@@ -7,7 +8,7 @@ export const MANUAL: Record<string, string> = { popover: 'manual' };
 /**
  * For the button that opens and closes a `popover`. The mark is for the CSS (../../shared/motion.module.css):
  * Safari only goes on into the panel with Tab where the press was on the button itself, and not on an icon or
- * the words in it.
+ * the words in it. Words beside an icon need an element of their own: CSS cannot do it for them.
  */
 export const toggles = (id: string): Record<string, string> => ({
   command: 'toggle-popover',

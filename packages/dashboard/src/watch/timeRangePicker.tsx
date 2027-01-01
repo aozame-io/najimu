@@ -152,7 +152,7 @@ export function TimeRangePicker(props: TimeRangePickerProps) {
       <span className={s['main']}>
         <Button {...opener} aria-label={`${words.rangeTitle}: ${text}`}>
           <Icon name={ClockIcon} />
-          {text}
+          <span>{text}</span>
         </Button>
         <div
           {...AUTO}

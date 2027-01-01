@@ -246,7 +246,7 @@ export function ColumnFilter(props: ColumnFilterProps): ReactNode {
           className={cx(s['named'], isOn && s['is-on'])}
           aria-label={isOn ? words.filteredBy(title) : name}
         >
-          {title}
+          <span>{title}</span>
           <Icon name={ChevronDownIcon} size="s" />
         </Button>
       ) : (
