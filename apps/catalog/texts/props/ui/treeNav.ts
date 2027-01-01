@@ -50,8 +50,8 @@ export default {
     ja: '行の中の言葉の代わりに、読み上げソフトが読む名前。',
     zh: '屏幕阅读器读出的名称，代替该行中的文字。',
   },
-  '`false`: this row has no button for the `menu` of the tree.': {
-    ja: '`false` にすると、この行には木の `menu` のボタンが付きません。',
-    zh: '设为 `false` 时，该行没有树的 `menu` 按钮。',
+  '`false`: this row has no button for the `menu` and the `panel` of the tree.': {
+    ja: '`false` にすると、この行には木の `menu` と `panel` のボタンが付きません。',
+    zh: '设为 `false` 时，该行没有树的 `menu` 和 `panel` 的按钮。',
   },
 };
