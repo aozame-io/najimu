@@ -40,11 +40,11 @@ export default function OrderMenu() {
 `href` のある項目はリンクです。ページへ移動し、新しいタブでも開けます。何かを消す操作には `tone="danger"` を付けます。`disabled` の項目は一覧に残り、
 キーでは飛ばされます。
 
-ショートカットで開くには `open` と `onToggle` を渡します。たくさんの行に1つずつ置くときは、項目を関数で渡してください。そのメニューを開く直前に
+ショートカットで開くには `open` と `onOpenChange` を渡します。たくさんの行に1つずつ置くときは、項目を関数で渡してください。そのメニューを開く直前に
 初めて呼ばれます。`header` は項目の上に出す説明です。メニューの矢印キーは項目の間だけを動くので、押す物を入れるなら `Popover` を使ってください。
 
 ```tsx nocheck
-<Menu label="Actions" open={isOpen} onToggle={setIsOpen} header="3 of 4 checks passed">
+<Menu label="Actions" open={isOpen} onOpenChange={setIsOpen} header="3 of 4 checks passed">
   {() => <MenuItem title="Run again" onClick={run} />}
 </Menu>
 ```
@@ -388,7 +388,7 @@ export default function NoteButton() {
 }
 ```
 
-関数は、初めて開くときまで呼ばれません。たくさんの行に1つずつ置くときに向いています。ショートカットで開くには `open` と `onToggle` を渡します。
+関数は、初めて開くときまで呼ばれません。たくさんの行に1つずつ置くときに向いています。ショートカットで開くには `open` と `onOpenChange` を渡します。
 `active` は、絞り込みなど中の何かが効いている間、ボタンに印を付けます。目で見る人にしか伝わらないので、ラベルにも書いてください。ページの中の
 `<iframe>` を押したときも、面は閉じます。
 
@@ -398,7 +398,7 @@ export default function NoteButton() {
   title="Filter"
   active={count > 0}
   open={isOpen}
-  onToggle={setIsOpen}
+  onOpenChange={setIsOpen}
 >
   {(close) => <TagFilter onDone={close} />}
 </Popover>
@@ -469,9 +469,9 @@ export default function Commands() {
   const [last, setLast] = useState('nothing yet');
   const run = (title: string) => () => setLast(title);
   const commands: Command[] = [
-    { id: 'new', title: 'New order', icon: <PlusIcon />, keys: 'N', onRun: run('New order') },
-    { id: 'find', title: 'Find a customer', icon: <SearchIcon />, onRun: run('Find a customer') },
-    { id: 'dark', title: 'Dark theme', icon: <MoonIcon />, onRun: run('Dark theme') },
+    { id: 'new', title: 'New order', icon: <PlusIcon />, keys: 'N', onClick: run('New order') },
+    { id: 'find', title: 'Find a customer', icon: <SearchIcon />, onClick: run('Find a customer') },
+    { id: 'dark', title: 'Dark theme', icon: <MoonIcon />, onClick: run('Dark theme') },
   ];
 
   useEffect(() => {
@@ -510,4 +510,4 @@ Esc キーか、外側を押すと閉じます。`keys` はショートカット
 
 <!-- props: CommandPalette Command -->
 
-<!-- translated from: eea521208d23 -->
+<!-- translated from: 669ca1d4f9be -->

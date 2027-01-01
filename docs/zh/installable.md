@@ -100,7 +100,7 @@ export function UpdateHint({ ready, busy = false, onUpdate }: Props) {
 - 不要自行重新加载页面：正在输入而没有保存的内容会丢失
 - `onUpdate` 重新加载页面。如果你的 Service Worker 会等旧窗口关闭，请先通知它接管，并在接管完成之前设置 `busy`
 - 提示会一直显示到按下按钮为止
-- 应用里有 `Toasts` 时，也可以用 `useToast`：`toast('A new version is here.', { action: { label: 'Reload', onPress: onUpdate } })`
+- 应用里有 `Toasts` 时，也可以用 `useToast`：`toast('A new version is here.', { action: { label: 'Reload', onClick: onUpdate } })`
 
 ## 没有网络连接 {#no-connection}
 
@@ -132,4 +132,4 @@ export function OfflineHint({ online }: { online: boolean }) {
 
 **尚未检查：** 没有在真正的 iPhone、iPad 或 Mac 上试过这些步骤。步骤依据 2026 年 12 月的 Apple 指南。其他应用菜单里的名称来自网上的说明；它们因应用而异，也会变化，所以步骤里写的是常见的名称。
 
-<!-- translated from: f02b56015840 -->
+<!-- translated from: 7328361b356a -->

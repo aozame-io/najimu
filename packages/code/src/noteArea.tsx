@@ -65,7 +65,7 @@ export function NoteArea<Place extends LinePlace>(props: NoteAreaProps<Place>) {
         }
       >
         {children}
-        {offer === undefined ? null : <CommentOffer at={offer} onPress={begin} />}
+        {offer === undefined ? null : <CommentOffer at={offer} onClick={begin} />}
       </CommentArea>
       {/* The arrow keys change the button that has the focus, which is not read again by itself */}
       <VisuallyHidden status>

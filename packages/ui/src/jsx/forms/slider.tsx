@@ -66,6 +66,8 @@ function useFormat(own: RangeProps['format']): (value: number) => string {
 }
 
 export type SliderProps = RangeProps & {
+  /** What it sets, for screen readers, where no `FormField` or `<label>` names it. */
+  label?: string | undefined;
   /** Left out, the control keeps it itself. */
   value?: number;
   /** The value at first, where the app does not keep it. Left out, the middle, as in HTML. */
@@ -77,11 +79,11 @@ export type SliderProps = RangeProps & {
 };
 
 /**
- * A value where about right is enough. Give it an `id` with a `<label>`, or an `aria-label`. For an
+ * A value where about right is enough. Put it in a `FormField`, or give it a `label`. For an
  * exact one use `NumberField`.
  */
 export function Slider(all: SliderProps) {
-  const { min = 0, max = 100, step = 1, format: own, invalid = false, ...given } = all;
+  const { min = 0, max = 100, step = 1, format: own, invalid = false, label, ...given } = all;
   const { size, accent, className, style, ...rest } = given;
   const { value: _value, defaultValue: _default, onChange: _onChange, ...props } = rest;
   const { value, change, ref } = useOwn(all, (min + max) / 2);
@@ -94,6 +96,7 @@ export function Slider(all: SliderProps) {
           {...safeProps(props)}
           className={s['input']}
           type="range"
+          {...(label === undefined ? {} : { 'aria-label': label })}
           min={min}
           max={max}
           step={step}

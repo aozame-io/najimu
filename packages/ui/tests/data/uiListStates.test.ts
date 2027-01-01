@@ -114,7 +114,7 @@ test('letters go round, and more of them may mean the same item', () => {
 });
 
 describe('a list box', () => {
-  const props = { label: 'Countries', items: ITEMS, value: [] as string[], onChange: mock() };
+  const props = { label: 'Countries', items: ITEMS, onChange: mock() };
   const list = (): HTMLElement => one('[role="listbox"]');
   test('takes the keys that it knows, and leaves shortcuts and others', () => {
     const onChange = mock();
@@ -128,13 +128,13 @@ describe('a list box', () => {
       expect(key(list(), 'ArrowDown', more)).toEqual(LEFT);
     });
     expect(key(list(), 'a', { ctrlKey: true })).toEqual(LEFT);
-    draw(ui.ListBox, { ...props, multiple: true });
+    draw(ui.ListBox, { ...props, multiple: true as const, value: [] });
     expect(key(list(), 'a', { ctrlKey: true })).toEqual(TAKEN);
     expect(list().getAttribute('aria-multiselectable')).toBe('true');
   });
   test('the keys begin at what is chosen, and stay where they are for the next focus', async () => {
     const focus = (): boolean => list().dispatchEvent(new FocusEvent('focus'));
-    draw(ui.ListBox, { ...props, value: ['it'] });
+    draw(ui.ListBox, { ...props, value: 'it' });
     focus();
     await waitFor(() => activeText(list()) === 'ItalyRome');
     all('[role="option"]')[3]?.click();
@@ -187,11 +187,11 @@ describe('a combobox', () => {
       false,
       '',
     ]);
-    draw(ui.ComboBox, { ...props, id: 'country', disabled: true, value: ITEMS[0] });
+    draw(ui.ComboBox, { ...props, id: 'country', disabled: true, value: 'ja' });
     expect([field().disabled, field().id, field().value]).toEqual([true, 'country', 'Japan']);
   });
   test('has its items on the page from the first time it opens, and keeps them to fade away', async () => {
-    draw(ui.ComboBox, { ...props, value: ITEMS[0] });
+    draw(ui.ComboBox, { ...props, value: 'ja' });
     expect(options()).toEqual([]);
     field().click();
     await waitFor(() => options().length === ITEMS.length);
@@ -218,8 +218,8 @@ describe('a combobox', () => {
 describe('the command palette', () => {
   const run = mock();
   const commands: Command[] = [
-    { id: 'new', title: 'New file', keys: 'Ctrl N', onRun: () => void run('new') },
-    { id: 'close', title: 'Close file', onRun: () => void run('close') },
+    { id: 'new', title: 'New file', keys: 'Ctrl N', onClick: () => void run('new') },
+    { id: 'close', title: 'Close file', onClick: () => void run('close') },
   ];
   const props = { id: 'c', title: 'Commands', searchLabel: 'Find', countText: FIELD.countText };
   const field = () => named('Find') as HTMLInputElement;

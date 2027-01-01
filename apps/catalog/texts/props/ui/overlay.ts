@@ -10,10 +10,10 @@ export default {
       ja: '中の何かが効いている間、ボタンを目立たせます。絞り込みがかかっているときなどです。目で見る人にしか伝わらないので、`Filter (2)` のように `label` にも書いてください。',
       zh: '其中有内容生效时（例如正在筛选），突出显示按钮。这只有看得见的人才能知道，所以也请写进 `label`：`Filter (2)`。',
     },
-  'Opens and closes it from the app, for a shortcut: the focus goes to the first control in it. Give it `onToggle` too, and keep what that says. Left out, only the button opens it.':
+  'Opens and closes it from the app, for a shortcut: the focus goes to the first control in it. Give it `onOpenChange` too, and keep what that says. Left out, only the button opens it.':
     {
-      ja: 'アプリから開け閉めします。ショートカットで開くときに使い、フォーカスは中の最初の部品に移ります。`onToggle` も渡し、その値を持っておいてください。省くとボタンだけで開きます。',
-      zh: '由应用打开和关闭，例如用快捷键打开，焦点会移到其中的第一个控件。请同时传入 `onToggle` 并保存它给出的值。省略时只能用按钮打开。',
+      ja: 'アプリから開け閉めします。ショートカットで開くときに使い、フォーカスは中の最初の部品に移ります。`onOpenChange` も渡し、その値を持っておいてください。省くとボタンだけで開きます。',
+      zh: '由应用打开和关闭，例如用快捷键打开，焦点会移到其中的第一个控件。请同时传入 `onOpenChange` 并保存它给出的值。省略时只能用按钮打开。',
     },
   'Told when the user opens or closes it, not when `open` does.': {
     ja: '使う人が開け閉めしたときに呼ばれます。`open` で変えたときは呼ばれません。',

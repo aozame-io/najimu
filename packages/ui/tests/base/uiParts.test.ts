@@ -88,7 +88,13 @@ test('tabs and their view name each other, and Tab always finds one', () => {
   ];
   const tabs = (selected: string | undefined): Element[] => [
     ...draw(
-      jsx(ui.Tabs<string>, { id: 't', label: 'Views', items, selected, onSelect: () => undefined }),
+      jsx(ui.Tabs<string>, {
+        id: 't',
+        label: 'Views',
+        items,
+        value: selected,
+        onChange: () => undefined,
+      }),
     ).children,
   ];
   const stops = (selected?: string): (string | null)[] =>
@@ -97,7 +103,7 @@ test('tabs and their view name each other, and Tab always finds one', () => {
     ['-1', '0'],
     ['0', '-1'],
   ]);
-  const panel = draw(jsx(ui.TabPanel, { tabs: 't', selected: 'b', children: 'B' }));
+  const panel = draw(jsx(ui.TabPanel, { tabs: 't', value: 'b', children: 'B' }));
   expect(attributes(panel, 'aria-labelledby')).toEqual([tabs('b')[1]?.id ?? '']);
   expect(attributes(tabs('b')[1] ?? null, 'aria-controls')).toEqual([panel.id]);
 });

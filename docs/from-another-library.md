@@ -30,16 +30,28 @@ What you know from MUI, Mantine, Chakra UI, shadcn/ui or Ant Design, and what it
 
 ## Props
 
-| You look for                       | In Najimu                                                                           |
-| ---------------------------------- | ----------------------------------------------------------------------------------- |
-| `variant="primary"`, `"contained"` | `emphasis="strong"` of a `Button`                                                   |
-| `variant="ghost"`, `"text"`        | `emphasis="quiet"` of a `Button`                                                    |
-| `color="red"`, `"destructive"`     | `tone="danger"`                                                                     |
-| `loading`                          | `busy`                                                                              |
-| `onOpenChange`                     | `onClose` of a `Dialog`. The browser closed it, and your app follows with `open`    |
-| `isDisabled`, `isInvalid`          | `disabled`, `invalid`                                                               |
-| `asChild`, `as`, `component`       | A component for each case, such as `ButtonLink` for a link that looks like a button |
-| `sx`, `css`, `p={4}`               | `className`, `style` and the [CSS variables](./theming.md)                          |
+| You look for                       | In Najimu                                                                                                                        |
+| ---------------------------------- | -------------------------------------------------------------------------------------------------------------------------------- |
+| `variant="primary"`, `"contained"` | `emphasis="strong"` of a `Button`                                                                                                |
+| `variant="ghost"`, `"text"`        | `emphasis="quiet"` of a `Button`                                                                                                 |
+| `color="red"`, `"destructive"`     | `tone="danger"`                                                                                                                  |
+| `loading`                          | `busy`                                                                                                                           |
+| `onOpenChange`                     | The same in `Disclosure`, `Menu` and `Popover`, `onClose` of a `Dialog`. The browser closed it, and your app follows with `open` |
+| `isDisabled`, `isInvalid`          | `disabled`, `invalid`                                                                                                            |
+| `asChild`, `as`, `component`       | A component for each case, such as `ButtonLink` for a link that looks like a button                                              |
+| `sx`, `css`, `p={4}`               | `className`, `style` and the [CSS variables](./theming.md)                                                                       |
+
+## The same names everywhere
+
+| Name                                | What it says                                                                                                              |
+| ----------------------------------- | ------------------------------------------------------------------------------------------------------------------------- |
+| `value`, `defaultValue`, `onChange` | What a control holds, and that it changed. Of things to choose from, it is the `id`                                       |
+| `selected`, `onSelect`              | What is marked in a list of things that does more than choose: `Tree`, `DataTable`                                        |
+| `onClick`                           | A button was pressed, also one that you give as data: in a toast, a menu or a `CommandPalette`                            |
+| `open`, `onOpenChange`              | What the user opens and closes in the page: `Disclosure`, `Menu`, `Popover`                                               |
+| `open`, `onClose`                   | What only closes by itself: `Dialog`, `CommandPalette`                                                                    |
+| `label`                             | What a control or a part is called. It shows on buttons and fields; of tables, lists and tabs only screen readers hear it |
+| `title`                             | The words at the top of a part, and those of one item in a list                                                           |
 
 ## What works in another way
 

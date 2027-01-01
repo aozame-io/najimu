@@ -235,7 +235,7 @@ export default function Offer() {
   return (
     <div style={{ position: 'relative', height: 96 }}>
       The door is <mark>90 cm wide</mark>. {isPressed && 'Here the app starts a comment.'}
-      <CommentOffer at={{ left: '96px', top: '32px' }} onPress={() => setIsPressed(true)} />
+      <CommentOffer at={{ left: '96px', top: '32px' }} onClick={() => setIsPressed(true)} />
     </div>
   );
 }
@@ -243,4 +243,4 @@ export default function Offer() {
 
 <!-- props: CommentOffer -->
 
-<!-- translated from: 3c9dd8072eb9 -->
+<!-- translated from: bee88298424d -->

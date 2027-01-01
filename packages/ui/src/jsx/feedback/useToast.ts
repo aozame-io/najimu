@@ -14,8 +14,8 @@ export type ToastOptions = {
   id?: string;
   /** What it tells of is still going on: a ring turns, and it stays until the next one with its `id`. */
   busy?: boolean;
-  /** A button in it, such as `{ label: 'Undo', onPress: undo }`. The toast then stays until it is closed. */
-  action?: { label: string; onPress: () => void };
+  /** A button in it, such as `{ label: 'Undo', onClick: undo }`. The toast then stays until it is closed. */
+  action?: { label: string; onClick: () => void };
   /** How long it stays, in seconds. */
   seconds?: number;
 };

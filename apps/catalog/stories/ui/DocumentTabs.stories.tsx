@@ -44,7 +44,7 @@ const meta: Meta<Args> = {
     id: 'files',
     label: 'Open files',
     items: [fileOf('main.ts'), fileOf('style.css', true), fileOf('README.md')],
-    selected: 'main.ts',
+    value: 'main.ts',
   },
 };
 export default meta;
@@ -52,13 +52,13 @@ export default meta;
 function View({ tabs, selected }: { tabs: string; selected: string | undefined }) {
   if (selected === undefined) return <Muted>No file is open.</Muted>;
   return (
-    <TabPanel tabs={tabs} selected={selected}>
+    <TabPanel tabs={tabs} value={selected}>
       <Muted>{selected}</Muted>
     </TabPanel>
   );
 }
 
-function Editor({ items: first, selected: opened, ...props }: Args) {
+function Editor({ items: first, value: opened, ...props }: Args) {
   const [files, setFiles] = useState([...first]);
   const [selected, setSelected] = useState(opened);
   return (
@@ -66,8 +66,8 @@ function Editor({ items: first, selected: opened, ...props }: Args) {
       <DocumentTabs
         {...props}
         items={files}
-        selected={selected}
-        onSelect={setSelected}
+        value={selected}
+        onChange={setSelected}
         onOrder={setFiles}
         onClose={(id, next) => {
           setFiles(files.filter((file) => file.id !== id));
@@ -107,7 +107,7 @@ export const Keyboard: StoryObj<Args> = {
 export const Many: StoryObj<Args> = {
   args: {
     items: Array.from({ length: 24 }, (_, n) => fileOf(`chapter-${String(n + 1)}.md`, n % 7 === 3)),
-    selected: 'chapter-20.md',
+    value: 'chapter-20.md',
   },
   render: (args) => <Editor {...args} />,
 };
@@ -152,8 +152,8 @@ function Panes() {
               id={pane}
               label={NAMES[pane]}
               items={files[pane]}
-              selected={selected[pane]}
-              onSelect={(id) => setSelected((now) => ({ ...now, [pane]: id }))}
+              value={selected[pane]}
+              onChange={(id) => setSelected((now) => ({ ...now, [pane]: id }))}
               onClose={(id, next) => {
                 setFiles((now) => ({ ...now, [pane]: now[pane].filter((file) => file.id !== id) }));
                 setSelected((now) => ({ ...now, [pane]: next }));
@@ -218,8 +218,8 @@ function Windows() {
         id="window"
         label="Open files"
         items={files}
-        selected={selected}
-        onSelect={(id) => setOpen((now) => ({ ...now, selected: id }))}
+        value={selected}
+        onChange={(id) => setOpen((now) => ({ ...now, selected: id }))}
         onOrder={(items) => setOpen((now) => ({ ...now, files: items }))}
         onClose={(id, next) => setOpen((now) => ({ ...without(now, id), selected: next }))}
         transfer={{

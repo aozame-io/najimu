@@ -1,5 +1,25 @@
 /** The descriptions of the props in comboBox of ui. */
 export default {
+  'Gets the id, and the item with it. Both are `undefined` when the field is emptied.': {
+    ja: 'id と、その項目を受け取ります。欄を空にすると、どちらも `undefined` です。',
+    zh: '得到 id 和对应的项目。输入框被清空时两者都是 `undefined`。',
+  },
+  'The item of `value`, for its name, where `items` does not have it yet: with `onSearch`.': {
+    ja: '`value` の項目。`onSearch` を使っていて `items` にまだ無いとき、欄に名前を出すために渡します。',
+    zh: '`value` 对应的项目。使用 `onSearch` 且 `items` 中还没有它时，用来显示名称。',
+  },
+  'The ids of what is chosen. Left out, the control keeps them itself.': {
+    ja: '選ばれているものの id の並び。書かなければ部品が自分で持ちます。',
+    zh: '所选内容的各个 id。省略时由组件自己保存。',
+  },
+  'Gets the ids of all that is chosen now, and the items with them.': {
+    ja: '今選ばれているものの id を全部と、それぞれの項目を受け取ります。',
+    zh: '得到当前所有选中内容的 id，以及对应的项目。',
+  },
+  'The items of `value`, for their names, where `items` does not have them yet: with `onSearch`.': {
+    ja: '`value` の項目の並び。`onSearch` を使っていて `items` にまだ無いとき、名前を出すために渡します。',
+    zh: '`value` 对应的各个项目。使用 `onSearch` 且 `items` 中还没有它们时，用来显示名称。',
+  },
   'Lets people add what is not in the list, such as a new tag: `(text) => ({ id: text, title: text })`. What it gives back is chosen. Give back nothing where the app adds it itself, later.':
     {
       ja: '新しいタグのように、一覧に無いものを足せるようにします: `(text) => ({ id: text, title: text })`。返したものが選ばれます。アプリがあとで自分で足すときは、何も返しません。',
@@ -9,21 +29,9 @@ export default {
     ja: '選べる数。そこまで選ぶと、1 つ外すまでほかは選べません。',
     zh: '最多可选的数量。达到后，其他选项不可选，直到移除一项。',
   },
-  'The item that is chosen. Left out, the control keeps it itself.': {
-    ja: '選ばれている項目。書かなければ部品が自分で持ちます。',
-    zh: '已选择的项目。省略时由组件自己保存。',
-  },
-  'The items that are chosen. Left out, the control keeps them itself.': {
-    ja: '選ばれている項目の並び。書かなければ部品が自分で持ちます。',
-    zh: '已选择的各个项目。省略时由组件自己保存。',
-  },
   'What there is to choose. With `onSearch`, what was found for the words so far.': {
     ja: '選べるもの。`onSearch` を使うときは、今の言葉で見つかったもの。',
     zh: '可选的内容。使用 `onSearch` 时，为按当前文字找到的内容。',
-  },
-  '`undefined` when the field is emptied.': {
-    ja: '欄が空になると `undefined` です。',
-    zh: '输入框被清空时为 `undefined`。',
   },
   'Finds the items elsewhere, such as on a server. Called for each change of the words.': {
     ja: 'サーバーなど、ほかの場所で探します。言葉が変わるたびに呼ばれます。',

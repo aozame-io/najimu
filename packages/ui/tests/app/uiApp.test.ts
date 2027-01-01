@@ -106,7 +106,7 @@ describe('toasts', () => {
     draw(ui.Toasts, { children: jsx(Page, {}) });
     const first = toast;
     toast?.('One', { tone: 'danger' });
-    toast?.('Two', { action: { label: 'Undo', onPress: () => undefined } });
+    toast?.('Two', { action: { label: 'Undo', onClick: () => undefined } });
     await flush();
     expect(one('[role="status"]').textContent).toBe('OneTwoUndo');
     all('[aria-label="Close"]')[0]?.click();

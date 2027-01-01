@@ -34,7 +34,6 @@ type Update = (change: (before: string[]) => string[]) => void;
 
 const nothing = (): void => undefined;
 const THINGS = ['Tea', 'Milk'].map((title) => ({ id: title.toLowerCase(), title }));
-const [TEA] = THINGS;
 const TOKENS = { accent: '#fff3a0' };
 type Row = { id: string };
 const ROWS: Row[] = [{ id: 'first' }, { id: 'last' }];
@@ -58,7 +57,7 @@ function Greet({ onUndo }: { onUndo: () => void }) {
   const toast = useToast();
   return (
     <Stack row>
-      <Button onClick={() => toast('Archived', { action: { label: 'Undo', onPress: onUndo } })}>
+      <Button onClick={() => toast('Archived', { action: { label: 'Undo', onClick: onUndo } })}>
         Archive
       </Button>
       <Button onClick={() => toast('Gone soon', { tone: 'success', seconds: 0.2 })}>Greet</Button>
@@ -150,14 +149,14 @@ export function createAppGallery(useState: UseState) {
                     aria-label="One"
                     name="one"
                     items={THINGS}
-                    value={TEA}
+                    value="tea"
                     onChange={nothing}
                   />
                   <MultiSelect
                     aria-label="All"
                     name="all"
                     items={THINGS}
-                    value={THINGS}
+                    value={THINGS.map(({ id }) => id)}
                     onChange={nothing}
                   />
                   <RichSelect
@@ -169,13 +168,7 @@ export function createAppGallery(useState: UseState) {
                     value="tea"
                     onChange={nothing}
                   />
-                  <ListBox
-                    label="Box"
-                    name="box"
-                    items={THINGS}
-                    value={['milk']}
-                    onChange={nothing}
-                  />
+                  <ListBox label="Box" name="box" items={THINGS} value="milk" onChange={nothing} />
                   <ColorPicker label="Paint" name="paint" value="#102030" onChange={nothing} />
                   <DateRangePicker
                     names={['from', 'to']}

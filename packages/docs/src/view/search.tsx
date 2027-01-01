@@ -115,7 +115,7 @@ export function SearchDialog({ page, open, onClose }: Props) {
         id: item.path,
         title: item.text,
         group: section.text,
-        onRun: go(item.path),
+        onClick: go(item.path),
       })),
     );
   // The same heading can be among the others too
@@ -124,17 +124,17 @@ export function SearchDialog({ page, open, onClose }: Props) {
       Object.assign(one, {
         id: `near ${one.id}`,
         title: inGuide(one.id, one.title),
-        onRun: go(one.id),
+        onClick: go(one.id),
       }),
     );
   const found = (): Command[] => [
     ...(isAbove ? similar() : []),
     ...(hits ?? []).map(({ group, ...one }) =>
-      Object.assign(one, { group: inGuide(one.id, group), onRun: go(one.id) }),
+      Object.assign(one, { group: inGuide(one.id, group), onClick: go(one.id) }),
     ),
     ...(isAbove ? [] : similar()),
     ...more.map(({ href, ...row }, i) =>
-      Object.assign(row, { id: `more ${String(i)}`, onRun: go(href) }),
+      Object.assign(row, { id: `more ${String(i)}`, onClick: go(href) }),
     ),
   ];
   return (

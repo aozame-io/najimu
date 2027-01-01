@@ -62,7 +62,7 @@ function ArchiveButton() {
       onClick={() =>
         toast('The order is archived.', {
           tone: 'success',
-          action: { label: 'Undo', onPress: () => toast('The order is back.') },
+          action: { label: 'Undo', onClick: () => toast('The order is back.') },
         })
       }
     >
@@ -493,7 +493,7 @@ import { useState } from 'react';
 type Props = { members: ListItem[] | undefined; failed: boolean; reload: () => void };
 
 export function MemberList({ members, failed, reload }: Props) {
-  const [selected, setSelected] = useState<string[]>([]);
+  const [selected, setSelected] = useState<string>();
   return (
     <ListBox
       label="Members"
@@ -615,4 +615,4 @@ await Bun.write('public/offline.html', `<!doctype html>${page.toString()}`);
 加上 `fill` 后，页面和窗口一样高，并且会绘制背景。`theme="system"` 不需要 JavaScript 就能跟随设备的浅色或深色设置。这个文件包含所有组件的样式，
 大约 100 KB。出现 500 时让服务器发送它，并让 Service Worker 保存它，以便设备离线时使用。
 
-<!-- translated from: c73cb297ad16 -->
+<!-- translated from: 75fb1cccb9b4 -->

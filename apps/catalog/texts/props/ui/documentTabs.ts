@@ -9,10 +9,10 @@ export default {
     ja: '何が開いているか。読み上げソフト用です。例: `Open files`',
     zh: '其中打开的是什么，供屏幕阅读器使用，例如 `Open files`。',
   },
-  'Called when a tab should close: ask first when it is `unsaved`. `next` is the tab to select then, and undefined after the last one. Left out, the tabs cannot be closed.':
+  'Called when a tab should close: ask first when it is `unsaved`. `next` is the tab to show then, and undefined after the last one. Left out, the tabs cannot be closed.':
     {
-      ja: 'タブを閉じようとしたときに呼ばれます。`unsaved` なら、先に使う人に確認してください。`next` は次に選ぶタブで、最後の 1 つを閉じたあとは undefined です。省くとタブは閉じられません。',
-      zh: '要关闭标签页时调用。如果是 `unsaved`，请先询问用户。`next` 是接下来应选中的标签页，关闭最后一个之后为 undefined。省略时不能关闭标签页。',
+      ja: 'タブを閉じようとしたときに呼ばれます。`unsaved` なら、先に使う人に確認してください。`next` は次に見せるタブで、最後の 1 つを閉じたあとは undefined です。省くとタブは閉じられません。',
+      zh: '要关闭标签页时调用。如果是 `unsaved`，请先询问用户。`next` 是接下来应显示的标签页，关闭最后一个之后为 undefined。省略时不能关闭标签页。',
     },
   'Called with all of them, in the new order. For tabs that also go to other rows, leave it out, and put all rows in one `DragArea`.':
     {

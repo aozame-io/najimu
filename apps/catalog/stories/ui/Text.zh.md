@@ -11,7 +11,7 @@
 
 ## components-text--opened-by-the-app
 
-应用也可以通过 `open` 打开。只有读者打开或关闭时才会调用 `onToggle`。
+应用也可以通过 `open` 打开。只有读者打开或关闭时才会调用 `onOpenChange`。
 
 ## components-text--times
 

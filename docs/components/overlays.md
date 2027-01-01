@@ -41,12 +41,12 @@ An item with `checked` turns something on and off, and leaves the menu open. Whe
 An item with `href` is a link: it goes to a page, and can be opened in a new tab. `tone="danger"` is for what takes something away. An item that
 is `disabled` stays in the list, and the keys pass it by.
 
-To open it with a shortcut, give it `open` and `onToggle`. With one on each of many rows, give the items as a function, which is only called when
+To open it with a shortcut, give it `open` and `onOpenChange`. With one on each of many rows, give the items as a function, which is only called when
 that menu is about to open. `header` is for words above the items. Anything to press belongs in a `Popover` instead: the arrow
 keys of a menu only go from item to item.
 
 ```tsx nocheck
-<Menu label="Actions" open={isOpen} onToggle={setIsOpen} header="3 of 4 checks passed">
+<Menu label="Actions" open={isOpen} onOpenChange={setIsOpen} header="3 of 4 checks passed">
   {() => <MenuItem title="Run again" onClick={run} />}
 </Menu>
 ```
@@ -393,7 +393,7 @@ export default function NoteButton() {
 ```
 
 A function is not called before the panel opens for the first time, which suits a panel on each of many rows. To open it from a
-shortcut, give `open` and `onToggle`. `active` marks the button while something in the panel is in effect, such as a filter. Only eyes
+shortcut, give `open` and `onOpenChange`. `active` marks the button while something in the panel is in effect, such as a filter. Only eyes
 see that, so say it in the label too. A press in an `<iframe>` of the page closes the panel as well.
 
 ```tsx nocheck
@@ -402,7 +402,7 @@ see that, so say it in the label too. A press in an `<iframe>` of the page close
   title="Filter"
   active={count > 0}
   open={isOpen}
-  onToggle={setIsOpen}
+  onOpenChange={setIsOpen}
 >
   {(close) => <TagFilter onDone={close} />}
 </Popover>
@@ -473,9 +473,9 @@ export default function Commands() {
   const [last, setLast] = useState('nothing yet');
   const run = (title: string) => () => setLast(title);
   const commands: Command[] = [
-    { id: 'new', title: 'New order', icon: <PlusIcon />, keys: 'N', onRun: run('New order') },
-    { id: 'find', title: 'Find a customer', icon: <SearchIcon />, onRun: run('Find a customer') },
-    { id: 'dark', title: 'Dark theme', icon: <MoonIcon />, onRun: run('Dark theme') },
+    { id: 'new', title: 'New order', icon: <PlusIcon />, keys: 'N', onClick: run('New order') },
+    { id: 'find', title: 'Find a customer', icon: <SearchIcon />, onClick: run('Find a customer') },
+    { id: 'dark', title: 'Dark theme', icon: <MoonIcon />, onClick: run('Dark theme') },
   ];
 
   useEffect(() => {

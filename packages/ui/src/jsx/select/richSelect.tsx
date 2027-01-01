@@ -35,7 +35,7 @@ import s from '../forms/choose.module.css';
 
 const useWords = /* @__PURE__ */ wordsOf(enCommon);
 
-export type RichSelectProps = LookProps &
+export type RichSelectProps<Id extends string = string> = LookProps &
   FieldFocus &
   LoadProps & {
     /** Given by a `FormField`. */
@@ -46,13 +46,13 @@ export type RichSelectProps = LookProps &
     required?: boolean;
     disabled?: boolean;
     /** What can be chosen, in this order. */
-    items: readonly ListItem[];
+    items: readonly (ListItem & { id: Id })[];
     /** The id of what is chosen. Left out, the control keeps it itself. */
-    value?: string | undefined;
+    value?: Id | undefined;
     /** What is chosen at first, where the app does not keep it. */
-    defaultValue?: string | undefined;
+    defaultValue?: Id | undefined;
     /** Something else was chosen. */
-    onChange?: ((value: string) => void) | undefined;
+    onChange?: ((value: Id) => void) | undefined;
     /** Shown while nothing is chosen, in place of `Choose`. */
     placeholder?: string;
     /** Its name in a form that is sent. */
@@ -63,9 +63,9 @@ export type RichSelectProps = LookProps &
  * One value out of a list, whose items have icons, a second line or groups. For plain text `Select`
  * is better: phones show their own list for it.
  */
-export function RichSelect(props: RichSelectProps) {
+export function RichSelect<Id extends string>(props: RichSelectProps<Id>) {
   const words = useWords();
-  const { value, change, ref } = useOwn<string | undefined, string>(props, undefined);
+  const { value, change, ref } = useOwn<Id | undefined, Id>(props, undefined);
   useFieldFocus(props, ref);
   const {
     id,
@@ -89,13 +89,14 @@ export function RichSelect(props: RichSelectProps) {
   useEffect(() => (open ? showBeside(popup.current, button.current) : undefined), [open]);
   const chosen = items.find((item) => item.id === value);
 
-  const show = (at = value ?? moved(items, undefined, 'first')): void => {
+  const show = (at: string | undefined = value ?? moved(items, undefined, 'first')): void => {
     setActive(at);
     setOpen(true);
   };
   const choose = (item: string | undefined): void => {
     setOpen(false);
-    if (item !== undefined && item !== value) change(item);
+    const next = items.find(({ id: one }) => one === item)?.id;
+    if (next !== undefined && next !== value) change(next);
   };
   const onKeyDown = (e: ListKeyEvent): void => {
     if (e.ctrlKey || e.metaKey) return;

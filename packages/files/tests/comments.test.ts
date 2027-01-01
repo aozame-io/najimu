@@ -180,13 +180,13 @@ test('without comments, only the file is drawn', async () => {
 });
 
 test('the button beside selected text leaves it selected', async () => {
-  const onPress = mock(() => undefined);
-  draw(ui.CommentOffer, { at: { left: '4px', top: '8px' }, onPress });
+  const onClick = mock(() => undefined);
+  draw(ui.CommentOffer, { at: { left: '4px', top: '8px' }, onClick });
   await flush(60);
   const down = new MouseEvent('mousedown', { bubbles: true, cancelable: true });
   one('button').dispatchEvent(down);
   expect(down.defaultPrevented).toBe(true);
   one('button').click();
-  expect(onPress).toHaveBeenCalledTimes(1);
+  expect(onClick).toHaveBeenCalledTimes(1);
   expect(one('button').style.left).toBe('4px');
 });

@@ -156,12 +156,12 @@ export function FontViewer(props: FontViewerProps) {
           id: own,
           title: views[own],
         }))}
-        selected={view}
-        onSelect={setView}
+        value={view}
+        onChange={setView}
       />
       <CommentArea {...noted.area}>
         <div className={s['view']}>
-          <TabPanel tabs={id} selected={view}>
+          <TabPanel tabs={id} value={view}>
             {view === 'sample' ? (
               <FontSample key={family} family={family} info={info} start={start} />
             ) : null}

@@ -123,7 +123,7 @@ export function Members() {
     const before = members;
     setMembers((all) => all.map((one) => (one.id === member.id ? { ...one, role } : one)));
     toast('The role is changed.', {
-      action: { label: 'Undo', onPress: () => setMembers(before) },
+      action: { label: 'Undo', onClick: () => setMembers(before) },
     });
   };
   return (

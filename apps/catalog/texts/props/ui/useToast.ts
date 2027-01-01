@@ -10,10 +10,10 @@ export default {
       ja: '知らせていることがまだ進んでいるとき。輪が回り、同じ `id` の次のトーストが来るまで消えません。',
       zh: '所告知的事情仍在进行：圆环转动，并一直保留到带有相同 `id` 的下一条提示出现。',
     },
-  "A button in it, such as `{ label: 'Undo', onPress: undo }`. The toast then stays until it is closed.":
+  "A button in it, such as `{ label: 'Undo', onClick: undo }`. The toast then stays until it is closed.":
     {
-      ja: "中に置くボタン。例: `{ label: 'Undo', onPress: undo }`。ボタンがあると、閉じるまで消えません。",
-      zh: "其中的按钮，例如 `{ label: 'Undo', onPress: undo }`。有按钮时，会一直显示到被关闭。",
+      ja: "中に置くボタン。例: `{ label: 'Undo', onClick: undo }`。ボタンがあると、閉じるまで消えません。",
+      zh: "其中的按钮，例如 `{ label: 'Undo', onClick: undo }`。有按钮时，会一直显示到被关闭。",
     },
   'How long it stays, in seconds.': { ja: '出ている長さ（秒）。', zh: '显示多久，单位为秒。' },
 };

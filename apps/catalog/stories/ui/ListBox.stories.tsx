@@ -48,14 +48,18 @@ const meta: Meta<ListBoxProps> = {
   parameters: { place: 420 },
   component: ListBox,
   subcomponents: { RichSelect },
-  args: { label: 'Show', items: PLACES, value: ['docs'] },
+  args: { label: 'Show', items: PLACES, value: 'docs' },
   argTypes: { items: { control: false } },
 };
 export default meta;
 
-function List({ value: first, ...props }: ListBoxProps) {
-  const [selected, setSelected] = useState(first ?? []);
-  return <ListBox {...props} value={selected} onChange={setSelected} />;
+function One({ items, label }: ListBoxProps) {
+  const [value, setValue] = useState('docs');
+  return <ListBox label={label} items={items} value={value} onChange={setValue} />;
+}
+function Any({ items, label }: ListBoxProps) {
+  const [value, setValue] = useState(['docs']);
+  return <ListBox label={label} items={items} multiple value={value} onChange={setValue} />;
 }
 function Closed() {
   const [value, setValue] = useState<string | undefined>(undefined);
@@ -76,7 +80,7 @@ function Closed() {
 }
 
 export const Default: StoryObj<ListBoxProps> = {
-  render: (args) => <List {...args} />,
+  render: (args) => <One {...args} />,
   play: inEnglish(async ({ canvas, userEvent }) => {
     const option = (name: RegExp) => canvas.getByRole('option', { name });
     await userEvent.click(option(/^Canvas/u));
@@ -85,8 +89,7 @@ export const Default: StoryObj<ListBoxProps> = {
   }),
 };
 export const Several: StoryObj<ListBoxProps> = {
-  args: { multiple: true },
-  render: (args) => <List {...args} />,
+  render: (args) => <Any {...args} />,
   play: inEnglish(async ({ canvas, userEvent }) => {
     await userEvent.tab();
     await userEvent.keyboard('t');

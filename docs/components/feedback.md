@@ -63,7 +63,7 @@ function ArchiveButton() {
       onClick={() =>
         toast('The order is archived.', {
           tone: 'success',
-          action: { label: 'Undo', onPress: () => toast('The order is back.') },
+          action: { label: 'Undo', onClick: () => toast('The order is back.') },
         })
       }
     >
@@ -509,7 +509,7 @@ import { useState } from 'react';
 type Props = { members: ListItem[] | undefined; failed: boolean; reload: () => void };
 
 export function MemberList({ members, failed, reload }: Props) {
-  const [selected, setSelected] = useState<string[]>([]);
+  const [selected, setSelected] = useState<string>();
   return (
     <ListBox
       label="Members"

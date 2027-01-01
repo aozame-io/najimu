@@ -115,7 +115,7 @@ export function Toasts({ children }: { children?: ReactNode }) {
                       onClick={(e: { currentTarget: EventTarget | null }) => {
                         const { currentTarget } = e;
                         giveFocusBack(currentTarget);
-                        action.onPress();
+                        action.onClick();
                         const toast =
                           currentTarget instanceof Element
                             ? currentTarget.closest<HTMLElement>('[data-toast]')

@@ -136,8 +136,8 @@ test('a disclosure with a heading says whether it is open; one without leaves it
 test('a disclosure tells what the reader does, once, and not that it starts open', async () => {
   const first = mock<(open: boolean) => void>();
   const later = mock<(open: boolean) => void>();
-  const more = (open: boolean, onToggle: (open: boolean) => void): ComponentChildren =>
-    jsx(ui.Disclosure, { title: 'Why?', open, onToggle, children: 'So.' });
+  const more = (open: boolean, onOpenChange: (open: boolean) => void): ComponentChildren =>
+    jsx(ui.Disclosure, { title: 'Why?', open, onOpenChange, children: 'So.' });
   const box = draw(more(true, first));
   const details = box.querySelector('details');
   const says = (): unknown => fire(details, new Event('toggle'));

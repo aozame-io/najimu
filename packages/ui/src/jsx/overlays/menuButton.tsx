@@ -12,7 +12,7 @@ import b from '../../shared/button.module.css';
 import m from '../../shared/menu.module.css';
 import s from './menuButton.module.css';
 
-export type MenuProps = Pick<MenuDetailsProps, 'open' | 'onToggle'> & {
+export type MenuProps = Pick<MenuDetailsProps, 'open' | 'onOpenChange'> & {
   /** The text of the button. */
   label: string;
   /** Shown in place of the label, which becomes the accessible name and the tooltip. */
@@ -41,7 +41,7 @@ const isMaker = (children: MenuProps['children']): children is () => ReactNode =
  * Arrows, Home, End and letters move in it; Escape, Tab or a click elsewhere closes it.
  */
 export function Menu(props: MenuProps) {
-  const { label, icon, align = 'start', size, header, open, onToggle, children } = props;
+  const { label, icon, align = 'start', size, header, open, onOpenChange, children } = props;
   const name = icon === undefined ? undefined : label;
   const headerId = useId();
   const ref = useRef<HTMLElement>(null);
@@ -62,9 +62,9 @@ export function Menu(props: MenuProps) {
     <MenuDetails
       floats={align}
       open={open}
-      onToggle={(isOpen) => {
+      onOpenChange={(isOpen) => {
         if (isLazy && isOpen) draw();
-        onToggle?.(isOpen);
+        onOpenChange?.(isOpen);
       }}
     >
       <summary

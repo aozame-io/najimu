@@ -41,7 +41,7 @@ const FIRST: readonly Member[] = [
 ];
 
 function Invite({ id, onInvite }: { id: string; onInvite: (member: Member) => void }) {
-  const [team, setTeam] = useState<ListItem>();
+  const [team, setTeam] = useState<string>();
   const [joined, setJoined] = useState<string>();
   const [error, setError] = useState('');
   return (
@@ -146,7 +146,7 @@ function Members() {
     );
     setMembers((all) => all.filter(({ id }) => id !== asked?.id));
     toast('The member is removed.', {
-      action: { label: 'Undo', onPress: () => setMembers(members) },
+      action: { label: 'Undo', onClick: () => setMembers(members) },
     });
   };
   return (

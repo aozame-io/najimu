@@ -43,7 +43,7 @@ export function Packing() {
   const remove = (id: string, title: string): void => {
     const before = things;
     setThings((all) => all.filter((thing) => thing.id !== id));
-    toast(t.removed(title), { action: { label: t.undo, onPress: () => setThings(before) } });
+    toast(t.removed(title), { action: { label: t.undo, onClick: () => setThings(before) } });
   };
   return (
     <Stack>

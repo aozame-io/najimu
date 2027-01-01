@@ -32,7 +32,7 @@ const useWords = /* @__PURE__ */ wordsOf(enCommon);
 
 export type Command = ListItem & {
   /** Does it. The palette has closed by then. */
-  onRun: () => void;
+  onClick: () => void;
   /** Its shortcut, written for the platform. */
   keys?: string;
 };
@@ -110,7 +110,7 @@ export function CommandPalette({
     document.querySelector<HTMLDialogElement>(`dialog#${CSS.escape(id)}`);
   const run = (command: Command): void => {
     dialogOf()?.close();
-    command.onRun();
+    command.onClick();
   };
   const closed = (): void => {
     empty();

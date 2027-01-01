@@ -92,21 +92,21 @@ describe('a tab that cannot be chosen', () => {
   const tabs = (): HTMLButtonElement[] => all('[role="tab"]') as HTMLButtonElement[];
   test('is off, and a press on it chooses nothing', () => {
     const chosen = mock();
-    draw(ui.Tabs, { label: 'Views', items, selected: 'b', onSelect: chosen });
+    draw(ui.Tabs, { label: 'Views', items, value: 'b', onChange: chosen });
     expect(tabs().map((tab) => tab.disabled)).toEqual([true, false, true]);
     tabs()[0]?.click();
     expect(chosen).not.toHaveBeenCalled();
   });
   test('with none selected, the Tab key gets in at the first one that can be', () => {
-    draw(ui.Tabs, { label: 'Views', items, selected: undefined, onSelect: () => undefined });
+    draw(ui.Tabs, { label: 'Views', items, value: undefined, onChange: () => undefined });
     expect(tabs().map((tab) => tab.tabIndex)).toEqual([-1, 0, -1]);
   });
   test('the arrows pass it', () => {
     draw(ui.Tabs, {
       label: 'Views',
       items: [...items, { id: 'd', title: 'D' }],
-      selected: 'b',
-      onSelect: () => undefined,
+      value: 'b',
+      onChange: () => undefined,
     });
     tabs()[1]?.focus();
     tabs()[1]?.dispatchEvent(new KeyboardEvent('keydown', { key: 'ArrowRight', bubbles: true }));

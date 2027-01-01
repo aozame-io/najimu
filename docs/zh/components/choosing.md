@@ -252,7 +252,7 @@ const VIEWS: ListItem[] = [
 ];
 
 export default function Views() {
-  const [selected, setSelected] = useState(['list']);
+  const [selected, setSelected] = useState('list');
   return <ListBox label="View" items={VIEWS} value={selected} onChange={setSelected} />;
 }
 ```
@@ -282,8 +282,8 @@ const texts = {
 };
 
 export default function Countries() {
-  const [home, setHome] = useState<ListItem>();
-  const [visited, setVisited] = useState<ListItem[]>([]);
+  const [home, setHome] = useState<string>();
+  const [visited, setVisited] = useState<string[]>([]);
   return (
     <Stack>
       <FormField label="Home">
@@ -309,7 +309,7 @@ import { ComboBox, FormField, type ListItem } from '@najimu/ui/react';
 import { useEffect, useState } from 'react';
 
 export function PersonField({ find }: { find: (text: string) => Promise<ListItem[]> }) {
-  const [person, setPerson] = useState<ListItem>();
+  const [person, setPerson] = useState<string>();
   const [text, setText] = useState('');
   const [found, setFound] = useState<{ text: string; items: ListItem[] }>({ text: '', items: [] });
 
@@ -360,7 +360,7 @@ const TAGS: ListItem[] = [
 ];
 
 export default function TagField() {
-  const [tags, setTags] = useState<ListItem[]>(TAGS.slice(0, 1));
+  const [tags, setTags] = useState(['design']);
   return (
     <FormField label="Tags" hint="Up to 5">
       {(control) => (
@@ -441,4 +441,4 @@ export default function Review() {
 
 <!-- props: Rating -->
 
-<!-- translated from: 24e74a6b3768 -->
+<!-- translated from: dba0fa6f0e4f -->

@@ -180,8 +180,8 @@ export default function Inbox() {
           <SwipeActions
             label={`Actions for ${mail}`}
             actions={[
-              { label: 'Archive', icon: <ArchiveIcon />, onPress: () => take(mail) },
-              { label: 'Delete', icon: <TrashIcon />, tone: 'danger', onPress: () => take(mail) },
+              { label: 'Archive', icon: <ArchiveIcon />, onClick: () => take(mail) },
+              { label: 'Delete', icon: <TrashIcon />, tone: 'danger', onClick: () => take(mail) },
             ]}
           >
             <div style={{ padding: 'var(--najimu-space-l) var(--najimu-space-m)' }}>{mail}</div>
@@ -197,7 +197,7 @@ export default function Inbox() {
 - 行の終わりのボタンでも操作が出て、Escape で行が元に戻ります。マウス、キーボード、スクリーンリーダーではスワイプしなくて済みます。
   `label` はそのボタンの名前なので、どの行の操作かを書いてください
 - 操作は 1 つから 3 つで、それぞれに言葉を付けます。最後の操作が端に来て、最初に指が届きます
-- `onPress` はすぐに動きます。取り消せないことは [`ConfirmDialog`](./components/overlays.md#ask-before-you-delete) で先に聞くか、
+- `onClick` はすぐに動きます。取り消せないことは [`ConfirmDialog`](./components/overlays.md#ask-before-you-delete) で先に聞くか、
   先に実行して `Toast` に「元に戻す」を置きます
 - 端まで押しても操作は実行されません。操作が出るだけです
 
@@ -250,4 +250,4 @@ CSS で変数を書きます。
 
 **まだ確かめていないこと:** 本物の iPhone と Android のスマホでは試していません。端末の端と画面のキーボードは、実機が無いと試せません。
 
-<!-- translated from: 542bf3129f1e -->
+<!-- translated from: 4d8e1f570048 -->

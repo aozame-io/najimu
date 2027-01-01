@@ -38,14 +38,14 @@ describe('adding what is not in the list', () => {
     const onCreate = mock((text: string): ListItem | undefined => ({ id: text, title: text }));
     const onChange = mock();
     const App = () => {
-      const [value, setValue] = useState<readonly ListItem[]>([]);
+      const [value, setValue] = useState<readonly string[]>([]);
       return jsx(ui.MultiSelect, {
         'aria-label': 'Tags',
         items: TAGS,
         onCreate,
         value,
-        onChange: (next: ListItem[]) => {
-          onChange(next.map(({ id }) => id));
+        onChange: (next: string[]) => {
+          onChange(next);
           setValue(next);
         },
         ...more,
@@ -145,7 +145,7 @@ describe('adding what is not in the list', () => {
     );
     await type('jazz');
     await press(input(), 'Enter');
-    expect(onChange.mock.calls).toEqual([[{ id: 'new-jazz', title: 'jazz' }]]);
+    expect(onChange.mock.calls).toEqual([['new-jazz', { id: 'new-jazz', title: 'jazz' }]]);
     expect(input().value).toBe('jazz');
     expect(open.size).toBe(0);
     expect((get('input[name="genre"]') as HTMLInputElement).value).toBe('new-jazz');
@@ -158,7 +158,7 @@ test('with max, the others are off until one is taken away', async () => {
     jsx(ui.MultiSelect, {
       'aria-label': 'Tags',
       items: TAGS,
-      defaultValue: TAGS.slice(0, 1),
+      defaultValue: ['music'],
       max: 1,
       onCreate: (text: string) => ({ id: text, title: text }),
       onChange,
@@ -175,7 +175,7 @@ test('with max, the others are off until one is taken away', async () => {
   await press(input(), 'Enter');
   await type('');
   await press(input(), 'ArrowDown', 'Enter');
-  expect(onChange.mock.calls).toEqual([[[]]]);
+  expect(onChange.mock.calls).toEqual([[[], []]]);
   expect(off()).toEqual(['Old']);
 });
 

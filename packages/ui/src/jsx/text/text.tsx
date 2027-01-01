@@ -19,7 +19,7 @@ export type DisclosureProps = {
   /** Whether it starts open. The browser opens and closes it. */
   open?: boolean;
   /** Told when the reader opens or closes it, not when `open` does. */
-  onToggle?: ((open: boolean) => void) | undefined;
+  onOpenChange?: ((open: boolean) => void) | undefined;
   /** Of its title: `s` for a narrow panel. What is in it stays as it is. */
   size?: Size | undefined;
   /** For its place on the page. */
@@ -34,7 +34,7 @@ export function Disclosure({
   level,
   name,
   open = false,
-  onToggle,
+  onOpenChange,
   size,
   className,
   children,
@@ -56,10 +56,10 @@ export function Disclosure({
     };
   }, [level]);
   const knownRef = useRef(open);
-  const toldRef = useRef(onToggle);
+  const toldRef = useRef(onOpenChange);
   useEffect(() => {
-    toldRef.current = onToggle;
-  }, [onToggle]);
+    toldRef.current = onOpenChange;
+  }, [onOpenChange]);
   // Before the event for the change of `open`, which comes soon after it
   useLayoutEffect(() => {
     knownRef.current = open;

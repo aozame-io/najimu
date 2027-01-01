@@ -46,7 +46,6 @@ import {
   Tooltip,
   VisuallyHidden,
   type DateRange,
-  type ListItem,
 } from '../../src/jsx/index';
 
 type UseState = <T>(first: T) => [T, (next: T) => void];
@@ -74,8 +73,8 @@ export function createGallery(useState: UseState) {
     const [page, setPage] = useState(2);
     const [tags, setTags] = useState(['new', 'docs']);
     const [toast, setToast] = useState(true);
-    const [one, setOne] = useState<ListItem | undefined>(undefined);
-    const [some, setSome] = useState<ListItem[]>([]);
+    const [one, setOne] = useState<string | undefined>(undefined);
+    const [some, setSome] = useState<string[]>([]);
     const [rich, setRich] = useState('Apple');
     const [listed, setListed] = useState<string[]>([]);
     const [day, setDay] = useState<string | undefined>('2026-12-31');
@@ -136,7 +135,7 @@ export function createGallery(useState: UseState) {
           title="Commands"
           searchLabel="Find a command"
           countText={String}
-          commands={[{ id: 'size', title: 'Large', onRun: () => setSize('l') }]}
+          commands={[{ id: 'size', title: 'Large', onClick: () => setSize('l') }]}
         />
         <Fieldset legend="Files" hint="PNG">
           <FileField aria-label="Pictures" />
@@ -218,9 +217,7 @@ export function createGallery(useState: UseState) {
         <output>
           {JSON.stringify({ words, copies, volume, price, size, bold, page, tags, toast })}
         </output>
-        <output id="chosen">
-          {JSON.stringify([one?.id ?? null, some.map(({ id }) => id), rich, listed])}
-        </output>
+        <output id="chosen">{JSON.stringify([one ?? null, some, rich, listed])}</output>
         <output id="days">
           {JSON.stringify([
             day ?? null,

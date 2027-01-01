@@ -95,7 +95,7 @@ export function PdfPages(props: PdfPagesProps) {
         {noted.offer === undefined ? null : (
           <CommentOffer
             at={noted.offer}
-            onPress={() => {
+            onClick={() => {
               const place = marksRef.current?.selected();
               if (place !== undefined) noted.state.start(place);
             }}

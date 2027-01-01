@@ -6,7 +6,7 @@ import { expect, fn, waitFor } from '@soroe/soroe/test';
 
 import { inEnglish } from '../shared/language';
 
-type Args = CommandPaletteProps & { id: string; onRun: () => void };
+type Args = CommandPaletteProps & { id: string; onClick: () => void };
 
 /**
  * Find anything the app can do by its name, and run it.
@@ -23,23 +23,30 @@ const meta: Meta<Args> = {
     id: 'commands',
     title: 'Commands',
     searchLabel: 'Find a command',
-    onRun: fn(),
+    onClick: fn(),
   },
-  render: ({ onRun, ...args }) => (
+  render: ({ onClick, ...args }) => (
     <>
       <Button opens={args.id}>Commands…</Button>
       <CommandPalette
         {...args}
         commands={[
-          { id: 'new', title: 'New story', icon: <PlusIcon />, keys: 'N', group: 'Stories', onRun },
-          { id: 'copy', title: 'Copy the link', icon: <LinkIcon />, group: 'Stories', onRun },
+          {
+            id: 'new',
+            title: 'New story',
+            icon: <PlusIcon />,
+            keys: 'N',
+            group: 'Stories',
+            onClick,
+          },
+          { id: 'copy', title: 'Copy the link', icon: <LinkIcon />, group: 'Stories', onClick },
           {
             id: 'dark',
             title: 'Dark theme',
             icon: <MoonIcon />,
             keywords: 'night',
             group: 'View',
-            onRun,
+            onClick,
           },
         ]}
       />
@@ -57,7 +64,7 @@ export const Default: StoryObj<Args> = {
     await userEvent.type(field, 'night');
     await waitFor(() => expect(canvas.getAllByRole('option')).toHaveLength(1));
     await userEvent.keyboard('{Enter}');
-    await expect(args.onRun).toHaveBeenCalledOnce();
+    await expect(args.onClick).toHaveBeenCalledOnce();
     await waitFor(() => expect(button).toHaveFocus());
   }),
 };

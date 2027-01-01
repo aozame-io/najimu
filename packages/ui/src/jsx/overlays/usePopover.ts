@@ -5,23 +5,23 @@ import { holdPopover } from './popup';
 const FIRST = ':is(a[href], button, input, select, textarea, [tabindex="0"]):not(:disabled)';
 
 /** For one that the app can open and close too. */
-type ByApp = { open?: boolean | undefined; onToggle?: ((open: boolean) => void) | undefined };
+type ByApp = { open?: boolean | undefined; onOpenChange?: ((open: boolean) => void) | undefined };
 
 /**
  * For a `popover` that the browser opens, beside the element before it. Draw what is in it only when it
  * `wasOpen`: a page can have hundreds of them, and most stay closed.
  */
-export function usePopover(align: 'start' | 'center' | 'end', { open, onToggle }: ByApp = {}) {
+export function usePopover(align: 'start' | 'center' | 'end', { open, onOpenChange }: ByApp = {}) {
   const ref = useRef<HTMLDivElement>(null);
   /** It is on the screen: what is in it can have the focus. */
   const [isOpen, setIsOpen] = useState(false);
   const [wasOpen, setWasOpen] = useState(false);
   /** What the app knows of it: it is only told what it did not do. */
   const knownRef = useRef(false);
-  const toldRef = useRef(onToggle);
+  const toldRef = useRef(onOpenChange);
   useEffect(() => {
-    toldRef.current = onToggle;
-  }, [onToggle]);
+    toldRef.current = onOpenChange;
+  }, [onOpenChange]);
   useEffect(() => {
     const panel = ref.current;
     if (panel === null) return undefined;

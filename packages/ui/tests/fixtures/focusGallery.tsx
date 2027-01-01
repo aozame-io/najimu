@@ -62,7 +62,7 @@ export function createFocusGallery(useState: UseState) {
               {...of('MultiSelect')}
               aria-label="3"
               items={ITEMS}
-              defaultValue={ITEMS}
+              defaultValue={ITEMS.map(({ id }) => id)}
               required
             />
             <SearchBox {...of('SearchBox')} aria-label="4" items={ITEMS} />

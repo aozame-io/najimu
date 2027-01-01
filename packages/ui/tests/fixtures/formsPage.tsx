@@ -112,13 +112,8 @@ export function createPage(useState: UseState) {
           <TextField aria-label="text" name="text" defaultValue="hi" />
           <RichSelect aria-label="rich" name="rich" items={ITEMS} defaultValue="a" />
           <TreeSelect aria-label="tree" name="tree" items={TREE} defaultValue="x" />
-          <ComboBox aria-label="combo" name="combo" items={ITEMS} defaultValue={ITEMS[0]} />
-          <MultiSelect
-            aria-label="multi"
-            name="multi"
-            items={ITEMS}
-            defaultValue={ITEMS.slice(0, 2)}
-          />
+          <ComboBox aria-label="combo" name="combo" items={ITEMS} defaultValue="a" />
+          <MultiSelect aria-label="multi" name="multi" items={ITEMS} defaultValue={['a', 'b']} />
           <ListBox label="list" name="list" items={ITEMS} multiple defaultValue={['c']} />
           <SegmentedControl label="segment" name="segment" items={ITEMS} defaultValue="b" />
           <SegmentedControl label="nameless" items={ITEMS} defaultValue="b" />

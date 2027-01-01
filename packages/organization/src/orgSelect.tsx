@@ -15,7 +15,7 @@ const useWords = /* @__PURE__ */ wordsOf(enEditor);
 
 export type OrgSelectProps = Omit<
   ComboBoxProps,
-  'items' | 'value' | 'defaultValue' | 'onChange' | 'onCreate' | 'onSearch'
+  'items' | 'value' | 'defaultValue' | 'onChange' | 'chosenItem' | 'onCreate' | 'onSearch'
 > & {
   /** The departments and the people to choose from. */
   org: OrgData;
@@ -57,10 +57,11 @@ export function OrgSelect(props: OrgSelectProps) {
       <ComboBox
         {...field}
         items={items}
-        value={value === undefined || value === '' ? undefined : itemOf(value)}
-        onChange={(item) => {
-          change(item?.id);
-          onChange?.(item?.id, item);
+        value={value}
+        chosenItem={value === undefined ? undefined : itemOf(value)}
+        onChange={(id, item) => {
+          change(id);
+          onChange?.(id, item);
         }}
       />
     </span>

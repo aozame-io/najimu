@@ -167,8 +167,9 @@ export function MemberForm(
           <ComboBox
             {...control}
             items={titlesOf(org).map(asItem)}
-            value={title === '' ? undefined : asItem(title)}
-            onChange={(item) => setTitle(item?.title ?? '')}
+            value={title}
+            chosenItem={asItem(title)}
+            onChange={(id = '') => setTitle(id)}
             onCreate={asItem}
           />
         )}

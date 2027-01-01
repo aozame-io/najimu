@@ -28,7 +28,7 @@ type ComboOptions<T extends ListItem> = {
   /** It is not known yet what there is, or no more can be chosen. */
   noCreate?: boolean;
   /** What is chosen, which `items` may not have. */
-  chosen?: readonly T[];
+  chosen?: readonly ListItem[];
   /** Enter while nothing is under the arrows: the way to try again without a mouse. */
   onNone?: (() => void) | undefined;
   /** Stays open for the next one. */
@@ -54,7 +54,7 @@ export function useCombo<T extends ListItem>(o: ComboOptions<T>) {
 
   const shown = text === undefined || o.onSearch !== undefined ? o.items : matching(o.items, text);
   const typed = o.onCreate === undefined ? '' : (text ?? '').trim();
-  const isTyped = (item: T): boolean => plain(item.title) === plain(typed);
+  const isTyped = (item: ListItem): boolean => plain(item.title) === plain(typed);
   const canCreate =
     typed !== '' && o.noCreate !== true && ![...shown, ...(o.chosen ?? [])].some(isTyped);
   const line = canCreate ? { ...o.newLine(typed), id: NEW } : undefined;

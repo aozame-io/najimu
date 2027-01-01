@@ -104,7 +104,7 @@ function ByTheApp() {
     <Stack>
       <Button onClick={() => setOpen(true)}>Open it from here</Button>
       <Muted>{open ? 'It is open' : 'It is closed'}</Muted>
-      <Popover label="Size…" title="Size" open={open} onToggle={setOpen}>
+      <Popover label="Size…" title="Size" open={open} onOpenChange={setOpen}>
         {(close) => <Button onClick={close}>Done</Button>}
       </Popover>
     </Stack>

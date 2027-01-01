@@ -1,12 +1,12 @@
 /** The descriptions of the props in tabs of ui. */
 export default {
+  'The id of the tab that shows, as in its `Tabs`. It names the view.': {
+    ja: '見せているタブの id。`Tabs` に渡すものと同じです。中身の名前になります。',
+    zh: '当前显示的标签页的 id，与 `Tabs` 中的相同。它是视图的名称。',
+  },
   'The `id` of the `Tabs` or the `DocumentTabs`.': {
     ja: '`Tabs` か `DocumentTabs` の `id`。',
     zh: '`Tabs` 或 `DocumentTabs` 的 `id`。',
-  },
-  'The selected tab, which names the view.': {
-    ja: '選んだタブ。中身の名前になります。',
-    zh: '选中的标签页，它是视图的名称。',
   },
   'What the tabs switch, for screen readers.': {
     ja: 'タブが何を切り替えるか。読み上げソフト用です。',

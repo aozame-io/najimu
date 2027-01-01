@@ -203,8 +203,8 @@ describe('a Popover that the app opens', () => {
   test('is told what the user does, and not what it did', async () => {
     const told: boolean[] = [];
     const show = async (isOpen?: boolean): Promise<void> => {
-      const onToggle = (now: boolean): void => void told.push(now);
-      const props = { label: 'Size…', title: 'Size', open: isOpen, onToggle };
+      const onOpenChange = (now: boolean): void => void told.push(now);
+      const props = { label: 'Size…', title: 'Size', open: isOpen, onOpenChange };
       draw(jsx(ui.Popover, { ...props, children: () => jsx('button', { children: 'Done' }) }));
       await flush(60);
     };

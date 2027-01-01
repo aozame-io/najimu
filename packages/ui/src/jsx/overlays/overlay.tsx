@@ -86,11 +86,11 @@ export type PopoverProps = {
   active?: boolean | undefined;
   /**
    * Opens and closes it from the app, for a shortcut: the focus goes to the first control in it. Give it
-   * `onToggle` too, and keep what that says. Left out, only the button opens it.
+   * `onOpenChange` too, and keep what that says. Left out, only the button opens it.
    */
   open?: boolean | undefined;
   /** Told when the user opens or closes it, not when `open` does. */
-  onToggle?: ((open: boolean) => void) | undefined;
+  onOpenChange?: ((open: boolean) => void) | undefined;
   /**
    * What is in it. A function gets what closes it: `(close) => <Button onClick={close}>Done</Button>`. It is
    * not called before the panel opens for the first time.
@@ -103,9 +103,18 @@ export type PopoverProps = {
  * reach. Escape or a press elsewhere, also in a frame, closes it. For actions use `Menu`, for what has to be answered `Dialog`.
  */
 export function Popover(props: PopoverProps) {
-  const { label, icon, title, align = 'start', active = false, open, onToggle, children } = props;
+  const {
+    label,
+    icon,
+    title,
+    align = 'start',
+    active = false,
+    open,
+    onOpenChange,
+    children,
+  } = props;
   const id = useId();
-  const { ref, wasOpen } = usePopover(align, { open, onToggle });
+  const { ref, wasOpen } = usePopover(align, { open, onOpenChange });
   // The browser gives the focus back to the button
   const close = (): void => closePopover(id);
   // The browser opens it, gives the focus back, and tells screen readers that the button opens it

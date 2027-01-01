@@ -163,12 +163,12 @@ export type MenuDetailsProps = {
   /** Lays the list over the page, lined up with this side of the button. Left out, the CSS places it. */
   floats?: 'start' | 'end';
   /**
-   * Opens and closes it from the app, for a shortcut: the focus goes to the first item. Give it `onToggle`
+   * Opens and closes it from the app, for a shortcut: the focus goes to the first item. Give it `onOpenChange`
    * too, and keep what that says. Left out, only the button opens it.
    */
   open?: boolean | undefined;
   /** Told when the user opens or closes it, not when `open` does. */
-  onToggle?: ((open: boolean) => void) | undefined;
+  onOpenChange?: ((open: boolean) => void) | undefined;
   /** The `<summary>`, which is the button, and a `MenuBody`. */
   children: ReactNode;
 };
@@ -177,14 +177,14 @@ export type MenuDetailsProps = {
  * `<details>` as a menu: its `<summary>` opens it; Escape, a click elsewhere and Tab close it. With
  * `floats` the list lies over the page, so that a box that scrolls, such as a table, does not cut it off.
  */
-export function MenuDetails({ floats, open, onToggle, children }: MenuDetailsProps) {
+export function MenuDetails({ floats, open, onOpenChange, children }: MenuDetailsProps) {
   const ref = useRef<HTMLDetailsElement>(null);
   useEffect(() => (ref.current === null ? undefined : holdMenu(ref.current, floats)), [floats]);
   const knownRef = useRef(false);
-  const toldRef = useRef(onToggle);
+  const toldRef = useRef(onOpenChange);
   useEffect(() => {
-    toldRef.current = onToggle;
-  }, [onToggle]);
+    toldRef.current = onOpenChange;
+  }, [onOpenChange]);
   useEffect(() => {
     const details = ref.current;
     const tell = (): void => {

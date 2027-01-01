@@ -31,16 +31,16 @@ describe('toasts', () => {
   const shown = (): string | null => one('[role="status"]').textContent;
 
   test('what is undone is done once, and its toast goes', async () => {
-    const onPress = mock((): void => undefined);
+    const onClick = mock((): void => undefined);
     const toast = await toasts();
-    toast('Deleted', { action: { label: 'Undo', onPress } });
+    toast('Deleted', { action: { label: 'Undo', onClick } });
     toast('Saved');
     await flush();
     all('button')
       .find((el) => el.textContent === 'Undo')
       ?.click();
     await flush();
-    expect(onPress).toHaveBeenCalledTimes(1);
+    expect(onClick).toHaveBeenCalledTimes(1);
     expect(shown()).toBe('Saved');
   });
 

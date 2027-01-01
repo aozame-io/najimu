@@ -237,8 +237,8 @@ export default function OrderTabs() {
   const [view, setView] = useState<'items' | 'history'>('items');
   return (
     <Stack>
-      <Tabs id="order" label="Order" items={VIEWS} selected={view} onSelect={setView} />
-      <TabPanel tabs="order" selected={view}>
+      <Tabs id="order" label="Order" items={VIEWS} value={view} onChange={setView} />
+      <TabPanel tabs="order" value={view}>
         {view === 'items' ? 'Two coffees and a cake' : 'Ordered on December 22'}
       </TabPanel>
     </Stack>
@@ -268,8 +268,8 @@ export default function SideTabs() {
   const [part, setPart] = useState<Part>('general');
   return (
     <Stack row align="start" gap="l" style={{ alignItems: 'flex-start' }}>
-      <Tabs vertical id="shop" label="Shop" items={PARTS} selected={part} onSelect={setPart} />
-      <TabPanel tabs="shop" selected={part}>
+      <Tabs vertical id="shop" label="Shop" items={PARTS} value={part} onChange={setPart} />
+      <TabPanel tabs="shop" value={part}>
         {PARTS.find(({ id }) => id === part)?.title}
       </TabPanel>
     </Stack>
@@ -337,8 +337,8 @@ export default function OpenFiles() {
         id="files"
         label="Open files"
         items={files}
-        selected={open}
-        onSelect={setOpen}
+        value={open}
+        onChange={setOpen}
         onOrder={setFiles}
         onClose={(id, next) => {
           setFiles(files.filter((file) => file.id !== id));
@@ -348,7 +348,7 @@ export default function OpenFiles() {
       {open === undefined ? (
         'No file is open'
       ) : (
-        <TabPanel tabs="files" selected={open}>
+        <TabPanel tabs="files" value={open}>
           {files.find(({ id }) => id === open)?.title}
         </TabPanel>
       )}
@@ -393,7 +393,7 @@ export default function OpenFiles() {
 
 ## 展开和收起（Accordion、Disclosure） {#open-and-close}
 
-`Disclosure` 隐藏只有部分读者需要的细节。`Accordion` 把几个放在一起。使用相同的 `name` 时，浏览器只让其中一个保持打开。两者都不需要 JavaScript。读者打开或关闭时会调用 `onToggle`。
+`Disclosure` 隐藏只有部分读者需要的细节。`Accordion` 把几个放在一起。使用相同的 `name` 时，浏览器只让其中一个保持打开。两者都不需要 JavaScript。读者打开或关闭时会调用 `onOpenChange`。
 
 ```tsx file=src/Questions.tsx live
 import { Accordion, Disclosure } from '@najimu/ui/react';
@@ -414,4 +414,4 @@ export default function Questions() {
 
 <!-- props: Disclosure Accordion -->
 
-<!-- translated from: 2616824b4ea9 -->
+<!-- translated from: 6a8836f02520 -->

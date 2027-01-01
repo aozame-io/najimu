@@ -112,7 +112,7 @@ const AMOUNTS = [
 function InParts() {
   const [state, setState] = useState('error');
   const [amount, setAmount] = useState('none');
-  const [selected, setSelected] = useState<string[]>([]);
+  const [selected, setSelected] = useState<string | undefined>(undefined);
   const [expanded, setExpanded] = useState<string[]>(['docs']);
   const hasItems = state === 'ready' || (amount === 'some' && state !== 'empty');
   const load = {
@@ -227,7 +227,7 @@ export const Shapes: StoryObj<LoadingProps> = {
 
 function Search() {
   const [items, setItems] = useState<readonly ListItem[]>([]);
-  const [value, setValue] = useState<ListItem | undefined>(undefined);
+  const [value, setValue] = useState<string | undefined>(undefined);
   const [state, setState] = useState<'ready' | 'loading' | 'failed'>('ready');
   const [text, setText] = useState('');
   /** A search fails until it is tried again, as a network does, however slowly the words are typed. */

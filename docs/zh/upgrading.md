@@ -2,6 +2,29 @@
 
 使用新版本时，应用需要修改什么。没有列出的版本不需要修改。每个版本新增的内容请看[新增内容](./whats-new.md)。
 
+## 0.3.0 {#new-in-030}
+
+请把应用使用的所有 `@najimu` 软件包一起升级到 0.3.0，让它们的版本一致。
+
+这个版本让值的形式和事件的名称在所有组件中保持一致。在 TypeScript 应用中，需要修改的地方都会由 TypeScript 指出；在 JavaScript 应用中，请搜索“之前”一列中的名称。
+
+| 之前                                                    | 之后                                                                                     | 原因                                                                                    |
+| ------------------------------------------------------- | ---------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------- |
+| `<ComboBox value={person} onChange={setPerson}>`        | `<ComboBox value={person?.id} onChange={(id, person) => setPerson(person)}>`             | 所有用于选择的组件现在都保存 id，与 `Select`、`RichSelect` 一样。项目作为第二个参数传入 |
+| `<MultiSelect value={tags} onChange={setTags}>`         | `<MultiSelect value={tags.map(({ id }) => id)} onChange={(ids, tags) => setTags(tags)}>` | 所有用于选择的组件现在都保存 id，与 `Select`、`RichSelect` 一样。项目作为第二个参数传入 |
+| `<ComboBox onSearch={find} value={person}>`             | `<ComboBox onSearch={find} value={person?.id} chosenItem={person}>`                      | `items` 中可能没有所选的内容。不传时，在找到该项目之前输入框显示 id                     |
+| `<ListBox value={['list']} onChange={([id]) => f(id)}>` | `<ListBox value="list" onChange={f}>`                                                    | 选一个就是一个 id。使用 `multiple` 时仍为数组                                           |
+| `<Tabs selected={x} onSelect={f}>`                      | `<Tabs value={x} onChange={f}>`                                                          | 它保存并改变一个值，与 `SegmentedControl` 一样                                          |
+| `<TabPanel selected={x}>`                               | `<TabPanel value={x}>`                                                                   | 同上                                                                                    |
+| `<DocumentTabs selected={x} onSelect={f}>`              | `<DocumentTabs value={x} onChange={f}>`                                                  | 同上                                                                                    |
+| `Disclosure`、`Menu`、`Popover` 的 `onToggle={f}`       | `onOpenChange={f}`                                                                       | 打开和关闭时都会调用，与 `onAsideOpenChange` 的说法一致                                 |
+| `CommandPalette` 的 `{ id, title, onRun: f }`           | `{ id, title, onClick: f }`                                                              | 它是按钮，所以用按钮的名称                                                              |
+| `toast(text, { action: { label, onPress: f } })`        | `{ label, onClick: f }`                                                                  | 它是按钮，所以用按钮的名称                                                              |
+| `SwipeActions` 的 `{ label, onPress: f }`               | `{ label, onClick: f }`                                                                  | 它是按钮，所以用按钮的名称                                                              |
+| `<CommentOffer onPress={f}>`                            | `<CommentOffer onClick={f}>`                                                             | 它是按钮，所以用按钮的名称                                                              |
+
+没有改变的是：`TextField`、`Select` 等直接使用浏览器输入框的组件，`onChange` 仍然传入事件，因此可以直接配合 React Hook Form 的 `register`。`Tree`、`DataTable`、`FileBrowser` 等列表仍使用 `selected` 和 `onSelect`。
+
 ## 0.2.1 {#new-in-021}
 
 需要改写的地方有两处，TypeScript 都会指出：
@@ -162,4 +185,4 @@ export default function SizesOfBefore() {
 
 不需要改写。只有一处外观不同：只有一种颜色的图表和地图会使用主题的 `accent`。在系列上写 `color: 1` 就会恢复原来的颜色。
 
-<!-- translated from: 586a1303af98 -->
+<!-- translated from: 481b873200b8 -->

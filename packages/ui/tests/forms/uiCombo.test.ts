@@ -31,16 +31,16 @@ const draw = async (view: ComponentChildren): Promise<void> => {
 
 describe('a combobox', () => {
   type Item = (typeof ITEMS)[number];
-  const drawOne = async (first?: Item) => {
+  const drawOne = async (first?: string) => {
     const onChange = mock();
     const App = () => {
-      const [value, setValue] = useState<Item | undefined>(first);
+      const [value, setValue] = useState(first);
       return jsx(ui.ComboBox<Item>, {
         ...FIELD,
         'aria-label': 'Country',
         value,
         onChange: (next) => {
-          onChange(next?.id);
+          onChange(next);
           setValue(next);
         },
       });
@@ -83,7 +83,7 @@ describe('a combobox', () => {
   });
 
   test('Escape and leaving bring the choice back; an empty field is no choice', async () => {
-    const onChange = await drawOne(ITEMS[0]);
+    const onChange = await drawOne('ja');
     await type('zzz');
     expect(titles()).toEqual([]);
     expect(get('[class*="status"]').textContent).toBe('0 found');
@@ -136,7 +136,7 @@ describe('a combobox', () => {
 test('a multiple select stays open, and Backspace takes the last one away', async () => {
   const onSearch = mock();
   const App = () => {
-    const [value, setValue] = useState(ITEMS.slice(0, 1));
+    const [value, setValue] = useState<readonly string[]>(['ja']);
     return jsx(ui.MultiSelect<(typeof ITEMS)[number]>, {
       ...FIELD,
       value,
@@ -175,7 +175,7 @@ test('the command palette runs the best match', async () => {
   const run = mock();
   const commands: Command[] = [];
   ITEMS.forEach((item) => {
-    commands.push({ ...item, onRun: () => void run(item.id), keys: 'K' });
+    commands.push({ ...item, onClick: () => void run(item.id), keys: 'K' });
   });
   const props = { id: 'c', title: 'Commands', searchLabel: 'Find', countText: FIELD.countText };
   await draw(jsx(ui.CommandPalette, { ...props, commands }));

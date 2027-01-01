@@ -11,7 +11,7 @@
 
 ## components-text--opened-by-the-app
 
-`open` でアプリからも開けます。`onToggle` が呼ばれるのは、読む人が開け閉めしたときだけです。
+`open` でアプリからも開けます。`onOpenChange` が呼ばれるのは、読む人が開け閉めしたときだけです。
 
 ## components-text--times
 

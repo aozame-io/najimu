@@ -67,9 +67,9 @@ export type TabsProps<Id extends string = string> = Pick<Look, 'accent'> & {
   /** A tab with `disabled` is in the row, and can be neither chosen nor reached with the keys. */
   items: readonly { id: Id; title: ReactNode; disabled?: boolean }[];
   /** The id of the tab that shows. */
-  selected: Id | undefined;
+  value: Id | undefined;
   /** Another tab was chosen. Called with its id. */
-  onSelect: (id: Id) => void;
+  onChange: (id: Id) => void;
   /**
    * One below the other, at the side of the view: the up and down arrows go through them then. For a few
    * views with longer names, where the window is wide.
@@ -83,14 +83,14 @@ export function Tabs<Id extends string>({
   id: own,
   label,
   items,
-  selected,
-  onSelect,
+  value,
+  onChange,
   accent,
   vertical = false,
   className,
 }: TabsProps<Id>) {
   // With none selected, the Tab key still has to get in
-  const entry = items.some(({ id }) => id === selected)
+  const entry = items.some(({ id }) => id === value)
     ? undefined
     : items.find(({ disabled }) => disabled !== true)?.id;
   return (
@@ -98,11 +98,11 @@ export function Tabs<Id extends string>({
       {items.map(({ id, title, disabled }) => (
         <Tab
           key={id}
-          selected={id === selected}
+          selected={id === value}
           disabled={disabled === true}
-          onClick={() => onSelect(id)}
+          onClick={() => onChange(id)}
           {...(own === undefined ? {} : { id: tabId(own, id) })}
-          {...(own === undefined || id !== selected ? {} : { 'aria-controls': panelId(own) })}
+          {...(own === undefined || id !== value ? {} : { 'aria-controls': panelId(own) })}
           {...(id === entry ? { tabIndex: 0 } : {})}
         >
           {title}
@@ -115,16 +115,16 @@ export function Tabs<Id extends string>({
 export type TabPanelProps = {
   /** The `id` of the `Tabs` or the `DocumentTabs`. */
   tabs: string;
-  /** The selected tab, which names the view. */
-  selected: string;
+  /** The id of the tab that shows, as in its `Tabs`. It names the view. */
+  value: string;
   /** The view of the selected tab. */
   children: ReactNode;
 };
 
 /** The view of the selected tab. */
-export function TabPanel({ tabs, selected, children }: TabPanelProps) {
+export function TabPanel({ tabs, value, children }: TabPanelProps) {
   return (
-    <div role="tabpanel" id={panelId(tabs)} aria-labelledby={tabId(tabs, selected)}>
+    <div role="tabpanel" id={panelId(tabs)} aria-labelledby={tabId(tabs, value)}>
       {children}
     </div>
   );

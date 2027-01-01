@@ -176,8 +176,8 @@ export default function Inbox() {
           <SwipeActions
             label={`Actions for ${mail}`}
             actions={[
-              { label: 'Archive', icon: <ArchiveIcon />, onPress: () => take(mail) },
-              { label: 'Delete', icon: <TrashIcon />, tone: 'danger', onPress: () => take(mail) },
+              { label: 'Archive', icon: <ArchiveIcon />, onClick: () => take(mail) },
+              { label: 'Delete', icon: <TrashIcon />, tone: 'danger', onClick: () => take(mail) },
             ]}
           >
             <div style={{ padding: 'var(--najimu-space-l) var(--najimu-space-m)' }}>{mail}</div>
@@ -193,7 +193,7 @@ export default function Inbox() {
 - 行尾的按钮也能显示操作，按 Escape 行回到原位。所以鼠标、键盘和屏幕阅读器不需要滑动。`label` 是这个按钮的名称：
   请写明是哪一行的操作
 - 一到三个操作，每个都带文字。最后一个在边上，最先够得着
-- `onPress` 立刻执行。不能撤销的事，先用 [`ConfirmDialog`](./components/overlays.md#ask-before-you-delete) 询问，
+- `onClick` 立刻执行。不能撤销的事，先用 [`ConfirmDialog`](./components/overlays.md#ask-before-you-delete) 询问，
   或者先执行并在 `Toast` 里提供“撤销”
 - 滑到底也不会自动执行操作：只是显示它们
 
@@ -246,4 +246,4 @@ export default function Inbox() {
 
 **尚未检查：** 真正的 iPhone 和 Android 手机。没有真机就无法试设备的边缘和屏幕键盘。
 
-<!-- translated from: 542bf3129f1e -->
+<!-- translated from: 4d8e1f570048 -->
