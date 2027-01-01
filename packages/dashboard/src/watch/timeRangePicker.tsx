@@ -7,6 +7,7 @@ import { Button, FormField, IconButton, TextField, useLocale } from '#ui';
 import {
   ariaBool,
   AUTO,
+  toggles,
   cx,
   Icon,
   inputOf,
@@ -132,7 +133,7 @@ export function TimeRangePicker(props: TimeRangePickerProps) {
     change(range);
     panelRef.current?.hidePopover();
   };
-  const opener: Record<string, string> = { command: 'toggle-popover', commandfor: id };
+  const opener = toggles(id);
   const nameOf = (last: string): string => words.rangeLast(durationText(last, locale));
   const text = value.last === undefined ? rangeText(value, locale, year) : nameOf(value.last);
   return (
@@ -151,7 +152,7 @@ export function TimeRangePicker(props: TimeRangePickerProps) {
       <span className={s['main']}>
         <Button {...opener} aria-label={`${words.rangeTitle}: ${text}`}>
           <Icon name={ClockIcon} />
-          {text}
+          <span>{text}</span>
         </Button>
         <div
           {...AUTO}

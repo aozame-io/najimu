@@ -4,7 +4,7 @@ import { wordsOf } from '#core/internal';
 import { SmileIcon } from '#icons';
 import { useEffect, useId, useRef, type ReactNode } from '#jsx';
 import { IconButton, useLocale } from '#ui';
-import { cx, ariaBool, AUTO, holdPopover, motionStyles as m } from '#ui/internal';
+import { cx, ariaBool, AUTO, holdPopover, toggles, motionStyles as m } from '#ui/internal';
 
 import { enMessages } from './wordsMessages';
 
@@ -110,7 +110,7 @@ export function ReactionButton({ emojis, onChoose, label, children }: ReactionBu
   const ref = useRef<HTMLDivElement>(null);
   useEffect(() => (ref.current === null ? undefined : holdPopover(ref.current, 'center')), []);
   // The browser opens it and gives the focus back
-  const opener: Record<string, string> = { command: 'toggle-popover', commandfor: id };
+  const opener = toggles(id);
   const name = label ?? words.react;
   return (
     <span className={s['anchor']}>

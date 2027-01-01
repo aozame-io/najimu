@@ -10,7 +10,7 @@ import { Choice, Choices, TextField } from '../forms/field';
 import { FormField } from '../forms/formField';
 import { inputOf, type FieldEvent } from '../forms/input';
 import { Icon } from '../icons/icon';
-import { AUTO } from '../overlays/popup';
+import { AUTO, toggles } from '../overlays/popup';
 import { usePopover } from '../overlays/usePopover';
 import { matching } from '../select/listNav';
 import { DateField } from '../time/dateField';
@@ -237,7 +237,7 @@ export function ColumnFilter(props: ColumnFilterProps): ReactNode {
   }, [isOpen, ref]);
   const isOn = isFiltering(filter);
   const name = words.filterBy(title);
-  const opener: Record<string, string> = { command: 'toggle-popover', commandfor: id };
+  const opener = toggles(id);
   return (
     <span className={s['anchor']}>
       {props.isNamed === true ? (
@@ -246,7 +246,7 @@ export function ColumnFilter(props: ColumnFilterProps): ReactNode {
           className={cx(s['named'], isOn && s['is-on'])}
           aria-label={isOn ? words.filteredBy(title) : name}
         >
-          {title}
+          <span>{title}</span>
           <Icon name={ChevronDownIcon} size="s" />
         </Button>
       ) : (

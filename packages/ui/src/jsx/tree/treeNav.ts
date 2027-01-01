@@ -25,7 +25,7 @@ export type TreeItem = {
    * With the keys, Tab goes from the row to them.
    */
   actions?: ReactNode;
-  /** `false`: this row has no button for the `menu` of the tree. */
+  /** `false`: this row has no button for the `menu` and the `panel` of the tree. */
   menu?: boolean | undefined;
   /**
    * A small heading over its `children`, which are always there and not indented. The keys pass it by, so it

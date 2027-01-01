@@ -14,7 +14,7 @@ import { ariaBool } from '../lib/aria';
 import { dataOf, useFieldFocus, type FieldFocus } from '../lib/fieldFocus';
 import { lookOf, type LookProps } from '../lib/look';
 import { useOwn } from '../lib/useOwn';
-import { AUTO } from '../overlays/popup';
+import { AUTO, toggles } from '../overlays/popup';
 import { usePopover } from '../overlays/usePopover';
 import { enCommon } from '../words/wordsCommon';
 import { FolderNotes } from './folderNotes';
@@ -123,7 +123,7 @@ export function TreeSelect(props: TreeSelectProps) {
     if (next !== value) change(next);
   };
   // The browser opens it, and tells screen readers that the button does
-  const opener: Record<string, string> = { command: 'toggle-popover', commandfor: popupId };
+  const opener = toggles(popupId);
   return (
     <span ref={ref} {...dataOf(props)} {...lookOf(s['choose'], { size, accent, className, style })}>
       <button

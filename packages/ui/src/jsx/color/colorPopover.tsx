@@ -5,7 +5,7 @@ import { useId } from '#jsx';
 import { parseCode } from '../../shared/colorSpaces';
 import { cx } from '../../shared/dom';
 import { useOwn } from '../lib/useOwn';
-import { AUTO } from '../overlays/popup';
+import { AUTO, toggles } from '../overlays/popup';
 import { usePopover } from '../overlays/usePopover';
 import { ColorGroup, type ColorGroupProps } from './colorParts';
 
@@ -32,7 +32,7 @@ export function ColorPopover(props: ColorPopoverProps) {
   const given = parseCode(value) ?? '#000000';
   const code = group.alpha === true ? given : given.slice(0, 7);
   // The browser opens it, gives the focus back, and tells screen readers that the button opens it
-  const opener: Record<string, string> = { command: 'toggle-popover', commandfor: id };
+  const opener = toggles(id);
   return (
     <span ref={outer} className={s['anchor']}>
       <button {...opener} className={s['opener']} type="button" aria-label={`${label}: ${code}`}>

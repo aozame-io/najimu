@@ -6,7 +6,7 @@ import { useEffect, useId, useRef, type ReactNode } from '#jsx';
 
 import { cx } from '../../shared/dom';
 import { IconButton } from '../buttons/button';
-import { AUTO, holdPopover } from '../overlays/popup';
+import { AUTO, holdPopover, toggles } from '../overlays/popup';
 import { enCommon } from '../words/wordsCommon';
 
 import m from '../../shared/motion.module.css';
@@ -59,7 +59,7 @@ function Folded({ items, label }: { items: readonly Crumb[]; label: string }) {
   const id = useId();
   const ref = useRef<HTMLUListElement>(null);
   useEffect(() => (ref.current === null ? undefined : holdPopover(ref.current, 'start')), []);
-  const opener: Record<string, string> = { command: 'toggle-popover', commandfor: id };
+  const opener = toggles(id);
   return (
     <li className={s['folded']}>
       <IconButton size="s" {...opener} icon={<EllipsisIcon />} label={label} />

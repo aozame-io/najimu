@@ -4,7 +4,14 @@ import { wordsOf } from '#core/internal';
 import { SmileIcon } from '#icons';
 import { useEffect, useId, useRef, useState } from '#jsx';
 import { IconButton, type IconLike, type Look } from '#ui';
-import { cx, AUTO, holdPopover, motionStyles as m, emojiPickerStyles as s } from '#ui/internal';
+import {
+  cx,
+  AUTO,
+  holdPopover,
+  toggles,
+  motionStyles as m,
+  emojiPickerStyles as s,
+} from '#ui/internal';
 
 import { EmojiPicker, type EmojiPickerProps } from './emojiPicker';
 import { enEmoji } from './wordsEmoji';
@@ -51,7 +58,7 @@ export function EmojiButton({
   );
   const name = label ?? words.emoji;
   // The browser opens it, gives the focus back, and tells screen readers that the button opens it
-  const opener: Record<string, string> = { command: 'toggle-popover', commandfor: id };
+  const opener = toggles(id);
   return (
     <span className={s['anchor']}>
       <IconButton

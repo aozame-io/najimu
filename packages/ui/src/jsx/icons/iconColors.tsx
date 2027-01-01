@@ -10,7 +10,7 @@ import { ColorInput } from '../color/colorInput';
 import { ColorGroup, ColorSlider } from '../color/colorParts';
 import { ColorPlane } from '../color/colorSurface';
 import type { ColorSwatch } from '../color/colorSwatches';
-import { AUTO } from '../overlays/popup';
+import { AUTO, toggles } from '../overlays/popup';
 import { usePopover } from '../overlays/usePopover';
 import { Icon } from './icon';
 import { ICON_COLORS, TEXT_COLOR } from './iconList';
@@ -34,7 +34,7 @@ function OtherColor({
   const id = useId();
   const { ref, wasOpen } = usePopover('end');
   // The browser opens it, gives the focus back, and tells screen readers that the button opens it
-  const opener: Record<string, string> = { command: 'toggle-popover', commandfor: id };
+  const opener = toggles(id);
   return (
     <span className={p['anchor']}>
       <button

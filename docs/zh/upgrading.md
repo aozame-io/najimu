@@ -21,6 +21,8 @@
 - 用函数传给 `Popover` 的内容，在第一次打开之前不在页面上。在测试中请先按下它的按钮
 - 点击页面中的 `<iframe>` 时，`Popover` 以及 `DatePicker` 等会打开面板的栏会关闭
 
+如果应用把 `preact` 换成了自己的文件，例如把 Preact 打包成一个文件发布的工具，请让该文件也导出 `options`。`@najimu/ui/preact` 现在会读取它，缺少时构建会中断。
+
 ## 0.2.0 {#new-in-020}
 
 请把应用使用的所有 `@najimu` 软件包一起升级到 0.2.0，让它们的版本一致。如果正在使用 0.2.0 的 alpha 版，请去掉 `@alpha` 重新安装：`@alpha` 安装的是还在制作中的下一个版本。从 0.2.0-alpha.9 升级时，没有需要改写的地方。
@@ -162,4 +164,4 @@ export default function SizesOfBefore() {
 
 不需要改写。只有一处外观不同：只有一种颜色的图表和地图会使用主题的 `accent`。在系列上写 `color: 1` 就会恢复原来的颜色。
 
-<!-- translated from: 586a1303af98 -->
+<!-- translated from: 2de9c36f546e -->

@@ -90,6 +90,7 @@ export function App() {
 - **Listen to typing with `onInput`.** In Preact, `onChange` waits until the user leaves the field
 - **A form takes `onSubmit`**, with `event.preventDefault()`. A function in `action` is a feature of React
 - The examples in this guide are in React. Take the components from `@najimu/ui/preact` and the hooks from `preact/hooks`
+- **Draw a page with one `render()`.** In Preact, `useId` starts again with each of them, so two parts of a page, each with its own `render()`, get the same ids: a button then opens the `Popover` of the other. For another place on the page, use `createPortal` from `preact` inside the one
 
 ## If something is wrong
 

@@ -169,3 +169,14 @@
   content: "";
   background: radial-gradient(circle, currentcolor 1px, transparent 1.6px) 0 0 / calc(100% / 3) 100%;
 }
+
+/* Above the items of the menu of a row, as the `header` of a `Menu` is */
+.panel {
+  padding: var(--najimu-space-xs) var(--najimu-space-s);
+}
+
+.panel:not(:last-child) {
+  padding-block-end: var(--najimu-space-s);
+  margin-block-end: var(--najimu-space-xs);
+  border-block-end: 1px solid var(--najimu-border);
+}

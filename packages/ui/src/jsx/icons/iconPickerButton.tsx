@@ -7,7 +7,7 @@ import { useEffect, useId, useRef, useState } from '#jsx';
 import { cx } from '../../shared/dom';
 import { IconButton } from '../buttons/button';
 import type { Look } from '../lib/look';
-import { AUTO, holdPopover } from '../overlays/popup';
+import { AUTO, holdPopover, toggles } from '../overlays/popup';
 import type { IconValue } from './iconList';
 import { IconPicker, type IconPickerProps } from './iconPicker';
 import { PickedIcon } from './pickedIcon';
@@ -54,7 +54,7 @@ export function IconPickerButton({
   );
   const name = label ?? words.icon;
   // The browser opens it, gives the focus back, and tells screen readers that the button opens it
-  const opener: Record<string, string> = { command: 'toggle-popover', commandfor: id };
+  const opener = toggles(id);
   return (
     <span className={e['anchor']}>
       <IconButton

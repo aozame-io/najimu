@@ -45,6 +45,8 @@ type RowParts<T extends TreeItem> = {
   treeId?: string | undefined;
   /** The name of the button for the menu of an item. Undefined: there are none. */
   menuName?: ((title: string) => string) | undefined;
+  /** What that button opens. */
+  menuRole: 'menu' | 'dialog';
 };
 
 const indent = (depth: number): ReactNode => (
@@ -59,7 +61,11 @@ const contentView = (
   shown: Shown,
   isOpen: boolean,
   [name, mark]: readonly [string | undefined, string | undefined],
-  { isChoice, menuName }: { isChoice: boolean; menuName: string | undefined },
+  {
+    isChoice,
+    menuName,
+    menuRole,
+  }: { isChoice: boolean; menuName: string | undefined; menuRole: 'menu' | 'dialog' },
 ): ReactNode => {
   const { item } = shown;
   const words = (
@@ -104,7 +110,7 @@ const contentView = (
               data-menu=""
               title={menuName}
               aria-label={menuName}
-              aria-haspopup="menu"
+              aria-haspopup={menuRole}
               aria-expanded="false"
             />
           )}
@@ -169,7 +175,7 @@ export const failedView = (
 export function rowView<T extends TreeItem>(
   shown: Shown<T>,
   state: RowState,
-  { children, nameId, lines, treeId, menuName }: RowParts<T>,
+  { children, nameId, lines, treeId, menuName, menuRole }: RowParts<T>,
 ): ReactNode {
   const { id, item, level, place, count } = shown;
   const own = children?.({ item, level, ...state });
@@ -207,6 +213,7 @@ export function rowView<T extends TreeItem>(
         ? contentView(shown, state.open, [name, mark], {
             isChoice: treeId === undefined,
             menuName: menu,
+            menuRole,
           })
         : own}
     </li>
